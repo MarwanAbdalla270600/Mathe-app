@@ -1,0 +1,258 @@
+import { z } from 'zod';
+
+/* ---------- Aufgaben (Sicht der Lernenden: ohne Lösungen) ---------- */
+
+const OptionSchema = z.object({ id: z.string(), text: z.string() });
+
+export const FigureDtoSchema = z
+  .discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('function'),
+      functions: z.array(
+        z.object({
+          expr: z.string(),
+          label: z.string(),
+          dashed: z.boolean().optional(),
+          /** Vom Server berechnete y-Werte an gleichverteilten Stellen über xRange (null = nicht definiert) */
+          samples: z.array(z.number().nullable()).optional(),
+        }),
+      ),
+      points: z.array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() })),
+      xRange: z.tuple([z.number(), z.number()]),
+      yRange: z.tuple([z.number(), z.number()]),
+      yLabel: z.string().optional(),
+      description: z.string(),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('table'),
+      columns: z.array(z.string()),
+      rows: z.array(z.array(z.union([z.string(), z.number()]))),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('bars'),
+      data: z.array(z.object({ label: z.string(), value: z.number() })),
+      description: z.string(),
+      caption: z.string().optional(),
+    }),
+  ])
+  .meta({ id: 'Figure' });
+
+/** Antwortformat ohne die richtige Lösung. */
+export const PublicResponseSchema = z
+  .discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('multiple_choice'),
+      select: z.number().int(),
+      options: z.array(OptionSchema),
+    }),
+    z.object({
+      kind: z.literal('gap_fill'),
+      gaps: z.array(z.object({ id: z.string(), options: z.array(OptionSchema) })),
+    }),
+    z.object({
+      kind: z.literal('matching'),
+      left: z.array(OptionSchema),
+      right: z.array(OptionSchema),
+    }),
+    z.object({ kind: z.literal('math_input'), unit: z.string().optional() }),
+    z.object({ kind: z.literal('open') }),
+    z.object({ kind: z.literal('construction'), points: z.number().int() }),
+  ])
+  .meta({ id: 'PublicResponse' });
+
+export const LicenseDtoSchema = z.object({
+  source: z.string(),
+  license: z.string(),
+  attribution: z.string(),
+  url: z.string().nullable(),
+});
+
+export const TaskSummaryDtoSchema = z
+  .object({
+    id: z.uuid(),
+    slug: z.string(),
+    title: z.string(),
+    format: z.string(),
+    status: z.string(),
+    schoolGrade: z.number().int(),
+    difficulty: z.number().int(),
+    estimatedMinutes: z.number(),
+    competenceCodes: z.array(z.string()),
+  })
+  .meta({ id: 'TaskSummary' });
+
+export const LearnerTaskDtoSchema = TaskSummaryDtoSchema.extend({
+  version: z.number().int(),
+  aids: z.array(z.string()),
+  technology: z.string(),
+  context: z.string().nullable(),
+  contextFigures: z.array(FigureDtoSchema),
+  subtasks: z.array(
+    z.object({
+      id: z.string(),
+      label: z.string(),
+      competences: z.array(z.string()),
+      prompt: z.string(),
+      figures: z.array(FigureDtoSchema),
+      points: z.number(),
+      /** Gestufte Hinweise – die Nutzung wird mit der Antwort gemeldet */
+      hints: z.array(z.string()),
+      response: PublicResponseSchema,
+    }),
+  ),
+  license: LicenseDtoSchema,
+}).meta({ id: 'LearnerTask' });
+
+export const TaskListQuerySchema = z.object({
+  competence: z.string().optional(),
+  area: z
+    .enum(['AG', 'FA', 'AN', 'WS'])
+    .or(z.string().regex(/^[A-Z0-9 ]{1,12}$/))
+    .optional(),
+  format: z.string().optional(),
+});
+
+/* ---------- Antworten ---------- */
+
+const PointSchema = z.object({ x: z.number(), y: z.number() });
+
+export const AnswerInputSchema = z
+  .discriminatedUnion('kind', [
+    z.object({ kind: z.literal('multiple_choice'), selected: z.array(z.string()).max(20) }),
+    z.object({ kind: z.literal('gap_fill'), selected: z.record(z.string(), z.string()) }),
+    z.object({ kind: z.literal('matching'), assignment: z.record(z.string(), z.string()) }),
+    z.object({ kind: z.literal('math_input'), latex: z.string().max(500) }),
+    z.object({
+      kind: z.literal('open'),
+      text: z.string().max(5000),
+      selfAssessment: z.enum(['correct', 'partial', 'incorrect']).optional(),
+    }),
+    z.object({ kind: z.literal('construction'), points: z.array(PointSchema).max(10) }),
+  ])
+  .meta({ id: 'AnswerInput' });
+
+export const SubmitAnswerSchema = z
+  .object({
+    /** Im Client erzeugte UUID – macht das Senden idempotent (Offline-Sync) */
+    id: z.uuid(),
+    sessionId: z.uuid().nullable().optional(),
+    taskId: z.uuid(),
+    subtaskId: z.string().min(1).max(20),
+    /** `null` = „Ich weiß es nicht – Lösung zeigen“ */
+    response: AnswerInputSchema.nullable(),
+    hintsUsed: z.number().int().min(0).max(3).default(0),
+    durationMs: z
+      .number()
+      .int()
+      .min(0)
+      .max(24 * 3600 * 1000)
+      .optional(),
+    answeredAt: z.iso.datetime({ offset: true }).optional(),
+  })
+  .meta({ id: 'SubmitAnswer' });
+
+export const AnswerResultDtoSchema = z
+  .object({
+    attemptId: z.uuid(),
+    /** `invalid` und `self_assessed` werden nicht gespeichert */
+    status: z.enum([
+      'correct',
+      'partially_correct',
+      'incorrect',
+      'invalid',
+      'self_assessed',
+      'skipped',
+    ]),
+    stored: z.boolean(),
+    score: z.number(),
+    maxScore: z.number(),
+    optionFeedback: z.record(z.string(), z.enum(['correct', 'incorrect', 'missed'])),
+    mistake: z.object({ description: z.string(), hint: z.string() }).nullable(),
+    message: z.string().nullable(),
+    /** Nach der Auswertung: Lösungsweg, Bewertungsschlüssel, richtige Antwort */
+    solution: z.string().nullable(),
+    scoring: z.string().nullable(),
+    correctAnswer: z.string().nullable(),
+    correctOptions: z.array(z.string()).nullable(),
+    sampleAnswer: z.string().nullable(),
+  })
+  .meta({ id: 'AnswerResult' });
+
+export const SyncAnswersSchema = z
+  .object({ answers: z.array(SubmitAnswerSchema).min(1).max(200) })
+  .meta({ id: 'SyncAnswers' });
+
+export const SyncResultDtoSchema = z
+  .object({
+    results: z.array(
+      z.object({
+        id: z.uuid(),
+        status: AnswerResultDtoSchema.shape.status,
+        stored: z.boolean(),
+        error: z.string().nullable(),
+      }),
+    ),
+  })
+  .meta({ id: 'SyncResult' });
+
+/* ---------- Übungssitzungen ---------- */
+
+export const StartSessionSchema = z
+  .object({
+    mode: z.enum(['competence', 'area', 'mixed', 'review', 'task']).default('mixed'),
+    competence: z.string().max(20).optional(),
+    area: z.string().max(10).optional(),
+    format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B', 'SEK1']).optional(),
+    taskId: z.uuid().optional(),
+    count: z.number().int().min(1).max(20).default(5),
+  })
+  .meta({ id: 'StartSession' });
+
+export const SessionAttemptDtoSchema = z.object({
+  id: z.uuid(),
+  taskId: z.uuid(),
+  subtaskId: z.string(),
+  status: z.string(),
+  score: z.number(),
+  maxScore: z.number(),
+  hintsUsed: z.number().int(),
+});
+
+export const PracticeSessionDtoSchema = z
+  .object({
+    id: z.uuid(),
+    mode: z.string(),
+    status: z.enum(['active', 'completed', 'abandoned']),
+    startedAt: z.string(),
+    completedAt: z.string().nullable(),
+    tasks: z.array(LearnerTaskDtoSchema),
+    attempts: z.array(SessionAttemptDtoSchema),
+  })
+  .meta({ id: 'PracticeSession' });
+
+export const SessionSummaryDtoSchema = z
+  .object({
+    sessionId: z.uuid(),
+    answered: z.number().int(),
+    correct: z.number().int(),
+    score: z.number(),
+    maxScore: z.number(),
+    hintsUsed: z.number().int(),
+    durationMs: z.number().int(),
+    byCompetence: z.array(z.object({ code: z.string(), score: z.number(), maxScore: z.number() })),
+  })
+  .meta({ id: 'SessionSummary' });
+
+export type FigureDto = z.infer<typeof FigureDtoSchema>;
+export type PublicResponse = z.infer<typeof PublicResponseSchema>;
+export type TaskSummaryDto = z.infer<typeof TaskSummaryDtoSchema>;
+export type LearnerTaskDto = z.infer<typeof LearnerTaskDtoSchema>;
+export type AnswerInputDto = z.infer<typeof AnswerInputSchema>;
+export type SubmitAnswer = z.infer<typeof SubmitAnswerSchema>;
+export type AnswerResultDto = z.infer<typeof AnswerResultDtoSchema>;
+export type StartSession = z.infer<typeof StartSessionSchema>;
+export type PracticeSessionDto = z.infer<typeof PracticeSessionDtoSchema>;
+export type SessionSummaryDto = z.infer<typeof SessionSummaryDtoSchema>;
+export type SyncResultDto = z.infer<typeof SyncResultDtoSchema>;

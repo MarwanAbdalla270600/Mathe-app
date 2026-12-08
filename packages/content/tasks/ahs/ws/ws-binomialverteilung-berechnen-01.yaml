@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ws-binomialverteilung-berechnen-01
+version: 1
+status: review
+title: 'Binomialverteilung: genau k Treffer'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - binomialverteilung
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.3
+    prompt: >-
+      Eine Basketballspielerin trifft bei einem Freiwurf mit einer Wahrscheinlichkeit von $30\,\%$.
+      Sie wirft $10$-mal; die Würfe sind voneinander unabhängig.
+
+
+      Berechnen Sie die Wahrscheinlichkeit, dass sie genau $2$-mal trifft. Runden Sie auf vier
+      Nachkommastellen.
+    response:
+      kind: math_input
+      answer: '0.2335'
+      alsoAccepted: []
+      tolerance: 0.0001
+    points: 1
+    hints:
+      - $X$ … Anzahl der Treffer ist binomialverteilt mit $n = 10$ und $p = 0{,}3$.
+      - $P(X = k) = \dbinom{n}{k} \cdot p^k \cdot (1 - p)^{n-k}$
+    solution: >-
+      $$P(X = 2) = \binom{10}{2} \cdot 0{,}3^2 \cdot 0{,}7^8 = 45 \cdot 0{,}09 \cdot 0{,}0576\ldots
+      \approx 0{,}2335$$
+    scoring: Ein Punkt für $\approx 0{,}2335$ (Toleranz $\pm 0{,}0001$).
+    typicalMistakes:
+      - match: '0.0052'
+        description: Binomialkoeffizient vergessen ($0{,}3^2 \cdot 0{,}7^8$).
+        hint: Die zwei Treffer können an $\binom{10}{2} = 45$ verschiedenen Stellen liegen.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

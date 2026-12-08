@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-gleichungssystem-01
+version: 1
+status: review
+title: Lineares Gleichungssystem lösen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - gleichungssysteme
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.5
+    prompt: |-
+      Gegeben ist das lineare Gleichungssystem
+
+      $$\begin{aligned} x + y &= 12 \\ 2x - y &= 9 \end{aligned}$$
+
+      mit $x, y \in \mathbb{R}$. Berechnen Sie den Wert von $y$.
+    response:
+      kind: math_input
+      answer: '5'
+      alsoAccepted:
+        - y=5
+    points: 1
+    hints:
+      - Addieren Sie die beiden Gleichungen – dann fällt $y$ weg.
+      - Aus $3x = 21$ folgt $x = 7$. Setzen Sie in die erste Gleichung ein.
+    solution: |-
+      Addition der Gleichungen: $3x = 21$, also $x = 7$.
+
+      Einsetzen in $x + y = 12$: $7 + y = 12$, also $y = 5$.
+    scoring: Ein Punkt für $y = 5$.
+    typicalMistakes:
+      - match: '7'
+        description: Den Wert von $x$ statt $y$ angegeben.
+        hint: Gefragt ist $y$. Setzen Sie $x = 7$ noch in eine der Gleichungen ein.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

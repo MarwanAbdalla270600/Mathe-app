@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-exponentielle-abnahme-01
+version: 1
+status: review
+title: Halbwertszeit berechnen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - exponentialfunktion
+  - halbwertszeit
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.3
+    prompt: >-
+      Die Masse eines Medikaments im Körper nimmt pro Stunde um $10\,\%$ ab, d. h. $m(t) = m_0 \cdot
+      0{,}9^t$ ($t$ in Stunden).
+
+
+      Berechnen Sie die Halbwertszeit in Stunden. Runden Sie auf zwei Nachkommastellen.
+    response:
+      kind: math_input
+      answer: '6.58'
+      alsoAccepted: []
+      tolerance: 0.01
+      unit: h
+    points: 1
+    hints:
+      - Gesucht ist $t$ mit $0{,}9^t = 0{,}5$.
+      - 'Logarithmieren Sie: $t = \dfrac{\ln(0{,}5)}{\ln(0{,}9)}$.'
+    solution: >-
+      $$m_0 \cdot 0{,}9^t = 0{,}5 \cdot m_0 \;\Rightarrow\; t = \frac{\ln 0{,}5}{\ln 0{,}9} \approx
+      6{,}58 \text{ h}$$
+    scoring: Ein Punkt für $t \approx 6{,}58$ h (Toleranz $\pm 0{,}01$).
+    typicalMistakes:
+      - match: '5'
+        description: Lineare Abnahme angenommen ($5 \cdot 10\,\% = 50\,\%$).
+        hint: >-
+          Die Abnahme bezieht sich jede Stunde auf den **aktuellen** Wert, nicht auf den
+          Anfangswert.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

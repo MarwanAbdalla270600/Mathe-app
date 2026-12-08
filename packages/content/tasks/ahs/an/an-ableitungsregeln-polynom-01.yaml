@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: an-ableitungsregeln-polynom-01
+version: 1
+status: review
+title: Ableitung einer Polynomfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - ableitungsregeln
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 2.1
+    prompt: |-
+      Gegeben ist die Funktion $f$ mit $f(x) = 4x^3 - 2x + 7$.
+
+      Geben Sie die erste Ableitung $f'(x)$ an.
+    response:
+      kind: math_input
+      answer: 12x^2-2
+      alsoAccepted: []
+    points: 1
+    hints:
+      - 'Potenzregel: $(x^n)'' = n \cdot x^{n-1}$.'
+      - Die Ableitung einer Konstanten ist 0.
+    solution: $$f'(x) = 4 \cdot 3x^2 - 2 + 0 = 12x^2 - 2$$
+    scoring: Ein Punkt für $f'(x) = 12x^2 - 2$.
+    typicalMistakes:
+      - match: 12x^2-2+7
+        description: Konstante nicht weggelassen.
+        hint: Konstanten ändern sich nicht – ihre Ableitung ist 0.
+      - match: 12x^3-2
+        description: Exponent nicht verringert.
+        hint: Bei der Potenzregel wird der Exponent um $1$ kleiner.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-formel-funktionale-abhaengigkeit-01
+version: 1
+status: review
+title: 'Funktionale Abhängigkeit: Body-Mass-Index'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 3
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - formeln
+  - abhängigkeit
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 1.2
+    prompt: >-
+      Der Body-Mass-Index wird mit der Formel $\mathrm{BMI} = \dfrac{m}{h^2}$ berechnet ($m$ … Masse
+      in kg, $h$ … Körpergröße in m).
+
+
+      Kreuzen Sie die zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Verdoppelt man $h$ bei gleichem $m$, so halbiert sich der BMI.
+        - id: B
+          text: Verdoppelt man $h$ bei gleichem $m$, so wird der BMI auf ein Viertel reduziert.
+        - id: C
+          text: Verdoppelt man $m$ bei gleichem $h$, so vervierfacht sich der BMI.
+        - id: D
+          text: Der BMI ist direkt proportional zu $h$.
+        - id: E
+          text: Verdoppelt man $m$ und $h$, so bleibt der BMI gleich.
+        - id: F
+          text: Der BMI ist indirekt proportional zu $m$.
+      correct:
+        - B
+    points: 1
+    hints:
+      - Setzen Sie $2h$ statt $h$ in die Formel ein.
+      - $(2h)^2 = 4h^2$.
+    solution: |-
+      $$\frac{m}{(2h)^2} = \frac{m}{4h^2} = \frac{1}{4} \cdot \frac{m}{h^2}$$
+
+      Der BMI wird also auf ein Viertel reduziert.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffende Antwort angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Quadrat im Nenner übersehen.
+        hint: $h$ steht **quadriert** im Nenner. Was passiert mit $h^2$, wenn $h$ verdoppelt wird?
+      - match: E
+        description: Verdopplung im Zähler und Nenner gleich behandelt.
+        hint: Der Nenner wächst mit dem Faktor $4$, der Zähler nur mit dem Faktor $2$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

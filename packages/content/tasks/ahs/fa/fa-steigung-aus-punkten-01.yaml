@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-steigung-aus-punkten-01
+version: 1
+status: review
+title: Steigung aus zwei Punkten
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - lineare funktion
+  - steigung
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.3
+    prompt: >-
+      Der Graph einer linearen Funktion $f$ verläuft durch die Punkte $A = (0 \mid 1{,}5)$ und $B =
+      (2 \mid 4{,}5)$.
+
+
+      Berechnen Sie die Steigung $k$ von $f$.
+    figures:
+      - kind: function
+        functions:
+          - expr: 1.5x+1.5
+            label: f
+        points:
+          - x: 0
+            'y': 1.5
+            label: A
+          - x: 2
+            'y': 4.5
+            label: B
+        xRange:
+          - -1
+          - 4
+        yRange:
+          - -1
+          - 7
+        description: Gerade f durch die Punkte A = (0 | 1,5) und B = (2 | 4,5).
+    response:
+      kind: math_input
+      answer: '1.5'
+      alsoAccepted:
+        - \frac{3}{2}
+        - k=1.5
+    points: 1
+    hints:
+      - Die Steigung ist $k = \dfrac{\Delta y}{\Delta x}$.
+      - $\Delta y = 4{,}5 - 1{,}5 = 3$ und $\Delta x = 2 - 0 = 2$.
+    solution: $$k = \frac{4{,}5 - 1{,}5}{2 - 0} = \frac{3}{2} = 1{,}5$$
+    scoring: Ein Punkt für $k = 1{,}5$.
+    typicalMistakes:
+      - match: \frac{2}{3}
+        description: Kehrwert gebildet ($\Delta x / \Delta y$).
+        hint: 'Die Steigung ist „Höhenunterschied durch Längenunterschied“: $\Delta y / \Delta x$.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-exponentiell-zinseszins-01
+version: 1
+status: review
+title: 'Exponentielles Wachstum: Sparbuch'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - exponentialfunktion
+  - zinsen
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.1
+    prompt: >-
+      Ein Kapital von $2\,000$ Euro wird zu einem jährlichen Zinssatz von $3\,\%$ angelegt. Die
+      Zinsen werden jeweils am Jahresende mitverzinst.
+
+
+      Berechnen Sie den Kontostand nach $5$ Jahren (in Euro, auf Cent gerundet).
+    response:
+      kind: math_input
+      answer: '2318.55'
+      alsoAccepted: []
+      tolerance: 0.01
+    points: 1
+    hints:
+      - Pro Jahr wird das Kapital mit dem Faktor $1{,}03$ multipliziert.
+      - $K(t) = 2000 \cdot 1{,}03^t$
+    solution: $$K(5) = 2000 \cdot 1{,}03^5 \approx 2318{,}55 \text{ Euro}$$
+    scoring: Ein Punkt für $2\,318{,}55$ Euro (Toleranz $\pm 0{,}01$).
+    typicalMistakes:
+      - match: '2300'
+        description: 'Lineares statt exponentielles Wachstum: $5 \cdot 60$ Euro Zinsen.'
+        hint: Bei Zinseszins werden auch die bereits gutgeschriebenen Zinsen mitverzinst.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

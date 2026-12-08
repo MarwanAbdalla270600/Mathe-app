@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: typ2-qualitaetskontrolle-01
+version: 1
+status: review
+title: Qualitätskontrolle in der Produktion
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - typ 2
+  - binomialverteilung
+context: >-
+  Ein Betrieb stellt Fahrradlampen her. Erfahrungsgemäß sind $4\,\%$ der produzierten Lampen
+  fehlerhaft. Für eine Kontrolle werden $50$ Lampen zufällig ausgewählt. Die Zufallsvariable $X$
+  beschreibt die Anzahl der fehlerhaften Lampen in dieser Stichprobe; sie wird als binomialverteilt
+  angenommen.
+subtasks:
+  - points: 1
+    hints:
+      - $P(X = 0) = 0{,}96^{50}$
+    typicalMistakes:
+      - match: '0'
+        description: $0{,}04^{50}$ gerechnet.
+        hint: '„Keine fehlerhafte“ heißt: alle $50$ sind in Ordnung (Wahrscheinlichkeit je $0{,}96$).'
+    figures: []
+    id: a
+    label: a
+    competences:
+      - WS 3.3
+    prompt: >-
+      Berechnen Sie die Wahrscheinlichkeit, dass keine einzige Lampe der Stichprobe fehlerhaft ist.
+      Runden Sie auf drei Nachkommastellen.
+    response:
+      kind: math_input
+      answer: '0.130'
+      alsoAccepted: []
+      tolerance: 0.001
+    solution: $P(X = 0) = 0{,}96^{50} \approx 0{,}130$
+    scoring: Ein Punkt für $\approx 0{,}130$.
+  - points: 1
+    hints:
+      - $E(X) = n \cdot p$
+    typicalMistakes: []
+    figures: []
+    id: b
+    label: b
+    competences:
+      - WS 3.1
+    prompt: Berechnen Sie den Erwartungswert $E(X)$.
+    response:
+      kind: math_input
+      answer: '2'
+      alsoAccepted: []
+    solution: $E(X) = 50 \cdot 0{,}04 = 2$
+    scoring: Ein Punkt für $E(X) = 2$.
+  - points: 1
+    hints:
+      - Denken Sie an Unabhängigkeit und eine gleichbleibende Fehlerwahrscheinlichkeit.
+    typicalMistakes: []
+    figures: []
+    id: c
+    label: c
+    competences:
+      - WS 3.2
+    prompt: >-
+      Nennen Sie eine Voraussetzung, die erfüllt sein muss, damit X als binomialverteilt angenommen
+      werden kann, und begründen Sie kurz, warum sie hier näherungsweise erfüllt ist.
+    response:
+      kind: open
+      sampleAnswer: >-
+        Die Lampen müssen unabhängig voneinander mit gleichbleibender Wahrscheinlichkeit von 4 %
+        fehlerhaft sein. Da die Gesamtproduktion sehr groß ist, ändert die Entnahme von 50 Lampen
+        diese Wahrscheinlichkeit praktisch nicht.
+    solution: >-
+      Unabhängigkeit und konstante Fehlerwahrscheinlichkeit p = 0,04 für jede Lampe. Bei einer
+      großen Produktionsmenge ist das Ziehen ohne Zurücklegen näherungsweise wie Ziehen mit
+      Zurücklegen.
+    scoring: Ein Punkt für eine korrekte Voraussetzung mit plausibler Begründung.
+  - points: 1
+    hints:
+      - Verwenden Sie das Gegenereignis zu $X = 0$.
+    typicalMistakes:
+      - match: '0.271'
+        description: Nur $P(X = 1)$ berechnet.
+        hint: „Mindestens eine“ umfasst 1, 2, 3, … fehlerhafte Lampen – nutzen Sie das Gegenereignis.
+    figures: []
+    id: d
+    label: d
+    competences:
+      - WS 3.3
+    prompt: >-
+      Berechnen Sie die Wahrscheinlichkeit, dass mindestens eine Lampe der Stichprobe fehlerhaft
+      ist. Runden Sie auf drei Nachkommastellen.
+    response:
+      kind: math_input
+      answer: '0.870'
+      alsoAccepted: []
+      tolerance: 0.001
+    solution: $P(X \ge 1) = 1 - 0{,}96^{50} \approx 0{,}870$
+    scoring: Ein Punkt für $\approx 0{,}870$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,26 @@
+import type { Task } from '@mmp/content';
+
+/** Eine importierte Aufgabe (Projektion aus `content.tasks`). */
+export interface StoredTask {
+  readonly id: string;
+  readonly slug: string;
+  readonly version: number;
+  readonly status: string;
+  readonly competenceCodes: readonly string[];
+  readonly document: Task;
+}
+
+export interface TaskFilter {
+  readonly competence?: string | undefined;
+  /** Inhaltsbereich als Code-Präfix, z. B. „AG“ */
+  readonly area?: string | undefined;
+  readonly format?: string | undefined;
+  readonly schoolType?: string | undefined;
+  readonly ids?: readonly string[] | undefined;
+}
+
+export interface TaskRepository {
+  list(filter: TaskFilter): Promise<StoredTask[]>;
+  findById(id: string): Promise<StoredTask | null>;
+  findByIds(ids: readonly string[]): Promise<StoredTask[]>;
+}

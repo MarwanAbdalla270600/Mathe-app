@@ -1,0 +1,5 @@
+// Öffentliche Schnittstelle des Content-Moduls.
+export type { StoredTask, TaskFilter, TaskRepository } from './application/ports.js';
+export { revealSolution, toLearnerTask, toTaskSummary } from './application/task-mapper.js';
+export { createDrizzleTaskRepository } from './infrastructure/drizzle-task-repository.js';
+export { contentRoutes } from './interface/routes.js';

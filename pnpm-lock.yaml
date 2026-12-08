@@ -245,6 +245,9 @@ importers:
       '@mmp/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@mmp/math':
+        specifier: workspace:*
+        version: link:../../packages/math
       '@node-rs/argon2':
         specifier: ^2.2.2
         version: 2.2.2
@@ -388,6 +391,9 @@ importers:
       '@mmp/config':
         specifier: workspace:*
         version: link:../config
+      '@mmp/math':
+        specifier: workspace:*
+        version: link:../math
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
@@ -446,6 +452,22 @@ importers:
         version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/domain:
+    devDependencies:
+      '@mmp/config':
+        specifier: workspace:*
+        version: link:../config
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/math:
+    dependencies:
+      '@cortex-js/compute-engine':
+        specifier: ^0.215.0
+        version: 0.215.0
     devDependencies:
       '@mmp/config':
         specifier: workspace:*
@@ -808,6 +830,9 @@ packages:
       '@angular/core': 22.3.2
       '@angular/platform-browser': 22.3.2
       rxjs: ^6.5.3 || ^7.4.0
+
+  '@arnog/colors@0.8.2':
+    resolution: {integrity: sha512-BexrBWCRcPrFg4NhMeCG8B+rNLoeqJ9xoDQB50cfRNNTwcBUWpXJpahiJemFhP/XoxFJdQqniGs5f4SxbIAqyA==}
 
   '@asteasolutions/zod-to-openapi@9.1.0':
     resolution: {integrity: sha512-pLMeRgRYS7/vZIgAAkOe2P6+XGTifR1MT9pqDoxZ11EmcJJ+DPmdPqLN8ZZF4U8R9KHCCQCS9c2wtuE8wSrfkw==}
@@ -1547,6 +1572,11 @@ packages:
   '@conventional-changelog/template@1.4.1':
     resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
     engines: {node: '>=22'}
+
+  '@cortex-js/compute-engine@0.215.0':
+    resolution: {integrity: sha512-ay9eAkWKqzjIYTQEHN7g7EhA/QkACy2Lpz+rF7y74DpwH2/STcKcs1MMlwKmMyWBY2CK4TQ43k7RDo0YwQEZcg==}
+    engines: {node: '>=26.13.0', npm: '>=10.5.0'}
+    hasBin: true
 
   '@discoveryjs/json-ext@1.1.0':
     resolution: {integrity: sha512-Xc3VhU02wqZ1HvHRJUwL09HkZSTvidqY5Ya0NXBSYOxAp+Ln9dcJr9fySI+CkONzP3PekQo9WdzCv0PGER/mOA==}
@@ -4301,6 +4331,9 @@ packages:
   commander@8.3.0:
     resolution: {integrity: sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww==}
     engines: {node: '>= 12'}
+
+  complex.js@2.4.3:
+    resolution: {integrity: sha512-UrQVSUur14tNX6tiP4y8T4w4FeJAX3bi2cIv0pu/DTLFNxoq7z2Yh83Vfzztj6Px3X/lubqQ9IrPp7Bpn6p4MQ==}
 
   compressible@2.0.18:
     resolution: {integrity: sha512-AF3r7P5dWxL8MxyITRMlORQNaOA2IkAFaTr4k7BUumjPtRpGDTZpl0Pb1XCO6JeDCBdp126Cgs9sMxqSjgYyRg==}
@@ -7447,6 +7480,8 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.9.1
 
+  '@arnog/colors@0.8.2': {}
+
   '@asteasolutions/zod-to-openapi@9.1.0(zod@4.6.7)':
     dependencies:
       openapi3-ts: 4.6.2
@@ -8323,6 +8358,11 @@ snapshots:
       conventional-commits-parser: 7.1.4
 
   '@conventional-changelog/template@1.4.1': {}
+
+  '@cortex-js/compute-engine@0.215.0':
+    dependencies:
+      '@arnog/colors': 0.8.2
+      complex.js: 2.4.3
 
   '@discoveryjs/json-ext@1.1.0': {}
 
@@ -10532,6 +10572,8 @@ snapshots:
   commander@2.20.3: {}
 
   commander@8.3.0: {}
+
+  complex.js@2.4.3: {}
 
   compressible@2.0.18:
     dependencies:

@@ -21,3 +21,10 @@ Schüler:innen lernen im Bus, mit schlechtem Netz und auf mehreren Geräten. Ant
 
 - Robustes Offline-Verhalten ohne komplexe CRDTs.
 - Das Datenmodell muss strikt zwischen Ereignissen (append-only) und abgeleitetem Zustand trennen.
+
+## Nachtrag (Schritt 5)
+
+- **Bewertung nur serverseitig:** Die Aufgaben-DTOs enthalten keine Lösungen (sonst könnte man sie im Netzwerk-Tab ablesen). Offline beantwortete Aufgaben werden deshalb erst beim Sync bewertet. Die Oberfläche zeigt „wird ausgewertet, sobald wieder eine Verbindung besteht“. Hinweise sind Teil des DTOs, ihre Nutzung meldet der Client mit (`hintsUsed`).
+- Endpunkt: `POST /api/v1/practice/answers/sync` (statt `answers:sync`, weil `:` in Hono einen Pfadparameter einleitet).
+- Funktionsgraphen werden vom Server als Stützstellen geliefert (`samples`). Der Browser braucht dafür keine Computer-Algebra und zeichnet Graphen auch offline.
+- Die Outbox liegt bis Schritt 10 im `localStorage`, danach in IndexedDB.

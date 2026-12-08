@@ -1,5 +1,6 @@
 import { createDatabase } from '@mmp/db';
 import type { Env } from './config/env.js';
+import { contentRoutes, createDrizzleTaskRepository } from './modules/content/index.js';
 import { createDrizzleCurriculumRepository, curriculumRoutes } from './modules/curriculum/index.js';
 import {
   ProfileService,
@@ -7,6 +8,12 @@ import {
   createDrizzleIdentityRepository,
   identityRoutes,
 } from './modules/identity/index.js';
+import {
+  PracticeService,
+  createDrizzlePracticeRepository,
+  mathEquivalenceChecker,
+  practiceRoutes,
+} from './modules/practice/index.js';
 import { systemClock } from './shared/clock.js';
 import type { Logger } from './shared/logging/logger.js';
 import { createSmtpMailer, type Mailer } from './shared/mail/mailer.js';
@@ -54,6 +61,13 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     env.WEB_PUBLIC_URL,
   );
   const curriculum = createDrizzleCurriculumRepository(db);
+  const taskRepository = createDrizzleTaskRepository(db, env.CONTENT_VISIBLE_STATUSES);
+  const practice = new PracticeService(
+    createDrizzlePracticeRepository(db),
+    taskRepository,
+    mathEquivalenceChecker,
+    clock,
+  );
 
   return {
     database,
@@ -63,12 +77,16 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     auth,
     profiles,
     curriculum,
+    taskRepository,
+    practice,
     routes: [
       identityRoutes(profiles, [
         ...(env.GOOGLE_CLIENT_ID ? (['google'] as const) : []),
         ...(env.MICROSOFT_CLIENT_ID ? (['microsoft'] as const) : []),
       ]),
       curriculumRoutes(curriculum),
+      contentRoutes(taskRepository),
+      practiceRoutes(practice, profiles),
     ],
   };
 };

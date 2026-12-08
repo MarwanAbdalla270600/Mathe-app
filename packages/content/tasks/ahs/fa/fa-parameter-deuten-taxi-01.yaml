@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-parameter-deuten-taxi-01
+version: 1
+status: review
+title: 'Parameter deuten: Taxitarif'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - lineare funktion
+  - kontext
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.4
+    prompt: >-
+      Die Kosten einer Taxifahrt können durch die Funktion $K$ mit $K(x) = 1{,}8x + 4{,}5$
+      beschrieben werden ($x$ … gefahrene Strecke in km, $K(x)$ … Kosten in Euro).
+
+
+      Kreuzen Sie die zutreffende Interpretation der Zahl $1{,}8$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Die Grundgebühr beträgt 1,80 Euro.
+        - id: B
+          text: Pro gefahrenem Kilometer erhöhen sich die Kosten um 1,80 Euro.
+        - id: C
+          text: Eine Fahrt von 1,8 km kostet 4,50 Euro.
+        - id: D
+          text: Die Kosten erhöhen sich pro Kilometer um 1,8 %.
+        - id: E
+          text: Die durchschnittlichen Kosten pro Kilometer betragen bei jeder Fahrt 1,80 Euro.
+      correct:
+        - B
+    points: 1
+    hints:
+      - Bei $K(x) = kx + d$ ist $d$ der Wert bei $x = 0$, $k$ die Änderung pro Einheit von $x$.
+      - Die durchschnittlichen Kosten pro Kilometer enthalten auch einen Anteil der Grundgebühr.
+    solution: >-
+      $1{,}8$ ist die Steigung: Pro zusätzlichem Kilometer steigen die Kosten um $1{,}80$ Euro. Die
+      Grundgebühr ist $4{,}50$ Euro.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffende Antwort angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Steigung und Achsenabschnitt verwechselt.
+        hint: 'Die Grundgebühr fällt auch bei $x = 0$ an: $K(0) = 4{,}5$.'
+      - match: E
+        description: Grenzkosten mit Durchschnittskosten verwechselt.
+        hint: Berechnen Sie $K(1)/1$ und $K(10)/10$ – sind die Werte gleich?
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

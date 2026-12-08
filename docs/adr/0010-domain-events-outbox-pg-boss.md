@@ -22,3 +22,8 @@ Contexts reagieren aufeinander (eine Antwort aktualisiert Mastery, Streak und Au
 
 - „At-least-once“-Zustellung, Consumer müssen idempotent sein.
 - Kleine Verzögerung (Sekunden) zwischen Antwort und aktualisiertem Dashboard. Das direkte Feedback zur Antwort kommt synchron aus Practice.
+
+## Nachtrag (Schritt 5)
+
+- Statt einer Outbox pro Schema gibt es **eine** Tabelle `platform.outbox` (Position als `bigserial`, `event_id` eindeutig). Das vereinfacht den Dispatcher. Die Context-Grenze bleibt gewahrt, weil nur Events (Published Language) hineingeschrieben werden.
+- Erstes Event: `practice.answer_recorded` (siehe `packages/domain/src/practice/events.ts`).

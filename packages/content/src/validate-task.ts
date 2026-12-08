@@ -76,6 +76,16 @@ export const validateTask = (raw: unknown): TaskValidation => {
     }
   });
 
+  const totalMinutes = task.estimatedMinutes;
+  if (task.format === 'AHS_TYP_1' && task.subtasks.length !== 1) {
+    issues.push({ path: 'subtasks', message: 'Typ-1-Aufgaben haben genau eine Teilaufgabe' });
+  }
+  if (totalMinutes > 60)
+    issues.push({
+      path: 'estimatedMinutes',
+      message: 'Unrealistisch lange Bearbeitungszeit (> 60 min)',
+    });
+
   if (task.status === 'published' && task.reviewers.length === 0) {
     issues.push({
       path: 'reviewers',

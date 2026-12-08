@@ -85,6 +85,21 @@ export const routes: Routes = [
   },
 
   {
+    path: 'ueben',
+    title: 'Üben',
+    canActivate: [learnerGuard],
+    loadComponent: () =>
+      import('./features/practice/practice-start.page').then((m) => m.PracticeStartPage),
+  },
+  {
+    path: 'ueben/sitzung/:id',
+    title: 'Übung',
+    canActivate: [learnerGuard],
+    loadComponent: () =>
+      import('./features/practice/practice-session.page').then((m) => m.PracticeSessionPage),
+  },
+
+  {
     path: 'datenschutz',
     title: 'Datenschutz',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.PrivacyPage),

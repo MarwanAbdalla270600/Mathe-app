@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ws-standardabweichung-binomial-01
+version: 1
+status: review
+title: Standardabweichung einer Binomialverteilung
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - binomialverteilung
+  - standardabweichung
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.3
+    prompt: |-
+      Die Zufallsvariable $X$ ist binomialverteilt mit $n = 200$ und $p = 0{,}15$.
+
+      Berechnen Sie die Standardabweichung $\sigma$ von $X$. Runden Sie auf zwei Nachkommastellen.
+    response:
+      kind: math_input
+      answer: '5.05'
+      alsoAccepted: []
+      tolerance: 0.01
+    points: 1
+    hints:
+      - $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$
+    solution: $$\sigma = \sqrt{200 \cdot 0{,}15 \cdot 0{,}85} = \sqrt{25{,}5} \approx 5{,}05$$
+    scoring: Ein Punkt für $\sigma \approx 5{,}05$.
+    typicalMistakes:
+      - match: '25.5'
+        description: Varianz statt Standardabweichung angegeben.
+        hint: Die Standardabweichung ist die Wurzel der Varianz.
+      - match: '30'
+        description: Erwartungswert berechnet.
+        hint: $n \cdot p = 30$ ist der Erwartungswert.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

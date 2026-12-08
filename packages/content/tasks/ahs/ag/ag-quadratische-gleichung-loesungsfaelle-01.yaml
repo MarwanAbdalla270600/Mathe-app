@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-quadratische-gleichung-loesungsfaelle-01
+version: 1
+status: review
+title: Lösungsfälle quadratischer Gleichungen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - quadratische gleichungen
+  - diskriminante
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.3
+    prompt: >-
+      Gegeben ist die quadratische Gleichung $x^2 + 6x + c = 0$ mit $c \in \mathbb{R}$.
+
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile
+      so, dass eine korrekte Aussage entsteht.
+
+
+      Die Gleichung hat genau eine reelle Lösung, wenn **(1)** gilt; für $c < 9$ hat sie **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - id: a
+              text: $c = 9$
+            - id: b
+              text: $c = 6$
+            - id: c
+              text: $c = 36$
+          correct: a
+        - id: '2'
+          options:
+            - id: a
+              text: keine reelle Lösung
+            - id: b
+              text: genau eine reelle Lösung
+            - id: c
+              text: zwei verschiedene reelle Lösungen
+          correct: c
+    points: 1
+    hints:
+      - >-
+        Die Anzahl der Lösungen hängt von der Diskriminante $D = p^2 - 4q$ (bzw. dem Ausdruck unter
+        der Wurzel in der Lösungsformel) ab.
+      - >-
+        Hier ist $D = 36 - 4c$. Für welches $c$ ist $D = 0$, und welches Vorzeichen hat $D$ für $c <
+        9$?
+    solution: |-
+      Mit der kleinen Lösungsformel: $x_{1,2} = -3 \pm \sqrt{9 - c}$.
+
+      Genau eine Lösung gibt es, wenn der Radikand null ist: $9 - c = 0 \Leftrightarrow c = 9$.
+
+      Für $c < 9$ ist der Radikand positiv, daher gibt es zwei verschiedene reelle Lösungen.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn für beide Lücken jeweils der richtige Satzteil
+      angekreuzt ist.
+    typicalMistakes:
+      - match: 1:c
+        description: Die Zahl $36 = 6^2$ als Grenzfall genommen.
+        hint: Setzen Sie $D = 6^2 - 4c = 0$ und lösen Sie nach $c$ auf.
+      - match: 2:a
+        description: Vorzeichen der Diskriminante verwechselt.
+        hint: Für $c < 9$ ist $9 - c > 0$ – die Wurzel ist also definiert und nicht null.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: an-stammfunktion-01
+version: 1
+status: review
+title: Stammfunktion mit Bedingung
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - stammfunktion
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.2
+    prompt: |-
+      Gegeben ist die Funktion $f$ mit $f(x) = 6x^2 - 4$.
+
+      Geben Sie diejenige Stammfunktion $F$ von $f$ an, für die $F(0) = 3$ gilt.
+    response:
+      kind: math_input
+      answer: 2x^3-4x+3
+      alsoAccepted: []
+    points: 1
+    hints:
+      - 'Integrieren Sie gliedweise: $\int x^n \,\mathrm{d}x = \dfrac{x^{n+1}}{n+1} + c$.'
+      - $F(x) = 2x^3 - 4x + c$. Bestimmen Sie $c$ aus $F(0) = 3$.
+    solution: |-
+      $$F(x) = 2x^3 - 4x + c, \qquad F(0) = c = 3$$
+
+      $$F(x) = 2x^3 - 4x + 3$$
+    scoring: Ein Punkt für $F(x) = 2x^3 - 4x + 3$.
+    typicalMistakes:
+      - match: 2x^3-4x
+        description: Integrationskonstante nicht bestimmt.
+        hint: Nutzen Sie die Bedingung $F(0) = 3$, um $c$ festzulegen.
+      - match: 12x
+        description: Abgeleitet statt integriert.
+        hint: Gesucht ist $F$ mit $F' = f$ – also die „Umkehrung“ des Ableitens.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

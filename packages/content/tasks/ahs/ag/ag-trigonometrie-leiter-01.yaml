@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-trigonometrie-leiter-01
+version: 1
+status: review
+title: Leiter an der Wand
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - trigonometrie
+  - kontext
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 4.1
+    prompt: >-
+      Eine $5$ m lange Leiter lehnt an einer senkrechten Hauswand. Sie schließt mit dem waagrechten
+      Boden einen Winkel von $70°$ ein.
+
+
+      Berechnen Sie, in welcher Höhe (in Metern) die Leiter an der Wand anliegt. Runden Sie auf zwei
+      Nachkommastellen.
+    response:
+      kind: math_input
+      answer: '4.70'
+      alsoAccepted: []
+      tolerance: 0.01
+      unit: m
+    points: 1
+    hints:
+      - 'Zeichnen Sie ein rechtwinkeliges Dreieck: Die Leiter ist die Hypotenuse.'
+      - Die gesuchte Höhe liegt dem $70°$-Winkel gegenüber – verwenden Sie den Sinus.
+    solution: >-
+      Die Leiter ist die Hypotenuse, die Höhe $h$ ist die Gegenkathete zum Winkel $70°$:
+
+
+      $$\sin(70°) = \frac{h}{5} \quad \Rightarrow \quad h = 5 \cdot \sin(70°) \approx 4{,}70 \text{
+      m}$$
+    scoring: Ein Punkt für $h \approx 4{,}70$ m (Toleranz $\pm 0{,}01$ m).
+    typicalMistakes:
+      - match: '1.71'
+        description: Cosinus statt Sinus verwendet (Abstand am Boden berechnet).
+        hint: Der Cosinus liefert die **Ankathete** – das ist der Abstand des Leiterfußes von der Wand.
+      - match: '3.85'
+        description: Taschenrechner im Bogenmaß (RAD) statt Gradmaß (DEG).
+        hint: Prüfen Sie, ob Ihr Taschenrechner auf DEG eingestellt ist.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

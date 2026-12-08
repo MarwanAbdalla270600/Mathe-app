@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ws-laplace-wuerfel-01
+version: 1
+status: review
+title: 'Laplace-Wahrscheinlichkeit: zwei Würfel'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - wahrscheinlichkeit
+  - laplace
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.2
+    prompt: |-
+      Zwei faire sechsseitige Würfel werden gleichzeitig geworfen.
+
+      Berechnen Sie die Wahrscheinlichkeit, dass die Augensumme $8$ beträgt.
+    response:
+      kind: math_input
+      answer: \frac{5}{36}
+      alsoAccepted: []
+      tolerance: 0.001
+    points: 1
+    hints:
+      - Es gibt $6 \cdot 6 = 36$ gleich wahrscheinliche Ergebnisse (Paare).
+      - 'Zählen Sie die Paare mit Summe 8: $(2,6), (3,5), \dots$'
+    solution: |-
+      Günstige Paare: $(2,6), (3,5), (4,4), (5,3), (6,2)$ – das sind $5$.
+
+      $$P = \frac{5}{36} \approx 0{,}139$$
+    scoring: Ein Punkt für $\frac{5}{36}$ bzw. ca. $0{,}139$.
+    typicalMistakes:
+      - match: \frac{1}{11}
+        description: Augensummen $2$ bis $12$ als gleich wahrscheinlich angenommen.
+        hint: Die Augensummen sind nicht gleich wahrscheinlich – zählen Sie die geordneten Paare.
+      - match: \frac{3}{36}
+        description: Paare wie $(3,5)$ und $(5,3)$ nur einmal gezählt.
+        hint: 'Die beiden Würfel sind unterscheidbar: (3,5) und (5,3) sind verschiedene Ergebnisse.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -6,6 +6,7 @@ export default defineConfig({
   out: './migrations',
   dbCredentials: { url: process.env['DATABASE_URL'] ?? 'postgres://mmp:mmp@localhost:5432/mmp' },
   schemaFilter: [
+    'platform',
     'identity',
     'curriculum',
     'content',

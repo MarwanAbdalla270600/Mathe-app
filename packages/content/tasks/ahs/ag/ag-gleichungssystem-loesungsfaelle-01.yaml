@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-gleichungssystem-loesungsfaelle-01
+version: 1
+status: review
+title: Lösungsfälle eines Gleichungssystems
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - gleichungssysteme
+  - lösungsfälle
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.5
+    prompt: |-
+      Gegeben ist das Gleichungssystem
+
+      $$\begin{aligned} 2x + 4y &= 6 \\ x + a \cdot y &= 3 \end{aligned}$$
+
+      mit $a \in \mathbb{R}$. Kreuzen Sie die zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Für $a = 2$ hat das Gleichungssystem unendlich viele Lösungen.
+        - id: B
+          text: Für $a = 2$ hat das Gleichungssystem keine Lösung.
+        - id: C
+          text: Für $a = 4$ hat das Gleichungssystem unendlich viele Lösungen.
+        - id: D
+          text: Für jedes $a \in \mathbb{R}$ hat das Gleichungssystem genau eine Lösung.
+        - id: E
+          text: Für $a = -2$ hat das Gleichungssystem keine Lösung.
+        - id: F
+          text: Für $a = 0$ hat das Gleichungssystem keine Lösung.
+      correct:
+        - A
+    points: 1
+    hints:
+      - Vergleichen Sie die erste Gleichung mit dem Doppelten der zweiten Gleichung.
+      - >-
+        Für $a = 2$ ist die erste Gleichung genau das Doppelte der zweiten. Was bedeutet das
+        geometrisch für die beiden Geraden?
+    solution: >-
+      Das Doppelte der zweiten Gleichung lautet $2x + 2a \cdot y = 6$.
+
+
+      Für $a = 2$ stimmt sie mit der ersten Gleichung überein: Beide beschreiben dieselbe Gerade –
+      es gibt unendlich viele Lösungen.
+
+
+      Für $a \neq 2$ sind die Geraden nicht parallel und schneiden sich in genau einem Punkt.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffende Aussage angekreuzt ist.
+    typicalMistakes:
+      - match: B
+        description: Gleiche Steigung mit „parallel und verschieden“ verwechselt.
+        hint: >-
+          Prüfen Sie auch die rechten Seiten: Sind die Gleichungen Vielfache voneinander, sind die
+          Geraden identisch.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

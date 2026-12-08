@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-sinusfunktion-periode-01
+version: 1
+status: review
+title: Periode einer Sinusfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - winkelfunktion
+  - periode
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 6.3
+    prompt: |-
+      Gegeben ist die Funktion $f$ mit $f(x) = 2 \cdot \sin(3x)$.
+
+      Geben Sie die (kleinste) Periodenlänge von $f$ an.
+    figures:
+      - kind: function
+        functions:
+          - expr: 2\sin(3x)
+            label: f
+        points: []
+        xRange:
+          - -1
+          - 7
+        yRange:
+          - -3
+          - 3
+        description: >-
+          Graph einer Sinusschwingung mit Amplitude 2; innerhalb des Bereichs von 0 bis 2π sind drei
+          volle Schwingungen zu sehen.
+    response:
+      kind: math_input
+      answer: \frac{2\pi}{3}
+      alsoAccepted: []
+      tolerance: 0.001
+    points: 1
+    hints:
+      - 'Für $f(x) = a \cdot \sin(bx)$ gilt: Periode $p = \dfrac{2\pi}{b}$.'
+      - Hier ist $b = 3$.
+    solution: |-
+      $$p = \frac{2\pi}{3} \approx 2{,}09$$
+
+      Die Amplitude $a = 2$ beeinflusst die Periode nicht.
+    scoring: Ein Punkt für $p = \frac{2\pi}{3}$.
+    typicalMistakes:
+      - match: 6\pi
+        description: Mit $b$ multipliziert statt dividiert.
+        hint: Ein größeres $b$ „staucht“ den Graphen – die Periode wird **kürzer**.
+      - match: \pi
+        description: Amplitude $2$ in die Periode eingerechnet ($2\pi / 2$).
+        hint: Die Periode hängt nur vom Faktor vor $x$ ab.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-direkte-proportionalitaet-01
+version: 1
+status: review
+title: Direkte Proportionalität
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - proportionalität
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.6
+    prompt: Kreuzen Sie die beiden Zusammenhänge an, die direkt proportional sind.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - id: A
+          text: Die Menge an gekauften Äpfeln (in kg) und der Preis bei einem festen Kilopreis
+        - id: B
+          text: Die Anzahl der Personen, die eine Pizza teilen, und die Größe eines Stücks
+        - id: C
+          text: Der Radius $r$ eines Kreises und sein Umfang $u$
+        - id: D
+          text: Der Radius $r$ eines Kreises und sein Flächeninhalt $A$
+        - id: E
+          text: Die Fahrzeit für eine feste Strecke und die Durchschnittsgeschwindigkeit
+      correct:
+        - A
+        - C
+    points: 1
+    hints:
+      - 'Direkt proportional heißt: $y = k \cdot x$ – verdoppelt sich $x$, verdoppelt sich $y$.'
+      - $u = 2\pi r$, aber $A = r^2 \pi$.
+    solution: |-
+      A: Preis $= \text{Kilopreis} \cdot \text{Menge}$ ✓; C: $u = 2\pi \cdot r$ ✓.
+
+      B und E sind indirekt proportional, D ist quadratisch.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: D
+        description: Jede „wachsende“ Abhängigkeit für direkt proportional gehalten.
+        hint: 'Verdoppeln Sie $r$: Der Flächeninhalt vervierfacht sich.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

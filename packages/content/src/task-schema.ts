@@ -78,9 +78,51 @@ export const ResponseSchema = z.discriminatedUnion('kind', [
   }),
   z.object({
     kind: z.literal('construction'),
-    /** Graph/Diagramm-Interaktion; Prüfung über Toleranzbereiche */
-    target: z.string().min(1),
-    tolerance: z.number().nonnegative(),
+    /** Zu setzende Punkte im Koordinatensystem; Prüfung über Toleranzradius */
+    target: z.array(z.object({ x: z.number(), y: z.number() })).min(1),
+    tolerance: z.number().positive(),
+  }),
+]);
+
+const Range = z
+  .tuple([z.number(), z.number()])
+  .refine(([a, b]) => a < b, 'Bereichsanfang muss kleiner als das Ende sein');
+
+/** Abbildungen werden im Browser gerendert (SVG), nicht als Bild gespeichert → skalierbar und barrierefrei. */
+export const FigureSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('function'),
+    /** Funktionsterme als LaTeX in der Variablen x */
+    functions: z
+      .array(
+        z.object({
+          expr: z.string().min(1),
+          label: z.string().min(1),
+          dashed: z.boolean().optional(),
+        }),
+      )
+      .default([]),
+    points: z
+      .array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() }))
+      .default([]),
+    xRange: Range,
+    yRange: Range,
+    yLabel: z.string().optional(),
+    /** Pflicht-Textalternative mit der mathematisch relevanten Information */
+    description: z.string().min(10),
+    caption: z.string().optional(),
+  }),
+  z.object({
+    kind: z.literal('table'),
+    columns: z.array(z.string()).min(1),
+    rows: z.array(z.array(z.union([z.string(), z.number()]))).min(1),
+    caption: z.string().optional(),
+  }),
+  z.object({
+    kind: z.literal('bars'),
+    data: z.array(z.object({ label: z.string(), value: z.number() })).min(1),
+    description: z.string().min(10),
+    caption: z.string().optional(),
   }),
 ]);
 
@@ -90,6 +132,7 @@ export const SubtaskSchema = z.object({
   label: z.string().min(1),
   competences: z.array(CompetenceCodeSchema).min(1),
   prompt: Markdown,
+  figures: z.array(FigureSchema).default([]),
   response: ResponseSchema,
   points: z.number().positive(),
   /** Gestufte Hilfen: Hinweis 1 → Hinweis 2 → Lösungsweg */
@@ -116,6 +159,7 @@ export const TaskSchema = z.object({
   tags: z.array(z.string()).default([]),
   /** Einleitungs-/Kontexttext für mehrteilige Aufgaben */
   context: Markdown.optional(),
+  contextFigures: z.array(FigureSchema).default([]),
   subtasks: z.array(SubtaskSchema).min(1),
   license: LicenseSchema,
   authors: z.array(z.string()).min(1),
@@ -126,3 +170,4 @@ export type Task = z.infer<typeof TaskSchema>;
 export type TaskInput = z.input<typeof TaskSchema>;
 export type Subtask = z.infer<typeof SubtaskSchema>;
 export type TaskResponse = z.infer<typeof ResponseSchema>;
+export type Figure = z.infer<typeof FigureSchema>;

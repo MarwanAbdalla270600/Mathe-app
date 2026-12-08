@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-zahlenmengen-01
+version: 1
+status: review
+title: Zahlenmengen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - zahlenmengen
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 1.1
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - id: A
+          text: $-3 \in \mathbb{N}$
+        - id: B
+          text: $\sqrt{9} \in \mathbb{Z}$
+        - id: C
+          text: $0{,}\overline{3} \in \mathbb{Q}$
+        - id: D
+          text: $\pi \in \mathbb{Q}$
+        - id: E
+          text: $\sqrt{2} \in \mathbb{Q}$
+      correct:
+        - B
+        - C
+    points: 1
+    hints:
+      - >-
+        Vereinfachen Sie $\sqrt{9}$ und überlegen Sie, ob sich $0{,}\overline{3}$ als Bruch
+        schreiben lässt.
+      - >-
+        $0{,}\overline{3} = \frac{1}{3}$. Periodische Dezimalzahlen sind immer rational; $\pi$ und
+        $\sqrt{2}$ sind irrational.
+    solution: >-
+      $\sqrt{9} = 3$ ist eine ganze Zahl, also gilt $\sqrt{9} \in \mathbb{Z}$.
+
+
+      $0{,}\overline{3} = \frac{1}{3}$ ist ein Bruch, also gilt $0{,}\overline{3} \in \mathbb{Q}$.
+
+
+      $-3$ ist keine natürliche Zahl; $\pi$ und $\sqrt{2}$ sind irrational und daher nicht in
+      $\mathbb{Q}$.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: A
+        description: Negative Zahlen zu den natürlichen Zahlen gezählt.
+        hint: $\mathbb{N} = \{0, 1, 2, 3, \dots\}$ enthält keine negativen Zahlen.
+      - match: E
+        description: Wurzeln generell für rational gehalten.
+        hint: $\sqrt{2}$ lässt sich nicht als Bruch zweier ganzer Zahlen schreiben – sie ist irrational.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

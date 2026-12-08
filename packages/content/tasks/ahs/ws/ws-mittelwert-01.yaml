@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ws-mittelwert-01
+version: 1
+status: review
+title: Arithmetisches Mittel
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - statistik
+  - mittelwert
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Bei einem Test erreichten fünf Personen folgende Punktezahlen: $4$, $7$, $7$, $9$, $13$.
+
+      Berechnen Sie das arithmetische Mittel der Punktezahlen.
+    response:
+      kind: math_input
+      answer: '8'
+      alsoAccepted: []
+    points: 1
+    hints:
+      - Addieren Sie alle Werte und dividieren Sie durch ihre Anzahl.
+    solution: $$\bar{x} = \frac{4 + 7 + 7 + 9 + 13}{5} = \frac{40}{5} = 8$$
+    scoring: Ein Punkt für 8.
+    typicalMistakes:
+      - match: '7'
+        description: Median oder Modus statt arithmetisches Mittel angegeben.
+        hint: >-
+          Der Median ist der mittlere Wert der geordneten Liste – gefragt ist aber das arithmetische
+          Mittel.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

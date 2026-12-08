@@ -26,9 +26,13 @@ const EnvSchema = z.object({
   MICROSOFT_CLIENT_ID: z.string().optional(),
   MICROSOFT_CLIENT_SECRET: z.string().optional(),
   AI_TUTOR_ENABLED: z.stringbool().default(false),
+  /** Welche Aufgaben-Status Lernende sehen. Leer = Produktion: published, sonst published + review */
+  CONTENT_VISIBLE_STATUSES: csv.optional(),
 });
 
-export type Env = z.infer<typeof EnvSchema>;
+export type Env = Omit<z.infer<typeof EnvSchema>, 'CONTENT_VISIBLE_STATUSES'> & {
+  readonly CONTENT_VISIBLE_STATUSES: string[];
+};
 
 /** Liest und validiert die Umgebung einmalig beim Start: Fehlkonfiguration bricht sofort ab. */
 export const loadEnv = (source: NodeJS.ProcessEnv = process.env): Env => {
@@ -39,5 +43,11 @@ export const loadEnv = (source: NodeJS.ProcessEnv = process.env): Env => {
       .join('\n');
     throw new Error(`Ungültige Konfiguration:\n${details}`);
   }
-  return parsed.data;
+  const env = parsed.data;
+  return {
+    ...env,
+    CONTENT_VISIBLE_STATUSES:
+      env.CONTENT_VISIBLE_STATUSES ??
+      (env.NODE_ENV === 'production' ? ['published'] : ['published', 'review']),
+  };
 };

@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-polynomfunktion-01
+version: 1
+status: review
+title: Eigenschaften von Polynomfunktionen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - polynomfunktion
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.3
+    prompt: |-
+      Gegeben ist eine Polynomfunktion $f$ dritten Grades.
+
+      Kreuzen Sie die beiden Aussagen an, die für jede solche Funktion zutreffen.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - id: A
+          text: $f$ hat mindestens eine reelle Nullstelle.
+        - id: B
+          text: $f$ hat höchstens zwei lokale Extremstellen.
+        - id: C
+          text: $f$ hat genau drei reelle Nullstellen.
+        - id: D
+          text: $f$ hat genau zwei Wendestellen.
+        - id: E
+          text: Der Graph von $f$ ist symmetrisch zur $y$-Achse.
+      correct:
+        - A
+        - B
+    points: 1
+    hints:
+      - Wie verhält sich $f(x)$ für $x \to \infty$ und $x \to -\infty$?
+      - $f'$ ist eine Polynomfunktion zweiten Grades und $f''$ eine lineare Funktion.
+    solution: >-
+      A: Für $x \to \pm\infty$ haben die Funktionswerte unterschiedliche Vorzeichen, also muss $f$
+      die $x$-Achse schneiden ✓.
+
+
+      B: $f'$ hat als Polynomfunktion 2. Grades höchstens zwei Nullstellen ✓.
+
+
+      C ist falsch (z. B. $x^3 + x$ hat nur eine Nullstelle), D falsch ($f''$ hat genau eine
+      Nullstelle), E falsch (ungerader Grad).
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: C
+        description: Maximale Anzahl mit tatsächlicher Anzahl verwechselt.
+        hint: Grad $3$ heißt **höchstens** drei Nullstellen. Denken Sie an $x^3 + x$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

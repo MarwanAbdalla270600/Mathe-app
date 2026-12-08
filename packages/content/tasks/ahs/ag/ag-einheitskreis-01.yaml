@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-einheitskreis-01
+version: 1
+status: review
+title: Sinus und Cosinus am Einheitskreis
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - trigonometrie
+  - einheitskreis
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 4.2
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - id: A
+          text: $\sin(150°) = \sin(30°)$
+        - id: B
+          text: $\cos(120°) > 0$
+        - id: C
+          text: $\sin(210°) < 0$
+        - id: D
+          text: $\cos(180°) = 1$
+        - id: E
+          text: $\sin(90°) = \cos(90°)$
+      correct:
+        - A
+        - C
+    points: 1
+    hints:
+      - >-
+        Skizzieren Sie den Einheitskreis: Der Sinus ist die y-Koordinate, der Cosinus die
+        x-Koordinate.
+      - >-
+        Im zweiten Quadranten ($90°$ bis $180°$) ist der Cosinus negativ, im dritten Quadranten
+        ($180°$ bis $270°$) ist der Sinus negativ.
+    solution: |-
+      $\sin(150°) = \sin(180° - 30°) = \sin(30°) = 0{,}5$ ✓
+
+      $\cos(120°) = -0{,}5 < 0$, die Aussage ist falsch.
+
+      $\sin(210°) = -0{,}5 < 0$ ✓
+
+      $\cos(180°) = -1$ und $\sin(90°) = 1 \neq 0 = \cos(90°)$.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: D
+        description: Werte bei 180° verwechselt.
+        hint: Bei $180°$ liegt der Punkt am Einheitskreis bei $(-1 \mid 0)$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

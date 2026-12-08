@@ -1,0 +1,69 @@
+import type { Task } from '@mmp/content';
+import { type Database, tasks } from '@mmp/db';
+import { and, arrayContains, eq, inArray, sql, type SQL } from 'drizzle-orm';
+import type { StoredTask, TaskFilter, TaskRepository } from '../application/ports.js';
+
+const columns = {
+  id: tasks.id,
+  slug: tasks.slug,
+  version: tasks.version,
+  status: tasks.status,
+  competenceCodes: tasks.competenceCodes,
+  document: tasks.document,
+};
+
+interface Row {
+  id: string;
+  slug: string;
+  version: number;
+  status: string;
+  competenceCodes: string[];
+  document: unknown;
+}
+const toStored = (r: Row): StoredTask => ({ ...r, document: r.document as Task });
+
+/**
+ * @param visibleStatuses Welche Status Lernende sehen (Produktion: nur `published`,
+ *   Entwicklung zusätzlich `review`, damit die noch nicht freigegebenen Aufgaben testbar sind).
+ */
+export const createDrizzleTaskRepository = (
+  db: Database,
+  visibleStatuses: readonly string[],
+): TaskRepository => {
+  const visible = inArray(tasks.status, [...visibleStatuses]);
+  return {
+    async list(filter: TaskFilter) {
+      const where: SQL[] = [visible];
+      if (filter.competence) where.push(arrayContains(tasks.competenceCodes, [filter.competence]));
+      if (filter.area)
+        where.push(
+          sql`exists (select 1 from unnest(${tasks.competenceCodes}) c where c like ${`${filter.area} %`})`,
+        );
+      if (filter.format) where.push(eq(tasks.format, filter.format));
+      if (filter.schoolType) where.push(arrayContains(tasks.schoolTypes, [filter.schoolType]));
+      if (filter.ids) where.push(inArray(tasks.id, [...filter.ids]));
+      const rows = await db
+        .select(columns)
+        .from(tasks)
+        .where(and(...where))
+        .orderBy(tasks.schoolGrade, tasks.slug);
+      return rows.map(toStored);
+    },
+    async findById(id) {
+      const [row] = await db
+        .select(columns)
+        .from(tasks)
+        .where(and(visible, eq(tasks.id, id)));
+      return row ? toStored(row) : null;
+    },
+    async findByIds(ids) {
+      if (ids.length === 0) return [];
+      // Für bereits gestartete Sitzungen auch zurückgezogene Aufgaben laden
+      const rows = await db
+        .select(columns)
+        .from(tasks)
+        .where(inArray(tasks.id, [...ids]));
+      return rows.map(toStored);
+    },
+  };
+};

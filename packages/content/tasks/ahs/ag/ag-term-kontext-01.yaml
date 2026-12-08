@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-term-kontext-01
+version: 1
+status: review
+title: 'Term im Kontext: Kinobesuch'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - terme
+  - kontext
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.1
+    prompt: >-
+      Eine Kinokarte kostet für Erwachsene $e$ Euro und für Kinder $k$ Euro. Eine Familie mit zwei
+      Erwachsenen und drei Kindern löst einen Gutschein über $5$ Euro ein.
+
+
+      Kreuzen Sie denjenigen Term an, der den Gesamtpreis $P$ (in Euro) für diese Familie angibt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $P = 2e + 3k - 5$
+        - id: B
+          text: $P = 5 \cdot (e + k) - 5$
+        - id: C
+          text: $P = 2e + 3k + 5$
+        - id: D
+          text: $P = (2e + 3k) \cdot 0{,}95$
+        - id: E
+          text: $P = 2k + 3e - 5$
+        - id: F
+          text: $P = 5ek - 5$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Was kosten die zwei Erwachsenenkarten zusammen, was die drei Kinderkarten?
+      - Ein Gutschein über 5 Euro wird vom Gesamtpreis abgezogen – er ist kein Prozentrabatt.
+    solution: |-
+      Zwei Erwachsene: $2e$, drei Kinder: $3k$. Der Gutschein reduziert den Preis um $5$ Euro:
+
+      $$P = 2e + 3k - 5$$
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau der zutreffende Term angekreuzt ist.
+    typicalMistakes:
+      - match: D
+        description: 5 Euro als 5 Prozent interpretiert.
+        hint: Ein Gutschein über 5 Euro zieht einen festen Betrag ab, keinen Prozentsatz.
+      - match: E
+        description: Anzahlen vertauscht.
+        hint: 'Lesen Sie genau: zwei Erwachsene, drei Kinder.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

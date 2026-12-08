@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: fa-funktionsbegriff-01
+version: 1
+status: review
+title: Funktionsbegriff
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - funktionsbegriff
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 1.1
+    prompt: Gegeben sind fünf Zuordnungen. Kreuzen Sie die beiden Zuordnungen an, die Funktionen sind.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - id: A
+          text: >-
+            Jeder Schülerin und jedem Schüler einer Klasse wird ihr bzw. sein Geburtsdatum
+            zugeordnet.
+        - id: B
+          text: >-
+            Jedem Geburtsdatum wird eine Schülerin bzw. ein Schüler dieser Klasse mit diesem
+            Geburtsdatum zugeordnet.
+        - id: C
+          text: Jeder reellen Zahl $x$ wird ihr Quadrat $x^2$ zugeordnet.
+        - id: D
+          text: >-
+            Jeder positiven reellen Zahl $x$ werden die Zahlen $\sqrt{x}$ und $-\sqrt{x}$
+            zugeordnet.
+        - id: E
+          text: Jeder reellen Zahl $y$ wird die Lösung $x$ der Gleichung $x^2 = y$ zugeordnet.
+      correct:
+        - A
+        - C
+    points: 1
+    hints:
+      - Eine Funktion ordnet jedem Element der Definitionsmenge **genau ein** Element zu.
+      - >-
+        Prüfen Sie bei jeder Zuordnung: Kann einem Element mehr als ein Wert (oder gar keiner)
+        zugeordnet werden?
+    solution: >-
+      **A** ist eine Funktion: Jede Person hat genau ein Geburtsdatum.
+
+
+      **C** ist eine Funktion: Jede reelle Zahl hat genau ein Quadrat.
+
+
+      **B** nicht: Mehrere Personen können dasselbe Geburtsdatum haben (oder keine). **D** ordnet
+      zwei Werte zu. **E**: Für $y > 0$ gibt es zwei Lösungen, für $y < 0$ keine.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: D
+        description: Zuordnung mit zwei Funktionswerten als Funktion akzeptiert.
+        hint: Eine Funktion darf jedem Argument nur **einen** Wert zuordnen.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

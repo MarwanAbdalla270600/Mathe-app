@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: an-differenzenquotient-01
+version: 1
+status: review
+title: Differenzenquotient berechnen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - differenzenquotient
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.3
+    prompt: >-
+      Gegeben ist die Funktion $f$ mit $f(x) = x^2 - 3x$.
+
+
+      Berechnen Sie den Differenzenquotienten (die mittlere Änderungsrate) von $f$ im Intervall $[1;
+      4]$.
+    figures:
+      - kind: function
+        functions:
+          - expr: x^2-3x
+            label: f
+        points:
+          - x: 1
+            'y': -2
+          - x: 4
+            'y': 4
+        xRange:
+          - -1
+          - 5
+        yRange:
+          - -3
+          - 6
+        description: Parabel f mit den markierten Punkten (1 | −2) und (4 | 4).
+    response:
+      kind: math_input
+      answer: '2'
+      alsoAccepted: []
+    points: 1
+    hints:
+      - 'Differenzenquotient: $\dfrac{f(4) - f(1)}{4 - 1}$'
+      - $f(4) = 4$ und $f(1) = -2$.
+    solution: $$\frac{f(4) - f(1)}{4 - 1} = \frac{4 - (-2)}{3} = \frac{6}{3} = 2$$
+    scoring: Ein Punkt für den Wert 2.
+    typicalMistakes:
+      - match: '6'
+        description: Nur die absolute Änderung berechnet.
+        hint: Dividieren Sie noch durch die Intervalllänge $4 - 1 = 3$.
+      - match: \frac{2}{3}
+        description: Vorzeichenfehler bei $f(1)$.
+        hint: $f(1) = 1 - 3 = -2$, und $4 - (-2) = 6$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []
