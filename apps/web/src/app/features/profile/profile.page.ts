@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ROLE_LABELS, SCHOOL_TYPE_LABELS, classLabel } from '@mmp/domain';
-import { Badge, Button, Card, ToastService } from '@mmp/ui';
+import { Badge, Button, Card, FormField, Input, ToastService } from '@mmp/ui';
 import { MeApi } from '../../core/api/me-api';
 import { problemMessage } from '../../core/api/problem';
 import { AuthService } from '../../core/auth/auth.service';
@@ -10,7 +10,7 @@ import { type ThemePreference, ThemeService } from '../../core/theme/theme.servi
 
 @Component({
   selector: 'mmp-profile-page',
-  imports: [DatePipe, RouterLink, Badge, Button, Card],
+  imports: [DatePipe, RouterLink, Badge, Button, Card, FormField, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (auth.me(); as me) {
@@ -61,8 +61,25 @@ import { type ThemePreference, ThemeService } from '../../core/theme/theme.servi
               [checked]="me.profile.settings.emailReminders ?? false"
               (change)="toggleReminders($any($event.target).checked)"
             />
-            Lern-Erinnerungen per E-Mail (höchstens eine pro Tag, nie zwischen 21 und 7 Uhr)
+            Lern-Erinnerungen per E-Mail (höchstens eine pro Tag, nur abends, wenn deine Serie sonst
+            reißen würde)
           </label>
+          @if (me.role === 'student') {
+            <mmp-form-field
+              class="mt-4 max-w-48"
+              label="Tagesziel"
+              hint="Teilaufgaben pro Tag (1–100)"
+            >
+              <input
+                mmpInput
+                type="number"
+                min="1"
+                max="100"
+                [value]="me.profile.goals.dailyGoal ?? 5"
+                (change)="setDailyGoal($any($event.target).valueAsNumber)"
+              />
+            </mmp-form-field>
+          }
         </mmp-card>
       </div>
     }
@@ -97,6 +114,16 @@ export class ProfilePage {
   protected async toggleReminders(on: boolean): Promise<void> {
     await this.save({ settings: { emailReminders: on } });
     this.toast.show(on ? 'Erinnerungen aktiviert.' : 'Erinnerungen deaktiviert.', 'success');
+  }
+
+  protected async setDailyGoal(value: number): Promise<void> {
+    if (!Number.isInteger(value) || value < 1 || value > 100) {
+      this.toast.show('Bitte eine ganze Zahl zwischen 1 und 100 eingeben.', 'error');
+      return;
+    }
+    const goals = { ...this.auth.me()!.profile.goals, dailyGoal: value };
+    await this.save({ goals });
+    this.toast.show(`Tagesziel: ${value} Teilaufgaben.`, 'success');
   }
 
   private async save(patch: Parameters<MeApi['updateProfile']>[0]): Promise<void> {

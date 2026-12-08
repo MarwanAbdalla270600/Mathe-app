@@ -25,4 +25,6 @@ export interface TaskRepository {
   list(filter: TaskFilter): Promise<StoredTask[]>;
   findById(id: string): Promise<StoredTask | null>;
   findByIds(ids: readonly string[]): Promise<StoredTask[]>;
+  /** Redaktion: alle Aufgaben unabhängig vom Status */
+  listAll(): Promise<StoredTask[]>;
 }

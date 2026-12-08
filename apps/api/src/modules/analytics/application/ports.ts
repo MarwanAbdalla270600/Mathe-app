@@ -22,4 +22,6 @@ export interface AnalyticsReadModel {
   /** Durchschnittlicher Punkteanteil der Simulationen seit `since` (null = keine) */
   simulationShare(userId: string, since: Date): Promise<number | null>;
   lastSimulationAt(userId: string): Promise<Date | null>;
+  /** Pro Aufgabe: Anzahl Antworten und mittlere kalibrierte Schwierigkeit β */
+  taskStatistics(): Promise<Map<string, { answers: number; beta: number }>>;
 }

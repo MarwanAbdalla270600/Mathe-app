@@ -67,5 +67,9 @@ export const createDrizzleTaskRepository = (
         .where(inArray(tasks.id, [...ids]));
       return rows.map(toStored);
     },
+    async listAll() {
+      const rows = await db.select(columns).from(tasks).orderBy(tasks.slug);
+      return rows.map(toStored);
+    },
   };
 };

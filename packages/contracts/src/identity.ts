@@ -15,6 +15,8 @@ export const ProfileSchema = z
       targetGrade: z.number().int().min(1).max(5).optional(),
       weeklyMinutes: z.number().int().min(0).max(3000).optional(),
       note: z.string().max(500).optional(),
+      /** Tagesziel: beantwortete Teilaufgaben pro Tag */
+      dailyGoal: z.number().int().min(1).max(100).optional(),
     }),
     settings: z.object({
       theme: ThemeSchema.optional(),

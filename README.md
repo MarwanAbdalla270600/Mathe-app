@@ -87,7 +87,7 @@ docs/
 | 5       | Content & Practice (AHS-MVP, ≥ 40 Aufgaben)                            | ✅    |
 | 6       | Assessment (Simulation, Timer, Notenschlüssel)                         | ✅    |
 | 7       | Learning Analytics & Coaching                                          | ✅    |
-| 8       | Engagement & Classroom                                                 | ⏳    |
+| 8       | Engagement & Classroom                                                 | ✅    |
 | 9       | BHS Angewandte Mathematik, Unterstufe                                  | ⏳    |
 | 10      | Härtung: Tests, a11y, Performance, Sicherheit, DSGVO, Deployment       | ⏳    |
 

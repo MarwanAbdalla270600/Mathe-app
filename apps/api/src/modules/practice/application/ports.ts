@@ -1,4 +1,4 @@
-import type { AnswerInput, AnswerRecorded } from '@mmp/domain';
+import type { AnswerInput, AnswerRecorded, DomainEvent } from '@mmp/domain';
 
 export interface AttemptRecord {
   readonly id: string;
@@ -42,7 +42,8 @@ export interface PracticeRepository {
   ): Promise<SessionRecord>;
   findSession(id: string, userId: string): Promise<SessionRecord | null>;
   sessionAttempts(sessionId: string): Promise<AttemptRecord[]>;
-  completeSession(id: string, at: Date): Promise<void>;
+  /** Abschluss inkl. Event `practice.session_completed` (Transactional Outbox) */
+  completeSession(id: string, at: Date, event: DomainEvent): Promise<void>;
   /** Letzter Antwortzeitpunkt je Aufgabe für eine Person */
   lastAnsweredByTask(userId: string): Promise<Map<string, Date>>;
 }

@@ -12,6 +12,7 @@ import {
 } from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 import { AuthService } from '../../core/auth/auth.service';
+import { EngagementCard } from './engagement-card';
 import { RecommendationList } from './recommendation-list';
 
 /** Startseite für Angemeldete: Bereitschaft, nächste Schritte, Aktivität. */
@@ -27,6 +28,7 @@ import { RecommendationList } from './recommendation-list';
     ProgressRing,
     Skeleton,
     RecommendationList,
+    EngagementCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -82,6 +84,8 @@ import { RecommendationList } from './recommendation-list';
           </div>
         </mmp-card>
       </div>
+
+      <mmp-engagement-card class="mt-6 block" />
 
       <mmp-card class="mt-6" heading="Aktivität der letzten 14 Tage">
         <p class="mb-3 text-sm text-fg-muted">

@@ -8,11 +8,30 @@ import {
 import {
   AnalyticsService,
   analyticsRoutes,
+  examOf,
   createAnalyticsProjector,
   createDrizzleAnalyticsReadModel,
 } from './modules/analytics/index.js';
 import { coachingRoutes, createAnthropicTutor, disabledTutor } from './modules/coaching/index.js';
-import { contentRoutes, createDrizzleTaskRepository } from './modules/content/index.js';
+import {
+  ClassroomService,
+  analyticsInsights,
+  classroomRoutes,
+  createAssignmentConsumer,
+  createDrizzleClassroomRepository,
+} from './modules/classroom/index.js';
+import {
+  EngagementService,
+  createBadgeConsumer,
+  createDrizzleEngagementRepository,
+  createReminderJob,
+  engagementRoutes,
+} from './modules/engagement/index.js';
+import {
+  contentRoutes,
+  editorRoutes,
+  createDrizzleTaskRepository,
+} from './modules/content/index.js';
 import { createDrizzleCurriculumRepository, curriculumRoutes } from './modules/curriculum/index.js';
 import {
   ProfileService,
@@ -77,12 +96,23 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
   const taskRepository = createDrizzleTaskRepository(db, env.CONTENT_VISIBLE_STATUSES);
   const analyticsRead = createDrizzleAnalyticsReadModel(db);
   const analytics = new AnalyticsService(analyticsRead, curriculum, clock);
+  const classroom = new ClassroomService(
+    createDrizzleClassroomRepository(db),
+    analyticsInsights(analyticsRead, curriculum),
+    clock,
+  );
+  const engagement = new EngagementService(createDrizzleEngagementRepository(db), clock);
+  const totalAreasFor = async (userId: string) => {
+    const catalog = await analytics.competencesOf(await examOf(profiles, userId));
+    return new Set(catalog.map((c) => c.area)).size;
+  };
   const practice = new PracticeService(
     createDrizzlePracticeRepository(db),
     taskRepository,
     mathEquivalenceChecker,
     clock,
     analytics,
+    { forStudent: (assignmentId, userId) => classroom.assignmentForStudent(assignmentId, userId) },
   );
   const assessment = new AssessmentService(
     createDrizzleAssessmentRepository(db),
@@ -95,7 +125,17 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     env.AI_TUTOR_ENABLED && env.ANTHROPIC_API_KEY
       ? createAnthropicTutor({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_TUTOR_MODEL })
       : disabledTutor;
-  const outboxDispatcher = createOutboxDispatcher(db, [createAnalyticsProjector(db)], logger);
+  // Reihenfolge zählt: Engagement liest die frisch abgeleiteten Analytics-Daten
+  const outboxDispatcher = createOutboxDispatcher(
+    db,
+    [
+      createAnalyticsProjector(db),
+      createBadgeConsumer(engagement, totalAreasFor),
+      createAssignmentConsumer(classroom),
+    ],
+    logger,
+  );
+  const reminderJob = createReminderJob({ db, mailer, clock, logger, webUrl: env.WEB_PUBLIC_URL });
 
   return {
     database,
@@ -110,6 +150,9 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     assessment,
     analytics,
     outboxDispatcher,
+    reminderJob,
+    classroom,
+    engagement,
     routes: [
       identityRoutes(profiles, [
         ...(env.GOOGLE_CLIENT_ID ? (['google'] as const) : []),
@@ -120,6 +163,9 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
       practiceRoutes(practice, profiles),
       assessmentRoutes(assessment, profiles),
       analyticsRoutes(analytics, profiles),
+      engagementRoutes(engagement, profiles, totalAreasFor),
+      classroomRoutes(classroom),
+      editorRoutes(taskRepository, () => analyticsRead.taskStatistics()),
       coachingRoutes({
         analytics,
         read: analyticsRead,

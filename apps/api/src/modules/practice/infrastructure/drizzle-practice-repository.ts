@@ -93,11 +93,22 @@ export const createDrizzlePracticeRepository = (db: Database): PracticeRepositor
     return rows.map(toAttempt);
   },
 
-  async completeSession(id, at) {
-    await db
-      .update(practiceSessions)
-      .set({ status: 'completed', completedAt: at })
-      .where(eq(practiceSessions.id, id));
+  async completeSession(id, at, event) {
+    await db.transaction(async (tx) => {
+      const updated = await tx
+        .update(practiceSessions)
+        .set({ status: 'completed', completedAt: at })
+        .where(and(eq(practiceSessions.id, id), eq(practiceSessions.status, 'active')))
+        .returning({ id: practiceSessions.id });
+      if (updated.length === 0) return;
+      await tx.insert(outbox).values({
+        eventId: randomUUID(),
+        type: event.type,
+        aggregateId: id,
+        payload: event.payload,
+        occurredAt: event.occurredAt,
+      });
+    });
   },
 
   async lastAnsweredByTask(userId) {

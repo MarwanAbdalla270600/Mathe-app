@@ -54,6 +54,7 @@ const fakeTasks: TaskRepository = {
   list: async () => [task],
   findById: async (id) => (id === TASK_ID ? task : null),
   findByIds: async (ids) => (ids.includes(TASK_ID) ? [task] : []),
+  listAll: async () => [task],
 };
 
 const createRepo = () => {
@@ -83,7 +84,7 @@ const createRepo = () => {
       return s?.userId === userId ? s : null;
     },
     sessionAttempts: async (sid) => [...attempts.values()].filter((a) => a.sessionId === sid),
-    completeSession: async (id, at) => {
+    completeSession: async (id, at, _event) => {
       const s = sessions.get(id)!;
       sessions.set(id, { ...s, status: 'completed', completedAt: at });
     },

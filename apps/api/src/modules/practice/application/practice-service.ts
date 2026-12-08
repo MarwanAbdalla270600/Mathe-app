@@ -37,6 +37,14 @@ export interface ReviewSource {
   dueCompetences(userId: string): Promise<string[]>;
 }
 
+/** Port: Aufträge der Lehrkraft (Adapter: Classroom). */
+export interface AssignmentSource {
+  forStudent(
+    assignmentId: string,
+    userId: string,
+  ): Promise<{ competences: readonly string[]; taskCount: number } | null>;
+}
+
 export class PracticeService {
   constructor(
     private readonly repo: PracticeRepository,
@@ -44,6 +52,7 @@ export class PracticeService {
     private readonly checker: EquivalenceChecker,
     private readonly clock: Clock,
     private readonly reviews: ReviewSource = { dueCompetences: () => Promise.resolve([]) },
+    private readonly assignments: AssignmentSource = { forStudent: () => Promise.resolve(null) },
   ) {}
 
   async startSession(
@@ -56,19 +65,29 @@ export class PracticeService {
       const task = await this.tasks.findById(input.taskId);
       chosen = task ? [task] : [];
     } else {
+      const assignment =
+        input.mode === 'assignment' && input.assignmentId
+          ? await this.assignments.forStudent(input.assignmentId, userId)
+          : null;
+      if (input.mode === 'assignment' && !assignment)
+        return err(domainError('keine-aufgaben', 'Diesen Auftrag gibt es nicht (mehr).'));
       const due = input.mode === 'review' ? await this.reviews.dueCompetences(userId) : undefined;
       if (due && due.length === 0)
         return err(
           domainError('keine-aufgaben', 'Gerade ist nichts zur Wiederholung fällig – super!'),
         );
       const candidates = await this.tasks.list({
-        competences: due?.slice(0, 10),
+        competences: assignment ? assignment.competences : due?.slice(0, 10),
         competence: input.competence,
         area: input.area,
         format: input.format,
         schoolType: schoolType ?? undefined,
       });
-      chosen = selectTasks(candidates, await this.repo.lastAnsweredByTask(userId), input.count);
+      chosen = selectTasks(
+        candidates,
+        await this.repo.lastAnsweredByTask(userId),
+        assignment?.taskCount ?? input.count,
+      );
     }
     if (chosen.length === 0)
       return err(domainError('keine-aufgaben', 'Für diese Auswahl gibt es noch keine Aufgaben.'));
@@ -76,7 +95,12 @@ export class PracticeService {
     const session = await this.repo.createSession({
       userId,
       mode: input.mode,
-      filter: { competence: input.competence, area: input.area, format: input.format },
+      filter: {
+        competence: input.competence,
+        area: input.area,
+        format: input.format,
+        assignmentId: input.assignmentId,
+      },
       taskIds: chosen.map((t) => t.id),
       startedAt: this.clock.now(),
     });
@@ -108,8 +132,24 @@ export class PracticeService {
     const session = await this.repo.findSession(sessionId, userId);
     if (!session)
       return err(domainError('sitzung-nicht-gefunden', 'Übungseinheit nicht gefunden.'));
-    if (session.status === 'active') await this.repo.completeSession(session.id, this.clock.now());
     const attempts = await this.repo.sessionAttempts(session.id);
+    if (session.status === 'active') {
+      const now = this.clock.now();
+      const assignmentId = session.filter['assignmentId'];
+      await this.repo.completeSession(session.id, now, {
+        type: 'practice.session_completed',
+        occurredAt: now,
+        payload: {
+          sessionId: session.id,
+          userId,
+          assignmentId: typeof assignmentId === 'string' ? assignmentId : null,
+          answered: attempts.length,
+          score: attempts.reduce((s, a) => s + a.score, 0),
+          maxScore: attempts.reduce((s, a) => s + a.maxScore, 0),
+          completedAt: now.toISOString(),
+        },
+      });
+    }
     const byCompetence = new Map<string, { score: number; maxScore: number }>();
     for (const a of attempts) {
       for (const code of a.competenceCodes) {

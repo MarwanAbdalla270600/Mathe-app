@@ -6,3 +6,5 @@ export * from './practice.js';
 export * from './platform.js';
 export * from './assessment.js';
 export * from './analytics.js';
+export * from './engagement.js';
+export * from './classroom.js';

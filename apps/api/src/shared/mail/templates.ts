@@ -79,3 +79,24 @@ export const guardianConsentMail = (to: string, childName: string, url: string):
     { label: 'Zustimmung erteilen', url },
   ),
 });
+
+export const streakReminderMail = (
+  to: string,
+  name: string,
+  streak: number,
+  url: string,
+  settingsUrl: string,
+): MailMessage => ({
+  to,
+  subject: `Deine ${streak}-Tage-Serie wartet auf dich`,
+  text: `Servus ${name}!\n\nDu hast ${streak} Tage in Folge gelernt. Schon eine Aufgabe heute hält deine Serie am Leben:\n${url}\n\nErinnerungen abbestellen: ${settingsUrl}`,
+  html: layout(
+    'Kurz dranbleiben?',
+    p(`Servus ${name}!`) +
+      p(
+        `Du hast ${streak} Tage in Folge gelernt. Schon eine Aufgabe heute hält deine Serie am Leben.`,
+      ) +
+      p(`Erinnerungen kannst du jederzeit im Profil abbestellen: ${settingsUrl}`),
+    { label: 'Eine Aufgabe lösen', url },
+  ),
+});

@@ -1,5 +1,11 @@
-import { type Database, competenceMastery, dailyActivity, simulationResults } from '@mmp/db';
-import { and, asc, avg, eq, gte, max } from 'drizzle-orm';
+import {
+  type Database,
+  competenceMastery,
+  dailyActivity,
+  simulationResults,
+  subtaskDifficulty,
+} from '@mmp/db';
+import { and, asc, avg, eq, gte, max, sum } from 'drizzle-orm';
 import type { AnalyticsReadModel } from '../application/ports.js';
 
 export const createDrizzleAnalyticsReadModel = (db: Database): AnalyticsReadModel => ({
@@ -36,6 +42,19 @@ export const createDrizzleAnalyticsReadModel = (db: Database): AnalyticsReadMode
       .from(simulationResults)
       .where(and(eq(simulationResults.userId, userId), gte(simulationResults.gradedAt, since)));
     return row?.share === null || row?.share === undefined ? null : Number(row.share);
+  },
+  async taskStatistics() {
+    const rows = await db
+      .select({
+        taskId: subtaskDifficulty.taskId,
+        answers: sum(subtaskDifficulty.answers),
+        beta: avg(subtaskDifficulty.beta),
+      })
+      .from(subtaskDifficulty)
+      .groupBy(subtaskDifficulty.taskId);
+    return new Map(
+      rows.map((r) => [r.taskId, { answers: Number(r.answers ?? 0), beta: Number(r.beta ?? 0) }]),
+    );
   },
   async lastSimulationAt(userId) {
     const [row] = await db

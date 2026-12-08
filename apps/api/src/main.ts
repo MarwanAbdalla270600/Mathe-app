@@ -9,6 +9,7 @@ const logger = createLogger(env);
 const container = createContainer(env, logger);
 
 container.outboxDispatcher.start();
+container.reminderJob.start();
 
 const app = createApp({
   env,
@@ -29,6 +30,7 @@ const server = serve({ fetch: app.fetch, port: env.API_PORT }, ({ port }) => {
 const shutdown = (signal: string) => {
   logger.info({ signal }, 'Fahre herunter …');
   container.outboxDispatcher.stop();
+  container.reminderJob.stop();
   server.close(async () => {
     await container.database.close();
     process.exit(0);
