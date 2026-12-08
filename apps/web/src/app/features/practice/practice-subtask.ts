@@ -11,6 +11,7 @@ import {
 import type { AnswerInputDto, AnswerResultDto, LearnerTaskDto } from '@mmp/contracts';
 import { Button, HintBox, MarkdownMath, MathFormula, SolutionSteps, ToastService } from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
+import { TutorBox } from './tutor-box';
 import { AnswerQueueService } from '../../core/offline/answer-queue.service';
 import { FigureView } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
@@ -33,7 +34,16 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
 /** Eine Teilaufgabe im Übungsmodus: Antwort, gestufte Hinweise, sofortiges Feedback, Lösungsweg. */
 @Component({
   selector: 'mmp-practice-subtask',
-  imports: [Button, HintBox, MarkdownMath, MathFormula, SolutionSteps, FigureView, ResponseInput],
+  imports: [
+    TutorBox,
+    Button,
+    HintBox,
+    MarkdownMath,
+    MathFormula,
+    SolutionSteps,
+    FigureView,
+    ResponseInput,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let s = subtask();
@@ -115,6 +125,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
         @if (s.hints.length) {
           <mmp-hint-box [hints]="s.hints" [disabled]="locked()" [(revealed)]="hintsUsed" />
         }
+        <mmp-tutor-box [taskId]="task().id" [subtaskId]="subtask().id" />
         <div class="flex flex-wrap gap-2">
           <button mmpButton [loading]="busy()" [disabled]="!value() || locked()" (click)="submit()">
             Antwort prüfen

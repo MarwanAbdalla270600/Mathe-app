@@ -32,12 +32,18 @@ export type PracticeError = DomainError<
 /** Offline-Zeitstempel sind plausibel, wenn sie nicht in der Zukunft und höchstens 7 Tage alt sind (ADR-0011). */
 const MAX_OFFLINE_AGE_MS = 7 * 24 * 3600 * 1000;
 
+/** Port: fällige Wiederholungen (Adapter: Analytics, FSRS pro Kompetenz). */
+export interface ReviewSource {
+  dueCompetences(userId: string): Promise<string[]>;
+}
+
 export class PracticeService {
   constructor(
     private readonly repo: PracticeRepository,
     private readonly tasks: TaskRepository,
     private readonly checker: EquivalenceChecker,
     private readonly clock: Clock,
+    private readonly reviews: ReviewSource = { dueCompetences: () => Promise.resolve([]) },
   ) {}
 
   async startSession(
@@ -50,7 +56,13 @@ export class PracticeService {
       const task = await this.tasks.findById(input.taskId);
       chosen = task ? [task] : [];
     } else {
+      const due = input.mode === 'review' ? await this.reviews.dueCompetences(userId) : undefined;
+      if (due && due.length === 0)
+        return err(
+          domainError('keine-aufgaben', 'Gerade ist nichts zur Wiederholung fällig – super!'),
+        );
       const candidates = await this.tasks.list({
+        competences: due?.slice(0, 10),
         competence: input.competence,
         area: input.area,
         format: input.format,

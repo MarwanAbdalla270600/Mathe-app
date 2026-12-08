@@ -115,6 +115,19 @@ export const routes: Routes = [
   },
 
   {
+    path: 'fortschritt',
+    title: 'Fortschritt',
+    canActivate: [learnerGuard],
+    loadComponent: () => import('./features/progress/progress.page').then((m) => m.ProgressPage),
+  },
+  {
+    path: 'lernplan',
+    title: 'Lernplan',
+    canActivate: [learnerGuard],
+    loadComponent: () => import('./features/progress/study-plan.page').then((m) => m.StudyPlanPage),
+  },
+
+  {
     path: 'datenschutz',
     title: 'Datenschutz',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.PrivacyPage),

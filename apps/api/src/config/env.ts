@@ -26,6 +26,8 @@ const EnvSchema = z.object({
   MICROSOFT_CLIENT_ID: z.string().optional(),
   MICROSOFT_CLIENT_SECRET: z.string().optional(),
   AI_TUTOR_ENABLED: z.stringbool().default(false),
+  ANTHROPIC_API_KEY: z.string().optional(),
+  AI_TUTOR_MODEL: z.string().default('claude-haiku-5-5'),
   /** Welche Aufgaben-Status Lernende sehen. Leer = Produktion: published, sonst published + review */
   CONTENT_VISIBLE_STATUSES: csv.optional(),
 });

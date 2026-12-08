@@ -5,3 +5,4 @@ export * from './content.js';
 export * from './practice.js';
 export * from './platform.js';
 export * from './assessment.js';
+export * from './analytics.js';

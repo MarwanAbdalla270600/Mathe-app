@@ -27,3 +27,8 @@ Contexts reagieren aufeinander (eine Antwort aktualisiert Mastery, Streak und Au
 
 - Statt einer Outbox pro Schema gibt es **eine** Tabelle `platform.outbox` (Position als `bigserial`, `event_id` eindeutig). Das vereinfacht den Dispatcher. Die Context-Grenze bleibt gewahrt, weil nur Events (Published Language) hineingeschrieben werden.
 - Erstes Event: `practice.answer_recorded` (siehe `packages/domain/src/practice/events.ts`).
+
+## Nachtrag (Schritt 7)
+
+- Für die Event-Verteilung reicht ein **In-Process-Dispatcher** direkt auf `platform.outbox` (`SELECT … FOR UPDATE SKIP LOCKED`, `apps/api/src/shared/events/outbox-dispatcher.ts`). Mehrere Instanzen sind möglich, und Reihenfolge sowie Wiederholung bleiben erhalten. pg-boss wäre eine zweite Queue ohne Mehrwert. Es bleibt für zeitgesteuerte Jobs vorgesehen.
+- Konsumenten sind über `analytics.processed_events` idempotent. Eine Fremdschlüsselverletzung (z. B. Konto inzwischen gelöscht) verwirft das Event, statt es endlos zu wiederholen.

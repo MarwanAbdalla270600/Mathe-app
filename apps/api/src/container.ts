@@ -5,6 +5,13 @@ import {
   assessmentRoutes,
   createDrizzleAssessmentRepository,
 } from './modules/assessment/index.js';
+import {
+  AnalyticsService,
+  analyticsRoutes,
+  createAnalyticsProjector,
+  createDrizzleAnalyticsReadModel,
+} from './modules/analytics/index.js';
+import { coachingRoutes, createAnthropicTutor, disabledTutor } from './modules/coaching/index.js';
 import { contentRoutes, createDrizzleTaskRepository } from './modules/content/index.js';
 import { createDrizzleCurriculumRepository, curriculumRoutes } from './modules/curriculum/index.js';
 import {
@@ -19,6 +26,7 @@ import {
   mathEquivalenceChecker,
   practiceRoutes,
 } from './modules/practice/index.js';
+import { createOutboxDispatcher } from './shared/events/outbox-dispatcher.js';
 import { systemClock } from './shared/clock.js';
 import type { Logger } from './shared/logging/logger.js';
 import { createSmtpMailer, type Mailer } from './shared/mail/mailer.js';
@@ -67,11 +75,14 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
   );
   const curriculum = createDrizzleCurriculumRepository(db);
   const taskRepository = createDrizzleTaskRepository(db, env.CONTENT_VISIBLE_STATUSES);
+  const analyticsRead = createDrizzleAnalyticsReadModel(db);
+  const analytics = new AnalyticsService(analyticsRead, curriculum, clock);
   const practice = new PracticeService(
     createDrizzlePracticeRepository(db),
     taskRepository,
     mathEquivalenceChecker,
     clock,
+    analytics,
   );
   const assessment = new AssessmentService(
     createDrizzleAssessmentRepository(db),
@@ -79,6 +90,12 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     mathEquivalenceChecker,
     clock,
   );
+
+  const tutor =
+    env.AI_TUTOR_ENABLED && env.ANTHROPIC_API_KEY
+      ? createAnthropicTutor({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_TUTOR_MODEL })
+      : disabledTutor;
+  const outboxDispatcher = createOutboxDispatcher(db, [createAnalyticsProjector(db)], logger);
 
   return {
     database,
@@ -91,6 +108,8 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     taskRepository,
     practice,
     assessment,
+    analytics,
+    outboxDispatcher,
     routes: [
       identityRoutes(profiles, [
         ...(env.GOOGLE_CLIENT_ID ? (['google'] as const) : []),
@@ -100,6 +119,16 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
       contentRoutes(taskRepository),
       practiceRoutes(practice, profiles),
       assessmentRoutes(assessment, profiles),
+      analyticsRoutes(analytics, profiles),
+      coachingRoutes({
+        analytics,
+        read: analyticsRead,
+        profiles,
+        tasks: taskRepository,
+        tutor,
+        clock,
+        logger,
+      }),
     ],
   };
 };

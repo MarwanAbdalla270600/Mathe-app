@@ -3,3 +3,4 @@ export * from './curriculum/index.js';
 export * from './shared-kernel/index.js';
 export * from './identity/index.js';
 export * from './practice/index.js';
+export * from './analytics/index.js';

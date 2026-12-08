@@ -142,7 +142,7 @@ export class PracticeStartPage {
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
-          ? 'Für diese Auswahl gibt es noch keine Aufgaben. Probiere einen anderen Bereich.'
+          ? (e.error?.title ?? 'Für diese Auswahl gibt es noch keine Aufgaben.')
           : 'Die Übung konnte nicht gestartet werden. Bitte versuche es erneut.',
       );
     } finally {

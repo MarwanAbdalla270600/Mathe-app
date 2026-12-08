@@ -1,20 +1,135 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button, Card } from '@mmp/ui';
+import {
+  AreaBadge,
+  type AreaCode,
+  BarChart,
+  Button,
+  Card,
+  ProgressBar,
+  ProgressRing,
+  Skeleton,
+} from '@mmp/ui';
+import { AnalyticsApi } from '../../core/api/analytics-api';
 import { AuthService } from '../../core/auth/auth.service';
+import { RecommendationList } from './recommendation-list';
 
-/** Wird in Schritt 7 zum vollständigen Dashboard ausgebaut. */
+/** Startseite für Angemeldete: Bereitschaft, nächste Schritte, Aktivität. */
 @Component({
   selector: 'mmp-dashboard-page',
-  imports: [RouterLink, Button, Card],
+  imports: [
+    RouterLink,
+    AreaBadge,
+    BarChart,
+    Button,
+    Card,
+    ProgressBar,
+    ProgressRing,
+    Skeleton,
+    RecommendationList,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="text-2xl font-bold tracking-tight">Servus, {{ auth.me()?.name }}!</h1>
-    <mmp-card class="mt-6" heading="Los geht's">
-      <a routerLink="/lernen" mmpButton>Themen ansehen</a>
-    </mmp-card>
+
+    @if (!isLearner()) {
+      <mmp-card class="mt-6" heading="Los geht's">
+        <div class="flex flex-wrap gap-3">
+          <a routerLink="/lernen" mmpButton>Lehrplan ansehen</a>
+          @if (auth.can('classroom:manage')) {
+            <a routerLink="/klassen" mmpButton variant="secondary">Meine Klassen</a>
+          }
+          @if (auth.can('content:review')) {
+            <a routerLink="/redaktion" mmpButton variant="secondary">Redaktion</a>
+          }
+        </div>
+      </mmp-card>
+    } @else if (dashboard.value(); as d) {
+      <div class="mt-6 grid gap-6 lg:grid-cols-3">
+        <mmp-card heading="Matura-Bereitschaft" class="lg:col-span-1">
+          <div class="flex flex-col items-center">
+            <mmp-progress-ring [value]="100 * d.readiness.overall" label="Matura-Bereitschaft" />
+          </div>
+          <ul class="mt-4 space-y-1 text-sm text-fg-muted">
+            @for (e of d.readiness.explanation; track $index) {
+              <li>{{ e }}</li>
+            }
+          </ul>
+          <div class="mt-4 space-y-2">
+            @for (a of d.readiness.byArea; track a.area) {
+              <div class="flex items-center gap-2">
+                <mmp-area-badge [code]="areaCode(a.area)" />
+                <mmp-progress-bar
+                  class="flex-1"
+                  [value]="100 * a.value"
+                  [label]="a.area + ': ' + a.practiced + ' von ' + a.total + ' geübt'"
+                />
+              </div>
+            }
+          </div>
+        </mmp-card>
+
+        <mmp-card heading="Deine nächsten Schritte" class="lg:col-span-2">
+          @if (recommendations.value(); as recs) {
+            <mmp-recommendation-list [items]="recs" />
+          } @else {
+            <mmp-skeleton height="8rem" />
+          }
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a routerLink="/ueben" mmpButton>Üben</a>
+            <a routerLink="/lernplan" mmpButton variant="secondary">Mein Lernplan</a>
+            <a routerLink="/fortschritt" mmpButton variant="ghost">Alle Kompetenzen</a>
+          </div>
+        </mmp-card>
+      </div>
+
+      <mmp-card class="mt-6" heading="Aktivität der letzten 14 Tage">
+        <p class="mb-3 text-sm text-fg-muted">
+          {{ d.totals.answers }} Antworten in 30 Tagen, davon {{ d.totals.correct }} richtig · an
+          {{ d.totals.activeDays }} Tagen aktiv
+        </p>
+        <mmp-bar-chart
+          [data]="activity()"
+          description="Anzahl der beantworteten Teilaufgaben pro Tag in den letzten 14 Tagen"
+          color="var(--color-primary)"
+        />
+      </mmp-card>
+    } @else if (dashboard.error()) {
+      <mmp-card class="mt-6" heading="Los geht's">
+        <p class="text-fg-muted">
+          Dein Fortschritt erscheint hier, sobald du dein Profil vervollständigt und erste Aufgaben
+          gelöst hast.
+        </p>
+        <a routerLink="/ueben" mmpButton class="mt-3">Erste Übung starten</a>
+      </mmp-card>
+    } @else {
+      <div class="mt-6 grid gap-6 lg:grid-cols-3" aria-busy="true">
+        <mmp-skeleton height="18rem" /><mmp-skeleton class="lg:col-span-2" height="18rem" />
+      </div>
+    }
   `,
 })
 export class DashboardPage {
   protected readonly auth = inject(AuthService);
+  private readonly api = inject(AnalyticsApi);
+  protected readonly isLearner = computed(() => this.auth.me()?.role === 'student');
+  protected readonly dashboard = resource({
+    params: () => this.isLearner() || undefined,
+    loader: () => this.api.dashboard(),
+  });
+  protected readonly recommendations = resource({
+    params: () => this.isLearner() || undefined,
+    loader: () => this.api.recommendations(),
+  });
+
+  protected readonly activity = computed(() =>
+    (this.dashboard.value()?.activity ?? []).slice(-14).map((a) => ({
+      label: new Date(a.day).toLocaleDateString('de-AT', { day: 'numeric', month: 'numeric' }),
+      value: a.answers,
+    })),
+  );
+
+  protected areaCode(a: string): AreaCode {
+    return (['AG', 'FA', 'AN', 'WS', 'SEK1'].includes(a) ? a : 'BHS') as AreaCode;
+  }
 }

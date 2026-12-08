@@ -1,0 +1,33 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import type {
+  DashboardDto,
+  Recommendation,
+  StudyPlan,
+  TutorAnswer,
+  TutorRequest,
+} from '@mmp/contracts';
+import { firstValueFrom } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class AnalyticsApi {
+  private readonly http = inject(HttpClient);
+
+  dashboard(): Promise<DashboardDto> {
+    return firstValueFrom(this.http.get<DashboardDto>('/api/v1/analytics/dashboard'));
+  }
+  recommendations(): Promise<Recommendation[]> {
+    return firstValueFrom(this.http.get<Recommendation[]>('/api/v1/coaching/recommendations'));
+  }
+  plan(): Promise<StudyPlan> {
+    return firstValueFrom(this.http.get<StudyPlan>('/api/v1/coaching/plan'));
+  }
+  tutorEnabled(): Promise<boolean> {
+    return firstValueFrom(this.http.get<{ enabled: boolean }>('/api/v1/coaching/tutor')).then(
+      (r) => r.enabled,
+    );
+  }
+  askTutor(req: TutorRequest): Promise<TutorAnswer> {
+    return firstValueFrom(this.http.post<TutorAnswer>('/api/v1/coaching/tutor', req));
+  }
+}

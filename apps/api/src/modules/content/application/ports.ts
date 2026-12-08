@@ -12,6 +12,8 @@ export interface StoredTask {
 
 export interface TaskFilter {
   readonly competence?: string | undefined;
+  /** Mindestens eine dieser Kompetenzen (z. B. fällige Wiederholungen) */
+  readonly competences?: readonly string[] | undefined;
   /** Inhaltsbereich als Code-Präfix, z. B. „AG“ */
   readonly area?: string | undefined;
   readonly format?: string | undefined;

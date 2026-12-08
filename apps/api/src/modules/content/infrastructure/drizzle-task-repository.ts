@@ -1,6 +1,6 @@
 import type { Task } from '@mmp/content';
 import { type Database, tasks } from '@mmp/db';
-import { and, arrayContains, eq, inArray, sql, type SQL } from 'drizzle-orm';
+import { and, arrayContains, arrayOverlaps, eq, inArray, sql, type SQL } from 'drizzle-orm';
 import type { StoredTask, TaskFilter, TaskRepository } from '../application/ports.js';
 
 const columns = {
@@ -35,6 +35,8 @@ export const createDrizzleTaskRepository = (
     async list(filter: TaskFilter) {
       const where: SQL[] = [visible];
       if (filter.competence) where.push(arrayContains(tasks.competenceCodes, [filter.competence]));
+      if (filter.competences)
+        where.push(arrayOverlaps(tasks.competenceCodes, [...filter.competences]));
       if (filter.area)
         where.push(
           sql`exists (select 1 from unnest(${tasks.competenceCodes}) c where c like ${`${filter.area} %`})`,
