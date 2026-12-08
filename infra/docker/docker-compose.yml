@@ -1,0 +1,56 @@
+# Lokale Entwicklungsumgebung.
+#   Nur Infrastruktur (empfohlen, Apps laufen mit `pnpm dev`):  pnpm db:up
+#   Komplett in Containern:                                    docker compose -f infra/docker/docker-compose.yml --profile apps up --build
+name: mathe-matura-pilot
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: mmp
+      POSTGRES_PASSWORD: mmp
+      POSTGRES_DB: mmp
+      TZ: Europe/Vienna
+    ports: ['5432:5432']
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mmp -d mmp']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # Weboberfläche
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+  api:
+    profiles: [apps]
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+    env_file: ../../.env
+    environment:
+      DATABASE_URL: postgres://mmp:mmp@postgres:5432/mmp
+      SMTP_HOST: mailpit
+      NODE_ENV: production
+      LOG_LEVEL: info
+    ports: ['3000:3000']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    profiles: [apps]
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+    ports: ['4200:80']
+    depends_on: [api]
+
+volumes:
+  postgres-data:

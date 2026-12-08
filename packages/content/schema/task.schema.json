@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "review", "published", "retired"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "type": "string",
+      "enum": ["AHS_TYP_1", "AHS_TYP_2", "BHS_TEIL_A", "BHS_TEIL_B", "SEK1"]
+    },
+    "schoolTypes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["AHS", "HTL", "HAK", "HUM", "BAFEP"]
+      }
+    },
+    "schoolGrade": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 13
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "estimatedMinutes": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "aids": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["FORMELSAMMLUNG", "GEOGEBRA", "TI_NSPIRE", "TABELLENKALKULATION", "TASCHENRECHNER"]
+      }
+    },
+    "technology": {
+      "default": "none",
+      "type": "string",
+      "enum": ["none", "allowed", "required"]
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtasks": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "competences": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "multiple_choice"
+                  },
+                  "select": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "options": {
+                    "minItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": ["id", "text"]
+                    }
+                  },
+                  "correct": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["kind", "select", "options", "correct"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "gap_fill"
+                  },
+                  "gaps": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "minItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "text": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": ["id", "text"]
+                          }
+                        },
+                        "correct": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["id", "options", "correct"]
+                    }
+                  }
+                },
+                "required": ["kind", "gaps"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "matching"
+                  },
+                  "left": {
+                    "minItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": ["id", "text"]
+                    }
+                  },
+                  "right": {
+                    "minItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": ["id", "text"]
+                    }
+                  },
+                  "correct": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["kind", "left", "right", "correct"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "math_input"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "alsoAccepted": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "tolerance": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "type": "string"
+                  }
+                },
+                "required": ["kind", "answer"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "open"
+                  },
+                  "sampleAnswer": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["kind", "sampleAnswer"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "construction"
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tolerance": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": ["kind", "target", "tolerance"]
+              }
+            ]
+          },
+          "points": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "hints": {
+            "default": [],
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "solution": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scoring": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Bewertungsschlüssel"
+          },
+          "typicalMistakes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "match": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "hint": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["description", "hint"]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "competences",
+          "prompt",
+          "response",
+          "points",
+          "solution",
+          "scoring"
+        ]
+      }
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["original", "srdp", "other"]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX-Kennung oder Lizenzname, z. B. CC-BY-4.0"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": ["source", "license", "attribution"]
+    },
+    "authors": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewers": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "status",
+    "title",
+    "format",
+    "schoolTypes",
+    "schoolGrade",
+    "difficulty",
+    "estimatedMinutes",
+    "subtasks",
+    "license",
+    "authors"
+  ]
+}

@@ -1,0 +1,53 @@
+export default {
+  extends: ['@commitlint/config-conventional'],
+  rules: {
+    // Deutsche Beschreibungen beginnen oft mit einem Substantiv („Hinweise …“) – Groß-/Kleinschreibung nicht erzwingen.
+    'subject-case': [0],
+    // `content` für Aufgaben und Lerninhalte (siehe CONTRIBUTING.md).
+    'type-enum': [
+      2,
+      'always',
+      [
+        'feat',
+        'fix',
+        'docs',
+        'refactor',
+        'test',
+        'chore',
+        'build',
+        'ci',
+        'perf',
+        'style',
+        'revert',
+        'content',
+      ],
+    ],
+    'scope-enum': [
+      1,
+      'always',
+      [
+        'web',
+        'api',
+        'docs',
+        'domain',
+        'contracts',
+        'ui',
+        'db',
+        'content',
+        'config',
+        'testing',
+        'infra',
+        'ci',
+        'deps',
+        'identity',
+        'curriculum',
+        'practice',
+        'assessment',
+        'analytics',
+        'coaching',
+        'engagement',
+        'classroom',
+      ],
+    ],
+  },
+};

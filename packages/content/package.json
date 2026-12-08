@@ -1,0 +1,33 @@
+{
+  "name": "@mmp/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versionierte Aufgaben und Lerninhalte (YAML), Content-Schema und Validierung",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "validate": "node dist/cli/validate.js tasks",
+    "schema:json": "node dist/cli/export-json-schema.js schema/task.schema.json"
+  },
+  "dependencies": {
+    "@mmp/domain": "workspace:*",
+    "js-yaml": "^4.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@mmp/config": "workspace:*",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

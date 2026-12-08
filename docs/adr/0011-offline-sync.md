@@ -1,0 +1,23 @@
+# ADR-0011: Offline-Lernen und Synchronisation
+
+- **Status:** Angenommen
+- **Datum:** 2026-12-08
+
+## Kontext
+
+Schüler:innen lernen im Bus, mit schlechtem Netz und auf mehreren Geräten. Antworten müssen offline möglich sein und später ohne Datenverlust synchronisiert werden.
+
+## Entscheidung
+
+- Die PWA cacht die App-Shell (Angular Service Worker) und **Aufgabenpakete** (veröffentlichte Versionen passend zum Profil) in IndexedDB.
+- Antworten erhalten eine **im Client erzeugte UUIDv7** und landen in einer **Outbox** in IndexedDB. Die Synchronisation sendet sie als Batch an `POST /api/v1/practice/answers:sync`.
+- Antworten sind **append-only**. Der Server speichert per `INSERT … ON CONFLICT (id) DO NOTHING`, Doppelsendungen sind dadurch harmlos. Es gibt keine Konflikte, weil keine bestehenden Daten überschrieben werden.
+- **Abgeleiteter Zustand** (Mastery, Streak, Statistik) wird ausschließlich serverseitig aus den Antworten berechnet. Der Client zeigt bis zur Synchronisation eine lokale Vorschau.
+- Für **veränderlichen Zustand** (Profil, Lernplan, Sitzungsfortschritt) nutzen wir eine Versionsnummer mit optimistischem Sperren. Bei einem Konflikt gewinnt der Server, und der Client übernimmt dessen Stand und informiert die Person.
+- **Prüfungssimulationen** setzen eine Verbindung beim Start und bei der Abgabe voraus. Zwischenstände werden lokal und regelmäßig serverseitig gesichert. Die maßgebliche Zeit ist die Serverzeit.
+- Für Streaks zählt der Client-Zeitstempel `submitted_at`, sofern er plausibel ist (nicht in der Zukunft und höchstens 7 Tage alt).
+
+## Konsequenzen
+
+- Robustes Offline-Verhalten ohne komplexe CRDTs.
+- Das Datenmodell muss strikt zwischen Ereignissen (append-only) und abgeleitetem Zustand trennen.

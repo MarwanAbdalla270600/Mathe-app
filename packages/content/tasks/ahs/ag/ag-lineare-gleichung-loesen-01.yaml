@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: ag-lineare-gleichung-loesen-01
+version: 1
+status: draft
+title: Lineare Gleichung lösen
+format: AHS_TYP_1
+schoolTypes: [AHS]
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids: [FORMELSAMMLUNG]
+technology: none
+tags: [gleichungen, äquivalenzumformung]
+subtasks:
+  - id: a
+    label: a1
+    competences: ['AG 2.2']
+    prompt: |
+      Gegeben ist die Gleichung $3x - 7 = 2(x + 4)$ mit $x \in \mathbb{R}$.
+
+      Berechnen Sie die Lösung dieser Gleichung.
+    response:
+      kind: math_input
+      answer: '15'
+      alsoAccepted: ['x=15']
+    points: 1
+    hints:
+      - Lösen Sie zuerst die Klammer auf der rechten Seite auf.
+      - 'Nach dem Ausmultiplizieren lautet die Gleichung $3x - 7 = 2x + 8$. Bringen Sie alle $x$ auf eine Seite.'
+    solution: |
+      $$3x - 7 = 2x + 8 \quad \Big| -2x$$
+      $$x - 7 = 8 \quad \Big| +7$$
+      $$x = 15$$
+    scoring: Ein Punkt für die richtige Lösung $x = 15$.
+    typicalMistakes:
+      - match: '11'
+        description: Klammer nur teilweise ausmultipliziert ($2(x+4) = 2x + 4$).
+        hint: 'Beim Ausmultiplizieren wird **jeder** Summand in der Klammer mit $2$ multipliziert.'
+      - match: '-1'
+        description: Vorzeichenfehler beim Umformen von $-7$.
+        hint: Wenn Sie $-7$ auf die andere Seite bringen, addieren Sie $7$ auf beiden Seiten.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors: [redaktion]
+reviewers: []
