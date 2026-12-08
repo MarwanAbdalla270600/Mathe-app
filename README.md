@@ -85,7 +85,7 @@ docs/
 | 3       | Design-System: Tokens, Basiskomponenten, Storybook                     | ✅    |
 | 4       | Identity & Curriculum                                                  | ✅    |
 | 5       | Content & Practice (AHS-MVP, ≥ 40 Aufgaben)                            | ✅    |
-| 6       | Assessment (Simulation, Timer, Notenschlüssel)                         | ⏳    |
+| 6       | Assessment (Simulation, Timer, Notenschlüssel)                         | ✅    |
 | 7       | Learning Analytics & Coaching                                          | ⏳    |
 | 8       | Engagement & Classroom                                                 | ⏳    |
 | 9       | BHS Angewandte Mathematik, Unterstufe                                  | ⏳    |
@@ -93,7 +93,7 @@ docs/
 
 ## Aufgaben und Freigabe
 
-Die 52 mitgelieferten AHS-Aufgaben (`packages/content/tasks/ahs`) sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0). Sie stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (Musterlösungen, typische Fehler und Graphen werden in `tasks-quality.test.ts` gegen die Gleichwertigkeitsprüfung laufen gelassen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
+Die 53 mitgelieferten AHS-Aufgaben (`packages/content/tasks/ahs`) sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0). Sie stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (Musterlösungen, typische Fehler und Graphen werden in `tasks-quality.test.ts` gegen die Gleichwertigkeitsprüfung laufen gelassen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
 
 ## Weiterführend
 

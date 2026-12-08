@@ -1,0 +1,381 @@
+import type { Blueprint } from '@mmp/content';
+import type {
+  BlueprintDto,
+  SimulationDto,
+  SimulationItemResult,
+  SimulationSummaryDto,
+} from '@mmp/contracts';
+import {
+  type AnswerInput,
+  type DomainError,
+  type EquivalenceChecker,
+  type GradingScheme,
+  type Result,
+  acceptsAnswers,
+  deadlineFor,
+  domainError,
+  err,
+  mustAutoSubmit,
+  ok,
+} from '@mmp/domain';
+import type { Clock } from '../../../shared/clock.js';
+import { type StoredTask, type TaskRepository, toLearnerTask } from '../../content/index.js';
+import { gradeSimulation } from './grade-simulation.js';
+import type { AssessmentRepository, SimulationItem, SimulationRecord } from './ports.js';
+
+export type AssessmentError = DomainError<
+  | 'bauplan-nicht-gefunden'
+  | 'simulation-nicht-gefunden'
+  | 'zu-wenige-aufgaben'
+  | 'zeit-abgelaufen'
+  | 'bereits-abgegeben'
+  | 'nicht-abgegeben'
+  | 'konflikt'
+>;
+
+type SelfAssessment = 'correct' | 'partial' | 'incorrect';
+
+export class AssessmentService {
+  constructor(
+    private readonly repo: AssessmentRepository,
+    private readonly tasks: TaskRepository,
+    private readonly checker: EquivalenceChecker,
+    private readonly clock: Clock,
+    private readonly random: () => number = Math.random,
+  ) {}
+
+  async blueprints(exam: string): Promise<BlueprintDto[]> {
+    return (await this.repo.listBlueprints(exam)).map(({ blueprint, scheme }) =>
+      toBlueprintDto(blueprint, scheme),
+    );
+  }
+
+  async start(
+    userId: string,
+    blueprintId: string,
+    schoolType: string | null,
+  ): Promise<Result<SimulationDto, AssessmentError>> {
+    const found = await this.repo.findBlueprint(blueprintId);
+    if (!found)
+      return err(domainError('bauplan-nicht-gefunden', 'Diese Simulation gibt es nicht.'));
+    const { blueprint } = found;
+
+    const items: SimulationItem[] = [];
+    for (const part of blueprint.parts) {
+      const candidates = await this.tasks.list({
+        format: part.format,
+        schoolType: schoolType ?? undefined,
+      });
+      const chosen = this.pick(candidates, part.count, part.areas);
+      if (chosen.length < part.count) {
+        return err(
+          domainError(
+            'zu-wenige-aufgaben',
+            `Für „${part.label}“ gibt es erst ${chosen.length} von ${part.count} nötigen Aufgaben.`,
+          ),
+        );
+      }
+      items.push(...chosen.map((t) => ({ taskId: t.id, version: t.version, part: part.id })));
+    }
+
+    const now = this.clock.now();
+    const sim = await this.repo.create({
+      userId,
+      blueprintId,
+      gradingSchemeId: blueprint.gradingSchemeId,
+      startedAt: now,
+      deadline: deadlineFor(now, blueprint.durationMinutes),
+      items,
+    });
+    return ok(await this.toDto(sim, found));
+  }
+
+  async list(userId: string): Promise<SimulationSummaryDto[]> {
+    const sims = await this.repo.list(userId);
+    const titles = new Map<string, string>();
+    for (const s of sims) {
+      if (!titles.has(s.blueprintId))
+        titles.set(
+          s.blueprintId,
+          (await this.repo.findBlueprint(s.blueprintId))?.blueprint.title ?? s.blueprintId,
+        );
+    }
+    return Promise.all(
+      sims.map(async (s) => {
+        const current = mustAutoSubmit(s.status, s.deadline, this.clock.now())
+          ? await this.autoSubmit(s)
+          : s;
+        return {
+          id: current.id,
+          blueprintId: current.blueprintId,
+          title: titles.get(current.blueprintId)!,
+          status: current.status,
+          startedAt: current.startedAt.toISOString(),
+          deadline: current.deadline.toISOString(),
+          grade: current.result?.grade ?? null,
+          share: current.result?.share ?? null,
+        };
+      }),
+    );
+  }
+
+  async get(userId: string, id: string): Promise<Result<SimulationDto, AssessmentError>> {
+    let sim = await this.repo.find(id, userId);
+    if (!sim) return err(domainError('simulation-nicht-gefunden', 'Simulation nicht gefunden.'));
+    if (mustAutoSubmit(sim.status, sim.deadline, this.clock.now()))
+      sim = await this.autoSubmit(sim);
+    const found = await this.repo.findBlueprint(sim.blueprintId);
+    return ok(await this.toDto(sim, found!));
+  }
+
+  async save(
+    userId: string,
+    id: string,
+    revision: number,
+    answers: Record<string, AnswerInput>,
+  ): Promise<Result<{ revision: number }, AssessmentError>> {
+    const sim = await this.repo.find(id, userId);
+    if (!sim) return err(domainError('simulation-nicht-gefunden', 'Simulation nicht gefunden.'));
+    if (!acceptsAnswers(sim.status, sim.deadline, this.clock.now()))
+      return err(
+        domainError(
+          'zeit-abgelaufen',
+          'Die Zeit ist abgelaufen – Antworten können nicht mehr geändert werden.',
+        ),
+      );
+    const next = await this.repo.saveAnswers(
+      id,
+      revision,
+      this.onlyKnownKeys(sim, { ...sim.answers, ...answers }),
+    );
+    if (next === null)
+      return err(
+        domainError(
+          'konflikt',
+          'Die Simulation wurde zwischenzeitlich auf einem anderen Gerät geändert.',
+        ),
+      );
+    return ok({ revision: next });
+  }
+
+  async submit(
+    userId: string,
+    id: string,
+    answers: Record<string, AnswerInput> = {},
+  ): Promise<Result<SimulationDto, AssessmentError>> {
+    const sim = await this.repo.find(id, userId);
+    if (!sim) return err(domainError('simulation-nicht-gefunden', 'Simulation nicht gefunden.'));
+    if (sim.status !== 'in_progress')
+      return err(domainError('bereits-abgegeben', 'Diese Simulation wurde bereits abgegeben.'));
+    const now = this.clock.now();
+    // Nach Ablauf der Kulanzzeit zählen nur die zuletzt gespeicherten Antworten
+    const merged = acceptsAnswers(sim.status, sim.deadline, now)
+      ? { ...sim.answers, ...answers }
+      : { ...sim.answers };
+    const finished = await this.finish(
+      sim,
+      acceptsAnswers(sim.status, sim.deadline, now) ? 'submitted' : 'expired',
+      this.onlyKnownKeys(sim, merged),
+      now,
+    );
+    const found = await this.repo.findBlueprint(sim.blueprintId);
+    return ok(await this.toDto(finished, found!));
+  }
+
+  async selfAssess(
+    userId: string,
+    id: string,
+    assessments: Record<string, SelfAssessment>,
+  ): Promise<Result<SimulationDto, AssessmentError>> {
+    const sim = await this.repo.find(id, userId);
+    if (!sim) return err(domainError('simulation-nicht-gefunden', 'Simulation nicht gefunden.'));
+    if (sim.status === 'in_progress' || !sim.result)
+      return err(domainError('nicht-abgegeben', 'Erst nach der Abgabe möglich.'));
+    const found = (await this.repo.findBlueprint(sim.blueprintId))!;
+    const scheme = (await this.repo.findScheme(sim.gradingSchemeId)) ?? found.scheme;
+    const previous = Object.fromEntries(
+      sim.result.items.filter((i) => i.selfAssessment).map((i) => [i.key, i.selfAssessment!]),
+    );
+    const openKeys = new Set(
+      sim.result.items.filter((i) => i.sampleAnswer !== null).map((i) => i.key),
+    );
+    const merged = {
+      ...previous,
+      ...Object.fromEntries(Object.entries(assessments).filter(([k]) => openKeys.has(k))),
+    };
+    const gradable = await this.gradable(sim);
+    const result = {
+      ...gradeSimulation(found.blueprint, scheme, gradable, sim.answers, this.checker, merged),
+      previous: sim.result.previous,
+    };
+    const newlyAssessed = result.items.filter((i) => assessments[i.key] && !previous[i.key]);
+    await this.repo.finalize(
+      sim.id,
+      { status: sim.status, submittedAt: sim.submittedAt!, answers: { ...sim.answers }, result },
+      newlyAssessed.length
+        ? this.event(
+            'assessment.self_assessed',
+            sim,
+            newlyAssessed,
+            gradable,
+            result.grade,
+            result.share,
+          )
+        : null,
+    );
+    return ok(await this.toDto({ ...sim, result }, found));
+  }
+
+  /* ---------------- intern ---------------- */
+
+  private async autoSubmit(sim: SimulationRecord): Promise<SimulationRecord> {
+    return this.finish(sim, 'expired', { ...sim.answers }, this.clock.now());
+  }
+
+  private async finish(
+    sim: SimulationRecord,
+    status: 'submitted' | 'expired',
+    answers: Record<string, AnswerInput>,
+    now: Date,
+  ): Promise<SimulationRecord> {
+    const found = (await this.repo.findBlueprint(sim.blueprintId))!;
+    const scheme = (await this.repo.findScheme(sim.gradingSchemeId)) ?? found.scheme;
+    const gradable = await this.gradable(sim);
+    const prev = await this.repo.previous(sim.userId, sim.blueprintId, sim.startedAt);
+    const result = {
+      ...gradeSimulation(found.blueprint, scheme, gradable, answers, this.checker),
+      previous: prev?.result
+        ? {
+            grade: prev.result.grade,
+            share: prev.result.share,
+            submittedAt: prev.submittedAt!.toISOString(),
+          }
+        : null,
+    };
+    const evidence = result.items.filter((i) => i.status !== 'needs_self_assessment');
+    await this.repo.finalize(
+      sim.id,
+      { status, submittedAt: now, answers, result },
+      this.event(
+        'assessment.simulation_graded',
+        sim,
+        evidence,
+        gradable,
+        result.grade,
+        result.share,
+      ),
+    );
+    return { ...sim, status, submittedAt: now, answers, result };
+  }
+
+  private event(
+    type: string,
+    sim: SimulationRecord,
+    items: readonly SimulationItemResult[],
+    gradable: readonly { taskId: string; task: { difficulty: number } }[],
+    grade: number,
+    share: number,
+  ) {
+    const difficulty = new Map(gradable.map((g) => [g.taskId, g.task.difficulty]));
+    return {
+      type,
+      occurredAt: this.clock.now(),
+      payload: {
+        simulationId: sim.id,
+        userId: sim.userId,
+        grade,
+        share,
+        items: items.map((i) => ({
+          taskId: i.taskId,
+          subtaskId: i.subtaskId,
+          competenceCodes: i.competences,
+          score: i.score,
+          maxScore: i.maxScore,
+          difficulty: difficulty.get(i.taskId) ?? 3,
+        })),
+      },
+    };
+  }
+
+  private async gradable(sim: SimulationRecord) {
+    const stored = await this.tasks.findByIds(sim.items.map((i) => i.taskId));
+    const byId = new Map(stored.map((t) => [t.id, t]));
+    return sim.items.flatMap((i) => {
+      const t = byId.get(i.taskId);
+      return t ? [{ taskId: t.id, part: i.part, task: t.document }] : [];
+    });
+  }
+
+  private onlyKnownKeys(
+    sim: SimulationRecord,
+    answers: Record<string, AnswerInput>,
+  ): Record<string, AnswerInput> {
+    const ids = new Set(sim.items.map((i) => i.taskId));
+    return Object.fromEntries(Object.entries(answers).filter(([k]) => ids.has(k.split('/')[0]!)));
+  }
+
+  /** Zufällige Auswahl, bei Inhaltsbereichen reihum (AG, FA, AN, WS, AG, …). */
+  private pick(
+    candidates: readonly StoredTask[],
+    count: number,
+    areas: readonly string[],
+  ): StoredTask[] {
+    const shuffled = [...candidates]
+      .map((t) => ({ t, r: this.random() }))
+      .sort((a, b) => a.r - b.r)
+      .map((x) => x.t);
+    if (areas.length === 0) return shuffled.slice(0, count);
+    const pools = areas.map((a) =>
+      shuffled.filter((t) => t.competenceCodes.some((c) => c.startsWith(`${a} `))),
+    );
+    const chosen: StoredTask[] = [];
+    const used = new Set<string>();
+    for (let round = 0; chosen.length < count && round < count * areas.length; round++) {
+      const pool = pools[round % areas.length]!;
+      const next = pool.find((t) => !used.has(t.id));
+      if (next) {
+        chosen.push(next);
+        used.add(next.id);
+      } else if (pools.every((p) => p.every((t) => used.has(t.id)))) break;
+    }
+    for (const t of shuffled) if (chosen.length < count && !used.has(t.id)) chosen.push(t);
+    return chosen;
+  }
+
+  private async toDto(
+    sim: SimulationRecord,
+    found: { blueprint: Blueprint; scheme: GradingScheme },
+  ): Promise<SimulationDto> {
+    const stored = await this.tasks.findByIds(sim.items.map((i) => i.taskId));
+    const byId = new Map(stored.map((t) => [t.id, t]));
+    return {
+      id: sim.id,
+      blueprint: toBlueprintDto(found.blueprint, found.scheme),
+      status: sim.status,
+      startedAt: sim.startedAt.toISOString(),
+      deadline: sim.deadline.toISOString(),
+      submittedAt: sim.submittedAt?.toISOString() ?? null,
+      serverNow: this.clock.now().toISOString(),
+      revision: sim.revision,
+      items: sim.items.flatMap((i) => {
+        const t = byId.get(i.taskId);
+        return t ? [{ part: i.part, task: toLearnerTask(t) }] : [];
+      }),
+      answers: { ...sim.answers } as SimulationDto['answers'],
+      result: sim.result,
+    };
+  }
+}
+
+const toBlueprintDto = (b: Blueprint, scheme: GradingScheme): BlueprintDto => ({
+  id: b.id,
+  title: b.title,
+  description: b.description,
+  durationMinutes: b.durationMinutes,
+  parts: b.parts.map((p) => ({ id: p.id, label: p.label, count: p.count })),
+  gradingScheme: {
+    label: scheme.label,
+    official: scheme.official,
+    validFromYear: scheme.validFromYear,
+  },
+});

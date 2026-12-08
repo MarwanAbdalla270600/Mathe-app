@@ -3,6 +3,7 @@ import { createContainer } from '../container.js';
 import { createLogger } from '../shared/logging/logger.js';
 import { createMemoryMailer } from '../shared/mail/mailer.js';
 import { seedCurriculum } from './seed/curriculum.js';
+import { seedExams } from './seed/exams.js';
 import { seedTasks } from './seed/tasks.js';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, seedDemoAccounts } from './seed/demo-accounts.js';
 
@@ -18,6 +19,8 @@ try {
   console.warn(
     `✓ Aufgaben: ${t.imported} neu/geändert, ${t.skipped} Entwürfe übersprungen, ${t.errors} fehlerhaft`,
   );
+  const ex = await seedExams(container.db);
+  console.warn(`✓ ${ex.blueprints} Simulations-Baupläne, ${ex.schemes} Notenschlüssel`);
   const created = await seedDemoAccounts(container.db, container.auth);
   console.warn(`✓ Demo-Konten bereit (${created.length} neu). Passwort für alle: ${DEMO_PASSWORD}`);
   for (const a of DEMO_ACCOUNTS) console.warn(`   ${a.role.padEnd(8)} ${a.email}`);

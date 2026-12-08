@@ -1,5 +1,10 @@
 import { createDatabase } from '@mmp/db';
 import type { Env } from './config/env.js';
+import {
+  AssessmentService,
+  assessmentRoutes,
+  createDrizzleAssessmentRepository,
+} from './modules/assessment/index.js';
 import { contentRoutes, createDrizzleTaskRepository } from './modules/content/index.js';
 import { createDrizzleCurriculumRepository, curriculumRoutes } from './modules/curriculum/index.js';
 import {
@@ -68,6 +73,12 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     mathEquivalenceChecker,
     clock,
   );
+  const assessment = new AssessmentService(
+    createDrizzleAssessmentRepository(db),
+    taskRepository,
+    mathEquivalenceChecker,
+    clock,
+  );
 
   return {
     database,
@@ -79,6 +90,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     curriculum,
     taskRepository,
     practice,
+    assessment,
     routes: [
       identityRoutes(profiles, [
         ...(env.GOOGLE_CLIENT_ID ? (['google'] as const) : []),
@@ -87,6 +99,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
       curriculumRoutes(curriculum),
       contentRoutes(taskRepository),
       practiceRoutes(practice, profiles),
+      assessmentRoutes(assessment, profiles),
     ],
   };
 };

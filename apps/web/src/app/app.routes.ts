@@ -100,6 +100,21 @@ export const routes: Routes = [
   },
 
   {
+    path: 'simulation',
+    title: 'Prüfungssimulation',
+    canActivate: [learnerGuard],
+    loadComponent: () =>
+      import('./features/simulation/simulation-list.page').then((m) => m.SimulationListPage),
+  },
+  {
+    path: 'simulation/:id',
+    title: 'Simulation',
+    canActivate: [learnerGuard],
+    loadComponent: () =>
+      import('./features/simulation/simulation.page').then((m) => m.SimulationPage),
+  },
+
+  {
     path: 'datenschutz',
     title: 'Datenschutz',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.PrivacyPage),
