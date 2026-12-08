@@ -1,0 +1,90 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Grundlagen/Tokens" />
+
+# Design Tokens
+
+Definiert in `packages/ui/src/styles/tokens.css` als Tailwind-Theme (`@theme`) und CSS-Variablen.
+
+## Semantische Farben
+
+<ColorPalette>
+  <ColorItem
+    title="Hintergrund / Fläche"
+    subtitle="bg, surface, surface-muted"
+    colors={{
+      bg: 'var(--color-bg)',
+      surface: 'var(--color-surface)',
+      muted: 'var(--color-surface-muted)',
+    }}
+  />
+  <ColorItem
+    title="Text"
+    subtitle="fg, fg-muted, fg-subtle"
+    colors={{
+      fg: 'var(--color-fg)',
+      muted: 'var(--color-fg-muted)',
+      subtle: 'var(--color-fg-subtle)',
+    }}
+  />
+  <ColorItem
+    title="Primär"
+    subtitle="primary, primary-hover, primary-soft"
+    colors={{
+      primary: 'var(--color-primary)',
+      hover: 'var(--color-primary-hover)',
+      soft: 'var(--color-primary-soft)',
+    }}
+  />
+  <ColorItem
+    title="Zustände"
+    subtitle="success, warning, danger"
+    colors={{
+      success: 'var(--color-success)',
+      warning: 'var(--color-warning)',
+      danger: 'var(--color-danger)',
+    }}
+  />
+</ColorPalette>
+
+## Inhaltsbereiche
+
+<ColorPalette>
+  <ColorItem
+    title="AHS"
+    subtitle="AG · FA · AN · WS"
+    colors={{
+      AG: 'var(--color-area-ag)',
+      FA: 'var(--color-area-fa)',
+      AN: 'var(--color-area-an)',
+      WS: 'var(--color-area-ws)',
+    }}
+  />
+  <ColorItem
+    title="Weitere"
+    subtitle="BHS · Unterstufe"
+    colors={{ BHS: 'var(--color-area-bhs)', SEK1: 'var(--color-area-sek1)' }}
+  />
+</ColorPalette>
+
+**Regel:** Bereichsfarben kennzeichnen nur (Badge, Überschrift, Graph). Weißer Text auf Bereichsfarbe hat ≥ 4,5 : 1 Kontrast.
+
+## Typografie
+
+<Typeset
+  fontSizes={['0.75rem', '0.875rem', '1rem', '1.125rem', '1.25rem', '1.5rem', '1.875rem']}
+  fontFamily="var(--font-sans)"
+  sampleText="Berechnen Sie die Steigung k der linearen Funktion f."
+/>
+
+Fließtext: 16 px, Zeilenhöhe 1,6–1,7, maximal 72 Zeichen pro Zeile (`.mmp-prose`).
+
+## Radien, Schatten, Bewegung
+
+| Token                                   | Wert         | Verwendung             |
+| --------------------------------------- | ------------ | ---------------------- |
+| `--radius-md`                           | 0,5 rem      | Buttons, Eingabefelder |
+| `--radius-lg`                           | 0,75 rem     | Karten                 |
+| `--shadow-card`                         | dezent       | Karten                 |
+| `--shadow-raised`                       | stärker      | Dialoge, Toasts        |
+| `--duration-fast` / `--duration-normal` | 120 / 200 ms | Hover / Einblenden     |

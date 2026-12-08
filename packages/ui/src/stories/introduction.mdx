@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Einführung" />
+
+# Design-System MatheMaturaPilot
+
+**Ruhig, klar, motivierend – nicht verspielt.** Die App begleitet Jugendliche bei einer Prüfung, die ihnen wichtig ist.
+Das Design-System soll Konzentration fördern, lange Texte und Formeln gut lesbar machen und auf dem Handy genauso funktionieren wie am Laptop.
+
+## Grundregeln
+
+1. **Mobile first.** Jede Komponente funktioniert ab 320 px Breite; Touch-Ziele sind mindestens 40 × 40 px.
+2. **Nur semantische Tokens verwenden:** `bg-surface`, `text-fg`, `text-fg-muted`, `border-border`, `bg-primary` …
+   Rohpaletten (`brand-600`, `ink-200`) sind für das Design-System selbst reserviert.
+3. **Farbe nie allein:** Inhaltsbereiche immer mit Kürzel (AG/FA/AN/WS), Auswertungen mit Text und Symbol (✓ ✗ ◐).
+4. **Native Elemente zuerst:** `<button>`, `<input>`, `<dialog>`, `<select>` – Tastatur und Screenreader funktionieren dann von selbst.
+5. **Sichtbarer Fokus** ist Pflicht und wird global gesetzt. Nie `outline: none` ohne Ersatz.
+6. **Sprache:** Deutsch (Österreich), Du-Form in der App, **Sie-Form in Aufgabenstellungen** (wie bei der SRDP).
+7. **Bewegung sparsam:** Animationen ≤ 200 ms; `prefers-reduced-motion` wird respektiert.
+
+## Hell- und Dunkelmodus
+
+Der Modus wird über die Klasse `.dark` am `<html>`-Element gesteuert (Umschalter oben in der Toolbar).
+Alle semantischen Tokens wechseln automatisch; Komponenten brauchen keine `dark:`-Varianten.
+
+## Einbindung
+
+```css
+/* apps/web/src/styles.css */
+@import 'tailwindcss';
+@import '@mmp/ui/styles/index.css';
+@source '../../../packages/ui/src';
+```
+
+```ts
+import { Button, Card, TaskCard, MultipleChoice } from '@mmp/ui';
+```
+
+## Barrierefreiheit
+
+Jede Story wird mit dem **a11y-Addon** (axe) geprüft – Verstöße werden als Fehler angezeigt (Panel „Accessibility“).
+Zielniveau: **WCAG 2.2 AA**.

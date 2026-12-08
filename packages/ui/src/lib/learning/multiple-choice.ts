@@ -1,0 +1,78 @@
+import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { MarkdownMath } from './math-render';
+import {
+  type ChoiceOption,
+  type OptionFeedback,
+  feedbackClass,
+  feedbackLabel,
+} from './answer-feedback';
+import { uniqueId } from '../util/cx';
+
+/**
+ * Multiple Choice im SRDP-Format („1 aus 6“ = Radio-Buttons, „2 aus 5“ = Checkboxen).
+ * Bei `select > 1` lassen sich nicht mehr als `select` Optionen ankreuzen.
+ */
+@Component({
+  selector: 'mmp-multiple-choice',
+  imports: [MarkdownMath],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <fieldset>
+      <legend class="mb-2 text-sm text-fg-muted">
+        {{
+          select() === 1
+            ? 'Kreuzen Sie die zutreffende Aussage an.'
+            : 'Kreuzen Sie die ' + selectWord() + ' zutreffenden Aussagen an.'
+        }}
+        <span class="sr-only">{{ selected().length }} von {{ select() }} ausgewählt.</span>
+      </legend>
+      <ul class="space-y-2">
+        @for (option of options(); track option.id) {
+          @let fb = feedback()?.[option.id] ?? null;
+          <li>
+            <label
+              class="flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors"
+              [class]="optionClass(fb)"
+            >
+              <input
+                [type]="select() === 1 ? 'radio' : 'checkbox'"
+                [name]="name"
+                [checked]="selected().includes(option.id)"
+                [disabled]="
+                  disabled() ||
+                  (!selected().includes(option.id) && select() > 1 && selected().length >= select())
+                "
+                (change)="toggle(option.id)"
+                class="mt-1 size-5 shrink-0 accent-[var(--color-primary)]"
+              />
+              <mmp-markdown [content]="option.text" class="flex-1" />
+              @if (fb) {
+                <span class="text-sm font-medium">{{ label(fb) }}</span>
+              }
+            </label>
+          </li>
+        }
+      </ul>
+    </fieldset>
+  `,
+})
+export class MultipleChoice {
+  readonly options = input.required<readonly ChoiceOption[]>();
+  readonly select = input(1);
+  readonly disabled = input(false);
+  readonly feedback = input<Readonly<Record<string, OptionFeedback>> | null>(null);
+  readonly selected = model<readonly string[]>([]);
+
+  protected readonly name = uniqueId('mmp-mc');
+  protected readonly selectWord = computed(
+    () => ['', 'eine', 'beiden', 'drei', 'vier'][this.select()] ?? String(this.select()),
+  );
+  protected readonly optionClass = feedbackClass;
+  protected readonly label = feedbackLabel;
+
+  protected toggle(id: string): void {
+    if (this.select() === 1) return this.selected.set([id]);
+    const current = this.selected();
+    this.selected.set(current.includes(id) ? current.filter((x) => x !== id) : [...current, id]);
+  }
+}

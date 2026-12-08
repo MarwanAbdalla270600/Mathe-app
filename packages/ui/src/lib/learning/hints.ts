@@ -1,0 +1,87 @@
+import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
+import { MarkdownMath } from './math-render';
+
+/**
+ * Gestufte Hilfen: Hinweis 1 → Hinweis 2 → Lösungsweg. Jede Stufe wird bewusst angefordert,
+ * weil benutzte Hinweise in die Kompetenzschätzung einfließen.
+ */
+@Component({
+  selector: 'mmp-hint-box',
+  imports: [MarkdownMath],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @for (hint of visible(); track $index) {
+      <div
+        class="mb-2 animate-slide-up rounded-md border-l-4 border-warning bg-warning-soft p-3"
+        role="note"
+      >
+        <p class="mb-1 text-sm font-semibold text-warning">Hinweis {{ $index + 1 }}</p>
+        <mmp-markdown [content]="hint" />
+      </div>
+    }
+    @if (revealed() < hints().length) {
+      <button
+        type="button"
+        class="text-sm font-medium text-primary underline underline-offset-2"
+        (click)="revealed.set(revealed() + 1)"
+        [disabled]="disabled()"
+      >
+        {{ revealed() === 0 ? 'Ich brauche einen Hinweis' : 'Nächster Hinweis' }}
+      </button>
+    }
+  `,
+  host: { class: 'block', 'aria-live': 'polite' },
+})
+export class HintBox {
+  readonly hints = input.required<readonly string[]>();
+  readonly disabled = input(false);
+  readonly revealed = model(0);
+  protected readonly visible = computed(() => this.hints().slice(0, this.revealed()));
+}
+
+/** Lösungsweg Schritt für Schritt aufdecken (Absätze bzw. abgesetzte Formeln = Schritte). */
+@Component({
+  selector: 'mmp-solution-steps',
+  imports: [MarkdownMath],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="rounded-md border border-border bg-surface-muted p-4">
+      <p class="mb-2 font-semibold">Lösungsweg</p>
+      <ol class="space-y-2">
+        @for (step of steps().slice(0, shown()); track $index) {
+          <li class="animate-fade-in"><mmp-markdown [content]="step" /></li>
+        }
+      </ol>
+      <div class="mt-3 flex gap-3 text-sm">
+        @if (shown() < steps().length) {
+          <button
+            type="button"
+            class="font-medium text-primary underline"
+            (click)="shown.set(shown() + 1)"
+          >
+            Nächster Schritt
+          </button>
+          <button type="button" class="text-fg-muted underline" (click)="shown.set(steps().length)">
+            Alles zeigen
+          </button>
+        }
+      </div>
+    </div>
+  `,
+  host: { class: 'block' },
+})
+export class SolutionSteps {
+  readonly solution = input.required<string>();
+  readonly stepwise = input(true);
+  protected readonly steps = computed(() =>
+    this.solution()
+      .split(/\n\s*\n|(?=\$\$)/)
+      .map((s) => s.trim())
+      .filter(Boolean),
+  );
+  protected readonly shown = signal(1);
+
+  constructor() {
+    if (!this.stepwise()) this.shown.set(Number.MAX_SAFE_INTEGER);
+  }
+}

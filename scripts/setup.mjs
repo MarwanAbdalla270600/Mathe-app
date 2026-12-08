@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Einmaliges lokales Setup: `pnpm setup` – danach `pnpm dev`.
+// Einmaliges lokales Setup: `pnpm run setup` – danach `pnpm dev`.
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync } from 'node:fs';
 

@@ -1,0 +1,198 @@
+/*
+ * MatheMaturaPilot – Design Tokens
+ *
+ * Ebene 1: Rohwerte (Paletten) als Tailwind-Theme (@theme).
+ * Ebene 2: semantische Tokens als CSS-Variablen, die zwischen Hell- und Dunkelmodus wechseln.
+ * Komponenten verwenden nur semantische Tokens (bg-surface, text-fg, border-border …).
+ *
+ * Kontraste: Alle Text/Hintergrund-Paare der semantischen Ebene erfüllen WCAG 2.2 AA (≥ 4.5:1),
+ * große Schrift und UI-Komponenten ≥ 3:1.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Typografie */
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-math: 'KaTeX_Main', 'Latin Modern Math', 'STIX Two Math', serif;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.35rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.85rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.35rem;
+
+  /* Markenfarbe: ruhiges Blau (Vertrauen, Konzentration) */
+  --color-brand-50: oklch(0.97 0.015 250);
+  --color-brand-100: oklch(0.93 0.035 250);
+  --color-brand-200: oklch(0.86 0.07 250);
+  --color-brand-300: oklch(0.76 0.11 250);
+  --color-brand-400: oklch(0.66 0.14 250);
+  --color-brand-500: oklch(0.57 0.15 250);
+  --color-brand-600: oklch(0.5 0.14 252);
+  --color-brand-700: oklch(0.43 0.12 254);
+  --color-brand-800: oklch(0.36 0.1 256);
+  --color-brand-900: oklch(0.28 0.07 258);
+
+  /* Neutrale Graustufen (leicht kühl) */
+  --color-ink-0: oklch(1 0 0);
+  --color-ink-50: oklch(0.985 0.002 250);
+  --color-ink-100: oklch(0.965 0.004 250);
+  --color-ink-200: oklch(0.92 0.006 250);
+  --color-ink-300: oklch(0.86 0.008 250);
+  --color-ink-400: oklch(0.7 0.012 250);
+  --color-ink-500: oklch(0.55 0.014 250);
+  --color-ink-600: oklch(0.45 0.014 250);
+  --color-ink-700: oklch(0.37 0.014 250);
+  --color-ink-800: oklch(0.27 0.012 250);
+  --color-ink-900: oklch(0.2 0.01 250);
+  --color-ink-950: oklch(0.15 0.008 250);
+
+  /* Zustandsfarben */
+  --color-success-500: oklch(0.6 0.13 155);
+  --color-success-700: oklch(0.45 0.11 155);
+  --color-warning-500: oklch(0.75 0.15 75);
+  --color-warning-700: oklch(0.5 0.12 60);
+  --color-danger-500: oklch(0.6 0.19 25);
+  --color-danger-700: oklch(0.48 0.17 25);
+
+  /* Inhaltsbereiche – je eine Farbe, unterscheidbar auch bei Farbfehlsichtigkeit (zusätzlich immer Kürzel anzeigen) */
+  --color-area-ag: oklch(0.5 0.14 255); /* Algebra & Geometrie – Blau */
+  --color-area-fa: oklch(0.5 0.11 165); /* Funktionale Abhängigkeiten – Grün-Türkis */
+  --color-area-an: oklch(0.52 0.15 40); /* Analysis – Orange-Rot */
+  --color-area-ws: oklch(0.5 0.15 315); /* Wahrscheinlichkeit & Statistik – Violett */
+  --color-area-bhs: oklch(0.5 0.1 200); /* Angewandte Mathematik (BHS) – Petrol */
+  --color-area-sek1: oklch(0.5 0.06 90); /* Unterstufe – Oliv */
+
+  /* Semantische Tokens (werden unten je Modus gesetzt) */
+  --color-bg: var(--mmp-bg);
+  --color-surface: var(--mmp-surface);
+  --color-surface-muted: var(--mmp-surface-muted);
+  --color-surface-raised: var(--mmp-surface-raised);
+  --color-fg: var(--mmp-fg);
+  --color-fg-muted: var(--mmp-fg-muted);
+  --color-fg-subtle: var(--mmp-fg-subtle);
+  --color-border: var(--mmp-border);
+  --color-border-strong: var(--mmp-border-strong);
+  --color-primary: var(--mmp-primary);
+  --color-primary-hover: var(--mmp-primary-hover);
+  --color-primary-fg: var(--mmp-primary-fg);
+  --color-primary-soft: var(--mmp-primary-soft);
+  --color-focus: var(--mmp-focus);
+  --color-success: var(--mmp-success);
+  --color-success-soft: var(--mmp-success-soft);
+  --color-warning: var(--mmp-warning);
+  --color-warning-soft: var(--mmp-warning-soft);
+  --color-danger: var(--mmp-danger);
+  --color-danger-soft: var(--mmp-danger-soft);
+
+  /* Abstände folgen der Tailwind-Basis (0.25rem); Radien und Schatten */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.08);
+  --shadow-raised: 0 4px 12px oklch(0 0 0 / 0.1), 0 2px 4px oklch(0 0 0 / 0.06);
+
+  /* Breakpoints (Mobile first) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  /* Animationen – kurz und ruhig */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --animate-fade-in: fade-in var(--duration-normal) var(--ease-standard);
+  --animate-slide-up: slide-up var(--duration-normal) var(--ease-standard);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Hellmodus (Standard) */
+:root {
+  color-scheme: light;
+  --mmp-bg: var(--color-ink-50);
+  --mmp-surface: var(--color-ink-0);
+  --mmp-surface-muted: var(--color-ink-100);
+  --mmp-surface-raised: var(--color-ink-0);
+  --mmp-fg: var(--color-ink-900);
+  --mmp-fg-muted: var(--color-ink-600);
+  --mmp-fg-subtle: var(--color-ink-500);
+  --mmp-border: var(--color-ink-200);
+  --mmp-border-strong: var(--color-ink-400);
+  --mmp-primary: var(--color-brand-600);
+  --mmp-primary-hover: var(--color-brand-700);
+  --mmp-primary-fg: var(--color-ink-0);
+  --mmp-primary-soft: var(--color-brand-50);
+  --mmp-focus: var(--color-brand-500);
+  --mmp-success: var(--color-success-700);
+  --mmp-success-soft: oklch(0.96 0.03 155);
+  --mmp-warning: var(--color-warning-700);
+  --mmp-warning-soft: oklch(0.97 0.04 85);
+  --mmp-danger: var(--color-danger-700);
+  --mmp-danger-soft: oklch(0.96 0.025 25);
+}
+
+/* Dunkelmodus: explizit per Klasse .dark … */
+:root.dark {
+  color-scheme: dark;
+  --mmp-bg: var(--color-ink-950);
+  --mmp-surface: var(--color-ink-900);
+  --mmp-surface-muted: var(--color-ink-800);
+  --mmp-surface-raised: var(--color-ink-800);
+  --mmp-fg: var(--color-ink-50);
+  --mmp-fg-muted: var(--color-ink-300);
+  --mmp-fg-subtle: var(--color-ink-400);
+  --mmp-border: var(--color-ink-700);
+  --mmp-border-strong: var(--color-ink-500);
+  --mmp-primary: var(--color-brand-300);
+  --mmp-primary-hover: var(--color-brand-200);
+  --mmp-primary-fg: var(--color-ink-950);
+  --mmp-primary-soft: oklch(0.3 0.06 255);
+  --mmp-focus: var(--color-brand-300);
+  --mmp-success: oklch(0.78 0.13 155);
+  --mmp-success-soft: oklch(0.3 0.05 155);
+  --mmp-warning: oklch(0.83 0.13 80);
+  --mmp-warning-soft: oklch(0.32 0.05 75);
+  --mmp-danger: oklch(0.75 0.14 25);
+  --mmp-danger-soft: oklch(0.3 0.06 25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -13,7 +13,7 @@ Lernplattform für die **österreichische Mathematik-Matura**: AHS (Reifeprüfun
 Voraussetzungen: **Node.js ≥ 24**, **pnpm 12** (`npm i -g pnpm`), **Docker** (für Postgres und Mailpit).
 
 ```bash
-pnpm setup   # .env anlegen, Abhängigkeiten installieren, Postgres + Mailpit starten, alles bauen
+pnpm run setup   # .env anlegen, Abhängigkeiten installieren, Postgres + Mailpit starten, alles bauen
 pnpm dev     # Web, API und Pakete im Watch-Modus
 ```
 
@@ -40,7 +40,7 @@ packages/
   content/      Aufgaben als YAML, Content-Schema und Validator
   config/       Gemeinsame TypeScript- und ESLint-Konfiguration
   testing/      Test-Utilities und Fixtures
-  ui/           Design-System + Storybook (Schritt 3)
+  ui/           Design-System: Tokens, Angular-Komponenten, Storybook
 infra/
   docker/       docker-compose, Dockerfiles, nginx
   ci/           CI/CD-Doku (Workflows unter .github/workflows)

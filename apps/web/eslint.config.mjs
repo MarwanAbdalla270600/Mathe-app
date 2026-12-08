@@ -10,6 +10,8 @@ export default defineConfig(
     extends: [...angular.configs.tsRecommended],
     rules: {
       // Angular-Komponenten ohne Logik sind legitim (Dekorator trägt die Bedeutung).
+      // `output<void>()` ist das Angular-Muster für Ereignisse ohne Nutzdaten.
+      '@typescript-eslint/no-invalid-void-type': 'off',
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
       '@angular-eslint/component-selector': [
         'error',
