@@ -19,7 +19,13 @@ try {
   console.error('⚠ Docker nicht erreichbar – Postgres und Mailpit bitte manuell starten.');
 }
 run('pnpm build');
+try {
+  run('pnpm db:setup');
+} catch {
+  console.error('⚠ Migration/Seed fehlgeschlagen – läuft Postgres? Danach: pnpm db:setup');
+}
 console.warn('\n✓ Fertig. Starte alles mit:  pnpm dev');
 console.warn('  Web:     http://localhost:4200');
 console.warn('  API:     http://localhost:3000/docs');
 console.warn('  Mailpit: http://localhost:8025');
+console.warn('  Demo-Login: schueler@demo.mathematurapilot.at / Matura-Demo-2026');

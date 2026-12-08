@@ -1,0 +1,21 @@
+import { loadEnv } from '../config/env.js';
+import { createContainer } from '../container.js';
+import { createLogger } from '../shared/logging/logger.js';
+import { createMemoryMailer } from '../shared/mail/mailer.js';
+import { seedCurriculum } from './seed/curriculum.js';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD, seedDemoAccounts } from './seed/demo-accounts.js';
+
+/** Idempotentes Seeding: Kompetenzkataloge, Aufgaben und Demo-Konten. `pnpm db:seed` */
+const env = loadEnv();
+const logger = createLogger({ ...env, LOG_LEVEL: 'warn' });
+const container = createContainer(env, logger, { mailer: createMemoryMailer() });
+
+try {
+  const competenceCount = await seedCurriculum(container.db);
+  console.warn(`✓ ${competenceCount} Kompetenzen eingespielt`);
+  const created = await seedDemoAccounts(container.db, container.auth);
+  console.warn(`✓ Demo-Konten bereit (${created.length} neu). Passwort für alle: ${DEMO_PASSWORD}`);
+  for (const a of DEMO_ACCOUNTS) console.warn(`   ${a.role.padEnd(8)} ${a.email}`);
+} finally {
+  await container.database.close();
+}

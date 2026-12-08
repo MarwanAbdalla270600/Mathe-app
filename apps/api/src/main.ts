@@ -1,20 +1,22 @@
 import { serve } from '@hono/node-server';
-import { createDatabase } from '@mmp/db';
 import { createApp } from './app.js';
 import { loadEnv } from './config/env.js';
+import { createContainer } from './container.js';
 import { createLogger } from './shared/logging/logger.js';
 
 const env = loadEnv();
 const logger = createLogger(env);
-const database = createDatabase(env.DATABASE_URL);
+const container = createContainer(env, logger);
 
 const app = createApp({
   env,
   logger,
+  auth: container.auth,
+  modules: container.routes,
   health: {
     version: process.env['npm_package_version'] ?? '0.0.0',
     startedAt: new Date(),
-    checks: { database: () => database.ping() },
+    checks: { database: () => container.database.ping() },
   },
 });
 
@@ -25,7 +27,7 @@ const server = serve({ fetch: app.fetch, port: env.API_PORT }, ({ port }) => {
 const shutdown = (signal: string) => {
   logger.info({ signal }, 'Fahre herunter …');
   server.close(async () => {
-    await database.close();
+    await container.database.close();
     process.exit(0);
   });
 };

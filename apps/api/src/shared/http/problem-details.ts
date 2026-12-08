@@ -7,9 +7,9 @@ import type { Logger } from '../logging/logger.js';
 
 const PROBLEM_BASE = 'https://mathematurapilot.at/probleme';
 
-export const problem = (
+export const problem = <S extends ContentfulStatusCode>(
   c: Context,
-  status: ContentfulStatusCode,
+  status: S,
   slug: string,
   title: string,
   extra: Partial<Omit<ProblemDetails, 'status' | 'title' | 'type'>> = {},
@@ -21,7 +21,7 @@ export const problem = (
     instance: c.req.path,
     ...extra,
   };
-  return c.body(JSON.stringify(body), status, { 'Content-Type': 'application/problem+json' });
+  return c.json(body, status, { 'Content-Type': 'application/problem+json' });
 };
 
 export const validationProblem = (c: Context, error: ZodError) =>

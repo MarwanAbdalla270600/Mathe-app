@@ -27,6 +27,18 @@ pnpm dev     # Web, API und Pakete im Watch-Modus
 
 Alles in Containern: `docker compose -f infra/docker/docker-compose.yml --profile apps up --build`
 
+### Demo-Konten (nach `pnpm db:seed`)
+
+Passwort für alle: `Matura-Demo-2026`
+
+| Rolle                         | E-Mail                               |
+| ----------------------------- | ------------------------------------ |
+| Schüler:in (AHS, 8. Klasse)   | `schueler@demo.mathematurapilot.at`  |
+| Schüler:in (HTL, 5. Jahrgang) | `htl@demo.mathematurapilot.at`       |
+| Lehrkraft                     | `lehrer@demo.mathematurapilot.at`    |
+| Redaktion                     | `redaktion@demo.mathematurapilot.at` |
+| Admin                         | `admin@demo.mathematurapilot.at`     |
+
 ## Projektstruktur
 
 ```

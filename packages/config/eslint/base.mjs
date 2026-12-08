@@ -20,6 +20,8 @@ export const base = tseslint.config(
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      // Erlaubt, wo eine Invariante außerhalb des Typsystems garantiert ist (z. B. `c.get('user')!` hinter requireAuth).
+      '@typescript-eslint/no-non-null-assertion': 'off',
       eqeqeq: ['error', 'always'],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
