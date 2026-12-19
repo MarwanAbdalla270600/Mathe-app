@@ -267,6 +267,16 @@ const figureSchema = <N extends NumSchema>(num: N) =>
       caption: z.string().optional(),
     }),
     z.object({
+      kind: z.literal('histogram'),
+      /** Klassen [from, to) mit Rechteckshöhe; Breiten dürfen verschieden sein */
+      classes: z.array(z.object({ from: num, to: num, height: num })).min(1),
+      xLabel: z.string().optional(),
+      yLabel: z.string().optional(),
+      yMax: num.optional(),
+      description: z.string().min(10),
+      caption: z.string().optional(),
+    }),
+    z.object({
       kind: z.literal('diagram'),
       /** Sichtbarer Ausschnitt in Weltkoordinaten: [xmin, xmax] und [ymin, ymax] */
       xRange: z.tuple([num, num]),

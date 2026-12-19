@@ -349,6 +349,161 @@ export class BoxPlot {
   protected fmt = (n: number): string => this.i18n.number(n, { maximumFractionDigits: 3 });
 }
 
+/* ------------------------------------------------------------------ Histogramm */
+
+export interface HistogramClass {
+  readonly from: number;
+  readonly to: number;
+  /** Höhe des Rechtecks (je nach Aufgabe Häufigkeit oder Häufigkeitsdichte) */
+  readonly height: number;
+}
+
+const HG_W = 480;
+const HG_H = 260;
+const HG_LEFT = 48;
+const HG_RIGHT = 16;
+const HG_TOP = 14;
+const HG_BOTTOM = 40;
+
+/** Histogramm mit beliebigen (auch ungleich breiten) Klassen. */
+@Component({
+  selector: 'mmp-histogram',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <figure>
+      <svg
+        [attr.viewBox]="'0 0 ' + width + ' ' + height"
+        class="w-full max-w-xl rounded-md border border-border bg-surface"
+        role="img"
+        [attr.aria-label]="description()"
+      >
+        <g aria-hidden="true">
+          @for (t of yTicks(); track t) {
+            <line
+              [attr.x1]="left"
+              [attr.x2]="width - right"
+              [attr.y1]="sy(t)"
+              [attr.y2]="sy(t)"
+              stroke="var(--color-border)"
+              stroke-width="0.6"
+            />
+            <text
+              [attr.x]="left - 6"
+              [attr.y]="sy(t) + 3"
+              text-anchor="end"
+              class="fill-fg-muted text-[10px]"
+            >
+              {{ fmt(t) }}
+            </text>
+          }
+          @for (c of classes(); track $index) {
+            <rect
+              [attr.x]="sx(c.from)"
+              [attr.y]="sy(c.height)"
+              [attr.width]="sx(c.to) - sx(c.from)"
+              [attr.height]="sy(0) - sy(c.height)"
+              fill="var(--color-primary-soft)"
+              stroke="var(--color-primary)"
+              stroke-width="1.4"
+            />
+          }
+          @for (t of xTicks(); track t) {
+            <line
+              [attr.x1]="sx(t)"
+              [attr.x2]="sx(t)"
+              [attr.y1]="sy(0)"
+              [attr.y2]="sy(0) + 4"
+              stroke="var(--color-fg-muted)"
+            />
+            <text
+              [attr.x]="sx(t)"
+              [attr.y]="sy(0) + 16"
+              text-anchor="middle"
+              class="fill-fg-muted text-[10px]"
+            >
+              {{ fmt(t) }}
+            </text>
+          }
+          <line
+            [attr.x1]="left"
+            [attr.x2]="width - right"
+            [attr.y1]="sy(0)"
+            [attr.y2]="sy(0)"
+            stroke="var(--color-fg-muted)"
+          />
+          <line
+            [attr.x1]="left"
+            [attr.x2]="left"
+            [attr.y1]="top"
+            [attr.y2]="sy(0)"
+            stroke="var(--color-fg-muted)"
+          />
+          @if (xLabel()) {
+            <text
+              [attr.x]="width - right"
+              [attr.y]="height - 6"
+              text-anchor="end"
+              class="fill-fg-muted text-[10px]"
+            >
+              {{ xLabel() }}
+            </text>
+          }
+          @if (yLabel()) {
+            <text [attr.x]="left + 4" [attr.y]="top + 8" class="fill-fg-muted text-[10px]">
+              {{ yLabel() }}
+            </text>
+          }
+        </g>
+      </svg>
+      @if (caption()) {
+        <figcaption class="mt-1 text-sm text-fg-muted">{{ caption() }}</figcaption>
+      }
+    </figure>
+  `,
+})
+export class Histogram {
+  readonly classes = input.required<readonly HistogramClass[]>();
+  readonly xLabel = input<string>();
+  readonly yLabel = input<string>();
+  /** Obergrenze der y-Achse (sonst etwas über dem höchsten Rechteck) */
+  readonly yMax = input<number>();
+  readonly description = input.required<string>();
+  readonly caption = input<string>();
+  private readonly i18n = inject(I18n);
+
+  protected readonly width = HG_W;
+  protected readonly height = HG_H;
+  protected readonly left = HG_LEFT;
+  protected readonly right = HG_RIGHT;
+  protected readonly top = HG_TOP;
+  private readonly xRange = computed((): [number, number] => {
+    const c = this.classes();
+    return [Math.min(...c.map((k) => k.from)), Math.max(...c.map((k) => k.to))];
+  });
+  private readonly top_ = computed(() => {
+    const max = Math.max(...this.classes().map((k) => k.height));
+    return this.yMax() ?? max + niceStep(max * 1.2) * 2;
+  });
+  protected sx = (v: number): number => {
+    const [a, b] = this.xRange();
+    return HG_LEFT + ((v - a) / (b - a)) * (HG_W - HG_LEFT - HG_RIGHT);
+  };
+  protected sy = (v: number): number =>
+    HG_H - HG_BOTTOM - (v / this.top_()) * (HG_H - HG_BOTTOM - HG_TOP);
+  /** Klassengrenzen als x-Beschriftung */
+  protected readonly xTicks = computed(() => [
+    ...new Set(this.classes().flatMap((k) => [k.from, k.to])),
+  ]);
+  protected readonly yTicks = computed(() => {
+    const top = this.top_();
+    const step = niceStep(top * 2);
+    const out: number[] = [];
+    for (let t = 0; t <= top + 1e-9; t += step) out.push(Number(t.toFixed(10)));
+    return out;
+  });
+  protected fmt = (n: number): string => this.i18n.number(n, { maximumFractionDigits: 3 });
+}
+
 /** „Schöne“ Rasterweite für etwa zehn Teilstriche */
 export const niceStep = (range: number): number => {
   const raw = range / 10;

@@ -132,6 +132,15 @@ export const FigureDtoSchema = z
       caption: z.string().optional(),
     }),
     z.object({
+      kind: z.literal('histogram'),
+      classes: z.array(z.object({ from: z.number(), to: z.number(), height: z.number() })),
+      xLabel: z.string().optional(),
+      yLabel: z.string().optional(),
+      yMax: z.number().optional(),
+      description: z.string(),
+      caption: z.string().optional(),
+    }),
+    z.object({
       kind: z.literal('diagram'),
       xRange: z.tuple([z.number(), z.number()]),
       yRange: z.tuple([z.number(), z.number()]),

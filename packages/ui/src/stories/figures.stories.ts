@@ -1,9 +1,11 @@
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
-import { BoxPlot, Diagram, FunctionPlot, TreeDiagram } from '../index';
+import { BoxPlot, Diagram, FunctionPlot, Histogram, TreeDiagram } from '../index';
 
 const meta: Meta = {
   title: 'Lernen/Abbildungen',
-  decorators: [moduleMetadata({ imports: [BoxPlot, Diagram, FunctionPlot, TreeDiagram] })],
+  decorators: [
+    moduleMetadata({ imports: [BoxPlot, Diagram, FunctionPlot, Histogram, TreeDiagram] }),
+  ],
 };
 export default meta;
 type Story = StoryObj;
@@ -146,5 +148,18 @@ export const NormalverteilungMitFlaeche: Story = {
       ],
     },
     template: `<mmp-function-plot [functions]="functions" [xRange]="[40, 160]" [yRange]="[0, 0.03]" yLabel="f(x)" description="Glockenkurve mit μ = 100 und σ = 15; die Fläche zwischen 85 und 115 ist schraffiert." />`,
+  }),
+};
+
+export const HistogrammUngleicheKlassen: Story = {
+  render: () => ({
+    props: {
+      classes: [
+        { from: 80, to: 90, height: 0.5 },
+        { from: 90, to: 100, height: 1.5 },
+        { from: 100, to: 120, height: 1.5 },
+      ],
+    },
+    template: `<mmp-histogram [classes]="classes" xLabel="mg Vitamin C pro 100 g" description="Histogramm mit Klassen 80–90 (Höhe 0,5), 90–100 (Höhe 1,5) und 100–120 (Höhe 1,5)." />`,
   }),
 };

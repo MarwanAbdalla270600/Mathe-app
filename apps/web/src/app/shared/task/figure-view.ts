@@ -3,6 +3,7 @@ import type { FigureDto } from '@mmp/contracts';
 import {
   BarChart,
   BoxPlot,
+  Histogram,
   DataTable,
   Diagram,
   FunctionPlot,
@@ -36,7 +37,7 @@ const COLORS = [
 /** Rendert eine Abbildung aus dem Aufgaben-Dokument (Graph, Tabelle, Diagramm, Baum, Boxplot, Zeichnung). */
 @Component({
   selector: 'mmp-figure-view',
-  imports: [FunctionPlot, BarChart, DataTable, TreeDiagram, BoxPlot, Diagram],
+  imports: [FunctionPlot, BarChart, DataTable, TreeDiagram, BoxPlot, Histogram, Diagram],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let f = figure();
@@ -69,6 +70,16 @@ const COLORS = [
           [range]="f.range"
           [step]="f.step"
           [unit]="f.unit"
+          [description]="f.description"
+          [caption]="f.caption"
+        />
+      }
+      @case ('histogram') {
+        <mmp-histogram
+          [classes]="f.classes"
+          [xLabel]="f.xLabel"
+          [yLabel]="f.yLabel"
+          [yMax]="f.yMax"
           [description]="f.description"
           [caption]="f.caption"
         />
