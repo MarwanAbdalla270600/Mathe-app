@@ -30,6 +30,7 @@ import { TranslatePipe } from '../i18n/i18n';
   host: { class: 'block' },
 })
 export class ProgressBar {
+  /** Anteil von 0 bis 1 (nicht Prozent) */
   readonly value = input.required<number>();
   readonly label = input.required<string>();
   readonly hideLabel = input(false);
@@ -88,6 +89,7 @@ export class ProgressBar {
   host: { class: 'inline-block' },
 })
 export class ProgressRing {
+  /** Anteil von 0 bis 1 (nicht Prozent) */
   readonly value = input.required<number>();
   readonly label = input.required<string>();
   readonly size = input(120);

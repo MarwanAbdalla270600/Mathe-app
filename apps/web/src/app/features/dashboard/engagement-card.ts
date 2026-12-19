@@ -29,7 +29,7 @@ import { EngagementApi } from '../../core/api/engagement-api';
           </div>
           <div>
             <mmp-progress-bar
-              [value]="goalPercent()"
+              [value]="goalShare()"
               [label]="'engagement.goal' | t: { done: e.today.answers, goal: e.dailyGoal }"
             />
             <a routerLink="/profil" class="mt-1 inline-block text-sm underline">{{
@@ -63,9 +63,9 @@ import { EngagementApi } from '../../core/api/engagement-api';
 export class EngagementCard {
   private readonly api = inject(EngagementApi);
   protected readonly data = resource({ loader: () => this.api.overview() });
-  protected readonly goalPercent = computed(() => {
+  protected readonly goalShare = computed(() => {
     const e = this.data.value();
-    return e ? Math.min(100, (100 * e.today.answers) / e.dailyGoal) : 0;
+    return e ? Math.min(1, e.today.answers / e.dailyGoal) : 0;
   });
   protected readonly earnedCount = computed(
     () => this.data.value()?.badges.filter((b) => b.earnedAt).length ?? 0,

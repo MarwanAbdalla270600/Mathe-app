@@ -53,7 +53,9 @@ export class RecommendationList {
         await this.router.navigate(['/simulation']);
         return;
       case 'learn':
-        await this.router.navigate(['/lernen']);
+        await this.router.navigate(
+          r.action.competence ? ['/lernen/kompetenz', r.action.competence] : ['/lernen'],
+        );
         return;
       case 'review': {
         const s = await this.practice.start({ mode: 'review', count: 5 });

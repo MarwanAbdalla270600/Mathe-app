@@ -14,6 +14,10 @@ export const stateFile = (role: keyof typeof USERS) =>
 
 /** WCAG 2.2 AA (axe-core); jede Verletzung lässt den Test scheitern. */
 export const expectAccessible = async (page: Page) => {
+  // Einblend-Animationen abwarten, sonst misst axe den Kontrast bei halber Deckkraft
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+  );
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();

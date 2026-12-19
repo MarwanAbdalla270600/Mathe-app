@@ -56,7 +56,7 @@ const STATUS: Record<
 
     <div class="mt-6 grid gap-6 md:grid-cols-[auto_1fr]">
       <div class="flex flex-col items-center gap-2">
-        <mmp-progress-ring [value]="100 * r.share" [label]="'simResult.points' | t" />
+        <mmp-progress-ring [value]="r.share" [label]="'simResult.points' | t" />
         <p class="text-center">
           <span class="block text-sm text-fg-muted">{{ 'simResult.expectedGrade' | t }}</span>
           <span class="text-3xl font-bold">{{ r.grade }}</span>
@@ -106,7 +106,7 @@ const STATUS: Record<
         @for (p of r.parts; track p.id) {
           <mmp-progress-bar
             class="mb-3 block"
-            [value]="p.max ? (100 * p.points) / p.max : 0"
+            [value]="p.max ? p.points / p.max : 0"
             [label]="p.label + ': ' + fmt(p.points) + ' / ' + fmt(p.max)"
           />
         }
@@ -115,7 +115,7 @@ const STATUS: Record<
         @for (a of r.byArea; track a.area) {
           <mmp-progress-bar
             class="mb-3 block"
-            [value]="a.max ? (100 * a.points) / a.max : 0"
+            [value]="a.max ? a.points / a.max : 0"
             [label]="a.area + ': ' + fmt(a.points) + ' / ' + fmt(a.max)"
           />
         }

@@ -28,7 +28,7 @@ interface NavItem {
             aria-hidden="true"
             >∫</span
           >
-          <span>MatheMaturaPilot</span>
+          <span class="sr-only sm:not-sr-only">MatheMaturaPilot</span>
         </a>
         @if (auth.isAuthenticated()) {
           <nav [attr.aria-label]="'shell.nav' | t" class="ml-4 hidden gap-1 md:flex">
@@ -43,7 +43,7 @@ interface NavItem {
             }
           </nav>
         }
-        <div class="ml-auto flex items-center gap-2">
+        <div class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
           <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
           <select
             id="lang"
@@ -55,9 +55,10 @@ interface NavItem {
             <option value="en" lang="en">EN</option>
           </select>
           <label class="sr-only" for="theme">{{ 'shell.theme' | t }}</label>
+          <!-- Auf dem Handy nur im Profil (Platz in der Kopfzeile) -->
           <select
             id="theme"
-            class="rounded-md border border-border bg-surface px-2 py-1 text-sm"
+            class="hidden rounded-md border border-border bg-surface px-2 py-1 text-sm sm:block"
             [value]="theme.preference()"
             (change)="setTheme($any($event.target).value)"
           >
@@ -68,12 +69,12 @@ interface NavItem {
           @if (auth.isAuthenticated()) {
             <a
               routerLink="/profil"
-              class="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:text-fg"
+              class="max-w-32 truncate rounded-md px-2 py-1.5 text-sm font-medium text-fg-muted hover:text-fg sm:max-w-48 sm:px-3"
               >{{ auth.me()?.name }}</a
             >
             <button
               type="button"
-              class="rounded-md px-3 py-1.5 text-sm text-fg-muted hover:text-fg"
+              class="shrink-0 rounded-md px-2 py-1.5 text-sm text-fg-muted hover:text-fg sm:px-3"
               (click)="signOut()"
             >
               {{ 'shell.signOut' | t }}

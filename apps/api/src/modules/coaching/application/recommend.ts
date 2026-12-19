@@ -76,7 +76,8 @@ export const recommend = (input: RecommendationInput, limit = 5): Recommendation
         ? `Die Voraussetzungen (${n.requires.join(', ')}) beherrschst du schon – ${n.description}.`
         : `${n.description}.`,
       competence: n.code,
-      action: { type: 'practice', competence: n.code },
+      // Neues zuerst verstehen: Theorie und Musterbeispiel, dann leichte Aufgaben (ADR-0022)
+      action: { type: 'learn', competence: n.code },
     });
   }
 

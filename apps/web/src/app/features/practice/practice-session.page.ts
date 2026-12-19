@@ -50,7 +50,7 @@ import { PracticeSubtask } from './practice-subtask';
         <h1 class="text-2xl font-bold tracking-tight">{{ 'session.done' | t }}</h1>
         <div class="mt-6 grid gap-6 md:grid-cols-[auto_1fr]">
           <mmp-progress-ring
-            [value]="sum.maxScore ? (100 * sum.score) / sum.maxScore : 0"
+            [value]="sum.maxScore ? sum.score / sum.maxScore : 0"
             [label]="'session.points' | t"
           />
           <mmp-card [heading]="'session.summary' | t">
@@ -67,7 +67,7 @@ import { PracticeSubtask } from './practice-subtask';
                   <mmp-badge class="w-20 shrink-0">{{ c.code }}</mmp-badge>
                   <mmp-progress-bar
                     class="flex-1"
-                    [value]="c.maxScore ? (100 * c.score) / c.maxScore : 0"
+                    [value]="c.maxScore ? c.score / c.maxScore : 0"
                     [label]="c.code"
                     [hideLabel]="true"
                   />
@@ -84,7 +84,7 @@ import { PracticeSubtask } from './practice-subtask';
         <div class="mb-4 flex items-center gap-4">
           <mmp-progress-bar
             class="flex-1"
-            [value]="(100 * index()) / s.tasks.length"
+            [value]="index() / s.tasks.length"
             [label]="'session.taskOf' | t: { n: index() + 1, total: s.tasks.length }"
           />
         </div>

@@ -50,13 +50,37 @@ import { RecommendationList } from './recommendation-list';
         </div>
       </mmp-card>
     } @else if (dashboard.value(); as d) {
+      @if (path.value(); as lp) {
+        <mmp-card class="mt-6 block" [heading]="'path.heading' | t">
+          @if (lp.next; as n) {
+            <div class="flex flex-wrap items-start gap-4">
+              <mmp-area-badge [code]="areaOf(n.competence)" [text]="n.competence" />
+              <div class="min-w-0 flex-1">
+                <p class="font-medium">{{ n.description }}</p>
+                <p class="mt-1 text-sm text-fg-muted">
+                  <span class="font-medium">{{ 'stage.' + n.stage | t }}:</span>
+                  {{ 'path.reason.' + n.stage | t }}
+                </p>
+              </div>
+              <a mmpButton [routerLink]="['/lernen/kompetenz', n.competence]">{{
+                'path.go' | t
+              }}</a>
+            </div>
+          } @else {
+            <p class="text-sm">{{ 'path.done' | t }}</p>
+          }
+          <mmp-progress-bar
+            class="mt-4 block"
+            [value]="lp.passCoverage"
+            [label]="'path.coverage' | t"
+          />
+          <p class="mt-2 text-sm text-fg-muted">{{ 'path.phase.' + lp.phase | t }}</p>
+        </mmp-card>
+      }
       <div class="mt-6 grid gap-6 lg:grid-cols-3">
         <mmp-card [heading]="'dashboard.readiness' | t" class="lg:col-span-1">
           <div class="flex flex-col items-center">
-            <mmp-progress-ring
-              [value]="100 * d.readiness.overall"
-              [label]="'dashboard.readiness' | t"
-            />
+            <mmp-progress-ring [value]="d.readiness.overall" [label]="'dashboard.readiness' | t" />
           </div>
           <ul class="mt-4 space-y-1 text-sm text-fg-muted">
             @for (e of d.readiness.explanation; track $index) {
@@ -69,7 +93,7 @@ import { RecommendationList } from './recommendation-list';
                 <mmp-area-badge [code]="areaCode(a.area)" [text]="a.area" />
                 <mmp-progress-bar
                   class="flex-1"
-                  [value]="100 * a.value"
+                  [value]="a.value"
                   [label]="
                     'dashboard.areaPracticed'
                       | t: { area: a.area, practiced: a.practiced, total: a.total }
@@ -139,6 +163,11 @@ export class DashboardPage {
     params: () => this.isLearner() || undefined,
     loader: () => this.api.dashboard(),
   });
+  protected readonly path = resource({
+    params: () => this.isLearner() || undefined,
+    loader: () => this.api.path(),
+  });
+  protected readonly areaOf = areaOf;
   protected readonly recommendations = resource({
     params: () => this.isLearner() || undefined,
     loader: () => this.api.recommendations(),

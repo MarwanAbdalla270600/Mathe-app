@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import type {
   DashboardDto,
+  LearningPath,
   Recommendation,
   StudyPlan,
   TutorAnswer,
@@ -18,6 +19,10 @@ export class AnalyticsApi {
   }
   recommendations(): Promise<Recommendation[]> {
     return firstValueFrom(this.http.get<Recommendation[]>('/api/v1/coaching/recommendations'));
+  }
+  /** Lernpfad (ADR-0022): Stufe je Grundkompetenz und nächster Schritt */
+  path(): Promise<LearningPath> {
+    return firstValueFrom(this.http.get<LearningPath>('/api/v1/coaching/path'));
   }
   plan(): Promise<StudyPlan> {
     return firstValueFrom(this.http.get<StudyPlan>('/api/v1/coaching/plan'));

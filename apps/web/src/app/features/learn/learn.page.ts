@@ -10,9 +10,10 @@ import { RouterLink } from '@angular/router';
 import { maturaExamFor } from '@mmp/domain';
 import { AreaBadge, type AreaCode, Badge, Card, Skeleton, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../../core/auth/auth.service';
+import { AnalyticsApi } from '../../core/api/analytics-api';
 import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
 
-/** Themenübersicht nach Lehrplan: Inhaltsbereich → Kapitel → Grundkompetenz. */
+/** Themenübersicht nach Lehrplan: Inhaltsbereich → Kapitel → Grundkompetenz, mit Lernpfad-Stufe. */
 @Component({
   selector: 'mmp-learn-page',
   imports: [TranslatePipe, RouterLink, AreaBadge, Badge, Card, Skeleton],
@@ -70,7 +71,25 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
                   @for (c of chapter.competences; track c.code) {
                     <li class="flex items-start gap-3 py-2">
                       <mmp-badge class="mt-0.5 shrink-0">{{ c.code }}</mmp-badge>
-                      <span class="flex-1 text-sm">{{ c.description }}</span>
+                      <span class="flex-1 text-sm">
+                        {{ c.description }}
+                        @if (stages().get(c.code); as st) {
+                          <span class="mt-1 flex flex-wrap gap-1">
+                            <mmp-badge [tone]="st.stage === 'sicher' ? 'success' : 'primary'">{{
+                              'stage.' + st.stage | t
+                            }}</mmp-badge>
+                            @if (st.locked) {
+                              <mmp-badge tone="warning">{{ 'learn.locked' | t }}</mmp-badge>
+                            }
+                          </span>
+                        }
+                      </span>
+                      <a
+                        [routerLink]="['/lernen/kompetenz', c.code]"
+                        class="shrink-0 text-sm font-medium text-primary underline"
+                        [attr.aria-label]="'learn.learnAria' | t: { code: c.code }"
+                        >{{ 'learn.learnLink' | t }}</a
+                      >
                       <a
                         [routerLink]="['/ueben']"
                         [queryParams]="{ kompetenz: c.code }"
@@ -94,6 +113,7 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
 export class LearnPage {
   private readonly api = inject(CurriculumApi);
   private readonly auth = inject(AuthService);
+  private readonly analytics = inject(AnalyticsApi);
   protected readonly exams: { code: ExamCode; label: string }[] = [
     { code: 'AHS_MATHEMATIK', label: 'exam.AHS_MATHEMATIK' },
     { code: 'BHS_ANGEWANDTE_MATHEMATIK', label: 'exam.BHS_ANGEWANDTE_MATHEMATIK' },
@@ -106,6 +126,19 @@ export class LearnPage {
   protected readonly catalog = resource({
     params: () => this.exam(),
     loader: ({ params }) => this.api.catalog(params),
+  });
+
+  /** Lernpfad-Stufen der eigenen Prüfung (nur für Schüler:innen, sonst leer) */
+  private readonly path = resource({
+    params: () => (this.auth.me()?.role === 'student' ? true : undefined),
+    loader: () => this.analytics.path(),
+  });
+  protected readonly stages = computed(() => {
+    const path = this.path.value();
+    const out = new Map<string, { stage: string; locked: boolean }>();
+    if (path?.exam !== this.exam()) return out;
+    for (const a of path.areas) for (const c of a.competences) out.set(c.code, c);
+    return out;
   });
 
   protected readonly filtered = computed(() => {

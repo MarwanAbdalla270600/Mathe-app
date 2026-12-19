@@ -12,6 +12,10 @@ test('Sprachumschalter wechselt auf Englisch und merkt sich die Wahl', async ({ 
   await page.getByLabel('Sprache').selectOption('en');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('maths Matura');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  // Kopfzeile darf auf dem Handy nicht überstehen (sonst zoomt der Browser heraus)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
   await page.reload();
   await expect(page.getByLabel('Language')).toHaveValue('en');
   await expect(page).toHaveTitle(/MatheMaturaPilot/);
@@ -26,12 +30,37 @@ test.describe('Schüler:in', () => {
     await expect(page).toHaveURL(/\/ueben\/sitzung\//);
     // Kein Texteingabefeld für Ergebnisse (ADR-0019)
     await expect(page.getByRole('textbox')).toHaveCount(0);
-    const options = page.getByRole('radio').or(page.getByRole('checkbox'));
-    await options.first().check();
+    // Je nach Format alles ankreuzen, was eine vollständige Antwort braucht
+    const st = page.locator('mmp-practice-subtask').first();
+    await st.locator('input, select').first().waitFor();
+    const groups = await st.locator('fieldset:has(input[type=radio])').all();
+    for (const g of groups) await g.getByRole('radio').first().check();
+    if (!groups.length && (await st.getByRole('radio').count()))
+      await st.getByRole('radio').first().check();
+    const boxes = await st.getByRole('checkbox').all();
+    for (const b of boxes.slice(0, 2)) await b.check();
+    const selects = await st.getByRole('combobox').all();
+    for (const [i, sel] of selects.entries()) await sel.selectOption({ index: i + 1 });
     await page.getByRole('button', { name: 'Antwort prüfen' }).first().click();
     await expect(page.getByRole('status').first()).toContainText(
       /Richtig!|Noch nicht richtig|Teilweise richtig/,
     );
+  });
+
+  test('lernt eine Grundkompetenz über den Lernpfad: Theorie, dann leichte Aufgaben', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Dein nächster Schritt' })).toBeVisible();
+    await page.goto('/lernen');
+    await page.getByRole('link', { name: 'AG 2.1 lernen' }).click();
+    await expect(page).toHaveURL(/\/lernen\/kompetenz\/AG%202\.1/);
+    await expect(page.getByRole('heading', { name: 'Dein Weg zu dieser Kompetenz' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Theorie: / })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Musterbeispiele' })).toBeVisible();
+    await expectAccessible(page);
+    await page.getByRole('button', { name: 'Leichte Aufgaben' }).click();
+    await expect(page).toHaveURL(/\/ueben\/sitzung\//);
   });
 
   test('sieht nur die Simulationen seines Schultyps', async ({ page }) => {
