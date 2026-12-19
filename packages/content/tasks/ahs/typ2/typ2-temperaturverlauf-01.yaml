@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: typ2-temperaturverlauf-01
-version: 1
+version: 2
 status: review
 title: Temperaturverlauf an einem Sommertag
 format: AHS_TYP_2
@@ -46,7 +46,7 @@ subtasks:
     hints:
       - 10 Uhr entspricht $t = 2$.
     typicalMistakes:
-      - match: '42'
+      - match: B
         description: $t = 10$ statt $t = 2$ eingesetzt (Uhrzeit statt Zeit ab 8 Uhr).
         hint: $t$ zählt die Stunden **ab 8 Uhr**.
     figures: []
@@ -54,20 +54,34 @@ subtasks:
     label: a
     competences:
       - FA 1.4
-    prompt: Berechnen Sie die Temperatur um 10 Uhr.
+    prompt: |-
+      Berechnen Sie die Temperatur um 10 Uhr.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '18'
-      alsoAccepted: []
-      unit: °C
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $18\text{ °C}$
+        - id: B
+          text: $42\text{ °C}$
+        - id: C
+          text: $20\text{ °C}$
+        - id: D
+          text: $16\text{ °C}$
+      correct:
+        - A
     solution: $T(2) = -0{,}5 \cdot 4 + 8 + 12 = 18$ °C
-    scoring: Ein Punkt für 18 °C.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
   - points: 1
     hints:
       - Setzen Sie $T'(t) = 0$.
       - $T'(t) = -t + 4$
     typicalMistakes:
-      - match: '20'
+      - match: D
         description: Maximaltemperatur statt Zeitpunkt angegeben.
         hint: Gefragt ist der Zeitpunkt, nicht die Temperatur.
     figures: []
@@ -75,21 +89,35 @@ subtasks:
     label: b
     competences:
       - AN 3.3
-    prompt: Berechnen Sie, nach wie vielen Stunden (ab 8 Uhr) die höchste Temperatur erreicht wird.
+    prompt: |-
+      Berechnen Sie, nach wie vielen Stunden (ab 8 Uhr) die höchste Temperatur erreicht wird.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '4'
-      alsoAccepted:
-        - t=4
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\text{nach } 8 \text{ Stunden}$
+        - id: B
+          text: $\text{nach } 2 \text{ Stunden}$
+        - id: C
+          text: $\text{nach } 4 \text{ Stunden}$
+        - id: D
+          text: $\text{nach } 20 \text{ Stunden}$
+      correct:
+        - C
     solution: >-
       $T'(t) = -t + 4 = 0 \Rightarrow t = 4$, also um 12 Uhr ($T(4) = 20$ °C). Wegen $T''(t) = -1 <
       0$ handelt es sich um ein Maximum.
-    scoring: Ein Punkt für $t = 4$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
   - points: 1
     hints:
       - $\dfrac{T(2) - T(0)}{2 - 0}$
     typicalMistakes:
-      - match: '6'
+      - match: C
         description: Absolute Änderung statt mittlerer Änderungsrate.
         hint: Dividieren Sie durch die Länge des Zeitintervalls.
     figures: []
@@ -100,13 +128,27 @@ subtasks:
     prompt: >-
       Berechnen Sie die mittlere Änderungsrate der Temperatur im Zeitintervall $[0; 2]$ (in °C pro
       Stunde).
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '3'
-      alsoAccepted: []
-      unit: °C/h
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $9\text{ °C/h}$
+        - id: B
+          text: $3\text{ °C/h}$
+        - id: C
+          text: $6\text{ °C/h}$
+        - id: D
+          text: $1{,}5\text{ °C/h}$
+      correct:
+        - B
     solution: $\dfrac{18 - 12}{2} = 3$ °C pro Stunde.
-    scoring: Ein Punkt für 3 °C/h.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
   - points: 1
     hints:
       - $T'$ ist eine momentane Änderungsrate. Welche Uhrzeit entspricht $t = 6$?
@@ -119,13 +161,27 @@ subtasks:
     prompt: >-
       Es gilt $T'(6) = -2$. Interpretieren Sie diesen Wert im gegebenen Kontext unter Angabe der
       zugehörigen Einheit.
+
+
+      Kreuzen Sie die zutreffende Interpretation an.
     response:
-      kind: open
-      sampleAnswer: Um 14 Uhr sinkt die Temperatur momentan mit einer Rate von 2 °C pro Stunde.
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Um 6 Uhr beträgt die Temperatur −2 °C.
+        - id: B
+          text: Zwischen 8 Uhr und 14 Uhr ist die Temperatur insgesamt um 2 °C gesunken.
+        - id: C
+          text: Um 14 Uhr ist es um 2 °C kälter als um 8 Uhr.
+        - id: D
+          text: Um 14 Uhr nimmt die Temperatur momentan um 2 °C pro Stunde ab.
+      correct:
+        - D
     solution: "$T'(6) = -6 + 4 = -2$: Um 14 Uhr nimmt die Temperatur momentan um 2 °C pro Stunde ab."
     scoring: >-
-      Ein Punkt für eine korrekte Deutung als momentane Abnahme der Temperatur zum richtigen
-      Zeitpunkt mit Einheit (°C pro Stunde).
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
 license:
   source: original
   license: CC-BY-SA-4.0

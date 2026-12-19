@@ -8,7 +8,7 @@ import {
 import {
   AnalyticsService,
   analyticsRoutes,
-  examOf,
+  scopeOf,
   createAnalyticsProjector,
   createDrizzleAnalyticsReadModel,
 } from './modules/analytics/index.js';
@@ -103,7 +103,8 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
   );
   const engagement = new EngagementService(createDrizzleEngagementRepository(db), clock);
   const totalAreasFor = async (userId: string) => {
-    const catalog = await analytics.competencesOf(await examOf(profiles, userId));
+    const { exam, cluster } = await scopeOf(profiles, userId);
+    const catalog = await analytics.competencesOf(exam, cluster);
     return new Set(catalog.map((c) => c.area)).size;
   };
   const practice = new PracticeService(

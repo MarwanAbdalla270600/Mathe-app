@@ -126,6 +126,7 @@ export const assessmentRoutes = (assessment: AssessmentService, profiles: Profil
         user.id,
         c.req.valid('json').blueprintId,
         await schoolType(user.id),
+        (await profiles.getMe(user.id))?.profile.bhsCluster ?? null,
       );
       return r.ok ? c.json(r.value, 201) : fail(c, r.error);
     })

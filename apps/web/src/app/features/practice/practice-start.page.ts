@@ -2,7 +2,15 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import type { StartSession } from '@mmp/contracts';
-import { maturaExamFor } from '@mmp/domain';
+import {
+  AHS_CONTENT_AREAS,
+  AHS_CONTENT_AREA_LABELS,
+  BHS_A_AREAS,
+  BHS_A_AREA_LABELS,
+  SEK1_AREAS,
+  SEK1_AREA_LABELS,
+  maturaExamFor,
+} from '@mmp/domain';
 import { AreaBadge, Button, Card } from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
 import { AuthService } from '../../core/auth/auth.service';
@@ -13,19 +21,18 @@ interface AreaChoice {
   readonly name: string;
 }
 
-const AREAS: Record<string, readonly AreaChoice[]> = {
-  AHS_MATHEMATIK: [
-    { code: 'AG', name: 'Algebra und Geometrie' },
-    { code: 'FA', name: 'Funktionale Abhängigkeiten' },
-    { code: 'AN', name: 'Analysis' },
-    { code: 'WS', name: 'Wahrscheinlichkeit und Statistik' },
-  ],
-  BHS_ANGEWANDTE_MATHEMATIK: [
-    { code: 'BHS A', name: 'Teil A – Grundkompetenzen' },
-    { code: 'BHS B', name: 'Teil B – Cluster' },
-  ],
-  SEK1: [{ code: 'SEK1', name: 'Grundlagen der Unterstufe' }],
-};
+const AHS_AREAS: readonly AreaChoice[] = AHS_CONTENT_AREAS.map((code) => ({
+  code,
+  name: AHS_CONTENT_AREA_LABELS[code],
+}));
+const BHS_A: readonly AreaChoice[] = BHS_A_AREAS.map((code) => ({
+  code,
+  name: `Teil A – ${BHS_A_AREA_LABELS[code]}`,
+}));
+const SEK1: readonly AreaChoice[] = SEK1_AREAS.map((code) => ({
+  code,
+  name: SEK1_AREA_LABELS[code],
+}));
 
 /** Einstieg ins Üben: gezielt (Kompetenz), nach Inhaltsbereich, gemischt oder im Typ-2-Format. */
 @Component({
@@ -87,7 +94,25 @@ const AREAS: Record<string, readonly AreaChoice[]> = {
           [disabled]="busy()"
           (click)="start({ mode: 'area', area: a.code })"
         >
-          <mmp-area-badge [code]="areaOf(a.code)" />
+          <mmp-area-badge [code]="areaOf(a.code)" [text]="a.code" />
+          <span class="font-medium">{{ a.name }}</span>
+        </button>
+      }
+    </div>
+
+    <h2 class="mt-8 text-xl font-semibold">Grundlagen auffrischen (Unterstufe)</h2>
+    <p class="mt-1 text-sm text-fg-muted">
+      Kurze Aufgaben aus der 5. bis 8. Schulstufe – ideal, wenn bei einem Thema Grundlagen fehlen.
+    </p>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      @for (a of sek1; track a.code) {
+        <button
+          type="button"
+          class="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 text-left shadow-[var(--shadow-card)] hover:border-primary"
+          [disabled]="busy()"
+          (click)="start({ mode: 'area', area: a.code })"
+        >
+          <mmp-area-badge code="SEK1" [text]="a.code" />
           <span class="font-medium">{{ a.name }}</span>
         </button>
       }
@@ -130,7 +155,13 @@ export class PracticeStartPage {
     const p = this.auth.me()?.profile;
     return p?.schoolType ? maturaExamFor(p.schoolType) : 'AHS_MATHEMATIK';
   });
-  protected readonly areas = computed(() => AREAS[this.exam()] ?? AREAS['AHS_MATHEMATIK']!);
+  protected readonly sek1 = SEK1;
+  protected readonly areas = computed<readonly AreaChoice[]>(() => {
+    if (this.exam() !== 'BHS_ANGEWANDTE_MATHEMATIK') return AHS_AREAS;
+    const p = this.auth.me()?.profile;
+    const cluster = p?.bhsCluster ?? p?.schoolType ?? 'HTL';
+    return [...BHS_A, { code: `B-${cluster}`, name: `Teil B – Cluster ${cluster}` }];
+  });
   protected readonly isAhs = computed(() => this.exam() === 'AHS_MATHEMATIK');
 
   protected async start(input: Partial<StartSession>): Promise<void> {

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: ws-erwartungswert-gewinnspiel-01
-version: 1
+version: 2
 status: review
 title: Erwartungswert eines Gewinnspiels
 format: AHS_TYP_1
@@ -27,6 +27,9 @@ subtasks:
 
 
       Berechnen Sie den Erwartungswert $E(X)$.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     figures:
       - kind: table
         columns:
@@ -41,9 +44,19 @@ subtasks:
             - 0,1
         caption: Wahrscheinlichkeitsverteilung von X
     response:
-      kind: math_input
-      answer: '0.2'
-      alsoAccepted: []
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $0{,}20\text{ €}$
+        - id: B
+          text: $3{,}67\text{ €}$
+        - id: C
+          text: $3{,}00\text{ €}$
+        - id: D
+          text: $-0{,}20\text{ €}$
+      correct:
+        - A
     points: 1
     hints:
       - $E(X) = \sum x_i \cdot P(X = x_i)$
@@ -51,14 +64,16 @@ subtasks:
       $$E(X) = -2 \cdot 0{,}7 + 3 \cdot 0{,}2 + 10 \cdot 0{,}1 = -1{,}4 + 0{,}6 + 1 = 0{,}2$$
 
       Im Mittel gewinnt man pro Spiel $0{,}20$ Euro.
-    scoring: Ein Punkt für $E(X) = 0{,}2$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: '3.67'
+      - match: B
         description: >-
           Gewinne ohne Gewichtung gemittelt ($(-2 + 3 + 10)/3 \approx 3{,}67$) oder Vorzeichen
           ignoriert.
         hint: Jeder Wert muss mit seiner Wahrscheinlichkeit gewichtet werden.
-      - match: '3'
+      - match: C
         description: Verlust positiv gerechnet.
         hint: Ein Verlust von 2 Euro geht als $-2$ in die Rechnung ein.
 license:

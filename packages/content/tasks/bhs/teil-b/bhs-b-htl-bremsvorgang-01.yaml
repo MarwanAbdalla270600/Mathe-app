@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: bhs-b-htl-bremsvorgang-01
+version: 1
+status: review
+title: Bremsvorgang eines Fahrzeugs
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - teil b
+  - bewegung
+  - integral
+context: >-
+  Ein Fahrzeug bremst gleichmäßig ab. Seine Geschwindigkeit wird durch $v(t) = 20 - 4t$ beschrieben
+  ($t$ in Sekunden ab Bremsbeginn, $v(t)$ in m/s).
+contextFigures:
+  - kind: function
+    functions:
+      - expr: 20-4x
+        label: v
+    points: []
+    xRange:
+      - 0
+      - 6
+    yRange:
+      - 0
+      - 22
+    yLabel: m/s
+    description: 'Fallende Gerade v: beginnt bei 20 m/s zum Zeitpunkt 0 und erreicht 0 m/s bei t = 5 s.'
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HTL 1.1
+    prompt: |-
+      Nach wie vielen Sekunden steht das Fahrzeug still?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $4$ s
+        - id: B
+          text: $5$ s
+        - id: C
+          text: $20$ s
+        - id: D
+          text: $16$ s
+      correct:
+        - B
+    points: 1
+    hints:
+      - 'Stillstand: $v(t) = 0$.'
+    solution: $20 - 4t = 0 \Rightarrow t = 5$ s
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Die Verzögerung als Zeit gelesen.
+        hint: $4$ ist die Abnahme der Geschwindigkeit pro Sekunde.
+      - match: C
+        description: Die Anfangsgeschwindigkeit als Zeit gelesen.
+        hint: Lösen Sie $v(t) = 0$.
+  - id: b
+    label: b
+    competences:
+      - B-HTL 1.1
+    prompt: |-
+      Wie lang ist der Bremsweg?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $100$ m
+        - id: B
+          text: $25$ m
+        - id: C
+          text: $50$ m
+        - id: D
+          text: $20$ m
+      correct:
+        - C
+    points: 1
+    hints:
+      - 'Der Weg ist das Integral der Geschwindigkeit: $\int_0^5 v(t)\,\mathrm{d}t$.'
+    solution: $$\int_0^5 (20 - 4t)\,\mathrm{d}t = \big[20t - 2t^2\big]_0^5 = 100 - 50 = 50 \text{ m}$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Mit konstanter Geschwindigkeit $20$ m/s gerechnet.
+        hint: Die Geschwindigkeit nimmt ab – der Weg ist die Fläche unter dem Graphen (ein Dreieck).
+  - id: c
+    label: c
+    competences:
+      - B-HTL 1.1
+    prompt: |-
+      Wie groß ist die Beschleunigung während des Bremsvorgangs?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $4$ m/s²
+        - id: B
+          text: $-20$ m/s²
+        - id: C
+          text: $20$ m/s²
+        - id: D
+          text: $-4$ m/s²
+      correct:
+        - D
+    points: 1
+    hints:
+      - $a(t) = v'(t)$
+    solution: $a(t) = v'(t) = -4$ m/s² – das negative Vorzeichen zeigt die Verzögerung.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Das Vorzeichen vergessen.
+        hint: Die Geschwindigkeit nimmt ab – die Beschleunigung ist negativ.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

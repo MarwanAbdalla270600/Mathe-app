@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: fa-funktionswert-graph-01
-version: 1
+version: 2
 status: review
 title: Funktionswert berechnen
 format: AHS_TYP_1
@@ -25,6 +25,9 @@ subtasks:
 
 
       Berechnen Sie den Funktionswert $f(3)$.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     figures:
       - kind: function
         functions:
@@ -41,23 +44,34 @@ subtasks:
           Graph der nach oben offenen Parabel f mit Scheitelpunkt (0 | −2) und Nullstellen bei x =
           −2 und x = 2.
     response:
-      kind: math_input
-      answer: '2.5'
-      alsoAccepted:
-        - \frac{5}{2}
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $0{,}25$
+        - id: B
+          text: $1{,}5$
+        - id: C
+          text: $2{,}5$
+        - id: D
+          text: $7$
+      correct:
+        - C
     points: 1
     hints:
       - Setzen Sie $x = 3$ in den Funktionsterm ein.
       - $3^2 = 9$, also $f(3) = 0{,}5 \cdot 9 - 2$.
     solution: $$f(3) = 0{,}5 \cdot 3^2 - 2 = 4{,}5 - 2 = 2{,}5$$
-    scoring: Ein Punkt für $f(3) = 2{,}5$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: '7'
+      - match: D
         description: >-
           Zuerst $0{,}5 \cdot 3$ gerechnet und dann quadriert ($1{,}5^2 \cdot \dots$) bzw. $3^2$
           nicht halbiert.
         hint: 'Potenzrechnung vor Punktrechnung: zuerst quadrieren, dann mit 0,5 multiplizieren.'
-      - match: '0.25'
+      - match: A
         description: $(0{,}5 \cdot 3)^2 - 2$ gerechnet.
         hint: Der Faktor $0{,}5$ steht vor $x^2$, nicht in der Klammer.
 license:

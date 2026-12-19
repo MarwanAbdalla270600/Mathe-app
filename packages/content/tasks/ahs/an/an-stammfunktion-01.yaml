@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: an-stammfunktion-01
-version: 1
+version: 2
 status: review
 title: Stammfunktion mit Bedingung
 format: AHS_TYP_1
@@ -23,10 +23,22 @@ subtasks:
       Gegeben ist die Funktion $f$ mit $f(x) = 6x^2 - 4$.
 
       Geben Sie diejenige Stammfunktion $F$ von $f$ an, für die $F(0) = 3$ gilt.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: 2x^3-4x+3
-      alsoAccepted: []
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $F(x) = 2x^3 - 4x$
+        - id: B
+          text: $F(x) = 12x$
+        - id: C
+          text: $F(x) = 6x^3 - 4x + 3$
+        - id: D
+          text: $F(x) = 2x^3 - 4x + 3$
+      correct:
+        - D
     points: 1
     hints:
       - 'Integrieren Sie gliedweise: $\int x^n \,\mathrm{d}x = \dfrac{x^{n+1}}{n+1} + c$.'
@@ -35,12 +47,14 @@ subtasks:
       $$F(x) = 2x^3 - 4x + c, \qquad F(0) = c = 3$$
 
       $$F(x) = 2x^3 - 4x + 3$$
-    scoring: Ein Punkt für $F(x) = 2x^3 - 4x + 3$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: 2x^3-4x
+      - match: A
         description: Integrationskonstante nicht bestimmt.
         hint: Nutzen Sie die Bedingung $F(0) = 3$, um $c$ festzulegen.
-      - match: 12x
+      - match: B
         description: Abgeleitet statt integriert.
         hint: Gesucht ist $F$ mit $F' = f$ – also die „Umkehrung“ des Ableitens.
 license:

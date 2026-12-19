@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: ag-formel-umformen-01
-version: 1
+version: 2
 status: review
 title: 'Formel umformen: Zylindervolumen'
 format: AHS_TYP_1
@@ -26,10 +26,23 @@ subtasks:
 
 
       Formen Sie die Formel nach $h$ um. Geben Sie $h$ in Abhängigkeit von $V$ und $r$ an.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: \frac{V}{\pi r^2}
-      alsoAccepted: []
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $h = \frac{V}{2\pi r}$
+        - id: B
+          text: $h = V \cdot \pi r^2$
+        - id: C
+          text: $h = \frac{V}{\pi r^2}$
+        - id: D
+          text: $h = V - \pi r^2$
+      correct:
+        - C
     points: 1
     hints:
       - Sie müssen $h$ „freistellen“. Welche Faktoren stehen bei $h$?
@@ -38,12 +51,14 @@ subtasks:
       $$V = r^2 \cdot \pi \cdot h \quad \big| : (r^2 \cdot \pi)$$
 
       $$h = \frac{V}{r^2 \cdot \pi}$$
-    scoring: Ein Punkt für eine korrekte (auch äquivalente) Formel für $h$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: V-\pi r^2
+      - match: D
         description: Subtrahiert statt dividiert.
         hint: $h$ ist mit $r^2\pi$ **multipliziert** – die Umkehrung ist die Division.
-      - match: \frac{V}{2\pi r}
+      - match: A
         description: $r^2$ mit $2r$ verwechselt.
         hint: $r^2 = r \cdot r$, nicht $2 \cdot r$.
 license:

@@ -22,18 +22,21 @@ export class AnalyticsService {
     private readonly clock: Clock,
   ) {}
 
-  async competencesOf(exam: string): Promise<CatalogCompetence[]> {
+  /** Kompetenzen der eigenen Klausur; bei BHS nur Teil A und der eigene Teil-B-Cluster. */
+  async competencesOf(exam: string, cluster: string | null = null): Promise<CatalogCompetence[]> {
     const catalog = await this.curriculum.findCatalog(exam);
     if (!catalog) return [];
     return catalog.areas.flatMap((a) =>
       a.chapters.flatMap((ch) =>
-        ch.competences.map((c) => ({
-          code: c.code,
-          description: c.description,
-          area: a.code,
-          minGrade: c.minGrade,
-          requires: c.requires,
-        })),
+        ch.competences
+          .filter((c) => !c.cluster || c.cluster === cluster)
+          .map((c) => ({
+            code: c.code,
+            description: c.description,
+            area: a.code,
+            minGrade: c.minGrade,
+            requires: c.requires,
+          })),
       ),
     );
   }
@@ -60,9 +63,13 @@ export class AnalyticsService {
     });
   }
 
-  async dashboard(userId: string, exam: string): Promise<DashboardDto> {
+  async dashboard(
+    userId: string,
+    exam: string,
+    cluster: string | null = null,
+  ): Promise<DashboardDto> {
     const now = this.clock.now();
-    const competences = await this.competencesOf(exam);
+    const competences = await this.competencesOf(exam, cluster);
     const rows = await this.read.mastery(userId);
     const mastery = new Map(rows.map((r) => [r.competenceCode, r]));
     // Gewichte: jeder Inhaltsbereich zählt gleich viel (ADR-0008, Startkonfiguration)

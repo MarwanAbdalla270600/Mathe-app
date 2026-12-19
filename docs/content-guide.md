@@ -40,14 +40,20 @@ Dieser Leitfaden richtet sich an Lehrkräfte und Redakteur:innen, die Aufgaben f
 
 ## 4. Antwortformate
 
-| `response.kind`   | SRDP-Entsprechung             | Besonderheiten                                                                                                        |
-| ----------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `multiple_choice` | „1 aus 6“, „2 aus 5“          | `select` = Anzahl richtiger Optionen; `correct` muss genau so viele IDs enthalten                                     |
-| `gap_fill`        | Lückentext / Satzergänzung    | Pro Lücke meist 3 Optionen, genau eine richtig                                                                        |
-| `matching`        | Zuordnung                     | Mehr rechte als linke Optionen erschweren das Raten                                                                   |
-| `math_input`      | Offenes Format mit Ergebnis   | `answer` als LaTeX; geprüft wird **Gleichwertigkeit** (`\frac{30}{2}` = `15`). Bei Näherungswerten `tolerance` setzen |
-| `open`            | Begründen, Interpretieren     | `sampleAnswer` als Musterantwort; Bewertung per Selbsteinschätzung bzw. Lehrkraft                                     |
-| `construction`    | Graph zeichnen / Punkt setzen | `target` und `tolerance`                                                                                              |
+> **Nur Auswahlformate (ADR-0019):** Lernende tippen keine Ergebnisse ein. Rechenaufgaben werden als
+> Single Choice (`multiple_choice` mit `select: 1`) mit dem richtigen Ergebnis und mindestens drei
+> Distraktoren gestellt. Distraktoren möglichst aus den typischen Fehlern ableiten und diese per
+> `match: <Options-ID>` verknüpfen. Begründen und Interpretieren: eine zutreffende und drei unzutreffende
+> Aussagen. Der Qualitätstest erzwingt das.
+
+| `response.kind`             | SRDP-Entsprechung             | Besonderheiten                                                                                                        |
+| --------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `multiple_choice`           | „1 aus 6“, „2 aus 5“          | `select` = Anzahl richtiger Optionen; `correct` muss genau so viele IDs enthalten                                     |
+| `gap_fill`                  | Lückentext / Satzergänzung    | Pro Lücke meist 3 Optionen, genau eine richtig                                                                        |
+| `matching`                  | Zuordnung                     | Mehr rechte als linke Optionen erschweren das Raten                                                                   |
+| `math_input` _(gesperrt)_   | Offenes Format mit Ergebnis   | `answer` als LaTeX; geprüft wird **Gleichwertigkeit** (`\frac{30}{2}` = `15`). Bei Näherungswerten `tolerance` setzen |
+| `open` _(gesperrt)_         | Begründen, Interpretieren     | `sampleAnswer` als Musterantwort; Bewertung per Selbsteinschätzung bzw. Lehrkraft                                     |
+| `construction` _(gesperrt)_ | Graph zeichnen / Punkt setzen | `target` und `tolerance`                                                                                              |
 
 ## 5. Qualitätskriterien
 

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: fa-indirekte-proportionalitaet-01
-version: 1
+version: 2
 status: review
 title: 'Indirekte Proportionalität: Arbeitszeit'
 format: AHS_TYP_1
@@ -26,11 +26,23 @@ subtasks:
 
 
       Berechnen Sie, wie viele Stunden vier Personen für dieselbe Arbeit benötigen.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '12'
-      alsoAccepted: []
-      unit: h
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $12\text{ h}$
+        - id: B
+          text: $\frac{16}{3}\text{ h}$
+        - id: C
+          text: $8\text{ h}$
+        - id: D
+          text: $6\text{ h}$
+      correct:
+        - A
     points: 1
     hints:
       - Wie viele „Personenstunden“ sind für den Saal insgesamt nötig?
@@ -39,9 +51,11 @@ subtasks:
       Die Arbeitszeit ist indirekt proportional zur Anzahl der Personen:
 
       $$t = \frac{6 \cdot 8}{4} = \frac{48}{4} = 12 \text{ Stunden}$$
-    scoring: Ein Punkt für 12 Stunden.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: \frac{16}{3}
+      - match: B
         description: Direkt statt indirekt proportional gerechnet.
         hint: Weniger Personen brauchen **länger**, nicht kürzer.
 license:

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: an-kettenregel-exponential-01
-version: 1
+version: 2
 status: review
 title: Ableitung einer Exponentialfunktion
 format: AHS_TYP_1
@@ -24,23 +24,37 @@ subtasks:
       Gegeben ist die Funktion $f$ mit $f(x) = 3 \cdot e^{2x}$.
 
       Geben Sie die erste Ableitung $f'(x)$ an.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: 6e^{2x}
-      alsoAccepted: []
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $f'(x) = 12e^{2x}$
+        - id: B
+          text: $f'(x) = 6e^{2x}$
+        - id: C
+          text: $f'(x) = 3e^{2x}$
+        - id: D
+          text: $f'(x) = 6x\,e^{2x-1}$
+      correct:
+        - B
     points: 1
     hints:
       - $(e^x)' = e^x$; achten Sie auf die innere Funktion $2x$.
       - 'Kettenregel: $(e^{g(x)})'' = e^{g(x)} \cdot g''(x)$, hier $g''(x) = 2$.'
     solution: $$f'(x) = 3 \cdot e^{2x} \cdot 2 = 6e^{2x}$$
-    scoring: Ein Punkt für $f'(x) = 6e^{2x}$ (oder eine äquivalente Darstellung).
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: 3e^{2x}
+      - match: C
         description: Innere Ableitung vergessen.
         hint: >-
           Die innere Funktion $2x$ hat die Ableitung $2$ – dieser Faktor muss mitmultipliziert
           werden.
-      - match: 6xe^{2x-1}
+      - match: D
         description: Potenzregel auf $e^{2x}$ angewendet.
         hint: Die Potenzregel gilt für $x^n$, nicht für Exponentialfunktionen.
 license:

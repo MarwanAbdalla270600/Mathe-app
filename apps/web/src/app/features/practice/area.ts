@@ -4,6 +4,6 @@ import type { AreaCode } from '@mmp/ui';
 export const areaOf = (code: string | undefined): AreaCode => {
   const prefix = code?.split(' ')[0] ?? '';
   if (prefix === 'AG' || prefix === 'FA' || prefix === 'AN' || prefix === 'WS') return prefix;
-  if (prefix === 'SEK1') return 'SEK1';
+  if (prefix === 'SEK1' || prefix.startsWith('S1-')) return 'SEK1';
   return 'BHS';
 };

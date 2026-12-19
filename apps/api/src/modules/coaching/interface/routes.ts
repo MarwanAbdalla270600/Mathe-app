@@ -10,7 +10,7 @@ import type { Clock } from '../../../shared/clock.js';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import type { Logger } from '../../../shared/logging/logger.js';
 import { problem } from '../../../shared/http/problem-details.js';
-import { type AnalyticsReadModel, type AnalyticsService, examOf } from '../../analytics/index.js';
+import { type AnalyticsReadModel, type AnalyticsService, scopeOf } from '../../analytics/index.js';
 import type { TaskRepository } from '../../content/index.js';
 import { type ProfileService, requireAuth, requireLearningAccess } from '../../identity/index.js';
 import { buildStudyPlan, recommend } from '../application/recommend.js';
@@ -82,8 +82,8 @@ export const coachingRoutes = (deps: {
 
   const context = async (userId: string) => {
     const me = await deps.profiles.getMe(userId);
-    const exam = await examOf(deps.profiles, userId);
-    const catalog = await deps.analytics.competencesOf(exam);
+    const { exam, cluster } = await scopeOf(deps.profiles, userId);
+    const catalog = await deps.analytics.competencesOf(exam, cluster);
     const progress = deps.analytics.progress(catalog, await deps.read.mastery(userId));
     return { me, catalog, progress };
   };

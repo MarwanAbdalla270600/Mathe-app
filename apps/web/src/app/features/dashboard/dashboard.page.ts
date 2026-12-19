@@ -13,6 +13,7 @@ import {
 import { AnalyticsApi } from '../../core/api/analytics-api';
 import { AuthService } from '../../core/auth/auth.service';
 import { EngagementCard } from './engagement-card';
+import { areaOf } from '../practice/area';
 import { RecommendationList } from './recommendation-list';
 
 /** Startseite für Angemeldete: Bereitschaft, nächste Schritte, Aktivität. */
@@ -60,7 +61,7 @@ import { RecommendationList } from './recommendation-list';
           <div class="mt-4 space-y-2">
             @for (a of d.readiness.byArea; track a.area) {
               <div class="flex items-center gap-2">
-                <mmp-area-badge [code]="areaCode(a.area)" />
+                <mmp-area-badge [code]="areaCode(a.area)" [text]="a.area" />
                 <mmp-progress-bar
                   class="flex-1"
                   [value]="100 * a.value"
@@ -134,6 +135,6 @@ export class DashboardPage {
   );
 
   protected areaCode(a: string): AreaCode {
-    return (['AG', 'FA', 'AN', 'WS', 'SEK1'].includes(a) ? a : 'BHS') as AreaCode;
+    return areaOf(`${a} `);
   }
 }

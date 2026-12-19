@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: typ2-wanderroute-01
-version: 1
+version: 2
 status: review
 title: Planung einer Wanderroute
 format: AHS_TYP_2
@@ -26,7 +26,7 @@ subtasks:
     hints:
       - $\overrightarrow{AB} = \begin{pmatrix} 6 \\ 2 \end{pmatrix}$
     typicalMistakes:
-      - match: '8'
+      - match: B
         description: Komponenten addiert.
         hint: Die Länge eines Vektors berechnet man mit dem Satz des Pythagoras.
     figures: []
@@ -37,20 +37,33 @@ subtasks:
     prompt: >-
       Berechnen Sie die Länge des Weges von $A$ nach $B$ in km. Runden Sie auf zwei
       Nachkommastellen.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '6.32'
-      alsoAccepted: []
-      tolerance: 0.01
-      unit: km
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx 6{,}32\text{ km}$
+        - id: B
+          text: $8\text{ km}$
+        - id: C
+          text: $\approx 4{,}47\text{ km}$
+        - id: D
+          text: $40\text{ km}$
+      correct:
+        - A
     solution: $\big|\overrightarrow{AB}\big| = \sqrt{6^2 + 2^2} = \sqrt{40} \approx 6{,}32$ km
-    scoring: Ein Punkt für $\approx 6{,}32$ km.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
   - points: 1
     hints:
       - $\cos\alpha = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}$
       - $\overrightarrow{AB} \cdot \overrightarrow{AC} = 6 \cdot 2 + 2 \cdot 5 = 22$
     typicalMistakes:
-      - match: '0.87'
+      - match: A
         description: Taschenrechner im Bogenmaß.
         hint: Stellen Sie den Taschenrechner auf Grad (DEG) um.
     figures: []
@@ -61,23 +74,36 @@ subtasks:
     prompt: >-
       Berechnen Sie den Winkel (in Grad), den die Wege $AB$ und $AC$ bei der Hütte $A$ einschließen.
       Runden Sie auf eine Nachkommastelle.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '49.8'
-      alsoAccepted: []
-      tolerance: 0.1
-      unit: °
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx 0{,}87°$
+        - id: B
+          text: $\approx 40{,}2°$
+        - id: C
+          text: $\approx 18{,}4°$
+        - id: D
+          text: $\approx 49{,}8°$
+      correct:
+        - D
     solution: >-
       $$\cos\alpha = \frac{22}{\sqrt{40} \cdot \sqrt{29}} \approx 0{,}6459 \;\Rightarrow\; \alpha
       \approx 49{,}8°$$
-    scoring: Ein Punkt für $\alpha \approx 49{,}8°$ (Toleranz $\pm 0{,}1°$).
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
   - points: 1
     hints:
       - >-
         Für ein Dreieck mit den Seitenvektoren $\vec{a}$ und $\vec{b}$ gilt $A = \frac{1}{2} \cdot
         |a_1 b_2 - a_2 b_1|$.
     typicalMistakes:
-      - match: '26'
+      - match: D
         description: Den Faktor 1/2 vergessen (Parallelogramm statt Dreieck).
         hint: >-
           Die Determinante liefert die Fläche des **Parallelogramms** – das Dreieck ist halb so
@@ -90,13 +116,27 @@ subtasks:
     prompt: >-
       Das von der Route eingeschlossene Gebiet soll für eine Karte eingefärbt werden. Berechnen Sie
       seinen Flächeninhalt in km².
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '13'
-      alsoAccepted: []
-      unit: km^2
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $6{,}5\text{ km}^2$
+        - id: B
+          text: $17\text{ km}^2$
+        - id: C
+          text: $13\text{ km}^2$
+        - id: D
+          text: $26\text{ km}^2$
+      correct:
+        - C
     solution: $$A = \frac{1}{2} \cdot |6 \cdot 5 - 2 \cdot 2| = \frac{26}{2} = 13 \text{ km}^2$$
-    scoring: Ein Punkt für 13 km².
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
   - points: 1
     hints:
       - Welche Rechnung zeigt, dass zwei Vektoren normal aufeinander stehen?
@@ -110,15 +150,31 @@ subtasks:
       Ein Aussichtspunkt liegt in Richtung des Vektors $\vec{n} = \begin{pmatrix} -2 \\ 6
       \end{pmatrix}$ von $A$ aus. Begründen Sie rechnerisch, dass diese Richtung normal auf den Weg
       $AB$ steht.
+
+
+      Kreuzen Sie die zutreffende Begründung an.
     response:
-      kind: open
-      sampleAnswer: >-
-        $\overrightarrow{AB} \cdot \vec{n} = 6 \cdot (-2) + 2 \cdot 6 = 0$. Ist das Skalarprodukt
-        null, stehen die Vektoren normal aufeinander.
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Die Summe der beiden Vektoren ist der Nullvektor.
+        - id: B
+          text: Die beiden Vektoren sind Vielfache voneinander.
+        - id: C
+          text: Das Skalarprodukt $\overrightarrow{AB} \cdot \vec{n}$ ist $24$, also positiv.
+        - id: D
+          text: >-
+            $\overrightarrow{AB} \cdot \vec{n} = 6 \cdot (-2) + 2 \cdot 6 = 0$ – ist das
+            Skalarprodukt null, stehen die Vektoren normal aufeinander.
+      correct:
+        - D
     solution: >-
       $\begin{pmatrix} 6 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} -2 \\ 6 \end{pmatrix} = -12 + 12 =
       0$ – also stehen die Vektoren normal aufeinander.
-    scoring: Ein Punkt für die Berechnung des Skalarprodukts mit der Schlussfolgerung.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
 license:
   source: original
   license: CC-BY-SA-4.0

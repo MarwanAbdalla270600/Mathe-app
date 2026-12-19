@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: an-wendestelle-01
-version: 1
+version: 2
 status: review
 title: Wendestelle berechnen
 format: AHS_TYP_1
@@ -24,11 +24,22 @@ subtasks:
       Gegeben ist die Funktion $f$ mit $f(x) = x^3 - 6x^2 + 5$.
 
       Berechnen Sie die Wendestelle von $f$.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '2'
-      alsoAccepted:
-        - x=2
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $x = 3$
+        - id: B
+          text: $x = 2$
+        - id: C
+          text: $x = 4$
+        - id: D
+          text: $x = 0$
+      correct:
+        - B
     points: 1
     hints:
       - An einer Wendestelle gilt $f''(x) = 0$.
@@ -39,9 +50,11 @@ subtasks:
       $$6x - 12 = 0 \;\Rightarrow\; x = 2$$
 
       Wegen $f'''(x) = 6 \neq 0$ ist $x = 2$ tatsächlich eine Wendestelle.
-    scoring: Ein Punkt für $x = 2$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: '4'
+      - match: C
         description: Nullstelle von $f'$ (Extremstelle) statt von $f''$ berechnet.
         hint: "Extremstellen: $f' = 0$. Wendestellen: $f'' = 0$."
 license:

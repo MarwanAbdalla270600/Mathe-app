@@ -88,12 +88,12 @@ docs/
 | 6       | Assessment (Simulation, Timer, Notenschlüssel)                         | ✅    |
 | 7       | Learning Analytics & Coaching                                          | ✅    |
 | 8       | Engagement & Classroom                                                 | ✅    |
-| 9       | BHS Angewandte Mathematik, Unterstufe                                  | ⏳    |
+| 9       | BHS Angewandte Mathematik, Unterstufe                                  | ✅    |
 | 10      | Härtung: Tests, a11y, Performance, Sicherheit, DSGVO, Deployment       | ⏳    |
 
 ## Aufgaben und Freigabe
 
-Die 53 mitgelieferten AHS-Aufgaben (`packages/content/tasks/ahs`) sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0). Sie stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (Musterlösungen, typische Fehler und Graphen werden in `tasks-quality.test.ts` gegen die Gleichwertigkeitsprüfung laufen gelassen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
+Die 92 mitgelieferten Aufgaben sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0): 53 AHS (`tasks/ahs`), 17 BHS Teil A und 8 BHS Teil B, je zwei pro Cluster (`tasks/bhs`), sowie 14 Unterstufen-Aufgaben zum Lückenschluss (`tasks/sek1`). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
 
 ## Weiterführend
 

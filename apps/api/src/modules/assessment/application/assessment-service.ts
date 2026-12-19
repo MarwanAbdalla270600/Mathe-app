@@ -44,16 +44,18 @@ export class AssessmentService {
     private readonly random: () => number = Math.random,
   ) {}
 
+  /** Baupläne der eigenen Klausur, dazu immer der Unterstufen-Check (Lückenschluss). */
   async blueprints(exam: string): Promise<BlueprintDto[]> {
-    return (await this.repo.listBlueprints(exam)).map(({ blueprint, scheme }) =>
-      toBlueprintDto(blueprint, scheme),
-    );
+    const exams = exam === 'SEK1' ? ['SEK1'] : [exam, 'SEK1'];
+    const pairs = (await Promise.all(exams.map((e) => this.repo.listBlueprints(e)))).flat();
+    return pairs.map(({ blueprint, scheme }) => toBlueprintDto(blueprint, scheme));
   }
 
   async start(
     userId: string,
     blueprintId: string,
     schoolType: string | null,
+    cluster: string | null = null,
   ): Promise<Result<SimulationDto, AssessmentError>> {
     const found = await this.repo.findBlueprint(blueprintId);
     if (!found)
@@ -66,7 +68,12 @@ export class AssessmentService {
         format: part.format,
         schoolType: schoolType ?? undefined,
       });
-      const chosen = this.pick(candidates, part.count, part.areas);
+      // Teil B: nur Aufgaben aus dem eigenen Cluster
+      const clusterArea = part.format === 'BHS_TEIL_B' && cluster ? `B-${cluster}` : null;
+      const pool = clusterArea
+        ? candidates.filter((t) => t.competenceCodes.some((c) => c.startsWith(`${clusterArea} `)))
+        : candidates;
+      const chosen = this.pick(pool, part.count, part.areas);
       if (chosen.length < part.count) {
         return err(
           domainError(

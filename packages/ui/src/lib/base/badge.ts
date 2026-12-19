@@ -32,7 +32,7 @@ export type AreaCode = 'AG' | 'FA' | 'AN' | 'WS' | 'BHS' | 'SEK1';
 @Component({
   selector: 'mmp-area-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `{{ code() }}`,
+  template: `{{ text() ?? code() }}`,
   host: {
     class: 'inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold text-white',
     '[style.background-color]': '"var(--color-area-" + code().toLowerCase() + ")"',
@@ -40,6 +40,9 @@ export type AreaCode = 'AG' | 'FA' | 'AN' | 'WS' | 'BHS' | 'SEK1';
   },
 })
 export class AreaBadge {
+  /** Bereichsfamilie – bestimmt die Farbe */
   readonly code = input.required<AreaCode>();
+  /** Angezeigtes Kürzel, falls genauer als die Familie (z. B. „A3“ oder „S1-G“) */
+  readonly text = input<string>();
   readonly label = input<string>();
 }

@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: bhs-b-hak-gewinnfunktion-01
+version: 1
+status: review
+title: Gewinnschwelle und Gewinnmaximum
+format: BHS_TEIL_B
+schoolTypes:
+  - HAK
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - teil b
+  - kosten
+  - gewinn
+context: >-
+  Ein Unternehmen verkauft ein Produkt um $50$ GE pro Stück. Die Kosten werden durch $K(x) = x^2 +
+  10x + 300$ beschrieben ($x$ … Stück, Kosten in GE). Daraus ergibt sich die Gewinnfunktion $G(x) =
+  -x^2 + 40x - 300$.
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HAK 1.2
+    prompt: |-
+      Ab welcher Stückzahl erzielt das Unternehmen Gewinn (Gewinnschwelle)?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $x = 10$
+        - id: B
+          text: $x = 30$
+        - id: C
+          text: $x = 20$
+        - id: D
+          text: $x = 6$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Lösen Sie $G(x) = 0$.
+      - $x^2 - 40x + 300 = 0$
+    solution: >-
+      $G(x) = 0 \Rightarrow x_1 = 10,\; x_2 = 30$. Die Gewinnschwelle ist $x = 10$, die Gewinngrenze
+      $x = 30$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: B
+        description: Die Gewinngrenze statt der Gewinnschwelle gewählt.
+        hint: Die Gewinnschwelle ist die kleinere Nullstelle.
+      - match: C
+        description: Die gewinnmaximale Menge gewählt.
+        hint: Gefragt ist, ab wann überhaupt Gewinn entsteht.
+  - id: b
+    label: b
+    competences:
+      - B-HAK 1.2
+    prompt: |-
+      Bei welcher Stückzahl ist der Gewinn maximal?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $x = 40$
+        - id: B
+          text: $x = 10$
+        - id: C
+          text: $x = 20$
+        - id: D
+          text: $x = 100$
+      correct:
+        - C
+    points: 1
+    hints:
+      - $G'(x) = -2x + 40$
+    solution: $G'(x) = -2x + 40 = 0 \Rightarrow x = 20$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Beim Ableiten den Faktor $2$ vergessen.
+        hint: $(x^2)' = 2x$.
+      - match: D
+        description: Den maximalen Gewinn statt der Stückzahl gewählt.
+        hint: Gefragt ist die Stelle.
+  - id: c
+    label: c
+    competences:
+      - B-HAK 1.2
+    prompt: |-
+      Wie hoch ist der maximale Gewinn?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $100$ GE
+        - id: B
+          text: $300$ GE
+        - id: C
+          text: $400$ GE
+        - id: D
+          text: $20$ GE
+      correct:
+        - A
+    points: 1
+    hints:
+      - Berechnen Sie $G(20)$.
+    solution: $G(20) = -400 + 800 - 300 = 100$ GE
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: C
+        description: Die Fixkosten nicht abgezogen.
+        hint: $G(20) = -400 + 800 - 300$.
+      - match: D
+        description: Die Stückzahl angegeben.
+        hint: Gefragt ist der Gewinn.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

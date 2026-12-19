@@ -20,5 +20,6 @@
 | [0016](0016-typescript-6.md)                 | TypeScript 6.0 statt 7.x                                       | Angenommen  |
 | [0017](0017-dokumentation.md)                | Dokumentation als Markdown, Storybook im UI-Paket              | Angenommen  |
 | [0018](0018-annahmen.md)                     | Getroffene Annahmen                                            | Fortlaufend |
+| [0019](0019-nur-auswahlformate.md)           | Nur Auswahlformate für Lernende                                | Angenommen  |
 
 Neue ADRs: `0000-template.md` kopieren, nächste freie Nummer vergeben, im selben PR wie die Änderung einreichen.

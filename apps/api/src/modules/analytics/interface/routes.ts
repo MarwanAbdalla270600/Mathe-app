@@ -18,9 +18,21 @@ const dashboardRoute = createRoute({
   },
 });
 
-export const examOf = async (profiles: ProfileService, userId: string): Promise<string> => {
-  const st = (await profiles.getMe(userId))?.profile.schoolType;
-  return st && isSchoolType(st) ? maturaExamFor(st) : 'AHS_MATHEMATIK';
+export const examOf = async (profiles: ProfileService, userId: string): Promise<string> =>
+  (await scopeOf(profiles, userId)).exam;
+
+/** Klausur und (bei BHS) Teil-B-Cluster einer Person. */
+export const scopeOf = async (
+  profiles: ProfileService,
+  userId: string,
+): Promise<{ exam: string; cluster: string | null }> => {
+  const p = (await profiles.getMe(userId))?.profile;
+  const st = p?.schoolType;
+  const exam = st && isSchoolType(st) ? maturaExamFor(st) : 'AHS_MATHEMATIK';
+  return {
+    exam,
+    cluster: exam === 'BHS_ANGEWANDTE_MATHEMATIK' ? (p?.bhsCluster ?? st ?? null) : null,
+  };
 };
 
 export const analyticsRoutes = (analytics: AnalyticsService, profiles: ProfileService) => {
@@ -29,6 +41,7 @@ export const analyticsRoutes = (analytics: AnalyticsService, profiles: ProfileSe
   return app.openapi(dashboardRoute, async (c) => {
     const userId = c.get('user')!.id;
     c.header('Cache-Control', 'private, no-store');
-    return c.json(await analytics.dashboard(userId, await examOf(profiles, userId)), 200);
+    const { exam, cluster } = await scopeOf(profiles, userId);
+    return c.json(await analytics.dashboard(userId, exam, cluster), 200);
   });
 };

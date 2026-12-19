@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: ws-standardabweichung-binomial-01
-version: 1
+version: 2
 status: review
 title: Standardabweichung einer Binomialverteilung
 format: AHS_TYP_1
@@ -25,21 +25,34 @@ subtasks:
       Die Zufallsvariable $X$ ist binomialverteilt mit $n = 200$ und $p = 0{,}15$.
 
       Berechnen Sie die Standardabweichung $\sigma$ von $X$. Runden Sie auf zwei Nachkommastellen.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
     response:
-      kind: math_input
-      answer: '5.05'
-      alsoAccepted: []
-      tolerance: 0.01
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx 5{,}05$
+        - id: B
+          text: $25{,}5$
+        - id: C
+          text: $30$
+        - id: D
+          text: $\approx 2{,}25$
+      correct:
+        - A
     points: 1
     hints:
       - $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$
     solution: $$\sigma = \sqrt{200 \cdot 0{,}15 \cdot 0{,}85} = \sqrt{25{,}5} \approx 5{,}05$$
-    scoring: Ein Punkt für $\sigma \approx 5{,}05$.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: '25.5'
+      - match: B
         description: Varianz statt Standardabweichung angegeben.
         hint: Die Standardabweichung ist die Wurzel der Varianz.
-      - match: '30'
+      - match: C
         description: Erwartungswert berechnet.
         hint: $n \cdot p = 30$ ist der Erwartungswert.
 license:

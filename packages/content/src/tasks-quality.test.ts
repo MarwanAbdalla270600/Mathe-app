@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { loadTasks } from './load-tasks.js';
 import { TASKS_DIR } from './paths.js';
 
+/** Antwortformate für Lernende: nur Auswahl (Ankreuzen, Dropdown, Zuordnen). */
+const CHOICE_KINDS = ['multiple_choice', 'gap_fill', 'matching'];
+
 /**
  * Qualitätssicherung für das gesamte Aufgaben-Repository: Musterlösungen müssen von der
  * Gleichwertigkeitsprüfung akzeptiert, typische Fehler als falsch erkannt und Funktionsgraphen
@@ -14,6 +17,30 @@ describe('Aufgaben-Repository', async () => {
   it('enthält nur gültige Aufgaben', () => {
     expect(errors).toEqual([]);
     expect(tasks.length).toBeGreaterThanOrEqual(40);
+  });
+
+  it('nur Auswahlformate – niemand soll länger tippen als rechnen (ADR-0019)', () => {
+    for (const t of tasks)
+      for (const sub of t.subtasks)
+        expect(CHOICE_KINDS, `${t.id}/${sub.id}`).toContain(sub.response.kind);
+  });
+
+  it('Auswahl: richtige Antworten existieren, typische Fehler verweisen auf falsche Optionen', () => {
+    for (const t of tasks)
+      for (const sub of t.subtasks) {
+        const r = sub.response;
+        if (r.kind !== 'multiple_choice') continue;
+        const ids = r.options.map((o) => o.id);
+        const where = `${t.id}/${sub.id}`;
+        expect(new Set(ids).size, where).toBe(ids.length);
+        expect(r.correct.length, where).toBe(r.select);
+        expect(r.options.length, where).toBeGreaterThanOrEqual(r.select === 1 ? 3 : 4);
+        for (const c of r.correct) expect(ids, where).toContain(c);
+        for (const m of sub.typicalMistakes.filter((x) => x.match)) {
+          expect(ids, where).toContain(m.match);
+          expect(r.correct, where).not.toContain(m.match);
+        }
+      }
   });
 
   it('jede Aufgabe hat Herkunft, Lizenz und Namensnennung', () => {

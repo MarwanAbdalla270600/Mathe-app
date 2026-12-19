@@ -62,7 +62,7 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
       @for (area of filtered(); track area.code) {
         <section class="mt-8" [attr.aria-labelledby]="'area-' + area.code">
           <h2 [id]="'area-' + area.code" class="flex items-center gap-2 text-xl font-semibold">
-            <mmp-area-badge [code]="areaCode(area.code)" /> {{ area.name }}
+            <mmp-area-badge [code]="areaCode(area.code)" [text]="area.code" /> {{ area.name }}
           </h2>
           <div class="mt-3 grid gap-4 md:grid-cols-2">
             @for (chapter of area.chapters; track chapter.code) {

@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: sek1-mittelwert-noten-01
+version: 1
+status: review
+title: Durchschnittsnote
+format: SEK1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 7
+difficulty: 1
+estimatedMinutes: 2
+aids: []
+technology: none
+tags:
+  - grundlagen
+  - mittelwert
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - S1-S 1.2
+    prompt: |-
+      Leonie hat in fünf Tests diese Noten: $1$, $2$, $2$, $3$, $5$.
+
+      Wie groß ist ihr Notendurchschnitt (arithmetisches Mittel)?
+
+      Kreuze die richtige Antwort an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $2$
+        - id: B
+          text: $2{,}6$
+        - id: C
+          text: $3$
+        - id: D
+          text: $2{,}4$
+      correct:
+        - B
+    points: 1
+    hints:
+      - Addiere alle Noten und dividiere durch die Anzahl.
+    solution: '$(1 + 2 + 2 + 3 + 5) : 5 = 13 : 5 = 2{,}6$'
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Den Median (mittleren Wert) angegeben.
+        hint: Das arithmetische Mittel ist Summe durch Anzahl.
+      - match: C
+        description: Die Mitte zwischen bester und schlechtester Note genommen.
+        hint: Alle fünf Noten zählen gleich.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

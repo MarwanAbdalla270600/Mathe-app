@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: bhs-a-formel-umformen-leistung-01
+version: 1
+status: review
+title: Elektrische Leistung umformen
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - formeln
+  - umformen
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A2 1.1
+    prompt: >-
+      Für die elektrische Leistung $P$ an einem Widerstand $R$ gilt $P = \dfrac{U^2}{R}$ (mit $U, R,
+      P > 0$).
+
+
+      Welche Formel gibt die Spannung $U$ korrekt an?
+
+
+      Kreuzen Sie die zutreffende Antwort an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $U = P \cdot R$
+        - id: B
+          text: $U = \sqrt{\dfrac{P}{R}}$
+        - id: C
+          text: $U = P^2 \cdot R$
+        - id: D
+          text: $U = \sqrt{P \cdot R}$
+      correct:
+        - D
+    points: 1
+    hints:
+      - Multiplizieren Sie zuerst beide Seiten mit $R$.
+      - $U^2 = P \cdot R$ – jetzt fehlt noch ein Schritt.
+    solution: >-
+      $$P = \frac{U^2}{R} \;\Big|\cdot R \quad\Rightarrow\quad U^2 = P \cdot R
+      \;\Big|\sqrt{\phantom{x}} \quad\Rightarrow\quad U = \sqrt{P \cdot R}$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Die Wurzel vergessen.
+        hint: Nach dem Multiplizieren steht links $U^2$, nicht $U$.
+      - match: B
+        description: Durch $R$ dividiert statt mit $R$ multipliziert.
+        hint: $R$ steht im Nenner – zum Wegbringen wird **multipliziert**.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []
