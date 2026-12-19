@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-gluecksspiel
+version: 1
+status: review
+title: Glücksspiel
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1312
+  - unabhaengigkeit
+  - multiplikationsregel
+parameters:
+  m: { pick: [2, 3, 4, 5] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      Die Wahrscheinlichkeit, $1$ Runde eines bestimmten Glücksspiels zu gewinnen, hat den Wert $p$. Die Wahrscheinlichkeit, $[[m]]$ aufeinanderfolgende Runden dieses Glücksspiels zu gewinnen, hat den Wert $p_1$. Aufeinanderfolgende Runden sind voneinander unabhängig.
+
+      Kreuzen Sie die beiden Aussagen an, die auf das beschriebene Glücksspiel jedenfalls zutreffen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: $p_1 = p^{[[m]]}$
+        - id: R2
+          text: $p_1 \le p$
+        - id: R3
+          text: $p_1 = p^{[[m - 1]]} \cdot p$
+        - id: R4
+          text: $p_1 \le p^{[[m - 1]]}$
+        - id: F1
+          text: $p_1 = [[m]] \cdot p$
+        - id: F2
+          text: $p_1 = (1 - p)^{[[m]]}$
+        - id: F3
+          text: $p_1 = p \cdot (1 - p)^{[[m - 1]]}$
+        - id: F4
+          text: $p_1 \ge p$
+        - id: F5
+          text: $p_1 = 1 - p^{[[m]]}$
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+    points: 1
+    hints:
+      - Bei unabhängigen Runden werden die Wahrscheinlichkeiten multipliziert.
+      - Wegen $0 \le p \le 1$ wird eine Potenz von $p$ mit wachsendem Exponenten nicht größer.
+    solution: |-
+      Unabhängigkeit: $p_1 = \underbrace{p \cdot p \cdots p}_{[[m]]\text{-mal}} = p^{[[m]]} = p^{[[m - 1]]} \cdot p$.
+
+      Weil $0 \le p \le 1$ ist, gilt $p^{[[m]]} \le p^{[[m - 1]]} \le \ldots \le p$, also $p_1 \le p$.
+
+      $(1 - p)^{[[m]]}$ wäre die Wahrscheinlichkeit, $[[m]]$-mal zu **verlieren**, $1 - p^{[[m]]}$ die Wahrscheinlichkeit, **nicht** alle Runden zu gewinnen.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Wahrscheinlichkeiten addiert statt multipliziert.
+        hint: '„Runde 1 **und** Runde 2 gewonnen“ – bei unabhängigen Ereignissen wird multipliziert.'
+      - match: F4
+        description: Angenommen, mehrere Gewinne seien wahrscheinlicher.
+        hint: Mehrere Runden hintereinander zu gewinnen ist höchstens so wahrscheinlich wie eine einzelne.
+      - match: F2
+        description: Gewinn- und Verlustwahrscheinlichkeit verwechselt.
+        hint: $1 - p$ ist die Wahrscheinlichkeit, eine Runde zu verlieren.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1312 „Glücksspiel“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

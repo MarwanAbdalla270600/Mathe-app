@@ -92,7 +92,7 @@ docs/
 
 ## Aufgaben und Freigabe
 
-Die 78 mitgelieferten Aufgaben sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0): 53 AHS (`tasks/ahs`), 17 BHS Teil A und 8 BHS Teil B, je zwei pro Cluster (`tasks/bhs`). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
+Mitgeliefert sind 89 Aufgaben. 78 davon sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0): 53 AHS (`tasks/ahs`), 17 BHS Teil A und 8 BHS Teil B, je zwei pro Cluster (`tasks/bhs`). 11 sind **bearbeitete Aufgaben aus dem SRDP-Aufgabenpool** (CC BY 4.0, Datenquelle: Bundesministerium für Bildung, `tasks/ahs/ws/srdp`). Das Vorgehen beschreibt [`packages/content/import/README.md`](packages/content/import/README.md). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
 
 ## Weiterführend
 

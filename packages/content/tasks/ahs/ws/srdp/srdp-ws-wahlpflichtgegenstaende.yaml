@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-wahlpflichtgegenstaende
+version: 1
+status: review
+title: Wahlpflichtgegenstände
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1564
+  - laplace
+  - tabelle
+parameters:
+  s1: { int: [15, 40] }
+  s2: { int: [10, 35] }
+  s3: { int: [20, 45] }
+  s4: { int: [12, 30] }
+  su: '= s1 + s2 + s3 + s4'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      In einer bestimmten Schule müssen die Schülerinnen und Schüler der 10. Schulstufe genau einen von fünf Wahlpflichtgegenständen wählen. Die jeweilige Anzahl ist in der nachstehenden Tabelle angeführt.
+
+      Die Wahrscheinlichkeit, dass eine nach dem Zufallsprinzip ausgewählte Person der 10. Schulstufe Physik gewählt hat, wird mit $p$ bezeichnet.
+
+      Kreuzen Sie den zutreffenden Term zur Berechnung von $p$ an.
+    figures:
+      - kind: table
+        columns: [Wahlpflichtgegenstand, Anzahl]
+        rows:
+          - [Sportkunde, { calc: s1 }]
+          - [Geografie, { calc: s2 }]
+          - [Biologie, { calc: s3 }]
+          - [Physik, a]
+          - [Englisch, { calc: s4 }]
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $p = \dfrac{a}{[[su]] + a}$
+        - id: B
+          text: $p = \dfrac{a}{[[su]]}$
+        - id: C
+          text: $p = \dfrac{1}{5}$
+        - id: D
+          text: $p = \dfrac{a}{5}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - '$p = \dfrac{\text{Anzahl Physik}}{\text{Anzahl aller Personen}}$'
+      - Zur Gesamtzahl gehören auch die $a$ Personen, die Physik gewählt haben.
+    solution: |-
+      Insgesamt sind es $[[s1]] + [[s2]] + [[s3]] + a + [[s4]] = [[su]] + a$ Personen, davon haben $a$ Physik gewählt:
+
+      $$p = \frac{a}{[[su]] + a}$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Die Physik-Gruppe nicht zur Gesamtzahl gezählt.
+        hint: Der Nenner ist die Anzahl **aller** Personen – einschließlich der $a$ Physik-Wählenden.
+      - match: C
+        description: Alle Gegenstände als gleich wahrscheinlich angenommen.
+        hint: Die Gegenstände wurden unterschiedlich oft gewählt; es zählt die Anzahl der Personen.
+      - match: D
+        description: Durch die Anzahl der Gegenstände statt der Personen dividiert.
+        hint: Ausgewählt wird eine **Person**, nicht ein Gegenstand.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1564 „Wahlpflichtgegenstände“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

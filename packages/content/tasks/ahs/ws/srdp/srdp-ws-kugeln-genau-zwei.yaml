@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-kugeln-genau-zwei
+version: 1
+status: review
+title: Kugeln
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1337
+  - ohne-zuruecklegen
+  - baumdiagramm
+parameters:
+  r: { int: [3, 9] }
+  c:
+    pick:
+      - { a: rote, b: grüne, bb: grün }
+      - { a: blaue, b: gelbe, bb: gelb }
+      - { a: schwarze, b: weiße, bb: weiß }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      In einem Gefäß befinden sich $[[r]]$ [[c.a]] und $n$ [[c.b]] Kugeln ($n \ge 2$). Es werden $3$ Kugeln ohne Zurücklegen aus dem Gefäß gezogen.
+
+      Die Wahrscheinlichkeit, dass genau $2$ [[c.b]] Kugeln gezogen werden, wird mit $p$ bezeichnet.
+
+      Kreuzen Sie die zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $p = \dfrac{n}{n + [[r]]} \cdot \dfrac{n - 1}{n + [[r - 1]]} \cdot \dfrac{[[r]]}{n + [[r - 2]]} \cdot 3$
+        - id: B
+          text: $p = \dfrac{n}{n + [[r]]} \cdot \dfrac{n - 1}{n + [[r]]} \cdot \dfrac{[[r]]}{n + [[r]]} \cdot 3$
+        - id: C
+          text: $p = \left(\dfrac{n}{n + [[r]]}\right)^2 \cdot \dfrac{[[r]]}{n + [[r]]}$
+        - id: D
+          text: $p = \dfrac{[[r]]}{n + [[r]]} \cdot \left(\dfrac{n}{n + [[r]]}\right)^2 \cdot 3$
+        - id: E
+          text: $p = \dfrac{[[r]]}{n + [[r]]} \cdot \dfrac{n}{n + [[r - 1]]} \cdot \dfrac{n - 1}{n + [[r - 2]]}$
+        - id: F
+          text: $p = \dfrac{[[r]]}{n + [[r]]} \cdot \dfrac{n}{n + [[r]]} \cdot \dfrac{n - 1}{n + [[r]]}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - 'Ein günstiger Pfad ist z. B. „[[c.bb]], [[c.bb]], andere Farbe“. Wie viele solche Pfade gibt es?'
+      - Ohne Zurücklegen wird der Nenner bei jedem Zug um $1$ kleiner.
+    solution: |-
+      Ein Pfad mit genau zwei [[c.b]]n Kugeln, z. B. [[c.bb]] – [[c.bb]] – andere:
+
+      $$\frac{n}{n + [[r]]} \cdot \frac{n - 1}{n + [[r - 1]]} \cdot \frac{[[r]]}{n + [[r - 2]]}$$
+
+      Die andersfarbige Kugel kann als 1., 2. oder 3. gezogen werden. Alle $3$ Pfade haben dieselbe Wahrscheinlichkeit, daher der Faktor $3$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nenner wie mit Zurücklegen, aber Zähler angepasst.
+        hint: Ohne Zurücklegen sinkt auch die Gesamtzahl – die Nenner sind $n + [[r]]$, $n + [[r - 1]]$, $n + [[r - 2]]$.
+      - match: D
+        description: Mit Zurücklegen gerechnet.
+        hint: Die Kugeln werden nicht zurückgelegt – die Anteile ändern sich nach jedem Zug.
+      - match: E
+        description: Nur einen der drei Pfade berücksichtigt.
+        hint: Die andersfarbige Kugel kann an jeder der drei Stellen gezogen werden – Faktor $3$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1337 „Kugeln“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

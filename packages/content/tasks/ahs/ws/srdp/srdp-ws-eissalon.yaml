@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-eissalon
+version: 1
+status: review
+title: Eissalon
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1313
+  - kombinatorik
+  - binomialkoeffizient
+parameters:
+  m: { int: [12, 30] }
+  k: { int: [2, 4] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: |-
+      In einem Eissalon werden $[[m]]$ verschiedene Eissorten angeboten.
+
+      Gesucht ist die Anzahl der Möglichkeiten, aus den $[[m]]$ angebotenen Eissorten $[[k]]$ verschiedene Eissorten auszuwählen. Dabei spielt die Reihenfolge der Auswahl keine Rolle.
+
+      Kreuzen Sie die zutreffende Anzahl an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[num(binom(m, k))]]$
+        - id: B
+          text: $[[num(fact(m) / fact(m - k))]]$
+        - id: C
+          text: $[[num(m^k)]]$
+        - id: D
+          text: $[[num(m * k)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Ohne Reihenfolge und ohne Wiederholung zählt der Binomialkoeffizient $\binom{n}{k}$.
+      - $\binom{[[m]]}{[[k]]} = \dfrac{[[m]]!}{[[k]]! \cdot [[m - k]]!}$
+    solution: |-
+      $$\binom{[[m]]}{[[k]]} = \frac{[[num(fact(m) / fact(m - k))]]}{[[k]]!} = \frac{[[num(fact(m) / fact(m - k))]]}{[[fact(k)]]} = [[num(binom(m, k))]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Reihenfolge berücksichtigt.
+        hint: Die Reihenfolge spielt keine Rolle – dividieren Sie noch durch $[[k]]! = [[fact(k)]]$.
+      - match: C
+        description: Mit Wiederholung und Reihenfolge gezählt.
+        hint: Die Sorten sollen **verschieden** sein, und die Reihenfolge zählt nicht.
+      - match: D
+        description: Multipliziert statt kombiniert.
+        hint: Verwenden Sie den Binomialkoeffizienten $\binom{[[m]]}{[[k]]}$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1313 „Eissalon“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

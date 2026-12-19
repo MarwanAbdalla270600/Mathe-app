@@ -44,6 +44,23 @@ describe('Aufgaben-Repository', async () => {
     }
   });
 
+  it('SRDP-Aufgaben: CC BY 4.0 mit Pflicht-Namensnennung, Quelle und Aufgabennummer', () => {
+    const seen = new Map<string, string>();
+    for (const t of tasks.filter((x) => x.license.source === 'srdp')) {
+      // Nutzungsregelung des BMB (aufgabenpool.at, Abschnitt 9): CC BY 4.0, Namensnennung
+      // „Datenquelle: Bundesministerium für Bildung“; Bearbeitungen werden kenntlich gemacht.
+      expect(t.license.license, t.id).toBe('CC-BY-4.0');
+      expect(t.license.attribution, t.id).toMatch(/^Datenquelle: Bundesministerium für Bildung \(/);
+      expect(t.license.attribution, t.id).toMatch(/bearbeitet/);
+      expect(t.license.url, t.id).toMatch(/^https:\/\/aufgabenpool\.at\//);
+      const tag = t.tags.find((x) => /^srdp-\w+_\w+$/.test(x));
+      expect(tag, `${t.id}: Tag srdp-<Nummer> fehlt`).toBeDefined();
+      expect(t.license.attribution, t.id).toContain(tag!.slice(5));
+      expect(seen.get(tag!), `${tag} doppelt übernommen`).toBeUndefined();
+      seen.set(tag!, t.id);
+    }
+  });
+
   for (const template of tasks) {
     it(`${template.id}: ${SEEDS} gültige, abwechslungsreiche Varianten`, () => {
       const fingerprints = new Set<string>();

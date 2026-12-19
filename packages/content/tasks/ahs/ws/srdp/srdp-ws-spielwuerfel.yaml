@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-spielwuerfel
+version: 1
+status: review
+title: Spielwürfel
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1613
+  - binomialverteilung
+parameters:
+  e:
+    pick:
+      - { text: 'eine gerade Augenzahl', z: 1, m: 2 }
+      - { text: 'eine Augenzahl größer als 4', z: 1, m: 3 }
+      - { text: 'die Augenzahl 6', z: 1, m: 6 }
+      - { text: 'eine Augenzahl kleiner als 5', z: 2, m: 3 }
+  n: { int: [3, 5] }
+  k: { int: [1, 4] }
+  ok: '= frac(binom(n, k) * e.z^k * (e.m - e.z)^(n - k), e.m^n)'
+  ohneBinom: '= frac(e.z^k * (e.m - e.z)^(n - k), e.m^n)'
+  vertauscht: '= frac(binom(n, k) * (e.m - e.z)^k * e.z^(n - k), e.m^n)'
+  laplace: '= frac(k, n)'
+constraints:
+  - k < n
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Ein fairer Spielwürfel, dessen Seitenflächen mit den Augenzahlen $1$ bis $6$ beschriftet sind, wird $[[n]]$-mal geworfen.
+
+      Gesucht ist die Wahrscheinlichkeit, dass bei diesen $[[n]]$ Würfen genau $[[k]]$-mal [[e.text]] geworfen wird.
+
+      Kreuzen Sie den zutreffenden Wert an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[ok]]$
+        - id: B
+          text: $[[ohneBinom]]$
+        - id: C
+          text: $[[vertauscht]]$
+        - id: D
+          text: $[[laplace]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die Anzahl der Würfe mit [[e.text]] ist binomialverteilt mit $n = [[n]]$ und $p = [[frac(e.z, e.m)]]$.
+      - $P(X = k) = \dbinom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$
+    solution: |-
+      Mit $n = [[n]]$, $p = [[frac(e.z, e.m)]]$ und $k = [[k]]$:
+
+      $$P(X = [[k]]) = \binom{[[n]]}{[[k]]} \cdot \left([[frac(e.z, e.m)]]\right)^{[[k]]} \cdot \left([[frac(e.m - e.z, e.m)]]\right)^{[[n - k]]} = [[ok]] \approx [[num(binom(n, k) * e.z^k * (e.m - e.z)^(n - k) / e.m^n, 4)]]$$
+    scoring: Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.
+    typicalMistakes:
+      - match: B
+        description: Binomialkoeffizient vergessen.
+        hint: Die $[[k]]$ Treffer können an $\binom{[[n]]}{[[k]]}$ verschiedenen Stellen liegen.
+      - match: C
+        description: Treffer- und Gegenwahrscheinlichkeit vertauscht.
+        hint: Die Trefferwahrscheinlichkeit $p = [[frac(e.z, e.m)]]$ gehört zu den $[[k]]$ Treffern, $1 - p$ zu den übrigen $[[n - k]]$ Würfen.
+      - match: D
+        description: Laplace-Ansatz $k/n$ statt Binomialverteilung.
+        hint: $\frac{k}{n}$ ist eine relative Häufigkeit, keine Wahrscheinlichkeit für genau $k$ Treffer.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1613 „Spielwürfel“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

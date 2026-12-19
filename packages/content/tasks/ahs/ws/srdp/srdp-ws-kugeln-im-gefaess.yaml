@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-kugeln-im-gefaess
+version: 1
+status: review
+title: Kugeln in einem Gefäß
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1385
+  - gegenereignis
+  - ohne-zuruecklegen
+parameters:
+  r: { int: [8, 16] }
+  w: { int: [8, 16] }
+  f:
+    pick:
+      - { x: weiß, y: rot, sw: 1 }
+      - { x: rot, y: weiß, sw: 0 }
+  n: '= r + w'
+  c: '= f.sw ? w : r'
+constraints:
+  - r != w
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      In einem Gefäß befinden sich $[[r]]$ rote und $[[w]]$ weiße Kugeln. Aus diesem Gefäß werden $3$ Kugeln ohne Zurücklegen nach dem Zufallsprinzip gezogen.
+
+      Kreuzen Sie das Ereignis $E$ an, dessen Wahrscheinlichkeit durch $P(E) = 1 - \dfrac{[[c]]}{[[n]]} \cdot \dfrac{[[c - 1]]}{[[n - 1]]} \cdot \dfrac{[[c - 2]]}{[[n - 2]]}$ gegeben ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Es wird mindestens $1$ [[f.y]]e Kugel gezogen.
+        - id: B
+          text: Es wird höchstens $1$ [[f.x]]e Kugel gezogen.
+        - id: C
+          text: Es wird mindestens $1$ [[f.x]]e Kugel gezogen.
+        - id: D
+          text: Es wird keine [[f.x]]e Kugel gezogen.
+        - id: E
+          text: Es wird höchstens $1$ [[f.y]]e Kugel gezogen.
+        - id: F
+          text: Es werden mindestens $2$ [[f.x]]e Kugeln gezogen.
+      correct:
+        - A
+    points: 1
+    hints:
+      - Das Produkt $\frac{[[c]]}{[[n]]} \cdot \frac{[[c - 1]]}{[[n - 1]]} \cdot \frac{[[c - 2]]}{[[n - 2]]}$ beschreibt, dass alle drei Kugeln [[f.x]] sind.
+      - '„$1 -$“ bedeutet: Gesucht ist das Gegenereignis.'
+    solution: |-
+      Im Gefäß sind $[[c]]$ [[f.x]]e Kugeln. Das Produkt ist die Wahrscheinlichkeit, dass **alle drei** gezogenen Kugeln [[f.x]] sind.
+
+      $1$ minus diese Wahrscheinlichkeit ist die Wahrscheinlichkeit des Gegenereignisses: Nicht alle drei sind [[f.x]] – es wird also **mindestens $1$ [[f.y]]e Kugel** gezogen.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: C
+        description: Farbe des Gegenereignisses verwechselt.
+        hint: Das Produkt rechnet mit $[[c]]$ – das ist die Anzahl der [[f.x]]en Kugeln. Das Gegenereignis betrifft die andere Farbe.
+      - match: D
+        description: Gegenereignis falsch gebildet.
+        hint: Das Gegenereignis von „alle drei [[f.x]]“ ist „mindestens eine nicht [[f.x]]“.
+      - match: F
+        description: Gegenereignis falsch gebildet.
+        hint: Das Gegenereignis von „alle drei [[f.x]]“ ist „mindestens eine nicht [[f.x]]“.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1385 „Kugeln in einem Gefäß“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
