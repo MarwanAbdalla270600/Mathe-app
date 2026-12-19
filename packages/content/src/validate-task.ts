@@ -19,11 +19,20 @@ export const VALIDATION_SEEDS = 8;
 /** Text außerhalb von `$…$` bzw. `$$…$$` */
 const outsideMath = (text: string) => text.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ');
 
-const collectStrings = (node: unknown, out: string[] = []): string[] => {
+/**
+ * Felder, die schon im Mathemodus gesetzt werden (Kanten im Baumdiagramm, Beschriftungen in
+ * Zeichnungen) – dort ist `{,}` richtig.
+ */
+const isMathField = (parent: object, key: string) =>
+  key === 'edge' || ('type' in parent && (key === 'label' || key === 'text'));
+
+const collectStrings = (node: unknown, skipMath = false, out: string[] = []): string[] => {
   if (typeof node === 'string') out.push(node);
-  else if (Array.isArray(node)) node.forEach((n) => collectStrings(n, out));
+  else if (Array.isArray(node)) node.forEach((n) => collectStrings(n, skipMath, out));
   else if (node && typeof node === 'object')
-    Object.values(node).forEach((n) => collectStrings(n, out));
+    for (const [key, value] of Object.entries(node))
+      if (!skipMath || typeof value !== 'string' || !isMathField(node, key))
+        collectStrings(value, skipMath, out);
   return out;
 };
 
@@ -36,9 +45,10 @@ export const checkInstance = (instance: Task): ValidationIssue[] => {
       message: i.message,
     }));
   const issues: ValidationIssue[] = [];
-  for (const text of collectStrings(instance)) {
+  for (const text of collectStrings(instance))
     if (text.includes('[['))
       issues.push({ path: '(Text)', message: `Platzhalter nicht ersetzt: ${text.slice(0, 60)}` });
+  for (const text of collectStrings(instance, true)) {
     if (outsideMath(text).includes('{,}'))
       issues.push({
         path: '(Text)',
