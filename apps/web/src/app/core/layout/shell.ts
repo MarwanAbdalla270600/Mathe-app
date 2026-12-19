@@ -127,9 +127,6 @@ export class Shell {
     { path: '/ueben', label: 'Üben' },
     { path: '/simulation', label: 'Simulation' },
     { path: '/fortschritt', label: 'Fortschritt' },
-    ...(this.auth.can('classroom:manage') || this.auth.can('classroom:join')
-      ? [{ path: '/klassen', label: 'Klassen' }]
-      : []),
     ...(this.auth.can('content:review') ? [{ path: '/redaktion', label: 'Redaktion' }] : []),
   ]);
 

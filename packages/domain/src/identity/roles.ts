@@ -1,50 +1,36 @@
-export const ROLES = ['student', 'teacher', 'editor', 'admin', 'guardian'] as const;
+/**
+ * Rollen (ADR-0021): Die Plattform richtet sich nur an Schüler:innen vor der Zentralmatura.
+ * `editor` und `admin` sind interne Rollen ohne Registrierungsweg (Inhalte prüfen, Betrieb).
+ */
+export const ROLES = ['student', 'editor', 'admin'] as const;
 export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABELS: Readonly<Record<Role, string>> = {
   student: 'Schüler:in',
-  teacher: 'Lehrkraft',
   editor: 'Redaktion',
   admin: 'Administration',
-  guardian: 'Erziehungsberechtigte:r',
 };
 
 export type Permission =
   | 'practice:use'
   | 'exam:use'
   | 'progress:read-own'
-  | 'classroom:manage'
-  | 'classroom:join'
   | 'content:read-drafts'
   | 'content:review'
   | 'content:statistics'
   | 'users:manage';
 
-/**
- * Rollen → Berechtigungen. Ressourcenbezogene Prüfungen („ist Lehrkraft *dieser* Klasse“)
- * erfolgen zusätzlich im jeweiligen Use Case.
- */
+const LEARNER: readonly Permission[] = ['practice:use', 'exam:use', 'progress:read-own'];
 const MATRIX: Readonly<Record<Role, readonly Permission[]>> = {
-  student: ['practice:use', 'exam:use', 'progress:read-own', 'classroom:join'],
-  teacher: ['practice:use', 'exam:use', 'progress:read-own', 'classroom:manage'],
-  editor: [
-    'practice:use',
-    'exam:use',
-    'content:read-drafts',
-    'content:review',
-    'content:statistics',
-  ],
+  student: LEARNER,
+  editor: [...LEARNER, 'content:read-drafts', 'content:review', 'content:statistics'],
   admin: [
-    'practice:use',
-    'exam:use',
-    'progress:read-own',
+    ...LEARNER,
     'content:read-drafts',
     'content:review',
     'content:statistics',
     'users:manage',
-    'classroom:manage',
   ],
-  guardian: ['progress:read-own'],
 };
 
 export const hasPermission = (role: Role, permission: Permission): boolean =>

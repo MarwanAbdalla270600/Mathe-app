@@ -98,7 +98,6 @@ export class LearnPage {
   protected readonly exams: { code: ExamCode; label: string }[] = [
     { code: 'AHS_MATHEMATIK', label: 'AHS' },
     { code: 'BHS_ANGEWANDTE_MATHEMATIK', label: 'BHS – Angewandte Mathematik' },
-    { code: 'SEK1', label: 'Unterstufe' },
   ];
   private readonly profileType = this.auth.me()?.profile.schoolType;
   protected readonly exam = signal<ExamCode>(
@@ -131,8 +130,6 @@ export class LearnPage {
   });
 
   protected areaCode(code: string): AreaCode {
-    return (
-      ['AG', 'FA', 'AN', 'WS'].includes(code) ? code : this.exam() === 'SEK1' ? 'SEK1' : 'BHS'
-    ) as AreaCode;
+    return (['AG', 'FA', 'AN', 'WS'].includes(code) ? code : 'BHS') as AreaCode;
   }
 }

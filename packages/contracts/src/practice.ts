@@ -205,11 +205,10 @@ export const SyncResultDtoSchema = z
 
 export const StartSessionSchema = z
   .object({
-    mode: z.enum(['competence', 'area', 'mixed', 'review', 'task', 'assignment']).default('mixed'),
-    assignmentId: z.uuid().optional(),
+    mode: z.enum(['competence', 'area', 'mixed', 'review', 'task']).default('mixed'),
     competence: z.string().max(20).optional(),
     area: z.string().max(10).optional(),
-    format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B', 'SEK1']).optional(),
+    format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B']).optional(),
     taskId: z.uuid().optional(),
     count: z.number().int().min(1).max(20).default(5),
   })

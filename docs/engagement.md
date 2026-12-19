@@ -1,4 +1,4 @@
-# Engagement und Klassen (Schritt 8)
+# Engagement und Redaktion (Schritt 8)
 
 ## Engagement
 
@@ -18,20 +18,9 @@ ihre Abzeichen.
 Bewusst **nicht** umgesetzt (Minderjährige, ADR-0015): Ranglisten, Vergleiche mit anderen,
 Verlustangst-Mechaniken („Serie verloren!“), Push-Benachrichtigungen ohne Opt-in.
 
-## Klassen
+## Klassen (entfernt)
 
-- Eine Lehrkraft legt Klassen an. Schüler:innen treten mit einem 6-stelligen Code bei (ohne
-  verwechselbare Zeichen, Groß- und Kleinschreibung egal). Ein neuer Code macht den alten
-  ungültig, archivierte Klassen nehmen niemanden mehr auf.
-- **Sichtbarkeit für Lehrkräfte:** Name, letzter aktiver Tag, Anzahl der Antworten der letzten
-  7 Tage, erledigte Aufträge. Keine einzelnen Antworten und keine individuellen
-  Kompetenzwerte.
-- **Klassendurchschnitt pro Kompetenz** erst ab `MIN_GROUP_SIZE = 5` beitragenden Personen
-  (k-Anonymität, `aggregateIfAnonymous`).
-- **Aufträge:** Kompetenzen (höchstens 10), Anzahl der Aufgaben, optionales Fälligkeitsdatum. Die
-  Schüler:in startet eine Übung im Modus `assignment`. Der Abschluss (`practice.session_completed`
-  mit `assignmentId`, mindestens eine Antwort) wird vom Konsumenten `classroom` einmalig
-  verbucht.
+Klassen, Beitrittscodes und Aufträge wurden mit ADR-0021 entfernt. Es gibt nur Schülerkonten.
 
 ## Redaktion
 

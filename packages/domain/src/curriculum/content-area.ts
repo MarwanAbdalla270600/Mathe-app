@@ -22,35 +22,19 @@ export const BHS_A_AREA_LABELS: Readonly<Record<(typeof BHS_A_AREAS)[number], st
   A5: 'Stochastik',
 };
 
-/** BHS Teil B: ein Bereich pro Cluster (entspricht `profile.bhsCluster`). */
+/** BHS Teil B: ein Bereich pro Cluster (= BHS-Schultyp, siehe `bhsClusterOf`). */
 export const BHS_CLUSTERS = ['HTL', 'HAK', 'HUM', 'BAFEP'] as const;
 export type BhsCluster = (typeof BHS_CLUSTERS)[number];
 export const BHS_B_AREAS = BHS_CLUSTERS.map((c) => `B-${c}` as const);
 export const bhsClusterArea = (cluster: BhsCluster): `B-${BhsCluster}` => `B-${cluster}`;
 
-/** Unterstufe (5.–8. Schulstufe): Grundlagen für den Lückenschluss. */
-export const SEK1_AREAS = ['S1-Z', 'S1-V', 'S1-G', 'S1-S'] as const;
-export const SEK1_AREA_LABELS: Readonly<Record<(typeof SEK1_AREAS)[number], string>> = {
-  'S1-Z': 'Zahlen und Maße',
-  'S1-V': 'Variablen und funktionale Abhängigkeiten',
-  'S1-G': 'Geometrie',
-  'S1-S': 'Statistik und Wahrscheinlichkeit',
-};
-
-export const CONTENT_AREAS = [
-  ...AHS_CONTENT_AREAS,
-  ...BHS_A_AREAS,
-  ...BHS_B_AREAS,
-  ...SEK1_AREAS,
-] as const;
+export const CONTENT_AREAS = [...AHS_CONTENT_AREAS, ...BHS_A_AREAS, ...BHS_B_AREAS] as const;
 export type ContentArea = (typeof CONTENT_AREAS)[number];
 
-export type AreaFamily = 'AHS' | 'BHS_A' | 'BHS_B' | 'SEK1';
+export type AreaFamily = 'AHS' | 'BHS_A' | 'BHS_B';
 export const areaFamily = (area: ContentArea): AreaFamily =>
   (AHS_CONTENT_AREAS as readonly string[]).includes(area)
     ? 'AHS'
     : (BHS_A_AREAS as readonly string[]).includes(area)
       ? 'BHS_A'
-      : area.startsWith('B-')
-        ? 'BHS_B'
-        : 'SEK1';
+      : 'BHS_B';

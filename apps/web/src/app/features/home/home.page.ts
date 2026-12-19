@@ -51,7 +51,7 @@ import { AuthService } from '../../core/auth/auth.service';
         }
       </ul>
       <p class="mt-4 text-sm text-fg-muted">
-        Dazu: Angewandte Mathematik (BHS, Teil A und B) und Grundlagen aus der Unterstufe.
+        Dazu: Angewandte Mathematik der BHS-Zentralmatura (Teil A und Teil B je Cluster).
       </p>
     </section>
   `,

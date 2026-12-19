@@ -13,15 +13,14 @@ export const authGuard: CanActivateFn = async (_route, state) => {
   );
 };
 
-/** Lernbereiche: angemeldet, Profil vollständig und (unter 14) Zustimmung erteilt. */
+/** Lernbereiche: angemeldet, Profil vollständig (Schultyp gewählt). */
 export const learnerGuard: CanActivateFn = async (_route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
   await auth.ensureLoaded();
   if (!auth.isAuthenticated())
     return router.createUrlTree(['/anmelden'], { queryParams: { weiter: state.url } });
-  if (!auth.isOnboarded() || auth.needsGuardianConsent())
-    return router.createUrlTree(['/profil/einrichten']);
+  if (!auth.isOnboarded()) return router.createUrlTree(['/profil/einrichten']);
   return true;
 };
 

@@ -26,7 +26,7 @@ export class Badge {
   );
 }
 
-export type AreaCode = 'AG' | 'FA' | 'AN' | 'WS' | 'BHS' | 'SEK1';
+export type AreaCode = 'AG' | 'FA' | 'AN' | 'WS' | 'BHS';
 
 /** Kennzeichnung eines Inhaltsbereichs: Farbe **und** Kürzel (Farbe allein trägt keine Information). */
 @Component({

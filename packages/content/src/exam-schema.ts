@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import yaml from 'js-yaml';
 import { z } from 'zod';
 
-const Exam = z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK', 'SEK1']);
-const Format = z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B', 'SEK1']);
+const Exam = z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK']);
+const Format = z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B']);
 
 /** Bauplan einer Prüfungssimulation: welche Teile, wie viele Aufgaben, wie lange. */
 export const BlueprintSchema = z.object({

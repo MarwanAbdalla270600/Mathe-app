@@ -184,9 +184,9 @@ const taskSchema = <N extends NumSchema>(num: N) =>
     status: z.enum(['draft', 'review', 'published', 'retired']),
     title: z.string().min(1),
     /** Typ 1 = Grundkompetenz-Aufgabe, Typ 2 = Kontext-/Vernetzungsaufgabe, BHS: Teil A / Teil B */
-    format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B', 'SEK1']),
+    format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B']),
     schoolTypes: z.array(z.enum(SCHOOL_TYPES)).min(1),
-    schoolGrade: z.number().int().min(5).max(13),
+    schoolGrade: z.number().int().min(9).max(13),
     difficulty: z.number().int().min(1).max(5),
     estimatedMinutes: z.number().positive(),
     aids: z.array(AidSchema).default([]),

@@ -39,9 +39,6 @@ import { RecommendationList } from './recommendation-list';
       <mmp-card class="mt-6" heading="Los geht's">
         <div class="flex flex-wrap gap-3">
           <a routerLink="/lernen" mmpButton>Lehrplan ansehen</a>
-          @if (auth.can('classroom:manage')) {
-            <a routerLink="/klassen" mmpButton variant="secondary">Meine Klassen</a>
-          }
           @if (auth.can('content:review')) {
             <a routerLink="/redaktion" mmpButton variant="secondary">Redaktion</a>
           }

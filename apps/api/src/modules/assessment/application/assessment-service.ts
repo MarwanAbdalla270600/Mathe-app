@@ -50,10 +50,9 @@ export class AssessmentService {
     private readonly random: () => number = Math.random,
   ) {}
 
-  /** Baupläne der eigenen Klausur, dazu immer der Unterstufen-Check (Lückenschluss). */
+  /** Baupläne der eigenen Zentralmatura-Klausur. */
   async blueprints(exam: string): Promise<BlueprintDto[]> {
-    const exams = exam === 'SEK1' ? ['SEK1'] : [exam, 'SEK1'];
-    const pairs = (await Promise.all(exams.map((e) => this.repo.listBlueprints(e)))).flat();
+    const pairs = await this.repo.listBlueprints(exam);
     return pairs.map(({ blueprint, scheme }) => toBlueprintDto(blueprint, scheme));
   }
 

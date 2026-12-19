@@ -7,8 +7,7 @@ import {
   AHS_CONTENT_AREA_LABELS,
   BHS_A_AREAS,
   BHS_A_AREA_LABELS,
-  SEK1_AREAS,
-  SEK1_AREA_LABELS,
+  bhsClusterOf,
   maturaExamFor,
 } from '@mmp/domain';
 import { AreaBadge, Button, Card } from '@mmp/ui';
@@ -28,10 +27,6 @@ const AHS_AREAS: readonly AreaChoice[] = AHS_CONTENT_AREAS.map((code) => ({
 const BHS_A: readonly AreaChoice[] = BHS_A_AREAS.map((code) => ({
   code,
   name: `Teil A – ${BHS_A_AREA_LABELS[code]}`,
-}));
-const SEK1: readonly AreaChoice[] = SEK1_AREAS.map((code) => ({
-  code,
-  name: SEK1_AREA_LABELS[code],
 }));
 
 /** Einstieg ins Üben: gezielt (Kompetenz), nach Inhaltsbereich, gemischt oder im Typ-2-Format. */
@@ -100,24 +95,6 @@ const SEK1: readonly AreaChoice[] = SEK1_AREAS.map((code) => ({
       }
     </div>
 
-    <h2 class="mt-8 text-xl font-semibold">Grundlagen auffrischen (Unterstufe)</h2>
-    <p class="mt-1 text-sm text-fg-muted">
-      Kurze Aufgaben aus der 5. bis 8. Schulstufe – ideal, wenn bei einem Thema Grundlagen fehlen.
-    </p>
-    <div class="mt-3 grid gap-3 sm:grid-cols-2">
-      @for (a of sek1; track a.code) {
-        <button
-          type="button"
-          class="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 text-left shadow-[var(--shadow-card)] hover:border-primary"
-          [disabled]="busy()"
-          (click)="start({ mode: 'area', area: a.code })"
-        >
-          <mmp-area-badge code="SEK1" [text]="a.code" />
-          <span class="font-medium">{{ a.name }}</span>
-        </button>
-      }
-    </div>
-
     <h2 class="mt-8 text-xl font-semibold">Weitere Möglichkeiten</h2>
     <div class="mt-3 flex flex-wrap gap-3">
       <button mmpButton variant="secondary" [loading]="busy()" (click)="start({ mode: 'mixed' })">
@@ -155,11 +132,10 @@ export class PracticeStartPage {
     const p = this.auth.me()?.profile;
     return p?.schoolType ? maturaExamFor(p.schoolType) : 'AHS_MATHEMATIK';
   });
-  protected readonly sek1 = SEK1;
   protected readonly areas = computed<readonly AreaChoice[]>(() => {
     if (this.exam() !== 'BHS_ANGEWANDTE_MATHEMATIK') return AHS_AREAS;
     const p = this.auth.me()?.profile;
-    const cluster = p?.bhsCluster ?? p?.schoolType ?? 'HTL';
+    const cluster = bhsClusterOf(p?.schoolType ?? null) ?? 'HTL';
     return [...BHS_A, { code: `B-${cluster}`, name: `Teil B – Cluster ${cluster}` }];
   });
   protected readonly isAhs = computed(() => this.exam() === 'AHS_MATHEMATIK');

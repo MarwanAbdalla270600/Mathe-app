@@ -1,6 +1,6 @@
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi';
 import { DashboardDtoSchema } from '@mmp/contracts';
-import { isSchoolType, maturaExamFor } from '@mmp/domain';
+import { bhsClusterOf, isSchoolType, maturaExamFor } from '@mmp/domain';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import { type ProfileService, requireAuth, requireLearningAccess } from '../../identity/index.js';
 import type { AnalyticsService } from '../application/analytics-service.js';
@@ -31,7 +31,7 @@ export const scopeOf = async (
   const exam = st && isSchoolType(st) ? maturaExamFor(st) : 'AHS_MATHEMATIK';
   return {
     exam,
-    cluster: exam === 'BHS_ANGEWANDTE_MATHEMATIK' ? (p?.bhsCluster ?? st ?? null) : null,
+    cluster: st && isSchoolType(st) ? bhsClusterOf(st) : null,
   };
 };
 

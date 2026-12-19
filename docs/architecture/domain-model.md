@@ -190,22 +190,6 @@ classDiagram
     +badges
     +timezone = Europe/Vienna
   }
-  class Classroom {
-    <<Aggregate>>
-    +id
-    +name
-    +schoolGrade
-    +joinCode
-    +teacherIds
-    +studentIds
-  }
-  class Assignment {
-    <<Aggregate>>
-    +classroomId
-    +target: tasks|competences|blueprint
-    +dueAt
-  }
-  Classroom "1" o-- "*" Assignment
 ```
 
 ## Zentrale Domain Events

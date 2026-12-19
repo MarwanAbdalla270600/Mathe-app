@@ -1,6 +1,6 @@
 # MatheMaturaPilot
 
-Lernplattform für die **österreichische Mathematik-Matura**: AHS (Reifeprüfung) und BHS (Reife- und Diplomprüfung, Angewandte Mathematik), inklusive Grundlagen aus der Sekundarstufe I.
+Lernplattform für die **österreichische Mathematik-Matura**: AHS (Reifeprüfung) und BHS (Reife- und Diplomprüfung, Angewandte Mathematik). Gezielt für Schüler:innen im Maturajahr – nur Schülerkonten, Auswahl nur nach Schultyp (ADR-0021).
 
 - Aufgaben im Format des SRDP-Aufgabenpools (eigene, originale Inhalte)
 - Prüfungssimulationen mit Zeitlimit, Punkten und Notenschlüssel 1–5
@@ -31,13 +31,12 @@ Alles in Containern: `docker compose -f infra/docker/docker-compose.yml --profil
 
 Passwort für alle: `Matura-Demo-2026`
 
-| Rolle                         | E-Mail                               |
-| ----------------------------- | ------------------------------------ |
-| Schüler:in (AHS, 8. Klasse)   | `schueler@demo.mathematurapilot.at`  |
-| Schüler:in (HTL, 5. Jahrgang) | `htl@demo.mathematurapilot.at`       |
-| Lehrkraft                     | `lehrer@demo.mathematurapilot.at`    |
-| Redaktion                     | `redaktion@demo.mathematurapilot.at` |
-| Admin                         | `admin@demo.mathematurapilot.at`     |
+| Rolle            | E-Mail                               |
+| ---------------- | ------------------------------------ |
+| Schüler:in (AHS) | `schueler@demo.mathematurapilot.at`  |
+| Schüler:in (HTL) | `htl@demo.mathematurapilot.at`       |
+| Redaktion        | `redaktion@demo.mathematurapilot.at` |
+| Admin            | `admin@demo.mathematurapilot.at`     |
 
 ## Projektstruktur
 
@@ -87,13 +86,13 @@ docs/
 | 5       | Content & Practice (AHS-MVP, ≥ 40 Aufgaben)                            | ✅    |
 | 6       | Assessment (Simulation, Timer, Notenschlüssel)                         | ✅    |
 | 7       | Learning Analytics & Coaching                                          | ✅    |
-| 8       | Engagement & Classroom                                                 | ✅    |
-| 9       | BHS Angewandte Mathematik, Unterstufe                                  | ✅    |
+| 8       | Engagement (Klassen mit ADR-0021 entfernt)                             | ✅    |
+| 9       | BHS Angewandte Mathematik (Unterstufe mit ADR-0021 entfernt)           | ✅    |
 | 10      | Härtung: Tests, a11y, Performance, Sicherheit, DSGVO, Deployment       | ⏳    |
 
 ## Aufgaben und Freigabe
 
-Die 92 mitgelieferten Aufgaben sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0): 53 AHS (`tasks/ahs`), 17 BHS Teil A und 8 BHS Teil B, je zwei pro Cluster (`tasks/bhs`), sowie 14 Unterstufen-Aufgaben zum Lückenschluss (`tasks/sek1`). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
+Die 78 mitgelieferten Aufgaben sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0): 53 AHS (`tasks/ahs`), 17 BHS Teil A und 8 BHS Teil B, je zwei pro Cluster (`tasks/bhs`). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
 
 ## Weiterführend
 

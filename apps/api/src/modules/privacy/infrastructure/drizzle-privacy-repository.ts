@@ -1,14 +1,10 @@
 import {
   type Database,
   accounts,
-  assignmentProgress,
   badges,
-  classes,
   competenceMastery,
   consents,
   dailyActivity,
-  guardianRequests,
-  memberships,
   outbox,
   practiceAttempts,
   practiceSessions,
@@ -40,14 +36,6 @@ export const createDrizzlePrivacyRepository = (db: Database): PrivacyRepository 
       konto: user ?? null,
       profil: (await db.select().from(profiles).where(by(profiles)))[0] ?? null,
       einwilligungen: await db.select().from(consents).where(by(consents)),
-      elternzustimmung: await db
-        .select({
-          guardianEmail: guardianRequests.guardianEmail,
-          expiresAt: guardianRequests.expiresAt,
-          confirmedAt: guardianRequests.confirmedAt,
-        })
-        .from(guardianRequests)
-        .where(by(guardianRequests)),
       anmeldungen: await db
         .select({
           createdAt: sessions.createdAt,
@@ -77,17 +65,6 @@ export const createDrizzlePrivacyRepository = (db: Database): PrivacyRepository 
       engagement: {
         abzeichen: await db.select().from(badges).where(by(badges)),
         erinnerungen: await db.select().from(remindersSent).where(by(remindersSent)),
-      },
-      klassen: {
-        mitgliedschaften: await db
-          .select({ classId: memberships.classId, joinedAt: memberships.joinedAt })
-          .from(memberships)
-          .where(eq(memberships.studentId, userId)),
-        erledigteAuftraege: await db
-          .select()
-          .from(assignmentProgress)
-          .where(eq(assignmentProgress.studentId, userId)),
-        eigeneKlassen: await db.select().from(classes).where(eq(classes.teacherId, userId)),
       },
     };
   },

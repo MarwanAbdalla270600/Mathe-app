@@ -27,14 +27,14 @@ apps/api/src/modules/<context>/
 
 ### Identity & Access (`identity`)
 
-- **Verantwortung:** Konten, Anmeldung, Sessions, Rollen (RBAC), Profil, Einwilligungen, Elternzustimmung, Datenexport, Kontolöschung.
-- **Aggregate:** `Account` (inkl. Credentials, verknüpfte Logins), `Profile` (Schultyp, Schulstufe, BHS-Cluster, Maturatermin, Einstellungen), `ConsentRecord`.
+- **Verantwortung:** Konten, Anmeldung, Sessions, Rollen (RBAC: student, editor, admin), Profil, Einwilligungen, Datenexport, Kontolöschung.
+- **Aggregate:** `Account` (inkl. Credentials, verknüpfte Logins), `Profile` (Schultyp, Maturatermin, Einstellungen), `ConsentRecord`.
 - **Events:** `AccountRegistered`, `EmailVerified`, `ProfileUpdated`, `ConsentGranted`, `ConsentRevoked`, `AccountDeletionRequested`, `GuestAccountMerged`.
-- **Invarianten:** Unter 14 Jahren keine Datenverarbeitung über den Minimalumfang hinaus ohne bestätigte Elternzustimmung (§ 4 Abs. 4 DSG). Rollen werden nie aus dem Client übernommen.
+- **Invarianten:** Selbstregistrierung nur als `student`, ab 14 Jahren (ADR-0021).
 
 ### Curriculum (`curriculum`)
 
-- **Verantwortung:** Struktur des Lernstoffs: Schultyp → Schulstufe → Inhaltsbereich → Kapitel → Grundkompetenz; BHS-Teil-A-Kompetenzen und Teil-B-Cluster; Unterstufen-Grundlagen und Voraussetzungs-Beziehungen zwischen Kompetenzen.
+- **Verantwortung:** Struktur des Lernstoffs: Prüfung (aus dem Schultyp) → Inhaltsbereich → Kapitel → Grundkompetenz; BHS-Teil-A-Kompetenzen und Teil-B-Cluster; Unterstufen-Grundlagen und Voraussetzungs-Beziehungen zwischen Kompetenzen.
 - **Aggregate:** `CompetenceCatalog` (versioniert; enthält `ContentArea`, `Chapter`, `Competence`), `PrerequisiteGraph`.
 - **Events:** `CompetenceCatalogPublished`.
 - **Charakter:** Weitgehend Referenzdaten, wird selten geändert und von fast allen anderen Contexts gelesen → **Published Language** (Kompetenz-Codes wie `AG 2.1`).
@@ -81,12 +81,9 @@ apps/api/src/modules/<context>/
 - **Events:** `StreakExtended`, `StreakBroken`, `BadgeEarned`, `ReminderSent`.
 - **Invarianten:** Streaks rechnen in der Zeitzone `Europe/Vienna` bzw. der Profil-Zeitzone; keine Erinnerungen ohne Einwilligung; keine Erinnerungen in der Nacht (Ruhezeiten).
 
-### Classroom (`classroom`)
+### Classroom (entfernt)
 
-- **Verantwortung:** Klassen anlegen, Beitritt per Code, Zuweisungen (Übungen, Simulationen) mit Fälligkeit, aggregierte Klassenauswertungen.
-- **Aggregate:** `Classroom` (Lehrkräfte, Mitglieder), `Assignment`.
-- **Events:** `StudentJoinedClassroom`, `AssignmentCreated`, `AssignmentCompleted`.
-- **Datenschutz:** Lehrkräfte sehen standardmäßig **Aggregate** (z. B. Anteil der Klasse mit Schwäche in `FA 1.4`). Einzelergebnisse nur für zugewiesene Aufgaben und nur mit Wissen der Schüler:innen.
+Mit ADR-0021 entfernt: keine Klassen, keine Aufträge, keine Lehrer- oder Elternkonten.
 
 ## Cross-Cutting
 

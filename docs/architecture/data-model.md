@@ -5,7 +5,7 @@
 - Ein Postgres-Schema pro Bounded Context (ADR-0005). Fremdschlüssel über Schemagrenzen nur auf `identity.users(id)` und `content.task_versions(id)`.
 - Primärschlüssel: `uuid` (UUIDv7, zeitlich sortierbar, auch offline im Client erzeugbar).
 - Audit-Felder auf allen veränderlichen Tabellen: `created_at`, `updated_at` (`timestamptz`), bei Bedarf `created_by`.
-- Soft Delete (`deleted_at`) nur dort, wo Wiederherstellung fachlich nötig ist (Klassen, Zuweisungen, Aufgaben). Personenbezogene Daten werden bei Kontolöschung **hart** gelöscht.
+- Soft Delete (`deleted_at`) nur dort, wo Wiederherstellung fachlich nötig ist (Aufgaben). Personenbezogene Daten werden bei Kontolöschung **hart** gelöscht.
 - Inhalte (`content.*`) und Nutzerdaten (`practice.*`, `assessment.*`, `analytics.*` …) sind getrennt; Versuche verweisen immer auf eine **unveränderliche** `task_version`.
 - Antworten sind **append-only** (Grundlage für konfliktfreie Offline-Synchronisation, ADR-0011).
 - Alle Zeitpunkte als `timestamptz`; fachliche Tagesgrenzen (Streak, Tagesziel) in `Europe/Vienna`.
@@ -19,7 +19,7 @@ erDiagram
     citext email UK
     bool email_verified
     text name
-    text role "student|teacher|editor|admin|guardian"
+    text role "student|editor|admin"
     timestamptz created_at
     timestamptz updated_at
     timestamptz deleted_at
@@ -57,7 +57,6 @@ erDiagram
     smallint school_grade "5..13"
     text bhs_cluster
     date matura_date
-    smallint birth_year
     jsonb goals
     jsonb settings "Theme, Erinnerungen, Ruhezeiten"
     text timezone "Europe/Vienna"
@@ -68,7 +67,7 @@ erDiagram
     text purpose "terms|privacy|reminders|analytics|guardian"
     text version
     bool granted
-    text granted_by "self|guardian"
+    text granted_by "self|guardian (nur Altbestand, ADR-0021)"
     text guardian_email
     timestamptz recorded_at
   }
@@ -80,7 +79,7 @@ erDiagram
 
   curriculum_catalogs {
     uuid id PK
-    text exam "AHS_MATHEMATIK|BHS_ANGEWANDTE_MATHEMATIK|SEK1"
+    text exam "AHS_MATHEMATIK|BHS_ANGEWANDTE_MATHEMATIK"
     text version
     timestamptz published_at
   }
@@ -309,25 +308,6 @@ erDiagram
     text endpoint UK
     jsonb keys
   }
-  classroom_classrooms {
-    uuid id PK
-    text name
-    smallint school_grade
-    text join_code UK
-    timestamptz deleted_at
-  }
-  classroom_members {
-    uuid classroom_id PK
-    uuid user_id PK
-    text role "teacher|student"
-  }
-  classroom_assignments {
-    uuid id PK
-    uuid classroom_id FK
-    jsonb target
-    timestamptz due_at
-    timestamptz deleted_at
-  }
   outbox_events {
     uuid id PK
     text context
@@ -336,8 +316,6 @@ erDiagram
     timestamptz occurred_at
     timestamptz dispatched_at
   }
-  classroom_classrooms ||--o{ classroom_members : hat
-  classroom_classrooms ||--o{ classroom_assignments : hat
 ```
 
 `outbox_events` liegt im jeweiligen Context-Schema (z. B. `practice.outbox_events`); pg-boss verwaltet sein eigenes Schema `pgboss`.

@@ -15,13 +15,6 @@ import {
 } from './modules/analytics/index.js';
 import { coachingRoutes, createAnthropicTutor, disabledTutor } from './modules/coaching/index.js';
 import {
-  ClassroomService,
-  analyticsInsights,
-  classroomRoutes,
-  createAssignmentConsumer,
-  createDrizzleClassroomRepository,
-} from './modules/classroom/index.js';
-import {
   EngagementService,
   createBadgeConsumer,
   createDrizzleEngagementRepository,
@@ -92,21 +85,11 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
         : undefined,
   });
 
-  const profiles = new ProfileService(
-    createDrizzleIdentityRepository(db),
-    mailer,
-    clock,
-    env.WEB_PUBLIC_URL,
-  );
+  const profiles = new ProfileService(createDrizzleIdentityRepository(db), clock);
   const curriculum = createDrizzleCurriculumRepository(db);
   const taskRepository = createDrizzleTaskRepository(db, env.CONTENT_VISIBLE_STATUSES);
   const analyticsRead = createDrizzleAnalyticsReadModel(db);
   const analytics = new AnalyticsService(analyticsRead, curriculum, clock);
-  const classroom = new ClassroomService(
-    createDrizzleClassroomRepository(db),
-    analyticsInsights(analyticsRead, curriculum),
-    clock,
-  );
   const engagement = new EngagementService(createDrizzleEngagementRepository(db), clock);
   const totalAreasFor = async (userId: string) => {
     const { exam, cluster } = await scopeOf(profiles, userId);
@@ -119,7 +102,6 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     mathEquivalenceChecker,
     clock,
     analytics,
-    { forStudent: (assignmentId, userId) => classroom.assignmentForStudent(assignmentId, userId) },
   );
   const assessment = new AssessmentService(
     createDrizzleAssessmentRepository(db),
@@ -135,11 +117,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
   // Reihenfolge zählt: Engagement liest die frisch abgeleiteten Analytics-Daten
   const outboxDispatcher = createOutboxDispatcher(
     db,
-    [
-      createAnalyticsProjector(db),
-      createBadgeConsumer(engagement, totalAreasFor),
-      createAssignmentConsumer(classroom),
-    ],
+    [createAnalyticsProjector(db), createBadgeConsumer(engagement, totalAreasFor)],
     logger,
   );
   const privacy = new PrivacyService(
@@ -165,7 +143,6 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     analytics,
     outboxDispatcher,
     reminderJob,
-    classroom,
     engagement,
     routes: [
       identityRoutes(profiles, [
@@ -179,7 +156,6 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
       analyticsRoutes(analytics, profiles),
       privacyRoutes(privacy),
       engagementRoutes(engagement, profiles, totalAreasFor),
-      classroomRoutes(classroom),
       editorRoutes(taskRepository, () => analyticsRead.taskStatistics()),
       coachingRoutes({
         analytics,

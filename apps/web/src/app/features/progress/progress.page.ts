@@ -70,7 +70,7 @@ export class ProgressPage {
   protected readonly cells = computed<HeatmapCell[]>(() =>
     (this.data.value()?.competences ?? []).map((c) => ({
       code: c.code,
-      area: (['AG', 'FA', 'AN', 'WS', 'SEK1'].includes(c.area) ? c.area : 'BHS') as AreaCode,
+      area: (['AG', 'FA', 'AN', 'WS'].includes(c.area) ? c.area : 'BHS') as AreaCode,
       description: c.description,
       mastery: c.mastery,
     })),

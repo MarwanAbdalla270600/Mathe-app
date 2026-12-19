@@ -31,7 +31,7 @@ describe.skipIf(!handle)('Datenschutz gegen Postgres', () => {
   const createUser = async () => {
     const id = randomUUID();
     await db.insert(users).values({ id, name: 'Integration', email: `it-${id}@example.at` });
-    await db.insert(profiles).values({ userId: id, schoolType: 'AHS', schoolGrade: 11 });
+    await db.insert(profiles).values({ userId: id, schoolType: 'AHS' });
     await db
       .insert(consents)
       .values({ userId: id, purpose: 'privacy', version: '2026-1', granted: true });
@@ -54,7 +54,7 @@ describe.skipIf(!handle)('Datenschutz gegen Postgres', () => {
     const data = await repo.collect(id);
     expect(data).toMatchObject({
       konto: { email: `it-${id}@example.at` },
-      profil: { schoolGrade: 11 },
+      profil: { schoolType: 'AHS' },
       einwilligungen: [expect.anything()],
       uebungen: { sitzungen: [expect.anything()] },
       engagement: { abzeichen: [expect.anything()] },

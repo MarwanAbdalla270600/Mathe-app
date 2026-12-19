@@ -23,9 +23,12 @@ test.describe('Schüler:in', () => {
     );
   });
 
-  test('sieht Simulationen inklusive Grundlagen-Check', async ({ page }) => {
+  test('sieht nur die Simulationen seines Schultyps', async ({ page }) => {
     await page.goto('/simulation');
-    await expect(page.getByText('Grundlagen-Check Unterstufe')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mini-Klausur (45 Minuten)' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mini-Klausur BHS (50 Minuten)' })).toHaveCount(
+      0,
+    );
   });
 
   test('kann seine Daten herunterladen', async ({ page }) => {
@@ -36,14 +39,15 @@ test.describe('Schüler:in', () => {
   });
 });
 
-test.describe('Lehrkraft', () => {
-  test.use({ storageState: stateFile('lehrer') });
+test.describe('HTL-Schüler:in', () => {
+  test.use({ storageState: stateFile('htl') });
 
-  test('legt eine Klasse an und sieht den Beitrittscode', async ({ page }) => {
-    await page.goto('/klassen');
-    await page.getByLabel('Name').fill(`E2E ${Date.now() % 100000}`);
-    await page.getByRole('button', { name: 'Klasse anlegen' }).click();
-    await expect(page.getByText(/Beitrittscode: [A-Z0-9]{6}/)).toBeVisible();
+  test('bekommt die BHS-Simulationen und keinen Klassenbereich', async ({ page }) => {
+    await page.goto('/simulation');
+    await expect(
+      page.getByRole('heading', { name: 'Mini-Klausur BHS (50 Minuten)' }),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Klassen' })).toHaveCount(0);
   });
 });
 

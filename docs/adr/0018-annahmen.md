@@ -1,6 +1,6 @@
 # ADR-0018: Getroffene Annahmen
 
-- **Status:** Angenommen (wird fortgeschrieben)
+- **Status:** Angenommen (wird fortgeschrieben) (teilweise abgelöst durch [ADR-0021](0021-fokus-zentralmatura.md))
 - **Datum:** 2026-12-08
 
 Wo die Anforderungen offen sind, haben wir folgende Annahmen getroffen. Jede kann durch einen eigenen ADR revidiert werden.
@@ -8,7 +8,7 @@ Wo die Anforderungen offen sind, haben wir folgende Annahmen getroffen. Jede kan
 | #   | Annahme                                                                                                                                                                                             | Begründung                                                                                                                     |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | A1  | Produktname „MatheMaturaPilot“, Paket-Präfix `@mmp/`                                                                                                                                                | Aus der Aufgabenstellung übernommen                                                                                            |
-| A2  | Mindestalter 10 Jahre (5. Schulstufe), ab 14 Jahren eigene Einwilligung                                                                                                                             | Unterstufe ist im Umfang enthalten; § 4 Abs. 4 DSG                                                                             |
+| A2  | ~~Mindestalter 10 Jahre~~ – seit ADR-0021: Nutzung ab 14 Jahren mit eigener Einwilligung                                                                                                            | Unterstufe ist im Umfang enthalten; § 4 Abs. 4 DSG                                                                             |
 | A3  | Die Grundkompetenz-Codes werden im Format `AG 2.1` geführt, Eingaben wie `ag2.1` werden normalisiert                                                                                                | Entspricht der Schreibweise im veröffentlichten Katalog                                                                        |
 | A4  | Die Inhalte des Grundkompetenzkatalogs (Beschreibungstexte) werden in eigenen Worten zusammengefasst und mit der Quelle verlinkt                                                                    | Urheberrecht; die Codes selbst sind als Ordnungsschema frei verwendbar                                                         |
 | A5  | BHS-Typen: HTL, HAK, HUM (inkl. HLW), BAfEP; Cluster-Zuordnung folgt in Schritt 9                                                                                                                   | Die Clusterstruktur der Angewandten Mathematik wird bei Schritt 9 aus den offiziellen Unterlagen übernommen                    |

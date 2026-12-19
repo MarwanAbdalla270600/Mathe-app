@@ -9,13 +9,7 @@ interface DemoAccount {
   readonly email: string;
   readonly name: string;
   readonly role: Role;
-  readonly profile: {
-    schoolType: SchoolType;
-    schoolGrade: number;
-    birthYear: number;
-    maturaDate?: string;
-    bhsCluster?: string;
-  };
+  readonly profile: { schoolType: SchoolType; maturaDate?: string };
 }
 
 export const DEMO_ACCOUNTS: readonly DemoAccount[] = [
@@ -23,37 +17,25 @@ export const DEMO_ACCOUNTS: readonly DemoAccount[] = [
     email: 'schueler@demo.mathematurapilot.at',
     name: 'Lena (Demo)',
     role: 'student',
-    profile: { schoolType: 'AHS', schoolGrade: 12, birthYear: 2008, maturaDate: '2027-05-07' },
+    profile: { schoolType: 'AHS', maturaDate: '2027-05-07' },
   },
   {
     email: 'htl@demo.mathematurapilot.at',
     name: 'Jonas (Demo)',
     role: 'student',
-    profile: {
-      schoolType: 'HTL',
-      schoolGrade: 13,
-      birthYear: 2007,
-      maturaDate: '2027-05-10',
-      bhsCluster: 'HTL',
-    },
-  },
-  {
-    email: 'lehrer@demo.mathematurapilot.at',
-    name: 'Mag. Huber (Demo)',
-    role: 'teacher',
-    profile: { schoolType: 'AHS', schoolGrade: 12, birthYear: 1985 },
+    profile: { schoolType: 'HTL', maturaDate: '2027-05-10' },
   },
   {
     email: 'redaktion@demo.mathematurapilot.at',
     name: 'Redaktion (Demo)',
     role: 'editor',
-    profile: { schoolType: 'AHS', schoolGrade: 12, birthYear: 1980 },
+    profile: { schoolType: 'AHS' },
   },
   {
     email: 'admin@demo.mathematurapilot.at',
     name: 'Admin (Demo)',
     role: 'admin',
-    profile: { schoolType: 'AHS', schoolGrade: 12, birthYear: 1980 },
+    profile: { schoolType: 'AHS' },
   },
 ];
 

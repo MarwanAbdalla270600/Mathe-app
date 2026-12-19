@@ -59,27 +59,6 @@ export const resetPasswordMail = (to: string, name: string, url: string): MailMe
   ),
 });
 
-export const guardianConsentMail = (to: string, childName: string, url: string): MailMessage => ({
-  to,
-  subject: `Zustimmung für ${childName} bei MatheMaturaPilot`,
-  text:
-    `Guten Tag!\n\n${childName} möchte MatheMaturaPilot zur Vorbereitung auf Mathematik-Schularbeiten und die Matura nutzen. ` +
-    `Weil ${childName} jünger als 14 Jahre ist, brauchen wir nach österreichischem Datenschutzrecht (§ 4 Abs. 4 DSG) Ihre Zustimmung.\n\n` +
-    `Wir speichern nur, was für das Lernen nötig ist (Antworten, Lernfortschritt, Einstellungen), in der EU, ohne Werbung und ohne Tracking.\n\n` +
-    `Zustimmung erteilen: ${url}\n\nDer Link ist 7 Tage gültig. Sie können die Zustimmung jederzeit widerrufen.`,
-  html: layout(
-    'Ihre Zustimmung wird benötigt',
-    p('Guten Tag!') +
-      p(
-        `${childName} möchte MatheMaturaPilot zur Vorbereitung auf Mathematik-Schularbeiten und die Matura nutzen. Weil ${childName} jünger als 14 Jahre ist, brauchen wir nach österreichischem Datenschutzrecht (§ 4 Abs. 4 DSG) Ihre Zustimmung.`,
-      ) +
-      p(
-        'Wir speichern nur, was für das Lernen nötig ist (Antworten, Lernfortschritt, Einstellungen) – in der EU, ohne Werbung und ohne Tracking. Sie können die Zustimmung jederzeit widerrufen.',
-      ),
-    { label: 'Zustimmung erteilen', url },
-  ),
-});
-
 export const streakReminderMail = (
   to: string,
   name: string,

@@ -16,20 +16,6 @@ export const DEFAULT_RATE_LIMITS: readonly RateLimitRule[] = [
   { name: 'tutor', method: 'POST', path: '/api/v1/coaching/tutor', windowMs: 3_600_000, max: 30 },
   { name: 'konto-loeschen', method: 'POST', path: '/api/v1/me/delete', windowMs: 900_000, max: 5 },
   { name: 'datenexport', method: 'GET', path: '/api/v1/me/export', windowMs: 3_600_000, max: 10 },
-  {
-    name: 'klassencode',
-    method: 'POST',
-    path: '/api/v1/classroom/my-classes',
-    windowMs: 600_000,
-    max: 10,
-  },
-  {
-    name: 'elternmail',
-    method: 'POST',
-    path: '/api/v1/me/guardian-consent',
-    windowMs: 3_600_000,
-    max: 5,
-  },
   { name: 'api', path: '/api/v1/*', windowMs: 60_000, max: 300 },
 ];
 

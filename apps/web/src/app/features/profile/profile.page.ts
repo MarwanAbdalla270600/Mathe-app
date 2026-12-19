@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { ACCOUNT_DELETION_PHRASE, ROLE_LABELS, SCHOOL_TYPE_LABELS, classLabel } from '@mmp/domain';
+import { ACCOUNT_DELETION_PHRASE, ROLE_LABELS, SCHOOL_TYPE_LABELS } from '@mmp/domain';
 import { Badge, Button, Card, Dialog, FormField, Input, ToastService } from '@mmp/ui';
 import { MeApi } from '../../core/api/me-api';
 import { problemMessage } from '../../core/api/problem';
@@ -100,11 +100,8 @@ import { type ThemePreference, ThemeService } from '../../core/theme/theme.servi
 
       <mmp-dialog heading="Konto endgültig löschen?" [(open)]="deleteOpen">
         <p>
-          Dein Konto, dein Lernfortschritt, alle Übungen, Simulationen und Klassenmitgliedschaften
-          werden sofort und unwiderruflich gelöscht.
-          @if (me.role === 'teacher') {
-            Deine Klassen und Aufträge werden ebenfalls gelöscht.
-          }
+          Dein Konto, dein Lernfortschritt, alle Übungen und Simulationen werden sofort und
+          unwiderruflich gelöscht.
         </p>
         <form
           id="delete-form"
@@ -173,9 +170,7 @@ export class ProfilePage {
   );
   protected readonly schoolLabel = computed(() => {
     const p = this.auth.me()?.profile;
-    return p?.schoolType && p.schoolGrade
-      ? `${SCHOOL_TYPE_LABELS[p.schoolType]}, ${classLabel(p.schoolType, p.schoolGrade)}`
-      : '–';
+    return p?.schoolType ? SCHOOL_TYPE_LABELS[p.schoolType] : '–';
   });
 
   protected async setTheme(value: ThemePreference): Promise<void> {

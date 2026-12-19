@@ -44,9 +44,6 @@ export class AuthService {
   readonly status = computed(() => this.state().status);
   readonly isAuthenticated = computed(() => this.state().status === 'authenticated');
   readonly isOnboarded = computed(() => this.me()?.onboarded ?? false);
-  readonly needsGuardianConsent = computed(
-    () => this.me()?.role === 'student' && this.me()?.guardianConsent === 'required',
-  );
   private loading: Promise<void> | null = null;
 
   can(permission: Permission): boolean {

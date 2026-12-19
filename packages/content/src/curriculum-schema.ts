@@ -9,7 +9,7 @@ export const CurriculumCompetenceSchema = z.object({
 });
 
 export const CurriculumSchema = z.object({
-  exam: z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK', 'SEK1']),
+  exam: z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK']),
   version: z.string().min(1),
   title: z.string().min(1),
   sourceUrl: z.url().optional(),

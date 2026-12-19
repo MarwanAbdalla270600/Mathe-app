@@ -91,12 +91,11 @@ export const coachingRoutes = (deps: {
   return app
     .openapi(recRoute, async (c) => {
       const userId = c.get('user')!.id;
-      const { me, catalog, progress } = await context(userId);
+      const { catalog, progress } = await context(userId);
       return c.json(
         recommend({
           progress,
           catalog,
-          schoolGrade: me?.profile.schoolGrade ?? null,
           lastSimulationAt: await deps.read.lastSimulationAt(userId),
           now: deps.clock.now(),
         }),

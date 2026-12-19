@@ -14,8 +14,8 @@ export const SCHOOL_TYPE_LABELS: Readonly<Record<SchoolType, string>> = {
 };
 
 export type MaturaExam = 'AHS_MATHEMATIK' | 'BHS_ANGEWANDTE_MATHEMATIK';
-/** Alle Kataloge: die beiden Matura-Klausuren und die Unterstufe (Lückenschluss). */
-export type Exam = MaturaExam | 'SEK1';
+/** Kataloge der Plattform: die beiden Zentralmatura-Klausuren. */
+export type Exam = MaturaExam;
 
 export const maturaExamFor = (schoolType: SchoolType): MaturaExam =>
   schoolType === 'AHS' ? 'AHS_MATHEMATIK' : 'BHS_ANGEWANDTE_MATHEMATIK';

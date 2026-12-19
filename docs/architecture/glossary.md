@@ -5,23 +5,21 @@ Jeder Begriff hat **genau einen** englischen Namen im Code. Neue Begriffe kommen
 
 ## Schule & Curriculum
 
-| UI (de-AT)                       | Code (en)                                           | Bedeutung                                                             |
-| -------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
-| Schultyp                         | `SchoolType`                                        | AHS, HTL, HAK, HUM (z. B. HLW), BAfEP                                 |
-| Schulstufe                       | `SchoolGrade`                                       | 5.–13. Schulstufe (österreichische Zählung, nicht „Klasse“)           |
-| Klasse                           | `Class` (Classroom-Context) / `classLabel`          | Konkrete Schulklasse, z. B. „7B“                                      |
-| Sekundarstufe I / Unterstufe     | `LowerSecondary`                                    | 5.–8. Schulstufe                                                      |
-| Lehrplan                         | `Curriculum`                                        | Struktur Schultyp → Schulstufe → Inhaltsbereich → Kapitel → Kompetenz |
-| Inhaltsbereich                   | `ContentArea`                                       | AHS: AG, FA, AN, WS                                                   |
-| Algebra und Geometrie            | `AG`                                                |                                                                       |
-| Funktionale Abhängigkeiten       | `FA`                                                |                                                                       |
-| Analysis                         | `AN`                                                |                                                                       |
-| Wahrscheinlichkeit und Statistik | `WS`                                                |                                                                       |
-| Kapitel                          | `Chapter`                                           | Didaktische Gruppierung innerhalb eines Inhaltsbereichs               |
-| Grundkompetenz                   | `Competence` (mit `CompetenceCode`, z. B. `AG 2.1`) | Kleinste prüfbare Einheit des AHS-Katalogs                            |
-| Grundkompetenzkatalog            | `CompetenceCatalog`                                 | Versionierte Liste aller Grundkompetenzen                             |
-| Cluster (BHS Teil B)             | `BhsCluster`                                        | Schultypspezifischer Teil der Angewandten Mathematik                  |
-| Kompetenzbereich (BHS)           | `Competence` (gleiches Konzept, anderer Katalog)    |                                                                       |
+| UI (de-AT)                       | Code (en)                                           | Bedeutung                                                     |
+| -------------------------------- | --------------------------------------------------- | ------------------------------------------------------------- |
+| Schultyp                         | `SchoolType`                                        | AHS, HTL, HAK, HUM (z. B. HLW), BAfEP                         |
+| Schulstufe                       | `schoolGrade` (nur an Aufgaben)                     | 9.–13. Schulstufe, nur zur Einordnung von Aufgaben (ADR-0021) |
+| Lehrplan                         | `Curriculum`                                        | Struktur Prüfung → Inhaltsbereich → Kapitel → Kompetenz       |
+| Inhaltsbereich                   | `ContentArea`                                       | AHS: AG, FA, AN, WS                                           |
+| Algebra und Geometrie            | `AG`                                                |                                                               |
+| Funktionale Abhängigkeiten       | `FA`                                                |                                                               |
+| Analysis                         | `AN`                                                |                                                               |
+| Wahrscheinlichkeit und Statistik | `WS`                                                |                                                               |
+| Kapitel                          | `Chapter`                                           | Didaktische Gruppierung innerhalb eines Inhaltsbereichs       |
+| Grundkompetenz                   | `Competence` (mit `CompetenceCode`, z. B. `AG 2.1`) | Kleinste prüfbare Einheit des AHS-Katalogs                    |
+| Grundkompetenzkatalog            | `CompetenceCatalog`                                 | Versionierte Liste aller Grundkompetenzen                     |
+| Cluster (BHS Teil B)             | `BhsCluster`                                        | Schultypspezifischer Teil der Angewandten Mathematik          |
+| Kompetenzbereich (BHS)           | `Competence` (gleiches Konzept, anderer Katalog)    |                                                               |
 
 ## Matura & Prüfung
 
@@ -90,24 +88,21 @@ Jeder Begriff hat **genau einen** englischen Namen im Code. Neue Begriffe kommen
 | Lernplan                 | `StudyPlan`                  | Wochenplan bis zum Maturatermin                                    |
 | KI-Tutor                 | `Tutor`                      | Optional, gibt Hinweise statt Lösungen                             |
 
-## Motivation & Klasse
+## Motivation & Rollen
 
-| UI (de-AT)              | Code (en)    | Bedeutung                                                 |
-| ----------------------- | ------------ | --------------------------------------------------------- |
-| Lernserie / Streak      | `Streak`     | Aufeinanderfolgende Lerntage                              |
-| Tagesziel               | `DailyGoal`  |                                                           |
-| Abzeichen               | `Badge`      |                                                           |
-| Meilenstein             | `Milestone`  |                                                           |
-| Erinnerung              | `Reminder`   | Web Push / E-Mail                                         |
-| Lehrkraft               | `Teacher`    | Rolle `teacher`                                           |
-| Schüler:in              | `Student`    | Rolle `student`                                           |
-| Erziehungsberechtigte:r | `Guardian`   | Rolle `guardian`, Eltern-Ansicht                          |
-| Redakteur:in            | `Editor`     | Rolle `editor`                                            |
-| Zuweisung               | `Assignment` | Von Lehrkraft zugewiesene Übung/Simulation                |
-| Einwilligung            | `Consent`    | DSGVO-Einwilligung inkl. Elternzustimmung bei < 14 Jahren |
+| UI (de-AT)         | Code (en)   | Bedeutung                                 |
+| ------------------ | ----------- | ----------------------------------------- |
+| Lernserie / Streak | `Streak`    | Aufeinanderfolgende Lerntage              |
+| Tagesziel          | `DailyGoal` |                                           |
+| Abzeichen          | `Badge`     |                                           |
+| Meilenstein        | `Milestone` |                                           |
+| Erinnerung         | `Reminder`  | Web Push / E-Mail                         |
+| Schüler:in         | `Student`   | Rolle `student`                           |
+| Redakteur:in       | `Editor`    | Rolle `editor`                            |
+| Einwilligung       | `Consent`   | DSGVO-Einwilligung (Nutzung ab 14 Jahren) |
 
 ## Bewusst vermiedene Begriffe
 
 - **„Level“, „XP“** – wirkt verspielt; wir sprechen von Kompetenzstand und Fortschritt.
 - **„Test“** in der UI – mehrdeutig (Schularbeit, Test, Klausur). Wir sagen _Übung_, _Simulation_, _Klausur_.
-- **„Klasse“ für Schulstufe** – „7. Klasse AHS“ ist die 11. Schulstufe. Im Code immer `SchoolGrade`; die UI zeigt beides („7. Klasse · 11. Schulstufe“).
+- **„Klasse“** – Lernende wählen nur den Schultyp, keine Klasse oder Schulstufe (ADR-0021).

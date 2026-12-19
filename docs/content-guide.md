@@ -27,8 +27,8 @@ Dieser Leitfaden richtet sich an Lehrkräfte und Redakteur:innen, die Aufgaben f
 | --------------------------------- | ------- | ------------------------------------------------------------------------------- |
 | `id`, `version`, `status`         | ✓       | `status`: `draft` → `review` → `published` (→ `retired`)                        |
 | `title`                           | ✓       | Kurzer, sachlicher Titel                                                        |
-| `format`                          | ✓       | `AHS_TYP_1`, `AHS_TYP_2`, `BHS_TEIL_A`, `BHS_TEIL_B`, `SEK1`                    |
-| `schoolTypes`, `schoolGrade`      | ✓       | Für wen und ab welcher Schulstufe                                               |
+| `format`                          | ✓       | `AHS_TYP_1`, `AHS_TYP_2`, `BHS_TEIL_A`, `BHS_TEIL_B`                            |
+| `schoolTypes`, `schoolGrade`      | ✓       | Für welche Schultypen; Schulstufe (9–13) nur als Einordnung                     |
 | `difficulty`                      | ✓       | 1 (Grundlage) … 5 (anspruchsvoll, oberes Matura-Niveau)                         |
 | `estimatedMinutes`                | ✓       | Realistische Bearbeitungszeit unter Prüfungsbedingungen                         |
 | `aids`, `technology`              |         | Erlaubte Hilfsmittel; `technology: required`, wenn GeoGebra/TI-Nspire nötig ist |

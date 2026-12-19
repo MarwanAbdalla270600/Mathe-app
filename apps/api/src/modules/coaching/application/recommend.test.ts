@@ -31,7 +31,6 @@ describe('recommend', () => {
     const r = recommend({
       progress: catalog.map((c) => p(c.code, null)),
       catalog,
-      schoolGrade: 10,
       lastSimulationAt: null,
       now,
     });
@@ -50,7 +49,7 @@ describe('recommend', () => {
       p('FA 1.1', 0.2),
       p('AN 1.1', null),
     ];
-    const r = recommend({ progress, catalog, schoolGrade: 12, lastSimulationAt: null, now });
+    const r = recommend({ progress, catalog, lastSimulationAt: null, now });
     expect(r.map((x) => x.kind)).toEqual(['review', 'weakness', 'next', 'next']);
     expect(r.find((x) => x.kind === 'next')?.competence).toBe('AG 2.1');
   });

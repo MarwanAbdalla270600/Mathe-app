@@ -2,12 +2,10 @@ import { sql } from 'drizzle-orm';
 import {
   bigint,
   boolean,
-  check,
   date,
   index,
   integer,
   jsonb,
-  smallint,
   text,
   timestamp,
   uniqueIndex,
@@ -16,13 +14,8 @@ import {
 import { auditColumns, deletedAt, id } from './_columns.js';
 import { identity } from './contexts.js';
 
-export const roleEnum = identity.enum('role', [
-  'student',
-  'teacher',
-  'editor',
-  'admin',
-  'guardian',
-]);
+/** Nur Schüler:innen registrieren sich; Redaktion und Administration sind intern (ADR-0021). */
+export const roleEnum = identity.enum('role', ['student', 'editor', 'admin']);
 
 /* ---------- Tabellen, die Better Auth verwaltet (Feldnamen = Better-Auth-Modell) ---------- */
 
@@ -103,40 +96,30 @@ export const rateLimits = identity.table('rate_limits', {
 
 /* ---------- Fachliche Identity-Daten ---------- */
 
-export const profiles = identity.table(
-  'profiles',
-  {
-    userId: uuid()
-      .primaryKey()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    schoolType: text(),
-    schoolGrade: smallint(),
-    bhsCluster: text(),
-    maturaDate: date({ mode: 'string' }),
-    /** Nur das Geburtsjahr (Datensparsamkeit) – reicht für die 14-Jahres-Grenze */
-    birthYear: smallint(),
-    goals: jsonb()
-      .$type<{ targetGrade?: number; weeklyMinutes?: number; note?: string }>()
-      .notNull()
-      .default({}),
-    settings: jsonb()
-      .$type<{
-        theme?: 'system' | 'light' | 'dark';
-        emailReminders?: boolean;
-        pushReminders?: boolean;
-        quietHours?: [string, string];
-      }>()
-      .notNull()
-      .default({}),
-    timezone: text().notNull().default('Europe/Vienna'),
-    onboardedAt: timestamp({ withTimezone: true }),
-    ...auditColumns(),
-  },
-  (t) => [
-    check('profiles_grade_ck', sql`${t.schoolGrade} between 5 and 13`),
-    check('profiles_birth_year_ck', sql`${t.birthYear} between 1900 and 2100`),
-  ],
-);
+export const profiles = identity.table('profiles', {
+  userId: uuid()
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  /** AHS oder BHS-Form (HTL, HAK, HUM, BAFEP) – bestimmt Klausur und Teil-B-Cluster */
+  schoolType: text(),
+  maturaDate: date({ mode: 'string' }),
+  goals: jsonb()
+    .$type<{ targetGrade?: number; weeklyMinutes?: number; note?: string }>()
+    .notNull()
+    .default({}),
+  settings: jsonb()
+    .$type<{
+      theme?: 'system' | 'light' | 'dark';
+      emailReminders?: boolean;
+      pushReminders?: boolean;
+      quietHours?: [string, string];
+    }>()
+    .notNull()
+    .default({}),
+  timezone: text().notNull().default('Europe/Vienna'),
+  onboardedAt: timestamp({ withTimezone: true }),
+  ...auditColumns(),
+});
 
 export const consentPurposeEnum = identity.enum('consent_purpose', [
   'terms',
@@ -165,16 +148,3 @@ export const consents = identity.table(
   },
   (t) => [index('consents_user_purpose_idx').on(t.userId, t.purpose, t.recordedAt)],
 );
-
-/** Offene Anfragen zur Elternzustimmung (Token wird nur gehasht gespeichert). */
-export const guardianRequests = identity.table('guardian_requests', {
-  id: id(),
-  userId: uuid()
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  guardianEmail: text().notNull(),
-  tokenHash: text().notNull().unique(),
-  expiresAt: timestamp({ withTimezone: true }).notNull(),
-  confirmedAt: timestamp({ withTimezone: true }),
-  ...auditColumns(),
-});

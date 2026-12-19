@@ -1,6 +1,6 @@
 # ADR-0015: Datenschutz, Minderjährige und Hosting in der EU
 
-- **Status:** Angenommen
+- **Status:** Angenommen (teilweise abgelöst durch [ADR-0021](0021-fokus-zentralmatura.md))
 - **Datum:** 2026-12-08
 
 ## Kontext

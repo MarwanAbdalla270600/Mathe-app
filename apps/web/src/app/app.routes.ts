@@ -56,12 +56,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/auth/email-verified.page').then((m) => m.EmailVerifiedPage),
   },
-  {
-    path: 'zustimmung',
-    title: 'Zustimmung',
-    loadComponent: () =>
-      import('./features/onboarding/guardian-consent.page').then((m) => m.GuardianConsentPage),
-  },
 
   {
     path: 'profil/einrichten',
@@ -127,19 +121,6 @@ export const routes: Routes = [
     loadComponent: () => import('./features/progress/study-plan.page').then((m) => m.StudyPlanPage),
   },
 
-  {
-    path: 'klassen',
-    title: 'Klassen',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/classes/classes.page').then((m) => m.ClassesPage),
-  },
-  {
-    path: 'klassen/:id',
-    title: 'Klasse',
-    canActivate: [permissionGuard('classroom:manage')],
-    loadComponent: () =>
-      import('./features/classes/class-detail.page').then((m) => m.ClassDetailPage),
-  },
   {
     path: 'redaktion',
     title: 'Redaktion',

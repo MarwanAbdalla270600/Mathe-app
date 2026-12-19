@@ -33,9 +33,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       </ul>
       <h2 class="mt-6 text-lg font-semibold">Wofür und auf welcher Grundlage?</h2>
       <p>
-        Zur Bereitstellung der Lernplattform (Art. 6 Abs. 1 lit. b DSGVO), bei unter 14-Jährigen mit
-        Zustimmung der Erziehungsberechtigten (§ 4 Abs. 4 DSG). Erinnerungen nur mit Einwilligung
-        (Art. 6 Abs. 1 lit. a DSGVO).
+        Zur Bereitstellung der Lernplattform (Art. 6 Abs. 1 lit. b DSGVO). Die Plattform richtet
+        sich an Maturantinnen und Maturanten ab 14 Jahren (§ 4 Abs. 4 DSG). Erinnerungen nur mit
+        Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).
       </p>
       <h2 class="mt-6 text-lg font-semibold">Was wir nicht tun</h2>
       <p>
@@ -45,12 +45,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       </p>
       <h2 class="mt-6 text-lg font-semibold">Wo werden die Daten gespeichert?</h2>
       <p>Ausschließlich auf Servern in der Europäischen Union.</p>
-      <h2 class="mt-6 text-lg font-semibold">Lehrkräfte</h2>
+      <h2 class="mt-6 text-lg font-semibold">Wer sieht meine Daten?</h2>
       <p>
-        Wenn du einer Klasse beitrittst, sieht deine Lehrkraft deinen Namen, wann du zuletzt geübt
-        hast, wie viele Aufgaben du in den letzten 7 Tagen beantwortet hast und welche Aufträge du
-        erledigt hast – nicht deine einzelnen Antworten. Durchschnittswerte der Klasse werden erst
-        ab fünf Personen angezeigt. Du kannst eine Klasse jederzeit verlassen.
+        Nur du. Es gibt keine Lehrer- oder Elternkonten; dein Lernfortschritt ist ausschließlich in
+        deinem eigenen Konto sichtbar.
       </p>
       <h2 class="mt-6 text-lg font-semibold">KI-Tutor (optional)</h2>
       <p>
@@ -142,12 +140,16 @@ export class AccessibilityPage {}
         <li>
           Die Nutzung ist kostenlos. Ein Konto ist persönlich und darf nicht weitergegeben werden.
         </li>
-        <li>Unter 14 Jahren ist die Zustimmung eines Elternteils nötig.</li>
+        <li>Die Nutzung ist ab 14 Jahren möglich.</li>
         <li>
           Prüfungssimulationen und Notenprognosen sind eine Orientierung, keine Garantie für das
           Ergebnis der Matura.
         </li>
-        <li>Lehrkräfte dürfen Klassendaten nur für schulische Zwecke verwenden.</li>
+        <li>
+          Aufgaben mit der Quelle „SRDP“ beruhen auf dem Aufgabenpool des BMB und stehen unter CC BY
+          4.0 – Datenquelle: Bundesministerium für Bildung. Sie wurden für die Plattform bearbeitet
+          (neue Zahlen je Übung, angepasste Formulierungen).
+        </li>
         <li>
           Wir dürfen das Angebot weiterentwickeln; über wesentliche Änderungen informieren wir
           rechtzeitig.

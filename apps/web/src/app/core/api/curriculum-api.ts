@@ -4,7 +4,7 @@ import type { CatalogDto } from '@mmp/contracts';
 import { firstValueFrom, shareReplay } from 'rxjs';
 import type { Observable } from 'rxjs';
 
-export type ExamCode = 'AHS_MATHEMATIK' | 'BHS_ANGEWANDTE_MATHEMATIK' | 'SEK1';
+export type ExamCode = 'AHS_MATHEMATIK' | 'BHS_ANGEWANDTE_MATHEMATIK';
 
 /** Kompetenzkataloge ändern sich selten → pro Sitzung einmal laden. */
 @Injectable({ providedIn: 'root' })

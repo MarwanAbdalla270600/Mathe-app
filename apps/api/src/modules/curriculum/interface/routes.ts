@@ -27,7 +27,7 @@ const catalogRoute = createRoute({
   tags: ['Curriculum'],
   summary: 'Kompetenzkatalog als Baum (Inhaltsbereich → Kapitel → Kompetenz)',
   request: {
-    params: z.object({ exam: z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK', 'SEK1']) }),
+    params: z.object({ exam: z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK']) }),
   },
   responses: {
     200: { description: 'Katalog', content: { 'application/json': { schema: CatalogDtoSchema } } },

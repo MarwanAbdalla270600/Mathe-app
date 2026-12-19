@@ -22,5 +22,6 @@
 | [0018](0018-annahmen.md)                     | Getroffene Annahmen                                            | Fortlaufend |
 | [0019](0019-nur-auswahlformate.md)           | Nur Auswahlformate für Lernende                                | Angenommen  |
 | [0020](0020-parametrisierte-aufgaben.md)     | Parametrisierte Aufgaben – jede Übung mit neuen Zahlen         | Angenommen  |
+| [0021](0021-fokus-zentralmatura.md)          | Fokus Zentralmatura – nur Schülerkonten, Schultyp              | Angenommen  |
 
 Neue ADRs: `0000-template.md` kopieren, nächste freie Nummer vergeben, im selben PR wie die Änderung einreichen.

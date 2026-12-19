@@ -1,6 +1,6 @@
 # ADR-0006: Authentifizierung mit Better Auth, Cookie-Sessions und RBAC
 
-- **Status:** Angenommen
+- **Status:** Angenommen (teilweise abgelöst durch [ADR-0021](0021-fokus-zentralmatura.md))
 - **Datum:** 2026-12-08
 
 ## Kontext

@@ -74,8 +74,7 @@ import { AuthLayout } from './auth-layout';
               <a routerLink="/datenschutz" target="_blank" class="text-primary underline"
                 >Datenschutzerklärung</a
               >
-              gelesen. Wenn ich jünger als 14 bin, frage ich im nächsten Schritt meine Eltern um
-              Zustimmung.
+              gelesen. Ich bin mindestens 14 Jahre alt.
             </span>
           </label>
           <button mmpButton type="submit" [loading]="busy()" [block]="true">Konto erstellen</button>

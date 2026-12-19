@@ -105,7 +105,7 @@ export const KartenUndBadges: Story = {
             <mmp-badge>neutral</mmp-badge><mmp-badge tone="primary">neu</mmp-badge><mmp-badge tone="success">richtig</mmp-badge>
             <mmp-badge tone="warning">mit Hinweis</mmp-badge><mmp-badge tone="danger">falsch</mmp-badge>
           </div>
-          <div class="mt-3 flex gap-2"><mmp-area-badge code="AG" /><mmp-area-badge code="FA" /><mmp-area-badge code="AN" /><mmp-area-badge code="WS" /><mmp-area-badge code="BHS" /><mmp-area-badge code="SEK1" /></div>
+          <div class="mt-3 flex gap-2"><mmp-area-badge code="AG" /><mmp-area-badge code="FA" /><mmp-area-badge code="AN" /><mmp-area-badge code="WS" /><mmp-area-badge code="BHS" /></div>
         </mmp-card>
       </div>`,
   }),

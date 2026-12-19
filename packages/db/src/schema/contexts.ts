@@ -13,4 +13,3 @@ export const assessment = pgSchema('assessment');
 export const analytics = pgSchema('analytics');
 export const coaching = pgSchema('coaching');
 export const engagement = pgSchema('engagement');
-export const classroom = pgSchema('classroom');

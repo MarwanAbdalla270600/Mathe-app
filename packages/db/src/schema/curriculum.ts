@@ -14,7 +14,7 @@ export const catalogs = curriculum.table(
   'catalogs',
   {
     id: id(),
-    /** AHS_MATHEMATIK | BHS_ANGEWANDTE_MATHEMATIK | SEK1 */
+    /** AHS_MATHEMATIK | BHS_ANGEWANDTE_MATHEMATIK */
     exam: text().notNull(),
     version: text().notNull(),
     title: text().notNull(),
@@ -60,7 +60,7 @@ export const competences = curriculum.table(
     chapterId: uuid()
       .notNull()
       .references(() => chapters.id, { onDelete: 'cascade' }),
-    /** Kanonischer Code, z. B. „AG 2.1“, „BHS A 3.2“, „SEK1 BR 1“ */
+    /** Kanonischer Code, z. B. „AG 2.1“, „A3 2.1“, „B-HTL 1.1“ */
     code: text().notNull().unique(),
     description: text().notNull(),
     minGrade: smallint().notNull(),

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const DEMO_PASSWORD = process.env['E2E_PASSWORD'] ?? 'Matura-Demo-2026';
 export const USERS = {
   schueler: 'schueler@demo.mathematurapilot.at',
-  lehrer: 'lehrer@demo.mathematurapilot.at',
+  htl: 'htl@demo.mathematurapilot.at',
   redaktion: 'redaktion@demo.mathematurapilot.at',
 } as const;
 

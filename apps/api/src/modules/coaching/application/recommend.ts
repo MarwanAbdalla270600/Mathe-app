@@ -6,7 +6,6 @@ const DAY_MS = 24 * 3600 * 1000;
 export interface RecommendationInput {
   readonly progress: readonly CompetenceProgress[];
   readonly catalog: readonly CatalogCompetence[];
-  readonly schoolGrade: number | null;
   readonly lastSimulationAt: Date | null;
   readonly now: Date;
 }
@@ -65,12 +64,10 @@ export const recommend = (input: RecommendationInput, limit = 5): Recommendation
 
   const ready = (c: CatalogCompetence) =>
     c.requires.every((r) => (byCode.get(r)?.mastery ?? 0) >= 0.6);
-  const next = input.catalog.filter(
-    (c) =>
-      byCode.get(c.code)?.mastery === null &&
-      (input.schoolGrade === null || c.minGrade <= input.schoolGrade) &&
-      ready(c),
-  );
+  // Noch nicht begonnene Kompetenzen in Lehrplan-Reihenfolge (frühe Schulstufen zuerst)
+  const next = input.catalog
+    .filter((c) => byCode.get(c.code)?.mastery === null && ready(c))
+    .sort((a, b) => a.minGrade - b.minGrade);
   for (const n of next.slice(0, 2)) {
     out.push({
       kind: 'next',

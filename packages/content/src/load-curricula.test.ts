@@ -33,13 +33,4 @@ describe('BHS- und Unterstufen-Katalog', () => {
       expect(Boolean(c.cluster), c.code).toBe(c.area.startsWith('B-'));
     }
   });
-
-  it('Unterstufe: Schulstufen 5–8', async () => {
-    const curricula = await loadCurricula(fileURLToPath(new URL('../curriculum', import.meta.url)));
-    const sek1 = curricula.find((c) => c.exam === 'SEK1')!;
-    for (const c of flattenCurriculum(sek1)) {
-      expect(parseCompetenceCode(c.code).ok, c.code).toBe(true);
-      expect(c.grades[1], c.code).toBeLessThanOrEqual(8);
-    }
-  });
 });

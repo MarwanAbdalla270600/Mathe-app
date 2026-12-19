@@ -9,7 +9,7 @@ import {
   StartSimulationSchema,
   SubmitSimulationSchema,
 } from '@mmp/contracts';
-import { maturaExamFor, isSchoolType } from '@mmp/domain';
+import { bhsClusterOf, isSchoolType, maturaExamFor } from '@mmp/domain';
 import type { Context } from 'hono';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import { problem } from '../../../shared/http/problem-details.js';
@@ -126,7 +126,7 @@ export const assessmentRoutes = (assessment: AssessmentService, profiles: Profil
         user.id,
         c.req.valid('json').blueprintId,
         await schoolType(user.id),
-        (await profiles.getMe(user.id))?.profile.bhsCluster ?? null,
+        bhsClusterOf(await schoolType(user.id)),
       );
       return r.ok ? c.json(r.value, 201) : fail(c, r.error);
     })

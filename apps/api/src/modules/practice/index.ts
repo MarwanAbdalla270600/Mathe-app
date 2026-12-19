@@ -2,7 +2,6 @@
 export type { AttemptRecord, PracticeRepository, SessionRecord } from './application/ports.js';
 export {
   PracticeService,
-  type AssignmentSource,
   type PracticeError,
   type ReviewSource,
 } from './application/practice-service.js';
