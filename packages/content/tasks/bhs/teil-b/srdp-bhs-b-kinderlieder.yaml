@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-b-kinderlieder
+version: 1
+status: review
+title: Kinderlieder
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 6
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_511
+  - ohne-zuruecklegen
+  - vierfeldertafel
+parameters:
+  nn: { int: [20, 30] }
+  b: { int: [4, 9] }
+  a: { int: [10, 16] }
+  c: { int: [2, 5] }
+  lied:
+    {
+      pick:
+        [
+          { x: Aramsamsam, y: 'Backe, backe Kuchen' },
+          { x: Alle meine Entchen, y: Hänschen klein },
+          { x: Fuchs du hast die Gans gestohlen, y: Kommt ein Vogel geflogen },
+        ],
+    }
+  pb: '= b * (b - 1) / (nn * (nn - 1))'
+constraints:
+  - a > b
+  - nn - c - a >= 2
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-BAFEP 1.3
+    prompt: |-
+      Eine Pädagogin fragt die $[[nn]]$ Kinder ihrer Gruppe, ob sie die Kinderlieder *[[lied.x]]* und *[[lied.y]]* kennen. $[[b]]$ Kinder kennen beide Lieder, insgesamt $[[a]]$ Kinder kennen *[[lied.x]]*, $[[c]]$ Kinder kennen keines der beiden Lieder.
+
+      Die Pädagogin wählt $2$ verschiedene Kinder zufällig aus. Kreuzen Sie die Wahrscheinlichkeit an, dass beide Kinder beide Lieder kennen.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[frac(b * (b - 1), nn * (nn - 1))]]$
+        - id: B
+          text: $[[frac(b * b, nn * nn)]]$
+        - id: C
+          text: $[[frac(a * (a - 1), nn * (nn - 1))]]$
+        - id: D
+          text: $[[frac(2 * b, nn)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Beide Lieder kennen $[[b]]$ Kinder. Zwei verschiedene Kinder – ohne Zurücklegen.
+    solution: $$P = \frac{[[b]]}{[[nn]]} \cdot \frac{[[b - 1]]}{[[nn - 1]]} = [[frac(b * (b - 1), nn * (nn - 1))]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Mit Zurücklegen gerechnet.
+        hint: Dasselbe Kind kann nicht zweimal gewählt werden.
+      - match: C
+        description: Alle Kinder gezählt, die das erste Lied kennen.
+        hint: Gefragt ist, dass beide Kinder **beide** Lieder kennen.
+  - id: a2
+    label: a2
+    competences:
+      - B-BAFEP 1.3
+    prompt: Kreuzen Sie das Ereignis $E$ an, dessen Wahrscheinlichkeit mit $P(E) = \frac{[[c]]}{[[nn]]} \cdot \frac{[[c - 1]]}{[[nn - 1]]}$ berechnet wird.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Beide ausgewählten Kinder kennen keines der beiden Lieder.
+        - id: B
+          text: Mindestens eines der beiden Kinder kennt keines der beiden Lieder.
+        - id: C
+          text: Beide ausgewählten Kinder kennen beide Lieder.
+        - id: D
+          text: Genau eines der beiden Kinder kennt keines der beiden Lieder.
+      correct:
+        - A
+    points: 1
+    hints:
+      - $[[c]]$ ist die Anzahl der Kinder, die keines der Lieder kennen.
+    solution: Beide Faktoren gehören zur Gruppe der $[[c]]$ Kinder, die keines der Lieder kennen – beide ausgewählten Kinder gehören zu dieser Gruppe.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Produkt als „mindestens eines“ gedeutet.
+        hint: Ein einzelner Pfad beschreibt, dass **beide** Kinder zur Gruppe gehören.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_511 „Kinderlieder“; bearbeitet: Auswahlformat, wechselnde Zahlen und Lieder)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
