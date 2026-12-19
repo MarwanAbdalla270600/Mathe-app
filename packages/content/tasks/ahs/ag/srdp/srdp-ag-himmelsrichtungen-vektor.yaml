@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ag-himmelsrichtungen-vektor
+version: 1
+status: review
+title: Himmelsrichtungen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_vk05a
+  - vektoren
+parameters:
+  r:
+    {
+      pick:
+        [
+          {
+            g: Nordost,
+            gv: "\\begin{pmatrix} a \\\\ a \\end{pmatrix}",
+            z: Osten,
+            zv: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+          },
+          {
+            g: Nordost,
+            gv: "\\begin{pmatrix} a \\\\ a \\end{pmatrix}",
+            z: Westen,
+            zv: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+          },
+          {
+            g: Südost,
+            gv: "\\begin{pmatrix} a \\\\ -a \\end{pmatrix}",
+            z: Osten,
+            zv: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+          },
+          {
+            g: Südost,
+            gv: "\\begin{pmatrix} a \\\\ -a \\end{pmatrix}",
+            z: Westen,
+            zv: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+          },
+          {
+            g: Südwest,
+            gv: "\\begin{pmatrix} -a \\\\ -a \\end{pmatrix}",
+            z: Osten,
+            zv: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+          },
+          {
+            g: Südwest,
+            gv: "\\begin{pmatrix} -a \\\\ -a \\end{pmatrix}",
+            z: Westen,
+            zv: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+          },
+          {
+            g: Nordwest,
+            gv: "\\begin{pmatrix} -a \\\\ a \\end{pmatrix}",
+            z: Osten,
+            zv: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+          },
+          {
+            g: Nordwest,
+            gv: "\\begin{pmatrix} -a \\\\ a \\end{pmatrix}",
+            z: Westen,
+            zv: "\\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}",
+            f1: "\\begin{pmatrix} 0 \\\\ -a \\end{pmatrix}",
+            f2: "\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}",
+            f3: "\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}",
+          },
+        ],
+    }
+  obj: { pick: [Schiffes, Flugzeugs, Segelboots] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 3.3
+    prompt: |-
+      Eine symmetrische Windrose zeigt die acht Himmelsrichtungen; Norden zeigt in Richtung der positiven $y$-Achse, Osten in Richtung der positiven $x$-Achse.
+
+      Die Geschwindigkeit eines [[obj]], das in Richtung [[r.g]] fährt, wird durch den Vektor $\vec{u} = [[r.gv]]$ mit $a \in \mathbb{R}^+$ beschrieben.
+
+      Kreuzen Sie den Vektor $\vec{v}$ an, der die Geschwindigkeit eines Fahrzeugs beschreiben kann, das in Richtung [[r.z]] fährt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\vec{v} = [[r.zv]]$
+        - id: B
+          text: $\vec{v} = [[r.f1]]$
+        - id: C
+          text: $\vec{v} = [[r.f2]]$
+        - id: D
+          text: $\vec{v} = [[r.f3]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die erste Koordinate gibt die Ost-West-Richtung an (Osten positiv), die zweite die Nord-Süd-Richtung (Norden positiv).
+    solution: In Richtung [[r.z]] zeigt $[[r.zv]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Koordinaten vertauscht oder Richtung falsch zugeordnet.
+        hint: Zeichnen Sie die Windrose in ein Koordinatensystem.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Himmelsrichtungen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_vk05a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

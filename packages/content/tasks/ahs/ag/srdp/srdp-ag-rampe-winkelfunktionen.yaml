@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ag-rampe-winkelfunktionen
+version: 1
+status: review
+title: Rampe
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_trr04
+  - trigonometrie
+  - rechtwinkliges-dreieck
+parameters:
+  k:
+    {
+      pick:
+        [
+          {
+            s: 'd',
+            g: 'h',
+            r1: '\frac{h}{\sin(\alpha)}',
+            r2: '\frac{h}{\cos(90° - \alpha)}',
+            f1: 'h \cdot \cos(\alpha)',
+            f2: 'h \cdot \sin(90° - \alpha)',
+            f3: 'h \cdot \tan(\alpha)',
+            f4: '\frac{h}{\tan(\alpha)}',
+          },
+          {
+            s: 'h',
+            g: 'd',
+            r1: 'd \cdot \sin(\alpha)',
+            r2: 'd \cdot \cos(90° - \alpha)',
+            f1: '\frac{d}{\sin(\alpha)}',
+            f2: 'd \cdot \cos(\alpha)',
+            f3: 'd \cdot \tan(\alpha)',
+            f4: 'd \cdot \sin(90° - \alpha)',
+          },
+          {
+            s: 'l',
+            g: 'd',
+            r1: 'd \cdot \cos(\alpha)',
+            r2: 'd \cdot \sin(90° - \alpha)',
+            f1: 'd \cdot \sin(\alpha)',
+            f2: '\frac{d}{\cos(\alpha)}',
+            f3: 'd \cdot \tan(\alpha)',
+            f4: 'd \cdot \cos(90° - \alpha)',
+          },
+          {
+            s: 'l',
+            g: 'h',
+            r1: '\frac{h}{\tan(\alpha)}',
+            r2: 'h \cdot \tan(90° - \alpha)',
+            f1: 'h \cdot \tan(\alpha)',
+            f2: '\frac{h}{\sin(\alpha)}',
+            f3: 'h \cdot \cos(\alpha)',
+            f4: '\frac{h}{\tan(90° - \alpha)}',
+          },
+        ],
+    }
+  ctx:
+    {
+      pick:
+        [
+          {
+            t: 'Eine Rampe mit einer (schrägen) Länge von $d$ Metern überwindet einen Höhenunterschied von $h$ Metern; ihre waagrechte Länge beträgt $l$ Meter. Der Steigungswinkel der Rampe wird mit $\alpha$ bezeichnet.',
+          },
+          {
+            t: 'Eine Leiter der Länge $d$ Meter lehnt an einer senkrechten Wand und reicht bis in die Höhe $h$ Meter; ihr Fußpunkt ist $l$ Meter von der Wand entfernt. Der Winkel zwischen Leiter und Boden wird mit $\alpha$ bezeichnet.',
+          },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 4.1
+    prompt: |-
+      [[ctx.t]] ($d, h, l > 0$)
+
+      Kreuzen Sie die beiden Gleichungen an, die den Sachverhalt richtig beschreiben.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: $[[k.s]] = [[k.r1]]$
+        - id: R2
+          text: $[[k.s]] = [[k.r2]]$
+        - id: F1
+          text: $[[k.s]] = [[k.f1]]$
+        - id: F2
+          text: $[[k.s]] = [[k.f2]]$
+        - id: F3
+          text: $[[k.s]] = [[k.f3]]$
+        - id: F4
+          text: $[[k.s]] = [[k.f4]]$
+      correct:
+        - R1
+        - R2
+    points: 1
+    hints:
+      - Im rechtwinkligen Dreieck ist $d$ die Hypotenuse, $h$ die Gegenkathete und $l$ die Ankathete von $\alpha$.
+      - $\sin(\alpha) = \cos(90° - \alpha)$ und $\tan(90° - \alpha) = \frac{1}{\tan(\alpha)}$.
+    solution: Richtig sind $[[k.s]] = [[k.r1]]$ und die gleichwertige Form $[[k.s]] = [[k.r2]]$.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Antwortmöglichkeiten angekreuzt sind.
+    typicalMistakes:
+      - match: F1
+        description: Sinus, Kosinus oder Tangens verwechselt.
+        hint: 'SOH-CAH-TOA: Gegenkathete, Ankathete und Hypotenuse zuordnen.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Rampe“ (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_trr04); bearbeitet: Auswahlformat, wechselnde gesuchte Größe und Kontext)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

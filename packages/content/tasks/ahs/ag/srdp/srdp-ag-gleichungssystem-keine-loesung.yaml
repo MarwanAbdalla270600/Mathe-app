@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ag-gleichungssystem-keine-loesung
+version: 1
+status: review
+title: Gleichungssystem
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_gs05b
+  - gleichungssystem
+parameters:
+  p: { int: [-4, 5] }
+  q: { int: [-6, 8] }
+  m: { pick: [2, 3, -2, 4] }
+  cc: { int: [-9, 12] }
+  ak: '= -m * p'
+constraints:
+  - p != 0 && cc != m * -q && ak != 0 && ak != m * p && cc != 0
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.5
+    prompt: |-
+      Gegeben ist ein Gleichungssystem in $x$ und $y$ mit $a, c \in \mathbb{R}$:
+
+      $$\begin{aligned} \text{I: } & [[coef(p)]]x - y = [[q]] \\ \text{II: } & a \cdot x [[pm(m)]] \cdot y = c \end{aligned}$$
+
+      Kreuzen Sie dasjenige Wertepaar an, für das dieses Gleichungssystem **keine** Lösung hat.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $a = [[ak]]$ und $c = [[cc]]$
+        - id: B
+          text: $a = [[ak]]$ und $c = [[-m * q]]$
+        - id: C
+          text: $a = [[m * p]]$ und $c = [[cc]]$
+        - id: D
+          text: $a = [[p]]$ und $c = [[-m * q]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Keine Lösung heißt parallele, verschiedene Geraden – die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis.
+    solution: Mit $a = [[ak]]$ ist II das $[[-m]]$-Fache von I auf der linken Seite. Für $c = [[-m * q]]$ wären die Gleichungen äquivalent (unendlich viele Lösungen), für $c = [[cc]] \neq [[-m * q]]$ gibt es keine Lösung.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Unendlich viele Lösungen statt keiner.
+        hint: Ist auch die rechte Seite ein Vielfaches, sind die Geraden identisch.
+      - match: C
+        description: Vorzeichen beim Faktor übersehen.
+        hint: Der Koeffizient von $y$ ist in I $-1$, in II $[[m]]$ – der Faktor ist $[[-m]]$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Gleichungssystem“ (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_gs05b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

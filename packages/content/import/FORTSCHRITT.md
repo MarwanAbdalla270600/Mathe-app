@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 86 übernommen · 1129 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 91 übernommen · 1124 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -24,9 +24,9 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |          0 |    30 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |          1 |    51 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
-| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          0 |    22 |
-| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |          0 |    42 |
-| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          0 |    37 |
+| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          1 |    21 |
+| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |          1 |    41 |
+| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          3 |    34 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |          0 |    92 |
@@ -892,7 +892,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 4: Rampe – AHS-Matura 2021, Aufgabe 6
+- [x] S. 4: Rampe – AHS-Matura 2021, Aufgabe 6 → srdp-ag-rampe-winkelfunktionen
 - [ ] S. 5: Winkel und Seiten von rechtwinkeligen Dreieck – AHS-Matura 2021, Aufgabe 6
 - [ ] S. 6: Treppe – AHS-Matura 2021, Aufgabe 6
 - [ ] S. 7: Berechnungen am Dreieck – AHS-Matura 2022, Aufgabe 5
@@ -928,7 +928,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 5: Himmelsrichtungen a)
+- [x] S. 5: Himmelsrichtungen a) → srdp-ag-himmelsrichtungen-vektor
 - [ ] S. 6: Vektoren a)
 - [ ] S. 7: Dreieck verschieben a)
 - [ ] S. 8: Normalvektoren a)
@@ -984,9 +984,9 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 5: Lineares Gleichungssystem mit unendlich vielen Lösungen
-- [ ] S. 5: Gleichungssystem
-- [ ] S. 5: Kraft und Beschleunigung
+- [x] S. 5: Lineares Gleichungssystem mit unendlich vielen Lösungen → srdp-ag-gleichungssystem-unendlich-viele-loesungen
+- [x] S. 5: Gleichungssystem → srdp-ag-gleichungssystem-keine-loesung
+- [x] S. 5: Kraft und Beschleunigung → srdp-ag-kraft-und-beschleunigung
 - [ ] S. 6: Apfelsaft und Orangensaft
 - [ ] S. 6: Smoothie
 - [ ] S. 6: Gleichungssystem

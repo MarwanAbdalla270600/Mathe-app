@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ag-kraft-und-beschleunigung
+version: 1
+status: review
+title: Kraft und Beschleunigung
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_gs05c
+  - formel
+  - proportionalitaet
+parameters:
+  m: { pick: [2, 4, 5, 8, 10, 0.5, 1.6] }
+  a1: { range: [0.25, 2.5], step: 0.125 }
+  a2: { range: [0.25, 2.5], step: 0.125 }
+  f1: '= m * a1'
+  f2: '= m * a2'
+constraints:
+  - a1 != a2 && isInt(f1 * 100) && isInt(f2 * 100)
+  - abs(f1 * a1 / a2 - f2) > 0.01 && abs(f1 - (a1 - a2) - f2) > 0.01 && abs(a2 / f1 - f2) > 0.01
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.1
+    prompt: Für den Betrag der Kraft gilt $F = m \cdot a$ ($F$ in N, $m$ in kg, $a$ in m/s²). Auf eine ruhende Kugel wirkt die Kraft $F_1 = [[num(f1, 2)]]\,\text{N}$ und beschleunigt sie mit $a_1 = [[num(a1, 3)]]\,\text{m/s}^2$. Auf eine zweite Kugel gleicher Masse soll eine Kraft $F_2$ so wirken, dass sie mit $a_2 = [[num(a2, 3)]]\,\text{m/s}^2$ beschleunigt wird. Kreuzen Sie $F_2$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $F_2 = [[num(f2, 3)]]\,\text{N}$
+        - id: B
+          text: $F_2 \approx [[num(f1 * a1 / a2, 3)]]\,\text{N}$
+        - id: C
+          text: $F_2 = [[num(f1 - (a1 - a2), 3)]]\,\text{N}$
+        - id: D
+          text: $F_2 \approx [[num(a2 / f1, 3)]]\,\text{N}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die Masse ist bei beiden Kugeln gleich – $F$ ist direkt proportional zu $a$.
+    solution: $m = \frac{F_1}{a_1} = [[num(m, 2)]]\,\text{kg}$, also $F_2 = [[num(m, 2)]] \cdot [[num(a2, 3)]] = [[num(f2, 3)]]\,\text{N}$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Indirekt statt direkt proportional gerechnet.
+        hint: Größere Beschleunigung braucht bei gleicher Masse eine größere Kraft.
+      - match: C
+        description: Mit Differenzen statt Verhältnissen gerechnet.
+        hint: $F = m \cdot a$ ist ein Produkt.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Kraft und Beschleunigung“ (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_gs05c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
