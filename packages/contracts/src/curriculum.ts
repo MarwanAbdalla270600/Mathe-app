@@ -35,3 +35,39 @@ export const CatalogDtoSchema = z
 
 export type CompetenceDto = z.infer<typeof CompetenceDtoSchema>;
 export type CatalogDto = z.infer<typeof CatalogDtoSchema>;
+
+/** Lernmodul eines Kapitels (ADR-0022) */
+export const TheoryDtoSchema = z
+  .object({
+    chapter: z.string(),
+    exam: z.string(),
+    title: z.string(),
+    intro: z.string(),
+    sections: z.array(
+      z.object({
+        competences: z.array(z.string()),
+        heading: z.string(),
+        body: z.string(),
+        keyFact: z.string().optional(),
+      }),
+    ),
+    examples: z.array(
+      z.object({
+        competences: z.array(z.string()),
+        title: z.string(),
+        problem: z.string(),
+        steps: z.array(z.string()),
+        result: z.string(),
+      }),
+    ),
+    pitfalls: z.array(z.string()),
+    license: z.object({
+      source: z.string(),
+      license: z.string(),
+      attribution: z.string(),
+      url: z.string().optional(),
+    }),
+  })
+  .meta({ id: 'Theory' });
+
+export type TheoryDto = z.infer<typeof TheoryDtoSchema>;

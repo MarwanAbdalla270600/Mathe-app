@@ -5,6 +5,7 @@ import { createMemoryMailer } from '../shared/mail/mailer.js';
 import { seedCurriculum } from './seed/curriculum.js';
 import { seedExams } from './seed/exams.js';
 import { seedTasks } from './seed/tasks.js';
+import { seedTheory } from './seed/theory.js';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, seedDemoAccounts } from './seed/demo-accounts.js';
 
 /** Idempotentes Seeding: Kompetenzkataloge, Aufgaben und Demo-Konten. `pnpm db:seed` */
@@ -15,6 +16,7 @@ const container = createContainer(env, logger, { mailer: createMemoryMailer() })
 try {
   const competenceCount = await seedCurriculum(container.db);
   console.warn(`✓ ${competenceCount} Kompetenzen eingespielt`);
+  console.warn(`✓ ${await seedTheory(container.db)} Lernmodule eingespielt`);
   const t = await seedTasks(container.db);
   console.warn(
     `✓ Aufgaben: ${t.imported} neu/geändert, ${t.skipped} Entwürfe übersprungen, ${t.errors} fehlerhaft`,

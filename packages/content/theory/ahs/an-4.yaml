@@ -1,0 +1,41 @@
+chapter: AN 4
+exam: AHS_MATHEMATIK
+title: Summation und Integral
+intro: |
+  Das bestimmte Integral summiert unendlich viele kleine Beiträge auf – Flächen, zurückgelegte
+  Wege, Gesamtmengen aus einer Rate.
+sections:
+  - competences: [AN 4.1]
+    heading: Integral als Grenzwert von Summen
+    body: |
+      Man zerlegt $[a; b]$ in schmale Streifen der Breite $\Delta x$ und summiert $f(x_i) \cdot \Delta x$
+      (Ober- und Untersummen). Werden die Streifen beliebig schmal, nähern sich die Summen dem
+      Integral $\int_a^b f(x)\,\mathrm{d}x$.
+  - competences: [AN 4.2]
+    heading: Integrationsregeln
+    body: |
+      - $\int x^n \,\mathrm{d}x = \frac{x^{n+1}}{n+1} + c$ (für $n \neq -1$)
+      - Faktor- und Summenregel wie beim Ableiten
+      - Hauptsatz: $\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$
+    keyFact: $\int_a^b f = F(b) - F(a)$
+  - competences: [AN 4.3]
+    heading: Integral im Kontext
+    body: |
+      Ist $f$ eine Rate (z. B. Liter pro Minute), dann ist $\int_a^b f$ die **Gesamtänderung** im Zeitraum.
+      Ist $v(t)$ eine Geschwindigkeit, dann ist $\int v$ der Weg. Flächen unter der $x$-Achse zählen
+      negativ – für den Flächeninhalt teilst du an den Nullstellen.
+examples:
+  - competences: [AN 4.2, AN 4.3]
+    title: Wassermenge aus einer Zuflussrate
+    problem: Wasser fließt mit $r(t) = 3t + 2$ Litern pro Minute zu. Wie viel Wasser kommt in den ersten 4 Minuten dazu?
+    steps:
+      - $R(t) = 1{,}5t^2 + 2t$.
+      - $\int_0^4 r(t)\,\mathrm{d}t = R(4) - R(0) = 24 + 8 = 32$.
+    result: 32 Liter.
+pitfalls:
+  - Teile der Fläche unter der $x$-Achse heben sich mit Teilen darüber auf, wenn du nicht an den Nullstellen teilst.
+  - Ist der Wert einer Rate gesucht, nicht integrieren – einsetzen.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion

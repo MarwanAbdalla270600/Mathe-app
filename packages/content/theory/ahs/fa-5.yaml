@@ -1,0 +1,46 @@
+chapter: FA 5
+exam: AHS_MATHEMATIK
+title: Exponentialfunktionen
+intro: |
+  Wachstum und Zerfall um einen festen **Prozentsatz** pro Zeiteinheit – Kapital mit Zinsen,
+  Bakterien, radioaktiver Zerfall – beschreibt man mit Exponentialfunktionen.
+sections:
+  - competences: [FA 5.1, FA 5.2]
+    heading: Form und Werte
+    body: |
+      $f(t) = a \cdot b^t$ oder $f(t) = a \cdot e^{\lambda t}$. Der Anfangswert ist $a = f(0)$. Werte erhält man
+      durch Einsetzen; gesuchte Zeiten mit dem Logarithmus:
+      $$a \cdot b^t = c \;\Rightarrow\; t = \frac{\ln(c / a)}{\ln b}$$
+  - competences: [FA 5.3]
+    heading: Wirkung der Parameter
+    body: |
+      - $b > 1$ (bzw. $\lambda > 0$): Wachstum, $0 < b < 1$ ($\lambda < 0$): Abnahme
+      - $b = 1{,}04$ heißt +4 % pro Zeiteinheit, $b = 0{,}9$ heißt −10 %
+      - Umrechnen: $b = e^{\lambda}$, $\lambda = \ln b$
+  - competences: [FA 5.4, FA 5.6]
+    heading: Konstante relative Änderung
+    body: |
+      Exponentiell heißt: Gleiche $t$-Schritte bringen gleiche **Quotienten** $\frac{f(t+1)}{f(t)} = b$. In einer
+      Tabelle prüfst du die Verhältnisse, nicht die Differenzen. Ein exponentielles Modell passt,
+      wenn der Prozentsatz (annähernd) gleich bleibt.
+    keyFact: linear → gleiche Differenzen, exponentiell → gleiche Quotienten
+  - competences: [FA 5.5]
+    heading: Halbwerts- und Verdoppelungszeit
+    body: |
+      Die Zeit, in der sich der Bestand verdoppelt bzw. halbiert, ist **unabhängig vom Startwert**:
+      $$T_2 = \frac{\ln 2}{\ln b}, \qquad T_{1/2} = \frac{\ln 0{,}5}{\ln b}$$
+examples:
+  - competences: [FA 5.3, FA 5.5]
+    title: Verdoppelung bei 5 % Wachstum
+    problem: Ein Bestand wächst um 5 % pro Jahr. Nach wie vielen Jahren hat er sich verdoppelt?
+    steps:
+      - $b = 1{,}05$.
+      - $T_2 = \frac{\ln 2}{\ln 1{,}05} \approx \frac{0{,}693}{0{,}0488} \approx 14{,}2$.
+    result: Nach rund 14,2 Jahren – egal, wie groß der Bestand am Anfang ist.
+pitfalls:
+  - Abnahme um 20 % heißt $b = 0{,}8$, nicht $b = 0{,}2$.
+  - Bei $e^{\lambda t}$ ist $\lambda$ nicht der Prozentsatz – erst $b = e^{\lambda}$ berechnen.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion

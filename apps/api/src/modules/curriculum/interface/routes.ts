@@ -1,5 +1,5 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
-import { CatalogDtoSchema, ProblemDetailsSchema } from '@mmp/contracts';
+import { CatalogDtoSchema, ProblemDetailsSchema, TheoryDtoSchema } from '@mmp/contracts';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import { problem } from '../../../shared/http/problem-details.js';
 import type { CurriculumRepository } from '../application/ports.js';
@@ -38,6 +38,26 @@ const catalogRoute = createRoute({
   },
 });
 
+const theoryRoute = createRoute({
+  method: 'get',
+  path: '/api/v1/curriculum/catalogs/{exam}/theory/{chapter}',
+  tags: ['Curriculum'],
+  summary: 'Lernmodul eines Kapitels: Theorie, Musterbeispiele, typische Fehler',
+  request: {
+    params: z.object({
+      exam: z.enum(['AHS_MATHEMATIK', 'BHS_ANGEWANDTE_MATHEMATIK']),
+      chapter: z.string().min(1).max(20),
+    }),
+  },
+  responses: {
+    200: { description: 'Lernmodul', content: { 'application/json': { schema: TheoryDtoSchema } } },
+    404: {
+      description: 'Nicht gefunden',
+      content: { 'application/problem+json': { schema: ProblemDetailsSchema } },
+    },
+  },
+});
+
 export const curriculumRoutes = (repo: CurriculumRepository) =>
   new OpenAPIHono<AppEnv>()
     .openapi(listRoute, async (c) => {
@@ -49,4 +69,12 @@ export const curriculumRoutes = (repo: CurriculumRepository) =>
       if (!catalog) return problem(c, 404, 'nicht-gefunden', 'Katalog nicht gefunden.');
       c.header('Cache-Control', 'public, max-age=300');
       return c.json(catalog, 200);
+    })
+    .openapi(theoryRoute, async (c) => {
+      const { exam, chapter } = c.req.valid('param');
+      const doc = await repo.findTheory(exam, chapter);
+      if (!doc)
+        return problem(c, 404, 'nicht-gefunden', 'Zu diesem Kapitel gibt es noch kein Lernmodul.');
+      c.header('Cache-Control', 'public, max-age=300');
+      return c.json(doc, 200);
     });

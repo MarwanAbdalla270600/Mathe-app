@@ -1,0 +1,45 @@
+chapter: WS 3
+exam: AHS_MATHEMATIK
+title: Wahrscheinlichkeitsverteilungen
+intro: |
+  Eine Zufallsvariable ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung zeigt, wie wahrscheinlich
+  jeder Wert ist. Die wichtigste Verteilung für die Matura ist die Binomialverteilung.
+sections:
+  - competences: [WS 3.1]
+    heading: Erwartungswert und Standardabweichung
+    body: |
+      $E(X) = \sum x_i \cdot P(X = x_i)$ – der Wert, den man im Mittel erwartet.
+      Die Standardabweichung $\sigma$ misst, wie stark die Werte um $E(X)$ streuen.
+  - competences: [WS 3.2]
+    heading: Binomialverteilung
+    body: |
+      $$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad E(X) = n \cdot p, \qquad \sigma = \sqrt{n p (1-p)}$$
+      $P(X \le k)$ und $P(X \ge k)$ berechnest du mit Technologie oder über das Gegenereignis.
+    keyFact: $E(X) = np$, $\sigma = \sqrt{np(1-p)}$
+  - competences: [WS 3.3]
+    heading: Wann ist die Binomialverteilung passend?
+    body: |
+      - $n$ unabhängige Wiederholungen
+      - jedes Mal nur zwei Ausgänge (Treffer / kein Treffer)
+      - gleich bleibende Trefferwahrscheinlichkeit $p$
+
+      Ziehen **ohne Zurücklegen** aus einer kleinen Menge verletzt die letzte Bedingung.
+  - competences: [WS 3.4]
+    heading: Normalapproximation
+    body: |
+      Für große $n$ (Faustregel $\sigma > 3$) ähnelt die Binomialverteilung einer Glockenkurve mit
+      $\mu = np$ und $\sigma = \sqrt{np(1-p)}$. Etwa 95 % der Werte liegen in $\mu \pm 1{,}96\sigma$.
+examples:
+  - competences: [WS 3.2]
+    title: Genau zwei Treffer
+    problem: Ein Basketballer trifft mit 70 %. Wie wahrscheinlich sind genau 2 Treffer bei 3 Würfen?
+    steps:
+      - $P(X = 2) = \binom{3}{2} \cdot 0{,}7^2 \cdot 0{,}3 = 3 \cdot 0{,}49 \cdot 0{,}3$.
+    result: $P(X = 2) = 0{,}441$.
+pitfalls:
+  - $P(X < 3)$ ist $P(X \le 2)$ – die Grenze genau lesen.
+  - Erwartungswert heißt „im Mittel“, nicht „sicher“.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion

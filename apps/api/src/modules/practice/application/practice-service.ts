@@ -13,6 +13,8 @@ import {
   domainError,
   err,
   evaluateAnswer,
+  type LearningLevel,
+  levelOfTask,
   ok,
   type Result,
   selectTasks,
@@ -22,6 +24,7 @@ import { variantSeed } from '@mmp/content';
 import {
   instantiate,
   revealSolution,
+  type StoredTask,
   type TaskRepository,
   toLearnerTask,
 } from '../../content/index.js';
@@ -42,6 +45,19 @@ const MAX_OFFLINE_AGE_MS = 7 * 24 * 3600 * 1000;
 export interface ReviewSource {
   dueCompetences(userId: string): Promise<string[]>;
 }
+
+/**
+ * Aufgaben für ein Niveau des Lernpfads (ADR-0022). Gibt es keine leichten Aufgaben, nehmen
+ * wir für „basis“ die leichtesten Aufgaben auf Matura-Niveau, damit der Einstieg nie leer bleibt.
+ */
+export const byLevel = (tasks: readonly StoredTask[], level: LearningLevel): StoredTask[] => {
+  const of = (t: StoredTask) => levelOfTask(t.document);
+  const exact = tasks.filter((t) => of(t) === level);
+  if (exact.length || level !== 'basis') return exact;
+  const typ1 = tasks.filter((t) => of(t) === 'matura');
+  const easiest = Math.min(...typ1.map((t) => t.document.difficulty));
+  return typ1.filter((t) => t.document.difficulty === easiest);
+};
 
 export class PracticeService {
   constructor(
@@ -74,7 +90,17 @@ export class PracticeService {
         format: input.format,
         schoolType: schoolType ?? undefined,
       });
-      chosen = selectTasks(candidates, await this.repo.lastAnsweredByTask(userId), input.count);
+      const pool = input.level ? byLevel(candidates, input.level) : candidates;
+      if (input.level && pool.length === 0)
+        return err(
+          domainError(
+            'keine-aufgaben',
+            input.level === 'anwenden'
+              ? 'Zu diesem Thema gibt es noch keine Textaufgaben – übe auf Matura-Niveau weiter.'
+              : 'Für dieses Niveau gibt es noch keine Aufgaben.',
+          ),
+        );
+      chosen = selectTasks(pool, await this.repo.lastAnsweredByTask(userId), input.count);
     }
     if (chosen.length === 0)
       return err(domainError('keine-aufgaben', 'Für diese Auswahl gibt es noch keine Aufgaben.'));
@@ -86,6 +112,7 @@ export class PracticeService {
         competence: input.competence,
         area: input.area,
         format: input.format,
+        level: input.level,
       },
       taskIds: chosen.map((t) => t.id),
       startedAt: this.clock.now(),

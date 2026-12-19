@@ -9,6 +9,7 @@ export interface CatalogCompetence {
   readonly code: string;
   readonly description: string;
   readonly area: string;
+  readonly chapter: string;
   readonly minGrade: number;
   readonly requires: readonly string[];
 }
@@ -34,6 +35,7 @@ export class AnalyticsService {
             code: c.code,
             description: c.description,
             area: a.code,
+            chapter: ch.code,
             minGrade: c.minGrade,
             requires: c.requires,
           })),

@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import {
+  LearningPathSchema,
   ProblemDetailsSchema,
   RecommendationSchema,
   StudyPlanSchema,
@@ -13,6 +14,7 @@ import { problem } from '../../../shared/http/problem-details.js';
 import { type AnalyticsReadModel, type AnalyticsService, scopeOf } from '../../analytics/index.js';
 import { instantiate, type TaskRepository } from '../../content/index.js';
 import { type ProfileService, requireAuth, requireLearningAccess } from '../../identity/index.js';
+import { buildLearningPath } from '../application/learning-path.js';
 import { buildStudyPlan, recommend } from '../application/recommend.js';
 import type { TutorPort } from '../application/tutor.js';
 
@@ -28,6 +30,18 @@ const recRoute = createRoute({
     200: {
       description: 'Empfehlungen',
       content: { 'application/json': { schema: z.array(RecommendationSchema) } },
+    },
+  },
+});
+const pathRoute = createRoute({
+  method: 'get',
+  path: '/api/v1/coaching/path',
+  tags,
+  summary: 'Lernpfad: Stufe je Grundkompetenz und der nächste Schritt (ADR-0022)',
+  responses: {
+    200: {
+      description: 'Lernpfad',
+      content: { 'application/json': { schema: LearningPathSchema } },
     },
   },
 });
@@ -85,10 +99,14 @@ export const coachingRoutes = (deps: {
     const { exam, cluster } = await scopeOf(deps.profiles, userId);
     const catalog = await deps.analytics.competencesOf(exam, cluster);
     const progress = deps.analytics.progress(catalog, await deps.read.mastery(userId));
-    return { me, catalog, progress };
+    return { me, catalog, progress, exam };
   };
 
   return app
+    .openapi(pathRoute, async (c) => {
+      const { exam, catalog, progress } = await context(c.get('user')!.id);
+      return c.json(buildLearningPath(exam, catalog, progress), 200);
+    })
     .openapi(recRoute, async (c) => {
       const userId = c.get('user')!.id;
       const { catalog, progress } = await context(userId);

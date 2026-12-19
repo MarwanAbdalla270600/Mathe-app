@@ -1,5 +1,6 @@
 import {
   index,
+  jsonb,
   primaryKey,
   smallint,
   text,
@@ -84,4 +85,18 @@ export const prerequisites = curriculum.table(
       .references(() => competences.id, { onDelete: 'cascade' }),
   },
   (t) => [primaryKey({ columns: [t.competenceId, t.requiresCompetenceId] })],
+);
+
+/** Lernmodule je Kapitel (Theorie und Musterbeispiele, ADR-0022) */
+export const theory = curriculum.table(
+  'theory',
+  {
+    exam: text().notNull(),
+    /** Kapitel-Code, z. B. „AG 2“ */
+    chapter: text().notNull(),
+    title: text().notNull(),
+    document: jsonb().notNull(),
+    ...auditColumns(),
+  },
+  (t) => [primaryKey({ columns: [t.exam, t.chapter] })],
 );

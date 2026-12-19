@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { StoredTask, TaskRepository } from '../../content/index.js';
 import { mathEquivalenceChecker } from '../infrastructure/math-equivalence-checker.js';
 import type { AttemptRecord, PracticeRepository, SessionRecord } from './ports.js';
-import { PracticeService } from './practice-service.js';
+import { byLevel, PracticeService } from './practice-service.js';
 
 const TASK_ID = '00000000-0000-4000-8000-000000000001';
 const USER = '00000000-0000-4000-8000-0000000000aa';
@@ -253,5 +253,29 @@ describe('PracticeService', () => {
     }
     expect(prompts.size).toBeGreaterThan(1);
     expect([...attempts.values()].every((a) => a.variant > 0)).toBe(true);
+  });
+});
+
+describe('Lernpfad-Niveaus', () => {
+  const variant = (id: string, format: string, difficulty: number): StoredTask => ({
+    ...task,
+    id,
+    document: { ...task.document, format, difficulty } as TaskTemplate,
+  });
+  const pool = [
+    variant('t1-leicht', 'AHS_TYP_1', 2),
+    variant('t1-mittel', 'AHS_TYP_1', 3),
+    variant('t1-schwer', 'AHS_TYP_1', 4),
+    variant('t2', 'AHS_TYP_2', 3),
+  ];
+
+  it('filtert Aufgaben nach Niveau', () => {
+    expect(byLevel(pool, 'basis').map((t) => t.id)).toEqual(['t1-leicht']);
+    expect(byLevel(pool, 'matura').map((t) => t.id)).toEqual(['t1-mittel', 't1-schwer']);
+    expect(byLevel(pool, 'anwenden').map((t) => t.id)).toEqual(['t2']);
+  });
+
+  it('nimmt ohne leichte Aufgaben die leichtesten auf Matura-Niveau', () => {
+    expect(byLevel(pool.slice(1), 'basis').map((t) => t.id)).toEqual(['t1-mittel']);
   });
 });

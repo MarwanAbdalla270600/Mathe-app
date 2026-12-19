@@ -1,0 +1,62 @@
+chapter: AG 3
+exam: AHS_MATHEMATIK
+title: Vektoren
+intro: |
+  Ein Vektor ist eine Liste von Zahlen. Man kann ihn als Datensatz lesen (z. B. Verkaufszahlen
+  mehrerer Produkte) oder geometrisch als Pfeil bzw. Punkt. Bei der Matura musst du beides
+  können – und Rechenergebnisse in Worten deuten.
+sections:
+  - competences: [AG 3.1]
+    heading: Vektoren als Zahlentupel
+    body: |
+      $\vec{a} = \begin{pmatrix} 120 \\ 80 \\ 45 \end{pmatrix}$ kann z. B. die verkauften Stück von drei Produkten
+      angeben. Mit einem Preisvektor $\vec{p}$ ist das Skalarprodukt $\vec{a} \cdot \vec{p}$ der Gesamtumsatz.
+  - competences: [AG 3.2]
+    heading: Punkte und Pfeile
+    body: |
+      Ein Punkt $A = (1 \mid 2)$ hat den Ortsvektor $\vec{OA} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$. Der Pfeil von $A$
+      nach $B$ ist $\vec{AB} = B - A$ („Spitze minus Schaft“). Seine Länge ist
+      $|\vec{AB}| = \sqrt{x^2 + y^2}$ (im Raum mit $+z^2$).
+    keyFact: '$\vec{AB} = B - A$ – Spitze minus Schaft.'
+  - competences: [AG 3.3]
+    heading: Rechnen mit Vektoren
+    body: |
+      - Addition und Vielfache gehen komponentenweise: $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 3 \cdot \begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 7 \\ -1 \end{pmatrix}$.
+      - Skalarprodukt: $\vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 \,(+\, a_3 b_3)$ – das Ergebnis ist eine **Zahl**.
+      - $\vec{a} \cdot \vec{b} = 0$ bedeutet: $\vec{a}$ und $\vec{b}$ stehen normal (rechtwinkelig) aufeinander.
+      - Mittelpunkt einer Strecke: $M = \frac{1}{2}(A + B)$.
+  - competences: [AG 3.4]
+    heading: Geraden in Parameterform
+    body: |
+      $g: X = P + t \cdot \vec{v}$ mit Punkt $P$ und Richtungsvektor $\vec{v}$. Lage zweier Geraden:
+      - Richtungsvektoren parallel (Vielfache) → parallel oder identisch (Punktprobe entscheidet)
+      - nicht parallel → in $\mathbb{R}^2$ schneidend; in $\mathbb{R}^3$ schneidend oder windschief
+  - competences: [AG 3.5]
+    heading: Normalvektoren in ℝ²
+    body: |
+      Zu $\vec{v} = \begin{pmatrix} a \\ b \end{pmatrix}$ ist $\vec{n} = \begin{pmatrix} -b \\ a \end{pmatrix}$ ein Normalvektor
+      („Koordinaten tauschen, ein Vorzeichen ändern“). Daraus folgt die Normalvektorform
+      $\vec{n} \cdot X = \vec{n} \cdot P$, also eine Gleichung $ax + by = c$.
+    keyFact: '$\begin{pmatrix} a \\ b \end{pmatrix} \perp \begin{pmatrix} -b \\ a \end{pmatrix}$'
+examples:
+  - competences: [AG 3.3]
+    title: Rechter Winkel mit dem Skalarprodukt
+    problem: Stehen $\vec{a} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$ und $\vec{b} = \begin{pmatrix} -8 \\ 6 \end{pmatrix}$ normal aufeinander?
+    steps:
+      - $\vec{a} \cdot \vec{b} = 3 \cdot (-8) + 4 \cdot 6 = -24 + 24 = 0$.
+    result: Ja, das Skalarprodukt ist 0.
+  - competences: [AG 3.4]
+    title: Lage zweier Geraden
+    problem: 'Liegt der Punkt $Q = (7 \mid 5)$ auf $g: X = (1 \mid -1) + t \cdot (2 \mid 2)$?'
+    steps:
+      - 'x-Koordinate: $1 + 2t = 7 \Rightarrow t = 3$.'
+      - 'y-Koordinate mit $t = 3$: $-1 + 2 \cdot 3 = 5$ ✓'
+    result: Ja, für $t = 3$ erreicht man $Q$.
+pitfalls:
+  - Das Skalarprodukt ist eine Zahl, kein Vektor.
+  - $\vec{AB}$ ist $B - A$, nicht $A - B$ – die Richtung zählt.
+  - Parallele Richtungsvektoren heißen noch nicht „identische Geraden“ – mit einer Punktprobe prüfen.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion

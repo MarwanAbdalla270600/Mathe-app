@@ -101,3 +101,45 @@ export type Recommendation = z.infer<typeof RecommendationSchema>;
 export type StudyPlan = z.infer<typeof StudyPlanSchema>;
 export type TutorRequest = z.infer<typeof TutorRequestSchema>;
 export type TutorAnswer = z.infer<typeof TutorAnswerSchema>;
+
+const LearningStageSchema = z.enum(['verstehen', 'grundlagen', 'matura', 'anwenden', 'sicher']);
+const LearningLevelSchema = z.enum(['basis', 'matura', 'anwenden']);
+
+/** Lernpfad (ADR-0022): Stufe je Grundkompetenz und der nächste sinnvolle Schritt */
+export const LearningPathSchema = z
+  .object({
+    exam: z.string(),
+    /** breite: erst alle Grundkompetenzen auf Matura-Niveau, tiefe: Textaufgaben für die bessere Note */
+    phase: z.enum(['breite', 'tiefe']),
+    /** Anteil der Grundkompetenzen mindestens auf Stufe „anwenden“ (0–1) */
+    passCoverage: z.number(),
+    next: z
+      .object({
+        competence: z.string(),
+        description: z.string(),
+        chapter: z.string(),
+        stage: LearningStageSchema,
+        level: LearningLevelSchema,
+        reason: z.string(),
+      })
+      .nullable(),
+    areas: z.array(
+      z.object({
+        area: z.string(),
+        competences: z.array(
+          z.object({
+            code: z.string(),
+            description: z.string(),
+            chapter: z.string(),
+            stage: LearningStageSchema,
+            mastery: z.number().nullable(),
+            /** Voraussetzungen noch nicht auf Matura-Niveau */
+            locked: z.boolean(),
+          }),
+        ),
+      }),
+    ),
+  })
+  .meta({ id: 'LearningPath' });
+
+export type LearningPath = z.infer<typeof LearningPathSchema>;

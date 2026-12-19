@@ -3,10 +3,31 @@ import { describe, expect, it } from 'vitest';
 import { buildStudyPlan, recommend } from './recommend.js';
 
 const catalog = [
-  { code: 'AG 1.1', description: 'Zahlen', area: 'AG', minGrade: 9, requires: [] },
-  { code: 'AG 2.1', description: 'Terme', area: 'AG', minGrade: 9, requires: ['AG 1.1'] },
-  { code: 'FA 1.1', description: 'Funktionen', area: 'FA', minGrade: 9, requires: [] },
-  { code: 'AN 1.1', description: 'Änderung', area: 'AN', minGrade: 11, requires: [] },
+  { code: 'AG 1.1', chapter: 'AG 1', description: 'Zahlen', area: 'AG', minGrade: 9, requires: [] },
+  {
+    code: 'AG 2.1',
+    chapter: 'AG 2',
+    description: 'Terme',
+    area: 'AG',
+    minGrade: 9,
+    requires: ['AG 1.1'],
+  },
+  {
+    code: 'FA 1.1',
+    chapter: 'FA 1',
+    description: 'Funktionen',
+    area: 'FA',
+    minGrade: 9,
+    requires: [],
+  },
+  {
+    code: 'AN 1.1',
+    chapter: 'AN 1',
+    description: 'Änderung',
+    area: 'AN',
+    minGrade: 11,
+    requires: [],
+  },
 ];
 const now = new Date('2026-12-08T10:00:00Z');
 const p = (

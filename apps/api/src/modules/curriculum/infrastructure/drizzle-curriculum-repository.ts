@@ -1,4 +1,4 @@
-import type { CatalogDto } from '@mmp/contracts';
+import type { CatalogDto, TheoryDto } from '@mmp/contracts';
 import {
   type Database,
   catalogs,
@@ -6,14 +6,22 @@ import {
   competences,
   contentAreas,
   prerequisites,
+  theory,
 } from '@mmp/db';
-import { asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { CurriculumRepository } from '../application/ports.js';
 
 export const createDrizzleCurriculumRepository = (db: Database): CurriculumRepository => {
   const cache = new Map<string, CatalogDto>();
   return {
+    async findTheory(exam, chapter) {
+      const [row] = await db
+        .select({ d: theory.document })
+        .from(theory)
+        .where(and(eq(theory.exam, exam), eq(theory.chapter, chapter)));
+      return row ? (row.d as TheoryDto) : null;
+    },
     async listCatalogs() {
       return db
         .select({ exam: catalogs.exam, version: catalogs.version, title: catalogs.title })

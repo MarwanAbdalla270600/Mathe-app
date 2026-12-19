@@ -210,6 +210,8 @@ export const StartSessionSchema = z
     area: z.string().max(10).optional(),
     format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B']).optional(),
     taskId: z.uuid().optional(),
+    /** Lernpfad: basis (Schwierigkeit 1–2), matura (Typ 1 / Teil A), anwenden (Typ 2 / Teil B) */
+    level: z.enum(['basis', 'matura', 'anwenden']).optional(),
     count: z.number().int().min(1).max(20).default(5),
   })
   .meta({ id: 'StartSession' });
