@@ -1,0 +1,1595 @@
+# Fortschritt: SRDP-Übungssammlungen
+
+Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht von Hand bearbeiten.
+Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
+dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
+
+**Gesamt: 1216 Einträge · 76 übernommen · 1139 offen · 1 zurückgestellt**
+
+| Sammlung                                                                                                                | Einträge | übernommen | offen |
+| ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
+| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |          0 |    61 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |          0 |    77 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          0 |    68 |
+| [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
+| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |          0 |    66 |
+| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
+| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
+| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |          0 |    41 |
+| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |          0 |    59 |
+| [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
+| [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
+| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          0 |    31 |
+| [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |          0 |    26 |
+| [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |          0 |    30 |
+| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |          1 |    51 |
+| [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
+| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          0 |    22 |
+| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |          0 |    42 |
+| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          0 |    37 |
+| [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
+| [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
+| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |          0 |    92 |
+| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |          0 |   109 |
+| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |          0 |    62 |
+| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |          0 |    54 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |          7 |    26 |
+
+## Analysis/Aenderungsmasse
+
+### T
+
+- [ ] S. 6: Radfahren
+- [ ] S. 6: Temperaturverlauf
+- [ ] S. 6: Wassertank
+- [ ] S. 7: Differenzenquotient
+- [ ] S. 7: Kontostand
+- [ ] S. 8: Preisunterschied
+- [ ] S. 8: CO2-Emissionen
+- [ ] S. 8: Luftdruck
+- [ ] S. 8: Staffelmarathon
+- [ ] S. 9: Mittlere Geschwindigkeit
+- [ ] S. 9: Bitcoin
+- [ ] S. 9: Treibstoffverbrauch
+- [ ] S. 10: Bevölkerungsentwicklung
+- [ ] S. 10: Rückgang einer Population
+- [ ] S. 10: Relative Änderung einer Polynomfunktion
+- [ ] S. 11: Mittlere Geschwindigkeit
+- [ ] S. 11: Körpermasse eines Babys
+- [ ] S. 11: Intervallgrenze
+- [ ] S. 12: Diät
+- [ ] S. 13: Experiment
+
+### ★
+
+- [ ] S. 13: Triathlon
+- [ ] S. 14: Pelletsheizung
+- [ ] S. 14: Skatepark
+- [ ] S. 14: Altenpflege
+- [ ] S. 15: Tomaten
+- [ ] S. 15: Skatepark (2)
+- [ ] S. 16: Größe von Mädchen
+- [ ] S. 17: Wachstum von Holzbeständen
+- [ ] S. 17: Tagestemperatur
+
+### ★★
+
+- [ ] S. 17: Hallenbad
+- [ ] S. 18: Hinweis: b) 1) ist Themenbereich Trigonometrie
+- [ ] S. 18: Hunde in Österreich
+- [ ] S. 19: Hinweis: c) 2) ist Themenbereich beschränktes Wachstum
+- [ ] S. 19: Flugreisen
+- [ ] S. 20: Hinweis: a) 2) ist Themenbereich Statistik
+- [ ] S. 20: Auslastung von Flügen
+- [ ] S. 21: Hinweis: a) 2) ist Themenbereich Wahrscheinlichkeit
+- [ ] S. 21: Krankenstände
+- [ ] S. 22: Hinweis: a) 1) ist Themenbereich lineare Funktionen
+- [ ] S. 22: Zehnkampf
+- [ ] S. 23: Leistungskurve
+- [ ] S. 23: Gold
+- [ ] S. 24: Weizenbier
+- [ ] S. 24: Burgernomics
+- [ ] S. 25: Hinweis: b) 1) ist Themenbereich quadratische Funktionen
+- [ ] S. 25: Heizungstechnik
+- [ ] S. 26: Leuchtdioden
+- [ ] S. 27: Sonnenlicht und Vitamin D
+- [ ] S. 28: Sozialausgaben (2)
+- [ ] S. 29: Wandern
+- [ ] S. 29: Bahnverkehr in Österreich
+- [ ] S. 30: Der Bodensee
+- [ ] S. 31: Section-Control
+- [ ] S. 31: Gondelbahn auf den Untersberg
+- [ ] S. 32: Lernen
+- [ ] S. 32: Gold
+
+### ★★★
+
+- [ ] S. 33: Sonnenblumen
+- [ ] S. 34: Hinweis: a) 1) und a) 2) sind Themenbereich Di@erentialrechnung Umkehraufgaben
+- [ ] S. 35: Wiener U-Bahn
+- [ ] S. 35: Müsliriegel
+- [ ] S. 36: Section-Control
+
+## Analysis/Bewegungsaufgaben
+
+### T
+
+- [ ] S. 7: Geschwindigkeit eines Körpers a)
+- [ ] S. 7: Beschleunigung a)
+- [ ] S. 8: Beschleunigung a)
+- [ ] S. 9: Fallender Ball a)
+- [ ] S. 9: Rennwagen a)
+- [ ] S. 10: Autofahrt a)
+- [ ] S. 10: Zurückgelegter Weg a)
+- [ ] S. 11: Zurückgelegter Weg a)
+- [ ] S. 11: Beschleunigungsphase a)
+- [ ] S. 12: Geschwindigkeit und Beschleunigung a)
+- [ ] S. 12: Fallschirmsprung a)
+- [ ] S. 13: Bewegung eines Radfahrers a)
+- [ ] S. 14: Mittlere Geschwindigkeit a)
+- [ ] S. 14: Radfahrerin a)
+- [ ] S. 14: Überholvorgang a)
+- [ ] S. 15: Mittlere Geschwindigkeit a)
+- [ ] S. 15: Zeit-Geschwindigkeit-Funktion a)
+- [ ] S. 16: Messung der Geschwindigkeit a)
+- [ ] S. 16: Geschwindigkeitsfunktion a)
+- [ ] S. 17: Bewegung a)
+
+### ★
+
+- [ ] S. 17: Flugreisen b)
+- [ ] S. 17: Teleskoplader b)
+- [ ] S. 19: Autobus a)
+- [ ] S. 19: Haunold b)
+- [ ] S. 20: Im Vergnügungspark a)
+- [ ] S. 21: Mondrakete Saturn V c)
+- [ ] S. 22: Straßenrad-WM c)
+- [ ] S. 23: SchiLsfähre b)
+- [ ] S. 23: Bordcomputer c)
+- [ ] S. 25: Steig- bzw. Sinkflug von Flugzeugen b)
+- [ ] S. 26: Straßenbahn (3) c)
+- [ ] S. 27: Kontrolle der Geschwindigkeit c)
+- [ ] S. 27: Navigationsgeräte c)
+- [ ] S. 28: Der Pauliberg b)
+
+### ★★
+
+- [ ] S. 29: Blobbing a)
+- [ ] S. 30: Golf a)–b)
+- [ ] S. 31: Bremsvorgänge a)–b)
+- [ ] S. 34: Beschleunigungstest a)–b)
+- [ ] S. 35: Wiener U-Bahn a)–b)
+- [ ] S. 36: Fußballspielen im Park b)–c)
+- [ ] S. 36: Erfassen der Geschwindigkeit a)–b)
+- [ ] S. 38: E-Bikes b)
+- [ ] S. 38: Triathlon b)–c)
+- [ ] S. 39: Fahrradtour a)
+- [ ] S. 40: Skatepark b)–c)
+- [ ] S. 41: Fallschirmsprung a)–b)
+- [ ] S. 42: Bewegung von Roboterarmen b)
+- [ ] S. 43: Freier Fall b)
+- [ ] S. 45: Zugfahrt (1) a)–b)
+- [ ] S. 47: Wiener U-Bahn b)
+- [ ] S. 47: Bremsvorgänge (2) a)–b)
+- [ ] S. 49: Bremsvorgänge* a) und d)
+- [ ] S. 52: San Francisco b)
+- [ ] S. 52: Wandern (2) a)–c)
+- [ ] S. 54: Fahrzeugtests (3) b)
+- [ ] S. 54: Distelsamen c)
+- [ ] S. 56: Stau a)–b)
+- [ ] S. 57: Olympische Sommerspiele 2008 in Peking a)
+- [ ] S. 57: Torre de Collserola a)–b)
+- [ ] S. 58: Winterliche Fahrbahnverhältnisse im Straßenverkehr a)–b)
+- [ ] S. 60: Wasserski-Wettbewerb (1) a)
+- [ ] S. 61: Auf dem Laufband (1) a)–b)
+- [ ] S. 62: Bahnsteige (1) c)
+- [ ] S. 63: Eisenbahn a)–c)
+- [ ] S. 64: Fallschirmsprung a)–b)
+
+### ★★★
+
+- [ ] S. 64: Bungee-Jumping a)
+- [ ] S. 66: Zeit-Geschwindigkeit-Diagramm a)–c)
+- [ ] S. 67: Fallschirmsprung a)–b)
+- [ ] S. 68: Aufzugsfahrt a)–b)
+- [ ] S. 69: Flugzeuge (2) b)
+- [ ] S. 69: Testfahrten a)–b)
+- [ ] S. 72: Ballonfahren a)
+- [ ] S. 72: Rasenmähroboter b)
+- [ ] S. 73: Sinkgeschwindigkeit von Fässern c)
+- [ ] S. 74: Motorbootrennen (2) a)–b)
+- [ ] S. 77: Motorbootrennen (1) c)
+- [ ] S. 79: Wings for Life World Run a)
+
+## Analysis/Differentialrechnung
+
+### T
+
+- [ ] S. 6: Regeln des Di+erenzierens a)
+- [ ] S. 6: Erste Ableitung a)
+- [ ] S. 6: Ableitungsregeln a)
+- [ ] S. 7: Di+erenzieren a)
+- [ ] S. 7: Graphen von Ableitungsfunktionen a)
+- [ ] S. 8: Eigenschaften einer Polynomfunktion a)
+- [ ] S. 9: Kurvenverlauf a)
+- [ ] S. 10: Polynomfunktion a)
+- [ ] S. 10: Funktionseigenschaften a)
+- [ ] S. 11: Ableitungen a)
+- [ ] S. 12: Traubensaft a)
+- [ ] S. 12: Monotonie- und Krümmungsverhalten a)
+- [ ] S. 13: Polynomfunktion dritten Grades a)
+- [ ] S. 13: Ableitungs- und Stammfunktion a)
+- [ ] S. 14: Ableitungsfunktion einer Polynomfunktion dritten Grades a)
+- [ ] S. 15: Zweite Ableitung a)
+- [ ] S. 15: Spezielle Polynomfunktionen vierten Grades a)
+- [ ] S. 16: Punkte auf einem Graphen a)
+- [ ] S. 17: Eigenschaften einer Polynomfunktion a)
+- [ ] S. 17: Graph einer Ableitungsfunktion a)
+- [ ] S. 18: Polynomfunktion dritten Grades a)
+- [ ] S. 18: Eigenschaften von quadratischen Funktionen a)
+- [ ] S. 19: Ableitungen zweier Funktionen a)
+- [ ] S. 20: Ableitungsfunktion a)
+
+### ★
+
+- [ ] S. 21: Leistungskurve c)
+- [ ] S. 22: Ko+ein a)
+- [ ] S. 23: Weltbevölkerung c)
+- [ ] S. 23: Schwimmbecken c)
+- [ ] S. 24: Fressverhalten von Furchenwalen b)
+- [ ] S. 24: Sauna a)
+- [ ] S. 25: Papier d)
+- [ ] S. 26: Feinstaub a)
+- [ ] S. 26: Gartensauna c)
+- [ ] S. 27: Straßenrad-WM b)
+- [ ] S. 28: Windkraftanlagen a)
+- [ ] S. 29: Kinderfreundliches Restaurant c)
+
+### ★★
+
+- [ ] S. 30: Im Möbelhaus a)
+- [ ] S. 31: Spezielle Polynomfunktionen vierten Grades b)
+- [ ] S. 31: Stammfunktion einer Sinusfunktion a)
+- [ ] S. 31: Fußballspielen im Park a)
+- [ ] S. 32: Riesenpizza c)
+- [ ] S. 32: Wachstum einer Pflanze b)
+- [ ] S. 32: Wachstum einer Pflanze c)
+- [ ] S. 33: Baumwachstum c)
+- [ ] S. 33: Pelletsheizung c)
+- [ ] S. 34: W-LAN b)
+- [ ] S. 35: Fressverhalten von Furchenwalen c)
+- [ ] S. 36: Kühe auf der Weide c)
+- [ ] S. 37: Pflanzenwachstum a)
+- [ ] S. 38: Ressourcen b)
+- [ ] S. 39: Ressourcen c)
+- [ ] S. 40: Speerwurf c)
+- [ ] S. 41: Holzfeuchte und Holztrocknung c)
+- [ ] S. 42: Trinkwasser c)
+- [ ] S. 43: Ka+egetränke d)
+- [ ] S. 43: San Francisco c)
+- [ ] S. 44: Online-Shopping b)
+- [ ] S. 44: Flugzeuge (3) c)
+- [ ] S. 45: Ruderboot b)
+- [ ] S. 46: Wasserstand a)
+- [ ] S. 47: Nussbaum und Nüsse a)
+- [ ] S. 48: Blutzuckerwerte a)
+- [ ] S. 49: Blutzuckerwerte b)
+- [ ] S. 50: Weltbevölkerung d)
+
+### ★★★
+
+- [ ] S. 51: Belastungstests b)
+- [ ] S. 52: Kunstvolle Becher a)
+- [ ] S. 53: Förderband b)
+- [ ] S. 54: Federung von Mountainbikes c)
+
+## Analysis/Differentialrechnung_Umkehraufgaben
+
+### ★
+
+- [ ] S. 4: Stand-up-Paddling a)
+- [ ] S. 4: Der Grazbach c)
+- [ ] S. 5: Alpentransit a)
+- [ ] S. 5: Flugzeuge (3) c)
+- [ ] S. 6: Karo a)
+- [ ] S. 6: Gitarre b)
+
+### ★★
+
+- [ ] S. 7: Straßenbahn (2) b)
+- [ ] S. 8: Standseilbahnen b)
+- [ ] S. 9: BMX-Bahn a)
+- [ ] S. 9: Mit Pfeil und Bogen a)
+- [ ] S. 10: Sonnenblumen a)
+- [ ] S. 11: Sitzgelegenheiten a)
+- [ ] S. 12: Ruderboot a)
+- [ ] S. 12: Trinkflasche b)
+
+## Analysis/Integralrechnung
+
+### T
+
+- [ ] S. 6: Ableitungs- und Stammfunktion a)
+- [ ] S. 6: Beziehung zwischen Funktion Ableitungs- und Stammfunktion a)
+- [ ] S. 6: Stammfunktion a)
+- [ ] S. 7: Ableitungsfunktion und Stammfunktion a)
+- [ ] S. 7: Stammfunktionen a)
+- [ ] S. 7: Ableitungsfunktion und Stammfunktion a)
+- [ ] S. 8: Wert eines bestimmten Integrals a)
+- [ ] S. 8: Bestimmtes Integral a)
+- [ ] S. 10: Stammfunktion a)
+- [ ] S. 11: Funktion und Stammfunktion a)
+- [ ] S. 12: Funktionswerte einer Stammfunktion a)
+- [ ] S. 12: Bestimmtes Integral a)
+- [ ] S. 13: Bestimmtes Integral a)
+- [ ] S. 13: Bestimmen eines Koe@izienten a)
+- [ ] S. 13: Bestimmtes Integral a)
+- [ ] S. 14: Bestimmtes Integral a)
+- [ ] S. 15: Flächeninhalt a)
+- [ ] S. 15: Integral a)
+- [ ] S. 16: Arbeit beim Verschieben eines Massestücks a)
+- [ ] S. 16: Integrationsregeln a)
+- [ ] S. 17: Bestimmte Integrale a)
+- [ ] S. 17: Vergleich bestimmter Integrale a)
+- [ ] S. 19: Wasserzufluss a)
+- [ ] S. 19: Aussagen über bestimmte Integrale a)
+- [ ] S. 20: Zufluss und Abfluss a)
+- [ ] S. 21: Pilzsporen a)
+- [ ] S. 21: Bestimmte Integrale a)
+- [ ] S. 23: Flächeninhalt a)
+- [ ] S. 24: Integral und Flächeninhalt a)
+- [ ] S. 25: Flächeninhalt zwischen zwei Funktionsgraphen a)
+- [ ] S. 26: Geometrische Deutung der Summenregel a)
+- [ ] S. 26: Zeichnen eines Funktionsgraphen a)
+
+### ★
+
+- [ ] S. 28: Baumhaus b)
+- [ ] S. 29: Gewitter c)
+- [ ] S. 30: Schwimmbecken b)
+- [ ] S. 30: Schlosspark b)
+- [ ] S. 31: Seifenkisten c)
+- [ ] S. 32: Der Grazbach c)
+- [ ] S. 33: Federung von Mountainbikes c)
+- [ ] S. 34: Walnüsse c)
+- [ ] S. 35: Schwimmbad (2) a)
+- [ ] S. 35: Blutdruck a)
+- [ ] S. 36: Staudamm (1) a)
+- [ ] S. 36: Scheunentor b)
+- [ ] S. 37: Stand-up-Paddling (1) a)
+
+### ★★
+
+- [ ] S. 38: Hausdach a)
+- [ ] S. 39: Sauersto@verbrauch von Säugetieren c)
+- [ ] S. 40: Wachstum von Tierpopulationen b)
+- [ ] S. 41: Heizen mit Erdgas b)
+- [ ] S. 42: W-LAN d)
+- [ ] S. 42: Tischplatte c)
+- [ ] S. 43: Tischplatte b)
+- [ ] S. 43: Nussbaum und Nüsse a)
+- [ ] S. 44: Spargel a)
+- [ ] S. 44: Skulptur a)
+- [ ] S. 45: Bahnsteige (2) a)
+- [ ] S. 46: Im Möbelhaus a)
+- [ ] S. 47: Modell-Kuh c)
+- [ ] S. 48: Der Genfer See b)
+- [ ] S. 49: Flussläufe und Pegelstände b)
+- [ ] S. 50: Stausee a)
+- [ ] S. 51: Bastelarbeit im Kindergarten b)
+- [ ] S. 52: Gewitter c)
+- [ ] S. 53: Ausstellungshalle b)
+
+### ★★★
+
+- [ ] S. 54: Flugzeuge (2) a)
+- [ ] S. 55: Spirometrie a)
+
+## Analysis/Kosten-und-Preistheorie
+
+### T
+
+- [ ] S. 5: Gewinnfunktion (1_740)
+- [ ] S. 5: Kosten und Erlös (1_669)
+- [ ] S. 6: Kosten, Erlös und Gewinn (1_486)
+- [ ] S. 6: Kostenfunktion (1_764)
+- [ ] S. 7: Kostenfunktion (1_1574)
+- [ ] S. 8: Erlös und Gewinn (1_1228)
+- [ ] S. 9: Erlösfunktion (1_861)
+
+### ★
+
+- [ ] S. 10: Punschstand
+- [ ] S. 11: Federelemente
+- [ ] S. 11: Kaffee
+- [ ] S. 12: Thermosflasche
+- [ ] S. 12: Schreibtischlampen
+- [ ] S. 13: Tennissocken
+- [ ] S. 14: Heizungstechnik
+- [ ] S. 15: Müsli
+- [ ] S. 16: Rasenmähroboter
+- [ ] S. 17: Waldführungen
+- [ ] S. 19: Der Pauliberg (A_067)
+- [ ] S. 20: Baseball (A_237)
+
+### ★★
+
+- [ ] S. 21: Waschmaschinen
+- [ ] S. 22: Malbedarf
+- [ ] S. 24: Socken
+- [ ] S. 25: Kleiderständer
+- [ ] S. 27: Sonnenbrillen
+- [ ] S. 28: Trinkflaschen
+- [ ] S. 30: Kaffeegetränke
+- [ ] S. 31: Müsliriegel
+- [ ] S. 32: Werkzeugproduktion
+- [ ] S. 34: Getränke
+- [ ] S. 34: Küchengerät
+- [ ] S. 35: Farben und Lacke
+- [ ] S. 37: Martinigläser
+- [ ] S. 38: Scharniere
+- [ ] S. 39: Gewinnfunktion (2_009)
+- [x] S. 40: Taschenlampen – Teilaufgabe c) (2_139) → srdp-typ2-taschenlampen
+
+### ★★★
+
+- [ ] S. 41: Drucker
+- [ ] S. 42: Handcreme
+- [ ] S. 44: Bauteile
+- [ ] S. 47: Fahrradhelme
+- [ ] S. 50: Parfumherstellung
+- [ ] S. 51: Süßwarenproduktion
+- [ ] S. 54: Scheiben für PKWs
+- [ ] S. 57: Möbel
+- [ ] S. 59: Erlös und Gewinn (2_011)
+- [ ] S. 60: Kostenfunktion (2_012)
+- [ ] S. 61: Kostenfunktion (2_052)
+- [ ] S. 63: Produktionskosten (2_016)
+- [ ] S. 64: Angebot und Nachfrage (2_056)
+
+## Analysis/Lineare-Optimierung
+
+### ★
+
+- [ ] S. 4: Lauftraining (1) (B_653)
+- [ ] S. 5: Sonnencreme (B_547)
+- [ ] S. 8: Alkoholfreie Cocktails (B_454)
+
+### ★★
+
+- [ ] S. 10: Obst und Gemüse (B_688)
+- [ ] S. 11: Lebensmittelautomaten (B_641)
+- [ ] S. 14: Wandfarben (B_606)
+- [ ] S. 15: Vogelhäuschen (B_582)
+- [ ] S. 18: Müsli (B_570)
+- [ ] S. 20: Waldführungen (B_526)
+- [ ] S. 22: Porzellan (B_514)
+- [ ] S. 25: Strandbar (B_488)
+
+### ★★★
+
+- [ ] S. 27: Elektroautos (B_665)
+- [ ] S. 28: IT-Ausstattung (B_618)
+- [ ] S. 31: Keramik (B_595)
+- [ ] S. 32: Fahrräder (B_460)
+
+## Funktionen/Beschraenkte-und-logistische-Funktionen
+
+### ★
+
+- [ ] S. 5: Forellen
+- [ ] S. 5: Schilf
+- [ ] S. 5: Gartensauna
+- [ ] S. 6: Thermometer
+- [ ] S. 7: Ö6entlicher Verkehr in Wien
+- [ ] S. 8: Kondensator
+- [ ] S. 8: Rund um die Heizung
+- [ ] S. 8: Flüssigkeitsbehälter
+- [ ] S. 9: Elektrische Bauteile
+- [ ] S. 9: Sinkende Kugeln
+- [ ] S. 10: Waschmittel (1)
+- [ ] S. 11: Pilze
+- [ ] S. 12: Grafikkarte
+- [ ] S. 12: Fahrzeugtests (3)
+- [ ] S. 12: Streaming
+- [ ] S. 13: Smartphones (2)
+- [ ] S. 14: Brennofen
+- [ ] S. 14: Der Tee ist zu heiß
+- [ ] S. 15: Flugzeuge
+
+### ★★
+
+- [ ] S. 16: Weizenbier
+- [ ] S. 16: Kraftfahrzeug-Bestand
+- [ ] S. 17: Online-Shopping
+- [ ] S. 18: Nähmaschine
+- [ ] S. 19: Reiseverhalten
+- [ ] S. 20: Trinkflaschen
+- [ ] S. 21: Küchengerät
+- [ ] S. 21: Limnologie
+- [ ] S. 23: Kfz-Bestand (1)
+- [ ] S. 23: Kalt - warm (1)
+- [ ] S. 24: Thermosflasche
+- [ ] S. 25: Speiseeis (2)
+- [ ] S. 25: Die Genussformel
+- [ ] S. 26: Usain Bolt
+- [ ] S. 27: Körpermaße von Föten und Neugeborenen
+- [ ] S. 28: Erwärmung von Substanzen
+
+### ★★★
+
+- [ ] S. 30: Videoplattform
+- [ ] S. 31: Motorbootrennen (2)
+- [ ] S. 32: Hinweis: c) 1) 2) sind Themenbereich Bewegungsaufgaben
+- [ ] S. 33: Epidemie
+- [ ] S. 33: Wachstum von Tierpopulationen
+- [ ] S. 33: Baumwachstum
+
+## Funktionen/Exponentialfunktion
+
+### T
+
+- [ ] S. 6: Funktion mit einer besonderen Eigenschaft a)
+- [ ] S. 6: Anzahl von Tieren a)
+- [ ] S. 6: Halbwertszeit a)
+- [ ] S. 6: Halbwertszeit a)
+- [ ] S. 7: Eigenschaften einer Exponentialfunktion a)
+- [ ] S. 8: Halbwertszeiten von Zerfallsprozessen a)
+- [ ] S. 8: Funktionsterm a)
+- [ ] S. 9: Halbwertszeit a)
+- [ ] S. 9: Körperliche Leistungsfähigkeit a)
+- [ ] S. 10: Bevölkerungszahl a)
+- [ ] S. 10: Halbwertszeit a)
+- [ ] S. 10: Baumhöhe a)
+- [ ] S. 11: Verdopplungszeit a)
+- [ ] S. 11: Aufrufe eines Videos a)
+- [ ] S. 12: Halbwertszeit a)
+- [ ] S. 12: SauerstoH a)
+- [ ] S. 13: Gammastrahlung a)
+- [ ] S. 13: Anzahl an Brutpaaren a)
+
+### ★
+
+- [ ] S. 14: Unter Wasser b)
+- [ ] S. 14: Wachstum von Holzbeständen a)
+- [ ] S. 15: Halbwertszeit des Wissens a)
+- [ ] S. 16: Halbwertszeit des Wissens b)
+- [ ] S. 16: Halbwertszeit des Wissens c)
+- [ ] S. 16: Medikament a)
+- [ ] S. 17: Weltbevölkerung a)
+- [ ] S. 17: Grippeerkrankungen a)
+- [ ] S. 18: Sonnenblumen b)
+- [ ] S. 18: KunststoHmüll a)
+- [ ] S. 18: Sozialausgaben (1) b)
+- [ ] S. 19: Pflanzenwachstum c)
+- [ ] S. 19: Streaming a)
+- [ ] S. 20: Sonnenlicht und Vitamin D b)
+- [ ] S. 21: Raucherentwöhnung b)
+- [ ] S. 22: Käse a)
+- [ ] S. 22: Weltbevölkerung a)
+
+### ★★
+
+- [ ] S. 23: Bevölkerungswachstum in Afrika c)
+- [ ] S. 23: Sonnenaufgang a)
+- [ ] S. 24: Wachstum von Holzbeständen b)
+- [ ] S. 24: Tee a)
+- [ ] S. 25: Baumwachstum a)
+- [ ] S. 25: KoHein b)
+- [ ] S. 26: Flugreisen a)
+- [ ] S. 26: Bienenhaltung in Österreich c)
+- [ ] S. 27: E-Bikes a)
+- [ ] S. 27: Bauernhöfe in Österreich a)
+- [ ] S. 28: Desinfektion a)
+- [ ] S. 28: Obst c)
+- [ ] S. 28: Pilzkultur c)
+- [ ] S. 29: Beryllium a)
+- [ ] S. 29: Kfz-Bestand (2) b)
+- [ ] S. 31: W-LAN b)
+- [ ] S. 31: Sozialausgaben (2) b)
+- [ ] S. 32: Leuchtdioden c)
+- [ ] S. 33: Winterdienst c)
+- [ ] S. 34: Flächenverbauung b)
+- [ ] S. 34: Speiseeis (2) c)
+
+### ★★★
+
+- [ ] S. 35: Erderwärmung b)
+- [ ] S. 36: Grünbrücken a)
+- [ ] S. 36: Grünbrücken b)
+
+## Funktionen/Finanzmathematik
+
+### ★
+
+- [ ] S. 4: Sonnenbrillen (B_639)
+- [ ] S. 4: Swimmingpool (2) (B_605)
+- [ ] S. 5: Niedrigzinsphase (B_568)
+- [ ] S. 6: Autokauf (3) (B_546)
+- [ ] S. 7: Zinsentwicklung (B_528)
+
+### ★★
+
+- [ ] S. 8: Restaurant-Eröffnung (B_676)
+- [ ] S. 9: Eigenheim (B_664)
+- [ ] S. 10: Neuwagen (B_617)
+- [ ] S. 12: Tischlerei (B_593)
+- [ ] S. 14: Esszimmereinrichtung (B_558)
+- [ ] S. 16: Abfindung (B_538)
+- [ ] S. 17: Reisebus (B_516)
+- [x] S. 18: Öffentlicher Verkehr in Wien (B_515) → srdp-bhs-b-fahrkartenkontrolle
+- [ ] S. 19: Wohnanlage (B_502)
+
+### ★★★
+
+- [ ] S. 21: Pensionskasse (B_687)
+- [ ] S. 23: Konsumkredite (B_652)
+- [ ] S. 24: Almhütte (B_628)
+- [ ] S. 26: Umbaufinanzierung (B_581)
+
+## Funktionen/Folgen-und-Reihen
+
+### ★
+
+- [ ] S. 4: Musikschule a)–b)
+- [ ] S. 5: Windräder (1) a)–b)
+- [ ] S. 5: Märchenbücher b)
+- [ ] S. 6: Ferienwohnungen a)–b)
+- [ ] S. 7: Spielshow c)
+- [ ] S. 8: Biologieunterricht c)
+- [ ] S. 8: Holzzug d)
+- [ ] S. 8: Kinderrätsel b)
+- [ ] S. 9: Desinfektion c)
+- [ ] S. 9: Lauftraining a)–b)
+- [ ] S. 10: Süßigkeiten a)
+
+### ★★
+
+- [ ] S. 10: Stricktuch a)
+- [ ] S. 11: Spiele a)
+- [ ] S. 12: Fotoausarbeitung b)
+- [ ] S. 13: Puzzles a)
+- [ ] S. 13: – b)
+- [ ] S. 15: Kartenhaus a)–b)
+- [ ] S. 16: Ressourcen a)
+- [ ] S. 17: Navigationsgeräte b)
+- [ ] S. 18: Würfel (2) b)
+- [ ] S. 19: Sitzreihen a)–c)
+- [ ] S. 20: Bienenwaben a)–b)
+- [ ] S. 20: Stadtlauf (1) d)
+
+### ★★★
+
+- [ ] S. 22: Gewinnspiele b)
+- [ ] S. 23: Münzen (2) a)
+- [ ] S. 24: Seriationsmaterial a)–c)
+- [ ] S. 25: Klassische Gitarre a)–d)
+
+## Funktionen/Lineare-Funktion
+
+### T
+
+- [ ] S. 4: Parameter einer linearen Funktion a)
+- [ ] S. 4: Wassermenge in einem Swimmingpool a)
+- [ ] S. 5: Eigenschaften linearer Funktionen
+- [ ] S. 5: Schnittpunkt einer Geraden mit der x-Achse a)
+- [ ] S. 6: Direkte Proportionalität a)
+- [ ] S. 6: Verlauf des Graphen einer linearen Funktion a)
+- [ ] S. 7: Futterbedarf a)
+- [ ] S. 7: Lineare Funktion a)
+- [ ] S. 7: Kerzenhöhe a)
+- [ ] S. 8: Lineare Zusammenhänge a)
+- [ ] S. 9: Lineare Funktionen a)
+- [ ] S. 9: Funktionsgleichung einer linearen Funktion a)
+- [ ] S. 10: Vergleich dreier Geraden a)
+- [ ] S. 11: Eigenschaften einer linearen Funktion a)
+- [ ] S. 11: Steigung einer linearen Funktion a)
+
+### ★
+
+- [ ] S. 12: Länge einer Kerze a)
+- [ ] S. 12: Swimmingpool
+- [ ] S. 12: Rennrad
+- [ ] S. 13: Belastungstests a)
+- [ ] S. 13: Raucherentwöhnung c)
+- [ ] S. 13: Käse a)
+- [ ] S. 14: Tomaten a)
+- [ ] S. 14: Windkraftanlagen c)
+
+### ★★
+
+- [ ] S. 15: Tauchen im Grundlsee
+- [ ] S. 15: Heizen mit Erdgas
+- [ ] S. 16: KaMeekapseln a)
+- [ ] S. 16: Flächenverbauung a)
+- [ ] S. 17: Taxi (2)
+- [ ] S. 18: Wasser (1) b)
+- [ ] S. 18: Hurrikans – tropische Wirbelstürme c)
+
+### ★★★
+
+- [ ] S. 19: Elektrofahrrad c)
+
+## Funktionen/Polynomfunktionen
+
+### T
+
+- [ ] S. 4: Symmetrische Polynomfunktion a)
+- [ ] S. 4: Polynomfunktion a)
+- [ ] S. 5: Polynomfunktion dritten Grades a)
+- [ ] S. 5: Verlauf einer Polynomfunktion vierten Grades a)
+- [ ] S. 6: Polynomfunktion a)
+- [ ] S. 6: Eigenschaften einer Polynomfunktion a)
+- [ ] S. 6: Grad einer Polynomfunkton a)
+- [ ] S. 7: Ungerade Funktion a)
+- [ ] S. 7: Nullstellen, Extremstellen und Wendestellen a)
+- [ ] S. 7: Anzahl der Nullstellen einer Polynomfunktion a)
+- [ ] S. 8: Anzahl von Nullstellen, Extremstellen und Wendestellen a)
+- [ ] S. 8: Nullstellen und Extremstellen von Polynomfunktionen a)
+
+### ★
+
+- [ ] S. 9: Fußballspielen im Park c)
+- [ ] S. 9: Vergnügungspark b)
+- [ ] S. 10: Ganzkörperhyperthermie b)
+- [ ] S. 10: Asymmetrisches Satteldach b)
+- [ ] S. 11: Bäume a)
+- [ ] S. 12: Grundstücke b)
+- [ ] S. 13: Holzzug b)
+- [ ] S. 14: Trinkflasche b)
+
+### ★★
+
+- [ ] S. 14: Höhe der Schneedecke a)
+- [ ] S. 15: Körpermaße (1) c)
+- [ ] S. 15: Zirbenholzbetten b)
+- [ ] S. 16: Walnüsse b)
+- [ ] S. 17: Wasserstand b)
+
+### ★★★
+
+- [ ] S. 18: Sandfang einer Kläranlage a)
+
+## Funktionen/Quadratische-Funktion
+
+### T
+
+- [ ] S. 4: Gleichung einer quadratischen Funktion a)
+- [ ] S. 5: Parabeln zuordnen a)
+- [ ] S. 6: Graphen quadratischer Funktionen a)
+- [ ] S. 7: Parabeln a)
+- [ ] S. 7: Quadratische Funktionen a)
+- [ ] S. 9: Parameter einer quadratischen Funktion a)
+- [ ] S. 9: Quadratische Funktion a)
+- [ ] S. 10: Wertepaare a)
+- [ ] S. 10: Quadratische Funktion a)
+- [ ] S. 11: Quadratische Funktion a)
+- [ ] S. 12: Schnittpunkte a)
+
+### ★
+
+- [ ] S. 13: Tunnelzelte a)
+- [ ] S. 14: Diätplan b)
+- [ ] S. 14: Temperaturmessung c)
+- [ ] S. 15: Angry Birds (2) a)
+- [ ] S. 15: Kugelstoßen c)
+- [ ] S. 16: Höhe der Schneedecke a)
+- [ ] S. 17: Sonnenaufgang b)
+- [ ] S. 17: Fallender Ball a)
+- [ ] S. 18: Speerwurf b)
+
+### ★★
+
+- [ ] S. 18: Bienenhaltung in Österreich b)
+- [ ] S. 18: Tennis c)
+- [ ] S. 19: Erfassen der Geschwindigkeit
+- [ ] S. 19: Kochzeit von Eiern a)
+- [ ] S. 20: Fässer a)
+- [ ] S. 21: Mit Pfeil und Bogen a)
+- [ ] S. 22: Wasserpark a)
+
+### ★★★
+
+- [ ] S. 23: Quadratische Funktion a)
+- [ ] S. 23: Nemo d)
+- [ ] S. 24: Blutkreislauf c)
+
+## Funktionen/Trigonometrische-funktionen
+
+### T
+
+- [ ] S. 7: Allgemeine Sinusfunktionen (1_1460) – AHS-Matura (Aufgabenpool, 1_1460)
+- [ ] S. 8: Bewegung auf einem Kreis (1_769) – AHS-Matura (Aufgabenpool, 1_769)
+- [ ] S. 9: Eigenschaften einer Sinusfunktion (1_1231) – AHS-Matura (Aufgabenpool, 1_1231)
+- [ ] S. 10: Graph einer Sinusfunktion (1_1255) – AHS-Matura (Aufgabenpool, 1_1255)
+- [ ] S. 11: Graphen zweier Winkelfunktionen (1_697) – AHS-Matura (Aufgabenpool, 1_697)
+- [ ] S. 12: Parameter einer Sinusfunktion (1_386) – AHS-Matura (Aufgabenpool, 1_386)
+- [ ] S. 13: Parameter einer Winkelfunktion (1_1436) – AHS-Matura (Aufgabenpool, 1_1436)
+- [ ] S. 14: Periodenlänge (1_1303) – AHS-Matura (Aufgabenpool, 1_1303)
+- [ ] S. 15: Periodenlängen (1_1375) – AHS-Matura (Aufgabenpool, 1_1375)
+- [ ] S. 16: Periodische Funktion (1_506) – AHS-Matura (Aufgabenpool, 1_506)
+- [ ] S. 17: Periodizität (1_577) – AHS-Matura (Aufgabenpool, 1_577)
+- [ ] S. 18: Sinusfunktion (1_1351) – AHS-Matura (Aufgabenpool, 1_1351)
+- [ ] S. 19: Sinusfunktionen (1_1327) – AHS-Matura (Aufgabenpool, 1_1327)
+- [ ] S. 20: Töne (1_1190) – AHS-Matura (Aufgabenpool, 1_1190) · Lösung: Klausur
+- [ ] S. 21: Wechselstrom (1_793) – AHS-Matura (Aufgabenpool, 1_793)
+- [ ] S. 22: Windrad (1_1279) – AHS-Matura (Aufgabenpool, 1_1279)
+- [ ] S. 23: Winkelfunktion (1_817) – AHS-Matura (Aufgabenpool, 1_817)
+- [ ] S. 24: Winkelfunktionen (1_530) – AHS-Matura (Aufgabenpool, 1_530)
+
+### ★
+
+- [ ] S. 26: BMX-Bahn (B_497) – BHS-Matura (Aufgabenpool, B_497)
+- [ ] S. 27: Blutdruck (B_448) – BHS-Matura (Aufgabenpool, B_448)
+- [ ] S. 28: Riesenräder (B_311) – BHS-Matura (Aufgabenpool, B_311) · Lösung: Klausur
+
+### ★★
+
+- [ ] S. 31: Atemstromstärke (2_112) – AHS-Matura (Aufgabenpool, 2_112)
+- [ ] S. 32: Baumhaus (A_116) – BHS-Matura (Aufgabenpool, A_116)
+- [ ] S. 34: Geschwindigkeitskontrolle (A_021) – BHS-Matura (Aufgabenpool, A_021)
+- [ ] S. 35: Minigolf (1) (A_373) – BHS-Matura (Aufgabenpool, A_373)
+- [ ] S. 36: Atemvolumen (B_343) – BHS-Matura (Aufgabenpool, B_343)
+- [ ] S. 37: Attersee (B_524) – BHS-Matura (Aufgabenpool, B_524)
+- [ ] S. 38: Bewegung von Roboterarmen (B_684) – BHS-Matura (Aufgabenpool, B_684)
+- [ ] S. 39: Der Schall (B_067) – BHS-Matura (Aufgabenpool, B_067)
+- [ ] S. 40: Ebbe und Flut (B_414) – BHS-Matura (Aufgabenpool, B_414)
+- [ ] S. 41: Fahrzeugtests (3) (B_567) – BHS-Matura (Aufgabenpool, B_567)
+- [ ] S. 42: Federpendel (B_431) – BHS-Matura (Aufgabenpool, B_431)
+- [ ] S. 43: Flugbahnen (B_389) – BHS-Matura (Aufgabenpool, B_389)
+- [ ] S. 44: Frderband (B_525) – BHS-Matura (Aufgabenpool, B_525)
+- [ ] S. 45: Grundstücke und Gebäude (B_537) – BHS-Matura (Aufgabenpool, B_537) · Lösung: Klausur
+- [ ] S. 47: Im Möbelhaus (B_427) – BHS-Matura (Aufgabenpool, B_427) · Lösung: Klausur
+- [ ] S. 48: Meerwasser Und Mehr Wasser (B_509) – BHS-Matura (Aufgabenpool, B_509)
+- [ ] S. 49: Pac-Man (B_292) – BHS-Matura (Aufgabenpool, B_292)
+- [ ] S. 50: Pferdesport (B_578) – BHS-Matura (Aufgabenpool, B_578) · Lösung: Klausur
+- [ ] S. 51: Photovoltaikanlagen (B_674) – BHS-Matura (Aufgabenpool, B_674)
+- [ ] S. 53: Programmieren (B_031) – BHS-Matura (Aufgabenpool, B_031)
+- [ ] S. 54: Servomotor (B_213) – BHS-Matura (Aufgabenpool, B_213)
+- [ ] S. 55: Sinusfunktionen (B_437) – BHS-Matura (Aufgabenpool, B_437)
+- [ ] S. 57: Verkehrszeichen (B_261) – BHS-Matura (Aufgabenpool, B_261) · Lösung: Klausur
+- [ ] S. 58: Wasserskiwettbewerb (B_471) – BHS-Matura (Aufgabenpool, B_471)
+- [ ] S. 59: Wasserstand in einem Hafenbecken (B_085) – BHS-Matura (Aufgabenpool, B_085)
+- [ ] S. 60: Ife World Run (B_022) – BHS-Matura (Aufgabenpool, B_022)
+
+### ★★★
+
+- [ ] S. 62: Baumhaus (2_095) – AHS-Matura (Aufgabenpool, 2_095)
+- [x] S. 64: Freizeitpark (2_163) – AHS-Matura (Aufgabenpool, 2_163) · Lösung: Klausur → srdp-typ2-freizeitpark
+- [ ] S. 65: Überlagerung von Schwingungen (2_038) – AHS-Matura (Aufgabenpool, 2_038) · Lösung: Klausur
+- [ ] S. 66: Energieverbrauch (B_214) – BHS-Matura (Aufgabenpool, B_214) · Lösung: Klausur
+- [ ] S. 67: Sightseeing in London (B_361) – BHS-Matura (Aufgabenpool, B_361)
+
+## Geometrie/Trigonometrie_allgemein
+
+### ★★
+
+- [ ] S. 6: Bewegung von Roboterarmen – BHS-Matura 2026 – HTL2, Aufgabe 8
+- [ ] S. 7: Die Brücke von Millau – BHS-Matura 2025 – HTL1, Aufgabe 9
+- [ ] S. 9: Fotografie – BHS-Matura 2025 – HTL2, Aufgabe 9
+- [ ] S. 10: Im Vergnügungspark – BHS-Matura 2025 – HTL2, Aufgabe 8
+- [ ] S. 11: Keilriemen eines Motors – BHS-Matura 2024 – HTL2, Aufgabe 8
+- [ ] S. 12: Kran – BHS-Matura 2024 – HTL2, Aufgabe 8
+- [ ] S. 13: Lenkdrachen – BHS-Matura 2024 – BAfEP, Aufgabe 8
+- [ ] S. 14: Liegestuhl – BHS-Matura 2025 – HTL1, Aufgabe 8
+- [ ] S. 15: Schafbergbahn – BHS-Matura 2025 – BAfEP, Aufgabe 9
+- [ ] S. 16: Schulklassen – BHS-Matura 2024 – HTL1, Aufgabe 8
+- [ ] S. 17: Spielesammlung – BHS-Matura 2025 – BAfEP, Aufgabe 8
+- [ ] S. 18: Unterwegs mit der Eisenbahn – BHS-Matura 2026 – BAfEP, Aufgabe 9
+- [ ] S. 19: Windräder – BHS-Matura 2025 – BAfEP, Aufgabe 9
+- [ ] S. 20: Wohnungen – BHS-Matura 2024 – BAfEP, Aufgabe 8
+- [ ] S. 21: Zaha Hadid – BHS-Matura 2024 – HTL1, Aufgabe 8
+
+### ★★★
+
+- [ ] S. 22: Kinderspielhaus – BHS-Matura 2025 – BAfEP, Aufgabe 8
+- [ ] S. 23: Pfadfinder/innen – BHS-Matura 2024 – BAfEP, Aufgabe 8
+- [ ] S. 24: Punschstand – BHS-Matura 2025 – HTL1, Aufgabe 8
+- [ ] S. 25: Städtebausimulation – BHS-Matura 2025 – BAfEP, Aufgabe 9
+
+## Geometrie/Trigonometrie_rechtwinklig
+
+### T
+
+- [ ] S. 4: Rampe – AHS-Matura 2021, Aufgabe 6
+- [ ] S. 5: Winkel und Seiten von rechtwinkeligen Dreieck – AHS-Matura 2021, Aufgabe 6
+- [ ] S. 6: Treppe – AHS-Matura 2021, Aufgabe 6
+- [ ] S. 7: Berechnungen am Dreieck – AHS-Matura 2022, Aufgabe 5
+- [ ] S. 8: Intervalle – AHS-Matura 2022, Aufgabe 6
+- [ ] S. 9: Viereck – AHS-Matura 2022, Aufgabe 6
+- [ ] S. 10: Dreieck – AHS-Matura 2023, Aufgabe 6
+- [ ] S. 11: Einheitskreis – AHS-Matura 2024, Aufgabe 6
+- [ ] S. 11: Sinus und Cosinus – AHS-Matura 2024, Aufgabe 6
+- [ ] S. 12: Hochstein – AHS-Matura 2024, Aufgabe 6
+- [ ] S. 13: Sendemast – AHS-Matura 2025, Aufgabe 6
+- [ ] S. 14: Sinuswert eines Winkels – AHS-Matura 2026, Aufgabe 6
+
+### ★
+
+- [ ] S. 15: Gartensauna – BHS-Matura 2022 – HAK, Aufgabe 4
+- [ ] S. 16: Straßenrad-WM – BHS-Matura 2023 – HAK, Aufgabe 1
+- [ ] S. 16: San Francisco – BHS-Matura 2023 – HAK, Aufgabe 2
+- [ ] S. 17: Minigolf – BHS-Matura 2025 – HAK, Aufgabe 4
+- [ ] S. 18: Ruderboot – BHS-Matura 2023 – HAK, Aufgabe 4
+- [ ] S. 19: Bauernhöfe in Österreich – AHS-Matura 2024, Aufgabe 27
+
+### ★★
+
+- [ ] S. 20: Baumstammwerfen – BHS-Matura 2022 – HAK, Aufgabe 5
+- [ ] S. 21: Tiefgarage – BHS-Matura 2023 – HAK, Aufgabe 5
+- [ ] S. 22: Wiener U-Bahn – BHS-Matura 2024 – HAK, Aufgabe 4
+
+### ★★★
+
+- [ ] S. 23: Im Kino – BHS-Matura 2025 – HAK, Aufgabe 2
+
+## Geometrie/Vektoren
+
+### T
+
+- [ ] S. 5: Himmelsrichtungen a)
+- [ ] S. 6: Vektoren a)
+- [ ] S. 7: Dreieck verschieben a)
+- [ ] S. 8: Normalvektoren a)
+- [ ] S. 8: Quadrat a)
+- [ ] S. 9: Würfel und Vektor a)
+- [ ] S. 9: Vektoren a)
+- [ ] S. 10: Punkt auf einer Geraden a)
+- [ ] S. 11: Normalvektoren a)
+- [ ] S. 11: Punkte und Vektoren a)
+- [ ] S. 12: Vektoren im Rechteck a)
+- [ ] S. 12: Teilungspunkt einer Rechteckseite a)
+- [ ] S. 13: Grafische Darstellung von Vektoren a)
+- [ ] S. 13: Quader a)
+- [ ] S. 14: Position eines SchiEes a)
+- [ ] S. 14: Vektoren a)
+- [ ] S. 15: Vektoren in R³ a)
+- [ ] S. 15: Wegbeschreibung a)
+- [ ] S. 16: Koordinaten zweier Punkte a)
+
+### ★
+
+- [ ] S. 16: Triathlon a)
+- [ ] S. 17: Handball c)
+- [ ] S. 18: Zebraschnecken a)
+- [ ] S. 19: Der Grazbach b)
+- [ ] S. 20: PiratenschiE c)
+- [ ] S. 21: Vektorrennen a)
+
+### ★★
+
+- [ ] S. 22: ContainerschiEe a)
+- [ ] S. 23: Flughafen c)
+- [ ] S. 24: Schlosspark c)
+- [ ] S. 25: Attersee c)
+- [ ] S. 25: Grundstücke und Gebäude a)
+- [ ] S. 26: Landung eines Flugzeugs a)
+- [ ] S. 27: Kinderrätsel a)
+- [ ] S. 28: Distelsamen d)
+- [ ] S. 29: Schreibtischlampen a)
+- [ ] S. 30: Flugzeuge (3) b)
+- [ ] S. 30: Kran c)
+- [ ] S. 31: Vektorrennen b)
+
+### ★★★
+
+- [ ] S. 32: W-LAN c)
+- [ ] S. 33: Grundstück am See a)
+- [ ] S. 34: Rasenmähroboter a)
+- [ ] S. 35: Sitzgelegenheiten c)
+- [ ] S. 36: Pferdesport a)
+
+## Sonstige/Gleichungssysteme
+
+### T
+
+- [ ] S. 5: Lineares Gleichungssystem mit unendlich vielen Lösungen
+- [ ] S. 5: Gleichungssystem
+- [ ] S. 5: Kraft und Beschleunigung
+- [ ] S. 6: Apfelsaft und Orangensaft
+- [ ] S. 6: Smoothie
+- [ ] S. 6: Gleichungssystem
+- [ ] S. 7: Schulsportwoche
+- [ ] S. 7: Lineares Gleichungssystem
+- [ ] S. 7: Gleichungssystem
+- [ ] S. 8: Projektwoche
+- [ ] S. 8: Futtermittel
+- [ ] S. 8: Gleichungssystem
+- [ ] S. 9: Gleichungssystem
+- [ ] S. 9: Gleichungssystem
+- [ ] S. 10: Lineares Gleichungssystem
+
+### ★
+
+- [ ] S. 11: Schokolade a)
+- [ ] S. 11: Vitamin C b)
+- [ ] S. 12: Maturaball a)
+- [ ] S. 12: Altenpflege a)
+- [ ] S. 13: Fußball-WM der Frauen b)
+- [ ] S. 13: Im Kino a)
+- [ ] S. 13: Speiseeis (2) a)
+- [ ] S. 14: Smoothies a)
+- [ ] S. 14: Kinderrätsel c)
+- [ ] S. 15: Zirkus a)
+- [ ] S. 15: Fahrscheine c)
+- [ ] S. 15: Altenpflege a)
+- [ ] S. 15: Weinbau (1) b)
+- [ ] S. 16: Malerarbeiten b)
+
+### ★★
+
+- [ ] S. 17: Bauernhöfe in Österreich b)
+- [ ] S. 17: Teesalon b)
+- [ ] S. 19: Müsliriegel b)
+- [ ] S. 20: Kino c)
+- [ ] S. 21: Champagner c)
+- [ ] S. 21: Stausee c)
+- [ ] S. 22: Teemischung c)
+
+### ★★★
+
+- [ ] S. 23: Gitarre a)
+
+## Sonstige/Mengen-und-Venn-Diagramme
+
+### ★
+
+- [ ] S. 4: Mikroplastik (B_691)
+- [ ] S. 4: Wölfe (B_668)
+- [ ] S. 5: Windräder (1) (B_657)
+- [ ] S. 6: Bärenwald Arbesbach (B_620)
+- [ ] S. 7: Smoothies (B_597)
+- [ ] S. 7: Holzzug (B_560)
+- [ ] S. 8: Desinfektion (B_530)
+- [ ] S. 9: Internet (2) (B_467)
+- [ ] S. 9: Lego (B_409)
+- [ ] S. 10: WhatsApp (B_356)
+- [ ] S. 10: Sportgeschäft (B_263)
+
+### ★★
+
+- [ ] S. 12: Stricktuch (B_690)
+- [ ] S. 12: Musikschule (B_678)
+- [x] S. 13: James Bond (B_655) → srdp-bhs-b-filmreihe
+- [x] S. 15: Märchenbücher (B_643) → srdp-bhs-b-maerchenbuecher
+- [ ] S. 15: Wohnungen (3) (B_621)
+- [x] S. 16: Avengers (B_608) → srdp-bhs-b-filmbewertungen
+- [ ] S. 17: Ferienwohnungen (B_585)
+- [ ] S. 18: Biologieunterricht (B_573)
+- [x] S. 19: Lärm (B_549) → srdp-bhs-b-laerm
+- [ ] S. 20: Kino (B_519)
+- [x] S. 21: Kinderlieder (B_511) → srdp-bhs-b-kinderlieder
+- [ ] S. 22: Würfelspass (B_499)
+- [ ] S. 23: Fitnessgymnastik (B_494)
+- [ ] S. 24: Studienabschlüsse (B_450)
+- [ ] S. 25: Wiener Öffis (B_187)
+- [ ] S. 26: Deiche an der Nordseeküste (B_425)
+- [ ] S. 27: Lernen (B_256)
+- [ ] S. 28: Süßigkeiten (B_290)
+- [ ] S. 29: Allergie (B_289)
+- [ ] S. 30: Museum (B_255)
+- [ ] S. 30: Kinderhort (B_234)
+
+### ★★★
+
+- [x] S. 31: Strickpullover und -westen (B_631) → srdp-bhs-b-strickpullover
+- [ ] S. 32: Weihnachtsmarkt (B_479)
+- [ ] S. 34: Lieblingsspielformen (B_388)
+- [ ] S. 35: Spielefest (1) (B_249)
+- [ ] S. 35: Spracherwerb (B_248)
+- [ ] S. 35: Wintersportwoche (B_243)
+- [ ] S. 36: Kindersport (B_227)
+
+## Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit
+
+### ★
+
+- [ ] S. 4: Aktienfonds – BHS-Matura 2026 – HAK, Aufgabe 9
+
+### ★★
+
+- [ ] S. 5: Handyproduktion – BHS-Matura 2021 – HAK, Aufgabe 8
+- [ ] S. 6: Seminarprüfungen – BHS-Matura 2022 – HAK, Aufgabe 8
+- [ ] S. 7: Online-Shopping – BHS-Matura 2023 – HAK, Aufgabe 8
+- [ ] S. 8: Fruchtgetränke und Fruchtmus – BHS-Matura 2025 – HAK, Aufgabe 9
+
+## Wahrscheinlichkeit&Statistik/Binomialverteilung
+
+### T
+
+- [ ] S. 8: Binomialverteilung a)
+- [ ] S. 9: Wahrscheinlichkeitsverteilungen a)
+- [ ] S. 10: Elektrobauteile a)
+- [ ] S. 10: Versuchsreihe a)
+- [ ] S. 10: Medikament a)
+- [ ] S. 11: Experiment a)
+- [ ] S. 11: Computerspiel a)
+- [ ] S. 11: Therapie a)
+- [ ] S. 12: Qualitätssicherung a)
+- [ ] S. 12: Binomialverteilung a)
+- [ ] S. 13: Glücksrad a)
+- [ ] S. 14: Binomialverteilte Zufallsvariable a)
+- [ ] S. 14: Binomialverteilte Zufallsvariable a)
+- [ ] S. 14: Rauchverhalten a)
+- [ ] S. 14: Würfeln a)
+- [ ] S. 15: Defekte Geräte a)
+- [ ] S. 15: Wurf einer Münze a)
+- [ ] S. 15: Zimmerbuchung a)
+- [ ] S. 16: Drei Würfe mit einem Kegel a)
+- [ ] S. 16: Pasch a)
+- [ ] S. 17: Trefferwahrscheinlichkeit a)
+- [ ] S. 17: Computerchips a)
+- [ ] S. 17: Binomialverteilung a)
+- [ ] S. 18: Massenproduktion a)
+- [ ] S. 18: Rosenstöcke a)
+- [ ] S. 18: Reifen a)
+- [ ] S. 19: Parameter einer Binomialverteilung a)
+- [ ] S. 19: Verschiedenfärbige Kugeln a)
+- [ ] S. 20: Sammelwahrscheinlichkeit bei Überraschungseiern a)
+- [ ] S. 20: Tennisspiel a)
+- [ ] S. 20: Binomialverteilung a)
+- [ ] S. 21: Multiple-Choice-Antwort a)
+- [ ] S. 21: Binomialverteilte Zufallsvariable a)
+
+### ★
+
+- [ ] S. 22: Hotel a)
+- [ ] S. 22: Bogenschießen c)
+- [ ] S. 22: Flugreisen c)
+- [ ] S. 23: Fitnessuhren b)
+- [ ] S. 24: Krankenstände b)
+- [ ] S. 24: Maturaball b)
+- [ ] S. 25: Aufnahmetest a)
+- [ ] S. 25: Deepfakes a)
+- [ ] S. 25: Teesalon c)
+- [ ] S. 26: Tomaten d)
+- [ ] S. 26: Raucherentwöhnung a)
+- [ ] S. 26: Lern-App a)
+- [ ] S. 27: Sonnenblumen c)
+- [ ] S. 27: Mit Pfeil und Bogen b)
+- [ ] S. 28: Erkältung b)
+- [ ] S. 29: Darts d)
+- [ ] S. 29: Sauna d)
+- [ ] S. 29: Sicherheit auf dem Schulweg a)
+- [ ] S. 30: Fahrscheine b)
+- [ ] S. 30: Kontrolle der Geschwindigkeit a)
+- [ ] S. 31: Münzen (1) b)
+- [ ] S. 31: Wahlmöglichkeiten beim Fliegen b)
+- [ ] S. 31: Würfelspiele d)
+- [ ] S. 32: Fußball b)
+- [ ] S. 32: Äpfel d)
+- [ ] S. 33: Vergnügungspark (2) c)
+- [ ] S. 33: Vernetzte Welt c)
+- [ ] S. 33: Blutgruppen b)
+- [ ] S. 34: Teilchenbeschleuniger b)
+
+### ★★
+
+- [ ] S. 35: Wirkstoffe c)
+- [ ] S. 35: Heizen mit Erdgas c)
+- [ ] S. 36: Passwörter b)
+- [ ] S. 37: Würfelspiel a)
+- [ ] S. 37: Hurrikans - tropische Wirbelstürme b)
+- [ ] S. 39: Würfelspiel c)
+- [ ] S. 39: Schularbeiten b)
+- [ ] S. 40: Aufnahmetest b)–c)
+- [ ] S. 41: Sicherheitskontrolle b)
+- [ ] S. 42: E-Book c)
+- [ ] S. 43: Speichermedien b)
+- [ ] S. 43: Maturaball c)
+- [ ] S. 44: Müsliriegel c)
+- [ ] S. 45: Straßenbeleuchtung b)
+- [ ] S. 45: Pendlersituation in Österreich b)
+- [ ] S. 46: Fluggepäck c)
+- [ ] S. 47: Taxi (2) a)
+- [ ] S. 48: Bluthochdruck bei Erwachsenen b)
+- [ ] S. 48: Navigationsgeräte b)
+- [ ] S. 49: Glücksspiel b)–c)
+- [ ] S. 49: Pauschalreisen a)–b)
+- [ ] S. 50: Gummibärchen ziehen b)
+- [ ] S. 50: Batterien a)–b)
+
+### ★★★
+
+- [ ] S. 51: Mensch ärgere dich nicht b)
+- [ ] S. 51: Auslastung von Flügen a)
+- [ ] S. 52: Roulette a)
+- [ ] S. 53: Abstandsmessung b)
+- [ ] S. 54: Slackline a)
+- [ ] S. 56: Psi-Tests a)–b)
+- [ ] S. 57: Lieblingsfarbe a)–c)
+
+## Wahrscheinlichkeit&Statistik/Normalverteilung
+
+### T
+
+- [ ] S. 8: Kinderbrei
+- [ ] S. 8: Mittagstemperaturen
+- [ ] S. 9: Niederschlag
+- [ ] S. 9: Kunststoffteile
+- [ ] S. 10: Schlafdauer (2)
+- [ ] S. 10: Schlafdauer (1)
+- [ ] S. 10: Winterdienst
+- [ ] S. 12: Windparks
+- [ ] S. 13: Tiefgarage
+- [ ] S. 13: Schmuckstücke
+- [ ] S. 14: Pizzalieferdienst
+- [ ] S. 14: Dichtefunktion
+- [ ] S. 16: Lern-App
+- [ ] S. 16: Körpergröße (2)
+- [ ] S. 17: Kontrolle der Geschwindigkeit
+- [ ] S. 17: Kochzeit von Eiern (2)
+- [ ] S. 18: Klimawandel und Ozon
+- [ ] S. 18: Internet
+- [ ] S. 19: Fluggepäck
+- [ ] S. 19: Farbenfrohe Gummibären
+- [ ] S. 20: Spielshow
+- [ ] S. 21: Smartphone-Akkus
+- [ ] S. 21: Apfelsaft
+- [ ] S. 21: Weinbau (2)
+- [ ] S. 21: Linsen aus Glas
+- [ ] S. 22: Vitamin C
+- [ ] S. 22: Statistische Verteilung der Körpermassen von 12-jährigen
+- [ ] S. 22: Nennfüllmenge
+- [ ] S. 22: Körpermaße von Neugeborenen
+- [ ] S. 23: Kochzeit von Eiern (1)
+- [ ] S. 23: KFZ-Kennzeichen
+- [ ] S. 23: Freitzeitparadies Schöckl
+- [ ] S. 23: Übergewichtige Katzen
+- [ ] S. 23: CD
+- [ ] S. 24: Bluthochdruck bei Erwachsenen
+- [ ] S. 24: Batterien
+- [ ] S. 24: Nähmaschine
+
+### ★
+
+- [ ] S. 26: Stricktuch
+- [ ] S. 26: Waschmaschinen
+- [ ] S. 26: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 26: Sauna (1)
+- [ ] S. 27: Fruchtgetränke und Fruchtmus
+- [ ] S. 27: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 27: Marmelade (1)
+- [ ] S. 27: Schilf
+- [ ] S. 28: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 28: Fluggepäck
+- [ ] S. 28: Trinkflaschen
+- [ ] S. 29: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 29: Tiefgarage
+- [ ] S. 29: Werkzeugproduktion
+- [ ] S. 30: Werkzeuge
+- [ ] S. 30: Körpermaße (1)
+- [ ] S. 31: Kontrolle der Geschwindigkeit
+- [ ] S. 31: Entwicklung von Katzen und Hunden
+- [ ] S. 31: Betonrohre
+- [ ] S. 32: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 32: Vitamin C
+- [ ] S. 32: Statistische Verteilung der Körpermassen von 12-Jährigen
+
+### ★★
+
+- [ ] S. 33: Obst und Gemüse
+- [ ] S. 33: Elektroschrott
+- [ ] S. 34: Elektroautos
+- [ ] S. 35: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 35: Kaffee
+- [ ] S. 36: Im Holzlabor
+- [ ] S. 37: Kunststoffmüll
+- [ ] S. 38: Nussbaum und Nüsse
+- [ ] S. 39: Tomaten
+- [ ] S. 39: Windparks
+- [ ] S. 40: Schwimmbad (2)
+- [ ] S. 41: Nähmaschine
+- [ ] S. 42: Lern-App
+- [ ] S. 43: Spielshow
+- [ ] S. 44: Fischzucht
+- [ ] S. 44: Smartphone-Akkus
+- [ ] S. 45: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 45: Küchengerät
+- [ ] S. 46: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 46: Bluthochdruck bei Erwachsenen
+- [ ] S. 47: Winterdienst
+- [ ] S. 48: Thermometer
+- [ ] S. 49: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 49: Kosmetikartikel
+- [ ] S. 50: Sauna
+- [ ] S. 51: Blumentopf
+- [ ] S. 52: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 53: Ausstellungshalle
+- [ ] S. 53: Hängematten
+- [ ] S. 54: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 54: Qualitätstest bei Objektiven (1)
+- [ ] S. 55: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 55: Schokoriegel
+- [ ] S. 56: Pizzalieferdienst
+
+### ★★★
+
+- [ ] S. 58: Grafikkarte
+- [ ] S. 59: Mehl
+- [ ] S. 59: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 60: Liegestuhl
+- [ ] S. 61: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 62: Fahrzeiten (1)
+- [ ] S. 62: Kaffeegetränke
+- [ ] S. 63: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 63: Baumstammwerfen
+- [ ] S. 64: Hinweis: c) 1) gehört zum Themenbereich Statistik
+- [ ] S. 64: Zirkus
+- [ ] S. 65: Schlafdauer
+- [ ] S. 66: Obsthändler
+- [ ] S. 68: Kochzeit von Eiern
+- [ ] S. 69: Durchmesser einer Stahlwelle
+- [ ] S. 70: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+
+## Wahrscheinlichkeit&Statistik/Regression
+
+### ★
+
+- [ ] S. 6: Kinderspielhaus d)
+- [ ] S. 6: James Bond b)
+- [ ] S. 7: Wachstumsmodelle b)
+- [ ] S. 8: Weltbevölkerung b)
+- [ ] S. 8: Fotoausarbeitung a)
+- [ ] S. 9: Im Holzlabor b)
+- [ ] S. 10: Spargel c)
+- [ ] S. 10: Avengers b)
+- [ ] S. 11: Stuttgarter Fernsehturm c)
+- [ ] S. 11: Flugzeuge (3) d)
+- [ ] S. 12: Online-Shopping a)
+- [ ] S. 12: Federung von Mountainbikes a)
+- [ ] S. 13: Fahrzeugtests (3) c)
+- [ ] S. 13: Smartphone-Akkus a)
+- [ ] S. 13: Erneuerbare Energie in Österreich b)
+- [ ] S. 14: Distelsamen b)
+- [ ] S. 14: Rasenmähroboter d)
+- [ ] S. 16: Kino b)
+- [ ] S. 17: Schlosspark d)
+- [ ] S. 17: Streaming b)
+- [ ] S. 18: Sozialausgaben (1) a)
+- [ ] S. 18: Wölfe a)
+- [ ] S. 19: Eigenheim a)
+- [ ] S. 20: Wohnungen (3) b)
+- [ ] S. 20: Niedrigzinsphase d)
+- [ ] S. 21: Sedimente b)
+- [ ] S. 21: Internet (2) a)
+- [ ] S. 22: Bewegung eines Bootes b)
+- [ ] S. 22: Weinbau (2) b)
+- [ ] S. 23: Bakterienkultur b)
+- [ ] S. 23: WirkstoQkonzentration a)
+
+### ★★
+
+- [ ] S. 24: Elektroschrott a)
+- [ ] S. 24: Socken b)
+- [ ] S. 25: Kleiderständer a)
+- [ ] S. 26: Hinweis: Aufgabe a) 3) nicht relevant für BRP!
+- [ ] S. 26: Schilf a)
+- [ ] S. 28: Kraftfahrzeug-Bestand a)
+- [ ] S. 28: Reiseverhalten a)
+- [ ] S. 30: Körpermaße (1) b)
+- [ ] S. 31: ÖQentlicher Verkehr in Wien c)
+- [ ] S. 32: Olympische Sommerspiele 2008 in Peking c)
+- [ ] S. 32: Unterwegs mit der Eisenbahn c)
+- [ ] S. 33: Aktienfonds a)
+- [ ] S. 34: Forstwirtschaft b)
+- [ ] S. 35: Hinweis: Aufgabe b) 1) gehört zum Themenbereich DiBerentialrechnung
+- [ ] S. 35: Biologieunterricht b)
+- [ ] S. 36: Atemvolumen c)
+- [ ] S. 36: Straßenverkehr in Tirol (2) a)
+
+### ★★★
+
+- [ ] S. 38: Pfadfinder/innen b)
+- [ ] S. 39: Wandfarben c)
+- [ ] S. 40: Hinweis: Aufgabe c) 3) gehört zum Themenbereich DiBerentialrechnung
+- [ ] S. 41: Wasserversorgung* a), c)
+- [ ] S. 41: Hinweis: Aufgabe a) 2) gehört zum Themenbereich Statistik
+- [ ] S. 42: Wasser b)
+- [ ] S. 42: Zinsentwicklung a)
+- [ ] S. 43: Schlafdauer a)
+- [ ] S. 44: Videoplattform b)
+- [ ] S. 45: Roborowski-Zwerghamster a)
+- [ ] S. 45: Hinweis: Aufgabe a) 2) ist Themenbereich DiBerentialrechnung
+- [ ] S. 46: Wein a)
+- [ ] S. 47: Tagestemperatur b)
+- [ ] S. 47: Hinweis: Unteraufgabe 2) und 3) gehören zum Themenbereich DiBerentialrechnung
+
+## Wahrscheinlichkeit&Statistik/Statistik
+
+### T
+
+- [ ] S. 6: Aufnahmetest – AHS-Matura 2021 (Haupttermin), Aufgabe 19
+- [ ] S. 7: Ergebnisse einer Mathematikschularbeit – AHS-Matura 2021 (1. Nebentermin), Aufgabe 19
+- [ ] S. 8: Vokabeltest – AHS-Matura 2021 (2. Nebentermin), Aufgabe 19
+- [ ] S. 9: Gehälter – AHS-Matura 2021 (Haupttermin), Aufgabe 20
+- [ ] S. 9: Veränderung von Zahlen – AHS-Matura 2021 (1. Nebentermin), Aufgabe 20
+- [ ] S. 10: Ergänzung von Werten – AHS-Matura 2021 (2. Nebentermin), Aufgabe 20
+- [ ] S. 10: Feuerwehreinsatz – AHS-Matura 2021 (2. Nebentermin), Aufgabe 21
+- [ ] S. 11: Kursbesuche – AHS-Matura 2022 (2. Nebentermin), Aufgabe 19
+- [ ] S. 11: Schularbeitspunkte – AHS-Matura 2022 (1. Nebentermin), Aufgabe 20
+- [ ] S. 12: Median und arithmetisches Mittel – AHS-Matura 2022 (1. Nebentermin), Aufgabe 21
+- [ ] S. 12: Monatsgehälter – AHS-Matura 2023 (Haupttermin), Aufgabe 19
+- [ ] S. 13: Datenliste – AHS-Matura 2023 (1. Nebentermin), Aufgabe 19
+- [ ] S. 14: Stängel-Blatt-Diagramm – AHS-Matura 2023 (2. Nebentermin), Aufgabe 19
+- [ ] S. 15: Vorzeichen statistischer Kennzahlen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 20
+- [ ] S. 16: Vergleich zweier Diagramme – AHS-Matura 2024 (Haupttermin), Aufgabe 19
+- [ ] S. 16: Arithmetisches Mittel – AHS-Matura 2024 (Haupttermin), Aufgabe 20
+- [ ] S. 17: Statistische Kennzahlen – AHS-Matura 2024 (1. Nebentermin), Aufgabe 20
+- [ ] S. 18: Statistische Kennzahlen – AHS-Matura 2024 (2. Nebentermin), Aufgabe 20
+- [ ] S. 19: Lösungszeiten für Sudoku – AHS-Matura 2024 (Haupttermin), Aufgabe 21
+- [ ] S. 20: Fußballmannschaft – AHS-Matura 2024 (1. Nebentermin), Aufgabe 21
+- [ ] S. 21: Pizzatemperatur – AHS-Matura 2024 (2. Nebentermin), Aufgabe 21
+- [ ] S. 22: Geschwister – AHS-Matura 2025 (Haupttermin), Aufgabe 19
+- [ ] S. 23: Körpergröße – AHS-Matura 2025 (2. Nebentermin), Aufgabe 19
+- [ ] S. 24: Diagramme – AHS-Matura 2025 (1. Nebentermin), Aufgabe 20
+- [ ] S. 25: Statistische Kennzahlen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 20
+- [ ] S. 25: Arithmetisches Mittel – AHS-Matura 2025 (Haupttermin), Aufgabe 21
+- [ ] S. 26: Median – AHS-Matura 2025 (1. Nebentermin), Aufgabe 21
+- [ ] S. 26: Änderung einer Datenliste – AHS-Matura 2026 (Haupttermin), Aufgabe 21
+
+### ★
+
+- [ ] S. 28: Kosmetikartikel – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4
+- [ ] S. 29: Pflanzenschutzmittel – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
+- [ ] S. 30: Pendlersituation in Österreich – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
+- [ ] S. 31: Judo – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4
+- [ ] S. 32: Forellen – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 6
+- [ ] S. 33: Wasser – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+
+### ★★
+
+- [ ] S. 34: Fluggepäck – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+- [ ] S. 35: Marmelade – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1
+- [ ] S. 36: Erderwärmung – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4
+- [ ] S. 37: Schwimmkurs – AHS-Matura 2022 (2. Nebentermin), Aufgabe 26
+- [ ] S. 38: Flugreisen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 25
+- [ ] S. 39: Hunde in Österreich – AHS-Matura 2023 (2. Nebentermin), Aufgabe 27
+- [ ] S. 40: Siebenkampf der Frauen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 27
+- [ ] S. 41: Erkältung – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2
+- [ ] S. 42: Hurrikans – tropische Wirbelstürme – AHS-Matura 2021, Aufgabe 26
+- [ ] S. 43: Testfahrten – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2
+- [ ] S. 44: Zehnfingersystem – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
+- [ ] S. 45: Feinstaub – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
+- [ ] S. 46: Tiefgarage – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+- [ ] S. 47: Containerschiffe – AHS-Matura 2024, Aufgabe 25
+- [ ] S. 48: Hitzeindex – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1
+- [ ] S. 49: Schokolade – AHS-Matura 2025, Aufgabe 28
+
+### ★★★
+
+- [ ] S. 50: Fußball-WM der Frauen – BHS-Matura 2026 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+- [ ] S. 52: Fitnessuhren – AHS-Matura 2023, Aufgabe 26
+- [ ] S. 53: Golf – AHS-Matura 2026, Aufgabe 25
+- [ ] S. 54: Blobbing – AHS-Matura 2026, Aufgabe 26
+
+## Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung
+
+### T
+
+- [x] S. 10: Spielwürfel (1_1613) → srdp-ws-spielwuerfel
+- [x] S. 10: Wahlumfrage (1_1612) → srdp-ws-wahlumfrage
+- [x] S. 11: Vogelzählung (1_1587) → srdp-ws-vogelzaehlung
+- [x] S. 11: Wahlpflichtgegenstände (1_1564) → srdp-ws-wahlpflichtgegenstaende
+- [x] S. 12: Würfel (1_1470) → srdp-ws-wuerfel-schaetzwert
+- [x] S. 12: Lieblingslied (1_1446) → srdp-ws-lieblingslied
+- [x] S. 12: Kugeln in einem Gefäß (1_1385) → srdp-ws-kugeln-im-gefaess
+- [x] S. 13: Ziehen von Kugeln (1_1361) → srdp-ws-ziehen-von-kugeln
+- [x] S. 14: Kugeln (1_1337) → srdp-ws-kugeln-genau-zwei
+- [ ] S. 14: Kopf oder Zahl (1_1336) ⏸ zurückgestellt: Zu wenige Varianten als Auswahlaufgabe (Ereignis als Teilmenge angeben)
+- [x] S. 15: Eissalon (1_1313) → srdp-ws-eissalon
+- [x] S. 15: Glücksspiel (1_1312) → srdp-ws-gluecksspiel
+- [x] S. 15: Bit-Kombinationen (1_1289) → srdp-ws-bit-kombinationen
+- [x] S. 16: Kartenspiel (1_1288) → srdp-ws-kartenspiel
+- [x] S. 16: Zufallsversuch (1_1287) → srdp-ws-zufallsversuch
+- [x] S. 17: Binomialkoeffizient (1_1265) → srdp-ws-binomialkoeffizient-anzahlen
+- [x] S. 17: Münzwurf (1_1264) → srdp-ws-muenzwurf-bis-zum-zweiten-mal
+- [x] S. 18: Binomialkoeffizienten (1_1242) → srdp-ws-binomialkoeffizienten-symmetrie
+- [x] S. 18: Weihnachtsgeschenke (1_1241) → srdp-ws-weihnachtsgeschenke
+- [x] S. 18: Sportwettbewerb (1_1200) → srdp-ws-sportwettbewerb
+- [x] S. 19: Neugeborene (1_1199) → srdp-ws-neugeborene
+- [x] S. 19: Sektoren eines Glücksrads (1_899) → srdp-ws-sektoren-eines-gluecksrads
+- [x] S. 19: Erfolg und Misserfolg (1_1263) → srdp-ws-erfolg-und-misserfolg
+- [x] S. 20: Zweistufiges Zufallsexperiment (1_874) → srdp-ws-zweistufiges-zufallsexperiment
+- [x] S. 20: Münzwurf (1_850) → srdp-ws-muenzwurf-mindestens
+- [x] S. 20: Binomialkoeffizient (1_803) → srdp-ws-binomialkoeffizient-referat
+
+### ★
+
+- [x] S. 21: Taschenlampen (2_139) → srdp-typ2-taschenlampen
+- [x] S. 21: Schwimmkurs (2_122) → srdp-typ2-schwimmkurs
+- [x] S. 22: Krankenstände (2_109) → srdp-typ2-krankenstaende
+- [x] S. 22: Buntes Spielzeug (2_078) → srdp-typ2-buntes-spielzeug
+- [x] S. 23: Gewitter (2_065) → srdp-typ2-gewitter
+- [x] S. 23: Im Kino (A_365) → srdp-bhs-a-im-kino
+- [x] S. 24: Strickpullover und -westen (B_631) → srdp-bhs-b-strickpullover
+- [x] S. 25: Lern-App (A_335) → srdp-bhs-a-lern-app
+- [x] S. 25: Taxi (2) (A_332) → srdp-bhs-a-taxi
+- [x] S. 25: Infusion (2) (A_312) → srdp-bhs-a-infusion
+- [x] S. 26: Kartenhaus (B_520) → srdp-bhs-b-kartenhaus-gluecksspiel
+- [x] S. 27: Fahrscheine (A_133) → srdp-bhs-a-fahrscheine
+
+### ★★
+
+- [x] S. 28: Freizeitpark (2_163) → srdp-typ2-freizeitpark
+- [x] S. 28: Heizen mit Erdgas (2_145) → srdp-typ2-heizen-mit-erdgas
+- [x] S. 29: Passwörter (2_134) → srdp-typ2-passwoerter
+- [x] S. 30: Mensch ärgere dich nicht (2_130) → srdp-typ2-mensch-aergere-dich-nicht
+- [x] S. 30: Vitamin C (2_116) → srdp-typ2-vitamin-c
+- [x] S. 31: Würfelspiel (2_104) → srdp-typ2-wuerfelspiel
+- [x] S. 32: Münzen (2_067) → srdp-typ2-muenzen
+- [x] S. 32: Sicherheitskontrolle (2_096) → srdp-typ2-sicherheitskontrolle
+- [x] S. 33: Deepfakes (A_383) → srdp-bhs-a-deepfakes
+- [x] S. 34: Türen (A_377) → srdp-bhs-a-tueren
+- [x] S. 34: James Bond (B_655) → srdp-bhs-b-filmreihe
+- [x] S. 35: Märchenbücher (B_643) → srdp-bhs-b-maerchenbuecher
+- [x] S. 35: Pendlersituation in Österreich (A_353) → srdp-bhs-a-pendlersituation
+- [x] S. 36: Karo (A_345) → srdp-bhs-a-karo
+- [x] S. 37: Puzzles (B_609) → srdp-bhs-b-puzzles
+- [x] S. 37: Avengers (B_608) → srdp-bhs-b-filmbewertungen
+- [x] S. 38: Spielshow (B_574) → srdp-bhs-b-spielshow
+- [x] S. 39: Kaffeekapseln (A_325) → srdp-bhs-a-kaffeekapseln
+- [x] S. 40: Lärm (B_549) → srdp-bhs-b-laerm
+- [x] S. 41: Gesundheitsberichte (A_314) → srdp-bhs-a-gesundheitsberichte
+- [x] S. 42: Kartenspiel (A_304) → srdp-bhs-a-kartenspiel-zauber
+- [x] S. 43: Öffentlicher Verkehr in Wien (B_515) → srdp-bhs-b-fahrkartenkontrolle
+- [x] S. 44: Kinderlieder (B_511) → srdp-bhs-b-kinderlieder
+- [ ] S. 45: Flughafen (B_506)
+- [ ] S. 46: Glücksspiel (A_282)
+
+### ★★★
+
+- [ ] S. 48: Spielwürfel (2_156)
+- [ ] S. 49: Würfelspiel (2_120)
+- [ ] S. 50: Kartenspiele (A_370)
+- [ ] S. 52: Gewinnspiele (B_599)
+- [ ] S. 53: Würfelspass (B_499)
+- [ ] S. 54: Münzen (2) (B_493)
+
+## Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung
+
+### T
+
+- [ ] S. 5: Wahrscheinlichkeitsverteilungen (1_1590)
+- [ ] S. 6: Glücksrad (1_1589)
+- [ ] S. 7: Erwartungswert (1_1565)
+- [ ] S. 7: Wahrscheinlichkeitsverteilung einer Zufallsvariablen (1_1471)
+- [ ] S. 7: Wahrscheinlichkeitsverteilung (1_1447)
+- [ ] S. 8: Erwartungswerte und Standardabweichungen (1_1386)
+- [ ] S. 8: Wahrscheinlichkeitsverteilung (1_1362)
+- [ ] S. 9: Elfmetertraining (1_1338)
+- [ ] S. 10: Glücksrad (1_1290)
+- [ ] S. 10: Glücksrad (1_1267)
+- [ ] S. 11: Wahrscheinlichkeitsverteilung (1_1266)
+- [ ] S. 12: Erwartungswerte und Standardabweichungen (1_1243)
+- [ ] S. 13: Wahrscheinlichkeitsverteilung einer Zufallsvariablen (1_1201)
+
+### ★
+
+- [ ] S. 14: Bogenschießen (2_137)
+- [ ] S. 14: Spiele (B_667)
+- [x] S. 15: Märchenbücher (B_643) → srdp-bhs-b-maerchenbuecher
+- [x] S. 15: Strickpullover und -westen (B_631) → srdp-bhs-b-strickpullover
+- [x] S. 16: Kartenhaus (B_520) → srdp-bhs-b-kartenhaus-gluecksspiel
+- [ ] S. 17: Weihnachtsmarkt (B_479)
+
+### ★★
+
+- [ ] S. 18: Spielwürfel (2_156)
+- [x] S. 18: James Bond (B_655) → srdp-bhs-b-filmreihe
+- [x] S. 19: Avengers (B_608) → srdp-bhs-b-filmbewertungen
+- [x] S. 20: Spielshow (B_574) → srdp-bhs-b-spielshow
+- [x] S. 21: Lärm (B_549) → srdp-bhs-b-laerm
+- [ ] S. 22: Würfelspass (B_499)
+- [ ] S. 23: Münzen (2) (B_493)
+- [ ] S. 25: Regenschirm (B_181)
+- [ ] S. 26: Schokoriegel (B_107)
+- [ ] S. 27: Brettspiele (B_257)
+
+### ★★★
+
+- [ ] S. 29: Gewinnspiele (B_599)
+- [ ] S. 30: Lego (B_409)
+- [ ] S. 31: Gummibärchen ziehen (B_354)
+- [ ] S. 32: Vergnügungspark (4) (B_293)

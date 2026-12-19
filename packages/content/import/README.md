@@ -34,16 +34,21 @@ werden. Grundlage ist die Nutzungsregelung auf https://aufgabenpool.at/srdp/star
    Außerdem prüft er, dass keine SRDP-Aufgabe doppelt übernommen wird.
 
 5. Lösung und Varianten nachrechnen. Die Redaktionsansicht hat dafür „Andere Variante“.
-6. In `srdp-inventory.json` den Status auf `übernommen` setzen und die Aufgaben-ID eintragen.
+6. `python3 sync-tracker.py` ausführen. Einträge mit SRDP-Nummer (ohne Teilaufgaben) werden über das
+   Tag automatisch abgehakt. Bei Einträgen mit Teilaufgaben oder ohne Nummer vorher in
+   `srdp-inventory.json` die Felder `aufgabe` (ID der neuen Aufgabe) und `srdp` eintragen.
 
-## Bestandsliste
+## Bestandsliste und Fortschritt
 
-`srdp-inventory.json` listet die Aufgaben aus den Übungssammlungen, die als Vorlage dienen. Das
-sind thematisch geordnete Zusammenstellungen von Aufgaben aus dem Aufgabenpool. Erfasst sind
-Sammlung, Seite, Schwierigkeitsstufe der Sammlung (T, ★ bis ★★★), Titel, SRDP-Nummer (falls
-angegeben) und Status (`offen`, `übernommen`, `zurückgestellt` mit Grund).
+- **`FORTSCHRITT.md`** ist die Checkliste aller Aufgaben aus den 27 Übungssammlungen (ohne
+  Formelsammlung), gruppiert nach Sammlung und Stufe (T, ★ bis ★★★). Sie wird erzeugt, nicht von
+  Hand bearbeitet.
+- **`srdp-inventory.json`** enthält die Daten dazu: Sammlung, Seite, Stufe, Titel, Teilaufgaben,
+  SRDP-Nummer (falls in der Sammlung angegeben), Quelle (z. B. „AHS-Matura 2024, Aufgabe 19“),
+  Status (`offen`, `übernommen`, `zurückgestellt` mit `grund`) und die übernommene Aufgabe.
+- **`scan-collections.py`** hat die Liste aus den Überschriften der PDFs erzeugt (braucht
+  `pypdfium2`). Mit `sync-tracker.py --merge <scan.json>` lassen sich neue Sammlungen einarbeiten,
+  ohne vorhandene Status zu verlieren.
 
-Die Liste wurde aus den Inhaltsverzeichnissen erzeugt und ist noch unvollständig: Bei einigen
-Sammlungen (Trigonometrie, Statistik, bedingte Wahrscheinlichkeit) ließ sich das
-Inhaltsverzeichnis nicht automatisch lesen. Die Aufgaben selbst liegen in den Sammlungen nur als
-Bild vor und müssen einzeln gelesen werden.
+Viele Sammlungen nennen die SRDP-Nummer nicht im Text; sie steht dann nur im Bild der Aufgabe und
+wird beim Übernehmen nachgetragen.
