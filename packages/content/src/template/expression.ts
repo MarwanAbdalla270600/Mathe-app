@@ -355,6 +355,22 @@ export const FUNCTIONS: Readonly<Record<string, Fn>> = {
     const a = Math.abs(v);
     return `${v < 0 ? '-' : '+'} ${a === 1 ? '' : formatNumber(a)}`;
   },
+  /** Zahl mit Dezimalpunkt für Funktionsterme in Abbildungen: `dot(-2.5)` → `-2.5` */
+  dot: (x, d) => String(roundTo(num(x, 'dot'), d === undefined ? 6 : num(d, 'dot'))),
+  /** Geldbetrag im Fließtext mit zwei Nachkommastellen: `eur(1.8)` → `1,80` */
+  eur: (x) => formatNumber(num(x, 'eur'), 2, false, true),
+  /** Gekürztes Vielfaches von π: `pifrac(2, 6)` → `\frac{\pi}{3}`, `pifrac(4, 1)` → `4\pi` */
+  pifrac: (p, q) => {
+    const a0 = num(p, 'pifrac');
+    const b0 = num(q, 'pifrac');
+    const g = gcd2(a0, b0) || 1;
+    let a = a0 / g;
+    let b = b0 / g;
+    if (b < 0) [a, b] = [-a, -b];
+    const sign = a < 0 ? '-' : '';
+    const top = Math.abs(a) === 1 ? '\\pi' : `${Math.abs(a)}\\pi`;
+    return b === 1 ? `${sign}${top}` : `${sign}\\frac{${top}}{${b}}`;
+  },
   /** Gekürzter Bruch als LaTeX: `frac(6, -4)` → `-\frac{3}{2}`, `frac(4, 2)` → `2` */
   frac: (p, q) => fracTex(num(p, 'frac'), num(q, 'frac')),
 };

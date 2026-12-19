@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { loadTasks } from './load-tasks.js';
 import { TASKS_DIR } from './paths.js';
 import { instantiateTask, variantFingerprint } from './template/instantiate.js';
+import { PENDING_TEMPLATES } from './pending-templates.js';
 import { checkInstance } from './validate-task.js';
 
 /** Antwortformate für Lernende: nur Auswahl (Ankreuzen, Dropdown, Zuordnen). */
@@ -29,6 +30,11 @@ describe('Aufgaben-Repository', async () => {
     for (const t of tasks)
       for (const sub of t.subtasks)
         expect(CHOICE_KINDS, `${t.id}/${sub.id}`).toContain(sub.response.kind);
+  });
+
+  it('Übergangsliste enthält nur noch existierende, unumgestellte Aufgaben', () => {
+    const ids = new Set(tasks.map((t) => t.id));
+    for (const id of PENDING_TEMPLATES) expect(ids.has(id), `${id} gibt es nicht mehr`).toBe(true);
   });
 
   it('jede Aufgabe hat Herkunft, Lizenz und Namensnennung', () => {
@@ -68,6 +74,14 @@ describe('Aufgaben-Repository', async () => {
             }
           }
         }
+      }
+      if (PENDING_TEMPLATES.has(template.id)) {
+        // Noch feste Zahlen: Sobald die Vorlage umgestellt ist, aus der Liste entfernen
+        expect(
+          fingerprints.size,
+          `${template.id} ist umgestellt – aus PENDING_TEMPLATES streichen`,
+        ).toBeLessThan(MIN_VARIANTS);
+        return;
       }
       expect(
         fingerprints.size,

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: ag-vektor-laenge-01
-version: 2
+version: 3
 status: review
 title: Abstand zweier Punkte
 format: AHS_TYP_1
@@ -15,13 +15,32 @@ technology: none
 tags:
   - vektoren
   - betrag
+parameters:
+  t:
+    pick:
+      - { a: 3, b: 4, c: 5 }
+      - { a: 4, b: 3, c: 5 }
+      - { a: 6, b: 8, c: 10 }
+      - { a: 8, b: 6, c: 10 }
+      - { a: 5, b: 12, c: 13 }
+      - { a: 12, b: 5, c: 13 }
+      - { a: 8, b: 15, c: 17 }
+  sx: { pick: [1, -1] }
+  sy: { pick: [1, -1] }
+  x1: { int: [-6, 6] }
+  y1: { int: [-6, 6], not: [0] }
+  x2: '= x1 + sx * t.a'
+  y2: '= y1 + sy * t.b'
+  w: '= (x2 - x1)^2 + (y2 + y1)^2'
+constraints:
+  - '!isInt(sqrt(w))'
 subtasks:
   - id: a
     label: a1
     competences:
       - AG 3.3
     prompt: |-
-      Gegeben sind die Punkte $A = (2 \mid -1)$ und $B = (5 \mid 3)$.
+      Gegeben sind die Punkte $A = ([[x1]] \mid [[y1]])$ und $B = ([[x2]] \mid [[y2]])$.
 
       Berechnen Sie die Länge der Strecke $\overline{AB}$.
 
@@ -31,37 +50,38 @@ subtasks:
       select: 1
       options:
         - id: A
-          text: $7$
+          text: $[[t.a + t.b]]$
         - id: B
-          text: $\sqrt{13}$
+          text: $\sqrt{[[w]]}$
         - id: C
-          text: $25$
+          text: $[[t.c^2]]$
         - id: D
-          text: $5$
+          text: $[[t.c]]$
       correct:
         - D
     points: 1
     hints:
       - Berechnen Sie zuerst den Vektor $\overrightarrow{AB} = B - A$.
       - >-
-        $\overrightarrow{AB} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$. Der Betrag ist $\sqrt{3^2 +
-        4^2}$.
-    solution: >-
-      $$\overrightarrow{AB} = \begin{pmatrix} 5 - 2 \\ 3 - (-1) \end{pmatrix} = \begin{pmatrix} 3 \\
-      4 \end{pmatrix}$$
+        $\overrightarrow{AB} = \begin{pmatrix} [[x2 - x1]] \\ [[y2 - y1]] \end{pmatrix}$. Der
+        Betrag ist die Wurzel aus der Summe der Quadrate der Komponenten.
+    solution: |-
+      $$\overrightarrow{AB} = \begin{pmatrix} [[x2]] - ([[x1]]) \\ [[y2]] - ([[y1]]) \end{pmatrix} = \begin{pmatrix} [[x2 - x1]] \\ [[y2 - y1]] \end{pmatrix}$$
 
-
-      $$\big|\overrightarrow{AB}\big| = \sqrt{3^2 + 4^2} = \sqrt{25} = 5$$
+      $$\big|\overrightarrow{AB}\big| = \sqrt{[[(x2 - x1)^2]] + [[(y2 - y1)^2]]} = \sqrt{[[t.c^2]]} = [[t.c]]$$
     scoring: >-
       Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
       angekreuzt ist.
     typicalMistakes:
       - match: A
-        description: Komponenten addiert statt Betrag berechnet ($3 + 4$).
+        description: Beträge der Komponenten addiert statt die Länge berechnet.
         hint: Die Länge eines Vektors berechnet man mit dem Satz des Pythagoras.
       - match: B
-        description: 'Vorzeichenfehler: $3 - 1$ statt $3 - (-1)$.'
-        hint: 'Minus minus ergibt plus: $3 - (-1) = 4$.'
+        description: 'Vorzeichenfehler bei der y-Koordinate: $y_B + y_A$ statt $y_B - y_A$.'
+        hint: 'Rechnen Sie „Spitze minus Schaft“ und achten Sie auf negative Koordinaten.'
+      - match: C
+        description: Die Wurzel vergessen.
+        hint: Nach dem Pythagoras müssen Sie noch die Wurzel ziehen.
 license:
   source: original
   license: CC-BY-SA-4.0

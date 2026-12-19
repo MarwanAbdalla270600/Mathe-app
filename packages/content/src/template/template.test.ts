@@ -25,6 +25,11 @@ describe('Ausdrücke', () => {
     expect(evaluate('frac(6, -4)')).toBe('-\\frac{3}{2}');
     expect(evaluate('frac(4, 2)')).toBe('2');
     expect(evaluate('isInt(2.0000000001)')).toBe(true);
+    expect(evaluate('dot(-2.5)')).toBe('-2.5');
+    expect(evaluate('eur(1.8)')).toBe('1,80');
+    expect(evaluate('pifrac(2, 6)')).toBe('\\frac{\\pi}{3}');
+    expect(evaluate('pifrac(2, 1)')).toBe('2\\pi');
+    expect(evaluate('pifrac(2, 2)')).toBe('\\pi');
     expect(formatNumber(12500)).toBe('12\\,500');
     expect(formatNumber(1250)).toBe('1250');
   });

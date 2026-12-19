@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: fa-indirekte-proportionalitaet-01
-version: 2
+version: 3
 status: review
 title: 'Indirekte Proportionalität: Arbeitszeit'
 format: AHS_TYP_1
@@ -15,18 +15,29 @@ technology: none
 tags:
   - proportionalität
   - kontext
+parameters:
+  ctx:
+    pick:
+      - { wer: Personen, was: für das Ausmalen eines Saales }
+      - { wer: Gärtnerinnen und Gärtner, was: für das Umgraben eines Beetes }
+      - { wer: Helferinnen und Helfer, was: für das Packen aller Umzugskartons }
+      - { wer: Arbeiterinnen und Arbeiter, was: für das Streichen eines Zauns }
+  n1: { int: [3, 8] }
+  t1: { int: [3, 12] }
+  n2: { int: [2, 10] }
+constraints:
+  - 'n1 != n2'
+  - 'isInt(n1 * t1 / n2)'
 subtasks:
   - id: a
     label: a1
     competences:
       - FA 3.3
-    prompt: >-
-      Sechs Personen benötigen für das Ausmalen eines Saales $8$ Stunden. Es wird angenommen, dass
-      alle gleich schnell arbeiten.
+    prompt: |-
+      $[[n1]]$ [[ctx.wer]] benötigen [[ctx.was]] $[[t1]]$ Stunden. Es wird angenommen, dass alle gleich
+      schnell arbeiten.
 
-
-      Berechnen Sie, wie viele Stunden vier Personen für dieselbe Arbeit benötigen.
-
+      Berechnen Sie, wie viele Stunden $[[n2]]$ [[ctx.wer]] für dieselbe Arbeit benötigen.
 
       Kreuzen Sie das zutreffende Ergebnis an.
     response:
@@ -34,30 +45,33 @@ subtasks:
       select: 1
       options:
         - id: A
-          text: $12\text{ h}$
+          text: $[[n1 * t1 / n2]]\text{ h}$
         - id: B
-          text: $\frac{16}{3}\text{ h}$
+          text: $[[frac(t1 * n2, n1)]]\text{ h}$
         - id: C
-          text: $8\text{ h}$
+          text: $[[t1]]\text{ h}$
         - id: D
-          text: $6\text{ h}$
+          text: $[[t1 + n1 - n2]]\text{ h}$
       correct:
         - A
     points: 1
     hints:
-      - Wie viele „Personenstunden“ sind für den Saal insgesamt nötig?
-      - $6 \cdot 8 = 48$ Personenstunden. Teilen Sie durch die Anzahl der Personen.
+      - Wie viele „Personenstunden“ sind insgesamt nötig?
+      - $[[n1]] \cdot [[t1]] = [[n1 * t1]]$ Personenstunden. Teilen Sie durch die Anzahl der Personen.
     solution: |-
       Die Arbeitszeit ist indirekt proportional zur Anzahl der Personen:
 
-      $$t = \frac{6 \cdot 8}{4} = \frac{48}{4} = 12 \text{ Stunden}$$
+      $$t = \frac{[[n1]] \cdot [[t1]]}{[[n2]]} = \frac{[[n1 * t1]]}{[[n2]]} = [[n1 * t1 / n2]] \text{ Stunden}$$
     scoring: >-
       Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
       angekreuzt ist.
     typicalMistakes:
       - match: B
         description: Direkt statt indirekt proportional gerechnet.
-        hint: Weniger Personen brauchen **länger**, nicht kürzer.
+        hint: Weniger Personen brauchen **länger**, mehr Personen kürzer.
+      - match: D
+        description: Pro Person eine Stunde addiert bzw. abgezogen.
+        hint: Rechnen Sie mit der Gesamtarbeit in Personenstunden.
 license:
   source: original
   license: CC-BY-SA-4.0

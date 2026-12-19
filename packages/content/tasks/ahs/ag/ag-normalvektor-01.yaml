@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: ag-normalvektor-01
-version: 1
+version: 2
 status: review
 title: Normalvektor erkennen
 format: AHS_TYP_1
@@ -15,13 +15,19 @@ technology: none
 tags:
   - vektoren
   - skalarprodukt
+parameters:
+  p: { int: [-9, 9], not: [0] }
+  q: { int: [-9, 9], not: [0] }
+  k: { pick: [1, 2, -1] }
+constraints:
+  - 'abs(p) != abs(q)'
 subtasks:
   - id: a
     label: a1
     competences:
       - AG 3.5
     prompt: |-
-      Gegeben ist der Vektor $\vec{a} = \begin{pmatrix} 3 \\ -4 \end{pmatrix}$.
+      Gegeben ist der Vektor $\vec{a} = \begin{pmatrix} [[p]] \\ [[q]] \end{pmatrix}$.
 
       Kreuzen Sie denjenigen Vektor an, der normal auf $\vec{a}$ steht.
     response:
@@ -29,17 +35,15 @@ subtasks:
       select: 1
       options:
         - id: A
-          text: $\begin{pmatrix} 3 \\ 4 \end{pmatrix}$
+          text: $\begin{pmatrix} [[p]] \\ [[-q]] \end{pmatrix}$
         - id: B
-          text: $\begin{pmatrix} 4 \\ 3 \end{pmatrix}$
+          text: $\begin{pmatrix} [[-k * q]] \\ [[k * p]] \end{pmatrix}$
         - id: C
-          text: $\begin{pmatrix} -3 \\ 4 \end{pmatrix}$
+          text: $\begin{pmatrix} [[-p]] \\ [[-q]] \end{pmatrix}$
         - id: D
-          text: $\begin{pmatrix} 4 \\ -3 \end{pmatrix}$
+          text: $\begin{pmatrix} [[q]] \\ [[p]] \end{pmatrix}$
         - id: E
-          text: $\begin{pmatrix} -4 \\ -3 \end{pmatrix}$
-        - id: F
-          text: $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+          text: $\begin{pmatrix} [[-q]] \\ [[-p]] \end{pmatrix}$
       correct:
         - B
     points: 1
@@ -48,19 +52,18 @@ subtasks:
       - >-
         Eine schnelle Methode in $\mathbb{R}^2$: Komponenten vertauschen und bei einer das
         Vorzeichen ändern.
-    solution: >-
-      $$\begin{pmatrix} 3 \\ -4 \end{pmatrix} \cdot \begin{pmatrix} 4 \\ 3 \end{pmatrix} = 3 \cdot 4
-      + (-4) \cdot 3 = 0$$
-
+    solution: |-
+      $$\begin{pmatrix} [[p]] \\ [[q]] \end{pmatrix} \cdot \begin{pmatrix} [[-k * q]] \\ [[k * p]] \end{pmatrix} = [[p * (-k * q)]] [[pm(q * k * p)]] = 0$$
 
       Bei allen anderen Vektoren ist das Skalarprodukt ungleich $0$.
     scoring: Ein Punkt ist nur dann zu geben, wenn genau der zutreffende Vektor angekreuzt ist.
     typicalMistakes:
       - match: C
         description: Gegenvektor (parallel) statt Normalvektor gewählt.
-        hint: >-
-          $\begin{pmatrix} -3 \\ 4 \end{pmatrix} = -\vec{a}$ ist parallel zu $\vec{a}$, nicht
-          normal.
+        hint: '$-\vec{a}$ ist parallel zu $\vec{a}$, nicht normal.'
+      - match: D
+        description: Komponenten vertauscht, aber kein Vorzeichen geändert.
+        hint: Beim Vertauschen muss **genau eine** Komponente das Vorzeichen wechseln.
 license:
   source: original
   license: CC-BY-SA-4.0

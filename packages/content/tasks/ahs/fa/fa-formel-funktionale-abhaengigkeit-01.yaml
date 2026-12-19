@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: fa-formel-funktionale-abhaengigkeit-01
-version: 1
+version: 2
 status: review
 title: 'Funktionale Abhängigkeit: Body-Mass-Index'
 format: AHS_TYP_1
@@ -15,15 +15,59 @@ technology: none
 tags:
   - formeln
   - abhängigkeit
+parameters:
+  f:
+    pick:
+      - {
+          text: 'Der Body-Mass-Index wird mit der Formel $\mathrm{BMI} = \dfrac{m}{h^2}$ berechnet ($m$ … Masse in kg, $h$ … Körpergröße in m).',
+          g: '\mathrm{BMI}',
+          v: h,
+          e: -2,
+        }
+      - {
+          text: 'Für den Flächeninhalt eines Kreises mit Radius $r$ gilt $A = r^2 \cdot \pi$.',
+          g: A,
+          v: r,
+          e: 2,
+        }
+      - {
+          text: 'Für das Volumen einer Kugel mit Radius $r$ gilt $V = \frac{4}{3} r^3 \pi$.',
+          g: V,
+          v: r,
+          e: 3,
+        }
+      - {
+          text: 'Für die Oberfläche eines Würfels mit Kantenlänge $a$ gilt $O = 6a^2$.',
+          g: O,
+          v: a,
+          e: 2,
+        }
+      - {
+          text: 'Ein frei fallender Körper legt in der Zeit $t$ ungefähr den Weg $s = 5t^2$ (in Metern) zurück.',
+          g: s,
+          v: t,
+          e: 2,
+        }
+      - {
+          text: 'Die Beleuchtungsstärke einer Lampe in der Entfernung $r$ ist $E = \dfrac{I}{r^2}$ ($I$ … Lichtstärke).',
+          g: E,
+          v: r,
+          e: -2,
+        }
+      - { text: 'Für die kinetische Energie gilt $E = \dfrac{m \cdot v^2}{2}$.', g: E, v: v, e: 2 }
+  k: { pick: [2, 3, 4, 5, 10] }
+  ok: '= f.e > 0 ? num(k^f.e) : frac(1, k^(-f.e))'
+  kehr: '= f.e > 0 ? frac(1, k^f.e) : num(k^(-f.e))'
+  einfach: '= f.e > 0 ? num(k) : frac(1, k)'
 subtasks:
   - id: a
     label: a1
     competences:
       - FA 1.2
-    prompt: >-
-      Der Body-Mass-Index wird mit der Formel $\mathrm{BMI} = \dfrac{m}{h^2}$ berechnet ($m$ … Masse
-      in kg, $h$ … Körpergröße in m).
+    prompt: |-
+      [[f.text]]
 
+      Die Größe $[[f.v]]$ wird mit dem Faktor $[[k]]$ multipliziert, alle anderen Größen bleiben gleich.
 
       Kreuzen Sie die zutreffende Aussage an.
     response:
@@ -31,35 +75,35 @@ subtasks:
       select: 1
       options:
         - id: A
-          text: Verdoppelt man $h$ bei gleichem $m$, so halbiert sich der BMI.
+          text: $[[f.g]]$ wird mit dem Faktor $[[ok]]$ multipliziert.
         - id: B
-          text: Verdoppelt man $h$ bei gleichem $m$, so wird der BMI auf ein Viertel reduziert.
+          text: $[[f.g]]$ wird mit dem Faktor $[[einfach]]$ multipliziert.
         - id: C
-          text: Verdoppelt man $m$ bei gleichem $h$, so vervierfacht sich der BMI.
+          text: $[[f.g]]$ wird mit dem Faktor $[[kehr]]$ multipliziert.
         - id: D
-          text: Der BMI ist direkt proportional zu $h$.
+          text: $[[f.g]]$ wird mit dem Faktor $[[abs(f.e) * k]]$ multipliziert.
         - id: E
-          text: Verdoppelt man $m$ und $h$, so bleibt der BMI gleich.
-        - id: F
-          text: Der BMI ist indirekt proportional zu $m$.
+          text: $[[f.g]]$ bleibt gleich.
       correct:
-        - B
+        - A
     points: 1
     hints:
-      - Setzen Sie $2h$ statt $h$ in die Formel ein.
-      - $(2h)^2 = 4h^2$.
+      - Setzen Sie $[[k]][[f.v]]$ statt $[[f.v]]$ in die Formel ein.
+      - $([[k]][[f.v]])^{[[abs(f.e)]]} = [[k^abs(f.e)]] \cdot [[f.v]]^{[[abs(f.e)]]}$.
     solution: |-
-      $$\frac{m}{(2h)^2} = \frac{m}{4h^2} = \frac{1}{4} \cdot \frac{m}{h^2}$$
+      $[[f.g]]$ hängt von $[[f.v]]^{[[f.e]]}$ ab. Wird $[[f.v]]$ mit $[[k]]$ multipliziert, so ändert sich $[[f.g]]$ um den Faktor
 
-      Der BMI wird also auf ein Viertel reduziert.
-    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffende Antwort angekreuzt ist.
+      $$[[k]]^{[[f.e]]} = [[ok]]$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
     typicalMistakes:
-      - match: A
-        description: Quadrat im Nenner übersehen.
-        hint: $h$ steht **quadriert** im Nenner. Was passiert mit $h^2$, wenn $h$ verdoppelt wird?
-      - match: E
-        description: Verdopplung im Zähler und Nenner gleich behandelt.
-        hint: Der Nenner wächst mit dem Faktor $4$, der Zähler nur mit dem Faktor $2$.
+      - match: B
+        description: Die Potenz übersehen.
+        hint: $[[f.v]]$ kommt in der Formel mit dem Exponenten $[[f.e]]$ vor.
+      - match: C
+        description: Zähler und Nenner verwechselt.
+        hint: Steht die Größe im Nenner, wird das Ergebnis kleiner, sonst größer.
 license:
   source: original
   license: CC-BY-SA-4.0

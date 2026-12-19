@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: fa-funktionstypen-zuordnen-01
-version: 1
+version: 2
 status: review
 title: Funktionstypen zuordnen
 format: AHS_TYP_1
@@ -15,6 +15,13 @@ technology: none
 tags:
   - funktionstypen
   - zuordnung
+parameters:
+  a: { int: [2, 6] }
+  b: { pick: [0.5, 0.25, 0.2, 0.8] }
+  m: { int: [2, 4] }
+  n: { int: [1, 5] }
+  c: { int: [1, 5] }
+  k: { int: [2, 9] }
 subtasks:
   - id: a
     label: a1
@@ -25,22 +32,22 @@ subtasks:
       kind: matching
       left:
         - id: '1'
-          text: $f(x) = 3 \cdot 0{,}5^x$
+          text: $f(x) = [[a]] \cdot [[b]]^x$
         - id: '2'
-          text: $f(x) = -2x + 4$
+          text: $f(x) = [[-m]]x + [[m * n]]$
         - id: '3'
-          text: $f(x) = x^2 - 4$
+          text: $f(x) = x^2 - [[c^2]]$
         - id: '4'
-          text: $f(x) = \dfrac{6}{x}$
+          text: $f(x) = \dfrac{[[k]]}{x}$
       right:
         - id: A
-          text: Der Graph schneidet die y-Achse im Punkt (0 | 3) und hat keine Nullstelle.
+          text: Der Graph schneidet die y-Achse im Punkt $(0 \mid [[a]])$ und hat keine Nullstelle.
         - id: B
-          text: Die Funktion ist streng monoton fallend und hat die Nullstelle 2.
+          text: Die Funktion ist streng monoton fallend und hat die Nullstelle $[[n]]$.
         - id: C
-          text: Der Graph ist symmetrisch zur y-Achse und hat zwei Nullstellen.
+          text: Der Graph ist symmetrisch zur y-Achse und hat die Nullstellen $\pm [[c]]$.
         - id: D
-          text: Die Funktion ist für x = 0 nicht definiert.
+          text: Die Funktion ist für $x = 0$ nicht definiert.
         - id: E
           text: Die Funktion ist streng monoton steigend.
         - id: F
@@ -54,13 +61,17 @@ subtasks:
     hints:
       - Berechnen Sie für jede Funktion $f(0)$ (wenn möglich) und die Nullstellen.
       - Exponentialfunktionen $a \cdot b^x$ mit $a > 0$ haben keine Nullstellen.
-    solution: >-
-      1 → A: $f(0) = 3$, $0{,}5^x > 0$. 2 → B: Steigung $-2$, $f(2) = 0$. 3 → C: $f(-x) = f(x)$,
-      Nullstellen $\pm 2$. 4 → D: Division durch $0$ nicht definiert.
+    solution: |-
+      1 → A: $f(0) = [[a]]$, und $[[b]]^x > 0$ für alle $x$.
+
+      2 → B: Steigung $[[-m]] < 0$, $f([[n]]) = 0$.
+
+      3 → C: $f(-x) = f(x)$, Nullstellen $\pm [[c]]$.
+
+      4 → D: Division durch $0$ ist nicht definiert.
     scoring: >-
-      Ein Punkt ist nur dann zu geben, wenn jeder der vier Funktionsgleichungen die zutreffende
+      Ein Punkt ist nur dann zu geben, wenn jeder Funktionsgleichung ausschließlich die zutreffende
       Eigenschaft zugeordnet ist.
-    typicalMistakes: []
 license:
   source: original
   license: CC-BY-SA-4.0

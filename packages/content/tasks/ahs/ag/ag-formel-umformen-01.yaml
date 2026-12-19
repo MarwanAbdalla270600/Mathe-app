@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: ag-formel-umformen-01
-version: 2
+version: 3
 status: review
 title: 'Formel umformen: Zylindervolumen'
 format: AHS_TYP_1
@@ -15,52 +15,110 @@ technology: none
 tags:
   - formeln
   - umformen
+parameters:
+  f:
+    pick:
+      - intro: Das Volumen $V$ eines Drehzylinders mit Radius $r$ und Höhe $h$ ist gegeben durch $V = r^2 \cdot \pi \cdot h$ (mit $r, h > 0$).
+        ask: Formen Sie die Formel nach $h$ um.
+        ok: h = \frac{V}{\pi r^2}
+        mul: h = V \cdot \pi r^2
+        factor: h = \frac{V}{2 \pi r}
+        sub: h = V - \pi r^2
+        pow: h = \frac{V}{\pi r}
+      - intro: Das Volumen $V$ eines Drehkegels mit Radius $r$ und Höhe $h$ ist gegeben durch $V = \frac{r^2 \cdot \pi \cdot h}{3}$ (mit $r, h > 0$).
+        ask: Formen Sie die Formel nach $h$ um.
+        ok: h = \frac{3V}{\pi r^2}
+        mul: h = 3V \cdot \pi r^2
+        factor: h = \frac{V}{3 \pi r^2}
+        sub: h = 3V - \pi r^2
+        pow: h = \frac{3V}{\pi r}
+      - intro: Die kinetische Energie $E$ eines Körpers mit Masse $m$ und Geschwindigkeit $v$ ist gegeben durch $E = \frac{m \cdot v^2}{2}$ (mit $m, v > 0$).
+        ask: Formen Sie die Formel nach $m$ um.
+        ok: m = \frac{2E}{v^2}
+        mul: m = 2E \cdot v^2
+        factor: m = \frac{E}{2 v^2}
+        sub: m = 2E - v^2
+        pow: m = \frac{2E}{v}
+      - intro: Für den Flächeninhalt $A$ eines Trapezes mit den parallelen Seiten $a$, $c$ und der Höhe $h$ gilt $A = \frac{(a + c) \cdot h}{2}$ (mit $a, c, h > 0$).
+        ask: Formen Sie die Formel nach $h$ um.
+        ok: h = \frac{2A}{a + c}
+        mul: h = 2A \cdot (a + c)
+        factor: h = \frac{A}{2(a + c)}
+        sub: h = 2A - (a + c)
+        pow: h = \frac{2A}{a} + c
+      - intro: Ein Kapital $K_0$ wächst bei einem Zinssatz $i$ in $n$ Jahren auf $K = K_0 \cdot (1 + i)^n$ an (mit $K_0 > 0$, $i > 0$).
+        ask: Formen Sie die Formel nach $K_0$ um.
+        ok: K_0 = \frac{K}{(1 + i)^n}
+        mul: K_0 = K \cdot (1 + i)^n
+        factor: K_0 = \frac{K}{1 + i^n}
+        sub: K_0 = K - (1 + i)^n
+        pow: K_0 = \frac{K}{(1 + i) \cdot n}
+      - intro: Ein aus dem Stand gleichmäßig beschleunigter Körper legt in der Zeit $t$ den Weg $s = \frac{a \cdot t^2}{2}$ zurück (mit $a, t > 0$).
+        ask: Formen Sie die Formel nach $a$ um.
+        ok: a = \frac{2s}{t^2}
+        mul: a = 2s \cdot t^2
+        factor: a = \frac{s}{2 t^2}
+        sub: a = 2s - t^2
+        pow: a = \frac{2s}{t}
+      - intro: Das Volumen $V$ einer quadratischen Pyramide mit Grundkante $a$ und Höhe $h$ ist gegeben durch $V = \frac{a^2 \cdot h}{3}$ (mit $a, h > 0$).
+        ask: Formen Sie die Formel nach $h$ um.
+        ok: h = \frac{3V}{a^2}
+        mul: h = 3V \cdot a^2
+        factor: h = \frac{V}{3a^2}
+        sub: h = 3V - a^2
+        pow: h = \frac{3V}{2a}
 subtasks:
   - id: a
     label: a1
     competences:
       - AG 2.1
-    prompt: >-
-      Das Volumen $V$ eines Drehzylinders mit Radius $r$ und Höhe $h$ ist gegeben durch $V = r^2
-      \cdot \pi \cdot h$ (mit $r, h > 0$).
+    prompt: |-
+      [[f.intro]]
 
-
-      Formen Sie die Formel nach $h$ um. Geben Sie $h$ in Abhängigkeit von $V$ und $r$ an.
-
+      [[f.ask]]
 
       Kreuzen Sie das zutreffende Ergebnis an.
     response:
       kind: multiple_choice
       select: 1
+      draw: 4
       options:
         - id: A
-          text: $h = \frac{V}{2\pi r}$
+          text: $[[f.ok]]$
         - id: B
-          text: $h = V \cdot \pi r^2$
+          text: $[[f.mul]]$
         - id: C
-          text: $h = \frac{V}{\pi r^2}$
+          text: $[[f.factor]]$
         - id: D
-          text: $h = V - \pi r^2$
+          text: $[[f.sub]]$
+        - id: E
+          text: $[[f.pow]]$
       correct:
-        - C
+        - A
     points: 1
     hints:
-      - Sie müssen $h$ „freistellen“. Welche Faktoren stehen bei $h$?
-      - Dividieren Sie beide Seiten durch $r^2 \cdot \pi$.
+      - Die gesuchte Größe muss „freigestellt“ werden. Mit welchen Faktoren ist sie verknüpft?
+      - >-
+        Machen Sie die Rechenoperationen in umgekehrter Reihenfolge rückgängig: Aus Multiplizieren
+        wird Dividieren, aus Dividieren Multiplizieren.
     solution: |-
-      $$V = r^2 \cdot \pi \cdot h \quad \big| : (r^2 \cdot \pi)$$
+      Alle Faktoren bei der gesuchten Größe werden durch die Umkehroperation auf die andere Seite gebracht
+      (Division statt Multiplikation, Multiplikation statt Division):
 
-      $$h = \frac{V}{r^2 \cdot \pi}$$
+      $$[[f.ok]]$$
     scoring: >-
       Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
       angekreuzt ist.
     typicalMistakes:
       - match: D
         description: Subtrahiert statt dividiert.
-        hint: $h$ ist mit $r^2\pi$ **multipliziert** – die Umkehrung ist die Division.
-      - match: A
-        description: $r^2$ mit $2r$ verwechselt.
-        hint: $r^2 = r \cdot r$, nicht $2 \cdot r$.
+        hint: Die gesuchte Größe ist **multipliziert** – die Umkehrung ist die Division.
+      - match: B
+        description: Multipliziert statt dividiert.
+        hint: Was auf einer Seite multipliziert, wird auf der anderen Seite dividiert.
+      - match: E
+        description: Potenz oder Klammer beim Umformen verloren.
+        hint: 'Ein Quadrat bleibt beim Dividieren erhalten: Dividiert wird durch den ganzen Faktor.'
 license:
   source: original
   license: CC-BY-SA-4.0

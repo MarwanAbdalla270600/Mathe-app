@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schema/task.schema.json
 id: fa-sinusfunktion-periode-01
-version: 2
+version: 3
 status: review
 title: Periode einer Sinusfunktion
 format: AHS_TYP_1
@@ -15,13 +15,19 @@ technology: none
 tags:
   - winkelfunktion
   - periode
+parameters:
+  a: { int: [1, 4] }
+  b: { int: [2, 6] }
+  fn: { pick: [sin, cos] }
+constraints:
+  - 'a != b'
 subtasks:
   - id: a
     label: a1
     competences:
       - FA 6.3
     prompt: |-
-      Gegeben ist die Funktion $f$ mit $f(x) = 2 \cdot \sin(3x)$.
+      Gegeben ist die Funktion $f$ mit $f(x) = [[a == 1 ? '' : num(a) + ' \cdot ']]\[[fn]]([[b]]x)$.
 
       Geben Sie die (kleinste) Periodenlänge von $f$ an.
 
@@ -29,40 +35,38 @@ subtasks:
     figures:
       - kind: function
         functions:
-          - expr: 2\sin(3x)
+          - expr: '[[a]]\[[fn]]([[b]]x)'
             label: f
         points: []
         xRange:
           - -1
           - 7
         yRange:
-          - -3
-          - 3
-        description: >-
-          Graph einer Sinusschwingung mit Amplitude 2; innerhalb des Bereichs von 0 bis 2π sind drei
-          volle Schwingungen zu sehen.
+          - { calc: '-a - 1' }
+          - { calc: 'a + 1' }
+        description: Graph einer Schwingung mit Amplitude [[txt(a)]] im Bereich von −1 bis 7.
     response:
       kind: multiple_choice
       select: 1
       options:
         - id: A
-          text: $\frac{2\pi}{3}$
+          text: $[[pifrac(2, b)]]$
         - id: B
-          text: $6\pi$
+          text: $[[pifrac(2 * b, 1)]]$
         - id: C
-          text: $\pi$
+          text: $[[pifrac(2, a)]]$
         - id: D
-          text: $\frac{\pi}{3}$
+          text: $[[pifrac(1, b)]]$
       correct:
         - A
     points: 1
     hints:
-      - 'Für $f(x) = a \cdot \sin(bx)$ gilt: Periode $p = \dfrac{2\pi}{b}$.'
-      - Hier ist $b = 3$.
+      - 'Für $f(x) = a \cdot \[[fn]](bx)$ gilt: Periode $p = \dfrac{2\pi}{b}$.'
+      - Hier ist $b = [[b]]$.
     solution: |-
-      $$p = \frac{2\pi}{3} \approx 2{,}09$$
+      $$p = \frac{2\pi}{[[b]]} = [[pifrac(2, b)]] \approx [[fix(2 * pi / b, 2)]]$$
 
-      Die Amplitude $a = 2$ beeinflusst die Periode nicht.
+      Die Amplitude $[[a]]$ beeinflusst die Periode nicht.
     scoring: >-
       Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
       angekreuzt ist.
@@ -71,8 +75,11 @@ subtasks:
         description: Mit $b$ multipliziert statt dividiert.
         hint: Ein größeres $b$ „staucht“ den Graphen – die Periode wird **kürzer**.
       - match: C
-        description: Amplitude $2$ in die Periode eingerechnet ($2\pi / 2$).
+        description: Amplitude in die Periode eingerechnet.
         hint: Die Periode hängt nur vom Faktor vor $x$ ab.
+      - match: D
+        description: Mit $\pi$ statt $2\pi$ gerechnet.
+        hint: Die Grundperiode von Sinus und Cosinus ist $2\pi$.
 license:
   source: original
   license: CC-BY-SA-4.0
