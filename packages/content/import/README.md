@@ -52,3 +52,34 @@ werden. Grundlage ist die Nutzungsregelung auf https://aufgabenpool.at/srdp/star
 
 Viele Sammlungen nennen die SRDP-Nummer nicht im Text; sie steht dann nur im Bild der Aufgabe und
 wird beim Übernehmen nachgetragen.
+
+## Tägliche Erweiterung (Arbeitsablauf)
+
+1. In `FORTSCHRITT.md` offene Einträge wählen (Seite und Sammlung stehen dabei) und die Seiten der
+   PDF-Sammlung lesen.
+2. Ein kurzes Python-Skript mit `taskgen.srdp_task(...)` schreiben (Beispiel unten) und ausführen.
+   Abbildungen werden mit den eigenen Abbildungstypen nachgebaut (siehe `docs/content-guide.md`).
+3. Prüfen:
+   - `pnpm --filter @mmp/content build && pnpm --filter @mmp/content preview <id> 1,2,3`
+   - `cd packages/content && npx vitest run src/tasks-quality.test.ts` (mind. 20 Varianten,
+     eindeutige Optionen, Lizenzangaben)
+4. `python3 packages/content/import/sync-tracker.py` hakt die Aufgaben in `FORTSCHRITT.md` ab.
+5. Committen.
+
+```python
+import sys; sys.path.insert(0, 'packages/content/import')
+from taskgen import srdp_task
+
+srdp_task('AHS_TYP_1', 'kerzenhoehe-vorzeichen', 'ms_lf07c', 'Kerzenhöhe', 9, 1, 2,
+          ['lineare-funktion'], r'''
+parameters:
+  ...
+subtasks:
+  - id: a
+    ...
+''', area='fa', teil='a', mark=('Funktionen/Lineare-Funktion', 7, 'Kerzenhöhe'))
+```
+
+Ist die SRDP-Nummer in der Sammlung nicht angegeben, bekommt die Aufgabe einen internen Verweis
+`ms_<Kürzel><Seite><Buchstabe>` als Tag (`srdp-ms_lf07c`). Die Namensnennung nennt dann Titel und
+Teilaufgabe.
