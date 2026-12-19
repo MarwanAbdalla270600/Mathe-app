@@ -4,6 +4,75 @@ import { z } from 'zod';
 
 const OptionSchema = z.object({ id: z.string(), text: z.string() });
 
+export interface TreeNodeDto {
+  label?: string | undefined;
+  edge?: string | undefined;
+  children?: TreeNodeDto[] | undefined;
+}
+export const TreeNodeDtoSchema: z.ZodType<TreeNodeDto> = z.lazy(() =>
+  z
+    .object({
+      label: z.string().optional(),
+      edge: z.string().optional(),
+      children: z.array(TreeNodeDtoSchema).optional(),
+    })
+    .meta({ id: 'TreeNode' }),
+);
+
+const Pt = z.tuple([z.number(), z.number()]);
+const LabelPos = z.enum(['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw', 'c']);
+const elementStyle = { tone: z.number().int().optional(), dashed: z.boolean().optional() };
+export const DiagramElementDtoSchema = z
+  .discriminatedUnion('type', [
+    z.object({
+      type: z.literal('point'),
+      at: Pt,
+      label: z.string().optional(),
+      pos: LabelPos.optional(),
+      ...elementStyle,
+    }),
+    z.object({
+      type: z.literal('segment'),
+      from: Pt,
+      to: Pt,
+      label: z.string().optional(),
+      pos: LabelPos.optional(),
+      arrow: z.boolean().optional(),
+      ...elementStyle,
+    }),
+    z.object({
+      type: z.literal('polygon'),
+      points: z.array(Pt),
+      fill: z.boolean().optional(),
+      ...elementStyle,
+    }),
+    z.object({
+      type: z.literal('circle'),
+      center: Pt,
+      r: z.number(),
+      fill: z.boolean().optional(),
+      ...elementStyle,
+    }),
+    z.object({
+      type: z.literal('angle'),
+      at: Pt,
+      from: Pt,
+      to: Pt,
+      label: z.string().optional(),
+      right: z.boolean().optional(),
+      ...elementStyle,
+    }),
+    z.object({
+      type: z.literal('text'),
+      at: Pt,
+      text: z.string(),
+      pos: LabelPos.optional(),
+      ...elementStyle,
+    }),
+  ])
+  .meta({ id: 'DiagramElement' });
+export type DiagramElementDto = z.infer<typeof DiagramElementDtoSchema>;
+
 export const FigureDtoSchema = z
   .discriminatedUnion('kind', [
     z.object({
@@ -15,6 +84,8 @@ export const FigureDtoSchema = z
           dashed: z.boolean().optional(),
           /** Vom Server berechnete y-Werte an gleichverteilten Stellen über xRange (null = nicht definiert) */
           samples: z.array(z.number().nullable()).optional(),
+          /** Fläche zwischen Graph und x-Achse schraffieren */
+          fill: z.tuple([z.number(), z.number()]).optional(),
         }),
       ),
       points: z.array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() })),
@@ -33,6 +104,41 @@ export const FigureDtoSchema = z
     z.object({
       kind: z.literal('bars'),
       data: z.array(z.object({ label: z.string(), value: z.number() })),
+      description: z.string(),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('tree'),
+      root: TreeNodeDtoSchema,
+      description: z.string(),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('boxplot'),
+      boxes: z.array(
+        z.object({
+          label: z.string().optional(),
+          min: z.number(),
+          q1: z.number(),
+          median: z.number(),
+          q3: z.number(),
+          max: z.number(),
+        }),
+      ),
+      range: z.tuple([z.number(), z.number()]),
+      step: z.number().optional(),
+      unit: z.string().optional(),
+      description: z.string(),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('diagram'),
+      xRange: z.tuple([z.number(), z.number()]),
+      yRange: z.tuple([z.number(), z.number()]),
+      axes: z.boolean().optional(),
+      xLabel: z.string().optional(),
+      yLabel: z.string().optional(),
+      elements: z.array(DiagramElementDtoSchema),
       description: z.string(),
       caption: z.string().optional(),
     }),

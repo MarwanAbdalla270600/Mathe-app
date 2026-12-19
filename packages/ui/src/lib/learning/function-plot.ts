@@ -14,6 +14,8 @@ export interface PlotFunction {
   readonly label: string;
   readonly color?: string;
   readonly dashed?: boolean;
+  /** Fläche zwischen Graph und x-Achse von … bis schraffieren */
+  readonly fill?: readonly [number, number] | undefined;
 }
 
 export interface PlotPoint {
@@ -45,7 +47,7 @@ const niceStep = (range: number): number => {
   template: `
     <figure>
       <svg
-        [attr.viewBox]="'0 0 ' + width + ' ' + height"
+        [attr.viewBox]="-extraLeft() + ' 0 ' + (width + extraLeft()) + ' ' + height"
         class="w-full max-w-xl touch-none select-none rounded-md border border-border bg-surface"
         role="img"
         [attr.aria-label]="description()"
@@ -117,6 +119,9 @@ const niceStep = (range: number): number => {
           {{ yLabel() }}
         </text>
 
+        @for (a of areas(); track $index) {
+          <path [attr.d]="a.d" [attr.fill]="a.color" fill-opacity="0.22" stroke="none" />
+        }
         @for (p of paths(); track p.label) {
           <path
             [attr.d]="p.d"
@@ -219,6 +224,11 @@ export class FunctionPlot {
   }
   protected readonly xTicks = computed(() => this.ticks(this.xRange()));
   protected readonly yTicks = computed(() => this.ticks(this.yRange()));
+  /** Zusätzlicher Platz links, wenn lange y-Beschriftungen links der y-Achse stehen */
+  protected readonly extraLeft = computed(() => {
+    const longest = Math.max(0, ...this.yTicks().map((t) => this.fmt(t).length));
+    return Math.max(0, Math.ceil(longest * 5.2 + 6 - (this.axisX() - 0)));
+  });
   private readonly i18n = inject(I18n);
   protected fmt = (n: number): string => this.i18n.number(n, { maximumFractionDigits: 3 });
 
@@ -249,6 +259,30 @@ export class FunctionPlot {
     });
   });
 
+  /** Schraffierte Flächen zwischen Graph und x-Achse (z. B. Wahrscheinlichkeit als Fläche) */
+  protected readonly areas = computed(() =>
+    this.functions().flatMap((f, i) => {
+      if (!f.fill) return [];
+      const [from, to] = f.fill[0] <= f.fill[1] ? f.fill : [f.fill[1], f.fill[0]];
+      const [xa, xb] = this.xRange();
+      const a = Math.max(from, xa);
+      const b = Math.min(to, xb);
+      if (!(b > a)) return [];
+      const [ymin, ymax] = this.yRange();
+      const clamp = (y: number) => Math.min(Math.max(y, ymin), ymax);
+      const base = this.sy(clamp(0));
+      const n = 200;
+      let d = `M${this.sx(a).toFixed(2)},${base.toFixed(2)}`;
+      for (let k = 0; k <= n; k++) {
+        const x = a + ((b - a) * k) / n;
+        const y = f.fn(x);
+        d += `L${this.sx(x).toFixed(2)},${this.sy(Number.isFinite(y) ? clamp(y) : 0).toFixed(2)}`;
+      }
+      d += `L${this.sx(b).toFixed(2)},${base.toFixed(2)}Z`;
+      return [{ d, color: f.color ?? FunctionPlot.palette[i % 4] ?? 'currentColor' }];
+    }),
+  );
+
   /** Tastatur-Alternative zum Klicken: Cursor per Pfeiltasten im Raster bewegen, Enter setzt den Punkt. */
   protected readonly cursor = signal<PlotPoint>({ x: 0, y: 0 });
   protected onKey(event: KeyboardEvent): void {
@@ -276,7 +310,8 @@ export class FunctionPlot {
     if (!this.interactive()) return;
     const svg = event.currentTarget as SVGSVGElement;
     const rect = svg.getBoundingClientRect();
-    const px = ((event.clientX - rect.left) / rect.width) * W;
+    const extra = this.extraLeft();
+    const px = ((event.clientX - rect.left) / rect.width) * (W + extra) - extra;
     const py = ((event.clientY - rect.top) / rect.height) * H;
     const [xa, xb] = this.xRange();
     const [ya, yb] = this.yRange();

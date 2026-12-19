@@ -122,6 +122,87 @@ const responseSchema = <N extends NumSchema>(num: N) =>
     }),
   ]);
 
+/** Knoten eines Baumdiagramms: Beschriftung, Ast-Beschriftung (LaTeX) und Kinder. */
+export interface TreeNodeInput<N> {
+  label?: string;
+  edge?: string;
+  children?: TreeNodeInput<N>[];
+}
+const treeNodeSchema = (): z.ZodType<TreeNodeInput<number | { calc: string }>> =>
+  z.lazy(() =>
+    z.object({
+      /** Text im Knoten, z. B. „rot“ */
+      label: z.string().optional(),
+      /** Beschriftung des Asts zum Knoten (LaTeX ohne $), z. B. „\\frac{3}{5}“ */
+      edge: z.string().optional(),
+      children: z.array(treeNodeSchema()).optional(),
+    }),
+  );
+
+/** Position einer Beschriftung relativ zum Punkt */
+const LabelPos = z.enum(['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw', 'c']);
+
+/**
+ * Elemente einer Zeichnung (`diagram`) in Weltkoordinaten. Beschriftungen sind LaTeX ohne `$`.
+ * `tone` wählt eine der Akzentfarben (0 = Text, 1–4 = Farben der Inhaltsbereiche).
+ */
+const diagramElementSchema = <N extends NumSchema>(num: N) => {
+  const pt = z.tuple([num, num]);
+  const style = {
+    tone: z.number().int().min(0).max(4).optional(),
+    dashed: z.boolean().optional(),
+  };
+  return z.discriminatedUnion('type', [
+    z.object({
+      type: z.literal('point'),
+      at: pt,
+      label: z.string().optional(),
+      pos: LabelPos.optional(),
+      ...style,
+    }),
+    z.object({
+      type: z.literal('segment'),
+      from: pt,
+      to: pt,
+      label: z.string().optional(),
+      pos: LabelPos.optional(),
+      /** Pfeilspitze am Ende (Vektoren) */
+      arrow: z.boolean().optional(),
+      ...style,
+    }),
+    z.object({
+      type: z.literal('polygon'),
+      points: z.array(pt).min(3),
+      fill: z.boolean().optional(),
+      ...style,
+    }),
+    z.object({
+      type: z.literal('circle'),
+      center: pt,
+      r: num,
+      fill: z.boolean().optional(),
+      ...style,
+    }),
+    z.object({
+      type: z.literal('angle'),
+      /** Scheitel und je ein Punkt auf den beiden Schenkeln (gegen den Uhrzeigersinn von `from` nach `to`) */
+      at: pt,
+      from: pt,
+      to: pt,
+      label: z.string().optional(),
+      right: z.boolean().optional(),
+      ...style,
+    }),
+    z.object({
+      type: z.literal('text'),
+      at: pt,
+      text: z.string().min(1),
+      pos: LabelPos.optional(),
+      ...style,
+    }),
+  ]);
+};
+
 /** Abbildungen werden im Browser gerendert (SVG), nicht als Bild gespeichert → skalierbar und barrierefrei. */
 const figureSchema = <N extends NumSchema>(num: N) =>
   z.discriminatedUnion('kind', [
@@ -134,6 +215,8 @@ const figureSchema = <N extends NumSchema>(num: N) =>
             expr: z.string().min(1),
             label: z.string().min(1),
             dashed: z.boolean().optional(),
+            /** Fläche zwischen Graph und x-Achse von … bis schraffieren (z. B. Normalverteilung, Integral) */
+            fill: z.tuple([num, num]).optional(),
           }),
         )
         .default([]),
@@ -154,6 +237,45 @@ const figureSchema = <N extends NumSchema>(num: N) =>
     z.object({
       kind: z.literal('bars'),
       data: z.array(z.object({ label: z.string(), value: num })).min(1),
+      description: z.string().min(10),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('tree'),
+      root: treeNodeSchema(),
+      description: z.string().min(10),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('boxplot'),
+      boxes: z
+        .array(
+          z.object({
+            label: z.string().optional(),
+            min: num,
+            q1: num,
+            median: num,
+            q3: num,
+            max: num,
+          }),
+        )
+        .min(1),
+      range: z.tuple([num, num]),
+      step: num.optional(),
+      unit: z.string().optional(),
+      description: z.string().min(10),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('diagram'),
+      /** Sichtbarer Ausschnitt in Weltkoordinaten: [xmin, xmax] und [ymin, ymax] */
+      xRange: z.tuple([num, num]),
+      yRange: z.tuple([num, num]),
+      /** Koordinatenachsen mit Gitter zeichnen (sonst reine Zeichnung, z. B. Dreieck) */
+      axes: z.boolean().optional(),
+      xLabel: z.string().optional(),
+      yLabel: z.string().optional(),
+      elements: z.array(diagramElementSchema(num)).min(1),
       description: z.string().min(10),
       caption: z.string().optional(),
     }),

@@ -1,6 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import type { FigureDto } from '@mmp/contracts';
-import { BarChart, DataTable, FunctionPlot, type PlotFunction, type PlotPoint } from '@mmp/ui';
+import {
+  BarChart,
+  BoxPlot,
+  DataTable,
+  Diagram,
+  FunctionPlot,
+  type PlotFunction,
+  type PlotPoint,
+  TreeDiagram,
+} from '@mmp/ui';
 
 /** Lineare Interpolation zwischen den vom Server berechneten Stützstellen. */
 export const interpolate =
@@ -24,10 +33,10 @@ const COLORS = [
   'var(--color-area-an)',
 ];
 
-/** Rendert eine Abbildung aus dem Aufgaben-Dokument (Funktionsgraph, Tabelle, Säulendiagramm). */
+/** Rendert eine Abbildung aus dem Aufgaben-Dokument (Graph, Tabelle, Diagramm, Baum, Boxplot, Zeichnung). */
 @Component({
   selector: 'mmp-figure-view',
-  imports: [FunctionPlot, BarChart, DataTable],
+  imports: [FunctionPlot, BarChart, DataTable, TreeDiagram, BoxPlot, Diagram],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let f = figure();
@@ -51,6 +60,31 @@ const COLORS = [
       @case ('bars') {
         <mmp-bar-chart [data]="f.data" [description]="f.description" [caption]="f.caption" />
       }
+      @case ('tree') {
+        <mmp-tree-diagram [root]="f.root" [description]="f.description" [caption]="f.caption" />
+      }
+      @case ('boxplot') {
+        <mmp-box-plot
+          [boxes]="f.boxes"
+          [range]="f.range"
+          [step]="f.step"
+          [unit]="f.unit"
+          [description]="f.description"
+          [caption]="f.caption"
+        />
+      }
+      @case ('diagram') {
+        <mmp-diagram
+          [elements]="f.elements"
+          [xRange]="f.xRange"
+          [yRange]="f.yRange"
+          [axes]="f.axes ?? false"
+          [xLabel]="f.xLabel ?? 'x'"
+          [yLabel]="f.yLabel ?? 'y'"
+          [description]="f.description"
+          [caption]="f.caption"
+        />
+      }
     }
   `,
   host: { class: 'block' },
@@ -69,6 +103,7 @@ export class FigureView {
       fn: interpolate(fn.samples ?? [], f.xRange),
       label: fn.label,
       dashed: fn.dashed ?? false,
+      fill: fn.fill,
       color: COLORS[i % COLORS.length]!,
     }));
   });

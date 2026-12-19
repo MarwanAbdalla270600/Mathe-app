@@ -111,6 +111,21 @@ subtasks:
   lassen sich mit `pick` über Objekte variieren:
   `ctx: { pick: [{ name: Kerze, einheit: cm }, …] }` → `[[ctx.name]]`.
 - **Abbildungen:** Zahlenfelder mit `{ calc: "2*a" }`, Funktionsterme als Text mit Platzhaltern.
+  Jede Abbildung braucht eine `description` (Alternativtext). Verfügbare Arten:
+
+  | `kind`     | Zweck                                                                                                                                     |
+  | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+  | `function` | Funktionsgraphen; `fill: [a, b]` färbt die Fläche unter dem Graphen (z. B. Normalverteilung)                                              |
+  | `chart`    | Säulen-, Linien- und Kreisdiagramme                                                                                                       |
+  | `table`    | Tabellen (Zellen sind reiner Text, kein LaTeX)                                                                                            |
+  | `tree`     | Baumdiagramme: `root` mit `children`, je Knoten `label` und Kantenbeschriftung `edge` in LaTeX                                            |
+  | `boxplot`  | ein oder mehrere Boxplots (`min`, `q1`, `median`, `q3`, `max`) auf gemeinsamer Achse                                                      |
+  | `diagram`  | geometrische Zeichnungen im gleichen Maßstab: `point`, `segment` (auch Pfeil), `polygon`, `circle`, `angle` (auch rechter Winkel), `text` |
+
+  Elemente einer Zeichnung haben `tone` (0–4, Farbe) und `dashed`; Beschriftungen stehen mit
+  `pos` (`n`, `ne`, … `c`) neben ihrem Ankerpunkt. Beispiele zeigt Storybook unter
+  „Lernen/Abbildungen“.
+
 - **Ausprobieren:** `pnpm --filter @mmp/content test` erzeugt 150 Varianten je Aufgabe und
   meldet die erste fehlerhafte. Die Redaktionsansicht zeigt beliebige Varianten mit Lösung.
 

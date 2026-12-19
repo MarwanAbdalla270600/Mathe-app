@@ -13,6 +13,7 @@ export * from './lib/learning/answer-feedback';
 export * from './lib/learning/charts';
 export * from './lib/learning/competence-heatmap';
 export * from './lib/learning/function-plot';
+export * from './lib/learning/figures';
 export * from './lib/learning/gap-fill';
 export * from './lib/learning/hints';
 export * from './lib/learning/matching';
