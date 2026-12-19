@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-a-lern-app
+version: 1
+status: review
+title: Lern-App
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-A_335
+  - ohne-zuruecklegen
+  - gegenereignis
+parameters:
+  nn: { int: [18, 30] }
+  g: { int: [2, 4] }
+  m: { int: [3, 5] }
+  name: { pick: [Laura, Emir, Sophie, Jonas, Mira] }
+  pc: '= binom(nn - g, m) / binom(nn, m)'
+constraints:
+  - abs(pc - ((nn - g) / nn)^m) > 0.0006
+  - abs(pc - (1 - m * g / nn)) > 0.0006
+context: |-
+  In einer bestimmten Lern-App gibt es Übungen zu verschiedenen Themen. In einem bestimmten Lernkapitel stehen $[[nn]]$ Übungen zur Verfügung. Bei genau $[[g]]$ dieser Übungen kommen Lückentexte vor.
+subtasks:
+  - id: c1
+    label: c1
+    competences:
+      - A5 2.1
+    prompt: |-
+      [[name]] wählt nacheinander $[[m]]$ verschiedene Übungen aus diesem Lernkapitel zufällig aus.
+
+      Kreuzen Sie die Wahrscheinlichkeit an, dass in keiner dieser $[[m]]$ Übungen Lückentexte vorkommen.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(pc, 3)]]$
+        - id: B
+          text: $\approx [[fix(((nn - g) / nn)^m, 3)]]$
+        - id: C
+          text: $\approx [[fix(1 - pc, 3)]]$
+        - id: D
+          text: $\approx [[fix(1 - m * g / nn, 3)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - '„Verschiedene Übungen“ bedeutet: ohne Zurücklegen. Bei jeder Auswahl gibt es eine Übung weniger.'
+    solution: |-
+      $$P = \frac{[[nn - g]]}{[[nn]]} \cdot \frac{[[nn - g - 1]]}{[[nn - 1]]} \cdot \ldots \cdot \frac{[[nn - g - m + 1]]}{[[nn - m + 1]]} = \frac{\binom{[[nn - g]]}{[[m]]}}{\binom{[[nn]]}{[[m]]}} \approx [[fix(pc, 3)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Mit Zurücklegen gerechnet.
+        hint: Es werden verschiedene Übungen gewählt – Zähler und Nenner sinken jeweils um $1$.
+      - match: C
+        description: Gegenwahrscheinlichkeit angegeben.
+        hint: $1 - P$ wäre „mindestens eine Übung mit Lückentext“.
+      - match: D
+        description: Wahrscheinlichkeiten addiert statt multipliziert.
+        hint: Die Auswahlen sind aufeinanderfolgende Stufen eines Baumdiagramms – multiplizieren Sie entlang des Pfades.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe A_335 „Lern-App“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

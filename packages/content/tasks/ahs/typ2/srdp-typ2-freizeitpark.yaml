@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-typ2-freizeitpark
+version: 1
+status: review
+title: Freizeitpark
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 6
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-2_163
+  - typ 2
+  - unabhaengigkeit
+parameters:
+  c:
+    pick:
+      - { m: 2, t: 60, n: 3 }
+      - { m: 2, t: 70, n: 4 }
+      - { m: 2, t: 80, n: 5 }
+      - { m: 2, t: 85, n: 7 }
+      - { m: 2, t: 90, n: 10 }
+      - { m: 3, t: 50, n: 6 }
+      - { m: 3, t: 60, n: 7 }
+      - { m: 3, t: 65, n: 8 }
+      - { m: 3, t: 70, n: 10 }
+      - { m: 3, t: 75, n: 12 }
+      - { m: 3, t: 80, n: 15 }
+      - { m: 3, t: 85, n: 20 }
+      - { m: 3, t: 90, n: 30 }
+      - { m: 4, t: 50, n: 10 }
+      - { m: 4, t: 60, n: 13 }
+      - { m: 4, t: 65, n: 16 }
+      - { m: 4, t: 70, n: 19 }
+      - { m: 4, t: 75, n: 23 }
+      - { m: 4, t: 80, n: 29 }
+      - { m: 4, t: 85, n: 39 }
+      - { m: 4, t: 90, n: 59 }
+  n: '= c.n'
+  m: '= c.m'
+  pn: '= m == 2 ? (n - 1) / n : m == 3 ? (n - 1) * (n - 2) / n^2 : (n - 1) * (n - 2) * (n - 3) / n^3'
+  q: '= n - 1'
+  pq: '= m == 2 ? (q - 1) / q : m == 3 ? (q - 1) * (q - 2) / q^2 : (q - 1) * (q - 2) * (q - 3) / q^3'
+context: |-
+  In einem Freizeitpark werden neue Attraktionen und Fahrgeschäfte errichtet. Bei jedem Fahrgeschäft erhält der Fahrgast ein Ticket, das nach dem Zufallsprinzip in $1$ von $n$ Farben unabhängig von den anderen Tickets ausgedruckt wird.
+subtasks:
+  - id: c1
+    label: c1
+    competences:
+      - WS 2.3
+    prompt: |-
+      Hat der Fahrgast $[[m]]$ Tickets unterschiedlicher Farbe gesammelt, so gewinnt er einen Preis. Die Anzahl $n$ der Farben wird so gewählt, dass die Wahrscheinlichkeit für den Gewinn eines Preises beim Kauf von $[[m]]$ Tickets mindestens $[[c.t]]\,\%$ beträgt.
+
+      Kreuzen Sie an, wie groß $n$ dafür mindestens sein muss.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $n = [[n]]$
+        - id: B
+          text: $n = [[n - 1]]$
+        - id: C
+          text: $n = [[n + 1]]$
+        - id: D
+          text: $n = [[n + 2]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Das erste Ticket ist beliebig. Das zweite muss eine der $n - 1$ anderen Farben haben, usw.
+      - Setzen Sie Werte für $n$ ein und suchen Sie den kleinsten, der die Bedingung erfüllt.
+    solution: |-
+      $$P(\text{[[m]] verschiedene Farben}) = [[m == 2 ? '\frac{n - 1}{n}' : m == 3 ? '\frac{(n - 1)(n - 2)}{n^2}' : '\frac{(n - 1)(n - 2)(n - 3)}{n^3}']] \geq [[num(c.t / 100, 2)]]$$
+
+      Für $n = [[q]]$ ergibt sich $\approx [[fix(pq, 3)]]$ (zu klein), für $n = [[n]]$ ergibt sich $\approx [[fix(pn, 3)]]$. Also muss $n$ mindestens $[[n]]$ sein.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Bedingung knapp nicht erfüllt.
+        hint: Für $n = [[q]]$ ist die Wahrscheinlichkeit nur etwa $[[fix(pq, 3)]]$.
+      - match: C
+        description: Nicht das kleinste $n$ gewählt.
+        hint: Prüfen Sie, ob schon ein kleineres $n$ ausreicht.
+      - match: D
+        description: Nicht das kleinste $n$ gewählt.
+        hint: Prüfen Sie, ob schon ein kleineres $n$ ausreicht.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 2_163 „Freizeitpark“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

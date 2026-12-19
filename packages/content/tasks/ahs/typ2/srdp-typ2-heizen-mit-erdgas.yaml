@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-typ2-heizen-mit-erdgas
+version: 1
+status: review
+title: Heizen mit Erdgas
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-2_145
+  - typ 2
+  - erwartungswert
+  - baumdiagramm
+parameters:
+  n: { range: [100, 300], step: 50 }
+  pe: { range: [0.25, 0.45], step: 0.05 }
+  pr: { int: [2, 8] }
+  p: { range: [0.3, 0.8], step: 0.05 }
+  a: { range: [0.15, 0.3], step: 0.01 }
+  b: { range: [0.5, 0.7], step: 0.02 }
+  s: '= p * a + (1 - p) * b'
+  name: { pick: [Sophie, Jakob, Aylin, Paul] }
+constraints:
+  - abs(p - 0.5) > 0.01
+  - abs(s - p) > 0.005 && abs(s / (a + b) - p) > 0.005 && abs(s / (a + b) - s) > 0.005 && abs(s / (a + b) - 1 + p) > 0.005 && abs(s - 1 + p) > 0.005
+context: |-
+  Ein Lieferant von Erdgas möchte bestehende Lieferverträge umstellen. [[name]] führt Telefongespräche durch, um Personen mit bestehenden Lieferverträgen von der Vertragsumstellung zu überzeugen.
+subtasks:
+  - id: c1
+    label: c1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Erfahrungsgemäß gelingt das bei jedem Telefongespräch unabhängig von den anderen mit einer Wahrscheinlichkeit von $[[num(100 * pe, 0)]]\,\%$. [[name]] führt pro Woche $[[n]]$ solche Telefongespräche und erhält pro Vertragsumstellung eine Prämie von € [[eur(pr)]].
+
+      Kreuzen Sie die pro Woche zu erwartende Prämie an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: € [[eur(n * pe * pr)]]
+        - id: B
+          text: € [[eur(n * pr)]]
+        - id: C
+          text: € [[eur(n * pe)]]
+        - id: D
+          text: € [[eur(n * (1 - pe) * pr)]]
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die Anzahl der Umstellungen ist binomialverteilt mit $E = n \cdot p$.
+    solution: $E = [[n]] \cdot [[num(pe, 2)]] = [[num(n * pe, 1)]]$ Umstellungen, also eine zu erwartende Prämie von $[[num(n * pe, 1)]] \cdot [[pr]] = [[eur(n * pe * pr)]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Erfolgswahrscheinlichkeit vergessen.
+        hint: Nicht jedes Gespräch führt zu einer Umstellung.
+      - match: C
+        description: Prämie vergessen.
+        hint: $[[num(n * pe, 1)]]$ ist die erwartete Anzahl der Umstellungen, nicht die Prämie.
+      - match: D
+        description: Mit der Misserfolgswahrscheinlichkeit gerechnet.
+        hint: Prämie gibt es nur bei erfolgreicher Umstellung.
+  - id: c2
+    label: c2
+    competences:
+      - WS 2.3
+    prompt: |-
+      Erfahrungsgemäß haben Medienberichte Einfluss auf die Anzahl der erreichten Vertragsumstellungen. Die Wahrscheinlichkeit, dass eine zufällig ausgewählte angerufene Person Medienberichte verfolgt, beträgt $p$ (siehe nachstehendes Baumdiagramm).
+
+      Insgesamt beträgt die Wahrscheinlichkeit, dass eine Vertragsumstellung erreicht wird, $[[num(100 * s, 2)]]\,\%$.
+
+      Kreuzen Sie den Wert von $p$ an.
+    figures:
+      - kind: tree
+        root:
+          children:
+            - label: verfolgt Medienberichte
+              edge: p
+              children:
+                - { label: Umstellung, edge: '[[num(100 * a, 0)]]\,\%' }
+                - { label: keine Umstellung, edge: '[[num(100 - 100 * a, 0)]]\,\%' }
+            - label: verfolgt keine Medienberichte
+              edge: 1 - p
+              children:
+                - { label: Umstellung, edge: '[[num(100 * b, 0)]]\,\%' }
+                - { label: keine Umstellung, edge: '[[num(100 - 100 * b, 0)]]\,\%' }
+        description: 'Baumdiagramm: verfolgt Medienberichte mit p, sonst 1 − p. Mit Medienberichten Umstellung [[num(100 * a, 0)]] %, ohne Medienberichte Umstellung [[num(100 * b, 0)]] %.'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $p \approx [[fix(p, 3)]]$
+        - id: B
+          text: $p \approx [[fix(1 - p, 3)]]$
+        - id: C
+          text: $p \approx [[fix(s, 3)]]$
+        - id: D
+          text: $p \approx [[fix(s / (a + b), 3)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Addieren Sie die beiden Pfade zu „Umstellung“ und setzen Sie die Summe gleich der Gesamtwahrscheinlichkeit.
+    solution: |-
+      $$p \cdot [[num(a, 2)]] + (1 - p) \cdot [[num(b, 2)]] = [[num(s, 4)]] \;\Rightarrow\; p = \frac{[[num(s, 4)]] - [[num(b, 2)]]}{[[num(a, 2)]] - [[num(b, 2)]]} \approx [[fix(p, 3)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Die Äste vertauscht.
+        hint: $p$ steht beim Ast „verfolgt Medienberichte“, der zu $[[num(100 * a, 0)]]\,\%$ Umstellungen führt.
+      - match: C
+        description: Gesamtwahrscheinlichkeit mit $p$ verwechselt.
+        hint: $[[num(100 * s, 2)]]\,\%$ ist die Summe zweier Pfade, nicht die Wahrscheinlichkeit der ersten Stufe.
+      - match: D
+        description: Keine Gleichung aufgestellt.
+        hint: 'Stellen Sie die Gleichung $p \cdot [[num(a, 2)]] + (1 - p) \cdot [[num(b, 2)]] = [[num(s, 4)]]$ auf.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 2_145 „Heizen mit Erdgas“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
