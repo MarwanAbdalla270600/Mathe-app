@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-a-pendlersituation
+version: 1
+status: review
+title: Pendlersituation
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 6
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-A_353
+  - baumdiagramm
+  - totale-wahrscheinlichkeit
+parameters:
+  a: { range: [0.4, 0.7], step: 0.05 }
+  b: { range: [0.05, 0.2], step: 0.025 }
+  x: { range: [0.02, 0.1], step: 0.01 }
+  f: '= a * b + (1 - a) * x'
+constraints:
+  - abs(a - 0.5) > 0.01
+  - abs(f - x) > 0.002 && abs(f / (1 - a) - x) > 0.002 && abs(f - b) > 0.002
+contextFigures:
+  - kind: tree
+    root:
+      children:
+        - label: PKW
+          edge: '\boxed{1}'
+          children:
+            - { label: Fernpendler, edge: '\boxed{3}' }
+            - { label: kein Fernpendler, edge: '\boxed{4}' }
+        - label: nicht PKW
+          edge: '\boxed{2}'
+          children:
+            - { label: Fernpendler, edge: x }
+            - { label: kein Fernpendler, edge: '1 - x' }
+    description: 'Baumdiagramm: PKW (Kästchen 1), nicht PKW (Kästchen 2); nach PKW: Fernpendler (Kästchen 3), kein Fernpendler (Kästchen 4); nach nicht PKW: Fernpendler x, kein Fernpendler 1 − x.'
+context: |-
+  Ein Marktforschungsinstitut untersuchte die Pendlersituation. Personen, deren Arbeitsplatz mindestens $50$ km von ihrer Wohnung entfernt ist, werden als *Fernpendler* bezeichnet. $[[num(100 * a, 0)]]\,\%$ der befragten Personen fahren mit dem PKW zum Arbeitsplatz. $[[num(100 * b, 1)]]\,\%$ der befragten Personen, die mit dem PKW zum Arbeitsplatz fahren, sind Fernpendler.
+subtasks:
+  - id: c1
+    label: c1
+    competences:
+      - A5 2.1
+    prompt: Ordnen Sie den Kästchen $1$ bis $4$ jeweils die richtige Wahrscheinlichkeit zu.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: Kästchen 1 }
+        - { id: '2', text: Kästchen 2 }
+        - { id: '3', text: Kästchen 3 }
+        - { id: '4', text: Kästchen 4 }
+      right:
+        - { id: A, text: '$[[num(a, 2)]]$' }
+        - { id: B, text: '$[[num(1 - a, 2)]]$' }
+        - { id: C, text: '$[[num(b, 3)]]$' }
+        - { id: D, text: '$[[num(1 - b, 3)]]$' }
+        - { id: E, text: '$[[num(a * b, 5)]]$' }
+        - { id: F, text: '$[[num(100 * b, 1)]]$' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - Die $[[num(100 * b, 1)]]\,\%$ beziehen sich nur auf die PKW-Fahrer – sie gehören in die zweite Stufe.
+    solution: 'Kästchen 1: $[[num(a, 2)]]$, Kästchen 2: $[[num(1 - a, 2)]]$, Kästchen 3: $[[num(b, 3)]]$, Kästchen 4: $[[num(1 - b, 3)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+    typicalMistakes:
+      - description: Pfadwahrscheinlichkeit an einen Ast geschrieben oder Prozent nicht umgerechnet.
+        hint: An einem Ast steht die bedingte Wahrscheinlichkeit, nicht das Produkt.
+  - id: c2
+    label: c2
+    competences:
+      - A5 2.1
+    prompt: Die Wahrscheinlichkeit, dass eine zufällig ausgewählte befragte Person ein Fernpendler ist, beträgt $[[num(100 * f, 3)]]\,\%$. Kreuzen Sie den Wert von $x$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $x \approx [[fix(x, 3)]]$
+        - id: B
+          text: $x \approx [[fix(f, 3)]]$
+        - id: C
+          text: $x \approx [[fix(f / (1 - a), 3)]]$
+        - id: D
+          text: $x \approx [[fix(f - a * b, 3)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - '$[[num(a, 2)]] \cdot [[num(b, 3)]] + [[num(1 - a, 2)]] \cdot x = [[num(f, 5)]]$'
+    solution: $$x = \frac{[[num(f, 5)]] - [[num(a, 2)]] \cdot [[num(b, 3)]]}{[[num(1 - a, 2)]]} \approx [[fix(x, 3)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Gesamtwahrscheinlichkeit mit $x$ gleichgesetzt.
+        hint: Zur Gesamtwahrscheinlichkeit tragen beide Pfade bei.
+      - match: C
+        description: Den PKW-Pfad nicht abgezogen.
+        hint: Ziehen Sie zuerst $[[num(a, 2)]] \cdot [[num(b, 3)]]$ ab.
+      - match: D
+        description: Nicht durch $[[num(1 - a, 2)]]$ dividiert.
+        hint: $x$ steht am Ast nach „nicht PKW“ und wird noch mit $[[num(1 - a, 2)]]$ multipliziert.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe A_353 „Pendlersituation“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
