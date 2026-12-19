@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-regeln-des-differenzierens
+version: 1
+status: review
+title: Regeln des Differenzierens
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_dr06a
+  - ableitungsregeln
+  - konstanter-faktor
+parameters:
+  k:
+    {
+      pick:
+        [
+          { c: 'a^2', d: '2a' },
+          { c: 'a^3', d: '3a^2' },
+          { c: '3a', d: '3' },
+          { c: '\sqrt{a}', d: '\frac{1}{2\sqrt{a}}' },
+          { c: 'e^{a}', d: 'e^{a}\cdot a' },
+          { c: '5a^2', d: '10a' },
+        ],
+    }
+  op: { pick: [{ s: '+', n: Summe, r: Summenregel }, { s: '-', n: Differenz, r: Differenzregel }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 2.1
+    prompt: |-
+      Es seien $f$ und $g$ differenzierbare Funktionen in der Variablen $x$ und $a \in \mathbb{R}^+$ eine Konstante.
+
+      Kreuzen Sie die beiden Funktionen an, die auf jeden Fall mit $\bigl([[k.c]] \cdot (f [[op.s]] g)\bigr)'$ übereinstimmen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: $[[k.c]] \cdot f' [[op.s]] [[k.c]] \cdot g'$
+        - id: R2
+          text: $[[k.c]] \cdot (f [[op.s]] g)'$
+        - id: F1
+          text: $[[k.d]] \cdot f' [[op.s]] [[k.d]] \cdot g'$
+        - id: F2
+          text: $[[k.d]] \cdot (f [[op.s]] g)'$
+        - id: F3
+          text: $f' [[op.s]] g'$
+        - id: F4
+          text: $[[k.c]] \cdot f' \cdot g'$
+        - id: F5
+          text: $[[k.d]] \cdot (f [[op.s]] g) + [[k.c]] \cdot (f [[op.s]] g)'$
+      correct:
+        - R1
+        - R2
+    points: 1
+    hints:
+      - $[[k.c]]$ hängt nicht von $x$ ab – es ist ein konstanter Faktor.
+    solution: Nach der Faktorregel bleibt die Konstante $[[k.c]]$ erhalten, nach der [[op.r]] wird gliedweise abgeleitet. Richtig sind $[[k.c]] \cdot f' [[op.s]] [[k.c]] \cdot g'$ und $[[k.c]] \cdot (f [[op.s]] g)'$.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Antwortmöglichkeiten angekreuzt sind.
+    typicalMistakes:
+      - match: F1
+        description: Die Konstante nach $a$ statt nach $x$ abgeleitet.
+        hint: Abgeleitet wird nach $x$; $a$ ist eine feste Zahl.
+      - match: F3
+        description: Konstanten Faktor weggelassen.
+        hint: Nur additive Konstanten fallen beim Ableiten weg.
+      - match: F4
+        description: Ableitungen multipliziert.
+        hint: Die Ableitung einer [[op.n]] ist die [[op.n]] der Ableitungen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Regeln des Differenzierens“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_dr06a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

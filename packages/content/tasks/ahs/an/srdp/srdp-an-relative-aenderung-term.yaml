@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-relative-aenderung-term
+version: 1
+status: review
+title: Radfahren
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am06a
+  - relative-aenderung
+  - prozent
+parameters:
+  p: { range: [10, 180], step: 5 }
+  ctx:
+    {
+      pick:
+        [
+          {
+            g: 'Radfahrerinnen und Radfahrer, die in den Jahren 2015 und 2023 an einer bestimmten Messstelle vorbeigefahren sind',
+            a: R,
+            j1: 2015,
+            j2: 2023,
+          },
+          {
+            g: 'Besucherinnen und Besucher eines Museums in den Jahren 2018 und 2024',
+            a: B,
+            j1: 2018,
+            j2: 2024,
+          },
+          {
+            g: 'Mitglieder eines Sportvereins in den Jahren 2012 und 2022',
+            a: M,
+            j1: 2012,
+            j2: 2022,
+          },
+        ],
+    }
+constraints:
+  - p != 100
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Die jeweilige Anzahl der [[ctx.g]] wird mit $[[ctx.a]]_{[[ctx.j1]]}$ bzw. $[[ctx.a]]_{[[ctx.j2]]}$ bezeichnet. Im Jahr [[ctx.j2]] war die Anzahl um $[[p]]\,\%$ höher als im Jahr [[ctx.j1]].
+
+      Kreuzen Sie den Wert des Terms $\dfrac{[[ctx.a]]_{[[ctx.j2]]}}{[[ctx.a]]_{[[ctx.j1]]}} - 1$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[num(p / 100, 2)]]$
+        - id: B
+          text: $[[num(1 + p / 100, 2)]]$
+        - id: C
+          text: $[[p]]$
+        - id: D
+          text: $[[num(p / 100 - 1, 2)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - $\frac{[[ctx.a]]_{[[ctx.j2]]}}{[[ctx.a]]_{[[ctx.j1]]}} - 1 = \frac{[[ctx.a]]_{[[ctx.j2]]} - [[ctx.a]]_{[[ctx.j1]]}}{[[ctx.a]]_{[[ctx.j1]]}}$ ist die relative Änderung.
+    solution: Die relative Änderung beträgt $[[p]]\,\% = [[num(p / 100, 2)]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Das $- 1$ übersehen.
+        hint: $\frac{[[ctx.a]]_{[[ctx.j2]]}}{[[ctx.a]]_{[[ctx.j1]]}} = [[num(1 + p / 100, 2)]]$ ist der Änderungsfaktor; davon wird $1$ abgezogen.
+      - match: C
+        description: Prozentangabe nicht in eine Dezimalzahl umgewandelt.
+        hint: $[[p]]\,\% = \frac{[[p]]}{100}$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Radfahren“ (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am06a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

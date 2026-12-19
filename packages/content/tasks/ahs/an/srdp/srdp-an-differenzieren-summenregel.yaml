@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-differenzieren-summenregel
+version: 1
+status: review
+title: Differenzieren
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_dr07a
+  - ableitungsregeln
+parameters:
+  c: { pick: [2, 3, -2, -3, 4, 0.5] }
+  x0: { int: [-3, 4] }
+  fv: { int: [-4, 5] }
+  fd: { int: [-5, 6] }
+  gv: { int: [-4, 5] }
+  gd: { int: [-5, 5] }
+  hd: '= fd + c * gd'
+constraints:
+  - gd != 0 && fd != 0
+  - hd != fd + gd && hd != c * (fd + gd) && hd != fv + c * gv && hd != fd * c * gd
+  - fd + gd != c * (fd + gd) && fd + gd != fv + c * gv && c * (fd + gd) != fv + c * gv
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 2.1
+    prompt: |-
+      Gegeben sind die Polynomfunktionen $f$, $g$ und $h$. Für alle $x \in \mathbb{R}$ gilt $h(x) = f(x) [[c < 0 ? '- ' + num(-c, 1) : '+ ' + num(c, 1)]] \cdot g(x)$.
+
+      $f([[x0]]) = [[fv]]$, $f'([[x0]]) = [[fd]]$, $g([[x0]]) = [[gv]]$, $g'([[x0]]) = [[gd]]$
+
+      Kreuzen Sie den Wert von $h'([[x0]])$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $h'([[x0]]) = [[num(hd, 1)]]$
+        - id: B
+          text: $h'([[x0]]) = [[num(fd + gd, 1)]]$
+        - id: C
+          text: $h'([[x0]]) = [[num(c * (fd + gd), 1)]]$
+        - id: D
+          text: $h'([[x0]]) = [[num(fv + c * gv, 1)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Summen- und Faktorregel $(f + c \cdot g)' = f' + c \cdot g'$.
+    solution: $h'([[x0]]) = f'([[x0]]) + ([[num(c, 1)]]) \cdot g'([[x0]]) = [[fd]] + ([[num(c, 1)]]) \cdot ([[gd]]) = [[num(hd, 1)]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Konstanten Faktor vergessen.
+        hint: Ein konstanter Faktor bleibt beim Ableiten erhalten.
+      - match: C
+        description: Faktor auf beide Summanden angewendet.
+        hint: Der Faktor $[[num(c, 1)]]$ gehört nur zu $g$.
+      - match: D
+        description: Funktionswerte statt Ableitungswerte eingesetzt.
+        hint: Für $h'$ braucht man $f'$ und $g'$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Differenzieren“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_dr07a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

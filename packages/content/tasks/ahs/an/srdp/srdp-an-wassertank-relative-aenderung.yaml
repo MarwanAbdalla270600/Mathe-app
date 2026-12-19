@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-wassertank-relative-aenderung
+version: 1
+status: review
+title: Wassertank
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am06c
+  - relative-aenderung
+  - absolute-aenderung
+parameters:
+  w0: { int: [2, 8] }
+  r: { range: [0.2, 1.8], step: 0.05 }
+  t1: { int: [5, 9] }
+  t2: { int: [11, 18] }
+constraints:
+  - isInt(r * w0 * 10) && abs(r - 1) > 0.01 && abs(r * w0 - w0) > 0.01 && abs(r * w0 + w0 - w0 * 2) > 0.01
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Der Wasserstand eines Wassertanks wird durch die Funktion $w$ modelliert ($t$ in h mit $t = 0$ für 0 Uhr, $w(t)$ in dm). Um [[t1]] Uhr beträgt der Wasserstand $[[w0]]\,\text{dm}$. Es gilt:
+
+      $$\frac{w([[t2]]) - w([[t1]])}{w([[t1]])} = [[num(r, 2)]]$$
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Um [[t2]] Uhr ist der Wasserstand um **(1)** höher als um [[t1]] Uhr; die absolute Änderung des Wasserstands von [[t1]] Uhr bis [[t2]] Uhr beträgt **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - id: a
+              text: $[[num(100 * r, 0)]]\,\%$
+            - id: b
+              text: $[[num(r, 2)]]\,\%$
+            - id: c
+              text: $[[num(100 * r - 100, 0)]]\,\%$
+          correct: a
+        - id: '2'
+          options:
+            - id: a
+              text: $[[num(r * w0, 2)]]\,\text{dm}$
+            - id: b
+              text: $[[num(r * w0 + w0, 2)]]\,\text{dm}$
+            - id: c
+              text: $[[w0]]\,\text{dm}$
+          correct: a
+    points: 1
+    hints:
+      - Der Ausdruck ist die relative Änderung, bezogen auf den Wert um [[t1]] Uhr.
+    solution: Die relative Änderung $[[num(r, 2)]]$ entspricht $[[num(100 * r, 0)]]\,\%$. Absolute Änderung $w([[t2]]) - w([[t1]]) = [[num(r, 2)]] \cdot [[w0]] = [[num(r * w0, 2)]]\,\text{dm}$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 1:b
+        description: Dezimalzahl direkt als Prozent gelesen.
+        hint: $[[num(r, 2)]] = [[num(100 * r, 0)]]\,\%$.
+      - match: 1:c
+        description: Relative Änderung mit Änderungsfaktor verwechselt.
+        hint: Im Zähler steht bereits die Differenz $w([[t2]]) - w([[t1]])$.
+      - match: 2:b
+        description: Neuen Wasserstand statt der Änderung angegeben.
+        hint: Gefragt ist die Differenz, nicht der Wasserstand um [[t2]] Uhr.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Wassertank“ (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am06c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

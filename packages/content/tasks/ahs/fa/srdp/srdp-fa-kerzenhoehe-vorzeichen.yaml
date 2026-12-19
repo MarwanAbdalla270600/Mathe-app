@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-kerzenhoehe-vorzeichen
+version: 1
+status: review
+title: Kerzenhöhe
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_lf07c
+  - lineare-funktion
+  - parameter-deuten
+parameters:
+  ctx:
+    {
+      pick:
+        [
+          {
+            s: 'Eine brennende Kerze, die vor $t$ Stunden angezündet wurde, hat die Höhe $h(t)$.',
+            f: h,
+            a: '<',
+            b: '>',
+            an: 'negativ, weil die Kerze kürzer wird',
+            bn: 'positiv, weil die Kerze zu Beginn eine Höhe hat',
+          },
+          {
+            s: 'Ein Wassertank wird gleichmäßig befüllt. $t$ Minuten nach Beginn enthält er $h(t)$ Liter Wasser; zu Beginn ist er leer.',
+            f: h,
+            a: '>',
+            b: '=',
+            an: 'positiv, weil die Wassermenge zunimmt',
+            bn: 'null, weil der Tank zu Beginn leer ist',
+          },
+          {
+            s: 'Ein Tauchboot taucht gleichmäßig von der Wasseroberfläche ab. $h(t)$ ist seine Höhe (in m) relativ zur Wasseroberfläche $t$ Minuten nach Beginn.',
+            f: h,
+            a: '<',
+            b: '=',
+            an: 'negativ, weil die Höhe abnimmt',
+            bn: 'null, weil das Boot an der Oberfläche startet',
+          },
+          {
+            s: 'Ein Heißluftballon steigt von einer Plattform aus gleichmäßig auf. $h(t)$ ist seine Höhe über dem Boden $t$ Minuten nach dem Start.',
+            f: h,
+            a: '>',
+            b: '>',
+            an: 'positiv, weil die Höhe zunimmt',
+            bn: 'positiv, weil die Plattform über dem Boden liegt',
+          },
+          {
+            s: 'Ein Taucher steigt aus der Tiefe gleichmäßig zur Wasseroberfläche auf. $h(t)$ ist seine Höhe (in m) relativ zur Wasseroberfläche $t$ Sekunden nach Beginn des Aufstiegs.',
+            f: h,
+            a: '>',
+            b: '<',
+            an: 'positiv, weil die Höhe zunimmt',
+            bn: 'negativ, weil er unter der Oberfläche startet',
+          },
+          {
+            s: 'Ein Akku wird gleichmäßig entladen. $h(t)$ ist seine Ladung (in %) $t$ Stunden nach Beginn der Nutzung.',
+            f: h,
+            a: '<',
+            b: '>',
+            an: 'negativ, weil die Ladung abnimmt',
+            bn: 'positiv, weil der Akku zu Beginn geladen ist',
+          },
+        ],
+    }
+  ra: '= ctx.a == "<" ? ">" : "<"'
+  rb: '= ctx.b == "<" ? ">" : "<"'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.3
+    prompt: |-
+      [[ctx.s]] Näherungsweise gilt $h(t) = a \cdot t + b$ mit $a, b \in \mathbb{R}$.
+
+      Kreuzen Sie die zutreffende Aussage über die Vorzeichen von $a$ und $b$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: $a [[ctx.a]] 0$ und $b [[ctx.b]] 0$
+        - id: F1
+          text: $a [[ra]] 0$ und $b [[ctx.b]] 0$
+        - id: F2
+          text: $a [[ctx.a]] 0$ und $b [[rb]] 0$
+        - id: F3
+          text: $a [[ra]] 0$ und $b [[rb]] 0$
+        - id: F4
+          text: $a = 0$ und $b [[ctx.b]] 0$
+      correct:
+        - R1
+    points: 1
+    hints:
+      - $a$ ist die Änderung pro Zeiteinheit, $b$ der Wert zum Zeitpunkt $t = 0$.
+    solution: $a$ ist [[ctx.an]]; $b$ ist [[ctx.bn]].
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Richtung der Änderung falsch gedeutet.
+        hint: $a$ beschreibt, ob der Wert mit der Zeit zu- oder abnimmt.
+      - match: F4
+        description: Konstante Funktion angenommen.
+        hint: Bei $a = 0$ würde sich nichts ändern.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Kerzenhöhe“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_lf07c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

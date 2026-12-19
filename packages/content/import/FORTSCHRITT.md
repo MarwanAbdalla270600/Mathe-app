@@ -4,13 +4,13 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 76 übernommen · 1139 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 86 übernommen · 1129 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
-| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |          0 |    61 |
+| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |          3 |    58 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |          0 |    77 |
-| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          0 |    68 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          2 |    66 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |          0 |    66 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
@@ -19,7 +19,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |          0 |    59 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
-| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          0 |    31 |
+| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          5 |    26 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |          0 |    26 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |          0 |    30 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |          1 |    51 |
@@ -40,9 +40,9 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 6: Radfahren
-- [ ] S. 6: Temperaturverlauf
-- [ ] S. 6: Wassertank
+- [x] S. 6: Radfahren → srdp-an-relative-aenderung-term
+- [x] S. 6: Temperaturverlauf → srdp-an-temperaturverlauf-differenzenquotient
+- [x] S. 6: Wassertank → srdp-an-wassertank-relative-aenderung
 - [ ] S. 7: Differenzenquotient
 - [ ] S. 7: Kontostand
 - [ ] S. 8: Preisunterschied
@@ -206,10 +206,10 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 6: Regeln des Di+erenzierens a)
+- [x] S. 6: Regeln des Differenzierens a) → srdp-an-regeln-des-differenzierens
 - [ ] S. 6: Erste Ableitung a)
 - [ ] S. 6: Ableitungsregeln a)
-- [ ] S. 7: Di+erenzieren a)
+- [x] S. 7: Differenzieren a) → srdp-an-differenzieren-summenregel
 - [ ] S. 7: Graphen von Ableitungsfunktionen a)
 - [ ] S. 8: Eigenschaften einer Polynomfunktion a)
 - [ ] S. 9: Kurvenverlauf a)
@@ -234,7 +234,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### ★
 
 - [ ] S. 21: Leistungskurve c)
-- [ ] S. 22: Ko+ein a)
+- [ ] S. 22: Koffein a)
 - [ ] S. 23: Weltbevölkerung c)
 - [ ] S. 23: Schwimmbecken c)
 - [ ] S. 24: Fressverhalten von Furchenwalen b)
@@ -266,7 +266,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 40: Speerwurf c)
 - [ ] S. 41: Holzfeuchte und Holztrocknung c)
 - [ ] S. 42: Trinkwasser c)
-- [ ] S. 43: Ka+egetränke d)
+- [ ] S. 43: Kaffegetränke d)
 - [ ] S. 43: San Francisco c)
 - [ ] S. 44: Online-Shopping b)
 - [ ] S. 44: Flugzeuge (3) c)
@@ -670,15 +670,15 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 4: Parameter einer linearen Funktion a)
+- [x] S. 4: Parameter einer linearen Funktion a) → srdp-fa-parameter-lineare-funktion
 - [ ] S. 4: Wassermenge in einem Swimmingpool a)
 - [ ] S. 5: Eigenschaften linearer Funktionen
 - [ ] S. 5: Schnittpunkt einer Geraden mit der x-Achse a)
-- [ ] S. 6: Direkte Proportionalität a)
-- [ ] S. 6: Verlauf des Graphen einer linearen Funktion a)
+- [x] S. 6: Direkte Proportionalität a) → srdp-fa-direkte-proportionalitaet-punkt
+- [x] S. 6: Verlauf des Graphen einer linearen Funktion a) → srdp-fa-verlauf-graph-quadranten
 - [ ] S. 7: Futterbedarf a)
-- [ ] S. 7: Lineare Funktion a)
-- [ ] S. 7: Kerzenhöhe a)
+- [x] S. 7: Lineare Funktion a) → srdp-fa-lineare-funktion-differenzenquotient
+- [x] S. 7: Kerzenhöhe a) → srdp-fa-kerzenhoehe-vorzeichen
 - [ ] S. 8: Lineare Zusammenhänge a)
 - [ ] S. 9: Lineare Funktionen a)
 - [ ] S. 9: Funktionsgleichung einer linearen Funktion a)
@@ -701,7 +701,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 - [ ] S. 15: Tauchen im Grundlsee
 - [ ] S. 15: Heizen mit Erdgas
-- [ ] S. 16: KaMeekapseln a)
+- [ ] S. 16: Kaffeekapseln a)
 - [ ] S. 16: Flächenverbauung a)
 - [ ] S. 17: Taxi (2)
 - [ ] S. 18: Wasser (1) b)

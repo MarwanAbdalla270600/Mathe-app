@@ -38,6 +38,8 @@ def load_tasks():
 
 
 def merge(inv, scan):
+    for e in inv:
+        e['titel'] = re.sub(r'(?<=[a-zäöü])[J7M+](?=[a-zäöü])', 'ff', e['titel'])
     old = {key(e): e for e in inv}
     by_title = defaultdict(list)
     for e in inv:

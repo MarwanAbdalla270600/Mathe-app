@@ -36,8 +36,8 @@ def lines(page):
     return out
 
 
-def fix(s):  # Ligaturen, die der Textlayer falsch liefert
-    return s.replace('J', 'ff') if re.search(r'[a-zäöü]J[a-zäöü]', s) else s.replace('7', 'ff') if re.search(r'[a-zäöü]7[a-zäöü]', s) else s
+def fix(s):  # „ff“-Ligatur liefert der Textlayer als J, 7, M oder +
+    return re.sub(r'(?<=[a-zäöü])[J7M+](?=[a-zäöü])', 'ff', s)
 
 
 def scan(pdf, rel):

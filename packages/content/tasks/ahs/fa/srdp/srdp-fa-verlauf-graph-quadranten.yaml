@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-verlauf-graph-quadranten
+version: 1
+status: review
+title: Verlauf des Graphen einer linearen Funktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_lf06b
+  - lineare-funktion
+  - parameter
+parameters:
+  qd:
+    {
+      pick:
+        [
+          { nicht: 1, durch: '2., 3. und 4.', k: '<', d: '<', kn: negativ, dn: negativ },
+          { nicht: 2, durch: '1., 3. und 4.', k: '>', d: '<', kn: positiv, dn: negativ },
+          { nicht: 3, durch: '1., 2. und 4.', k: '<', d: '>', kn: negativ, dn: positiv },
+          { nicht: 4, durch: '1., 2. und 3.', k: '>', d: '>', kn: positiv, dn: positiv },
+        ],
+    }
+  r1: '= qd.k == "<" ? ">" : "<"'
+  r2: '= qd.d == "<" ? ">" : "<"'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.3
+    prompt: |-
+      Gegeben ist eine lineare Funktion $f$ mit $f(x) = k \cdot x + d$ mit $k, d \in \mathbb{R}$ und $d \neq 0$. Die Koordinatenachsen teilen die Ebene in vier Quadranten (1. Quadrant rechts oben, dann gegen den Uhrzeigersinn).
+
+      Für den Graphen von $f$ gilt: Er verläuft **nicht** durch den [[qd.nicht]]. Quadranten, aber durch den [[qd.durch]] Quadranten.
+
+      Kreuzen Sie die zutreffenden Bedingungen für $k$ und $d$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: $k [[qd.k]] 0$ und $d [[qd.d]] 0$
+        - id: F1
+          text: $k [[r1]] 0$ und $d [[qd.d]] 0$
+        - id: F2
+          text: $k [[qd.k]] 0$ und $d [[r2]] 0$
+        - id: F3
+          text: $k [[r1]] 0$ und $d [[r2]] 0$
+        - id: F4
+          text: $k = 0$ und $d [[qd.d]] 0$
+        - id: F5
+          text: $k = 0$ und $d [[r2]] 0$
+      correct:
+        - R1
+    points: 1
+    hints:
+      - $d$ ist der Schnittpunkt mit der $y$-Achse – liegt er oberhalb oder unterhalb von $0$?
+      - Eine Gerade mit $k \neq 0$ verläuft immer durch genau drei Quadranten; bei $k = 0$ nur durch zwei.
+    solution: Der $y$-Achsenabschnitt ist [[qd.dn]] ($d [[qd.d]] 0$). Damit der [[qd.nicht]]. Quadrant ausgelassen wird, muss die Steigung [[qd.kn]] sein ($k [[qd.k]] 0$).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F4
+        description: Waagrechte Gerade gewählt.
+        hint: Eine waagrechte Gerade verläuft nur durch zwei Quadranten.
+      - match: F5
+        description: Waagrechte Gerade gewählt.
+        hint: Eine waagrechte Gerade verläuft nur durch zwei Quadranten.
+      - match: F1
+        description: Vorzeichen der Steigung vertauscht.
+        hint: Skizzieren Sie die Gerade durch $(0 \mid d)$ und prüfen Sie, welche Quadranten sie trifft.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Verlauf des Graphen einer linearen Funktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_lf06b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
