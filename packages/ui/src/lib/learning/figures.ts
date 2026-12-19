@@ -116,7 +116,7 @@ const NODE_H = 28;
                   [x]="(n.parent.x + n.x) / 2"
                   [y]="(n.parent.y + n.y) / 2"
                   [tex]="n.edge"
-                  [pos]="n.x < n.parent.x ? 'w' : n.x > n.parent.x ? 'e' : 'c'"
+                  [pos]="n.x < n.parent.x ? 'nw' : n.x > n.parent.x ? 'ne' : 'c'"
                   [boxed]="n.x === n.parent.x"
                 ></g>
               }
@@ -125,22 +125,26 @@ const NODE_H = 28;
           @for (n of layout().nodes; track $index) {
             @if (n.label) {
               <rect
-                [attr.x]="n.x - nodeW / 2"
+                [attr.x]="n.x - boxW(n.label) / 2"
                 [attr.y]="n.y - nodeH / 2"
-                [attr.width]="nodeW"
+                [attr.width]="boxW(n.label)"
                 [attr.height]="nodeH"
                 rx="4"
                 fill="var(--color-surface)"
                 stroke="var(--color-border-strong)"
               />
-              <text
-                [attr.x]="n.x"
-                [attr.y]="n.y + 4.5"
-                text-anchor="middle"
-                class="fill-fg text-[13px]"
-              >
-                {{ n.label }}
-              </text>
+              @if (isMath(n.label)) {
+                <g mmpSvgLabel [x]="n.x" [y]="n.y" [tex]="n.label.slice(1, -1)" pos="c"></g>
+              } @else {
+                <text
+                  [attr.x]="n.x"
+                  [attr.y]="n.y + 4.5"
+                  text-anchor="middle"
+                  class="fill-fg text-[13px]"
+                >
+                  {{ n.label }}
+                </text>
+              }
             } @else if (n.parent) {
               <circle [attr.cx]="n.x" [attr.cy]="n.y" r="3" fill="var(--color-fg-muted)" />
             }
@@ -157,11 +161,25 @@ export class TreeDiagram {
   readonly root = input.required<TreeNode>();
   readonly description = input.required<string>();
   readonly caption = input<string>();
-  protected readonly nodeW = NODE_W;
   protected readonly nodeH = NODE_H;
+  /** Breite eines Knotens aus seiner Beschriftung */
+  protected boxW = (label: string | undefined): number =>
+    !label || this.isMath(label)
+      ? NODE_W
+      : Math.min(220, Math.max(NODE_W, Math.round(label.length * 7.2 + 16)));
+  /** Knotenbeschriftung in `$…$` wird als Formel gesetzt (z. B. `$\\overline{S}$`) */
+  protected isMath = (label: string): boolean =>
+    label.length > 2 && label.startsWith('$') && label.endsWith('$');
 
   protected readonly layout = computed(() => {
     const nodes: PlacedNode[] = [];
+    let widest = 0;
+    const leaves = (n: TreeNode): void => {
+      if (!n.children?.length) widest = Math.max(widest, this.boxW(n.label));
+      else n.children.forEach(leaves);
+    };
+    leaves(this.root());
+    const leafW = Math.max(TREE_LEAF, widest + 16);
     let leaf = 0;
     let depth = 0;
     const place = (n: TreeNode, level: number, parent?: PlacedNode): PlacedNode => {
@@ -170,7 +188,7 @@ export class TreeDiagram {
       if (parent) me.parent = parent;
       nodes.push(me);
       const kids = n.children ?? [];
-      if (kids.length === 0) me.x = TREE_LEAF / 2 + leaf++ * TREE_LEAF;
+      if (kids.length === 0) me.x = leafW / 2 + leaf++ * leafW;
       else {
         const xs = kids.map((k) => place(k, level + 1, me).x);
         me.x = (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -184,7 +202,7 @@ export class TreeDiagram {
     // Kinder wurden vor dem Elternknoten platziert – parent-Referenzen zeigen auf dieselben Objekte
     return {
       nodes,
-      width: Math.max(leaf * TREE_LEAF, 2 * TREE_LEAF),
+      width: Math.max(leaf * leafW, 2 * leafW),
       height: 24 + depth * TREE_LEVEL + NODE_H,
     };
   });
