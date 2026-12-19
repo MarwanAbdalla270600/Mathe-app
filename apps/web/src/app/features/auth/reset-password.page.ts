@@ -1,35 +1,34 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Button, FormField, Input } from '@mmp/ui';
+import { Button, FormField, Input, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthLayout } from './auth-layout';
 
 @Component({
   selector: 'mmp-reset-password-page',
-  imports: [ReactiveFormsModule, RouterLink, AuthLayout, Button, FormField, Input],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, AuthLayout, Button, FormField, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <mmp-auth-layout heading="Neues Passwort festlegen">
+    <mmp-auth-layout [heading]="'auth.reset.heading' | t">
       @if (!token() || error() === 'INVALID') {
-        <p role="alert">Der Link ist ungültig oder abgelaufen.</p>
-        <a routerLink="/passwort-vergessen" class="mt-3 inline-block text-primary underline"
-          >Neuen Link anfordern</a
-        >
+        <p role="alert">{{ 'auth.reset.invalid' | t }}</p>
+        <a routerLink="/passwort-vergessen" class="mt-3 inline-block text-primary underline">{{
+          'auth.reset.requestNew' | t
+        }}</a>
       } @else if (done()) {
         <p role="status">
-          Dein Passwort wurde geändert. Aus Sicherheitsgründen wurdest du auf allen Geräten
-          abgemeldet.
+          {{ 'auth.reset.done' | t }}
         </p>
-        <a routerLink="/anmelden" mmpButton class="mt-4">Jetzt anmelden</a>
+        <a routerLink="/anmelden" mmpButton class="mt-4">{{ 'auth.reset.signIn' | t }}</a>
       } @else {
         <form [formGroup]="form" (ngSubmit)="submit()" class="grid gap-4" novalidate>
           @if (error()) {
             <p class="rounded-md bg-danger-soft p-3 text-sm text-danger" role="alert">
-              {{ error() }}
+              {{ error()! | t }}
             </p>
           }
-          <mmp-form-field label="Neues Passwort" hint="Mindestens 10 Zeichen.">
+          <mmp-form-field [label]="'auth.reset.password' | t" [hint]="'auth.reset.hint' | t">
             <input
               mmpInput
               type="password"
@@ -39,7 +38,7 @@ import { AuthLayout } from './auth-layout';
             />
           </mmp-form-field>
           <button mmpButton type="submit" [loading]="busy()" [block]="true">
-            Passwort speichern
+            {{ 'auth.reset.save' | t }}
           </button>
         </form>
       }
@@ -57,12 +56,11 @@ export class ResetPasswordPage {
   protected readonly error = signal<string | null>(null);
 
   protected async submit(): Promise<void> {
-    if (this.form.invalid)
-      return this.error.set('Das Passwort muss mindestens 10 Zeichen lang sein.');
+    if (this.form.invalid) return this.error.set('auth.err.passwordLength');
     this.busy.set(true);
     const error = await this.auth.resetPassword(this.token()!, this.form.getRawValue().password);
     this.busy.set(false);
-    if (error) this.error.set(error.includes('ungültig') ? 'INVALID' : error);
+    if (error) this.error.set(error === 'auth.err.INVALID_TOKEN' ? 'INVALID' : error);
     else this.done.set(true);
   }
 }

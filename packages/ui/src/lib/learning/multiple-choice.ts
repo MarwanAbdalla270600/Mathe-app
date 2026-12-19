@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model, inject } from '@angular/core';
 import { markdownToPlainText } from './markdown';
 import { MarkdownMath } from './math-render';
 import {
@@ -8,6 +8,7 @@ import {
   feedbackLabel,
 } from './answer-feedback';
 import { uniqueId } from '../util/cx';
+import { TranslatePipe, I18n } from '../i18n/i18n';
 
 /**
  * Multiple Choice im SRDP-Format („1 aus 6“ = Radio-Buttons, „2 aus 5“ = Checkboxen).
@@ -15,7 +16,7 @@ import { uniqueId } from '../util/cx';
  */
 @Component({
   selector: 'mmp-multiple-choice',
-  imports: [MarkdownMath],
+  imports: [TranslatePipe, MarkdownMath],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <fieldset>
@@ -26,7 +27,7 @@ import { uniqueId } from '../util/cx';
             ? 'Kreuzen Sie die zutreffende Aussage an.'
             : 'Kreuzen Sie die ' + selectWord() + ' zutreffenden Aussagen an.'
         }}
-        {{ selected().length }} von {{ select() }} ausgewählt.
+        {{ 'ui.mc.selected' | t: { count: selected().length, total: select() } }}
       </legend>
       <ul class="space-y-2">
         @for (option of options(); track option.id) {
@@ -60,6 +61,7 @@ import { uniqueId } from '../util/cx';
   `,
 })
 export class MultipleChoice {
+  protected readonly i18n = inject(I18n);
   readonly options = input.required<readonly ChoiceOption[]>();
   readonly select = input(1);
   readonly disabled = input(false);
@@ -76,7 +78,7 @@ export class MultipleChoice {
   /** Zugänglicher Name: Klartext der Option (MathML zählt in Chrome nicht zum Namen) plus Rückmeldung */
   protected optionLabel(text: string, fb: OptionFeedback | null): string {
     const plain = markdownToPlainText(text);
-    return fb ? `${plain} – ${feedbackLabel(fb)}` : plain;
+    return fb ? `${plain} – ${this.i18n.t(feedbackLabel(fb))}` : plain;
   }
 
   protected toggle(id: string): void {

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, inject } from '@angular/core';
+import { I18n } from '../i18n/i18n';
 
 export interface BarDatum {
   readonly label: string;
@@ -63,6 +64,7 @@ export interface BarDatum {
   `,
 })
 export class BarChart {
+  private readonly i18n = inject(I18n);
   readonly data = input.required<readonly BarDatum[]>();
   readonly description = input.required<string>();
   readonly caption = input<string>();
@@ -89,7 +91,7 @@ export class BarChart {
     [0, 0.5, 1].map((f) => ({
       value: f,
       y: this.h - 24 - f * (this.h - 40),
-      text: (this.max() * f).toLocaleString('de-AT', { maximumFractionDigits: 3 }),
+      text: this.i18n.number(this.max() * f, { maximumFractionDigits: 3 }),
     })),
   );
 }
@@ -140,6 +142,7 @@ export interface SeriesPoint {
   host: { class: 'block' },
 })
 export class ProgressChart {
+  private readonly i18n = inject(I18n);
   readonly series = input.required<readonly SeriesPoint[]>();
   readonly description = input.required<string>();
   protected readonly w = 480;
@@ -151,7 +154,7 @@ export class ProgressChart {
     return s.map((p, i) => ({
       x: 34 + i * step,
       y: this.y(Math.max(0, Math.min(1, p.value))),
-      title: `${new Date(p.date).toLocaleDateString('de-AT')}: ${Math.round(p.value * 100)} %`,
+      title: `${this.i18n.date(p.date)}: ${Math.round(p.value * 100)} %`,
     }));
   });
   protected readonly path = computed(() =>
@@ -203,9 +206,10 @@ export class ProgressChart {
   `,
 })
 export class DataTable {
+  private readonly i18n = inject(I18n);
   readonly columns = input.required<readonly string[]>();
   readonly rows = input.required<readonly (readonly (string | number)[])[]>();
   readonly caption = input<string>();
   protected format = (v: string | number): string =>
-    typeof v === 'number' ? v.toLocaleString('de-AT', { maximumFractionDigits: 4 }) : v;
+    typeof v === 'number' ? v.toLocaleString(this.i18n.locale(), { maximumFractionDigits: 4 }) : v;
 }

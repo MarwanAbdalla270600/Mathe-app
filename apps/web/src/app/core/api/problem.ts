@@ -1,13 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import type { ProblemDetails } from '@mmp/contracts';
 
-/** Liest eine verständliche Fehlermeldung aus einer RFC-9457-Antwort (oder liefert einen Standardtext). */
-export const problemMessage = (
-  error: unknown,
-  fallback = 'Etwas ist schiefgelaufen. Bitte versuche es noch einmal.',
-): string => {
+/**
+ * Liest eine verständliche Fehlermeldung aus einer RFC-9457-Antwort (Text des Servers) oder
+ * liefert einen Übersetzungsschlüssel. Anzeige immer über `| t` bzw. `i18n.t()`.
+ */
+export const problemMessage = (error: unknown, fallback = 'error.generic'): string => {
   if (error instanceof HttpErrorResponse) {
-    if (error.status === 0) return 'Keine Verbindung zum Server. Bist du online?';
+    if (error.status === 0) return 'error.offline';
     const body = error.error as Partial<ProblemDetails> | null;
     if (body?.errors?.length) return body.errors.map((e) => e.message).join(' ');
     if (body?.title) return body.title;

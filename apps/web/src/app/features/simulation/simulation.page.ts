@@ -10,7 +10,16 @@ import {
   signal,
 } from '@angular/core';
 import type { AnswerInputDto, SimulationDto } from '@mmp/contracts';
-import { Button, Dialog, MarkdownMath, Skeleton, TaskCard, Timer, ToastService } from '@mmp/ui';
+import {
+  Button,
+  Dialog,
+  MarkdownMath,
+  Skeleton,
+  TaskCard,
+  Timer,
+  ToastService,
+  TranslatePipe,
+} from '@mmp/ui';
 import { AssessmentApi, type SelfAssessment } from '../../core/api/assessment-api';
 import { FigureView } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
@@ -23,6 +32,7 @@ const AUTOSAVE_MS = 3000;
 @Component({
   selector: 'mmp-simulation-page',
   imports: [
+    TranslatePipe,
     Button,
     Dialog,
     MarkdownMath,
@@ -46,13 +56,13 @@ const AUTOSAVE_MS = 3000;
           class="sticky top-0 z-10 -mx-4 mb-4 flex items-center gap-4 border-b border-border bg-bg/95 px-4 py-2 backdrop-blur"
         >
           <p class="font-semibold">{{ s.blueprint.title }}</p>
-          <span class="text-sm text-fg-muted" aria-live="polite">{{ saveState() }}</span>
+          <span class="text-sm text-fg-muted" aria-live="polite">{{ saveState() | t }}</span>
           <mmp-timer class="ml-auto" [deadline]="localDeadline()" (expired)="submit(true)" />
-          <button mmpButton (click)="confirmOpen.set(true)">Abgeben</button>
+          <button mmpButton (click)="confirmOpen.set(true)">{{ 'sim.submit' | t }}</button>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-[14rem_1fr]">
-          <nav aria-label="Aufgaben" class="lg:sticky lg:top-20 lg:self-start">
+          <nav [attr.aria-label]="'sim.tasks' | t" class="lg:sticky lg:top-20 lg:self-start">
             <ol class="grid grid-cols-6 gap-2 lg:grid-cols-4">
               @for (item of s.items; track item.task.id; let i = $index) {
                 <li>
@@ -68,9 +78,8 @@ const AUTOSAVE_MS = 3000;
                     "
                     [attr.aria-current]="i === index() ? 'step' : null"
                     [attr.aria-label]="
-                      'Aufgabe ' +
-                      (i + 1) +
-                      (isAnswered(item.task.id) ? ', beantwortet' : ', offen')
+                      (isAnswered(item.task.id) ? 'sim.navAnswered' : 'sim.navOpen')
+                        | t: { n: i + 1 }
                     "
                     (click)="index.set(i)"
                   >
@@ -80,13 +89,13 @@ const AUTOSAVE_MS = 3000;
               }
             </ol>
             <p class="mt-3 text-sm text-fg-muted">
-              {{ answeredCount() }} von {{ subtaskCount() }} Teilaufgaben beantwortet
+              {{ 'sim.answered' | t: { answered: answeredCount(), total: subtaskCount() } }}
             </p>
           </nav>
 
           @if (current(); as item) {
             <mmp-task-card
-              [heading]="'Aufgabe ' + (index() + 1) + ': ' + item.task.title"
+              [heading]="'sim.taskHeading' | t: { n: index() + 1, title: item.task.title }"
               [area]="areaOf(item.task.competenceCodes[0])"
               [competences]="item.task.competenceCodes"
               [difficulty]="item.task.difficulty"
@@ -128,35 +137,36 @@ const AUTOSAVE_MS = 3000;
                   [disabled]="index() === 0"
                   (click)="index.set(index() - 1)"
                 >
-                  Zurück
+                  {{ 'common.back' | t }}
                 </button>
                 @if (index() + 1 < s.items.length) {
                   <button mmpButton variant="secondary" (click)="index.set(index() + 1)">
-                    Weiter
+                    {{ 'common.continue' | t }}
                   </button>
                 } @else {
-                  <button mmpButton (click)="confirmOpen.set(true)">Abgeben</button>
+                  <button mmpButton (click)="confirmOpen.set(true)">{{ 'sim.submit' | t }}</button>
                 }
               </div>
             </mmp-task-card>
           }
         </div>
 
-        <mmp-dialog heading="Simulation abgeben?" [(open)]="confirmOpen">
+        <mmp-dialog [heading]="'sim.confirm' | t" [(open)]="confirmOpen">
           <p>
-            Du hast {{ answeredCount() }} von {{ subtaskCount() }} Teilaufgaben beantwortet. Nach
-            der Abgabe kannst du nichts mehr ändern.
+            {{ 'sim.confirmText' | t: { answered: answeredCount(), total: subtaskCount() } }}
           </p>
           <div class="mt-4 flex justify-end gap-2">
             <button mmpButton variant="ghost" (click)="confirmOpen.set(false)">
-              Weiterarbeiten
+              {{ 'sim.keepWorking' | t }}
             </button>
-            <button mmpButton [loading]="submitting()" (click)="submit(false)">Abgeben</button>
+            <button mmpButton [loading]="submitting()" (click)="submit(false)">
+              {{ 'sim.submit' | t }}
+            </button>
           </div>
         </mmp-dialog>
       }
     } @else if (loadError()) {
-      <p class="text-danger" role="alert">Die Simulation konnte nicht geladen werden.</p>
+      <p class="text-danger" role="alert">{{ 'sim.loadError' | t }}</p>
     } @else {
       <div aria-busy="true" class="space-y-3">
         <mmp-skeleton height="3rem" /><mmp-skeleton height="24rem" />
@@ -209,7 +219,7 @@ export class SimulationPage {
     if (!value) return;
     this.answers.update((a) => ({ ...a, [key]: value }));
     this.dirty.add(key);
-    this.saveState.set('Ungespeicherte Änderungen');
+    this.saveState.set('sim.unsaved');
     if (this.saveTimer) clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => void this.flush(), AUTOSAVE_MS);
   }
@@ -222,8 +232,7 @@ export class SimulationPage {
       const result = await this.api.submit(s.id, this.answers());
       this.confirmOpen.set(false);
       this.sim.set(result);
-      if (auto)
-        this.toast.show('Die Zeit ist abgelaufen – deine Simulation wurde abgegeben.', 'info');
+      if (auto) this.toast.show('sim.timeUp', 'info');
       globalThis.scrollTo?.({ top: 0 });
     } catch {
       // Abgabe nach Ablauf o. Ä.: Server-Stand übernehmen
@@ -256,20 +265,17 @@ export class SimulationPage {
     const keys = [...this.dirty];
     this.dirty.clear();
     const changed = Object.fromEntries(keys.map((k) => [k, this.answers()[k]!]));
-    this.saveState.set('Speichert …');
+    this.saveState.set('sim.saving');
     try {
       this.revision = (await this.api.save(s.id, this.revision, changed)).revision;
-      this.saveState.set('Gespeichert');
+      this.saveState.set('sim.saved');
     } catch (e) {
       if (e instanceof HttpErrorResponse && e.status === 409) {
-        this.toast.show(
-          'Die Simulation wurde auf einem anderen Gerät geändert. Der aktuelle Stand wurde geladen.',
-          'info',
-        );
+        this.toast.show('sim.conflict', 'info');
         await this.load(s.id);
       } else {
         keys.forEach((k) => this.dirty.add(k));
-        this.saveState.set('Offline – wird erneut versucht');
+        this.saveState.set('sim.offline');
         this.saveTimer = setTimeout(() => void this.flush(), AUTOSAVE_MS * 5);
       }
     }

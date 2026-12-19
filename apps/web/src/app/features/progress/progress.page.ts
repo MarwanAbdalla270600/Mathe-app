@@ -1,35 +1,44 @@
 import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
 import { Router } from '@angular/router';
-import { type AreaCode, Card, CompetenceHeatmap, type HeatmapCell, Skeleton } from '@mmp/ui';
+import {
+  type AreaCode,
+  Card,
+  CompetenceHeatmap,
+  type HeatmapCell,
+  Skeleton,
+  I18n,
+  TranslatePipe,
+} from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 
 /** Alle Grundkompetenzen mit Beherrschung, Unsicherheit und nächster Wiederholung. */
 @Component({
   selector: 'mmp-progress-page',
-  imports: [Card, CompetenceHeatmap, Skeleton],
+  imports: [TranslatePipe, Card, CompetenceHeatmap, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="text-2xl font-bold tracking-tight">Fortschritt</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{{ 'title.progress' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">
-      Die Beherrschung schätzt, wie wahrscheinlich du eine mittelschwere Aufgabe zu dieser Kompetenz
-      löst. Mit wenigen Antworten ist der Wert noch unsicher. Wähle eine Kachel, um gezielt zu üben.
+      {{ 'progress.lead' | t }}
     </p>
     @if (data.value(); as d) {
-      <mmp-card class="mt-6" heading="Kompetenz-Übersicht">
+      <mmp-card class="mt-6" [heading]="'progress.overview' | t">
         <mmp-competence-heatmap [cells]="cells()" (selectCompetence)="practice($event)" />
       </mmp-card>
-      <mmp-card class="mt-6" heading="Details">
+      <mmp-card class="mt-6" [heading]="'progress.details' | t">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
             <caption class="sr-only">
-              Beherrschung pro Grundkompetenz
+              {{
+                'progress.caption' | t
+              }}
             </caption>
             <thead class="border-b border-border text-fg-muted">
               <tr>
-                <th class="py-2">Kompetenz</th>
-                <th>Beherrschung</th>
-                <th>Gelöst</th>
-                <th>Wiederholung</th>
+                <th class="py-2">{{ 'progress.col.competence' | t }}</th>
+                <th>{{ 'progress.col.mastery' | t }}</th>
+                <th>{{ 'progress.col.solved' | t }}</th>
+                <th>{{ 'progress.col.review' | t }}</th>
               </tr>
             </thead>
             <tbody>
@@ -42,7 +51,7 @@ import { AnalyticsApi } from '../../core/api/analytics-api';
                   <td>
                     {{ pct(c.mastery!) }}
                     @if (c.uncertain) {
-                      <span class="text-fg-muted"> (wenig Daten)</span>
+                      <span class="text-fg-muted"> ({{ 'progress.fewData' | t }})</span>
                     }
                   </td>
                   <td>{{ c.correct }} / {{ c.attempts }}</td>
@@ -50,7 +59,7 @@ import { AnalyticsApi } from '../../core/api/analytics-api';
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="4" class="py-3 text-fg-muted">Noch keine Kompetenz geübt.</td>
+                  <td colspan="4" class="py-3 text-fg-muted">{{ 'progress.none' | t }}</td>
                 </tr>
               }
             </tbody>
@@ -63,6 +72,7 @@ import { AnalyticsApi } from '../../core/api/analytics-api';
   `,
 })
 export class ProgressPage {
+  protected readonly i18n = inject(I18n);
   private readonly api = inject(AnalyticsApi);
   private readonly router = inject(Router);
   protected readonly data = resource({ loader: () => this.api.dashboard() });
@@ -88,7 +98,7 @@ export class ProgressPage {
   protected date(iso: string): string {
     const d = new Date(iso);
     return d <= new Date()
-      ? 'fällig'
-      : d.toLocaleDateString('de-AT', { day: 'numeric', month: 'short' });
+      ? this.i18n.t('progress.due')
+      : this.i18n.date(d, { day: 'numeric', month: 'short' });
   }
 }

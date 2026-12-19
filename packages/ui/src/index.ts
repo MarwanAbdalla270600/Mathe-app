@@ -23,3 +23,4 @@ export * from './lib/learning/multiple-choice';
 export * from './lib/learning/task-card';
 export * from './lib/learning/timer';
 export * from './lib/util/cx';
+export * from './lib/i18n/i18n';

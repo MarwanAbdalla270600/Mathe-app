@@ -3,6 +3,7 @@ import { markdownToPlainText } from './markdown';
 import { MarkdownMath } from './math-render';
 import { type ChoiceOption, type OptionFeedback, feedbackClass } from './answer-feedback';
 import { uniqueId } from '../util/cx';
+import { TranslatePipe } from '../i18n/i18n';
 
 export interface Gap {
   readonly id: string;
@@ -15,13 +16,13 @@ export interface Gap {
  */
 @Component({
   selector: 'mmp-gap-fill',
-  imports: [MarkdownMath],
+  imports: [TranslatePipe, MarkdownMath],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid gap-4 sm:grid-cols-2">
       @for (gap of gaps(); track gap.id; let gi = $index) {
         <fieldset class="rounded-md border border-border p-3">
-          <legend class="px-1 text-sm font-semibold">Lücke ({{ gi + 1 }})</legend>
+          <legend class="px-1 text-sm font-semibold">{{ 'ui.gap' | t: { n: gi + 1 } }}</legend>
           <div class="space-y-2">
             @for (option of gap.options; track option.id) {
               @let fb = feedback()?.[gap.id + ':' + option.id] ?? null;

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Injectable, inject, signal } from '@angular/core';
+import { TranslatePipe } from '../i18n/i18n';
 
 export type ToastTone = 'info' | 'success' | 'error';
 export interface Toast {
@@ -27,6 +28,7 @@ export class ToastService {
 /** Einmal im App-Root platzieren. Wird per `aria-live` vorgelesen. */
 @Component({
   selector: 'mmp-toast-host',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -45,9 +47,9 @@ export class ToastService {
           "
           [attr.role]="toast.tone === 'error' ? 'alert' : 'status'"
         >
-          <p class="flex-1 text-sm">{{ toast.message }}</p>
+          <p class="flex-1 text-sm">{{ toast.message | t }}</p>
           <button type="button" class="text-sm underline" (click)="service.dismiss(toast.id)">
-            Schließen
+            {{ 'ui.close' | t }}
           </button>
         </div>
       }

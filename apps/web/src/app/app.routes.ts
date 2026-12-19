@@ -16,78 +16,78 @@ export const routes: Routes = [
     pathMatch: 'full',
     canMatch: [signedIn],
     canActivate: [learnerGuard],
-    title: 'Übersicht · MatheMaturaPilot',
+    title: 'title.dashboard',
     loadComponent: () => import('./features/dashboard/dashboard.page').then((m) => m.DashboardPage),
   },
   {
     path: '',
     pathMatch: 'full',
-    title: 'MatheMaturaPilot',
+    title: 'title.home',
     loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage),
   },
 
   {
     path: 'anmelden',
-    title: 'Anmelden',
+    title: 'title.login',
     canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login.page').then((m) => m.LoginPage),
   },
   {
     path: 'registrieren',
-    title: 'Registrieren',
+    title: 'title.register',
     canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/register.page').then((m) => m.RegisterPage),
   },
   {
     path: 'passwort-vergessen',
-    title: 'Passwort vergessen',
+    title: 'title.forgot',
     loadComponent: () =>
       import('./features/auth/forgot-password.page').then((m) => m.ForgotPasswordPage),
   },
   {
     path: 'passwort-zuruecksetzen',
-    title: 'Neues Passwort',
+    title: 'title.reset',
     loadComponent: () =>
       import('./features/auth/reset-password.page').then((m) => m.ResetPasswordPage),
   },
   {
     path: 'email-bestaetigt',
-    title: 'E-Mail bestätigt',
+    title: 'title.verified',
     loadComponent: () =>
       import('./features/auth/email-verified.page').then((m) => m.EmailVerifiedPage),
   },
 
   {
     path: 'profil/einrichten',
-    title: 'Profil einrichten',
+    title: 'title.onboarding',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/onboarding/onboarding.page').then((m) => m.OnboardingPage),
   },
   {
     path: 'profil',
-    title: 'Profil',
+    title: 'title.profile',
     canActivate: [authGuard],
     loadComponent: () => import('./features/profile/profile.page').then((m) => m.ProfilePage),
   },
 
   {
     path: 'lernen',
-    title: 'Lernen',
+    title: 'title.learn',
     canActivate: [learnerGuard],
     loadComponent: () => import('./features/learn/learn.page').then((m) => m.LearnPage),
   },
 
   {
     path: 'ueben',
-    title: 'Üben',
+    title: 'title.practice',
     canActivate: [learnerGuard],
     loadComponent: () =>
       import('./features/practice/practice-start.page').then((m) => m.PracticeStartPage),
   },
   {
     path: 'ueben/sitzung/:id',
-    title: 'Übung',
+    title: 'title.session',
     canActivate: [learnerGuard],
     loadComponent: () =>
       import('./features/practice/practice-session.page').then((m) => m.PracticeSessionPage),
@@ -95,14 +95,14 @@ export const routes: Routes = [
 
   {
     path: 'simulation',
-    title: 'Prüfungssimulation',
+    title: 'title.simulations',
     canActivate: [learnerGuard],
     loadComponent: () =>
       import('./features/simulation/simulation-list.page').then((m) => m.SimulationListPage),
   },
   {
     path: 'simulation/:id',
-    title: 'Simulation',
+    title: 'title.simulation',
     canActivate: [learnerGuard],
     loadComponent: () =>
       import('./features/simulation/simulation.page').then((m) => m.SimulationPage),
@@ -110,54 +110,54 @@ export const routes: Routes = [
 
   {
     path: 'fortschritt',
-    title: 'Fortschritt',
+    title: 'title.progress',
     canActivate: [learnerGuard],
     loadComponent: () => import('./features/progress/progress.page').then((m) => m.ProgressPage),
   },
   {
     path: 'lernplan',
-    title: 'Lernplan',
+    title: 'title.plan',
     canActivate: [learnerGuard],
     loadComponent: () => import('./features/progress/study-plan.page').then((m) => m.StudyPlanPage),
   },
 
   {
     path: 'redaktion',
-    title: 'Redaktion',
+    title: 'title.editor',
     canActivate: [permissionGuard('content:review')],
     loadComponent: () => import('./features/editor/editor-list.page').then((m) => m.EditorListPage),
   },
   {
     path: 'redaktion/:id',
-    title: 'Aufgabe prüfen',
+    title: 'title.editorTask',
     canActivate: [permissionGuard('content:review')],
     loadComponent: () => import('./features/editor/editor-task.page').then((m) => m.EditorTaskPage),
   },
 
   {
     path: 'datenschutz',
-    title: 'Datenschutz',
+    title: 'title.privacy',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.PrivacyPage),
   },
   {
     path: 'impressum',
-    title: 'Impressum',
+    title: 'title.imprint',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.ImprintPage),
   },
   {
     path: 'barrierefreiheit',
-    title: 'Barrierefreiheit',
+    title: 'title.a11y',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.AccessibilityPage),
   },
   {
     path: 'nutzungsbedingungen',
-    title: 'Nutzungsbedingungen',
+    title: 'title.terms',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.TermsPage),
   },
 
   {
     path: '**',
-    title: 'Seite nicht gefunden',
+    title: 'title.notFound',
     loadComponent: () => import('./features/not-found.page').then((m) => m.NotFoundPage),
   },
 ];

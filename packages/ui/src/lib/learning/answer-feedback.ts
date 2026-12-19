@@ -15,11 +15,12 @@ export const feedbackClass = (fb: OptionFeedback): string =>
         ? 'border-warning bg-warning-soft'
         : 'border-border hover:border-border-strong';
 
+/** Übersetzungsschlüssel der Rückmeldung */
 export const feedbackLabel = (fb: OptionFeedback): string =>
   fb === 'correct'
-    ? 'richtig'
+    ? 'ui.feedback.correct'
     : fb === 'incorrect'
-      ? 'falsch'
+      ? 'ui.feedback.incorrect'
       : fb === 'missed'
-        ? 'wäre richtig gewesen'
+        ? 'ui.feedback.missed'
         : '';

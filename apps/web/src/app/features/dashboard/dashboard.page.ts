@@ -9,6 +9,8 @@ import {
   ProgressBar,
   ProgressRing,
   Skeleton,
+  I18n,
+  TranslatePipe,
 } from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 import { AuthService } from '../../core/auth/auth.service';
@@ -20,6 +22,7 @@ import { RecommendationList } from './recommendation-list';
 @Component({
   selector: 'mmp-dashboard-page',
   imports: [
+    TranslatePipe,
     RouterLink,
     AreaBadge,
     BarChart,
@@ -33,22 +36,27 @@ import { RecommendationList } from './recommendation-list';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="text-2xl font-bold tracking-tight">Servus, {{ auth.me()?.name }}!</h1>
+    <h1 class="text-2xl font-bold tracking-tight">
+      {{ 'dashboard.hello' | t: { name: auth.me()?.name ?? '' } }}
+    </h1>
 
     @if (!isLearner()) {
-      <mmp-card class="mt-6" heading="Los geht's">
+      <mmp-card class="mt-6" [heading]="'dashboard.start' | t">
         <div class="flex flex-wrap gap-3">
-          <a routerLink="/lernen" mmpButton>Lehrplan ansehen</a>
+          <a routerLink="/lernen" mmpButton>{{ 'dashboard.curriculum' | t }}</a>
           @if (auth.can('content:review')) {
-            <a routerLink="/redaktion" mmpButton variant="secondary">Redaktion</a>
+            <a routerLink="/redaktion" mmpButton variant="secondary">{{ 'title.editor' | t }}</a>
           }
         </div>
       </mmp-card>
     } @else if (dashboard.value(); as d) {
       <div class="mt-6 grid gap-6 lg:grid-cols-3">
-        <mmp-card heading="Matura-Bereitschaft" class="lg:col-span-1">
+        <mmp-card [heading]="'dashboard.readiness' | t" class="lg:col-span-1">
           <div class="flex flex-col items-center">
-            <mmp-progress-ring [value]="100 * d.readiness.overall" label="Matura-Bereitschaft" />
+            <mmp-progress-ring
+              [value]="100 * d.readiness.overall"
+              [label]="'dashboard.readiness' | t"
+            />
           </div>
           <ul class="mt-4 space-y-1 text-sm text-fg-muted">
             @for (e of d.readiness.explanation; track $index) {
@@ -62,47 +70,58 @@ import { RecommendationList } from './recommendation-list';
                 <mmp-progress-bar
                   class="flex-1"
                   [value]="100 * a.value"
-                  [label]="a.area + ': ' + a.practiced + ' von ' + a.total + ' geübt'"
+                  [label]="
+                    'dashboard.areaPracticed'
+                      | t: { area: a.area, practiced: a.practiced, total: a.total }
+                  "
                 />
               </div>
             }
           </div>
         </mmp-card>
 
-        <mmp-card heading="Deine nächsten Schritte" class="lg:col-span-2">
+        <mmp-card [heading]="'dashboard.nextSteps' | t" class="lg:col-span-2">
           @if (recommendations.value(); as recs) {
             <mmp-recommendation-list [items]="recs" />
           } @else {
             <mmp-skeleton height="8rem" />
           }
           <div class="mt-4 flex flex-wrap gap-3">
-            <a routerLink="/ueben" mmpButton>Üben</a>
-            <a routerLink="/lernplan" mmpButton variant="secondary">Mein Lernplan</a>
-            <a routerLink="/fortschritt" mmpButton variant="ghost">Alle Kompetenzen</a>
+            <a routerLink="/ueben" mmpButton>{{ 'title.practice' | t }}</a>
+            <a routerLink="/lernplan" mmpButton variant="secondary">{{ 'dashboard.myPlan' | t }}</a>
+            <a routerLink="/fortschritt" mmpButton variant="ghost">{{
+              'dashboard.allCompetences' | t
+            }}</a>
           </div>
         </mmp-card>
       </div>
 
       <mmp-engagement-card class="mt-6 block" />
 
-      <mmp-card class="mt-6" heading="Aktivität der letzten 14 Tage">
+      <mmp-card class="mt-6" [heading]="'dashboard.activity' | t">
         <p class="mb-3 text-sm text-fg-muted">
-          {{ d.totals.answers }} Antworten in 30 Tagen, davon {{ d.totals.correct }} richtig · an
-          {{ d.totals.activeDays }} Tagen aktiv
+          {{
+            'dashboard.totals'
+              | t
+                : {
+                    answers: d.totals.answers,
+                    correct: d.totals.correct,
+                    days: d.totals.activeDays,
+                  }
+          }}
         </p>
         <mmp-bar-chart
           [data]="activity()"
-          description="Anzahl der beantworteten Teilaufgaben pro Tag in den letzten 14 Tagen"
+          [description]="'dashboard.activityChart' | t"
           color="var(--color-primary)"
         />
       </mmp-card>
     } @else if (dashboard.error()) {
-      <mmp-card class="mt-6" heading="Los geht's">
+      <mmp-card class="mt-6" [heading]="'dashboard.start' | t">
         <p class="text-fg-muted">
-          Dein Fortschritt erscheint hier, sobald du dein Profil vervollständigt und erste Aufgaben
-          gelöst hast.
+          {{ 'dashboard.empty' | t }}
         </p>
-        <a routerLink="/ueben" mmpButton class="mt-3">Erste Übung starten</a>
+        <a routerLink="/ueben" mmpButton class="mt-3">{{ 'dashboard.firstPractice' | t }}</a>
       </mmp-card>
     } @else {
       <div class="mt-6 grid gap-6 lg:grid-cols-3" aria-busy="true">
@@ -112,6 +131,7 @@ import { RecommendationList } from './recommendation-list';
   `,
 })
 export class DashboardPage {
+  protected readonly i18n = inject(I18n);
   protected readonly auth = inject(AuthService);
   private readonly api = inject(AnalyticsApi);
   protected readonly isLearner = computed(() => this.auth.me()?.role === 'student');
@@ -126,7 +146,7 @@ export class DashboardPage {
 
   protected readonly activity = computed(() =>
     (this.dashboard.value()?.activity ?? []).slice(-14).map((a) => ({
-      label: new Date(a.day).toLocaleDateString('de-AT', { day: 'numeric', month: 'numeric' }),
+      label: this.i18n.date(a.day, { day: 'numeric', month: 'numeric' }),
       value: a.answers,
     })),
   );

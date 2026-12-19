@@ -8,23 +8,22 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { maturaExamFor } from '@mmp/domain';
-import { AreaBadge, type AreaCode, Badge, Card, Skeleton } from '@mmp/ui';
+import { AreaBadge, type AreaCode, Badge, Card, Skeleton, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../../core/auth/auth.service';
 import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
 
 /** Themenübersicht nach Lehrplan: Inhaltsbereich → Kapitel → Grundkompetenz. */
 @Component({
   selector: 'mmp-learn-page',
-  imports: [RouterLink, AreaBadge, Badge, Card, Skeleton],
+  imports: [TranslatePipe, RouterLink, AreaBadge, Badge, Card, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="text-2xl font-bold tracking-tight">Lernen nach Lehrplan</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{{ 'learn.heading' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">
-      Alle Grundkompetenzen, geordnet nach Inhaltsbereich. Wähle eine Kompetenz, um gezielt dazu zu
-      üben.
+      {{ 'learn.lead' | t }}
     </p>
 
-    <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Katalog">
+    <div class="mt-5 flex flex-wrap gap-2" role="group" [attr.aria-label]="'learn.catalog' | t">
       @for (e of exams; track e.code) {
         <button
           type="button"
@@ -37,15 +36,15 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
           [attr.aria-pressed]="exam() === e.code"
           (click)="exam.set(e.code)"
         >
-          {{ e.label }}
+          {{ e.label | t }}
         </button>
       }
     </div>
     <label class="mt-4 flex max-w-md items-center gap-2">
-      <span class="sr-only">Kompetenzen durchsuchen</span>
+      <span class="sr-only">{{ 'learn.search' | t }}</span>
       <input
         type="search"
-        placeholder="Suchen, z. B. „Binomial“ oder „FA 2.3“"
+        [placeholder]="'learn.searchPlaceholder' | t"
         class="w-full rounded-md border border-border-strong bg-surface px-3 py-2"
         [value]="query()"
         (input)="query.set($any($event.target).value)"
@@ -57,7 +56,7 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
         <mmp-skeleton height="6rem" /><mmp-skeleton height="6rem" />
       </div>
     } @else if (catalog.error()) {
-      <p class="mt-6 text-danger" role="alert">Der Katalog konnte nicht geladen werden.</p>
+      <p class="mt-6 text-danger" role="alert">{{ 'learn.error' | t }}</p>
     } @else {
       @for (area of filtered(); track area.code) {
         <section class="mt-8" [attr.aria-labelledby]="'area-' + area.code">
@@ -76,8 +75,8 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
                         [routerLink]="['/ueben']"
                         [queryParams]="{ kompetenz: c.code }"
                         class="shrink-0 text-sm font-medium text-primary underline"
-                        [attr.aria-label]="'Zu ' + c.code + ' üben'"
-                        >Üben</a
+                        [attr.aria-label]="'learn.practiceAria' | t: { code: c.code }"
+                        >{{ 'title.practice' | t }}</a
                       >
                     </li>
                   }
@@ -87,7 +86,7 @@ import { CurriculumApi, type ExamCode } from '../../core/api/curriculum-api';
           </div>
         </section>
       } @empty {
-        <p class="mt-6 text-fg-muted">Keine Kompetenz gefunden.</p>
+        <p class="mt-6 text-fg-muted">{{ 'learn.none' | t }}</p>
       }
     }
   `,
@@ -96,8 +95,8 @@ export class LearnPage {
   private readonly api = inject(CurriculumApi);
   private readonly auth = inject(AuthService);
   protected readonly exams: { code: ExamCode; label: string }[] = [
-    { code: 'AHS_MATHEMATIK', label: 'AHS' },
-    { code: 'BHS_ANGEWANDTE_MATHEMATIK', label: 'BHS – Angewandte Mathematik' },
+    { code: 'AHS_MATHEMATIK', label: 'exam.AHS_MATHEMATIK' },
+    { code: 'BHS_ANGEWANDTE_MATHEMATIK', label: 'exam.BHS_ANGEWANDTE_MATHEMATIK' },
   ];
   private readonly profileType = this.auth.me()?.profile.schoolType;
   protected readonly exam = signal<ExamCode>(

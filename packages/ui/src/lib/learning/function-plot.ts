@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { I18n, TranslatePipe } from '../i18n/i18n';
 
 export interface PlotFunction {
   readonly fn: (x: number) => number;
@@ -31,6 +40,7 @@ const niceStep = (range: number): number => {
  */
 @Component({
   selector: 'mmp-function-plot',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <figure>
@@ -145,8 +155,7 @@ const niceStep = (range: number): number => {
       </svg>
       @if (interactive()) {
         <p class="mt-1 text-xs text-fg-muted" aria-live="polite">
-          Mit Pfeiltasten bewegen, Eingabetaste setzt den Punkt ({{ fmt(cursor().x) }} |
-          {{ fmt(cursor().y) }}).
+          {{ 'ui.plot.keyboard' | t: { x: fmt(cursor().x), y: fmt(cursor().y) } }}
         </p>
       }
       @if (functions().length > 1 || caption()) {
@@ -210,7 +219,8 @@ export class FunctionPlot {
   }
   protected readonly xTicks = computed(() => this.ticks(this.xRange()));
   protected readonly yTicks = computed(() => this.ticks(this.yRange()));
-  protected fmt = (n: number): string => n.toLocaleString('de-AT', { maximumFractionDigits: 3 });
+  private readonly i18n = inject(I18n);
+  protected fmt = (n: number): string => this.i18n.number(n, { maximumFractionDigits: 3 });
 
   protected readonly paths = computed(() => {
     const [a, b] = this.xRange();

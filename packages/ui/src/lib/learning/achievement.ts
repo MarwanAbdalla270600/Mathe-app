@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslatePipe } from '../i18n/i18n';
 
 /** Abzeichen – dezent; noch nicht erreichte Abzeichen erscheinen ausgegraut mit Ziel. */
 @Component({
   selector: 'mmp-achievement',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -15,7 +17,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     <div>
       <p class="font-semibold">{{ heading() }}</p>
       <p class="text-sm text-fg-muted">{{ description() }}</p>
-      <p class="sr-only">{{ earned() ? 'Erreicht' : 'Noch nicht erreicht' }}</p>
+      <p class="sr-only">
+        {{ (earned() ? 'ui.achievement.earned' : 'ui.achievement.notEarned') | t }}
+      </p>
     </div>
   `,
   host: { class: 'flex items-center gap-3' },

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Achievement, Card, ProgressBar, Skeleton } from '@mmp/ui';
+import { Achievement, Card, ProgressBar, Skeleton, TranslatePipe } from '@mmp/ui';
 import { EngagementApi } from '../../core/api/engagement-api';
 
 /**
@@ -9,10 +9,10 @@ import { EngagementApi } from '../../core/api/engagement-api';
  */
 @Component({
   selector: 'mmp-engagement-card',
-  imports: [RouterLink, Achievement, Card, ProgressBar, Skeleton],
+  imports: [TranslatePipe, RouterLink, Achievement, Card, ProgressBar, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <mmp-card heading="Dranbleiben">
+    <mmp-card [heading]="'engagement.heading' | t">
       @if (data.value(); as e) {
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
@@ -21,30 +21,31 @@ import { EngagementApi } from '../../core/api/engagement-api';
               <span aria-hidden="true">🔥</span>
             </p>
             <p id="streak-label" class="text-sm text-fg-muted">
-              {{ e.streak.current === 1 ? 'Tag' : 'Tage' }} in Folge geübt · Rekord
-              {{ e.streak.longest }}
+              {{ 'engagement.streak' | t: { count: e.streak.current, longest: e.streak.longest } }}
               @if (!e.streak.activeToday && e.streak.current > 0) {
-                · heute noch offen
+                · {{ 'engagement.openToday' | t }}
               }
             </p>
           </div>
           <div>
             <mmp-progress-bar
               [value]="goalPercent()"
-              [label]="'Tagesziel: ' + e.today.answers + ' von ' + e.dailyGoal + ' Teilaufgaben'"
+              [label]="'engagement.goal' | t: { done: e.today.answers, goal: e.dailyGoal }"
             />
-            <a routerLink="/profil" class="mt-1 inline-block text-sm underline">Tagesziel ändern</a>
+            <a routerLink="/profil" class="mt-1 inline-block text-sm underline">{{
+              'engagement.changeGoal' | t
+            }}</a>
           </div>
         </div>
         <h3 class="mt-5 text-sm font-medium">
-          Abzeichen ({{ earnedCount() }} von {{ e.badges.length }})
+          {{ 'engagement.badges' | t: { earned: earnedCount(), total: e.badges.length } }}
         </h3>
         <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           @for (b of e.badges; track b.id) {
             <li>
               <mmp-achievement
-                [heading]="b.title"
-                [description]="b.description"
+                [heading]="'badge.' + b.id + '.title' | t"
+                [description]="'badge.' + b.id + '.description' | t"
                 [icon]="b.icon"
                 [earned]="!!b.earnedAt"
               />
@@ -52,7 +53,7 @@ import { EngagementApi } from '../../core/api/engagement-api';
           }
         </ul>
       } @else if (data.error()) {
-        <p class="text-fg-muted">Serie und Abzeichen sind gerade nicht verfügbar.</p>
+        <p class="text-fg-muted">{{ 'engagement.unavailable' | t }}</p>
       } @else {
         <mmp-skeleton height="6rem" />
       }

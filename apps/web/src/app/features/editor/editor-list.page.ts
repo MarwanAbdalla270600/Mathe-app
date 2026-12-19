@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { PercentPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Badge, type BadgeTone, FormField, Input, Skeleton } from '@mmp/ui';
+import { Badge, type BadgeTone, FormField, Input, Skeleton, I18n, TranslatePipe } from '@mmp/ui';
 import { EditorApi } from '../../core/api/editor-api';
 
 const STATUS_TONE: Record<string, BadgeTone> = {
@@ -21,17 +21,15 @@ const STATUS_TONE: Record<string, BadgeTone> = {
 /** Redaktion: alle Aufgaben mit Status, Herkunft und Nutzungsdaten. Freigabe passiert per Pull Request. */
 @Component({
   selector: 'mmp-editor-list-page',
-  imports: [PercentPipe, RouterLink, Badge, FormField, Input, Skeleton],
+  imports: [TranslatePipe, PercentPipe, RouterLink, Badge, FormField, Input, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="text-2xl font-bold tracking-tight">Redaktion</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{{ 'editor.heading' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">
-      Aufgaben werden im Repository (packages/content/tasks) gepflegt und per Pull Request
-      freigegeben. Hier prüfst du Darstellung, Lösung, Herkunft und wie die Aufgabe im Einsatz
-      funktioniert.
+      {{ 'editor.lead' | t }}
     </p>
     <div class="mt-4 flex flex-wrap gap-3">
-      <mmp-form-field label="Suche" class="w-64">
+      <mmp-form-field [label]="'editor.search' | t" class="w-64">
         <input
           mmpInput
           type="search"
@@ -39,31 +37,31 @@ const STATUS_TONE: Record<string, BadgeTone> = {
           (input)="query.set($any($event.target).value)"
         />
       </mmp-form-field>
-      <mmp-form-field label="Status" class="w-48">
+      <mmp-form-field [label]="'editor.status' | t" class="w-48">
         <select mmpInput (change)="status.set($any($event.target).value)">
-          <option value="">Alle</option>
-          <option value="draft">Entwurf</option>
-          <option value="review">In Prüfung</option>
-          <option value="published">Freigegeben</option>
-          <option value="retired">Zurückgezogen</option>
+          <option value="">{{ 'editor.all' | t }}</option>
+          <option value="draft">{{ 'editor.st.draft' | t }}</option>
+          <option value="review">{{ 'editor.st.review' | t }}</option>
+          <option value="published">{{ 'editor.st.published' | t }}</option>
+          <option value="retired">{{ 'editor.st.retired' | t }}</option>
         </select>
       </mmp-form-field>
     </div>
     @if (tasks.value()) {
       <table class="mt-4 w-full text-left text-sm">
         <caption class="sr-only">
-          Aufgaben ({{
-            filtered().length
-          }})
+          {{
+            'editor.caption' | t: { n: filtered().length }
+          }}
         </caption>
         <thead class="text-fg-muted">
           <tr>
-            <th scope="col" class="py-1">Aufgabe</th>
-            <th scope="col">Status</th>
-            <th scope="col">Kompetenzen</th>
-            <th scope="col">Herkunft</th>
-            <th scope="col">Antworten</th>
-            <th scope="col">Lösungsquote (geschätzt)</th>
+            <th scope="col" class="py-1">{{ 'editor.col.task' | t }}</th>
+            <th scope="col">{{ 'editor.status' | t }}</th>
+            <th scope="col">{{ 'editor.col.competences' | t }}</th>
+            <th scope="col">{{ 'editor.col.origin' | t }}</th>
+            <th scope="col">{{ 'editor.col.answers' | t }}</th>
+            <th scope="col">{{ 'editor.col.solveRate' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -78,12 +76,18 @@ const STATUS_TONE: Record<string, BadgeTone> = {
                 >
               </td>
               <td>
-                <mmp-badge [tone]="tone(t.status)">{{ t.status }}</mmp-badge>
+                <mmp-badge [tone]="tone(t.status)">{{ 'editor.st.' + t.status | t }}</mmp-badge>
               </td>
               <td class="font-mono text-xs">{{ t.competenceCodes.join(', ') }}</td>
               <td>{{ t.licenseSource }}</td>
               <td>{{ t.answers }}</td>
-              <td>{{ t.estimatedSolveRate === null ? '–' : (t.estimatedSolveRate | percent) }}</td>
+              <td>
+                {{
+                  t.estimatedSolveRate === null
+                    ? '–'
+                    : (t.estimatedSolveRate | percent: undefined : i18n.locale())
+                }}
+              </td>
             </tr>
           }
         </tbody>
@@ -94,6 +98,7 @@ const STATUS_TONE: Record<string, BadgeTone> = {
   `,
 })
 export class EditorListPage {
+  protected readonly i18n = inject(I18n);
   private readonly api = inject(EditorApi);
   protected readonly tasks = resource({ loader: () => this.api.tasks() });
   protected readonly query = signal('');

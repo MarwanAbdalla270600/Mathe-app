@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
-import { Button, MarkdownMath } from '@mmp/ui';
+import { Button, MarkdownMath, TranslatePipe } from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 
 let enabledCache: Promise<boolean> | null = null;
@@ -7,19 +7,19 @@ let enabledCache: Promise<boolean> | null = null;
 /** Optionaler KI-Tutor: erscheint nur, wenn er serverseitig aktiviert ist. */
 @Component({
   selector: 'mmp-tutor-box',
-  imports: [Button, MarkdownMath],
+  imports: [TranslatePipe, Button, MarkdownMath],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (enabled()) {
       <details class="rounded-md border border-border p-3 text-sm">
-        <summary class="cursor-pointer font-medium">Frag den KI-Tutor</summary>
+        <summary class="cursor-pointer font-medium">{{ 'tutor.ask' | t }}</summary>
         <label class="mt-2 block">
-          <span class="sr-only">Deine Frage</span>
+          <span class="sr-only">{{ 'tutor.question' | t }}</span>
           <textarea
             rows="2"
             maxlength="800"
             class="block w-full rounded-md border border-border-strong bg-surface px-2 py-1"
-            placeholder="z. B. Was bedeutet „Differenzenquotient“?"
+            [placeholder]="'tutor.placeholder' | t"
             [value]="question()"
             (input)="question.set($any($event.target).value)"
           ></textarea>
@@ -32,11 +32,11 @@ let enabledCache: Promise<boolean> | null = null;
           [disabled]="question().trim().length < 3"
           (click)="ask()"
         >
-          Fragen
+          {{ 'tutor.send' | t }}
         </button>
         @if (answer(); as a) {
           <div class="mt-3 rounded-md bg-surface-muted p-3" aria-live="polite">
-            <mmp-markdown [content]="a" />
+            <mmp-markdown [content]="a | t" />
             <p class="mt-2 text-xs text-fg-muted">{{ disclaimer() }}</p>
           </div>
         }
@@ -73,7 +73,7 @@ export class TutorBox {
       this.answer.set(r.answer);
       this.disclaimer.set(r.disclaimer);
     } catch {
-      this.answer.set('Der Tutor ist gerade nicht erreichbar.');
+      this.answer.set('tutor.unavailable');
     } finally {
       this.busy.set(false);
     }

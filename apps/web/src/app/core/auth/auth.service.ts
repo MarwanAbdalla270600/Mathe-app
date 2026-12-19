@@ -5,17 +5,16 @@ import { hasPermission, type Permission } from '@mmp/domain';
 import { createAuthClient } from 'better-auth/client';
 import { MeApi } from '../api/me-api';
 
+/** Better-Auth-Fehlercodes → Übersetzungsschlüssel */
 const ERROR_MESSAGES: Record<string, string> = {
-  INVALID_EMAIL_OR_PASSWORD: 'E-Mail-Adresse oder Passwort ist falsch.',
-  EMAIL_NOT_VERIFIED:
-    'Bitte bestätige zuerst deine E-Mail-Adresse. Wir haben dir einen neuen Link geschickt.',
-  USER_ALREADY_EXISTS:
-    'Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich an oder setze dein Passwort zurück.',
-  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'Mit dieser E-Mail-Adresse gibt es schon ein Konto.',
-  PASSWORD_TOO_SHORT: 'Das Passwort muss mindestens 10 Zeichen lang sein.',
-  PASSWORD_TOO_LONG: 'Das Passwort ist zu lang.',
-  INVALID_TOKEN: 'Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.',
-  TOO_MANY_REQUESTS: 'Zu viele Versuche. Bitte warte kurz und versuche es dann erneut.',
+  INVALID_EMAIL_OR_PASSWORD: 'auth.err.INVALID_EMAIL_OR_PASSWORD',
+  EMAIL_NOT_VERIFIED: 'auth.err.EMAIL_NOT_VERIFIED',
+  USER_ALREADY_EXISTS: 'auth.err.USER_ALREADY_EXISTS',
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'auth.err.USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL',
+  PASSWORD_TOO_SHORT: 'auth.err.PASSWORD_TOO_SHORT',
+  PASSWORD_TOO_LONG: 'auth.err.PASSWORD_TOO_LONG',
+  INVALID_TOKEN: 'auth.err.INVALID_TOKEN',
+  TOO_MANY_REQUESTS: 'auth.err.TOO_MANY_REQUESTS',
 };
 
 export const authErrorMessage = (
@@ -23,7 +22,7 @@ export const authErrorMessage = (
 ): string =>
   (error?.status === 429 ? ERROR_MESSAGES['TOO_MANY_REQUESTS'] : undefined) ??
   (error?.code ? ERROR_MESSAGES[error.code] : undefined) ??
-  'Das hat leider nicht geklappt. Bitte versuche es noch einmal.';
+  'auth.err.generic';
 
 /**
  * Sitzungszustand der App. Die Session selbst liegt in einem HttpOnly-Cookie;

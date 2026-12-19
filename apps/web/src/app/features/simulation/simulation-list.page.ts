@@ -8,8 +8,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import type { BlueprintDto } from '@mmp/contracts';
-import { AUSTRIAN_GRADE_LABELS, type AustrianGrade } from '@mmp/domain';
-import { Badge, Button, Card, Dialog, EmptyState, Skeleton } from '@mmp/ui';
+import { Badge, Button, Card, Dialog, EmptyState, Skeleton, I18n, TranslatePipe } from '@mmp/ui';
 import { AssessmentApi } from '../../core/api/assessment-api';
 import { problemMessage } from '../../core/api/problem';
 import { CustomExam, type CustomExamRequest } from './custom-exam';
@@ -17,18 +16,26 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
 /** Übersicht: verfügbare Simulationen und eigener Verlauf. */
 @Component({
   selector: 'mmp-simulation-list-page',
-  imports: [Badge, Button, Card, CustomExam, Dialog, EmptyState, Skeleton, RouterLink],
+  imports: [
+    TranslatePipe,
+    Badge,
+    Button,
+    Card,
+    CustomExam,
+    Dialog,
+    EmptyState,
+    Skeleton,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="text-2xl font-bold tracking-tight">Prüfungssimulation</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{{ 'simList.heading' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">
-      Teste dich unter Prüfungsbedingungen: feste Zeit, keine Hinweise, Bewertung erst nach der
-      Abgabe. Deine Antworten werden laufend gespeichert – du kannst auf einem anderen Gerät
-      weitermachen.
+      {{ 'simList.lead' | t }}
     </p>
 
     @if (error()) {
-      <p class="mt-4 text-danger" role="alert">{{ error() }}</p>
+      <p class="mt-4 text-danger" role="alert">{{ error()! | t }}</p>
     }
 
     <div class="mt-6 grid gap-4 md:grid-cols-3">
@@ -37,7 +44,7 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
           <p class="text-sm text-fg-muted">{{ b.description }}</p>
           <ul class="mt-2 text-sm">
             @for (p of b.parts; track p.id) {
-              <li>{{ p.label }}: {{ p.count }} Aufgaben</li>
+              <li>{{ p.label }}: {{ 'simList.tasks' | t: { count: p.count } }}</li>
             }
           </ul>
           <button
@@ -45,7 +52,7 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
             class="mt-4"
             (click)="confirm.set({ blueprint: b, minutes: b.durationMinutes })"
           >
-            Starten
+            {{ 'simList.start' | t }}
           </button>
         </mmp-card>
       } @empty {
@@ -63,19 +70,23 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
       </div>
     }
 
-    <h2 class="mt-10 text-xl font-semibold">Bisherige Simulationen</h2>
+    <h2 class="mt-10 text-xl font-semibold">{{ 'simList.history' | t }}</h2>
     @if (history.value(); as list) {
       @if (list.length) {
         <table class="mt-3 w-full text-left text-sm">
           <caption class="sr-only">
-            Bisherige Simulationen
+            {{
+              'simList.history' | t
+            }}
           </caption>
           <thead class="border-b border-border text-fg-muted">
             <tr>
-              <th class="py-2">Datum</th>
-              <th>Simulation</th>
-              <th>Ergebnis</th>
-              <th><span class="sr-only">Aktion</span></th>
+              <th class="py-2">{{ 'simList.col.date' | t }}</th>
+              <th>{{ 'simList.col.sim' | t }}</th>
+              <th>{{ 'simList.col.result' | t }}</th>
+              <th>
+                <span class="sr-only">{{ 'simList.col.action' | t }}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -86,11 +97,11 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
                 <td>
                   @if (s.grade) {
                     <mmp-badge [tone]="s.grade === 5 ? 'danger' : 'success'"
-                      >{{ s.grade }} – {{ label(s.grade) }}</mmp-badge
+                      >{{ s.grade }} – {{ 'grade.' + s.grade | t }}</mmp-badge
                     >
                     <span class="ml-2 text-fg-muted">{{ pct(s.share) }}</span>
                   } @else {
-                    <mmp-badge tone="warning">läuft</mmp-badge>
+                    <mmp-badge tone="warning">{{ 'simList.running' | t }}</mmp-badge>
                   }
                 </td>
                 <td class="text-right">
@@ -98,7 +109,7 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
                     class="font-medium text-primary underline"
                     [routerLink]="['/simulation', s.id]"
                   >
-                    {{ s.status === 'in_progress' ? 'Fortsetzen' : 'Ansehen' }}
+                    {{ (s.status === 'in_progress' ? 'simList.resume' : 'simList.view') | t }}
                   </a>
                 </td>
               </tr>
@@ -106,29 +117,31 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
           </tbody>
         </table>
       } @else {
-        <mmp-empty-state class="mt-3" heading="Noch keine Simulation"
-          >Starte deine erste Simulation oben.</mmp-empty-state
-        >
+        <mmp-empty-state class="mt-3" [heading]="'simList.empty' | t">{{
+          'simList.emptyText' | t
+        }}</mmp-empty-state>
       }
     }
 
     <mmp-dialog
-      [heading]="'„' + (confirm()?.blueprint?.title ?? '') + '“ starten?'"
+      [heading]="'simList.confirm' | t: { title: confirm()?.blueprint?.title ?? '' }"
       [open]="!!confirm()"
       (closed)="confirm.set(null)"
     >
       <p>
-        Die Zeit ({{ confirm()?.minutes }} Minuten) läuft ab dem Start und lässt sich nicht anhalten
-        – genau wie bei der Matura. Erlaubt sind deine Formelsammlung und die üblichen Hilfsmittel.
+        {{ 'simList.confirmText' | t: { minutes: confirm()?.minutes } }}
       </p>
       <div class="mt-4 flex justify-end gap-2">
-        <button mmpButton variant="ghost" (click)="confirm.set(null)">Abbrechen</button>
-        <button mmpButton [loading]="busy()" (click)="start()">Jetzt starten</button>
+        <button mmpButton variant="ghost" (click)="confirm.set(null)">
+          {{ 'common.cancel' | t }}
+        </button>
+        <button mmpButton [loading]="busy()" (click)="start()">{{ 'simList.startNow' | t }}</button>
       </div>
     </mmp-dialog>
   `,
 })
 export class SimulationListPage {
+  protected readonly i18n = inject(I18n);
   private readonly api = inject(AssessmentApi);
   private readonly router = inject(Router);
   protected readonly blueprints = resource({ loader: () => this.api.blueprints() });
@@ -158,19 +171,16 @@ export class SimulationListPage {
       await this.router.navigate(['/simulation', sim.id]);
     } catch (e) {
       this.confirm.set(null);
-      this.error.set(problemMessage(e, 'Die Simulation konnte nicht gestartet werden.'));
+      this.error.set(problemMessage(e, 'simList.startError'));
     } finally {
       this.busy.set(false);
     }
   }
 
-  protected label(g: number): string {
-    return AUSTRIAN_GRADE_LABELS[g as AustrianGrade];
-  }
   protected pct(x: number | null): string {
     return x === null ? '' : `${Math.round(x * 100)} %`;
   }
   protected date(iso: string): string {
-    return new Date(iso).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' });
+    return this.i18n.date(iso, { dateStyle: 'medium', timeStyle: 'short' });
   }
 }

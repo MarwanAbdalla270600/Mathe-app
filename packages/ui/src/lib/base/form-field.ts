@@ -7,6 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { cx, uniqueId } from '../util/cx';
+import { TranslatePipe } from '../i18n/i18n';
 
 /**
  * Formularfeld mit Label, Hinweis und Fehlermeldung. Verknüpft das enthaltene
@@ -14,12 +15,13 @@ import { cx, uniqueId } from '../util/cx';
  */
 @Component({
   selector: 'mmp-form-field',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <label [for]="controlId" class="mb-1 block text-sm font-medium text-fg">
       {{ label() }}
       @if (optional()) {
-        <span class="font-normal text-fg-muted">(optional)</span>
+        <span class="font-normal text-fg-muted">({{ 'ui.optional' | t }})</span>
       }
     </label>
     <ng-content />

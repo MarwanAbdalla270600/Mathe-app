@@ -8,6 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { TranslatePipe, I18n } from '../i18n/i18n';
 
 const ANNOUNCE_AT_MINUTES = [30, 10, 5, 1];
 
@@ -17,9 +18,10 @@ const ANNOUNCE_AT_MINUTES = [30, 10, 5, 1];
  */
 @Component({
   selector: 'mmp-timer',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="text-xs text-fg-muted">Restzeit</span>
+    <span class="text-xs text-fg-muted">{{ 'ui.timer.remaining' | t }}</span>
     <span
       class="font-mono text-lg font-semibold tabular-nums"
       [class.text-danger]="critical()"
@@ -33,10 +35,11 @@ const ANNOUNCE_AT_MINUTES = [30, 10, 5, 1];
   host: {
     class: 'inline-flex flex-col items-end',
     role: 'timer',
-    '[attr.aria-label]': '"Restzeit " + display()',
+    '[attr.aria-label]': 'i18n.t("ui.timer.remaining") + " " + display()',
   },
 })
 export class Timer {
+  protected readonly i18n = inject(I18n);
   readonly deadline = input.required<Date>();
   /** Für pausierte Simulationen: eingefrorene Restzeit in Sekunden */
   readonly pausedRemainingSeconds = input<number | null>(null);
@@ -69,7 +72,7 @@ export class Timer {
       for (const at of ANNOUNCE_AT_MINUTES) {
         if (minutes === at && !this.announced.has(at)) {
           this.announced.add(at);
-          this.announcement.set(`Noch ${at} ${at === 1 ? 'Minute' : 'Minuten'}.`);
+          this.announcement.set(this.i18n.t('ui.timer.announce', { count: at }));
         }
       }
       if (this.remaining() === 0 && this.pausedRemainingSeconds() === null) {

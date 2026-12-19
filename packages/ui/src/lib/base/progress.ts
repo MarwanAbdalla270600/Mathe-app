@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { TranslatePipe } from '../i18n/i18n';
 
 /** Fortschrittsbalken (0–1). `label` ist Pflicht, damit Screenreader wissen, *was* fortschreitet. */
 @Component({
@@ -42,6 +43,7 @@ export class ProgressBar {
 /** Kreisförmige Fortschrittsanzeige, z. B. für die Matura-Bereitschaft. */
 @Component({
   selector: 'mmp-progress-ring',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg
@@ -49,7 +51,7 @@ export class ProgressBar {
       [attr.height]="size()"
       viewBox="0 0 100 100"
       role="img"
-      [attr.aria-label]="label() + ': ' + percent() + ' Prozent'"
+      [attr.aria-label]="label() + ': ' + ('ui.percent' | t: { value: percent() })"
     >
       <circle
         cx="50"

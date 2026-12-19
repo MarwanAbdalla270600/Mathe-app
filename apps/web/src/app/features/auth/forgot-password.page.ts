@@ -1,39 +1,37 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Button, FormField, Input } from '@mmp/ui';
+import { Button, FormField, Input, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthLayout } from './auth-layout';
 
 @Component({
   selector: 'mmp-forgot-password-page',
-  imports: [ReactiveFormsModule, RouterLink, AuthLayout, Button, FormField, Input],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, AuthLayout, Button, FormField, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <mmp-auth-layout
-      heading="Passwort vergessen"
-      lead="Wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst."
-    >
+    <mmp-auth-layout [heading]="'title.forgot' | t" [lead]="'auth.forgot.lead' | t">
       @if (sent()) {
         <p role="status">
-          Wenn ein Konto mit dieser Adresse existiert, ist der Link jetzt unterwegs. Er ist eine
-          Stunde gültig.
+          {{ 'auth.forgot.sent' | t }}
         </p>
       } @else {
         <form [formGroup]="form" (ngSubmit)="submit()" class="grid gap-4" novalidate>
           @if (error()) {
             <p class="rounded-md bg-danger-soft p-3 text-sm text-danger" role="alert">
-              {{ error() }}
+              {{ error()! | t }}
             </p>
           }
-          <mmp-form-field label="E-Mail-Adresse">
+          <mmp-form-field [label]="'auth.email' | t">
             <input mmpInput type="email" formControlName="email" autocomplete="email" required />
           </mmp-form-field>
-          <button mmpButton type="submit" [loading]="busy()" [block]="true">Link senden</button>
+          <button mmpButton type="submit" [loading]="busy()" [block]="true">
+            {{ 'auth.forgot.send' | t }}
+          </button>
         </form>
       }
       <p authFooter>
-        <a routerLink="/anmelden" class="text-primary underline">Zurück zur Anmeldung</a>
+        <a routerLink="/anmelden" class="text-primary underline">{{ 'auth.backToLogin' | t }}</a>
       </p>
     </mmp-auth-layout>
   `,
@@ -48,12 +46,12 @@ export class ForgotPasswordPage {
   protected readonly error = signal<string | null>(null);
 
   protected async submit(): Promise<void> {
-    if (this.form.invalid) return this.error.set('Bitte gib eine gültige E-Mail-Adresse ein.');
+    if (this.form.invalid) return this.error.set('auth.err.email');
     this.busy.set(true);
     const error = await this.auth.requestPasswordReset(this.form.getRawValue().email.trim());
     this.busy.set(false);
     // Aus Datenschutzgründen verraten wir nicht, ob ein Konto existiert.
-    if (error && error.includes('Zu viele')) this.error.set(error);
+    if (error === 'auth.err.TOO_MANY_REQUESTS') this.error.set(error);
     else this.sent.set(true);
   }
 }

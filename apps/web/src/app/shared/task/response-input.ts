@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  output,
+  inject,
+} from '@angular/core';
 import type { AnswerInputDto, FigureDto, PublicResponse } from '@mmp/contracts';
 import {
   GapFill,
@@ -7,6 +15,8 @@ import {
   MultipleChoice,
   type OptionFeedback,
   type PlotPoint,
+  I18n,
+  TranslatePipe,
 } from '@mmp/ui';
 import { FigureView } from './figure-view';
 
@@ -15,7 +25,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
 /** Eingabe passend zum Antwortformat. Wird im Üben und in der Prüfungssimulation genutzt. */
 @Component({
   selector: 'mmp-response-input',
-  imports: [MultipleChoice, GapFill, Matching, MathInput, FigureView],
+  imports: [TranslatePipe, MultipleChoice, GapFill, Matching, MathInput, FigureView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let r = response();
@@ -51,8 +61,8 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
       }
       @case ('math_input') {
         <mmp-math-input
-          [label]="'Deine Antwort' + (r.unit ? ' (in ' + r.unit + ')' : '')"
-          hint="Dezimalzahlen mit Komma oder Punkt; Brüche, Wurzeln und Potenzen sind möglich."
+          [label]="r.unit ? ('ui.yourAnswerIn' | t: { unit: r.unit }) : ('ui.yourAnswer' | t)"
+          [hint]="'response.mathHint' | t"
           [disabled]="disabled()"
           [value]="latex()"
           (valueChange)="value.set({ kind: 'math_input', latex: $event })"
@@ -61,7 +71,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
       }
       @case ('open') {
         <label class="block">
-          <span class="mb-1 block font-medium">Deine Antwort</span>
+          <span class="mb-1 block font-medium">{{ 'ui.yourAnswer' | t }}</span>
           <textarea
             rows="5"
             class="block w-full rounded-md border border-border-strong bg-surface px-3 py-2"
@@ -74,8 +84,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
       @case ('construction') {
         @if (canvas(); as fig) {
           <p class="mb-2 text-sm text-fg-muted">
-            Setze {{ r.points === 1 ? 'den Punkt' : r.points + ' Punkte' }} durch Klicken oder mit
-            den Pfeiltasten und der Eingabetaste.
+            {{ 'response.placePoints' | t: { count: r.points } }}
           </p>
           <mmp-figure-view
             [figure]="fig"
@@ -84,11 +93,11 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
             (pointPicked)="place($event, r.points)"
           />
           <p class="mt-2 text-sm" aria-live="polite">
-            Gesetzt:
+            {{ 'response.placed' | t }}
             @for (p of placedPoints(); track $index) {
               <span class="font-mono">({{ fmt(p.x) }} | {{ fmt(p.y) }})</span>
             } @empty {
-              noch kein Punkt
+              {{ 'response.noPoint' | t }}
             }
           </p>
         }
@@ -98,6 +107,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
   host: { class: 'block' },
 })
 export class ResponseInput {
+  protected readonly i18n = inject(I18n);
   readonly response = input.required<PublicResponse>();
   /** Abbildungen der Teilaufgabe – die erste Funktionsabbildung dient als Zeichenfläche */
   readonly figures = input<readonly FigureDto[]>([]);
@@ -143,6 +153,6 @@ export class ResponseInput {
   }
 
   protected fmt(n: number): string {
-    return n.toLocaleString('de-AT', { maximumFractionDigits: 2 });
+    return this.i18n.number(n, { maximumFractionDigits: 2 });
   }
 }

@@ -1,23 +1,32 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Button, Choice, FormField, Input } from '@mmp/ui';
+import { Button, Choice, FormField, Input, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthLayout } from './auth-layout';
 
 @Component({
   selector: 'mmp-register-page',
-  imports: [ReactiveFormsModule, RouterLink, AuthLayout, Button, Choice, FormField, Input],
+  imports: [
+    TranslatePipe,
+    ReactiveFormsModule,
+    RouterLink,
+    AuthLayout,
+    Button,
+    Choice,
+    FormField,
+    Input,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (sentTo(); as email) {
-      <mmp-auth-layout heading="Fast geschafft!" lead="Bitte bestätige deine E-Mail-Adresse.">
+      <mmp-auth-layout [heading]="'auth.register.almost' | t" [lead]="'auth.register.confirm' | t">
         <p>
-          Wir haben einen Bestätigungslink an <strong>{{ email }}</strong> geschickt. Klicke darauf,
-          um dein Konto zu aktivieren.
+          {{ 'auth.register.sentA' | t }} <strong>{{ email }}</strong>
+          {{ 'auth.register.sentB' | t }}
         </p>
         <p class="mt-3 text-sm text-fg-muted">
-          Keine E-Mail bekommen? Schau im Spam-Ordner nach oder
+          {{ 'auth.register.noMail' | t }}
         </p>
         <button
           mmpButton
@@ -27,33 +36,27 @@ import { AuthLayout } from './auth-layout';
           (click)="resend(email)"
           [loading]="busy()"
         >
-          Link erneut senden
+          {{ 'auth.register.resend' | t }}
         </button>
         @if (info()) {
-          <p class="mt-3 text-sm text-success" role="status">{{ info() }}</p>
+          <p class="mt-3 text-sm text-success" role="status">{{ info()! | t }}</p>
         }
       </mmp-auth-layout>
     } @else {
-      <mmp-auth-layout
-        heading="Konto erstellen"
-        lead="Kostenlos, ohne Werbung, Daten bleiben in der EU."
-      >
+      <mmp-auth-layout [heading]="'auth.register.heading' | t" [lead]="'auth.register.lead' | t">
         <form [formGroup]="form" (ngSubmit)="submit()" class="grid gap-4" novalidate>
           @if (error()) {
             <p class="rounded-md bg-danger-soft p-3 text-sm text-danger" role="alert">
-              {{ error() }}
+              {{ error()! | t }}
             </p>
           }
-          <mmp-form-field label="Vorname oder Spitzname" hint="So sprechen wir dich in der App an.">
+          <mmp-form-field [label]="'auth.register.name' | t" [hint]="'auth.register.nameHint' | t">
             <input mmpInput formControlName="name" autocomplete="given-name" required />
           </mmp-form-field>
-          <mmp-form-field label="E-Mail-Adresse">
+          <mmp-form-field [label]="'auth.email' | t">
             <input mmpInput type="email" formControlName="email" autocomplete="email" required />
           </mmp-form-field>
-          <mmp-form-field
-            label="Passwort"
-            hint="Mindestens 10 Zeichen. Ein Satz aus mehreren Wörtern ist sicher und leicht zu merken."
-          >
+          <mmp-form-field [label]="'auth.password' | t" [hint]="'auth.register.passwordHint' | t">
             <input
               mmpInput
               type="password"
@@ -66,21 +69,23 @@ import { AuthLayout } from './auth-layout';
           <label class="flex items-start gap-3 text-sm">
             <input type="checkbox" mmpCheckbox formControlName="accept" class="mt-0.5" />
             <span>
-              Ich akzeptiere die
-              <a routerLink="/nutzungsbedingungen" target="_blank" class="text-primary underline"
-                >Nutzungsbedingungen</a
-              >
-              und habe die
-              <a routerLink="/datenschutz" target="_blank" class="text-primary underline"
-                >Datenschutzerklärung</a
-              >
-              gelesen. Ich bin mindestens 14 Jahre alt.
+              {{ 'auth.register.acceptA' | t }}
+              <a routerLink="/nutzungsbedingungen" target="_blank" class="text-primary underline">{{
+                'title.terms' | t
+              }}</a>
+              {{ 'auth.register.acceptB' | t }}
+              <a routerLink="/datenschutz" target="_blank" class="text-primary underline">{{
+                'auth.register.privacy' | t
+              }}</a>{{ 'auth.register.acceptC' | t }}
             </span>
           </label>
-          <button mmpButton type="submit" [loading]="busy()" [block]="true">Konto erstellen</button>
+          <button mmpButton type="submit" [loading]="busy()" [block]="true">
+            {{ 'auth.register.heading' | t }}
+          </button>
         </form>
         <p authFooter>
-          Schon registriert? <a routerLink="/anmelden" class="text-primary underline">Anmelden</a>
+          {{ 'auth.register.already' | t }}
+          <a routerLink="/anmelden" class="text-primary underline">{{ 'auth.login.submit' | t }}</a>
         </p>
       </mmp-auth-layout>
     }
@@ -104,10 +109,10 @@ export class RegisterPage {
     if (this.form.invalid) {
       this.error.set(
         !v.accept
-          ? 'Bitte akzeptiere die Nutzungsbedingungen.'
+          ? 'auth.err.accept'
           : v.password.length < 10
-            ? 'Das Passwort muss mindestens 10 Zeichen lang sein.'
-            : 'Bitte fülle alle Felder korrekt aus.',
+            ? 'auth.err.passwordLength'
+            : 'auth.err.fields',
       );
       return;
     }
@@ -122,6 +127,6 @@ export class RegisterPage {
     this.busy.set(true);
     const error = await this.auth.resendVerification(email);
     this.busy.set(false);
-    this.info.set(error ?? 'Neuer Link ist unterwegs.');
+    this.info.set(error ?? 'auth.register.resent');
   }
 }

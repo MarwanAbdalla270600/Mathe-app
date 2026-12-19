@@ -1,6 +1,6 @@
 # MatheMaturaPilot
 
-Lernplattform für die **österreichische Mathematik-Matura**: AHS (Reifeprüfung) und BHS (Reife- und Diplomprüfung, Angewandte Mathematik). Gezielt für Schüler:innen im Maturajahr – nur Schülerkonten, Auswahl nur nach Schultyp (ADR-0021).
+Lernplattform für die **österreichische Mathematik-Matura**: AHS (Reifeprüfung) und BHS (Reife- und Diplomprüfung, Angewandte Mathematik). Gezielt für Schüler:innen im Maturajahr – nur Schülerkonten, Auswahl nur nach Schultyp (ADR-0021). Die Oberfläche gibt es auf Deutsch und Englisch, umschaltbar im Kopfbereich (`apps/web/src/i18n/`, ADR-0023).
 
 - Aufgaben im Format des SRDP-Aufgabenpools (eigene, originale Inhalte)
 - Prüfungssimulationen mit Zeitlimit, Punkten und Notenschlüssel 1–5

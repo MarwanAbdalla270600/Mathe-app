@@ -6,6 +6,17 @@ test('Lernbereich ist ohne Anmeldung gesperrt', async ({ page }) => {
   await expect(page).toHaveURL(/\/anmelden/);
 });
 
+test('Sprachumschalter wechselt auf Englisch und merkt sich die Wahl', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Mathe-Matura');
+  await page.getByLabel('Sprache').selectOption('en');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('maths Matura');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.reload();
+  await expect(page.getByLabel('Language')).toHaveValue('en');
+  await expect(page).toHaveTitle(/MatheMaturaPilot/);
+});
+
 test.describe('Schüler:in', () => {
   test.use({ storageState: stateFile('schueler') });
 

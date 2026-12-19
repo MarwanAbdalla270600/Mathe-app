@@ -1,22 +1,22 @@
 import { ChangeDetectionStrategy, Component, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Badge, Button, Card, Skeleton } from '@mmp/ui';
+import { Badge, Button, Card, Skeleton, I18n, TranslatePipe } from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 
 /** Wochenplan bis zur Matura, abgeleitet aus Profil (Termin, Wochenzeit) und Fortschritt. */
 @Component({
   selector: 'mmp-study-plan-page',
-  imports: [Badge, Button, Card, Skeleton, RouterLink],
+  imports: [TranslatePipe, Badge, Button, Card, Skeleton, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="text-2xl font-bold tracking-tight">Mein Lernplan</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{{ 'plan.heading' | t }}</h1>
     @if (plan.value(); as p) {
       <p class="mt-2 max-w-prose text-fg-muted">
-        {{ p.weeklyMinutes }} Minuten pro Woche
+        {{ 'plan.minutes' | t: { n: p.weeklyMinutes } }}
         @if (p.maturaDate) {
-          · Matura am {{ date(p.maturaDate) }}
+          · {{ 'plan.maturaOn' | t: { date: date(p.maturaDate) } }}
         }
-        – der Plan passt sich an, sobald du übst.
+        – {{ 'plan.adapts' | t }}
       </p>
       @if (p.assumptions.length) {
         <ul class="mt-3 list-disc pl-5 text-sm text-fg-muted">
@@ -24,16 +24,19 @@ import { AnalyticsApi } from '../../core/api/analytics-api';
             <li>{{ a }}</li>
           }
         </ul>
-        <a routerLink="/profil" mmpButton variant="ghost" size="sm" class="mt-2"
-          >Termin und Lernzeit im Profil angeben</a
-        >
+        <a routerLink="/profil" mmpButton variant="ghost" size="sm" class="mt-2">{{
+          'plan.setProfile' | t
+        }}</a>
       }
       <ol class="mt-6 grid gap-4 md:grid-cols-2">
         @for (w of p.weeks; track w.weekStart; let first = $first) {
           <li>
-            <mmp-card [heading]="w.label + ' · ab ' + date(w.weekStart)" [level]="2">
+            <mmp-card
+              [heading]="w.label + ' · ' + ('plan.from' | t: { date: date(w.weekStart) })"
+              [level]="2"
+            >
               @if (first) {
-                <mmp-badge tone="primary" class="mb-2">diese Woche</mmp-badge>
+                <mmp-badge tone="primary" class="mb-2">{{ 'plan.thisWeek' | t }}</mmp-badge>
               }
               @if (w.focus.length) {
                 <ul class="space-y-1 text-sm">
@@ -67,9 +70,10 @@ import { AnalyticsApi } from '../../core/api/analytics-api';
   `,
 })
 export class StudyPlanPage {
+  protected readonly i18n = inject(I18n);
   private readonly api = inject(AnalyticsApi);
   protected readonly plan = resource({ loader: () => this.api.plan() });
   protected date(iso: string): string {
-    return new Date(iso).toLocaleDateString('de-AT', { day: 'numeric', month: 'long' });
+    return this.i18n.date(new Date(iso), { day: 'numeric', month: 'long' });
   }
 }

@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import type { SchoolType } from '@mmp/domain';
-import { Button, Card, FormField, Input, ToastService } from '@mmp/ui';
+import { Button, Card, FormField, Input, ToastService, TranslatePipe } from '@mmp/ui';
 import { MeApi } from '../../core/api/me-api';
 import { problemMessage } from '../../core/api/problem';
 import { AuthService } from '../../core/auth/auth.service';
@@ -11,59 +11,58 @@ import { schoolTypeOptions } from './school-options';
 
 @Component({
   selector: 'mmp-onboarding-page',
-  imports: [ReactiveFormsModule, Button, Card, FormField, Input],
+  imports: [TranslatePipe, ReactiveFormsModule, Button, Card, FormField, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-xl">
-      <h1 class="text-2xl font-bold tracking-tight">Dein Profil</h1>
+      <h1 class="text-2xl font-bold tracking-tight">{{ 'onboarding.heading' | t }}</h1>
       <p class="mt-2 text-fg-muted">
-        Wir bereiten dich gezielt auf die Zentralmatura vor. Dafür brauchen wir nur deinen Schultyp.
+        {{ 'onboarding.lead' | t }}
       </p>
 
       @if (!auth.isOnboarded() || editing()) {
         <form [formGroup]="form" (ngSubmit)="save()" class="mt-6 grid gap-4" novalidate>
           @if (error()) {
             <p class="rounded-md bg-danger-soft p-3 text-sm text-danger" role="alert">
-              {{ error() }}
+              {{ error()! | t }}
             </p>
           }
-          <mmp-form-field label="Schultyp">
+          <mmp-form-field [label]="'profile.schoolType' | t">
             <select mmpInput formControlName="schoolType" required>
-              <option value="" disabled>Bitte wählen</option>
+              <option value="" disabled>{{ 'ui.pleaseChoose' | t }}</option>
               @for (o of schoolTypes; track o.value) {
-                <option [value]="o.value">{{ o.label }}</option>
+                <option [value]="o.value">{{ o.label | t }}</option>
               }
             </select>
           </mmp-form-field>
           <p class="-mt-2 text-sm text-fg-muted">
             @if (isBhs()) {
-              Du bekommst Aufgaben der Angewandten Mathematik (BHS) – Teil A und den Teil B deines
-              Schultyps.
+              {{ 'onboarding.bhs' | t }}
             } @else if (schoolType()) {
-              Du bekommst Aufgaben der AHS-Zentralmatura (Typ 1 und Typ 2).
+              {{ 'onboarding.ahs' | t }}
             }
           </p>
           <mmp-form-field
-            label="Geplanter Maturatermin"
+            [label]="'profile.maturaDate' | t"
             [optional]="true"
-            hint="Daraus erstellen wir deinen Wochenplan."
+            [hint]="'onboarding.maturaHint' | t"
           >
             <input mmpInput type="date" formControlName="maturaDate" />
           </mmp-form-field>
-          <mmp-form-field label="Zielnote" [optional]="true">
+          <mmp-form-field [label]="'profile.targetGrade' | t" [optional]="true">
             <select mmpInput formControlName="targetGrade">
-              <option [ngValue]="null">Keine Angabe</option>
-              <option [ngValue]="1">1 – Sehr gut</option>
-              <option [ngValue]="2">2 – Gut</option>
-              <option [ngValue]="3">3 – Befriedigend</option>
-              <option [ngValue]="4">4 – Genügend (einfach bestehen)</option>
+              <option [ngValue]="null">{{ 'profile.noTarget' | t }}</option>
+              <option [ngValue]="1">1 – {{ 'grade.1' | t }}</option>
+              <option [ngValue]="2">2 – {{ 'grade.2' | t }}</option>
+              <option [ngValue]="3">3 – {{ 'grade.3' | t }}</option>
+              <option [ngValue]="4">4 – {{ 'profile.grade4pass' | t }}</option>
             </select>
           </mmp-form-field>
-          <button mmpButton type="submit" [loading]="busy()">Speichern und weiter</button>
+          <button mmpButton type="submit" [loading]="busy()">{{ 'onboarding.save' | t }}</button>
         </form>
       } @else {
-        <mmp-card class="mt-6" heading="Profil gespeichert">
-          <p>Super, dein Profil ist vollständig.</p>
+        <mmp-card class="mt-6" [heading]="'onboarding.savedHeading' | t">
+          <p>{{ 'onboarding.saved' | t }}</p>
           <button
             mmpButton
             variant="secondary"
@@ -71,7 +70,7 @@ import { schoolTypeOptions } from './school-options';
             type="button"
             (click)="editing.set(true)"
           >
-            Profil bearbeiten
+            {{ 'onboarding.edit' | t }}
           </button>
         </mmp-card>
       }
@@ -105,7 +104,7 @@ export class OnboardingPage {
   protected readonly isBhs = computed(() => !!this.schoolType() && this.schoolType() !== 'AHS');
 
   protected async save(): Promise<void> {
-    if (this.form.invalid) return this.error.set('Bitte wähle deinen Schultyp.');
+    if (this.form.invalid) return this.error.set('onboarding.err');
     const v = this.form.getRawValue();
     this.busy.set(true);
     try {
@@ -117,7 +116,7 @@ export class OnboardingPage {
       this.auth.setMe(me);
       this.error.set(null);
       this.editing.set(false);
-      this.toast.show('Profil gespeichert.', 'success');
+      this.toast.show('toast.profileSaved', 'success');
       await this.router.navigateByUrl('/');
     } catch (e) {
       this.error.set(problemMessage(e));

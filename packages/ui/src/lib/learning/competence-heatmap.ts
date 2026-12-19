@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import type { AreaCode } from '../base/badge';
+import { TranslatePipe } from '../i18n/i18n';
 
 export interface HeatmapCell {
   readonly code: string;
@@ -11,12 +12,20 @@ export interface HeatmapCell {
 
 const level = (m: number | null): { label: string; bg: string; fg: string } =>
   m === null
-    ? { label: 'noch nicht geübt', bg: 'var(--color-surface-muted)', fg: 'var(--color-fg-muted)' }
+    ? { label: 'ui.heatmap.none', bg: 'var(--color-surface-muted)', fg: 'var(--color-fg-muted)' }
     : m < 0.4
-      ? { label: 'Schwäche', bg: 'var(--color-danger-soft)', fg: 'var(--color-danger)' }
+      ? { label: 'ui.heatmap.weak', bg: 'var(--color-danger-soft)', fg: 'var(--color-danger)' }
       : m < 0.7
-        ? { label: 'im Aufbau', bg: 'var(--color-warning-soft)', fg: 'var(--color-warning)' }
-        : { label: 'sicher', bg: 'var(--color-success-soft)', fg: 'var(--color-success)' };
+        ? {
+            label: 'ui.heatmap.building',
+            bg: 'var(--color-warning-soft)',
+            fg: 'var(--color-warning)',
+          }
+        : {
+            label: 'ui.heatmap.secure',
+            bg: 'var(--color-success-soft)',
+            fg: 'var(--color-success)',
+          };
 
 /**
  * Kompetenz-Heatmap: eine Kachel pro Grundkompetenz, gruppiert nach Inhaltsbereich.
@@ -24,24 +33,25 @@ const level = (m: number | null): { label: string; bg: string; fg: string } =>
  */
 @Component({
   selector: 'mmp-competence-heatmap',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mb-3 flex flex-wrap gap-3 text-xs text-fg-muted" aria-hidden="true">
       <span
         ><span class="mr-1 inline-block size-3 rounded-sm bg-danger-soft align-middle"></span>✗
-        Schwäche</span
+        {{ 'ui.heatmap.weak' | t }}</span
       >
       <span
-        ><span class="mr-1 inline-block size-3 rounded-sm bg-warning-soft align-middle"></span>◐ im
-        Aufbau</span
+        ><span class="mr-1 inline-block size-3 rounded-sm bg-warning-soft align-middle"></span>◐
+        {{ 'ui.heatmap.building' | t }}</span
       >
       <span
         ><span class="mr-1 inline-block size-3 rounded-sm bg-success-soft align-middle"></span>✓
-        sicher</span
+        {{ 'ui.heatmap.secure' | t }}</span
       >
       <span
         ><span class="mr-1 inline-block size-3 rounded-sm bg-surface-muted align-middle"></span>○
-        noch nicht geübt</span
+        {{ 'ui.heatmap.none' | t }}</span
       >
     </div>
     @for (group of groups(); track group.area) {
@@ -69,7 +79,7 @@ const level = (m: number | null): { label: string; bg: string; fg: string } =>
                   ><span aria-hidden="true">{{ symbol(cell.mastery) }}</span
                   >{{ cell.mastery !== null ? ' ' + pct(cell.mastery) + '%' : '' }}</span
                 >
-                <span class="sr-only">: {{ cell.description }} – {{ lv.label }}</span>
+                <span class="sr-only">: {{ cell.description }} – {{ lv.label | t }}</span>
               </button>
             </li>
           }

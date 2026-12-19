@@ -18,6 +18,8 @@ import {
   ProgressRing,
   Skeleton,
   TaskCard,
+  I18n,
+  TranslatePipe,
 } from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
 import { FigureView } from '../../shared/task/figure-view';
@@ -28,6 +30,7 @@ import { PracticeSubtask } from './practice-subtask';
 @Component({
   selector: 'mmp-practice-session-page',
   imports: [
+    TranslatePipe,
     Badge,
     Button,
     Card,
@@ -44,19 +47,19 @@ import { PracticeSubtask } from './practice-subtask';
   template: `
     @if (session(); as s) {
       @if (summary(); as sum) {
-        <h1 class="text-2xl font-bold tracking-tight">Geschafft!</h1>
+        <h1 class="text-2xl font-bold tracking-tight">{{ 'session.done' | t }}</h1>
         <div class="mt-6 grid gap-6 md:grid-cols-[auto_1fr]">
           <mmp-progress-ring
             [value]="sum.maxScore ? (100 * sum.score) / sum.maxScore : 0"
-            label="Punkte"
+            [label]="'session.points' | t"
           />
-          <mmp-card heading="Zusammenfassung">
+          <mmp-card [heading]="'session.summary' | t">
             <p>
-              {{ sum.correct }} von {{ sum.answered }} Teilaufgaben richtig ·
-              {{ fmt(sum.score) }} von {{ fmt(sum.maxScore) }} Punkten
+              {{ 'session.correct' | t: { correct: sum.correct, answered: sum.answered } }} ·
+              {{ 'session.score' | t: { score: fmt(sum.score), max: fmt(sum.maxScore) } }}
             </p>
             <p class="mt-1 text-sm text-fg-muted">
-              Hinweise benutzt: {{ sum.hintsUsed }} · Zeit: {{ minutes(sum.durationMs) }} min
+              {{ 'session.stats' | t: { hints: sum.hintsUsed, min: minutes(sum.durationMs) } }}
             </p>
             <ul class="mt-4 space-y-2">
               @for (c of sum.byCompetence; track c.code) {
@@ -74,15 +77,15 @@ import { PracticeSubtask } from './practice-subtask';
           </mmp-card>
         </div>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a mmpButton routerLink="/ueben">Weiter üben</a>
-          <a mmpButton variant="secondary" routerLink="/">Zur Übersicht</a>
+          <a mmpButton routerLink="/ueben">{{ 'session.continue' | t }}</a>
+          <a mmpButton variant="secondary" routerLink="/">{{ 'session.toOverview' | t }}</a>
         </div>
       } @else if (current(); as task) {
         <div class="mb-4 flex items-center gap-4">
           <mmp-progress-bar
             class="flex-1"
             [value]="(100 * index()) / s.tasks.length"
-            [label]="'Aufgabe ' + (index() + 1) + ' von ' + s.tasks.length"
+            [label]="'session.taskOf' | t: { n: index() + 1, total: s.tasks.length }"
           />
         </div>
         <mmp-task-card
@@ -106,7 +109,7 @@ import { PracticeSubtask } from './practice-subtask';
                   <p class="mb-2 font-semibold">{{ st.label }})</p>
                 }
                 @if (answeredBefore().has(task.id + '/' + st.id)) {
-                  <p class="text-sm text-fg-muted">Bereits beantwortet.</p>
+                  <p class="text-sm text-fg-muted">{{ 'session.answered' | t }}</p>
                 } @else {
                   <mmp-practice-subtask
                     [task]="task"
@@ -119,24 +122,28 @@ import { PracticeSubtask } from './practice-subtask';
             }
           </div>
           <p class="mt-6 text-xs text-fg-muted">
-            Quelle: {{ task.license.attribution }} · Lizenz {{ task.license.license }}
+            {{
+              'task.source'
+                | t: { attribution: task.license.attribution, license: task.license.license }
+            }}
           </p>
           <div taskActions class="flex w-full justify-end gap-2">
             <button mmpButton [variant]="taskDone() ? 'primary' : 'ghost'" (click)="next()">
               {{
-                index() + 1 < s.tasks.length
+                (index() + 1 < s.tasks.length
                   ? taskDone()
-                    ? 'Nächste Aufgabe'
-                    : 'Überspringen'
-                  : 'Übung beenden'
+                    ? 'session.next'
+                    : 'session.skip'
+                  : 'session.finish'
+                ) | t
               }}
             </button>
           </div>
         </mmp-task-card>
       }
     } @else if (error()) {
-      <p class="text-danger" role="alert">Die Übung konnte nicht geladen werden.</p>
-      <a mmpButton class="mt-4" routerLink="/ueben">Neue Übung starten</a>
+      <p class="text-danger" role="alert">{{ 'session.loadError' | t }}</p>
+      <a mmpButton class="mt-4" routerLink="/ueben">{{ 'session.new' | t }}</a>
     } @else {
       <div aria-busy="true" class="space-y-3">
         <mmp-skeleton height="2rem" /><mmp-skeleton height="20rem" />
@@ -145,6 +152,7 @@ import { PracticeSubtask } from './practice-subtask';
   `,
 })
 export class PracticeSessionPage {
+  protected readonly i18n = inject(I18n);
   /** Routen-Parameter `:id` */
   readonly id = input.required<string>();
 
@@ -203,7 +211,7 @@ export class PracticeSessionPage {
   }
 
   protected fmt(n: number): string {
-    return n.toLocaleString('de-AT', { maximumFractionDigits: 1 });
+    return this.i18n.number(n, { maximumFractionDigits: 1 });
   }
   protected minutes(ms: number): string {
     return Math.max(1, Math.round(ms / 60000)).toString();

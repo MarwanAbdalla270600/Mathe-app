@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { uniqueId } from '../util/cx';
+import { TranslatePipe } from '../i18n/i18n';
 
 interface MathfieldLike extends HTMLElement {
   value: string;
@@ -34,11 +35,12 @@ const loadMathlive = (fontsDirectory: string): Promise<void> =>
  */
 @Component({
   selector: 'mmp-math-input',
+  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <label [id]="labelId" [for]="fallbackId" class="mb-1 block text-sm font-medium">{{
-      label()
+      label() | t
     }}</label>
     @if (ready()) {
       <math-field
@@ -69,7 +71,7 @@ const loadMathlive = (fontsDirectory: string): Promise<void> =>
   host: { class: 'block' },
 })
 export class MathInput {
-  readonly label = input('Deine Antwort');
+  readonly label = input('ui.yourAnswer');
   readonly hint = input<string>();
   readonly disabled = input(false);
   readonly fontsDirectory = input('/mathlive/fonts');

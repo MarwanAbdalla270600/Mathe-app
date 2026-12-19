@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import type { Recommendation } from '@mmp/contracts';
-import { Button } from '@mmp/ui';
+import { Button, TranslatePipe } from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
 
 const ICONS: Record<Recommendation['kind'], string> = {
@@ -15,7 +15,7 @@ const ICONS: Record<Recommendation['kind'], string> = {
 /** Empfehlungen mit Begründung und direktem Einstieg. */
 @Component({
   selector: 'mmp-recommendation-list',
-  imports: [Button],
+  imports: [TranslatePipe, Button],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ul class="space-y-3">
@@ -26,11 +26,13 @@ const ICONS: Record<Recommendation['kind'], string> = {
             <p class="font-medium">{{ r.title }}</p>
             <p class="text-sm text-fg-muted">{{ r.reason }}</p>
           </div>
-          <button mmpButton size="sm" variant="secondary" (click)="go(r)">Los</button>
+          <button mmpButton size="sm" variant="secondary" (click)="go(r)">
+            {{ 'recs.go' | t }}
+          </button>
         </li>
       } @empty {
         <li class="text-sm text-fg-muted">
-          Gerade gibt es keine Empfehlung – mach einfach weiter so!
+          {{ 'recs.empty' | t }}
         </li>
       }
     </ul>

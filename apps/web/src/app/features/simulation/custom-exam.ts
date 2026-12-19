@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import type { BlueprintDto, CatalogDto } from '@mmp/contracts';
 import { bhsClusterOf, maturaExamFor } from '@mmp/domain';
-import { Button, Card, Choice, FormField, Input } from '@mmp/ui';
+import { Button, Card, Choice, FormField, Input, TranslatePipe } from '@mmp/ui';
 import { CurriculumApi } from '../../core/api/curriculum-api';
 import { AuthService } from '../../core/auth/auth.service';
 
@@ -31,19 +31,19 @@ interface TopicArea {
 /** Eigene Klausur: Themen (ganze Bereiche oder einzelne Grundkompetenzen) und Anzahl ankreuzen. */
 @Component({
   selector: 'mmp-custom-exam',
-  imports: [Button, Card, Choice, FormField, Input],
+  imports: [TranslatePipe, Button, Card, Choice, FormField, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <mmp-card [heading]="blueprint().title" [level]="2">
       <p class="text-sm text-fg-muted">{{ blueprint().description }}</p>
 
       <fieldset class="mt-4">
-        <legend class="font-medium">Themen</legend>
+        <legend class="font-medium">{{ 'custom.topics' | t }}</legend>
         <p class="text-sm text-fg-muted">
-          Kreuze ganze Inhaltsbereiche an oder klappe sie auf und wähle einzelne Grundkompetenzen.
+          {{ 'custom.topicsHint' | t }}
         </p>
         @if (catalog.isLoading()) {
-          <p class="mt-2 text-sm text-fg-muted">Themen werden geladen …</p>
+          <p class="mt-2 text-sm text-fg-muted">{{ 'custom.loading' | t }}</p>
         }
         <ul class="mt-3 grid gap-2">
           @for (a of areas(); track a.code) {
@@ -63,7 +63,7 @@ interface TopicArea {
               </label>
               <details class="mt-2">
                 <summary class="cursor-pointer text-sm text-primary">
-                  Einzelne Grundkompetenzen wählen
+                  {{ 'custom.chooseSingle' | t }}
                 </summary>
                 <ul class="mt-2 grid gap-1 pl-7">
                   @for (c of a.competences; track c.code) {
@@ -91,7 +91,7 @@ interface TopicArea {
 
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
         @for (p of blueprint().parts; track p.id) {
-          <mmp-form-field [label]="p.label" [hint]="'höchstens ' + (p.maxCount ?? p.count)">
+          <mmp-form-field [label]="p.label" [hint]="'custom.max' | t: { n: p.maxCount ?? p.count }">
             <input
               mmpInput
               type="number"
@@ -107,11 +107,12 @@ interface TopicArea {
 
       <p class="mt-3 text-sm" aria-live="polite">
         @if (topics().length === 0) {
-          Wähle mindestens ein Thema.
+          {{ 'custom.needTopic' | t }}
         } @else if (total() === 0) {
-          Wähle mindestens eine Aufgabe.
+          {{ 'custom.needTask' | t }}
         } @else {
-          {{ total() }} Aufgaben · etwa {{ minutes() }} Minuten
+          {{ 'simList.tasks' | t: { count: total() } }} ·
+          {{ 'custom.minutes' | t: { n: minutes() } }}
         }
       </p>
       <button
@@ -120,7 +121,7 @@ interface TopicArea {
         [disabled]="topics().length === 0 || total() === 0"
         (click)="submit()"
       >
-        Eigene Klausur starten
+        {{ 'custom.start' | t }}
       </button>
     </mmp-card>
   `,

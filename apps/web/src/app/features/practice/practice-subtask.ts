@@ -9,7 +9,15 @@ import {
   signal,
 } from '@angular/core';
 import type { AnswerInputDto, AnswerResultDto, LearnerTaskDto } from '@mmp/contracts';
-import { Button, HintBox, MarkdownMath, MathFormula, SolutionSteps, ToastService } from '@mmp/ui';
+import {
+  Button,
+  HintBox,
+  MarkdownMath,
+  MathFormula,
+  SolutionSteps,
+  ToastService,
+  TranslatePipe,
+} from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
 import { problemMessage } from '../../core/api/problem';
 import { TutorBox } from './tutor-box';
@@ -20,14 +28,14 @@ import { ResponseInput } from '../../shared/task/response-input';
 type Subtask = LearnerTaskDto['subtasks'][number];
 
 const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
-  correct: { text: 'Richtig!', tone: 'border-success bg-success-soft text-success' },
+  correct: { text: 'status.correct', tone: 'border-success bg-success-soft text-success' },
   partially_correct: {
-    text: 'Teilweise richtig.',
+    text: 'status.partial',
     tone: 'border-warning bg-warning-soft text-warning',
   },
-  incorrect: { text: 'Noch nicht richtig.', tone: 'border-danger bg-danger-soft text-danger' },
+  incorrect: { text: 'status.incorrect', tone: 'border-danger bg-danger-soft text-danger' },
   skipped: {
-    text: 'Kein Problem – sieh dir den Lösungsweg an.',
+    text: 'status.skipped',
     tone: 'border-border bg-surface-muted text-fg',
   },
 };
@@ -36,6 +44,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
 @Component({
   selector: 'mmp-practice-subtask',
   imports: [
+    TranslatePipe,
     TutorBox,
     Button,
     HintBox,
@@ -49,7 +58,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
   template: `
     @let s = subtask();
     <section class="space-y-4" [attr.aria-labelledby]="'st-' + s.id">
-      <h2 [id]="'st-' + s.id" class="sr-only">Teilaufgabe {{ s.label }}</h2>
+      <h2 [id]="'st-' + s.id" class="sr-only">{{ 'subtask.label' | t: { label: s.label } }}</h2>
       <mmp-markdown [content]="s.prompt" />
       @for (f of s.figures; track $index) {
         @if (s.response.kind !== 'construction' || f.kind !== 'function') {
@@ -72,8 +81,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
 
       @if (queued()) {
         <p class="rounded-md border border-border bg-surface-muted p-3 text-sm" role="status">
-          Du bist offline. Deine Antwort ist gespeichert und wird ausgewertet, sobald wieder eine
-          Verbindung besteht.
+          {{ 'subtask.offline' | t }}
         </p>
       }
 
@@ -83,18 +91,18 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
           role="group"
           aria-labelledby="self-label"
         >
-          <p id="self-label" class="font-semibold">Vergleiche mit der Musterantwort</p>
+          <p id="self-label" class="font-semibold">{{ 'subtask.compare' | t }}</p>
           <mmp-markdown class="mt-2 block" [content]="result()!.sampleAnswer ?? ''" />
-          <p class="mt-3 text-sm">Wie gut passt deine Antwort?</p>
+          <p class="mt-3 text-sm">{{ 'subtask.howGood' | t }}</p>
           <div class="mt-2 flex flex-wrap gap-2">
             <button mmpButton size="sm" variant="secondary" (click)="assess('correct')">
-              Passt
+              {{ 'subtask.match' | t }}
             </button>
             <button mmpButton size="sm" variant="secondary" (click)="assess('partial')">
-              Teilweise
+              {{ 'subtask.partly' | t }}
             </button>
             <button mmpButton size="sm" variant="secondary" (click)="assess('incorrect')">
-              Passt nicht
+              {{ 'subtask.noMatch' | t }}
             </button>
           </div>
         </div>
@@ -102,15 +110,18 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
 
       @if (final(); as r) {
         <div class="rounded-md border p-4" [class]="statusTone()" role="status" aria-live="polite">
-          <p class="font-semibold">{{ statusText() }}</p>
+          <p class="font-semibold">{{ statusText() | t }}</p>
           @if (r.mistake) {
             <p class="mt-1 text-sm">
-              <span class="font-medium">Typischer Fehler:</span> {{ r.mistake.description }}
+              <span class="font-medium">{{ 'subtask.mistake' | t }}</span>
+              {{ r.mistake.description }}
             </p>
             <mmp-markdown class="mt-1 block text-sm" [content]="r.mistake.hint" />
           }
           @if (r.status !== 'correct' && r.correctAnswer) {
-            <p class="mt-2 text-sm">Richtige Antwort: <mmp-math [tex]="r.correctAnswer" /></p>
+            <p class="mt-2 text-sm">
+              {{ 'subtask.correctAnswer' | t }} <mmp-math [tex]="r.correctAnswer" />
+            </p>
           }
         </div>
         @if (r.solution) {
@@ -118,7 +129,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
         }
         @if (r.scoring) {
           <details class="text-sm text-fg-muted">
-            <summary class="cursor-pointer">Bewertungsschlüssel</summary>
+            <summary class="cursor-pointer">{{ 'subtask.scoring' | t }}</summary>
             <mmp-markdown class="mt-1 block" [content]="r.scoring" />
           </details>
         }
@@ -129,10 +140,10 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
         <mmp-tutor-box [taskId]="task().id" [subtaskId]="subtask().id" [variant]="task().variant" />
         <div class="flex flex-wrap gap-2">
           <button mmpButton [loading]="busy()" [disabled]="!value() || locked()" (click)="submit()">
-            Antwort prüfen
+            {{ 'subtask.check' | t }}
           </button>
           <button mmpButton variant="ghost" [disabled]="locked()" (click)="giveUp()">
-            Lösung anzeigen
+            {{ 'subtask.showSolution' | t }}
           </button>
         </div>
       }
@@ -211,13 +222,7 @@ export class PracticeSubtask {
         this.queued.set(true);
       } else {
         console.error('Antwort konnte nicht ausgewertet werden', error);
-        this.toast.show(
-          problemMessage(
-            error,
-            'Die Antwort konnte nicht ausgewertet werden. Bitte versuche es erneut.',
-          ),
-          'error',
-        );
+        this.toast.show(problemMessage(error, 'subtask.error'), 'error');
         this.attemptId = crypto.randomUUID();
       }
     } finally {
