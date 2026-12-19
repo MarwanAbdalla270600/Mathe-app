@@ -1,5 +1,6 @@
 import type { z } from 'zod';
-import { TaskSchema, type Task } from './task-schema.js';
+import { TaskSchema, TaskTemplateSchema, type Task, type TaskTemplate } from './task-schema.js';
+import { instantiateTask, TemplateError } from './template/instantiate.js';
 
 export interface ValidationIssue {
   readonly path: string;
@@ -7,17 +8,59 @@ export interface ValidationIssue {
 }
 
 export type TaskValidation =
-  | { readonly valid: true; readonly task: Task; readonly issues: readonly [] }
+  | { readonly valid: true; readonly task: TaskTemplate; readonly issues: readonly [] }
   | { readonly valid: false; readonly issues: readonly ValidationIssue[] };
 
 const formatPath = (path: readonly PropertyKey[]): string => path.map(String).join('.') || '(root)';
+
+/** So viele Varianten erzeugt die Validierung probeweise (der Qualitätstest prüft deutlich mehr). */
+export const VALIDATION_SEEDS = 8;
+
+/** Text außerhalb von `$…$` bzw. `$$…$$` */
+const outsideMath = (text: string) => text.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ');
+
+const collectStrings = (node: unknown, out: string[] = []): string[] => {
+  if (typeof node === 'string') out.push(node);
+  else if (Array.isArray(node)) node.forEach((n) => collectStrings(n, out));
+  else if (node && typeof node === 'object')
+    Object.values(node).forEach((n) => collectStrings(n, out));
+  return out;
+};
+
+/** Prüft eine konkrete Variante: Schema, keine offenen Platzhalter, Zahlenformat, Achsen. */
+export const checkInstance = (instance: Task): ValidationIssue[] => {
+  const parsed = TaskSchema.safeParse(instance);
+  if (!parsed.success)
+    return parsed.error.issues.map((i: z.core.$ZodIssue) => ({
+      path: formatPath(i.path),
+      message: i.message,
+    }));
+  const issues: ValidationIssue[] = [];
+  for (const text of collectStrings(instance)) {
+    if (text.includes('[['))
+      issues.push({ path: '(Text)', message: `Platzhalter nicht ersetzt: ${text.slice(0, 60)}` });
+    if (outsideMath(text).includes('{,}'))
+      issues.push({
+        path: '(Text)',
+        message: `Zahl mit {,} außerhalb von $…$ (txt() verwenden): ${text.slice(0, 60)}`,
+      });
+  }
+  const figures = [...instance.contextFigures, ...instance.subtasks.flatMap((s) => s.figures)];
+  for (const f of figures)
+    if (f.kind === 'function' && (f.xRange[0] >= f.xRange[1] || f.yRange[0] >= f.yRange[1]))
+      issues.push({
+        path: '(Abbildung)',
+        message: 'Achsenbereich: Anfang muss kleiner als Ende sein',
+      });
+  return issues;
+};
 
 /**
  * Schema-Validierung plus fachliche Regeln, die sich nicht als reines
  * Schema ausdrücken lassen (z. B. „richtige Antworten müssen existierende Optionen sein“).
  */
 export const validateTask = (raw: unknown): TaskValidation => {
-  const parsed = TaskSchema.safeParse(raw);
+  const parsed = TaskTemplateSchema.safeParse(raw);
   if (!parsed.success) {
     return {
       valid: false,
@@ -46,11 +89,23 @@ export const validateTask = (raw: unknown): TaskValidation => {
         if (!ids.has(c))
           issues.push({ path: `${at}.response.correct`, message: `Option „${c}“ existiert nicht` });
       }
-      if (r.correct.length !== r.select) {
+      if (r.draw === undefined && r.correct.length !== r.select) {
         issues.push({
           path: `${at}.response.correct`,
           message: `Erwartet ${r.select} richtige Optionen, gefunden ${r.correct.length}`,
         });
+      }
+      if (r.draw !== undefined) {
+        if (r.correct.length < r.select)
+          issues.push({
+            path: `${at}.response.correct`,
+            message: `Pool braucht mindestens ${r.select} richtige Optionen`,
+          });
+        if (r.options.length - r.correct.length < r.draw - r.select)
+          issues.push({
+            path: `${at}.response.draw`,
+            message: `Pool braucht mindestens ${r.draw - r.select} falsche Optionen`,
+          });
       }
     }
     if (r.kind === 'gap_fill') {
@@ -97,6 +152,18 @@ export const validateTask = (raw: unknown): TaskValidation => {
       path: 'license.url',
       message: 'Fremde Quellen brauchen einen Link auf das Original',
     });
+  }
+
+  if (issues.length === 0) {
+    for (let seed = 1; seed <= VALIDATION_SEEDS && issues.length === 0; seed++) {
+      try {
+        for (const issue of checkInstance(instantiateTask(task, seed)))
+          issues.push({ ...issue, path: `(Variante ${seed}) ${issue.path}` });
+      } catch (error) {
+        if (!(error instanceof TemplateError)) throw error;
+        issues.push({ path: 'parameters', message: error.message });
+      }
+    }
   }
 
   return issues.length === 0 ? { valid: true, task, issues: [] } : { valid: false, issues };

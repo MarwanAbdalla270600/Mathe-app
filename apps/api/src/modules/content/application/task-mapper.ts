@@ -1,4 +1,10 @@
-import type { Figure, Subtask, TaskResponse } from '@mmp/content';
+import {
+  type Figure,
+  instantiateTask,
+  type Subtask,
+  type Task,
+  type TaskResponse,
+} from '@mmp/content';
 import type { FigureDto, LearnerTaskDto, PublicResponse, TaskSummaryDto } from '@mmp/contracts';
 import { latexToFunction } from '@mmp/math';
 import type { StoredTask } from './ports.js';
@@ -59,11 +65,34 @@ export const toFigureDto = (f: Figure): FigureDto =>
     ? { ...f, functions: f.functions.map((fn) => ({ ...fn, samples: sample(fn.expr, f.xRange) })) }
     : f;
 
-export const toLearnerTask = (t: StoredTask): LearnerTaskDto => {
-  const d = t.document;
+const VARIANT_CACHE_SIZE = 2000;
+const variantCache = new Map<string, Task>();
+
+/**
+ * Konkrete Variante einer gespeicherten Vorlage (ADR-0020). Deterministisch – dieselbe
+ * Kombination aus Aufgabe, Version und Seed ergibt immer dieselben Zahlen und Optionen.
+ */
+export const instantiate = (t: StoredTask, variant: number): Task => {
+  const key = `${t.id}:${t.version}:${variant}`;
+  let task = variantCache.get(key);
+  if (task) {
+    // Als zuletzt benutzt markieren (einfacher LRU-Cache)
+    variantCache.delete(key);
+  } else {
+    task = instantiateTask(t.document, variant);
+    if (variantCache.size >= VARIANT_CACHE_SIZE)
+      variantCache.delete(variantCache.keys().next().value!);
+  }
+  variantCache.set(key, task);
+  return task;
+};
+
+export const toLearnerTask = (t: StoredTask, variant: number): LearnerTaskDto => {
+  const d = instantiate(t, variant);
   return {
     ...toTaskSummary(t),
     version: t.version,
+    variant,
     aids: d.aids,
     technology: d.technology,
     context: d.context ?? null,

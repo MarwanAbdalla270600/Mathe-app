@@ -10,7 +10,15 @@ export const EditorTaskSummarySchema = TaskSummaryDtoSchema.extend({
 }).meta({ id: 'EditorTaskSummary' });
 
 export const EditorTaskDetailSchema = z
-  .object({ summary: EditorTaskSummarySchema, document: z.record(z.string(), z.unknown()) })
+  .object({
+    summary: EditorTaskSummarySchema,
+    /** Konkrete Variante (mit Lösung) zum Seed `variant` */
+    document: z.record(z.string(), z.unknown()),
+    variant: z.number().int(),
+    /** Parameter und Bedingungen der Vorlage (ADR-0020) */
+    parameters: z.record(z.string(), z.unknown()),
+    constraints: z.array(z.string()),
+  })
   .meta({ id: 'EditorTaskDetail' });
 
 export type EditorTaskSummary = z.infer<typeof EditorTaskSummarySchema>;

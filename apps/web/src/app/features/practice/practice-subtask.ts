@@ -126,7 +126,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
         @if (s.hints.length) {
           <mmp-hint-box [hints]="s.hints" [disabled]="locked()" [(revealed)]="hintsUsed" />
         }
-        <mmp-tutor-box [taskId]="task().id" [subtaskId]="subtask().id" />
+        <mmp-tutor-box [taskId]="task().id" [subtaskId]="subtask().id" [variant]="task().variant" />
         <div class="flex flex-wrap gap-2">
           <button mmpButton [loading]="busy()" [disabled]="!value() || locked()" (click)="submit()">
             Antwort prüfen
@@ -193,6 +193,7 @@ export class PracticeSubtask {
       sessionId: this.sessionId(),
       taskId: this.task().id,
       subtaskId: this.subtask().id,
+      variant: this.task().variant,
       response,
       hintsUsed: this.hintsUsed(),
       durationMs: Date.now() - this.startedAt,

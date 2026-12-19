@@ -55,6 +55,65 @@ Dieser Leitfaden richtet sich an Lehrkräfte und Redakteur:innen, die Aufgaben f
 | `open` _(gesperrt)_         | Begründen, Interpretieren     | `sampleAnswer` als Musterantwort; Bewertung per Selbsteinschätzung bzw. Lehrkraft                                     |
 | `construction` _(gesperrt)_ | Graph zeichnen / Punkt setzen | `target` und `tolerance`                                                                                              |
 
+## 4a. Vorlagen statt fester Zahlen (ADR-0020)
+
+Jede Aufgabe ist eine **Vorlage**. Bei jedem Üben werden neue Zahlen gezogen und die Optionen
+daraus berechnet. **Keine fixen Zahlen** in Angabe und Optionen: Der Qualitätstest verlangt
+mindestens 20 verschiedene Varianten.
+
+```yaml
+parameters:
+  a: { int: [2, 9] } # ganze Zahl von 2 bis 9
+  x: { int: [-12, 12], not: [0, 1] } # Lösung (vorab gewählt → „schönes“ Ergebnis)
+  c: { int: [1, 20] }
+  d: '= a * x + c' # abgeleitet
+  ort: { pick: [Graz, Linz, Salzburg] }
+constraints:
+  - 'd != 0'
+subtasks:
+  - prompt: |-
+      Gegeben ist die Gleichung $[[a]]x [[pm(c)]] = [[d]]$.
+
+      Kreuzen Sie die Lösung an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '$x = [[x]]$' } # richtig
+        - { id: B, text: '$x = [[(d + c) / a]]$' } # Fehler: Vorzeichen beim Umformen
+        - { id: C, text: '$x = [[d / a - c]]$' } # Fehler: falsche Reihenfolge
+        - { id: D, text: '$x = [[-x]]$' }
+      correct: [A]
+    solution: '$[[a]]x = [[d - c]] \Rightarrow x = [[x]]$'
+    typicalMistakes:
+      - { match: B, description: Vorzeichenfehler, hint: '…' }
+```
+
+- **Rückwärts denken:** Zuerst die Lösung ziehen (`x`), dann die Angabe daraus berechnen. So bleiben
+  Ergebnisse ganzzahlig oder „schön“. Sonst mit `constraints` absichern, z. B. `isInt(x)`.
+- **Distraktoren = typische Fehler als Formel.** Gleich aussehende Optionen werden automatisch
+  verworfen. Es lohnt sich trotzdem, Kollisionen mit `constraints` zu vermeiden, z. B. `a != 2`,
+  wenn `2x` und `x²` sonst gleich wären.
+- **Formatierung:**
+
+  | Funktion                  | Ausgabe                                 |
+  | ------------------------- | --------------------------------------- |
+  | `[[x]]` / `[[num(x, 2)]]` | `2{,}5` (höchstens 2 Nachkommastellen)  |
+  | `[[fix(x, 2)]]`           | `2{,}50`                                |
+  | `[[txt(x)]]`              | `2,5` für Fließtext außerhalb von `$…$` |
+  | `[[pm(b)]]`               | `+ 3` / `- 3`                           |
+  | `[[coef(a)]]x`            | `x`, `-x`, `3x`                         |
+  | `[[pmcoef(b)]]x`          | `+ x`, `- 3x`                           |
+  | `[[frac(p, q)]]`          | gekürzter Bruch                         |
+
+- **Verständnisaufgaben ohne Zahlen:** Optionen-Pool mit `draw`, z. B. 4 richtige und 6 falsche
+  Aussagen, davon pro Variante `select: 2` richtige und `draw: 5` Optionen insgesamt. Kontexte
+  lassen sich mit `pick` über Objekte variieren:
+  `ctx: { pick: [{ name: Kerze, einheit: cm }, …] }` → `[[ctx.name]]`.
+- **Abbildungen:** Zahlenfelder mit `{ calc: "2*a" }`, Funktionsterme als Text mit Platzhaltern.
+- **Ausprobieren:** `pnpm --filter @mmp/content test` erzeugt 150 Varianten je Aufgabe und
+  meldet die erste fehlerhafte. Die Redaktionsansicht zeigt beliebige Varianten mit Lösung.
+
 ## 5. Qualitätskriterien
 
 - **Ein klarer Kompetenzbezug:** Jede Teilaufgabe prüft die angegebene(n) Grundkompetenz(en) und nichts Zusätzliches, das nicht ausgewiesen ist.
@@ -64,13 +123,13 @@ Dieser Leitfaden richtet sich an Lehrkräfte und Redakteur:innen, die Aufgaben f
 - **Typische Fehler:** Mindestens ein typischer Fehler mit Hinweis pro Teilaufgabe, wenn er vorhersehbar ist.
 - **Realistische Kontexte** aus der Lebenswelt in Österreich (Euro, km/h, ÖBB, Wiener Linien, Schulalltag), aber ohne Markennamen in wertender Weise.
 - **Barrierefreiheit:** Grafiken brauchen einen Alternativtext, der die mathematisch relevante Information enthält. Farbe darf nie die einzige Informationsquelle sein.
-- **Formeln:** LaTeX in `$…$`; Dezimalkomma wie in Österreich (`{,}` in LaTeX: `3{,}5`).
+- **Formeln:** LaTeX in `$…$`; Dezimalkomma wie in Österreich (`{,}` in LaTeX: `3{,}5`, Platzhalter formatieren automatisch).
 - **Niveau:** `difficulty` ehrlich vergeben. Später kalibrieren die echten Lösungsquoten den Wert.
 
 ## 6. Review-Checkliste
 
 - [ ] Originalität und Lizenz geprüft (keine Übernahme aus geschützten Quellen)
-- [ ] Mathematisch korrekt; Lösung selbst nachgerechnet
+- [ ] Mathematisch korrekt; Lösung für **mehrere Varianten** nachgerechnet (Redaktion → „Andere Variante“)
 - [ ] Kompetenz-Codes passen
 - [ ] Bewertungsschlüssel ist eindeutig
 - [ ] Hinweise verraten nicht sofort die Lösung

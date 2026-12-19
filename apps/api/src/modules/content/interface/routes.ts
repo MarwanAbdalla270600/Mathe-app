@@ -5,6 +5,7 @@ import {
   TaskListQuerySchema,
   TaskSummaryDtoSchema,
 } from '@mmp/contracts';
+import { randomSeed } from '@mmp/content';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import { problem } from '../../../shared/http/problem-details.js';
 import { requireAuth } from '../../identity/index.js';
@@ -54,6 +55,6 @@ export const contentRoutes = (repo: TaskRepository) => {
     .openapi(getRoute, async (c) => {
       const task = await repo.findById(c.req.valid('param').id);
       if (!task) return problem(c, 404, 'nicht-gefunden', 'Aufgabe nicht gefunden.');
-      return c.json(toLearnerTask(task), 200);
+      return c.json(toLearnerTask(task, randomSeed()), 200);
     });
 };

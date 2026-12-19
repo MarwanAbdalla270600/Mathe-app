@@ -1,0 +1,1 @@
+ALTER TABLE "practice"."attempts" ADD COLUMN "variant" bigint DEFAULT 0 NOT NULL;

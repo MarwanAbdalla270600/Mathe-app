@@ -2,10 +2,10 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import yaml from 'js-yaml';
 import { validateTask, type ValidationIssue } from './validate-task.js';
-import type { Task } from './task-schema.js';
+import type { TaskTemplate } from './task-schema.js';
 
 export interface LoadedTasks {
-  readonly tasks: readonly Task[];
+  readonly tasks: readonly TaskTemplate[];
   readonly errors: readonly {
     readonly file: string;
     readonly issues: readonly ValidationIssue[];
@@ -22,7 +22,7 @@ async function* walk(dir: string): AsyncGenerator<string> {
 
 /** Lädt und validiert alle Aufgaben-Dateien unterhalb von `rootDir`. */
 export const loadTasks = async (rootDir: string): Promise<LoadedTasks> => {
-  const tasks: Task[] = [];
+  const tasks: TaskTemplate[] = [];
   const errors: { file: string; issues: ValidationIssue[] }[] = [];
   const seenIds = new Map<string, string>();
 

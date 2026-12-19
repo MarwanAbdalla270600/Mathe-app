@@ -1,4 +1,4 @@
-import type { Task } from '@mmp/content';
+import type { TaskTemplate } from '@mmp/content';
 import { type Database, tasks } from '@mmp/db';
 import { and, arrayContains, arrayOverlaps, eq, inArray, sql, type SQL } from 'drizzle-orm';
 import type { StoredTask, TaskFilter, TaskRepository } from '../application/ports.js';
@@ -20,7 +20,15 @@ interface Row {
   competenceCodes: string[];
   document: unknown;
 }
-const toStored = (r: Row): StoredTask => ({ ...r, document: r.document as Task });
+// Ältere Importe haben noch keine Parameter (vor ADR-0020)
+const toStored = (r: Row): StoredTask => ({
+  ...r,
+  document: {
+    parameters: {},
+    constraints: [],
+    ...(r.document as Partial<TaskTemplate>),
+  } as TaskTemplate,
+});
 
 /**
  * @param visibleStatuses Welche Status Lernende sehen (Produktion: nur `published`,

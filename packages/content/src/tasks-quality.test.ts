@@ -1,15 +1,21 @@
-import { checkEquivalence, latexToFunction } from '@mmp/math';
+import { latexToFunction } from '@mmp/math';
 import { describe, expect, it } from 'vitest';
 import { loadTasks } from './load-tasks.js';
 import { TASKS_DIR } from './paths.js';
+import { instantiateTask, variantFingerprint } from './template/instantiate.js';
+import { checkInstance } from './validate-task.js';
 
 /** Antwortformate für Lernende: nur Auswahl (Ankreuzen, Dropdown, Zuordnen). */
 const CHOICE_KINDS = ['multiple_choice', 'gap_fill', 'matching'];
+/** So viele Varianten werden je Aufgabe erzeugt und geprüft. */
+const SEEDS = 150;
+/** Mindestanzahl verschiedener Varianten je Aufgabe – keine fixen Zahlen (ADR-0020). */
+const MIN_VARIANTS = 20;
 
 /**
- * Qualitätssicherung für das gesamte Aufgaben-Repository: Musterlösungen müssen von der
- * Gleichwertigkeitsprüfung akzeptiert, typische Fehler als falsch erkannt und Funktionsgraphen
- * auswertbar sein. Läuft in CI bei jeder Inhaltsänderung.
+ * Qualitätssicherung für das gesamte Aufgaben-Repository. Geprüft werden nicht die Vorlagen,
+ * sondern viele konkrete Varianten: Jede muss gültig sein, sich von den anderen unterscheiden
+ * und eindeutige Antwortmöglichkeiten haben. Läuft in CI bei jeder Inhaltsänderung.
  */
 describe('Aufgaben-Repository', async () => {
   const { tasks, errors } = await loadTasks(TASKS_DIR);
@@ -25,24 +31,6 @@ describe('Aufgaben-Repository', async () => {
         expect(CHOICE_KINDS, `${t.id}/${sub.id}`).toContain(sub.response.kind);
   });
 
-  it('Auswahl: richtige Antworten existieren, typische Fehler verweisen auf falsche Optionen', () => {
-    for (const t of tasks)
-      for (const sub of t.subtasks) {
-        const r = sub.response;
-        if (r.kind !== 'multiple_choice') continue;
-        const ids = r.options.map((o) => o.id);
-        const where = `${t.id}/${sub.id}`;
-        expect(new Set(ids).size, where).toBe(ids.length);
-        expect(r.correct.length, where).toBe(r.select);
-        expect(r.options.length, where).toBeGreaterThanOrEqual(r.select === 1 ? 3 : 4);
-        for (const c of r.correct) expect(ids, where).toContain(c);
-        for (const m of sub.typicalMistakes.filter((x) => x.match)) {
-          expect(ids, where).toContain(m.match);
-          expect(r.correct, where).not.toContain(m.match);
-        }
-      }
-  });
-
   it('jede Aufgabe hat Herkunft, Lizenz und Namensnennung', () => {
     for (const t of tasks) {
       expect(t.license.license, t.id).toBeTruthy();
@@ -50,29 +38,41 @@ describe('Aufgaben-Repository', async () => {
     }
   });
 
-  for (const task of tasks) {
-    for (const sub of task.subtasks) {
-      const r = sub.response;
-      const figures = [...sub.figures, ...task.contextFigures];
-      if (r.kind !== 'math_input' && figures.length === 0) continue;
-      it(`${task.id}/${sub.id}`, () => {
-        if (r.kind === 'math_input') {
-          const opts = { tolerance: r.tolerance, unit: r.unit };
-          for (const accepted of [r.answer, ...r.alsoAccepted])
-            expect(checkEquivalence(r.answer, accepted, opts).status, accepted).toBe('equivalent');
-          for (const m of sub.typicalMistakes.filter((x) => x.match))
-            expect(checkEquivalence(r.answer, m.match!, opts).status, m.match).toBe(
-              'not_equivalent',
-            );
-        }
-        for (const f of figures) {
-          if (f.kind !== 'function') continue;
-          for (const fn of f.functions) {
-            const mid = (f.xRange[0] + f.xRange[1]) / 2 + 0.123;
-            expect(Number.isFinite(latexToFunction(fn.expr, 'x')(mid)), fn.expr).toBe(true);
+  for (const template of tasks) {
+    it(`${template.id}: ${SEEDS} gültige, abwechslungsreiche Varianten`, () => {
+      const fingerprints = new Set<string>();
+      for (let seed = 1; seed <= SEEDS; seed++) {
+        const task = instantiateTask(template, seed * 7919);
+        const where = `${template.id} (Seed ${seed * 7919})`;
+        expect(checkInstance(task), where).toEqual([]);
+        fingerprints.add(variantFingerprint(task));
+
+        for (const sub of task.subtasks) {
+          const r = sub.response;
+          if (r.kind === 'multiple_choice') {
+            const ids = r.options.map((o) => o.id);
+            expect(new Set(ids).size, where).toBe(ids.length);
+            expect(r.correct.length, where).toBe(r.select);
+            expect(r.options.length, where).toBeGreaterThanOrEqual(r.select === 1 ? 3 : 4);
+            for (const c of r.correct) expect(ids, where).toContain(c);
+            for (const m of sub.typicalMistakes.filter((x) => x.match))
+              expect(r.correct, `${where}: Fehler verweist auf richtige Option`).not.toContain(
+                m.match,
+              );
+          }
+          for (const f of [...sub.figures, ...task.contextFigures]) {
+            if (f.kind !== 'function') continue;
+            for (const fn of f.functions) {
+              const mid = (f.xRange[0] + f.xRange[1]) / 2 + 0.123;
+              expect(Number.isFinite(latexToFunction(fn.expr, 'x')(mid)), fn.expr).toBe(true);
+            }
           }
         }
-      });
-    }
+      }
+      expect(
+        fingerprints.size,
+        `${template.id}: nur ${fingerprints.size} verschiedene Varianten`,
+      ).toBeGreaterThanOrEqual(MIN_VARIANTS);
+    });
   }
 });

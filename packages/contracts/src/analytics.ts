@@ -85,6 +85,8 @@ export const TutorRequestSchema = z
   .object({
     taskId: z.uuid(),
     subtaskId: z.string().max(20),
+    /** Seed der angezeigten Variante, damit der Tutor dieselben Zahlen sieht */
+    variant: z.number().int().min(0).max(4294967295).optional(),
     question: z.string().trim().min(3).max(800),
   })
   .meta({ id: 'TutorRequest' });

@@ -6,6 +6,8 @@ export interface AttemptRecord {
   readonly sessionId: string | null;
   readonly taskId: string;
   readonly taskVersion: number;
+  /** Seed der angezeigten Aufgabenvariante */
+  readonly variant: number;
   readonly subtaskId: string;
   readonly competenceCodes: readonly string[];
   readonly response: AnswerInput | null;

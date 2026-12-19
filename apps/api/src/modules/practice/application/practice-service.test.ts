@@ -1,4 +1,4 @@
-import type { Task } from '@mmp/content';
+import type { TaskTemplate } from '@mmp/content';
 import type { AnswerRecorded } from '@mmp/domain';
 import { describe, expect, it } from 'vitest';
 import type { StoredTask, TaskRepository } from '../../content/index.js';
@@ -29,6 +29,8 @@ const task: StoredTask = {
     technology: 'none',
     tags: [],
     contextFigures: [],
+    parameters: {},
+    constraints: [],
     subtasks: [
       {
         id: 'a',
@@ -47,7 +49,7 @@ const task: StoredTask = {
     license: { source: 'original', license: 'CC-BY-SA-4.0', attribution: 'Test' },
     authors: ['t'],
     reviewers: ['r'],
-  } satisfies Task,
+  } satisfies TaskTemplate,
 };
 
 const fakeTasks: TaskRepository = {
@@ -194,5 +196,62 @@ describe('PracticeService', () => {
     );
     const summary = await s.completeSession(USER, started.value.id);
     expect(summary.ok && summary.value).toMatchObject({ answered: 1, correct: 1, hintsUsed: 1 });
+  });
+
+  it('wertet genau die angezeigte Variante aus (ADR-0020)', async () => {
+    const PARAM_ID = '00000000-0000-4000-8000-000000000002';
+    const param: StoredTask = {
+      ...task,
+      id: PARAM_ID,
+      document: {
+        ...task.document,
+        parameters: { a: { int: [2, 9], not: [] }, x: { int: [2, 40], not: [] }, b: '= a * x' },
+        subtasks: [
+          {
+            ...task.document.subtasks[0]!,
+            prompt: 'Löse $[[a]]x = [[b]]$.',
+            response: {
+              kind: 'multiple_choice',
+              select: 1,
+              shuffle: true,
+              options: [
+                { id: 'A', text: '$[[x]]$' },
+                { id: 'B', text: '$[[x + 1]]$' },
+                { id: 'C', text: '$[[b]]$' },
+              ],
+              correct: ['A'],
+            },
+            typicalMistakes: [],
+          },
+        ],
+      },
+    };
+    const tasks: TaskRepository = {
+      ...fakeTasks,
+      list: async () => [param],
+      findById: async () => param,
+      findByIds: async () => [param],
+    };
+    const { repo, attempts } = createRepo();
+    const s = new PracticeService(repo, tasks, mathEquivalenceChecker, { now: () => now });
+    const prompts = new Set<string>();
+    for (let i = 0; i < 5; i++) {
+      const started = await s.startSession(USER, 'AHS', { mode: 'mixed', count: 1 });
+      if (!started.ok) throw new Error('Sitzung');
+      const shown = started.value.tasks[0]!;
+      prompts.add(shown.subtasks[0]!.prompt);
+      const r = await s.submitAnswer(USER, {
+        id: `00000000-0000-4000-8000-00000000010${i}`,
+        sessionId: started.value.id,
+        taskId: PARAM_ID,
+        subtaskId: 'a',
+        variant: shown.variant,
+        response: { kind: 'multiple_choice', selected: ['A'] },
+        hintsUsed: 0,
+      });
+      expect(r.ok && r.value.status).toBe('correct');
+    }
+    expect(prompts.size).toBeGreaterThan(1);
+    expect([...attempts.values()].every((a) => a.variant > 0)).toBe(true);
   });
 });

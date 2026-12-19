@@ -47,6 +47,8 @@ let enabledCache: Promise<boolean> | null = null;
 export class TutorBox {
   readonly taskId = input.required<string>();
   readonly subtaskId = input.required<string>();
+  /** Variante der Aufgabe – der Tutor soll dieselben Zahlen sehen */
+  readonly variant = input(0);
   private readonly api = inject(AnalyticsApi);
   protected readonly enabled = signal(false);
   protected readonly question = signal('');
@@ -65,6 +67,7 @@ export class TutorBox {
       const r = await this.api.askTutor({
         taskId: this.taskId(),
         subtaskId: this.subtaskId(),
+        variant: this.variant(),
         question: this.question(),
       });
       this.answer.set(r.answer);

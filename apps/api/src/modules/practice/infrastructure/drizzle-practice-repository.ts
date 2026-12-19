@@ -13,6 +13,7 @@ const toAttempt = (r: AttemptRow): AttemptRecord => ({
   sessionId: r.sessionId,
   taskId: r.taskId,
   taskVersion: r.taskVersion,
+  variant: r.variant,
   subtaskId: r.subtaskId,
   competenceCodes: r.competenceCodes,
   response: r.response as AnswerInput | null,

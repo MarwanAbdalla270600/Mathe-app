@@ -11,7 +11,7 @@ import type { AppEnv } from '../../../shared/http/app-env.js';
 import type { Logger } from '../../../shared/logging/logger.js';
 import { problem } from '../../../shared/http/problem-details.js';
 import { type AnalyticsReadModel, type AnalyticsService, scopeOf } from '../../analytics/index.js';
-import type { TaskRepository } from '../../content/index.js';
+import { instantiate, type TaskRepository } from '../../content/index.js';
 import { type ProfileService, requireAuth, requireLearningAccess } from '../../identity/index.js';
 import { buildStudyPlan, recommend } from '../application/recommend.js';
 import type { TutorPort } from '../application/tutor.js';
@@ -125,13 +125,15 @@ export const coachingRoutes = (deps: {
           'tutor-deaktiviert',
           'Der KI-Tutor ist auf dieser Plattform nicht aktiviert.',
         );
-      const { taskId, subtaskId, question } = c.req.valid('json');
-      const task = await deps.tasks.findById(taskId);
-      const sub = task?.document.subtasks.find((s) => s.id === subtaskId);
+      const { taskId, subtaskId, variant, question } = c.req.valid('json');
+      const stored = await deps.tasks.findById(taskId);
+      // Der Tutor sieht dieselbe Variante (dieselben Zahlen) wie die lernende Person
+      const task = stored ? instantiate(stored, variant ?? 0) : null;
+      const sub = task?.subtasks.find((s) => s.id === subtaskId);
       if (!task || !sub) return problem(c, 404, 'nicht-gefunden', 'Aufgabe nicht gefunden.');
       try {
         const answer = await deps.tutor.explain({
-          prompt: [task.document.context, sub.prompt].filter(Boolean).join('\n\n'),
+          prompt: [task.context, sub.prompt].filter(Boolean).join('\n\n'),
           hints: sub.hints,
           question,
         });

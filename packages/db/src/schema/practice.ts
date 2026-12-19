@@ -1,4 +1,5 @@
 import {
+  bigint,
   boolean,
   index,
   integer,
@@ -52,6 +53,8 @@ export const practiceAttempts = practice.table(
       .notNull()
       .references(() => tasks.id, { onDelete: 'restrict' }),
     taskVersion: integer().notNull(),
+    /** Seed der Aufgabenvariante (ADR-0020) – nötig, um die Antwort erneut auszuwerten */
+    variant: bigint({ mode: 'number' }).notNull().default(0),
     subtaskId: text().notNull(),
     competenceCodes: text().array().notNull(),
     response: jsonb().notNull(),

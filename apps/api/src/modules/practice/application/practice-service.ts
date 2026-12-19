@@ -18,7 +18,13 @@ import {
   selectTasks,
 } from '@mmp/domain';
 import type { Clock } from '../../../shared/clock.js';
-import { revealSolution, type TaskRepository, toLearnerTask } from '../../content/index.js';
+import { variantSeed } from '@mmp/content';
+import {
+  instantiate,
+  revealSolution,
+  type TaskRepository,
+  toLearnerTask,
+} from '../../content/index.js';
 import type { AttemptRecord, PracticeRepository, SessionRecord } from './ports.js';
 
 export type PracticeError = DomainError<
@@ -104,7 +110,13 @@ export class PracticeService {
       taskIds: chosen.map((t) => t.id),
       startedAt: this.clock.now(),
     });
-    return ok(this.toSessionDto(session, chosen.map(toLearnerTask), []));
+    return ok(
+      this.toSessionDto(
+        session,
+        chosen.map((t) => toLearnerTask(t, variantSeed(session.id, t.id))),
+        [],
+      ),
+    );
   }
 
   async getSession(
@@ -119,7 +131,7 @@ export class PracticeService {
     return ok(
       this.toSessionDto(
         session,
-        ordered.map(toLearnerTask),
+        ordered.map((t) => toLearnerTask(t, variantSeed(session.id, t.id))),
         await this.repo.sessionAttempts(session.id),
       ),
     );
@@ -195,7 +207,12 @@ export class PracticeService {
       ? (await this.tasks.findByIds([existing.taskId]))[0]
       : await this.tasks.findById(input.taskId);
     if (!task) return err(domainError('aufgabe-nicht-gefunden', 'Aufgabe nicht gefunden.'));
-    const subtask = task.document.subtasks.find((s) => s.id === input.subtaskId);
+    // Ausgewertet wird genau die Variante, die angezeigt wurde (ADR-0020)
+    const variant =
+      existing?.variant ??
+      input.variant ??
+      (input.sessionId ? variantSeed(input.sessionId, task.id) : 0);
+    const subtask = instantiate(task, variant).subtasks.find((s) => s.id === input.subtaskId);
     if (!subtask)
       return err(domainError('teilaufgabe-nicht-gefunden', 'Teilaufgabe nicht gefunden.'));
     const reveal = revealSolution(subtask);
@@ -258,6 +275,7 @@ export class PracticeService {
       sessionId: input.sessionId ?? null,
       taskId: task.id,
       taskVersion: task.version,
+      variant,
       subtaskId: subtask.id,
       competenceCodes: subtask.competences,
       response: input.response,

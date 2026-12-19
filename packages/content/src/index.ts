@@ -5,3 +5,6 @@ export * from './curriculum-schema.js';
 export * from './load-curricula.js';
 export * from './paths.js';
 export * from './exam-schema.js';
+export * from './template/expression.js';
+export * from './template/random.js';
+export * from './template/instantiate.js';

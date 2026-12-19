@@ -5,10 +5,11 @@ import {
   inject,
   input,
   resource,
+  signal,
 } from '@angular/core';
 import { PercentPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Badge, Card, MarkdownMath, Skeleton } from '@mmp/ui';
+import { Badge, Button, Card, MarkdownMath, Skeleton } from '@mmp/ui';
 import { EditorApi } from '../../core/api/editor-api';
 
 interface SubtaskDoc {
@@ -34,7 +35,7 @@ interface TaskDoc {
 /** Review-Vorschau einer Aufgabe inklusive Lösung, Bewertungsschlüssel und typischer Fehler. */
 @Component({
   selector: 'mmp-editor-task-page',
-  imports: [PercentPipe, RouterLink, Badge, Card, MarkdownMath, Skeleton],
+  imports: [PercentPipe, RouterLink, Badge, Button, Card, MarkdownMath, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a routerLink="/redaktion" class="text-sm underline">← Alle Aufgaben</a>
@@ -73,6 +74,23 @@ interface TaskDoc {
             }
           </dd>
         </dl>
+      </mmp-card>
+      <mmp-card class="mt-4" heading="Varianten">
+        <p class="text-sm text-fg-muted">
+          Die Zahlen werden bei jedem Üben neu erzeugt. Angezeigt wird Variante
+          <span class="font-mono">{{ t.variant }}</span> – bitte mehrere Varianten prüfen.
+        </p>
+        <button mmpButton size="sm" variant="secondary" class="mt-2" (click)="otherVariant()">
+          Andere Variante
+        </button>
+        @if (hasParameters()) {
+          <details class="mt-3 text-sm">
+            <summary class="cursor-pointer">Parameter und Bedingungen</summary>
+            <pre class="mt-1 overflow-x-auto rounded-md bg-surface-muted p-2 text-xs">{{
+              json({ parameters: t.parameters, constraints: t.constraints })
+            }}</pre>
+          </details>
+        }
       </mmp-card>
       @if (doc().context) {
         <mmp-card class="mt-4" heading="Einleitung"
@@ -128,10 +146,18 @@ interface TaskDoc {
 export class EditorTaskPage {
   readonly id = input.required<string>();
   private readonly api = inject(EditorApi);
+  private readonly variant = signal<number | undefined>(undefined);
   protected readonly task = resource({
-    params: () => this.id(),
-    loader: ({ params }) => this.api.task(params),
+    params: () => ({ id: this.id(), variant: this.variant() }),
+    loader: ({ params }) => this.api.task(params.id, params.variant),
   });
+  protected readonly hasParameters = computed(
+    () => Object.keys(this.task.value()?.parameters ?? {}).length > 0,
+  );
+
+  protected otherVariant(): void {
+    this.variant.set(Math.floor(Math.random() * 2 ** 31));
+  }
   protected readonly doc = computed(() => this.task.value()!.document as unknown as TaskDoc);
   protected json = (v: unknown) => JSON.stringify(v, null, 2);
 }

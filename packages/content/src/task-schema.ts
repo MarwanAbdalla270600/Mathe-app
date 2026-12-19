@@ -37,136 +37,185 @@ export const TypicalMistakeSchema = z.object({
 
 const ChoiceOption = z.object({ id: z.string().min(1), text: Markdown });
 
-/** Antwortformate – diskriminiert über `kind`. */
-export const ResponseSchema = z.discriminatedUnion('kind', [
-  z.object({
-    kind: z.literal('multiple_choice'),
-    /** z. B. „2 aus 5“: select = 2, options.length = 5 */
-    select: z.number().int().min(1),
-    options: z.array(ChoiceOption).min(2),
-    correct: z.array(z.string()).min(1),
-  }),
-  z.object({
-    kind: z.literal('gap_fill'),
-    /** Satzergänzung: je Lücke 3 Optionen, genau eine richtig */
-    gaps: z
-      .array(
-        z.object({ id: z.string(), options: z.array(ChoiceOption).min(2), correct: z.string() }),
-      )
-      .min(1),
-  }),
-  z.object({
-    kind: z.literal('matching'),
-    left: z.array(ChoiceOption).min(2),
-    right: z.array(ChoiceOption).min(2),
-    /** Zuordnung left.id → right.id */
-    correct: z.record(z.string(), z.string()),
-  }),
-  z.object({
-    kind: z.literal('math_input'),
-    /** Musterlösung als LaTeX; geprüft wird auf mathematische Gleichwertigkeit. */
-    answer: z.string().min(1),
-    alsoAccepted: z.array(z.string()).default([]),
-    /** Für Näherungslösungen (z. B. GeoGebra-Ergebnisse) */
-    tolerance: z.number().nonnegative().optional(),
-    unit: z.string().optional(),
-  }),
-  z.object({
-    kind: z.literal('open'),
-    /** Manuell oder per Selbsteinschätzung bewertet; Musterantwort für den Vergleich */
-    sampleAnswer: Markdown,
-  }),
-  z.object({
-    kind: z.literal('construction'),
-    /** Zu setzende Punkte im Koordinatensystem; Prüfung über Toleranzradius */
-    target: z.array(z.object({ x: z.number(), y: z.number() })).min(1),
-    tolerance: z.number().positive(),
-  }),
-]);
+type NumSchema = z.ZodType<number | { calc: string }>;
 
-const Range = z
-  .tuple([z.number(), z.number()])
-  .refine(([a, b]) => a < b, 'Bereichsanfang muss kleiner als das Ende sein');
+/** In Vorlagen: Zahl oder berechneter Wert `{ calc: "2*a + 1" }` (z. B. Punkte einer Abbildung). */
+export const CalcSchema = z.object({ calc: z.string().min(1) }).strict();
+const TemplateNumber = z.union([z.number(), CalcSchema]);
+
+/**
+ * Parameter einer Aufgabenvorlage (ADR-0020). Reihenfolge = Auswertungsreihenfolge; abgeleitete
+ * Werte (`"= a*b"`) dürfen frühere Parameter verwenden.
+ */
+export const ParameterSpecSchema = z.union([
+  z.number(),
+  z.string().regex(/^=/, 'Abgeleitete Werte beginnen mit „=“, z. B. "= a * b"'),
+  z
+    .object({
+      int: z.tuple([z.number().int(), z.number().int()]),
+      not: z.array(z.number()).default([]),
+    })
+    .strict(),
+  z
+    .object({
+      range: z.tuple([z.number(), z.number()]),
+      step: z.number().positive(),
+      not: z.array(z.number()).default([]),
+    })
+    .strict(),
+  z.object({ pick: z.array(z.unknown()).min(1) }).strict(),
+]);
+export type ParameterSpec = z.infer<typeof ParameterSpecSchema>;
+
+/** Antwortformate – diskriminiert über `kind`. */
+const responseSchema = <N extends NumSchema>(num: N) =>
+  z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('multiple_choice'),
+      /** z. B. „2 aus 5“: select = 2, options.length = 5 */
+      select: z.number().int().min(1),
+      options: z.array(ChoiceOption).min(2),
+      correct: z.array(z.string()).min(1),
+      /**
+       * Optionen-Pool: Pro Variante werden `select` richtige und `draw − select` falsche
+       * Optionen gezogen (nur in Vorlagen; die Instanz enthält genau die gezogenen).
+       */
+      draw: z.number().int().min(2).optional(),
+      /** Reihenfolge der Optionen pro Variante mischen */
+      shuffle: z.boolean().default(true),
+    }),
+    z.object({
+      kind: z.literal('gap_fill'),
+      /** Satzergänzung: je Lücke 3 Optionen, genau eine richtig */
+      gaps: z
+        .array(
+          z.object({ id: z.string(), options: z.array(ChoiceOption).min(2), correct: z.string() }),
+        )
+        .min(1),
+    }),
+    z.object({
+      kind: z.literal('matching'),
+      left: z.array(ChoiceOption).min(2),
+      right: z.array(ChoiceOption).min(2),
+      /** Zuordnung left.id → right.id */
+      correct: z.record(z.string(), z.string()),
+    }),
+    z.object({
+      kind: z.literal('math_input'),
+      /** Musterlösung als LaTeX; geprüft wird auf mathematische Gleichwertigkeit. */
+      answer: z.string().min(1),
+      alsoAccepted: z.array(z.string()).default([]),
+      /** Für Näherungslösungen (z. B. GeoGebra-Ergebnisse) */
+      tolerance: num.optional(),
+      unit: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('open'),
+      /** Manuell oder per Selbsteinschätzung bewertet; Musterantwort für den Vergleich */
+      sampleAnswer: Markdown,
+    }),
+    z.object({
+      kind: z.literal('construction'),
+      /** Zu setzende Punkte im Koordinatensystem; Prüfung über Toleranzradius */
+      target: z.array(z.object({ x: num, y: num })).min(1),
+      tolerance: num,
+    }),
+  ]);
 
 /** Abbildungen werden im Browser gerendert (SVG), nicht als Bild gespeichert → skalierbar und barrierefrei. */
-export const FigureSchema = z.discriminatedUnion('kind', [
-  z.object({
-    kind: z.literal('function'),
-    /** Funktionsterme als LaTeX in der Variablen x */
-    functions: z
-      .array(
-        z.object({
-          expr: z.string().min(1),
-          label: z.string().min(1),
-          dashed: z.boolean().optional(),
-        }),
-      )
-      .default([]),
-    points: z
-      .array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() }))
-      .default([]),
-    xRange: Range,
-    yRange: Range,
-    yLabel: z.string().optional(),
-    /** Pflicht-Textalternative mit der mathematisch relevanten Information */
-    description: z.string().min(10),
-    caption: z.string().optional(),
-  }),
-  z.object({
-    kind: z.literal('table'),
-    columns: z.array(z.string()).min(1),
-    rows: z.array(z.array(z.union([z.string(), z.number()]))).min(1),
-    caption: z.string().optional(),
-  }),
-  z.object({
-    kind: z.literal('bars'),
-    data: z.array(z.object({ label: z.string(), value: z.number() })).min(1),
-    description: z.string().min(10),
-    caption: z.string().optional(),
-  }),
-]);
+const figureSchema = <N extends NumSchema>(num: N) =>
+  z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('function'),
+      /** Funktionsterme als LaTeX in der Variablen x */
+      functions: z
+        .array(
+          z.object({
+            expr: z.string().min(1),
+            label: z.string().min(1),
+            dashed: z.boolean().optional(),
+          }),
+        )
+        .default([]),
+      points: z.array(z.object({ x: num, y: num, label: z.string().optional() })).default([]),
+      xRange: z.tuple([num, num]),
+      yRange: z.tuple([num, num]),
+      yLabel: z.string().optional(),
+      /** Pflicht-Textalternative mit der mathematisch relevanten Information */
+      description: z.string().min(10),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('table'),
+      columns: z.array(z.string()).min(1),
+      rows: z.array(z.array(z.union([z.string(), num]))).min(1),
+      caption: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('bars'),
+      data: z.array(z.object({ label: z.string(), value: num })).min(1),
+      description: z.string().min(10),
+      caption: z.string().optional(),
+    }),
+  ]);
 
-export const SubtaskSchema = z.object({
-  id: z.string().min(1),
-  /** Kennzeichnung wie in der SRDP-Klausur, z. B. „a1“ */
-  label: z.string().min(1),
-  competences: z.array(CompetenceCodeSchema).min(1),
-  prompt: Markdown,
-  figures: z.array(FigureSchema).default([]),
-  response: ResponseSchema,
-  points: z.number().positive(),
-  /** Gestufte Hilfen: Hinweis 1 → Hinweis 2 → Lösungsweg */
-  hints: z.array(Markdown).max(3).default([]),
-  solution: Markdown,
-  scoring: Markdown.describe('Bewertungsschlüssel'),
-  typicalMistakes: z.array(TypicalMistakeSchema).default([]),
-});
+const subtaskSchema = <N extends NumSchema>(num: N) =>
+  z.object({
+    id: z.string().min(1),
+    /** Kennzeichnung wie in der SRDP-Klausur, z. B. „a1“ */
+    label: z.string().min(1),
+    competences: z.array(CompetenceCodeSchema).min(1),
+    prompt: Markdown,
+    figures: z.array(figureSchema(num)).default([]),
+    response: responseSchema(num),
+    points: z.number().positive(),
+    /** Gestufte Hilfen: Hinweis 1 → Hinweis 2 → Lösungsweg */
+    hints: z.array(Markdown).max(3).default([]),
+    solution: Markdown,
+    scoring: Markdown.describe('Bewertungsschlüssel'),
+    typicalMistakes: z.array(TypicalMistakeSchema).default([]),
+  });
 
-export const TaskSchema = z.object({
-  $schema: z.string().optional(),
-  id: TaskIdSchema,
-  version: z.number().int().positive(),
-  status: z.enum(['draft', 'review', 'published', 'retired']),
-  title: z.string().min(1),
-  /** Typ 1 = Grundkompetenz-Aufgabe, Typ 2 = Kontext-/Vernetzungsaufgabe, BHS: Teil A / Teil B */
-  format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B', 'SEK1']),
-  schoolTypes: z.array(z.enum(SCHOOL_TYPES)).min(1),
-  schoolGrade: z.number().int().min(5).max(13),
-  difficulty: z.number().int().min(1).max(5),
-  estimatedMinutes: z.number().positive(),
-  aids: z.array(AidSchema).default([]),
-  technology: z.enum(['none', 'allowed', 'required']).default('none'),
-  tags: z.array(z.string()).default([]),
-  /** Einleitungs-/Kontexttext für mehrteilige Aufgaben */
-  context: Markdown.optional(),
-  contextFigures: z.array(FigureSchema).default([]),
-  subtasks: z.array(SubtaskSchema).min(1),
-  license: LicenseSchema,
-  authors: z.array(z.string()).min(1),
-  reviewers: z.array(z.string()).default([]),
+const taskSchema = <N extends NumSchema>(num: N) =>
+  z.object({
+    $schema: z.string().optional(),
+    id: TaskIdSchema,
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'review', 'published', 'retired']),
+    title: z.string().min(1),
+    /** Typ 1 = Grundkompetenz-Aufgabe, Typ 2 = Kontext-/Vernetzungsaufgabe, BHS: Teil A / Teil B */
+    format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B', 'SEK1']),
+    schoolTypes: z.array(z.enum(SCHOOL_TYPES)).min(1),
+    schoolGrade: z.number().int().min(5).max(13),
+    difficulty: z.number().int().min(1).max(5),
+    estimatedMinutes: z.number().positive(),
+    aids: z.array(AidSchema).default([]),
+    technology: z.enum(['none', 'allowed', 'required']).default('none'),
+    tags: z.array(z.string()).default([]),
+    /** Einleitungs-/Kontexttext für mehrteilige Aufgaben */
+    context: Markdown.optional(),
+    contextFigures: z.array(figureSchema(num)).default([]),
+    subtasks: z.array(subtaskSchema(num)).min(1),
+    license: LicenseSchema,
+    authors: z.array(z.string()).min(1),
+    reviewers: z.array(z.string()).default([]),
+  });
+
+/** Konkrete Aufgabe (eine Variante) – so wird sie ausgewertet und angezeigt. */
+export const TaskSchema = taskSchema(z.number());
+export const SubtaskSchema = subtaskSchema(z.number());
+export const ResponseSchema = responseSchema(z.number());
+export const FigureSchema = figureSchema(z.number());
+
+/** Aufgabenvorlage, wie sie im YAML steht: mit Parametern und Platzhaltern `[[ausdruck]]`. */
+export const TaskTemplateSchema = taskSchema(TemplateNumber).extend({
+  parameters: z.record(z.string().regex(/^[A-Za-z_]\w*$/), ParameterSpecSchema).default({}),
+  /** Bedingungen, die jede Variante erfüllen muss, z. B. "isInt(x)" oder "a != b" */
+  constraints: z.array(z.string().min(1)).default([]),
 });
 
 export type Task = z.infer<typeof TaskSchema>;
+export type TaskTemplate = z.infer<typeof TaskTemplateSchema>;
 export type TaskInput = z.input<typeof TaskSchema>;
 export type Subtask = z.infer<typeof SubtaskSchema>;
 export type TaskResponse = z.infer<typeof ResponseSchema>;

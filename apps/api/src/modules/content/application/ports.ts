@@ -1,4 +1,4 @@
-import type { Task } from '@mmp/content';
+import type { TaskTemplate } from '@mmp/content';
 
 /** Eine importierte Aufgabe (Projektion aus `content.tasks`). */
 export interface StoredTask {
@@ -7,7 +7,8 @@ export interface StoredTask {
   readonly version: number;
   readonly status: string;
   readonly competenceCodes: readonly string[];
-  readonly document: Task;
+  /** Vorlage mit Parametern; konkrete Varianten über `instantiate()` */
+  readonly document: TaskTemplate;
 }
 
 export interface TaskFilter {

@@ -8,7 +8,8 @@ import type { AppEnv } from '../../../shared/http/app-env.js';
 import { problem } from '../../../shared/http/problem-details.js';
 import { requireAuth, requirePermission } from '../../identity/index.js';
 import type { StoredTask, TaskRepository } from '../application/ports.js';
-import { toTaskSummary } from '../application/task-mapper.js';
+import { randomSeed } from '@mmp/content';
+import { instantiate, toTaskSummary } from '../application/task-mapper.js';
 
 /** Port: Nutzungsstatistik pro Aufgabe (Adapter: Analytics). */
 export type TaskStatistics = () => Promise<Map<string, { answers: number; beta: number }>>;
@@ -31,7 +32,10 @@ const detailRoute = createRoute({
   path: '/api/v1/editor/tasks/{id}',
   tags,
   summary: 'Vollständiges Aufgaben-Dokument inkl. Lösung (Review)',
-  request: { params: z.object({ id: z.uuid() }) },
+  request: {
+    params: z.object({ id: z.uuid() }),
+    query: z.object({ variant: z.coerce.number().int().min(0).max(4294967295).optional() }),
+  },
   responses: {
     200: {
       description: 'Aufgabe',
@@ -72,10 +76,14 @@ export const editorRoutes = (repo: TaskRepository, statistics: TaskStatistics) =
     .openapi(detailRoute, async (c) => {
       const t = (await repo.findByIds([c.req.valid('param').id]))[0];
       if (!t) return problem(c, 404, 'nicht-gefunden', 'Aufgabe nicht gefunden.');
+      const variant = c.req.valid('query').variant ?? randomSeed();
       return c.json(
         {
           summary: summarize(t, await statistics()),
-          document: t.document as unknown as Record<string, unknown>,
+          document: instantiate(t, variant) as unknown as Record<string, unknown>,
+          variant,
+          parameters: t.document.parameters as Record<string, unknown>,
+          constraints: t.document.constraints,
         },
         200,
       );

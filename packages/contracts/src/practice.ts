@@ -85,6 +85,8 @@ export const TaskSummaryDtoSchema = z
 
 export const LearnerTaskDtoSchema = TaskSummaryDtoSchema.extend({
   version: z.number().int(),
+  /** Seed der Variante (andere Zahlen bei jedem Üben) – mit der Antwort zurückschicken */
+  variant: z.number().int().min(0),
   aids: z.array(z.string()),
   technology: z.string(),
   context: z.string().nullable(),
@@ -140,6 +142,8 @@ export const SubmitAnswerSchema = z
     sessionId: z.uuid().nullable().optional(),
     taskId: z.uuid(),
     subtaskId: z.string().min(1).max(20),
+    /** Seed der beantworteten Variante (aus `LearnerTask.variant`) */
+    variant: z.number().int().min(0).max(4294967295).optional(),
     /** `null` = „Ich weiß es nicht – Lösung zeigen“ */
     response: AnswerInputSchema.nullable(),
     hintsUsed: z.number().int().min(0).max(3).default(0),

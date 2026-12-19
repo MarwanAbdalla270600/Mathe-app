@@ -19,7 +19,13 @@ import {
   ok,
 } from '@mmp/domain';
 import type { Clock } from '../../../shared/clock.js';
-import { type StoredTask, type TaskRepository, toLearnerTask } from '../../content/index.js';
+import { variantSeed } from '@mmp/content';
+import {
+  instantiate,
+  type StoredTask,
+  type TaskRepository,
+  toLearnerTask,
+} from '../../content/index.js';
 import { gradeSimulation } from './grade-simulation.js';
 import type { AssessmentRepository, SimulationItem, SimulationRecord } from './ports.js';
 
@@ -309,7 +315,9 @@ export class AssessmentService {
     const byId = new Map(stored.map((t) => [t.id, t]));
     return sim.items.flatMap((i) => {
       const t = byId.get(i.taskId);
-      return t ? [{ taskId: t.id, part: i.part, task: t.document }] : [];
+      return t
+        ? [{ taskId: t.id, part: i.part, task: instantiate(t, variantSeed(sim.id, t.id)) }]
+        : [];
     });
   }
 
@@ -366,7 +374,7 @@ export class AssessmentService {
       revision: sim.revision,
       items: sim.items.flatMap((i) => {
         const t = byId.get(i.taskId);
-        return t ? [{ part: i.part, task: toLearnerTask(t) }] : [];
+        return t ? [{ part: i.part, task: toLearnerTask(t, variantSeed(sim.id, t.id)) }] : [];
       }),
       answers: { ...sim.answers } as SimulationDto['answers'],
       result: sim.result,
