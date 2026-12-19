@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markdownToPlainText, renderMarkdownWithMath } from './markdown';
+import { markdownToPlainText, renderMarkdownWithMath, solutionSteps } from './markdown';
 
 describe('renderMarkdownWithMath', () => {
   it('rendert Inline- und abgesetzte Formeln mit KaTeX', () => {
@@ -32,5 +32,26 @@ describe('markdownToPlainText', () => {
     ['Preis $\\approx 0{,}130$ **gesamt**', 'Preis ≈ 0,130 gesamt'],
   ])('%s → %s', (input, expected) => {
     expect(markdownToPlainText(input)).toBe(expected);
+  });
+});
+
+describe('solutionSteps', () => {
+  it('lässt abgesetzte Formeln mit Zeilenumbrüchen ganz', () => {
+    const steps = solutionSteps(
+      '$$3x - 7 = 2x + 8 \\quad \\big| -2x\n\\\\ x - 7 = 8$$\n\nAlso $x = 15$.\n\n$$x = 15$$',
+    );
+    expect(steps).toEqual([
+      '$$3x - 7 = 2x + 8 \\quad \\big| -2x\n\\\\ x - 7 = 8$$',
+      'Also $x = 15$.',
+      '$$x = 15$$',
+    ]);
+  });
+
+  it('trennt Text vor und nach einer Formel im selben Absatz', () => {
+    expect(solutionSteps('Einsetzen: $$a = 1$$ ergibt')).toEqual([
+      'Einsetzen:',
+      '$$a = 1$$',
+      'ergibt',
+    ]);
   });
 });

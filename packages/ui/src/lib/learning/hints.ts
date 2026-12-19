@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  model,
+} from '@angular/core';
+import { solutionSteps } from './markdown';
 import { MarkdownMath } from './math-render';
 
 /**
@@ -73,15 +81,9 @@ export class HintBox {
 export class SolutionSteps {
   readonly solution = input.required<string>();
   readonly stepwise = input(true);
-  protected readonly steps = computed(() =>
-    this.solution()
-      .split(/\n\s*\n|(?=\$\$)/)
-      .map((s) => s.trim())
-      .filter(Boolean),
+  protected readonly steps = computed(() => solutionSteps(this.solution()));
+  /** Bei richtiger Antwort sofort alles, sonst Schritt für Schritt; neu bei anderem Lösungsweg. */
+  protected readonly shown = linkedSignal(() =>
+    this.stepwise() ? Math.min(1, this.steps().length) : this.steps().length,
   );
-  protected readonly shown = signal(1);
-
-  constructor() {
-    if (!this.stepwise()) this.shown.set(Number.MAX_SAFE_INTEGER);
-  }
 }

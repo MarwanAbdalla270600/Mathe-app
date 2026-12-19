@@ -19,13 +19,14 @@ import { uniqueId } from '../util/cx';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <fieldset>
-      <legend class="mb-2 text-sm text-fg-muted">
+      <!-- Die sichtbare Arbeitsanweisung steht im Aufgabentext; hier nur für Screenreader -->
+      <legend class="sr-only">
         {{
           select() === 1
             ? 'Kreuzen Sie die zutreffende Aussage an.'
             : 'Kreuzen Sie die ' + selectWord() + ' zutreffenden Aussagen an.'
         }}
-        <span class="sr-only">{{ selected().length }} von {{ select() }} ausgewählt.</span>
+        {{ selected().length }} von {{ select() }} ausgewählt.
       </legend>
       <ul class="space-y-2">
         @for (option of options(); track option.id) {

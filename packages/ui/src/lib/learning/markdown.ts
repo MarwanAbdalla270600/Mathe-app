@@ -104,3 +104,27 @@ export const markdownToPlainText = (source: string): string =>
     .replace(/[*_`]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+
+/**
+ * Zerlegt einen Lösungsweg in Schritte: Absätze und abgesetzte Formeln (`$$…$$`).
+ * Formelblöcke bleiben dabei immer ganz, auch wenn sie Zeilenumbrüche enthalten.
+ */
+export const solutionSteps = (solution: string): string[] => {
+  const steps: string[] = [];
+  const block = /\$\$[\s\S]*?\$\$/g;
+  let last = 0;
+  const pushText = (text: string) =>
+    steps.push(
+      ...text
+        .split(/\n\s*\n/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+    );
+  for (const m of solution.matchAll(block)) {
+    pushText(solution.slice(last, m.index));
+    steps.push(m[0].trim());
+    last = m.index + m[0].length;
+  }
+  pushText(solution.slice(last));
+  return steps;
+};

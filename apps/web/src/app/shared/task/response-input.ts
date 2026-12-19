@@ -21,13 +21,6 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
     @let r = response();
     @switch (r.kind) {
       @case ('multiple_choice') {
-        <p class="mb-2 text-sm text-fg-muted">
-          {{
-            r.select === 1
-              ? 'Kreuze die zutreffende Antwort an.'
-              : 'Kreuze die ' + r.select + ' zutreffenden Antworten an.'
-          }}
-        </p>
         <mmp-multiple-choice
           [options]="r.options"
           [select]="r.select"

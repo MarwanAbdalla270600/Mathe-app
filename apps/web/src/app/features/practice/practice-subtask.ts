@@ -11,6 +11,7 @@ import {
 import type { AnswerInputDto, AnswerResultDto, LearnerTaskDto } from '@mmp/contracts';
 import { Button, HintBox, MarkdownMath, MathFormula, SolutionSteps, ToastService } from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
+import { problemMessage } from '../../core/api/problem';
 import { TutorBox } from './tutor-box';
 import { AnswerQueueService } from '../../core/offline/answer-queue.service';
 import { FigureView } from '../../shared/task/figure-view';
@@ -203,12 +204,17 @@ export class PracticeSubtask {
       this.result.set(result);
       if (result.stored) this.answered.emit(result);
     } catch (error) {
-      if (error instanceof HttpErrorResponse && error.status === 0) {
+      // Offline oder Server (kurz) nicht erreichbar, etwa beim Neustart: später nachsenden
+      if (error instanceof HttpErrorResponse && (error.status === 0 || error.status >= 502)) {
         this.queue.enqueue(payload);
         this.queued.set(true);
       } else {
+        console.error('Antwort konnte nicht ausgewertet werden', error);
         this.toast.show(
-          'Die Antwort konnte nicht ausgewertet werden. Bitte versuche es erneut.',
+          problemMessage(
+            error,
+            'Die Antwort konnte nicht ausgewertet werden. Bitte versuche es erneut.',
+          ),
           'error',
         );
         this.attemptId = crypto.randomUUID();
