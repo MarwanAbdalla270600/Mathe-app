@@ -1,4 +1,5 @@
 import { createDatabase } from '@mmp/db';
+import { verify as verifyArgon2 } from '@node-rs/argon2';
 import type { Env } from './config/env.js';
 import {
   AssessmentService,
@@ -48,6 +49,11 @@ import {
 import { createOutboxDispatcher } from './shared/events/outbox-dispatcher.js';
 import { systemClock } from './shared/clock.js';
 import type { Logger } from './shared/logging/logger.js';
+import {
+  PrivacyService,
+  createDrizzlePrivacyRepository,
+  privacyRoutes,
+} from './modules/privacy/index.js';
 import { createSmtpMailer, type Mailer } from './shared/mail/mailer.js';
 
 /**
@@ -136,6 +142,13 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     ],
     logger,
   );
+  const privacy = new PrivacyService(
+    createDrizzlePrivacyRepository(db),
+    (hash, password) => verifyArgon2(hash, password).catch(() => false),
+    mailer,
+    clock,
+    logger,
+  );
   const reminderJob = createReminderJob({ db, mailer, clock, logger, webUrl: env.WEB_PUBLIC_URL });
 
   return {
@@ -164,6 +177,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
       practiceRoutes(practice, profiles),
       assessmentRoutes(assessment, profiles),
       analyticsRoutes(analytics, profiles),
+      privacyRoutes(privacy),
       engagementRoutes(engagement, profiles, totalAreasFor),
       classroomRoutes(classroom),
       editorRoutes(taskRepository, () => analyticsRead.taskStatistics()),

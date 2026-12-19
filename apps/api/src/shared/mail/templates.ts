@@ -100,3 +100,17 @@ export const streakReminderMail = (
     { label: 'Eine Aufgabe lösen', url },
   ),
 });
+
+export const accountDeletedMail = (to: string, name: string): MailMessage => ({
+  to,
+  subject: 'Dein Konto wurde gelöscht',
+  text: `Servus ${name}!\n\nDein Konto bei MatheMaturaPilot und alle zugehörigen Lerndaten wurden gelöscht. Diese E-Mail ist die letzte, die du von uns bekommst.\n\nWenn du die Löschung nicht selbst veranlasst hast, antworte bitte auf diese E-Mail.`,
+  html: layout(
+    'Dein Konto wurde gelöscht',
+    p(`Servus ${name}!`) +
+      p(
+        'Dein Konto bei MatheMaturaPilot und alle zugehörigen Lerndaten (Übungen, Simulationen, Fortschritt, Klassenmitgliedschaften) wurden gelöscht. Diese E-Mail ist die letzte, die du von uns bekommst.',
+      ) +
+      p('Wenn du die Löschung nicht selbst veranlasst hast, antworte bitte auf diese E-Mail.'),
+  ),
+});

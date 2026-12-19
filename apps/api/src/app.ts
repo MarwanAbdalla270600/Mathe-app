@@ -7,6 +7,7 @@ import type { Env } from './config/env.js';
 import { type Auth, sessionMiddleware } from './modules/identity/index.js';
 import { healthRoutes, type HealthDependencies } from './modules/system/health.routes.js';
 import type { AppEnv } from './shared/http/app-env.js';
+import { rateLimit } from './shared/http/rate-limit.js';
 import { originCheck } from './shared/http/origin-check.js';
 import {
   createErrorHandler,
@@ -58,6 +59,7 @@ export const createApp = (deps: AppDependencies) => {
 
   app.on(['GET', 'POST'], '/api/auth/*', (c) => deps.auth.handler(c.req.raw));
   app.use('/api/v1/*', sessionMiddleware(deps.auth));
+  app.use('/api/v1/*', rateLimit());
 
   app.route('/', healthRoutes(deps.health));
   for (const module of deps.modules) app.route('/', module);

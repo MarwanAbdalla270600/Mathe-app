@@ -59,3 +59,15 @@ export type Profile = z.infer<typeof ProfileSchema>;
 export type UpdateProfile = z.infer<typeof UpdateProfileSchema>;
 export type Me = z.infer<typeof MeSchema>;
 export type SchoolTypeDto = z.infer<typeof SchoolTypeSchema>;
+
+/** Bestätigung für die Kontolöschung (Art. 17 DSGVO) */
+/** Entspricht ACCOUNT_DELETION_PHRASE in @mmp/domain */
+export const ACCOUNT_DELETION_PHRASE = 'KONTO LÖSCHEN';
+export const DeleteAccountSchema = z
+  .object({
+    confirmation: z.literal(ACCOUNT_DELETION_PHRASE),
+    /** Pflicht bei Konten mit Passwort */
+    password: z.string().max(200).optional(),
+  })
+  .meta({ id: 'DeleteAccount' });
+export type DeleteAccount = z.infer<typeof DeleteAccountSchema>;

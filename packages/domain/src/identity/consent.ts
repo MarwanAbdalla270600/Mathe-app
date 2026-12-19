@@ -21,3 +21,6 @@ export const guardianConsentStatus = (
   const ageAtLeast = today.getFullYear() - birthYear - 1;
   return ageAtLeast >= DIGITAL_CONSENT_AGE_AT ? 'not_required' : 'required';
 };
+
+/** Zur Bestätigung der Kontolöschung einzugeben (muss mit `DeleteAccountSchema` in @mmp/contracts übereinstimmen). */
+export const ACCOUNT_DELETION_PHRASE = 'KONTO LÖSCHEN';

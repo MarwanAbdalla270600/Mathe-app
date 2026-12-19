@@ -47,8 +47,16 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <p>Ausschließlich auf Servern in der Europäischen Union.</p>
       <h2 class="mt-6 text-lg font-semibold">Lehrkräfte</h2>
       <p>
-        Wenn du einer Klasse beitrittst, sieht deine Lehrkraft zusammengefasste Auswertungen der
-        Klasse sowie deine Ergebnisse bei zugewiesenen Aufgaben.
+        Wenn du einer Klasse beitrittst, sieht deine Lehrkraft deinen Namen, wann du zuletzt geübt
+        hast, wie viele Aufgaben du in den letzten 7 Tagen beantwortet hast und welche Aufträge du
+        erledigt hast – nicht deine einzelnen Antworten. Durchschnittswerte der Klasse werden erst
+        ab fünf Personen angezeigt. Du kannst eine Klasse jederzeit verlassen.
+      </p>
+      <h2 class="mt-6 text-lg font-semibold">KI-Tutor (optional)</h2>
+      <p>
+        Ist der KI-Tutor auf dieser Plattform aktiviert und stellst du ihm eine Frage, werden nur
+        der Aufgabentext und deine Frage an den KI-Anbieter übermittelt – ohne Name, E-Mail-Adresse
+        oder andere Kontodaten. Ohne Frage an den Tutor findet keine Übermittlung statt.
       </p>
       <h2 class="mt-6 text-lg font-semibold">Deine Rechte</h2>
       <p>
