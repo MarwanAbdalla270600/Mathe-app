@@ -16,13 +16,15 @@ export const renderTex = (tex: string, displayMode: boolean): string =>
  * Markdown ohne Roh-HTML: HTML im Quelltext wird als Text ausgegeben. Dadurch ist die Ausgabe
  * sicher, obwohl wir sie für KaTeX (Inline-Styles) am Angular-Sanitizer vorbeiführen müssen.
  */
-const markdown = new Marked({
-  gfm: true,
-  breaks: false,
-  renderer: {
-    html: ({ text }) => escapeHtml(text),
-  },
-});
+let markdownInstance: Marked | undefined;
+const markdown = (): Marked =>
+  (markdownInstance ??= new Marked({
+    gfm: true,
+    breaks: false,
+    renderer: {
+      html: ({ text }) => escapeHtml(text),
+    },
+  }));
 
 /**
  * Rendert Markdown mit LaTeX: `$$…$$` (abgesetzt) und `$…$` (im Text).
@@ -38,7 +40,7 @@ export const renderMarkdownWithMath = (source: string): string => {
       (_, tex: string) => `\n\n${stash(renderTex(tex.trim(), true))}\n\n`,
     )
     .replace(/(?<![\\$])\$([^$\n]+?)\$/g, (_, tex: string) => stash(renderTex(tex.trim(), false)));
-  const html = markdown.parse(withPlaceholders, { async: false });
+  const html = markdown().parse(withPlaceholders, { async: false });
   return html
     .replace(/<p>@@MATH(\d+)@@<\/p>/g, (_, i: string) => formulas[Number(i)] ?? '')
     .replace(/@@MATH(\d+)@@/g, (_, i: string) => formulas[Number(i)] ?? '');

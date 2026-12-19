@@ -4,8 +4,10 @@ import localeDeAt from '@angular/common/locales/de-AT';
 import {
   type ApplicationConfig,
   LOCALE_ID,
+  isDevMode,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
+import { provideServiceWorker } from '@angular/service-worker';
 import {
   provideRouter,
   withComponentInputBinding,
@@ -27,5 +29,10 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions({ skipInitialTransition: true }),
     ),
     { provide: LOCALE_ID, useValue: 'de-AT' },
+    // App-Shell offline verfügbar; API-Antworten werden bewusst nicht gecacht (Datenschutz)
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
 };

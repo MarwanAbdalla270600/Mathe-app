@@ -52,7 +52,7 @@ export const rateLimit = (
     if (!rule) return next();
     const client =
       c.get('user')?.id ??
-      c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
+      // X-Real-IP setzt der Reverse Proxy (nginx) selbst; X-Forwarded-For wäre vom Client fälschbar
       c.req.header('x-real-ip') ??
       'anonym';
     const key = `${rule.name}:${client}`;
