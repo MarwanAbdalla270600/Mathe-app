@@ -33,3 +33,63 @@ jobs:
           TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
 
       - run: pnpm content:validate
+
+  e2e:
+    name: E2E und Barrierefreiheit
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: mmp
+          POSTGRES_PASSWORD: mmp
+          POSTGRES_DB: mmp
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U mmp" --health-interval 5s --health-timeout 5s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:latest
+        ports: ['1025:1025']
+    env:
+      NODE_ENV: test
+      LOG_LEVEL: warn
+      DATABASE_URL: postgres://mmp:mmp@localhost:5432/mmp
+      # Nur für die kurzlebige CI-Datenbank, kein echtes Geheimnis
+      AUTH_SECRET: ci-only-secret-0123456789abcdefghijklmnopqrstuvwxyz
+      CORS_ORIGINS: http://localhost:4200
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter=@mmp/api^...
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+      - name: Integrationstests (Postgres)
+        run: pnpm --filter @mmp/api test:integration
+      - name: API und Web starten
+        run: |
+          pnpm --filter @mmp/api dev > api.log 2>&1 &
+          pnpm --filter @mmp/web dev > web.log 2>&1 &
+          for i in $(seq 1 90); do
+            curl -sf localhost:3000/health/ready > /dev/null && curl -sf localhost:4200 > /dev/null && exit 0
+            sleep 2
+          done
+          cat api.log web.log; exit 1
+      - run: pnpm --filter @mmp/e2e e2e:install
+      - run: pnpm --filter @mmp/e2e e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/e2e/playwright-report
+            apps/e2e/test-results
+            api.log
+            web.log
+          retention-days: 7

@@ -105,7 +105,7 @@ import { PracticeSubtask } from './practice-subtask';
                 @if (task.subtasks.length > 1) {
                   <p class="mb-2 font-semibold">{{ st.label }})</p>
                 }
-                @if (done().has(task.id + '/' + st.id)) {
+                @if (answeredBefore().has(task.id + '/' + st.id)) {
                   <p class="text-sm text-fg-muted">Bereits beantwortet.</p>
                 } @else {
                   <mmp-practice-subtask
@@ -154,6 +154,8 @@ export class PracticeSessionPage {
   protected readonly error = signal(false);
   protected readonly index = signal(0);
   protected readonly done = signal(new Set<string>());
+  /** Beim Laden bereits beantwortet (z. B. nach Neuladen); gerade Beantwortetes zeigt weiter die Rückmeldung */
+  protected readonly answeredBefore = signal(new Set<string>());
   protected readonly summary = signal<SessionSummaryDto | null>(null);
 
   protected readonly current = computed(() => this.session()?.tasks[this.index()] ?? null);
@@ -169,6 +171,7 @@ export class PracticeSessionPage {
         (s) => {
           const done = new Set(s.attempts.map((a) => `${a.taskId}/${a.subtaskId}`));
           this.done.set(done);
+          this.answeredBefore.set(new Set(done));
           this.session.set(s);
           if (s.status !== 'active') void this.finish();
           const firstOpen = s.tasks.findIndex((t) =>

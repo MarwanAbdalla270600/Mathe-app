@@ -21,7 +21,7 @@ const AID_LABELS: Record<string, string> = {
         <mmp-badge tone="neutral">{{ c }}</mmp-badge>
       }
       <span class="ml-auto flex items-center gap-3 text-sm text-fg-muted">
-        <span [attr.aria-label]="'Schwierigkeit ' + difficulty() + ' von 5'">
+        <span role="img" [attr.aria-label]="'Schwierigkeit ' + difficulty() + ' von 5'">
           <span aria-hidden="true">{{ dots() }}</span>
         </span>
         <span>≈ {{ minutes() }} min</span>

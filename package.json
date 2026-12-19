@@ -1,7 +1,7 @@
 {
   "name": "mathe-matura-pilot",
   "private": true,
-  "description": "MatheMaturaPilot \u2013 \u00f6sterreichische Lernplattform f\u00fcr die Mathematik-Matura (AHS & BHS)",
+  "description": "MatheMaturaPilot – österreichische Lernplattform für die Mathematik-Matura (AHS & BHS)",
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=24.15.0"
@@ -22,7 +22,8 @@
     "content:validate": "pnpm --filter @mmp/content validate",
     "prepare": "husky",
     "db:seed": "pnpm --filter @mmp/api db:seed",
-    "db:setup": "pnpm db:migrate && pnpm db:seed"
+    "db:setup": "pnpm db:migrate && pnpm db:seed",
+    "e2e": "pnpm --filter @mmp/e2e e2e"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

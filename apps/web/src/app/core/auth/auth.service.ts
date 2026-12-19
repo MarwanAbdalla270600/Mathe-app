@@ -80,11 +80,8 @@ export class AuthService {
   }
 
   async signIn(email: string, password: string): Promise<string | null> {
-    const { error } = await this.client.signIn.email({
-      email,
-      password,
-      callbackURL: '/email-bestaetigt',
-    });
+    // Ohne callbackURL: Better Auth würde sonst nach erfolgreicher Anmeldung dorthin umleiten
+    const { error } = await this.client.signIn.email({ email, password });
     if (error) return authErrorMessage(error);
     await this.refresh();
     return null;

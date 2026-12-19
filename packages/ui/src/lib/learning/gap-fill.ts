@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { markdownToPlainText } from './markdown';
 import { MarkdownMath } from './math-render';
 import { type ChoiceOption, type OptionFeedback, feedbackClass } from './answer-feedback';
 import { uniqueId } from '../util/cx';
@@ -33,6 +34,7 @@ export interface Gap {
                   [name]="name + '-' + gap.id"
                   [checked]="selected()[gap.id] === option.id"
                   [disabled]="disabled()"
+                  [attr.aria-label]="plain(option.text)"
                   (change)="choose(gap.id, option.id)"
                   class="mt-1 size-5 shrink-0 accent-[var(--color-primary)]"
                 />
@@ -46,6 +48,8 @@ export interface Gap {
   `,
 })
 export class GapFill {
+  /** Klartext als zugänglicher Name (MathML zählt in Chrome nicht zum Namen) */
+  protected readonly plain = markdownToPlainText;
   readonly gaps = input.required<readonly Gap[]>();
   readonly disabled = input(false);
   /** Schlüssel `gapId:optionId` */

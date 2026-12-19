@@ -45,3 +45,62 @@ export const renderMarkdownWithMath = (source: string): string => {
     .replace(/<p>@@MATH(\d+)@@<\/p>/g, (_, i: string) => formulas[Number(i)] ?? '')
     .replace(/@@MATH(\d+)@@/g, (_, i: string) => formulas[Number(i)] ?? '');
 };
+
+const TEX_WORDS: [RegExp, string][] = [
+  [/\\(?:left|right|displaystyle|,|;|!|quad|qquad)/g, ' '],
+  [/\\text\{([^}]*)\}/g, '$1'],
+  [/\\mathrm\{([^}]*)\}/g, '$1'],
+  [/\\mathbb\{N\}/g, 'ℕ'],
+  [/\\mathbb\{Z\}/g, 'ℤ'],
+  [/\\mathbb\{Q\}/g, 'ℚ'],
+  [/\\mathbb\{R\}/g, 'ℝ'],
+  [/\\mathbb\{C\}/g, 'ℂ'],
+  [/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)'],
+  [/\\sqrt\{([^{}]*)\}/g, 'Wurzel aus ($1)'],
+  [/\\overrightarrow\{([^{}]*)\}/g, 'Vektor $1'],
+  [/\\vec\{([^{}]*)\}/g, 'Vektor $1'],
+  [/\\overline\{([^{}]*)\}/g, 'Strecke $1'],
+  [/\\begin\{pmatrix\}([^]*?)\\end\{pmatrix\}/g, '($1)'],
+  [/\\\\/g, ' | '],
+  [/\\cdot/g, ' mal '],
+  [/\\times/g, ' mal '],
+  [/\\le(?:q)?\b/g, ' ≤ '],
+  [/\\ge(?:q)?\b/g, ' ≥ '],
+  [/\\neq\b/g, ' ≠ '],
+  [/\\approx\b/g, ' ≈ '],
+  [/\\in\b/g, ' ∈ '],
+  [/\\notin\b/g, ' ∉ '],
+  [/\\infty\b/g, 'unendlich'],
+  [/\\pi\b/g, 'π'],
+  [/\\alpha\b/g, 'α'],
+  [/\\beta\b/g, 'β'],
+  [/\\gamma\b/g, 'γ'],
+  [/\\sigma\b/g, 'σ'],
+  [/\\mu\b/g, 'μ'],
+  [/\\mid\b/g, ' | '],
+  [/\\%/g, ' %'],
+  [/\{,\}/g, ','],
+  [/\^\{([^{}]*)\}/g, ' hoch ($1)'],
+  [/\^(\w)/g, ' hoch $1'],
+  [/_\{([^{}]*)\}/g, ' $1'],
+  [/\\([a-zA-Z]+)/g, '$1'],
+  [/[{}]/g, ''],
+];
+
+/** Sprechbare Textfassung einer Formel (für zugängliche Namen, wo MathML nicht ausgewertet wird). */
+export const texToSpeech = (tex: string): string => {
+  let s = tex;
+  for (let i = 0; i < 3; i++) for (const [re, to] of TEX_WORDS) s = s.replace(re, to);
+  return s.replace(/\s+/g, ' ').trim();
+};
+
+/** Klartext aus Markdown mit Formeln, z. B. für `aria-label`. */
+export const markdownToPlainText = (source: string): string =>
+  source
+    .replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (_m, block: string, inline: string) =>
+      texToSpeech(block ?? inline),
+    )
+    .replace(/(^|\n)\s*[>#]+/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();

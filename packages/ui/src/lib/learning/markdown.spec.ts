@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderMarkdownWithMath } from './markdown';
+import { markdownToPlainText, renderMarkdownWithMath } from './markdown';
 
 describe('renderMarkdownWithMath', () => {
   it('rendert Inline- und abgesetzte Formeln mit KaTeX', () => {
@@ -19,5 +19,18 @@ describe('renderMarkdownWithMath', () => {
     const html = renderMarkdownWithMath('<img src=x onerror="alert(1)">');
     expect(html).not.toContain('<img');
     expect(html).toContain('&lt;img');
+  });
+});
+
+describe('markdownToPlainText', () => {
+  it.each([
+    ['$\\cos(120°) > 0$', 'cos(120°) > 0'],
+    ['$h = \\frac{V}{\\pi r^2}$', 'h = (V)/(π r hoch 2)'],
+    ['$U = \\sqrt{P \\cdot R}$', 'U = Wurzel aus (P mal R)'],
+    ['$12{,}5\\,\\%$', '12,5 %'],
+    ['$\\sqrt{9} \\in \\mathbb{Z}$', 'Wurzel aus (9) ∈ ℤ'],
+    ['Preis $\\approx 0{,}130$ **gesamt**', 'Preis ≈ 0,130 gesamt'],
+  ])('%s → %s', (input, expected) => {
+    expect(markdownToPlainText(input)).toBe(expected);
   });
 });

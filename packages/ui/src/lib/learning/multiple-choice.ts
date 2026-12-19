@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { markdownToPlainText } from './markdown';
 import { MarkdownMath } from './math-render';
 import {
   type ChoiceOption,
@@ -42,6 +43,7 @@ import { uniqueId } from '../util/cx';
                   disabled() ||
                   (!selected().includes(option.id) && select() > 1 && selected().length >= select())
                 "
+                [attr.aria-label]="optionLabel(option.text, fb)"
                 (change)="toggle(option.id)"
                 class="mt-1 size-5 shrink-0 accent-[var(--color-primary)]"
               />
@@ -69,6 +71,12 @@ export class MultipleChoice {
   );
   protected readonly optionClass = feedbackClass;
   protected readonly label = feedbackLabel;
+
+  /** Zugänglicher Name: Klartext der Option (MathML zählt in Chrome nicht zum Namen) plus Rückmeldung */
+  protected optionLabel(text: string, fb: OptionFeedback | null): string {
+    const plain = markdownToPlainText(text);
+    return fb ? `${plain} – ${feedbackLabel(fb)}` : plain;
+  }
 
   protected toggle(id: string): void {
     if (this.select() === 1) return this.selected.set([id]);

@@ -61,21 +61,15 @@ const level = (m: number | null): { label: string; bg: string; fg: string } =>
                 class="flex h-14 w-full flex-col items-center justify-center rounded-md border border-transparent text-xs font-medium hover:border-border-strong"
                 [style.background-color]="lv.bg"
                 [style.color]="lv.fg"
-                [attr.aria-label]="
-                  cell.code +
-                  ': ' +
-                  cell.description +
-                  ' – ' +
-                  lv.label +
-                  (cell.mastery !== null ? ' (' + pct(cell.mastery) + ' %)' : '')
-                "
                 (click)="selectCompetence.emit(cell.code)"
               >
+                <!-- Zugänglicher Name = sichtbarer Text + Beschreibung (WCAG 2.5.3 „Label in Name“) -->
                 <span>{{ cell.code }}</span>
-                <span aria-hidden="true"
-                  >{{ symbol(cell.mastery)
-                  }}{{ cell.mastery !== null ? ' ' + pct(cell.mastery) + '%' : '' }}</span
+                <span
+                  ><span aria-hidden="true">{{ symbol(cell.mastery) }}</span
+                  >{{ cell.mastery !== null ? ' ' + pct(cell.mastery) + '%' : '' }}</span
                 >
+                <span class="sr-only">: {{ cell.description }} – {{ lv.label }}</span>
               </button>
             </li>
           }
