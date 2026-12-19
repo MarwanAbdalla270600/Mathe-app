@@ -89,6 +89,21 @@ describe('Vorlagen', () => {
     expect(instantiateTask(linear, 42)).toEqual(instantiateTask(linear, 42));
   });
 
+  it('hängt nicht von der Reihenfolge der Parameter ab (jsonb sortiert Schlüssel um)', () => {
+    const reordered = {
+      ...linear,
+      parameters: { b: '= a * x', x: linear.parameters['x']!, a: linear.parameters['a']! },
+    };
+    for (const seed of [1, 42, 777])
+      expect(instantiateTask(reordered, seed)).toEqual(instantiateTask(linear, seed));
+  });
+
+  it('erkennt zirkuläre Abhängigkeiten', () => {
+    expect(() =>
+      instantiateTask({ ...linear, parameters: { p: '= q + 1', q: '= p + 1' } }, 1),
+    ).toThrow(TemplateError);
+  });
+
   it('setzt Parameter ein und die richtige Lösung passt zur Angabe', () => {
     for (let seed = 0; seed < 50; seed++) {
       const task = instantiateTask(linear, seed);

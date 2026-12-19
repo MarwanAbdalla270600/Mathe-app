@@ -1,5 +1,12 @@
 import type { ParameterSpec, Task, TaskTemplate } from '../task-schema.js';
-import { evaluate, ExpressionError, formatNumber, isTruthy, type Value } from './expression.js';
+import {
+  evaluate,
+  ExpressionError,
+  formatNumber,
+  isTruthy,
+  type Value,
+  variablesOf,
+} from './expression.js';
 import { mulberry32, type Rng, randomInt, sample, shuffle } from './random.js';
 
 export class TemplateError extends Error {
@@ -34,6 +41,35 @@ const sampleParameter = (
   const values = valuesOf(min, max, 'int' in spec ? 1 : spec.step, spec.not ?? []);
   if (values.length === 0) throw new TemplateError(`Parameter „${name}“ hat keine möglichen Werte`);
   return values[randomInt(rng, 0, values.length - 1)]!;
+};
+
+/**
+ * Feste Auswertungsreihenfolge, unabhängig von der Reihenfolge der Schlüssel: Postgres-`jsonb`
+ * sortiert Objektschlüssel um. Zufallsparameter kommen alphabetisch zuerst, abgeleitete
+ * Parameter (`= ausdruck`) danach in Abhängigkeitsreihenfolge (bei Gleichstand alphabetisch).
+ */
+export const parameterOrder = (parameters: Readonly<Record<string, ParameterSpec>>): string[] => {
+  const names = Object.keys(parameters).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const derived = (n: string) => typeof parameters[n] === 'string';
+  const order = names.filter((n) => !derived(n));
+  const done = new Set(order);
+  const pending = names.filter(derived);
+  const deps = new Map(
+    pending.map((n) => [
+      n,
+      [...variablesOf((parameters[n] as string).slice(1))].filter((v) =>
+        Object.hasOwn(parameters, v),
+      ),
+    ]),
+  );
+  while (pending.length) {
+    const i = pending.findIndex((n) => deps.get(n)!.every((d) => done.has(d)));
+    if (i < 0) throw new TemplateError(`Zirkuläre Abhängigkeit zwischen ${pending.join(', ')}`);
+    const [next] = pending.splice(i, 1);
+    order.push(next!);
+    done.add(next!);
+  }
+  return order;
 };
 
 const toText = (v: Value, expr: string): string => {
@@ -111,12 +147,12 @@ const arrangeResponse = (r: MutableResponse, rng: Rng): boolean => {
 export const instantiateTask = (template: TaskTemplate, seed: number): Task => {
   const { parameters = {}, constraints = [], ...body } = template;
   const rng = mulberry32(seed);
+  const order = parameterOrder(parameters);
   let lastError: unknown = null;
   for (let attempt = 0; attempt < MAX_TRIES; attempt++) {
     const scope: Record<string, Value> = {};
     try {
-      for (const [name, spec] of Object.entries(parameters))
-        scope[name] = sampleParameter(name, spec, rng, scope);
+      for (const name of order) scope[name] = sampleParameter(name, parameters[name]!, rng, scope);
       if (!constraints.every((c) => isTruthy(evaluate(c, scope)))) continue;
       const task = interpolate(body, scope) as Task;
       if (task.subtasks.every((s) => arrangeResponse(s.response as MutableResponse, rng)))

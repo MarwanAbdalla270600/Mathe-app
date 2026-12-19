@@ -451,3 +451,33 @@ const evalNode = (n: Node, scope: Scope): Value => {
 export const evaluate = (src: string, scope: Scope = {}): Value => evalNode(parse(src), scope);
 
 export const isTruthy = truthy;
+
+const collectVariables = (n: Node, out: Set<string>): void => {
+  switch (n.t) {
+    case 'var':
+      if (!Object.hasOwn(CONSTANTS, n.name)) out.add(n.name);
+      return;
+    case 'member':
+      return collectVariables(n.obj, out);
+    case 'call':
+      return n.args.forEach((a) => collectVariables(a, out));
+    case 'unary':
+      return collectVariables(n.arg, out);
+    case 'bin':
+      collectVariables(n.l, out);
+      return collectVariables(n.r, out);
+    case 'cond':
+      collectVariables(n.test, out);
+      collectVariables(n.yes, out);
+      return collectVariables(n.no, out);
+    default:
+      return;
+  }
+};
+
+/** Alle Variablen, die ein Ausdruck verwendet (ohne Konstanten wie `pi`). */
+export const variablesOf = (src: string): ReadonlySet<string> => {
+  const out = new Set<string>();
+  collectVariables(parse(src), out);
+  return out;
+};
