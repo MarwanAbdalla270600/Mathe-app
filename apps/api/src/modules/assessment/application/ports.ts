@@ -18,6 +18,8 @@ export interface SimulationRecord {
   readonly deadline: Date;
   readonly submittedAt: Date | null;
   readonly items: readonly SimulationItem[];
+  /** Eigene Klausur: der tatsächlich gewählte Bauplan, sonst `null` */
+  readonly customBlueprint: Blueprint | null;
   readonly answers: Readonly<Record<string, AnswerInput>>;
   readonly revision: number;
   readonly result: SimulationResultDto | null;

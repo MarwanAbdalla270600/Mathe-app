@@ -21,9 +21,12 @@ export class AssessmentApi {
   list(): Promise<SimulationSummaryDto[]> {
     return firstValueFrom(this.http.get<SimulationSummaryDto[]>(`${this.base}/simulations`));
   }
-  start(blueprintId: string): Promise<SimulationDto> {
+  start(
+    blueprintId: string,
+    custom?: { topics: string[]; counts: Record<string, number> },
+  ): Promise<SimulationDto> {
     return firstValueFrom(
-      this.http.post<SimulationDto>(`${this.base}/simulations`, { blueprintId }),
+      this.http.post<SimulationDto>(`${this.base}/simulations`, { blueprintId, custom }),
     );
   }
   get(id: string): Promise<SimulationDto> {

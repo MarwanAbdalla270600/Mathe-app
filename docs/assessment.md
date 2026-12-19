@@ -9,6 +9,21 @@
 5. Das Ergebnis enthält die Note mit Begründung, Punkte pro Teil und Inhaltsbereich, den Vergleich mit dem letzten Versuch desselben Bauplans, den Hinweis auf die Kompensationsprüfung bei „Nicht genügend“ und den Lösungsweg zu jeder Aufgabe.
 6. Events `assessment.simulation_graded` und `assessment.self_assessed` fließen in das Kompetenzmodell ein (Gewicht 1,5, ADR-0008).
 
+## Eigene Klausur
+
+Baupläne mit `custom: true` (`ahs-eigene`, `bhs-eigene`) erscheinen als Bereich „Eigene Klausur“.
+Lernende kreuzen Themen an und wählen die Anzahl der Aufgaben je Teil (höchstens `maxCount`).
+
+- **Themen:** ganze Inhaltsbereiche (`AG`, `A2`) oder einzelne Grundkompetenzen (`FA 1.4`).
+  Eine Aufgabe passt, wenn eine ihrer Kompetenzen passt (`matchesTopic`). Bei Teil B zählt
+  zusätzlich der eigene Cluster.
+- Gibt es weniger passende Aufgaben als gewünscht, nehmen wir alle passenden.
+- **Dauer:** Summe aus `minutesPerTask` je Aufgabe, auf 5 Minuten aufgerundet. Das sind 5 min je
+  Typ-1-Aufgabe, 25 min je Typ-2-Aufgabe, 9 min je Teil-A-Aufgabe und 20 min je Teil-B-Aufgabe.
+- Den tatsächlich gewählten Bauplan speichern wir an der Simulation (`custom_blueprint`).
+  Bewertung und Neubewertung bleiben so reproduzierbar. Es gibt keinen Vergleich mit der letzten
+  Simulation, weil sich die Themen unterscheiden.
+
 ## Notenschlüssel (ADR-0014)
 
 Die mitgelieferten Schlüssel (`exams/grading/*-demo.yaml`) sind **Annahmen** (`official: false`). Die Oberfläche kennzeichnet sie ausdrücklich als nicht offiziell.

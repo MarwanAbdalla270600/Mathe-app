@@ -7,7 +7,17 @@ export const BlueprintDtoSchema = z
     title: z.string(),
     description: z.string(),
     durationMinutes: z.number().int(),
-    parts: z.array(z.object({ id: z.string(), label: z.string(), count: z.number().int() })),
+    /** Eigene Klausur: Themen und Anzahl wählt man selbst */
+    custom: z.boolean(),
+    parts: z.array(
+      z.object({
+        id: z.string(),
+        label: z.string(),
+        count: z.number().int(),
+        minutesPerTask: z.number().nullable(),
+        maxCount: z.number().int().nullable(),
+      }),
+    ),
     gradingScheme: z.object({
       label: z.string(),
       official: z.boolean(),
@@ -96,7 +106,18 @@ export const SimulationSummaryDtoSchema = z
   .meta({ id: 'SimulationSummary' });
 
 export const StartSimulationSchema = z
-  .object({ blueprintId: z.string().min(1).max(60) })
+  .object({
+    blueprintId: z.string().min(1).max(60),
+    /** Nur für Baupläne mit `custom: true` */
+    custom: z
+      .object({
+        /** Inhaltsbereiche („AG“, „A2“) oder einzelne Grundkompetenzen („FA 1.4“) */
+        topics: z.array(z.string().min(1).max(20)).min(1).max(80),
+        /** Anzahl der Aufgaben je Teil (Teil-ID → Anzahl) */
+        counts: z.record(z.string().max(10), z.number().int().min(0).max(40)),
+      })
+      .optional(),
+  })
   .meta({ id: 'StartSimulation' });
 
 export const SaveAnswersSchema = z

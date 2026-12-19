@@ -33,6 +33,7 @@ export type AssessmentError = DomainError<
   | 'bauplan-nicht-gefunden'
   | 'simulation-nicht-gefunden'
   | 'zu-wenige-aufgaben'
+  | 'ungueltige-auswahl'
   | 'zeit-abgelaufen'
   | 'bereits-abgegeben'
   | 'nicht-abgegeben'
@@ -40,6 +41,16 @@ export type AssessmentError = DomainError<
 >;
 
 type SelfAssessment = 'correct' | 'partial' | 'incorrect';
+
+/** Auswahl für eine eigene Klausur */
+export interface CustomSelection {
+  readonly topics: readonly string[];
+  readonly counts: Readonly<Record<string, number>>;
+}
+
+/** Passt eine Kompetenz zu einem Thema? „AG“ → alle AG-Kompetenzen, „FA 1“ → FA 1.x, „FA 1.4“ genau. */
+export const matchesTopic = (code: string, topic: string): boolean =>
+  code === topic || code.startsWith(`${topic} `) || code.startsWith(`${topic}.`);
 
 export class AssessmentService {
   constructor(
@@ -61,10 +72,21 @@ export class AssessmentService {
     blueprintId: string,
     schoolType: string | null,
     cluster: string | null = null,
+    custom?: CustomSelection,
   ): Promise<Result<SimulationDto, AssessmentError>> {
     const found = await this.repo.findBlueprint(blueprintId);
     if (!found)
       return err(domainError('bauplan-nicht-gefunden', 'Diese Simulation gibt es nicht.'));
+    if (found.blueprint.custom !== !!custom)
+      return err(
+        domainError(
+          'ungueltige-auswahl',
+          custom
+            ? 'Für diese Simulation kann man keine Themen wählen.'
+            : 'Bitte wähle Themen und die Anzahl der Aufgaben.',
+        ),
+      );
+    if (custom) return this.startCustom(userId, found, schoolType, cluster, custom);
     const { blueprint } = found;
 
     const items: SimulationItem[] = [];
@@ -98,15 +120,90 @@ export class AssessmentService {
       startedAt: now,
       deadline: deadlineFor(now, blueprint.durationMinutes),
       items,
+      customBlueprint: null,
     });
     return ok(await this.toDto(sim, found));
+  }
+
+  /**
+   * Eigene Klausur: nur Aufgaben, deren Kompetenzen zu den gewählten Themen passen. Gibt es
+   * weniger Aufgaben als gewünscht, nehmen wir alle passenden; die Dauer folgt aus der
+   * tatsächlichen Anzahl (Minuten je Aufgabe wie in der Matura).
+   */
+  private async startCustom(
+    userId: string,
+    found: { blueprint: Blueprint; scheme: GradingScheme },
+    schoolType: string | null,
+    cluster: string | null,
+    custom: CustomSelection,
+  ): Promise<Result<SimulationDto, AssessmentError>> {
+    const template = found.blueprint;
+    const topics = [...new Set(custom.topics)];
+    const items: SimulationItem[] = [];
+    const parts: Blueprint['parts'] = [];
+    let minutes = 0;
+    for (const part of template.parts) {
+      const wanted = Math.min(custom.counts[part.id] ?? 0, part.maxCount ?? part.count);
+      if (wanted <= 0) continue;
+      const candidates = await this.tasks.list({
+        format: part.format,
+        schoolType: schoolType ?? undefined,
+      });
+      const clusterArea = part.format === 'BHS_TEIL_B' && cluster ? `B-${cluster}` : null;
+      const pool = candidates.filter(
+        (t) =>
+          (!clusterArea || t.competenceCodes.some((c) => c.startsWith(`${clusterArea} `))) &&
+          t.competenceCodes.some((c) => topics.some((topic) => matchesTopic(c, topic))),
+      );
+      const chosen = this.pick(pool, wanted, []);
+      if (chosen.length === 0) continue;
+      items.push(...chosen.map((t) => ({ taskId: t.id, version: t.version, part: part.id })));
+      parts.push({ ...part, count: chosen.length, areas: [] });
+      minutes += chosen.length * (part.minutesPerTask ?? 5);
+    }
+    if (items.length === 0)
+      return err(
+        domainError(
+          'zu-wenige-aufgaben',
+          'Zu diesen Themen gibt es noch keine passenden Aufgaben. Wähle mehr Themen oder einen anderen Teil.',
+        ),
+      );
+    const shown = topics.slice(0, 6).join(', ') + (topics.length > 6 ? ' …' : '');
+    const blueprint: Blueprint = {
+      ...template,
+      title: `Eigene Klausur: ${shown}`,
+      description: `${items.length} Aufgaben zu ${topics.length === 1 ? 'dem Thema' : 'den Themen'} ${topics.join(', ')}.`,
+      durationMinutes: Math.max(5, Math.ceil(minutes / 5) * 5),
+      parts,
+    };
+    const now = this.clock.now();
+    const sim = await this.repo.create({
+      userId,
+      blueprintId: template.id,
+      gradingSchemeId: template.gradingSchemeId,
+      startedAt: now,
+      deadline: deadlineFor(now, blueprint.durationMinutes),
+      items,
+      customBlueprint: blueprint,
+    });
+    return ok(await this.toDto(sim, { blueprint, scheme: found.scheme }));
+  }
+
+  /** Bauplan einer laufenden oder abgeschlossenen Simulation (eigene Klausur oder fester Bauplan). */
+  private async blueprintOf(
+    sim: SimulationRecord,
+  ): Promise<{ blueprint: Blueprint; scheme: GradingScheme }> {
+    const base = (await this.repo.findBlueprint(sim.blueprintId))!;
+    const scheme = (await this.repo.findScheme(sim.gradingSchemeId)) ?? base.scheme;
+    return { blueprint: sim.customBlueprint ?? base.blueprint, scheme };
   }
 
   async list(userId: string): Promise<SimulationSummaryDto[]> {
     const sims = await this.repo.list(userId);
     const titles = new Map<string, string>();
     for (const s of sims) {
-      if (!titles.has(s.blueprintId))
+      if (s.customBlueprint) titles.set(s.id, s.customBlueprint.title);
+      else if (!titles.has(s.blueprintId))
         titles.set(
           s.blueprintId,
           (await this.repo.findBlueprint(s.blueprintId))?.blueprint.title ?? s.blueprintId,
@@ -120,7 +217,7 @@ export class AssessmentService {
         return {
           id: current.id,
           blueprintId: current.blueprintId,
-          title: titles.get(current.blueprintId)!,
+          title: titles.get(current.id) ?? titles.get(current.blueprintId)!,
           status: current.status,
           startedAt: current.startedAt.toISOString(),
           deadline: current.deadline.toISOString(),
@@ -136,8 +233,7 @@ export class AssessmentService {
     if (!sim) return err(domainError('simulation-nicht-gefunden', 'Simulation nicht gefunden.'));
     if (mustAutoSubmit(sim.status, sim.deadline, this.clock.now()))
       sim = await this.autoSubmit(sim);
-    const found = await this.repo.findBlueprint(sim.blueprintId);
-    return ok(await this.toDto(sim, found!));
+    return ok(await this.toDto(sim, await this.blueprintOf(sim)));
   }
 
   async save(
@@ -190,8 +286,7 @@ export class AssessmentService {
       this.onlyKnownKeys(sim, merged),
       now,
     );
-    const found = await this.repo.findBlueprint(sim.blueprintId);
-    return ok(await this.toDto(finished, found!));
+    return ok(await this.toDto(finished, await this.blueprintOf(finished)));
   }
 
   async selfAssess(
@@ -203,8 +298,8 @@ export class AssessmentService {
     if (!sim) return err(domainError('simulation-nicht-gefunden', 'Simulation nicht gefunden.'));
     if (sim.status === 'in_progress' || !sim.result)
       return err(domainError('nicht-abgegeben', 'Erst nach der Abgabe möglich.'));
-    const found = (await this.repo.findBlueprint(sim.blueprintId))!;
-    const scheme = (await this.repo.findScheme(sim.gradingSchemeId)) ?? found.scheme;
+    const found = await this.blueprintOf(sim);
+    const { scheme } = found;
     const previous = Object.fromEntries(
       sim.result.items.filter((i) => i.selfAssessment).map((i) => [i.key, i.selfAssessment!]),
     );
@@ -250,10 +345,13 @@ export class AssessmentService {
     answers: Record<string, AnswerInput>,
     now: Date,
   ): Promise<SimulationRecord> {
-    const found = (await this.repo.findBlueprint(sim.blueprintId))!;
-    const scheme = (await this.repo.findScheme(sim.gradingSchemeId)) ?? found.scheme;
+    const found = await this.blueprintOf(sim);
+    const { scheme } = found;
     const gradable = await this.gradable(sim);
-    const prev = await this.repo.previous(sim.userId, sim.blueprintId, sim.startedAt);
+    // Eigene Klausuren haben unterschiedliche Themen – kein Vergleich mit der letzten
+    const prev = sim.customBlueprint
+      ? null
+      : await this.repo.previous(sim.userId, sim.blueprintId, sim.startedAt);
     const result = {
       ...gradeSimulation(found.blueprint, scheme, gradable, answers, this.checker),
       previous: prev?.result
@@ -386,7 +484,14 @@ const toBlueprintDto = (b: Blueprint, scheme: GradingScheme): BlueprintDto => ({
   title: b.title,
   description: b.description,
   durationMinutes: b.durationMinutes,
-  parts: b.parts.map((p) => ({ id: p.id, label: p.label, count: p.count })),
+  custom: b.custom,
+  parts: b.parts.map((p) => ({
+    id: p.id,
+    label: p.label,
+    count: p.count,
+    minutesPerTask: p.minutesPerTask ?? null,
+    maxCount: p.maxCount ?? null,
+  })),
   gradingScheme: {
     label: scheme.label,
     official: scheme.official,

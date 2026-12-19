@@ -18,15 +18,24 @@ export const BlueprintSchema = z.object({
   schoolTypes: z.array(z.string()).default([]),
   /** Für BHS Teil B: Cluster */
   cluster: z.string().optional(),
+  /**
+   * Vorlage für eine eigene Klausur: Lernende wählen Themen und Anzahl je Teil selbst
+   * (`count` ist dann der Vorschlag, die Dauer folgt aus `minutesPerTask`).
+   */
+  custom: z.boolean().default(false),
   parts: z
     .array(
       z.object({
         id: z.string().min(1),
         label: z.string().min(1),
         format: Format,
-        count: z.number().int().positive(),
+        count: z.number().int().min(0),
         /** Aufgaben gleichmäßig auf diese Inhaltsbereiche (Kompetenz-Präfixe) verteilen */
         areas: z.array(z.string()).default([]),
+        /** Bearbeitungszeit je Aufgabe, für eigene Klausuren */
+        minutesPerTask: z.number().positive().max(60).optional(),
+        /** Höchstzahl je Teil, für eigene Klausuren */
+        maxCount: z.number().int().positive().max(40).optional(),
       }),
     )
     .min(1),

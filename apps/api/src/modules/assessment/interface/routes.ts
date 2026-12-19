@@ -93,6 +93,7 @@ const STATUS: Record<AssessmentError['code'], 404 | 409 | 422> = {
   'bauplan-nicht-gefunden': 404,
   'simulation-nicht-gefunden': 404,
   'zu-wenige-aufgaben': 422,
+  'ungueltige-auswahl': 422,
   'zeit-abgelaufen': 409,
   'bereits-abgegeben': 409,
   'nicht-abgegeben': 409,
@@ -122,12 +123,9 @@ export const assessmentRoutes = (assessment: AssessmentService, profiles: Profil
     .openapi(routes.list, async (c) => c.json(await assessment.list(c.get('user')!.id), 200))
     .openapi(routes.start, async (c) => {
       const user = c.get('user')!;
-      const r = await assessment.start(
-        user.id,
-        c.req.valid('json').blueprintId,
-        await schoolType(user.id),
-        bhsClusterOf(await schoolType(user.id)),
-      );
+      const { blueprintId, custom } = c.req.valid('json');
+      const st = await schoolType(user.id);
+      const r = await assessment.start(user.id, blueprintId, st, bhsClusterOf(st), custom);
       return r.ok ? c.json(r.value, 201) : fail(c, r.error);
     })
     .openapi(routes.get, async (c) => {

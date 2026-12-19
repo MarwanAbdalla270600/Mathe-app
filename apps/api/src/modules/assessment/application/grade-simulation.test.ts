@@ -27,6 +27,7 @@ const blueprint: Blueprint = {
   durationMinutes: 10,
   gradingSchemeId: 's',
   schoolTypes: [],
+  custom: false,
   sortOrder: 0,
   parts: [{ id: 'T1', label: 'Teil 1', format: 'AHS_TYP_1', count: 2, areas: [] }],
 };

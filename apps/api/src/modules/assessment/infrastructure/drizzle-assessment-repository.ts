@@ -22,6 +22,7 @@ const toRecord = (r: Row): SimulationRecord => ({
   deadline: r.deadline,
   submittedAt: r.submittedAt,
   items: r.items as SimulationItem[],
+  customBlueprint: (r.customBlueprint as Blueprint | null) ?? null,
   answers: r.answers as Record<string, AnswerInput>,
   revision: r.revision,
   result: (r.result as SimulationResultDto | null) ?? null,

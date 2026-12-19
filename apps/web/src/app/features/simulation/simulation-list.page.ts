@@ -1,15 +1,23 @@
-import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  resource,
+  signal,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import type { BlueprintDto } from '@mmp/contracts';
 import { AUSTRIAN_GRADE_LABELS, type AustrianGrade } from '@mmp/domain';
 import { Badge, Button, Card, Dialog, EmptyState, Skeleton } from '@mmp/ui';
 import { AssessmentApi } from '../../core/api/assessment-api';
+import { problemMessage } from '../../core/api/problem';
+import { CustomExam, type CustomExamRequest } from './custom-exam';
 
 /** Übersicht: verfügbare Simulationen und eigener Verlauf. */
 @Component({
   selector: 'mmp-simulation-list-page',
-  imports: [Badge, Button, Card, Dialog, EmptyState, Skeleton, RouterLink],
+  imports: [Badge, Button, Card, CustomExam, Dialog, EmptyState, Skeleton, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="text-2xl font-bold tracking-tight">Prüfungssimulation</h1>
@@ -24,7 +32,7 @@ import { AssessmentApi } from '../../core/api/assessment-api';
     }
 
     <div class="mt-6 grid gap-4 md:grid-cols-3">
-      @for (b of blueprints.value() ?? []; track b.id) {
+      @for (b of fixed(); track b.id) {
         <mmp-card [heading]="b.title" [level]="2">
           <p class="text-sm text-fg-muted">{{ b.description }}</p>
           <ul class="mt-2 text-sm">
@@ -32,7 +40,13 @@ import { AssessmentApi } from '../../core/api/assessment-api';
               <li>{{ p.label }}: {{ p.count }} Aufgaben</li>
             }
           </ul>
-          <button mmpButton class="mt-4" (click)="confirm.set(b)">Starten</button>
+          <button
+            mmpButton
+            class="mt-4"
+            (click)="confirm.set({ blueprint: b, minutes: b.durationMinutes })"
+          >
+            Starten
+          </button>
         </mmp-card>
       } @empty {
         @if (blueprints.isLoading()) {
@@ -42,6 +56,12 @@ import { AssessmentApi } from '../../core/api/assessment-api';
         }
       }
     </div>
+
+    @for (b of custom(); track b.id) {
+      <div class="mt-6">
+        <mmp-custom-exam [blueprint]="b" (start)="confirm.set($event)" />
+      </div>
+    }
 
     <h2 class="mt-10 text-xl font-semibold">Bisherige Simulationen</h2>
     @if (history.value(); as list) {
@@ -93,14 +113,13 @@ import { AssessmentApi } from '../../core/api/assessment-api';
     }
 
     <mmp-dialog
-      [heading]="'„' + (confirm()?.title ?? '') + '“ starten?'"
+      [heading]="'„' + (confirm()?.blueprint?.title ?? '') + '“ starten?'"
       [open]="!!confirm()"
       (closed)="confirm.set(null)"
     >
       <p>
-        Die Zeit ({{ confirm()?.durationMinutes }} Minuten) läuft ab dem Start und lässt sich nicht
-        anhalten – genau wie bei der Matura. Erlaubt sind deine Formelsammlung und die üblichen
-        Hilfsmittel.
+        Die Zeit ({{ confirm()?.minutes }} Minuten) läuft ab dem Start und lässt sich nicht anhalten
+        – genau wie bei der Matura. Erlaubt sind deine Formelsammlung und die üblichen Hilfsmittel.
       </p>
       <div class="mt-4 flex justify-end gap-2">
         <button mmpButton variant="ghost" (click)="confirm.set(null)">Abbrechen</button>
@@ -114,25 +133,32 @@ export class SimulationListPage {
   private readonly router = inject(Router);
   protected readonly blueprints = resource({ loader: () => this.api.blueprints() });
   protected readonly history = resource({ loader: () => this.api.list() });
-  protected readonly confirm = signal<BlueprintDto | null>(null);
+  protected readonly fixed = computed(() =>
+    (this.blueprints.value() ?? []).filter((b) => !b.custom),
+  );
+  protected readonly custom = computed(() =>
+    (this.blueprints.value() ?? []).filter((b) => b.custom),
+  );
+  protected readonly confirm = signal<
+    { blueprint: BlueprintDto; minutes: number } | CustomExamRequest | null
+  >(null);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
 
   protected async start(): Promise<void> {
-    const b = this.confirm();
-    if (!b) return;
+    const c = this.confirm();
+    if (!c) return;
     this.busy.set(true);
     try {
-      const sim = await this.api.start(b.id);
+      const sim = await this.api.start(
+        c.blueprint.id,
+        'topics' in c ? { topics: c.topics, counts: c.counts } : undefined,
+      );
       this.confirm.set(null);
       await this.router.navigate(['/simulation', sim.id]);
     } catch (e) {
       this.confirm.set(null);
-      this.error.set(
-        e instanceof HttpErrorResponse && e.error?.title
-          ? e.error.title
-          : 'Die Simulation konnte nicht gestartet werden.',
-      );
+      this.error.set(problemMessage(e, 'Die Simulation konnte nicht gestartet werden.'));
     } finally {
       this.busy.set(false);
     }

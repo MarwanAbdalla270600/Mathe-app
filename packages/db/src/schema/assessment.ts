@@ -54,6 +54,8 @@ export const simulations = assessment.table(
     submittedAt: timestamp({ withTimezone: true }),
     /** [{ taskId, version, part }] in Prüfungsreihenfolge */
     items: jsonb().notNull(),
+    /** Eigene Klausur: tatsächlich gewählter Bauplan (Themen, Anzahl, Dauer) */
+    customBlueprint: jsonb(),
     /** Zwischenstand: { "taskId/subtaskId": AnswerInput } */
     answers: jsonb().notNull().default({}),
     /** Optimistisches Sperren beim Zwischenspeichern von mehreren Geräten */

@@ -1,0 +1,1 @@
+ALTER TABLE "assessment"."simulations" ADD COLUMN "custom_blueprint" jsonb;

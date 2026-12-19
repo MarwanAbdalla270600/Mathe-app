@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { stateFile } from './helpers';
+import { expectAccessible, stateFile } from './helpers';
 
 test('Lernbereich ist ohne Anmeldung gesperrt', async ({ page }) => {
   await page.goto('/ueben');
@@ -29,6 +29,19 @@ test.describe('Schüler:in', () => {
     await expect(page.getByRole('heading', { name: 'Mini-Klausur BHS (50 Minuten)' })).toHaveCount(
       0,
     );
+  });
+
+  test('stellt eine eigene Klausur aus angekreuzten Themen zusammen', async ({ page }) => {
+    await page.goto('/simulation');
+    await expect(page.getByRole('heading', { name: 'Eigene Klausur' })).toBeVisible();
+    await expectAccessible(page);
+    await page.getByRole('checkbox', { name: /^FA – / }).check();
+    await page.getByRole('spinbutton', { name: /Teil 1/ }).fill('4');
+    await expect(page.getByText(/4 Aufgaben · etwa 20 Minuten/)).toBeVisible();
+    await page.getByRole('button', { name: 'Eigene Klausur starten' }).click();
+    await page.getByRole('button', { name: 'Jetzt starten' }).click();
+    await expect(page).toHaveURL(/\/simulation\/[0-9a-f-]{36}/);
+    await expect(page.getByText(/Eigene Klausur: FA/).first()).toBeVisible();
   });
 
   test('kann seine Daten herunterladen', async ({ page }) => {
