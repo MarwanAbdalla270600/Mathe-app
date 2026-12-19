@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-muenzwurf-bis-zum-zweiten-mal
+version: 1
+status: review
+title: Münzwurf
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1264
+  - zufallsvariable
+  - muenzwurf
+parameters:
+  m: { int: [2, 4] }
+  j: { int: [2, 7] }
+  obj:
+    pick:
+      - { name: einer Münze, art: Münze, s1: Kopf, s2: Zahl }
+      - { name: eines Spielchips, art: Spielchip, s1: Rot, s2: Blau }
+      - { name: einer Wendekarte, art: Wendekarte, s1: Sonne, s2: Mond }
+  c: '= 2 * binom(j - 1, m - 1) / 2^j'
+constraints:
+  - j >= m
+  - j <= 2 * m - 1
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.1
+    prompt: |-
+      Ein Zufallsexperiment besteht aus dem mehrmaligen Werfen [[obj.name]]. Die [[obj.art]] zeigt nach einem Wurf entweder „[[obj.s1]]“ oder „[[obj.s2]]“, beide Seiten mit gleicher Wahrscheinlichkeit. Die Ergebnisse der Würfe sind voneinander unabhängig. Es wird so oft geworfen, bis zum [[m]]. Mal „[[obj.s1]]“ oder zum [[m]]. Mal „[[obj.s2]]“ erscheint.
+
+      Die Zufallsvariable $X$ beschreibt die Anzahl der dafür benötigten Würfe.
+
+      Kreuzen Sie die Wahrscheinlichkeit $P(X = [[j]])$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[frac(2 * binom(j - 1, m - 1), 2^j)]]$
+        - id: B
+          text: $[[frac(binom(j - 1, m - 1), 2^j)]]$
+        - id: C
+          text: $[[frac(binom(2 * m - 1, j), 2^(2 * m - 1))]]$
+        - id: D
+          text: $[[frac(2 * binom(j, m - 1), 2^j)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - $X$ kann nur Werte von $[[m]]$ bis $[[2 * m - 1]]$ annehmen.
+      - Beim $[[j]]$. Wurf erscheint zum [[m]]. Mal dieselbe Seite. In den $[[j - 1]]$ Würfen davor kam diese Seite genau $[[m - 1]]$-mal vor.
+    solution: |-
+      $X = [[j]]$ bedeutet: Der $[[j]]$. Wurf bringt zum [[m]]. Mal dieselbe Seite, z. B. „[[obj.s1]]“. Dafür muss „[[obj.s1]]“ in den ersten $[[j - 1]]$ Würfen genau $[[m - 1]]$-mal vorkommen (und „[[obj.s2]]“ höchstens $[[m - 1]]$-mal – das ist hier automatisch erfüllt).
+
+      $$P(X = [[j]]) = 2 \cdot \binom{[[j - 1]]}{[[m - 1]]} \cdot \left(\frac{1}{2}\right)^{[[j]]} = [[frac(2 * binom(j - 1, m - 1), 2^j)]]$$
+
+      Der Faktor $2$ steht für die beiden Seiten.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nur eine der beiden Seiten berücksichtigt.
+        hint: Das Experiment endet sowohl mit „[[obj.s1]]“ als auch mit „[[obj.s2]]“ – verdoppeln Sie.
+      - match: C
+        description: Binomialverteilung mit fester Wurfanzahl angenommen.
+        hint: Die Anzahl der Würfe ist nicht fest – das Experiment endet, sobald eine Seite zum [[m]]. Mal erscheint.
+      - match: D
+        description: Der letzte Wurf ist nicht frei.
+        hint: Der $[[j]]$. Wurf muss die entscheidende Seite zeigen. Gezählt werden nur die Anordnungen der ersten $[[j - 1]]$ Würfe.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1264 „Münzwurf“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

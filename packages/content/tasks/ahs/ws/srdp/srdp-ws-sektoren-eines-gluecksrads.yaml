@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-sektoren-eines-gluecksrads
+version: 1
+status: review
+title: Sektoren eines Glücksrads
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_899
+  - gegenereignis
+  - unabhaengigkeit
+parameters:
+  m: { int: [2, 6] }
+  f:
+    {
+      pick:
+        [
+          { x: gelb, y1: grün, y2: rot },
+          { x: grün, y1: rot, y2: gelb },
+          { x: rot, y1: gelb, y2: grün },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      Ein bestimmtes Glücksrad hat drei unterschiedlich große Sektoren. Einer dieser Sektoren ist grün markiert, einer ist rot markiert und einer ist gelb markiert.
+
+      Die Wahrscheinlichkeit, dass der Zeiger des Glücksrads nach einer Drehung auf den [[f.x]]en Sektor zeigt, beträgt für jede Drehung (unabhängig von den vorangegangenen Drehungen) konstant $p$.
+
+      Kreuzen Sie das Ereignis an, dessen Wahrscheinlichkeit durch $(1 - p)^{[[m]]}$ berechnet werden kann.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 5
+      options:
+        - id: R1
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger kein einziges Mal auf den [[f.x]]en Sektor.
+        - id: R2
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger jedes Mal auf den [[f.y1]]en oder den [[f.y2]]en Sektor.
+        - id: F1
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger mindestens einmal auf den [[f.x]]en Sektor.
+        - id: F2
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger jedes Mal auf den [[f.x]]en Sektor.
+        - id: F3
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger genau einmal nicht auf den [[f.x]]en Sektor.
+        - id: F4
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger höchstens einmal auf den [[f.x]]en Sektor.
+        - id: F5
+          text: Bei $[[m]]$ Drehungen zeigt der Zeiger jedes Mal auf den [[f.y1]]en Sektor.
+      correct:
+        - R1
+        - R2
+    points: 1
+    hints:
+      - $1 - p$ ist die Wahrscheinlichkeit, dass der Zeiger bei einer Drehung **nicht** auf [[f.x]] zeigt.
+      - Die Hochzahl $[[m]]$ bedeutet, dass das bei allen $[[m]]$ Drehungen passiert.
+    solution: |-
+      $1 - p$ ist die Wahrscheinlichkeit für „nicht [[f.x]]“ (also [[f.y1]] oder [[f.y2]]) bei einer Drehung. Wegen der Unabhängigkeit gilt für $[[m]]$ Drehungen:
+
+      $$P(\text{[[m]]-mal nicht [[f.x]]}) = (1 - p)^{[[m]]}$$
+
+      Das Ereignis lautet also: Der Zeiger zeigt bei keiner der $[[m]]$ Drehungen auf [[f.x]].
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Gegenereignis verwechselt.
+        hint: '„Mindestens einmal [[f.x]]“ hätte die Wahrscheinlichkeit $1 - (1 - p)^{[[m]]}$.'
+      - match: F2
+        description: $p$ und $1 - p$ verwechselt.
+        hint: '„Jedes Mal [[f.x]]“ hätte die Wahrscheinlichkeit $p^{[[m]]}$.'
+      - match: F3
+        description: Exponent als Anzahl der Misserfolge missverstanden.
+        hint: Bei $(1 - p)^{[[m]]}$ tritt „nicht [[f.x]]“ bei **allen** $[[m]]$ Drehungen auf.
+      - match: F4
+        description: Ereignis zu weit gefasst.
+        hint: '„Höchstens einmal“ schließt auch genau einmal [[f.x]] ein.'
+      - match: F5
+        description: Nur eine der beiden anderen Farben berücksichtigt.
+        hint: $1 - p$ umfasst [[f.y1]] **und** [[f.y2]].
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_899 „Sektoren eines Glücksrads“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

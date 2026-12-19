@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-weihnachtsgeschenke
+version: 1
+status: review
+title: Weihnachtsgeschenke
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1241
+  - prozent
+  - multiplikationsregel
+parameters:
+  q: { int: [70, 95] }
+  r: { int: [2, 9] }
+  ctx:
+    pick:
+      - {
+          kauf: Weihnachtsgeschenke kaufen,
+          gruppe: „Last-Minute-Shopper“,
+          gen: „Last-Minute-Shopper“,
+          wer: 'erst wenige Tage vor Weihnachten mit dem Kauf beginnen',
+        }
+      - {
+          kauf: Ostergeschenke kaufen,
+          gruppe: „Spätentschlossene“,
+          gen: „Spätentschlossenen“,
+          wer: 'erst am Karsamstag einkaufen',
+        }
+      - {
+          kauf: einen Sommerurlaub buchen,
+          gruppe: „Last-Minute-Bucher“,
+          gen: „Last-Minute-Bucher“,
+          wer: 'erst in der Woche vor der Abreise buchen',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      Laut einer Umfrage [[ctx.kauf == 'einen Sommerurlaub buchen' ? 'buchen' : 'kaufen']] $[[q]]\,\%$ der Bevölkerung eines Landes [[ctx.kauf == 'einen Sommerurlaub buchen' ? 'einen Sommerurlaub' : (ctx.kauf == 'Ostergeschenke kaufen' ? 'Ostergeschenke' : 'Weihnachtsgeschenke')]]. In dieser Bevölkerungsgruppe sind $[[r]]\,\%$ [[ctx.gruppe]], die [[ctx.wer]].
+
+      Kreuzen Sie den Anteil $p$ der [[ctx.gen]] an der gesamten Bevölkerung an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $p = [[num(q * r / 100, 2)]]\,\%$
+        - id: B
+          text: $p = [[r]]\,\%$
+        - id: C
+          text: $p = [[num(100 * r / q, 2)]]\,\%$
+        - id: D
+          text: $p = [[q - r]]\,\%$
+        - id: E
+          text: $p = [[num((100 - q) * r / 100, 2)]]\,\%$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die $[[r]]\,\%$ beziehen sich nicht auf die ganze Bevölkerung, sondern nur auf die $[[q]]\,\%$.
+      - '„$[[r]]\,\%$ von $[[q]]\,\%$“ bedeutet Multiplizieren der Anteile.'
+    solution: |-
+      $$p = [[num(q / 100, 2)]] \cdot [[num(r / 100, 2)]] = [[num(q * r / 10000, 4)]] = [[num(q * r / 100, 2)]]\,\%$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Bezugsgröße übersehen.
+        hint: $[[r]]\,\%$ ist der Anteil innerhalb der Gruppe, nicht der Gesamtbevölkerung.
+      - match: C
+        description: Dividiert statt multipliziert.
+        hint: Ein Anteil eines Anteils wird durch Multiplizieren berechnet.
+      - match: D
+        description: Prozentsätze subtrahiert.
+        hint: Prozentsätze mit verschiedener Bezugsgröße dürfen nicht einfach subtrahiert werden.
+      - match: E
+        description: Mit der falschen Gruppe gerechnet.
+        hint: Die [[ctx.gruppe]] gehören zu den $[[q]]\,\%$, nicht zu den übrigen $[[100 - q]]\,\%$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1241 „Weihnachtsgeschenke“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

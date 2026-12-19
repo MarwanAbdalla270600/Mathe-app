@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-neugeborene
+version: 1
+status: review
+title: Neugeborene
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1199
+  - relativer-anteil
+  - tabelle
+parameters:
+  a: { range: [4000, 6500], step: 1 }
+  b: { range: [40000, 52000], step: 1 }
+  c: { range: [28000, 36000], step: 1 }
+  nn: '= a + b + c'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.1
+    prompt: |-
+      In der nachstehenden Tabelle ist für ein bestimmtes Jahr die Anzahl der Neugeborenen in einem Land hinsichtlich ihres Geburtsgewichts (Masse unmittelbar nach der Geburt) angegeben.
+
+      Bei einem Geburtsgewicht von weniger als $2\,500$ g wird ein Neugeborenes als „untergewichtig“ eingestuft.
+
+      Kreuzen Sie den relativen Anteil der Neugeborenen an, die in diesem Jahr als „untergewichtig“ eingestuft worden sind.
+    figures:
+      - kind: table
+        columns: [Geburtsgewicht, Anzahl der Neugeborenen]
+        rows:
+          - [weniger als 2 500 g, { calc: a }]
+          - [mindestens 2 500 g und weniger als 3 500 g, { calc: b }]
+          - [mindestens 3 500 g, { calc: c }]
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(100 * a / nn, 1)]]\,\%$
+        - id: B
+          text: $\approx [[fix(100 * a / (b + c), 1)]]\,\%$
+        - id: C
+          text: $\approx [[fix(100 * a / b, 1)]]\,\%$
+        - id: D
+          text: $\approx [[fix(100 * (a + b) / nn, 1)]]\,\%$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Relativer Anteil = Anzahl der untergewichtigen Neugeborenen durch Anzahl **aller** Neugeborenen.
+    solution: |-
+      Insgesamt: $[[a]] + [[b]] + [[c]] = [[nn]]$ Neugeborene.
+
+      $$\frac{[[a]]}{[[nn]]} \approx [[fix(a / nn, 4)]] \approx [[fix(100 * a / nn, 1)]]\,\%$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Durch die Anzahl der übrigen Neugeborenen dividiert.
+        hint: Der Nenner ist die Gesamtzahl, also inklusive der untergewichtigen Neugeborenen.
+      - match: C
+        description: Nur durch eine Zeile dividiert.
+        hint: Der Nenner ist die Summe aller drei Zeilen.
+      - match: D
+        description: Grenze falsch gelesen.
+        hint: Untergewichtig sind nur die Neugeborenen unter $2\,500$ g.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1199 „Neugeborene“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

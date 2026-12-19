@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-kartenspiel
+version: 1
+status: review
+title: Kartenspiel
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1288
+  - gegenereignis
+  - ohne-zuruecklegen
+parameters:
+  a: { int: [2, 5] }
+  b: { int: [2, 6] }
+  c: { int: [1, 4] }
+  n: '= a + b + c'
+  u: '= a + c'
+  p: '= 1 - b * (b - 1) / (n * (n - 1))'
+constraints:
+  - a != b
+  - abs(2 * u * b / (n * (n - 1)) - u * (u - 1) / (n * (n - 1))) > 0.000001
+  - abs(1 - b^2 / n^2 - p) > 0.000001
+  - abs(u * (u - 1) / (n * (n - 1)) - b * (b - 1) / (n * (n - 1))) > 0.000001
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      Für die $[[n]]$ Karten eines Kartenspiels gilt:
+
+      - $[[a]]$ Karten sind mit „1“ beschriftet.
+      - $[[b]]$ Karten sind mit „2“ beschriftet.
+      - $[[c]]$ Karte[[c == 1 ? '' : 'n']] [[c == 1 ? 'ist' : 'sind']] mit „3“ beschriftet.
+
+      Diese $[[n]]$ Karten werden gemischt. Anschließend werden $2$ Karten aufgedeckt.
+
+      Kreuzen Sie die Wahrscheinlichkeit dafür an, dass mindestens $1$ der $2$ aufgedeckten Karten mit einer ungeraden Zahl beschriftet ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[frac(n * (n - 1) - b * (b - 1), n * (n - 1))]]$
+        - id: B
+          text: $[[frac(b * (b - 1), n * (n - 1))]]$
+        - id: C
+          text: $[[frac(n^2 - b^2, n^2)]]$
+        - id: D
+          text: $[[frac(u * (u - 1), n * (n - 1))]]$
+        - id: E
+          text: $[[frac(2 * u * b, n * (n - 1))]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Ungerade sind die Karten mit „1“ und „3“ – das sind $[[u]]$ Karten.
+      - Rechnen Sie mit dem Gegenereignis „beide Karten gerade“. Die erste Karte wird nicht zurückgelegt.
+    solution: |-
+      Gegenereignis: Beide Karten sind mit „2“ beschriftet.
+
+      $$P(\text{beide gerade}) = \frac{[[b]]}{[[n]]} \cdot \frac{[[b - 1]]}{[[n - 1]]} = [[frac(b * (b - 1), n * (n - 1))]]$$
+
+      $$P(\text{mindestens eine ungerade}) = 1 - [[frac(b * (b - 1), n * (n - 1))]] = [[frac(n * (n - 1) - b * (b - 1), n * (n - 1))]] \approx [[num(p, 3)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nur das Gegenereignis berechnet.
+        hint: Ziehen Sie die Wahrscheinlichkeit „beide gerade“ noch von $1$ ab.
+      - match: C
+        description: Mit Zurücklegen gerechnet.
+        hint: Die erste aufgedeckte Karte fehlt beim zweiten Aufdecken – der Nenner wird $[[n - 1]]$.
+      - match: D
+        description: Beide ungerade statt mindestens eine.
+        hint: '„Mindestens 1“ schließt auch den Fall genau einer ungeraden Karte ein.'
+      - match: E
+        description: Nur genau eine ungerade Karte berücksichtigt.
+        hint: '„Mindestens 1“ schließt auch den Fall zweier ungerader Karten ein.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1288 „Kartenspiel“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

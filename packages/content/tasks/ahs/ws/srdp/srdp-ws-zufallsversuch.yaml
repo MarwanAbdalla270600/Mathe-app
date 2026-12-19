@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-zufallsversuch
+version: 1
+status: review
+title: Zufallsversuch
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1287
+  - zufallsvariable
+  - zuordnen
+parameters:
+  n: { int: [6, 12] }
+  k: { int: [2, 6] }
+constraints:
+  - k <= n - 3
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.1
+    prompt: |-
+      Bei einem bestimmten Zufallsversuch tritt als Ergebnis entweder „Erfolg“ oder „Misserfolg“ ein. Die Zufallsvariable $X$ gibt an, wie oft „Erfolg“ eintritt, wenn dieser Zufallsversuch $[[n]]$-mal durchgeführt wird.
+
+      Ordnen Sie den vier Wahrscheinlichkeiten jeweils die jedenfalls gleich große Wahrscheinlichkeit aus A bis F zu.
+    response:
+      kind: matching
+      left:
+        - id: '1'
+          text: $P(X < [[k]])$
+        - id: '2'
+          text: $P(X \leq [[k]])$
+        - id: '3'
+          text: $P(X \geq [[k]])$
+        - id: '4'
+          text: $P(X > [[k]])$
+      right:
+        - id: A
+          text: $P(X > [[k - 1]])$
+        - id: B
+          text: $1 - P(X \leq [[k + 1]])$
+        - id: C
+          text: $P(X \leq [[k - 1]])$
+        - id: D
+          text: $P(X = [[k]]) + P(X > [[k + 1]])$
+        - id: E
+          text: $P(X = [[k + 1]]) + P(X \geq [[k + 2]])$
+        - id: F
+          text: $1 - P(X > [[k]])$
+      correct:
+        '1': C
+        '2': F
+        '3': A
+        '4': E
+    points: 1
+    hints:
+      - $X$ nimmt nur ganze Zahlen an. Daher ist z. B. $X < [[k]]$ dasselbe wie $X \leq [[k - 1]]$.
+      - Gegenereignis von $X > [[k]]$ ist $X \leq [[k]]$.
+    solution: |-
+      Da $X$ nur die Werte $0, 1, \dots, [[n]]$ annimmt:
+
+      - $P(X < [[k]]) = P(X \leq [[k - 1]])$
+      - $P(X \leq [[k]]) = 1 - P(X > [[k]])$ (Gegenereignis)
+      - $P(X \geq [[k]]) = P(X > [[k - 1]])$
+      - $P(X > [[k]]) = P(X = [[k + 1]]) + P(X \geq [[k + 2]])$
+
+      $1 - P(X \leq [[k + 1]]) = P(X > [[k + 1]])$ und $P(X = [[k]]) + P(X > [[k + 1]])$ (hier fehlt $X = [[k + 1]]$) passen zu keiner der vier Wahrscheinlichkeiten.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jeder der vier Wahrscheinlichkeiten ausschließlich die laut Lösungserwartung richtige Wahrscheinlichkeit zugeordnet ist.'
+    typicalMistakes:
+      - description: Grenzwert falsch übernommen (z. B. $P(X < [[k]])$ mit $P(X \leq [[k]])$ gleichgesetzt).
+        hint: Prüfen Sie jeweils, ob der Wert $[[k]]$ selbst dazugehört.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1287 „Zufallsversuch“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

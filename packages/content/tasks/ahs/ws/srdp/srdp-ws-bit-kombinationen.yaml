@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-bit-kombinationen
+version: 1
+status: review
+title: Bit-Kombinationen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1289
+  - binomialkoeffizient
+  - deuten
+parameters:
+  n: { int: [6, 12] }
+  k: { int: [2, 5] }
+  wort: { pick: [Datenwort, Bitfolge, Codewort] }
+constraints:
+  - k <= n - 2
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: |-
+      Ein Computer rechnet mit sogenannten *Bits*. Ein Bit kann entweder den Wert $0$ oder den Wert $1$ annehmen. Eine beliebige Abfolge aus $[[n]]$ Bits wird hier *[[wort]]* genannt.
+
+      Kreuzen Sie diejenige Interpretation an, die im gegebenen Sachzusammenhang für $\dbinom{[[n]]}{[[k]]}$ zutrifft.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\binom{[[n]]}{[[k]]}$ gibt die Wahrscheinlichkeit an, dass in einem [[wort]] die ersten $[[k]]$ Bits 1er sind.
+        - id: B
+          text: $\binom{[[n]]}{[[k]]}$ gibt die Wahrscheinlichkeit an, dass in einem [[wort]] genau $[[k]]$ 1er hintereinander auftreten.
+        - id: C
+          text: $\binom{[[n]]}{[[k]]}$ gibt die Wahrscheinlichkeit an, dass ein [[wort]] genau $[[k]]$ 1er enthält.
+        - id: D
+          text: $\binom{[[n]]}{[[k]]}$ gibt die Anzahl der Möglichkeiten an, dass ein [[wort]] genau $[[k]]$ 1er enthält.
+        - id: E
+          text: $\binom{[[n]]}{[[k]]}$ gibt die Anzahl der Möglichkeiten an, dass in einem [[wort]] genau $[[k]]$ 1er hintereinander auftreten.
+        - id: F
+          text: $\binom{[[n]]}{[[k]]}$ gibt die Anzahl der Möglichkeiten an, dass in einem [[wort]] die ersten $[[k]]$ Bits 1er sind.
+      correct:
+        - D
+    points: 1
+    hints:
+      - Ein Binomialkoeffizient ist eine Anzahl, keine Wahrscheinlichkeit – er kann größer als $1$ sein.
+      - $\binom{n}{k}$ zählt, auf wie viele Arten man $k$ von $n$ Plätzen auswählen kann.
+    solution: |-
+      $\binom{[[n]]}{[[k]]} = [[binom(n, k)]]$ ist größer als $1$, also keine Wahrscheinlichkeit.
+
+      Er zählt, auf wie viele Arten man aus den $[[n]]$ Stellen genau $[[k]]$ Stellen für die 1er auswählen kann – also die Anzahl der [[wort]]e mit **genau $[[k]]$ 1ern** (an beliebigen Stellen).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: A
+        description: Anzahl und Wahrscheinlichkeit verwechselt.
+        hint: $\binom{[[n]]}{[[k]]} = [[binom(n, k)]] > 1$ kann keine Wahrscheinlichkeit sein.
+      - match: B
+        description: Anzahl und Wahrscheinlichkeit verwechselt.
+        hint: $\binom{[[n]]}{[[k]]} = [[binom(n, k)]] > 1$ kann keine Wahrscheinlichkeit sein.
+      - match: C
+        description: Anzahl und Wahrscheinlichkeit verwechselt.
+        hint: Die Wahrscheinlichkeit wäre $\binom{[[n]]}{[[k]]} \cdot \left(\frac{1}{2}\right)^{[[n]]}$ – der Binomialkoeffizient allein ist eine Anzahl.
+      - match: E
+        description: Die 1er müssen nicht nebeneinander stehen.
+        hint: Der Binomialkoeffizient zählt alle Anordnungen, nicht nur zusammenhängende.
+      - match: F
+        description: Feste Positionen statt Auswahl.
+        hint: Dass die ersten $[[k]]$ Bits 1er sind, ist nur eine einzige der Möglichkeiten.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1289 „Bit-Kombinationen“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

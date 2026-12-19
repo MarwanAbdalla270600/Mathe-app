@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-sportwettbewerb
+version: 1
+status: review
+title: Sportwettbewerb
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1200
+  - binomialkoeffizient
+  - deuten
+parameters:
+  n: { int: [12, 30] }
+  k: { int: [3, 5] }
+  wer: { pick: [Personen, Jugendliche, Sportlerinnen] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: |-
+      An einem Sportwettbewerb nehmen $[[n]]$ [[wer]] teil. Diese werden in Gruppen eingeteilt.
+
+      Kreuzen Sie die zutreffende Interpretation von $\dbinom{[[n]]}{[[k]]} = [[binom(n, k)]]$ im gegebenen Sachzusammenhang an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: Es gibt $[[binom(n, k)]]$ Möglichkeiten, aus den $[[n]]$ [[wer]] eine Gruppe von $[[k]]$ [[wer]] auszuwählen.
+        - id: F1
+          text: Es gibt $[[binom(n, k)]]$ Möglichkeiten, aus den $[[n]]$ [[wer]] die Plätze $1$ bis $[[k]]$ zu vergeben.
+        - id: F2
+          text: Es gibt $[[binom(n, k)]]$ Möglichkeiten, alle $[[n]]$ [[wer]] auf Gruppen zu je $[[k]]$ [[wer]] aufzuteilen.
+        - id: F3
+          text: Die Wahrscheinlichkeit, dass eine bestimmte Person in einer Gruppe von $[[k]]$ [[wer]] ist, beträgt $[[binom(n, k)]]$.
+        - id: F4
+          text: Es gibt $[[binom(n, k)]]$ Möglichkeiten, eine Gruppe von $[[k]]$ [[wer]] in einer Reihe aufzustellen.
+      correct:
+        - R1
+    points: 1
+    hints:
+      - $\binom{n}{k}$ zählt Auswahlen von $k$ aus $n$ **ohne** Beachtung der Reihenfolge.
+    solution: |-
+      $\binom{[[n]]}{[[k]]} = [[binom(n, k)]]$ ist die Anzahl der Möglichkeiten, aus den $[[n]]$ [[wer]] eine Gruppe von $[[k]]$ [[wer]] auszuwählen (Reihenfolge egal).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Reihenfolge beachtet.
+        hint: Für Plätze zählt die Reihenfolge – das wären $\frac{[[n]]!}{[[n - k]]!}$ Möglichkeiten.
+      - match: F2
+        description: Eine Gruppe mit einer vollständigen Einteilung verwechselt.
+        hint: $\binom{[[n]]}{[[k]]}$ beschreibt nur die Auswahl **einer** Gruppe.
+      - match: F3
+        description: Anzahl als Wahrscheinlichkeit gedeutet.
+        hint: Eine Wahrscheinlichkeit liegt zwischen $0$ und $1$.
+      - match: F4
+        description: Auswahl mit Anordnung verwechselt.
+        hint: '$[[k]]$ Personen in einer Reihe: $[[k]]! = [[fact(k)]]$ Möglichkeiten.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1200 „Sportwettbewerb“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

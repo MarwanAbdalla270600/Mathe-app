@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-binomialkoeffizient-anzahlen
+version: 1
+status: review
+title: Binomialkoeffizient
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1265
+  - binomialkoeffizient
+  - deuten
+parameters:
+  n: { int: [6, 15] }
+  k: { int: [2, 4] }
+  dinge:
+    {
+      pick:
+        [
+          { pl: Eissorten, verb: auszuwählen },
+          { pl: Bücher, verb: für den Urlaub einzupacken },
+          { pl: Pizzabeläge, verb: auszusuchen },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: |-
+      Gegeben ist der Binomialkoeffizient $\dbinom{[[n]]}{[[k]]}$.
+
+      Kreuzen Sie die beiden Anzahlen an, die mit dem Binomialkoeffizienten $\dbinom{[[n]]}{[[k]]}$ übereinstimmen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: die Anzahl der $[[k]]$-elementigen Teilmengen einer $[[n]]$-elementigen Menge
+        - id: R2
+          text: die Anzahl der Möglichkeiten, $[[k]]$ Personen aus einer Gruppe von $[[n]]$ Personen auszuwählen
+        - id: R3
+          text: die Anzahl der $[[n - k]]$-elementigen Teilmengen einer $[[n]]$-elementigen Menge
+        - id: R4
+          text: die Anzahl der Möglichkeiten, aus $[[n]]$ verschiedenen [[dinge.pl]] $[[k]]$ verschiedene [[dinge.verb]] (ohne Beachtung der Reihenfolge)
+        - id: F1
+          text: die Anzahl der möglichen Versuchsausgänge beim $[[n]]$-maligen Werfen einer Münze
+        - id: F2
+          text: die Anzahl der möglichen Versuchsausgänge beim Werfen von $[[k]]$ Würfeln, die jeweils $[[n]]$ mit den Zahlen $1$ bis $[[n]]$ beschriftete Seitenflächen haben
+        - id: F3
+          text: die Anzahl der Möglichkeiten, aus $[[n]]$ Personen $[[k]]$ Personen auszuwählen und ihnen $[[k]]$ unterschiedliche Preise zu verleihen
+        - id: F4
+          text: die Anzahl der Möglichkeiten, $[[n]]$ Personen in einer Reihe aufzustellen
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+    points: 1
+    hints:
+      - $\binom{n}{k}$ zählt Auswahlen von $k$ aus $n$ Elementen **ohne Reihenfolge** und **ohne Wiederholung**.
+      - Es gilt $\binom{n}{k} = \binom{n}{n-k}$.
+    solution: |-
+      $\binom{[[n]]}{[[k]]} = [[binom(n, k)]]$ zählt die Auswahlen von $[[k]]$ aus $[[n]]$ Elementen ohne Reihenfolge – also $[[k]]$-elementige Teilmengen, Auswahlen von Personen oder Dingen. Wegen $\binom{[[n]]}{[[k]]} = \binom{[[n]]}{[[n - k]]}$ passen auch die $[[n - k]]$-elementigen Teilmengen.
+
+      Die anderen Anzahlen: Münzwürfe $2^{[[n]]}$, Würfel $[[n]]^{[[k]]}$, Preise mit Reihenfolge $\frac{[[n]]!}{[[n - k]]!}$, Reihen $[[n]]!$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Münzwürfe mit dem Binomialkoeffizienten verwechselt.
+        hint: Bei $[[n]]$ Münzwürfen gibt es $2^{[[n]]}$ Ausgänge.
+      - match: F2
+        description: Würfelausgänge mit dem Binomialkoeffizienten verwechselt.
+        hint: Jeder der $[[k]]$ Würfel hat $[[n]]$ Ausgänge, zusammen $[[n]]^{[[k]]}$.
+      - match: F3
+        description: Reihenfolge nicht beachtet.
+        hint: Unterschiedliche Preise bedeuten, dass die Reihenfolge zählt – das sind mehr Möglichkeiten.
+      - match: F4
+        description: Anordnungen mit Auswahlen verwechselt.
+        hint: $[[n]]$ Personen in einer Reihe ergeben $[[n]]!$ Anordnungen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1265 „Binomialkoeffizient“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

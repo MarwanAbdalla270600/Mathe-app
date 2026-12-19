@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-binomialkoeffizienten-symmetrie
+version: 1
+status: review
+title: Binomialkoeffizienten
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_1242
+  - binomialkoeffizient
+parameters:
+  n: { int: [6, 15] }
+  v: { pick: [{ a: a, b: b }, { a: k, b: m }, { a: r, b: s }, { a: u, b: v }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: |-
+      Gegeben sind zwei natürliche Zahlen $[[v.a]]$ und $[[v.b]]$ mit $0 \leq [[v.a]] < [[v.b]] \leq [[n]]$.
+
+      Für zwei Binomialkoeffizienten gilt: $\dbinom{[[n]]}{[[v.a]]} = \dbinom{[[n]]}{[[v.b]]}$
+
+      Kreuzen Sie an, wie $[[v.a]]$ von $[[v.b]]$ abhängt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[v.a]] = [[n]] - [[v.b]]$
+        - id: B
+          text: $[[v.a]] = [[v.b]] - [[n]]$
+        - id: C
+          text: $[[v.a]] = [[n]] - [[v.b]] + 1$
+        - id: D
+          text: $[[v.a]] = \dfrac{[[v.b]]}{2}$
+        - id: E
+          text: $[[v.a]] = [[v.b]] - 1$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Auswählen von $k$ Elementen bedeutet zugleich, die übrigen $n - k$ Elemente nicht auszuwählen.
+    solution: |-
+      Es gilt $\binom{n}{k} = \binom{n}{n - k}$. Da $[[v.a]] \neq [[v.b]]$, muss $[[v.a]] = [[n]] - [[v.b]]$ sein (z. B. $\binom{[[n]]}{2} = \binom{[[n]]}{[[n - 2]]}$).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Vorzeichen vertauscht.
+        hint: Wegen $[[v.b]] \leq [[n]]$ wäre $[[v.b]] - [[n]] \leq 0$ – prüfen Sie ein Zahlenbeispiel.
+      - match: C
+        description: Um eins verschoben.
+        hint: 'Zahlenbeispiel: $\binom{[[n]]}{1} = \binom{[[n]]}{[[n - 1]]}$.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_1242 „Binomialkoeffizienten“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

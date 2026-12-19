@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-binomialkoeffizient-referat
+version: 1
+status: review
+title: Binomialkoeffizient
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_803
+  - binomialkoeffizient
+  - deuten
+  - lueckentext
+parameters:
+  n: { int: [8, 30] }
+  k: { int: [2, 3] }
+  wer:
+    {
+      pick:
+        [
+          { pl: Schülerinnen, zw: Schülerinnen, dat: Schülerinnen },
+          { pl: Schüler, zw: Schüler, dat: Schülern },
+          { pl: Lehrlinge, zw: Lehrlinge, dat: Lehrlingen },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: |-
+      Eine Gruppe besteht aus $[[n]]$ [[wer.dat]].
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Der Binomialkoeffizient $\dbinom{[[n]]}{[[k]]}$ hat den Wert **(1)**; er kann dazu verwendet werden, die Anzahl der verschiedenen Möglichkeiten, **(2)**, zu berechnen.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - id: a
+              text: $[[binom(n, k)]]$
+            - id: b
+              text: $[[n * k]]$
+            - id: c
+              text: $[[fact(n) / fact(n - k)]]$
+          correct: a
+        - id: '2'
+          options:
+            - id: a
+              text: $[[k]]$ [[wer.zw]] dieser Gruppe auszuwählen, die gemeinsam ein Referat halten sollen
+            - id: b
+              text: $[[k]]$ [[wer.zw]] dieser Gruppe $[[k]]$ unterschiedliche Preise zu verleihen
+            - id: c
+              text: die [[wer.pl]] in Gruppen zu je $[[k]]$ [[wer.dat]] einzuteilen
+          correct: a
+    points: 1
+    hints:
+      - $\binom{n}{k} = \frac{n!}{k! \cdot (n - k)!}$
+      - Beim Binomialkoeffizienten spielt die Reihenfolge der Ausgewählten keine Rolle.
+    solution: |-
+      $$\binom{[[n]]}{[[k]]} = \frac{[[k == 2 ? n + ' \cdot ' + (n - 1) : n + ' \cdot ' + (n - 1) + ' \cdot ' + (n - 2)]]}{[[fact(k)]]} = [[binom(n, k)]]$$
+
+      Er zählt Auswahlen von $[[k]]$ aus $[[n]]$ ohne Reihenfolge – etwa $[[k]]$ [[wer.zw]] für ein gemeinsames Referat. Bei unterschiedlichen Preisen zählt die Reihenfolge ($[[fact(n) / fact(n - k)]]$ Möglichkeiten).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede der beiden Lücken ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 1:b
+        description: Binomialkoeffizient als Produkt gelesen.
+        hint: $\binom{n}{k}$ ist nicht $n \cdot k$, sondern $\frac{n!}{k!\,(n - k)!}$.
+      - match: 1:c
+        description: Durch $[[k]]!$ zu dividieren vergessen.
+        hint: Ohne Division durch $[[k]]!$ wird die Reihenfolge mitgezählt.
+      - match: 2:b
+        description: Reihenfolge beachtet.
+        hint: Unterschiedliche Preise machen die Reihenfolge wichtig – das passt nicht zum Binomialkoeffizienten.
+      - match: 2:c
+        description: Auswahl mit Einteilung verwechselt.
+        hint: Der Binomialkoeffizient beschreibt die Auswahl **einer** Gruppe.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_803 „Binomialkoeffizient“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
