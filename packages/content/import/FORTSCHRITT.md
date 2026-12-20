@@ -4,13 +4,13 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 855 übernommen · 357 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 864 übernommen · 348 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
-| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         44 |    23 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         53 |    14 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
@@ -259,15 +259,15 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 33: Pelletsheizung c) → srdp-bhs-a-pelletsheizung-groesste-aenderungsrate
 - [x] S. 34: W-LAN b) → srdp-bhs-a-wlan-exponentialfunktion-nicht-zutreffend
 - [x] S. 35: Fressverhalten von Furchenwalen c) → srdp-bhs-a-furchenwale-wasservolumen-ableitung
-- [ ] S. 36: Kühe auf der Weide c)
-- [ ] S. 37: Pflanzenwachstum a)
-- [ ] S. 38: Ressourcen b)
-- [ ] S. 39: Ressourcen c)
-- [ ] S. 40: Speerwurf c)
-- [ ] S. 41: Holzfeuchte und Holztrocknung c)
-- [ ] S. 42: Trinkwasser c)
-- [ ] S. 43: Kaffegetränke d)
-- [ ] S. 43: San Francisco c)
+- [x] S. 36: Kühe auf der Weide c) → srdp-bhs-a-kuehe-widerristhoehe-alter-aenderungsrate
+- [x] S. 37: Pflanzenwachstum a) → srdp-bhs-a-pflanzenwachstum-ableitungen-zuordnen
+- [x] S. 38: Ressourcen b) → srdp-bhs-a-ressourcen-gleiche-steigung-linear-exponentiell
+- [x] S. 39: Ressourcen c) → srdp-bhs-a-ressourcen-ableitungsbedingungen-graphen
+- [x] S. 40: Speerwurf c) → srdp-bhs-a-speerwurf-momentane-aenderungsrate
+- [x] S. 41: Holzfeuchte und Holztrocknung c) → srdp-bhs-a-holzfeuchte-lineares-modell-ableitung-deuten
+- [x] S. 42: Trinkwasser c) → srdp-bhs-a-trinkwasser-wasserstrahl-scheitel
+- [x] S. 43: Kaffegetränke d) → srdp-bhs-a-cappuccino-glas-maximaler-durchmesser
+- [x] S. 43: San Francisco c) → srdp-bhs-a-san-francisco-seil-koordinatensysteme
 - [ ] S. 44: Online-Shopping b)
 - [ ] S. 44: Flugzeuge (3) c)
 - [ ] S. 45: Ruderboot b)

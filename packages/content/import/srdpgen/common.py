@@ -110,8 +110,9 @@ subtasks:
 def funcfig(desc, exprs, xr, yr, points=None):
     """Funktionsgraph(en) aus Pick-Feldern; exprs = [(feld, label)], xr/yr = (calc, calc)."""
     s = '    figures:\n      - kind: function\n        functions:\n'
-    for f, lab in exprs:
-        s += f"          - {{ expr: '[[o.{f}]]', label: '{lab}' }}\n"
+    for f, lab, *rest in exprs:
+        dash = ', dashed: true' if rest and rest[0] else ''
+        s += f"          - {{ expr: '[[o.{f}]]', label: '{lab}'{dash} }}\n"
     if points:
         s += '        points:\n' + ''.join(f"          - {{ x: {{ calc: '{x}' }}, y: {{ calc: '{y}' }}, label: '{l}' }}\n" for x, y, l in points)
     s += f"        xRange: [{{ calc: '{xr[0]}' }}, {{ calc: '{xr[1]}' }}]\n        yRange: [{{ calc: '{yr[0]}' }}, {{ calc: '{yr[1]}' }}]\n"
