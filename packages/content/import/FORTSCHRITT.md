@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 815 übernommen · 398 offen · 3 zurückgestellt**
+**Gesamt: 1216 Einträge · 833 übernommen · 380 offen · 3 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -16,7 +16,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
-| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         41 |    18 |
+| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         59 |     0 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
@@ -577,27 +577,27 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 24: Tee a) → srdp-bhs-a-tee-teebeutel-prognose
 - [x] S. 25: Baumwachstum a) → srdp-bhs-a-baumumfang-exponentialmodell
 - [x] S. 25: KoHein b) → srdp-bhs-a-koffein-loeslichkeit-faktor-deuten
-- [ ] S. 26: Flugreisen a)
-- [ ] S. 26: Bienenhaltung in Österreich c)
-- [ ] S. 27: E-Bikes a)
-- [ ] S. 27: Bauernhöfe in Österreich a)
-- [ ] S. 28: Desinfektion a)
-- [ ] S. 28: Obst c)
-- [ ] S. 28: Pilzkultur c)
-- [ ] S. 29: Beryllium a)
-- [ ] S. 29: Kfz-Bestand (2) b)
-- [ ] S. 31: W-LAN b)
-- [ ] S. 31: Sozialausgaben (2) b)
-- [ ] S. 32: Leuchtdioden c)
-- [ ] S. 33: Winterdienst c)
-- [ ] S. 34: Flächenverbauung b)
-- [ ] S. 34: Speiseeis (2) c)
+- [x] S. 26: Flugreisen a) → srdp-bhs-a-flugreisen-parameter-abweichung
+- [x] S. 26: Bienenhaltung in Österreich c) → srdp-bhs-a-bienenvoelker-abnahme-halbierung
+- [x] S. 27: E-Bikes a) → srdp-bhs-a-e-bikes-umsatz-verdopplung
+- [x] S. 27: Bauernhöfe in Österreich a) → srdp-bhs-a-gefluegelbestand-e-funktion-pruefen
+- [x] S. 28: Desinfektion a) → srdp-bhs-a-desinfektion-einwirkzeit-temperatur
+- [x] S. 28: Obst c) → srdp-bhs-a-obstanbauflaeche-e-funktion-deuten
+- [x] S. 28: Pilzkultur c) → srdp-bhs-a-pilzkultur-masse-erstmals
+- [x] S. 29: Beryllium a) → srdp-bhs-a-radioaktiver-zerfall-halbwertszeit-lambda
+- [x] S. 29: Kfz-Bestand (2) b) → srdp-bhs-a-kfz-bestand-rechnungen-deuten
+- [x] S. 31: W-LAN b) → srdp-bhs-a-wlan-datenrate-eigenschaften
+- [x] S. 31: Sozialausgaben (2) b) → srdp-bhs-a-sozialausgaben-wurzel-deuten
+- [x] S. 32: Leuchtdioden c) → srdp-bhs-a-led-lichtstrom-jahresfaktor
+- [x] S. 33: Winterdienst c) → srdp-bhs-a-winterdienst-salzmenge-zwei-modelle
+- [x] S. 34: Flächenverbauung b) → srdp-bhs-a-agrarflaeche-relative-aenderung
+- [x] S. 34: Speiseeis (2) c) → srdp-bhs-a-speiseeis-halbwertszeit-funktionswert
 
 ### ★★★
 
-- [ ] S. 35: Erderwärmung b)
-- [ ] S. 36: Grünbrücken a)
-- [ ] S. 36: Grünbrücken b)
+- [x] S. 35: Erderwärmung b) → srdp-bhs-a-erderwaermung-parameterbereich
+- [x] S. 36: Grünbrücken a) → srdp-bhs-a-gruenbruecke-gauss-parameter
+- [x] S. 36: Grünbrücken b) → srdp-bhs-a-gruenbruecke-parameter-wirkung
 
 ## Funktionen/Finanzmathematik
 
