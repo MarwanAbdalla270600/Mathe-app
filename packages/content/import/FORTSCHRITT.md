@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 966 übernommen · 222 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 971 übernommen · 217 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         37 |    40 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         42 |    35 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -158,11 +158,11 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 29: Blobbing a) → srdp-bhs-a-blobbing-tiefenwinkel-flugbahn
 - [x] S. 30: Golf a)–b) → srdp-bhs-a-golf-flugbahn-ableitung-vorzeichen
 - [x] S. 31: Bremsvorgänge a)–b) → srdp-bhs-a-bremsweg-anhalteweg-aussagen
-- [ ] S. 34: Beschleunigungstest a)–b)
-- [ ] S. 35: Wiener U-Bahn a)–b)
-- [ ] S. 36: Fußballspielen im Park b)–c)
-- [ ] S. 36: Erfassen der Geschwindigkeit a)–b)
-- [ ] S. 38: E-Bikes b)
+- [x] S. 34: Beschleunigungstest a)–b) → srdp-bhs-a-beschleunigungstest-zeitpunkt-polynom
+- [x] S. 35: Wiener U-Bahn a)–b) → srdp-bhs-a-u-bahn-weg-bremsparameter
+- [x] S. 36: Fußballspielen im Park b)–c) → srdp-bhs-a-fussball-flugbahn-hoehe-klettergeruest
+- [x] S. 36: Erfassen der Geschwindigkeit a)–b) → srdp-bhs-a-teststrecke-weg-polynome-zuordnen
+- [x] S. 38: E-Bikes b) → srdp-bhs-a-e-bikes-wegdifferenz-stammfunktion
 - [ ] S. 38: Triathlon b)–c)
 - [ ] S. 39: Fahrradtour a)
 - [ ] S. 40: Skatepark b)–c)
