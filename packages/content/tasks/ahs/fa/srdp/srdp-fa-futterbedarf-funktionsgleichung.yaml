@@ -1,0 +1,536 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-futterbedarf-funktionsgleichung
+version: 1
+status: review
+title: Futterbedarf
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_lf07a
+  - lineare-funktion
+  - modellieren
+parameters:
+  o:
+    pick:
+      - {
+          'intro': 'In einem Tierheim werden Katzen',
+          'tier': 'Katzen',
+          'p': 'n',
+          't': 't',
+          'c': 'b',
+          'x': 't',
+          'A': "$f(t) = b \\cdot n \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $n$ Katzen',
+          'B': '$f(t) = t + n + b$',
+          'C': "$f(t) = b + t \\cdot n$",
+          'D': "$f(t) = b \\cdot \\frac{n}{t}$",
+          'E': "$f(t) = \\frac{b}{t \\cdot n}$",
+          'F': "$f(t) = \\frac{t \\cdot n}{b}$",
+        }
+      - {
+          'intro': 'In einem Zoo werden Elefanten',
+          'tier': 'Elefanten',
+          'p': 'e',
+          't': 't',
+          'c': 'c',
+          'x': 't',
+          'A': "$f(t) = c \\cdot e \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $e$ Elefanten',
+          'B': '$f(t) = t + e + c$',
+          'C': "$f(t) = c + t \\cdot e$",
+          'D': "$f(t) = c \\cdot \\frac{e}{t}$",
+          'E': "$f(t) = \\frac{c}{t \\cdot e}$",
+          'F': "$f(t) = \\frac{t \\cdot e}{c}$",
+        }
+      - {
+          'intro': 'In einem Reitstall werden Pferde',
+          'tier': 'Pferde',
+          'p': 'p',
+          't': 't',
+          'c': 'b',
+          'x': 't',
+          'A': "$f(t) = b \\cdot p \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $p$ Pferde',
+          'B': '$f(t) = t + p + b$',
+          'C': "$f(t) = b + t \\cdot p$",
+          'D': "$f(t) = b \\cdot \\frac{p}{t}$",
+          'E': "$f(t) = \\frac{b}{t \\cdot p}$",
+          'F': "$f(t) = \\frac{t \\cdot p}{b}$",
+        }
+      - {
+          'intro': 'In einer Hundepension werden Hunde',
+          'tier': 'Hunde',
+          'p': 'h',
+          't': 't',
+          'c': 'b',
+          'x': 'h',
+          'A': "$f(h) = b \\cdot h \\cdot t$",
+          'dep': 'der Anzahl $h$ der Hunde',
+          'fix': 'für $t$ Tage',
+          'B': '$f(h) = h + t + b$',
+          'C': "$f(h) = b + h \\cdot t$",
+          'D': "$f(h) = b \\cdot \\frac{t}{h}$",
+          'E': "$f(h) = \\frac{b}{h \\cdot t}$",
+          'F': "$f(h) = \\frac{h \\cdot t}{b}$",
+        }
+      - {
+          'intro': 'In einem Zoo werden Elefanten',
+          'tier': 'Elefanten',
+          'p': 'e',
+          't': 'd',
+          'c': 'm',
+          'x': 'd',
+          'A': "$f(d) = m \\cdot e \\cdot d$",
+          'dep': 'der Anzahl $d$ der Tage',
+          'fix': 'für $e$ Elefanten',
+          'B': '$f(d) = d + e + m$',
+          'C': "$f(d) = m + d \\cdot e$",
+          'D': "$f(d) = m \\cdot \\frac{e}{d}$",
+          'E': "$f(d) = \\frac{m}{d \\cdot e}$",
+          'F': "$f(d) = \\frac{d \\cdot e}{m}$",
+        }
+      - {
+          'intro': 'In einem Reitstall werden Pferde',
+          'tier': 'Pferde',
+          'p': 'p',
+          't': 'd',
+          'c': 'm',
+          'x': 'p',
+          'A': "$f(p) = m \\cdot p \\cdot d$",
+          'dep': 'der Anzahl $p$ der Pferde',
+          'fix': 'für $d$ Tage',
+          'B': '$f(p) = p + d + m$',
+          'C': "$f(p) = m + p \\cdot d$",
+          'D': "$f(p) = m \\cdot \\frac{d}{p}$",
+          'E': "$f(p) = \\frac{m}{p \\cdot d}$",
+          'F': "$f(p) = \\frac{p \\cdot d}{m}$",
+        }
+      - {
+          'intro': 'In einer Hundepension werden Hunde',
+          'tier': 'Hunde',
+          'p': 'h',
+          't': 'd',
+          'c': 'm',
+          'x': 'h',
+          'A': "$f(h) = m \\cdot h \\cdot d$",
+          'dep': 'der Anzahl $h$ der Hunde',
+          'fix': 'für $d$ Tage',
+          'B': '$f(h) = h + d + m$',
+          'C': "$f(h) = m + h \\cdot d$",
+          'D': "$f(h) = m \\cdot \\frac{d}{h}$",
+          'E': "$f(h) = \\frac{m}{h \\cdot d}$",
+          'F': "$f(h) = \\frac{h \\cdot d}{m}$",
+        }
+      - {
+          'intro': 'Auf einem Bauernhof werden Kühe',
+          'tier': 'Kühe',
+          'p': 'k',
+          't': 't',
+          'c': 'c',
+          'x': 'k',
+          'A': "$f(k) = c \\cdot k \\cdot t$",
+          'dep': 'der Anzahl $k$ der Kühe',
+          'fix': 'für $t$ Tage',
+          'B': '$f(k) = k + t + c$',
+          'C': "$f(k) = c + k \\cdot t$",
+          'D': "$f(k) = c \\cdot \\frac{t}{k}$",
+          'E': "$f(k) = \\frac{c}{k \\cdot t}$",
+          'F': "$f(k) = \\frac{k \\cdot t}{c}$",
+        }
+      - {
+          'intro': 'In einem Tierheim werden Katzen',
+          'tier': 'Katzen',
+          'p': 'n',
+          't': 't',
+          'c': 'c',
+          'x': 'n',
+          'A': "$f(n) = c \\cdot n \\cdot t$",
+          'dep': 'der Anzahl $n$ der Katzen',
+          'fix': 'für $t$ Tage',
+          'B': '$f(n) = n + t + c$',
+          'C': "$f(n) = c + n \\cdot t$",
+          'D': "$f(n) = c \\cdot \\frac{t}{n}$",
+          'E': "$f(n) = \\frac{c}{n \\cdot t}$",
+          'F': "$f(n) = \\frac{n \\cdot t}{c}$",
+        }
+      - {
+          'intro': 'In einem Tierheim werden Katzen',
+          'tier': 'Katzen',
+          'p': 'n',
+          't': 't',
+          'c': 'c',
+          'x': 't',
+          'A': "$f(t) = c \\cdot n \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $n$ Katzen',
+          'B': '$f(t) = t + n + c$',
+          'C': "$f(t) = c + t \\cdot n$",
+          'D': "$f(t) = c \\cdot \\frac{n}{t}$",
+          'E': "$f(t) = \\frac{c}{t \\cdot n}$",
+          'F': "$f(t) = \\frac{t \\cdot n}{c}$",
+        }
+      - {
+          'intro': 'In einem Tierheim werden Katzen',
+          'tier': 'Katzen',
+          'p': 'n',
+          't': 'd',
+          'c': 'm',
+          'x': 'd',
+          'A': "$f(d) = m \\cdot n \\cdot d$",
+          'dep': 'der Anzahl $d$ der Tage',
+          'fix': 'für $n$ Katzen',
+          'B': '$f(d) = d + n + m$',
+          'C': "$f(d) = m + d \\cdot n$",
+          'D': "$f(d) = m \\cdot \\frac{n}{d}$",
+          'E': "$f(d) = \\frac{m}{d \\cdot n}$",
+          'F': "$f(d) = \\frac{d \\cdot n}{m}$",
+        }
+      - {
+          'intro': 'In einer Hundepension werden Hunde',
+          'tier': 'Hunde',
+          'p': 'h',
+          't': 't',
+          'c': 'c',
+          'x': 'h',
+          'A': "$f(h) = c \\cdot h \\cdot t$",
+          'dep': 'der Anzahl $h$ der Hunde',
+          'fix': 'für $t$ Tage',
+          'B': '$f(h) = h + t + c$',
+          'C': "$f(h) = c + h \\cdot t$",
+          'D': "$f(h) = c \\cdot \\frac{t}{h}$",
+          'E': "$f(h) = \\frac{c}{h \\cdot t}$",
+          'F': "$f(h) = \\frac{h \\cdot t}{c}$",
+        }
+      - {
+          'intro': 'Auf einem Bauernhof werden Kühe',
+          'tier': 'Kühe',
+          'p': 'k',
+          't': 't',
+          'c': 'b',
+          'x': 't',
+          'A': "$f(t) = b \\cdot k \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $k$ Kühe',
+          'B': '$f(t) = t + k + b$',
+          'C': "$f(t) = b + t \\cdot k$",
+          'D': "$f(t) = b \\cdot \\frac{k}{t}$",
+          'E': "$f(t) = \\frac{b}{t \\cdot k}$",
+          'F': "$f(t) = \\frac{t \\cdot k}{b}$",
+        }
+      - {
+          'intro': 'In einer Hundepension werden Hunde',
+          'tier': 'Hunde',
+          'p': 'h',
+          't': 'd',
+          'c': 'm',
+          'x': 'd',
+          'A': "$f(d) = m \\cdot h \\cdot d$",
+          'dep': 'der Anzahl $d$ der Tage',
+          'fix': 'für $h$ Hunde',
+          'B': '$f(d) = d + h + m$',
+          'C': "$f(d) = m + d \\cdot h$",
+          'D': "$f(d) = m \\cdot \\frac{h}{d}$",
+          'E': "$f(d) = \\frac{m}{d \\cdot h}$",
+          'F': "$f(d) = \\frac{d \\cdot h}{m}$",
+        }
+      - {
+          'intro': 'In einer Hundepension werden Hunde',
+          'tier': 'Hunde',
+          'p': 'h',
+          't': 't',
+          'c': 'c',
+          'x': 't',
+          'A': "$f(t) = c \\cdot h \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $h$ Hunde',
+          'B': '$f(t) = t + h + c$',
+          'C': "$f(t) = c + t \\cdot h$",
+          'D': "$f(t) = c \\cdot \\frac{h}{t}$",
+          'E': "$f(t) = \\frac{c}{t \\cdot h}$",
+          'F': "$f(t) = \\frac{t \\cdot h}{c}$",
+        }
+      - {
+          'intro': 'In einem Zoo werden Elefanten',
+          'tier': 'Elefanten',
+          'p': 'e',
+          't': 't',
+          'c': 'b',
+          'x': 'e',
+          'A': "$f(e) = b \\cdot e \\cdot t$",
+          'dep': 'der Anzahl $e$ der Elefanten',
+          'fix': 'für $t$ Tage',
+          'B': '$f(e) = e + t + b$',
+          'C': "$f(e) = b + e \\cdot t$",
+          'D': "$f(e) = b \\cdot \\frac{t}{e}$",
+          'E': "$f(e) = \\frac{b}{e \\cdot t}$",
+          'F': "$f(e) = \\frac{e \\cdot t}{b}$",
+        }
+      - {
+          'intro': 'Auf einem Bauernhof werden Kühe',
+          'tier': 'Kühe',
+          'p': 'k',
+          't': 't',
+          'c': 'c',
+          'x': 't',
+          'A': "$f(t) = c \\cdot k \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $k$ Kühe',
+          'B': '$f(t) = t + k + c$',
+          'C': "$f(t) = c + t \\cdot k$",
+          'D': "$f(t) = c \\cdot \\frac{k}{t}$",
+          'E': "$f(t) = \\frac{c}{t \\cdot k}$",
+          'F': "$f(t) = \\frac{t \\cdot k}{c}$",
+        }
+      - {
+          'intro': 'Auf einem Bauernhof werden Kühe',
+          'tier': 'Kühe',
+          'p': 'k',
+          't': 't',
+          'c': 'b',
+          'x': 'k',
+          'A': "$f(k) = b \\cdot k \\cdot t$",
+          'dep': 'der Anzahl $k$ der Kühe',
+          'fix': 'für $t$ Tage',
+          'B': '$f(k) = k + t + b$',
+          'C': "$f(k) = b + k \\cdot t$",
+          'D': "$f(k) = b \\cdot \\frac{t}{k}$",
+          'E': "$f(k) = \\frac{b}{k \\cdot t}$",
+          'F': "$f(k) = \\frac{k \\cdot t}{b}$",
+        }
+      - {
+          'intro': 'Auf einem Bauernhof werden Kühe',
+          'tier': 'Kühe',
+          'p': 'k',
+          't': 'd',
+          'c': 'm',
+          'x': 'k',
+          'A': "$f(k) = m \\cdot k \\cdot d$",
+          'dep': 'der Anzahl $k$ der Kühe',
+          'fix': 'für $d$ Tage',
+          'B': '$f(k) = k + d + m$',
+          'C': "$f(k) = m + k \\cdot d$",
+          'D': "$f(k) = m \\cdot \\frac{d}{k}$",
+          'E': "$f(k) = \\frac{m}{k \\cdot d}$",
+          'F': "$f(k) = \\frac{k \\cdot d}{m}$",
+        }
+      - {
+          'intro': 'In einem Zoo werden Elefanten',
+          'tier': 'Elefanten',
+          'p': 'e',
+          't': 'd',
+          'c': 'm',
+          'x': 'e',
+          'A': "$f(e) = m \\cdot e \\cdot d$",
+          'dep': 'der Anzahl $e$ der Elefanten',
+          'fix': 'für $d$ Tage',
+          'B': '$f(e) = e + d + m$',
+          'C': "$f(e) = m + e \\cdot d$",
+          'D': "$f(e) = m \\cdot \\frac{d}{e}$",
+          'E': "$f(e) = \\frac{m}{e \\cdot d}$",
+          'F': "$f(e) = \\frac{e \\cdot d}{m}$",
+        }
+      - {
+          'intro': 'In einem Reitstall werden Pferde',
+          'tier': 'Pferde',
+          'p': 'p',
+          't': 't',
+          'c': 'c',
+          'x': 't',
+          'A': "$f(t) = c \\cdot p \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $p$ Pferde',
+          'B': '$f(t) = t + p + c$',
+          'C': "$f(t) = c + t \\cdot p$",
+          'D': "$f(t) = c \\cdot \\frac{p}{t}$",
+          'E': "$f(t) = \\frac{c}{t \\cdot p}$",
+          'F': "$f(t) = \\frac{t \\cdot p}{c}$",
+        }
+      - {
+          'intro': 'In einem Zoo werden Elefanten',
+          'tier': 'Elefanten',
+          'p': 'e',
+          't': 't',
+          'c': 'c',
+          'x': 'e',
+          'A': "$f(e) = c \\cdot e \\cdot t$",
+          'dep': 'der Anzahl $e$ der Elefanten',
+          'fix': 'für $t$ Tage',
+          'B': '$f(e) = e + t + c$',
+          'C': "$f(e) = c + e \\cdot t$",
+          'D': "$f(e) = c \\cdot \\frac{t}{e}$",
+          'E': "$f(e) = \\frac{c}{e \\cdot t}$",
+          'F': "$f(e) = \\frac{e \\cdot t}{c}$",
+        }
+      - {
+          'intro': 'Auf einem Bauernhof werden Kühe',
+          'tier': 'Kühe',
+          'p': 'k',
+          't': 'd',
+          'c': 'm',
+          'x': 'd',
+          'A': "$f(d) = m \\cdot k \\cdot d$",
+          'dep': 'der Anzahl $d$ der Tage',
+          'fix': 'für $k$ Kühe',
+          'B': '$f(d) = d + k + m$',
+          'C': "$f(d) = m + d \\cdot k$",
+          'D': "$f(d) = m \\cdot \\frac{k}{d}$",
+          'E': "$f(d) = \\frac{m}{d \\cdot k}$",
+          'F': "$f(d) = \\frac{d \\cdot k}{m}$",
+        }
+      - {
+          'intro': 'In einem Reitstall werden Pferde',
+          'tier': 'Pferde',
+          'p': 'p',
+          't': 'd',
+          'c': 'm',
+          'x': 'd',
+          'A': "$f(d) = m \\cdot p \\cdot d$",
+          'dep': 'der Anzahl $d$ der Tage',
+          'fix': 'für $p$ Pferde',
+          'B': '$f(d) = d + p + m$',
+          'C': "$f(d) = m + d \\cdot p$",
+          'D': "$f(d) = m \\cdot \\frac{p}{d}$",
+          'E': "$f(d) = \\frac{m}{d \\cdot p}$",
+          'F': "$f(d) = \\frac{d \\cdot p}{m}$",
+        }
+      - {
+          'intro': 'In einer Hundepension werden Hunde',
+          'tier': 'Hunde',
+          'p': 'h',
+          't': 't',
+          'c': 'b',
+          'x': 't',
+          'A': "$f(t) = b \\cdot h \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $h$ Hunde',
+          'B': '$f(t) = t + h + b$',
+          'C': "$f(t) = b + t \\cdot h$",
+          'D': "$f(t) = b \\cdot \\frac{h}{t}$",
+          'E': "$f(t) = \\frac{b}{t \\cdot h}$",
+          'F': "$f(t) = \\frac{t \\cdot h}{b}$",
+        }
+      - {
+          'intro': 'In einem Tierheim werden Katzen',
+          'tier': 'Katzen',
+          'p': 'n',
+          't': 't',
+          'c': 'b',
+          'x': 'n',
+          'A': "$f(n) = b \\cdot n \\cdot t$",
+          'dep': 'der Anzahl $n$ der Katzen',
+          'fix': 'für $t$ Tage',
+          'B': '$f(n) = n + t + b$',
+          'C': "$f(n) = b + n \\cdot t$",
+          'D': "$f(n) = b \\cdot \\frac{t}{n}$",
+          'E': "$f(n) = \\frac{b}{n \\cdot t}$",
+          'F': "$f(n) = \\frac{n \\cdot t}{b}$",
+        }
+      - {
+          'intro': 'In einem Reitstall werden Pferde',
+          'tier': 'Pferde',
+          'p': 'p',
+          't': 't',
+          'c': 'b',
+          'x': 'p',
+          'A': "$f(p) = b \\cdot p \\cdot t$",
+          'dep': 'der Anzahl $p$ der Pferde',
+          'fix': 'für $t$ Tage',
+          'B': '$f(p) = p + t + b$',
+          'C': "$f(p) = b + p \\cdot t$",
+          'D': "$f(p) = b \\cdot \\frac{t}{p}$",
+          'E': "$f(p) = \\frac{b}{p \\cdot t}$",
+          'F': "$f(p) = \\frac{p \\cdot t}{b}$",
+        }
+      - {
+          'intro': 'In einem Tierheim werden Katzen',
+          'tier': 'Katzen',
+          'p': 'n',
+          't': 'd',
+          'c': 'm',
+          'x': 'n',
+          'A': "$f(n) = m \\cdot n \\cdot d$",
+          'dep': 'der Anzahl $n$ der Katzen',
+          'fix': 'für $d$ Tage',
+          'B': '$f(n) = n + d + m$',
+          'C': "$f(n) = m + n \\cdot d$",
+          'D': "$f(n) = m \\cdot \\frac{d}{n}$",
+          'E': "$f(n) = \\frac{m}{n \\cdot d}$",
+          'F': "$f(n) = \\frac{n \\cdot d}{m}$",
+        }
+      - {
+          'intro': 'In einem Zoo werden Elefanten',
+          'tier': 'Elefanten',
+          'p': 'e',
+          't': 't',
+          'c': 'b',
+          'x': 't',
+          'A': "$f(t) = b \\cdot e \\cdot t$",
+          'dep': 'der Anzahl $t$ der Tage',
+          'fix': 'für $e$ Elefanten',
+          'B': '$f(t) = t + e + b$',
+          'C': "$f(t) = b + t \\cdot e$",
+          'D': "$f(t) = b \\cdot \\frac{e}{t}$",
+          'E': "$f(t) = \\frac{b}{t \\cdot e}$",
+          'F': "$f(t) = \\frac{t \\cdot e}{b}$",
+        }
+      - {
+          'intro': 'In einem Reitstall werden Pferde',
+          'tier': 'Pferde',
+          'p': 'p',
+          't': 't',
+          'c': 'c',
+          'x': 'p',
+          'A': "$f(p) = c \\cdot p \\cdot t$",
+          'dep': 'der Anzahl $p$ der Pferde',
+          'fix': 'für $t$ Tage',
+          'B': '$f(p) = p + t + c$',
+          'C': "$f(p) = c + p \\cdot t$",
+          'D': "$f(p) = c \\cdot \\frac{t}{p}$",
+          'E': "$f(p) = \\frac{c}{p \\cdot t}$",
+          'F': "$f(p) = \\frac{p \\cdot t}{c}$",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.1
+    prompt: |-
+      [[o.intro]] für $[[o.t]]$ Tage eingestellt. Der tägliche Futterbedarf jedes Tieres wird als konstant angenommen und mit $[[o.c]]$ bezeichnet.
+
+      Die Funktion $f$ beschreibt den gesamten Futterbedarf [[o.fix]] in Abhängigkeit von [[o.dep]].
+
+      Kreuzen Sie die zutreffende Gleichung an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+        - { id: E, text: '[[o.E]]' }
+        - { id: F, text: '[[o.F]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gesamtbedarf = Bedarf pro Tier und Tag · Anzahl der Tiere · Anzahl der Tage.'
+    solution: 'Jedes Tier braucht pro Tag $[[o.c]]$, also braucht man insgesamt $[[o.c]] \cdot [[o.p]] \cdot [[o.t]]$. Als Funktion von $[[o.x]]$ ist das eine lineare (homogene) Funktion: [[o.A]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Futterbedarf“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_lf07a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

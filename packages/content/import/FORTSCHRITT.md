@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 350 übernommen · 865 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 367 übernommen · 848 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -13,13 +13,13 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         22 |    46 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
-| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
+| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |          0 |    41 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
-| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          5 |    26 |
+| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
@@ -390,13 +390,13 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 5: Gewinnfunktion (1_740)
-- [ ] S. 5: Kosten und Erlös (1_669)
-- [ ] S. 6: Kosten, Erlös und Gewinn (1_486)
-- [ ] S. 6: Kostenfunktion (1_764)
-- [ ] S. 7: Kostenfunktion (1_1574)
-- [ ] S. 8: Erlös und Gewinn (1_1228)
-- [ ] S. 9: Erlösfunktion (1_861)
+- [x] S. 5: Gewinnfunktion (1_740) → srdp-fa-gewinnfunktion-aus-kosten-und-erloes
+- [x] S. 5: Kosten und Erlös (1_669) → srdp-fa-kosten-und-erloes-schnittpunkt-deuten
+- [x] S. 6: Kosten, Erlös und Gewinn (1_486) → srdp-fa-kosten-erloes-gewinn-kostenfunktion
+- [x] S. 6: Kostenfunktion (1_764) → srdp-fa-kostenfunktion-degressiv-progressiv-bedingungen
+- [x] S. 7: Kostenfunktion (1_1574) → srdp-fa-kostenfunktion-variable-kosten-fixkosten
+- [x] S. 8: Erlös und Gewinn (1_1228) → srdp-fa-erloes-und-gewinn-preis-fixkosten
+- [x] S. 9: Erlösfunktion (1_861) → srdp-fa-erloesfunktion-aus-preisfunktion
 
 ### ★
 
@@ -671,20 +671,20 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### T
 
 - [x] S. 4: Parameter einer linearen Funktion a) → srdp-fa-parameter-lineare-funktion
-- [ ] S. 4: Wassermenge in einem Swimmingpool a)
-- [ ] S. 5: Eigenschaften linearer Funktionen
-- [ ] S. 5: Schnittpunkt einer Geraden mit der x-Achse a)
+- [x] S. 4: Wassermenge in einem Swimmingpool a) → srdp-fa-wassermenge-differenz-interpretieren
+- [x] S. 5: Eigenschaften linearer Funktionen → srdp-fa-eigenschaften-linearer-funktionen-steigungsvergleich
+- [x] S. 5: Schnittpunkt einer Geraden mit der x-Achse a) → srdp-fa-gerade-schnittpunkt-x-achse-bedingungen
 - [x] S. 6: Direkte Proportionalität a) → srdp-fa-direkte-proportionalitaet-punkt
 - [x] S. 6: Verlauf des Graphen einer linearen Funktion a) → srdp-fa-verlauf-graph-quadranten
-- [ ] S. 7: Futterbedarf a)
+- [x] S. 7: Futterbedarf a) → srdp-fa-futterbedarf-funktionsgleichung
 - [x] S. 7: Lineare Funktion a) → srdp-fa-lineare-funktion-differenzenquotient
 - [x] S. 7: Kerzenhöhe a) → srdp-fa-kerzenhoehe-vorzeichen
-- [ ] S. 8: Lineare Zusammenhänge a)
-- [ ] S. 9: Lineare Funktionen a)
-- [ ] S. 9: Funktionsgleichung einer linearen Funktion a)
-- [ ] S. 10: Vergleich dreier Geraden a)
-- [ ] S. 11: Eigenschaften einer linearen Funktion a)
-- [ ] S. 11: Steigung einer linearen Funktion a)
+- [x] S. 8: Lineare Zusammenhänge a) → srdp-fa-lineare-zusammenhaenge-erkennen
+- [x] S. 9: Lineare Funktionen a) → srdp-fa-lineare-funktionen-parameter-vorzeichen
+- [x] S. 9: Funktionsgleichung einer linearen Funktion a) → srdp-fa-funktionsgleichung-lineare-funktion-aus-aenderung
+- [x] S. 10: Vergleich dreier Geraden a) → srdp-fa-vergleich-dreier-geraden-parameter
+- [x] S. 11: Eigenschaften einer linearen Funktion a) → srdp-fa-eigenschaften-einer-linearen-funktion-aussagen
+- [x] S. 11: Steigung einer linearen Funktion a) → srdp-fa-steigung-einer-linearen-funktion-darstellungen
 
 ### ★
 
