@@ -4,11 +4,11 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 939 übernommen · 249 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 949 übernommen · 239 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
-| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         44 |    10 |
+| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
@@ -96,20 +96,20 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 27: Sonnenlicht und Vitamin D → srdp-bhs-a-sonnenlicht-einfallswinkel-intervall-aenderungsrate
 - [x] S. 28: Sozialausgaben (2) → srdp-bhs-a-sozialausgaben-mittleres-jaehrliches-wachstum
 - [x] S. 29: Wandern → srdp-bhs-a-wandern-hoehenverlauf-mittlere-aenderungsrate
-- [ ] S. 29: Bahnverkehr in Österreich
-- [ ] S. 30: Der Bodensee
-- [ ] S. 31: Section-Control
-- [ ] S. 31: Gondelbahn auf den Untersberg
-- [ ] S. 32: Lernen
-- [ ] S. 32: Gold
+- [x] S. 29: Bahnverkehr in Österreich → srdp-bhs-a-bahnverkehr-fahrgaeste-spannweite-relative-aenderung
+- [x] S. 30: Der Bodensee → srdp-bhs-a-bodensee-phosphor-mittlere-aenderungsrate-graph
+- [x] S. 31: Section-Control → srdp-bhs-a-section-control-mittlere-geschwindigkeit-weghaelfte
+- [x] S. 31: Gondelbahn auf den Untersberg → srdp-bhs-a-gondelbahn-differenzenquotient-deutung
+- [x] S. 32: Lernen → srdp-bhs-a-vergessenskurve-mittlere-aenderungsrate
+- [x] S. 32: Gold → srdp-bhs-a-goldfoerderung-jahrzehnte-zuordnen
 
 ### ★★★
 
-- [ ] S. 33: Sonnenblumen
+- [x] S. 33: Sonnenblumen → srdp-bhs-a-sonnenblumen-differenzenquotient-deutung
 - [ ] S. 34: Hinweis: a) 1) und a) 2) sind Themenbereich Di@erentialrechnung Umkehraufgaben ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 35: Wiener U-Bahn
-- [ ] S. 35: Müsliriegel
-- [ ] S. 36: Section-Control
+- [x] S. 35: Wiener U-Bahn → srdp-bhs-a-u-bahn-mittlere-beschleunigung-knick
+- [x] S. 35: Müsliriegel → srdp-bhs-a-muesliriegel-verkaufspreis-sofortgewinne
+- [x] S. 36: Section-Control → srdp-bhs-a-section-control-prozentuelle-fahrzeitverkuerzung
 
 ## Analysis/Bewegungsaufgaben
 
