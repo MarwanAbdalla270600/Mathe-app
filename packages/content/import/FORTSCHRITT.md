@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 598 übernommen · 617 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 620 übernommen · 595 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -26,7 +26,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
-| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         15 |    22 |
+| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
@@ -1002,34 +1002,34 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 11: Schokolade a)
-- [ ] S. 11: Vitamin C b)
-- [ ] S. 12: Maturaball a)
-- [ ] S. 12: Altenpflege a)
-- [ ] S. 13: Fußball-WM der Frauen b)
-- [ ] S. 13: Im Kino a)
-- [ ] S. 13: Speiseeis (2) a)
-- [ ] S. 14: Smoothies a)
-- [ ] S. 14: Kinderrätsel c)
-- [ ] S. 15: Zirkus a)
-- [ ] S. 15: Fahrscheine c)
-- [ ] S. 15: Altenpflege a)
-- [ ] S. 15: Weinbau (1) b)
-- [ ] S. 16: Malerarbeiten b)
+- [x] S. 11: Schokolade a) → srdp-bhs-a-schokolade-mischung-kakaoanteil
+- [x] S. 11: Vitamin C b) → srdp-bhs-a-vitamin-c-saftmischung
+- [x] S. 12: Maturaball a) → srdp-bhs-a-maturaball-vorverkauf-abendkassa
+- [x] S. 12: Altenpflege a) → srdp-bhs-a-pflegekraefte-grundgehalt-ueberstunden
+- [x] S. 13: Fußball-WM der Frauen b) → srdp-bhs-a-preisgelder-drei-plaetze
+- [x] S. 13: Im Kino a) → srdp-bhs-a-kinovorstellung-getraenke
+- [x] S. 13: Speiseeis (2) a) → srdp-bhs-a-eisstand-portionen
+- [x] S. 14: Smoothies a) → srdp-bhs-a-smoothie-orangen-mangos
+- [x] S. 14: Kinderrätsel c) → srdp-bhs-a-raetsel-geldbetrag-parameter
+- [x] S. 15: Zirkus a) → srdp-bhs-a-zirkus-eintrittspreise
+- [x] S. 15: Fahrscheine c) → srdp-bhs-a-fahrscheine-vollpreis-ermaessigt
+- [x] S. 15: Altenpflege a) → srdp-bhs-a-pflegekraefte-grundgehalt-ueberstunden
+- [x] S. 15: Weinbau (1) b) → srdp-bhs-a-wein-kisten-kartons
+- [x] S. 16: Malerarbeiten b) → srdp-bhs-a-farben-mischen-hellrosa-dunkelrosa
 
 ### ★★
 
-- [ ] S. 17: Bauernhöfe in Österreich b)
-- [ ] S. 17: Teesalon b)
-- [ ] S. 19: Müsliriegel b)
-- [ ] S. 20: Kino c)
-- [ ] S. 21: Champagner c)
-- [ ] S. 21: Stausee c)
-- [ ] S. 22: Teemischung c)
+- [x] S. 17: Bauernhöfe in Österreich b) → srdp-bhs-a-rinderbestand-gleichungssystem
+- [x] S. 17: Teesalon b) → srdp-bhs-a-teesorten-wahrscheinlichkeiten-gls
+- [x] S. 19: Müsliriegel b) → srdp-bhs-a-muesliriegel-massen-matrix
+- [x] S. 20: Kino c) → srdp-bhs-a-kinosaele-ticketanzahl
+- [x] S. 21: Champagner c) → srdp-bhs-a-champagner-matrizenform
+- [x] S. 21: Stausee c) → srdp-bhs-a-dammhoehe-messlatte-hoehenwinkel
+- [x] S. 22: Teemischung c) → srdp-bhs-a-teemischung-packungen
 
 ### ★★★
 
-- [ ] S. 23: Gitarre a)
+- [x] S. 23: Gitarre a) → srdp-bhs-a-gitarrensaiten-packungen
 
 ## Sonstige/Mengen-und-Venn-Diagramme
 
