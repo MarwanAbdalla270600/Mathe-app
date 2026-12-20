@@ -4,13 +4,13 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 844 übernommen · 368 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 855 übernommen · 357 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
-| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         33 |    34 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         44 |    23 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
@@ -248,17 +248,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 30: Im Möbelhaus a)
-- [ ] S. 31: Spezielle Polynomfunktionen vierten Grades b)
-- [ ] S. 31: Stammfunktion einer Sinusfunktion a)
-- [ ] S. 31: Fußballspielen im Park a)
-- [ ] S. 32: Riesenpizza c)
-- [ ] S. 32: Wachstum einer Pflanze b)
-- [ ] S. 32: Wachstum einer Pflanze c)
-- [ ] S. 33: Baumwachstum c)
-- [ ] S. 33: Pelletsheizung c)
-- [ ] S. 34: W-LAN b)
-- [ ] S. 35: Fressverhalten von Furchenwalen c)
+- [x] S. 30: Im Möbelhaus a) → srdp-bhs-a-moebelhaus-liege-tiefpunkt-gleiche-steigung
+- [x] S. 31: Spezielle Polynomfunktionen vierten Grades b) → srdp-an-spezielle-polynomfunktion-hochpunkt-auf-achse
+- [x] S. 31: Stammfunktion einer Sinusfunktion a) → srdp-an-stammfunktion-sinusfunktion-parameter-b
+- [x] S. 31: Fußballspielen im Park a) → srdp-bhs-a-fussball-park-definitionsbereich-hoechster-punkt
+- [x] S. 32: Riesenpizza c) → srdp-bhs-a-riesenpizza-niedrigster-preis-durchmesser
+- [x] S. 32: Wachstum einer Pflanze b) → srdp-bhs-a-pflanze-kein-lokales-maximum
+- [x] S. 32: Wachstum einer Pflanze c) → srdp-bhs-a-pflanze-duengung-staerkstes-wachstum
+- [x] S. 33: Baumwachstum c) → srdp-bhs-a-baumwachstum-schnellste-zunahme
+- [x] S. 33: Pelletsheizung c) → srdp-bhs-a-pelletsheizung-groesste-aenderungsrate
+- [x] S. 34: W-LAN b) → srdp-bhs-a-wlan-exponentialfunktion-nicht-zutreffend
+- [x] S. 35: Fressverhalten von Furchenwalen c) → srdp-bhs-a-furchenwale-wasservolumen-ableitung
 - [ ] S. 36: Kühe auf der Weide c)
 - [ ] S. 37: Pflanzenwachstum a)
 - [ ] S. 38: Ressourcen b)
