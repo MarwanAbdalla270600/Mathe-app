@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 657 übernommen · 558 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 662 übernommen · 553 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -28,7 +28,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
-| [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
+| [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
@@ -1085,14 +1085,14 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 4: Aktienfonds – BHS-Matura 2026 – HAK, Aufgabe 9
+- [x] S. 4: Aktienfonds – BHS-Matura 2026 – HAK, Aufgabe 9 → srdp-bhs-b-aktienfonds-vierfeldertafel-bedingt
 
 ### ★★
 
-- [ ] S. 5: Handyproduktion – BHS-Matura 2021 – HAK, Aufgabe 8
-- [ ] S. 6: Seminarprüfungen – BHS-Matura 2022 – HAK, Aufgabe 8
-- [ ] S. 7: Online-Shopping – BHS-Matura 2023 – HAK, Aufgabe 8
-- [ ] S. 8: Fruchtgetränke und Fruchtmus – BHS-Matura 2025 – HAK, Aufgabe 9
+- [x] S. 5: Handyproduktion – BHS-Matura 2021 – HAK, Aufgabe 8 → srdp-bhs-b-handy-displayfehler-akkufehler
+- [x] S. 6: Seminarprüfungen – BHS-Matura 2022 – HAK, Aufgabe 8 → srdp-bhs-b-seminarpruefungen-vierfeldertafel
+- [x] S. 7: Online-Shopping – BHS-Matura 2023 – HAK, Aufgabe 8 → srdp-bhs-b-online-shopping-geschlecht
+- [x] S. 8: Fruchtgetränke und Fruchtmus – BHS-Matura 2025 – HAK, Aufgabe 9 → srdp-bhs-b-fruchtgetraenk-geschmackstest
 
 ## Wahrscheinlichkeit&Statistik/Binomialverteilung
 
