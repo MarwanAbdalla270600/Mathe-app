@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-muenzwurf-genau-k-mal-kopf
+version: 1
+status: review
+title: Wurf einer Münze
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_bv15b
+  - binomialverteilung
+  - wahrscheinlichkeit-berechnen
+parameters:
+  n: { int: [8, 20] }
+  k: { int: [3, 14] }
+  s: { pick: [{ a: Kopf, b: Zahl }, { a: Zahl, b: Kopf }] }
+constraints:
+  - k < n - 1 && k != n / 2 && k > 1
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Eine Münze zeigt nach einem Wurf entweder *Kopf* oder *Zahl*, beide mit gleicher Wahrscheinlichkeit. Die Ergebnisse der Würfe sind voneinander unabhängig. Die Münze wird [[n]]-mal geworfen.
+
+      Kreuzen Sie die Wahrscheinlichkeit an, dass die Münze bei diesen [[n]] Würfen genau [[k]]-mal *[[s.a]]* zeigt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '$[[num(binom(n, k) * 0.5^n, 4)]]$' }
+        - { id: B, text: '$[[num(0.5^k, 4)]]$' }
+        - { id: C, text: '$[[num(k / n, 4)]]$' }
+        - { id: D, text: '$[[num(binom(n, k) * 0.5^n * 2, 4)]]$' }
+      correct: [A]
+    points: 1
+    hints:
+      - $P(X = k) = \binom{n}{k} \cdot 0{,}5^k \cdot 0{,}5^{n-k} = \binom{n}{k} \cdot 0{,}5^n$.
+    solution: '$P(X = [[k]]) = \binom{[[n]]}{[[k]]} \cdot 0{,}5^{[[n]]} = [[binom(n, k)]] \cdot 0{,}5^{[[n]]} \approx [[num(binom(n, k) * 0.5^n, 4)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: C
+        description: Relative Häufigkeit mit Wahrscheinlichkeit verwechselt.
+        hint: Gesucht ist die Wahrscheinlichkeit des Ereignisses, nicht der Anteil.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Wurf einer Münze“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv15b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

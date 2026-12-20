@@ -1,0 +1,302 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-reifen-mindestens-einer-defekt
+version: 1
+status: review
+title: Reifen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_bv18c
+  - binomialverteilung
+  - gegenereignis
+  - terme
+parameters:
+  o:
+    pick:
+      - {
+          'n': 100,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{100}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{100}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{100}$",
+          'D': "$100 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{99}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{100}",
+        }
+      - {
+          'n': 20,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{20}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{20}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{20}$",
+          'D': "$20 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{19}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{20}",
+        }
+      - {
+          'n': 200,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{200}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{200}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{200}$",
+          'D': "$200 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{199}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{200}",
+        }
+      - {
+          'n': 120,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{120}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{120}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{120}$",
+          'D': "$120 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{119}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{120}",
+        }
+      - {
+          'n': 80,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{80}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{80}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{80}$",
+          'D': "$80 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{79}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{80}",
+        }
+      - {
+          'n': 50,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{50}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{50}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{50}$",
+          'D': "$50 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{49}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{50}",
+        }
+      - {
+          'n': 100,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{100}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{100}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{100}$",
+          'D': "$100 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{99}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{100}",
+        }
+      - {
+          'n': 40,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{40}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{40}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{40}$",
+          'D': "$40 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{39}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{40}",
+        }
+      - {
+          'n': 100,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{100}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{100}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{100}$",
+          'D': "$100 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{99}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{100}",
+        }
+      - {
+          'n': 40,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{40}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{40}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{40}$",
+          'D': "$40 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{39}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{40}",
+        }
+      - {
+          'n': 120,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{120}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{120}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{120}$",
+          'D': "$120 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{119}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{120}",
+        }
+      - {
+          'n': 60,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{60}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{60}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{60}$",
+          'D': "$60 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{59}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{60}",
+        }
+      - {
+          'n': 200,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{200}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{200}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{200}$",
+          'D': "$200 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{199}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{200}",
+        }
+      - {
+          'n': 200,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{200}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{200}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{200}$",
+          'D': "$200 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{199}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{200}",
+        }
+      - {
+          'n': 20,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{20}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{20}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{20}$",
+          'D': "$20 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{19}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{20}",
+        }
+      - {
+          'n': 60,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{60}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{60}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{60}$",
+          'D': "$60 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{59}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{60}",
+        }
+      - {
+          'n': 20,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{20}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{20}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{20}$",
+          'D': "$20 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{19}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{20}",
+        }
+      - {
+          'n': 60,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{60}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{60}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{60}$",
+          'D': "$60 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{59}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{60}",
+        }
+      - {
+          'n': 80,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{80}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{80}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{80}$",
+          'D': "$80 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{79}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{80}",
+        }
+      - {
+          'n': 120,
+          'L': 'p',
+          'A': "$1 - \\left(1 - \\frac{p}{100}\\right)^{120}$",
+          'B': "$1 - \\left(\\frac{p}{100}\\right)^{120}$",
+          'C': "$\\left(1 - \\frac{p}{100}\\right)^{120}$",
+          'D': "$120 \\cdot \\frac{p}{100} \\cdot \\left(1 - \\frac{p}{100}\\right)^{119}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{p}{100}\\right)^{120}",
+        }
+      - {
+          'n': 80,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{80}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{80}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{80}$",
+          'D': "$80 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{79}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{80}",
+        }
+      - {
+          'n': 50,
+          'L': 'q',
+          'A': "$1 - \\left(1 - \\frac{q}{100}\\right)^{50}$",
+          'B': "$1 - \\left(\\frac{q}{100}\\right)^{50}$",
+          'C': "$\\left(1 - \\frac{q}{100}\\right)^{50}$",
+          'D': "$50 \\cdot \\frac{q}{100} \\cdot \\left(1 - \\frac{q}{100}\\right)^{49}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{q}{100}\\right)^{50}",
+        }
+      - {
+          'n': 50,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{50}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{50}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{50}$",
+          'D': "$50 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{49}$",
+          'o': 'Fahrradreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{50}",
+        }
+      - {
+          'n': 40,
+          'L': 'r',
+          'A': "$1 - \\left(1 - \\frac{r}{100}\\right)^{40}$",
+          'B': "$1 - \\left(\\frac{r}{100}\\right)^{40}$",
+          'C': "$\\left(1 - \\frac{r}{100}\\right)^{40}$",
+          'D': "$40 \\cdot \\frac{r}{100} \\cdot \\left(1 - \\frac{r}{100}\\right)^{39}$",
+          'o': 'Autoreifen',
+          'a_': "1 - \\left(1 - \\frac{r}{100}\\right)^{40}",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Die Wahrscheinlichkeit, dass ein neuer [[o.o]] einer bestimmten Marke innerhalb der ersten 10 000 Kilometer Fahrt durch einen Materialfehler defekt wird, liegt bei $[[o.L]]\,\%$.
+
+      Eine Zufallsstichprobe von [[o.n]] neuen Reifen dieser Marke wird getestet.
+
+      Kreuzen Sie den Ausdruck an, mit dem man die Wahrscheinlichkeit berechnen kann, dass mindestens einer dieser Reifen in diesem Zeitraum durch einen Materialfehler defekt wird.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$[[o.L]]\,\%$ entspricht $\frac{[[o.L]]}{100}$. Gegenereignis von „mindestens einer“: „keiner“.'
+    solution: 'Gegenereignis: kein Reifen defekt, Wahrscheinlichkeit $\left(1 - \frac{[[o.L]]}{100}\right)^{[[o.n]]}$. Gesucht: [[o.A]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: 'Gegenereignis falsch gebildet.'
+        hint: 'Kein Defekt hat pro Reifen die Wahrscheinlichkeit $1 - \frac{[[o.L]]}{100}$.'
+      - match: C
+        description: 'Wahrscheinlichkeit für „kein Reifen defekt“ angegeben.'
+        hint: 'Davon braucht es noch das Gegenereignis.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Reifen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv18c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

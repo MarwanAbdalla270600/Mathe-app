@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 206 übernommen · 1009 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 238 übernommen · 977 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -29,7 +29,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          3 |    34 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
-| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |          0 |    92 |
+| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |          0 |   109 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |          0 |    62 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
@@ -1098,39 +1098,39 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 8: Binomialverteilung a)
-- [ ] S. 9: Wahrscheinlichkeitsverteilungen a)
-- [ ] S. 10: Elektrobauteile a)
-- [ ] S. 10: Versuchsreihe a)
-- [ ] S. 10: Medikament a)
-- [ ] S. 11: Experiment a)
-- [ ] S. 11: Computerspiel a)
-- [ ] S. 11: Therapie a)
-- [ ] S. 12: Qualitätssicherung a)
+- [x] S. 8: Binomialverteilung a) → srdp-ws-binomialverteilung-graph-aussagen
+- [x] S. 9: Wahrscheinlichkeitsverteilungen a) → srdp-ws-gespiegelte-binomialverteilungen
+- [x] S. 10: Elektrobauteile a) → srdp-ws-elektrobauteile-hoechstens-k-defekt
+- [x] S. 10: Versuchsreihe a) → srdp-ws-versuchsreihe-genau-k-erfolge-term
+- [x] S. 10: Medikament a) → srdp-ws-medikament-ereignis-beschreiben
+- [x] S. 11: Experiment a) → srdp-ws-experiment-term-hoechstens-k
+- [x] S. 11: Computerspiel a) → srdp-ws-computerspiel-raten-gewinnen
+- [x] S. 11: Therapie a) → srdp-ws-therapie-groesser-als-erwartungswert
+- [x] S. 12: Qualitätssicherung a) → srdp-ws-qualitaetssicherung-formel-mit-n
 - [ ] S. 12: Binomialverteilung a)
-- [ ] S. 13: Glücksrad a)
-- [ ] S. 14: Binomialverteilte Zufallsvariable a)
-- [ ] S. 14: Binomialverteilte Zufallsvariable a)
-- [ ] S. 14: Rauchverhalten a)
-- [ ] S. 14: Würfeln a)
-- [ ] S. 15: Defekte Geräte a)
-- [ ] S. 15: Wurf einer Münze a)
-- [ ] S. 15: Zimmerbuchung a)
-- [ ] S. 16: Drei Würfe mit einem Kegel a)
-- [ ] S. 16: Pasch a)
-- [ ] S. 17: Trefferwahrscheinlichkeit a)
-- [ ] S. 17: Computerchips a)
-- [ ] S. 17: Binomialverteilung a)
-- [ ] S. 18: Massenproduktion a)
-- [ ] S. 18: Rosenstöcke a)
-- [ ] S. 18: Reifen a)
-- [ ] S. 19: Parameter einer Binomialverteilung a)
-- [ ] S. 19: Verschiedenfärbige Kugeln a)
-- [ ] S. 20: Sammelwahrscheinlichkeit bei Überraschungseiern a)
-- [ ] S. 20: Tennisspiel a)
-- [ ] S. 20: Binomialverteilung a)
-- [ ] S. 21: Multiple-Choice-Antwort a)
-- [ ] S. 21: Binomialverteilte Zufallsvariable a)
+- [x] S. 13: Glücksrad a) → srdp-ws-gluecksrad-erwartungswert-preise
+- [x] S. 14: Binomialverteilte Zufallsvariable a) → srdp-ws-binomial-intervallwahrscheinlichkeit-aus-erwartungswert
+- [x] S. 14: Binomialverteilte Zufallsvariable a) → srdp-ws-binomial-p-und-sigma-aus-erwartungswert
+- [x] S. 14: Rauchverhalten a) → srdp-ws-binomialterm-deuten-genau-k
+- [x] S. 14: Würfeln a) → srdp-ws-wuerfeln-wahrscheinlichkeit-zuordnen
+- [x] S. 15: Defekte Geräte a) → srdp-ws-defekte-geraete-stichprobenumfang
+- [x] S. 15: Wurf einer Münze a) → srdp-ws-muenzwurf-genau-k-mal-kopf
+- [x] S. 15: Zimmerbuchung a) → srdp-ws-zimmerbuchung-hoechstens-prozent-storniert
+- [x] S. 16: Drei Würfe mit einem Kegel a) → srdp-ws-kegel-wahrscheinlichkeitsverteilung-ergaenzen
+- [x] S. 16: Pasch a) → srdp-ws-pasch-unter-erwartungswert
+- [x] S. 17: Trefferwahrscheinlichkeit a) → srdp-ws-trefferwahrscheinlichkeit-terme-zuordnen
+- [x] S. 17: Computerchips a) → srdp-ws-computerchips-erwartungswert-standardabweichung
+- [x] S. 17: Binomialverteilung a) → srdp-ws-blutgruppe-terme-zuordnen
+- [x] S. 18: Massenproduktion a) → srdp-ws-massenproduktion-mangelhafte-stuecke
+- [x] S. 18: Rosenstöcke a) → srdp-ws-rosenstoecke-wahrscheinlichkeiten-vergleichen
+- [x] S. 18: Reifen a) → srdp-ws-reifen-mindestens-einer-defekt
+- [x] S. 19: Parameter einer Binomialverteilung a) → srdp-ws-parameter-n-aus-sigma
+- [x] S. 19: Verschiedenfärbige Kugeln a) → srdp-ws-kugeln-mit-zuruecklegen-ausdruck-deuten
+- [x] S. 20: Sammelwahrscheinlichkeit bei Überraschungseiern a) → srdp-ws-ueberraschungseier-mindestens-eine-figur
+- [x] S. 20: Tennisspiel a) → srdp-ws-tennisspiel-wert-deuten
+- [x] S. 20: Binomialverteilung a) → srdp-ws-saeulendiagramm-groesser-als-mu
+- [x] S. 21: Multiple-Choice-Antwort a) → srdp-ws-multiple-choice-mindestens-k-richtig
+- [x] S. 21: Binomialverteilte Zufallsvariable a) → srdp-ws-urne-binomialverteilt-erkennen
 
 ### ★
 

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-trefferwahrscheinlichkeit-terme-zuordnen
+version: 1
+status: review
+title: Trefferwahrscheinlichkeit
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_bv17a
+  - binomialverteilung
+  - terme
+parameters:
+  n: { int: [5, 9] }
+  p: { pick: [0.7, 0.75, 0.8, 0.85, 0.9] }
+  s:
+    {
+      pick:
+        [
+          { w: eine Basketballspielerin, v: wirft einen Ball, t: trifft, d: Die Spielerin },
+          { w: ein Bogenschütze, v: schießt einen Pfeil, t: trifft, d: Der Bogenschütze },
+          { w: eine Dartspielerin, v: wirft einen Pfeil, t: trifft, d: Die Dartspielerin },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Bei einem Training [[s.v]] [[s.w]] [[n]]-mal hintereinander auf ein Ziel. Die Trefferwahrscheinlichkeit beträgt bei jedem Versuch $[[num(p)]]$ (unabhängig von den anderen Versuchen).
+
+      Ordnen Sie den vier Ereignissen jeweils denjenigen Term aus A bis F zu, der die Wahrscheinlichkeit des Eintretens dieses Ereignisses beschreibt.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: '[[s.d]] [[s.t]] genau einmal.' }
+        - { id: '2', text: '[[s.d]] [[s.t]] höchstens einmal.' }
+        - { id: '3', text: '[[s.d]] [[s.t]] mindestens einmal.' }
+        - { id: '4', text: '[[s.d]] [[s.t]] genau zweimal.' }
+      right:
+        - { id: A, text: '$[[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]]^{[[n - 1]]}$' }
+        - {
+            id: B,
+            text: '$[[num(1 - p)]]^{[[n]]} + \binom{[[n]]}{1} \cdot [[num(p)]] \cdot [[num(1 - p)]]^{[[n - 1]]}$',
+          }
+        - { id: C, text: '$1 - [[num(1 - p)]]^{[[n]]}$' }
+        - { id: D, text: '$\binom{[[n]]}{2} \cdot [[num(p)]]^2 \cdot [[num(1 - p)]]^{[[n - 2]]}$' }
+        - { id: E, text: '$1 - [[num(p)]]^{[[n]]}$' }
+        - {
+            id: F,
+            text: '$[[num(p)]]^{[[n]]} + \binom{[[n]]}{1} \cdot [[num(p)]]^{[[n - 1]]} \cdot [[num(1 - p)]]$',
+          }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - Die Fehlwurfwahrscheinlichkeit ist $[[num(1 - p)]]$. Beachten Sie, welche Zahl im Exponenten die Treffer zählt.
+    solution: 'Genau einmal: $[[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]]^{[[n - 1]]}$. Höchstens einmal: kein Treffer oder genau ein Treffer. Mindestens einmal: Gegenereignis von „kein Treffer“, $1 - [[num(1 - p)]]^{[[n]]}$. Genau zweimal: $\binom{[[n]]}{2} \cdot [[num(p)]]^2 \cdot [[num(1 - p)]]^{[[n - 2]]}$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Trefferwahrscheinlichkeit“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv17a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

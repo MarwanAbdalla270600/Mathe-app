@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-blutgruppe-terme-zuordnen
+version: 1
+status: review
+title: Binomialverteilung (Terme mit p)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_bv17c
+  - binomialverteilung
+  - terme
+parameters:
+  n: { pick: [20, 40, 50, 80, 100, 120, 150, 200] }
+  s:
+    {
+      pick:
+        [
+          {
+            c: 'Der relative Anteil der Bevölkerung mit der Blutgruppe „AB Rhesusfaktor negativ“ (AB−) ist bekannt',
+            e: hat die Blutgruppe AB−,
+            m: haben die Blutgruppe AB−,
+          },
+          {
+            c: 'Der relative Anteil der Linkshänder/innen in der Bevölkerung ist bekannt',
+            e: ist linkshändig,
+            m: sind linkshändig,
+          },
+          {
+            c: 'Der relative Anteil der Personen mit einer bestimmten Allergie ist bekannt',
+            e: hat diese Allergie,
+            m: haben diese Allergie,
+          },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      [[s.c]] und wird mit $p$ bezeichnet. In einer Zufallsstichprobe von [[n]] Personen wird ermittelt, wie viele dieser Personen das Merkmal haben.
+
+      Ordnen Sie den vier angeführten Ereignissen jeweils denjenigen Term aus A bis F zu, der die diesem Ereignis entsprechende Wahrscheinlichkeit angibt.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: 'Genau eine Person [[s.e]].' }
+        - { id: '2', text: 'Mindestens eine Person [[s.e]].' }
+        - { id: '3', text: 'Höchstens eine Person [[s.e]].' }
+        - { id: '4', text: 'Keine Person [[s.e]].' }
+      right:
+        - { id: A, text: '$p \cdot (1 - p)^{[[n - 1]]} \cdot [[n]]$' }
+        - { id: B, text: '$1 - (1 - p)^{[[n]]}$' }
+        - { id: C, text: '$(1 - p)^{[[n]]} + p \cdot (1 - p)^{[[n - 1]]} \cdot [[n]]$' }
+        - { id: D, text: '$(1 - p)^{[[n]]}$' }
+        - { id: E, text: '$1 - p^{[[n]]}$' }
+        - { id: F, text: '$p \cdot (1 - p)^{[[n - 1]]}$' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - Für „mindestens eine“ ist das Gegenereignis „keine“ hilfreich.
+    solution: 'Genau eine: $[[n]]$ mögliche Positionen, jeweils $p \cdot (1 - p)^{[[n - 1]]}$. Mindestens eine: $1 - P(\text{keine})$. Höchstens eine: keine oder genau eine. Keine: $(1 - p)^{[[n]]}$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Binomialverteilung (Terme mit p)“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv17c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

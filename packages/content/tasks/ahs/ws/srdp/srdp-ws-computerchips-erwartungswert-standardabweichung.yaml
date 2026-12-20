@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-computerchips-erwartungswert-standardabweichung
+version: 1
+status: review
+title: Computerchips
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_bv17b
+  - binomialverteilung
+  - erwartungswert
+  - standardabweichung
+parameters:
+  n: { pick: [200, 300, 400, 500, 600, 800, 1000] }
+  p: { pick: [0.9, 0.92, 0.95, 0.96, 0.97, 0.98] }
+  o:
+    {
+      pick:
+        [
+          { a: Computerchips, b: funktionsfähig },
+          { a: LED-Lampen, b: einwandfrei },
+          { a: Akkus, b: voll funktionsfähig },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Ein Unternehmen stellt [[o.a]] her. Jedes produzierte Stück ist unabhängig von den anderen mit einer Wahrscheinlichkeit von [[txt(100 * p)]] % [[o.b]]. An einem bestimmten Tag werden [[n]] Stück produziert.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Für die Anzahl der [[o.b]]en Stück beträgt der Erwartungswert **(1)** und die Standardabweichung etwa **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '$[[num(n * p)]]$' }
+            - { id: b, text: '$[[num(n * (1 - p))]]$' }
+            - { id: c, text: '$[[num(n * p * (1 - p), 2)]]$' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '$[[num(sqrt(n * p * (1 - p)), 2)]]$' }
+            - { id: b, text: '$[[num(n * p * (1 - p), 2)]]$' }
+            - { id: c, text: '$[[num(sqrt(n * p), 2)]]$' }
+          correct: a
+    points: 1
+    hints:
+      - $E = n \cdot p$, $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$.
+    solution: '$E = [[n]] \cdot [[num(p)]] = [[num(n * p)]]$; $\sigma = \sqrt{[[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]]} \approx [[num(sqrt(n * p * (1 - p)), 2)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 1:b
+        description: Erwartungswert der nicht funktionsfähigen Stück berechnet.
+        hint: Gefragt ist nach den [[o.b]]en Stück.
+      - match: 2:b
+        description: Varianz statt Standardabweichung.
+        hint: Ziehen Sie noch die Wurzel.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Computerchips“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv17b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,463 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-rosenstoecke-wahrscheinlichkeiten-vergleichen
+version: 1
+status: review
+title: Rosenstöcke
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_bv18b
+  - binomialverteilung
+  - standardabweichung
+parameters:
+  o:
+    pick:
+      - {
+          'mu': 5,
+          'sg': 2,
+          'lo': 3,
+          'hi': 7,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(3 \\leq X \\leq 7)$ ist deutlich größer als 50 %, $P(X > 5)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 5)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 5 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 5)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 5,
+          'sg': 2,
+          'lo': 3,
+          'hi': 7,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(3 \\leq X \\leq 7)$ ist deutlich größer als 50 %, $P(X < 5)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 5)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 5 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 5)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 20,
+          'sg': 4,
+          'lo': 16,
+          'hi': 24,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(16 \\leq X \\leq 24)$ ist deutlich größer als 50 %, $P(X > 20)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 20)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 20 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 20)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 20,
+          'sg': 4,
+          'lo': 16,
+          'hi': 24,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(16 \\leq X \\leq 24)$ ist deutlich größer als 50 %, $P(X < 20)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 20)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 20 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 20)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 45,
+          'sg': 6,
+          'lo': 39,
+          'hi': 51,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(39 \\leq X \\leq 51)$ ist deutlich größer als 50 %, $P(X > 45)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 45)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 45 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 45)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 45,
+          'sg': 6,
+          'lo': 39,
+          'hi': 51,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(39 \\leq X \\leq 51)$ ist deutlich größer als 50 %, $P(X < 45)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 45)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 45 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 45)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 12,
+          'sg': 3,
+          'lo': 9,
+          'hi': 15,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(9 \\leq X \\leq 15)$ ist deutlich größer als 50 %, $P(X > 12)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 12)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 12 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 12)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 12,
+          'sg': 3,
+          'lo': 9,
+          'hi': 15,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(9 \\leq X \\leq 15)$ ist deutlich größer als 50 %, $P(X < 12)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 12)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 12 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 12)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 48,
+          'sg': 6,
+          'lo': 42,
+          'hi': 54,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(42 \\leq X \\leq 54)$ ist deutlich größer als 50 %, $P(X > 48)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 48)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 48 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 48)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 48,
+          'sg': 6,
+          'lo': 42,
+          'hi': 54,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(42 \\leq X \\leq 54)$ ist deutlich größer als 50 %, $P(X < 48)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 48)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 48 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 48)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 60,
+          'sg': 6,
+          'lo': 54,
+          'hi': 66,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(54 \\leq X \\leq 66)$ ist deutlich größer als 50 %, $P(X > 60)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 60)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 60 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 60)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 60,
+          'sg': 6,
+          'lo': 54,
+          'hi': 66,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(54 \\leq X \\leq 66)$ ist deutlich größer als 50 %, $P(X < 60)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 60)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 60 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 60)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 8,
+          'sg': 2,
+          'lo': 6,
+          'hi': 10,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(6 \\leq X \\leq 10)$ ist deutlich größer als 50 %, $P(X > 8)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 8)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 8 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 8)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 8,
+          'sg': 2,
+          'lo': 6,
+          'hi': 10,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(6 \\leq X \\leq 10)$ ist deutlich größer als 50 %, $P(X < 8)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 8)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 8 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 8)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 18,
+          'sg': 3,
+          'lo': 15,
+          'hi': 21,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(15 \\leq X \\leq 21)$ ist deutlich größer als 50 %, $P(X > 18)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 18)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 18 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 18)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 18,
+          'sg': 3,
+          'lo': 15,
+          'hi': 21,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(15 \\leq X \\leq 21)$ ist deutlich größer als 50 %, $P(X < 18)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 18)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 18 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 18)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 32,
+          'sg': 4,
+          'lo': 28,
+          'hi': 36,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(28 \\leq X \\leq 36)$ ist deutlich größer als 50 %, $P(X > 32)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 32)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 32 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 32)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 32,
+          'sg': 4,
+          'lo': 28,
+          'hi': 36,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(28 \\leq X \\leq 36)$ ist deutlich größer als 50 %, $P(X < 32)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 32)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 32 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 32)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 50,
+          'sg': 5,
+          'lo': 45,
+          'hi': 55,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(45 \\leq X \\leq 55)$ ist deutlich größer als 50 %, $P(X > 50)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 50)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 50 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 50)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 50,
+          'sg': 5,
+          'lo': 45,
+          'hi': 55,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(45 \\leq X \\leq 55)$ ist deutlich größer als 50 %, $P(X < 50)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 50)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 50 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 50)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 72,
+          'sg': 6,
+          'lo': 66,
+          'hi': 78,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(66 \\leq X \\leq 78)$ ist deutlich größer als 50 %, $P(X > 72)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 72)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 72 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 72)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 72,
+          'sg': 6,
+          'lo': 66,
+          'hi': 78,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(66 \\leq X \\leq 78)$ ist deutlich größer als 50 %, $P(X < 72)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 72)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 72 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 72)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 90,
+          'sg': 6,
+          'lo': 84,
+          'hi': 96,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(84 \\leq X \\leq 96)$ ist deutlich größer als 50 %, $P(X > 90)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 90)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 90 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 90)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 90,
+          'sg': 6,
+          'lo': 84,
+          'hi': 96,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(84 \\leq X \\leq 96)$ ist deutlich größer als 50 %, $P(X < 90)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 90)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 90 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 90)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 36,
+          'sg': 3,
+          'lo': 33,
+          'hi': 39,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(33 \\leq X \\leq 39)$ ist deutlich größer als 50 %, $P(X > 36)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 36)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 36 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 36)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 36,
+          'sg': 3,
+          'lo': 33,
+          'hi': 39,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(33 \\leq X \\leq 39)$ ist deutlich größer als 50 %, $P(X < 36)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 36)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 36 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 36)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 144,
+          'sg': 6,
+          'lo': 138,
+          'hi': 150,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(138 \\leq X \\leq 150)$ ist deutlich größer als 50 %, $P(X > 144)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 144)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 144 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 144)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 144,
+          'sg': 6,
+          'lo': 138,
+          'hi': 150,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(138 \\leq X \\leq 150)$ ist deutlich größer als 50 %, $P(X < 144)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 144)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 144 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 144)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 20,
+          'sg': 2,
+          'lo': 18,
+          'hi': 22,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(18 \\leq X \\leq 22)$ ist deutlich größer als 50 %, $P(X > 20)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 20)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 20 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 20)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 20,
+          'sg': 2,
+          'lo': 18,
+          'hi': 22,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(18 \\leq X \\leq 22)$ ist deutlich größer als 50 %, $P(X < 20)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 20)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 20 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 20)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 80,
+          'sg': 4,
+          'lo': 76,
+          'hi': 84,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(76 \\leq X \\leq 84)$ ist deutlich größer als 50 %, $P(X > 80)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 80)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 80 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 80)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 80,
+          'sg': 4,
+          'lo': 76,
+          'hi': 84,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(76 \\leq X \\leq 84)$ ist deutlich größer als 50 %, $P(X < 80)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 80)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 80 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 80)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 180,
+          'sg': 6,
+          'lo': 174,
+          'hi': 186,
+          'side': '>',
+          'sw': 'mehr als',
+          'A': "Der Vergleich trifft zu: $P(174 \\leq X \\leq 186)$ ist deutlich größer als 50 %, $P(X > 180)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X > 180)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 180 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X > 180)$ etwa 50 % und ist damit größer.',
+        }
+      - {
+          'mu': 180,
+          'sg': 6,
+          'lo': 174,
+          'hi': 186,
+          'side': '<',
+          'sw': 'weniger als',
+          'A': "Der Vergleich trifft zu: $P(174 \\leq X \\leq 186)$ ist deutlich größer als 50 %, $P(X < 180)$ dagegen kleiner als 50 %.",
+          'B': 'Der Vergleich trifft nicht zu: $P(X < 180)$ enthält mehr Werte von $X$ und ist daher größer.',
+          'C': 'Der Vergleich trifft nicht zu: Beide Wahrscheinlichkeiten sind gleich groß, weil beide Bereiche 180 enthalten.',
+          'D': 'Der Vergleich trifft nicht zu: Wegen der Symmetrie beträgt $P(X < 180)$ etwa 50 % und ist damit größer.',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      In einem Beet wird eine gewisse Anzahl an Rosenstöcken einer Sorte gepflanzt. Die binomialverteilte Zufallsvariable $X$ gibt die Anzahl der gelbblühenden Rosenstöcke an. Der Erwartungswert beträgt [[o.mu]], die Standardabweichung [[o.sg]].
+
+      Es wird folgender Vergleich angestellt: „Die Wahrscheinlichkeit, dass mindestens [[o.lo]] und höchstens [[o.hi]] gelbblühende Rosenstöcke vorhanden sind, ist größer als die Wahrscheinlichkeit, dass [[o.sw]] [[o.mu]] gelbblühende Rosenstöcke vorhanden sind.“
+
+      Kreuzen Sie die zutreffende Beurteilung an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Im Bereich $\mu \pm \sigma$ liegen bei annähernd symmetrischen Verteilungen rund zwei Drittel der Wahrscheinlichkeit.'
+    solution: 'Das Intervall $[\mu - \sigma; \mu + \sigma]$ hat eine Wahrscheinlichkeit von deutlich mehr als 50 % (bei annähernd glockenförmigen Verteilungen rund zwei Drittel). Da $P(X = [[o.mu]]) > 0$ ist und die Verteilung annähernd symmetrisch ist, gilt $P(X [[o.side]] [[o.mu]]) < 0{,}5$. Der Vergleich trifft also zu.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Rosenstöcke“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv18b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

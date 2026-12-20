@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-binomial-p-und-sigma-aus-erwartungswert
+version: 1
+status: review
+title: Binomialverteilte Zufallsvariable (Parameter)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_bv14b
+  - binomialverteilung
+  - standardabweichung
+parameters:
+  n: { pick: [100, 200, 250, 400, 500, 800] }
+  p: { pick: [0.1, 0.15, 0.2, 0.25, 0.3, 0.4] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Ein bestimmter Zufallsversuch mit der unbekannten Erfolgswahrscheinlichkeit $p$ wird [[n]]-mal durchgeführt. Die binomialverteilte Zufallsvariable $X$ beschreibt dabei die Anzahl der Erfolge. Für den Erwartungswert gilt: $\mu = [[num(n * p)]]$.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Die Erfolgswahrscheinlichkeit beträgt $p =$ **(1)**, die Standardabweichung beträgt $\sigma \approx$ **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '$[[num(p)]]$' }
+            - { id: b, text: '$[[num(1 - p)]]$' }
+            - { id: c, text: '$[[num(n * p / 100, 3)]]\,\%$' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '$[[num(sqrt(n * p * (1 - p)), 2)]]$' }
+            - { id: b, text: '$[[num(n * p * (1 - p), 2)]]$' }
+            - { id: c, text: '$[[num(sqrt(n * p), 2)]]$' }
+          correct: a
+    points: 1
+    hints:
+      - $\mu = n \cdot p$ und $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$.
+    solution: '$p = \frac{[[num(n * p)]]}{[[n]]} = [[num(p)]]$; $\sigma = \sqrt{[[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]]} = \sqrt{[[num(n * p * (1 - p), 2)]]} \approx [[num(sqrt(n * p * (1 - p)), 2)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 2:b
+        description: Varianz statt Standardabweichung angegeben.
+        hint: Die Standardabweichung ist die Wurzel aus der Varianz.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Binomialverteilte Zufallsvariable (Parameter)“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_bv14b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
