@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1006 übernommen · 182 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1018 übernommen · 170 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -13,7 +13,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
-| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
+| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         20 |    28 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         59 |     0 |
@@ -400,18 +400,18 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 10: Punschstand
-- [ ] S. 11: Federelemente
-- [ ] S. 11: Kaffee
-- [ ] S. 12: Thermosflasche
-- [ ] S. 12: Schreibtischlampen
-- [ ] S. 13: Tennissocken
-- [ ] S. 14: Heizungstechnik
-- [ ] S. 15: Müsli
-- [ ] S. 16: Rasenmähroboter
-- [ ] S. 17: Waldführungen
-- [ ] S. 19: Der Pauliberg (A_067)
-- [ ] S. 20: Baseball (A_237)
+- [x] S. 10: Punschstand → srdp-bhs-a-punschstand-stueckkosten-gleichungssystem
+- [x] S. 11: Federelemente → srdp-bhs-a-federelemente-gewinngrenzen-grad
+- [x] S. 11: Kaffee → srdp-bhs-a-kaffee-kostenkehre-grenzkosten
+- [x] S. 12: Thermosflasche → srdp-bhs-a-thermosflasche-stueckkosten-parameter
+- [x] S. 12: Schreibtischlampen → srdp-bhs-a-schreibtischlampen-gewinnschwelle-kostenkehre
+- [x] S. 13: Tennissocken → srdp-bhs-a-tennissocken-marktgleichgewicht-ueberhang
+- [x] S. 14: Heizungstechnik → srdp-bhs-a-waermepumpen-gewinnfunktion-scheitel
+- [x] S. 15: Müsli → srdp-bhs-a-muesli-nachfrage-quadratisch-zuordnen
+- [x] S. 16: Rasenmähroboter → srdp-bhs-a-rasenmaehroboter-grenzkosten-graph
+- [x] S. 17: Waldführungen → srdp-bhs-a-waldfuehrungen-nachfrage-loesungsbereich
+- [x] S. 19: Der Pauliberg (A_067) → srdp-bhs-a-pauliberg-raummiete-tarifvergleich
+- [x] S. 20: Baseball (A_237) → srdp-bhs-a-baseball-shirts-kostendeckender-preis
 
 ### ★★
 
