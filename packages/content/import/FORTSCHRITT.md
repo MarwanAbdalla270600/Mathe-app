@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 949 übernommen · 239 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 957 übernommen · 231 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         28 |    49 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -138,15 +138,15 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 17: Flugreisen b)
-- [ ] S. 17: Teleskoplader b)
-- [ ] S. 19: Autobus a)
-- [ ] S. 19: Haunold b)
-- [ ] S. 20: Im Vergnügungspark a)
-- [ ] S. 21: Mondrakete Saturn V c)
+- [x] S. 17: Flugreisen b) → srdp-bhs-a-flugzeug-startbahn-weg-aus-geschwindigkeit
+- [x] S. 17: Teleskoplader b) → srdp-bhs-a-teleskoplader-weg-trapez-zuordnen
+- [x] S. 19: Autobus a) → srdp-bhs-a-autobus-bremsvorgang-nicht-zutreffend
+- [x] S. 19: Haunold b) → srdp-bhs-a-haunold-spaziergang-einholen-weg-zeit
+- [x] S. 20: Im Vergnügungspark a) → srdp-bhs-a-freifallturm-geschwindigkeit-hoehenfunktion
+- [x] S. 21: Mondrakete Saturn V c) → srdp-bhs-a-mondrakete-weg-flaeche-schaetzen
 - [ ] S. 22: Straßenrad-WM c)
-- [ ] S. 23: SchiLsfähre b)
-- [ ] S. 23: Bordcomputer c)
+- [x] S. 23: SchiLsfähre b) → srdp-bhs-a-schiffsfaehre-weg-zeit-aussagen
+- [x] S. 23: Bordcomputer c) → srdp-bhs-a-bordcomputer-geschwindigkeit-aussagen
 - [ ] S. 25: Steig- bzw. Sinkflug von Flugzeugen b)
 - [ ] S. 26: Straßenbahn (3) c)
 - [ ] S. 27: Kontrolle der Geschwindigkeit c)
