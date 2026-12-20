@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 367 übernommen · 848 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 378 übernommen · 837 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -24,7 +24,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
-| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          1 |    21 |
+| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          3 |    34 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
@@ -893,17 +893,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### T
 
 - [x] S. 4: Rampe – AHS-Matura 2021, Aufgabe 6 → srdp-ag-rampe-winkelfunktionen
-- [ ] S. 5: Winkel und Seiten von rechtwinkeligen Dreieck – AHS-Matura 2021, Aufgabe 6
-- [ ] S. 6: Treppe – AHS-Matura 2021, Aufgabe 6
-- [ ] S. 7: Berechnungen am Dreieck – AHS-Matura 2022, Aufgabe 5
-- [ ] S. 8: Intervalle – AHS-Matura 2022, Aufgabe 6
-- [ ] S. 9: Viereck – AHS-Matura 2022, Aufgabe 6
-- [ ] S. 10: Dreieck – AHS-Matura 2023, Aufgabe 6
-- [ ] S. 11: Einheitskreis – AHS-Matura 2024, Aufgabe 6
-- [ ] S. 11: Sinus und Cosinus – AHS-Matura 2024, Aufgabe 6
-- [ ] S. 12: Hochstein – AHS-Matura 2024, Aufgabe 6
-- [ ] S. 13: Sendemast – AHS-Matura 2025, Aufgabe 6
-- [ ] S. 14: Sinuswert eines Winkels – AHS-Matura 2026, Aufgabe 6
+- [x] S. 5: Winkel und Seiten von rechtwinkeligen Dreieck – AHS-Matura 2021, Aufgabe 6 → srdp-ag-winkel-und-seiten-rechtwinkeliges-dreieck
+- [x] S. 6: Treppe – AHS-Matura 2021, Aufgabe 6 → srdp-ag-treppe-steigungswinkel-grenzen
+- [x] S. 7: Berechnungen am Dreieck – AHS-Matura 2022, Aufgabe 5 → srdp-ag-berechnungen-am-dreieck-hoehe-zuordnen
+- [x] S. 8: Intervalle – AHS-Matura 2022, Aufgabe 6 → srdp-ag-intervalle-winkelfunktionen-vorzeichen
+- [x] S. 9: Viereck – AHS-Matura 2022, Aufgabe 6 → srdp-ag-viereck-winkelfunktion-trapez
+- [x] S. 10: Dreieck – AHS-Matura 2023, Aufgabe 6 → srdp-ag-dreieck-winkelfunktionen-seitenverhaeltnisse
+- [x] S. 11: Einheitskreis – AHS-Matura 2024, Aufgabe 6 → srdp-ag-einheitskreis-winkel-aus-sinus-und-vorzeichen
+- [x] S. 11: Sinus und Cosinus – AHS-Matura 2024, Aufgabe 6 → srdp-ag-sinus-und-cosinus-groesstes-intervall
+- [x] S. 12: Hochstein – AHS-Matura 2024, Aufgabe 6 → srdp-ag-hochstein-steigungswinkel
+- [x] S. 13: Sendemast – AHS-Matura 2025, Aufgabe 6 → srdp-ag-sendemast-strecke-aus-formel
+- [x] S. 14: Sinuswert eines Winkels – AHS-Matura 2026, Aufgabe 6 → srdp-ag-sinuswert-eines-winkels-symmetrie-einheitskreis
 
 ### ★
 
