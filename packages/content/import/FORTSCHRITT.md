@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 465 übernommen · 750 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 484 übernommen · 731 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -15,7 +15,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
-| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |          0 |    41 |
+| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         19 |    22 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
@@ -478,25 +478,25 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 5: Forellen
-- [ ] S. 5: Schilf
-- [ ] S. 5: Gartensauna
-- [ ] S. 6: Thermometer
-- [ ] S. 7: Ö6entlicher Verkehr in Wien
-- [ ] S. 8: Kondensator
-- [ ] S. 8: Rund um die Heizung
-- [ ] S. 8: Flüssigkeitsbehälter
-- [ ] S. 9: Elektrische Bauteile
-- [ ] S. 9: Sinkende Kugeln
-- [ ] S. 10: Waschmittel (1)
-- [ ] S. 11: Pilze
-- [ ] S. 12: Grafikkarte
-- [ ] S. 12: Fahrzeugtests (3)
-- [ ] S. 12: Streaming
-- [ ] S. 13: Smartphones (2)
-- [ ] S. 14: Brennofen
-- [ ] S. 14: Der Tee ist zu heiß
-- [ ] S. 15: Flugzeuge
+- [x] S. 5: Forellen → srdp-bhs-a-forellen-koerperlaenge-berechnen
+- [x] S. 5: Schilf → srdp-bhs-a-schilf-logistische-funktion-grenzwert
+- [x] S. 5: Gartensauna → srdp-bhs-a-gartensauna-anfangswert-und-grenze
+- [x] S. 6: Thermometer → srdp-bhs-a-thermometer-parameter-a-und-c
+- [x] S. 7: Ö6entlicher Verkehr in Wien → srdp-bhs-a-jahreskarten-parameter-a-berechnen
+- [x] S. 8: Kondensator → srdp-bhs-a-kondensator-zeitkonstante
+- [x] S. 8: Rund um die Heizung → srdp-bhs-a-heizung-raumtemperatur-lambda
+- [x] S. 8: Flüssigkeitsbehälter → srdp-bhs-a-fluessigkeitsbehaelter-loesung-deuten
+- [x] S. 9: Elektrische Bauteile → srdp-bhs-a-kondensatorspannung-asymptote-begruenden
+- [x] S. 9: Sinkende Kugeln → srdp-bhs-a-sinkende-kugeln-verschobene-funktion
+- [x] S. 10: Waschmittel (1) → srdp-bhs-a-waschmittel-verkaufszahl-ohne-werbung
+- [x] S. 11: Pilze → srdp-bhs-a-schleimpilz-zeitpunkt-flaeche
+- [x] S. 12: Grafikkarte → srdp-bhs-a-grafikkarte-temperatur-zeitpunkt
+- [x] S. 12: Fahrzeugtests (3) → srdp-bhs-a-elektroauto-beschleunigungszeit
+- [x] S. 12: Streaming → srdp-bhs-a-streaming-logistisch-parameter-c
+- [x] S. 13: Smartphones (2) → srdp-bhs-a-akku-ladestand-lambda-und-zeit
+- [x] S. 14: Brennofen → srdp-bhs-a-brennofen-temperatur-nach-stunden
+- [x] S. 14: Der Tee ist zu heiß → srdp-bhs-a-tee-abkuehlung-zeitkonstante
+- [x] S. 15: Flugzeuge → srdp-bhs-a-kerosinverbrauch-jahr-und-grenzwert
 
 ### ★★
 
