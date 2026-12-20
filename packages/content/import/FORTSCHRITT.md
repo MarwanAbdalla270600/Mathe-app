@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 792 übernommen · 423 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 792 übernommen · 421 offen · 3 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -22,7 +22,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         30 |     0 |
-| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         50 |     2 |
+| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         50 |     0 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         42 |     0 |
@@ -851,7 +851,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 57: Verkehrszeichen (B_261) – BHS-Matura (Aufgabenpool, B_261) · Lösung: Klausur → srdp-bhs-a-verkehrszeichen-cosinus-flaeche
 - [x] S. 58: Wasserskiwettbewerb (B_471) – BHS-Matura (Aufgabenpool, B_471) → srdp-bhs-a-wasserski-verschiebung-polynom
 - [x] S. 59: Wasserstand in einem Hafenbecken (B_085) – BHS-Matura (Aufgabenpool, B_085) → srdp-bhs-a-hafenbecken-parameter-deuten
-- [ ] S. 60: Ife World Run (B_022) – BHS-Matura (Aufgabenpool, B_022)
+- [ ] S. 60: Ife World Run (B_022) – BHS-Matura (Aufgabenpool, B_022) ⏸ zurückgestellt: Aufgabentext fehlt in der Übungssammlung (nur Lösungsschlüssel bzw. Kompetenzzuordnung abgedruckt)
 
 ### ★★★
 
@@ -859,7 +859,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 64: Freizeitpark (2_163) – AHS-Matura (Aufgabenpool, 2_163) · Lösung: Klausur → srdp-typ2-freizeitpark
 - [x] S. 65: Überlagerung von Schwingungen (2_038) – AHS-Matura (Aufgabenpool, 2_038) · Lösung: Klausur → srdp-fa-ueberlagerung-schwingungen-periode
 - [x] S. 66: Energieverbrauch (B_214) – BHS-Matura (Aufgabenpool, B_214) · Lösung: Klausur → srdp-bhs-a-energieverbrauch-sinus-als-cosinus
-- [ ] S. 67: Sightseeing in London (B_361) – BHS-Matura (Aufgabenpool, B_361)
+- [ ] S. 67: Sightseeing in London (B_361) – BHS-Matura (Aufgabenpool, B_361) ⏸ zurückgestellt: Aufgabentext fehlt in der Übungssammlung (nur Lösungsschlüssel bzw. Kompetenzzuordnung abgedruckt)
 
 ## Geometrie/Trigonometrie_allgemein
 
