@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 561 übernommen · 654 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 565 übernommen · 650 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -14,7 +14,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
-| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         11 |     4 |
+| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
@@ -469,10 +469,10 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★★
 
-- [ ] S. 27: Elektroautos (B_665)
-- [ ] S. 28: IT-Ausstattung (B_618)
-- [ ] S. 31: Keramik (B_595)
-- [ ] S. 32: Fahrräder (B_460)
+- [x] S. 27: Elektroautos (B_665) → srdp-bhs-b-elektroautos-ungleichungen-maximalgewinn
+- [x] S. 28: IT-Ausstattung (B_618) → srdp-bhs-b-pc-notebook-budget-minimalkosten
+- [x] S. 31: Keramik (B_595) → srdp-bhs-b-keramik-ungleichungen-maximale-kruege
+- [x] S. 32: Fahrräder (B_460) → srdp-bhs-b-fahrradverleih-ungleichungen
 
 ## Funktionen/Beschraenkte-und-logistische-Funktionen
 
