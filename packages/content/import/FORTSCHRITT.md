@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 517 übernommen · 698 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 533 übernommen · 682 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -18,7 +18,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
-| [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         11 |    16 |
+| [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
@@ -646,25 +646,25 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 10: Stricktuch a)
-- [ ] S. 11: Spiele a)
-- [ ] S. 12: Fotoausarbeitung b)
-- [ ] S. 13: Puzzles a)
-- [ ] S. 13: – b)
-- [ ] S. 15: Kartenhaus a)–b)
-- [ ] S. 16: Ressourcen a)
-- [ ] S. 17: Navigationsgeräte b)
-- [ ] S. 18: Würfel (2) b)
-- [ ] S. 19: Sitzreihen a)–c)
-- [ ] S. 20: Bienenwaben a)–b)
-- [ ] S. 20: Stadtlauf (1) d)
+- [x] S. 10: Stricktuch a) → srdp-bhs-a-schultertuch-maschen-reihen
+- [x] S. 11: Spiele a) → srdp-bhs-a-spielfiguren-stapelhoehe-arithmetisch
+- [x] S. 12: Fotoausarbeitung b) → srdp-bhs-a-wandbilder-breite-laenge-folgen
+- [x] S. 13: Puzzles a) → srdp-bhs-a-rundpuzzle-summenformel-parameter
+- [x] S. 13: – b) → srdp-bhs-a-puzzle-teilezahlen-geometrische-folge
+- [x] S. 15: Kartenhaus a)–b) → srdp-bhs-a-kartenhaus-zusatzkarten-stockwerke
+- [x] S. 16: Ressourcen a) → srdp-bhs-a-rohstoffverbrauch-geometrisch-arithmetisch
+- [x] S. 17: Navigationsgeräte b) → srdp-bhs-a-radarboxen-folge-binomial
+- [x] S. 18: Würfel (2) b) → srdp-bhs-a-wuerfeltreppe-ebenen-summe
+- [x] S. 19: Sitzreihen a)–c) → srdp-bhs-a-theater-sitzreihen-summe
+- [x] S. 20: Bienenwaben a)–b) → srdp-bhs-a-bienenwabe-ringe-zellen
+- [x] S. 20: Stadtlauf (1) d) → srdp-bhs-a-lauftraining-linear-exponentiell-vergleich
 
 ### ★★★
 
-- [ ] S. 22: Gewinnspiele b)
-- [ ] S. 23: Münzen (2) a)
-- [ ] S. 24: Seriationsmaterial a)–c)
-- [ ] S. 25: Klassische Gitarre a)–d)
+- [x] S. 22: Gewinnspiele b) → srdp-bhs-a-wuerfelmaximum-arithmetische-folge
+- [x] S. 23: Münzen (2) a) → srdp-bhs-a-muenzspiel-gewinnwahrscheinlichkeit-runde
+- [x] S. 24: Seriationsmaterial a)–c) → srdp-bhs-a-quadratplatten-geometrische-seitenlaengen
+- [x] S. 25: Klassische Gitarre a)–d) → srdp-bhs-a-gitarre-frequenzen-geometrische-folge
 
 ## Funktionen/Lineare-Funktion
 
