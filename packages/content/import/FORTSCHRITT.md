@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 140 übernommen · 1075 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 155 übernommen · 1060 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -12,7 +12,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |          0 |    77 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          2 |    66 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
-| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         15 |    51 |
+| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |          0 |    41 |
@@ -325,22 +325,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 13: Bestimmtes Integral a) → srdp-an-integral-abschnittsweise-linear
 - [x] S. 13: Bestimmen eines Koe@izienten a) → srdp-an-koeffizient-aus-integral
 - [x] S. 13: Bestimmtes Integral a) → srdp-an-integral-verschobene-funktion
-- [ ] S. 14: Bestimmtes Integral a)
-- [ ] S. 15: Flächeninhalt a)
-- [ ] S. 15: Integral a)
-- [ ] S. 16: Arbeit beim Verschieben eines Massestücks a)
-- [ ] S. 16: Integrationsregeln a)
-- [ ] S. 17: Bestimmte Integrale a)
+- [x] S. 14: Bestimmtes Integral a) → srdp-an-vorzeichen-bestimmter-integrale
+- [x] S. 15: Flächeninhalt a) → srdp-an-flaeche-ungerade-funktion
+- [x] S. 15: Integral a) → srdp-an-integral-linearitaet
+- [x] S. 16: Arbeit beim Verschieben eines Massestücks a) → srdp-an-arbeit-kraft-weg
+- [x] S. 16: Integrationsregeln a) → srdp-an-integrationsregeln-gleichungen
+- [x] S. 17: Bestimmte Integrale a) → srdp-an-bestimmte-integrale-flaechen
 - [ ] S. 17: Vergleich bestimmter Integrale a)
-- [ ] S. 19: Wasserzufluss a)
-- [ ] S. 19: Aussagen über bestimmte Integrale a)
-- [ ] S. 20: Zufluss und Abfluss a)
-- [ ] S. 21: Pilzsporen a)
-- [ ] S. 21: Bestimmte Integrale a)
-- [ ] S. 23: Flächeninhalt a)
-- [ ] S. 24: Integral und Flächeninhalt a)
-- [ ] S. 25: Flächeninhalt zwischen zwei Funktionsgraphen a)
-- [ ] S. 26: Geometrische Deutung der Summenregel a)
+- [x] S. 19: Wasserzufluss a) → srdp-an-wasserzufluss-linear
+- [x] S. 19: Aussagen über bestimmte Integrale a) → srdp-an-aussagen-bestimmte-integrale-graph
+- [x] S. 20: Zufluss und Abfluss a) → srdp-an-zufluss-und-abfluss-aussagen
+- [x] S. 21: Pilzsporen a) → srdp-an-pilzsporen-interpretation
+- [x] S. 21: Bestimmte Integrale a) → srdp-an-flaechen-quadratische-funktion-zuordnen
+- [x] S. 23: Flächeninhalt a) → srdp-an-flaecheninhalt-symmetrische-bereiche
+- [x] S. 24: Integral und Flächeninhalt a) → srdp-an-integral-und-flaecheninhalt-zuordnen
+- [x] S. 25: Flächeninhalt zwischen zwei Funktionsgraphen a) → srdp-an-flaeche-zwischen-graphen-stammfunktionen
+- [x] S. 26: Geometrische Deutung der Summenregel a) → srdp-an-summenregel-geometrisch
 - [ ] S. 26: Zeichnen eines Funktionsgraphen a)
 
 ### ★

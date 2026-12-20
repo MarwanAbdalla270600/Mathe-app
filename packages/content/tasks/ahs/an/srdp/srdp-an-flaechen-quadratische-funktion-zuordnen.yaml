@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-flaechen-quadratische-funktion-zuordnen
+version: 1
+status: review
+title: Bestimmte Integrale (Zuordnung)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir21b
+  - flaeche
+  - bestimmtes-integral
+parameters:
+  z1: { int: [-3, 0] }
+  w: { pick: [2, 3, 4] }
+  z2: '= z1 + w'
+  m: '= z1 + w / 2'
+  d1: { int: [1, 2] }
+  d2: { int: [1, 2] }
+  L: '= z1 - d1'
+  R: '= z2 + d2'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Der Graph der quadratischen Funktion $f$ ist eine nach oben offene Parabel. Er schneidet die $x$-Achse an den Stellen $x = [[z1]]$ und $x = [[z2]]$; die lokale Minimumstelle von $f$ liegt bei $x = [[num(m)]]$.
+
+      Ordnen Sie den vier Flächen jeweils den entsprechenden Ausdruck zur Berechnung ihres Flächeninhalts aus A bis F zu.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '(x-[[dot(z1)]])(x-[[dot(z2)]])', label: f }
+        xRange: [{ calc: 'z1 - 2.5' }, { calc: 'z2 + 2.5' }]
+        yRange: [{ calc: '-w^2 / 4 - 1' }, 5]
+        description: Nach oben offene Parabel mit Nullstellen [[z1]] und [[z2]] und Scheitel bei x = [[txt(m)]].
+    response:
+      kind: matching
+      left:
+        - {
+            id: '1',
+            text: 'Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[\,[[num(m)]]; [[R]]\,]$',
+          }
+        - {
+            id: '2',
+            text: 'Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[\,[[L]]; [[z2]]\,]$',
+          }
+        - {
+            id: '3',
+            text: 'Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[\,[[z1]]; [[z2]]\,]$',
+          }
+        - {
+            id: '4',
+            text: 'Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[\,[[num(m)]]; [[z2]]\,]$',
+          }
+      right:
+        - {
+            id: A,
+            text: '$-\int_{[[num(m)]]}^{[[z2]]} f(x)\,\mathrm{d}x + \int_{[[z2]]}^{[[R]]} f(x)\,\mathrm{d}x$',
+          }
+        - {
+            id: B,
+            text: '$\int_{[[L]]}^{[[z1]]} f(x)\,\mathrm{d}x - \int_{[[z1]]}^{[[z2]]} f(x)\,\mathrm{d}x$',
+          }
+        - { id: C, text: '$-2 \cdot \int_{[[num(m)]]}^{[[z2]]} f(x)\,\mathrm{d}x$' }
+        - { id: D, text: '$-\int_{[[num(m)]]}^{[[z2]]} f(x)\,\mathrm{d}x$' }
+        - {
+            id: E,
+            text: '$\int_{[[L]]}^{[[z1]]} f(x)\,\mathrm{d}x + \int_{[[z1]]}^{[[z2]]} f(x)\,\mathrm{d}x$',
+          }
+        - { id: F, text: '$\int_{[[L]]}^{[[num(m)]]} f(x)\,\mathrm{d}x$' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - Teilflächen unterhalb der $x$-Achse erhalten ein Minus; die Parabel ist symmetrisch zur Minimumstelle.
+    solution: Zwischen [[z1]] und [[z2]] liegt der Graph unterhalb der $x$-Achse (Integral negativ, daher Minus). Wegen der Symmetrie ist die Fläche von [[z1]] bis [[z2]] doppelt so groß wie die von [[txt(m)]] bis [[z2]].
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+    typicalMistakes:
+      - match: E
+        description: Teilfläche unter der $x$-Achse ohne Minus addiert.
+        hint: Dort ist das Integral negativ.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmte Integrale“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir21b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

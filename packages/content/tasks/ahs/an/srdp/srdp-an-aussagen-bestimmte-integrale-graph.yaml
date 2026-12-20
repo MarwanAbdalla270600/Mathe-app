@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-aussagen-bestimmte-integrale-graph
+version: 1
+status: review
+title: Aussagen über bestimmte Integrale
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir19b
+  - bestimmtes-integral
+parameters:
+  k: { pick: [0.08, 0.09, 0.1] }
+  s: { pick: [f, g, h] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      In der Abbildung ist der Graph der Funktion $[[s]]$ im Intervall $[0; 6]$ dargestellt. Er schneidet die $x$-Achse bei 0, 4 und 6.
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[dot(k)]]x^2(x-4)(x-6)', label: '[[s]]' }
+        xRange: [0, 6.3]
+        yRange: [-3, 5]
+        description: Graph von [[s]] – oberhalb der x-Achse zwischen 0 und 4 (Hochpunkt etwa bei x = 2,6 mit Wert um 3), unterhalb zwischen 4 und 6 (Tiefpunkt etwa bei x = 5,1), danach wieder steigend.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '$\int_0^4 [[s]](x)\,\mathrm{d}x > \int_0^5 [[s]](x)\,\mathrm{d}x$' }
+        - { id: R2, text: '$\int_3^4 [[s]](x)\,\mathrm{d}x > \int_4^5 [[s]](x)\,\mathrm{d}x$' }
+        - { id: R3, text: '$\int_0^6 [[s]](x)\,\mathrm{d}x > 0$' }
+        - { id: R4, text: '$\int_0^5 [[s]](x)\,\mathrm{d}x > \int_0^6 [[s]](x)\,\mathrm{d}x$' }
+        - { id: F1, text: '$\int_0^6 [[s]](x)\,\mathrm{d}x > \int_0^4 [[s]](x)\,\mathrm{d}x$' }
+        - { id: F2, text: '$\int_0^4 [[s]](x)\,\mathrm{d}x = 0$' }
+        - { id: F3, text: '$\int_4^6 [[s]](x)\,\mathrm{d}x > 0$' }
+        - { id: F4, text: '$\int_5^6 [[s]](x)\,\mathrm{d}x > 0$' }
+        - { id: F5, text: '$\int_0^6 [[s]](x)\,\mathrm{d}x > \int_0^5 [[s]](x)\,\mathrm{d}x$' }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - Zwischen 4 und 6 ist $[[s]](x) < 0$ – Integrale über Teile dieses Intervalls sind negativ.
+    solution: 'Mit $[[s]] > 0$ auf $(0; 4)$ und $[[s]] < 0$ auf $(4; 6)$: $\int_0^4 [[s]] > \int_0^5 [[s]] > \int_0^6 [[s]]$, $\int_3^4 [[s]] > 0 > \int_4^5 [[s]]$; laut Graph ist die Fläche zwischen 0 und 4 größer als die zwischen 4 und 6, daher $\int_0^6 [[s]] > 0$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Fläche unterhalb der $x$-Achse positiv gezählt.
+        hint: Zwischen 4 und 6 wird das Integral kleiner.
+      - match: F2
+        description: Integral mit Funktionswert an der Grenze verwechselt.
+        hint: $[[s]](4) = 0$, aber die Fläche bis 4 ist positiv.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Aussagen über bestimmte Integrale“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir19b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

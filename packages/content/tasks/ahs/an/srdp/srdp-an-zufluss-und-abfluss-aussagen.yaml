@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-zufluss-und-abfluss-aussagen
+version: 1
+status: review
+title: Zufluss und Abfluss
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir20a
+  - bestimmtes-integral
+  - aenderungsrate
+parameters:
+  c: { pick: [0.15, 0.3, 0.375, 0.45, 0.6] }
+  p: '= round(6.66667 * c, 2)'
+  q: '= round(42.66667 * c, 2)'
+  d: { int: [1, 4] }
+  v0: '= ceil(q - p) + d'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Die Flüssigkeitsmenge in einem bestimmten Gefäß ändert sich durch Zufluss und Abfluss. Die reelle Funktion $r$ ordnet jedem Zeitpunkt $t \in [0; 6]$ die momentane Änderungsrate $r(t)$ der Flüssigkeitsmenge in diesem Gefäß zu ($t$ in h, $r(t)$ in L/h). Es gilt $r(t) > 0$ für $0 < t < 2$ und $r(t) < 0$ für $2 < t < 6$ sowie
+
+      $\int_0^2 r(t)\,\mathrm{d}t = [[num(p)]]$ und $\int_2^6 r(t)\,\mathrm{d}t = -[[num(q)]]$.
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[dot(c)]]x(x-2)(x-6)', label: r }
+        xRange: [0, 6]
+        yRange: [{ calc: '-ceil(c * 17)' }, { calc: 'ceil(c * 6) + 1' }]
+        yLabel: r(t) in L/h
+        description: Graph von r – positiv zwischen 0 und 2, negativ zwischen 2 und 6, Nullstellen bei 0, 2 und 6.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - {
+            id: R1,
+            text: 'Es ist möglich, dass sich zum Zeitpunkt $t = 0$ genau [[v0]] L Flüssigkeit im Gefäß befinden.',
+          }
+        - { id: R2, text: 'Zum Zeitpunkt $t = 2$ ist die Flüssigkeitsmenge im Gefäß am größten.' }
+        - {
+            id: R3,
+            text: 'Zum Zeitpunkt $t = 6$ befinden sich um [[txt(q - p)]] L weniger Flüssigkeit im Gefäß als zum Zeitpunkt $t = 0$.',
+          }
+        - {
+            id: F1,
+            text: 'Zum Zeitpunkt $t = 2$ befinden sich genau [[txt(p)]] L Flüssigkeit im Gefäß.',
+          }
+        - {
+            id: F2,
+            text: 'Zum Zeitpunkt $t = 4$ befindet sich weniger Flüssigkeit im Gefäß als zum Zeitpunkt $t = 6$.',
+          }
+        - {
+            id: F3,
+            text: 'Zum Zeitpunkt $t = 6$ befinden sich um [[txt(q)]] L weniger Flüssigkeit im Gefäß als zum Zeitpunkt $t = 0$.',
+          }
+        - { id: F4, text: 'Zum Zeitpunkt $t = 4$ ist die Flüssigkeitsmenge im Gefäß am kleinsten.' }
+        - {
+            id: F5,
+            text: 'Es ist möglich, dass sich zum Zeitpunkt $t = 0$ genau [[txt(floor(q - p - 0.01))]] L Flüssigkeit im Gefäß befinden.',
+          }
+      correct: [R1, R2, R3]
+    points: 1
+    hints:
+      - Solange $r(t) > 0$ ist, nimmt die Menge zu; solange $r(t) < 0$ ist, nimmt sie ab.
+    solution: Bis $t = 2$ nimmt die Menge um [[txt(p)]] L zu, danach bis $t = 6$ um [[txt(q)]] L ab – Maximum bei $t = 2$, insgesamt Abnahme um [[txt(q - p)]] L. Damit die Menge nie negativ wird, müssen zu Beginn mindestens [[txt(q - p)]] L vorhanden sein.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Zunahme mit vorhandener Menge verwechselt.
+        hint: Das Integral gibt nur die Änderung an, nicht den Bestand.
+      - match: F4
+        description: Minimum der Änderungsrate mit Minimum der Menge verwechselt.
+        hint: Bei $t = 4$ nimmt die Menge am schnellsten ab – sie nimmt aber bis $t = 6$ weiter ab.
+      - match: F5
+        description: Übersehen, dass die Menge nicht negativ werden kann.
+        hint: Bis $t = 6$ fließen insgesamt [[txt(q - p)]] L mehr ab als zu.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Zufluss und Abfluss“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir20a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

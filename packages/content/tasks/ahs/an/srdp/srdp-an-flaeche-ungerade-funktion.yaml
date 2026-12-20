@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-flaeche-ungerade-funktion
+version: 1
+status: review
+title: Flächeninhalt
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir15a
+  - flaeche
+  - bestimmtes-integral
+parameters:
+  m: { pick: [4, 8, 2, 6] }
+  k: { int: [1, 3] }
+  u: { int: [1, 3] }
+  A: '= 2 * (k * u^2 / 2 - u^4 / (4 * m))'
+constraints:
+  - u^2 < k * m && 2 * u^2 <= 3 * k * m
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Abgebildet ist ein Ausschnitt des Graphen der Polynomfunktion $f$ mit $f(x) = -\frac{x^3}{[[m]]} + [[coef(k)]]x$. Die Fläche zwischen dem Graphen der Funktion $f$ und der $x$-Achse im Intervall $[-[[u]]; [[u]]]$ ist markiert.
+
+      Kreuzen Sie den Inhalt der markierten Fläche an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '-x^3/[[m]]+[[k]]x', label: f, fill: [{ calc: -u }, { calc: u }] }
+        xRange: [{ calc: '-sqrt(k * m) - 1' }, { calc: 'sqrt(k * m) + 1' }]
+        yRange: [-5, 5]
+        description: Punktsymmetrischer Graph von f durch den Ursprung; markiert ist die Fläche zwischen Graph und x-Achse von −[[u]] bis [[u]] (links unterhalb, rechts oberhalb der x-Achse).
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '$[[num(A, 3)]]$' }
+        - { id: B, text: '$0$' }
+        - { id: C, text: '$[[num(A / 2, 3)]]$' }
+        - { id: D, text: '$[[num(2 * (k * u^2 - 3 * u^4 / m), 3)]]$' }
+      correct: [A]
+    points: 1
+    hints:
+      - Die Fläche unterhalb der $x$-Achse muss positiv gezählt werden. Nutzen Sie die Symmetrie.
+    solution: $A = 2 \cdot \int_0^{[[u]]} \left(-\frac{x^3}{[[m]]} + [[coef(k)]]x\right)\mathrm{d}x = 2 \cdot \left(-\frac{[[u^4]]}{[[4 * m]]} + \frac{[[k * u^2]]}{2}\right) = [[num(A, 3)]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Über das ganze Intervall integriert – die Teilflächen heben sich auf.
+        hint: Flächeninhalte sind immer positiv; teilen Sie bei der Nullstelle 0.
+      - match: C
+        description: Nur die Fläche rechts der $y$-Achse berechnet.
+        hint: Es sind zwei gleich große Flächenstücke.
+      - match: D
+        description: Differenziert statt integriert.
+        hint: Eine Stammfunktion von $x^3$ ist $\frac{x^4}{4}$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Flächeninhalt“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir15a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

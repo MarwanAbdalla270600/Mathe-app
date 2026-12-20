@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-integral-und-flaecheninhalt-zuordnen
+version: 1
+status: review
+title: Integral und Flächeninhalt
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir24a
+  - flaeche
+  - bestimmtes-integral
+parameters:
+  A1: { int: [5, 30] }
+  A2: { int: [20, 60] }
+  A3: { int: [1, 9] }
+  K: { pick: [50, 100, 200] }
+constraints:
+  - A2 > A1 + A3 && A1 != A3
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Der Graph der Funktion $f$ schneidet die $x$-Achse an den Stellen $0 < a < b < c$. Zwischen 0 und $a$ sowie zwischen $b$ und $c$ verläuft er oberhalb, zwischen $a$ und $b$ unterhalb der $x$-Achse. Er schließt mit der $x$-Achse drei Bereiche mit den Flächeninhalten $A_1 = [[A1]]$ (zwischen 0 und $a$), $A_2 = [[A2]]$ (zwischen $a$ und $b$) sowie $A_3 = [[A3]]$ (zwischen $b$ und $c$) ein.
+
+      Ordnen Sie den vier Ausdrücken jeweils den zugehörigen Wert aus A bis F zu.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: '$\int_0^c f(x)\,\mathrm{d}x$' }
+        - { id: '2', text: '$\int_0^a f(x)\,\mathrm{d}x + \int_a^b f(x)\,\mathrm{d}x$' }
+        - {
+            id: '3',
+            text: '$\int_0^a f(x)\,\mathrm{d}x - \int_a^b f(x)\,\mathrm{d}x + \int_b^c f(x)\,\mathrm{d}x$',
+          }
+        - { id: '4', text: '$\int_a^c f(x)\,\mathrm{d}x + [[K]]$' }
+      right:
+        - { id: A, text: '$[[A1 - A2 + A3]]$' }
+        - { id: B, text: '$[[A1 - A2]]$' }
+        - { id: C, text: '$[[A1 + A2 + A3]]$' }
+        - { id: D, text: '$[[K - A2 + A3]]$' }
+        - { id: E, text: '$[[A1 + A2 - A3]]$' }
+        - { id: F, text: '$[[K + A2 + A3]]$' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - Für das Integral zählen Flächen unterhalb der $x$-Achse negativ; $-\int_a^b f(x)\,\mathrm{d}x = +A_2$.
+    solution: $\int_0^c f = [[A1]] - [[A2]] + [[A3]] = [[A1 - A2 + A3]]$; $\int_0^b f = [[A1 - A2]]$; $\int_0^a f - \int_a^b f + \int_b^c f = [[A1]] + [[A2]] + [[A3]] = [[A1 + A2 + A3]]$; $\int_a^c f + [[K]] = -[[A2]] + [[A3]] + [[K]] = [[K - A2 + A3]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+    typicalMistakes:
+      - match: F
+        description: Fläche unterhalb der $x$-Achse positiv gezählt.
+        hint: $\int_a^b f(x)\,\mathrm{d}x = -[[A2]]$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Integral und Flächeninhalt“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir24a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

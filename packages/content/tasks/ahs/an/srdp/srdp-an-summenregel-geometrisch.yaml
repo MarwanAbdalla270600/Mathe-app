@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-summenregel-geometrisch
+version: 1
+status: review
+title: Geometrische Deutung der Summenregel
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir26a
+  - flaeche
+  - integrationsregeln
+parameters:
+  k: { int: [1, 6] }
+  s: { pick: [{ f: f, g: g }, { f: p, g: q }, { f: u, g: v }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Gegeben sind die Polynomfunktionen $[[s.f]]$ und $[[s.g]]$ mit $[[s.g]](x) = [[s.f]](x) + [[k]]$ und $[[s.f]](x) > 0$ für $x \in [a; b]$. Die Fläche zwischen dem Graphen von $[[s.g]]$ und der $x$-Achse im Intervall $[a; b]$ teilt sich in eine Teilfläche mit dem Inhalt $A = \int_a^b [[s.f]](x)\,\mathrm{d}x$ und eine Teilfläche mit dem Inhalt $B = \int_a^b [[k]]\,\mathrm{d}x$.
+
+      Kreuzen Sie die zutreffende Beschreibung der Teilfläche mit dem Inhalt $A$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - {
+            id: R1,
+            text: 'die Fläche zwischen dem Graphen von $[[s.g]]$ und der Geraden $y = [[k]]$ im Intervall $[a; b]$',
+          }
+        - {
+            id: R2,
+            text: 'der Teil der Fläche unter dem Graphen von $[[s.g]]$, der im Intervall $[a; b]$ oberhalb der Geraden $y = [[k]]$ liegt',
+          }
+        - {
+            id: F1,
+            text: 'das Rechteck mit den Seitenlängen $b - a$ und [[k]] unter der Geraden $y = [[k]]$',
+          }
+        - {
+            id: F2,
+            text: 'die gesamte Fläche zwischen dem Graphen von $[[s.g]]$ und der $x$-Achse im Intervall $[a; b]$',
+          }
+        - {
+            id: F3,
+            text: 'die Fläche zwischen dem Graphen von $[[s.g]]$ und der Geraden $y = [[2 * k]]$ im Intervall $[a; b]$',
+          }
+        - {
+            id: F4,
+            text: 'die Fläche zwischen der Geraden $y = [[k]]$ und der $x$-Achse im Intervall $[a; [[k]]]$',
+          }
+      correct: [R1, R2]
+    points: 1
+    hints:
+      - $B = [[k]] \cdot (b - a)$ ist ein Rechteck der Höhe [[k]].
+    solution: Der Graph von $[[s.g]]$ liegt um [[k]] über dem von $[[s.f]]$. Das Rechteck der Höhe [[k]] hat den Inhalt $B$; darüber, bis zum Graphen von $[[s.g]]$, liegt die Teilfläche mit dem Inhalt $A$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Teilflächen $A$ und $B$ verwechselt.
+        hint: Das Rechteck gehört zu $\int_a^b [[k]]\,\mathrm{d}x$.
+      - match: F2
+        description: Gesamtfläche $A + B$ gewählt.
+        hint: $A$ ist nur ein Teil der Fläche unter $[[s.g]]$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Geometrische Deutung der Summenregel“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir26a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

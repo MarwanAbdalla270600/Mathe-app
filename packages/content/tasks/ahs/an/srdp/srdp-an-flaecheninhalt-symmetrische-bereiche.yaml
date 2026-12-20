@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-flaecheninhalt-symmetrische-bereiche
+version: 1
+status: review
+title: Flächeninhalt (symmetrisch)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir23a
+  - flaeche
+  - bestimmtes-integral
+parameters:
+  z: { int: [2, 6] }
+  s: { pick: [f, g, h] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Der Graph der Funktion $[[s]]\colon \mathbb{R} \to \mathbb{R}$ hat die Nullstellen $-[[z]]$, 0 und $[[z]]$. Zwischen $-[[z]]$ und 0 verläuft er unterhalb, zwischen 0 und $[[z]]$ oberhalb der $x$-Achse. Die Flächeninhalte der beiden markierten Bereiche zwischen Graph und $x$-Achse sind gleich groß.
+
+      Kreuzen Sie die beiden Ausdrücke an, mit denen der Flächeninhalt des gesamten markierten Bereichs berechnet werden kann.
+    figures:
+      - kind: function
+        functions:
+          - {
+              expr: '-x(x-[[z]])(x+[[z]])/[[dot(z^3 / 8, 4)]]',
+              label: '[[s]]',
+              fill: [{ calc: -z }, { calc: z }],
+            }
+        xRange: [{ calc: '-z - 1.5' }, { calc: 'z + 1.5' }]
+        yRange: [-4, 4]
+        description: Punktsymmetrischer Graph mit Nullstellen −[[z]], 0 und [[z]]; links unterhalb, rechts oberhalb der x-Achse gleich große markierte Flächen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '$2 \cdot \int_0^{[[z]]} [[s]](x)\,\mathrm{d}x$' }
+        - {
+            id: R2,
+            text: '$\int_0^{[[z]]} [[s]](x)\,\mathrm{d}x - \int_{-[[z]]}^0 [[s]](x)\,\mathrm{d}x$',
+          }
+        - { id: R3, text: '$-2 \cdot \int_{-[[z]]}^0 [[s]](x)\,\mathrm{d}x$' }
+        - { id: F1, text: '$2 \cdot \int_{-[[z]]}^0 [[s]](x)\,\mathrm{d}x$' }
+        - {
+            id: F2,
+            text: '$\int_{-[[z]]}^0 [[s]](x)\,\mathrm{d}x - \int_0^{[[z]]} [[s]](x)\,\mathrm{d}x$',
+          }
+        - { id: F3, text: '$\left|\int_{-[[z]]}^{[[z]]} [[s]](x)\,\mathrm{d}x\right|$' }
+        - { id: F4, text: '$\int_{-[[z]]}^{[[z]]} [[s]](x)\,\mathrm{d}x$' }
+      correct: [R1, R2, R3]
+    points: 1
+    hints:
+      - $\int_{-[[z]]}^0 [[s]](x)\,\mathrm{d}x$ ist negativ.
+    solution: Der linke Bereich liefert ein negatives Integral; der Flächeninhalt ist $\int_0^{[[z]]} [[s]] - \int_{-[[z]]}^0 [[s]] = 2\int_0^{[[z]]} [[s]] = -2\int_{-[[z]]}^0 [[s]]$. Über $[-[[z]]; [[z]]]$ heben sich die Integrale auf (Wert 0).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Negatives Integral als Flächeninhalt verwendet.
+        hint: Dieser Ausdruck ist negativ.
+      - match: F3
+        description: Über die Nullstelle hinweg integriert.
+        hint: Die beiden Teilintegrale heben sich zu 0 auf.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Flächeninhalt“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir23a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

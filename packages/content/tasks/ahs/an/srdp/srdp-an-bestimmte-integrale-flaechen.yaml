@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-bestimmte-integrale-flaechen
+version: 1
+status: review
+title: Bestimmte Integrale
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir17a
+  - bestimmtes-integral
+  - flaeche
+parameters:
+  k: { pick: [0.1, 0.15, 0.2, 0.25, 0.3, 0.12, 0.18] }
+  A1: '= round(1.88333 * k, 2)'
+  A2: '= round(7.73333 * k, 2)'
+  A3: '= round(16.26667 * k, 2)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Nachstehend ist der Graph einer Polynomfunktion $f$ mit den Nullstellen $x_1 = -1$, $x_2 = 0$, $x_3 = 2$ und $x_4 = 4$ dargestellt. Für die gekennzeichneten Flächeninhalte gilt: $A_1 = [[num(A1)]]$, $A_2 = [[num(A2)]]$ und $A_3 = [[num(A3)]]$.
+
+      Kreuzen Sie die beiden Gleichungen an, die wahre Aussagen sind.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '-[[dot(k)]](x+1)x(x-2)(x-4)', label: f, fill: [-1, 4] }
+        xRange: [-1.5, 4.5]
+        yRange: [{ calc: '-3 * k * 4' }, { calc: '10 * k * 4' }]
+        description: Graph von f mit Nullstellen −1, 0, 2 und 4. Zwischen −1 und 0 liegt die Fläche A1 oberhalb, zwischen 0 und 2 die Fläche A2 unterhalb, zwischen 2 und 4 die Fläche A3 oberhalb der x-Achse.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '$\int_0^4 f(x)\,\mathrm{d}x = [[num(A3 - A2)]]$' }
+        - { id: R2, text: '$\int_2^4 f(x)\,\mathrm{d}x = [[num(A3)]]$' }
+        - { id: R3, text: '$\int_{-1}^4 f(x)\,\mathrm{d}x = [[num(A1 - A2 + A3)]]$' }
+        - { id: R4, text: '$\int_{-1}^2 f(x)\,\mathrm{d}x = [[num(A1 - A2)]]$' }
+        - { id: F1, text: '$\int_{-1}^2 f(x)\,\mathrm{d}x = [[num(A1 + A2)]]$' }
+        - { id: F2, text: '$\int_{-1}^4 f(x)\,\mathrm{d}x = [[num(A1 + A2 + A3)]]$' }
+        - { id: F3, text: '$\int_0^2 f(x)\,\mathrm{d}x = [[num(A2)]]$' }
+        - { id: F4, text: '$\int_0^4 f(x)\,\mathrm{d}x = [[num(A2 + A3)]]$' }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - Zwischen 0 und 2 verläuft der Graph unterhalb der $x$-Achse.
+    solution: $\int_{-1}^2 = A_1 - A_2$, $\int_0^4 = -A_2 + A_3$, $\int_{-1}^4 = A_1 - A_2 + A_3$, $\int_0^2 = -A_2$, $\int_2^4 = A_3$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F3
+        description: Fläche unterhalb der $x$-Achse als positives Integral angegeben.
+        hint: Dort ist $f(x) < 0$, das Integral ist negativ.
+      - match: F2
+        description: Flächeninhalte addiert statt orientiert gerechnet.
+        hint: $A_2$ liegt unterhalb der Achse und wird abgezogen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmte Integrale“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir17a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

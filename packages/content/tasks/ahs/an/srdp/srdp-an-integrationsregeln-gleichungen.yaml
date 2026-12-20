@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-integrationsregeln-gleichungen
+version: 1
+status: review
+title: Integrationsregeln
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir16b
+  - integrationsregeln
+  - bestimmtes-integral
+parameters:
+  k: { int: [2, 9] }
+  s: { pick: [f, g, h] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Zwei der nachstehend angeführten Gleichungen sind für alle Polynomfunktionen $[[s]]$ und bei beliebiger Wahl der Integrationsgrenzen $a$ und $b$ (mit $a < b$) richtig.
+
+      Kreuzen Sie die beiden zutreffenden Gleichungen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - {
+            id: R1,
+            text: '$\int_a^b ([[s]](x) + x)\,\mathrm{d}x = \int_a^b [[s]](x)\,\mathrm{d}x + \int_a^b x\,\mathrm{d}x$',
+          }
+        - {
+            id: R2,
+            text: '$\int_a^b ([[k]] \cdot [[s]](x))\,\mathrm{d}x = [[k]] \cdot \int_a^b [[s]](x)\,\mathrm{d}x$',
+          }
+        - {
+            id: R3,
+            text: '$\int_a^b ([[s]](x) + [[k]])\,\mathrm{d}x = \int_a^b [[s]](x)\,\mathrm{d}x + [[k]] \cdot (b - a)$',
+          }
+        - {
+            id: F1,
+            text: '$\int_a^b [[s]]([[k]] \cdot x)\,\mathrm{d}x = \frac{1}{[[k]]} \cdot \int_a^b [[s]](x)\,\mathrm{d}x$',
+          }
+        - {
+            id: F2,
+            text: '$\int_a^b (1 - [[s]](x))\,\mathrm{d}x = x - \int_a^b [[s]](x)\,\mathrm{d}x$',
+          }
+        - {
+            id: F3,
+            text: '$\int_a^b ([[s]](x) + [[k]])\,\mathrm{d}x = \int_a^b [[s]](x)\,\mathrm{d}x + [[k]]$',
+          }
+        - {
+            id: F4,
+            text: '$\int_a^b (x \cdot [[s]](x))\,\mathrm{d}x = \int_a^b x\,\mathrm{d}x \cdot \int_a^b [[s]](x)\,\mathrm{d}x$',
+          }
+        - {
+            id: F5,
+            text: '$\int_a^b ([[k]] \cdot [[s]](x))\,\mathrm{d}x = [[k]] + \int_a^b [[s]](x)\,\mathrm{d}x$',
+          }
+      correct: [R1, R2, R3]
+    points: 1
+    hints:
+      - Erlaubt sind Summenregel und das Herausziehen konstanter Faktoren.
+    solution: Summenregel und Faktorregel gelten; $\int_a^b [[k]]\,\mathrm{d}x = [[k]](b - a)$. Für Produkte zweier Funktionen und verkettete Funktionen gibt es keine solchen einfachen Regeln.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F3
+        description: Konstante nicht integriert.
+        hint: $\int_a^b [[k]]\,\mathrm{d}x = [[k]] \cdot (b - a)$.
+      - match: F4
+        description: Produktregel fürs Integrieren erfunden.
+        hint: Das Integral eines Produkts ist nicht das Produkt der Integrale.
+      - match: F2
+        description: Stammfunktion statt Integralwert geschrieben.
+        hint: Ein bestimmtes Integral ist eine Zahl; $\int_a^b 1\,\mathrm{d}x = b - a$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Integrationsregeln“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir16b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

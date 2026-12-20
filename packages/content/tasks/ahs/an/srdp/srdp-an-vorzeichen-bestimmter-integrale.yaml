@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-vorzeichen-bestimmter-integrale
+version: 1
+status: review
+title: Bestimmtes Integral (Vorzeichen)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir14a
+  - bestimmtes-integral
+  - flaeche
+parameters:
+  A4: { range: [0.2, 0.8], step: 0.1 }
+  d3: { range: [0.3, 1.5], step: 0.1 }
+  d2: { range: [0.5, 2], step: 0.1 }
+  d1: { range: [0.5, 3], step: 0.1 }
+  A3: '= A4 + d3'
+  A2: '= A3 + d2'
+  A1: '= A2 + d1'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Der Graph einer Funktion $f$ schneidet die $x$-Achse in einem gewissen Bereich an den Stellen $a < b < c < d < e$. Zwischen diesen Stellen schließt der Graph mit der $x$-Achse Flächenstücke mit den Inhalten $A_1 = [[num(A1)]]$ (zwischen $a$ und $b$, oberhalb der $x$-Achse), $A_2 = [[num(A2)]]$ (zwischen $b$ und $c$, unterhalb), $A_3 = [[num(A3)]]$ (zwischen $c$ und $d$, oberhalb) und $A_4 = [[num(A4)]]$ (zwischen $d$ und $e$, unterhalb) ein.
+
+      Kreuzen Sie die beiden bestimmten Integrale an, deren Wert größer als 0 ist.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '$\int_a^c f(x)\,\mathrm{d}x$' }
+        - { id: R2, text: '$\int_a^b f(x)\,\mathrm{d}x$' }
+        - { id: R3, text: '$\int_c^e f(x)\,\mathrm{d}x$' }
+        - { id: R4, text: '$\int_a^e f(x)\,\mathrm{d}x$' }
+        - { id: F1, text: '$\int_b^c f(x)\,\mathrm{d}x$' }
+        - { id: F2, text: '$\int_b^d f(x)\,\mathrm{d}x$' }
+        - { id: F3, text: '$\int_d^e f(x)\,\mathrm{d}x$' }
+        - { id: F4, text: '$\int_b^e f(x)\,\mathrm{d}x$' }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - Flächen unterhalb der $x$-Achse tragen negativ zum Integral bei.
+    solution: |-
+      $\int_a^b = [[num(A1)]]$, $\int_a^c = [[num(A1)]] - [[num(A2)]] = [[num(A1 - A2)]]$, $\int_c^e = [[num(A3)]] - [[num(A4)]] = [[num(A3 - A4)]]$, $\int_a^e = [[num(A1 - A2 + A3 - A4)]]$ sind positiv; $\int_b^c = -[[num(A2)]]$, $\int_b^d = [[num(A3 - A2)]]$, $\int_d^e = -[[num(A4)]]$, $\int_b^e = [[num(A3 - A2 - A4)]]$ sind negativ.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F2
+        description: Flächeninhalte addiert statt orientiert gerechnet.
+        hint: Zwischen $b$ und $c$ liegt der Graph unterhalb der Achse – das zählt negativ.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmtes Integral“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir14a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
