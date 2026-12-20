@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 674 übernommen · 541 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 679 übernommen · 536 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -33,7 +33,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         63 |     5 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         68 |     0 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         33 |     0 |
 
 ## Analysis/Aenderungsmasse
@@ -1535,14 +1535,14 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 42: Kartenspiel (A_304) → srdp-bhs-a-kartenspiel-zauber
 - [x] S. 43: Öffentlicher Verkehr in Wien (B_515) → srdp-bhs-b-fahrkartenkontrolle
 - [x] S. 44: Kinderlieder (B_511) → srdp-bhs-b-kinderlieder
-- [ ] S. 45: Flughafen (B_506)
-- [ ] S. 46: Glücksspiel (A_282)
+- [x] S. 45: Flughafen (B_506) → srdp-bhs-a-flughafen-gepaeck-zielort
+- [x] S. 46: Glücksspiel (A_282) → srdp-bhs-a-gefaess-kugeln-mit-zuruecklegen
 
 ### ★★★
 
-- [ ] S. 48: Spielwürfel (2_156)
-- [ ] S. 49: Würfelspiel (2_120)
-- [ ] S. 50: Kartenspiele (A_370)
+- [x] S. 48: Spielwürfel (2_156) → srdp-bhs-a-pasch-wuerfe-in-folge
+- [x] S. 49: Würfelspiel (2_120) → srdp-bhs-a-fuenf-wuerfel-grande-fullhouse
+- [x] S. 50: Kartenspiele (A_370) → srdp-bhs-a-kartenspiel-asse-herz
 - [x] S. 52: Gewinnspiele (B_599) → srdp-bhs-b-gewinnspiel-zwei-wuerfe
 - [x] S. 53: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
 - [x] S. 54: Münzen (2) (B_493) → srdp-bhs-b-geldboerse-zwei-muenzen-ziehen
