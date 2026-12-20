@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 761 übernommen · 454 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 770 übernommen · 445 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -22,7 +22,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         30 |     0 |
-| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
+| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         28 |    24 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         42 |     0 |
@@ -820,18 +820,18 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 26: BMX-Bahn (B_497) – BHS-Matura (Aufgabenpool, B_497)
-- [ ] S. 27: Blutdruck (B_448) – BHS-Matura (Aufgabenpool, B_448)
-- [ ] S. 28: Riesenräder (B_311) – BHS-Matura (Aufgabenpool, B_311) · Lösung: Klausur
+- [x] S. 26: BMX-Bahn (B_497) – BHS-Matura (Aufgabenpool, B_497) → srdp-bhs-a-bmx-bahn-hangabtriebskraft
+- [x] S. 27: Blutdruck (B_448) – BHS-Matura (Aufgabenpool, B_448) → srdp-bhs-a-blutdruck-sinus-parameter
+- [x] S. 28: Riesenräder (B_311) – BHS-Matura (Aufgabenpool, B_311) · Lösung: Klausur → srdp-bhs-a-riesenrad-sinus-parameter
 
 ### ★★
 
-- [ ] S. 31: Atemstromstärke (2_112) – AHS-Matura (Aufgabenpool, 2_112)
-- [ ] S. 32: Baumhaus (A_116) – BHS-Matura (Aufgabenpool, A_116)
-- [ ] S. 34: Geschwindigkeitskontrolle (A_021) – BHS-Matura (Aufgabenpool, A_021)
-- [ ] S. 35: Minigolf (1) (A_373) – BHS-Matura (Aufgabenpool, A_373)
-- [ ] S. 36: Atemvolumen (B_343) – BHS-Matura (Aufgabenpool, B_343)
-- [ ] S. 37: Attersee (B_524) – BHS-Matura (Aufgabenpool, B_524)
+- [x] S. 31: Atemstromstärke (2_112) – AHS-Matura (Aufgabenpool, 2_112) → srdp-fa-atemstromstaerke-extremstelle
+- [x] S. 32: Baumhaus (A_116) – BHS-Matura (Aufgabenpool, A_116) → srdp-bhs-a-baumhaus-cosinus-einheitskreis
+- [x] S. 34: Geschwindigkeitskontrolle (A_021) – BHS-Matura (Aufgabenpool, A_021) → srdp-bhs-a-laserpistole-messabweichung
+- [x] S. 35: Minigolf (1) (A_373) – BHS-Matura (Aufgabenpool, A_373) → srdp-bhs-a-minigolf-cosinus-hindernis
+- [x] S. 36: Atemvolumen (B_343) – BHS-Matura (Aufgabenpool, B_343) → srdp-bhs-a-atemvolumen-sinus-parameter
+- [x] S. 37: Attersee (B_524) – BHS-Matura (Aufgabenpool, B_524) → srdp-bhs-a-attersee-wassertemperatur-sinus
 - [ ] S. 38: Bewegung von Roboterarmen (B_684) – BHS-Matura (Aufgabenpool, B_684)
 - [ ] S. 39: Der Schall (B_067) – BHS-Matura (Aufgabenpool, B_067)
 - [ ] S. 40: Ebbe und Flut (B_414) – BHS-Matura (Aufgabenpool, B_414)
