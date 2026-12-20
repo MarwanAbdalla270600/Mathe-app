@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 553 übernommen · 662 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 561 übernommen · 654 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -14,7 +14,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
-| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          3 |    12 |
+| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         11 |     4 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
@@ -458,14 +458,14 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 10: Obst und Gemüse (B_688)
-- [ ] S. 11: Lebensmittelautomaten (B_641)
-- [ ] S. 14: Wandfarben (B_606)
-- [ ] S. 15: Vogelhäuschen (B_582)
-- [ ] S. 18: Müsli (B_570)
-- [ ] S. 20: Waldführungen (B_526)
-- [ ] S. 22: Porzellan (B_514)
-- [ ] S. 25: Strandbar (B_488)
+- [x] S. 10: Obst und Gemüse (B_688) → srdp-bhs-b-marmelade-ungleichung-gemuesepreis
+- [x] S. 11: Lebensmittelautomaten (B_641) → srdp-bhs-b-automat-ungleichungen-zielfunktion
+- [x] S. 14: Wandfarben (B_606) → srdp-bhs-b-farbpulver-ungleichungen
+- [x] S. 15: Vogelhäuschen (B_582) → srdp-bhs-b-vogelhaeuschen-bedingungen
+- [x] S. 18: Müsli (B_570) → srdp-bhs-b-muesli-ungleichung-maximaler-erloes
+- [x] S. 20: Waldführungen (B_526) → srdp-bhs-b-familientour-optimale-verkaufszahlen
+- [x] S. 22: Porzellan (B_514) → srdp-bhs-b-porzellan-masse-behauptung-pruefen
+- [x] S. 25: Strandbar (B_488) → srdp-bhs-b-strandbar-ungleichungen-preise
 
 ### ★★★
 
