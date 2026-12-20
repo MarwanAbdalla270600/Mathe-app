@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 981 übernommen · 207 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 989 übernommen · 199 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         52 |    25 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         60 |    17 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -172,15 +172,15 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 45: Zugfahrt (1) a)–b) → srdp-bhs-a-zug-hoechstgeschwindigkeit-flaeche-deuten
 - [x] S. 47: Wiener U-Bahn b) → srdp-bhs-a-u-bahn-polynom-weg-nicht-zutreffend
 - [x] S. 47: Bremsvorgänge (2) a)–b) → srdp-bhs-a-lkw-bremsvorgang-anfangsgeschwindigkeit-stillstand
-- [x] S. 49: Bremsvorgänge* a) und d) → srdp-bhs-a-bremsweg-linear-und-exponentiell
-- [ ] S. 52: San Francisco b)
-- [ ] S. 52: Wandern (2) a)–c)
-- [ ] S. 54: Fahrzeugtests (3) b)
-- [ ] S. 54: Distelsamen c)
-- [ ] S. 56: Stau a)–b)
-- [ ] S. 57: Olympische Sommerspiele 2008 in Peking a)
-- [ ] S. 57: Torre de Collserola a)–b)
-- [ ] S. 58: Winterliche Fahrbahnverhältnisse im Straßenverkehr a)–b)
+- [x] S. 49: Bremsvorgänge* a) und d) → srdp-bhs-a-bewegung-konstant-dann-bremsen-weg
+- [x] S. 52: San Francisco b) → srdp-bhs-a-lombard-street-weg-bis-maximum
+- [x] S. 52: Wandern (2) a)–c) → srdp-bhs-a-wanderung-polynom-geringste-geschwindigkeit
+- [x] S. 54: Fahrzeugtests (3) b) → srdp-bhs-a-elektroauto-beschleunigungszeit-flaeche
+- [x] S. 54: Distelsamen c) → srdp-bhs-a-distelsamen-geschwindigkeit-nicht-zutreffend
+- [x] S. 56: Stau a)–b) → srdp-bhs-a-stau-maximale-geschwindigkeit-schnittpunkt
+- [x] S. 57: Olympische Sommerspiele 2008 in Peking a) → srdp-bhs-a-sprint-modell-groessen-zuordnen
+- [x] S. 57: Torre de Collserola a)–b) → srdp-bhs-a-aufzug-steigung-gesamtweg
+- [x] S. 58: Winterliche Fahrbahnverhältnisse im Straßenverkehr a)–b) → srdp-bhs-a-winterfahrbahn-bremsbeschleunigung-bremswegdifferenz
 - [ ] S. 60: Wasserski-Wettbewerb (1) a)
 - [ ] S. 61: Auf dem Laufband (1) a)–b)
 - [ ] S. 62: Bahnsteige (1) c)
