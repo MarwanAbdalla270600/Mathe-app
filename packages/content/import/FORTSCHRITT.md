@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 294 übernommen · 921 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 312 übernommen · 903 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -22,7 +22,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          5 |    26 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
-| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |          1 |    51 |
+| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          1 |    21 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |          1 |    41 |
@@ -799,24 +799,24 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 7: Allgemeine Sinusfunktionen (1_1460) – AHS-Matura (Aufgabenpool, 1_1460)
-- [ ] S. 8: Bewegung auf einem Kreis (1_769) – AHS-Matura (Aufgabenpool, 1_769)
-- [ ] S. 9: Eigenschaften einer Sinusfunktion (1_1231) – AHS-Matura (Aufgabenpool, 1_1231)
-- [ ] S. 10: Graph einer Sinusfunktion (1_1255) – AHS-Matura (Aufgabenpool, 1_1255)
-- [ ] S. 11: Graphen zweier Winkelfunktionen (1_697) – AHS-Matura (Aufgabenpool, 1_697)
-- [ ] S. 12: Parameter einer Sinusfunktion (1_386) – AHS-Matura (Aufgabenpool, 1_386)
-- [ ] S. 13: Parameter einer Winkelfunktion (1_1436) – AHS-Matura (Aufgabenpool, 1_1436)
-- [ ] S. 14: Periodenlänge (1_1303) – AHS-Matura (Aufgabenpool, 1_1303)
-- [ ] S. 15: Periodenlängen (1_1375) – AHS-Matura (Aufgabenpool, 1_1375)
-- [ ] S. 16: Periodische Funktion (1_506) – AHS-Matura (Aufgabenpool, 1_506)
-- [ ] S. 17: Periodizität (1_577) – AHS-Matura (Aufgabenpool, 1_577)
-- [ ] S. 18: Sinusfunktion (1_1351) – AHS-Matura (Aufgabenpool, 1_1351)
-- [ ] S. 19: Sinusfunktionen (1_1327) – AHS-Matura (Aufgabenpool, 1_1327)
-- [ ] S. 20: Töne (1_1190) – AHS-Matura (Aufgabenpool, 1_1190) · Lösung: Klausur
-- [ ] S. 21: Wechselstrom (1_793) – AHS-Matura (Aufgabenpool, 1_793)
-- [ ] S. 22: Windrad (1_1279) – AHS-Matura (Aufgabenpool, 1_1279)
-- [ ] S. 23: Winkelfunktion (1_817) – AHS-Matura (Aufgabenpool, 1_817)
-- [ ] S. 24: Winkelfunktionen (1_530) – AHS-Matura (Aufgabenpool, 1_530)
+- [x] S. 7: Allgemeine Sinusfunktionen (1_1460) – AHS-Matura (Aufgabenpool, 1_1460) → srdp-fa-allgemeine-sinusfunktionen-parametervergleich
+- [x] S. 8: Bewegung auf einem Kreis (1_769) – AHS-Matura (Aufgabenpool, 1_769) → srdp-fa-bewegung-auf-einem-kreis-radius-umlaufzeit
+- [x] S. 9: Eigenschaften einer Sinusfunktion (1_1231) – AHS-Matura (Aufgabenpool, 1_1231) → srdp-fa-eigenschaften-sinusfunktion-parameteraenderung
+- [x] S. 10: Graph einer Sinusfunktion (1_1255) – AHS-Matura (Aufgabenpool, 1_1255) → srdp-fa-graph-einer-sinusfunktion-parameter-aus-punkten
+- [x] S. 11: Graphen zweier Winkelfunktionen (1_697) – AHS-Matura (Aufgabenpool, 1_697) → srdp-fa-graphen-zweier-winkelfunktionen-parametervergleich
+- [x] S. 12: Parameter einer Sinusfunktion (1_386) – AHS-Matura (Aufgabenpool, 1_386) → srdp-fa-parameter-einer-sinusfunktion-vergleich-f-g
+- [x] S. 13: Parameter einer Winkelfunktion (1_1436) – AHS-Matura (Aufgabenpool, 1_1436) → srdp-fa-parameter-einer-winkelfunktion-lueckentext
+- [x] S. 14: Periodenlänge (1_1303) – AHS-Matura (Aufgabenpool, 1_1303) → srdp-fa-periodenlaenge-parameter-c-bestimmen
+- [x] S. 15: Periodenlängen (1_1375) – AHS-Matura (Aufgabenpool, 1_1375) → srdp-fa-periodenlaengen-verhaeltnis-lueckentext
+- [x] S. 16: Periodische Funktion (1_506) – AHS-Matura (Aufgabenpool, 1_506) → srdp-fa-periodische-funktion-kleinste-periode
+- [x] S. 17: Periodizität (1_577) – AHS-Matura (Aufgabenpool, 1_577) → srdp-fa-periodizitaet-periodenlaenge-1-aus-6
+- [x] S. 18: Sinusfunktion (1_1351) – AHS-Matura (Aufgabenpool, 1_1351) → srdp-fa-sinusfunktion-parameter-aus-nullstellen
+- [x] S. 19: Sinusfunktionen (1_1327) – AHS-Matura (Aufgabenpool, 1_1327) → srdp-fa-sinusfunktionen-bedingungen-zuordnen
+- [x] S. 20: Töne (1_1190) – AHS-Matura (Aufgabenpool, 1_1190) · Lösung: Klausur → srdp-fa-toene-amplitude-und-frequenz
+- [x] S. 21: Wechselstrom (1_793) – AHS-Matura (Aufgabenpool, 1_793) → srdp-fa-wechselstrom-maximalwert-periodenlaenge
+- [x] S. 22: Windrad (1_1279) – AHS-Matura (Aufgabenpool, 1_1279) → srdp-fa-windrad-durchmesser-umdrehungszeit
+- [x] S. 23: Winkelfunktion (1_817) – AHS-Matura (Aufgabenpool, 1_817) → srdp-fa-winkelfunktion-cos-als-sin-darstellen
+- [x] S. 24: Winkelfunktionen (1_530) – AHS-Matura (Aufgabenpool, 1_530) → srdp-fa-winkelfunktionen-verschiebung-b-bestimmen
 
 ### ★
 
