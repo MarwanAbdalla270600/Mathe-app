@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 728 übernommen · 487 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 738 übernommen · 477 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -24,7 +24,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         30 |     0 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
-| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
+| [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
@@ -907,22 +907,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 15: Gartensauna – BHS-Matura 2022 – HAK, Aufgabe 4
-- [ ] S. 16: Straßenrad-WM – BHS-Matura 2023 – HAK, Aufgabe 1
-- [ ] S. 16: San Francisco – BHS-Matura 2023 – HAK, Aufgabe 2
-- [ ] S. 17: Minigolf – BHS-Matura 2025 – HAK, Aufgabe 4
-- [ ] S. 18: Ruderboot – BHS-Matura 2023 – HAK, Aufgabe 4
-- [ ] S. 19: Bauernhöfe in Österreich – AHS-Matura 2024, Aufgabe 27
+- [x] S. 15: Gartensauna – BHS-Matura 2022 – HAK, Aufgabe 4 → srdp-bhs-a-gartensauna-rechter-winkel
+- [x] S. 16: Straßenrad-WM – BHS-Matura 2023 – HAK, Aufgabe 1 → srdp-bhs-a-strassenrad-steigung-vergleich
+- [x] S. 16: San Francisco – BHS-Matura 2023 – HAK, Aufgabe 2 → srdp-bhs-a-san-francisco-steigungswinkel
+- [x] S. 17: Minigolf – BHS-Matura 2025 – HAK, Aufgabe 4 → srdp-bhs-a-minigolf-kreisbogen-winkel
+- [x] S. 18: Ruderboot – BHS-Matura 2023 – HAK, Aufgabe 4 → srdp-bhs-a-ruderboot-eintauchwinkel
+- [x] S. 19: Bauernhöfe in Österreich – AHS-Matura 2024, Aufgabe 27 → srdp-ag-bauernhof-stall-trapezflaeche
 
 ### ★★
 
-- [ ] S. 20: Baumstammwerfen – BHS-Matura 2022 – HAK, Aufgabe 5
-- [ ] S. 21: Tiefgarage – BHS-Matura 2023 – HAK, Aufgabe 5
-- [ ] S. 22: Wiener U-Bahn – BHS-Matura 2024 – HAK, Aufgabe 4
+- [x] S. 20: Baumstammwerfen – BHS-Matura 2022 – HAK, Aufgabe 5 → srdp-bhs-a-baumstammwerfen-winkel-laenge
+- [x] S. 21: Tiefgarage – BHS-Matura 2023 – HAK, Aufgabe 5 → srdp-bhs-a-tiefgarage-rampe-steigung
+- [x] S. 22: Wiener U-Bahn – BHS-Matura 2024 – HAK, Aufgabe 4 → srdp-bhs-a-ubahn-rolltreppe-neigung
 
 ### ★★★
 
-- [ ] S. 23: Im Kino – BHS-Matura 2025 – HAK, Aufgabe 2
+- [x] S. 23: Im Kino – BHS-Matura 2025 – HAK, Aufgabe 2 → srdp-bhs-a-kino-sehwinkel-leinwand
 
 ## Geometrie/Vektoren
 
