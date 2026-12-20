@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1000 übernommen · 188 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1006 übernommen · 182 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         71 |     6 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         77 |     0 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -195,12 +195,12 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 68: Aufzugsfahrt a)–b) → srdp-bhs-a-aufzug-beschleunigung-ruck-flaechen
 - [x] S. 69: Flugzeuge (2) b) → srdp-bhs-a-flugzeug-startbahn-abhebezeitpunkt-weg
 - [x] S. 69: Testfahrten a)–b) → srdp-bhs-a-testfahrten-weg-zeit-geschwindigkeit
-- [ ] S. 72: Ballonfahren a)
-- [ ] S. 72: Rasenmähroboter b)
-- [ ] S. 73: Sinkgeschwindigkeit von Fässern c)
-- [ ] S. 74: Motorbootrennen (2) a)–b)
-- [ ] S. 77: Motorbootrennen (1) c)
-- [ ] S. 79: Wings for Life World Run a)
+- [x] S. 72: Ballonfahren a) → srdp-bhs-a-ballon-hoehe-stammfunktion-gleichungssystem
+- [x] S. 72: Rasenmähroboter b) → srdp-bhs-a-rasenmaehroboter-phasen-geschwindigkeit-weg
+- [x] S. 73: Sinkgeschwindigkeit von Fässern c) → srdp-bhs-a-faesser-sinkgeschwindigkeit-groessen-zuordnen
+- [x] S. 74: Motorbootrennen (2) a)–b) → srdp-bhs-a-motorboote-beschleunigung-tangente-mittelwert
+- [x] S. 77: Motorbootrennen (1) c) → srdp-bhs-a-motorboot-ueberholzeitpunkt-verschiebung
+- [x] S. 79: Wings for Life World Run a) → srdp-bhs-a-catcher-car-stueckweise-einholen
 
 ## Analysis/Differentialrechnung
 
