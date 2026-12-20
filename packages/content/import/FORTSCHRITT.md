@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 709 übernommen · 506 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 728 übernommen · 487 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -21,7 +21,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
-| [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
+| [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         30 |     0 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
@@ -769,31 +769,31 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 13: Tunnelzelte a)
-- [ ] S. 14: Diätplan b)
-- [ ] S. 14: Temperaturmessung c)
-- [ ] S. 15: Angry Birds (2) a)
-- [ ] S. 15: Kugelstoßen c)
-- [ ] S. 16: Höhe der Schneedecke a)
-- [ ] S. 17: Sonnenaufgang b)
-- [ ] S. 17: Fallender Ball a)
-- [ ] S. 18: Speerwurf b)
+- [x] S. 13: Tunnelzelte a) → srdp-bhs-a-tunnelzelt-koeffizienten
+- [x] S. 14: Diätplan b) → srdp-bhs-a-diaetplan-gleichungssystem
+- [x] S. 14: Temperaturmessung c) → srdp-bhs-a-temperatur-volumen-wasser
+- [x] S. 15: Angry Birds (2) a) → srdp-bhs-a-angry-birds-aufprall
+- [x] S. 15: Kugelstoßen c) → srdp-bhs-a-kugelstossen-aufschlag
+- [x] S. 16: Höhe der Schneedecke a) → srdp-bhs-a-schneedecke-schmelzen
+- [x] S. 17: Sonnenaufgang b) → srdp-bhs-a-sonnenaufgang-parameter-negativ
+- [x] S. 17: Fallender Ball a) → srdp-bhs-a-fallender-ball-zeitpunkt
+- [x] S. 18: Speerwurf b) → srdp-bhs-a-speerwurf-auftreffstelle
 
 ### ★★
 
-- [ ] S. 18: Bienenhaltung in Österreich b)
-- [ ] S. 18: Tennis c)
-- [ ] S. 19: Erfassen der Geschwindigkeit
-- [ ] S. 19: Kochzeit von Eiern a)
-- [ ] S. 20: Fässer a)
-- [ ] S. 21: Mit Pfeil und Bogen a)
-- [ ] S. 22: Wasserpark a)
+- [x] S. 18: Bienenhaltung in Österreich b) → srdp-bhs-a-bienenhaltung-imker-modell
+- [x] S. 18: Tennis c) → srdp-bhs-a-tennis-grundlinienschlag
+- [x] S. 19: Erfassen der Geschwindigkeit → srdp-bhs-a-geschwindigkeit-teststrecke-koeffizienten
+- [x] S. 19: Kochzeit von Eiern a) → srdp-bhs-a-kochzeit-eier-parameter
+- [x] S. 20: Fässer a) → srdp-bhs-a-faesser-koeffizienten
+- [x] S. 21: Mit Pfeil und Bogen a) → srdp-bhs-a-pfeil-bogen-flugbahn
+- [x] S. 22: Wasserpark a) → srdp-bhs-a-wasserpark-verschiebung
 
 ### ★★★
 
-- [ ] S. 23: Quadratische Funktion a)
-- [ ] S. 23: Nemo d)
-- [ ] S. 24: Blutkreislauf c)
+- [x] S. 23: Quadratische Funktion a) → srdp-bhs-a-quadratische-funktion-vorzeichen-b-c
+- [x] S. 23: Nemo d) → srdp-bhs-a-nemo-mund-funktionen
+- [x] S. 24: Blutkreislauf c) → srdp-bhs-a-blutkreislauf-stroemungsgeschwindigkeit
 
 ## Funktionen/Trigonometrische-funktionen
 
