@@ -4,11 +4,11 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 927 übernommen · 261 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 939 übernommen · 249 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
-| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         32 |    22 |
+| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         44 |    10 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
@@ -81,21 +81,21 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 19: Hinweis: c) 2) ist Themenbereich beschränktes Wachstum ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [x] S. 19: Flugreisen → srdp-bhs-a-flugreisen-parkgebuehren-prozent-mittelwert
 - [ ] S. 20: Hinweis: a) 2) ist Themenbereich Statistik ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 20: Auslastung von Flügen
+- [x] S. 20: Auslastung von Flügen → srdp-bhs-a-auslastung-fluege-tickets-plaetze
 - [ ] S. 21: Hinweis: a) 2) ist Themenbereich Wahrscheinlichkeit ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 21: Krankenstände
+- [x] S. 21: Krankenstände → srdp-bhs-a-krankenstaende-lineares-modell-relative-aenderung
 - [ ] S. 22: Hinweis: a) 1) ist Themenbereich lineare Funktionen ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 22: Zehnkampf
-- [ ] S. 23: Leistungskurve
-- [ ] S. 23: Gold
-- [ ] S. 24: Weizenbier
-- [ ] S. 24: Burgernomics
+- [x] S. 22: Zehnkampf → srdp-bhs-a-zehnkampf-weitsprung-punktezuwachs
+- [x] S. 23: Leistungskurve → srdp-bhs-a-leistungskurve-mittlere-aenderungsrate
+- [x] S. 23: Gold → srdp-bhs-a-goldfoerderung-staerkste-zunahme-jahrzehnt
+- [x] S. 24: Weizenbier → srdp-bhs-a-weizenbier-hefe-mittlere-aenderungsrate
+- [x] S. 24: Burgernomics → srdp-bhs-a-burgernomics-gleichungssystem-deutung
 - [ ] S. 25: Hinweis: b) 1) ist Themenbereich quadratische Funktionen ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 25: Heizungstechnik
-- [ ] S. 26: Leuchtdioden
-- [ ] S. 27: Sonnenlicht und Vitamin D
-- [ ] S. 28: Sozialausgaben (2)
-- [ ] S. 29: Wandern
+- [x] S. 25: Heizungstechnik → srdp-bhs-a-wohnflaeche-durchschnittliche-zunahme-vergleich
+- [x] S. 26: Leuchtdioden → srdp-bhs-a-leuchtdioden-lebensdauer-aenderungsrate
+- [x] S. 27: Sonnenlicht und Vitamin D → srdp-bhs-a-sonnenlicht-einfallswinkel-intervall-aenderungsrate
+- [x] S. 28: Sozialausgaben (2) → srdp-bhs-a-sozialausgaben-mittleres-jaehrliches-wachstum
+- [x] S. 29: Wandern → srdp-bhs-a-wandern-hoehenverlauf-mittlere-aenderungsrate
 - [ ] S. 29: Bahnverkehr in Österreich
 - [ ] S. 30: Der Bodensee
 - [ ] S. 31: Section-Control
