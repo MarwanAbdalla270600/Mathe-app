@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 423 übernommen · 792 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 434 übernommen · 781 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -31,7 +31,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
-| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         20 |    42 |
+| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         31 |    31 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         20 |    13 |
@@ -1347,17 +1347,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 16: Kino b) → srdp-bhs-a-kino-nettoeinnahmen-regression
 - [x] S. 17: Schlosspark d) → srdp-bhs-a-schlosspark-schilf-regression
 - [x] S. 17: Streaming b) → srdp-bhs-a-streaming-kunden-regression
-- [ ] S. 18: Sozialausgaben (1) a)
-- [ ] S. 18: Wölfe a)
-- [ ] S. 19: Eigenheim a)
-- [ ] S. 20: Wohnungen (3) b)
-- [ ] S. 20: Niedrigzinsphase d)
-- [ ] S. 21: Sedimente b)
-- [ ] S. 21: Internet (2) a)
-- [ ] S. 22: Bewegung eines Bootes b)
-- [ ] S. 22: Weinbau (2) b)
-- [ ] S. 23: Bakterienkultur b)
-- [ ] S. 23: WirkstoQkonzentration a)
+- [x] S. 18: Sozialausgaben (1) a) → srdp-bhs-a-sozialausgaben-regression-prognose
+- [x] S. 18: Wölfe a) → srdp-bhs-a-woelfe-exponentielle-regression
+- [x] S. 19: Eigenheim a) → srdp-bhs-a-eigenheim-haeuserpreisindex-regression
+- [x] S. 20: Wohnungen (3) b) → srdp-bhs-a-wohnung-quadratische-regression
+- [x] S. 20: Niedrigzinsphase d) → srdp-bhs-a-niedrigzinsphase-halbierungszeit
+- [x] S. 21: Sedimente b) → srdp-bhs-a-sedimente-quadratische-regression
+- [x] S. 21: Internet (2) a) → srdp-bhs-a-internet-nutzer-exponentielle-regression
+- [x] S. 22: Bewegung eines Bootes b) → srdp-bhs-a-boot-geschwindigkeit-exponentiell
+- [x] S. 22: Weinbau (2) b) → srdp-bhs-a-weinbau-co2-druck-exponentiell
+- [x] S. 23: Bakterienkultur b) → srdp-bhs-a-bakterienkultur-exponentielle-regression
+- [x] S. 23: WirkstoQkonzentration a) → srdp-bhs-a-wirkstoffkonzentration-exponentiell
 
 ### ★★
 
