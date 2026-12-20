@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 506 übernommen · 709 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 517 übernommen · 698 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -18,7 +18,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
-| [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
+| [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         11 |    16 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
@@ -632,17 +632,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 4: Musikschule a)–b)
-- [ ] S. 5: Windräder (1) a)–b)
-- [ ] S. 5: Märchenbücher b)
-- [ ] S. 6: Ferienwohnungen a)–b)
-- [ ] S. 7: Spielshow c)
-- [ ] S. 8: Biologieunterricht c)
-- [ ] S. 8: Holzzug d)
-- [ ] S. 8: Kinderrätsel b)
-- [ ] S. 9: Desinfektion c)
-- [ ] S. 9: Lauftraining a)–b)
-- [ ] S. 10: Süßigkeiten a)
+- [x] S. 4: Musikschule a)–b) → srdp-bhs-a-notenblaetter-arithmetische-folge
+- [x] S. 5: Windräder (1) a)–b) → srdp-bhs-a-rotorblaetter-bildungsgesetz-umformen
+- [x] S. 5: Märchenbücher b) → srdp-bhs-a-maerchenbuch-zeilen-folge-summe
+- [x] S. 6: Ferienwohnungen a)–b) → srdp-bhs-a-ferienwohnung-kosten-geometrisch-arithmetisch
+- [x] S. 7: Spielshow c) → srdp-bhs-a-kartenhaus-unterstes-stockwerk-folgenglied
+- [x] S. 8: Biologieunterricht c) → srdp-bhs-a-maeuse-junge-geometrische-folge
+- [x] S. 8: Holzzug d) → srdp-bhs-a-holzzug-schienenlaengen-indizes
+- [x] S. 8: Kinderrätsel b) → srdp-bhs-a-zahlenraetsel-geometrisch-arithmetisch-fortsetzen
+- [x] S. 9: Desinfektion c) → srdp-bhs-a-desinfektion-geometrische-folge-nachweis
+- [x] S. 9: Lauftraining a)–b) → srdp-bhs-a-lauftraining-folgen-vierter-tag
+- [x] S. 10: Süßigkeiten a) → srdp-bhs-a-maschinenwert-arithmetische-abnahme
 
 ### ★★
 
