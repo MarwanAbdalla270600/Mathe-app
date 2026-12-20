@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-parameter-aus-graph
+version: 1
+status: review
+title: Gleichung einer quadratischen Funktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_qf04a
+  - quadratische-funktion
+  - parameter
+parameters:
+  a: { pick: [0.25, 0.5, 1, 2, -0.5, -0.25, -1, 0.75] }
+  b: { int: [-4, 4] }
+  x0: '= abs(a) == 0.25 || abs(a) == 0.75 ? 2 : abs(a) == 0.5 ? 2 : 1'
+  y0: '= a * x0^2 + b'
+constraints:
+  - a * x0 != a && b != a && y0 != b
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 3.2
+    prompt: |-
+      Im Koordinatensystem ist der Graph einer quadratischen Funktion $f$ mit der Gleichung $f(x) = a \cdot x^2 + b$ ($a, b \in \mathbb{R}$) dargestellt. Die gekennzeichneten Punkte haben ganzzahlige Koordinaten.
+
+      Kreuzen Sie die zutreffenden Werte der Parameter $a$ und $b$ an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[dot(a)]]x^2+[[dot(b)]]', label: f }
+        points:
+          - { x: 0, y: { calc: b } }
+          - { x: { calc: x0 }, y: { calc: y0 } }
+          - { x: { calc: -x0 }, y: { calc: y0 } }
+        xRange: [-5, 5]
+        yRange: [{ calc: 'min(b, y0) - 3' }, { calc: 'max(b, y0) + 3' }]
+        description: Parabel mit Scheitel (0|[[b]]), durch die Punkte ([[x0]]|[[y0]]) und (−[[x0]]|[[y0]]).
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '$a = [[num(a)]]$, $b = [[b]]$' }
+        - { id: B, text: '$a = [[num(a * x0)]]$, $b = [[b]]$' }
+        - { id: C, text: '$a = [[num(y0)]]$, $b = [[b]]$' }
+        - { id: D, text: '$a = [[num(-a)]]$, $b = [[b]]$' }
+      correct: [A]
+    points: 1
+    hints:
+      - $b = f(0)$; setzen Sie danach den zweiten Punkt ein.
+    solution: $b = f(0) = [[b]]$; $f([[x0]]) = a \cdot [[x0^2]] + [[b]] = [[y0]] \Rightarrow a = [[num(a)]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Wie bei einer linearen Funktion die Steigung berechnet.
+        hint: Bei $a \cdot x^2$ wird durch $x^2 = [[x0^2]]$ dividiert.
+      - match: C
+        description: Funktionswert als Parameter $a$ verwendet.
+        hint: Ziehen Sie zuerst $b$ ab.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Gleichung einer quadratischen Funktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_qf04a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 155 übernommen · 1060 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 166 übernommen · 1049 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -21,7 +21,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          5 |    26 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |          0 |    26 |
-| [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |          0 |    30 |
+| [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |          1 |    51 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          1 |    21 |
@@ -755,17 +755,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 4: Gleichung einer quadratischen Funktion a)
-- [ ] S. 5: Parabeln zuordnen a)
-- [ ] S. 6: Graphen quadratischer Funktionen a)
-- [ ] S. 7: Parabeln a)
-- [ ] S. 7: Quadratische Funktionen a)
-- [ ] S. 9: Parameter einer quadratischen Funktion a)
-- [ ] S. 9: Quadratische Funktion a)
-- [ ] S. 10: Wertepaare a)
-- [ ] S. 10: Quadratische Funktion a)
-- [ ] S. 11: Quadratische Funktion a)
-- [ ] S. 12: Schnittpunkte a)
+- [x] S. 4: Gleichung einer quadratischen Funktion a) → srdp-fa-parameter-aus-graph
+- [x] S. 5: Parabeln zuordnen a) → srdp-fa-parabeln-vorzeichen-zuordnen
+- [x] S. 6: Graphen quadratischer Funktionen a) → srdp-fa-parameter-ordnen-graphen
+- [x] S. 7: Parabeln a) → srdp-fa-parabeln-normalparabel-zuordnen
+- [x] S. 7: Quadratische Funktionen a) → srdp-fa-gespiegelte-parabeln-aussagen
+- [x] S. 9: Parameter einer quadratischen Funktion a) → srdp-fa-parameter-scheitel-und-punkt
+- [x] S. 9: Quadratische Funktion a) → srdp-fa-bedingung-zwei-nullstellen
+- [x] S. 10: Wertepaare a) → srdp-fa-wertepaare-intervalle
+- [x] S. 10: Quadratische Funktion a) → srdp-fa-aussagen-ax2-plus-b
+- [x] S. 11: Quadratische Funktion a) → srdp-fa-bedingung-folgerung-luecken
+- [x] S. 12: Schnittpunkte a) → srdp-ag-schnittpunkte-quadratische-gleichung
 
 ### ★
 

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-aussagen-ax2-plus-b
+version: 1
+status: review
+title: Quadratische Funktion (Aussagen)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_qf10b
+  - quadratische-funktion
+  - parameter
+parameters:
+  v: { pick: [{ f: f, a: a, b: b }, { f: g, a: p, b: q }, { f: h, a: m, b: n }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 3.3
+    prompt: |-
+      Gegeben ist eine quadratische Funktion $[[v.f]]$ mit $[[v.f]](x) = [[v.a]] \cdot x^2 + [[v.b]]$ mit $[[v.a]], [[v.b]] \in \mathbb{R}$ und $[[v.a]] \neq 0$.
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - {
+            id: R1,
+            text: 'Der Graph von $[[v.f]]$ hat zwei verschiedene reelle Nullstellen, wenn gilt: $[[v.a]] > 0$ und $[[v.b]] < 0$.',
+          }
+        - {
+            id: R2,
+            text: 'Der Graph von $[[v.f]]$ mit $[[v.b]] = 0$ berührt die $x$-Achse in der lokalen Extremstelle.',
+          }
+        - { id: R3, text: 'Für $[[v.a]] < 0$ hat der Graph von $[[v.f]]$ einen Hochpunkt.' }
+        - { id: R4, text: 'Die lokale Extremstelle von $[[v.f]]$ ist immer $x = 0$.' }
+        - {
+            id: F1,
+            text: 'Der Graph von $[[v.f]]$ mit $[[v.b]] > 0$ berührt die $x$-Achse im Ursprung.',
+          }
+        - { id: F2, text: 'Für $[[v.a]] < 0$ hat der Graph von $[[v.f]]$ einen Tiefpunkt.' }
+        - {
+            id: F3,
+            text: 'Für die lokale Extremstelle $x_s$ von $[[v.f]]$ gilt immer: $x_s = [[v.b]]$.',
+          }
+        - {
+            id: F4,
+            text: 'Für $[[v.a]] > 0$ und $[[v.b]] > 0$ hat $[[v.f]]$ zwei reelle Nullstellen.',
+          }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - Der Scheitel liegt bei $(0 \mid [[v.b]])$; $[[v.a]]$ bestimmt die Öffnung.
+    solution: Der Scheitel ist $(0 \mid [[v.b]])$. Für $[[v.a]] > 0$ (nach oben offen) und $[[v.b]] < 0$ gibt es zwei Nullstellen; für $[[v.b]] = 0$ liegt der Scheitel auf der $x$-Achse; für $[[v.a]] < 0$ ist der Scheitel ein Hochpunkt.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F3
+        description: Extremstelle und Extremwert verwechselt.
+        hint: $[[v.b]]$ ist der Funktionswert im Scheitel, die Stelle ist 0.
+      - match: F2
+        description: Öffnungsrichtung verwechselt.
+        hint: Bei $[[v.a]] < 0$ ist die Parabel nach unten offen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Quadratische Funktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_qf10b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-wertepaare-intervalle
+version: 1
+status: review
+title: Wertepaare
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_qf10a
+  - quadratische-funktion
+  - graph-ablesen
+parameters:
+  h: { int: [2, 5] }
+  k: { int: [0, 3] }
+  d: { int: [1, 2] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 1.4
+    prompt: |-
+      Die Abbildung zeigt den Graphen der quadratischen Funktion $f$. Die gekennzeichneten Punkte des Graphen haben ganzzahlige Koordinaten.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Für **(1)** gilt $f(x) \leq [[k + d^2]]$; für $x \in [\,[[h - 1]]; [[h + 1]]\,]$ gilt **(2)**.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '(x-[[h]])^2+[[k]]', label: f }
+        points:
+          - { x: { calc: 'h - 2' }, y: { calc: 'k + 4' } }
+          - { x: { calc: 'h - 1' }, y: { calc: 'k + 1' } }
+          - { x: { calc: h }, y: { calc: k } }
+          - { x: { calc: 'h + 1' }, y: { calc: 'k + 1' } }
+          - { x: { calc: 'h + 2' }, y: { calc: 'k + 4' } }
+        xRange: [0, { calc: 'h + 3' }]
+        yRange: [0, { calc: 'k + 6' }]
+        description: Nach oben offene Parabel mit Scheitel ([[h]]|[[k]]), durch ([[h - 1]]|[[k + 1]]), ([[h + 1]]|[[k + 1]]), ([[h - 2]]|[[k + 4]]) und ([[h + 2]]|[[k + 4]]).
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '$x \in [\,[[h - d]]; [[h + d]]\,]$' }
+            - { id: b, text: '$x \in [\,[[h - d - 1]]; [[h + d - 1]]\,]$' }
+            - { id: c, text: '$x \in [\,[[h - d + 1]]; [[h + d + 1]]\,]$' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '$f(x) \in [\,[[k]]; [[k + 1]]\,]$' }
+            - { id: b, text: '$f(x) \in [\,[[k + 1]]; [[k + 4]]\,]$' }
+            - { id: c, text: '$f(x) \in [\,[[k - 1]]; [[k]]\,]$' }
+          correct: a
+    points: 1
+    hints:
+      - Lesen Sie ab, für welche $x$ der Graph unterhalb der Höhe $[[k + d^2]]$ liegt.
+    solution: '$f(x) \leq [[k + d^2]]$ gilt zwischen den Stellen $[[h - d]]$ und $[[h + d]]$. Auf $[\,[[h - 1]]; [[h + 1]]\,]$ liegt der kleinste Funktionswert im Scheitel ($[[k]]$), der größte an den Rändern ($[[k + 1]]$).'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 2:b
+        description: Minimum im Scheitel übersehen.
+        hint: Der Scheitel $([[h]] \mid [[k]])$ liegt im Intervall.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Wertepaare“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_qf10a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

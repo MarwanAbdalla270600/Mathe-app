@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-gespiegelte-parabeln-aussagen
+version: 1
+status: review
+title: Quadratische Funktionen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_qf07b
+  - quadratische-funktion
+  - parameter
+parameters:
+  b: { int: [2, 4] }
+  x0: { pick: [2, 3, 4] }
+  dy: { int: [1, 2] }
+  a: '= -dy / x0^2'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 3.3
+    prompt: |-
+      In der Abbildung sind die Graphen der beiden reellen Funktionen $f$ und $g$ dargestellt. Es gilt $f(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{R}$ und $g(x) = c \cdot x^2 + d$ mit $c, d \in \mathbb{R}$. Der Graph von $f$ verläuft durch $(0 \mid [[b]])$ und $(\pm [[x0]] \mid [[b - dy]])$, der Graph von $g$ durch $(0 \mid -[[b]])$ und $(\pm [[x0]] \mid -[[b - dy]])$.
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[dot(a, 5)]]x^2+[[b]]', label: f }
+          - { expr: '[[dot(-a, 5)]]x^2-[[b]]', label: g }
+        points:
+          - { x: 0, y: { calc: b } }
+          - { x: { calc: x0 }, y: { calc: 'b - dy' } }
+          - { x: { calc: -x0 }, y: { calc: 'b - dy' } }
+          - { x: 0, y: { calc: -b } }
+          - { x: { calc: x0 }, y: { calc: 'dy - b' } }
+          - { x: { calc: -x0 }, y: { calc: 'dy - b' } }
+        xRange: [-5, 5]
+        yRange: [-5, 5]
+        description: Nach unten offene Parabel f mit Scheitel (0|[[b]]) und dazu an der x-Achse gespiegelte, nach oben offene Parabel g mit Scheitel (0|−[[b]]).
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '$a = -c$' }
+        - { id: R2, text: '$-f(x) = g(x)$ für alle $x \in \mathbb{R}$' }
+        - { id: R3, text: '$b = -d$' }
+        - { id: R4, text: '$f([[x0]]) + g([[x0]]) = 0$' }
+        - { id: F1, text: '$d = f(0)$' }
+        - { id: F2, text: '$b = d$' }
+        - { id: F3, text: '$f([[x0]]) = g([[x0]])$' }
+        - { id: F4, text: '$a = c$' }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - Der Graph von $g$ entsteht durch Spiegelung des Graphen von $f$ an der $x$-Achse.
+    solution: 'Spiegelung an der $x$-Achse: $g(x) = -f(x)$, also $c = -a$ und $d = -b$; insbesondere $f([[x0]]) + g([[x0]]) = 0$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F2
+        description: Vorzeichen des Scheitels übersehen.
+        hint: $d = g(0) = -[[b]]$.
+      - match: F4
+        description: Gleiche Form mit gleichem Parameter verwechselt.
+        hint: Die Öffnungsrichtung ist entgegengesetzt.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Quadratische Funktionen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_qf07b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

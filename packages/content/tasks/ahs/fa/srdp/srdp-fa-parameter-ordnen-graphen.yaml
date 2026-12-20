@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-parameter-ordnen-graphen
+version: 1
+status: review
+title: Graphen quadratischer Funktionen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_qf06a
+  - quadratische-funktion
+  - parameter
+parameters:
+  o:
+    {
+      pick:
+        [
+          {
+            sf: ₁,
+            ss: ₂,
+            sn: ₃,
+            f: 1,
+            s: 2,
+            n: 3,
+            ra: '$a_3 < a_1 < a_2$',
+            fa1: '$a_3 < a_2 < a_1$',
+            fa2: '$a_1 < a_2 < a_3$',
+            rb: '$b_3 < b_2 < b_1$',
+            fb1: '$b_3 < b_1 < b_2$',
+            fb2: '$b_2 < b_1 < b_3$',
+          },
+          {
+            sf: ₁,
+            ss: ₃,
+            sn: ₂,
+            f: 1,
+            s: 3,
+            n: 2,
+            ra: '$a_2 < a_1 < a_3$',
+            fa1: '$a_2 < a_3 < a_1$',
+            fa2: '$a_1 < a_3 < a_2$',
+            rb: '$b_2 < b_3 < b_1$',
+            fb1: '$b_2 < b_1 < b_3$',
+            fb2: '$b_3 < b_1 < b_2$',
+          },
+          {
+            sf: ₂,
+            ss: ₁,
+            sn: ₃,
+            f: 2,
+            s: 1,
+            n: 3,
+            ra: '$a_3 < a_2 < a_1$',
+            fa1: '$a_3 < a_1 < a_2$',
+            fa2: '$a_2 < a_1 < a_3$',
+            rb: '$b_3 < b_1 < b_2$',
+            fb1: '$b_3 < b_2 < b_1$',
+            fb2: '$b_1 < b_2 < b_3$',
+          },
+          {
+            sf: ₂,
+            ss: ₃,
+            sn: ₁,
+            f: 2,
+            s: 3,
+            n: 1,
+            ra: '$a_1 < a_2 < a_3$',
+            fa1: '$a_1 < a_3 < a_2$',
+            fa2: '$a_2 < a_3 < a_1$',
+            rb: '$b_1 < b_3 < b_2$',
+            fb1: '$b_1 < b_2 < b_3$',
+            fb2: '$b_3 < b_2 < b_1$',
+          },
+          {
+            sf: ₃,
+            ss: ₁,
+            sn: ₂,
+            f: 3,
+            s: 1,
+            n: 2,
+            ra: '$a_2 < a_3 < a_1$',
+            fa1: '$a_2 < a_1 < a_3$',
+            fa2: '$a_3 < a_1 < a_2$',
+            rb: '$b_2 < b_1 < b_3$',
+            fb1: '$b_2 < b_3 < b_1$',
+            fb2: '$b_1 < b_3 < b_2$',
+          },
+          {
+            sf: ₃,
+            ss: ₂,
+            sn: ₁,
+            f: 3,
+            s: 2,
+            n: 1,
+            ra: '$a_1 < a_3 < a_2$',
+            fa1: '$a_1 < a_2 < a_3$',
+            fa2: '$a_3 < a_2 < a_1$',
+            rb: '$b_1 < b_2 < b_3$',
+            fb1: '$b_1 < b_3 < b_2$',
+            fb2: '$b_2 < b_3 < b_1$',
+          },
+        ],
+    }
+  L: { pick: [f, g, h, p] }
+  a1: { pick: [0.15, 0.2, 0.25] }
+  a2: { pick: [1.5, 2, 3] }
+  b1: { int: [2, 3] }
+  b3: { int: [-3, -1] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 3.3
+    prompt: |-
+      Die Abbildung zeigt die Graphen der quadratischen Funktionen $[[L]]_1$, $[[L]]_2$ und $[[L]]_3$ mit den Gleichungen $[[L]]_i(x) = a_i \cdot x^2 + b_i$, wobei gilt: $a_i, b_i \in \mathbb{R}$, $i \in \{1, 2, 3\}$.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Für die Parameterwerte gilt **(1)** und **(2)**.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[dot(a1)]]x^2+[[b1]]', label: '[[L]][[o.sf]]' }
+          - { expr: '[[dot(a2)]]x^2+0.5', label: '[[L]][[o.ss]]', dashed: true }
+          - { expr: '-0.3x^2+[[b3]]', label: '[[L]][[o.sn]]' }
+        xRange: [-4, 4]
+        yRange: [-6, 6]
+        description: '[[L]][[o.sf]] flache, nach oben offene Parabel mit Scheitel (0|[[b1]]); [[L]][[o.ss]] steile, nach oben offene Parabel mit Scheitel (0|0,5); [[L]][[o.sn]] nach unten offene Parabel mit Scheitel (0|[[b3]]).'
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.ra]]' }
+            - { id: b, text: '[[o.fa1]]' }
+            - { id: c, text: '[[o.fa2]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.rb]]' }
+            - { id: b, text: '[[o.fb1]]' }
+            - { id: c, text: '[[o.fb2]]' }
+          correct: a
+    points: 1
+    hints:
+      - Je steiler die Parabel, desto größer $|a|$; nach unten offen heißt $a < 0$. $b$ ist der Funktionswert an der Stelle 0.
+    solution: 'Nach unten offen: $a_[[o.n]] < 0$; die steilere der beiden anderen hat das größere $a$: [[o.ra]]. Scheitelhöhen: [[o.rb]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 1:b
+        description: Steilheit und Höhe des Scheitels verwechselt.
+        hint: $a$ bestimmt die Form, $b$ die Lage des Scheitels.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Graphen quadratischer Funktionen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_qf06a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

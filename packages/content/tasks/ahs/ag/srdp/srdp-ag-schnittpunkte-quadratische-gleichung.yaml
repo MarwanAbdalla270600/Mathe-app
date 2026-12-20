@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ag-schnittpunkte-quadratische-gleichung
+version: 1
+status: review
+title: Schnittpunkte
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_qf12a
+  - quadratische-funktion
+  - quadratische-gleichung
+parameters:
+  r1: { int: [-3, 1] }
+  w: { int: [2, 5] }
+  r2: '= r1 + w'
+  m: { int: [-2, 3], not: [0] }
+  n: { int: [-6, 2] }
+  a: '= -(r1 + r2)'
+  b: '= r1 * r2'
+  p: '= a + m'
+  q: '= b + n'
+constraints:
+  - a != 0 && b != 0 && p + m != a && q + n != b && -a != a
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.3
+    prompt: |-
+      Gegeben sind die Funktionen $f$ mit $f(x) = x^2 [[pmcoef(p)]]x [[pm(q)]]$ und $g$ mit $g(x) = [[coef(m)]]x [[pm(n)]]$. Ihre Graphen schneiden einander in den Punkten $A$ und $B$.
+
+      Kreuzen Sie die Koeffizienten $a$ und $b$ der quadratischen Gleichung $x^2 + a \cdot x + b = 0$ an, deren beide Lösungen die $x$-Koordinaten der Schnittpunkte $A$ und $B$ sind.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '$a = [[a]]$, $b = [[b]]$' }
+        - { id: B, text: '$a = [[p + m]]$, $b = [[q + n]]$' }
+        - { id: C, text: '$a = [[-a]]$, $b = [[b]]$' }
+        - { id: D, text: '$a = [[p]]$, $b = [[q]]$' }
+      correct: [A]
+    points: 1
+    hints:
+      - Setzen Sie $f(x) = g(x)$ und bringen Sie alles auf eine Seite.
+    solution: $x^2 [[pmcoef(p)]]x [[pm(q)]] = [[coef(m)]]x [[pm(n)]] \Leftrightarrow x^2 [[pmcoef(a)]]x [[pm(b)]] = 0$ (Lösungen $[[r1]]$ und $[[r2]]$).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Beim Subtrahieren von $g(x)$ die Vorzeichen nicht umgedreht.
+        hint: $f(x) - g(x) = 0$ – alle Terme von $g$ wechseln das Vorzeichen.
+      - match: D
+        description: Nur die Nullstellengleichung von $f$ aufgestellt.
+        hint: Gesucht sind die Schnittstellen mit $g$, nicht die Nullstellen von $f$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Schnittpunkte“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_qf12a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
