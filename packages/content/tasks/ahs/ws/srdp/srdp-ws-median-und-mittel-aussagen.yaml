@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-median-und-mittel-aussagen
+version: 1
+status: review
+title: Median und arithmetisches Mittel
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_st12a
+  - statistik
+  - median
+  - arithmetisches-mittel
+parameters:
+  n: { pick: [9, 11, 13, 15, 17] }
+  me: { int: [24, 40] }
+  mw: { int: [45, 65] }
+  g:
+    {
+      pick:
+        [
+          { w: Bruttoeinkommen, a: ein Bruttoeinkommen },
+          { w: Monatsgehälter, a: ein Monatsgehalt },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Für eine bestimmte Gruppe von [[n]] Personen gilt: Das arithmetische Mittel ihrer [[g.w]] beträgt € [[txt(mw * 100)]], der Median beträgt € [[txt(me * 100)]].
+
+      Kreuzen Sie die beiden auf jeden Fall zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - {
+            id: R1,
+            text: 'Mindestens 1 Person dieser Gruppe hat [[g.a]] von genau € [[txt(me * 100)]].',
+          }
+        - {
+            id: R2,
+            text: 'Mindestens [[(n + 1) / 2]] Personen dieser Gruppe haben [[g.a]] von höchstens € [[txt(me * 100)]].',
+          }
+        - {
+            id: R3,
+            text: 'Mindestens [[(n + 1) / 2]] Personen dieser Gruppe haben [[g.a]] von mindestens € [[txt(me * 100)]].',
+          }
+        - {
+            id: F1,
+            text: 'Mindestens 1 Person dieser Gruppe hat [[g.a]] von genau € [[txt(mw * 100)]].',
+          }
+        - {
+            id: F2,
+            text: 'Höchstens 1 Person dieser Gruppe hat [[g.a]] von mehr als € [[txt(mw * 100)]].',
+          }
+        - {
+            id: F3,
+            text: 'Mindestens [[(n - 1) / 2]] Personen dieser Gruppe haben [[g.a]] von mehr als € [[txt(mw * 100)]].',
+          }
+        - {
+            id: F4,
+            text: 'Mindestens [[(n + 1) / 2]] Personen dieser Gruppe haben [[g.a]] von mindestens € [[txt(mw * 100)]].',
+          }
+      correct: [R1, R2, R3]
+    points: 1
+    hints:
+      - Bei einer ungeraden Anzahl von Werten ist der Median ein Wert der Datenliste – genau in der Mitte.
+    solution: 'Bei [[n]] Werten ist der Median der [[(n + 1) / 2]]. Wert der geordneten Liste. Also hat mindestens eine Person genau € [[txt(me * 100)]], und mindestens [[(n + 1) / 2]] Personen liegen auf jeder Seite (einschließlich des Medians). Über das Mittel lässt sich nur sagen, dass die Summe [[n]]-mal so groß ist – wie viele Werte darüber liegen, ist offen.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Angenommen, das arithmetische Mittel müsse in der Datenliste vorkommen.
+        hint: Das Mittel ist ein Rechenwert und muss nicht vorkommen.
+      - match: F3
+        description: Eigenschaften des Medians auf das Mittel übertragen.
+        hint: Ein einziger sehr hoher Wert kann das Mittel weit nach oben ziehen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Median und arithmetisches Mittel“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_st12a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-aenderung-einer-datenliste-mittel
+version: 1
+status: review
+title: Änderung einer Datenliste
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_st26b
+  - statistik
+  - arithmetisches-mittel
+parameters:
+  N: { pick: [10, 20, 25, 40, 50] }
+  m: { int: [30, 70] }
+  u: { int: [20, 80] }
+  dd: { pick: [-12, -8, -6, -5, -4, 4, 5, 6, 8, 10, 12] }
+  v: '= u + dd'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Eine bestimmte Datenliste besteht aus [[N]] Werten, die alle voneinander verschieden sind. Das arithmetische Mittel dieser Datenliste beträgt [[m]].
+
+      Ein Wert der Datenliste wird von [[u]] auf [[v]] geändert.
+
+      Kreuzen Sie das arithmetische Mittel $\bar{x}$ der geänderten Datenliste an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '$\bar{x} = [[num(m + dd / N, 3)]]$' }
+        - { id: B, text: '$\bar{x} = [[num(m + dd, 3)]]$' }
+        - { id: C, text: '$\bar{x} = [[num(m + v / N, 3)]]$' }
+        - { id: D, text: '$\bar{x} = [[num(m - dd / N, 3)]]$' }
+      correct: [A]
+    points: 1
+    hints:
+      - Die Summe aller Werte ändert sich um $[[v]] - [[u]] = [[dd]]$.
+    solution: '$\bar{x} = \frac{[[N]] \cdot [[m]] + ([[v]] - [[u]])}{[[N]]} = [[m]] + \frac{[[dd]]}{[[N]]} = [[num(m + dd / N, 3)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Die Änderung eines Werts voll auf das Mittel übertragen.
+        hint: Die Änderung verteilt sich auf alle [[N]] Werte.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Änderung einer Datenliste“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_st26b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

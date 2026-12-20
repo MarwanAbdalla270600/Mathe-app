@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 178 übernommen · 1037 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 206 übernommen · 1009 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -32,7 +32,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |          0 |    92 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |          0 |   109 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |          0 |    62 |
-| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |          0 |    54 |
+| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |          7 |    26 |
 
@@ -1400,34 +1400,34 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 6: Aufnahmetest – AHS-Matura 2021 (Haupttermin), Aufgabe 19
-- [ ] S. 7: Ergebnisse einer Mathematikschularbeit – AHS-Matura 2021 (1. Nebentermin), Aufgabe 19
-- [ ] S. 8: Vokabeltest – AHS-Matura 2021 (2. Nebentermin), Aufgabe 19
-- [ ] S. 9: Gehälter – AHS-Matura 2021 (Haupttermin), Aufgabe 20
-- [ ] S. 9: Veränderung von Zahlen – AHS-Matura 2021 (1. Nebentermin), Aufgabe 20
-- [ ] S. 10: Ergänzung von Werten – AHS-Matura 2021 (2. Nebentermin), Aufgabe 20
-- [ ] S. 10: Feuerwehreinsatz – AHS-Matura 2021 (2. Nebentermin), Aufgabe 21
-- [ ] S. 11: Kursbesuche – AHS-Matura 2022 (2. Nebentermin), Aufgabe 19
-- [ ] S. 11: Schularbeitspunkte – AHS-Matura 2022 (1. Nebentermin), Aufgabe 20
-- [ ] S. 12: Median und arithmetisches Mittel – AHS-Matura 2022 (1. Nebentermin), Aufgabe 21
-- [ ] S. 12: Monatsgehälter – AHS-Matura 2023 (Haupttermin), Aufgabe 19
-- [ ] S. 13: Datenliste – AHS-Matura 2023 (1. Nebentermin), Aufgabe 19
-- [ ] S. 14: Stängel-Blatt-Diagramm – AHS-Matura 2023 (2. Nebentermin), Aufgabe 19
-- [ ] S. 15: Vorzeichen statistischer Kennzahlen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 20
-- [ ] S. 16: Vergleich zweier Diagramme – AHS-Matura 2024 (Haupttermin), Aufgabe 19
-- [ ] S. 16: Arithmetisches Mittel – AHS-Matura 2024 (Haupttermin), Aufgabe 20
-- [ ] S. 17: Statistische Kennzahlen – AHS-Matura 2024 (1. Nebentermin), Aufgabe 20
-- [ ] S. 18: Statistische Kennzahlen – AHS-Matura 2024 (2. Nebentermin), Aufgabe 20
-- [ ] S. 19: Lösungszeiten für Sudoku – AHS-Matura 2024 (Haupttermin), Aufgabe 21
-- [ ] S. 20: Fußballmannschaft – AHS-Matura 2024 (1. Nebentermin), Aufgabe 21
-- [ ] S. 21: Pizzatemperatur – AHS-Matura 2024 (2. Nebentermin), Aufgabe 21
-- [ ] S. 22: Geschwister – AHS-Matura 2025 (Haupttermin), Aufgabe 19
-- [ ] S. 23: Körpergröße – AHS-Matura 2025 (2. Nebentermin), Aufgabe 19
-- [ ] S. 24: Diagramme – AHS-Matura 2025 (1. Nebentermin), Aufgabe 20
-- [ ] S. 25: Statistische Kennzahlen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 20
-- [ ] S. 25: Arithmetisches Mittel – AHS-Matura 2025 (Haupttermin), Aufgabe 21
-- [ ] S. 26: Median – AHS-Matura 2025 (1. Nebentermin), Aufgabe 21
-- [ ] S. 26: Änderung einer Datenliste – AHS-Matura 2026 (Haupttermin), Aufgabe 21
+- [x] S. 6: Aufnahmetest – AHS-Matura 2021 (Haupttermin), Aufgabe 19 → srdp-ws-aufnahmetest-boxplot-quartile
+- [x] S. 7: Ergebnisse einer Mathematikschularbeit – AHS-Matura 2021 (1. Nebentermin), Aufgabe 19 → srdp-ws-schularbeit-boxplot-staengel-blatt
+- [x] S. 8: Vokabeltest – AHS-Matura 2021 (2. Nebentermin), Aufgabe 19 → srdp-ws-vokabeltest-boxplot-zuordnen
+- [x] S. 9: Gehälter – AHS-Matura 2021 (Haupttermin), Aufgabe 20 → srdp-ws-gehaelter-median-unveraendert
+- [x] S. 9: Veränderung von Zahlen – AHS-Matura 2021 (1. Nebentermin), Aufgabe 20 → srdp-ws-veraenderung-von-zahlen-mittel-spannweite
+- [x] S. 10: Ergänzung von Werten – AHS-Matura 2021 (2. Nebentermin), Aufgabe 20 → srdp-ws-ergaenzung-von-werten-median-mittel
+- [x] S. 10: Feuerwehreinsatz – AHS-Matura 2021 (2. Nebentermin), Aufgabe 21 → srdp-ws-feuerwehreinsatz-relative-haeufigkeit
+- [x] S. 11: Kursbesuche – AHS-Matura 2022 (2. Nebentermin), Aufgabe 19 → srdp-ws-kursbesuche-fehlender-wert
+- [x] S. 11: Schularbeitspunkte – AHS-Matura 2022 (1. Nebentermin), Aufgabe 20 → srdp-ws-schularbeitspunkte-gesamtmittel
+- [x] S. 12: Median und arithmetisches Mittel – AHS-Matura 2022 (1. Nebentermin), Aufgabe 21 → srdp-ws-median-und-mittel-aussagen
+- [x] S. 12: Monatsgehälter – AHS-Matura 2023 (Haupttermin), Aufgabe 19 → srdp-ws-monatsgehaelter-zwei-abteilungen
+- [x] S. 13: Datenliste – AHS-Matura 2023 (1. Nebentermin), Aufgabe 19 → srdp-ws-datenliste-verschiebung-kennzahlen
+- [x] S. 14: Stängel-Blatt-Diagramm – AHS-Matura 2023 (2. Nebentermin), Aufgabe 19 → srdp-ws-staengel-blatt-kennzahlen-zuordnen
+- [x] S. 15: Vorzeichen statistischer Kennzahlen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 20 → srdp-ws-vorzeichen-statistischer-kennzahlen
+- [x] S. 16: Vergleich zweier Diagramme – AHS-Matura 2024 (Haupttermin), Aufgabe 19 → srdp-ws-vergleich-staengel-blatt-boxplot
+- [x] S. 16: Arithmetisches Mittel – AHS-Matura 2024 (Haupttermin), Aufgabe 20 → srdp-ws-arithmetisches-mittel-werte-entfernen
+- [x] S. 17: Statistische Kennzahlen – AHS-Matura 2024 (1. Nebentermin), Aufgabe 20 → srdp-ws-statistische-kennzahlen-geordnete-liste
+- [x] S. 18: Statistische Kennzahlen – AHS-Matura 2024 (2. Nebentermin), Aufgabe 20 → srdp-ws-kennzahlen-terme-zuordnen
+- [x] S. 19: Lösungszeiten für Sudoku – AHS-Matura 2024 (Haupttermin), Aufgabe 21 → srdp-ws-sudoku-loesungszeit-median
+- [x] S. 20: Fußballmannschaft – AHS-Matura 2024 (1. Nebentermin), Aufgabe 21 → srdp-ws-fussballmannschaft-koerpergroessen
+- [x] S. 21: Pizzatemperatur – AHS-Matura 2024 (2. Nebentermin), Aufgabe 21 → srdp-ws-temperaturen-boxplot-kennzahlen
+- [x] S. 22: Geschwister – AHS-Matura 2025 (Haupttermin), Aufgabe 19 → srdp-ws-geschwister-modus-mittel-vergleich
+- [x] S. 23: Körpergröße – AHS-Matura 2025 (2. Nebentermin), Aufgabe 19 → srdp-ws-koerpergroesse-boxplot-aussagen
+- [x] S. 24: Diagramme – AHS-Matura 2025 (1. Nebentermin), Aufgabe 20 → srdp-ws-histogramm-rechteckshoehen
+- [x] S. 25: Statistische Kennzahlen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 20 → srdp-ws-kennzahlen-datenliste-mit-parameter
+- [x] S. 25: Arithmetisches Mittel – AHS-Matura 2025 (Haupttermin), Aufgabe 21 → srdp-ws-arithmetisches-mittel-erweiterte-liste
+- [x] S. 26: Median – AHS-Matura 2025 (1. Nebentermin), Aufgabe 21 → srdp-ws-median-nach-entfernen-zweier-werte
+- [x] S. 26: Änderung einer Datenliste – AHS-Matura 2026 (Haupttermin), Aufgabe 21 → srdp-ws-aenderung-einer-datenliste-mittel
 
 ### ★
 

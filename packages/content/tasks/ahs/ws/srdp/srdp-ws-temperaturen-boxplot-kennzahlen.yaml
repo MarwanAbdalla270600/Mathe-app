@@ -1,0 +1,579 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-temperaturen-boxplot-kennzahlen
+version: 1
+status: review
+title: Pizzatemperatur
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_st21a
+  - statistik
+  - boxplot
+  - quartile
+parameters:
+  o:
+    pick:
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 65 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 65 °C oder weniger.',
+          'b3': 'Der Median liegt bei 70 °C.',
+          'b4': 'Das Temperaturminimum beträgt 55 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 90 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 55 °C, 1. Quartil 65 °C, Median 70 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'B': 'Minimum 55 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'C': 'Minimum 65 °C, 1. Quartil 65 °C, Median 70 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'D': 'Minimum 55 °C, 1. Quartil 65 °C, Median 70 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'q1': 65,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 65 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 65 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 60 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 95 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 60 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'B': 'Minimum 60 °C, 1. Quartil 60 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'C': 'Minimum 65 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'D': 'Minimum 60 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'q1': 65,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 60 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 60 °C oder weniger.',
+          'b3': 'Der Median liegt bei 70 °C.',
+          'b4': 'Das Temperaturminimum beträgt 55 °C.',
+          'b5': 'Das 3. Quartil beträgt 85 °C, das Temperaturmaximum 95 °C.',
+          'A': 'Minimum 55 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 95 °C',
+          'B': 'Minimum 55 °C, 1. Quartil 55 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 95 °C',
+          'C': 'Minimum 60 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 95 °C',
+          'D': 'Minimum 55 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'q1': 60,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 65 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 65 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 55 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 85 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 55 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'B': 'Minimum 55 °C, 1. Quartil 60 °C, Median 75 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'C': 'Minimum 65 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'D': 'Minimum 55 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 65,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 75 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 75 °C oder weniger.',
+          'b3': 'Der Median liegt bei 80 °C.',
+          'b4': 'Das Temperaturminimum beträgt 60 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 100 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 60 °C, 1. Quartil 75 °C, Median 80 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'B': 'Minimum 60 °C, 1. Quartil 70 °C, Median 80 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'C': 'Minimum 75 °C, 1. Quartil 75 °C, Median 80 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'D': 'Minimum 60 °C, 1. Quartil 75 °C, Median 80 °C, 3. Quartil 105 °C, Maximum 105 °C',
+          'q1': 75,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 70 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 70 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 60 °C.',
+          'b5': 'Das 3. Quartil beträgt 90 °C, das Temperaturmaximum 100 °C.',
+          'A': 'Minimum 60 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 100 °C',
+          'B': 'Minimum 60 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 100 °C',
+          'C': 'Minimum 70 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 100 °C',
+          'D': 'Minimum 60 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'q1': 70,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 50 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 50 °C oder weniger.',
+          'b3': 'Der Median liegt bei 55 °C.',
+          'b4': 'Das Temperaturminimum beträgt 35 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 65 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 35 °C, 1. Quartil 50 °C, Median 55 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'B': 'Minimum 35 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'C': 'Minimum 50 °C, 1. Quartil 50 °C, Median 55 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'D': 'Minimum 35 °C, 1. Quartil 50 °C, Median 55 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'q1': 50,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 60 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 60 °C oder weniger.',
+          'b3': 'Der Median liegt bei 70 °C.',
+          'b4': 'Das Temperaturminimum beträgt 45 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 85 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 45 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'B': 'Minimum 45 °C, 1. Quartil 55 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'C': 'Minimum 60 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'D': 'Minimum 45 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 60,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 45 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 45 °C oder weniger.',
+          'b3': 'Der Median liegt bei 55 °C.',
+          'b4': 'Das Temperaturminimum beträgt 40 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 75 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 40 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'B': 'Minimum 40 °C, 1. Quartil 40 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'C': 'Minimum 45 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'D': 'Minimum 40 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 45,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 45 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 45 °C oder weniger.',
+          'b3': 'Der Median liegt bei 55 °C.',
+          'b4': 'Das Temperaturminimum beträgt 35 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 75 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 35 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'B': 'Minimum 35 °C, 1. Quartil 40 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'C': 'Minimum 45 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'D': 'Minimum 35 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 45,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 50 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 50 °C oder weniger.',
+          'b3': 'Der Median liegt bei 60 °C.',
+          'b4': 'Das Temperaturminimum beträgt 45 °C.',
+          'b5': 'Das 3. Quartil beträgt 80 °C, das Temperaturmaximum 85 °C.',
+          'A': 'Minimum 45 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 85 °C',
+          'B': 'Minimum 45 °C, 1. Quartil 45 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 85 °C',
+          'C': 'Minimum 50 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 85 °C',
+          'D': 'Minimum 45 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'q1': 50,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 65 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 65 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 55 °C.',
+          'b5': 'Das 3. Quartil beträgt 90 °C, das Temperaturmaximum 100 °C.',
+          'A': 'Minimum 55 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 100 °C',
+          'B': 'Minimum 55 °C, 1. Quartil 60 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 100 °C',
+          'C': 'Minimum 65 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 100 °C',
+          'D': 'Minimum 55 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'q1': 65,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 50 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 50 °C oder weniger.',
+          'b3': 'Der Median liegt bei 55 °C.',
+          'b4': 'Das Temperaturminimum beträgt 40 °C.',
+          'b5': 'Das 3. Quartil beträgt 70 °C, das Temperaturmaximum 80 °C.',
+          'A': 'Minimum 40 °C, 1. Quartil 50 °C, Median 55 °C, 3. Quartil 70 °C, Maximum 80 °C',
+          'B': 'Minimum 40 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 70 °C, Maximum 80 °C',
+          'C': 'Minimum 50 °C, 1. Quartil 50 °C, Median 55 °C, 3. Quartil 70 °C, Maximum 80 °C',
+          'D': 'Minimum 40 °C, 1. Quartil 50 °C, Median 55 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 50,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 70 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 70 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 55 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 90 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 55 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'B': 'Minimum 55 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'C': 'Minimum 70 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'D': 'Minimum 55 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'q1': 70,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 60 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 60 °C oder weniger.',
+          'b3': 'Der Median liegt bei 65 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 85 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 50 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'C': 'Minimum 60 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 60,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 45 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 45 °C oder weniger.',
+          'b3': 'Der Median liegt bei 50 °C.',
+          'b4': 'Das Temperaturminimum beträgt 35 °C.',
+          'b5': 'Das 3. Quartil beträgt 60 °C, das Temperaturmaximum 70 °C.',
+          'A': 'Minimum 35 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 60 °C, Maximum 70 °C',
+          'B': 'Minimum 35 °C, 1. Quartil 40 °C, Median 50 °C, 3. Quartil 60 °C, Maximum 70 °C',
+          'C': 'Minimum 45 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 60 °C, Maximum 70 °C',
+          'D': 'Minimum 35 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'q1': 45,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 65 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 65 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 60 °C.',
+          'b5': 'Das 3. Quartil beträgt 85 °C, das Temperaturmaximum 90 °C.',
+          'A': 'Minimum 60 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 85 °C, Maximum 90 °C',
+          'B': 'Minimum 60 °C, 1. Quartil 60 °C, Median 75 °C, 3. Quartil 85 °C, Maximum 90 °C',
+          'C': 'Minimum 65 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 85 °C, Maximum 90 °C',
+          'D': 'Minimum 60 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 65,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 60 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 60 °C oder weniger.',
+          'b3': 'Der Median liegt bei 65 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das 3. Quartil beträgt 75 °C, das Temperaturmaximum 80 °C.',
+          'A': 'Minimum 50 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 75 °C, Maximum 80 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 75 °C, Maximum 80 °C',
+          'C': 'Minimum 60 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 75 °C, Maximum 80 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 60,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 55 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 55 °C oder weniger.',
+          'b3': 'Der Median liegt bei 65 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 85 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 50 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'C': 'Minimum 55 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 55,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 65 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 65 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das 3. Quartil beträgt 95 °C, das Temperaturmaximum 100 °C.',
+          'A': 'Minimum 50 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 100 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 60 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 100 °C',
+          'C': 'Minimum 65 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 100 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'q1': 65,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 55 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 55 °C oder weniger.',
+          'b3': 'Der Median liegt bei 60 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 70 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 50 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'C': 'Minimum 55 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'q1': 55,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 60 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 60 °C oder weniger.',
+          'b3': 'Der Median liegt bei 70 °C.',
+          'b4': 'Das Temperaturminimum beträgt 45 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 80 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 45 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'B': 'Minimum 45 °C, 1. Quartil 55 °C, Median 70 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'C': 'Minimum 60 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'D': 'Minimum 45 °C, 1. Quartil 60 °C, Median 70 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'q1': 60,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 35 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 35 °C oder weniger.',
+          'b3': 'Der Median liegt bei 45 °C.',
+          'b4': 'Das Temperaturminimum beträgt 30 °C.',
+          'b5': 'Das 3. Quartil beträgt 55 °C, das Temperaturmaximum 65 °C.',
+          'A': 'Minimum 30 °C, 1. Quartil 35 °C, Median 45 °C, 3. Quartil 55 °C, Maximum 65 °C',
+          'B': 'Minimum 30 °C, 1. Quartil 30 °C, Median 45 °C, 3. Quartil 55 °C, Maximum 65 °C',
+          'C': 'Minimum 35 °C, 1. Quartil 35 °C, Median 45 °C, 3. Quartil 55 °C, Maximum 65 °C',
+          'D': 'Minimum 30 °C, 1. Quartil 35 °C, Median 45 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'q1': 35,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 40 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 40 °C oder weniger.',
+          'b3': 'Der Median liegt bei 50 °C.',
+          'b4': 'Das Temperaturminimum beträgt 30 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 60 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 30 °C, 1. Quartil 40 °C, Median 50 °C, 3. Quartil 60 °C, Maximum 60 °C',
+          'B': 'Minimum 30 °C, 1. Quartil 35 °C, Median 50 °C, 3. Quartil 60 °C, Maximum 60 °C',
+          'C': 'Minimum 40 °C, 1. Quartil 40 °C, Median 50 °C, 3. Quartil 60 °C, Maximum 60 °C',
+          'D': 'Minimum 30 °C, 1. Quartil 40 °C, Median 50 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'q1': 40,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 45 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 45 °C oder weniger.',
+          'b3': 'Der Median liegt bei 55 °C.',
+          'b4': 'Das Temperaturminimum beträgt 40 °C.',
+          'b5': 'Das 3. Quartil beträgt 65 °C, das Temperaturmaximum 75 °C.',
+          'A': 'Minimum 40 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 65 °C, Maximum 75 °C',
+          'B': 'Minimum 40 °C, 1. Quartil 40 °C, Median 55 °C, 3. Quartil 65 °C, Maximum 75 °C',
+          'C': 'Minimum 45 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 65 °C, Maximum 75 °C',
+          'D': 'Minimum 40 °C, 1. Quartil 45 °C, Median 55 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'q1': 45,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 55 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 55 °C oder weniger.',
+          'b3': 'Der Median liegt bei 60 °C.',
+          'b4': 'Das Temperaturminimum beträgt 45 °C.',
+          'b5': 'Das 3. Quartil beträgt 80 °C, das Temperaturmaximum 90 °C.',
+          'A': 'Minimum 45 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'B': 'Minimum 45 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'C': 'Minimum 55 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'D': 'Minimum 45 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 55,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 50 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 50 °C oder weniger.',
+          'b3': 'Der Median liegt bei 60 °C.',
+          'b4': 'Das Temperaturminimum beträgt 35 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 75 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 35 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'B': 'Minimum 35 °C, 1. Quartil 45 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'C': 'Minimum 50 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'D': 'Minimum 35 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 50,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 45 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 45 °C oder weniger.',
+          'b3': 'Der Median liegt bei 50 °C.',
+          'b4': 'Das Temperaturminimum beträgt 35 °C.',
+          'b5': 'Das 3. Quartil beträgt 70 °C, das Temperaturmaximum 80 °C.',
+          'A': 'Minimum 35 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 80 °C',
+          'B': 'Minimum 35 °C, 1. Quartil 40 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 80 °C',
+          'C': 'Minimum 45 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 80 °C',
+          'D': 'Minimum 35 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 45,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 45 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 45 °C oder weniger.',
+          'b3': 'Der Median liegt bei 50 °C.',
+          'b4': 'Das Temperaturminimum beträgt 40 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 70 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 40 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'B': 'Minimum 40 °C, 1. Quartil 40 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'C': 'Minimum 45 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'D': 'Minimum 40 °C, 1. Quartil 45 °C, Median 50 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'q1': 45,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 40 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 40 °C oder weniger.',
+          'b3': 'Der Median liegt bei 45 °C.',
+          'b4': 'Das Temperaturminimum beträgt 30 °C.',
+          'b5': 'Das 3. Quartil beträgt 60 °C, das Temperaturmaximum 65 °C.',
+          'A': 'Minimum 30 °C, 1. Quartil 40 °C, Median 45 °C, 3. Quartil 60 °C, Maximum 65 °C',
+          'B': 'Minimum 30 °C, 1. Quartil 35 °C, Median 45 °C, 3. Quartil 60 °C, Maximum 65 °C',
+          'C': 'Minimum 40 °C, 1. Quartil 40 °C, Median 45 °C, 3. Quartil 60 °C, Maximum 65 °C',
+          'D': 'Minimum 30 °C, 1. Quartil 40 °C, Median 45 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'q1': 40,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 40 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 40 °C oder weniger.',
+          'b3': 'Der Median liegt bei 45 °C.',
+          'b4': 'Das Temperaturminimum beträgt 35 °C.',
+          'b5': 'Das 3. Quartil beträgt 60 °C, das Temperaturmaximum 70 °C.',
+          'A': 'Minimum 35 °C, 1. Quartil 40 °C, Median 45 °C, 3. Quartil 60 °C, Maximum 70 °C',
+          'B': 'Minimum 35 °C, 1. Quartil 35 °C, Median 45 °C, 3. Quartil 60 °C, Maximum 70 °C',
+          'C': 'Minimum 40 °C, 1. Quartil 40 °C, Median 45 °C, 3. Quartil 60 °C, Maximum 70 °C',
+          'D': 'Minimum 35 °C, 1. Quartil 40 °C, Median 45 °C, 3. Quartil 70 °C, Maximum 70 °C',
+          'q1': 40,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 35 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 35 °C oder weniger.',
+          'b3': 'Der Median liegt bei 40 °C.',
+          'b4': 'Das Temperaturminimum beträgt 30 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 60 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 30 °C, 1. Quartil 35 °C, Median 40 °C, 3. Quartil 60 °C, Maximum 60 °C',
+          'B': 'Minimum 30 °C, 1. Quartil 30 °C, Median 40 °C, 3. Quartil 60 °C, Maximum 60 °C',
+          'C': 'Minimum 35 °C, 1. Quartil 35 °C, Median 40 °C, 3. Quartil 60 °C, Maximum 60 °C',
+          'D': 'Minimum 30 °C, 1. Quartil 35 °C, Median 40 °C, 3. Quartil 65 °C, Maximum 65 °C',
+          'q1': 35,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 55 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 55 °C oder weniger.',
+          'b3': 'Der Median liegt bei 60 °C.',
+          'b4': 'Das Temperaturminimum beträgt 40 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 80 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 40 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'B': 'Minimum 40 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'C': 'Minimum 55 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'D': 'Minimum 40 °C, 1. Quartil 55 °C, Median 60 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'q1': 55,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 55 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 55 °C oder weniger.',
+          'b3': 'Der Median liegt bei 65 °C.',
+          'b4': 'Das Temperaturminimum beträgt 45 °C.',
+          'b5': 'Das 3. Quartil beträgt 80 °C, das Temperaturmaximum 90 °C.',
+          'A': 'Minimum 45 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'B': 'Minimum 45 °C, 1. Quartil 50 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'C': 'Minimum 55 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'D': 'Minimum 45 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 55,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 70 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 70 °C oder weniger.',
+          'b3': 'Der Median liegt bei 75 °C.',
+          'b4': 'Das Temperaturminimum beträgt 65 °C.',
+          'b5': 'Das 3. Quartil beträgt 95 °C, das Temperaturmaximum 100 °C.',
+          'A': 'Minimum 65 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 100 °C',
+          'B': 'Minimum 65 °C, 1. Quartil 65 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 100 °C',
+          'C': 'Minimum 70 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 95 °C, Maximum 100 °C',
+          'D': 'Minimum 65 °C, 1. Quartil 70 °C, Median 75 °C, 3. Quartil 100 °C, Maximum 100 °C',
+          'q1': 70,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 70 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 70 °C oder weniger.',
+          'b3': 'Der Median liegt bei 80 °C.',
+          'b4': 'Das Temperaturminimum beträgt 60 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 90 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 60 °C, 1. Quartil 70 °C, Median 80 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'B': 'Minimum 60 °C, 1. Quartil 65 °C, Median 80 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'C': 'Minimum 70 °C, 1. Quartil 70 °C, Median 80 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'D': 'Minimum 60 °C, 1. Quartil 70 °C, Median 80 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'q1': 70,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 55 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 55 °C oder weniger.',
+          'b3': 'Der Median liegt bei 65 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das 3. Quartil beträgt 80 °C, das Temperaturmaximum 90 °C.',
+          'A': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 50 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'C': 'Minimum 55 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 90 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'q1': 55,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 75 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 75 °C oder weniger.',
+          'b3': 'Der Median liegt bei 80 °C.',
+          'b4': 'Das Temperaturminimum beträgt 65 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 90 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 65 °C, 1. Quartil 75 °C, Median 80 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'B': 'Minimum 65 °C, 1. Quartil 70 °C, Median 80 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'C': 'Minimum 75 °C, 1. Quartil 75 °C, Median 80 °C, 3. Quartil 90 °C, Maximum 90 °C',
+          'D': 'Minimum 65 °C, 1. Quartil 75 °C, Median 80 °C, 3. Quartil 95 °C, Maximum 95 °C',
+          'q1': 75,
+        }
+      - {
+          'ctx': 'Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 50 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 50 °C oder weniger.',
+          'b3': 'Der Median liegt bei 60 °C.',
+          'b4': 'Das Temperaturminimum beträgt 45 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 75 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 45 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'B': 'Minimum 45 °C, 1. Quartil 45 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'C': 'Minimum 50 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 75 °C, Maximum 75 °C',
+          'D': 'Minimum 45 °C, 1. Quartil 50 °C, Median 60 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'q1': 50,
+        }
+      - {
+          'ctx': 'Ein Café hat die Temperaturen der servierten Heißgetränke gemessen.',
+          'b1': 'Mindestens 75 % hatten eine Temperatur von 60 °C oder mehr.',
+          'b2': 'Mindestens 25 % hatten eine Temperatur von 60 °C oder weniger.',
+          'b3': 'Der Median liegt bei 65 °C.',
+          'b4': 'Das Temperaturminimum beträgt 50 °C.',
+          'b5': 'Das Temperaturmaximum beträgt 80 °C und ist gleich dem 3. Quartil $q_3$.',
+          'A': 'Minimum 50 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'B': 'Minimum 50 °C, 1. Quartil 55 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'C': 'Minimum 60 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 80 °C, Maximum 80 °C',
+          'D': 'Minimum 50 °C, 1. Quartil 60 °C, Median 65 °C, 3. Quartil 85 °C, Maximum 85 °C',
+          'q1': 60,
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      [[o.ctx]]
+
+      - [[o.b1]]
+      - [[o.b2]]
+      - [[o.b3]]
+      - [[o.b4]]
+      - [[o.b5]]
+
+      Kreuzen Sie diejenigen Kennzahlen an, die den zugehörigen Boxplot festlegen.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - Mindestens 25 % liegen höchstens und mindestens 75 % mindestens bei demselben Wert – das ist das 1. Quartil.
+    solution: 'Aus den ersten beiden Angaben folgt $q_1 = [[o.q1]]$ °C. Zusammen mit Minimum, Median, 3. Quartil und Maximum ergibt sich: [[o.A]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Pizzatemperatur“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_st21a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

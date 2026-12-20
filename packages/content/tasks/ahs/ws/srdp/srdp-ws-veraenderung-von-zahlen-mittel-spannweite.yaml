@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ws-veraenderung-von-zahlen-mittel-spannweite
+version: 1
+status: review
+title: Veränderung von Zahlen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_st09b
+  - statistik
+  - arithmetisches-mittel
+  - spannweite
+parameters:
+  n: { pick: [50, 80, 100, 120, 200] }
+  m: { int: [40, 90] }
+  lo: { int: [5, 30] }
+  hi: { int: [95, 130] }
+  d: { int: [5, 25] }
+  r: { pick: [{ w: verkleinert, s: -1, o: '-' }, { w: vergrößert, s: 1, o: '+' }] }
+constraints:
+  - d != hi - lo && 2 * d != hi - lo
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Eine bestimmte Datenliste besteht aus [[n]] Zahlen $x_1, x_2, \ldots, x_{[[n]]}$. Das arithmetische Mittel der Datenliste beträgt [[m]], deren Minimum [[lo]] und deren Maximum [[hi]].
+
+      Eine zweite Datenliste besteht ebenfalls aus [[n]] Zahlen. Sie entsteht dadurch, dass jede Zahl der ursprünglichen Datenliste um [[d]] [[r.w]] wird.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Für die zweite Datenliste beträgt das arithmetische Mittel **(1)** und die Spannweite **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '$[[m + r.s * d]]$' }
+            - { id: b, text: '$[[m]]$' }
+            - { id: c, text: '$[[m - r.s * d]]$' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '$[[hi - lo]]$' }
+            - { id: b, text: '$[[hi - lo + r.s * d]]$' }
+            - { id: c, text: '$[[hi - lo + 2 * r.s * d]]$' }
+          correct: a
+    points: 1
+    hints:
+      - Wird jeder Wert um dieselbe Zahl verschoben, verschiebt sich auch das Mittel – der Abstand zwischen Maximum und Minimum bleibt aber gleich.
+    solution: 'Neues Mittel: $[[m]] [[r.o]] [[d]] = [[m + r.s * d]]$. Spannweite: $([[hi]] [[r.o]] [[d]]) - ([[lo]] [[r.o]] [[d]]) = [[hi - lo]]$ – unverändert.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 2:b
+        description: Spannweite wie das Mittel verschoben.
+        hint: Maximum und Minimum verschieben sich gleich weit – ihre Differenz bleibt.
+      - match: 1:b
+        description: Mittel als unverändert angenommen.
+        hint: Jeder Wert ändert sich um [[d]], also auch der Durchschnitt.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Veränderung von Zahlen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_st09b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
