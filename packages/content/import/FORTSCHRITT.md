@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 238 übernommen · 977 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 274 übernommen · 941 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -30,7 +30,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
-| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |          0 |   109 |
+| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |          0 |    62 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
@@ -1204,42 +1204,42 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 8: Kinderbrei
-- [ ] S. 8: Mittagstemperaturen
-- [ ] S. 9: Niederschlag
-- [ ] S. 9: Kunststoffteile
-- [ ] S. 10: Schlafdauer (2)
-- [ ] S. 10: Schlafdauer (1)
-- [ ] S. 10: Winterdienst
-- [ ] S. 12: Windparks
-- [ ] S. 13: Tiefgarage
-- [ ] S. 13: Schmuckstücke
-- [ ] S. 14: Pizzalieferdienst
-- [ ] S. 14: Dichtefunktion
-- [ ] S. 16: Lern-App
-- [ ] S. 16: Körpergröße (2)
-- [ ] S. 17: Kontrolle der Geschwindigkeit
-- [ ] S. 17: Kochzeit von Eiern (2)
-- [ ] S. 18: Klimawandel und Ozon
-- [ ] S. 18: Internet
-- [ ] S. 19: Fluggepäck
-- [ ] S. 19: Farbenfrohe Gummibären
-- [ ] S. 20: Spielshow
-- [ ] S. 21: Smartphone-Akkus
-- [ ] S. 21: Apfelsaft
-- [ ] S. 21: Weinbau (2)
-- [ ] S. 21: Linsen aus Glas
-- [ ] S. 22: Vitamin C
-- [ ] S. 22: Statistische Verteilung der Körpermassen von 12-jährigen
-- [ ] S. 22: Nennfüllmenge
-- [ ] S. 22: Körpermaße von Neugeborenen
-- [ ] S. 23: Kochzeit von Eiern (1)
-- [ ] S. 23: KFZ-Kennzeichen
-- [ ] S. 23: Freitzeitparadies Schöckl
-- [ ] S. 23: Übergewichtige Katzen
-- [ ] S. 23: CD
-- [ ] S. 24: Bluthochdruck bei Erwachsenen
-- [ ] S. 24: Batterien
+- [x] S. 8: Kinderbrei → srdp-bhs-a-kinderbrei-formel-mit-p
+- [x] S. 8: Mittagstemperaturen → srdp-bhs-a-mittagstemperaturen-symmetrie
+- [x] S. 9: Niederschlag → srdp-bhs-a-niederschlag-hochpunkt-wendepunkte
+- [x] S. 9: Kunststoffteile → srdp-bhs-a-kunststoffteile-wahrscheinlichkeit-als-flaeche
+- [x] S. 10: Schlafdauer (2) → srdp-bhs-a-schlafdauer-verschobene-dichtefunktion
+- [x] S. 10: Schlafdauer (1) → srdp-bhs-a-schlafdauer-symmetrische-wahrscheinlichkeit
+- [x] S. 10: Winterdienst → srdp-bhs-a-winterdienst-ereignisse-zuordnen
+- [x] S. 12: Windparks → srdp-bhs-a-windparks-dichtefunktion-vergleichen
+- [x] S. 13: Tiefgarage → srdp-bhs-a-tiefgarage-keine-dichtefunktion
+- [x] S. 13: Schmuckstücke → srdp-bhs-a-schmuckstuecke-flaeche-veranschaulichen
+- [x] S. 14: Pizzalieferdienst → srdp-bhs-a-pizzalieferdienst-flaeche-ergaenzen
+- [x] S. 14: Dichtefunktion → srdp-bhs-a-dichtefunktion-flaechen-zuordnen
+- [x] S. 16: Lern-App → srdp-bhs-a-lern-app-hochpunkt-wendepunkt
+- [x] S. 16: Körpergröße (2) → srdp-bhs-a-koerpergroesse-sigma-intervall
+- [x] S. 17: Kontrolle der Geschwindigkeit → srdp-bhs-a-geschwindigkeitskontrolle-ueberschreitung
+- [x] S. 17: Kochzeit von Eiern (2) → srdp-bhs-a-kochzeit-eier-nicht-zutreffende-aussage
+- [x] S. 18: Klimawandel und Ozon → srdp-bhs-a-klimawandel-parameter-aenderung
+- [x] S. 18: Internet → srdp-bhs-a-internet-wendepunkt-sigma-bereich
+- [x] S. 19: Fluggepäck → srdp-bhs-a-fluggepaeck-abweichung-veranschaulichen
+- [x] S. 19: Farbenfrohe Gummibären → srdp-bhs-a-gummibaeren-sigma-aus-wendepunkt
+- [x] S. 20: Spielshow → srdp-bhs-a-spielshow-mindestens-zu-lang
+- [x] S. 21: Smartphone-Akkus → srdp-bhs-a-smartphone-akkus-kruemmung
+- [x] S. 21: Apfelsaft → srdp-bhs-a-apfelsaft-aussortiert
+- [x] S. 21: Weinbau (2) → srdp-bhs-a-weinbau-symmetrisches-95-intervall
+- [x] S. 21: Linsen aus Glas → srdp-bhs-a-linsen-praezisionsqualitaet
+- [x] S. 22: Vitamin C → srdp-bhs-a-vitamin-c-intervallwahrscheinlichkeit
+- [x] S. 22: Statistische Verteilung der Körpermassen von 12-jährigen → srdp-bhs-a-koerpermassen-symmetrisches-90-intervall
+- [x] S. 22: Nennfüllmenge → srdp-bhs-a-nennfuellmenge-unterschreitung
+- [x] S. 22: Körpermaße von Neugeborenen → srdp-bhs-a-neugeborene-quantil-unterschritten
+- [x] S. 23: Kochzeit von Eiern (1) → srdp-bhs-a-kochzeit-eier-symmetrisches-intervall
+- [x] S. 23: KFZ-Kennzeichen → srdp-bhs-a-kfz-kennzeichen-hoechstens
+- [x] S. 23: Freitzeitparadies Schöckl → srdp-bhs-a-schoeckl-sonnenscheindauer-intervall
+- [x] S. 23: Übergewichtige Katzen → srdp-bhs-a-katzen-uebergewicht-quantil
+- [x] S. 23: CD → srdp-bhs-a-cd-durchmesser-ausserhalb
+- [x] S. 24: Bluthochdruck bei Erwachsenen → srdp-bhs-a-bluthochdruck-wahrscheinlichkeit
+- [x] S. 24: Batterien → srdp-bhs-a-batterien-lebensdauer-90-intervall
 - [ ] S. 24: Nähmaschine
 
 ### ★
