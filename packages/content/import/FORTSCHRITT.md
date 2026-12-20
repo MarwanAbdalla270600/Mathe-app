@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 642 übernommen · 573 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 657 übernommen · 558 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -27,14 +27,14 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
-| [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         25 |    14 |
+| [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         61 |     7 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         22 |    11 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         23 |    10 |
 
 ## Analysis/Aenderungsmasse
 
@@ -1062,24 +1062,24 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 21: Kinderlieder (B_511) → srdp-bhs-b-kinderlieder
 - [x] S. 22: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
 - [x] S. 23: Fitnessgymnastik (B_494) → srdp-bhs-b-fitnessgymnastik-venn-anzahlen
-- [ ] S. 24: Studienabschlüsse (B_450)
-- [ ] S. 25: Wiener Öffis (B_187)
-- [ ] S. 26: Deiche an der Nordseeküste (B_425)
-- [ ] S. 27: Lernen (B_256)
-- [ ] S. 28: Süßigkeiten (B_290)
-- [ ] S. 29: Allergie (B_289)
-- [ ] S. 30: Museum (B_255)
-- [ ] S. 30: Kinderhort (B_234)
+- [x] S. 24: Studienabschlüsse (B_450) → srdp-bhs-b-studienabbruch-gruende-venn
+- [x] S. 25: Wiener Öffis (B_187) → srdp-bhs-b-u-bahn-haltestellen-mengen
+- [x] S. 26: Deiche an der Nordseeküste (B_425) → srdp-bhs-b-deiche-schafe-maehen
+- [x] S. 27: Lernen (B_256) → srdp-bhs-b-vokabeln-lernen-koerperhaltung
+- [x] S. 28: Süßigkeiten (B_290) → srdp-bhs-b-suessigkeiten-kugeln-venn
+- [x] S. 29: Allergie (B_289) → srdp-bhs-b-allergien-kindergarten-venn
+- [x] S. 30: Museum (B_255) → srdp-bhs-b-museum-kunstwerke-kategorien
+- [x] S. 30: Kinderhort (B_234) → srdp-bhs-b-kinderhort-mittagessen-venn
 
 ### ★★★
 
 - [x] S. 31: Strickpullover und -westen (B_631) → srdp-bhs-b-strickpullover
-- [ ] S. 32: Weihnachtsmarkt (B_479)
-- [ ] S. 34: Lieblingsspielformen (B_388)
-- [ ] S. 35: Spielefest (1) (B_249)
-- [ ] S. 35: Spracherwerb (B_248)
-- [ ] S. 35: Wintersportwoche (B_243)
-- [ ] S. 36: Kindersport (B_227)
+- [x] S. 32: Weihnachtsmarkt (B_479) → srdp-bhs-b-weihnachtsmarkt-einkaeufe-venn
+- [x] S. 34: Lieblingsspielformen (B_388) → srdp-bhs-b-lieblingsspielformen-kindergarten
+- [x] S. 35: Spielefest (1) (B_249) → srdp-bhs-b-spielefest-stationen-venn
+- [x] S. 35: Spracherwerb (B_248) → srdp-bhs-b-spracherwerb-kindergarten-venn
+- [x] S. 35: Wintersportwoche (B_243) → srdp-bhs-b-wintersportwoche-sportarten
+- [x] S. 36: Kindersport (B_227) → srdp-bhs-b-kindersport-mengendiagramm
 
 ## Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit
 
@@ -1572,7 +1572,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 15: Märchenbücher (B_643) → srdp-bhs-b-maerchenbuecher
 - [x] S. 15: Strickpullover und -westen (B_631) → srdp-bhs-b-strickpullover
 - [x] S. 16: Kartenhaus (B_520) → srdp-bhs-b-kartenhaus-gluecksspiel
-- [ ] S. 17: Weihnachtsmarkt (B_479)
+- [x] S. 17: Weihnachtsmarkt (B_479) → srdp-bhs-b-weihnachtsmarkt-einkaeufe-venn
 
 ### ★★
 
