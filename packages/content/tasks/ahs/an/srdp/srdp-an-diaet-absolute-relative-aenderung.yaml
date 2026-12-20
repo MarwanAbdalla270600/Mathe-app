@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-diaet-absolute-relative-aenderung
+version: 1
+status: review
+title: Diät
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am12a
+  - absolute-aenderung
+  - relative-aenderung
+  - graph-ablesen
+parameters:
+  w0: { int: [78, 96] }
+  dd: { int: [4, 11] }
+  w10: '= w0 - dd'
+  pat:
+    {
+      pick:
+        [
+          {
+            p1: -1,
+            p2: -0.5,
+            p3: -2.8,
+            p4: -1.6,
+            p5: -4.2,
+            p6: -4.4,
+            p7: -3.1,
+            p8: -5.3,
+            p9: -4.3,
+          },
+          {
+            p1: -0.6,
+            p2: -1.8,
+            p3: -1.2,
+            p4: -3,
+            p5: -2.7,
+            p6: -4.5,
+            p7: -3.9,
+            p8: -4.8,
+            p9: -5.6,
+          },
+          {
+            p1: -1.4,
+            p2: -1,
+            p3: -2.2,
+            p4: -3.5,
+            p5: -2.9,
+            p6: -3.8,
+            p7: -5.1,
+            p8: -4.6,
+            p9: -5.8,
+          },
+        ],
+    }
+  s: '= dd / 7'
+constraints:
+  - abs(100 * dd / w10 - 100 * dd / w0) > 0.15
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Eine Person machte eine zehnwöchige Diät und notierte am Beginn jeder Woche und am Ende der Diät ihre Körpermasse (in kg). Diese Werte sind im nachstehenden Diagramm dargestellt; Anfangs- und Endwert sind ganzzahlig.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Vom Beginn bis zum Ende der Diät beträgt die absolute Änderung der Körpermasse **(1)** und die relative Änderung **(2)**.
+    figures:
+      - kind: function
+        points:
+          - { x: 0, y: { calc: w0 } }
+          - { x: 1, y: { calc: 'w0 + s * pat.p1' } }
+          - { x: 2, y: { calc: 'w0 + s * pat.p2' } }
+          - { x: 3, y: { calc: 'w0 + s * pat.p3' } }
+          - { x: 4, y: { calc: 'w0 + s * pat.p4' } }
+          - { x: 5, y: { calc: 'w0 + s * pat.p5' } }
+          - { x: 6, y: { calc: 'w0 + s * pat.p6' } }
+          - { x: 7, y: { calc: 'w0 + s * pat.p7' } }
+          - { x: 8, y: { calc: 'w0 + s * pat.p8' } }
+          - { x: 9, y: { calc: 'w0 + s * pat.p9' } }
+          - { x: 10, y: { calc: w10 } }
+        xRange: [0, 10]
+        yRange: [{ calc: 'w10 - 3' }, { calc: 'w0 + 3' }]
+        yLabel: Körpermasse in kg
+        description: Punktdiagramm der Körpermasse über 10 Wochen. Zu Beginn (Woche 0) [[w0]] kg, am Ende (Woche 10) [[w10]] kg, dazwischen schwankend fallend.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - id: a
+              text: $-[[dd]]\,\text{kg}$
+            - id: b
+              text: $[[w10]]\,\text{kg}$
+            - id: c
+              text: $-[[num(dd / 10, 1)]]\,\text{kg}$
+          correct: a
+        - id: '2'
+          options:
+            - id: a
+              text: $\approx -[[fix(100 * dd / w0, 1)]]\,\%$
+            - id: b
+              text: $\approx -[[fix(100 * dd / w10, 1)]]\,\%$
+            - id: c
+              text: $\approx [[fix(100 * w10 / w0, 1)]]\,\%$
+          correct: a
+    points: 1
+    hints:
+      - Lesen Sie den Wert in Woche 0 und in Woche 10 ab.
+    solution: Absolute Änderung $[[w10]] - [[w0]] = -[[dd]]\,\text{kg}$; relative Änderung $\frac{-[[dd]]}{[[w0]]} \approx -[[fix(100 * dd / w0, 1)]]\,\%$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 1:c
+        description: Mittlere Änderung pro Woche statt Gesamtänderung angegeben.
+        hint: Gefragt ist die Änderung über die ganze Diät.
+      - match: 2:b
+        description: Auf den Endwert bezogen.
+        hint: Bezugswert ist die Körpermasse zu Beginn.
+      - match: 2:c
+        description: Neuen Wert in Prozent des Anfangswerts angegeben.
+        hint: Die relative Änderung ist dieser Wert minus 100 %.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Diät“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am12a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

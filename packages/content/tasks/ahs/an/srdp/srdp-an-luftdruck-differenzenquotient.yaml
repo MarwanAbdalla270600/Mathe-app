@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-luftdruck-differenzenquotient
+version: 1
+status: review
+title: Luftdruck
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am08c
+  - differenzenquotient
+  - interpretation
+parameters:
+  h1: { int: [1, 12] }
+  dh: { int: [1, 8] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.3
+    prompt: |-
+      Der Luftdruck nimmt mit zunehmender Seehöhe ab. Die Funktion $p\colon \mathbb{R}_0^+ \to \mathbb{R}^+$ beschreibt modellhaft den Luftdruck $p$ in Abhängigkeit von der Seehöhe $h$ ($h$ in m, $p(h)$ in Hektopascal (hPa)). Es gilt: $h_1 = [[100 * h1]]\,\text{m}$ und $h_2 = [[100 * (h1 + dh)]]\,\text{m}$.
+
+      Kreuzen Sie die zutreffende Interpretation des Ausdrucks $\frac{p(h_2) - p(h_1)}{h_2 - h_1}$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: Er gibt die mittlere Änderung des Luftdrucks in hPa pro Meter zwischen [[100 * h1]] m und [[100 * (h1 + dh)]] m Seehöhe an.
+        - id: R2
+          text: Er gibt an, um wie viel hPa sich der Luftdruck zwischen [[100 * h1]] m und [[100 * (h1 + dh)]] m Seehöhe durchschnittlich pro Meter Höhenzunahme ändert.
+        - id: F1
+          text: Er gibt die Änderung des Luftdrucks in hPa zwischen [[100 * h1]] m und [[100 * (h1 + dh)]] m Seehöhe an.
+        - id: F2
+          text: Er gibt die relative Änderung des Luftdrucks zwischen [[100 * h1]] m und [[100 * (h1 + dh)]] m Seehöhe in Prozent an.
+        - id: F3
+          text: Er gibt die momentane Änderungsrate des Luftdrucks in [[100 * h1]] m Seehöhe in hPa pro Meter an.
+        - id: F4
+          text: Er gibt an, um wie viele Meter man durchschnittlich steigen muss, damit der Luftdruck zwischen [[100 * h1]] m und [[100 * (h1 + dh)]] m um 1 hPa sinkt.
+        - id: F5
+          text: Er gibt den durchschnittlichen Luftdruck in hPa zwischen [[100 * h1]] m und [[100 * (h1 + dh)]] m Seehöhe an.
+      correct:
+        - R1
+        - R2
+    points: 1
+    hints:
+      - Im Zähler steht eine Änderung des Luftdrucks, im Nenner eine Änderung der Seehöhe.
+    solution: Der Differenzenquotient ist die mittlere Änderungsrate des Luftdrucks im Höhenintervall $[h_1; h_2]$, gemessen in hPa/m.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Absolute Änderung statt mittlerer Änderungsrate.
+        hint: Die Differenz wird noch durch $h_2 - h_1$ dividiert.
+      - match: F3
+        description: Differenzenquotient mit Differentialquotient verwechselt.
+        hint: Es wird ein ganzes Intervall betrachtet, nicht eine einzelne Höhe.
+      - match: F4
+        description: Einheit verkehrt herum gedeutet.
+        hint: Die Einheit ist hPa pro Meter, nicht Meter pro hPa.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Luftdruck“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am08c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

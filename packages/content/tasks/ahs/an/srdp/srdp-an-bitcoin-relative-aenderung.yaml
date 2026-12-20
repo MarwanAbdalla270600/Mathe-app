@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-bitcoin-relative-aenderung
+version: 1
+status: review
+title: Bitcoin
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am09b
+  - relative-aenderung
+  - absolute-aenderung
+parameters:
+  v0: { range: [12000, 18000], step: 50 }
+  f1: { range: [0.35, 0.8], step: 0.01 }
+  f2: { range: [0.7, 1.1], step: 0.01 }
+  f3: { range: [0.75, 1.1], step: 0.01 }
+  f4: { range: [0.5, 0.95], step: 0.01 }
+  v1: '= round(v0 * f1, 2)'
+  v2: '= round(v1 * f2, 2)'
+  v3: '= round(v2 * f3, 2)'
+  v4: '= round(v3 * f4, 2)'
+  d1: '= abs(v1 - v0)'
+  d2: '= abs(v2 - v1)'
+  d3: '= abs(v3 - v2)'
+  d4: '= abs(v4 - v3)'
+  m: '= max(d1, d2, d3, d4)'
+  r: '= d1 == m ? (v1 - v0) / v0 : d2 == m ? (v2 - v1) / v1 : d3 == m ? (v3 - v2) / v2 : (v4 - v3) / v3'
+  rn: '= d1 == m ? (v1 - v0) / v1 : d2 == m ? (v2 - v1) / v2 : d3 == m ? (v3 - v2) / v3 : (v4 - v3) / v4'
+  rl: '= min((v1 - v0) / v0, (v2 - v1) / v1, (v3 - v2) / v2, (v4 - v3) / v3)'
+constraints:
+  - '(d1 == m ? 1 : 0) + (d2 == m ? 1 : 0) + (d3 == m ? 1 : 0) + (d4 == m ? 1 : 0) == 1'
+  - abs(rl - r) > 0.01 && abs((v4 - v0) / v0 - r) > 0.01 && abs((v4 - v0) / v0 - rl) > 0.01
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Die nachstehende Tabelle zeigt den Wechselkurs einer digitalen Währung im Laufe eines Jahres.
+
+      In einem der dreimonatigen Zeitintervalle ist der Betrag der absoluten Änderung des Wechselkurses am größten.
+
+      Kreuzen Sie die relative Änderung des Wechselkurses in diesem Zeitintervall an.
+    figures:
+      - kind: table
+        columns: [Datum, Wechselkurs pro Einheit]
+        rows:
+          - ['17.12.', '€ [[eur(v0)]]']
+          - ['17.03.', '€ [[eur(v1)]]']
+          - ['17.06.', '€ [[eur(v2)]]']
+          - ['17.09.', '€ [[eur(v3)]]']
+          - ['17.12. (ein Jahr später)', '€ [[eur(v4)]]']
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(100 * r, 1)]]\,\%$
+        - id: B
+          text: $\approx [[fix(100 * rn, 1)]]\,\%$
+        - id: C
+          text: $\approx [[fix(100 * rl, 1)]]\,\%$
+        - id: D
+          text: $\approx [[fix(100 * (v4 - v0) / v0, 1)]]\,\%$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Bestimmen Sie zuerst für jedes Quartal die absolute Änderung, dann im gefundenen Intervall die relative Änderung.
+    solution: Im Intervall mit der betragsmäßig größten absoluten Änderung (€ [[eur(m)]]) beträgt die relative Änderung $\approx [[fix(100 * r, 1)]]\,\%$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Auf den Endwert des Intervalls bezogen.
+        hint: Bezugswert ist der Wert am Beginn des Intervalls.
+      - match: C
+        description: Intervall mit der größten relativen statt der größten absoluten Änderung gewählt.
+        hint: Das Intervall wird über die absolute Änderung ausgewählt.
+      - match: D
+        description: Relative Änderung über das ganze Jahr berechnet.
+        hint: Gefragt ist nur ein dreimonatiges Zeitintervall.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bitcoin“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am09b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

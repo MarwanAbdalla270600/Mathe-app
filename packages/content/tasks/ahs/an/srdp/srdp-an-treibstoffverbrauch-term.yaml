@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-treibstoffverbrauch-term
+version: 1
+status: review
+title: Treibstoffverbrauch
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am09c
+  - differenzenquotient
+  - term
+parameters:
+  k: { int: [10, 45] }
+  s: '= 10 * k'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.3
+    prompt: |-
+      Die Funktion $V$ beschreibt die Treibstoffmenge im Tank eines Autos in Abhängigkeit von der zurückgelegten Wegstrecke $x$. Nach $x$ Kilometern Fahrt befinden sich $V(x)$ Liter Treibstoff im Tank.
+
+      Das Auto hat eine Wegstrecke von $[[s]]\,\text{km}$ ohne Tanken zurückgelegt.
+
+      Kreuzen Sie den Term an, mit dem der mittlere Treibstoffverbrauch (in Litern pro Kilometer) für diese Wegstrecke berechnet werden kann.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\frac{V(0) - V([[s]])}{[[s]]}$
+        - id: B
+          text: $\frac{V([[s]])}{[[s]]}$
+        - id: C
+          text: $\frac{V(0) - V([[s]])}{V(0)}$
+        - id: D
+          text: $V'([[s]])$
+        - id: E
+          text: $(V(0) - V([[s]])) \cdot [[s]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Verbrauchte Menge durch zurückgelegte Strecke.
+    solution: Verbraucht wurden $V(0) - V([[s]])$ Liter auf $[[s]]\,\text{km}$, also $\frac{V(0) - V([[s]])}{[[s]]}$ Liter pro Kilometer.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Restmenge statt verbrauchter Menge verwendet.
+        hint: Verbraucht ist die Differenz zwischen Anfangs- und Restmenge.
+      - match: C
+        description: Relative Abnahme statt Verbrauch pro Kilometer.
+        hint: Gefragt ist ein Wert in Litern pro Kilometer.
+      - match: D
+        description: Momentane statt mittlerer Änderung.
+        hint: Gemittelt wird über die ganze Strecke.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Treibstoffverbrauch“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am09c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

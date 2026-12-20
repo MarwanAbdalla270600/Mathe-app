@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-preisunterschied-relativ
+version: 1
+status: review
+title: Preisunterschied
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am08a
+  - relative-aenderung
+  - formel
+parameters:
+  ctx:
+    {
+      pick:
+        [
+          { a: x, b: y, h: h, g: 'im örtlichen Geschäft', o: 'im Onlinehandel' },
+          { a: p, b: q, h: r, g: 'im Fachgeschäft', o: 'im Internet' },
+          { a: a, b: b, h: k, g: 'am Bahnhofskiosk', o: 'im Supermarkt' },
+          { a: m, b: n, h: d, g: 'in der Apotheke', o: 'in der Drogerie' },
+          { a: u, b: v, h: w, g: 'im Stadion', o: 'im Fanshop online' },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Ein bestimmtes Produkt kostet [[ctx.g]] $[[ctx.a]]$ Euro, [[ctx.o]] kostet es $[[ctx.b]]$ Euro. Es gilt: $[[ctx.a]] > [[ctx.b]] > 0$.
+
+      Der relative Anteil, um den das Produkt [[ctx.g]] teurer als [[ctx.o]] ist, wird mit $[[ctx.h]]$ bezeichnet.
+
+      Kreuzen Sie die zutreffende Formel zur Berechnung von $[[ctx.h]]$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: $[[ctx.h]] = \frac{[[ctx.a]] - [[ctx.b]]}{[[ctx.b]]}$
+        - id: R2
+          text: $[[ctx.h]] = \frac{[[ctx.a]]}{[[ctx.b]]} - 1$
+        - id: F1
+          text: $[[ctx.h]] = \frac{[[ctx.a]] - [[ctx.b]]}{[[ctx.a]]}$
+        - id: F2
+          text: $[[ctx.h]] = \frac{[[ctx.a]]}{[[ctx.b]]}$
+        - id: F3
+          text: $[[ctx.h]] = [[ctx.a]] - [[ctx.b]]$
+        - id: F5
+          text: $[[ctx.h]] = \frac{[[ctx.b]] - [[ctx.a]]}{[[ctx.b]]}$
+      correct:
+        - R1
+        - R2
+    points: 1
+    hints:
+      - Bezugswert ist der Preis, mit dem verglichen wird ([[ctx.o]]).
+    solution: $[[ctx.h]] = \frac{[[ctx.a]] - [[ctx.b]]}{[[ctx.b]]} = \frac{[[ctx.a]]}{[[ctx.b]]} - 1$ (Differenz bezogen auf den Preis [[ctx.o]]).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Auf den höheren Preis bezogen.
+        hint: „Teurer als [[ctx.o]]“ – der Vergleichswert steht im Nenner.
+      - match: F2
+        description: Änderungsfaktor statt relativer Änderung.
+        hint: Vom Verhältnis muss noch 1 abgezogen werden.
+      - match: F3
+        description: Absolute statt relative Änderung.
+        hint: Ein relativer Anteil ist ein Verhältnis.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Preisunterschied“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am08a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

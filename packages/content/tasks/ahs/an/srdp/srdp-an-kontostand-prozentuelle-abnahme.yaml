@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-kontostand-prozentuelle-abnahme
+version: 1
+status: review
+title: Kontostand
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am07b
+  - relative-aenderung
+  - prozent
+parameters:
+  pr: { pick: [10, 12.5, 15, 20, 25, 30, 40, 5, 8, 35] }
+  k: { range: [100, 600], step: 2.5 }
+  r: '= k * pr / 100'
+constraints:
+  - isInt(k * pr)
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Der Kontostand eines bestimmten Kontos beträgt € [[eur(k)]]. Von diesem Konto wird eine Rechnung in der Höhe von € [[eur(r)]] bezahlt.
+
+      Kreuzen Sie an, um wie viel Prozent sich der Kontostand durch die Bezahlung der Rechnung vermindert.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: um $[[num(pr, 2)]]\,\%$
+        - id: B
+          text: um $[[num(100 * r / (k - r), 2)]]\,\%$
+        - id: C
+          text: um $[[num(100 - pr, 2)]]\,\%$
+        - id: D
+          text: um $[[num(pr / 100, 3)]]\,\%$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die relative Änderung bezieht sich auf den Kontostand **vor** der Bezahlung.
+    solution: $\frac{[[num(r, 2)]]}{[[num(k, 2)]]} = [[num(pr / 100, 3)]] = [[num(pr, 2)]]\,\%$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Auf den neuen Kontostand bezogen.
+        hint: Bezugswert ist der ursprüngliche Kontostand € [[eur(k)]].
+      - match: C
+        description: Den verbleibenden Anteil statt der Abnahme angegeben.
+        hint: Gefragt ist, um wie viel Prozent der Kontostand sinkt.
+      - match: D
+        description: Dezimalzahl nicht in Prozent umgerechnet.
+        hint: Mit 100 multiplizieren, um Prozent zu erhalten.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Kontostand“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am07b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

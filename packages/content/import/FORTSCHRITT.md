@@ -4,11 +4,11 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 91 übernommen · 1124 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 107 übernommen · 1108 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
-| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |          3 |    58 |
+| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |          0 |    77 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          2 |    66 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
@@ -43,22 +43,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 6: Radfahren → srdp-an-relative-aenderung-term
 - [x] S. 6: Temperaturverlauf → srdp-an-temperaturverlauf-differenzenquotient
 - [x] S. 6: Wassertank → srdp-an-wassertank-relative-aenderung
-- [ ] S. 7: Differenzenquotient
-- [ ] S. 7: Kontostand
-- [ ] S. 8: Preisunterschied
-- [ ] S. 8: CO2-Emissionen
-- [ ] S. 8: Luftdruck
-- [ ] S. 8: Staffelmarathon
-- [ ] S. 9: Mittlere Geschwindigkeit
-- [ ] S. 9: Bitcoin
-- [ ] S. 9: Treibstoffverbrauch
-- [ ] S. 10: Bevölkerungsentwicklung
-- [ ] S. 10: Rückgang einer Population
-- [ ] S. 10: Relative Änderung einer Polynomfunktion
-- [ ] S. 11: Mittlere Geschwindigkeit
-- [ ] S. 11: Körpermasse eines Babys
-- [ ] S. 11: Intervallgrenze
-- [ ] S. 12: Diät
+- [x] S. 7: Differenzenquotient → srdp-an-differenzenquotient-punkt-q
+- [x] S. 7: Kontostand → srdp-an-kontostand-prozentuelle-abnahme
+- [x] S. 8: Preisunterschied → srdp-an-preisunterschied-relativ
+- [x] S. 8: CO2-Emissionen → srdp-an-co2-emissionen-aenderung
+- [x] S. 8: Luftdruck → srdp-an-luftdruck-differenzenquotient
+- [x] S. 8: Staffelmarathon → srdp-an-staffelmarathon-prozentuelle-aenderung
+- [x] S. 9: Mittlere Geschwindigkeit → srdp-an-mittlere-geschwindigkeit-parameter
+- [x] S. 9: Bitcoin → srdp-an-bitcoin-relative-aenderung
+- [x] S. 9: Treibstoffverbrauch → srdp-an-treibstoffverbrauch-term
+- [x] S. 10: Bevölkerungsentwicklung → srdp-an-bevoelkerung-relative-aenderung
+- [x] S. 10: Rückgang einer Population → srdp-an-rueckgang-population
+- [x] S. 10: Relative Änderung einer Polynomfunktion → srdp-an-relative-aenderung-graph
+- [x] S. 11: Mittlere Geschwindigkeit → srdp-an-mittlere-geschwindigkeit-graph
+- [x] S. 11: Körpermasse eines Babys → srdp-an-koerpermasse-baby
+- [x] S. 11: Intervallgrenze → srdp-an-intervallgrenze-aenderungsrate-null
+- [x] S. 12: Diät → srdp-an-diaet-absolute-relative-aenderung
 - [ ] S. 13: Experiment
 
 ### ★

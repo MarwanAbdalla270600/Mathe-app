@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-koerpermasse-baby
+version: 1
+status: review
+title: Körpermasse eines Babys
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am11b
+  - relative-aenderung
+  - lineare-funktion
+parameters:
+  g0: { range: [2800, 4200], step: 50 }
+  k: { range: [150, 230], step: 10 }
+  w: { int: [4, 6] }
+  name: { pick: [Nora, Lukas, Emma, Paul, Mia, Elias] }
+  r: '= k * w / g0'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Die Körpermasse von Babys in den ersten 6 Lebenswochen kann näherungsweise mithilfe der Funktion $G\colon [0; 6] \to \mathbb{R}$ mit $G(t) = G_0 + [[k]] \cdot t$ modelliert werden ($t$ in Wochen nach der Geburt, $G(t)$ in g, $G_0$ Körpermasse bei der Geburt in g).
+
+      [[name]] hatte bei der Geburt eine Körpermasse von $[[g0]]\,\text{g}$.
+
+      Kreuzen Sie die relative Änderung der Körpermasse von der Geburt bis [[w]] Wochen nach der Geburt an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(100 * r, 1)]]\,\%$
+        - id: B
+          text: $\approx [[fix(100 * k * w / (g0 + k * w), 1)]]\,\%$
+        - id: C
+          text: $\approx [[fix(100 + 100 * r, 1)]]\,\%$
+        - id: D
+          text: $\approx [[fix(100 * k / g0, 1)]]\,\%$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die Zunahme in [[w]] Wochen ist $G([[w]]) - G(0)$.
+    solution: $\frac{G([[w]]) - G(0)}{G(0)} = \frac{[[k]] \cdot [[w]]}{[[g0]]} \approx [[fix(100 * r, 1)]]\,\%$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Auf die Körpermasse nach [[w]] Wochen bezogen.
+        hint: Bezugswert ist die Geburtsmasse.
+      - match: C
+        description: Neuen Wert in Prozent des Anfangswerts angegeben.
+        hint: Gefragt ist die Änderung, also ohne die ursprünglichen 100 %.
+      - match: D
+        description: Nur eine Woche betrachtet.
+        hint: Der Zeitraum umfasst [[w]] Wochen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Körpermasse eines Babys“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am11b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

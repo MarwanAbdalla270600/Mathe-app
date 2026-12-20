@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-bevoelkerung-relative-aenderung
+version: 1
+status: review
+title: Bevölkerungsentwicklung
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_am10a
+  - relative-aenderung
+  - interpretation
+parameters:
+  t1: { int: [1950, 1990] }
+  dt: { int: [20, 60] }
+  t2: '= t1 + dt'
+  r: { range: [0.2, 4.5], step: 0.01 }
+constraints:
+  - t2 <= 2024 && abs(r - 1) > 0.05
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      In einem bestimmten Land hat die Bevölkerungszahl seit [[t1]] stark zugenommen. Mit $B(t)$ wird die Bevölkerungszahl dieses Landes im Jahr $t$ bezeichnet.
+
+      Kreuzen Sie die zutreffende Interpretation von $\frac{B([[t2]]) - B([[t1]])}{B([[t1]])} = [[num(r, 2)]]$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: Die Bevölkerungszahl ist von [[t1]] bis [[t2]] um [[txt(100 * r, 0)]] % gestiegen.
+        - id: R2
+          text: Im Jahr [[t2]] war die Bevölkerungszahl um [[txt(100 * r, 0)]] % höher als im Jahr [[t1]].
+        - id: F1
+          text: Die Bevölkerungszahl ist von [[t1]] bis [[t2]] auf [[txt(100 * r, 0)]] % des Werts von [[t1]] gestiegen.
+        - id: F2
+          text: Die Bevölkerungszahl ist von [[t1]] bis [[t2]] um [[txt(r, 2)]] % gestiegen.
+        - id: F3
+          text: Die Bevölkerungszahl ist von [[t1]] bis [[t2]] jährlich um [[txt(100 * r, 0)]] % gestiegen.
+        - id: F4
+          text: Die Bevölkerungszahl ist von [[t1]] bis [[t2]] um [[txt(r, 2)]] Millionen Personen gestiegen.
+      correct:
+        - R1
+        - R2
+    points: 1
+    hints:
+      - Der Ausdruck ist eine relative Änderung bezogen auf den Wert von [[t1]].
+    solution: $[[num(r, 2)]] = [[num(100 * r, 0)]]\,\%$. Die Bevölkerungszahl ist von [[t1]] bis [[t2]] um [[txt(100 * r, 0)]] % (bezogen auf [[t1]]) gestiegen.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: „um“ und „auf“ verwechselt.
+        hint: Die relative Änderung gibt an, um wie viel Prozent sich der Wert ändert.
+      - match: F2
+        description: Dezimalzahl direkt als Prozent gelesen.
+        hint: $[[num(r, 2)]] = [[num(100 * r, 0)]]\,\%$.
+      - match: F3
+        description: Gesamtänderung als jährliche Änderung gedeutet.
+        hint: Der Ausdruck vergleicht nur zwei Jahre miteinander.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bevölkerungsentwicklung“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_am10a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
