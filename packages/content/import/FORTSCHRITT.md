@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 662 übernommen · 553 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 674 übernommen · 541 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -33,8 +33,8 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         61 |     7 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         23 |    10 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         63 |     5 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         33 |     0 |
 
 ## Analysis/Aenderungsmasse
 
@@ -1543,9 +1543,9 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 48: Spielwürfel (2_156)
 - [ ] S. 49: Würfelspiel (2_120)
 - [ ] S. 50: Kartenspiele (A_370)
-- [ ] S. 52: Gewinnspiele (B_599)
+- [x] S. 52: Gewinnspiele (B_599) → srdp-bhs-b-gewinnspiel-zwei-wuerfe
 - [x] S. 53: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
-- [ ] S. 54: Münzen (2) (B_493)
+- [x] S. 54: Münzen (2) (B_493) → srdp-bhs-b-geldboerse-zwei-muenzen-ziehen
 
 ## Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung
 
@@ -1567,8 +1567,8 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 14: Bogenschießen (2_137)
-- [ ] S. 14: Spiele (B_667)
+- [x] S. 14: Bogenschießen (2_137) → srdp-bhs-b-bogenschiessen-drei-ziele
+- [x] S. 14: Spiele (B_667) → srdp-bhs-b-bibliothek-spiele-verlorene-teile
 - [x] S. 15: Märchenbücher (B_643) → srdp-bhs-b-maerchenbuecher
 - [x] S. 15: Strickpullover und -westen (B_631) → srdp-bhs-b-strickpullover
 - [x] S. 16: Kartenhaus (B_520) → srdp-bhs-b-kartenhaus-gluecksspiel
@@ -1576,20 +1576,20 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 18: Spielwürfel (2_156)
+- [x] S. 18: Spielwürfel (2_156) → srdp-bhs-b-wuerfelspiel-zweiter-wurf-verteilung
 - [x] S. 18: James Bond (B_655) → srdp-bhs-b-filmreihe
 - [x] S. 19: Avengers (B_608) → srdp-bhs-b-filmbewertungen
 - [x] S. 20: Spielshow (B_574) → srdp-bhs-b-spielshow
 - [x] S. 21: Lärm (B_549) → srdp-bhs-b-laerm
 - [x] S. 22: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
-- [ ] S. 23: Münzen (2) (B_493)
-- [ ] S. 25: Regenschirm (B_181)
-- [ ] S. 26: Schokoriegel (B_107)
-- [ ] S. 27: Brettspiele (B_257)
+- [x] S. 23: Münzen (2) (B_493) → srdp-bhs-b-geldboerse-zwei-muenzen-ziehen
+- [x] S. 25: Regenschirm (B_181) → srdp-bhs-b-regenschirme-fehler-erwartungswert
+- [x] S. 26: Schokoriegel (B_107) → srdp-bhs-b-schokoriegel-spielmuenzen
+- [x] S. 27: Brettspiele (B_257) → srdp-bhs-b-brettspiel-zusatzwurf-verteilung
 
 ### ★★★
 
-- [ ] S. 29: Gewinnspiele (B_599)
+- [x] S. 29: Gewinnspiele (B_599) → srdp-bhs-b-gewinnspiel-zwei-wuerfe
 - [x] S. 30: Lego (B_409) → srdp-bhs-b-legosteine-noppen-farbe
-- [ ] S. 31: Gummibärchen ziehen (B_354)
-- [ ] S. 32: Vergnügungspark (4) (B_293)
+- [x] S. 31: Gummibärchen ziehen (B_354) → srdp-bhs-b-gummibaerchen-bis-rot
+- [x] S. 32: Vergnügungspark (4) (B_293) → srdp-bhs-b-gluecksspielautomat-drei-raeder
