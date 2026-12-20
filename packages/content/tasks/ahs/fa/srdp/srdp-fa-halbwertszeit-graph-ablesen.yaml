@@ -19,14 +19,14 @@ tags:
   - graph-ablesen
 parameters:
   T: { pick: [10, 15, 20, 25, 30, 35, 40, 45, 50, 60] }
-  u: { pick: [Jahren, Tagen, Stunden] }
+  u: { pick: [{ d: Jahren, n: Jahre }, { d: Tagen, n: Tage }, { d: Stunden, n: Stunden }] }
 subtasks:
   - id: a
     label: a1
     competences:
       - FA 5.5
     prompt: |-
-      Die nachstehende Abbildung zeigt modellhaft die Entwicklung der Strahlungsintensität einer bestimmten radioaktiven Substanz (in % der Anfangsintensität) in Abhängigkeit von der Zeit in [[u]].
+      Die nachstehende Abbildung zeigt modellhaft die Entwicklung der Strahlungsintensität einer bestimmten radioaktiven Substanz (in % der Anfangsintensität) in Abhängigkeit von der Zeit in [[u.d]].
 
       Kreuzen Sie die Halbwertszeit dieser Substanz an.
     figures:
@@ -37,25 +37,25 @@ subtasks:
         xRange: [0, { calc: '4 * T' }]
         yRange: [0, 100]
         yLabel: Strahlungsintensität in %
-        description: Fallende Exponentialkurve, beginnt bei 100 %, erreicht 50 % nach [[T]] [[u]], 25 % nach [[2 * T]] [[u]].
+        description: Fallende Exponentialkurve, beginnt bei 100 %, erreicht 50 % nach [[T]] [[u.d]], 25 % nach [[2 * T]] [[u.d]].
     response:
       kind: multiple_choice
       select: 1
       options:
         - id: A
-          text: '[[T]] [[u]]'
+          text: '[[T]] [[u.n]]'
         - id: B
-          text: '[[2 * T]] [[u]]'
+          text: '[[2 * T]] [[u.n]]'
         - id: C
-          text: '[[txt(T / 2)]] [[u]]'
+          text: '[[txt(T / 2)]] [[u.n]]'
         - id: D
-          text: '[[4 * T]] [[u]]'
+          text: '[[4 * T]] [[u.n]]'
       correct:
         - A
     points: 1
     hints:
       - Lesen Sie ab, wann die Intensität auf 50 % gesunken ist.
-    solution: Die Intensität ist nach [[T]] [[u]] auf 50 % gesunken (und nach [[2 * T]] [[u]] auf 25 %).
+    solution: Die Intensität ist nach [[T]] [[u.d]] auf 50 % gesunken (und nach [[2 * T]] [[u.d]] auf 25 %).
     scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
     typicalMistakes:
       - match: B

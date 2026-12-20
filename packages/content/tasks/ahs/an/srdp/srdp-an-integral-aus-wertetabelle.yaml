@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-integral-aus-wertetabelle
+version: 1
+status: review
+title: Wert eines bestimmten Integrals
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir08a
+  - bestimmtes-integral
+  - hauptsatz
+parameters:
+  p: { int: [-2, 2] }
+  q: { int: [-3, 3] }
+  a: { int: [-2, 1] }
+  b: '= a + w'
+  w: { int: [2, 4] }
+  g0: '= -2 * 0 + 0'
+constraints:
+  - b <= 4 && (b^2 + p * b) - (a^2 + p * a) != 0 && (b^2 + p * b) + (a^2 + p * a) + 2 * q != (b^2 + p * b) - (a^2 + p * a)
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Die Funktion $g$ ist eine Stammfunktion der Polynomfunktion $f$. Von der Funktion $g$ sind einige Wertepaare gegeben.
+
+      Kreuzen Sie den Wert des Integrals $\int_{[[a]]}^{[[b]]} f(x)\,\mathrm{d}x$ an.
+    figures:
+      - kind: table
+        columns: [x, g(x)]
+        rows:
+          - ['−2', '[[txt(4 - 2 * p + q)]]']
+          - ['−1', '[[txt(1 - p + q)]]']
+          - ['0', '[[txt(q)]]']
+          - ['1', '[[txt(1 + p + q)]]']
+          - ['2', '[[txt(4 + 2 * p + q)]]']
+          - ['3', '[[txt(9 + 3 * p + q)]]']
+          - ['4', '[[txt(16 + 4 * p + q)]]']
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: '[[(b^2 + p * b) - (a^2 + p * a)]]'
+        - id: B
+          text: '[[(a^2 + p * a) - (b^2 + p * b)]]'
+        - id: C
+          text: '[[(b^2 + p * b) + (a^2 + p * a) + 2 * q]]'
+        - id: D
+          text: '[[2 * b + p - (2 * a + p)]]'
+      correct:
+        - A
+    points: 1
+    hints:
+      - 'Hauptsatz: $\int_a^b f(x)\,\mathrm{d}x = g(b) - g(a)$.'
+    solution: $\int_{[[a]]}^{[[b]]} f(x)\,\mathrm{d}x = g([[b]]) - g([[a]]) = [[b^2 + p * b + q]] - ([[a^2 + p * a + q]]) = [[(b^2 + p * b) - (a^2 + p * a)]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Grenzen vertauscht.
+        hint: Obere Grenze minus untere Grenze.
+      - match: C
+        description: Funktionswerte addiert statt subtrahiert.
+        hint: Das Integral ist die Differenz der Stammfunktionswerte.
+      - match: D
+        description: Ableitungswerte statt Stammfunktionswerte verwendet.
+        hint: $g$ ist bereits die Stammfunktion – ihre Werte stehen in der Tabelle.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Wert eines bestimmten Integrals“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir08a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

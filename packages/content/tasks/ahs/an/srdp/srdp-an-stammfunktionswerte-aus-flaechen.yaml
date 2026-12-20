@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-stammfunktionswerte-aus-flaechen
+version: 1
+status: review
+title: Funktionswerte einer Stammfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir12a
+  - stammfunktion
+  - flaeche
+parameters:
+  r: { int: [3, 6] }
+  m: { pick: [1, 2, 4] }
+  d: { int: [1, 2] }
+  ee: '= r + d'
+  A1n: '= r^3'
+  A1d: '= 6 * m'
+  Fen: '= 3 * r * ee^2 - 2 * ee^3'
+  A2n: '= r^3 - Fen'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      In der Abbildung ist der Graph der Polynomfunktion $f$ dargestellt.
+
+      $A_1$ … Inhalt der Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[0; [[r]]]$
+
+      $A_2$ … Inhalt der Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[\,[[r]]; [[ee]]\,]$
+
+      Es gilt: $A_1 = [[frac(A1n, A1d)]]$ und $A_2 = [[frac(A2n, A1d)]]$. Für eine Stammfunktion $F$ von $f$ gilt $F(0) = 0$.
+
+      Kreuzen Sie die zutreffenden Werte von $F([[r]])$ und $F([[ee]])$ an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '(x*([[r]]-x))/[[m]]', label: f }
+        xRange: [-0.5, { calc: 'ee + 0.5' }]
+        yRange: [{ calc: '-ee * d / m - 1' }, { calc: 'r^2 / (4 * m) + 1' }]
+        description: Nach unten offene Parabel mit Nullstellen 0 und [[r]]; zwischen 0 und [[r]] liegt die Fläche A1 oberhalb, zwischen [[r]] und [[ee]] die Fläche A2 unterhalb der x-Achse.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $F([[r]]) = [[frac(A1n, A1d)]]$, $F([[ee]]) = [[frac(Fen, A1d)]]$
+        - id: B
+          text: $F([[r]]) = [[frac(A1n, A1d)]]$, $F([[ee]]) = [[frac(A1n + A2n, A1d)]]$
+        - id: C
+          text: $F([[r]]) = 0$, $F([[ee]]) = [[frac(-A2n, A1d)]]$
+        - id: D
+          text: $F([[r]]) = [[frac(A1n, A1d)]]$, $F([[ee]]) = [[frac(A2n, A1d)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Flächen unterhalb der $x$-Achse zählen beim Integral negativ.
+    solution: $F([[r]]) = \int_0^{[[r]]} f(x)\,\mathrm{d}x = A_1 = [[frac(A1n, A1d)]]$; $F([[ee]]) = A_1 - A_2 = [[frac(Fen, A1d)]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Fläche unter der $x$-Achse positiv gezählt.
+        hint: Dort ist $f < 0$, das Integral wird also kleiner.
+      - match: C
+        description: Funktionswerte von $f$ mit Werten der Stammfunktion verwechselt.
+        hint: $f([[r]]) = 0$, aber $F([[r]])$ ist die Fläche bis $[[r]]$.
+      - match: D
+        description: Nur die Fläche des letzten Abschnitts verwendet.
+        hint: $F([[ee]])$ enthält das Integral ab 0.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Funktionswerte einer Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir12a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

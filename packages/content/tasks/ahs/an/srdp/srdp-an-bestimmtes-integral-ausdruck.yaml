@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-bestimmtes-integral-ausdruck
+version: 1
+status: review
+title: Bestimmtes Integral
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir08b
+  - bestimmtes-integral
+  - hauptsatz
+parameters:
+  a: { int: [-3, 4] }
+  w: { int: [1, 5] }
+  b: '= a + w'
+  s: { pick: [{ f: f, F: F }, { f: g, F: G }, { f: h, F: H }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Die Funktion $[[s.F]]$ ist eine Stammfunktion der Polynomfunktion $[[s.f]]$.
+
+      Kreuzen Sie denjenigen Ausdruck an, der in jedem Fall mit $\int_{[[a]]}^{[[b]]} [[s.f]](x)\,\mathrm{d}x$ übereinstimmt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\frac{[[s.F]]([[b]]) - [[s.F]]([[a]])}{[[b]] - ([[a]])}$
+        - id: B
+          text: $\frac{[[s.F]]([[b]]) - [[s.F]]([[a]])}{[[s.F]]([[a]])}$
+        - id: C
+          text: $[[s.F]]([[b]]) - [[s.F]]([[a]])$
+        - id: D
+          text: $[[s.F]]([[b]]) + [[s.F]]([[a]])$
+        - id: E
+          text: $\frac{[[s.F]]([[a]]) + [[s.F]]([[b]])}{2}$
+        - id: F
+          text: $\frac{[[s.F]]([[b]])}{[[s.F]]([[a]])}$
+      correct:
+        - C
+    points: 1
+    hints:
+      - Hauptsatz der Differential- und Integralrechnung.
+    solution: $\int_{[[a]]}^{[[b]]} [[s.f]](x)\,\mathrm{d}x = [[s.F]]([[b]]) - [[s.F]]([[a]])$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: A
+        description: Mit dem Differenzenquotienten von $[[s.F]]$ verwechselt (mittlerer Funktionswert von $[[s.f]]$).
+        hint: Das Integral wird nicht durch die Intervalllänge dividiert.
+      - match: B
+        description: Relative Änderung von $[[s.F]]$ berechnet.
+        hint: Das Integral ist eine Differenz, kein Verhältnis.
+      - match: D
+        description: Stammfunktionswerte addiert.
+        hint: Obere minus untere Grenze.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmtes Integral“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir08b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

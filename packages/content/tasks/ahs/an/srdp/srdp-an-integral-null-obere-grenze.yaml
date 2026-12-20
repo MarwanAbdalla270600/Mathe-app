@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-integral-null-obere-grenze
+version: 1
+status: review
+title: Bestimmtes Integral (lineare Funktion)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir12b
+  - bestimmtes-integral
+parameters:
+  m: { pick: [0.5, 0.25, 2, 4, 1.5, 2.5, 0.2, 5, 0.4, 3] }
+  a: { pick: [a, b, c, k] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Gegeben ist die lineare Funktion $f$ mit $f(x) = -[[num(m)]] \cdot x + [[a]]$ mit $[[a]] > 0$. Es gilt: $\int_0^{x_1} f(x)\,\mathrm{d}x = 0$ mit $x_1 > 0$.
+
+      Kreuzen Sie die zutreffende Darstellung von $x_1$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $x_1 = [[num(2 / m, 2)]] \cdot [[a]]$
+        - id: B
+          text: $x_1 = [[num(1 / m, 2)]] \cdot [[a]]$
+        - id: C
+          text: $x_1 = [[num(m / 2, 3)]] \cdot [[a]]$
+        - id: D
+          text: $x_1 = [[num(2 * m, 2)]] \cdot [[a]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Stellen Sie die Stammfunktion auf und setzen Sie $F(x_1) - F(0) = 0$.
+    solution: $\int_0^{x_1} f(x)\,\mathrm{d}x = -\frac{[[num(m)]]}{2} x_1^2 + [[a]] x_1 = x_1 \left([[a]] - [[num(m / 2, 3)]] x_1\right) = 0 \Rightarrow x_1 = [[num(2 / m, 2)]] \cdot [[a]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nullstelle von $f$ statt Nullstelle des Integrals berechnet.
+        hint: Das Integral ist null, wenn sich positive und negative Flächen aufheben – also erst hinter der Nullstelle.
+      - match: C
+        description: Beim Auflösen Zähler und Nenner vertauscht.
+        hint: Aus $[[a]] = [[num(m / 2, 3)]] x_1$ folgt $x_1 = \frac{[[a]]}{[[num(m / 2, 3)]]}$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmtes Integral“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir12b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

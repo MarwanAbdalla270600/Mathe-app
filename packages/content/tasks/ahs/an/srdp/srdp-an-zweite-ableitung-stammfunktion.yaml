@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-zweite-ableitung-stammfunktion
+version: 1
+status: review
+title: Beziehung zwischen Funktion, Ableitungs- und Stammfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir06b
+  - stammfunktion
+  - ableitung
+parameters:
+  s:
+    {
+      pick:
+        [
+          { f: f, F: F },
+          { f: g, F: G },
+          { f: h, F: H },
+          { f: p, F: P },
+          { f: u, F: U },
+          { f: k, F: K },
+        ],
+    }
+  g: { int: [3, 6] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 3.1
+    prompt: |-
+      Es sei $[[s.f]]$ eine Polynomfunktion [[g]]. Grades, $[[s.f]]'$ ihre Ableitungsfunktion und $[[s.F]]$ eine der Stammfunktionen von $[[s.f]]$.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Die zweite Ableitungsfunktion der **(1)** ist die **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: 'Stammfunktion $[[s.F]]$' }
+            - { id: b, text: 'Funktion $[[s.f]]$' }
+            - { id: c, text: "Ableitungsfunktion $[[s.f]]'$" }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: "Ableitungsfunktion $[[s.f]]'$" }
+            - { id: b, text: 'Funktion $[[s.f]]$' }
+            - { id: c, text: 'Stammfunktion $[[s.F]]$' }
+          correct: a
+    points: 1
+    hints:
+      - Ableiten führt von $[[s.F]]$ zu $[[s.f]]$ und von $[[s.f]]$ zu $[[s.f]]'$.
+    solution: $[[s.F]]' = [[s.f]]$, also $[[s.F]]'' = [[s.f]]'$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 2:c
+        description: Richtung von Ableiten und Integrieren vertauscht.
+        hint: Ableiten macht aus $[[s.F]]$ die Funktion $[[s.f]]$ – nicht umgekehrt.
+      - match: 2:b
+        description: Nur einmal abgeleitet.
+        hint: Die zweite Ableitung entsteht durch zweimaliges Ableiten.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Beziehung zwischen Funktion, Ableitungs- und Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir06b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

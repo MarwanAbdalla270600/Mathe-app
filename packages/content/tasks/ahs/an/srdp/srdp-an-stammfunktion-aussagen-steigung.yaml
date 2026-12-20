@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-stammfunktion-aussagen-steigung
+version: 1
+status: review
+title: Ableitungsfunktion und Stammfunktion (2)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir07c
+  - stammfunktion
+  - ableitung
+parameters:
+  s: { pick: [{ f: f, F: F }, { f: g, F: G }, { f: h, F: H }] }
+  a: { pick: [a, b, x_0, u] }
+  z: { int: [0, 5] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 3.1
+    prompt: |-
+      Die Polynomfunktion $[[s.f]]$ hat die Ableitungsfunktion $[[s.f]]'$ und die Stammfunktion $[[s.F]]$.
+
+      Kreuzen Sie die beiden Aussagen an, die auf jeden Fall zutreffen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: Die Ableitungsfunktion $[[s.f]]'$ ist eindeutig bestimmt. Es gibt somit keine weitere Ableitungsfunktion von $[[s.f]]$.
+        - id: R2
+          text: Es gilt $[[s.F]]'([[a]]) = [[s.f]]([[a]])$ für alle $[[a]] \in \mathbb{R}$.
+        - id: R3
+          text: Der Ausdruck $[[s.F]]''([[z]])$ gibt die Steigung der Funktion $[[s.f]]$ an der Stelle [[z]] an.
+        - id: F1
+          text: Der Ausdruck $[[s.F]]([[a]])$ gibt die Steigung von $[[s.f]]$ an der Stelle $[[a]]$ für alle $[[a]] \in \mathbb{R}$ an.
+        - id: F2
+          text: Die Stammfunktion $[[s.F]]$ ist eindeutig bestimmt. Es gibt somit keine weitere Stammfunktion von $[[s.f]]$.
+        - id: F3
+          text: Der Ausdruck $[[s.F]]'([[z]])$ gibt die Steigung der Funktion $[[s.f]]$ an der Stelle [[z]] an.
+        - id: F4
+          text: Es gilt $[[s.f]]'([[a]]) = [[s.F]]([[a]])$ für alle $[[a]] \in \mathbb{R}$.
+      correct:
+        - R1
+        - R2
+        - R3
+    points: 1
+    hints:
+      - $[[s.F]]' = [[s.f]]$ und $[[s.F]]'' = [[s.f]]'$.
+    solution: $[[s.F]]' = [[s.f]]$, daher $[[s.F]]'([[a]]) = [[s.f]]([[a]])$ und $[[s.F]]''([[z]]) = [[s.f]]'([[z]])$ (Steigung von $[[s.f]]$). Ableitungen sind eindeutig, Stammfunktionen nicht.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Stammfunktionswert als Steigung gedeutet.
+        hint: Die Steigung von $[[s.f]]$ ist $[[s.f]]'$, also $[[s.F]]''$.
+      - match: F3
+        description: Eine Ableitung zu wenig.
+        hint: $[[s.F]]'([[z]]) = [[s.f]]([[z]])$ ist ein Funktionswert, keine Steigung.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Ableitungsfunktion und Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir07c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

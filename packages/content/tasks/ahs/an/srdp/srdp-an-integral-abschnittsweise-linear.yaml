@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-integral-abschnittsweise-linear
+version: 1
+status: review
+title: Bestimmtes Integral (abschnittsweise linear)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir13a
+  - bestimmtes-integral
+  - flaeche
+parameters:
+  h: { int: [1, 3] }
+  h2: { int: [1, 3] }
+  p: { int: [1, 4] }
+  w: { int: [2, 5] }
+  q: '= p + w'
+  z: '= p + h * w / (h + h2)'
+  I: '= h * p + w * (h - h2) / 2'
+  B: '= h * p + (z - p) * h / 2 + (q - z) * h2 / 2'
+  C: '= h * p + (z - p) * h / 2'
+  D: '= h * p + w * (h + h2) / 2'
+constraints:
+  - q <= 8 && I != B && I != C && I != D && B != C && B != D && C != D
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      In der Abbildung ist der Graph einer abschnittsweise linearen Funktion $f$ dargestellt. Die Koordinaten der Punkte $A$, $B$ und $C$ sind ganzzahlig.
+
+      Kreuzen Sie den Wert des bestimmten Integrals $\int_0^{[[q]]} f(x)\,\mathrm{d}x$ an.
+    figures:
+      - kind: diagram
+        xRange: [-1, 9]
+        yRange: [-4, 4]
+        axes: true
+        xLabel: x
+        yLabel: f(x)
+        elements:
+          - {
+              type: segment,
+              from: [-1, { calc: h }],
+              to: [{ calc: p }, { calc: h }],
+              label: f,
+              pos: n,
+            }
+          - { type: segment, from: [{ calc: p }, { calc: h }], to: [{ calc: q }, { calc: -h2 }] }
+          - { type: segment, from: [{ calc: q }, { calc: -h2 }], to: [9, { calc: -h2 }] }
+          - { type: point, at: [0, { calc: h }], label: A, pos: ne }
+          - { type: point, at: [{ calc: p }, { calc: h }], label: B, pos: ne }
+          - { type: point, at: [{ calc: q }, { calc: -h2 }], label: C, pos: s }
+        description: Graph von f – konstant [[h]] bis zum Punkt B([[p]]|[[h]]), danach linear fallend bis C([[q]]|−[[h2]]), danach konstant −[[h2]]. A = (0|[[h]]).
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[num(I, 3)]]$
+        - id: B
+          text: $[[num(B, 3)]]$
+        - id: C
+          text: $[[num(C, 3)]]$
+        - id: D
+          text: $[[num(D, 3)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Flächenstücke unterhalb der $x$-Achse zählen negativ.
+    solution: $\int_0^{[[q]]} f(x)\,\mathrm{d}x = [[h]] \cdot [[p]] + \frac{[[w]] \cdot ([[h]] + (-[[h2]]))}{2} = [[num(I, 3)]]$ (Rechteck plus Trapez mit vorzeichenbehafteten Höhen).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Fläche unter der $x$-Achse positiv gezählt.
+        hint: Das Integral ist ein orientierter Flächeninhalt.
+      - match: C
+        description: Nur bis zur Nullstelle integriert.
+        hint: Die obere Grenze ist $[[q]]$.
+      - match: D
+        description: Vorzeichen des Funktionswerts in $C$ übersehen.
+        hint: In $C$ ist $f([[q]]) = -[[h2]]$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmtes Integral“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir13a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

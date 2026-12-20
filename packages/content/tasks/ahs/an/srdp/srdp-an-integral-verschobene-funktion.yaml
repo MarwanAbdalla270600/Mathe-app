@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-integral-verschobene-funktion
+version: 1
+status: review
+title: Bestimmtes Integral (Wertetabelle)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir13c
+  - bestimmtes-integral
+  - integrationsregeln
+parameters:
+  al: { pick: [0.5, 1, 1.5, 2] }
+  be: { pick: [0.5, 1, -0.5, 0, 2] }
+  k: { int: [1, 5] }
+  u: { int: [0, 2] }
+  v: { int: [3, 5] }
+  Fu: '= al * u^2 + be * u'
+  Fv: '= al * v^2 + be * v'
+constraints:
+  - isInt(al * 4 + be * 2) && Fv - Fu != k * (v - u) && isInt(Fu) && isInt(Fv)
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Die Polynomfunktion $f\colon \mathbb{R} \to \mathbb{R}$ hat eine bestimmte Stammfunktion $F$. Von dieser Stammfunktion sind in der Tabelle einige Wertepaare gegeben. Weiters ist die Funktion $g\colon \mathbb{R} \to \mathbb{R}$ mit $g(x) = f(x) + [[k]]$ gegeben.
+
+      Kreuzen Sie den Wert von $\int_{[[u]]}^{[[v]]} g(x)\,\mathrm{d}x$ an.
+    figures:
+      - kind: table
+        columns: [x, F(x)]
+        rows:
+          - ['0', '0']
+          - ['1', '[[txt(al + be)]]']
+          - ['2', '[[txt(4 * al + 2 * be)]]']
+          - ['3', '[[txt(9 * al + 3 * be)]]']
+          - ['4', '[[txt(16 * al + 4 * be)]]']
+          - ['5', '[[txt(25 * al + 5 * be)]]']
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: '[[num(Fv - Fu + k * (v - u))]]'
+        - id: B
+          text: '[[num(Fv - Fu)]]'
+        - id: C
+          text: '[[num(Fv - Fu + k)]]'
+        - id: D
+          text: '[[num(Fv - Fu + k * v)]]'
+      correct:
+        - A
+    points: 1
+    hints:
+      - $\int_{[[u]]}^{[[v]]} (f(x) + [[k]])\,\mathrm{d}x = \int_{[[u]]}^{[[v]]} f(x)\,\mathrm{d}x + [[k]] \cdot ([[v]] - [[u]])$
+    solution: $F([[v]]) - F([[u]]) + [[k]] \cdot [[v - u]] = [[num(Fv)]] - [[num(Fu)]] + [[k * (v - u)]] = [[num(Fv - Fu + k * (v - u))]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Den Summanden $[[k]]$ beim Integrieren vergessen.
+        hint: Eine Stammfunktion von $g$ ist $F(x) + [[k]]x$.
+      - match: C
+        description: Konstante nicht mit der Intervalllänge multipliziert.
+        hint: $\int_{[[u]]}^{[[v]]} [[k]]\,\mathrm{d}x = [[k]] \cdot ([[v]] - [[u]])$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bestimmtes Integral“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir13c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

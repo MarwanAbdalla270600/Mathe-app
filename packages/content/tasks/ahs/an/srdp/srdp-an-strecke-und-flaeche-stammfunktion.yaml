@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-strecke-und-flaeche-stammfunktion
+version: 1
+status: review
+title: Funktion und Stammfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir11a
+  - stammfunktion
+  - bestimmtes-integral
+parameters:
+  s: { pick: [{ f: f, F: F }, { f: g, F: G }, { f: h, F: H }] }
+  x: { pick: [{ a: x_1, b: x_2 }, { a: a, b: b }, { a: u, b: v }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      In der Abbildung sind der Graph der Funktion $[[s.f]]$ und der Graph einer ihrer Stammfunktionen $[[s.F]]$ dargestellt.
+
+      Im Intervall $[\,[[x.a]]; [[x.b]]\,]$ (in der Abbildung $[1{,}5; 3]$) ist unter dem Graphen von $[[s.f]]$ ein Flächenstück gekennzeichnet. Die Strecke mit der Länge $s$ verläuft senkrecht an der Stelle $[[x.b]]$ von der Höhe $[[s.F]]([[x.a]])$ bis zum Graphen von $[[s.F]]$.
+
+      Kreuzen Sie diejenige Gleichung an, die den Zusammenhang zwischen $s$ und dem Inhalt des gekennzeichneten Flächenstücks richtig beschreibt.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '2x-0.5x^2', label: '[[s.f]]', fill: [1.5, 3] }
+          - { expr: 'x^2-x^3/6', label: '[[s.F]]' }
+        xRange: [0, 4.5]
+        yRange: [-0.5, 6]
+        description: Graph von [[s.f]] (Parabel mit Nullstellen 0 und 4) mit markierter Fläche zwischen 1,5 und 3 sowie Graph der Stammfunktion [[s.F]], die durch den Ursprung geht und bis x = 4 steigt.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - id: R1
+          text: $s = \int_{[[x.a]]}^{[[x.b]]} [[s.f]](x)\,\mathrm{d}x$
+        - id: F1
+          text: $s = [[s.F]]([[x.a]]) - [[s.F]]([[x.b]])$
+        - id: F2
+          text: $s = [[s.f]]([[x.b]]) - [[s.f]]([[x.a]])$
+        - id: F3
+          text: $s = \frac{[[s.F]]([[x.a]]) + [[s.F]]([[x.b]])}{2}$
+        - id: F4
+          text: $s = \int_{[[x.b]]}^{[[x.a]]} [[s.f]](x)\,\mathrm{d}x$
+        - id: F5
+          text: $s = \int_{[[x.a]]}^{[[x.b]]} [[s.F]](x)\,\mathrm{d}x$
+      correct:
+        - R1
+    points: 1
+    hints:
+      - Die Länge der Strecke ist $[[s.F]]([[x.b]]) - [[s.F]]([[x.a]])$.
+    solution: $s = [[s.F]]([[x.b]]) - [[s.F]]([[x.a]]) = \int_{[[x.a]]}^{[[x.b]]} [[s.f]](x)\,\mathrm{d}x$ (Hauptsatz).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Reihenfolge vertauscht – ergibt einen negativen Wert.
+        hint: Die Strecke reicht von $[[s.F]]([[x.a]])$ hinauf zu $[[s.F]]([[x.b]])$.
+      - match: F4
+        description: Integrationsgrenzen vertauscht.
+        hint: Untere Grenze $[[x.a]]$, obere Grenze $[[x.b]]$.
+      - match: F5
+        description: Die Stammfunktion integriert.
+        hint: Integriert wird $[[s.f]]$, dessen Stammfunktion $[[s.F]]$ ist.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Funktion und Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir11a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-ableitungs-und-stammfunktion-aussagen
+version: 1
+status: review
+title: Ableitungs- und Stammfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir06a
+  - stammfunktion
+  - ableitung
+parameters:
+  s: { pick: [{ f: f, F: F }, { f: g, F: G }, { f: h, F: H }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 3.1
+    prompt: |-
+      Es sei $[[s.f]]$ eine Polynomfunktion und $[[s.F]]$ eine ihrer Stammfunktionen.
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: Wenn die Funktion $[[s.f]]$ an der Stelle $x_0$ definiert ist, gibt $[[s.f]]'(x_0)$ die Steigung der Tangente an den Graphen von $[[s.f]]$ an dieser Stelle an.
+        - id: R2
+          text: Die Funktion $[[s.f]]$ hat unendlich viele Stammfunktionen, die sich nur durch eine additive Konstante unterscheiden.
+        - id: R3
+          text: Es gilt $[[s.F]]'(x) = [[s.f]](x)$ für alle $x \in \mathbb{R}$.
+        - id: R4
+          text: Leitet man die Stammfunktion $[[s.F]]$ zweimal ab, erhält man $[[s.f]]'$.
+        - id: F1
+          text: Eine Funktion $[[s.F]]$ heißt Stammfunktion von $[[s.f]]$, wenn gilt $[[s.f]](x) = [[s.F]](x) + c$ mit $c \in \mathbb{R}$.
+        - id: F2
+          text: Eine Funktion $[[s.f]]'$ heißt Ableitungsfunktion von $[[s.f]]$, wenn gilt $\int [[s.f]](x)\,\mathrm{d}x = [[s.f]]'(x)$.
+        - id: F3
+          text: Wenn man die Stammfunktion $[[s.F]]$ einmal integriert, erhält man die Funktion $[[s.f]]$.
+        - id: F4
+          text: Die Funktion $[[s.f]]$ hat genau eine Stammfunktion.
+        - id: F5
+          text: Der Wert $[[s.F]](x_0)$ gibt die Steigung des Graphen von $[[s.f]]$ an der Stelle $x_0$ an.
+        - id: F6
+          text: Es gilt $[[s.f]]'(x) = [[s.F]](x)$ für alle $x \in \mathbb{R}$.
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+    points: 1
+    hints:
+      - "$[[s.F]]$ ist Stammfunktion von $[[s.f]]$, wenn $[[s.F]]' = [[s.f]]$ gilt."
+    solution: $[[s.F]]' = [[s.f]]$ und $[[s.F]]'' = [[s.f]]'$. Stammfunktionen unterscheiden sich nur durch eine Konstante; $[[s.f]]'(x_0)$ ist die Tangentensteigung.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Richtung von Ableiten und Integrieren vertauscht.
+        hint: Die Stammfunktion ergibt abgeleitet die Funktion, nicht umgekehrt.
+      - match: F3
+        description: Integrieren und Differenzieren verwechselt.
+        hint: Um von $[[s.F]]$ zu $[[s.f]]$ zu gelangen, wird abgeleitet.
+      - match: F4
+        description: Additive Konstante vergessen.
+        hint: Mit $[[s.F]]$ ist auch $[[s.F]] + c$ eine Stammfunktion.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Ableitungs- und Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir06a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

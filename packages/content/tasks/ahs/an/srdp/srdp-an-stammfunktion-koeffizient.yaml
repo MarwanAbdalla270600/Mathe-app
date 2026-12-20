@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-stammfunktion-koeffizient
+version: 1
+status: review
+title: Stammfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir06c
+  - stammfunktion
+parameters:
+  n: { int: [2, 5] }
+  b: { int: [-9, 9], not: [0] }
+  c: { int: [-9, 9], not: [0] }
+  a: '= b * (n + 1)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 3.1
+    prompt: |-
+      Gegeben ist eine Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot x^{[[n]]}$ mit $a \in \mathbb{R}$.
+
+      Kreuzen Sie denjenigen Wert von $a$ an, für den die Funktion $F\colon \mathbb{R} \to \mathbb{R}$ mit $F(x) = [[b]] \cdot x^{[[n + 1]]} [[pm(c)]]$ eine Stammfunktion von $f$ ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $a = [[a]]$
+        - id: B
+          text: $a = [[num(b / (n + 1), 3)]]$
+        - id: C
+          text: $a = [[b * n]]$
+        - id: D
+          text: $a = [[b]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Leiten Sie $F$ ab.
+    solution: $F'(x) = [[n + 1]] \cdot [[b]] \cdot x^{[[n]]} = [[a]]x^{[[n]]}$, also $a = [[a]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: $F$ integriert statt abgeleitet.
+        hint: Es muss $F' = f$ gelten.
+      - match: C
+        description: Neuen statt alten Exponenten als Faktor verwendet.
+        hint: Beim Ableiten von $x^{[[n + 1]]}$ kommt der Faktor $[[n + 1]]$ dazu.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir06c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

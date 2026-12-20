@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-stammfunktion-werte-aus-flaechen
+version: 1
+status: review
+title: Stammfunktion (Graph)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ir10a
+  - stammfunktion
+  - bestimmtes-integral
+  - flaeche
+parameters:
+  c: { int: [1, 3] }
+  p: { int: [2, 5] }
+  L: { int: [6, 9] }
+  Fp: '= c * p'
+  FL: '= c * p + c * (L - p) / 2'
+constraints:
+  - L - p >= 2 && FL <= 16
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Die nachstehende Abbildung zeigt den Graphen der reellen Funktion $f\colon [0; [[L]]] \to \mathbb{R}$. Die Funktion $F$ mit $F(0) = 0$ ist eine Stammfunktion von $f$. Die gekennzeichneten Punkte haben ganzzahlige Koordinaten.
+
+      Kreuzen Sie die zutreffenden Funktionswerte $F([[p]])$ und $F([[L]])$ an.
+    figures:
+      - kind: diagram
+        xRange: [-0.5, { calc: 'L + 0.5' }]
+        yRange: [-1, 4]
+        axes: true
+        xLabel: x
+        yLabel: f(x)
+        elements:
+          - {
+              type: segment,
+              from: [0, { calc: c }],
+              to: [{ calc: p }, { calc: c }],
+              label: f,
+              pos: n,
+            }
+          - { type: segment, from: [{ calc: p }, { calc: c }], to: [{ calc: L }, 0] }
+          - { type: point, at: [0, { calc: c }] }
+          - { type: point, at: [{ calc: p }, { calc: c }] }
+          - { type: point, at: [{ calc: L }, 0] }
+        description: Graph von f – konstant [[c]] von x = 0 bis x = [[p]], danach linear fallend bis zum Punkt ([[L]]|0).
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $F([[p]]) = [[Fp]]$ und $F([[L]]) = [[num(FL)]]$
+        - id: B
+          text: $F([[p]]) = [[c]]$ und $F([[L]]) = 0$
+        - id: C
+          text: $F([[p]]) = [[Fp]]$ und $F([[L]]) = [[num(c * p + c * (L - p))]]$
+        - id: D
+          text: $F([[p]]) = [[Fp]]$ und $F([[L]]) = [[num(c * (L - p) / 2)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - $F(b) - F(0)$ ist der orientierte Flächeninhalt unter dem Graphen von $f$ zwischen 0 und $b$.
+    solution: $F([[p]]) = [[c]] \cdot [[p]] = [[Fp]]$ (Rechteck); $F([[L]]) = [[Fp]] + \frac{[[L - p]] \cdot [[c]]}{2} = [[num(FL)]]$ (zusätzlich ein Dreieck).
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Funktionswerte von $f$ statt Werte der Stammfunktion abgelesen.
+        hint: $F$ summiert die Fläche unter $f$ auf.
+      - match: C
+        description: Dreieck wie ein Rechteck berechnet.
+        hint: Die Fläche unter dem fallenden Teil ist ein Dreieck.
+      - match: D
+        description: Nur die Fläche des letzten Abschnitts berücksichtigt.
+        hint: $F([[L]])$ enthält die gesamte Fläche ab 0.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Stammfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ir10a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

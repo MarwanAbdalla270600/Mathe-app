@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 125 übernommen · 1090 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 140 übernommen · 1075 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -12,7 +12,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |          0 |    77 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          2 |    66 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
-| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |          0 |    66 |
+| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         15 |    51 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |          0 |    41 |
@@ -310,21 +310,21 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 6: Ableitungs- und Stammfunktion a)
-- [ ] S. 6: Beziehung zwischen Funktion Ableitungs- und Stammfunktion a)
-- [ ] S. 6: Stammfunktion a)
-- [ ] S. 7: Ableitungsfunktion und Stammfunktion a)
-- [ ] S. 7: Stammfunktionen a)
-- [ ] S. 7: Ableitungsfunktion und Stammfunktion a)
-- [ ] S. 8: Wert eines bestimmten Integrals a)
-- [ ] S. 8: Bestimmtes Integral a)
-- [ ] S. 10: Stammfunktion a)
-- [ ] S. 11: Funktion und Stammfunktion a)
-- [ ] S. 12: Funktionswerte einer Stammfunktion a)
-- [ ] S. 12: Bestimmtes Integral a)
-- [ ] S. 13: Bestimmtes Integral a)
-- [ ] S. 13: Bestimmen eines Koe@izienten a)
-- [ ] S. 13: Bestimmtes Integral a)
+- [x] S. 6: Ableitungs- und Stammfunktion a) → srdp-an-ableitungs-und-stammfunktion-aussagen
+- [x] S. 6: Beziehung zwischen Funktion Ableitungs- und Stammfunktion a) → srdp-an-zweite-ableitung-stammfunktion
+- [x] S. 6: Stammfunktion a) → srdp-an-stammfunktion-koeffizient
+- [x] S. 7: Ableitungsfunktion und Stammfunktion a) → srdp-an-aussagen-polynomfunktion-stammfunktion
+- [x] S. 7: Stammfunktionen a) → srdp-an-weitere-stammfunktionen
+- [x] S. 7: Ableitungsfunktion und Stammfunktion a) → srdp-an-stammfunktion-aussagen-steigung
+- [x] S. 8: Wert eines bestimmten Integrals a) → srdp-an-integral-aus-wertetabelle
+- [x] S. 8: Bestimmtes Integral a) → srdp-an-bestimmtes-integral-ausdruck
+- [x] S. 10: Stammfunktion a) → srdp-an-stammfunktion-werte-aus-flaechen
+- [x] S. 11: Funktion und Stammfunktion a) → srdp-an-strecke-und-flaeche-stammfunktion
+- [x] S. 12: Funktionswerte einer Stammfunktion a) → srdp-an-stammfunktionswerte-aus-flaechen
+- [x] S. 12: Bestimmtes Integral a) → srdp-an-integral-null-obere-grenze
+- [x] S. 13: Bestimmtes Integral a) → srdp-an-integral-abschnittsweise-linear
+- [x] S. 13: Bestimmen eines Koe@izienten a) → srdp-an-koeffizient-aus-integral
+- [x] S. 13: Bestimmtes Integral a) → srdp-an-integral-verschobene-funktion
 - [ ] S. 14: Bestimmtes Integral a)
 - [ ] S. 15: Flächeninhalt a)
 - [ ] S. 15: Integral a)
