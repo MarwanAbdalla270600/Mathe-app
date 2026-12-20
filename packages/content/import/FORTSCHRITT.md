@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 693 übernommen · 522 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 709 übernommen · 506 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -19,7 +19,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
-| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
+| [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
@@ -688,28 +688,28 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 12: Länge einer Kerze a)
-- [ ] S. 12: Swimmingpool
-- [ ] S. 12: Rennrad
-- [ ] S. 13: Belastungstests a)
-- [ ] S. 13: Raucherentwöhnung c)
-- [ ] S. 13: Käse a)
-- [ ] S. 14: Tomaten a)
-- [ ] S. 14: Windkraftanlagen c)
+- [x] S. 12: Länge einer Kerze a) → srdp-bhs-a-kerze-laenge-gleichung
+- [x] S. 12: Swimmingpool → srdp-bhs-a-swimmingpool-wasserhoehe-interpretation
+- [x] S. 12: Rennrad → srdp-bhs-a-rennrad-geschwindigkeit-trittfrequenz
+- [x] S. 13: Belastungstests a) → srdp-bhs-a-belastungstest-herzfrequenz-interpretation
+- [x] S. 13: Raucherentwöhnung c) → srdp-bhs-a-raucherentwoehnung-parameter
+- [x] S. 13: Käse a) → srdp-bhs-a-kaese-salzgehalt-nicht-linear
+- [x] S. 14: Tomaten a) → srdp-bhs-a-tomaten-verbrauch-differenzenquotient
+- [x] S. 14: Windkraftanlagen c) → srdp-bhs-a-windkraftanlagen-nabenhoehe
 
 ### ★★
 
-- [ ] S. 15: Tauchen im Grundlsee
-- [ ] S. 15: Heizen mit Erdgas
-- [ ] S. 16: Kaffeekapseln a)
-- [ ] S. 16: Flächenverbauung a)
-- [ ] S. 17: Taxi (2)
-- [ ] S. 18: Wasser (1) b)
-- [ ] S. 18: Hurrikans – tropische Wirbelstürme c)
+- [x] S. 15: Tauchen im Grundlsee → srdp-bhs-a-tauchen-druck-tiefe
+- [x] S. 15: Heizen mit Erdgas → srdp-bhs-a-erdgas-preis-funktionsgleichung
+- [x] S. 16: Kaffeekapseln a) → srdp-bhs-a-kaffeekapseln-kostenvergleich
+- [x] S. 16: Flächenverbauung a) → srdp-bhs-a-flaechenverbauung-reduktion
+- [x] S. 17: Taxi (2) → srdp-bhs-a-taxi-grundgebuehr-kilometertarif
+- [x] S. 18: Wasser (1) b) → srdp-bhs-a-wasser-siedetemperatur-hoehe
+- [x] S. 18: Hurrikans – tropische Wirbelstürme c) → srdp-bhs-a-hurrikan-knoten-kmh
 
 ### ★★★
 
-- [ ] S. 19: Elektrofahrrad c)
+- [x] S. 19: Elektrofahrrad c) → srdp-bhs-a-elektrofahrrad-schritthoehe
 
 ## Funktionen/Polynomfunktionen
 
