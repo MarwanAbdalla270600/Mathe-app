@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 533 übernommen · 682 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 538 übernommen · 677 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -17,7 +17,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
-| [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
+| [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          6 |    12 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
@@ -603,11 +603,11 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 4: Sonnenbrillen (B_639)
-- [ ] S. 4: Swimmingpool (2) (B_605)
-- [ ] S. 5: Niedrigzinsphase (B_568)
-- [ ] S. 6: Autokauf (3) (B_546)
-- [ ] S. 7: Zinsentwicklung (B_528)
+- [x] S. 4: Sonnenbrillen (B_639) → srdp-bhs-b-kredit-fraesmaschine-rate-zinssatz
+- [x] S. 4: Swimmingpool (2) (B_605) → srdp-bhs-b-poolkredit-monatszinssatz
+- [x] S. 5: Niedrigzinsphase (B_568) → srdp-bhs-b-ansparplan-rate-ohne-und-mit-zinsen
+- [x] S. 6: Autokauf (3) (B_546) → srdp-bhs-b-autokredit-monatszinssatz-restschuld
+- [x] S. 7: Zinsentwicklung (B_528) → srdp-bhs-b-zinssatzwechsel-endwert-mittlerer-zinssatz
 
 ### ★★
 
