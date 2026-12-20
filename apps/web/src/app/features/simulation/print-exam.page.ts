@@ -47,12 +47,12 @@ type Mode = 'exam' | 'solution';
 
       @if (exam.value()) {
         <div class="mt-4 flex flex-wrap gap-2">
-          <button mmpButton (click)="print('exam')">🖨 {{ 'print.printExam' | t }}</button>
+          <button mmpButton (click)="print('exam')">{{ 'print.printExam' | t }}</button>
           <button mmpButton variant="secondary" (click)="print('solution')">
-            🖨 {{ 'print.printSolution' | t }}
+            {{ 'print.printSolution' | t }}
           </button>
           <button mmpButton variant="ghost" [loading]="exam.isLoading()" (click)="exam.reload()">
-            🎲 {{ 'print.reroll' | t }}
+            {{ 'print.reroll' | t }}
           </button>
         </div>
         <p class="mt-2 text-xs text-fg-muted">{{ 'print.pdfHint' | t }}</p>

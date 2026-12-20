@@ -61,7 +61,7 @@ import { PoolSubtask } from './pool-subtask';
     @if (task.value(); as t) {
       <div class="mt-4 flex flex-wrap gap-2">
         <button mmpButton variant="secondary" (click)="reroll()">
-          <span aria-hidden="true">🎲</span> {{ 'poolTask.reroll' | t }}
+          {{ 'poolTask.reroll' | t }}
         </button>
         <button
           mmpButton
