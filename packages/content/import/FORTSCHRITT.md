@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 785 übernommen · 430 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 792 übernommen · 423 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -22,7 +22,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         30 |     0 |
-| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         43 |     9 |
+| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         50 |     2 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         42 |     0 |
@@ -844,21 +844,21 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 48: Meerwasser Und Mehr Wasser (B_509) – BHS-Matura (Aufgabenpool, B_509) → srdp-bhs-a-hafenbecken-cosinus-parameter
 - [x] S. 49: Pac-Man (B_292) – BHS-Matura (Aufgabenpool, B_292) → srdp-bhs-a-pacman-wellenlinie-zuordnung
 - [x] S. 50: Pferdesport (B_578) – BHS-Matura (Aufgabenpool, B_578) · Lösung: Klausur → srdp-bhs-a-pferdesport-schlangenlinie-parabel
-- [ ] S. 51: Photovoltaikanlagen (B_674) – BHS-Matura (Aufgabenpool, B_674)
+- [x] S. 51: Photovoltaikanlagen (B_674) – BHS-Matura (Aufgabenpool, B_674) → srdp-bhs-a-photovoltaik-ertrag-integrale
 - [x] S. 53: Programmieren (B_031) – BHS-Matura (Aufgabenpool, B_031) → srdp-bhs-a-programmieren-hexen-flugkurven
 - [x] S. 54: Servomotor (B_213) – BHS-Matura (Aufgabenpool, B_213) → srdp-bhs-a-servomotor-gedaempfte-schwingung
 - [x] S. 55: Sinusfunktionen (B_437) – BHS-Matura (Aufgabenpool, B_437) → srdp-bhs-a-glimmlampe-leuchtdauer-sinus
-- [ ] S. 57: Verkehrszeichen (B_261) – BHS-Matura (Aufgabenpool, B_261) · Lösung: Klausur
-- [ ] S. 58: Wasserskiwettbewerb (B_471) – BHS-Matura (Aufgabenpool, B_471)
-- [ ] S. 59: Wasserstand in einem Hafenbecken (B_085) – BHS-Matura (Aufgabenpool, B_085)
+- [x] S. 57: Verkehrszeichen (B_261) – BHS-Matura (Aufgabenpool, B_261) · Lösung: Klausur → srdp-bhs-a-verkehrszeichen-cosinus-flaeche
+- [x] S. 58: Wasserskiwettbewerb (B_471) – BHS-Matura (Aufgabenpool, B_471) → srdp-bhs-a-wasserski-verschiebung-polynom
+- [x] S. 59: Wasserstand in einem Hafenbecken (B_085) – BHS-Matura (Aufgabenpool, B_085) → srdp-bhs-a-hafenbecken-parameter-deuten
 - [ ] S. 60: Ife World Run (B_022) – BHS-Matura (Aufgabenpool, B_022)
 
 ### ★★★
 
-- [ ] S. 62: Baumhaus (2_095) – AHS-Matura (Aufgabenpool, 2_095)
+- [x] S. 62: Baumhaus (2_095) – AHS-Matura (Aufgabenpool, 2_095) → srdp-fa-baumhaus-einheitskreis-cosinus
 - [x] S. 64: Freizeitpark (2_163) – AHS-Matura (Aufgabenpool, 2_163) · Lösung: Klausur → srdp-typ2-freizeitpark
-- [ ] S. 65: Überlagerung von Schwingungen (2_038) – AHS-Matura (Aufgabenpool, 2_038) · Lösung: Klausur
-- [ ] S. 66: Energieverbrauch (B_214) – BHS-Matura (Aufgabenpool, B_214) · Lösung: Klausur
+- [x] S. 65: Überlagerung von Schwingungen (2_038) – AHS-Matura (Aufgabenpool, 2_038) · Lösung: Klausur → srdp-fa-ueberlagerung-schwingungen-periode
+- [x] S. 66: Energieverbrauch (B_214) – BHS-Matura (Aufgabenpool, B_214) · Lösung: Klausur → srdp-bhs-a-energieverbrauch-sinus-als-cosinus
 - [ ] S. 67: Sightseeing in London (B_361) – BHS-Matura (Aufgabenpool, B_361)
 
 ## Geometrie/Trigonometrie_allgemein
