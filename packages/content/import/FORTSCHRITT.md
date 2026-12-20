@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 484 übernommen · 731 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 500 übernommen · 715 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -15,7 +15,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
-| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         19 |    22 |
+| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         35 |     6 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
@@ -500,22 +500,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 16: Weizenbier
-- [ ] S. 16: Kraftfahrzeug-Bestand
-- [ ] S. 17: Online-Shopping
-- [ ] S. 18: Nähmaschine
-- [ ] S. 19: Reiseverhalten
-- [ ] S. 20: Trinkflaschen
-- [ ] S. 21: Küchengerät
-- [ ] S. 21: Limnologie
-- [ ] S. 23: Kfz-Bestand (1)
-- [ ] S. 23: Kalt - warm (1)
-- [ ] S. 24: Thermosflasche
-- [ ] S. 25: Speiseeis (2)
-- [ ] S. 25: Die Genussformel
-- [ ] S. 26: Usain Bolt
-- [ ] S. 27: Körpermaße von Föten und Neugeborenen
-- [ ] S. 28: Erwärmung von Substanzen
+- [x] S. 16: Weizenbier → srdp-bhs-a-weizenbier-mittlere-aenderungsrate
+- [x] S. 16: Kraftfahrzeug-Bestand → srdp-bhs-a-diesel-pkw-logistische-prognose
+- [x] S. 17: Online-Shopping → srdp-bhs-a-online-shopper-lambda-und-kruemmung
+- [x] S. 18: Nähmaschine → srdp-bhs-a-naehmaschine-parameter-aus-graph
+- [x] S. 19: Reiseverhalten → srdp-bhs-a-inlandsreisen-parameter-aus-graph
+- [x] S. 20: Trinkflaschen → srdp-bhs-a-thermosflasche-anfangstemperatur-sigma
+- [x] S. 21: Küchengerät → srdp-bhs-a-kuechengeraet-lambda-berechnen
+- [x] S. 21: Limnologie → srdp-bhs-a-limnologie-parameter-wassertemperatur
+- [x] S. 23: Kfz-Bestand (1) → srdp-bhs-a-kfz-bestand-beschraenktes-modell
+- [x] S. 23: Kalt - warm (1) → srdp-bhs-a-erwaermung-konstante-aus-graph
+- [x] S. 24: Thermosflasche → srdp-bhs-a-thermosflasche-grenztemperatur-lambda
+- [x] S. 25: Speiseeis (2) → srdp-bhs-a-speiseeis-entnahmetemperatur-schmelzen
+- [x] S. 25: Die Genussformel → srdp-bhs-a-genussformel-potenz-wurzelschreibweise
+- [x] S. 26: Usain Bolt → srdp-bhs-a-sprint-geschwindigkeit-parameter-b
+- [x] S. 27: Körpermaße von Föten und Neugeborenen → srdp-bhs-a-foetus-masse-zeitpunkt
+- [x] S. 28: Erwärmung von Substanzen → srdp-bhs-a-substanz-erwaermung-zeit
 
 ### ★★★
 
