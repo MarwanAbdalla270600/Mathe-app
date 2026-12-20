@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 679 übernommen · 536 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 693 übernommen · 522 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -20,7 +20,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
-| [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
+| [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
@@ -730,26 +730,26 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 9: Fußballspielen im Park c)
-- [ ] S. 9: Vergnügungspark b)
-- [ ] S. 10: Ganzkörperhyperthermie b)
-- [ ] S. 10: Asymmetrisches Satteldach b)
-- [ ] S. 11: Bäume a)
-- [ ] S. 12: Grundstücke b)
-- [ ] S. 13: Holzzug b)
-- [ ] S. 14: Trinkflasche b)
+- [x] S. 9: Fußballspielen im Park c) → srdp-bhs-a-fussball-flugbahn-klettergeruest
+- [x] S. 9: Vergnügungspark b) → srdp-bhs-a-polynomgrad-extrem-wendestellen
+- [x] S. 10: Ganzkörperhyperthermie b) → srdp-bhs-a-hyperthermie-maximale-temperatur
+- [x] S. 10: Asymmetrisches Satteldach b) → srdp-bhs-a-satteldach-quadratische-funktion
+- [x] S. 11: Bäume a) → srdp-bhs-a-buchenblatt-nullstelle
+- [x] S. 12: Grundstücke b) → srdp-bhs-a-grundstuecksgrenze-polynom
+- [x] S. 13: Holzzug b) → srdp-bhs-a-holzzugbruecke-wendestellen
+- [x] S. 14: Trinkflasche b) → srdp-bhs-a-trinkflasche-wendestelle-symmetrie
 
 ### ★★
 
-- [ ] S. 14: Höhe der Schneedecke a)
-- [ ] S. 15: Körpermaße (1) c)
-- [ ] S. 15: Zirbenholzbetten b)
-- [ ] S. 16: Walnüsse b)
-- [ ] S. 17: Wasserstand b)
+- [x] S. 14: Höhe der Schneedecke a) → srdp-bhs-a-schneedecke-schmelze
+- [x] S. 15: Körpermaße (1) c) → srdp-bhs-a-koerperfettanteil-polynom-dritten-grades
+- [x] S. 15: Zirbenholzbetten b) → srdp-bhs-a-kopfteil-gerade-funktion
+- [x] S. 16: Walnüsse b) → srdp-bhs-a-walnuss-laenge-schalendicke
+- [x] S. 17: Wasserstand b) → srdp-bhs-a-wasserstand-fluss-maximum
 
 ### ★★★
 
-- [ ] S. 18: Sandfang einer Kläranlage a)
+- [x] S. 18: Sandfang einer Kläranlage a) → srdp-bhs-a-sandfang-symmetrie-parameter
 
 ## Funktionen/Quadratische-Funktion
 
