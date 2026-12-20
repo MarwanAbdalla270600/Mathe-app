@@ -4,12 +4,13 @@ import type { Recommendation } from '@mmp/contracts';
 import { Button, TranslatePipe } from '@mmp/ui';
 import { PracticeApi } from '../../core/api/practice-api';
 
-const ICONS: Record<Recommendation['kind'], string> = {
-  review: '🔁',
-  weakness: '💪',
-  next: '🧭',
-  simulation: '⏱️',
-  start: '🚀',
+/** Farbmarke je Art der Empfehlung (statt Emojis) */
+const TONE: Record<Recommendation['kind'], string> = {
+  review: 'bg-success',
+  weakness: 'bg-danger',
+  next: 'bg-primary',
+  simulation: 'bg-warning',
+  start: 'bg-fg-muted',
 };
 
 /** Empfehlungen mit Begründung und direktem Einstieg. */
@@ -18,11 +19,18 @@ const ICONS: Record<Recommendation['kind'], string> = {
   imports: [TranslatePipe, Button],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ul class="space-y-3">
+    <ul class="divide-y divide-border">
       @for (r of items(); track $index) {
-        <li class="flex items-start gap-3 rounded-lg border border-border p-3">
-          <span aria-hidden="true" class="text-xl">{{ icon(r) }}</span>
-          <div class="flex-1">
+        <li class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+          <span
+            aria-hidden="true"
+            class="mt-0.5 size-2 shrink-0 self-start rounded-full"
+            [class]="tone(r)"
+          ></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-medium tracking-wide text-fg-muted uppercase">
+              {{ 'recs.kind.' + r.kind | t }}
+            </p>
             <p class="font-medium">{{ r.title }}</p>
             <p class="text-sm text-fg-muted">{{ r.reason }}</p>
           </div>
@@ -43,8 +51,8 @@ export class RecommendationList {
   private readonly router = inject(Router);
   private readonly practice = inject(PracticeApi);
 
-  protected icon(r: Recommendation): string {
-    return ICONS[r.kind];
+  protected tone(r: Recommendation): string {
+    return TONE[r.kind];
   }
 
   protected async go(r: Recommendation): Promise<void> {
