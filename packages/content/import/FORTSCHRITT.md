@@ -4,14 +4,14 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 584 übernommen · 631 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 598 übernommen · 617 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         22 |    46 |
-| [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
+| [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
@@ -288,23 +288,23 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 4: Stand-up-Paddling a)
-- [ ] S. 4: Der Grazbach c)
-- [ ] S. 5: Alpentransit a)
-- [ ] S. 5: Flugzeuge (3) c)
-- [ ] S. 6: Karo a)
-- [ ] S. 6: Gitarre b)
+- [x] S. 4: Stand-up-Paddling a) → srdp-bhs-a-sup-board-polynom-vierten-grades
+- [x] S. 4: Der Grazbach c) → srdp-bhs-a-bachquerschnitt-tiefpunkt-polynom
+- [x] S. 5: Alpentransit a) → srdp-bhs-a-tunnelprofil-quadratische-funktion
+- [x] S. 5: Flugzeuge (3) c) → srdp-bhs-a-landeanflug-wendepunkt-tiefpunkt
+- [x] S. 6: Karo a) → srdp-bhs-a-karomuster-polynom-dritten-grades
+- [x] S. 6: Gitarre b) → srdp-bhs-a-gitarrenkoerper-quadratische-funktion
 
 ### ★★
 
-- [ ] S. 7: Straßenbahn (2) b)
-- [ ] S. 8: Standseilbahnen b)
-- [ ] S. 9: BMX-Bahn a)
-- [ ] S. 9: Mit Pfeil und Bogen a)
-- [ ] S. 10: Sonnenblumen a)
-- [ ] S. 11: Sitzgelegenheiten a)
-- [ ] S. 12: Ruderboot a)
-- [ ] S. 12: Trinkflasche b)
+- [x] S. 7: Straßenbahn (2) b) → srdp-bhs-a-gleisverbindung-knickfrei
+- [x] S. 8: Standseilbahnen b) → srdp-bhs-a-ausweichstelle-knickfreier-uebergang
+- [x] S. 9: BMX-Bahn a) → srdp-bhs-a-bmx-profillinie-gleichungssystem
+- [x] S. 9: Mit Pfeil und Bogen a) → srdp-bhs-a-pfeil-flugbahn-steigungswinkel
+- [x] S. 10: Sonnenblumen a) → srdp-bhs-a-sonnenblume-uebergang-gleiche-steigung
+- [x] S. 11: Sitzgelegenheiten a) → srdp-bhs-a-sessel-randlinie-gleiche-steigung
+- [x] S. 12: Ruderboot a) → srdp-bhs-a-ruderboot-querschnitt-quadratisch
+- [x] S. 12: Trinkflasche b) → srdp-bhs-a-trinkflasche-wendestelle-knickfrei
 
 ## Analysis/Integralrechnung
 
