@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 378 übernommen · 837 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 390 übernommen · 825 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -26,7 +26,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
-| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          3 |    34 |
+| [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         15 |    22 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
@@ -987,18 +987,18 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 5: Lineares Gleichungssystem mit unendlich vielen Lösungen → srdp-ag-gleichungssystem-unendlich-viele-loesungen
 - [x] S. 5: Gleichungssystem → srdp-ag-gleichungssystem-keine-loesung
 - [x] S. 5: Kraft und Beschleunigung → srdp-ag-kraft-und-beschleunigung
-- [ ] S. 6: Apfelsaft und Orangensaft
-- [ ] S. 6: Smoothie
-- [ ] S. 6: Gleichungssystem
-- [ ] S. 7: Schulsportwoche
-- [ ] S. 7: Lineares Gleichungssystem
-- [ ] S. 7: Gleichungssystem
-- [ ] S. 8: Projektwoche
-- [ ] S. 8: Futtermittel
-- [ ] S. 8: Gleichungssystem
-- [ ] S. 9: Gleichungssystem
-- [ ] S. 9: Gleichungssystem
-- [ ] S. 10: Lineares Gleichungssystem
+- [x] S. 6: Apfelsaft und Orangensaft → srdp-ag-apfelsaft-orangensaft-gleichungssystem
+- [x] S. 6: Smoothie → srdp-ag-smoothie-mischung-vitamin-c
+- [x] S. 6: Gleichungssystem → srdp-ag-gleichungssystem-leere-loesungsmenge-gleichung-waehlen
+- [x] S. 7: Schulsportwoche → srdp-ag-schulsportwoche-gleichungssystem-aussagen
+- [x] S. 7: Lineares Gleichungssystem → srdp-ag-lineares-gleichungssystem-parameter-aus-loesung
+- [x] S. 7: Gleichungssystem → srdp-ag-gleichungssystem-unendlich-viele-loesungen-a-und-b
+- [x] S. 8: Projektwoche → srdp-ag-projektwoche-gleichungen-waehlen
+- [x] S. 8: Futtermittel → srdp-ag-futtermittel-mischung-gleichungen
+- [x] S. 8: Gleichungssystem → srdp-ag-gleichungssystem-unendlich-viele-loesungen-a-und-c
+- [x] S. 9: Gleichungssystem → srdp-ag-gleichungssystem-unendlich-viele-loesungen-b-und-c
+- [x] S. 9: Gleichungssystem → srdp-ag-gleichungssystem-gerade-aus-abbildung-loesungsfall
+- [x] S. 10: Lineares Gleichungssystem → srdp-ag-lineares-gleichungssystem-grundmenge-n
 
 ### ★
 
