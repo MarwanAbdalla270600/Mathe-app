@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 792 übernommen · 421 offen · 3 zurückgestellt**
+**Gesamt: 1216 Einträge · 815 übernommen · 398 offen · 3 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -16,7 +16,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
-| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
+| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         41 |    18 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
@@ -551,32 +551,32 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 14: Unter Wasser b)
-- [ ] S. 14: Wachstum von Holzbeständen a)
-- [ ] S. 15: Halbwertszeit des Wissens a)
-- [ ] S. 16: Halbwertszeit des Wissens b)
-- [ ] S. 16: Halbwertszeit des Wissens c)
-- [ ] S. 16: Medikament a)
-- [ ] S. 17: Weltbevölkerung a)
-- [ ] S. 17: Grippeerkrankungen a)
-- [ ] S. 18: Sonnenblumen b)
-- [ ] S. 18: KunststoHmüll a)
-- [ ] S. 18: Sozialausgaben (1) b)
-- [ ] S. 19: Pflanzenwachstum c)
-- [ ] S. 19: Streaming a)
-- [ ] S. 20: Sonnenlicht und Vitamin D b)
-- [ ] S. 21: Raucherentwöhnung b)
-- [ ] S. 22: Käse a)
-- [ ] S. 22: Weltbevölkerung a)
+- [x] S. 14: Unter Wasser b) → srdp-bhs-a-unter-wasser-beleuchtung-halbierung
+- [x] S. 14: Wachstum von Holzbeständen a) → srdp-bhs-a-holzbestand-prozentuelles-wachstum
+- [x] S. 15: Halbwertszeit des Wissens a) → srdp-bhs-a-halbwertszeit-wissen-graphpunkte
+- [x] S. 16: Halbwertszeit des Wissens b) → srdp-bhs-a-halbwertszeit-wissen-gleichung
+- [x] S. 16: Halbwertszeit des Wissens c) → srdp-bhs-a-halbwertszeit-wissen-e-funktion
+- [x] S. 16: Medikament a) → srdp-bhs-a-medikament-abbau-prozent-zeit
+- [x] S. 17: Weltbevölkerung a) → srdp-bhs-a-weltbevoelkerung-jaehrliche-zunahme
+- [x] S. 17: Grippeerkrankungen a) → srdp-bhs-a-grippe-taegliche-zunahme
+- [x] S. 18: Sonnenblumen b) → srdp-bhs-a-sonnenblume-basis-berechnen
+- [x] S. 18: KunststoHmüll a) → srdp-bhs-a-kunststoffmuell-gleichung-vervielfachung
+- [x] S. 18: Sozialausgaben (1) b) → srdp-bhs-a-sozialausgaben-modelle-zuordnen
+- [x] S. 19: Pflanzenwachstum c) → srdp-bhs-a-pflanzenwachstum-formel-hoehe
+- [x] S. 19: Streaming a) → srdp-bhs-a-streaming-kundenzahl-monatlich
+- [x] S. 20: Sonnenlicht und Vitamin D b) → srdp-bhs-a-vitamin-d-halbwertszeit-aussage
+- [x] S. 21: Raucherentwöhnung b) → srdp-bhs-a-nikotin-abbau-halbwertszeit
+- [x] S. 22: Käse a) → srdp-bhs-a-kaese-enzym-exponentielle-abnahme
+- [x] S. 22: Weltbevölkerung a) → srdp-bhs-a-weltbevoelkerung-verdopplungszeit
 
 ### ★★
 
-- [ ] S. 23: Bevölkerungswachstum in Afrika c)
-- [ ] S. 23: Sonnenaufgang a)
-- [ ] S. 24: Wachstum von Holzbeständen b)
-- [ ] S. 24: Tee a)
-- [ ] S. 25: Baumwachstum a)
-- [ ] S. 25: KoHein b)
+- [x] S. 23: Bevölkerungswachstum in Afrika c) → srdp-bhs-a-nigeria-exponentiell-nachweisen
+- [x] S. 23: Sonnenaufgang a) → srdp-bhs-a-sonnenaufgang-parameter-deuten
+- [x] S. 24: Wachstum von Holzbeständen b) → srdp-bhs-a-holzbestand-schlaegerung-preis-zeit
+- [x] S. 24: Tee a) → srdp-bhs-a-tee-teebeutel-prognose
+- [x] S. 25: Baumwachstum a) → srdp-bhs-a-baumumfang-exponentialmodell
+- [x] S. 25: KoHein b) → srdp-bhs-a-koffein-loeslichkeit-faktor-deuten
 - [ ] S. 26: Flugreisen a)
 - [ ] S. 26: Bienenhaltung in Österreich c)
 - [ ] S. 27: E-Bikes a)
