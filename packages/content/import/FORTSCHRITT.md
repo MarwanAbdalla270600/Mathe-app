@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 878 übernommen · 334 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 893 übernommen · 319 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -12,7 +12,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
-| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
+| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         45 |    21 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
@@ -331,7 +331,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 16: Arbeit beim Verschieben eines Massestücks a) → srdp-an-arbeit-kraft-weg
 - [x] S. 16: Integrationsregeln a) → srdp-an-integrationsregeln-gleichungen
 - [x] S. 17: Bestimmte Integrale a) → srdp-an-bestimmte-integrale-flaechen
-- [ ] S. 17: Vergleich bestimmter Integrale a)
+- [x] S. 17: Vergleich bestimmter Integrale a) → srdp-an-integrale-vergleichen-vorzeichen
 - [x] S. 19: Wasserzufluss a) → srdp-an-wasserzufluss-linear
 - [x] S. 19: Aussagen über bestimmte Integrale a) → srdp-an-aussagen-bestimmte-integrale-graph
 - [x] S. 20: Zufluss und Abfluss a) → srdp-an-zufluss-und-abfluss-aussagen
@@ -341,23 +341,23 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 24: Integral und Flächeninhalt a) → srdp-an-integral-und-flaecheninhalt-zuordnen
 - [x] S. 25: Flächeninhalt zwischen zwei Funktionsgraphen a) → srdp-an-flaeche-zwischen-graphen-stammfunktionen
 - [x] S. 26: Geometrische Deutung der Summenregel a) → srdp-an-summenregel-geometrisch
-- [ ] S. 26: Zeichnen eines Funktionsgraphen a)
+- [x] S. 26: Zeichnen eines Funktionsgraphen a) → srdp-an-integral-abschnittsweise-linear-ergaenzen
 
 ### ★
 
-- [ ] S. 28: Baumhaus b)
-- [ ] S. 29: Gewitter c)
-- [ ] S. 30: Schwimmbecken b)
-- [ ] S. 30: Schlosspark b)
-- [ ] S. 31: Seifenkisten c)
-- [ ] S. 32: Der Grazbach c)
-- [ ] S. 33: Federung von Mountainbikes c)
-- [ ] S. 34: Walnüsse c)
-- [ ] S. 35: Schwimmbad (2) a)
-- [ ] S. 35: Blutdruck a)
-- [ ] S. 36: Staudamm (1) a)
-- [ ] S. 36: Scheunentor b)
-- [ ] S. 37: Stand-up-Paddling (1) a)
+- [x] S. 28: Baumhaus b) → srdp-bhs-a-baumhaus-fensterflaeche-prozent
+- [x] S. 29: Gewitter c) → srdp-bhs-a-gewitter-temperaturaenderung-integral
+- [x] S. 30: Schwimmbecken b) → srdp-bhs-a-schwimmbecken-pumpen-verdunstung
+- [x] S. 30: Schlosspark b) → srdp-bhs-a-schlosspark-blumenbeet-rosenflaeche
+- [x] S. 31: Seifenkisten c) → srdp-bhs-a-seifenkiste-bemalte-flaeche-wurzelfunktionen
+- [x] S. 32: Der Grazbach c) → srdp-bhs-a-grazbach-kanalflaeche-zwischen-graphen
+- [x] S. 33: Federung von Mountainbikes c) → srdp-bhs-a-federung-mtb-federkraft-integral
+- [x] S. 34: Walnüsse c) → srdp-bhs-a-walnuesse-holzvolumen-zunahme
+- [x] S. 35: Schwimmbad (2) a) → srdp-bhs-a-schwimmbad-poolflaeche-formel
+- [x] S. 35: Blutdruck a) → srdp-bhs-a-blutdruck-wirkstoff-stammfunktion-abbau
+- [x] S. 36: Staudamm (1) a) → srdp-bhs-a-staudamm-querschnittsflaeche-ln
+- [x] S. 36: Scheunentor b) → srdp-bhs-a-scheunentor-vorderseite-flaeche
+- [x] S. 37: Stand-up-Paddling (1) a) → srdp-bhs-a-sup-board-zweifarbig-flaeche-formel
 
 ### ★★
 
