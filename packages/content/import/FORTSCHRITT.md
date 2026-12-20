@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 312 übernommen · 903 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 330 übernommen · 885 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -25,7 +25,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |          1 |    21 |
-| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |          1 |    41 |
+| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |          3 |    34 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
@@ -929,24 +929,24 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### T
 
 - [x] S. 5: Himmelsrichtungen a) → srdp-ag-himmelsrichtungen-vektor
-- [ ] S. 6: Vektoren a)
-- [ ] S. 7: Dreieck verschieben a)
-- [ ] S. 8: Normalvektoren a)
-- [ ] S. 8: Quadrat a)
-- [ ] S. 9: Würfel und Vektor a)
-- [ ] S. 9: Vektoren a)
-- [ ] S. 10: Punkt auf einer Geraden a)
-- [ ] S. 11: Normalvektoren a)
-- [ ] S. 11: Punkte und Vektoren a)
-- [ ] S. 12: Vektoren im Rechteck a)
-- [ ] S. 12: Teilungspunkt einer Rechteckseite a)
-- [ ] S. 13: Grafische Darstellung von Vektoren a)
-- [ ] S. 13: Quader a)
-- [ ] S. 14: Position eines SchiEes a)
-- [ ] S. 14: Vektoren a)
-- [ ] S. 15: Vektoren in R³ a)
-- [ ] S. 15: Wegbeschreibung a)
-- [ ] S. 16: Koordinaten zweier Punkte a)
+- [x] S. 6: Vektoren a) → srdp-ag-vektoren-linearkombination-zuordnen
+- [x] S. 7: Dreieck verschieben a) → srdp-ag-dreieck-verschieben-bildpunkt
+- [x] S. 8: Normalvektoren a) → srdp-ag-normalvektoren-im-raum-skalarprodukt
+- [x] S. 8: Quadrat a) → srdp-ag-quadrat-eckpunkte-aus-mittelpunkt
+- [x] S. 9: Würfel und Vektor a) → srdp-ag-wuerfel-und-vektor-richtung
+- [x] S. 9: Vektoren a) → srdp-ag-vektoren-linearkombination-vektor-b
+- [x] S. 10: Punkt auf einer Geraden a) → srdp-ag-punkt-auf-einer-geraden-parameter
+- [x] S. 11: Normalvektoren a) → srdp-ag-normalvektoren-mit-parameter
+- [x] S. 11: Punkte und Vektoren a) → srdp-ag-punkte-und-vektoren-parallelitaet
+- [x] S. 12: Vektoren im Rechteck a) → srdp-ag-vektoren-im-rechteck-aussagen
+- [x] S. 12: Teilungspunkt einer Rechteckseite a) → srdp-ag-teilungspunkt-rechteckseite-parameter
+- [x] S. 13: Grafische Darstellung von Vektoren a) → srdp-ag-grafische-darstellung-vektoraddition
+- [x] S. 13: Quader a) → srdp-ag-quader-vektor-zwischen-eckpunkten
+- [x] S. 14: Position eines SchiEes a) → srdp-ag-position-eines-schiffes-vektor
+- [x] S. 14: Vektoren a) → srdp-ag-vektoren-beziehungen-zuordnen
+- [x] S. 15: Vektoren in R³ a) → srdp-ag-vektoren-in-r3-normalvektor-aussagen
+- [x] S. 15: Wegbeschreibung a) → srdp-ag-wegbeschreibung-rechter-winkel
+- [x] S. 16: Koordinaten zweier Punkte a) → srdp-ag-koordinaten-zweier-punkte-aus-vektor
 
 ### ★
 

@@ -1,0 +1,514 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-ag-vektoren-in-r3-normalvektor-aussagen
+version: 1
+status: review
+title: Vektoren in R³
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ve15a
+  - vektoren
+  - skalarprodukt
+  - normalvektor
+parameters:
+  o:
+    pick:
+      - {
+          'R1': "$(\\vec{a} + \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R2': "$b_1 \\cdot n_1 + b_2 \\cdot n_2 + b_3 \\cdot n_3 = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{b}$",
+          'R4': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R5': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'F1': "$\\vec{a} \\cdot \\vec{b} = 0$",
+          'F2': "$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{n}$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{b} = k \\cdot \\vec{n}$",
+          'F4': "$a_1 \\cdot b_1 + a_2 \\cdot b_2 + a_3 \\cdot b_3 = 0$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{b}$",
+          'a': 'a',
+          'b': 'b',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(\\vec{u} + \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R2': "$v_1 \\cdot n_1 + v_2 \\cdot n_2 + v_3 \\cdot n_3 = 0$",
+          'R3': "$(2 \\cdot \\vec{u} - 3 \\cdot \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R4': "$u_1 \\cdot n_1 + u_2 \\cdot n_2 + u_3 \\cdot n_3 = 0$",
+          'R5': "$\\vec{n} \\cdot \\vec{u} = \\vec{n} \\cdot \\vec{v}$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} = k \\cdot \\vec{v}$",
+          'F2': "$\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{n}$",
+          'F3': "$u_1 \\cdot v_1 + u_2 \\cdot v_2 + u_3 \\cdot v_3 = 0$",
+          'F4': "$\\vec{u} \\cdot \\vec{v} = 0$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} + \\vec{v} = k \\cdot \\vec{n}$",
+          'a': 'u',
+          'b': 'v',
+          'n': 'n',
+        }
+      - {
+          'R1': "$b_1 \\cdot n_1 + b_2 \\cdot n_2 + b_3 \\cdot n_3 = 0$",
+          'R2': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R3': "$(\\vec{a} + \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R4': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{b}$",
+          'R5': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{b}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{b} = k \\cdot \\vec{n}$",
+          'F2': "$\\vec{a} \\cdot \\vec{b} = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{b}$",
+          'F4': "$a_1 \\cdot b_1 + a_2 \\cdot b_2 + a_3 \\cdot b_3 = 0$",
+          'F5': "$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{n}$",
+          'a': 'a',
+          'b': 'b',
+          'n': 'n',
+        }
+      - {
+          'R1': "$s_1 \\cdot n_1 + s_2 \\cdot n_2 + s_3 \\cdot n_3 = 0$",
+          'R2': "$(2 \\cdot \\vec{r} - 3 \\cdot \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R3': "$(\\vec{r} + \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R4': "$\\vec{n} \\cdot \\vec{r} = \\vec{n} \\cdot \\vec{s}$",
+          'R5': "$r_1 \\cdot n_1 + r_2 \\cdot n_2 + r_3 \\cdot n_3 = 0$",
+          'F1': "$r_1 \\cdot s_1 + r_2 \\cdot s_2 + r_3 \\cdot s_3 = 0$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} = k \\cdot \\vec{s}$",
+          'F3': "$\\vec{r} \\cdot \\vec{s} = 0$",
+          'F4': "$\\vec{r} \\cdot \\vec{s} = \\vec{s} \\cdot \\vec{n}$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} + \\vec{s} = k \\cdot \\vec{n}$",
+          'a': 'r',
+          'b': 's',
+          'n': 'n',
+        }
+      - {
+          'R1': "$\\vec{m} \\cdot \\vec{p} = \\vec{m} \\cdot \\vec{q}$",
+          'R2': "$(\\vec{p} + \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R3': "$p_1 \\cdot m_1 + p_2 \\cdot m_2 + p_3 \\cdot m_3 = 0$",
+          'R4': "$(2 \\cdot \\vec{p} - 3 \\cdot \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R5': "$q_1 \\cdot m_1 + q_2 \\cdot m_2 + q_3 \\cdot m_3 = 0$",
+          'F1': "$\\vec{p} \\cdot \\vec{q} = \\vec{q} \\cdot \\vec{m}$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} = k \\cdot \\vec{q}$",
+          'F3': "$p_1 \\cdot q_1 + p_2 \\cdot q_2 + p_3 \\cdot q_3 = 0$",
+          'F4': "$\\vec{p} \\cdot \\vec{q} = 0$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} + \\vec{q} = k \\cdot \\vec{m}$",
+          'a': 'p',
+          'b': 'q',
+          'n': 'm',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{r} - 3 \\cdot \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R2': "$\\vec{n} \\cdot \\vec{r} = \\vec{n} \\cdot \\vec{s}$",
+          'R3': "$s_1 \\cdot n_1 + s_2 \\cdot n_2 + s_3 \\cdot n_3 = 0$",
+          'R4': "$r_1 \\cdot n_1 + r_2 \\cdot n_2 + r_3 \\cdot n_3 = 0$",
+          'R5': "$(\\vec{r} + \\vec{s}) \\cdot \\vec{n} = 0$",
+          'F1': "$\\vec{r} \\cdot \\vec{s} = 0$",
+          'F2': "$r_1 \\cdot s_1 + r_2 \\cdot s_2 + r_3 \\cdot s_3 = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} + \\vec{s} = k \\cdot \\vec{n}$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} = k \\cdot \\vec{s}$",
+          'F5': "$\\vec{r} \\cdot \\vec{s} = \\vec{s} \\cdot \\vec{n}$",
+          'a': 'r',
+          'b': 's',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{u} - 3 \\cdot \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R2': "$\\vec{n} \\cdot \\vec{u} = \\vec{n} \\cdot \\vec{v}$",
+          'R3': "$v_1 \\cdot n_1 + v_2 \\cdot n_2 + v_3 \\cdot n_3 = 0$",
+          'R4': "$(\\vec{u} + \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R5': "$u_1 \\cdot n_1 + u_2 \\cdot n_2 + u_3 \\cdot n_3 = 0$",
+          'F1': "$u_1 \\cdot v_1 + u_2 \\cdot v_2 + u_3 \\cdot v_3 = 0$",
+          'F2': "$\\vec{u} \\cdot \\vec{v} = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} = k \\cdot \\vec{v}$",
+          'F4': "$\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{n}$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} + \\vec{v} = k \\cdot \\vec{n}$",
+          'a': 'u',
+          'b': 'v',
+          'n': 'n',
+        }
+      - {
+          'R1': "$u_1 \\cdot n_1 + u_2 \\cdot n_2 + u_3 \\cdot n_3 = 0$",
+          'R2': "$(2 \\cdot \\vec{u} - 3 \\cdot \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R3': "$v_1 \\cdot n_1 + v_2 \\cdot n_2 + v_3 \\cdot n_3 = 0$",
+          'R4': "$(\\vec{u} + \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R5': "$\\vec{n} \\cdot \\vec{u} = \\vec{n} \\cdot \\vec{v}$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} + \\vec{v} = k \\cdot \\vec{n}$",
+          'F2': "$\\vec{u} \\cdot \\vec{v} = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} = k \\cdot \\vec{v}$",
+          'F4': "$u_1 \\cdot v_1 + u_2 \\cdot v_2 + u_3 \\cdot v_3 = 0$",
+          'F5': "$\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{n}$",
+          'a': 'u',
+          'b': 'v',
+          'n': 'n',
+        }
+      - {
+          'R1': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{c}$",
+          'R2': "$(\\vec{a} + \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R3': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R4': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R5': "$c_1 \\cdot n_1 + c_2 \\cdot n_2 + c_3 \\cdot n_3 = 0$",
+          'F1': "$\\vec{a} \\cdot \\vec{c} = 0$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{c}$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{c} = k \\cdot \\vec{n}$",
+          'F4': "$\\vec{a} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{n}$",
+          'F5': "$a_1 \\cdot c_1 + a_2 \\cdot c_2 + a_3 \\cdot c_3 = 0$",
+          'a': 'a',
+          'b': 'c',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R2': "$b_1 \\cdot n_1 + b_2 \\cdot n_2 + b_3 \\cdot n_3 = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{b}$",
+          'R4': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R5': "$(\\vec{a} + \\vec{b}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{b} = k \\cdot \\vec{n}$",
+          'F2': "$\\vec{a} \\cdot \\vec{b} = 0$",
+          'F3': "$a_1 \\cdot b_1 + a_2 \\cdot b_2 + a_3 \\cdot b_3 = 0$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{b}$",
+          'F5': "$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{n}$",
+          'a': 'a',
+          'b': 'b',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R2': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{c}$",
+          'R4': "$(\\vec{a} + \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R5': "$c_1 \\cdot n_1 + c_2 \\cdot n_2 + c_3 \\cdot n_3 = 0$",
+          'F1': "$a_1 \\cdot c_1 + a_2 \\cdot c_2 + a_3 \\cdot c_3 = 0$",
+          'F2': "$\\vec{a} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{n}$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{c}$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{c} = k \\cdot \\vec{n}$",
+          'F5': "$\\vec{a} \\cdot \\vec{c} = 0$",
+          'a': 'a',
+          'b': 'c',
+          'n': 'n',
+        }
+      - {
+          'R1': "$b_1 \\cdot n_1 + b_2 \\cdot n_2 + b_3 \\cdot n_3 = 0$",
+          'R2': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R3': "$(\\vec{a} + \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R4': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R5': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{b}$",
+          'F1': "$a_1 \\cdot b_1 + a_2 \\cdot b_2 + a_3 \\cdot b_3 = 0$",
+          'F2': "$\\vec{a} \\cdot \\vec{b} = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{b}$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{b} = k \\cdot \\vec{n}$",
+          'F5': "$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{n}$",
+          'a': 'a',
+          'b': 'b',
+          'n': 'n',
+        }
+      - {
+          'R1': "$u_1 \\cdot n_1 + u_2 \\cdot n_2 + u_3 \\cdot n_3 = 0$",
+          'R2': "$(\\vec{u} + \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{u} = \\vec{n} \\cdot \\vec{v}$",
+          'R4': "$(2 \\cdot \\vec{u} - 3 \\cdot \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R5': "$v_1 \\cdot n_1 + v_2 \\cdot n_2 + v_3 \\cdot n_3 = 0$",
+          'F1': "$\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{n}$",
+          'F2': "$u_1 \\cdot v_1 + u_2 \\cdot v_2 + u_3 \\cdot v_3 = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} + \\vec{v} = k \\cdot \\vec{n}$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} = k \\cdot \\vec{v}$",
+          'F5': "$\\vec{u} \\cdot \\vec{v} = 0$",
+          'a': 'u',
+          'b': 'v',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R2': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R3': "$(\\vec{a} + \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R4': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{b}$",
+          'R5': "$b_1 \\cdot n_1 + b_2 \\cdot n_2 + b_3 \\cdot n_3 = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{b}$",
+          'F2': "$\\vec{a} \\cdot \\vec{b} = 0$",
+          'F3': "$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{n}$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{b} = k \\cdot \\vec{n}$",
+          'F5': "$a_1 \\cdot b_1 + a_2 \\cdot b_2 + a_3 \\cdot b_3 = 0$",
+          'a': 'a',
+          'b': 'b',
+          'n': 'n',
+        }
+      - {
+          'R1': "$s_1 \\cdot n_1 + s_2 \\cdot n_2 + s_3 \\cdot n_3 = 0$",
+          'R2': "$r_1 \\cdot n_1 + r_2 \\cdot n_2 + r_3 \\cdot n_3 = 0$",
+          'R3': "$(2 \\cdot \\vec{r} - 3 \\cdot \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R4': "$\\vec{n} \\cdot \\vec{r} = \\vec{n} \\cdot \\vec{s}$",
+          'R5': "$(\\vec{r} + \\vec{s}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} + \\vec{s} = k \\cdot \\vec{n}$",
+          'F2': "$\\vec{r} \\cdot \\vec{s} = \\vec{s} \\cdot \\vec{n}$",
+          'F3': "$r_1 \\cdot s_1 + r_2 \\cdot s_2 + r_3 \\cdot s_3 = 0$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} = k \\cdot \\vec{s}$",
+          'F5': "$\\vec{r} \\cdot \\vec{s} = 0$",
+          'a': 'r',
+          'b': 's',
+          'n': 'n',
+        }
+      - {
+          'R1': "$u_1 \\cdot n_1 + u_2 \\cdot n_2 + u_3 \\cdot n_3 = 0$",
+          'R2': "$(\\vec{u} + \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R3': "$(2 \\cdot \\vec{u} - 3 \\cdot \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R4': "$v_1 \\cdot n_1 + v_2 \\cdot n_2 + v_3 \\cdot n_3 = 0$",
+          'R5': "$\\vec{n} \\cdot \\vec{u} = \\vec{n} \\cdot \\vec{v}$",
+          'F1': "$\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{n}$",
+          'F2': "$\\vec{u} \\cdot \\vec{v} = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} = k \\cdot \\vec{v}$",
+          'F4': "$u_1 \\cdot v_1 + u_2 \\cdot v_2 + u_3 \\cdot v_3 = 0$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} + \\vec{v} = k \\cdot \\vec{n}$",
+          'a': 'u',
+          'b': 'v',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{p} - 3 \\cdot \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R2': "$\\vec{m} \\cdot \\vec{p} = \\vec{m} \\cdot \\vec{q}$",
+          'R3': "$p_1 \\cdot m_1 + p_2 \\cdot m_2 + p_3 \\cdot m_3 = 0$",
+          'R4': "$(\\vec{p} + \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R5': "$q_1 \\cdot m_1 + q_2 \\cdot m_2 + q_3 \\cdot m_3 = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} = k \\cdot \\vec{q}$",
+          'F2': "$\\vec{p} \\cdot \\vec{q} = \\vec{q} \\cdot \\vec{m}$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} + \\vec{q} = k \\cdot \\vec{m}$",
+          'F4': "$p_1 \\cdot q_1 + p_2 \\cdot q_2 + p_3 \\cdot q_3 = 0$",
+          'F5': "$\\vec{p} \\cdot \\vec{q} = 0$",
+          'a': 'p',
+          'b': 'q',
+          'n': 'm',
+        }
+      - {
+          'R1': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{c}$",
+          'R2': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R3': "$(\\vec{a} + \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R4': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R5': "$c_1 \\cdot n_1 + c_2 \\cdot n_2 + c_3 \\cdot n_3 = 0$",
+          'F1': "$\\vec{a} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{n}$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{c} = k \\cdot \\vec{n}$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{c}$",
+          'F4': "$a_1 \\cdot c_1 + a_2 \\cdot c_2 + a_3 \\cdot c_3 = 0$",
+          'F5': "$\\vec{a} \\cdot \\vec{c} = 0$",
+          'a': 'a',
+          'b': 'c',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{p} - 3 \\cdot \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R2': "$p_1 \\cdot m_1 + p_2 \\cdot m_2 + p_3 \\cdot m_3 = 0$",
+          'R3': "$\\vec{m} \\cdot \\vec{p} = \\vec{m} \\cdot \\vec{q}$",
+          'R4': "$q_1 \\cdot m_1 + q_2 \\cdot m_2 + q_3 \\cdot m_3 = 0$",
+          'R5': "$(\\vec{p} + \\vec{q}) \\cdot \\vec{m} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} = k \\cdot \\vec{q}$",
+          'F2': "$\\vec{p} \\cdot \\vec{q} = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} + \\vec{q} = k \\cdot \\vec{m}$",
+          'F4': "$\\vec{p} \\cdot \\vec{q} = \\vec{q} \\cdot \\vec{m}$",
+          'F5': "$p_1 \\cdot q_1 + p_2 \\cdot q_2 + p_3 \\cdot q_3 = 0$",
+          'a': 'p',
+          'b': 'q',
+          'n': 'm',
+        }
+      - {
+          'R1': "$s_1 \\cdot n_1 + s_2 \\cdot n_2 + s_3 \\cdot n_3 = 0$",
+          'R2': "$(\\vec{r} + \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{r} = \\vec{n} \\cdot \\vec{s}$",
+          'R4': "$r_1 \\cdot n_1 + r_2 \\cdot n_2 + r_3 \\cdot n_3 = 0$",
+          'R5': "$(2 \\cdot \\vec{r} - 3 \\cdot \\vec{s}) \\cdot \\vec{n} = 0$",
+          'F1': "$\\vec{r} \\cdot \\vec{s} = 0$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} = k \\cdot \\vec{s}$",
+          'F3': "$r_1 \\cdot s_1 + r_2 \\cdot s_2 + r_3 \\cdot s_3 = 0$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} + \\vec{s} = k \\cdot \\vec{n}$",
+          'F5': "$\\vec{r} \\cdot \\vec{s} = \\vec{s} \\cdot \\vec{n}$",
+          'a': 'r',
+          'b': 's',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{u} - 3 \\cdot \\vec{v}) \\cdot \\vec{n} = 0$",
+          'R2': "$v_1 \\cdot n_1 + v_2 \\cdot n_2 + v_3 \\cdot n_3 = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{u} = \\vec{n} \\cdot \\vec{v}$",
+          'R4': "$u_1 \\cdot n_1 + u_2 \\cdot n_2 + u_3 \\cdot n_3 = 0$",
+          'R5': "$(\\vec{u} + \\vec{v}) \\cdot \\vec{n} = 0$",
+          'F1': "$u_1 \\cdot v_1 + u_2 \\cdot v_2 + u_3 \\cdot v_3 = 0$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} = k \\cdot \\vec{v}$",
+          'F3': "$\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{n}$",
+          'F4': "$\\vec{u} \\cdot \\vec{v} = 0$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{u} + \\vec{v} = k \\cdot \\vec{n}$",
+          'a': 'u',
+          'b': 'v',
+          'n': 'n',
+        }
+      - {
+          'R1': "$\\vec{m} \\cdot \\vec{p} = \\vec{m} \\cdot \\vec{q}$",
+          'R2': "$(2 \\cdot \\vec{p} - 3 \\cdot \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R3': "$q_1 \\cdot m_1 + q_2 \\cdot m_2 + q_3 \\cdot m_3 = 0$",
+          'R4': "$(\\vec{p} + \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R5': "$p_1 \\cdot m_1 + p_2 \\cdot m_2 + p_3 \\cdot m_3 = 0$",
+          'F1': "$\\vec{p} \\cdot \\vec{q} = 0$",
+          'F2': "$p_1 \\cdot q_1 + p_2 \\cdot q_2 + p_3 \\cdot q_3 = 0$",
+          'F3': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} = k \\cdot \\vec{q}$",
+          'F4': "$\\vec{p} \\cdot \\vec{q} = \\vec{q} \\cdot \\vec{m}$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} + \\vec{q} = k \\cdot \\vec{m}$",
+          'a': 'p',
+          'b': 'q',
+          'n': 'm',
+        }
+      - {
+          'R1': "$q_1 \\cdot m_1 + q_2 \\cdot m_2 + q_3 \\cdot m_3 = 0$",
+          'R2': "$(2 \\cdot \\vec{p} - 3 \\cdot \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R3': "$p_1 \\cdot m_1 + p_2 \\cdot m_2 + p_3 \\cdot m_3 = 0$",
+          'R4': "$\\vec{m} \\cdot \\vec{p} = \\vec{m} \\cdot \\vec{q}$",
+          'R5': "$(\\vec{p} + \\vec{q}) \\cdot \\vec{m} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} = k \\cdot \\vec{q}$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} + \\vec{q} = k \\cdot \\vec{m}$",
+          'F3': "$p_1 \\cdot q_1 + p_2 \\cdot q_2 + p_3 \\cdot q_3 = 0$",
+          'F4': "$\\vec{p} \\cdot \\vec{q} = 0$",
+          'F5': "$\\vec{p} \\cdot \\vec{q} = \\vec{q} \\cdot \\vec{m}$",
+          'a': 'p',
+          'b': 'q',
+          'n': 'm',
+        }
+      - {
+          'R1': "$(\\vec{a} + \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R2': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R3': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{b}) \\cdot \\vec{n} = 0$",
+          'R4': "$b_1 \\cdot n_1 + b_2 \\cdot n_2 + b_3 \\cdot n_3 = 0$",
+          'R5': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{b}$",
+          'F1': "$a_1 \\cdot b_1 + a_2 \\cdot b_2 + a_3 \\cdot b_3 = 0$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{b} = k \\cdot \\vec{n}$",
+          'F3': "$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{n}$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{b}$",
+          'F5': "$\\vec{a} \\cdot \\vec{b} = 0$",
+          'a': 'a',
+          'b': 'b',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(\\vec{p} + \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R2': "$(2 \\cdot \\vec{p} - 3 \\cdot \\vec{q}) \\cdot \\vec{m} = 0$",
+          'R3': "$p_1 \\cdot m_1 + p_2 \\cdot m_2 + p_3 \\cdot m_3 = 0$",
+          'R4': "$\\vec{m} \\cdot \\vec{p} = \\vec{m} \\cdot \\vec{q}$",
+          'R5': "$q_1 \\cdot m_1 + q_2 \\cdot m_2 + q_3 \\cdot m_3 = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} = k \\cdot \\vec{q}$",
+          'F2': "$\\vec{p} \\cdot \\vec{q} = \\vec{q} \\cdot \\vec{m}$",
+          'F3': "$p_1 \\cdot q_1 + p_2 \\cdot q_2 + p_3 \\cdot q_3 = 0$",
+          'F4': "$\\vec{p} \\cdot \\vec{q} = 0$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{p} + \\vec{q} = k \\cdot \\vec{m}$",
+          'a': 'p',
+          'b': 'q',
+          'n': 'm',
+        }
+      - {
+          'R1': "$s_1 \\cdot n_1 + s_2 \\cdot n_2 + s_3 \\cdot n_3 = 0$",
+          'R2': "$\\vec{n} \\cdot \\vec{r} = \\vec{n} \\cdot \\vec{s}$",
+          'R3': "$r_1 \\cdot n_1 + r_2 \\cdot n_2 + r_3 \\cdot n_3 = 0$",
+          'R4': "$(\\vec{r} + \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R5': "$(2 \\cdot \\vec{r} - 3 \\cdot \\vec{s}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} = k \\cdot \\vec{s}$",
+          'F2': "$\\vec{r} \\cdot \\vec{s} = 0$",
+          'F3': "$r_1 \\cdot s_1 + r_2 \\cdot s_2 + r_3 \\cdot s_3 = 0$",
+          'F4': "$\\vec{r} \\cdot \\vec{s} = \\vec{s} \\cdot \\vec{n}$",
+          'F5': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} + \\vec{s} = k \\cdot \\vec{n}$",
+          'a': 'r',
+          'b': 's',
+          'n': 'n',
+        }
+      - {
+          'R1': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R2': "$c_1 \\cdot n_1 + c_2 \\cdot n_2 + c_3 \\cdot n_3 = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{c}$",
+          'R4': "$(\\vec{a} + \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R5': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{c}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{c} = k \\cdot \\vec{n}$",
+          'F2': "$\\vec{a} \\cdot \\vec{c} = 0$",
+          'F3': "$a_1 \\cdot c_1 + a_2 \\cdot c_2 + a_3 \\cdot c_3 = 0$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{c}$",
+          'F5': "$\\vec{a} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{n}$",
+          'a': 'a',
+          'b': 'c',
+          'n': 'n',
+        }
+      - {
+          'R1': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R2': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R3': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{c}$",
+          'R4': "$c_1 \\cdot n_1 + c_2 \\cdot n_2 + c_3 \\cdot n_3 = 0$",
+          'R5': "$(\\vec{a} + \\vec{c}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{c} = k \\cdot \\vec{n}$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{c}$",
+          'F3': "$\\vec{a} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{n}$",
+          'F4': "$\\vec{a} \\cdot \\vec{c} = 0$",
+          'F5': "$a_1 \\cdot c_1 + a_2 \\cdot c_2 + a_3 \\cdot c_3 = 0$",
+          'a': 'a',
+          'b': 'c',
+          'n': 'n',
+        }
+      - {
+          'R1': "$(2 \\cdot \\vec{r} - 3 \\cdot \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R2': "$(\\vec{r} + \\vec{s}) \\cdot \\vec{n} = 0$",
+          'R3': "$s_1 \\cdot n_1 + s_2 \\cdot n_2 + s_3 \\cdot n_3 = 0$",
+          'R4': "$r_1 \\cdot n_1 + r_2 \\cdot n_2 + r_3 \\cdot n_3 = 0$",
+          'R5': "$\\vec{n} \\cdot \\vec{r} = \\vec{n} \\cdot \\vec{s}$",
+          'F1': "$\\vec{r} \\cdot \\vec{s} = \\vec{s} \\cdot \\vec{n}$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} + \\vec{s} = k \\cdot \\vec{n}$",
+          'F3': "$r_1 \\cdot s_1 + r_2 \\cdot s_2 + r_3 \\cdot s_3 = 0$",
+          'F4': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{r} = k \\cdot \\vec{s}$",
+          'F5': "$\\vec{r} \\cdot \\vec{s} = 0$",
+          'a': 'r',
+          'b': 's',
+          'n': 'n',
+        }
+      - {
+          'R1': "$a_1 \\cdot n_1 + a_2 \\cdot n_2 + a_3 \\cdot n_3 = 0$",
+          'R2': "$c_1 \\cdot n_1 + c_2 \\cdot n_2 + c_3 \\cdot n_3 = 0$",
+          'R3': "$(\\vec{a} + \\vec{c}) \\cdot \\vec{n} = 0$",
+          'R4': "$\\vec{n} \\cdot \\vec{a} = \\vec{n} \\cdot \\vec{c}$",
+          'R5': "$(2 \\cdot \\vec{a} - 3 \\cdot \\vec{c}) \\cdot \\vec{n} = 0$",
+          'F1': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} = k \\cdot \\vec{c}$",
+          'F2': "Es gibt eine Zahl $k \\in \\mathbb{R}$ so, dass gilt: $\\vec{a} + \\vec{c} = k \\cdot \\vec{n}$",
+          'F3': "$a_1 \\cdot c_1 + a_2 \\cdot c_2 + a_3 \\cdot c_3 = 0$",
+          'F4': "$\\vec{a} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{n}$",
+          'F5': "$\\vec{a} \\cdot \\vec{c} = 0$",
+          'a': 'a',
+          'b': 'c',
+          'n': 'n',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 3.5
+    prompt: |-
+      Gegeben sind die drei Vektoren $\vec{[[o.a]]}$, $\vec{[[o.b]]}$ und $\vec{[[o.n]]}$ in $\mathbb{R}^3$, die sich vom Nullvektor unterscheiden. Es gilt:
+
+      - Der Vektor $\vec{[[o.n]]}$ steht sowohl auf $\vec{[[o.a]]}$ als auch auf $\vec{[[o.b]]}$ normal.
+      - Die Vektoren $\vec{[[o.a]]}$ und $\vec{[[o.b]]}$ stehen nicht aufeinander normal.
+      - Die Vektoren $\vec{[[o.a]]}$ und $\vec{[[o.b]]}$ sind nicht zueinander parallel.
+
+      Kreuzen Sie die beiden Aussagen an, die auf jeden Fall zutreffen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '[[o.R1]]' }
+        - { id: R2, text: '[[o.R2]]' }
+        - { id: R3, text: '[[o.R3]]' }
+        - { id: R4, text: '[[o.R4]]' }
+        - { id: R5, text: '[[o.R5]]' }
+        - { id: F1, text: '[[o.F1]]' }
+        - { id: F2, text: '[[o.F2]]' }
+        - { id: F3, text: '[[o.F3]]' }
+        - { id: F4, text: '[[o.F4]]' }
+        - { id: F5, text: '[[o.F5]]' }
+      correct: [R1, R2, R3, R4, R5]
+    points: 1
+    hints:
+      - 'Normal stehen heißt Skalarprodukt null; das Skalarprodukt ist distributiv.'
+    solution: 'Aus $\vec{[[o.n]]} \cdot \vec{[[o.a]]} = 0$ und $\vec{[[o.n]]} \cdot \vec{[[o.b]]} = 0$ folgt mit dem Distributivgesetz, dass jede Linearkombination von $\vec{[[o.a]]}$ und $\vec{[[o.b]]}$ normal auf $\vec{[[o.n]]}$ steht. $\vec{[[o.a]]} \cdot \vec{[[o.b]]} \neq 0$, und da die Vektoren nicht parallel sind, ist keiner ein Vielfaches des anderen; eine von null verschiedene Linearkombination kann außerdem kein Vielfaches von $\vec{[[o.n]]}$ sein.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Vektoren in R³“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ve15a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
