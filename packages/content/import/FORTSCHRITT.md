@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 770 übernommen · 445 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 777 übernommen · 438 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -22,7 +22,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         31 |     0 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         26 |     0 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         30 |     0 |
-| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         28 |    24 |
+| [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         35 |    17 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         42 |     0 |
@@ -832,13 +832,13 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 35: Minigolf (1) (A_373) – BHS-Matura (Aufgabenpool, A_373) → srdp-bhs-a-minigolf-cosinus-hindernis
 - [x] S. 36: Atemvolumen (B_343) – BHS-Matura (Aufgabenpool, B_343) → srdp-bhs-a-atemvolumen-sinus-parameter
 - [x] S. 37: Attersee (B_524) – BHS-Matura (Aufgabenpool, B_524) → srdp-bhs-a-attersee-wassertemperatur-sinus
-- [ ] S. 38: Bewegung von Roboterarmen (B_684) – BHS-Matura (Aufgabenpool, B_684)
-- [ ] S. 39: Der Schall (B_067) – BHS-Matura (Aufgabenpool, B_067)
-- [ ] S. 40: Ebbe und Flut (B_414) – BHS-Matura (Aufgabenpool, B_414)
-- [ ] S. 41: Fahrzeugtests (3) (B_567) – BHS-Matura (Aufgabenpool, B_567)
-- [ ] S. 42: Federpendel (B_431) – BHS-Matura (Aufgabenpool, B_431)
-- [ ] S. 43: Flugbahnen (B_389) – BHS-Matura (Aufgabenpool, B_389)
-- [ ] S. 44: Frderband (B_525) – BHS-Matura (Aufgabenpool, B_525)
+- [x] S. 38: Bewegung von Roboterarmen (B_684) – BHS-Matura (Aufgabenpool, B_684) → srdp-bhs-a-roboterarm-geschwindigkeit-aussagen
+- [x] S. 39: Der Schall (B_067) – BHS-Matura (Aufgabenpool, B_067) → srdp-bhs-a-schall-sinusschwingung-zuordnung
+- [x] S. 40: Ebbe und Flut (B_414) – BHS-Matura (Aufgabenpool, B_414) → srdp-bhs-a-ebbe-flut-parameter-graph
+- [x] S. 41: Fahrzeugtests (3) (B_567) – BHS-Matura (Aufgabenpool, B_567) → srdp-bhs-a-fahrzeugtest-markierungslinie-cosinus
+- [x] S. 42: Federpendel (B_431) – BHS-Matura (Aufgabenpool, B_431) → srdp-bhs-a-federpendel-beschleunigung-parameter
+- [x] S. 43: Flugbahnen (B_389) – BHS-Matura (Aufgabenpool, B_389) → srdp-bhs-a-flugbahn-abschussgeschwindigkeit
+- [x] S. 44: Frderband (B_525) – BHS-Matura (Aufgabenpool, B_525) → srdp-bhs-a-foerderband-cosinus-steigung
 - [ ] S. 45: Grundstücke und Gebäude (B_537) – BHS-Matura (Aufgabenpool, B_537) · Lösung: Klausur
 - [ ] S. 47: Im Möbelhaus (B_427) – BHS-Matura (Aufgabenpool, B_427) · Lösung: Klausur
 - [ ] S. 48: Meerwasser Und Mehr Wasser (B_509) – BHS-Matura (Aufgabenpool, B_509)
