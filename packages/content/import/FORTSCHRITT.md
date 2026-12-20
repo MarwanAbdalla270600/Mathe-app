@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 550 übernommen · 665 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 553 übernommen · 662 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -14,7 +14,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
-| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
+| [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          3 |    12 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
@@ -452,9 +452,9 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 4: Lauftraining (1) (B_653)
-- [ ] S. 5: Sonnencreme (B_547)
-- [ ] S. 8: Alkoholfreie Cocktails (B_454)
+- [x] S. 4: Lauftraining (1) (B_653) → srdp-bhs-b-trainingsplan-ungleichung-zielfunktion
+- [x] S. 5: Sonnencreme (B_547) → srdp-bhs-b-sonnencreme-schutzfaktoren-eckpunkt
+- [x] S. 8: Alkoholfreie Cocktails (B_454) → srdp-bhs-b-cocktails-saft-einschraenkungen
 
 ### ★★
 
