@@ -4,11 +4,11 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 914 übernommen · 298 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 927 übernommen · 261 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
-| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
+| [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         32 |    22 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
@@ -30,7 +30,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
-| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
+| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    56 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         68 |     0 |
@@ -59,38 +59,38 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 11: Körpermasse eines Babys → srdp-an-koerpermasse-baby
 - [x] S. 11: Intervallgrenze → srdp-an-intervallgrenze-aenderungsrate-null
 - [x] S. 12: Diät → srdp-an-diaet-absolute-relative-aenderung
-- [ ] S. 13: Experiment
+- [x] S. 13: Experiment → srdp-an-experiment-temperatur-mittlere-aenderungsrate
 
 ### ★
 
-- [ ] S. 13: Triathlon
-- [ ] S. 14: Pelletsheizung
-- [ ] S. 14: Skatepark
-- [ ] S. 14: Altenpflege
-- [ ] S. 15: Tomaten
-- [ ] S. 15: Skatepark (2)
-- [ ] S. 16: Größe von Mädchen
-- [ ] S. 17: Wachstum von Holzbeständen
-- [ ] S. 17: Tagestemperatur
+- [x] S. 13: Triathlon → srdp-bhs-a-triathlon-teilnehmer-mittlere-zunahme
+- [x] S. 14: Pelletsheizung → srdp-bhs-a-pelletsheizung-preise-aenderungsmasse
+- [x] S. 14: Skatepark → srdp-bhs-a-skatepark-mittlere-geschwindigkeit
+- [x] S. 14: Altenpflege → srdp-bhs-a-altenpflege-hausbesuche-aenderungen-deuten
+- [x] S. 15: Tomaten → srdp-bhs-a-tomaten-erntemenge-nicht-linear
+- [x] S. 15: Skatepark (2) → srdp-bhs-a-skatepark-mittlere-geschwindigkeit-vergleich
+- [x] S. 16: Größe von Mädchen → srdp-bhs-a-maedchen-koerpergroesse-zuwachs
+- [x] S. 17: Wachstum von Holzbeständen → srdp-bhs-a-holzbestand-relative-aenderung
+- [x] S. 17: Tagestemperatur → srdp-bhs-a-tagestemperatur-regression-differenzenquotient
 
 ### ★★
 
-- [ ] S. 17: Hallenbad
-- [ ] S. 18: Hinweis: b) 1) ist Themenbereich Trigonometrie
-- [ ] S. 18: Hunde in Österreich
-- [ ] S. 19: Hinweis: c) 2) ist Themenbereich beschränktes Wachstum
-- [ ] S. 19: Flugreisen
-- [ ] S. 20: Hinweis: a) 2) ist Themenbereich Statistik
+- [x] S. 17: Hallenbad → srdp-bhs-a-hallenbad-wasserstand-relative-absolute-aenderung
+- [ ] S. 18: Hinweis: b) 1) ist Themenbereich Trigonometrie ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
+- [x] S. 18: Hunde in Österreich → srdp-bhs-a-labrador-masse-linear-und-beschraenkt
+- [ ] S. 19: Hinweis: c) 2) ist Themenbereich beschränktes Wachstum ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
+- [x] S. 19: Flugreisen → srdp-bhs-a-flugreisen-parkgebuehren-prozent-mittelwert
+- [ ] S. 20: Hinweis: a) 2) ist Themenbereich Statistik ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 20: Auslastung von Flügen
-- [ ] S. 21: Hinweis: a) 2) ist Themenbereich Wahrscheinlichkeit
+- [ ] S. 21: Hinweis: a) 2) ist Themenbereich Wahrscheinlichkeit ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 21: Krankenstände
-- [ ] S. 22: Hinweis: a) 1) ist Themenbereich lineare Funktionen
+- [ ] S. 22: Hinweis: a) 1) ist Themenbereich lineare Funktionen ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 22: Zehnkampf
 - [ ] S. 23: Leistungskurve
 - [ ] S. 23: Gold
 - [ ] S. 24: Weizenbier
 - [ ] S. 24: Burgernomics
-- [ ] S. 25: Hinweis: b) 1) ist Themenbereich quadratische Funktionen
+- [ ] S. 25: Hinweis: b) 1) ist Themenbereich quadratische Funktionen ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 25: Heizungstechnik
 - [ ] S. 26: Leuchtdioden
 - [ ] S. 27: Sonnenlicht und Vitamin D
@@ -106,7 +106,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### ★★★
 
 - [ ] S. 33: Sonnenblumen
-- [ ] S. 34: Hinweis: a) 1) und a) 2) sind Themenbereich Di@erentialrechnung Umkehraufgaben
+- [ ] S. 34: Hinweis: a) 1) und a) 2) sind Themenbereich Di@erentialrechnung Umkehraufgaben ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 35: Wiener U-Bahn
 - [ ] S. 35: Müsliriegel
 - [ ] S. 36: Section-Control
@@ -1246,16 +1246,16 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 - [ ] S. 26: Stricktuch
 - [ ] S. 26: Waschmaschinen
-- [ ] S. 26: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 26: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 26: Sauna (1)
 - [ ] S. 27: Fruchtgetränke und Fruchtmus
-- [ ] S. 27: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 27: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 27: Marmelade (1)
 - [ ] S. 27: Schilf
-- [ ] S. 28: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 28: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 28: Fluggepäck
 - [ ] S. 28: Trinkflaschen
-- [ ] S. 29: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 29: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 29: Tiefgarage
 - [ ] S. 29: Werkzeugproduktion
 - [ ] S. 30: Werkzeuge
@@ -1263,7 +1263,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 31: Kontrolle der Geschwindigkeit
 - [ ] S. 31: Entwicklung von Katzen und Hunden
 - [ ] S. 31: Betonrohre
-- [ ] S. 32: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 32: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 32: Vitamin C
 - [ ] S. 32: Statistische Verteilung der Körpermassen von 12-Jährigen
 
@@ -1272,7 +1272,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 33: Obst und Gemüse
 - [ ] S. 33: Elektroschrott
 - [ ] S. 34: Elektroautos
-- [ ] S. 35: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 35: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 35: Kaffee
 - [ ] S. 36: Im Holzlabor
 - [ ] S. 37: Kunststoffmüll
@@ -1285,22 +1285,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 43: Spielshow
 - [ ] S. 44: Fischzucht
 - [ ] S. 44: Smartphone-Akkus
-- [ ] S. 45: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 45: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 45: Küchengerät
-- [ ] S. 46: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 46: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 46: Bluthochdruck bei Erwachsenen
 - [ ] S. 47: Winterdienst
 - [ ] S. 48: Thermometer
-- [ ] S. 49: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 49: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 49: Kosmetikartikel
 - [ ] S. 50: Sauna
 - [ ] S. 51: Blumentopf
-- [ ] S. 52: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 52: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 53: Ausstellungshalle
 - [ ] S. 53: Hängematten
-- [ ] S. 54: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 54: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 54: Qualitätstest bei Objektiven (1)
-- [ ] S. 55: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 55: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 55: Schokoriegel
 - [ ] S. 56: Pizzalieferdienst
 
@@ -1308,20 +1308,20 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 - [ ] S. 58: Grafikkarte
 - [ ] S. 59: Mehl
-- [ ] S. 59: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 59: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 60: Liegestuhl
-- [ ] S. 61: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 61: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 62: Fahrzeiten (1)
 - [ ] S. 62: Kaffeegetränke
-- [ ] S. 63: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 63: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 63: Baumstammwerfen
-- [ ] S. 64: Hinweis: c) 1) gehört zum Themenbereich Statistik
+- [ ] S. 64: Hinweis: c) 1) gehört zum Themenbereich Statistik ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 64: Zirkus
 - [ ] S. 65: Schlafdauer
 - [ ] S. 66: Obsthändler
 - [ ] S. 68: Kochzeit von Eiern
 - [ ] S. 69: Durchmesser einer Stahlwelle
-- [ ] S. 70: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM
+- [ ] S. 70: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 
 ## Wahrscheinlichkeit&Statistik/Regression
 
