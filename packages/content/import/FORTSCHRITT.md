@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 538 übernommen · 677 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 550 übernommen · 665 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -17,7 +17,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
-| [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          6 |    12 |
+| [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |         18 |     0 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |         27 |     0 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |         15 |    16 |
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
@@ -611,22 +611,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 8: Restaurant-Eröffnung (B_676)
-- [ ] S. 9: Eigenheim (B_664)
-- [ ] S. 10: Neuwagen (B_617)
-- [ ] S. 12: Tischlerei (B_593)
-- [ ] S. 14: Esszimmereinrichtung (B_558)
-- [ ] S. 16: Abfindung (B_538)
-- [ ] S. 17: Reisebus (B_516)
+- [x] S. 8: Restaurant-Eröffnung (B_676) → srdp-bhs-b-tilgungsplan-zinssatz-kredithoehe
+- [x] S. 9: Eigenheim (B_664) → srdp-bhs-b-hauskauf-teilzahlungen-monatsrate
+- [x] S. 10: Neuwagen (B_617) → srdp-bhs-b-sparbuch-laufzeit-quartalsrate
+- [x] S. 12: Tischlerei (B_593) → srdp-bhs-b-saegemaschine-kredit-zwei-varianten
+- [x] S. 14: Esszimmereinrichtung (B_558) → srdp-bhs-b-ratenzahlung-effektivzins-restbetrag
+- [x] S. 16: Abfindung (B_538) → srdp-bhs-b-abfindung-zinssatz-quartalsraten
+- [x] S. 17: Reisebus (B_516) → srdp-bhs-b-ruecklage-reisebus-rate
 - [x] S. 18: Öffentlicher Verkehr in Wien (B_515) → srdp-bhs-b-fahrkartenkontrolle
-- [ ] S. 19: Wohnanlage (B_502)
+- [x] S. 19: Wohnanlage (B_502) → srdp-bhs-b-sanierungskredit-vorschuessige-raten
 
 ### ★★★
 
-- [ ] S. 21: Pensionskasse (B_687)
-- [ ] S. 23: Konsumkredite (B_652)
-- [ ] S. 24: Almhütte (B_628)
-- [ ] S. 26: Umbaufinanzierung (B_581)
+- [x] S. 21: Pensionskasse (B_687) → srdp-bhs-b-pensionskasse-einzahlungen-berechnen
+- [x] S. 23: Konsumkredite (B_652) → srdp-bhs-b-kontoueberziehung-effektivzins-ratenhoehe
+- [x] S. 24: Almhütte (B_628) → srdp-bhs-b-huettenkredit-semesterzins-annuitaet
+- [x] S. 26: Umbaufinanzierung (B_581) → srdp-bhs-b-umbaukredit-restzahlung-zahlungsaufschub
 
 ## Funktionen/Folgen-und-Reihen
 
