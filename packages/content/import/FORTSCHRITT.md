@@ -4,13 +4,13 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 864 übernommen · 348 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 878 übernommen · 334 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
-| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         53 |    14 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
@@ -210,7 +210,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 6: Erste Ableitung a) → srdp-an-erste-ableitung-kettenregel-formel
 - [x] S. 6: Ableitungsregeln a) → srdp-an-ableitungsregeln-aussagen
 - [x] S. 7: Differenzieren a) → srdp-an-differenzieren-summenregel
-- [ ] S. 7: Graphen von Ableitungsfunktionen a)
+- [x] S. 7: Graphen von Ableitungsfunktionen a) → srdp-an-ableitungsfunktionen-zuordnen-potenz-ln-exp
 - [x] S. 8: Eigenschaften einer Polynomfunktion a) → srdp-an-polynomfunktion-bedingung-und-folgerung
 - [x] S. 9: Kurvenverlauf a) → srdp-an-kurvenverlauf-vorzeichen-ableitungen
 - [x] S. 10: Polynomfunktion a) → srdp-an-polynomfunktion-vierten-grades-ableitungsaussagen
@@ -228,7 +228,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 17: Graph einer Ableitungsfunktion a) → srdp-an-graph-einer-ableitungsfunktion-aussagen-ueber-f
 - [x] S. 18: Polynomfunktion dritten Grades a) → srdp-an-polynomfunktion-dritten-grades-stelle-null
 - [x] S. 18: Eigenschaften von quadratischen Funktionen a) → srdp-an-quadratische-funktionen-gleiche-ableitung
-- [ ] S. 19: Ableitungen zweier Funktionen a)
+- [x] S. 19: Ableitungen zweier Funktionen a) → srdp-an-ableitungen-zweier-funktionen-graphisch
 - [x] S. 20: Ableitungsfunktion a) → srdp-an-ableitungsfunktion-vierten-grades-sattelpunkt
 
 ### ★
@@ -268,21 +268,21 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 42: Trinkwasser c) → srdp-bhs-a-trinkwasser-wasserstrahl-scheitel
 - [x] S. 43: Kaffegetränke d) → srdp-bhs-a-cappuccino-glas-maximaler-durchmesser
 - [x] S. 43: San Francisco c) → srdp-bhs-a-san-francisco-seil-koordinatensysteme
-- [ ] S. 44: Online-Shopping b)
-- [ ] S. 44: Flugzeuge (3) c)
-- [ ] S. 45: Ruderboot b)
-- [ ] S. 46: Wasserstand a)
-- [ ] S. 47: Nussbaum und Nüsse a)
-- [ ] S. 48: Blutzuckerwerte a)
-- [ ] S. 49: Blutzuckerwerte b)
-- [ ] S. 50: Weltbevölkerung d)
+- [x] S. 44: Online-Shopping b) → srdp-bhs-a-online-shopping-anteil-ableitungen-deuten
+- [x] S. 44: Flugzeuge (3) c) → srdp-bhs-a-flugzeug-landeanflug-staerkste-abnahme
+- [x] S. 45: Ruderboot b) → srdp-bhs-a-ruderboot-wendepunkte-verbindung
+- [x] S. 46: Wasserstand a) → srdp-bhs-a-wasserstand-zeitpunkt-und-aenderungsrate
+- [x] S. 47: Nussbaum und Nüsse a) → srdp-bhs-a-nussbaum-wachstum-staerkste-abnahme
+- [x] S. 48: Blutzuckerwerte a) → srdp-bhs-a-blutzucker-staerkster-anstieg
+- [x] S. 49: Blutzuckerwerte b) → srdp-bhs-a-blutzucker-stueckweise-linear-ableitung
+- [x] S. 50: Weltbevölkerung d) → srdp-bhs-a-weltbevoelkerung-logistisch-ableitungsgraphen
 
 ### ★★★
 
-- [ ] S. 51: Belastungstests b)
-- [ ] S. 52: Kunstvolle Becher a)
-- [ ] S. 53: Förderband b)
-- [ ] S. 54: Federung von Mountainbikes c)
+- [x] S. 51: Belastungstests b) → srdp-bhs-a-belastungstest-laktat-halber-maximalwert
+- [x] S. 52: Kunstvolle Becher a) → srdp-bhs-a-kunstvolle-becher-schnittpunkt-schnittwinkel
+- [x] S. 53: Förderband b) → srdp-bhs-a-foerderband-kosinusmodell-steigung
+- [x] S. 54: Federung von Mountainbikes c) → srdp-bhs-a-federung-mtb-ableitung-federkraft
 
 ## Analysis/Differentialrechnung_Umkehraufgaben
 
