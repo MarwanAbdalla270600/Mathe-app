@@ -1,18 +1,54 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DOCUMENT,
+  type ElementRef,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NgTemplateOutlet } from '@angular/common';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { I18n, type Lang, ToastHost, TranslatePipe } from '@mmp/ui';
-import { AuthService } from '../auth/auth.service';
+import { filter } from 'rxjs';
 import { FormulaSheet } from '../../shared/formula-sheet/formula-sheet';
+import { AuthService } from '../auth/auth.service';
 import { type ThemePreference, ThemeService } from '../theme/theme.service';
+import { NavIcon, type NavIconName } from './nav-icon';
 
 interface NavItem {
   readonly path: string;
   readonly label: string;
+  readonly icon: NavIconName;
 }
 
+const SIDEBAR_KEY = 'mmp-sidebar-collapsed';
+const THEME_ORDER: ThemePreference[] = ['system', 'light', 'dark'];
+const THEME_ICON: Record<ThemePreference, NavIconName> = {
+  system: 'auto',
+  light: 'sun',
+  dark: 'moon',
+};
+
+/**
+ * App-Rahmen: Navigation in einer ein- und ausklappbaren Seitenleiste (am Handy als Schublade),
+ * die Kopfzeile trägt nur Formelsammlung, Sprache, Farbschema und Profil.
+ */
 @Component({
   selector: 'mmp-shell',
-  imports: [TranslatePipe, RouterOutlet, RouterLink, RouterLinkActive, ToastHost, FormulaSheet],
+  imports: [
+    TranslatePipe,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    ToastHost,
+    FormulaSheet,
+    NavIcon,
+    NgTemplateOutlet,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a
@@ -21,145 +57,357 @@ interface NavItem {
     >
       {{ 'shell.skip' | t }}
     </a>
-    <header
-      class="sticky top-0 z-40 print:hidden border-b border-border bg-surface/95 backdrop-blur"
-    >
-      <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
-        <a routerLink="/" class="flex items-center gap-2 font-semibold text-fg">
-          <span
-            class="flex size-8 items-center justify-center rounded-md bg-primary text-primary-fg"
-            aria-hidden="true"
-            >∫</span
-          >
-          <span class="sr-only sm:not-sr-only">MatheMaturaPilot</span>
-        </a>
-        @if (auth.isAuthenticated()) {
-          <nav [attr.aria-label]="'shell.nav' | t" class="ml-4 hidden gap-1 md:flex">
-            @for (item of nav(); track item.path) {
-              <a
-                [routerLink]="item.path"
-                routerLinkActive="bg-primary-soft text-primary"
-                [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-                class="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:text-fg"
-                >{{ item.label | t }}</a
-              >
-            }
-          </nav>
-        }
-        <div class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
-          <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
-          <select
-            id="lang"
-            class="rounded-md border border-border bg-surface px-2 py-1 text-sm"
-            [value]="i18n.lang()"
-            (change)="setLang($any($event.target).value)"
-          >
-            <option value="de" lang="de">DE</option>
-            <option value="en" lang="en">EN</option>
-          </select>
-          <label class="sr-only" for="theme">{{ 'shell.theme' | t }}</label>
-          <!-- Auf dem Handy nur im Profil (Platz in der Kopfzeile) -->
-          <select
-            id="theme"
-            class="hidden rounded-md border border-border bg-surface px-2 py-1 text-sm sm:block"
-            [value]="theme.preference()"
-            (change)="setTheme($any($event.target).value)"
-          >
-            <option value="system">{{ 'shell.themeSystem' | t }}</option>
-            <option value="light">{{ 'shell.themeLight' | t }}</option>
-            <option value="dark">{{ 'shell.themeDark' | t }}</option>
-          </select>
-          @if (auth.isAuthenticated()) {
-            <mmp-formula-sheet />
-            <a
-              routerLink="/profil"
-              class="max-w-32 truncate rounded-md px-2 py-1.5 text-sm font-medium text-fg-muted hover:text-fg sm:max-w-48 sm:px-3"
-              >{{ auth.me()?.name }}</a
-            >
-            <button
-              type="button"
-              class="shrink-0 rounded-md px-2 py-1.5 text-sm text-fg-muted hover:text-fg sm:px-3"
-              (click)="signOut()"
-            >
-              {{ 'shell.signOut' | t }}
-            </button>
-          } @else if (auth.status() === 'anonymous') {
-            <a
-              routerLink="/anmelden"
-              class="rounded-md px-3 py-1.5 text-sm font-medium text-primary"
-              >{{ 'shell.signIn' | t }}</a
-            >
-            <a
-              routerLink="/registrieren"
-              class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
-              >{{ 'shell.start' | t }}</a
-            >
-          }
-        </div>
-      </div>
-      @if (auth.isAuthenticated()) {
-        <nav
-          [attr.aria-label]="'shell.navMobile' | t"
-          class="flex gap-1 overflow-x-auto border-t border-border px-2 py-1 md:hidden"
+
+    <ng-template #brand let-compact="compact">
+      <a routerLink="/" class="flex min-w-0 items-center gap-2.5 font-semibold text-fg">
+        <span
+          class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-fg"
+          aria-hidden="true"
+          >∫</span
         >
-          @for (item of nav(); track item.path) {
+        @if (!compact) {
+          <span class="truncate">MatheMaturaPilot</span>
+        } @else {
+          <span class="sr-only">MatheMaturaPilot</span>
+        }
+      </a>
+    </ng-template>
+
+    <ng-template #navList let-compact="compact">
+      <ul class="grid gap-0.5">
+        @for (item of nav(); track item.path) {
+          <li>
             <a
               [routerLink]="item.path"
-              routerLinkActive="bg-primary-soft text-primary"
+              routerLinkActive="!bg-primary-soft !text-primary"
               [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-              class="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted"
-              >{{ item.label | t }}</a
+              [attr.title]="compact ? (item.label | t) : null"
+              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+              [class.justify-center]="compact"
             >
-          }
-        </nav>
-      }
-    </header>
+              <mmp-nav-icon [name]="item.icon" />
+              @if (!compact) {
+                <span class="truncate">{{ item.label | t }}</span>
+              } @else {
+                <span class="sr-only">{{ item.label | t }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </ng-template>
 
-    <main
-      id="main"
-      class="mx-auto min-h-[70dvh] max-w-6xl px-4 py-6 sm:py-10 print:min-h-0 print:max-w-none print:p-0"
-      tabindex="-1"
-    >
-      <router-outlet />
-    </main>
+    @if (auth.isAuthenticated()) {
+      <div class="md:flex">
+        <!-- Seitenleiste (ab Tablet) -->
+        <aside
+          class="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 md:flex print:hidden"
+          [class]="collapsed() ? 'w-16' : 'w-60'"
+        >
+          <div class="flex h-14 items-center px-4" [class.justify-center]="collapsed()">
+            <ng-container
+              [ngTemplateOutlet]="brand"
+              [ngTemplateOutletContext]="{ compact: collapsed() }"
+            />
+          </div>
+          <nav [attr.aria-label]="'shell.nav' | t" class="flex-1 overflow-y-auto px-2 py-3">
+            <ng-container
+              [ngTemplateOutlet]="navList"
+              [ngTemplateOutletContext]="{ compact: collapsed() }"
+            />
+          </nav>
+          <div class="border-t border-border p-2">
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-fg-muted hover:bg-surface-muted hover:text-fg"
+              [class.justify-center]="collapsed()"
+              [attr.aria-expanded]="!collapsed()"
+              [attr.aria-label]="(collapsed() ? 'shell.expand' : 'shell.collapse') | t"
+              (click)="toggleCollapsed()"
+            >
+              <mmp-nav-icon [name]="collapsed() ? 'expand' : 'collapse'" />
+              @if (!collapsed()) {
+                <span>{{ 'shell.collapse' | t }}</span>
+              }
+            </button>
+          </div>
+        </aside>
 
-    <footer class="border-t border-border py-6 text-sm text-fg-muted print:hidden">
-      <div class="mx-auto flex max-w-6xl flex-wrap gap-4 px-4">
-        <span>{{ 'shell.footer' | t }}</span>
-        <a routerLink="/datenschutz" class="underline">{{ 'title.privacy' | t }}</a>
-        <a routerLink="/impressum" class="underline">{{ 'title.imprint' | t }}</a>
-        <a routerLink="/barrierefreiheit" class="underline">{{ 'title.a11y' | t }}</a>
+        <!-- Schublade am Handy: natives <dialog> (Fokusfalle, Esc) -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <dialog
+          #drawer
+          class="m-0 h-dvh max-h-dvh w-72 max-w-[85vw] border-r border-border bg-surface p-0 text-fg backdrop:bg-black/40 md:hidden"
+          [attr.aria-label]="'shell.nav' | t"
+          (click)="onDrawerBackdrop($event)"
+          (close)="drawerOpen.set(false)"
+        >
+          <div class="flex h-14 items-center justify-between px-4">
+            <ng-container
+              [ngTemplateOutlet]="brand"
+              [ngTemplateOutletContext]="{ compact: false }"
+            />
+            <button
+              type="button"
+              class="rounded-md p-2 text-fg-muted hover:text-fg"
+              [attr.aria-label]="'shell.closeMenu' | t"
+              (click)="drawerOpen.set(false)"
+            >
+              <mmp-nav-icon name="close" />
+            </button>
+          </div>
+          <nav class="px-2 py-3">
+            <ng-container
+              [ngTemplateOutlet]="navList"
+              [ngTemplateOutletContext]="{ compact: false }"
+            />
+          </nav>
+        </dialog>
+
+        <div class="flex min-h-dvh min-w-0 flex-1 flex-col">
+          <header
+            class="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur print:hidden"
+          >
+            <div class="flex h-14 items-center gap-2 px-3 sm:px-6">
+              <button
+                type="button"
+                class="rounded-md p-2 text-fg-muted hover:text-fg md:hidden"
+                [attr.aria-label]="'shell.openMenu' | t"
+                [attr.aria-expanded]="drawerOpen()"
+                (click)="drawerOpen.set(true)"
+              >
+                <mmp-nav-icon name="menu" />
+              </button>
+              <div class="md:hidden">
+                <ng-container
+                  [ngTemplateOutlet]="brand"
+                  [ngTemplateOutletContext]="{ compact: true }"
+                />
+              </div>
+
+              <div class="ml-auto flex items-center gap-1 sm:gap-2">
+                <mmp-formula-sheet />
+                <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
+                <select
+                  id="lang"
+                  class="rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-medium text-fg-muted hover:border-border hover:text-fg"
+                  [value]="i18n.lang()"
+                  (change)="setLang($any($event.target).value)"
+                >
+                  <option value="de" lang="de">DE</option>
+                  <option value="en" lang="en">EN</option>
+                </select>
+                <button
+                  type="button"
+                  class="rounded-md p-2 text-fg-muted hover:text-fg"
+                  [attr.aria-label]="'shell.themeNow' | t: { theme: (themeLabel() | t) }"
+                  [attr.title]="'shell.themeNow' | t: { theme: (themeLabel() | t) }"
+                  (click)="cycleTheme()"
+                >
+                  <mmp-nav-icon [name]="themeIcon()" />
+                </button>
+
+                <details #profileMenu class="relative">
+                  <summary
+                    class="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 pr-2 text-sm font-medium text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden"
+                    [attr.aria-label]="'shell.profileMenu' | t"
+                  >
+                    <span
+                      class="flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary"
+                      aria-hidden="true"
+                      >{{ initials() }}</span
+                    >
+                    <span class="hidden max-w-40 truncate sm:inline">{{ auth.me()?.name }}</span>
+                  </summary>
+                  <div
+                    class="absolute right-0 z-40 mt-2 w-52 rounded-lg border border-border bg-surface p-1 shadow-lg"
+                  >
+                    <a
+                      routerLink="/profil"
+                      class="block rounded-md px-3 py-2 text-sm hover:bg-surface-muted"
+                      (click)="closeProfile()"
+                      >{{ 'title.profile' | t }}</a
+                    >
+                    <button
+                      type="button"
+                      class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-surface-muted"
+                      (click)="signOut()"
+                    >
+                      {{ 'shell.signOut' | t }}
+                    </button>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </header>
+
+          <main
+            id="main"
+            class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0"
+            tabindex="-1"
+          >
+            <router-outlet />
+          </main>
+          <ng-container [ngTemplateOutlet]="footer" />
+        </div>
       </div>
-    </footer>
+    } @else {
+      <header
+        class="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur print:hidden"
+      >
+        <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
+          <ng-container [ngTemplateOutlet]="brand" [ngTemplateOutletContext]="{ compact: false }" />
+          <div class="ml-auto flex items-center gap-1 sm:gap-2">
+            <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
+            <select
+              id="lang"
+              class="rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-medium text-fg-muted hover:border-border"
+              [value]="i18n.lang()"
+              (change)="setLang($any($event.target).value)"
+            >
+              <option value="de" lang="de">DE</option>
+              <option value="en" lang="en">EN</option>
+            </select>
+            <button
+              type="button"
+              class="rounded-md p-2 text-fg-muted hover:text-fg"
+              [attr.aria-label]="'shell.themeNow' | t: { theme: (themeLabel() | t) }"
+              (click)="cycleTheme()"
+            >
+              <mmp-nav-icon [name]="themeIcon()" />
+            </button>
+            @if (auth.status() === 'anonymous') {
+              <a
+                routerLink="/anmelden"
+                class="rounded-md px-3 py-1.5 text-sm font-medium text-primary"
+                >{{ 'shell.signIn' | t }}</a
+              >
+              <a
+                routerLink="/registrieren"
+                class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
+                >{{ 'shell.start' | t }}</a
+              >
+            }
+          </div>
+        </div>
+      </header>
+      <main
+        id="main"
+        class="mx-auto min-h-[70dvh] max-w-6xl px-4 py-6 sm:py-10 print:p-0"
+        tabindex="-1"
+      >
+        <router-outlet />
+      </main>
+      <ng-container [ngTemplateOutlet]="footer" />
+    }
+
+    <ng-template #footer>
+      <footer class="border-t border-border py-5 text-sm text-fg-muted print:hidden">
+        <div class="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-1 px-4 sm:px-6">
+          <span>{{ 'shell.footer' | t }}</span>
+          <a routerLink="/datenschutz" class="underline">{{ 'title.privacy' | t }}</a>
+          <a routerLink="/impressum" class="underline">{{ 'title.imprint' | t }}</a>
+          <a routerLink="/barrierefreiheit" class="underline">{{ 'title.a11y' | t }}</a>
+        </div>
+      </footer>
+    </ng-template>
     <mmp-toast-host />
   `,
-  host: { class: 'block min-h-dvh bg-bg text-fg' },
+  host: { class: 'block min-h-dvh bg-bg text-fg', '(document:click)': 'onDocumentClick($event)' },
 })
 export class Shell {
   protected readonly i18n = inject(I18n);
   protected readonly auth = inject(AuthService);
   protected readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
+  private readonly doc = inject(DOCUMENT);
+
+  private readonly drawer = viewChild<ElementRef<HTMLDialogElement>>('drawer');
+  private readonly profileMenu = viewChild<ElementRef<HTMLDetailsElement>>('profileMenu');
+
+  protected readonly drawerOpen = signal(false);
+  protected readonly collapsed = signal(
+    this.doc.defaultView?.localStorage.getItem(SIDEBAR_KEY) === '1',
+  );
 
   protected readonly nav = computed<NavItem[]>(() => [
-    { path: '/', label: 'nav.overview' },
-    { path: '/lernen', label: 'title.learn' },
-    { path: '/ueben', label: 'title.practice' },
-    { path: '/aufgaben', label: 'title.pool' },
-    { path: '/simulation', label: 'title.simulation' },
-    { path: '/fortschritt', label: 'title.progress' },
-    ...(this.auth.can('content:review') ? [{ path: '/redaktion', label: 'title.editor' }] : []),
+    { path: '/', label: 'nav.overview', icon: 'home' },
+    { path: '/lernen', label: 'title.learn', icon: 'learn' },
+    { path: '/ueben', label: 'title.practice', icon: 'practice' },
+    { path: '/aufgaben', label: 'title.pool', icon: 'pool' },
+    { path: '/simulation', label: 'title.simulation', icon: 'exam' },
+    { path: '/fortschritt', label: 'title.progress', icon: 'progress' },
+    { path: '/lernplan', label: 'title.plan', icon: 'plan' },
+    ...(this.auth.can('content:review')
+      ? [{ path: '/redaktion', label: 'title.editor', icon: 'editor' as const }]
+      : []),
   ]);
+
+  protected readonly themeIcon = computed(() => THEME_ICON[this.theme.preference()]);
+  protected readonly themeLabel = computed(
+    () =>
+      `shell.theme${this.theme.preference()[0]!.toUpperCase()}${this.theme.preference().slice(1)}`,
+  );
+  protected readonly initials = computed(() => {
+    const name = this.auth.me()?.name ?? '';
+    const parts = name
+      .replace(/\(.*?\)/g, '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '?';
+  });
+
+  constructor() {
+    effect(() => {
+      const el = this.drawer()?.nativeElement;
+      if (!el) return;
+      if (this.drawerOpen() && !el.open) el.showModal();
+      if (!this.drawerOpen() && el.open) el.close();
+    });
+    effect(() =>
+      this.doc.defaultView?.localStorage.setItem(SIDEBAR_KEY, this.collapsed() ? '1' : '0'),
+    );
+    // Nach dem Navigieren Schublade und Profilmenü schließen
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        this.drawerOpen.set(false);
+        this.closeProfile();
+      });
+  }
+
+  protected toggleCollapsed(): void {
+    this.collapsed.update((c) => !c);
+  }
+
+  protected onDrawerBackdrop(event: MouseEvent): void {
+    if (event.target === this.drawer()?.nativeElement) this.drawerOpen.set(false);
+  }
+
+  protected onDocumentClick(event: MouseEvent): void {
+    const menu = this.profileMenu()?.nativeElement;
+    if (menu?.open && !menu.contains(event.target as Node)) this.closeProfile();
+  }
+
+  protected closeProfile(): void {
+    this.profileMenu()?.nativeElement.removeAttribute('open');
+  }
 
   protected setLang(lang: Lang): void {
     void this.i18n.use(lang);
   }
 
-  protected setTheme(pref: ThemePreference): void {
-    this.theme.set(pref);
+  protected cycleTheme(): void {
+    const i = THEME_ORDER.indexOf(this.theme.preference());
+    this.theme.set(THEME_ORDER[(i + 1) % THEME_ORDER.length]!);
   }
 
   protected async signOut(): Promise<void> {
+    this.closeProfile();
     await this.auth.signOut();
     await this.router.navigateByUrl('/');
   }
