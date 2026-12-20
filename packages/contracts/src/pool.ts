@@ -20,6 +20,8 @@ export const TaskPoolEntryDtoSchema = z
     /** SRDP-Aufgabennummer, z. B. „B_414“ oder „2_112“ */
     srdpRef: z.string().nullable(),
     source: z.string(),
+    /** „basis“ = Einstiegsaufgabe nur zum Üben, „matura“ = Prüfungsniveau */
+    level: z.enum(['basis', 'matura']),
     /** Antwortformate der Teilaufgaben, z. B. „multiple_choice“, „gap_fill“ */
     responseKinds: z.array(z.string()),
     /** Anfang der Angabe (Klartext) für die Volltextsuche und die Vorschau */

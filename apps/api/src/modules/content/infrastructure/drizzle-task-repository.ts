@@ -26,6 +26,7 @@ const toStored = (r: Row): StoredTask => ({
   document: {
     parameters: {},
     constraints: [],
+    level: 'matura',
     ...(r.document as Partial<TaskTemplate>),
   } as TaskTemplate,
 });
@@ -52,6 +53,8 @@ export const createDrizzleTaskRepository = (
       if (filter.format) where.push(eq(tasks.format, filter.format));
       if (filter.schoolType) where.push(arrayContains(tasks.schoolTypes, [filter.schoolType]));
       if (filter.ids) where.push(inArray(tasks.id, [...filter.ids]));
+      if (filter.examOnly)
+        where.push(sql`coalesce(${tasks.document}->>'level', 'matura') <> 'basis'`);
       const rows = await db
         .select(columns)
         .from(tasks)

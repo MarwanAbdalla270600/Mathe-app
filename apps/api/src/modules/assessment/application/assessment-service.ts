@@ -96,6 +96,7 @@ export class AssessmentService {
       const candidates = await this.tasks.list({
         format: part.format,
         schoolType: schoolType ?? undefined,
+        examOnly: true,
       });
       // Teil B: nur Aufgaben aus dem eigenen Cluster
       const clusterArea = part.format === 'BHS_TEIL_B' && cluster ? `B-${cluster}` : null;
@@ -218,6 +219,7 @@ export class AssessmentService {
       const candidates = await this.tasks.list({
         format: part.format,
         schoolType: schoolType ?? undefined,
+        examOnly: true,
       });
       const clusterArea = part.format === 'BHS_TEIL_B' && cluster ? `B-${cluster}` : null;
       const pool = candidates.filter(

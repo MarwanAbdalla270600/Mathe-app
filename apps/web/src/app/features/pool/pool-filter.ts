@@ -11,6 +11,7 @@ export interface PoolFilter {
   readonly difficulty: string;
   readonly grade: string;
   readonly source: '' | 'srdp' | 'original';
+  readonly level: '' | 'basis' | 'matura';
   readonly sort: PoolSort;
 }
 
@@ -27,6 +28,7 @@ export const EMPTY_FILTER: PoolFilter = {
   difficulty: '',
   grade: '',
   source: '',
+  level: '',
   sort: 'relevance',
 };
 
@@ -60,11 +62,14 @@ export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string
       return [String(e.schoolGrade)];
     case 'source':
       return [isSrdp(e) ? 'srdp' : 'original'];
+    case 'level':
+      return [e.level];
   }
 };
 
 export const FACETS: readonly FacetKey[] = [
   'matura',
+  'level',
   'format',
   'area',
   'competence',

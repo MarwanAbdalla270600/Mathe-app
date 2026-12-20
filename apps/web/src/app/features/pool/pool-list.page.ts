@@ -78,6 +78,18 @@ interface Option {
             }
           </select>
         </mmp-form-field>
+        <mmp-form-field [label]="'pool.f.level' | t">
+          <select
+            mmpInput
+            [value]="filter().level"
+            (change)="set('level', $any($event.target).value)"
+          >
+            <option value="">{{ 'pool.all' | t }}</option>
+            @for (o of options().level; track o.value) {
+              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+            }
+          </select>
+        </mmp-form-field>
         <mmp-form-field [label]="'pool.f.format' | t">
           <select
             mmpInput
@@ -203,6 +215,11 @@ interface Option {
                 <span class="font-semibold text-fg">{{ e.title }}</span>
                 @if (e.srdpRef) {
                   <mmp-badge tone="primary">SRDP {{ e.srdpRef }}</mmp-badge>
+                }
+                @if (e.level === 'basis') {
+                  <mmp-badge tone="success" [attr.title]="'pool.basisHint' | t">{{
+                    'pool.levels.basis' | t
+                  }}</mmp-badge>
                 }
                 <span class="ml-auto text-xs text-fg-muted">
                   {{ 'pool.format.' + e.format | t }} ·
@@ -330,6 +347,7 @@ export class PoolListPage {
       ),
       grade: build('grade', ['9', '10', '11', '12', '13'], (v) => t('pool.gradeN', { n: v })),
       source: build('source', ['srdp', 'original'], (v) => t(`pool.sources.${v}`)),
+      level: build('level', ['basis', 'matura'], (v) => t(`pool.levels.${v}`)),
     };
   });
 

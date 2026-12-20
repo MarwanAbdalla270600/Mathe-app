@@ -53,7 +53,7 @@ describe('Aufgaben-Repository', async () => {
       expect(t.license.attribution, t.id).toMatch(/^Datenquelle: Bundesministerium für Bildung \(/);
       expect(t.license.attribution, t.id).toMatch(/bearbeitet/);
       expect(t.license.url, t.id).toMatch(/^https:\/\/aufgabenpool\.at\//);
-      const tag = t.tags.find((x) => /^srdp-\w+_\w+$/.test(x));
+      const tag = t.tags.find((x) => /^srdp-\w+_[\w-]+$/.test(x));
       expect(tag, `${t.id}: Tag srdp-<Nummer> fehlt`).toBeDefined();
       expect(t.license.attribution, t.id).toContain(tag!.slice(5));
       expect(seen.get(tag!), `${tag} doppelt übernommen`).toBeUndefined();
@@ -78,11 +78,20 @@ describe('Aufgaben-Repository', async () => {
             expect(r.correct.length, where).toBe(r.select);
             expect(r.options.length, where).toBeGreaterThanOrEqual(r.select === 1 ? 3 : 4);
             for (const c of r.correct) expect(ids, where).toContain(c);
+            const texts = r.options.map((o) => o.text);
+            expect(new Set(texts).size, `${where}: gleiche Antworttexte`).toBe(texts.length);
             for (const m of sub.typicalMistakes.filter((x) => x.match))
               expect(r.correct, `${where}: Fehler verweist auf richtige Option`).not.toContain(
                 m.match,
               );
           }
+          if (r.kind === 'gap_fill')
+            for (const g of r.gaps) {
+              const texts = g.options.map((o) => o.text);
+              expect(new Set(texts).size, `${where}: gleiche Satzteile in Lücke ${g.id}`).toBe(
+                texts.length,
+              );
+            }
           for (const f of [...sub.figures, ...task.contextFigures]) {
             if (f.kind !== 'function') continue;
             for (const fn of f.functions) {

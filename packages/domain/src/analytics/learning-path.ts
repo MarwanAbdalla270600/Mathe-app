@@ -34,9 +34,22 @@ export const MIN_EVIDENCE_SICHER = 3;
 
 const APPLICATION_FORMATS = new Set(['AHS_TYP_2', 'BHS_TEIL_B']);
 
-/** Niveau einer Aufgabe: Textaufgaben → anwenden, Schwierigkeit 1–2 → basis, sonst matura. */
-export const levelOfTask = (task: { format: string; difficulty: number }): LearningLevel =>
-  APPLICATION_FORMATS.has(task.format) ? 'anwenden' : task.difficulty <= 2 ? 'basis' : 'matura';
+/**
+ * Niveau einer Aufgabe: eigens als Einstieg markierte Aufgaben (`level: basis`) → basis,
+ * Textaufgaben → anwenden, Schwierigkeit 1–2 → basis, sonst matura.
+ */
+export const levelOfTask = (task: {
+  format: string;
+  difficulty: number;
+  level?: 'basis' | 'matura' | undefined;
+}): LearningLevel =>
+  task.level === 'basis'
+    ? 'basis'
+    : APPLICATION_FORMATS.has(task.format)
+      ? 'anwenden'
+      : task.difficulty <= 2
+        ? 'basis'
+        : 'matura';
 
 /** Stufe aus dem Kompetenzstand (`mastery` 0–1, `null` = noch nie geübt). */
 export const learningStage = (p: { mastery: number | null; evidence: number }): LearningStage => {

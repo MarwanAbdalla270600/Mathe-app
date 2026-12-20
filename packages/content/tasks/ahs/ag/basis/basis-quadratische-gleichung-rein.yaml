@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-quadratische-gleichung-rein
+version: 1
+status: review
+title: 'Rein quadratische Gleichung'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - quadratische gleichungen
+level: basis
+parameters:
+  r: { int: [2, 12] }
+  a: { pick: [1, 2, 3] }
+  c: '= a * r^2'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.3
+    prompt: 'Bestimmen Sie die Lösungsmenge der Gleichung $[[coef(a)]]x^2 = [[c]]$ in $\mathbb{R}$.'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$L = \{-[[r]];\ [[r]]\}$'
+        - id: F1
+          text: '$L = \{[[r]]\}$'
+        - id: F2
+          text: '$L = \{-[[c / 2]];\ [[c / 2]]\}$'
+        - id: F3
+          text: '$L = \{\}$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Dividieren Sie zuerst durch den Faktor vor $x^2$ (falls vorhanden).'
+      - 'Die Gleichung $x^2 = d$ mit $d > 0$ hat **zwei** Lösungen.'
+    solution: '$x^2 = [[r^2]] \;\Rightarrow\; x = \pm\sqrt{[[r^2]]} = \pm [[r]]$, also $L = \{-[[r]];\ [[r]]\}$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Negative Lösung vergessen.'
+        hint: 'Auch $(-[[r]])^2 = [[r^2]]$ – es gibt zwei Lösungen.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

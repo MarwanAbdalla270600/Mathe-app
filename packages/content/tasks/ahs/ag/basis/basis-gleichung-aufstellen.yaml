@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-gleichung-aufstellen
+version: 1
+status: review
+title: 'Gleichung aus einem Text'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - gleichungen
+  - modellieren
+level: basis
+parameters:
+  k: { int: [2, 9] }
+  d: { int: [2, 20] }
+  w: { int: [10, 60] }
+  op:
+    pick:
+      - { word: vermehrt um, sign: '+', other: '-' }
+      - { word: vermindert um, sign: '-', other: '+' }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.1
+    prompt: |-
+      Das [[k]]-Fache einer Zahl $x$, [[op.word]] [[d]], ergibt [[w]].
+
+      Welche Gleichung beschreibt diesen Satz?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[k]]x [[op.sign]] [[d]] = [[w]]$'
+        - id: F1
+          text: '$[[k]](x [[op.sign]] [[d]]) = [[w]]$'
+        - id: F2
+          text: '$[[k]]x [[op.other]] [[d]] = [[w]]$'
+        - id: F3
+          text: '$x [[op.sign]] [[k]] \cdot [[d]] = [[w]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Übersetzen Sie Stück für Stück: „das k-Fache einer Zahl“ ist $k \cdot x$.'
+      - 'Das Ergebnis „ergibt“ steht auf der rechten Seite des Gleichheitszeichens.'
+    solution: '„Das [[k]]-Fache von $x$“ ist $[[k]]x$, „[[op.word]] [[d]]“ bedeutet $[[op.sign]] [[d]]$: $[[k]]x [[op.sign]] [[d]] = [[w]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Klammer um $x [[op.sign]] [[d]]$ gesetzt.'
+        hint: 'Nur $x$ wird vervielfacht, danach wird [[d]] addiert bzw. subtrahiert.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

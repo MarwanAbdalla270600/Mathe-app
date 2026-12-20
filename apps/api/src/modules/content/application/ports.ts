@@ -20,6 +20,8 @@ export interface TaskFilter {
   readonly format?: string | undefined;
   readonly schoolType?: string | undefined;
   readonly ids?: readonly string[] | undefined;
+  /** Nur Aufgaben auf Prüfungsniveau (ohne `level: basis`) – für Simulationen und Klausuren */
+  readonly examOnly?: boolean | undefined;
 }
 
 export interface TaskRepository {

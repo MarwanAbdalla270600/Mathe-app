@@ -324,6 +324,11 @@ const taskSchema = <N extends NumSchema>(num: N) =>
     aids: z.array(AidSchema).default([]),
     technology: z.enum(['none', 'allowed', 'required']).default('none'),
     tags: z.array(z.string()).default([]),
+    /**
+     * `matura`: Aufgabe auf Prüfungsniveau (SRDP-Stil), kommt auch in Simulationen und Klausuren.
+     * `basis`: leichtere Einstiegsaufgabe zum Lernen und Üben – nie in Simulationen oder Klausuren.
+     */
+    level: z.enum(['basis', 'matura']).default('matura'),
     /** Einleitungs-/Kontexttext für mehrteilige Aufgaben */
     context: Markdown.optional(),
     contextFigures: z.array(figureSchema(num)).default([]),

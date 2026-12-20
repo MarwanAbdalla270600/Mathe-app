@@ -45,6 +45,7 @@ const task = (id: string, response: Task['subtasks'][number]['response']): Task 
   aids: [],
   technology: 'none',
   tags: [],
+  level: 'matura',
   contextFigures: [],
   subtasks: [
     {

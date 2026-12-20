@@ -178,6 +178,7 @@ export const toPoolEntry = (t: StoredTask): TaskPoolEntryDto => {
     tags: d.tags.filter((tag) => !tag.startsWith('srdp-')),
     srdpRef: ref && !ref.startsWith('ms_') ? ref : null,
     source: d.license.source,
+    level: d.level,
     responseKinds: [...new Set(d.subtasks.map((s) => s.response.kind))],
     excerpt: plain(text).slice(0, EXCERPT_LENGTH),
   };
