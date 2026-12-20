@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 500 übernommen · 715 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 506 übernommen · 709 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -15,7 +15,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
-| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         35 |     6 |
+| [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
@@ -519,12 +519,12 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★★
 
-- [ ] S. 30: Videoplattform
-- [ ] S. 31: Motorbootrennen (2)
-- [ ] S. 32: Hinweis: c) 1) 2) sind Themenbereich Bewegungsaufgaben
-- [ ] S. 33: Epidemie
-- [ ] S. 33: Wachstum von Tierpopulationen
-- [ ] S. 33: Baumwachstum
+- [x] S. 30: Videoplattform → srdp-bhs-a-erklaervideo-aufrufe-parameter-zuwachs
+- [x] S. 31: Motorbootrennen (2) → srdp-bhs-a-motorboot-beschleunigung-mittlere-geschwindigkeit
+- [x] S. 32: Hinweis: c) 1) 2) sind Themenbereich Bewegungsaufgaben → srdp-bhs-a-motorboot-beschleunigung-mittlere-geschwindigkeit
+- [x] S. 33: Epidemie → srdp-bhs-a-epidemie-logistisch-parameter-zeitpunkt
+- [x] S. 33: Wachstum von Tierpopulationen → srdp-bhs-a-tierpopulation-verdopplung-logistisch
+- [x] S. 33: Baumwachstum → srdp-bhs-a-baumumfang-exponentiell-und-logistisch
 
 ## Funktionen/Exponentialfunktion
 
