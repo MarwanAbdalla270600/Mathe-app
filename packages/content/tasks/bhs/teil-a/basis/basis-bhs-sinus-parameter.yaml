@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-bhs-sinus-parameter
+version: 1
+status: review
+title: 'Amplitude und Periode'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - sinusfunktion
+  - trigonometrie
+level: basis
+parameters:
+  a: { int: [2, 9] }
+  b: { pick: [2, 3, 4, 5, 6, 8] }
+constraints:
+  - 'a != b'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A3 1.4
+    prompt: |-
+      Gegeben ist $f(x) = [[a]] \cdot \sin([[coef(b)]]x)$.
+
+      Ergänzen Sie die Textlücken so, dass eine korrekte Aussage entsteht.
+
+      Die Funktion hat die Amplitude **(1)** und die (kleinste) Periode **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - id: a
+              text: '$[[a]]$'
+            - id: b
+              text: '$[[b]]$'
+            - id: c
+              text: '$[[2 * a]]$'
+          correct: a
+        - id: '2'
+          options:
+            - id: a
+              text: '$[[pifrac(2, b)]]$'
+            - id: b
+              text: '$[[pifrac(2 * b, 1)]]$'
+            - id: c
+              text: '$[[pifrac(1, b)]]$'
+          correct: a
+    points: 1
+    hints:
+      - 'Bei $a \cdot \sin(bx)$ ist $|a|$ die Amplitude.'
+      - 'Die Periode ist $\frac{2\pi}{b}$.'
+    solution: 'Die Amplitude ist der Faktor vor dem Sinus: $[[a]]$. Die Periode ist $\frac{2\pi}{[[b]]}$, gekürzt $[[pifrac(2, b)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

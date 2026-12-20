@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-bhs-laplace-urne
+version: 1
+status: review
+title: 'Wahrscheinlichkeit beim Ziehen'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - wahrscheinlichkeit
+  - laplace
+level: basis
+parameters:
+  r: { int: [2, 9] }
+  b: { int: [2, 9] }
+  g: { int: [1, 6] }
+  f:
+    pick:
+      - { obj: 'Kugeln', box: 'einer Urne' }
+      - { obj: 'Lose', box: 'einem Topf' }
+      - { obj: 'Bonbons', box: 'einer Dose' }
+constraints:
+  - 'r != b'
+  - 'r != g'
+  - 'b != g'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A5 2.1
+    prompt: 'In [[f.box]] liegen [[r]] rote, [[b]] blaue und [[g]] grüne [[f.obj]]. Es wird zufällig eines gezogen. Wie groß ist die Wahrscheinlichkeit, dass es rot ist?'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[frac(r, r + b + g)]]$'
+        - id: F1
+          text: '$[[frac(r, b + g)]]$'
+        - id: F2
+          text: '$[[frac(1, 3)]]$'
+        - id: F3
+          text: '$[[frac(r, 10)]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - '$P = \frac{\text{Anzahl der günstigen}}{\text{Anzahl der möglichen}}$'
+      - 'Möglich sind alle [[f.obj]] zusammen.'
+    solution: 'Insgesamt $[[r]] + [[b]] + [[g]] = [[r + b + g]]$; günstig sind $[[r]]$: $P = \frac{[[r]]}{[[r + b + g]]} = [[frac(r, r + b + g)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Nur durch die anderen Farben dividiert.'
+        hint: 'Im Nenner stehen **alle** möglichen Ausgänge, auch die roten.'
+      - match: F2
+        description: 'Jede Farbe als gleich wahrscheinlich angenommen.'
+        hint: 'Es kommt auf die Anzahl der [[f.obj]] je Farbe an.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-bhs-mittelwert
+version: 1
+status: review
+title: 'Arithmetisches Mittel'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - statistik
+  - mittelwert
+level: basis
+parameters:
+  m: { int: [4, 15] }
+  d1: { int: [1, 4] }
+  d2: { int: [1, 4] }
+  ctx:
+    pick:
+      - { was: 'Punkte bei fünf Tests', e: 'Punkte' }
+      - { was: 'Tore in fünf Spielen', e: 'Tore' }
+      - { was: 'Minuten Schulweg an fünf Tagen', e: 'Minuten' }
+      - { was: 'Liter Regen an fünf Tagen', e: 'Liter' }
+  x1: '= m - d1 - d2'
+  x2: '= m - d2'
+  x3: '= m + 2 * d2'
+  x4: '= m + d1'
+  x5: '= m'
+constraints:
+  - 'd1 != d2'
+  - 'x1 >= 0'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A5 1.1
+    prompt: 'Gezählt wurden [[ctx.was]]: $[[x1]],\ [[x3]],\ [[x2]],\ [[x5]],\ [[x4]]$. Berechnen Sie das arithmetische Mittel.'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[m]]$ [[ctx.e]]'
+        - id: F1
+          text: '$[[x3]]$ [[ctx.e]]'
+        - id: F2
+          text: '$[[5 * m]]$ [[ctx.e]]'
+        - id: F3
+          text: '$[[num((x3 + x1) / 2, 1)]]$ [[ctx.e]]'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Alle Werte addieren und durch die Anzahl der Werte dividieren.'
+    solution: '$\bar x = \frac{[[x1]] + [[x3]] + [[x2]] + [[x5]] + [[x4]]}{5} = \frac{[[5 * m]]}{5} = [[m]]$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F2
+        description: 'Nicht durch die Anzahl dividiert.'
+        hint: 'Die Summe muss noch durch $5$ geteilt werden.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

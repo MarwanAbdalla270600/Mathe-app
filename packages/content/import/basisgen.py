@@ -105,11 +105,38 @@ def _response(r):
     raise ValueError(k)
 
 
-def task(area, slug, title, comp, *, grade, minutes, tags, params, prompt, response, hints,
-         solution, mistakes=(), constraints=(), schools=None, calc=False, difficulty=1):
-    """Schreibt tasks/<ahs|bhs>/…/basis/basis-<slug>.yaml und gibt die ID zurück."""
+# AHS-Basisaufgabe → passende BHS-Kompetenz: Es entsteht zusätzlich eine BHS-Fassung (basis-bhs-…).
+BHS_TWIN = {
+    'gleichung-aufstellen': 'A2 1.1', 'lineare-gleichung': 'A2 1.1', 'gleichungssystem': 'A2 1.2',
+    'vektor-zwei-punkte': 'A2 2.3', 'vektor-rechnen': 'A2 2.3', 'vektor-laenge': 'A2 2.3',
+    'trig-rechtwinklig': 'A2 2.2', 'funktionswert': 'A3 1.2', 'nullstellen-faktorform': 'A3 1.2',
+    'steigung-zwei-punkte': 'A3 1.1', 'lineare-funktion-deuten': 'A3 1.1',
+    'lineare-funktion-aufstellen': 'A3 1.1', 'schnittpunkt-geraden': 'A3 1.1',
+    'aenderungsrate-linear': 'A3 1.1', 'exponential-wert': 'A3 1.3', 'wachstumsfaktor': 'A3 1.3',
+    'verdoppelung': 'A3 1.3', 'sinus-parameter': 'A3 1.4', 'absolute-relative-aenderung': 'A1 1.3',
+    'differenzenquotient': 'A4 1.1', 'momentangeschwindigkeit': 'A4 1.1',
+    'polynom-ableiten': 'A4 1.2', 'extremstelle-parabel': 'A4 1.2', 'potenzregel': 'A4 1.2',
+    'monotonie-ableitung': 'A4 1.2', 'stammfunktion': 'A4 1.3', 'integral-flaeche': 'A4 1.3',
+    'mittelwert': 'A5 1.1', 'median': 'A5 1.1', 'laplace-urne': 'A5 2.1',
+    'zweimal-drehen': 'A5 2.1', 'gegenwahrscheinlichkeit': 'A5 2.1',
+    'erwartungswert-binomial': 'A5 2.2',
+}
+
+
+def task(area, slug, title, comp, **kw):
+    """Schreibt die Basis-Aufgabe (und ggf. ihre BHS-Fassung) und gibt die ID zurück."""
+    c0 = comp if isinstance(comp, str) else comp[0]
+    if not (c0[0] == 'A' and c0[1].isdigit()) and slug in BHS_TWIN:
+        _task(area, slug, title, BHS_TWIN[slug], **kw)
+    return _task(area, slug, title, comp, **kw)
+
+
+def _task(area, slug, title, comp, *, grade, minutes, tags, params, prompt, response, hints,
+          solution, mistakes=(), constraints=(), schools=None, calc=False, difficulty=1):
     c0 = comp if isinstance(comp, str) else comp[0]
     bhs = c0[0] == 'A' and c0[1].isdigit()
+    if bhs:
+        schools = None
     schools = schools or (BHS if bhs else AHS)
     d = BASE / ('bhs/teil-a/basis' if bhs else f'ahs/{area}/basis')
     tid = f"basis-{'bhs-' if bhs else ''}{slug}"

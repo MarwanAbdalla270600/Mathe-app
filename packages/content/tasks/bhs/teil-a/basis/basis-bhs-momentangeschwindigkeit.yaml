@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-bhs-momentangeschwindigkeit
+version: 1
+status: review
+title: 'Geschwindigkeit aus dem Weg'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - ableitung
+  - bewegung
+level: basis
+parameters:
+  a: { pick: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5] }
+  t: { int: [2, 8] }
+constraints:
+  - '2 * a * t != a * t^2'
+  - '2 * a * t != a * t'
+  - 'a * t^2 != a * t'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A4 1.1
+    prompt: |-
+      Ein Körper bewegt sich gemäß $s(t) = [[num(a)]] \cdot t^2$ ($t$ in Sekunden, $s(t)$ in Metern).
+
+      Wie groß ist seine (Momentan-)Geschwindigkeit zum Zeitpunkt $t = [[t]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[num(2 * a * t)]]$ m/s'
+        - id: F1
+          text: '$[[num(a * t^2)]]$ m/s'
+        - id: F2
+          text: '$[[num(a * t)]]$ m/s'
+        - id: F3
+          text: '$[[num(2 * a)]]$ m/s'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - "Die Geschwindigkeit ist die Ableitung des Weges: $v(t) = s'(t)$."
+    solution: '$v(t) = s''(t) = [[num(2 * a)]]t$, also $v([[t]]) = [[num(2 * a)]] \cdot [[t]] = [[num(2 * a * t)]]$ m/s.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Den Weg statt der Geschwindigkeit berechnet.'
+        hint: '$s([[t]])$ ist der zurückgelegte Weg, nicht die Geschwindigkeit.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-bhs-monotonie-ableitung
+version: 1
+status: review
+title: 'Ableitung und Monotonie'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - ableitung
+  - monotonie
+level: basis
+parameters:
+  a: { int: [-6, 3] }
+  w: { int: [1, 5] }
+  b: '= a + w'
+  r:
+    pick:
+      - { s: '>', m: streng monoton steigend, f: streng monoton fallend, c: konstant }
+      - { s: '<', m: streng monoton fallend, f: streng monoton steigend, c: konstant }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A4 1.2
+    prompt: |-
+      Für eine Polynomfunktion $f$ gilt $f'(x) [[r.s]] 0$ für alle $x \in ([[a]];\ [[b]])$.
+
+      Ergänzen Sie die Textlücken so, dass eine korrekte Aussage entsteht.
+
+      Im Intervall $([[a]];\ [[b]])$ ist **(1)** **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - id: a
+              text: 'die Funktion $f$'
+            - id: b
+              text: "die Funktion $f'$"
+            - id: c
+              text: "die Funktion $f''$"
+          correct: a
+        - id: '2'
+          options:
+            - id: a
+              text: '[[r.m]]'
+            - id: b
+              text: '[[r.f]]'
+            - id: c
+              text: '[[r.c]]'
+          correct: a
+    points: 1
+    hints:
+      - 'Das Vorzeichen der Ableitung sagt, ob $f$ steigt oder fällt.'
+    solution: "$f'(x) [[r.s]] 0$ heißt: Die Steigung von $f$ ist überall im Intervall [[r.s == '>' ? 'positiv' : 'negativ']]. Daher ist $f$ dort [[r.m]]."
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

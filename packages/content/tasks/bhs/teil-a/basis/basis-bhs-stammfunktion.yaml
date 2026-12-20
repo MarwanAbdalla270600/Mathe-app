@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-bhs-stammfunktion
+version: 1
+status: review
+title: 'Stammfunktion bilden'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - integral
+  - stammfunktion
+level: basis
+parameters:
+  n: { int: [1, 5] }
+  m: { int: [1, 4] }
+  a: '= (n + 1) * m'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A4 1.3
+    prompt: 'Welche Funktion ist eine Stammfunktion von $f(x) = [[a]]x^{[[n]]}$?'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$F(x) = [[coef(m)]]x^{[[n + 1]]}$'
+        - id: F1
+          text: '$F(x) = [[a * n]]x^{[[n - 1]]}$'
+        - id: F2
+          text: '$F(x) = [[a]]x^{[[n + 1]]}$'
+        - id: F3
+          text: '$F(x) = [[a * (n + 1)]]x^{[[n + 1]]}$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - "Prüfen Sie durch Ableiten: Es muss $F'(x) = f(x)$ gelten."
+      - '$\int x^n\,\mathrm{d}x = \frac{x^{n+1}}{n+1}$'
+    solution: '$F(x) = [[a]] \cdot \frac{x^{[[n + 1]]}}{[[n + 1]]} = [[coef(m)]]x^{[[n + 1]]}$. Probe: $F''(x) = [[a]]x^{[[n]]}$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Abgeleitet statt integriert.'
+        hint: 'Beim Integrieren steigt die Hochzahl um $1$.'
+      - match: F2
+        description: 'Nicht durch die neue Hochzahl dividiert.'
+        hint: 'Der Koeffizient wird durch $[[n + 1]]$ geteilt.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []
