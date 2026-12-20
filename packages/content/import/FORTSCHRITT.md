@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 434 übernommen · 781 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 451 übernommen · 764 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -31,7 +31,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
-| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         31 |    31 |
+| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         48 |    14 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         20 |    13 |
@@ -1361,23 +1361,23 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 24: Elektroschrott a)
-- [ ] S. 24: Socken b)
-- [ ] S. 25: Kleiderständer a)
-- [ ] S. 26: Hinweis: Aufgabe a) 3) nicht relevant für BRP!
-- [ ] S. 26: Schilf a)
-- [ ] S. 28: Kraftfahrzeug-Bestand a)
-- [ ] S. 28: Reiseverhalten a)
-- [ ] S. 30: Körpermaße (1) b)
-- [ ] S. 31: ÖQentlicher Verkehr in Wien c)
-- [ ] S. 32: Olympische Sommerspiele 2008 in Peking c)
-- [ ] S. 32: Unterwegs mit der Eisenbahn c)
-- [ ] S. 33: Aktienfonds a)
-- [ ] S. 34: Forstwirtschaft b)
-- [ ] S. 35: Hinweis: Aufgabe b) 1) gehört zum Themenbereich DiBerentialrechnung
-- [ ] S. 35: Biologieunterricht b)
-- [ ] S. 36: Atemvolumen c)
-- [ ] S. 36: Straßenverkehr in Tirol (2) a)
+- [x] S. 24: Elektroschrott a) → srdp-bhs-a-elektroschrott-regression-prognose
+- [x] S. 24: Socken b) → srdp-bhs-a-knistersocken-nachfragefunktion
+- [x] S. 25: Kleiderständer a) → srdp-bhs-a-kleiderstaender-regression-saettigungsmenge
+- [x] S. 26: Hinweis: Aufgabe a) 3) nicht relevant für BRP! → srdp-bhs-a-kleiderstaender-regression-saettigungsmenge
+- [x] S. 26: Schilf a) → srdp-bhs-a-schilf-mittelwert-ohne-punkt
+- [x] S. 28: Kraftfahrzeug-Bestand a) → srdp-bhs-a-kraftfahrzeug-bestand-regression-abweichung
+- [x] S. 28: Reiseverhalten a) → srdp-bhs-a-reisedauer-regression-absoluter-fehler
+- [x] S. 30: Körpermaße (1) b) → srdp-bhs-a-koerpermasse-regression-korrelation
+- [x] S. 31: ÖQentlicher Verkehr in Wien c) → srdp-bhs-a-schwarzfahrer-regression-funktionswert
+- [x] S. 32: Olympische Sommerspiele 2008 in Peking c) → srdp-bhs-a-dibaba-laufzeit-relativer-fehler
+- [x] S. 32: Unterwegs mit der Eisenbahn c) → srdp-bhs-a-eisenbahn-quadratische-regression
+- [x] S. 33: Aktienfonds a) → srdp-bhs-a-aktienfonds-quadrat-des-fehlers
+- [x] S. 34: Forstwirtschaft b) → srdp-bhs-a-forstwirtschaft-baumdurchmesser-exponentiell
+- [x] S. 35: Hinweis: Aufgabe b) 1) gehört zum Themenbereich DiBerentialrechnung → srdp-bhs-a-forstwirtschaft-baumdurchmesser-exponentiell
+- [x] S. 35: Biologieunterricht b) → srdp-bhs-a-sprungweite-quadratische-regression
+- [x] S. 36: Atemvolumen c) → srdp-bhs-a-atemvolumen-quadratische-ausgleichsfunktion
+- [x] S. 36: Straßenverkehr in Tirol (2) a) → srdp-bhs-a-kfz-verkehr-tirol-quadratische-regression
 
 ### ★★★
 
