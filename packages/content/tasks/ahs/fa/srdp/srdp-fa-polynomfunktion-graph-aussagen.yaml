@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-polynomfunktion-graph-aussagen
+version: 1
+status: review
+title: Polynomfunktion (Graph)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_pf04b
+  - polynomfunktion
+  - graph-ablesen
+parameters:
+  u: { int: [5, 7] }
+  v: { int: [3, 5] }
+  k: { pick: [0.02, 0.025, 0.03] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.3
+    prompt: |-
+      Die Abbildung zeigt den Graphen einer Polynomfunktion $f$ vierten Grades mit den Nullstellen $-[[u]]$, 0 und $[[v]]$.
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[dot(k)]]x^2(x+[[u]])(x-[[v]])', label: f }
+        xRange: [{ calc: '-u - 1.5' }, { calc: 'v + 2' }]
+        yRange: [-5, 6]
+        description: Graph von f mit Nullstellen −[[u]], 0 (Berührpunkt, lokales Maximum) und [[v]]; lokale Tiefpunkte zwischen −[[u]] und 0 sowie zwischen 0 und [[v]].
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: '$f$ hat an der Stelle 0 ein lokales Maximum.' }
+        - { id: R2, text: '$f$ hat genau drei verschiedene Nullstellen.' }
+        - { id: R3, text: "Es gilt $f'(0) = 0$." }
+        - { id: R4, text: '$f$ ist im Intervall $[\,[[v]]; [[v + 1]]\,]$ streng monoton steigend.' }
+        - { id: F1, text: '$f$ hat genau vier verschiedene Nullstellen.' }
+        - { id: F2, text: '$f$ hat an der Stelle 0 eine Wendestelle.' }
+        - { id: F3, text: '$f$ ist im Intervall $[-[[u]]; 0]$ streng monoton fallend.' }
+        - { id: F4, text: '$f$ hat genau ein lokales Extremum.' }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - An der Stelle 0 berührt der Graph die $x$-Achse.
+    solution: "Bei 0 berührt der Graph die $x$-Achse von unten – lokales Maximum, $f'(0) = 0$. Nullstellen: $-[[u]]$, 0, $[[v]]$. Rechts von $[[v]]$ steigt der Graph. Zwischen $-[[u]]$ und 0 liegt ein Tiefpunkt, dort ist $f$ also nicht durchgehend fallend."
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Doppelte Nullstelle doppelt gezählt.
+        hint: Gefragt sind verschiedene Nullstellen.
+      - match: F2
+        description: Berührpunkt mit Wendepunkt verwechselt.
+        hint: Bei 0 wechselt die Steigung von positiv zu negativ.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Polynomfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_pf04b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

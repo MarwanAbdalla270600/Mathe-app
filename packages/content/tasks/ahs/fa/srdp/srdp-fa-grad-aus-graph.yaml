@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-grad-aus-graph
+version: 1
+status: review
+title: Grad einer Polynomfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_pf06c
+  - polynomfunktion
+  - grad
+parameters:
+  o:
+    {
+      pick:
+        [
+          {
+            L: f,
+            e: '0.25(x^2-1)(x^2-4)',
+            g: 4,
+            d: 'W-förmiger Graph mit vier Nullstellen (−2, −1, 1, 2), einem Hochpunkt bei x = 0 und zwei Tiefpunkten',
+          },
+          {
+            L: f,
+            e: '0.5x(x^2-4)',
+            g: 3,
+            d: 'Graph mit drei Nullstellen (−2, 0, 2), einem Hochpunkt und einem Tiefpunkt, von links unten nach rechts oben',
+          },
+          {
+            L: f,
+            e: '0.1x(x^2-1)(x^2-4)',
+            g: 5,
+            d: 'Graph mit fünf Nullstellen (−2, −1, 0, 1, 2) und vier lokalen Extremstellen, von links unten nach rechts oben',
+          },
+          { L: f, e: '-0.5(x^2-4)', g: 2, d: 'nach unten offene Parabel mit Nullstellen −2 und 2' },
+          {
+            L: g,
+            e: '0.25(x^2-1)(x^2-4)',
+            g: 4,
+            d: 'W-förmiger Graph mit vier Nullstellen (−2, −1, 1, 2), einem Hochpunkt bei x = 0 und zwei Tiefpunkten',
+          },
+          {
+            L: g,
+            e: '0.5x(x^2-4)',
+            g: 3,
+            d: 'Graph mit drei Nullstellen (−2, 0, 2), einem Hochpunkt und einem Tiefpunkt, von links unten nach rechts oben',
+          },
+          {
+            L: g,
+            e: '0.1x(x^2-1)(x^2-4)',
+            g: 5,
+            d: 'Graph mit fünf Nullstellen (−2, −1, 0, 1, 2) und vier lokalen Extremstellen, von links unten nach rechts oben',
+          },
+          { L: g, e: '-0.5(x^2-4)', g: 2, d: 'nach unten offene Parabel mit Nullstellen −2 und 2' },
+          {
+            L: h,
+            e: '0.25(x^2-1)(x^2-4)',
+            g: 4,
+            d: 'W-förmiger Graph mit vier Nullstellen (−2, −1, 1, 2), einem Hochpunkt bei x = 0 und zwei Tiefpunkten',
+          },
+          {
+            L: h,
+            e: '0.5x(x^2-4)',
+            g: 3,
+            d: 'Graph mit drei Nullstellen (−2, 0, 2), einem Hochpunkt und einem Tiefpunkt, von links unten nach rechts oben',
+          },
+          {
+            L: h,
+            e: '0.1x(x^2-1)(x^2-4)',
+            g: 5,
+            d: 'Graph mit fünf Nullstellen (−2, −1, 0, 1, 2) und vier lokalen Extremstellen, von links unten nach rechts oben',
+          },
+          { L: h, e: '-0.5(x^2-4)', g: 2, d: 'nach unten offene Parabel mit Nullstellen −2 und 2' },
+          {
+            L: p,
+            e: '0.25(x^2-1)(x^2-4)',
+            g: 4,
+            d: 'W-förmiger Graph mit vier Nullstellen (−2, −1, 1, 2), einem Hochpunkt bei x = 0 und zwei Tiefpunkten',
+          },
+          {
+            L: p,
+            e: '0.5x(x^2-4)',
+            g: 3,
+            d: 'Graph mit drei Nullstellen (−2, 0, 2), einem Hochpunkt und einem Tiefpunkt, von links unten nach rechts oben',
+          },
+          {
+            L: p,
+            e: '0.1x(x^2-1)(x^2-4)',
+            g: 5,
+            d: 'Graph mit fünf Nullstellen (−2, −1, 0, 1, 2) und vier lokalen Extremstellen, von links unten nach rechts oben',
+          },
+          { L: p, e: '-0.5(x^2-4)', g: 2, d: 'nach unten offene Parabel mit Nullstellen −2 und 2' },
+          {
+            L: q,
+            e: '0.25(x^2-1)(x^2-4)',
+            g: 4,
+            d: 'W-förmiger Graph mit vier Nullstellen (−2, −1, 1, 2), einem Hochpunkt bei x = 0 und zwei Tiefpunkten',
+          },
+          {
+            L: q,
+            e: '0.5x(x^2-4)',
+            g: 3,
+            d: 'Graph mit drei Nullstellen (−2, 0, 2), einem Hochpunkt und einem Tiefpunkt, von links unten nach rechts oben',
+          },
+          {
+            L: q,
+            e: '0.1x(x^2-1)(x^2-4)',
+            g: 5,
+            d: 'Graph mit fünf Nullstellen (−2, −1, 0, 1, 2) und vier lokalen Extremstellen, von links unten nach rechts oben',
+          },
+          { L: q, e: '-0.5(x^2-4)', g: 2, d: 'nach unten offene Parabel mit Nullstellen −2 und 2' },
+        ],
+    }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.4
+    prompt: |-
+      Nachstehend ist der Graph der Polynomfunktion $[[o.L]]$ abgebildet. Außerhalb des dargestellten Bereichs hat $[[o.L]]$ keine Null-, keine Extrem- und keine Wendestellen.
+
+      Kreuzen Sie den kleinstmöglichen Grad von $[[o.L]]$ an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[o.e]]', label: '[[o.L]]' }
+        xRange: [-3, 3]
+        yRange: [-3, 3]
+        description: 'Graph von [[o.L]]: [[o.d]].'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.g]]' }
+        - { id: B, text: '[[o.g + 1]]' }
+        - { id: C, text: '[[o.g - 1]]' }
+        - { id: D, text: '[[o.g + 2]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - Eine Polynomfunktion vom Grad $n$ hat höchstens $n$ Nullstellen und höchstens $n - 1$ Extremstellen.
+    solution: 'Aus der Anzahl der Nullstellen und Extremstellen folgt: Der Grad ist mindestens [[o.g]]; dieser Grad ist auch möglich.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: C
+        description: Anzahl der Extremstellen als Grad genommen.
+        hint: Mit $n - 1$ Extremstellen ist der Grad mindestens $n$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Grad einer Polynomfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_pf06c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 166 übernommen · 1049 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 178 übernommen · 1037 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -20,7 +20,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          5 |    26 |
-| [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |          0 |    26 |
+| [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |          1 |    51 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
@@ -715,18 +715,18 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 4: Symmetrische Polynomfunktion a)
-- [ ] S. 4: Polynomfunktion a)
-- [ ] S. 5: Polynomfunktion dritten Grades a)
-- [ ] S. 5: Verlauf einer Polynomfunktion vierten Grades a)
-- [ ] S. 6: Polynomfunktion a)
-- [ ] S. 6: Eigenschaften einer Polynomfunktion a)
-- [ ] S. 6: Grad einer Polynomfunkton a)
-- [ ] S. 7: Ungerade Funktion a)
-- [ ] S. 7: Nullstellen, Extremstellen und Wendestellen a)
-- [ ] S. 7: Anzahl der Nullstellen einer Polynomfunktion a)
-- [ ] S. 8: Anzahl von Nullstellen, Extremstellen und Wendestellen a)
-- [ ] S. 8: Nullstellen und Extremstellen von Polynomfunktionen a)
+- [x] S. 4: Symmetrische Polynomfunktion a) → srdp-fa-symmetrische-polynomfunktion-tiefpunkt
+- [x] S. 4: Polynomfunktion a) → srdp-fa-polynomfunktion-graph-aussagen
+- [x] S. 5: Polynomfunktion dritten Grades a) → srdp-fa-monotoniewechsel-dritten-grades
+- [x] S. 5: Verlauf einer Polynomfunktion vierten Grades a) → srdp-fa-vierten-grades-drei-nullstellen
+- [x] S. 6: Polynomfunktion a) → srdp-fa-jede-polynomfunktion-luecken
+- [x] S. 6: Eigenschaften einer Polynomfunktion a) → srdp-fa-eigenschaften-polynom-dritten-grades
+- [x] S. 6: Grad einer Polynomfunkton a) → srdp-fa-grad-aus-graph
+- [x] S. 7: Ungerade Funktion a) → srdp-fa-ungerade-potenzfunktion-werte
+- [x] S. 7: Nullstellen, Extremstellen und Wendestellen a) → srdp-fa-grad-nullstellen-extremstellen-aussagen
+- [x] S. 7: Anzahl der Nullstellen einer Polynomfunktion a) → srdp-fa-anzahl-nullstellen-luecken
+- [x] S. 8: Anzahl von Nullstellen, Extremstellen und Wendestellen a) → srdp-fa-anzahl-null-extrem-wendestellen-moeglich
+- [x] S. 8: Nullstellen und Extremstellen von Polynomfunktionen a) → srdp-fa-nullstellen-extremstellen-moeglich
 
 ### ★
 

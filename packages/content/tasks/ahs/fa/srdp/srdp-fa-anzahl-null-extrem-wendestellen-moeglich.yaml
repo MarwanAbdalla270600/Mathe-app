@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-anzahl-null-extrem-wendestellen-moeglich
+version: 1
+status: review
+title: Anzahl von Nullstellen, Extremstellen und Wendestellen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_pf08a
+  - polynomfunktion
+  - grad
+parameters:
+  L: { pick: [f, g, h, p] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.4
+    prompt: |-
+      Gegeben ist eine Polynomfunktion $[[L]]$ vierten Grades.
+
+      Kreuzen Sie die beiden Aussagen an, die auf $[[L]]$ zutreffen können.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - {
+            id: R1,
+            text: '$[[L]]$ kann 0 reelle Nullstellen, 1 lokale Extremstelle und 0 Wendestellen haben.',
+          }
+        - {
+            id: R2,
+            text: '$[[L]]$ kann 2 verschiedene reelle Nullstellen, 3 lokale Extremstellen und 2 Wendestellen haben.',
+          }
+        - {
+            id: R3,
+            text: '$[[L]]$ kann 4 verschiedene reelle Nullstellen, 3 lokale Extremstellen und 2 Wendestellen haben.',
+          }
+        - {
+            id: R4,
+            text: '$[[L]]$ kann 2 verschiedene reelle Nullstellen, 1 lokale Extremstelle und 0 Wendestellen haben.',
+          }
+        - {
+            id: F1,
+            text: '$[[L]]$ kann 2 verschiedene reelle Nullstellen, 2 lokale Extremstellen und 2 Wendestellen haben.',
+          }
+        - {
+            id: F2,
+            text: '$[[L]]$ kann 3 verschiedene reelle Nullstellen, 2 lokale Extremstellen und 0 Wendestellen haben.',
+          }
+        - {
+            id: F3,
+            text: '$[[L]]$ kann 4 verschiedene reelle Nullstellen, 3 lokale Extremstellen und 1 Wendestelle haben.',
+          }
+        - {
+            id: F4,
+            text: '$[[L]]$ kann 5 verschiedene reelle Nullstellen, 3 lokale Extremstellen und 2 Wendestellen haben.',
+          }
+      correct: [R1, R2, R3, R4]
+    points: 1
+    hints:
+      - "$[[L]]'$ hat Grad 3 – die Anzahl der lokalen Extremstellen ist 1 oder 3."
+    solution: 'Höchstens 4 Nullstellen; die Anzahl der Extremstellen ist ungerade (1 oder 3); bei 3 Extremstellen gibt es genau 2 Wendestellen. Beispiele: $x^4 + 1$ (0; 1; 0), $x^4 - 1$ (2; 1; 0), $(x^2 - 1)(x^2 - 4)$ (4; 3; 2), $(x^2 - 1)(x^2 - 4) + 2$ (2; 3; 2).'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F1
+        description: Gerade Anzahl lokaler Extremstellen angenommen.
+        hint: Bei Grad 4 wechselt der Graph am Ende nicht die Richtung – die Anzahl der Extremstellen ist ungerade.
+      - match: F4
+        description: Mehr Nullstellen als der Grad zugelassen.
+        hint: Grad 4 erlaubt höchstens 4 Nullstellen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Anzahl von Nullstellen, Extremstellen und Wendestellen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_pf08a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

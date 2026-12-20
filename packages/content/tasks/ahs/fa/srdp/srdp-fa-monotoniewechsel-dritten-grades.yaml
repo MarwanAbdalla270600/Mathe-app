@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-monotoniewechsel-dritten-grades
+version: 1
+status: review
+title: Polynomfunktion dritten Grades
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_pf05a
+  - polynomfunktion
+  - monotonie
+parameters:
+  p: { int: [-5, 1] }
+  w: { pick: [2, 4, 6] }
+  q: '= p + w'
+  L: { pick: [f, g, h] }
+constraints:
+  - p != 0 && q != 0 && p != -q
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.3
+    prompt: |-
+      Eine Polynomfunktion dritten Grades $[[L]]$ ändert an den Stellen $x = [[p]]$ und $x = [[q]]$ ihr Monotonieverhalten.
+
+      Kreuzen Sie diejenige Aussage an, die auf $[[L]]$ auf jeden Fall zutrifft.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - { id: R1, text: "$[[L]]'([[p]]) = 0$ und $[[L]]'([[q]]) = 0$" }
+        - { id: R2, text: '$[[L]]$ hat an der Stelle $x = [[num((p + q) / 2)]]$ eine Wendestelle.' }
+        - { id: F1, text: '$[[L]]([[p]]) = 0$ und $[[L]]([[q]]) = 0$' }
+        - { id: F2, text: "$[[L]]''([[p]]) = 0$ und $[[L]]''([[q]]) = 0$" }
+        - { id: F3, text: "$[[L]]'([[-p]]) = 0$ und $[[L]]'([[-q]]) = 0$" }
+        - {
+            id: F4,
+            text: '$[[L]]$ hat an der Stelle $x = [[num((p + q) / 2)]]$ eine lokale Extremstelle.',
+          }
+      correct: [R1, R2]
+    points: 1
+    hints:
+      - Ein Wechsel des Monotonieverhaltens bedeutet eine lokale Extremstelle.
+    solution: 'An Extremstellen gilt $[[L]]'' = 0$. Bei einer Polynomfunktion dritten Grades liegt die Wendestelle genau in der Mitte zwischen den beiden Extremstellen: $\frac{[[p]] + [[q]]}{2} = [[num((p + q) / 2)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Extremstellen mit Nullstellen verwechselt.
+        hint: Über die Funktionswerte ist nichts bekannt.
+      - match: F2
+        description: Erste und zweite Ableitung verwechselt.
+        hint: Monotoniewechsel betrifft die erste Ableitung.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Polynomfunktion dritten Grades“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_pf05a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

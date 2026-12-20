@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-grad-nullstellen-extremstellen-aussagen
+version: 1
+status: review
+title: Nullstellen, Extremstellen und Wendestellen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_pf07b
+  - polynomfunktion
+  - grad
+parameters:
+  L: { pick: [Polynomfunktion, Polynomfunktion f] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.4
+    prompt: |-
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - { id: R1, text: 'Jede Polynomfunktion vom Grad 3 hat mindestens 1 reelle Nullstelle.' }
+        - { id: R2, text: 'Jede Polynomfunktion vom Grad 5 hat mindestens 1 Wendestelle.' }
+        - { id: R3, text: 'Jede Polynomfunktion vom Grad 2 hat genau 1 lokale Extremstelle.' }
+        - { id: R4, text: 'Jede Polynomfunktion vom Grad 3 hat genau 1 Wendestelle.' }
+        - { id: R5, text: 'Jede Polynomfunktion vom Grad 4 hat mindestens 1 lokale Extremstelle.' }
+        - { id: F1, text: 'Jede Polynomfunktion vom Grad 1 hat genau 1 lokale Extremstelle.' }
+        - { id: F2, text: 'Jede Polynomfunktion vom Grad 2 hat mindestens 1 reelle Nullstelle.' }
+        - { id: F3, text: 'Jede Polynomfunktion vom Grad 4 hat genau 3 lokale Extremstellen.' }
+        - { id: F4, text: 'Jede Polynomfunktion vom Grad 3 hat genau 2 lokale Extremstellen.' }
+        - { id: F5, text: 'Jede Polynomfunktion vom Grad 4 hat mindestens 1 reelle Nullstelle.' }
+      correct: [R1, R2, R3, R4, R5]
+    points: 1
+    hints:
+      - Suchen Sie für jede Aussage ein Gegenbeispiel, etwa $x^2 + 1$, $x^3$ oder $x^4 + 1$.
+    solution: 'Gegenbeispiele: $x^2 + 1$ (keine Nullstelle), $x^3$ (keine Extremstelle), $x^4$ (nur eine Extremstelle), $x^4 + 1$ (keine Nullstelle), lineare Funktionen haben keine Extremstelle.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F3
+        description: Höchstanzahl mit genauer Anzahl verwechselt.
+        hint: $x^4$ hat nur eine Extremstelle.
+      - match: F2
+        description: Nach oben verschobene Parabeln übersehen.
+        hint: $x^2 + 1$ hat keine reelle Nullstelle.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Nullstellen, Extremstellen und Wendestellen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_pf07b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

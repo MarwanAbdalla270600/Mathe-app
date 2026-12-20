@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-ungerade-potenzfunktion-werte
+version: 1
+status: review
+title: Ungerade Funktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_pf07a
+  - polynomfunktion
+  - symmetrie
+parameters:
+  k: { int: [1, 5] }
+  v: { pick: [{ v: v, w: w }, { v: p, w: q }, { v: r, w: s }, { v: u, w: t }] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 3.3
+    prompt: |-
+      Für die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot x^n$ ($a \in \mathbb{R}$, $a \neq 0$) mit ungeradem $n \in \mathbb{N}$ gilt $f(-[[k]]) = [[v.v]]$, $f(0) = 0$ und $f([[k]]) = [[v.w]]$ mit $[[v.v]], [[v.w]] \in \mathbb{R}$.
+
+      Kreuzen Sie die zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - { id: R1, text: '$[[v.v]] = -[[v.w]]$' }
+        - { id: R2, text: '$[[v.v]] + [[v.w]] = 0$' }
+        - { id: R3, text: '$[[v.v]] \cdot [[v.w]] < 0$' }
+        - { id: F1, text: '$[[v.v]] = [[v.w]]$' }
+        - { id: F2, text: '$[[v.v]] = \frac{1}{[[v.w]]}$' }
+        - { id: F3, text: '$[[v.v]] \cdot [[v.w]] > 0$' }
+        - { id: F4, text: '$[[v.v]] = [[v.w]]^{[[k]]}$' }
+      correct: [R1, R2, R3]
+    points: 1
+    hints:
+      - 'Bei ungeradem $n$ gilt $(-x)^n = -x^n$.'
+    solution: '$f(-[[k]]) = a \cdot (-[[k]])^n = -a \cdot [[k]]^n = -f([[k]])$, also $[[v.v]] = -[[v.w]]$ (und wegen $a \neq 0$ haben $[[v.v]]$ und $[[v.w]]$ verschiedene Vorzeichen).'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Mit gerader Potenz verwechselt (Achsensymmetrie).
+        hint: Ungerade Potenzfunktionen sind punktsymmetrisch zum Ursprung.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Ungerade Funktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_pf07a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
