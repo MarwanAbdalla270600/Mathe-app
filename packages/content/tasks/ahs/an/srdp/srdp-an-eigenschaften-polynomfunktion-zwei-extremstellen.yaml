@@ -1,0 +1,536 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-eigenschaften-polynomfunktion-zwei-extremstellen
+version: 1
+status: review
+title: Eigenschaften einer Polynomfunktion (zwei Extremstellen)
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_dr17a
+  - ableitung
+  - extremstellen
+parameters:
+  o:
+    pick:
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(a) < 0$",
+          'cb': "$f''(b) < 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+          'C': '$f(a) = f(b)$',
+          'D': '$f$ ist im Intervall $(a; b)$ rechtsgekrümmt.',
+          'E': "$f'(x) > 0$ für alle $x \\in (a; b)$",
+          'F': '$f$ hat im Intervall $(a; b)$ genau eine Wendestelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(u) < 0$",
+          'cb': "$f''(v) < 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f$ ist im Intervall $(u; v)$ rechtsgekrümmt.',
+          'C': '$f$ hat im Intervall $(u; v)$ eine Nullstelle.',
+          'D': '$f$ hat im Intervall $(u; v)$ eine lokale Maximumstelle.',
+          'E': "$f'(x) > 0$ für alle $x \\in (u; v)$",
+          'F': '$f$ hat im Intervall $(u; v)$ genau eine Wendestelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine Wendestelle.',
+          'ca': "$f''(c) < 0$",
+          'cb': "$f''(d) > 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': "$f'(x) > 0$ für alle $x \\in (c; d)$",
+          'C': '$f(c) < f(d)$',
+          'D': '$f$ hat im Intervall $(c; d)$ eine lokale Minimumstelle.',
+          'E': "$f''(x) < 0$ für alle $x \\in (c; d)$",
+          'F': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(r) > 0$",
+          'cb': "$f''(s) > 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': '$f$ ist im Intervall $(r; s)$ linksgekrümmt.',
+          'C': '$f(r) = f(s)$',
+          'D': "$f'(x) < 0$ für alle $x \\in (r; s)$",
+          'E': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+          'F': '$f$ hat im Intervall $(r; s)$ genau eine Wendestelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine Wendestelle.',
+          'ca': "$f''(u) < 0$",
+          'cb': "$f''(v) > 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f(u) < f(v)$',
+          'C': "$f'(x) > 0$ für alle $x \\in (u; v)$",
+          'D': '$f$ hat im Intervall $(u; v)$ eine Nullstelle.',
+          'E': '$f$ hat im Intervall $(u; v)$ eine lokale Minimumstelle.',
+          'F': "$f''(x) < 0$ für alle $x \\in (u; v)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(a) < 0$",
+          'cb': "$f''(b) < 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ ist im Intervall $(a; b)$ rechtsgekrümmt.',
+          'C': '$f$ hat im Intervall $(a; b)$ genau eine Wendestelle.',
+          'D': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+          'E': "$f'(x) > 0$ für alle $x \\in (a; b)$",
+          'F': '$f$ hat im Intervall $(a; b)$ eine lokale Maximumstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(u) < 0$",
+          'cb': "$f''(v) < 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f$ ist im Intervall $(u; v)$ rechtsgekrümmt.',
+          'C': "$f'(x) > 0$ für alle $x \\in (u; v)$",
+          'D': '$f$ hat im Intervall $(u; v)$ genau eine Wendestelle.',
+          'E': '$f(u) = f(v)$',
+          'F': '$f$ hat im Intervall $(u; v)$ eine lokale Maximumstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(c) > 0$",
+          'cb': "$f''(d) > 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+          'C': "$f'(x) < 0$ für alle $x \\in (c; d)$",
+          'D': '$f$ hat im Intervall $(c; d)$ genau eine Wendestelle.',
+          'E': '$f$ ist im Intervall $(c; d)$ linksgekrümmt.',
+          'F': '$f(c) = f(d)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(c) < 0$",
+          'cb': "$f''(d) < 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': '$f$ ist im Intervall $(c; d)$ rechtsgekrümmt.',
+          'C': "$f'(x) > 0$ für alle $x \\in (c; d)$",
+          'D': '$f(c) = f(d)$',
+          'E': '$f$ hat im Intervall $(c; d)$ genau eine Wendestelle.',
+          'F': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine Wendestelle.',
+          'ca': "$f''(a) > 0$",
+          'cb': "$f''(b) < 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+          'C': '$f(a) > f(b)$',
+          'D': "$f''(x) > 0$ für alle $x \\in (a; b)$",
+          'E': "$f'(x) < 0$ für alle $x \\in (a; b)$",
+          'F': '$f$ ist im Intervall $(a; b)$ linksgekrümmt.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(u) > 0$",
+          'cb': "$f''(v) > 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': "$f'(x) < 0$ für alle $x \\in (u; v)$",
+          'C': '$f$ hat im Intervall $(u; v)$ eine lokale Minimumstelle.',
+          'D': '$f$ hat im Intervall $(u; v)$ genau eine Wendestelle.',
+          'E': '$f(u) = f(v)$',
+          'F': '$f$ ist im Intervall $(u; v)$ linksgekrümmt.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(a) > 0$",
+          'cb': "$f''(b) > 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ ist im Intervall $(a; b)$ linksgekrümmt.',
+          'C': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+          'D': "$f'(x) < 0$ für alle $x \\in (a; b)$",
+          'E': '$f$ hat im Intervall $(a; b)$ eine lokale Minimumstelle.',
+          'F': '$f(a) = f(b)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(r) < 0$",
+          'cb': "$f''(s) < 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': '$f$ ist im Intervall $(r; s)$ rechtsgekrümmt.',
+          'C': "$f'(x) > 0$ für alle $x \\in (r; s)$",
+          'D': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+          'E': '$f$ hat im Intervall $(r; s)$ genau eine Wendestelle.',
+          'F': '$f(r) = f(s)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine Wendestelle.',
+          'ca': "$f''(a) < 0$",
+          'cb': "$f''(b) > 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ hat im Intervall $(a; b)$ eine lokale Minimumstelle.',
+          'C': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+          'D': "$f'(x) > 0$ für alle $x \\in (a; b)$",
+          'E': '$f(a) < f(b)$',
+          'F': "$f''(x) < 0$ für alle $x \\in (a; b)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(c) > 0$",
+          'cb': "$f''(d) > 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': '$f(c) = f(d)$',
+          'C': '$f$ hat im Intervall $(c; d)$ genau eine Wendestelle.',
+          'D': '$f$ ist im Intervall $(c; d)$ linksgekrümmt.',
+          'E': '$f$ hat im Intervall $(c; d)$ eine lokale Minimumstelle.',
+          'F': "$f'(x) < 0$ für alle $x \\in (c; d)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(p) > 0$",
+          'cb': "$f''(q) > 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f$ ist im Intervall $(p; q)$ linksgekrümmt.',
+          'C': '$f(p) = f(q)$',
+          'D': "$f'(x) < 0$ für alle $x \\in (p; q)$",
+          'E': '$f$ hat im Intervall $(p; q)$ genau eine Wendestelle.',
+          'F': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(r) < 0$",
+          'cb': "$f''(s) < 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': '$f(r) = f(s)$',
+          'C': "$f'(x) > 0$ für alle $x \\in (r; s)$",
+          'D': '$f$ hat im Intervall $(r; s)$ genau eine Wendestelle.',
+          'E': '$f$ hat im Intervall $(r; s)$ eine lokale Maximumstelle.',
+          'F': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine Wendestelle.',
+          'ca': "$f''(r) > 0$",
+          'cb': "$f''(s) < 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': "$f'(x) < 0$ für alle $x \\in (r; s)$",
+          'C': '$f(r) > f(s)$',
+          'D': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+          'E': '$f$ hat im Intervall $(r; s)$ eine lokale Maximumstelle.',
+          'F': '$f$ ist im Intervall $(r; s)$ linksgekrümmt.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(p) > 0$",
+          'cb': "$f''(q) > 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f$ ist im Intervall $(p; q)$ linksgekrümmt.',
+          'C': '$f(p) = f(q)$',
+          'D': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+          'E': "$f'(x) < 0$ für alle $x \\in (p; q)$",
+          'F': '$f$ hat im Intervall $(p; q)$ eine lokale Minimumstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(p) < 0$",
+          'cb': "$f''(q) < 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f(p) = f(q)$',
+          'C': "$f'(x) > 0$ für alle $x \\in (p; q)$",
+          'D': '$f$ hat im Intervall $(p; q)$ genau eine Wendestelle.',
+          'E': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+          'F': '$f$ hat im Intervall $(p; q)$ eine lokale Maximumstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine Wendestelle.',
+          'ca': "$f''(a) < 0$",
+          'cb': "$f''(b) > 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ ist im Intervall $(a; b)$ rechtsgekrümmt.',
+          'C': '$f$ hat im Intervall $(a; b)$ eine lokale Minimumstelle.',
+          'D': "$f'(x) > 0$ für alle $x \\in (a; b)$",
+          'E': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+          'F': "$f''(x) < 0$ für alle $x \\in (a; b)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine Wendestelle.',
+          'ca': "$f''(u) > 0$",
+          'cb': "$f''(v) < 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f$ ist im Intervall $(u; v)$ linksgekrümmt.',
+          'C': '$f$ hat im Intervall $(u; v)$ eine lokale Maximumstelle.',
+          'D': '$f(u) > f(v)$',
+          'E': "$f'(x) < 0$ für alle $x \\in (u; v)$",
+          'F': '$f$ hat im Intervall $(u; v)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine Wendestelle.',
+          'ca': "$f''(a) > 0$",
+          'cb': "$f''(b) < 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f(a) > f(b)$',
+          'C': '$f$ hat im Intervall $(a; b)$ eine lokale Maximumstelle.',
+          'D': '$f$ ist im Intervall $(a; b)$ linksgekrümmt.',
+          'E': "$f'(x) < 0$ für alle $x \\in (a; b)$",
+          'F': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine Wendestelle.',
+          'ca': "$f''(u) > 0$",
+          'cb': "$f''(v) < 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f$ hat im Intervall $(u; v)$ eine Nullstelle.',
+          'C': "$f'(x) < 0$ für alle $x \\in (u; v)$",
+          'D': '$f$ hat im Intervall $(u; v)$ eine lokale Maximumstelle.',
+          'E': '$f(u) > f(v)$',
+          'F': '$f$ ist im Intervall $(u; v)$ linksgekrümmt.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(p) < 0$",
+          'cb': "$f''(q) < 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f$ hat im Intervall $(p; q)$ genau eine Wendestelle.',
+          'C': '$f$ ist im Intervall $(p; q)$ rechtsgekrümmt.',
+          'D': '$f$ hat im Intervall $(p; q)$ eine lokale Maximumstelle.',
+          'E': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+          'F': '$f(p) = f(q)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine Wendestelle.',
+          'ca': "$f''(r) > 0$",
+          'cb': "$f''(s) < 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': '$f(r) > f(s)$',
+          'C': '$f$ hat im Intervall $(r; s)$ eine lokale Maximumstelle.',
+          'D': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+          'E': '$f$ ist im Intervall $(r; s)$ linksgekrümmt.',
+          'F': "$f''(x) > 0$ für alle $x \\in (r; s)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine Wendestelle.',
+          'ca': "$f''(r) < 0$",
+          'cb': "$f''(s) > 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': "$f''(x) < 0$ für alle $x \\in (r; s)$",
+          'C': '$f(r) < f(s)$',
+          'D': "$f'(x) > 0$ für alle $x \\in (r; s)$",
+          'E': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+          'F': '$f$ ist im Intervall $(r; s)$ rechtsgekrümmt.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(r) > 0$",
+          'cb': "$f''(s) > 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': '$f$ hat im Intervall $(r; s)$ eine lokale Minimumstelle.',
+          'C': '$f$ hat im Intervall $(r; s)$ genau eine Wendestelle.',
+          'D': '$f$ ist im Intervall $(r; s)$ linksgekrümmt.',
+          'E': '$f(r) = f(s)$',
+          'F': '$f$ hat im Intervall $(r; s)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine Wendestelle.',
+          'ca': "$f''(u) < 0$",
+          'cb': "$f''(v) > 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f$ ist im Intervall $(u; v)$ rechtsgekrümmt.',
+          'C': '$f$ hat im Intervall $(u; v)$ eine lokale Minimumstelle.',
+          'D': '$f$ hat im Intervall $(u; v)$ eine Nullstelle.',
+          'E': "$f''(x) < 0$ für alle $x \\in (u; v)$",
+          'F': '$f(u) < f(v)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine Wendestelle.',
+          'ca': "$f''(c) < 0$",
+          'cb': "$f''(d) > 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+          'C': '$f$ ist im Intervall $(c; d)$ rechtsgekrümmt.',
+          'D': "$f''(x) < 0$ für alle $x \\in (c; d)$",
+          'E': '$f(c) < f(d)$',
+          'F': "$f'(x) > 0$ für alle $x \\in (c; d)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(a; b)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(a) > 0$",
+          'cb': "$f''(b) > 0$",
+          'A_': 'a',
+          'B_': 'b',
+          'B': '$f$ hat im Intervall $(a; b)$ genau eine Wendestelle.',
+          'C': '$f$ hat im Intervall $(a; b)$ eine lokale Minimumstelle.',
+          'D': '$f$ ist im Intervall $(a; b)$ linksgekrümmt.',
+          'E': "$f'(x) < 0$ für alle $x \\in (a; b)$",
+          'F': '$f$ hat im Intervall $(a; b)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine lokale Minimumstelle.',
+          'ca': "$f''(c) < 0$",
+          'cb': "$f''(d) < 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': "$f'(x) > 0$ für alle $x \\in (c; d)$",
+          'C': '$f$ hat im Intervall $(c; d)$ genau eine Wendestelle.',
+          'D': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+          'E': '$f(c) = f(d)$',
+          'F': '$f$ hat im Intervall $(c; d)$ eine lokale Maximumstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine Wendestelle.',
+          'ca': "$f''(p) > 0$",
+          'cb': "$f''(q) < 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f$ hat im Intervall $(p; q)$ eine lokale Maximumstelle.',
+          'C': '$f(p) > f(q)$',
+          'D': "$f''(x) > 0$ für alle $x \\in (p; q)$",
+          'E': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+          'F': '$f$ ist im Intervall $(p; q)$ linksgekrümmt.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine Wendestelle.',
+          'ca': "$f''(p) < 0$",
+          'cb': "$f''(q) > 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f$ ist im Intervall $(p; q)$ rechtsgekrümmt.',
+          'C': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+          'D': "$f''(x) < 0$ für alle $x \\in (p; q)$",
+          'E': "$f'(x) > 0$ für alle $x \\in (p; q)$",
+          'F': '$f(p) < f(q)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine Wendestelle.',
+          'ca': "$f''(p) < 0$",
+          'cb': "$f''(q) > 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': "$f''(x) < 0$ für alle $x \\in (p; q)$",
+          'C': '$f$ ist im Intervall $(p; q)$ rechtsgekrümmt.',
+          'D': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+          'E': "$f'(x) > 0$ für alle $x \\in (p; q)$",
+          'F': '$f$ hat im Intervall $(p; q)$ eine lokale Minimumstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(r; s)$ mindestens eine Wendestelle.',
+          'ca': "$f''(r) < 0$",
+          'cb': "$f''(s) > 0$",
+          'A_': 'r',
+          'B_': 's',
+          'B': "$f''(x) < 0$ für alle $x \\in (r; s)$",
+          'C': '$f$ ist im Intervall $(r; s)$ rechtsgekrümmt.',
+          'D': '$f$ hat im Intervall $(r; s)$ eine lokale Minimumstelle.',
+          'E': "$f'(x) > 0$ für alle $x \\in (r; s)$",
+          'F': '$f(r) < f(s)$',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine Wendestelle.',
+          'ca': "$f''(c) > 0$",
+          'cb': "$f''(d) < 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+          'C': '$f$ hat im Intervall $(c; d)$ eine lokale Maximumstelle.',
+          'D': '$f(c) > f(d)$',
+          'E': "$f''(x) > 0$ für alle $x \\in (c; d)$",
+          'F': "$f'(x) < 0$ für alle $x \\in (c; d)$",
+        }
+      - {
+          'A': '$f$ hat im Intervall $(u; v)$ mindestens eine lokale Maximumstelle.',
+          'ca': "$f''(u) > 0$",
+          'cb': "$f''(v) > 0$",
+          'A_': 'u',
+          'B_': 'v',
+          'B': '$f$ hat im Intervall $(u; v)$ eine lokale Minimumstelle.',
+          'C': '$f$ hat im Intervall $(u; v)$ genau eine Wendestelle.',
+          'D': '$f(u) = f(v)$',
+          'E': '$f$ ist im Intervall $(u; v)$ linksgekrümmt.',
+          'F': '$f$ hat im Intervall $(u; v)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(c; d)$ mindestens eine Wendestelle.',
+          'ca': "$f''(c) > 0$",
+          'cb': "$f''(d) < 0$",
+          'A_': 'c',
+          'B_': 'd',
+          'B': "$f''(x) > 0$ für alle $x \\in (c; d)$",
+          'C': '$f$ hat im Intervall $(c; d)$ eine lokale Maximumstelle.',
+          'D': '$f$ ist im Intervall $(c; d)$ linksgekrümmt.',
+          'E': "$f'(x) < 0$ für alle $x \\in (c; d)$",
+          'F': '$f$ hat im Intervall $(c; d)$ eine Nullstelle.',
+        }
+      - {
+          'A': '$f$ hat im Intervall $(p; q)$ mindestens eine Wendestelle.',
+          'ca': "$f''(p) > 0$",
+          'cb': "$f''(q) < 0$",
+          'A_': 'p',
+          'B_': 'q',
+          'B': '$f$ hat im Intervall $(p; q)$ eine lokale Maximumstelle.',
+          'C': "$f'(x) < 0$ für alle $x \\in (p; q)$",
+          'D': "$f''(x) > 0$ für alle $x \\in (p; q)$",
+          'E': '$f$ ist im Intervall $(p; q)$ linksgekrümmt.',
+          'F': '$f$ hat im Intervall $(p; q)$ eine Nullstelle.',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 3.3
+    prompt: |-
+      Für eine Polynomfunktion $f$ und zwei Stellen $[[o.A_]] < [[o.B_]]$ gilt:
+
+      $f'([[o.A_]]) = 0$, [[o.ca]], $f'([[o.B_]]) = 0$, [[o.cb]].
+
+      Kreuzen Sie die Aussage an, die auf jeden Fall zutrifft.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+        - { id: E, text: '[[o.E]]' }
+        - { id: F, text: '[[o.F]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Deuten Sie die Bedingungen als lokale Maximum- bzw. Minimumstellen und überlegen Sie, was dazwischen passieren muss.'
+    solution: 'Die Bedingungen beschreiben an beiden Stellen lokale Extremstellen. Zwischen zwei gleichartigen Extremstellen muss eine Extremstelle der anderen Art liegen; zwischen einer Maximum- und einer Minimumstelle wechselt die Krümmung, es gibt also eine Wendestelle. Alle anderen Aussagen müssen nicht gelten.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Eigenschaften einer Polynomfunktion (zwei Extremstellen)“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_dr17a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

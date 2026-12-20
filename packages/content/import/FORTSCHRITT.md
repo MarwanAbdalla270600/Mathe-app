@@ -4,13 +4,13 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 274 übernommen · 941 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 294 übernommen · 921 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |          0 |    77 |
-| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |          2 |    66 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         22 |    46 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |          0 |    14 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
@@ -207,29 +207,29 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### T
 
 - [x] S. 6: Regeln des Differenzierens a) → srdp-an-regeln-des-differenzierens
-- [ ] S. 6: Erste Ableitung a)
-- [ ] S. 6: Ableitungsregeln a)
+- [x] S. 6: Erste Ableitung a) → srdp-an-erste-ableitung-kettenregel-formel
+- [x] S. 6: Ableitungsregeln a) → srdp-an-ableitungsregeln-aussagen
 - [x] S. 7: Differenzieren a) → srdp-an-differenzieren-summenregel
 - [ ] S. 7: Graphen von Ableitungsfunktionen a)
-- [ ] S. 8: Eigenschaften einer Polynomfunktion a)
-- [ ] S. 9: Kurvenverlauf a)
-- [ ] S. 10: Polynomfunktion a)
-- [ ] S. 10: Funktionseigenschaften a)
-- [ ] S. 11: Ableitungen a)
-- [ ] S. 12: Traubensaft a)
-- [ ] S. 12: Monotonie- und Krümmungsverhalten a)
-- [ ] S. 13: Polynomfunktion dritten Grades a)
-- [ ] S. 13: Ableitungs- und Stammfunktion a)
-- [ ] S. 14: Ableitungsfunktion einer Polynomfunktion dritten Grades a)
-- [ ] S. 15: Zweite Ableitung a)
-- [ ] S. 15: Spezielle Polynomfunktionen vierten Grades a)
-- [ ] S. 16: Punkte auf einem Graphen a)
-- [ ] S. 17: Eigenschaften einer Polynomfunktion a)
-- [ ] S. 17: Graph einer Ableitungsfunktion a)
-- [ ] S. 18: Polynomfunktion dritten Grades a)
-- [ ] S. 18: Eigenschaften von quadratischen Funktionen a)
+- [x] S. 8: Eigenschaften einer Polynomfunktion a) → srdp-an-polynomfunktion-bedingung-und-folgerung
+- [x] S. 9: Kurvenverlauf a) → srdp-an-kurvenverlauf-vorzeichen-ableitungen
+- [x] S. 10: Polynomfunktion a) → srdp-an-polynomfunktion-vierten-grades-ableitungsaussagen
+- [x] S. 10: Funktionseigenschaften a) → srdp-an-funktionseigenschaften-aus-ableitungsgraph
+- [x] S. 11: Ableitungen a) → srdp-an-ableitungen-an-markanten-stellen
+- [x] S. 12: Traubensaft a) → srdp-an-traubensaft-monotonie-kruemmung
+- [x] S. 12: Monotonie- und Krümmungsverhalten a) → srdp-an-monotonie-und-kruemmungsverhalten-vorzeichenwechsel
+- [x] S. 13: Polynomfunktion dritten Grades a) → srdp-an-polynomfunktion-dritten-grades-tiefpunkt-hochpunkt
+- [x] S. 13: Ableitungs- und Stammfunktion a) → srdp-an-ableitungs-und-stammfunktion-lueckentext
+- [x] S. 14: Ableitungsfunktion einer Polynomfunktion dritten Grades a) → srdp-an-ableitungsfunktion-polynom-dritten-grades-extremstellen
+- [x] S. 15: Zweite Ableitung a) → srdp-an-zweite-ableitung-gerade-aussagen
+- [x] S. 15: Spezielle Polynomfunktionen vierten Grades a) → srdp-an-spezielle-polynomfunktion-vierten-grades-wendestellen-gleichung
+- [x] S. 16: Punkte auf einem Graphen a) → srdp-an-punkte-auf-einem-graphen-ableitungsvorzeichen
+- [x] S. 17: Eigenschaften einer Polynomfunktion a) → srdp-an-eigenschaften-polynomfunktion-zwei-extremstellen
+- [x] S. 17: Graph einer Ableitungsfunktion a) → srdp-an-graph-einer-ableitungsfunktion-aussagen-ueber-f
+- [x] S. 18: Polynomfunktion dritten Grades a) → srdp-an-polynomfunktion-dritten-grades-stelle-null
+- [x] S. 18: Eigenschaften von quadratischen Funktionen a) → srdp-an-quadratische-funktionen-gleiche-ableitung
 - [ ] S. 19: Ableitungen zweier Funktionen a)
-- [ ] S. 20: Ableitungsfunktion a)
+- [x] S. 20: Ableitungsfunktion a) → srdp-an-ableitungsfunktion-vierten-grades-sattelpunkt
 
 ### ★
 
