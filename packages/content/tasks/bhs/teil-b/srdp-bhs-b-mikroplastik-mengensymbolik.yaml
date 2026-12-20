@@ -1,0 +1,481 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-b-mikroplastik-mengensymbolik
+version: 1
+status: review
+title: Mikroplastik
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_691
+  - mengen
+  - venn-diagramm
+  - mengensymbolik
+parameters:
+  o:
+    pick:
+      - {
+          'd1': 'die Polystyrol enthalten oder Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'e2': "G \\setminus (E \\cup P \\cup S)",
+          'g1a': "$(S \\cup E) \\setminus P$",
+          'g1b': "$E \\setminus (P \\cup S)$",
+          'g1c': "$S \\setminus (E \\cap P)$",
+          'g2a': 'die weder Polyethylen enthalten noch Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die Polypropylen enthalten, aber weder Polystyrol enthalten noch Polyethylen enthalten',
+          'g2c': 'die Polystyrol enthalten und Polyethylen enthalten, aber nicht Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die weder Polyethylen enthalten noch Polystyrol enthalten noch Polypropylen enthalten',
+          'e2': "P \\setminus E",
+          'g1a': "$G \\setminus (E \\cup S \\cup P)$",
+          'g1b': "$(S \\cup E) \\setminus P$",
+          'g1c': "$P \\setminus (S \\cap E)$",
+          'g2a': 'die Polypropylen enthalten, aber nicht Polyethylen enthalten',
+          'g2b': 'die weder Polystyrol enthalten noch Polyethylen enthalten noch Polypropylen enthalten',
+          'g2c': 'die Polypropylen enthalten, aber weder Polyethylen enthalten noch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, aber weder Polystyrol enthalten noch Polyethylen enthalten',
+          'e2': "(P \\cup E) \\setminus S",
+          'g1a': "$P \\setminus (S \\cup E)$",
+          'g1b': "$E \\cap P$",
+          'g1c': "$(E \\cup P) \\setminus S$",
+          'g2a': 'die Polypropylen enthalten oder Polyethylen enthalten, aber nicht Polystyrol enthalten',
+          'g2b': 'die Polystyrol enthalten, aber nicht sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+          'g2c': 'die weder Polystyrol enthalten noch Polyethylen enthalten noch Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten und Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'e2': "E \\setminus (S \\cap P)",
+          'g1a': "$(S \\cap E) \\setminus P$",
+          'g1b': "$(E \\cup P) \\setminus S$",
+          'g1c': "$E \\cap P \\cap S$",
+          'g2a': 'die Polyethylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2b': 'die Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'g2c': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'e2': "(S \\cup E) \\setminus P",
+          'g1a': "$S \\setminus P$",
+          'g1b': "$(P \\cap E) \\setminus S$",
+          'g1c': "$P \\setminus (S \\cup E)$",
+          'g2a': 'die Polystyrol enthalten oder Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'g2b': 'die Polypropylen enthalten oder Polyethylen enthalten, aber nicht Polystyrol enthalten',
+          'g2c': 'die Polyethylen enthalten, aber weder Polystyrol enthalten noch Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten oder Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'e2': "E \\cap S \\cap P",
+          'g1a': "$(S \\cup E) \\setminus P$",
+          'g1b': "$S \\setminus (E \\cup P)$",
+          'g1c': "$(E \\cup P) \\setminus S$",
+          'g2a': 'die Polyethylen enthalten, Polystyrol enthalten und Polypropylen enthalten',
+          'g2b': 'die Polystyrol enthalten und Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'g2c': 'die Polystyrol enthalten, aber nicht Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'e2': "P \\setminus (E \\cup S)",
+          'g1a': "$S \\cap P$",
+          'g1b': "$S \\cap P \\cap E$",
+          'g1c': "$S \\setminus (P \\cap E)$",
+          'g2a': 'die Polypropylen enthalten, aber weder Polyethylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die Polyethylen enthalten oder Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2c': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+          'e2': "E \\setminus (P \\cap S)",
+          'g1a': "$S \\cap E$",
+          'g1b': "$G \\setminus (S \\cup P \\cup E)$",
+          'g1c': "$(S \\cap P) \\setminus E$",
+          'g2a': 'die Polyethylen enthalten, aber nicht sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+          'g2b': 'die sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+          'g2c': 'die Polypropylen enthalten oder Polyethylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten und Polyethylen enthalten, aber nicht Polystyrol enthalten',
+          'e2': "P \\setminus (S \\cap E)",
+          'g1a': "$(P \\cap E) \\setminus S$",
+          'g1b': "$E \\setminus (P \\cup S)$",
+          'g1c': "$(P \\cup S) \\setminus E$",
+          'g2a': 'die Polypropylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+          'g2b': 'die Polyethylen enthalten, Polypropylen enthalten und Polystyrol enthalten',
+          'g2c': 'die weder Polyethylen enthalten noch Polypropylen enthalten noch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten oder Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'e2': "S \\cap E",
+          'g1a': "$(S \\cup E) \\setminus P$",
+          'g1b': "$E \\cap S$",
+          'g1c': "$P \\cap E$",
+          'g2a': 'die sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+          'g2b': 'die Polystyrol enthalten, aber weder Polypropylen enthalten noch Polyethylen enthalten',
+          'g2c': 'die Polystyrol enthalten, Polypropylen enthalten und Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+          'e2': "(E \\cup S) \\setminus P",
+          'g1a': "$E \\cap S$",
+          'g1b': "$(P \\cup S) \\setminus E$",
+          'g1c': "$S \\setminus (P \\cap E)$",
+          'g2a': 'die Polyethylen enthalten oder Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2b': 'die Polypropylen enthalten, aber weder Polystyrol enthalten noch Polyethylen enthalten',
+          'g2c': 'die sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, aber nicht sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+          'e2': "E \\setminus (P \\cup S)",
+          'g1a': "$P \\setminus (E \\cap S)$",
+          'g1b': "$E \\setminus (P \\cup S)$",
+          'g1c': "$S \\cap P \\cap E$",
+          'g2a': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die Polypropylen enthalten, aber nicht sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+          'g2c': 'die Polystyrol enthalten, aber weder Polyethylen enthalten noch Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten, aber weder Polyethylen enthalten noch Polypropylen enthalten',
+          'e2': "P \\setminus (E \\cap S)",
+          'g1a': "$S \\setminus (E \\cup P)$",
+          'g1b': "$E \\setminus (S \\cup P)$",
+          'g1c': "$G \\setminus (E \\cup S \\cup P)$",
+          'g2a': 'die Polypropylen enthalten, aber nicht sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+          'g2b': 'die Polyethylen enthalten und Polypropylen enthalten, aber nicht Polystyrol enthalten',
+          'g2c': 'die sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polyethylen enthalten oder Polypropylen enthalten, aber nicht Polystyrol enthalten',
+          'e2': "E \\setminus (P \\cap S)",
+          'g1a': "$(E \\cup P) \\setminus S$",
+          'g1b': "$E \\cap P \\cap S$",
+          'g1c': "$G \\setminus (P \\cup S \\cup E)$",
+          'g2a': 'die Polyethylen enthalten, aber nicht sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+          'g2b': 'die Polypropylen enthalten, aber weder Polyethylen enthalten noch Polystyrol enthalten',
+          'g2c': 'die Polystyrol enthalten und Polyethylen enthalten, aber nicht Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die weder Polyethylen enthalten noch Polystyrol enthalten noch Polypropylen enthalten',
+          'e2': "E \\cap S \\cap P",
+          'g1a': "$G \\setminus (E \\cup S \\cup P)$",
+          'g1b': "$S \\cap E$",
+          'g1c': "$E \\cap P \\cap S$",
+          'g2a': 'die Polyethylen enthalten, Polystyrol enthalten und Polypropylen enthalten',
+          'g2b': 'die weder Polypropylen enthalten noch Polystyrol enthalten noch Polyethylen enthalten',
+          'g2c': 'die sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten, Polyethylen enthalten und Polypropylen enthalten',
+          'e2': "S \\setminus (E \\cup P)",
+          'g1a': "$S \\cap E \\cap P$",
+          'g1b': "$(P \\cap E) \\setminus S$",
+          'g1c': "$P \\setminus (E \\cap S)$",
+          'g2a': 'die Polystyrol enthalten, aber weder Polyethylen enthalten noch Polypropylen enthalten',
+          'g2b': 'die Polystyrol enthalten, Polyethylen enthalten und Polypropylen enthalten',
+          'g2c': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die weder Polypropylen enthalten noch Polystyrol enthalten noch Polyethylen enthalten',
+          'e2': "S \\setminus (E \\cap P)",
+          'g1a': "$G \\setminus (P \\cup S \\cup E)$",
+          'g1b': "$S \\setminus (E \\cap P)$",
+          'g1c': "$E \\setminus S$",
+          'g2a': 'die Polystyrol enthalten, aber nicht sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+          'g2b': 'die Polystyrol enthalten und Polypropylen enthalten, aber nicht Polyethylen enthalten',
+          'g2c': 'die Polystyrol enthalten, aber nicht Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, aber weder Polyethylen enthalten noch Polystyrol enthalten',
+          'e2': "G \\setminus (P \\cup S \\cup E)",
+          'g1a': "$P \\setminus (E \\cup S)$",
+          'g1b': "$P \\cap E \\cap S$",
+          'g1c': "$S \\cap P$",
+          'g2a': 'die weder Polypropylen enthalten noch Polystyrol enthalten noch Polyethylen enthalten',
+          'g2b': 'die Polyethylen enthalten, Polystyrol enthalten und Polypropylen enthalten',
+          'g2c': 'die Polypropylen enthalten und Polyethylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polyethylen enthalten, aber nicht sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+          'e2': "P \\cap E",
+          'g1a': "$E \\setminus (P \\cap S)$",
+          'g1b': "$S \\cap E$",
+          'g1c': "$S \\setminus E$",
+          'g2a': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+          'g2b': 'die Polystyrol enthalten, aber weder Polyethylen enthalten noch Polypropylen enthalten',
+          'g2c': 'die Polyethylen enthalten, Polystyrol enthalten und Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten, aber nicht Polyethylen enthalten',
+          'e2': "(E \\cap S) \\setminus P",
+          'g1a': "$S \\setminus E$",
+          'g1b': "$E \\setminus (P \\cap S)$",
+          'g1c': "$S \\cap E$",
+          'g2a': 'die Polyethylen enthalten und Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2b': 'die Polypropylen enthalten, aber weder Polystyrol enthalten noch Polyethylen enthalten',
+          'g2c': 'die Polypropylen enthalten und Polyethylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten oder Polystyrol enthalten, aber nicht Polyethylen enthalten',
+          'e2': "P \\cap E \\cap S",
+          'g1a': "$(P \\cup S) \\setminus E$",
+          'g1b': "$G \\setminus (E \\cup P \\cup S)$",
+          'g1c': "$S \\setminus (E \\cap P)$",
+          'g2a': 'die Polypropylen enthalten, Polyethylen enthalten und Polystyrol enthalten',
+          'g2b': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+          'g2c': 'die Polystyrol enthalten und Polyethylen enthalten, aber nicht Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten oder Polyethylen enthalten, aber nicht Polystyrol enthalten',
+          'e2': "S \\cap P \\cap E",
+          'g1a': "$(P \\cup E) \\setminus S$",
+          'g1b': "$(E \\cap P) \\setminus S$",
+          'g1c': "$P \\setminus (E \\cup S)$",
+          'g2a': 'die Polystyrol enthalten, Polypropylen enthalten und Polyethylen enthalten',
+          'g2b': 'die sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2c': 'die Polypropylen enthalten, aber nicht sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten oder Polystyrol enthalten, aber nicht Polyethylen enthalten',
+          'e2': "P \\cap S \\cap E",
+          'g1a': "$(P \\cup S) \\setminus E$",
+          'g1b': "$E \\cap S \\cap P$",
+          'g1c': "$G \\setminus (E \\cup P \\cup S)$",
+          'g2a': 'die Polypropylen enthalten, Polystyrol enthalten und Polyethylen enthalten',
+          'g2b': 'die Polyethylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2c': 'die Polypropylen enthalten oder Polystyrol enthalten, aber nicht Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polyethylen enthalten, Polypropylen enthalten und Polystyrol enthalten',
+          'e2': "E \\setminus (P \\cup S)",
+          'g1a': "$E \\cap P \\cap S$",
+          'g1b': "$P \\cap S$",
+          'g1c': "$(P \\cup S) \\setminus E$",
+          'g2a': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die Polyethylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2c': 'die Polypropylen enthalten oder Polyethylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten, aber weder Polypropylen enthalten noch Polyethylen enthalten',
+          'e2': "E \\setminus (P \\cup S)",
+          'g1a': "$S \\setminus (P \\cup E)$",
+          'g1b': "$S \\setminus E$",
+          'g1c': "$(P \\cup E) \\setminus S$",
+          'g2a': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die Polystyrol enthalten oder Polypropylen enthalten, aber nicht Polyethylen enthalten',
+          'g2c': 'die Polypropylen enthalten, aber nicht sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten und Polypropylen enthalten, aber nicht Polyethylen enthalten',
+          'e2': "E \\setminus (P \\cup S)",
+          'g1a': "$(S \\cap P) \\setminus E$",
+          'g1b': "$G \\setminus (S \\cup E \\cup P)$",
+          'g1c': "$S \\setminus (E \\cap P)$",
+          'g2a': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+          'g2c': 'die Polyethylen enthalten und Polypropylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, aber nicht Polystyrol enthalten',
+          'e2': "E \\cap S",
+          'g1a': "$P \\setminus S$",
+          'g1b': "$E \\setminus S$",
+          'g1c': "$P \\cap S$",
+          'g2a': 'die sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+          'g2b': 'die Polypropylen enthalten, aber weder Polyethylen enthalten noch Polystyrol enthalten',
+          'g2c': 'die sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten, aber nicht sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+          'e2': "E \\setminus (P \\cup S)",
+          'g1a': "$S \\setminus (P \\cap E)$",
+          'g1b': "$P \\setminus (E \\cup S)$",
+          'g1c': "$(P \\cap S) \\setminus E$",
+          'g2a': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+          'g2c': 'die Polyethylen enthalten, aber nicht sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, aber nicht Polystyrol enthalten',
+          'e2': "S \\cap P",
+          'g1a': "$P \\setminus S$",
+          'g1b': "$(E \\cup P) \\setminus S$",
+          'g1c': "$P \\setminus E$",
+          'g2a': 'die sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2b': 'die Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'g2c': 'die Polypropylen enthalten, aber nicht Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'e2': "(P \\cap S) \\setminus E",
+          'g1a': "$E \\setminus (P \\cup S)$",
+          'g1b': "$S \\setminus (P \\cap E)$",
+          'g1c': "$P \\setminus S$",
+          'g2a': 'die Polypropylen enthalten und Polystyrol enthalten, aber nicht Polyethylen enthalten',
+          'g2b': 'die Polyethylen enthalten oder Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2c': 'die sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+        }
+      - {
+          'd1': 'die weder Polypropylen enthalten noch Polyethylen enthalten noch Polystyrol enthalten',
+          'e2': "S \\setminus P",
+          'g1a': "$G \\setminus (P \\cup E \\cup S)$",
+          'g1b': "$(E \\cup S) \\setminus P$",
+          'g1c': "$S \\cap P \\cap E$",
+          'g2a': 'die Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2b': 'die Polyethylen enthalten, Polystyrol enthalten und Polypropylen enthalten',
+          'g2c': 'die Polyethylen enthalten, aber nicht sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die weder Polyethylen enthalten noch Polypropylen enthalten noch Polystyrol enthalten',
+          'e2': "(S \\cup P) \\setminus E",
+          'g1a': "$G \\setminus (E \\cup P \\cup S)$",
+          'g1b': "$(P \\cup E) \\setminus S$",
+          'g1c': "$S \\setminus (E \\cup P)$",
+          'g2a': 'die Polystyrol enthalten oder Polypropylen enthalten, aber nicht Polyethylen enthalten',
+          'g2b': 'die Polyethylen enthalten oder Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2c': 'die weder Polystyrol enthalten noch Polypropylen enthalten noch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die weder Polypropylen enthalten noch Polyethylen enthalten noch Polystyrol enthalten',
+          'e2': "E \\setminus (P \\cup S)",
+          'g1a': "$G \\setminus (P \\cup E \\cup S)$",
+          'g1b': "$P \\cap S$",
+          'g1c': "$S \\setminus E$",
+          'g2a': 'die Polyethylen enthalten, aber weder Polypropylen enthalten noch Polystyrol enthalten',
+          'g2b': 'die Polyethylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2c': 'die sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'e2': "(P \\cap S) \\setminus E",
+          'g1a': "$S \\cap P$",
+          'g1b': "$(S \\cup E) \\setminus P$",
+          'g1c': "$S \\setminus (P \\cup E)$",
+          'g2a': 'die Polypropylen enthalten und Polystyrol enthalten, aber nicht Polyethylen enthalten',
+          'g2b': 'die Polyethylen enthalten, Polypropylen enthalten und Polystyrol enthalten',
+          'g2c': 'die Polystyrol enthalten oder Polypropylen enthalten, aber nicht Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die weder Polyethylen enthalten noch Polystyrol enthalten noch Polypropylen enthalten',
+          'e2': "S \\setminus (E \\cap P)",
+          'g1a': "$G \\setminus (E \\cup S \\cup P)$",
+          'g1b': "$S \\setminus (E \\cap P)$",
+          'g1c': "$S \\cap E$",
+          'g2a': 'die Polystyrol enthalten, aber nicht sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+          'g2b': 'die Polypropylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+          'g2c': 'die sowohl Polystyrol enthalten als auch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polyethylen enthalten, aber weder Polystyrol enthalten noch Polypropylen enthalten',
+          'e2': "E \\cap S",
+          'g1a': "$E \\setminus (S \\cup P)$",
+          'g1b': "$P \\cap E$",
+          'g1c': "$S \\cap P \\cap E$",
+          'g2a': 'die sowohl Polyethylen enthalten als auch Polystyrol enthalten',
+          'g2b': 'die Polystyrol enthalten, aber nicht sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+          'g2c': 'die Polyethylen enthalten oder Polypropylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten oder Polyethylen enthalten, aber nicht Polystyrol enthalten',
+          'e2': "E \\setminus (P \\cap S)",
+          'g1a': "$(P \\cup E) \\setminus S$",
+          'g1b': "$P \\cap E \\cap S$",
+          'g1c': "$G \\setminus (S \\cup P \\cup E)$",
+          'g2a': 'die Polyethylen enthalten, aber nicht sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+          'g2b': 'die Polyethylen enthalten oder Polypropylen enthalten, aber nicht Polystyrol enthalten',
+          'g2c': 'die sowohl Polypropylen enthalten als auch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, Polyethylen enthalten und Polystyrol enthalten',
+          'e2': "E \\setminus P",
+          'g1a': "$P \\cap E \\cap S$",
+          'g1b': "$(E \\cup S) \\setminus P$",
+          'g1c': "$S \\setminus P$",
+          'g2a': 'die Polyethylen enthalten, aber nicht Polypropylen enthalten',
+          'g2b': 'die sowohl Polypropylen enthalten als auch Polystyrol enthalten',
+          'g2c': 'die weder Polystyrol enthalten noch Polypropylen enthalten noch Polyethylen enthalten',
+        }
+      - {
+          'd1': 'die Polystyrol enthalten oder Polypropylen enthalten, aber nicht Polyethylen enthalten',
+          'e2': "(E \\cup S) \\setminus P",
+          'g1a': "$(S \\cup P) \\setminus E$",
+          'g1b': "$E \\cap P$",
+          'g1c': "$P \\cap E \\cap S$",
+          'g2a': 'die Polyethylen enthalten oder Polystyrol enthalten, aber nicht Polypropylen enthalten',
+          'g2b': 'die Polyethylen enthalten, aber nicht sowohl Polystyrol enthalten als auch Polypropylen enthalten',
+          'g2c': 'die Polyethylen enthalten oder Polypropylen enthalten, aber nicht Polystyrol enthalten',
+        }
+      - {
+          'd1': 'die Polypropylen enthalten, aber weder Polyethylen enthalten noch Polystyrol enthalten',
+          'e2': "E \\cap P",
+          'g1a': "$P \\setminus (E \\cup S)$",
+          'g1b': "$P \\cap S \\cap E$",
+          'g1c': "$E \\setminus (P \\cup S)$",
+          'g2a': 'die sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+          'g2b': 'die Polypropylen enthalten, aber weder Polystyrol enthalten noch Polyethylen enthalten',
+          'g2c': 'die Polystyrol enthalten, aber nicht sowohl Polyethylen enthalten als auch Polypropylen enthalten',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - B-BAFEP 1.2
+    prompt: |-
+      In einer Studie wurden Proben von Meerwasser auf die 3 Plastiksorten Polyethylen, Polypropylen und Polystyrol hin untersucht.
+
+      $G$ … Menge aller untersuchten Proben
+      $E$ … Menge aller Proben, die Polyethylen enthalten
+      $P$ … Menge aller Proben, die Polypropylen enthalten
+      $S$ … Menge aller Proben, die Polystyrol enthalten
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Die Menge aller Proben, [[o.d1]], wird durch **(1)** beschrieben; die Menge $[[o.e2]]$ ist die Menge aller Proben, **(2)**.
+    figures:
+      - kind: diagram
+        xRange: [-1.6, 1.6]
+        yRange: [-1.35, 1.5]
+        elements:
+          - { type: polygon, points: [[-1.55, -1.3], [1.55, -1.3], [1.55, 1.45], [-1.55, 1.45]] }
+          - { type: circle, center: [-0.5, -0.3], r: 0.75 }
+          - { type: circle, center: [0, 0.5], r: 0.75 }
+          - { type: circle, center: [0.5, -0.3], r: 0.75 }
+          - { type: text, at: [-1.35, 0.3], text: 'E' }
+          - { type: text, at: [0.6, 1.25], text: 'P' }
+          - { type: text, at: [1.35, 0.3], text: 'S' }
+          - { type: text, at: [-1.4000000000000001, 1.3], text: 'G' }
+        description: 'Venn-Diagramm der Mengen E, P, S in der Grundmenge G'
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - '$\cap$ bedeutet „und“ (sowohl … als auch), $\cup$ „oder“, $\setminus$ „ohne“ (aber nicht).'
+    solution: 'Die beschriebene Menge ist [[o.g1a]]. $[[o.e2]]$ enthält alle Proben, [[o.g2a]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_691 „Mikroplastik“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,481 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-b-wohnungssuche-kriterien-venn
+version: 1
+status: review
+title: Wohnungen (3)
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_621
+  - mengen
+  - venn-diagramm
+  - mengensymbolik
+parameters:
+  o:
+    pick:
+      - {
+          'd1': 'die zwei Schlafzimmer haben oder einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "F \\setminus (S \\cap G)",
+          'g1a': "$(S \\cup G) \\setminus F$",
+          'g1b': "$G \\cap S$",
+          'g1c': "$(S \\cap F) \\setminus G$",
+          'g2a': 'die ein Fenster im Badezimmer haben, aber nicht sowohl zwei Schlafzimmer haben als auch einen Garten haben',
+          'g2b': 'die weder zwei Schlafzimmer haben noch einen Garten haben noch ein Fenster im Badezimmer haben',
+          'g2c': 'die einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+          'e2': "(S \\cap G) \\setminus F",
+          'g1a': "$G \\cap S$",
+          'g1b': "$(G \\cup S) \\setminus F$",
+          'g1c': "$G \\cap F$",
+          'g2a': 'die zwei Schlafzimmer haben und einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die weder einen Garten haben noch ein Fenster im Badezimmer haben noch zwei Schlafzimmer haben',
+          'g2c': 'die ein Fenster im Badezimmer haben oder einen Garten haben, aber nicht zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "S \\cap F",
+          'g1a': "$S \\setminus F$",
+          'g1b': "$G \\cap S \\cap F$",
+          'g1c': "$W \\setminus (G \\cup F \\cup S)$",
+          'g2a': 'die sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'g2b': 'die ein Fenster im Badezimmer haben und zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2c': 'die einen Garten haben oder zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben oder einen Garten haben, aber nicht zwei Schlafzimmer haben',
+          'e2': "G \\setminus S",
+          'g1a': "$(F \\cup G) \\setminus S$",
+          'g1b': "$G \\cap F$",
+          'g1c': "$(F \\cap S) \\setminus G$",
+          'g2a': 'die einen Garten haben, aber nicht zwei Schlafzimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben oder ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+          'g2c': 'die einen Garten haben, aber nicht sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber weder einen Garten haben noch ein Fenster im Badezimmer haben',
+          'e2': "W \\setminus (G \\cup S \\cup F)",
+          'g1a': "$S \\setminus (G \\cup F)$",
+          'g1b': "$W \\setminus (F \\cup S \\cup G)$",
+          'g1c': "$F \\cap S$",
+          'g2a': 'die weder einen Garten haben noch zwei Schlafzimmer haben noch ein Fenster im Badezimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2c': 'die zwei Schlafzimmer haben, einen Garten haben und ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber nicht sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+          'e2': "W \\setminus (G \\cup S \\cup F)",
+          'g1a': "$S \\setminus (G \\cap F)$",
+          'g1b': "$G \\setminus S$",
+          'g1c': "$S \\cap F \\cap G$",
+          'g2a': 'die weder einen Garten haben noch zwei Schlafzimmer haben noch ein Fenster im Badezimmer haben',
+          'g2b': 'die sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'g2c': 'die einen Garten haben, aber nicht sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben, aber nicht sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'e2': "W \\setminus (S \\cup G \\cup F)",
+          'g1a': "$G \\setminus (F \\cap S)$",
+          'g1b': "$S \\setminus F$",
+          'g1c': "$S \\setminus (G \\cup F)$",
+          'g2a': 'die weder zwei Schlafzimmer haben noch einen Garten haben noch ein Fenster im Badezimmer haben',
+          'g2b': 'die ein Fenster im Badezimmer haben und einen Garten haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die ein Fenster im Badezimmer haben oder einen Garten haben, aber nicht zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben, aber nicht sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'e2': "G \\cap S \\cap F",
+          'g1a': "$G \\setminus (S \\cap F)$",
+          'g1b': "$(F \\cap S) \\setminus G$",
+          'g1c': "$F \\setminus G$",
+          'g2a': 'die einen Garten haben, zwei Schlafzimmer haben und ein Fenster im Badezimmer haben',
+          'g2b': 'die ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+          'e2': "S \\setminus (F \\cup G)",
+          'g1a': "$G \\cap S$",
+          'g1b': "$F \\cap S \\cap G$",
+          'g1c': "$F \\cap G$",
+          'g2a': 'die zwei Schlafzimmer haben, aber weder ein Fenster im Badezimmer haben noch einen Garten haben',
+          'g2b': 'die ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+          'g2c': 'die sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben und ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'e2': "(G \\cup F) \\setminus S",
+          'g1a': "$(G \\cap F) \\setminus S$",
+          'g1b': "$G \\cap S$",
+          'g1c': "$(S \\cup F) \\setminus G$",
+          'g2a': 'die einen Garten haben oder ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'g2b': 'die einen Garten haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die weder ein Fenster im Badezimmer haben noch einen Garten haben noch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+          'e2': "(F \\cap S) \\setminus G",
+          'g1a': "$G \\cap S$",
+          'g1b': "$F \\setminus G$",
+          'g1c': "$S \\setminus (F \\cup G)$",
+          'g2a': 'die ein Fenster im Badezimmer haben und zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2b': 'die zwei Schlafzimmer haben, aber nicht sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+          'g2c': 'die einen Garten haben und ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben und einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "G \\setminus (S \\cap F)",
+          'g1a': "$(S \\cap G) \\setminus F$",
+          'g1b': "$W \\setminus (S \\cup F \\cup G)$",
+          'g1c': "$S \\setminus (G \\cup F)$",
+          'g2a': 'die einen Garten haben, aber nicht sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'g2b': 'die ein Fenster im Badezimmer haben, aber nicht sowohl zwei Schlafzimmer haben als auch einen Garten haben',
+          'g2c': 'die ein Fenster im Badezimmer haben oder zwei Schlafzimmer haben, aber nicht einen Garten haben',
+        }
+      - {
+          'd1': 'die einen Garten haben oder zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "S \\setminus (G \\cap F)",
+          'g1a': "$(G \\cup S) \\setminus F$",
+          'g1b': "$S \\setminus G$",
+          'g1c': "$S \\setminus F$",
+          'g2a': 'die zwei Schlafzimmer haben, aber nicht sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+          'g2b': 'die einen Garten haben, ein Fenster im Badezimmer haben und zwei Schlafzimmer haben',
+          'g2c': 'die weder zwei Schlafzimmer haben noch einen Garten haben noch ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben und einen Garten haben, aber nicht zwei Schlafzimmer haben',
+          'e2': "S \\cap F",
+          'g1a': "$(F \\cap G) \\setminus S$",
+          'g1b': "$(F \\cup S) \\setminus G$",
+          'g1c': "$S \\setminus (G \\cup F)$",
+          'g2a': 'die sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'g2b': 'die ein Fenster im Badezimmer haben und zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2c': 'die einen Garten haben oder zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die weder zwei Schlafzimmer haben noch einen Garten haben noch ein Fenster im Badezimmer haben',
+          'e2': "G \\cap F",
+          'g1a': "$W \\setminus (S \\cup G \\cup F)$",
+          'g1b': "$G \\cap S$",
+          'g1c': "$S \\cap F$",
+          'g2a': 'die sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben oder einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2c': 'die ein Fenster im Badezimmer haben und zwei Schlafzimmer haben, aber nicht einen Garten haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben, zwei Schlafzimmer haben und einen Garten haben',
+          'e2': "S \\setminus (F \\cup G)",
+          'g1a': "$F \\cap S \\cap G$",
+          'g1b': "$F \\setminus S$",
+          'g1c': "$G \\setminus (F \\cup S)$",
+          'g2a': 'die zwei Schlafzimmer haben, aber weder ein Fenster im Badezimmer haben noch einen Garten haben',
+          'g2b': 'die einen Garten haben, aber nicht sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben und einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "(G \\cup S) \\setminus F",
+          'g1a': "$(S \\cap G) \\setminus F$",
+          'g1b': "$S \\setminus (F \\cup G)$",
+          'g1c': "$S \\cap G$",
+          'g2a': 'die einen Garten haben oder zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben und einen Garten haben, aber nicht zwei Schlafzimmer haben',
+          'e2': "S \\setminus (F \\cup G)",
+          'g1a': "$(F \\cap G) \\setminus S$",
+          'g1b': "$S \\cap G \\cap F$",
+          'g1c': "$G \\cap S$",
+          'g2a': 'die zwei Schlafzimmer haben, aber weder ein Fenster im Badezimmer haben noch einen Garten haben',
+          'g2b': 'die weder zwei Schlafzimmer haben noch einen Garten haben noch ein Fenster im Badezimmer haben',
+          'g2c': 'die ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben, aber weder zwei Schlafzimmer haben noch einen Garten haben',
+          'e2': "S \\cap F",
+          'g1a': "$F \\setminus (S \\cup G)$",
+          'g1b': "$G \\setminus F$",
+          'g1c': "$(G \\cup F) \\setminus S$",
+          'g2a': 'die sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'g2b': 'die ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, einen Garten haben und ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'e2': "G \\setminus F",
+          'g1a': "$F \\setminus S$",
+          'g1b': "$G \\setminus (F \\cup S)$",
+          'g1c': "$W \\setminus (G \\cup S \\cup F)$",
+          'g2a': 'die einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die einen Garten haben und zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber weder einen Garten haben noch ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben und zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "G \\cap F \\cap S",
+          'g1a': "$(G \\cap S) \\setminus F$",
+          'g1b': "$(G \\cup F) \\setminus S$",
+          'g1c': "$(S \\cup G) \\setminus F$",
+          'g2a': 'die einen Garten haben, ein Fenster im Badezimmer haben und zwei Schlafzimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben, aber weder ein Fenster im Badezimmer haben noch einen Garten haben',
+          'g2c': 'die ein Fenster im Badezimmer haben, aber nicht sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'e2': "S \\setminus F",
+          'g1a': "$S \\setminus G$",
+          'g1b': "$W \\setminus (S \\cup F \\cup G)$",
+          'g1c': "$F \\setminus G$",
+          'g2a': 'die zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die weder einen Garten haben noch ein Fenster im Badezimmer haben noch zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben und einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "W \\setminus (G \\cup S \\cup F)",
+          'g1a': "$(S \\cap G) \\setminus F$",
+          'g1b': "$S \\setminus (G \\cap F)$",
+          'g1c': "$F \\setminus (G \\cap S)$",
+          'g2a': 'die weder einen Garten haben noch zwei Schlafzimmer haben noch ein Fenster im Badezimmer haben',
+          'g2b': 'die einen Garten haben und ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben oder ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+        }
+      - {
+          'd1': 'die einen Garten haben, aber nicht sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'e2': "S \\setminus G",
+          'g1a': "$G \\setminus (S \\cap F)$",
+          'g1b': "$G \\cap S$",
+          'g1c': "$(S \\cap G) \\setminus F$",
+          'g2a': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2b': 'die sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+          'g2c': 'die einen Garten haben, aber nicht zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben, aber nicht sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'e2': "F \\setminus (G \\cap S)",
+          'g1a': "$G \\setminus (F \\cap S)$",
+          'g1b': "$S \\setminus (G \\cup F)$",
+          'g1c': "$G \\cap F \\cap S$",
+          'g2a': 'die ein Fenster im Badezimmer haben, aber nicht sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+          'g2b': 'die sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+          'g2c': 'die ein Fenster im Badezimmer haben, zwei Schlafzimmer haben und einen Garten haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben, aber weder zwei Schlafzimmer haben noch einen Garten haben',
+          'e2': "G \\setminus F",
+          'g1a': "$F \\setminus (S \\cup G)$",
+          'g1b': "$S \\cap G \\cap F$",
+          'g1c': "$S \\setminus (F \\cup G)$",
+          'g2a': 'die einen Garten haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben und ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+          'g2c': 'die ein Fenster im Badezimmer haben, zwei Schlafzimmer haben und einen Garten haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'e2': "F \\setminus (S \\cap G)",
+          'g1a': "$S \\setminus F$",
+          'g1b': "$G \\setminus F$",
+          'g1c': "$S \\setminus (F \\cap G)$",
+          'g2a': 'die ein Fenster im Badezimmer haben, aber nicht sowohl zwei Schlafzimmer haben als auch einen Garten haben',
+          'g2b': 'die einen Garten haben, zwei Schlafzimmer haben und ein Fenster im Badezimmer haben',
+          'g2c': 'die sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, einen Garten haben und ein Fenster im Badezimmer haben',
+          'e2': "W \\setminus (F \\cup S \\cup G)",
+          'g1a': "$S \\cap G \\cap F$",
+          'g1b': "$G \\setminus F$",
+          'g1c': "$S \\setminus G$",
+          'g2a': 'die weder ein Fenster im Badezimmer haben noch zwei Schlafzimmer haben noch einen Garten haben',
+          'g2b': 'die zwei Schlafzimmer haben, ein Fenster im Badezimmer haben und einen Garten haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'e2': "G \\setminus (F \\cup S)",
+          'g1a': "$S \\setminus G$",
+          'g1b': "$G \\setminus S$",
+          'g1c': "$F \\setminus (G \\cup S)$",
+          'g2a': 'die einen Garten haben, aber weder ein Fenster im Badezimmer haben noch zwei Schlafzimmer haben',
+          'g2b': 'die einen Garten haben, ein Fenster im Badezimmer haben und zwei Schlafzimmer haben',
+          'g2c': 'die weder ein Fenster im Badezimmer haben noch zwei Schlafzimmer haben noch einen Garten haben',
+        }
+      - {
+          'd1': 'die sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'e2': "(G \\cap S) \\setminus F",
+          'g1a': "$F \\cap S$",
+          'g1b': "$(S \\cap F) \\setminus G$",
+          'g1c': "$S \\cap G \\cap F$",
+          'g2a': 'die einen Garten haben und zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben, ein Fenster im Badezimmer haben und einen Garten haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, aber weder einen Garten haben noch ein Fenster im Badezimmer haben',
+          'e2': "S \\setminus G",
+          'g1a': "$S \\setminus (G \\cup F)$",
+          'g1b': "$S \\setminus F$",
+          'g1c': "$F \\cap G \\cap S$",
+          'g2a': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2b': 'die einen Garten haben, aber nicht sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'g2c': 'die sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben oder ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+          'e2': "(F \\cap S) \\setminus G",
+          'g1a': "$(S \\cup F) \\setminus G$",
+          'g1b': "$S \\setminus (F \\cap G)$",
+          'g1c': "$F \\cap G \\cap S$",
+          'g2a': 'die ein Fenster im Badezimmer haben und zwei Schlafzimmer haben, aber nicht einen Garten haben',
+          'g2b': 'die weder ein Fenster im Badezimmer haben noch einen Garten haben noch zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+        }
+      - {
+          'd1': 'die ein Fenster im Badezimmer haben, einen Garten haben und zwei Schlafzimmer haben',
+          'e2': "F \\cap S \\cap G",
+          'g1a': "$F \\cap G \\cap S$",
+          'g1b': "$(G \\cup S) \\setminus F$",
+          'g1c': "$G \\setminus (F \\cap S)$",
+          'g2a': 'die ein Fenster im Badezimmer haben, zwei Schlafzimmer haben und einen Garten haben',
+          'g2b': 'die sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'g2c': 'die weder ein Fenster im Badezimmer haben noch einen Garten haben noch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben oder ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+          'e2': "F \\setminus (G \\cap S)",
+          'g1a': "$(S \\cup F) \\setminus G$",
+          'g1b': "$(G \\cup S) \\setminus F$",
+          'g1c': "$(S \\cap G) \\setminus F$",
+          'g2a': 'die ein Fenster im Badezimmer haben, aber nicht sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+          'g2b': 'die sowohl einen Garten haben als auch zwei Schlafzimmer haben',
+          'g2c': 'die einen Garten haben, aber weder ein Fenster im Badezimmer haben noch zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die sowohl ein Fenster im Badezimmer haben als auch einen Garten haben',
+          'e2': "G \\setminus (F \\cap S)",
+          'g1a': "$F \\cap G$",
+          'g1b': "$S \\cap F \\cap G$",
+          'g1c': "$W \\setminus (G \\cup F \\cup S)$",
+          'g2a': 'die einen Garten haben, aber nicht sowohl ein Fenster im Badezimmer haben als auch zwei Schlafzimmer haben',
+          'g2b': 'die einen Garten haben oder ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, einen Garten haben und ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben und ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'e2': "(G \\cup S) \\setminus F",
+          'g1a': "$(G \\cap F) \\setminus S$",
+          'g1b': "$F \\setminus (S \\cup G)$",
+          'g1c': "$F \\setminus G$",
+          'g2a': 'die einen Garten haben oder zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+          'g2b': 'die zwei Schlafzimmer haben, einen Garten haben und ein Fenster im Badezimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht einen Garten haben',
+        }
+      - {
+          'd1': 'die einen Garten haben, zwei Schlafzimmer haben und ein Fenster im Badezimmer haben',
+          'e2': "F \\cap G",
+          'g1a': "$G \\cap S \\cap F$",
+          'g1b': "$F \\setminus (G \\cap S)$",
+          'g1c': "$(F \\cup G) \\setminus S$",
+          'g2a': 'die sowohl ein Fenster im Badezimmer haben als auch einen Garten haben',
+          'g2b': 'die sowohl zwei Schlafzimmer haben als auch einen Garten haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht sowohl einen Garten haben als auch ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die einen Garten haben, aber nicht sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+          'e2': "F \\cap S \\cap G",
+          'g1a': "$G \\setminus (S \\cap F)$",
+          'g1b': "$(F \\cup G) \\setminus S$",
+          'g1c': "$F \\setminus S$",
+          'g2a': 'die ein Fenster im Badezimmer haben, zwei Schlafzimmer haben und einen Garten haben',
+          'g2b': 'die einen Garten haben oder ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+          'g2c': 'die zwei Schlafzimmer haben, aber nicht ein Fenster im Badezimmer haben',
+        }
+      - {
+          'd1': 'die weder zwei Schlafzimmer haben noch einen Garten haben noch ein Fenster im Badezimmer haben',
+          'e2': "F \\cap G",
+          'g1a': "$W \\setminus (S \\cup G \\cup F)$",
+          'g1b': "$(G \\cap F) \\setminus S$",
+          'g1c': "$G \\setminus (F \\cup S)$",
+          'g2a': 'die sowohl ein Fenster im Badezimmer haben als auch einen Garten haben',
+          'g2b': 'die ein Fenster im Badezimmer haben, aber nicht sowohl zwei Schlafzimmer haben als auch einen Garten haben',
+          'g2c': 'die ein Fenster im Badezimmer haben, aber nicht zwei Schlafzimmer haben',
+        }
+      - {
+          'd1': 'die zwei Schlafzimmer haben, einen Garten haben und ein Fenster im Badezimmer haben',
+          'e2': "(S \\cap F) \\setminus G",
+          'g1a': "$S \\cap G \\cap F$",
+          'g1b': "$F \\setminus S$",
+          'g1c': "$(G \\cap S) \\setminus F$",
+          'g2a': 'die zwei Schlafzimmer haben und ein Fenster im Badezimmer haben, aber nicht einen Garten haben',
+          'g2b': 'die ein Fenster im Badezimmer haben, aber weder zwei Schlafzimmer haben noch einen Garten haben',
+          'g2c': 'die einen Garten haben, aber nicht sowohl zwei Schlafzimmer haben als auch ein Fenster im Badezimmer haben',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - B-BAFEP 1.2
+    prompt: |-
+      Tanja und Moritz teilen die gefundenen Wohnungen nach 3 Kriterien ein.
+
+      $W$ … Menge aller gefundenen Wohnungen
+      $F$ … Menge aller Wohnungen, die ein Fenster im Badezimmer haben
+      $S$ … Menge aller Wohnungen, die zwei Schlafzimmer haben
+      $G$ … Menge aller Wohnungen, die einen Garten haben
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Die Menge aller Wohnungen, [[o.d1]], wird durch **(1)** beschrieben; die Menge $[[o.e2]]$ ist die Menge aller Wohnungen, **(2)**.
+    figures:
+      - kind: diagram
+        xRange: [-1.6, 1.6]
+        yRange: [-1.35, 1.5]
+        elements:
+          - { type: polygon, points: [[-1.55, -1.3], [1.55, -1.3], [1.55, 1.45], [-1.55, 1.45]] }
+          - { type: circle, center: [-0.5, -0.3], r: 0.75 }
+          - { type: circle, center: [0, 0.5], r: 0.75 }
+          - { type: circle, center: [0.5, -0.3], r: 0.75 }
+          - { type: text, at: [-1.35, 0.3], text: 'F' }
+          - { type: text, at: [0.6, 1.25], text: 'S' }
+          - { type: text, at: [1.35, 0.3], text: 'G' }
+          - { type: text, at: [-1.4000000000000001, 1.3], text: 'W' }
+        description: 'Venn-Diagramm der Mengen F, S, G in der Grundmenge W'
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - '$\cap$ bedeutet „und“ (sowohl … als auch), $\cup$ „oder“, $\setminus$ „ohne“ (aber nicht).'
+    solution: 'Die beschriebene Menge ist [[o.g1a]]. $[[o.e2]]$ enthält alle Wohnungen, [[o.g2a]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_621 „Wohnungen (3)“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

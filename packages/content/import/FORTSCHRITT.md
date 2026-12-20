@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 620 übernommen · 595 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 642 übernommen · 573 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -27,14 +27,14 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
-| [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |          6 |    33 |
+| [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         25 |    14 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         20 |    13 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         61 |     7 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         22 |    11 |
 
 ## Analysis/Aenderungsmasse
 
@@ -1035,33 +1035,33 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 4: Mikroplastik (B_691)
-- [ ] S. 4: Wölfe (B_668)
-- [ ] S. 5: Windräder (1) (B_657)
-- [ ] S. 6: Bärenwald Arbesbach (B_620)
-- [ ] S. 7: Smoothies (B_597)
-- [ ] S. 7: Holzzug (B_560)
-- [ ] S. 8: Desinfektion (B_530)
-- [ ] S. 9: Internet (2) (B_467)
-- [ ] S. 9: Lego (B_409)
-- [ ] S. 10: WhatsApp (B_356)
-- [ ] S. 10: Sportgeschäft (B_263)
+- [x] S. 4: Mikroplastik (B_691) → srdp-bhs-b-mikroplastik-mengensymbolik
+- [x] S. 4: Wölfe (B_668) → srdp-bhs-b-woelfe-nachweise-venn
+- [x] S. 5: Windräder (1) (B_657) → srdp-bhs-b-windraeder-teilmenge-interpretieren
+- [x] S. 6: Bärenwald Arbesbach (B_620) → srdp-bhs-b-baerenwald-futterkosten-mengen
+- [x] S. 7: Smoothies (B_597) → srdp-bhs-b-smoothies-venn-prozent
+- [x] S. 7: Holzzug (B_560) → srdp-bhs-b-holzzug-schienen-venn
+- [x] S. 8: Desinfektion (B_530) → srdp-bhs-b-desinfektion-saeuren-alkohole
+- [x] S. 9: Internet (2) (B_467) → srdp-bhs-b-modem-kabel-mobilfunk
+- [x] S. 9: Lego (B_409) → srdp-bhs-b-legosteine-noppen-farbe
+- [x] S. 10: WhatsApp (B_356) → srdp-bhs-b-whatsapp-facebook-venn
+- [x] S. 10: Sportgeschäft (B_263) → srdp-bhs-b-sportgeschaeft-kunden-venn
 
 ### ★★
 
-- [ ] S. 12: Stricktuch (B_690)
-- [ ] S. 12: Musikschule (B_678)
+- [x] S. 12: Stricktuch (B_690) → srdp-bhs-b-wollknaeuel-materialien-venn
+- [x] S. 12: Musikschule (B_678) → srdp-bhs-b-musikabend-instrumente-venn
 - [x] S. 13: James Bond (B_655) → srdp-bhs-b-filmreihe
 - [x] S. 15: Märchenbücher (B_643) → srdp-bhs-b-maerchenbuecher
-- [ ] S. 15: Wohnungen (3) (B_621)
+- [x] S. 15: Wohnungen (3) (B_621) → srdp-bhs-b-wohnungssuche-kriterien-venn
 - [x] S. 16: Avengers (B_608) → srdp-bhs-b-filmbewertungen
-- [ ] S. 17: Ferienwohnungen (B_585)
-- [ ] S. 18: Biologieunterricht (B_573)
+- [x] S. 17: Ferienwohnungen (B_585) → srdp-bhs-b-ferienwohnungen-ausstattung-venn
+- [x] S. 18: Biologieunterricht (B_573) → srdp-bhs-b-tierarten-merkmale-venn
 - [x] S. 19: Lärm (B_549) → srdp-bhs-b-laerm
-- [ ] S. 20: Kino (B_519)
+- [x] S. 20: Kino (B_519) → srdp-bhs-b-kino-ausgaben-venn
 - [x] S. 21: Kinderlieder (B_511) → srdp-bhs-b-kinderlieder
-- [ ] S. 22: Würfelspass (B_499)
-- [ ] S. 23: Fitnessgymnastik (B_494)
+- [x] S. 22: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
+- [x] S. 23: Fitnessgymnastik (B_494) → srdp-bhs-b-fitnessgymnastik-venn-anzahlen
 - [ ] S. 24: Studienabschlüsse (B_450)
 - [ ] S. 25: Wiener Öffis (B_187)
 - [ ] S. 26: Deiche an der Nordseeküste (B_425)
@@ -1544,7 +1544,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 49: Würfelspiel (2_120)
 - [ ] S. 50: Kartenspiele (A_370)
 - [ ] S. 52: Gewinnspiele (B_599)
-- [ ] S. 53: Würfelspass (B_499)
+- [x] S. 53: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
 - [ ] S. 54: Münzen (2) (B_493)
 
 ## Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung
@@ -1581,7 +1581,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 19: Avengers (B_608) → srdp-bhs-b-filmbewertungen
 - [x] S. 20: Spielshow (B_574) → srdp-bhs-b-spielshow
 - [x] S. 21: Lärm (B_549) → srdp-bhs-b-laerm
-- [ ] S. 22: Würfelspass (B_499)
+- [x] S. 22: Würfelspass (B_499) → srdp-bhs-b-wuerfelspass-auftraege-venn
 - [ ] S. 23: Münzen (2) (B_493)
 - [ ] S. 25: Regenschirm (B_181)
 - [ ] S. 26: Schokoriegel (B_107)
@@ -1590,6 +1590,6 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 ### ★★★
 
 - [ ] S. 29: Gewinnspiele (B_599)
-- [ ] S. 30: Lego (B_409)
+- [x] S. 30: Lego (B_409) → srdp-bhs-b-legosteine-noppen-farbe
 - [ ] S. 31: Gummibärchen ziehen (B_354)
 - [ ] S. 32: Vergnügungspark (4) (B_293)
