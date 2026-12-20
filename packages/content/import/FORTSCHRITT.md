@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 403 übernommen · 812 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 423 übernommen · 792 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -31,7 +31,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
-| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |          0 |    62 |
+| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         20 |    42 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         20 |    13 |
@@ -1327,26 +1327,26 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 6: Kinderspielhaus d)
-- [ ] S. 6: James Bond b)
-- [ ] S. 7: Wachstumsmodelle b)
-- [ ] S. 8: Weltbevölkerung b)
-- [ ] S. 8: Fotoausarbeitung a)
-- [ ] S. 9: Im Holzlabor b)
-- [ ] S. 10: Spargel c)
-- [ ] S. 10: Avengers b)
-- [ ] S. 11: Stuttgarter Fernsehturm c)
-- [ ] S. 11: Flugzeuge (3) d)
-- [ ] S. 12: Online-Shopping a)
-- [ ] S. 12: Federung von Mountainbikes a)
-- [ ] S. 13: Fahrzeugtests (3) c)
-- [ ] S. 13: Smartphone-Akkus a)
-- [ ] S. 13: Erneuerbare Energie in Österreich b)
-- [ ] S. 14: Distelsamen b)
-- [ ] S. 14: Rasenmähroboter d)
-- [ ] S. 16: Kino b)
-- [ ] S. 17: Schlosspark d)
-- [ ] S. 17: Streaming b)
+- [x] S. 6: Kinderspielhaus d) → srdp-bhs-a-kinderspielhaus-regression
+- [x] S. 6: James Bond b) → srdp-bhs-a-james-bond-regression-prozent
+- [x] S. 7: Wachstumsmodelle b) → srdp-bhs-a-wachstumsmodelle-lkw-regression
+- [x] S. 8: Weltbevölkerung b) → srdp-bhs-a-weltbevoelkerung-regression
+- [x] S. 8: Fotoausarbeitung a) → srdp-bhs-a-fotoausarbeitung-regression
+- [x] S. 9: Im Holzlabor b) → srdp-bhs-a-holzlabor-regression-rohdichte
+- [x] S. 10: Spargel c) → srdp-bhs-a-spargel-regression-preis
+- [x] S. 10: Avengers b) → srdp-bhs-a-avengers-regression-korrelation
+- [x] S. 11: Stuttgarter Fernsehturm c) → srdp-bhs-a-fernsehturm-besucherzahl-regression
+- [x] S. 11: Flugzeuge (3) d) → srdp-bhs-a-flugzeug-aussentemperatur-regression
+- [x] S. 12: Online-Shopping a) → srdp-bhs-a-online-shopping-regression
+- [x] S. 12: Federung von Mountainbikes a) → srdp-bhs-a-federung-mountainbike-regression
+- [x] S. 13: Fahrzeugtests (3) c) → srdp-bhs-a-fahrzeugtests-co2-regression
+- [x] S. 13: Smartphone-Akkus a) → srdp-bhs-a-smartphone-akku-regression
+- [x] S. 13: Erneuerbare Energie in Österreich b) → srdp-bhs-a-erneuerbare-energie-regression-steigung
+- [x] S. 14: Distelsamen b) → srdp-bhs-a-distelsamen-regression-geschwindigkeit
+- [x] S. 14: Rasenmähroboter d) → srdp-bhs-a-rasenmaehroboter-regression-preis
+- [x] S. 16: Kino b) → srdp-bhs-a-kino-nettoeinnahmen-regression
+- [x] S. 17: Schlosspark d) → srdp-bhs-a-schlosspark-schilf-regression
+- [x] S. 17: Streaming b) → srdp-bhs-a-streaming-kunden-regression
 - [ ] S. 18: Sozialausgaben (1) a)
 - [ ] S. 18: Wölfe a)
 - [ ] S. 19: Eigenheim a)
