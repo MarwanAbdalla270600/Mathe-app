@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-erwartungswert-binomial
+version: 1
+status: review
+title: 'Erwartungswert einer Binomialverteilung'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - binomialverteilung
+  - erwartungswert
+level: basis
+parameters:
+  n: { pick: [20, 40, 50, 60, 80, 100, 200, 120] }
+  p: { pick: [0.05, 0.1, 0.2, 0.25, 0.3, 0.4, 0.15] }
+  ctx:
+    pick:
+      - {
+          a: 'Bei einer Lieferung ist jedes Stück unabhängig mit der Wahrscheinlichkeit',
+          b: 'defekt. Es werden',
+          c: 'Stück geprüft. Wie viele defekte Stücke erwartet man?',
+        }
+      - {
+          a: 'Ein Spieler trifft bei jedem Wurf unabhängig mit der Wahrscheinlichkeit',
+          b: 'pro Wurf. Er wirft',
+          c: 'Mal. Wie viele Treffer erwartet man?',
+        }
+constraints:
+  - 'isInt(n * p)'
+  - 'n * p != n * (1 - p)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 3.3
+    prompt: '[[ctx.a]] $p = [[num(p)]]$ [[ctx.b]] $[[n]]$ [[ctx.c]]'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[n * p]]$'
+        - id: F1
+          text: '$[[n * (1 - p)]]$'
+        - id: F2
+          text: '$[[num(n * p * (1 - p), 2)]]$'
+        - id: F3
+          text: '$[[num(p * 100)]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Für eine binomialverteilte Zufallsvariable gilt $E(X) = n \cdot p$.'
+    solution: '$E(X) = n \cdot p = [[n]] \cdot [[num(p)]] = [[n * p]]$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Mit der Gegenwahrscheinlichkeit gerechnet.'
+        hint: 'Gezählt werden die Ereignisse mit Wahrscheinlichkeit $p$.'
+      - match: F2
+        description: 'Die Varianz berechnet.'
+        hint: '$n \cdot p \cdot (1-p)$ ist die Varianz, nicht der Erwartungswert.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []
