@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 451 übernommen · 764 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 465 übernommen · 750 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -31,7 +31,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          0 |     5 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    73 |
-| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         48 |    14 |
+| [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         20 |    13 |
@@ -1381,20 +1381,20 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★★
 
-- [ ] S. 38: Pfadfinder/innen b)
-- [ ] S. 39: Wandfarben c)
-- [ ] S. 40: Hinweis: Aufgabe c) 3) gehört zum Themenbereich DiBerentialrechnung
-- [ ] S. 41: Wasserversorgung* a), c)
-- [ ] S. 41: Hinweis: Aufgabe a) 2) gehört zum Themenbereich Statistik
-- [ ] S. 42: Wasser b)
-- [ ] S. 42: Zinsentwicklung a)
-- [ ] S. 43: Schlafdauer a)
-- [ ] S. 44: Videoplattform b)
-- [ ] S. 45: Roborowski-Zwerghamster a)
-- [ ] S. 45: Hinweis: Aufgabe a) 2) ist Themenbereich DiBerentialrechnung
-- [ ] S. 46: Wein a)
-- [ ] S. 47: Tagestemperatur b)
-- [ ] S. 47: Hinweis: Unteraufgabe 2) und 3) gehören zum Themenbereich DiBerentialrechnung
+- [x] S. 38: Pfadfinder/innen b) → srdp-bhs-a-pfadfinder-treffen-regression-korrelation
+- [x] S. 39: Wandfarben c) → srdp-bhs-a-wandfarben-trocknungszeit-steigung
+- [x] S. 40: Hinweis: Aufgabe c) 3) gehört zum Themenbereich DiBerentialrechnung → srdp-bhs-a-wandfarben-trocknungszeit-steigung
+- [x] S. 41: Wasserversorgung* a), c) → srdp-bhs-a-aquaedukte-regression-durchflussrate
+- [x] S. 41: Hinweis: Aufgabe a) 2) gehört zum Themenbereich Statistik → srdp-bhs-a-aquaedukte-regression-durchflussrate
+- [x] S. 42: Wasser b) → srdp-bhs-a-earth-overshoot-day-regression
+- [x] S. 42: Zinsentwicklung a) → srdp-bhs-a-zinssaetze-regression-differenz
+- [x] S. 43: Schlafdauer a) → srdp-bhs-a-schlafdauer-fernsehzeit-regression
+- [x] S. 44: Videoplattform b) → srdp-bhs-a-videoplattform-aufrufe-exponentiell
+- [x] S. 45: Roborowski-Zwerghamster a) → srdp-bhs-a-zwerghamster-polynom-3-grades
+- [x] S. 45: Hinweis: Aufgabe a) 2) ist Themenbereich DiBerentialrechnung → srdp-bhs-a-zwerghamster-polynom-3-grades
+- [x] S. 46: Wein a) → srdp-bhs-a-wein-alkoholgehalt-quadratisch
+- [x] S. 47: Tagestemperatur b) → srdp-bhs-a-tagestemperatur-polynom-differenzenquotient
+- [x] S. 47: Hinweis: Unteraufgabe 2) und 3) gehören zum Themenbereich DiBerentialrechnung → srdp-bhs-a-tagestemperatur-polynom-differenzenquotient
 
 ## Wahrscheinlichkeit&Statistik/Statistik
 
