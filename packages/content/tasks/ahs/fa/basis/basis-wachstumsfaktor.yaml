@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-wachstumsfaktor
+version: 1
+status: review
+title: 'Prozentuelles Wachstum und Faktor'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - exponentialfunktionen
+  - prozent
+level: basis
+parameters:
+  p: { int: [2, 30] }
+  r:
+    pick:
+      - { word: wächst, sign: 1, w: nimmt ab }
+      - { word: nimmt ab, sign: -1, w: wächst }
+  q: '= 1 + r.sign * p / 100'
+  qw: '= 1 - r.sign * p / 100'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.3
+    prompt: 'Ein Bestand [[r.word]] pro Jahr um [[p]] %. Mit welchem Faktor $a$ wird der Bestand jedes Jahr multipliziert ($N(t) = N_0 \cdot a^t$)?'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$a = [[num(q, 2)]]$'
+        - id: F1
+          text: '$a = [[num(qw, 2)]]$'
+        - id: F2
+          text: '$a = [[p]]$'
+        - id: F3
+          text: '$a = [[num(p / 100, 2)]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Nach einem Jahr hat man den alten Bestand plus bzw. minus [[p]] % davon.'
+      - '$100\,\% \pm [[p]]\,\%$ als Dezimalzahl ist der Faktor.'
+    solution: '$100\,\% [[r.sign > 0 ? "+" : "-"]] [[p]]\,\% = [[txt(100 + r.sign * p)]]\,\%$, also $a = [[num(q, 2)]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Wachstum und Abnahme verwechselt.'
+        hint: 'Bei Zunahme ist $a > 1$, bei Abnahme $0 < a < 1$.'
+      - match: F3
+        description: 'Nur den Prozentsatz als Dezimalzahl genommen.'
+        hint: 'Der Faktor enthält auch die ursprünglichen $100\,\%$.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-verdoppelung
+version: 1
+status: review
+title: 'Verdoppelungszeit'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - exponentialfunktionen
+  - verdoppelungszeit
+level: basis
+parameters:
+  T: { int: [2, 12] }
+  m: { int: [2, 5] }
+  N: { pick: [100, 200, 50, 300, 500, 1000] }
+constraints:
+  - 'm != 2'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.5
+    prompt: 'Ein Bestand von [[N]] Bakterien verdoppelt sich alle [[T]] Stunden. Wie viele Bakterien sind es nach $[[m * T]]$ Stunden?'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[N * 2^m]]$'
+        - id: F1
+          text: '$[[N * 2 * m]]$'
+        - id: F2
+          text: '$[[N * 2^(m * T)]]$'
+        - id: F3
+          text: '$[[N * m]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - '$[[m * T]]$ Stunden sind $[[m]]$ Verdoppelungszeiten.'
+      - '$[[m]]$-mal verdoppeln heißt mit $2^{[[m]]}$ multiplizieren.'
+    solution: '$[[m * T]] : [[T]] = [[m]]$ Verdoppelungen: $[[N]] \cdot 2^{[[m]]} = [[N]] \cdot [[2^m]] = [[N * 2^m]]$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Linear statt exponentiell gerechnet.'
+        hint: 'Jede Verdoppelung verdoppelt den **aktuellen** Bestand.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

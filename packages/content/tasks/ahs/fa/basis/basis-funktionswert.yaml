@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-funktionswert
+version: 1
+status: review
+title: 'Funktionswert berechnen'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - funktionen
+  - funktionswert
+level: basis
+parameters:
+  a: { int: [-3, 4], not: [0] }
+  b: { int: [-9, 9] }
+  k: { int: [-4, 4], not: [0, 1] }
+constraints:
+  - 'a * k^2 + b != a * 2 * k + b'
+  - 'a * k^2 + b != -(a * k^2) + b'
+  - 'a * k^2 + b != (a * k)^2 + b'
+  - 'a * 2 * k + b != (a * k)^2 + b'
+  - '-(a * k^2) + b != (a * k)^2 + b'
+  - '-(a * k^2) + b != a * 2 * k + b'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 1.4
+    prompt: 'Gegeben ist die Funktion $f$ mit $f(x) = [[coef(a)]]x^2 [[pm(b)]]$. Berechnen Sie $f([[k]])$.'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$f([[k]]) = [[a * k^2 + b]]$'
+        - id: F1
+          text: '$f([[k]]) = [[a * 2 * k + b]]$'
+        - id: F2
+          text: '$f([[k]]) = [[-(a * k^2) + b]]$'
+        - id: F3
+          text: '$f([[k]]) = [[(a * k)^2 + b]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Ersetzen Sie $x$ durch $([[k]])$ – mit Klammer.'
+      - 'Zuerst quadrieren: $([[k]])^2 = [[k^2]]$, dann mit $[[a]]$ multiplizieren.'
+    solution: '$f([[k]]) = [[a]] \cdot ([[k]])^2 [[pm(b)]] = [[a]] \cdot [[k^2]] [[pm(b)]] = [[a * k^2 + b]]$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: '$x^2$ als $2x$ gerechnet.'
+        hint: '$x^2 = x \cdot x$, nicht $2 \cdot x$.'
+      - match: F3
+        description: 'Auch den Faktor $[[a]]$ quadriert.'
+        hint: 'Nur $x$ wird quadriert: $[[a]] \cdot ([[k]])^2$.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

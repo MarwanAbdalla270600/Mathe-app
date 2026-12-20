@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: basis-aenderungsrate-linear
+version: 1
+status: review
+title: 'Konstante Änderung'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - lineare funktionen
+  - änderungsrate
+level: basis
+parameters:
+  ctx:
+    pick:
+      - {
+          was: 'Ein Wassertank wird befüllt',
+          grz: 'Wassermenge',
+          ein: 'Liter',
+          zeit: 'Minuten',
+          k0: 20,
+          kk: 15,
+        }
+      - { was: 'Eine Kerze brennt ab', grz: 'Höhe', ein: 'mm', zeit: 'Stunden', k0: 180, kk: -12 }
+      - {
+          was: 'Ein Taxi fährt',
+          grz: 'Fahrpreis',
+          ein: 'Cent',
+          zeit: 'Kilometern',
+          k0: 380,
+          kk: 150,
+        }
+      - { was: 'Ein Akku wird geladen', grz: 'Ladung', ein: '%', zeit: 'Minuten', k0: 10, kk: 2 }
+      - {
+          was: 'Ein Pool wird entleert',
+          grz: 'Wassermenge',
+          ein: 'Liter',
+          zeit: 'Minuten',
+          k0: 9000,
+          kk: -150,
+        }
+  f: { int: [1, 3] }
+  n: { int: [3, 9] }
+  k: '= ctx.kk * f'
+  s: '= ctx.k0 + k * n'
+constraints:
+  - 'n != 1'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.4
+    prompt: |-
+      [[ctx.was]]. Die [[ctx.grz]] $W(t)$ (in [[ctx.ein]]) nach $t$ [[ctx.zeit]] ist durch $W(t) = [[ctx.k0]] [[pm(k)]] \cdot t$ gegeben.
+
+      Um wie viel ändert sich die [[ctx.grz]] in $[[n]]$ [[ctx.zeit]]?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: 'um $[[k * n]]$ [[ctx.ein]]'
+        - id: F1
+          text: 'um $[[k]]$ [[ctx.ein]]'
+        - id: F2
+          text: 'um $[[s]]$ [[ctx.ein]]'
+        - id: F3
+          text: 'um $[[ctx.k0 + k]]$ [[ctx.ein]]'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Bei einer linearen Funktion ändert sich der Wert pro Einheit immer um die Steigung.'
+      - 'In $[[n]]$ [[ctx.zeit]] also um das $[[n]]$-Fache der Steigung.'
+    solution: 'Pro Einheit ändert sich $W$ um $[[k]]$ [[ctx.ein]], in $[[n]]$ [[ctx.zeit]] um $[[n]] \cdot ([[k]]) = [[k * n]]$ [[ctx.ein]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F2
+        description: 'Den Funktionswert $W([[n]])$ statt der Änderung angegeben.'
+        hint: 'Gefragt ist die Änderung, nicht der Wert nach $[[n]]$ [[ctx.zeit]].'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []
