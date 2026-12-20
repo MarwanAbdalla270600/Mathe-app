@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 971 übernommen · 217 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 976 übernommen · 212 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         42 |    35 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         47 |    30 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -163,11 +163,11 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 36: Fußballspielen im Park b)–c) → srdp-bhs-a-fussball-flugbahn-hoehe-klettergeruest
 - [x] S. 36: Erfassen der Geschwindigkeit a)–b) → srdp-bhs-a-teststrecke-weg-polynome-zuordnen
 - [x] S. 38: E-Bikes b) → srdp-bhs-a-e-bikes-wegdifferenz-stammfunktion
-- [ ] S. 38: Triathlon b)–c)
-- [ ] S. 39: Fahrradtour a)
-- [ ] S. 40: Skatepark b)–c)
-- [ ] S. 41: Fallschirmsprung a)–b)
-- [ ] S. 42: Bewegung von Roboterarmen b)
+- [x] S. 38: Triathlon b)–c) → srdp-bhs-a-triathlon-integraldifferenz-mittlerer-anstieg
+- [x] S. 39: Fahrradtour a) → srdp-bhs-a-fahrradtour-zeitdauer-beschleunigung
+- [x] S. 40: Skatepark b)–c) → srdp-bhs-a-skaterin-weg-beschleunigung-mittelwert
+- [x] S. 41: Fallschirmsprung a)–b) → srdp-bhs-a-fallschirmsprung-fallgesetz-flaeche
+- [x] S. 42: Bewegung von Roboterarmen b) → srdp-bhs-a-roboterarm-sinusgeschwindigkeit-nicht-zutreffend
 - [ ] S. 43: Freier Fall b)
 - [ ] S. 45: Zugfahrt (1) a)–b)
 - [ ] S. 47: Wiener U-Bahn b)

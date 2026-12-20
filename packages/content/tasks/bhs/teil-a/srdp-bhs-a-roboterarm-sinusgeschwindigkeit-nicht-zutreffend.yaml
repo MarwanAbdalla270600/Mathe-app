@@ -1,0 +1,340 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-a-roboterarm-sinusgeschwindigkeit-nicht-zutreffend
+version: 1
+status: review
+title: Bewegung von Roboterarmen
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_roboterarm-b
+  - bewegung
+  - winkelfunktion
+  - integral
+  - symmetrie
+parameters:
+  o:
+    pick:
+      - {
+          'A': '$c = d$',
+          'B': "$c = \\frac{d}{2}$",
+          'C': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'D': "$\\omega = \\frac{2\\pi}{u}$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'C': "$c = \\frac{d}{2}$",
+          'D': "$A = \\frac{d}{2}$",
+          'E': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$a\\left( \\frac{u}{2} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$\\varphi = 0$",
+          'B': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'C': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'D': "$A = \\frac{d}{2}$",
+          'E': "$\\omega = \\frac{2\\pi}{u}$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$c = \\frac{d}{2}$",
+          'C': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'D': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'E': "$a\\left( \\frac{u}{2} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$A = \\frac{d}{2}$",
+          'D': "$\\omega = \\frac{2\\pi}{u}$",
+          'E': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'C': "$A = \\frac{d}{2}$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$s(u) = 4 \\cdot s\\left( \\frac{u}{4} \\right)$",
+          'B': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'C': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t > \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'B': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'C': "$c = \\frac{d}{2}$",
+          'D': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'E': "$\\omega = \\frac{2\\pi}{u}$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\omega = \\frac{2\\pi}{u}$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'C': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+        }
+      - {
+          'A': "$\\varphi = 0$",
+          'B': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\omega = \\frac{2\\pi}{u}$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'C': "$A = \\frac{d}{2}$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'C': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'D': "$A = \\frac{d}{2}$",
+          'E': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+        }
+      - {
+          'A': "$s(u) = 4 \\cdot s\\left( \\frac{u}{4} \\right)$",
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+        }
+      - {
+          'A': "$\\omega = \\frac{\\pi}{u}$",
+          'B': "$A = \\frac{d}{2}$",
+          'C': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t > \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'B': "$A = \\frac{d}{2}$",
+          'C': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$\\omega = \\frac{2\\pi}{u}$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\omega = \\frac{2\\pi}{u}$",
+          'D': "$A = \\frac{d}{2}$",
+          'E': "$a\\left( \\frac{u}{2} \\right) = 0$",
+        }
+      - {
+          'A': '$c = d$',
+          'B': "$\\omega = \\frac{2\\pi}{u}$",
+          'C': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'D': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'E': "$a\\left( \\frac{u}{2} \\right) = 0$",
+        }
+      - {
+          'A': '$c = d$',
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$c = \\frac{d}{2}$",
+          'D': "$\\omega = \\frac{2\\pi}{u}$",
+          'E': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$c = \\frac{d}{2}$",
+          'C': "$\\omega = \\frac{2\\pi}{u}$",
+          'D': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'E': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$\\omega = \\frac{\\pi}{u}$",
+          'B': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'C': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'D': "$\\omega = \\frac{2\\pi}{u}$",
+          'E': "$c = \\frac{d}{2}$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'C': "$c = \\frac{d}{2}$",
+          'D': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'E': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$\\omega = \\frac{\\pi}{u}$",
+          'B': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$A = \\frac{d}{2}$",
+        }
+      - {
+          'A': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t > \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'B': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'C': "$c = \\frac{d}{2}$",
+          'D': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'E': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': '$c = d$',
+          'B': "$A = \\frac{d}{2}$",
+          'C': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'D': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'E': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t > \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'B': "$c = \\frac{d}{2}$",
+          'C': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'D': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'E': "$A = \\frac{d}{2}$",
+        }
+      - {
+          'A': "$\\omega = \\frac{\\pi}{u}$",
+          'B': "$c = \\frac{d}{2}$",
+          'C': "$A = \\frac{d}{2}$",
+          'D': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'E': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$c = \\frac{d}{2}$",
+          'C': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'D': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$A = \\frac{d}{2}$",
+          'C': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{2} \\right) = 0$",
+        }
+      - {
+          'A': "$s(u) = 4 \\cdot s\\left( \\frac{u}{4} \\right)$",
+          'B': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'C': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'D': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'E': "$c = \\frac{d}{2}$",
+        }
+      - {
+          'A': "$\\varphi = 0$",
+          'B': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'D': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'E': "$\\omega = \\frac{2\\pi}{u}$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$\\omega = \\frac{2\\pi}{u}$",
+          'C': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'D': "$A = \\frac{d}{2}$",
+          'E': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$\\varphi = 0$",
+          'B': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'C': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$\\omega = \\frac{2\\pi}{u}$",
+        }
+      - {
+          'A': "$\\omega = \\frac{\\pi}{u}$",
+          'B': "$s(u) = 2 \\cdot s\\left( \\frac{u}{2} \\right)$",
+          'C': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'D': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'E': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{4} \\right) < a\\left( \\frac{u}{2} \\right)$",
+          'B': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+          'C': "$A = \\frac{d}{2}$",
+          'D': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'E': "$c = \\frac{d}{2}$",
+        }
+      - {
+          'A': "$a\\left( \\frac{u}{2} \\right) = d$",
+          'B': "$\\omega = \\frac{2\\pi}{u}$",
+          'C': "$a\\left( \\frac{u}{2} \\right) = 0$",
+          'D': "$s(u) > s\\left( \\frac{u}{2} \\right)$",
+          'E': "$\\int_0^{\\frac{u}{4}} v(t) \\,\\mathrm{d}t = \\int_{\\frac{3u}{4}}^{u} v(t) \\,\\mathrm{d}t$",
+        }
+      - {
+          'A': "$\\omega = \\frac{\\pi}{u}$",
+          'B': "$a\\left( \\frac{u}{4} \\right) + a\\left( \\frac{3u}{4} \\right) = 0$",
+          'C': "$\\omega = \\frac{2\\pi}{u}$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$a\\left( \\frac{u}{2} \\right) = 0$",
+        }
+      - {
+          'A': "$s(u) = 4 \\cdot s\\left( \\frac{u}{4} \\right)$",
+          'B': "$\\int_{\\frac{u}{4}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t = 2 \\cdot \\int_{\\frac{u}{2}}^{\\frac{3u}{4}} v(t) \\,\\mathrm{d}t$",
+          'C': "$A = \\frac{d}{2}$",
+          'D': "$c = \\frac{d}{2}$",
+          'E': "$\\omega = \\frac{2\\pi}{u}$",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A4 1.3
+    prompt: |-
+      Ein Roboterarm bewegt ein Werkstück. Die Geschwindigkeit wird modellhaft beschrieben durch $v(t) = A \cdot \sin(\omega \cdot t + \varphi) + c$ ($t$ … Zeit mit $t = 0$ für den Beginn der Bewegung; $A, \omega, \varphi, c$ … Parameter). Der Graph von $v$ startet bei $v(0) = 0$, steigt auf das Maximum $d$ an der Stelle $\frac{u}{2}$ und fällt symmetrisch dazu bis $v(u) = 0$ (eine volle Periode, $-\frac{\pi}{2} \le \varphi < 0$).
+
+      Die zugehörige Weg-Zeit-Funktion heißt $s$ (mit $s(0) = 0$), die Beschleunigung-Zeit-Funktion $a$.
+
+      Kreuzen Sie die **nicht** zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+        - { id: E, text: '[[o.E]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Der Graph ist symmetrisch zu $t = \frac{u}{2}$. Die Beschleunigung ist die Steigung von $v$: maximal bei $\frac{u}{4}$, null bei $\frac{u}{2}$, minimal bei $\frac{3u}{4}$. Es gilt $v(t) = \frac{d}{2} - \frac{d}{2} \cos\left( \frac{2\pi}{u} t \right)$.'
+    solution: 'Nicht zutreffend ist [[o.A]]. Mit $v(t) = \frac{d}{2} \sin\left( \frac{2\pi}{u} t - \frac{\pi}{2} \right) + \frac{d}{2}$ lassen sich alle Aussagen über Symmetrie und Steigung prüfen.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bewegung von Roboterarmen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_roboterarm-b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
