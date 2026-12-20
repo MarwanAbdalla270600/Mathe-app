@@ -51,7 +51,7 @@ import { TranslatePipe, I18n } from '../i18n/i18n';
               />
               <mmp-markdown [content]="option.text" class="flex-1" />
               @if (fb) {
-                <span class="text-sm font-medium">{{ label(fb) }}</span>
+                <span class="text-sm font-medium">{{ label(fb) | t }}</span>
               }
             </label>
           </li>

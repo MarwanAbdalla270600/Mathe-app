@@ -47,6 +47,27 @@ test.describe('Schüler:in', () => {
     );
   });
 
+  test('nimmt Rückmeldungen nicht in die nächste Aufgabe mit', async ({ page }) => {
+    await page.goto('/ueben');
+    await page.getByRole('button', { name: /Algebra und Geometrie/ }).click();
+    await expect(page).toHaveURL(/\/ueben\/sitzung\//);
+    const solve = page.getByRole('button', { name: 'Lösung anzeigen' });
+    await solve.first().waitFor();
+    // Alle Teilaufgaben der ersten Aufgabe auflösen (je ein Klick, dann verschwindet der Knopf)
+    const total = await solve.count();
+    for (let i = total; i > 0; i--) {
+      await solve.first().click();
+      await expect(solve).toHaveCount(i - 1);
+    }
+    await expect(
+      page.getByText('Kein Problem – sieh dir den Lösungsweg an.').first(),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Nächste Aufgabe' }).click();
+    // Neue Aufgabe: keine alte Rückmeldung, wieder beantwortbar
+    await expect(page.getByText('Kein Problem – sieh dir den Lösungsweg an.')).toHaveCount(0);
+    await expect(solve.first()).toBeEnabled();
+  });
+
   test('lernt eine Grundkompetenz über den Lernpfad: Theorie, dann leichte Aufgaben', async ({
     page,
   }) => {

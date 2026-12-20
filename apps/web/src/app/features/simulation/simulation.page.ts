@@ -93,7 +93,8 @@ const AUTOSAVE_MS = 3000;
             </p>
           </nav>
 
-          @if (current(); as item) {
+          <!-- Eigener Block je Aufgabe, damit keine Eingabe-Zustände in die nächste Aufgabe wandern -->
+          @for (item of currentItems(); track item.task.id) {
             <mmp-task-card
               [heading]="'sim.taskHeading' | t: { n: index() + 1, title: item.task.title }"
               [area]="areaOf(item.task.competenceCodes[0])"
@@ -195,6 +196,11 @@ export class SimulationPage {
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly current = computed(() => this.sim()?.items[this.index()] ?? null);
+  protected readonly currentItems = computed(() => {
+    const c = this.current();
+    return c ? [c] : [];
+  });
+
   protected readonly localDeadline = computed(
     () => new Date(new Date(this.sim()!.deadline).getTime() - this.clockOffset),
   );

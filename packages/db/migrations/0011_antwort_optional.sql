@@ -1,0 +1,1 @@
+ALTER TABLE "practice"."attempts" ALTER COLUMN "response" DROP NOT NULL;

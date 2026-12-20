@@ -57,7 +57,8 @@ export const practiceAttempts = practice.table(
     variant: bigint({ mode: 'number' }).notNull().default(0),
     subtaskId: text().notNull(),
     competenceCodes: text().array().notNull(),
-    response: jsonb().notNull(),
+    /** null = ohne Antwort aufgelöst („Lösung anzeigen“) */
+    response: jsonb(),
     /** correct | partially_correct | incorrect | self_assessed */
     status: text().notNull(),
     score: numeric({ precision: 5, scale: 2, mode: 'number' }).notNull(),

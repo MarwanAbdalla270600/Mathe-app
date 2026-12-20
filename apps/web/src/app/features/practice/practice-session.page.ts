@@ -80,66 +80,70 @@ import { PracticeSubtask } from './practice-subtask';
           <a mmpButton routerLink="/ueben">{{ 'session.continue' | t }}</a>
           <a mmpButton variant="secondary" routerLink="/">{{ 'session.toOverview' | t }}</a>
         </div>
-      } @else if (current(); as task) {
-        <div class="mb-4 flex items-center gap-4">
-          <mmp-progress-bar
-            class="flex-1"
-            [value]="index() / s.tasks.length"
-            [label]="'session.taskOf' | t: { n: index() + 1, total: s.tasks.length }"
-          />
-        </div>
-        <mmp-task-card
-          [heading]="task.title"
-          [area]="areaOf(task.competenceCodes[0])"
-          [competences]="task.competenceCodes"
-          [difficulty]="task.difficulty"
-          [minutes]="task.estimatedMinutes"
-          [aids]="task.aids"
-        >
-          @if (task.context) {
-            <mmp-markdown class="mb-4 block" [content]="task.context" />
-          }
-          @for (f of task.contextFigures; track $index) {
-            <mmp-figure-view class="mb-4" [figure]="f" />
-          }
-          <div class="space-y-8">
-            @for (st of task.subtasks; track st.id) {
-              <div>
-                @if (task.subtasks.length > 1) {
-                  <p class="mb-2 font-semibold">{{ st.label }})</p>
-                }
-                @if (answeredBefore().has(task.id + '/' + st.id)) {
-                  <p class="text-sm text-fg-muted">{{ 'session.answered' | t }}</p>
-                } @else {
-                  <mmp-practice-subtask
-                    [task]="task"
-                    [subtask]="st"
-                    [sessionId]="s.id"
-                    (answered)="onAnswered(task.id, st.id, $event)"
-                  />
-                }
-              </div>
+      } @else if (current()) {
+        <!-- Eigener Block je Aufgabe (Schlüssel aus Aufgabe und Variante): Teilaufgaben-IDs wie
+             „a“ wiederholen sich, ohne den Block blieben Antwort und Rückmeldung stehen. -->
+        @for (task of currentTasks(); track task.id + '/' + task.variant) {
+          <div class="mb-4 flex items-center gap-4">
+            <mmp-progress-bar
+              class="flex-1"
+              [value]="index() / s.tasks.length"
+              [label]="'session.taskOf' | t: { n: index() + 1, total: s.tasks.length }"
+            />
+          </div>
+          <mmp-task-card
+            [heading]="task.title"
+            [area]="areaOf(task.competenceCodes[0])"
+            [competences]="task.competenceCodes"
+            [difficulty]="task.difficulty"
+            [minutes]="task.estimatedMinutes"
+            [aids]="task.aids"
+          >
+            @if (task.context) {
+              <mmp-markdown class="mb-4 block" [content]="task.context" />
             }
-          </div>
-          <p class="mt-6 text-xs text-fg-muted">
-            {{
-              'task.source'
-                | t: { attribution: task.license.attribution, license: task.license.license }
-            }}
-          </p>
-          <div taskActions class="flex w-full justify-end gap-2">
-            <button mmpButton [variant]="taskDone() ? 'primary' : 'ghost'" (click)="next()">
+            @for (f of task.contextFigures; track $index) {
+              <mmp-figure-view class="mb-4" [figure]="f" />
+            }
+            <div class="space-y-8">
+              @for (st of task.subtasks; track st.id) {
+                <div>
+                  @if (task.subtasks.length > 1) {
+                    <p class="mb-2 font-semibold">{{ st.label }})</p>
+                  }
+                  @if (answeredBefore().has(task.id + '/' + st.id)) {
+                    <p class="text-sm text-fg-muted">{{ 'session.answered' | t }}</p>
+                  } @else {
+                    <mmp-practice-subtask
+                      [task]="task"
+                      [subtask]="st"
+                      [sessionId]="s.id"
+                      (answered)="onAnswered(task.id, st.id, $event)"
+                    />
+                  }
+                </div>
+              }
+            </div>
+            <p class="mt-6 text-xs text-fg-muted">
               {{
-                (index() + 1 < s.tasks.length
-                  ? taskDone()
-                    ? 'session.next'
-                    : 'session.skip'
-                  : 'session.finish'
-                ) | t
+                'task.source'
+                  | t: { attribution: task.license.attribution, license: task.license.license }
               }}
-            </button>
-          </div>
-        </mmp-task-card>
+            </p>
+            <div taskActions class="flex w-full justify-end gap-2">
+              <button mmpButton [variant]="taskDone() ? 'primary' : 'ghost'" (click)="next()">
+                {{
+                  (index() + 1 < s.tasks.length
+                    ? taskDone()
+                      ? 'session.next'
+                      : 'session.skip'
+                    : 'session.finish'
+                  ) | t
+                }}
+              </button>
+            </div>
+          </mmp-task-card>
+        }
       }
     } @else if (error()) {
       <p class="text-danger" role="alert">{{ 'session.loadError' | t }}</p>
@@ -167,6 +171,10 @@ export class PracticeSessionPage {
   protected readonly summary = signal<SessionSummaryDto | null>(null);
 
   protected readonly current = computed(() => this.session()?.tasks[this.index()] ?? null);
+  protected readonly currentTasks = computed(() => {
+    const t = this.current();
+    return t ? [t] : [];
+  });
   protected readonly taskDone = computed(() => {
     const t = this.current();
     return !!t && t.subtasks.every((st) => this.done().has(`${t.id}/${st.id}`));
