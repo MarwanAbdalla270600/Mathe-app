@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 751 übernommen · 464 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 761 übernommen · 454 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -25,7 +25,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
-| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         32 |    10 |
+| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         42 |     0 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
@@ -966,19 +966,19 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 25: Grundstücke und Gebäude a) → srdp-bhs-a-betonsockel-parallel-winkel
 - [x] S. 26: Landung eines Flugzeugs a) → srdp-bhs-a-landung-flugzeug-gleitwinkel
 - [x] S. 27: Kinderrätsel a) → srdp-bhs-a-haus-vom-nikolaus-vektoren
-- [ ] S. 28: Distelsamen d)
-- [ ] S. 29: Schreibtischlampen a)
-- [ ] S. 30: Flugzeuge (3) b)
-- [ ] S. 30: Kran c)
-- [ ] S. 31: Vektorrennen b)
+- [x] S. 28: Distelsamen d) → srdp-bhs-a-distelsamen-resultierende-kraft
+- [x] S. 29: Schreibtischlampen a) → srdp-bhs-a-schreibtischlampe-winkel-laenge
+- [x] S. 30: Flugzeuge (3) b) → srdp-bhs-a-flugzeuge-geschwindigkeit-winkel
+- [x] S. 30: Kran c) → srdp-bhs-a-kran-rechter-winkel-raum
+- [x] S. 31: Vektorrennen b) → srdp-bhs-a-vektorrennen-summe-winkel
 
 ### ★★★
 
-- [ ] S. 32: W-LAN c)
-- [ ] S. 33: Grundstück am See a)
-- [ ] S. 34: Rasenmähroboter a)
-- [ ] S. 35: Sitzgelegenheiten c)
-- [ ] S. 36: Pferdesport a)
+- [x] S. 32: W-LAN c) → srdp-bhs-a-wlan-winkel-repeater
+- [x] S. 33: Grundstück am See a) → srdp-bhs-a-grundstueck-see-winkel-fahrzeit
+- [x] S. 34: Rasenmähroboter a) → srdp-bhs-a-rasenmaehroboter-eckpunkt-vektor
+- [x] S. 35: Sitzgelegenheiten c) → srdp-bhs-a-haengesessel-kraftkomponente
+- [x] S. 36: Pferdesport a) → srdp-bhs-a-pferdesport-vektoren-bahn
 
 ## Sonstige/Gleichungssysteme
 
