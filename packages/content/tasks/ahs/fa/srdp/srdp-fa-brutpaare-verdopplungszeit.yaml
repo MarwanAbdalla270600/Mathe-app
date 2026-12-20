@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-brutpaare-verdopplungszeit
+version: 1
+status: review
+title: Anzahl an Brutpaaren
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ex13b
+  - exponentialfunktion
+  - verdopplungszeit
+parameters:
+  a: { int: [2, 8] }
+  k: { int: [2, 4] }
+  d: { int: [2, 8] }
+  b: '= a * 2^k'
+  n: '= k * d'
+constraints:
+  - n <= 30 && n * a / (b - a) != d && n / 2 != d
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.5
+    prompt: |-
+      In einem Naturschutzgebiet wird eine bestimmte Vogelart beobachtet. Im Verlauf von [[n]] Jahren hat sich die Anzahl an Brutpaaren dieser Vogelart von ursprünglich [[a]] auf [[b]] erhöht. Es wird angenommen, dass die Anzahl an Brutpaaren mit den Jahren exponentiell zunimmt.
+
+      Kreuzen Sie die Anzahl der Jahre an, in denen sich die Anzahl an Brutpaaren verdoppelt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: '[[d]] Jahre'
+        - id: B
+          text: '[[txt(n * a / (b - a), 2)]] Jahre'
+        - id: C
+          text: '[[txt(n / 2, 1)]] Jahre'
+        - id: D
+          text: '[[txt(n / 2^k, 2)]] Jahre'
+      correct:
+        - A
+    points: 1
+    hints:
+      - Wie oft muss man [[a]] verdoppeln, um [[b]] zu erhalten?
+    solution: $[[b]] = [[a]] \cdot 2^{[[k]]}$ – in [[n]] Jahren gab es [[k]] Verdopplungen, also verdoppelt sich die Anzahl alle $\frac{[[n]]}{[[k]]} = [[d]]$ Jahre.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Lineares Wachstum angenommen.
+        hint: Bei exponentiellem Wachstum dauert jede Verdopplung gleich lang.
+      - match: C
+        description: Die halbe Beobachtungszeit als Verdopplungszeit angenommen.
+        hint: Die Anzahl ist auf das [[2^k]]-Fache gestiegen, nicht auf das Doppelte.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Anzahl an Brutpaaren“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex13b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-sauerstoff-halbierung
+version: 1
+status: review
+title: Sauerstoff
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_ex12b
+  - exponentialfunktion
+  - modellbildung
+parameters:
+  s0: { range: [12, 16], step: 0.1 }
+  r: { range: [0.55, 0.75], step: 0.01 }
+  t2: { pick: [10, 15, 20, 25] }
+  s2: '= round(s0 * r, 1)'
+  th: '= t2 * ln(0.5) / ln(s2 / s0)'
+constraints:
+  - abs(th - t2 * (s0 / 2) / (s0 - s2)) > 1
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.2
+    prompt: |-
+      Die Funktion $S$ ordnet der Temperatur $T$ von Wasser die maximale Aufnahmefähigkeit $S(T)$ von reinem Sauerstoff zu ($T$ in °C, $S(T)$ in mg/L). Es gilt $S(0) = [[num(s0)]]$ und $S([[t2]]) = [[num(s2)]]$. Es wird angenommen, dass $S$ eine Exponentialfunktion ist.
+
+      Kreuzen Sie die Temperatur $T_1$ an, bei der $S(T_1)$ nur mehr halb so groß wie $S(0)$ ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $T_1 \approx [[fix(th, 1)]]\,\text{°C}$
+        - id: B
+          text: $T_1 \approx [[fix(t2 * (s0 / 2) / (s0 - s2), 1)]]\,\text{°C}$
+        - id: C
+          text: $T_1 \approx [[fix(t2 / 2, 1)]]\,\text{°C}$
+        - id: D
+          text: $T_1 \approx [[fix(t2 * ln(2) / ln(s0 / s2) / 2, 1)]]\,\text{°C}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - 'Ansatz: $S(T) = [[num(s0)]] \cdot a^T$ mit $a^{[[t2]]} = \frac{[[num(s2)]]}{[[num(s0)]]}$.'
+    solution: $\left(\frac{[[num(s2)]]}{[[num(s0)]]}\right)^{T_1/[[t2]]} = \frac{1}{2} \Rightarrow T_1 = [[t2]] \cdot \frac{\ln 0{,}5}{\ln([[num(s2)]]/[[num(s0)]])} \approx [[fix(th, 1)]]\,\text{°C}$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Lineare Abnahme angenommen.
+        hint: Laut Angabe ist $S$ eine Exponentialfunktion.
+      - match: C
+        description: Temperatur halbiert statt Funktionswert halbiert.
+        hint: Gesucht ist $T_1$ mit $S(T_1) = \frac{1}{2} S(0)$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Sauerstoff“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex12b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

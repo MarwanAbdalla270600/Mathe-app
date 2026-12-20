@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 107 übernommen · 1108 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 125 übernommen · 1090 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -16,7 +16,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          1 |    47 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |          0 |    15 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |          0 |    41 |
-| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |          0 |    59 |
+| [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         18 |    41 |
 | [Funktionen/Finanzmathematik](#funktionenfinanzmathematik)                                                              |       18 |          1 |    17 |
 | [Funktionen/Folgen-und-Reihen](#funktionenfolgen-und-reihen)                                                            |       27 |          0 |    27 |
 | [Funktionen/Lineare-Funktion](#funktionenlineare-funktion)                                                              |       31 |          5 |    26 |
@@ -530,24 +530,24 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 6: Funktion mit einer besonderen Eigenschaft a)
-- [ ] S. 6: Anzahl von Tieren a)
-- [ ] S. 6: Halbwertszeit a)
-- [ ] S. 6: Halbwertszeit a)
-- [ ] S. 7: Eigenschaften einer Exponentialfunktion a)
-- [ ] S. 8: Halbwertszeiten von Zerfallsprozessen a)
-- [ ] S. 8: Funktionsterm a)
-- [ ] S. 9: Halbwertszeit a)
-- [ ] S. 9: Körperliche Leistungsfähigkeit a)
-- [ ] S. 10: Bevölkerungszahl a)
-- [ ] S. 10: Halbwertszeit a)
-- [ ] S. 10: Baumhöhe a)
-- [ ] S. 11: Verdopplungszeit a)
-- [ ] S. 11: Aufrufe eines Videos a)
-- [ ] S. 12: Halbwertszeit a)
-- [ ] S. 12: SauerstoH a)
-- [ ] S. 13: Gammastrahlung a)
-- [ ] S. 13: Anzahl an Brutpaaren a)
+- [x] S. 6: Funktion mit einer besonderen Eigenschaft a) → srdp-fa-besondere-eigenschaft-faktor
+- [x] S. 6: Anzahl von Tieren a) → srdp-fa-verdopplungszeit-prozent
+- [x] S. 6: Halbwertszeit a) → srdp-fa-masse-nach-halbwertszeiten
+- [x] S. 6: Halbwertszeit a) → srdp-fa-halbwertszeit-prozent-ausgangsmenge
+- [x] S. 7: Eigenschaften einer Exponentialfunktion a) → srdp-fa-eigenschaften-exponentialfunktion
+- [x] S. 8: Halbwertszeiten von Zerfallsprozessen a) → srdp-fa-halbwertszeiten-vergleichen
+- [x] S. 8: Funktionsterm a) → srdp-fa-funktionsterm-prozentuelle-zunahme
+- [x] S. 9: Halbwertszeit a) → srdp-fa-halbwertszeit-graph-ablesen
+- [x] S. 9: Körperliche Leistungsfähigkeit a) → srdp-fa-leistungsfaehigkeit-exponentielles-modell
+- [x] S. 10: Bevölkerungszahl a) → srdp-fa-situationen-exponentiell
+- [x] S. 10: Halbwertszeit a) → srdp-fa-halbwertszeit-gleichungen
+- [x] S. 10: Baumhöhe a) → srdp-fa-baumhoehe-anfangswert
+- [x] S. 11: Verdopplungszeit a) → srdp-fa-verdopplungszeit-zuordnen
+- [x] S. 11: Aufrufe eines Videos a) → srdp-fa-aufrufe-video-zeitpunkt
+- [x] S. 12: Halbwertszeit a) → srdp-fa-halbwertszeit-aequivalenter-ausdruck
+- [x] S. 12: SauerstoH a) → srdp-fa-sauerstoff-halbierung
+- [x] S. 13: Gammastrahlung a) → srdp-fa-gammastrahlung-abnahme-pro-cm
+- [x] S. 13: Anzahl an Brutpaaren a) → srdp-fa-brutpaare-verdopplungszeit
 
 ### ★
 

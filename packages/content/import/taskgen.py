@@ -45,6 +45,9 @@ def mark_inv(sammlung, seite, titel, aufgabe, srdp=None):
     p = HERE / 'srdp-inventory.json'
     inv = json.loads(p.read_text())
     hits = [e for e in inv if e['sammlung'].endswith(sammlung) and e['seite'] == seite and e['titel'].startswith(titel)]
+    if len(hits) > 1:
+        # Gleichnamige Aufgaben auf derselben Seite: die bereits zugeordnete oder die erste freie
+        hits = [e for e in hits if e.get('aufgabe') == aufgabe] or [e for e in hits if not e.get('aufgabe')][:1]
     assert len(hits) == 1, f'{len(hits)} Treffer für {sammlung} S. {seite} „{titel}“'
     hits[0]['aufgabe'] = aufgabe
     if srdp:

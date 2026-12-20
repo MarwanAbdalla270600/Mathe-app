@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-aufrufe-video-zeitpunkt
+version: 1
+status: review
+title: Aufrufe eines Videos
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_ex11b
+  - exponentialfunktion
+  - modellbildung
+parameters:
+  a0: { pick: [200, 250, 400, 500, 800, 1000] }
+  q: { pick: [1.2, 1.25, 1.4, 1.5, 1.6] }
+  n: { int: [6, 12] }
+  yn: '= round(a0 * q^n)'
+constraints:
+  - abs((yn - a0) / (a0 * q - a0) - n) > 1 && isInt(a0 * q^2)
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.2
+    prompt: |-
+      Ein Video wurde auf eine Internetplattform hochgeladen. Zu Beginn der Beobachtung waren [[a0]] Aufrufe zu verzeichnen. Im Zeitintervall $[0; t_1]$ wird die Anzahl der bisher erfolgten Aufrufe durch eine Exponentialfunktion beschrieben. In der Tabelle sind Wertepaare dieser Exponentialfunktion angegeben.
+
+      Kreuzen Sie den Wert von $t_1$ an.
+    figures:
+      - kind: table
+        columns: [Zeit nach Beginn der Beobachtung in h, Anzahl der Aufrufe]
+        rows:
+          - ['0', '[[a0]]']
+          - ['1', '[[txt(a0 * q)]]']
+          - ['2', '[[txt(a0 * q^2)]]']
+          - ['t₁', '[[yn]]']
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $t_1 \approx [[n]]\,\text{h}$
+        - id: B
+          text: $t_1 \approx [[fix((yn - a0) / (a0 * q - a0), 1)]]\,\text{h}$
+        - id: C
+          text: $t_1 \approx [[fix(yn / (a0 * q), 1)]]\,\text{h}$
+        - id: D
+          text: $t_1 \approx [[fix(ln(yn) / ln(q), 1)]]\,\text{h}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Der Faktor pro Stunde ist $\frac{[[num(a0 * q)]]}{[[a0]]} = [[num(q)]]$.
+    solution: $[[a0]] \cdot [[num(q)]]^{t_1} = [[yn]] \Rightarrow t_1 = \frac{\ln([[yn]]/[[a0]])}{\ln [[num(q)]]} \approx [[n]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Lineares Wachstum angenommen.
+        hint: Die Anzahl wächst jede Stunde um denselben Faktor.
+      - match: D
+        description: Anfangswert beim Logarithmieren vergessen.
+        hint: Zuerst durch [[a0]] dividieren, dann logarithmieren.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Aufrufe eines Videos“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex11b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

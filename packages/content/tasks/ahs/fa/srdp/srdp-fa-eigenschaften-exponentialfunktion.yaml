@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-eigenschaften-exponentialfunktion
+version: 1
+status: review
+title: Eigenschaften einer Exponentialfunktion
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_ex07a
+  - exponentialfunktion
+parameters:
+  a: { int: [2, 60] }
+  b: { pick: [1.2, 1.25, 1.5, 3, 1.1, 1.8, 1.4, 2.5] }
+  k: { int: [2, 5] }
+constraints:
+  - a != b
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.3
+    prompt: |-
+      Gegeben ist die Funktion $f$ mit $f(x) = [[a]] \cdot [[num(b)]]^x$.
+
+      Kreuzen Sie die beiden auf $f$ zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: Die Funktion $f$ ist streng monoton steigend.
+        - id: R2
+          text: Die Funktion $f$ ist linksgekrümmt (positiv gekrümmt).
+        - id: R3
+          text: Wenn man den Wert des Arguments $x$ um 1 vergrößert, wird der zugehörige Funktionswert um $[[num(100 * (b - 1))]]\,\%$ größer.
+        - id: R4
+          text: Wenn man den Wert des Arguments $x$ um [[k]] vergrößert, wird der Funktionswert $[[num(b^k, 4)]]$-mal so groß.
+        - id: F1
+          text: Der Graph der Funktion $f$ verläuft durch den Punkt $P = (0 \mid 0)$.
+        - id: F2
+          text: Die Funktion $f$ ist rechtsgekrümmt (negativ gekrümmt).
+        - id: F3
+          text: Wenn man den Wert des Arguments $x$ um 1 vergrößert, wird der zugehörige Funktionswert um $[[num(100 * b)]]\,\%$ größer.
+        - id: F4
+          text: Wenn man den Wert des Arguments $x$ um [[k]] vergrößert, wird der Funktionswert $[[num(k * b, 4)]]$-mal so groß.
+        - id: F5
+          text: Es gilt $f(0) = [[num(b)]]$.
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+    points: 1
+    hints:
+      - Eine Vergrößerung von $x$ um 1 bewirkt eine Multiplikation des Funktionswerts mit $[[num(b)]]$.
+    solution: $f$ ist wegen $[[num(b)]] > 1$ streng monoton steigend und linksgekrümmt; $f(x + 1) = [[num(b)]] \cdot f(x)$ (Zunahme um $[[num(100 * (b - 1))]]\,\%$) und $f(x + [[k]]) = [[num(b)]]^{[[k]]} \cdot f(x) \approx [[num(b^k, 4)]] \cdot f(x)$. Außerdem ist $f(0) = [[a]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F3
+        description: Änderungsfaktor als prozentuelle Zunahme gelesen.
+        hint: Der Faktor $[[num(b)]]$ bedeutet eine Zunahme um $[[num(100 * (b - 1))]]\,\%$.
+      - match: F4
+        description: Faktoren addiert statt multipliziert.
+        hint: Bei mehreren Schritten wird mehrmals mit $[[num(b)]]$ multipliziert.
+      - match: F5
+        description: Basis mit Anfangswert verwechselt.
+        hint: $f(0) = [[a]] \cdot [[num(b)]]^0$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Eigenschaften einer Exponentialfunktion“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex07a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

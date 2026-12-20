@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-baumhoehe-anfangswert
+version: 1
+status: review
+title: Baumhöhe
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_ex10c
+  - exponentialfunktion
+  - modellbildung
+parameters:
+  h1: { range: [1.5, 3.5], step: 0.1 }
+  r: { range: [1.1, 1.4], step: 0.02 }
+  h2: '= round(h1 * r, 1)'
+  t1: { pick: [6, 8, 10, 12] }
+  dt: { pick: [4, 5, 6] }
+  h0: '= h1 * (h1 / h2)^(t1 / dt)'
+constraints:
+  - h2 > h1 && h1 - (h2 - h1) * t1 / dt > 0.05
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.2
+    prompt: |-
+      Die Höhe eines bestimmten Baumes kann in den ersten [[t1 + dt]] Jahren nach dem Einpflanzen durch eine Exponentialfunktion modelliert werden.
+
+      Dieser Baum hat [[t1]] Jahre nach dem Einpflanzen eine Höhe von $[[num(h1)]]\,\text{m}$ und [[t1 + dt]] Jahre nach dem Einpflanzen eine Höhe von $[[num(h2)]]\,\text{m}$.
+
+      Kreuzen Sie die Höhe dieses Baumes zum Zeitpunkt des Einpflanzens an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(h0, 2)]]\,\text{m}$
+        - id: B
+          text: $\approx [[fix(h1 - (h2 - h1) * t1 / dt, 2)]]\,\text{m}$
+        - id: C
+          text: $\approx [[fix(h1 * h1 / h2, 2)]]\,\text{m}$
+        - id: D
+          text: $\approx [[fix(h1 * (h1 / h2)^t1, 2)]]\,\text{m}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - In [[dt]] Jahren wird die Höhe mit dem Faktor $\frac{[[num(h2)]]}{[[num(h1)]]}$ multipliziert.
+    solution: $h(t) = h_0 \cdot a^t$ mit $a^{[[dt]]} = \frac{[[num(h2)]]}{[[num(h1)]]}$; $h_0 = \frac{[[num(h1)]]}{a^{[[t1]]}} \approx [[fix(h0, 2)]]\,\text{m}$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Lineares Modell verwendet.
+        hint: Laut Angabe wächst der Baum exponentiell.
+      - match: C
+        description: Nur um einen Zeitschritt von [[dt]] Jahren zurückgerechnet.
+        hint: Bis zum Einpflanzen sind es [[t1]] Jahre zurück.
+      - match: D
+        description: Den Faktor für [[dt]] Jahre als Jahresfaktor verwendet.
+        hint: Der Jahresfaktor ist $\left(\frac{[[num(h2)]]}{[[num(h1)]]}\right)^{1/[[dt]]}$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Baumhöhe“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex10c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

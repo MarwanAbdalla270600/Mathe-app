@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-besondere-eigenschaft-faktor
+version: 1
+status: review
+title: Funktion mit einer besonderen Eigenschaft
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ex06a
+  - exponentialfunktion
+parameters:
+  q: { pick: [2, 3, 4, 5, 1.5, 0.5, 2.5, 0.2] }
+  c: { int: [2, 9] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.3
+    prompt: |-
+      Für eine nicht konstante Funktion $f\colon \mathbb{R} \to \mathbb{R}$ gilt für alle $x \in \mathbb{R}$ die Beziehung $f(x + 1) = [[num(q)]] \cdot f(x)$.
+
+      Kreuzen Sie diejenige Funktionsgleichung an, die diese Beziehung erfüllt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $f(x) = [[c]] \cdot [[num(q)]]^x$
+        - id: B
+          text: $f(x) = [[num(q)]] \cdot x + [[c]]$
+        - id: C
+          text: $f(x) = [[c]] \cdot x^{[[num(q)]]}$
+        - id: D
+          text: $f(x) = [[num(q)]]^x + [[c]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Setzen Sie $x + 1$ ein und vergleichen Sie mit $[[num(q)]] \cdot f(x)$.
+    solution: $f(x + 1) = [[c]] \cdot [[num(q)]]^{x + 1} = [[num(q)]] \cdot [[c]] \cdot [[num(q)]]^x = [[num(q)]] \cdot f(x)$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Konstanten Faktor mit konstanter Zunahme (linear) verwechselt.
+        hint: Bei linearen Funktionen kommt pro Schritt derselbe Betrag dazu, nicht derselbe Faktor.
+      - match: D
+        description: Summand zerstört die Proportionalität.
+        hint: $[[num(q)]]^{x+1} + [[c]] \neq [[num(q)]] \cdot ([[num(q)]]^x + [[c]])$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Funktion mit einer besonderen Eigenschaft“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex06a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

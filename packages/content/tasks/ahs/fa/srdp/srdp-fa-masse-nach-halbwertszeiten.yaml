@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-masse-nach-halbwertszeiten
+version: 1
+status: review
+title: Halbwertszeit
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ex06c
+  - exponentialfunktion
+  - halbwertszeit
+parameters:
+  m0: { pick: [40, 48, 64, 80, 96, 120, 160, 200, 240, 320] }
+  T: { int: [2, 12] }
+  n: { int: [2, 4] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.5
+    prompt: |-
+      Die Funktion $f$ mit $f(t) = [[m0]] \cdot b^t$ mit $b \in \mathbb{R}^+$ beschreibt die Masse $f(t)$ einer radioaktiven Substanz in Abhängigkeit von der Zeit $t$ ($t$ in h, $f(t)$ in mg). Die Halbwertszeit der radioaktiven Substanz beträgt $[[T]]\,\text{h}$. Eine Messung beginnt zum Zeitpunkt $t = 0$.
+
+      Kreuzen Sie diejenige Masse an, die nach den ersten [[n]] Halbwertszeiten vorhanden ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[num(m0 / 2^n, 2)]]\,\text{mg}$
+        - id: B
+          text: $[[num(m0 / (2 * n), 2)]]\,\text{mg}$
+        - id: C
+          text: $[[num(m0 / 2, 2)]]\,\text{mg}$
+        - id: D
+          text: $[[num(m0 * (1 - 1 / 2^n), 2)]]\,\text{mg}$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Nach jeder Halbwertszeit halbiert sich die vorhandene Masse.
+    solution: $[[m0]] \cdot \left(\frac{1}{2}\right)^{[[n]]} = [[num(m0 / 2^n, 2)]]\,\text{mg}$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Halbierungen addiert statt multipliziert.
+        hint: Jede Halbwertszeit halbiert den jeweils noch vorhandenen Rest.
+      - match: D
+        description: Zerfallene statt vorhandene Masse angegeben.
+        hint: Gefragt ist die noch vorhandene Masse.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Halbwertszeit“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex06c); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-gammastrahlung-abnahme-pro-cm
+version: 1
+status: review
+title: Gammastrahlung
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_ex13a
+  - exponentialfunktion
+  - modellbildung
+parameters:
+  q: { range: [0.55, 0.85], step: 0.01 }
+  d1: { int: [1, 3] }
+  d2: '= d1 + dd'
+  dd: { int: [2, 4] }
+  d3: '= d2 + 2'
+  i1: '= round(100 * q^d1, 2)'
+  i2: '= round(100 * q^d2, 2)'
+  i3: '= round(100 * q^d3, 2)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.3
+    prompt: |-
+      Bei einem Experiment mit einem radioaktiven Präparat wurde die Intensität der Gammastrahlung nach der Durchdringung durch drei Bleiplatten unterschiedlicher Dicke gemessen. Die Ergebnisse sind in der Tabelle ersichtlich. Die Intensität nimmt in Abhängigkeit von der Plattendicke annähernd exponentiell ab.
+
+      Kreuzen Sie an, um wie viel Prozent die Intensität pro Zentimeter Plattendicke abnimmt.
+    figures:
+      - kind: table
+        columns: [Plattendicke (in cm), '[[d1]]', '[[d2]]', '[[d3]]']
+        rows:
+          - [Intensität (in %), '[[txt(i1)]]', '[[txt(i2)]]', '[[txt(i3)]]']
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: um ca. $[[num(100 - 100 * q)]]\,\%$
+        - id: B
+          text: um ca. $[[num(100 * q)]]\,\%$
+        - id: C
+          text: um ca. $[[fix((i1 - i2) / dd, 1)]]\,\%$
+        - id: D
+          text: um ca. $[[fix(100 - 100 * i2 / i1, 1)]]\,\%$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Berechnen Sie $\left(\frac{I([[d2]])}{I([[d1]])}\right)^{1/[[dd]]}$ und $\left(\frac{I([[d3]])}{I([[d2]])}\right)^{1/2}$.
+    solution: $\left(\frac{[[num(i2, 2)]]}{[[num(i1, 2)]]}\right)^{1/[[dd]]} \approx \left(\frac{[[num(i3, 2)]]}{[[num(i2, 2)]]}\right)^{1/2} \approx [[num(q)]]$ – der Faktor pro cm ist (annähernd) konstant, die Intensität sinkt pro cm um ca. $[[num(100 - 100 * q)]]\,\%$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Verbleibenden Anteil statt Abnahme angegeben.
+        hint: Pro cm bleiben $[[num(100 * q)]]\,\%$ übrig.
+      - match: C
+        description: Mittlere absolute Abnahme (in Prozentpunkten) statt prozentueller Abnahme.
+        hint: Bei exponentieller Abnahme ist der Faktor konstant, nicht die Differenz.
+      - match: D
+        description: Abnahme über [[dd]] cm statt pro cm berechnet.
+        hint: Zwischen [[d1]] cm und [[d2]] cm liegen [[dd]] cm.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Gammastrahlung“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex13a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

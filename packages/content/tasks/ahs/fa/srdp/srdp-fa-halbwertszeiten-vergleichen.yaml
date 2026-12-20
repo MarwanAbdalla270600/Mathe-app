@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-halbwertszeiten-vergleichen
+version: 1
+status: review
+title: Halbwertszeiten von Zerfallsprozessen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ex08a
+  - exponentialfunktion
+  - halbwertszeit
+  - graph-ablesen
+parameters:
+  o:
+    {
+      pick:
+        [
+          {
+            t1: 3,
+            t2: 6,
+            t3: 12,
+            r: '$\tau_1 < \tau_2 < \tau_3$',
+            w1: '$\tau_1 < \tau_3 < \tau_2$',
+            w2: '$\tau_2 < \tau_1 < \tau_3$',
+            w3: '$\tau_2 < \tau_3 < \tau_1$',
+            w4: '$\tau_3 < \tau_1 < \tau_2$',
+            w5: '$\tau_3 < \tau_2 < \tau_1$',
+          },
+          {
+            t1: 3,
+            t2: 12,
+            t3: 6,
+            r: '$\tau_1 < \tau_3 < \tau_2$',
+            w1: '$\tau_1 < \tau_2 < \tau_3$',
+            w2: '$\tau_2 < \tau_1 < \tau_3$',
+            w3: '$\tau_2 < \tau_3 < \tau_1$',
+            w4: '$\tau_3 < \tau_1 < \tau_2$',
+            w5: '$\tau_3 < \tau_2 < \tau_1$',
+          },
+          {
+            t1: 6,
+            t2: 3,
+            t3: 12,
+            r: '$\tau_2 < \tau_1 < \tau_3$',
+            w1: '$\tau_1 < \tau_2 < \tau_3$',
+            w2: '$\tau_1 < \tau_3 < \tau_2$',
+            w3: '$\tau_2 < \tau_3 < \tau_1$',
+            w4: '$\tau_3 < \tau_1 < \tau_2$',
+            w5: '$\tau_3 < \tau_2 < \tau_1$',
+          },
+          {
+            t1: 12,
+            t2: 3,
+            t3: 6,
+            r: '$\tau_2 < \tau_3 < \tau_1$',
+            w1: '$\tau_1 < \tau_2 < \tau_3$',
+            w2: '$\tau_1 < \tau_3 < \tau_2$',
+            w3: '$\tau_2 < \tau_1 < \tau_3$',
+            w4: '$\tau_3 < \tau_1 < \tau_2$',
+            w5: '$\tau_3 < \tau_2 < \tau_1$',
+          },
+          {
+            t1: 6,
+            t2: 12,
+            t3: 3,
+            r: '$\tau_3 < \tau_1 < \tau_2$',
+            w1: '$\tau_1 < \tau_2 < \tau_3$',
+            w2: '$\tau_1 < \tau_3 < \tau_2$',
+            w3: '$\tau_2 < \tau_1 < \tau_3$',
+            w4: '$\tau_2 < \tau_3 < \tau_1$',
+            w5: '$\tau_3 < \tau_2 < \tau_1$',
+          },
+          {
+            t1: 12,
+            t2: 6,
+            t3: 3,
+            r: '$\tau_3 < \tau_2 < \tau_1$',
+            w1: '$\tau_1 < \tau_2 < \tau_3$',
+            w2: '$\tau_1 < \tau_3 < \tau_2$',
+            w3: '$\tau_2 < \tau_1 < \tau_3$',
+            w4: '$\tau_2 < \tau_3 < \tau_1$',
+            w5: '$\tau_3 < \tau_1 < \tau_2$',
+          },
+        ],
+    }
+  s: { pick: [1, 1.5, 2] }
+  u: { pick: [Stunden, Tagen, Jahren, Minuten, Sekunden] }
+  c1: { int: [5, 9] }
+  c2: { int: [2, 5] }
+  c3: { int: [3, 8] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.5
+    prompt: |-
+      Die drei Exponentialfunktionen $N_1$, $N_2$ und $N_3$ beschreiben jeweils einen Zerfallsprozess mit den zugehörigen Halbwertszeiten $\tau_1$, $\tau_2$ und $\tau_3$. Nachstehend sind Ausschnitte der Graphen dieser drei Funktionen abgebildet ($t$ in [[u]]).
+
+      Kreuzen Sie die zutreffende Anordnung der Halbwertszeiten an.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[c1]]\cdot0.5^{x/[[dot(o.t1 * s)]]}', label: N_1 }
+          - { expr: '[[c2]]\cdot0.5^{x/[[dot(o.t2 * s)]]}', label: N_2 }
+          - { expr: '[[c3]]\cdot0.5^{x/[[dot(o.t3 * s)]]}', label: N_3 }
+        xRange: [0, { calc: '12 * s' }]
+        yRange: [0, 10]
+        description: Drei fallende Exponentialkurven. N1 startet bei [[c1]] und halbiert sich nach [[txt(o.t1 * s)]] Zeiteinheiten, N2 startet bei [[c2]] und halbiert sich nach [[txt(o.t2 * s)]], N3 startet bei [[c3]] und halbiert sich nach [[txt(o.t3 * s)]].
+    response:
+      kind: multiple_choice
+      select: 1
+      draw: 4
+      options:
+        - { id: R1, text: '[[o.r]]' }
+        - { id: F1, text: '[[o.w1]]' }
+        - { id: F2, text: '[[o.w2]]' }
+        - { id: F3, text: '[[o.w3]]' }
+        - { id: F4, text: '[[o.w4]]' }
+        - { id: F5, text: '[[o.w5]]' }
+      correct:
+        - R1
+    points: 1
+    hints:
+      - Bestimmen Sie für jeden Graphen, wann nur mehr die Hälfte des Anfangswerts vorhanden ist.
+    solution: Halbwertszeiten aus den Graphen ablesen ($\tau_1 \approx [[num(o.t1 * s)]]$, $\tau_2 \approx [[num(o.t2 * s)]]$, $\tau_3 \approx [[num(o.t3 * s)]]$); es gilt [[o.r]]. Der Anfangswert spielt dabei keine Rolle.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: Nach dem Anfangswert oder der Lage des Graphen geordnet statt nach der Halbierungszeit.
+        hint: Entscheidend ist, wie schnell sich der jeweilige Wert halbiert – nicht, wie hoch der Graph liegt.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Halbwertszeiten von Zerfallsprozessen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex08a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

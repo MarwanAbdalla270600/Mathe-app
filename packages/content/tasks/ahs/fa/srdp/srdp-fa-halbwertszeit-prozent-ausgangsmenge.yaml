@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-halbwertszeit-prozent-ausgangsmenge
+version: 1
+status: review
+title: Halbwertszeit
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ex06d
+  - exponentialfunktion
+  - halbwertszeit
+parameters:
+  T: { int: [5, 40] }
+  k: { int: [3, 4] }
+  st: { pick: [Ein radioaktives Isotop, Ein Medikament im Blut, Ein Pflanzenschutzmittel im Boden] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.5
+    prompt: |-
+      [[st]] hat eine Halbwertszeit von etwa [[T]] Jahren. Die Funktion $f$ gibt in Abhängigkeit von der Zeit $t$ an, wie viel Prozent der Ausgangsmenge noch vorhanden sind ($t$ in Jahren, $f(t)$ in % der Ausgangsmenge). Die zum Zeitpunkt $t = 0$ vorhandene Menge wird als *Ausgangsmenge* bezeichnet.
+
+      Kreuzen Sie die zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $f([[k * T]]) = [[num(100 / 2^k, 2)]]$
+        - id: B
+          text: $f([[k * T]]) = [[num(100 - 100 / 2^k, 2)]]$
+        - id: C
+          text: $f([[k * T]]) = [[num(100 / (2 * k), 2)]]$
+        - id: D
+          text: $f([[k * T]]) = 50$
+      correct:
+        - A
+    points: 1
+    hints:
+      - $[[k * T]]$ Jahre sind [[k]] Halbwertszeiten.
+    solution: Nach [[k]] Halbwertszeiten sind $100 \cdot \left(\frac{1}{2}\right)^{[[k]]} = [[num(100 / 2^k, 2)]]\,\%$ vorhanden.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Zerfallenen statt noch vorhandenen Anteil angegeben.
+        hint: $f(t)$ gibt an, wie viel noch vorhanden ist.
+      - match: C
+        description: Halbierungen addiert statt multipliziert.
+        hint: '[[k]] Halbierungen ergeben den Faktor $\left(\frac{1}{2}\right)^{[[k]]}$.'
+      - match: D
+        description: Nur eine Halbwertszeit berücksichtigt.
+        hint: $[[k * T]]$ Jahre sind [[k]] Halbwertszeiten.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Halbwertszeit“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex06d); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

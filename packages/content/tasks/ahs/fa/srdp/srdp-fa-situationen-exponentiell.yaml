@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-fa-situationen-exponentiell
+version: 1
+status: review
+title: Bevölkerungszahl
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_ex10a
+  - exponentialfunktion
+  - modellbildung
+parameters:
+  p: { int: [2, 9] }
+  n: { pick: [5, 8, 10, 20, 25] }
+  d: { int: [1, 9] }
+  k: { int: [8, 30] }
+  q: '= 1 + p / 100'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.4
+    prompt: |-
+      Kreuzen Sie die beiden Situationen an, die jeweils mithilfe einer Exponentialfunktion angemessen beschrieben werden können.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: Die Bevölkerungszahl nahm jedes Jahr um $\frac{1}{[[n]]}$ der Bevölkerungszahl des jeweiligen Vorjahres zu.
+        - id: R2
+          text: Die Bevölkerungszahl war jedes Jahr um [[p]] % größer als im jeweiligen Vorjahr.
+        - id: R3
+          text: Die Bevölkerungszahl verdoppelte sich alle [[k]] Jahre.
+        - id: R4
+          text: Die Bevölkerungszahl war jedes Jahr das $[[num(q)]]$-Fache der Bevölkerungszahl des Vorjahres.
+        - id: F1
+          text: Die Bevölkerungszahl hat im ersten Jahr um [[d]] 000, im zweiten um [[2 * d]] 000, im dritten um [[3 * d]] 000 und im vierten Jahr um [[4 * d]] 000 zugenommen.
+        - id: F2
+          text: Die Bevölkerungszahl war jedes Jahr um [[d]] 000 größer als im jeweiligen Vorjahr.
+        - id: F3
+          text: Die Bevölkerungszahl war in den ersten zwei Jahren jedes Jahr um [[p]] % größer als im jeweiligen Vorjahr, dann jedes Jahr um [[p + 10]] % größer.
+        - id: F4
+          text: Die Bevölkerungszahl nahm jedes Jahr um [[d]] % der Bevölkerungszahl des Anfangsjahres zu.
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+    points: 1
+    hints:
+      - Exponentielles Wachstum bedeutet, dass der Bestand in gleichen Zeitabständen mit demselben Faktor multipliziert wird.
+    solution: Exponentiell sind nur Situationen mit konstantem Wachstumsfaktor (gleicher Prozentsatz bzw. Bruchteil des jeweiligen Vorjahres, konstante Verdopplungszeit). Konstanter Zuwachs ist linear; wechselnde Prozentsätze ergeben keine einzige Exponentialfunktion.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+    typicalMistakes:
+      - match: F2
+        description: Konstanten Zuwachs mit konstantem Faktor verwechselt.
+        hint: Jedes Jahr gleich viele mehr – das ist lineares Wachstum.
+      - match: F4
+        description: Prozentsatz vom Anfangswert statt vom Vorjahr.
+        hint: Bezieht sich der Prozentsatz immer auf das Anfangsjahr, ist der Zuwachs konstant.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bevölkerungszahl“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_ex10a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
