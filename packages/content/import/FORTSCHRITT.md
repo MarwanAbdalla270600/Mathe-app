@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 565 übernommen · 650 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 574 übernommen · 641 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -23,7 +23,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Polynomfunktionen](#funktionenpolynomfunktionen)                                                            |       26 |         12 |    14 |
 | [Funktionen/Quadratische-Funktion](#funktionenquadratische-funktion)                                                    |       30 |         11 |    19 |
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
-| [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          0 |    19 |
+| [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |          9 |    10 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         12 |    10 |
 | [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         15 |    22 |
@@ -865,15 +865,15 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 6: Bewegung von Roboterarmen – BHS-Matura 2026 – HTL2, Aufgabe 8
-- [ ] S. 7: Die Brücke von Millau – BHS-Matura 2025 – HTL1, Aufgabe 9
-- [ ] S. 9: Fotografie – BHS-Matura 2025 – HTL2, Aufgabe 9
-- [ ] S. 10: Im Vergnügungspark – BHS-Matura 2025 – HTL2, Aufgabe 8
-- [ ] S. 11: Keilriemen eines Motors – BHS-Matura 2024 – HTL2, Aufgabe 8
-- [ ] S. 12: Kran – BHS-Matura 2024 – HTL2, Aufgabe 8
-- [ ] S. 13: Lenkdrachen – BHS-Matura 2024 – BAfEP, Aufgabe 8
-- [ ] S. 14: Liegestuhl – BHS-Matura 2025 – HTL1, Aufgabe 8
-- [ ] S. 15: Schafbergbahn – BHS-Matura 2025 – BAfEP, Aufgabe 9
+- [x] S. 6: Bewegung von Roboterarmen – BHS-Matura 2026 – HTL2, Aufgabe 8 → srdp-bhs-b-roboterarm-koordinate-und-gelenkwinkel
+- [x] S. 7: Die Brücke von Millau – BHS-Matura 2025 – HTL1, Aufgabe 9 → srdp-bhs-b-bruecke-seilgerade-schnittpunkt-fahrbahn
+- [x] S. 9: Fotografie – BHS-Matura 2025 – HTL2, Aufgabe 9 → srdp-bhs-b-dreibeinstativ-stumpfer-winkel
+- [x] S. 10: Im Vergnügungspark – BHS-Matura 2025 – HTL2, Aufgabe 8 → srdp-bhs-b-lasertag-gerade-und-winkelformel
+- [x] S. 11: Keilriemen eines Motors – BHS-Matura 2024 – HTL2, Aufgabe 8 → srdp-bhs-b-keilriemen-rollenkoordinate
+- [x] S. 12: Kran – BHS-Matura 2024 – HTL2, Aufgabe 8 → srdp-bhs-b-kran-seitenlaenge-stumpfer-winkel
+- [x] S. 13: Lenkdrachen – BHS-Matura 2024 – BAfEP, Aufgabe 8 → srdp-bhs-b-lenkdrachen-bespannung-masse
+- [x] S. 14: Liegestuhl – BHS-Matura 2025 – HTL1, Aufgabe 8 → srdp-bhs-b-liegestuhl-winkelformel-seitenlaenge
+- [x] S. 15: Schafbergbahn – BHS-Matura 2025 – BAfEP, Aufgabe 9 → srdp-bhs-b-schafberg-winkel-zwischen-seen
 - [ ] S. 16: Schulklassen – BHS-Matura 2024 – HTL1, Aufgabe 8
 - [ ] S. 17: Spielesammlung – BHS-Matura 2025 – BAfEP, Aufgabe 8
 - [ ] S. 18: Unterwegs mit der Eisenbahn – BHS-Matura 2026 – BAfEP, Aufgabe 9
