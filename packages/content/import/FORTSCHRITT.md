@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 904 übernommen · 308 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 914 übernommen · 298 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -12,7 +12,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
-| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         56 |    10 |
+| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
@@ -372,19 +372,19 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 44: Spargel a) → srdp-bhs-a-spargel-feld-flaechenverhaeltnis
 - [x] S. 44: Skulptur a) → srdp-bhs-a-skulptur-deckflaeche-symmetrisch-formel
 - [x] S. 45: Bahnsteige (2) a) → srdp-bhs-a-bahnsteig-dachflaeche-formel
-- [ ] S. 46: Im Möbelhaus a)
-- [ ] S. 47: Modell-Kuh c)
-- [ ] S. 48: Der Genfer See b)
-- [ ] S. 49: Flussläufe und Pegelstände b)
-- [ ] S. 50: Stausee a)
-- [ ] S. 51: Bastelarbeit im Kindergarten b)
-- [ ] S. 52: Gewitter c)
-- [ ] S. 53: Ausstellungshalle b)
+- [x] S. 46: Im Möbelhaus a) → srdp-bhs-a-moebelhaus-liege-profilflaeche
+- [x] S. 47: Modell-Kuh c) → srdp-bhs-a-modell-kuh-milchmenge-trapez
+- [x] S. 48: Der Genfer See b) → srdp-bhs-a-genfer-see-durchflussrate-stammfunktion
+- [x] S. 49: Flussläufe und Pegelstände b) → srdp-bhs-a-flussbett-ausbaggern-volumen
+- [x] S. 50: Stausee a) → srdp-bhs-a-stausee-volumen-aenderungsrate-deuten
+- [x] S. 51: Bastelarbeit im Kindergarten b) → srdp-bhs-a-bastelarbeit-katzenkopf-flaeche
+- [x] S. 52: Gewitter c) → srdp-bhs-a-gewitter-stammfunktion-temperaturaenderung
+- [x] S. 53: Ausstellungshalle b) → srdp-bhs-a-ausstellungshalle-integral-fehler
 
 ### ★★★
 
-- [ ] S. 54: Flugzeuge (2) a)
-- [ ] S. 55: Spirometrie a)
+- [x] S. 54: Flugzeuge (2) a) → srdp-bhs-a-kleinflugzeug-tankvolumen-querschnitt
+- [x] S. 55: Spirometrie a) → srdp-bhs-a-spirometrie-durchflussrate-parameter
 
 ## Analysis/Kosten-und-Preistheorie
 
