@@ -1,6 +1,7 @@
 import type { Blueprint } from '@mmp/content';
 import type {
   BlueprintDto,
+  PrintExamDto,
   SimulationDto,
   SimulationItemResult,
   SimulationSummaryDto,
@@ -19,12 +20,13 @@ import {
   ok,
 } from '@mmp/domain';
 import type { Clock } from '../../../shared/clock.js';
-import { variantSeed } from '@mmp/content';
+import { openness, randomSeed, variantSeed } from '@mmp/content';
 import {
   instantiate,
   type StoredTask,
   type TaskRepository,
   toLearnerTask,
+  toPrintableTaskDto,
 } from '../../content/index.js';
 import { gradeSimulation } from './grade-simulation.js';
 import type { AssessmentRepository, SimulationItem, SimulationRecord } from './ports.js';
@@ -137,9 +139,77 @@ export class AssessmentService {
     cluster: string | null,
     custom: CustomSelection,
   ): Promise<Result<SimulationDto, AssessmentError>> {
-    const template = found.blueprint;
+    const selected = await this.selectCustom(found.blueprint, schoolType, cluster, custom);
+    if (!selected.ok) return selected;
+    const { blueprint, items } = selected.value;
+    const now = this.clock.now();
+    const sim = await this.repo.create({
+      userId,
+      blueprintId: found.blueprint.id,
+      gradingSchemeId: found.blueprint.gradingSchemeId,
+      startedAt: now,
+      deadline: deadlineFor(now, blueprint.durationMinutes),
+      items,
+      customBlueprint: blueprint,
+    });
+    return ok(await this.toDto(sim, { blueprint, scheme: found.scheme }));
+  }
+
+  /**
+   * Eigene Klausur zum Ausdrucken: gleiche Auswahl wie bei der Simulation, aber als Papierfassung
+   * mit freien Antworten und eigenem Lösungsteil. Bevorzugt Aufgaben, die sich ganz ohne
+   * Auswahlmöglichkeiten stellen lassen.
+   */
+  async print(
+    blueprintId: string,
+    schoolType: string | null,
+    cluster: string | null,
+    custom: CustomSelection,
+  ): Promise<Result<PrintExamDto, AssessmentError>> {
+    const found = await this.repo.findBlueprint(blueprintId);
+    if (!found)
+      return err(domainError('bauplan-nicht-gefunden', 'Diese Klausurvorlage gibt es nicht.'));
+    if (!found.blueprint.custom)
+      return err(domainError('ungueltige-auswahl', 'Nur eigene Klausuren lassen sich drucken.'));
+    const selected = await this.selectCustom(found.blueprint, schoolType, cluster, custom, true);
+    if (!selected.ok) return selected;
+    const { blueprint, items, tasks } = selected.value;
+    const printable = items.map((item) =>
+      toPrintableTaskDto(tasks.get(item.taskId)!, randomSeed(), item.part),
+    );
+    return ok({
+      title: blueprint.title,
+      description: blueprint.description,
+      durationMinutes: blueprint.durationMinutes,
+      parts: blueprint.parts.map((p) => ({ id: p.id, label: p.label })),
+      maxPoints: printable.reduce(
+        (sum, t) => sum + t.subtasks.reduce((s, st) => s + st.points, 0),
+        0,
+      ),
+      tasks: printable,
+    });
+  }
+
+  /**
+   * Nur Aufgaben, deren Kompetenzen zu den gewählten Themen passen. Gibt es weniger Aufgaben als
+   * gewünscht, nehmen wir alle passenden; die Dauer folgt aus der tatsächlichen Anzahl (Minuten je
+   * Aufgabe wie in der Matura).
+   */
+  private async selectCustom(
+    template: Blueprint,
+    schoolType: string | null,
+    cluster: string | null,
+    custom: CustomSelection,
+    preferOpen = false,
+  ): Promise<
+    Result<
+      { blueprint: Blueprint; items: SimulationItem[]; tasks: Map<string, StoredTask> },
+      AssessmentError
+    >
+  > {
     const topics = [...new Set(custom.topics)];
     const items: SimulationItem[] = [];
+    const tasks = new Map<string, StoredTask>();
     const parts: Blueprint['parts'] = [];
     let minutes = 0;
     for (const part of template.parts) {
@@ -155,8 +225,21 @@ export class AssessmentService {
           (!clusterArea || t.competenceCodes.some((c) => c.startsWith(`${clusterArea} `))) &&
           t.competenceCodes.some((c) => topics.some((topic) => matchesTopic(c, topic))),
       );
-      const chosen = this.pick(pool, wanted, []);
+      let chosen: StoredTask[];
+      if (preferOpen) {
+        const open = pool.filter((t) => openness(instantiate(t, 1)) === 1);
+        chosen = this.pick(open, wanted, []);
+        if (chosen.length < wanted)
+          chosen.push(
+            ...this.pick(
+              pool.filter((t) => !open.includes(t)),
+              wanted - chosen.length,
+              [],
+            ),
+          );
+      } else chosen = this.pick(pool, wanted, []);
       if (chosen.length === 0) continue;
+      for (const t of chosen) tasks.set(t.id, t);
       items.push(...chosen.map((t) => ({ taskId: t.id, version: t.version, part: part.id })));
       parts.push({ ...part, count: chosen.length, areas: [] });
       minutes += chosen.length * (part.minutesPerTask ?? 5);
@@ -176,17 +259,7 @@ export class AssessmentService {
       durationMinutes: Math.max(5, Math.ceil(minutes / 5) * 5),
       parts,
     };
-    const now = this.clock.now();
-    const sim = await this.repo.create({
-      userId,
-      blueprintId: template.id,
-      gradingSchemeId: template.gradingSchemeId,
-      startedAt: now,
-      deadline: deadlineFor(now, blueprint.durationMinutes),
-      items,
-      customBlueprint: blueprint,
-    });
-    return ok(await this.toDto(sim, { blueprint, scheme: found.scheme }));
+    return ok({ blueprint, items, tasks });
   }
 
   /** Bauplan einer laufenden oder abgeschlossenen Simulation (eigene Klausur oder fester Bauplan). */

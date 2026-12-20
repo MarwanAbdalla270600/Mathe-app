@@ -115,20 +115,28 @@ interface TopicArea {
           {{ 'custom.minutes' | t: { n: minutes() } }}
         }
       </p>
-      <button
-        mmpButton
-        class="mt-3"
-        [disabled]="topics().length === 0 || total() === 0"
-        (click)="submit()"
-      >
-        {{ 'custom.start' | t }}
-      </button>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button mmpButton [disabled]="topics().length === 0 || total() === 0" (click)="submit()">
+          {{ 'custom.start' | t }}
+        </button>
+        <button
+          mmpButton
+          variant="secondary"
+          [disabled]="topics().length === 0 || total() === 0"
+          (click)="submitPrint()"
+        >
+          {{ 'custom.print' | t }}
+        </button>
+      </div>
+      <p class="mt-2 text-xs text-fg-muted">{{ 'custom.printHint' | t }}</p>
     </mmp-card>
   `,
 })
 export class CustomExam {
   readonly blueprint = input.required<BlueprintDto>();
   readonly start = output<CustomExamRequest>();
+  /** Als Papierklausur (PDF) mit freien Antworten und Lösungsteil */
+  readonly print = output<CustomExamRequest>();
 
   private readonly auth = inject(AuthService);
   private readonly curriculum = inject(CurriculumApi);
@@ -203,6 +211,17 @@ export class CustomExam {
   protected setCount(part: string, value: number, max: number): void {
     const n = Number.isFinite(value) ? Math.min(max, Math.max(0, Math.round(value))) : 0;
     this.counts.update((c) => ({ ...c, [part]: n }));
+  }
+  protected submitPrint(): void {
+    this.print.emit(this.request());
+  }
+  private request(): CustomExamRequest {
+    return {
+      blueprint: this.blueprint(),
+      topics: this.topics(),
+      counts: this.counts(),
+      minutes: this.minutes(),
+    };
   }
   protected submit(): void {
     this.start.emit({

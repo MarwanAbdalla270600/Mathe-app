@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import type {
   AnswerInputDto,
   BlueprintDto,
+  PrintExamDto,
   SimulationDto,
   SimulationSummaryDto,
 } from '@mmp/contracts';
@@ -54,6 +55,16 @@ export class AssessmentApi {
       this.http.post<SimulationDto>(`${this.base}/simulations/${id}/self-assessment`, {
         assessments,
       }),
+    );
+  }
+  /** Eigene Klausur als Papierfassung (freie Antworten) samt Lösungsteil */
+  print(
+    blueprintId: string,
+    topics: string[],
+    counts: Record<string, number>,
+  ): Promise<PrintExamDto> {
+    return firstValueFrom(
+      this.http.post<PrintExamDto>(`${this.base}/print`, { blueprintId, topics, counts }),
     );
   }
 }

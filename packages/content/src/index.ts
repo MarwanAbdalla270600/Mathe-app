@@ -9,3 +9,4 @@ export * from './template/expression.js';
 export * from './template/random.js';
 export * from './template/instantiate.js';
 export * from './theory-schema.js';
+export * from './print/printable.js';

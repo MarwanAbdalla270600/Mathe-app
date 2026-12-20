@@ -25,7 +25,8 @@ import { uniqueId } from '../util/cx';
       [attr.aria-labelledby]="id"
       (close)="onClose()"
       (click)="onBackdrop($event)"
-      class="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-0 text-fg shadow-[var(--shadow-raised)] backdrop:bg-black/50"
+      class="m-auto rounded-xl border border-border bg-surface p-0 text-fg shadow-[var(--shadow-raised)] backdrop:bg-black/50"
+      [class]="wide() ? 'w-[min(64rem,calc(100vw-2rem))]' : 'w-[min(32rem,calc(100vw-2rem))]'"
     >
       <div class="p-5">
         <h2 [id]="id" class="text-lg font-semibold">{{ heading() }}</h2>
@@ -39,6 +40,8 @@ import { uniqueId } from '../util/cx';
 })
 export class Dialog {
   readonly heading = input.required<string>();
+  /** Breiter Dialog, z. B. für eingebettete Dokumente */
+  readonly wide = input(false);
   readonly open = model(false);
   readonly closed = output<void>();
   protected readonly id = uniqueId('mmp-dialog');

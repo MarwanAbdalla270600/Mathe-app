@@ -7,3 +7,4 @@ export * from './assessment.js';
 export * from './analytics.js';
 export * from './engagement.js';
 export * from './editor.js';
+export * from './pool.js';

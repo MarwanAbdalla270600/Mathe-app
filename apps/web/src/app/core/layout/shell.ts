@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { I18n, type Lang, ToastHost, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../auth/auth.service';
+import { FormulaSheet } from '../../shared/formula-sheet/formula-sheet';
 import { type ThemePreference, ThemeService } from '../theme/theme.service';
 
 interface NavItem {
@@ -11,7 +12,7 @@ interface NavItem {
 
 @Component({
   selector: 'mmp-shell',
-  imports: [TranslatePipe, RouterOutlet, RouterLink, RouterLinkActive, ToastHost],
+  imports: [TranslatePipe, RouterOutlet, RouterLink, RouterLinkActive, ToastHost, FormulaSheet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a
@@ -20,7 +21,9 @@ interface NavItem {
     >
       {{ 'shell.skip' | t }}
     </a>
-    <header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+    <header
+      class="sticky top-0 z-40 print:hidden border-b border-border bg-surface/95 backdrop-blur"
+    >
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
         <a routerLink="/" class="flex items-center gap-2 font-semibold text-fg">
           <span
@@ -37,7 +40,7 @@ interface NavItem {
                 [routerLink]="item.path"
                 routerLinkActive="bg-primary-soft text-primary"
                 [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-                class="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:text-fg"
+                class="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:text-fg"
                 >{{ item.label | t }}</a
               >
             }
@@ -67,6 +70,7 @@ interface NavItem {
             <option value="dark">{{ 'shell.themeDark' | t }}</option>
           </select>
           @if (auth.isAuthenticated()) {
+            <mmp-formula-sheet />
             <a
               routerLink="/profil"
               class="max-w-32 truncate rounded-md px-2 py-1.5 text-sm font-medium text-fg-muted hover:text-fg sm:max-w-48 sm:px-3"
@@ -111,11 +115,15 @@ interface NavItem {
       }
     </header>
 
-    <main id="main" class="mx-auto min-h-[70dvh] max-w-6xl px-4 py-6 sm:py-10" tabindex="-1">
+    <main
+      id="main"
+      class="mx-auto min-h-[70dvh] max-w-6xl px-4 py-6 sm:py-10 print:min-h-0 print:max-w-none print:p-0"
+      tabindex="-1"
+    >
       <router-outlet />
     </main>
 
-    <footer class="border-t border-border py-6 text-sm text-fg-muted">
+    <footer class="border-t border-border py-6 text-sm text-fg-muted print:hidden">
       <div class="mx-auto flex max-w-6xl flex-wrap gap-4 px-4">
         <span>{{ 'shell.footer' | t }}</span>
         <a routerLink="/datenschutz" class="underline">{{ 'title.privacy' | t }}</a>
@@ -137,6 +145,7 @@ export class Shell {
     { path: '/', label: 'nav.overview' },
     { path: '/lernen', label: 'title.learn' },
     { path: '/ueben', label: 'title.practice' },
+    { path: '/aufgaben', label: 'title.pool' },
     { path: '/simulation', label: 'title.simulation' },
     { path: '/fortschritt', label: 'title.progress' },
     ...(this.auth.can('content:review') ? [{ path: '/redaktion', label: 'title.editor' }] : []),

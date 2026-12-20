@@ -1,21 +1,42 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import {
+  CheckAnswerSchema,
+  CheckResultDtoSchema,
   LearnerTaskDtoSchema,
   ProblemDetailsSchema,
   TaskListQuerySchema,
+  TaskPoolEntryDtoSchema,
+  TaskSolutionDtoSchema,
   TaskSummaryDtoSchema,
+  VariantQuerySchema,
 } from '@mmp/contracts';
 import { randomSeed } from '@mmp/content';
+import { type EquivalenceChecker, evaluateAnswer } from '@mmp/domain';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import { problem } from '../../../shared/http/problem-details.js';
 import { requireAuth } from '../../identity/index.js';
 import type { TaskRepository } from '../application/ports.js';
-import { toLearnerTask, toTaskSummary } from '../application/task-mapper.js';
+import {
+  instantiate,
+  toLearnerTask,
+  toPoolEntry,
+  toSolutionDto,
+  toTaskSummary,
+} from '../application/task-mapper.js';
+
+const tags = ['Content'];
+const notFound = {
+  404: {
+    description: 'Nicht gefunden',
+    content: { 'application/problem+json': { schema: ProblemDetailsSchema } },
+  },
+};
+const Params = z.object({ id: z.uuid() });
 
 const listRoute = createRoute({
   method: 'get',
   path: '/api/v1/content/tasks',
-  tags: ['Content'],
+  tags,
   summary: 'Aufgaben nach Kompetenz, Inhaltsbereich oder Format',
   request: { query: TaskListQuerySchema },
   responses: {
@@ -26,25 +47,71 @@ const listRoute = createRoute({
   },
 });
 
+const poolRoute = createRoute({
+  method: 'get',
+  path: '/api/v1/content/pool',
+  tags,
+  summary: 'Aufgabenpool: alle sichtbaren Aufgaben mit Such- und Filterdaten',
+  responses: {
+    200: {
+      description: 'Aufgaben',
+      content: { 'application/json': { schema: z.array(TaskPoolEntryDtoSchema) } },
+    },
+  },
+});
+
 const getRoute = createRoute({
   method: 'get',
   path: '/api/v1/content/tasks/{id}',
-  tags: ['Content'],
-  summary: 'Eine Aufgabe (ohne Lösungen)',
-  request: { params: z.object({ id: z.uuid() }) },
+  tags,
+  summary: 'Eine Aufgabe (ohne Lösungen) – zufällige oder bestimmte Variante',
+  request: { params: Params, query: VariantQuerySchema },
   responses: {
     200: {
       description: 'Aufgabe',
       content: { 'application/json': { schema: LearnerTaskDtoSchema } },
     },
-    404: {
-      description: 'Nicht gefunden',
-      content: { 'application/problem+json': { schema: ProblemDetailsSchema } },
-    },
+    ...notFound,
   },
 });
 
-export const contentRoutes = (repo: TaskRepository) => {
+const solutionRoute = createRoute({
+  method: 'get',
+  path: '/api/v1/content/tasks/{id}/solutions',
+  tags,
+  summary: 'Lösungen einer Variante (Aufgabenpool: Lösung ein- und ausblenden)',
+  request: {
+    params: Params,
+    query: z.object({ variant: VariantQuerySchema.shape.variant.unwrap() }),
+  },
+  responses: {
+    200: {
+      description: 'Lösungen',
+      content: { 'application/json': { schema: TaskSolutionDtoSchema } },
+    },
+    ...notFound,
+  },
+});
+
+const checkRoute = createRoute({
+  method: 'post',
+  path: '/api/v1/content/tasks/{id}/check',
+  tags,
+  summary: 'Antwort prüfen, ohne sie zu speichern (Aufgabenpool)',
+  request: {
+    params: Params,
+    body: { content: { 'application/json': { schema: CheckAnswerSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'Auswertung',
+      content: { 'application/json': { schema: CheckResultDtoSchema } },
+    },
+    ...notFound,
+  },
+});
+
+export const contentRoutes = (repo: TaskRepository, checker: EquivalenceChecker) => {
   const app = new OpenAPIHono<AppEnv>();
   app.use('/api/v1/content/*', requireAuth);
   return app
@@ -52,9 +119,42 @@ export const contentRoutes = (repo: TaskRepository) => {
       const tasks = await repo.list(c.req.valid('query'));
       return c.json(tasks.map(toTaskSummary), 200);
     })
+    .openapi(poolRoute, async (c) => {
+      const tasks = await repo.list({});
+      return c.json(tasks.map(toPoolEntry), 200);
+    })
     .openapi(getRoute, async (c) => {
       const task = await repo.findById(c.req.valid('param').id);
       if (!task) return problem(c, 404, 'nicht-gefunden', 'Aufgabe nicht gefunden.');
-      return c.json(toLearnerTask(task, randomSeed()), 200);
+      return c.json(toLearnerTask(task, c.req.valid('query').variant ?? randomSeed()), 200);
+    })
+    .openapi(solutionRoute, async (c) => {
+      const task = await repo.findById(c.req.valid('param').id);
+      if (!task) return problem(c, 404, 'nicht-gefunden', 'Aufgabe nicht gefunden.');
+      return c.json(toSolutionDto(task, c.req.valid('query').variant), 200);
+    })
+    .openapi(checkRoute, async (c) => {
+      const task = await repo.findById(c.req.valid('param').id);
+      const { variant, subtaskId, response } = c.req.valid('json');
+      const subtask = task && instantiate(task, variant).subtasks.find((s) => s.id === subtaskId);
+      if (!subtask) return problem(c, 404, 'nicht-gefunden', 'Teilaufgabe nicht gefunden.');
+      const e = evaluateAnswer(
+        subtask.response,
+        response,
+        subtask.points,
+        subtask.typicalMistakes,
+        checker,
+      );
+      return c.json(
+        {
+          status: e.status,
+          score: e.score,
+          maxScore: e.maxScore,
+          optionFeedback: { ...e.optionFeedback },
+          mistake: e.mistake ? { description: e.mistake.description, hint: e.mistake.hint } : null,
+          message: e.message,
+        },
+        200,
+      );
     });
 };

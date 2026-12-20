@@ -100,6 +100,25 @@ export const routes: Routes = [
   },
 
   {
+    path: 'aufgaben',
+    title: 'title.pool',
+    canActivate: [learnerGuard],
+    loadComponent: () => import('./features/pool/pool-list.page').then((m) => m.PoolListPage),
+  },
+  {
+    path: 'aufgaben/:id',
+    title: 'title.poolTask',
+    canActivate: [learnerGuard],
+    loadComponent: () => import('./features/pool/pool-task.page').then((m) => m.PoolTaskPage),
+  },
+  {
+    path: 'simulation/druck',
+    title: 'title.print',
+    canActivate: [learnerGuard],
+    loadComponent: () =>
+      import('./features/simulation/print-exam.page').then((m) => m.PrintExamPage),
+  },
+  {
     path: 'simulation',
     title: 'title.simulations',
     canActivate: [learnerGuard],

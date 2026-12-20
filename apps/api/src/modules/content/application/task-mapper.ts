@@ -1,11 +1,20 @@
 import {
   type Figure,
   instantiateTask,
+  toPrintableTask,
   type Subtask,
   type Task,
   type TaskResponse,
 } from '@mmp/content';
-import type { FigureDto, LearnerTaskDto, PublicResponse, TaskSummaryDto } from '@mmp/contracts';
+import type {
+  FigureDto,
+  LearnerTaskDto,
+  PrintableTaskDto,
+  PublicResponse,
+  TaskPoolEntryDto,
+  TaskSolutionDto,
+  TaskSummaryDto,
+} from '@mmp/contracts';
 import { latexToFunction } from '@mmp/math';
 import type { StoredTask } from './ports.js';
 
@@ -133,5 +142,74 @@ export const revealSolution = (s: Subtask) => {
             ? Object.entries(r.correct).map(([l, rr]) => `${l}:${rr}`)
             : null,
     sampleAnswer: r.kind === 'open' ? r.sampleAnswer : null,
+  };
+};
+
+/* ---------- Aufgabenpool ---------- */
+
+/** Markdown/LaTeX grob zu Klartext – reicht für Suche und Vorschau. */
+const plain = (md: string): string =>
+  md
+    .replace(/\$([^$]*)\$/g, '$1')
+    .replace(/\\(?:left|right|,|;|!|quad)/g, ' ')
+    .replace(/\\(frac|dfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '$2/$3')
+    .replace(/\\(?:cdot|times)/g, '·')
+    .replace(/\\[a-zA-Z]+/g, ' ')
+    .replace(/[{}*_#|>`]/g, ' ')
+    .replace(/\{,\}/g, ',')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const EXCERPT_LENGTH = 400;
+const poolCache = new Map<string, TaskPoolEntryDto>();
+
+/** Pool-Eintrag; die Vorschau stammt aus einer festen Variante (Seed 1), damit sie stabil bleibt. */
+export const toPoolEntry = (t: StoredTask): TaskPoolEntryDto => {
+  const key = `${t.id}:${t.version}`;
+  const cached = poolCache.get(key);
+  if (cached) return cached;
+  const d = instantiateTask(t.document, 1);
+  const srdpTag = d.tags.find((tag) => tag.startsWith('srdp-'));
+  const ref = srdpTag?.slice('srdp-'.length) ?? null;
+  const text = [d.context ?? '', ...d.subtasks.map((s) => s.prompt)].join(' ');
+  const entry: TaskPoolEntryDto = {
+    ...toTaskSummary(t),
+    schoolTypes: [...d.schoolTypes],
+    tags: d.tags.filter((tag) => !tag.startsWith('srdp-')),
+    srdpRef: ref && !ref.startsWith('ms_') ? ref : null,
+    source: d.license.source,
+    responseKinds: [...new Set(d.subtasks.map((s) => s.response.kind))],
+    excerpt: plain(text).slice(0, EXCERPT_LENGTH),
+  };
+  poolCache.set(key, entry);
+  return entry;
+};
+
+export const toSolutionDto = (t: StoredTask, variant: number): TaskSolutionDto => ({
+  variant,
+  subtasks: instantiate(t, variant).subtasks.map((s) => ({ id: s.id, ...revealSolution(s) })),
+});
+
+export const toPrintableTaskDto = (
+  t: StoredTask,
+  variant: number,
+  part: string,
+): PrintableTaskDto => {
+  const p = toPrintableTask(instantiate(t, variant));
+  return {
+    taskId: t.id,
+    variant,
+    part,
+    title: p.title,
+    format: t.document.format,
+    competenceCodes: [...t.competenceCodes],
+    context: p.context,
+    contextFigures: p.contextFigures.map(toFigureDto),
+    subtasks: p.subtasks.map((s) => ({
+      ...s,
+      figures: s.figures.map(toFigureDto),
+      items: [...s.items],
+      answer: [...s.answer],
+    })),
   };
 };

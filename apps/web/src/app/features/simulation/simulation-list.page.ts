@@ -66,7 +66,11 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
 
     @for (b of custom(); track b.id) {
       <div class="mt-6">
-        <mmp-custom-exam [blueprint]="b" (start)="confirm.set($event)" />
+        <mmp-custom-exam
+          [blueprint]="b"
+          (start)="confirm.set($event)"
+          (print)="openPrint($event)"
+        />
       </div>
     }
 
@@ -175,6 +179,20 @@ export class SimulationListPage {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /** Druckansicht; die Auswahl steht in der URL (Neuladen zieht dieselbe Auswahl neu). */
+  protected openPrint(c: CustomExamRequest): void {
+    void this.router.navigate(['/simulation/druck'], {
+      queryParams: {
+        bp: c.blueprint.id,
+        topics: c.topics.join(','),
+        counts: Object.entries(c.counts)
+          .filter(([, n]) => n > 0)
+          .map(([k, n]) => `${k}:${n}`)
+          .join(','),
+      },
+    });
   }
 
   protected pct(x: number | null): string {

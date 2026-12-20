@@ -3,6 +3,8 @@ import {
   BlueprintDtoSchema,
   ProblemDetailsSchema,
   SaveAnswersSchema,
+  PrintExamDtoSchema,
+  PrintExamRequestSchema,
   SelfAssessSchema,
   SimulationDtoSchema,
   SimulationSummaryDtoSchema,
@@ -87,6 +89,14 @@ const routes = {
     request: { params: Params, ...body(SelfAssessSchema) },
     responses: { 200: json(SimulationDtoSchema, 'Neu bewertet'), ...errors },
   }),
+  print: createRoute({
+    method: 'post',
+    path: '/api/v1/assessment/print',
+    tags,
+    summary: 'Eigene Klausur zum Ausdrucken (freie Antworten) samt Lösungsteil',
+    request: body(PrintExamRequestSchema),
+    responses: { 200: json(PrintExamDtoSchema, 'Klausur'), ...errors },
+  }),
 };
 
 const STATUS: Record<AssessmentError['code'], 404 | 409 | 422> = {
@@ -148,6 +158,12 @@ export const assessmentRoutes = (assessment: AssessmentService, profiles: Profil
         c.req.valid('param').id,
         c.req.valid('json').answers,
       );
+      return r.ok ? c.json(r.value, 200) : fail(c, r.error);
+    })
+    .openapi(routes.print, async (c) => {
+      const { blueprintId, topics, counts } = c.req.valid('json');
+      const st = await schoolType(c.get('user')!.id);
+      const r = await assessment.print(blueprintId, st, bhsClusterOf(st), { topics, counts });
       return r.ok ? c.json(r.value, 200) : fail(c, r.error);
     })
     .openapi(routes.selfAssess, async (c) => {

@@ -4,6 +4,7 @@ export {
   instantiate,
   revealSolution,
   toLearnerTask,
+  toPrintableTaskDto,
   toTaskSummary,
 } from './application/task-mapper.js';
 export { createDrizzleTaskRepository } from './infrastructure/drizzle-task-repository.js';

@@ -187,6 +187,33 @@
   --mmp-danger-soft: oklch(0.3 0.06 25);
 }
 
+/* Drucken (auch „Als PDF sichern“) immer im Hellmodus */
+@media print {
+  :root.dark {
+    color-scheme: light;
+    --mmp-bg: var(--color-ink-50);
+    --mmp-surface: var(--color-ink-0);
+    --mmp-surface-muted: var(--color-ink-100);
+    --mmp-surface-raised: var(--color-ink-0);
+    --mmp-fg: var(--color-ink-900);
+    --mmp-fg-muted: var(--color-ink-600);
+    --mmp-fg-subtle: var(--color-ink-500);
+    --mmp-border: var(--color-ink-200);
+    --mmp-border-strong: var(--color-ink-400);
+    --mmp-primary: var(--color-brand-600);
+    --mmp-primary-hover: var(--color-brand-700);
+    --mmp-primary-fg: var(--color-ink-0);
+    --mmp-primary-soft: var(--color-brand-50);
+    --mmp-focus: var(--color-brand-500);
+    --mmp-success: var(--color-success-700);
+    --mmp-success-soft: oklch(0.96 0.03 155);
+    --mmp-warning: var(--color-warning-700);
+    --mmp-warning-soft: oklch(0.97 0.04 85);
+    --mmp-danger: var(--color-danger-700);
+    --mmp-danger-soft: oklch(0.96 0.025 25);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
