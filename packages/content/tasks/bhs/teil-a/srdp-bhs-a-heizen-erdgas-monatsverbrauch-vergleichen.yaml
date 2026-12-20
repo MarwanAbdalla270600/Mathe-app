@@ -1,0 +1,716 @@
+# yaml-language-server: $schema=../../../schema/task.schema.json
+id: srdp-bhs-a-heizen-erdgas-monatsverbrauch-vergleichen
+version: 1
+status: review
+title: Heizen mit Erdgas
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_heizen-erdgas-b
+  - integralrechnung
+  - integral-vergleichen
+  - mittelwert
+parameters:
+  o:
+    pick:
+      - {
+          'M': 1250,
+          'Am': 950,
+          't0': '0{,}6',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1250+950\\cos(0.523599(x-0.6))",
+          'ym': 2500,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 900,
+          't0': '0{,}5',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1250+900\\cos(0.523599(x-0.5))",
+          'ym': 2450,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{4}^{5} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{9}^{12} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1200,
+          'Am': 1050,
+          't0': '0{,}3',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1200+1050\\cos(0.523599(x-0.3))",
+          'ym': 2550,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1300,
+          'Am': 1050,
+          't0': '0',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1300+1050\\cos(0.523599(x-0))",
+          'ym': 2650,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 950,
+          't0': '0',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1250+950\\cos(0.523599(x-0))",
+          'ym': 2500,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{9}^{12} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1300,
+          'Am': 1050,
+          't0': '0',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1300+1050\\cos(0.523599(x-0))",
+          'ym': 2650,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 1000,
+          't0': '0{,}5',
+          'k': 4,
+          'km': 3,
+          'mon': 'April',
+          'rx': "1250+1000\\cos(0.523599(x-0.5))",
+          'ym': 2550,
+          'g1a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1000,
+          't0': '0',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1100+1000\\cos(0.523599(x-0))",
+          'ym': 2400,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1000,
+          't0': '0{,}5',
+          'k': 2,
+          'km': 1,
+          'mon': 'Februar',
+          'rx': "1100+1000\\cos(0.523599(x-0.5))",
+          'ym': 2400,
+          'g1a': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 900,
+          't0': '0{,}3',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1100+900\\cos(0.523599(x-0.3))",
+          'ym': 2300,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{9}^{12} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 1050,
+          't0': '0{,}5',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1250+1050\\cos(0.523599(x-0.5))",
+          'ym': 2600,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{7}^{10} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1000,
+          't0': '0{,}6',
+          'k': 3,
+          'km': 2,
+          'mon': 'März',
+          'rx': "1100+1000\\cos(0.523599(x-0.6))",
+          'ym': 2400,
+          'g1a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\frac{\\int_{2}^{5} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 900,
+          't0': '0{,}6',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1250+900\\cos(0.523599(x-0.6))",
+          'ym': 2450,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 1000,
+          't0': '0{,}3',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1250+1000\\cos(0.523599(x-0.3))",
+          'ym': 2550,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{10}^{11} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{7}^{10} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1000,
+          't0': '0{,}5',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1100+1000\\cos(0.523599(x-0.5))",
+          'ym': 2400,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1200,
+          'Am': 950,
+          't0': '0',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1200+950\\cos(0.523599(x-0))",
+          'ym': 2450,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{4}^{7} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1300,
+          'Am': 1000,
+          't0': '0{,}3',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1300+1000\\cos(0.523599(x-0.3))",
+          'ym': 2600,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{10}^{11} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1050,
+          't0': '0',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1100+1050\\cos(0.523599(x-0))",
+          'ym': 2450,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{10}^{11} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{8}^{11} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1300,
+          'Am': 900,
+          't0': '0{,}3',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1300+900\\cos(0.523599(x-0.3))",
+          'ym': 2500,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{10}^{11} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{4}^{7} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 900,
+          't0': '0',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1100+900\\cos(0.523599(x-0))",
+          'ym': 2300,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 950,
+          't0': '0',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1250+950\\cos(0.523599(x-0))",
+          'ym': 2500,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{8}^{11} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1000,
+          't0': '0',
+          'k': 4,
+          'km': 3,
+          'mon': 'April',
+          'rx': "1100+1000\\cos(0.523599(x-0))",
+          'ym': 2400,
+          'g1a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{4}^{5} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 950,
+          't0': '0{,}6',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1250+950\\cos(0.523599(x-0.6))",
+          'ym': 2500,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{9}^{12} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1200,
+          'Am': 1050,
+          't0': '0',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1200+1050\\cos(0.523599(x-0))",
+          'ym': 2550,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{4}^{5} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{10}^{11} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{9}^{12} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 1000,
+          't0': '0{,}3',
+          'k': 3,
+          'km': 2,
+          'mon': 'März',
+          'rx': "1250+1000\\cos(0.523599(x-0.3))",
+          'ym': 2550,
+          'g1a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{2}^{5} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 950,
+          't0': '0',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1100+950\\cos(0.523599(x-0))",
+          'ym': 2350,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1000,
+          't0': '0{,}6',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1100+1000\\cos(0.523599(x-0.6))",
+          'ym': 2400,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{4}^{7} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 1050,
+          't0': '0{,}6',
+          'k': 3,
+          'km': 2,
+          'mon': 'März',
+          'rx': "1100+1050\\cos(0.523599(x-0.6))",
+          'ym': 2450,
+          'g1a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{4}^{5} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{2}^{5} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 900,
+          't0': '0',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1250+900\\cos(0.523599(x-0))",
+          'ym': 2450,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{4}^{5} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 900,
+          't0': '0{,}3',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1100+900\\cos(0.523599(x-0.3))",
+          'ym': 2300,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 950,
+          't0': '0{,}6',
+          'k': 4,
+          'km': 3,
+          'mon': 'April',
+          'rx': "1250+950\\cos(0.523599(x-0.6))",
+          'ym': 2500,
+          'g1a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 900,
+          't0': '0',
+          'k': 3,
+          'km': 2,
+          'mon': 'März',
+          'rx': "1250+900\\cos(0.523599(x-0))",
+          'ym': 2450,
+          'g1a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{4}^{5} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{2}^{5} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 950,
+          't0': '0{,}3',
+          'k': 10,
+          'km': 9,
+          'mon': 'Oktober',
+          'rx': "1100+950\\cos(0.523599(x-0.3))",
+          'ym': 2350,
+          'g1a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\int_{1}^{2} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{9}^{10} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+        }
+      - {
+          'M': 1200,
+          'Am': 1050,
+          't0': '0{,}6',
+          'k': 2,
+          'km': 1,
+          'mon': 'Februar',
+          'rx': "1200+1050\\cos(0.523599(x-0.6))",
+          'ym': 2550,
+          'g1a': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\int_{6}^{7} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2c': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1300,
+          'Am': 900,
+          't0': '0{,}6',
+          'k': 4,
+          'km': 3,
+          'mon': 'April',
+          'rx': "1300+900\\cos(0.523599(x-0.6))",
+          'ym': 2500,
+          'g1a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1100,
+          'Am': 950,
+          't0': '0{,}5',
+          'k': 9,
+          'km': 8,
+          'mon': 'September',
+          'rx': "1100+950\\cos(0.523599(x-0.5))",
+          'ym': 2350,
+          'g1a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\int_{9}^{10} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t > \\frac{\\int_{7}^{10} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2c': "$\\int_{8}^{9} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1200,
+          'Am': 1050,
+          't0': '0',
+          'k': 4,
+          'km': 3,
+          'mon': 'April',
+          'rx': "1200+1050\\cos(0.523599(x-0))",
+          'ym': 2550,
+          'g1a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{6} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{12} r(t) \\,\\mathrm{d}t}{12}$",
+          'g2c': "$\\int_{3}^{4} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 900,
+          't0': '0{,}3',
+          'k': 2,
+          'km': 1,
+          'mon': 'Februar',
+          'rx': "1250+900\\cos(0.523599(x-0.3))",
+          'ym': 2450,
+          'g1a': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\int_{3}^{4} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\int_{0}^{1} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t > \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{1}^{2} r(t) \\,\\mathrm{d}t < \\frac{\\int_{1}^{4} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+      - {
+          'M': 1200,
+          'Am': 950,
+          't0': '0',
+          'k': 3,
+          'km': 2,
+          'mon': 'März',
+          'rx': "1200+950\\cos(0.523599(x-0))",
+          'ym': 2450,
+          'g1a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{11}^{12} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{8}^{9} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\int_{7}^{8} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+          'g2b': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{3}^{9} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{2}^{3} r(t) \\,\\mathrm{d}t < \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+        }
+      - {
+          'M': 1250,
+          'Am': 1050,
+          't0': '0',
+          'k': 5,
+          'km': 4,
+          'mon': 'Mai',
+          'rx': "1250+1050\\cos(0.523599(x-0))",
+          'ym': 2600,
+          'g1a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{10}^{11} r(t) \\,\\mathrm{d}t$",
+          'g1b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\int_{5}^{6} r(t) \\,\\mathrm{d}t$",
+          'g1c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\int_{2}^{3} r(t) \\,\\mathrm{d}t$",
+          'g2a': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t < \\frac{\\int_{0}^{6} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2b': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{6}^{12} r(t) \\,\\mathrm{d}t}{6}$",
+          'g2c': "$\\int_{4}^{5} r(t) \\,\\mathrm{d}t > \\frac{\\int_{0}^{3} r(t) \\,\\mathrm{d}t}{3}$",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A4 1.3
+    prompt: |-
+      Die Funktion $r\colon [0;\ 12] \to \mathbb{R}_0^+$ beschreibt modellhaft die Energieverbrauchsrate des Heizbedarfs eines Haushalts für ein Kalenderjahr (siehe Abbildung):
+
+      $r(t) = [[o.M]] + [[o.Am]] \cdot \cos\left(\frac{\pi}{6} \cdot (t - [[o.t0]])\right)$ ($t$ … Zeit ab Jahresbeginn in Monaten, $r(t)$ in kWh/Monat)
+
+      Die im Monat [[o.mon]] benötigte Energie kann durch $\int_{[[o.km]]}^{[[o.k]]} r(t) \,\mathrm{d}t$ berechnet werden.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Für die benötigte Energie gilt **(1)** und **(2)**.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[o.rx]]', label: 'r' }
+        xRange: [{ calc: '0' }, { calc: '12' }]
+        yRange: [{ calc: '0' }, { calc: 'o.ym' }]
+        description: 'Kosinusförmiger Verlauf: hoher Verbrauch im Winter, Minimum im Sommer, Anstieg zum Jahresende.'
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - 'Ein Integral über einen Monat entspricht der Fläche unter dem Graphen in diesem Monat. Ein Bruch $\frac{1}{b - a}\int_a^b r(t) \,\mathrm{d}t$ ist der mittlere Monatsverbrauch im Intervall $[a;\ b]$.'
+    solution: 'Vergleichen Sie die Flächen unter dem Graphen bzw. die Höhe des Graphen im betreffenden Monat mit dem Mittelwert über das angegebene Intervall (Technologie oder Ablesen).'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Heizen mit Erdgas“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_heizen-erdgas-b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

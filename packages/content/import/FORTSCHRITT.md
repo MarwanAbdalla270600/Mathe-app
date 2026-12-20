@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 893 übernommen · 319 offen · 4 zurückgestellt**
+**Gesamt: 1216 Einträge · 904 übernommen · 308 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -12,7 +12,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
-| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         45 |    21 |
+| [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         56 |    10 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
@@ -361,17 +361,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 38: Hausdach a)
-- [ ] S. 39: Sauersto@verbrauch von Säugetieren c)
-- [ ] S. 40: Wachstum von Tierpopulationen b)
-- [ ] S. 41: Heizen mit Erdgas b)
-- [ ] S. 42: W-LAN d)
-- [ ] S. 42: Tischplatte c)
-- [ ] S. 43: Tischplatte b)
-- [ ] S. 43: Nussbaum und Nüsse a)
-- [ ] S. 44: Spargel a)
-- [ ] S. 44: Skulptur a)
-- [ ] S. 45: Bahnsteige (2) a)
+- [x] S. 38: Hausdach a) → srdp-bhs-a-hausdach-regentonne-stammfunktion
+- [x] S. 39: Sauersto@verbrauch von Säugetieren c) → srdp-bhs-a-sauerstoffverbrauch-lineare-rate-integral
+- [x] S. 40: Wachstum von Tierpopulationen b) → srdp-bhs-a-tierpopulation-wachstumsrate-quadratisch
+- [x] S. 41: Heizen mit Erdgas b) → srdp-bhs-a-heizen-erdgas-monatsverbrauch-vergleichen
+- [x] S. 42: W-LAN d) → srdp-bhs-a-wlan-datenrate-monotonie-datenmenge
+- [x] S. 42: Tischplatte c) → srdp-bhs-a-tischplatte-sinusbogen-segment
+- [x] S. 43: Tischplatte b) → srdp-bhs-a-tischplatte-parabel-ausdruck-deuten
+- [x] S. 43: Nussbaum und Nüsse a) → srdp-bhs-a-nussbaum-hoehe-aus-wachstumsrate
+- [x] S. 44: Spargel a) → srdp-bhs-a-spargel-feld-flaechenverhaeltnis
+- [x] S. 44: Skulptur a) → srdp-bhs-a-skulptur-deckflaeche-symmetrisch-formel
+- [x] S. 45: Bahnsteige (2) a) → srdp-bhs-a-bahnsteig-dachflaeche-formel
 - [ ] S. 46: Im Möbelhaus a)
 - [ ] S. 47: Modell-Kuh c)
 - [ ] S. 48: Der Genfer See b)
