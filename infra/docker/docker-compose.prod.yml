@@ -1,0 +1,124 @@
+# Produktion auf einem einzelnen Server (z. B. EU-Rechenzentrum), siehe docs/deployment.md.
+#
+#   cp infra/docker/.env.production.example .env.production   # ausfüllen
+#   docker compose -f infra/docker/docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Ablauf beim Start: postgres → migrate (Migrationen + Inhalte einspielen, beendet sich) → api → web → caddy.
+name: mathe-matura-pilot-prod
+
+x-api-env: &api-env
+  NODE_ENV: production
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DATABASE_URL: postgres://${POSTGRES_USER:-mmp}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}@postgres:5432/${POSTGRES_DB:-mmp}
+  AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET fehlt}
+  API_PUBLIC_URL: https://${DOMAIN:?DOMAIN fehlt}
+  WEB_PUBLIC_URL: https://${DOMAIN}
+  CORS_ORIGINS: https://${DOMAIN}
+  SMTP_HOST: ${SMTP_HOST:?SMTP_HOST fehlt}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  MAIL_FROM: ${MAIL_FROM:?MAIL_FROM fehlt}
+  LEGAL_OPERATOR: ${LEGAL_OPERATOR:?LEGAL_OPERATOR fehlt}
+  LEGAL_ADDRESS: ${LEGAL_ADDRESS:?LEGAL_ADDRESS fehlt}
+  LEGAL_EMAIL: ${LEGAL_EMAIL:?LEGAL_EMAIL fehlt}
+  LEGAL_UID: ${LEGAL_UID:-}
+  LEGAL_HOSTING: ${LEGAL_HOSTING:-}
+  CONTENT_VISIBLE_STATUSES: ${CONTENT_VISIBLE_STATUSES:-published}
+  AI_TUTOR_ENABLED: ${AI_TUTOR_ENABLED:-false}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+  MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mmp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}
+      POSTGRES_DB: ${POSTGRES_DB:-mmp}
+      TZ: Europe/Vienna
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-mmp} -d ${POSTGRES_DB:-mmp}']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Kein veröffentlichter Port: nur im internen Netz erreichbar
+
+  migrate:
+    image: mmp-api:${APP_VERSION:-latest}
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+    environment: *api-env
+    command: ['sh', '-c', 'node dist/scripts/migrate.js && node dist/scripts/seed.js']
+    restart: 'no'
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    image: mmp-api:${APP_VERSION:-latest}
+    restart: unless-stopped
+    environment: *api-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    image: mmp-web:${APP_VERSION:-latest}
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+    restart: unless-stopped
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${CADDY_SITE:-${DOMAIN}}
+    ports:
+      - '${HTTP_PORT:-80}:80'
+      - '${HTTPS_PORT:-443}:443'
+      - '${HTTPS_PORT:-443}:443/udp'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [web]
+
+  backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-mmp}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-mmp}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      TZ: Europe/Vienna
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups
+    # Tägliche Sicherung (komprimiert), ältere als BACKUP_KEEP_DAYS werden gelöscht. Gelöschte
+    # Konten verschwinden so spätestens nach 14 Tagen auch aus den Sicherungen (Datenschutzerklärung: 30).
+    entrypoint:
+      - sh
+      - -c
+      - |
+        while true; do
+          f=/backups/mmp-$$(date +%Y%m%d-%H%M).sql.gz
+          pg_dump --no-owner | gzip > "$$f.tmp" && mv "$$f.tmp" "$$f" && echo "Sicherung $$f"
+          find /backups -name 'mmp-*.sql.gz' -mtime +$${BACKUP_KEEP_DAYS} -delete
+          sleep 86400
+        done
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  caddy-data:
+  caddy-config:

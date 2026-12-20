@@ -48,6 +48,9 @@ export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) =>
     advanced: {
       database: { generateId: 'uuid' },
       cookiePrefix: 'mmp',
+      // Client-IP für das Login-Rate-Limit: X-Real-IP setzt nginx selbst (aus der echten
+      // Verbindung bzw. der vertrauenswürdigen Proxy-Kette), X-Forwarded-For wäre fälschbar.
+      ipAddress: { ipAddressHeaders: ['x-real-ip'] },
       useSecureCookies: config.production,
       defaultCookieAttributes: { httpOnly: true, sameSite: 'lax', secure: config.production },
     },

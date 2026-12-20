@@ -1,0 +1,23 @@
+# TLS-Terminierung mit automatischen Let's-Encrypt-Zertifikaten. DOMAIN kommt aus der .env,
+# z. B. DOMAIN=lernen.example.at (für einen lokalen Test ohne TLS: DOMAIN=http://localhost).
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy web:80
+	log {
+		output stdout
+		# Keine IP-Adressen in Zugriffsprotokollen (Datenminimierung)
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>client_ip delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+			}
+		}
+	}
+}

@@ -93,3 +93,20 @@ jobs:
             api.log
             web.log
           retention-days: 7
+
+  docker:
+    name: Produktions-Images bauen
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: API-Image
+        run: docker build -f infra/docker/api.Dockerfile -t mmp-api:ci .
+      - name: Web-Image
+        run: docker build -f infra/docker/web.Dockerfile -t mmp-web:ci .
+      - name: Compose-Datei prüfen
+        run: |
+          cp infra/docker/.env.production.example .env.ci
+          sed -i 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=x/; s/^AUTH_SECRET=$/AUTH_SECRET=x/; s/^SMTP_HOST=$/SMTP_HOST=x/; s/^LEGAL_OPERATOR=$/LEGAL_OPERATOR=x/; s/^LEGAL_ADDRESS=$/LEGAL_ADDRESS=x/; s/^LEGAL_EMAIL=$/LEGAL_EMAIL=x/' .env.ci
+          docker compose -f infra/docker/docker-compose.prod.yml --env-file .env.ci config --quiet

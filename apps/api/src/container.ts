@@ -1,3 +1,4 @@
+import { legalRoutes } from './modules/system/legal.routes.js';
 import { createDatabase } from '@mmp/db';
 import { verify as verifyArgon2 } from '@node-rs/argon2';
 import type { Env } from './config/env.js';
@@ -149,6 +150,13 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
         ...(env.GOOGLE_CLIENT_ID ? (['google'] as const) : []),
         ...(env.MICROSOFT_CLIENT_ID ? (['microsoft'] as const) : []),
       ]),
+      legalRoutes({
+        operator: env.LEGAL_OPERATOR,
+        address: env.LEGAL_ADDRESS,
+        email: env.LEGAL_EMAIL,
+        uid: env.LEGAL_UID,
+        hosting: env.LEGAL_HOSTING,
+      }),
       curriculumRoutes(curriculum),
       contentRoutes(taskRepository),
       practiceRoutes(practice, profiles),

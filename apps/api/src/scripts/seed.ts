@@ -8,7 +8,11 @@ import { seedTasks } from './seed/tasks.js';
 import { seedTheory } from './seed/theory.js';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, seedDemoAccounts } from './seed/demo-accounts.js';
 
-/** Idempotentes Seeding: Kompetenzkataloge, Aufgaben und Demo-Konten. `pnpm db:seed` */
+/**
+ * Idempotentes Seeding: Kompetenzkataloge, Lernmodule, Aufgaben, Simulationen und – außer in
+ * Produktion – Demo-Konten. Entwicklung: `pnpm db:seed`; Produktion: `node dist/scripts/seed.js`
+ * (mit SEED_DEMO_ACCOUNTS=true auch dort Demo-Konten, etwa für eine Testinstanz).
+ */
 const env = loadEnv();
 const logger = createLogger({ ...env, LOG_LEVEL: 'warn' });
 const container = createContainer(env, logger, { mailer: createMemoryMailer() });
@@ -23,9 +27,15 @@ try {
   );
   const ex = await seedExams(container.db);
   console.warn(`✓ ${ex.blueprints} Simulations-Baupläne, ${ex.schemes} Notenschlüssel`);
-  const created = await seedDemoAccounts(container.db, container.auth);
-  console.warn(`✓ Demo-Konten bereit (${created.length} neu). Passwort für alle: ${DEMO_PASSWORD}`);
-  for (const a of DEMO_ACCOUNTS) console.warn(`   ${a.role.padEnd(8)} ${a.email}`);
+  if (env.NODE_ENV !== 'production' || process.env['SEED_DEMO_ACCOUNTS'] === 'true') {
+    const created = await seedDemoAccounts(container.db, container.auth);
+    console.warn(
+      `✓ Demo-Konten bereit (${created.length} neu). Passwort für alle: ${DEMO_PASSWORD}`,
+    );
+    for (const a of DEMO_ACCOUNTS) console.warn(`   ${a.role.padEnd(8)} ${a.email}`);
+  } else {
+    console.warn('✓ Produktion: keine Demo-Konten angelegt');
+  }
 } finally {
   await container.database.close();
 }

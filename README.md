@@ -88,12 +88,13 @@ docs/
 | 7       | Learning Analytics & Coaching                                          | ✅    |
 | 8       | Engagement (Klassen mit ADR-0021 entfernt)                             | ✅    |
 | 9       | BHS Angewandte Mathematik (Unterstufe mit ADR-0021 entfernt)           | ✅    |
-| 10      | Härtung: Tests, a11y, Performance, Sicherheit, DSGVO, Deployment       | ⏳    |
+| 10      | Härtung: Tests, a11y, Performance, Sicherheit, DSGVO, Deployment       | ✅    |
 
 ## Aufgaben und Freigabe
 
-Mitgeliefert sind 89 Aufgaben. 78 davon sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0): 53 AHS (`tasks/ahs`), 17 BHS Teil A und 8 BHS Teil B, je zwei pro Cluster (`tasks/bhs`). 11 sind **bearbeitete Aufgaben aus dem SRDP-Aufgabenpool** (CC BY 4.0, Datenquelle: Bundesministerium für Bildung, `tasks/ahs/ws/srdp`). Das Vorgehen beschreibt [`packages/content/import/README.md`](packages/content/import/README.md). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
+Mitgeliefert sind 153 Aufgaben. 78 davon sind **eigene Originalaufgaben** im SRDP-Format (CC BY-SA 4.0). 75 sind **bearbeitete Aufgaben aus dem SRDP-Aufgabenpool** (CC BY 4.0, Datenquelle: Bundesministerium für Bildung): AHS Teil 1 in allen vier Inhaltsbereichen, AHS Typ 2 sowie BHS Teil A und B. Welche Aufgaben der Übungssammlungen schon übernommen sind und welche fehlen, zeigt die Checkliste [`packages/content/import/FORTSCHRITT.md`](packages/content/import/FORTSCHRITT.md). Das Vorgehen beschreibt [`packages/content/import/README.md`](packages/content/import/README.md). **Alle werden durch Ankreuzen beantwortet** (Single Choice, Multiple Choice, Lückentext oder Zuordnung, siehe ADR-0019). Niemand muss Ergebnisse eintippen. Die Aufgaben stehen auf `status: review`: Sie sind fachlich geprüft und automatisch getestet (`tasks-quality.test.ts` prüft Formate, richtige Antworten, typische Fehler und Graphen), haben aber noch **kein didaktisches Review durch eine Lehrkraft**. In der Entwicklung sind sie sichtbar. In Produktion sieht man nur `published` (konfigurierbar über `CONTENT_VISIBLE_STATUSES`).
 
 ## Weiterführend
 
+- [Deployment und Betrieb](docs/deployment.md) · [Sicherheit und Datenschutz](docs/security.md)
 - [Architektur](docs/architecture/README.md) · [ADRs](docs/adr/README.md) · [Content-Leitfaden](docs/content-guide.md) · [Mitarbeiten](CONTRIBUTING.md)

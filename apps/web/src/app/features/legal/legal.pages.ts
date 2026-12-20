@@ -1,13 +1,97 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injectable,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { I18n, TranslatePipe } from '@mmp/ui';
+import { firstValueFrom } from 'rxjs';
+
+interface LegalInfo {
+  readonly operator?: string;
+  readonly address?: string;
+  readonly email?: string;
+  readonly uid?: string;
+  readonly hosting?: string;
+}
+
+/** Betreiberangaben aus der API (Umgebungsvariablen LEGAL_*), einmal pro Sitzung geladen. */
+@Injectable({ providedIn: 'root' })
+export class LegalInfoStore {
+  private readonly http = inject(HttpClient);
+  private loading?: Promise<void>;
+  readonly info = signal<LegalInfo>({});
+
+  load(): Promise<void> {
+    this.loading ??= firstValueFrom(this.http.get<LegalInfo>('/api/v1/legal'))
+      .then((i) => this.info.set(i))
+      .catch(() => undefined);
+    return this.loading;
+  }
+}
+
+/** Gibt Betreiber, Anschrift, E-Mail (und optional UID) aus; fehlt etwas, steht ein Hinweis da. */
+@Component({
+  selector: 'mmp-operator',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @let i = store.info();
+    @if (i.operator) {
+      <p>
+        {{ i.operator }}<br />
+        @if (i.address) {
+          {{ i.address }}<br />
+        }
+        @if (i.email) {
+          <a [href]="'mailto:' + i.email">{{ i.email }}</a>
+        }
+        @if (withUid() && i.uid) {
+          <br />{{ en() ? 'VAT ID' : 'UID' }}: {{ i.uid }}
+        }
+      </p>
+    } @else {
+      <p>
+        {{ en() ? '[Operator details not configured]' : '[Betreiberangaben nicht konfiguriert]' }}
+      </p>
+    }
+  `,
+})
+export class OperatorInfo {
+  readonly withUid = input(false);
+  readonly en = input(false);
+  protected readonly store = inject(LegalInfoStore);
+  constructor() {
+    void this.store.load();
+  }
+}
+
+/** Nur die Kontaktadresse (für Barrierefreiheit). */
+@Component({
+  selector: 'mmp-operator-email',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `@if (store.info().email; as e) {
+      <a [href]="'mailto:' + e">{{ e }}</a>
+    } @else {
+      [–]
+    }`,
+})
+export class OperatorEmail {
+  protected readonly store = inject(LegalInfoStore);
+  constructor() {
+    void this.store.load();
+  }
+}
 
 /**
- * Rechtstexte. Platzhalter für Betreiberangaben sind markiert und müssen vor dem Livegang
- * mit den echten Daten ersetzt und juristisch geprüft werden (siehe docs/deployment.md).
+ * Rechtstexte. Die Betreiberangaben kommen aus der Konfiguration (LEGAL_* in der API-Umgebung,
+ * siehe docs/deployment.md); die Texte selbst sollten vor dem Livegang juristisch geprüft werden.
  */
 @Component({
   selector: 'mmp-privacy-page',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, OperatorInfo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="mmp-prose">
@@ -16,7 +100,7 @@ import { I18n, TranslatePipe } from '@mmp/ui';
         <p>As of December 2026 · Version 2026-12</p>
         <p class="text-sm text-fg-muted">{{ 'legal.bindingNote' | t }}</p>
         <h2 class="mt-6 text-lg font-semibold">Who is responsible?</h2>
-        <p>[Operator, address, email – to be filled in before launch]</p>
+        <mmp-operator [en]="true" />
         <h2 class="mt-6 text-lg font-semibold">What data do we process?</h2>
         <ul>
           <li>
@@ -47,7 +131,12 @@ import { I18n, TranslatePipe } from '@mmp/ui';
           other than learning. No third-party content (fonts, scripts) is loaded.
         </p>
         <h2 class="mt-6 text-lg font-semibold">Where is the data stored?</h2>
-        <p>Exclusively on servers in the European Union.</p>
+        <p>
+          Exclusively on servers in the European Union.
+          @if (legal.info().hosting; as h) {
+            Hosting: {{ h }}.
+          }
+        </p>
         <h2 class="mt-6 text-lg font-semibold">Who can see my data?</h2>
         <p>
           Only you. There are no teacher or parent accounts; your progress is visible only in your
@@ -74,7 +163,7 @@ import { I18n, TranslatePipe } from '@mmp/ui';
         <h1 class="text-2xl font-bold">Datenschutzerklärung</h1>
         <p>Stand: Dezember 2026 · Version 2026-12</p>
         <h2 class="mt-6 text-lg font-semibold">Wer ist verantwortlich?</h2>
-        <p>[Betreiber:in, Anschrift, E-Mail – vor Livegang eintragen]</p>
+        <mmp-operator />
         <h2 class="mt-6 text-lg font-semibold">Welche Daten verarbeiten wir?</h2>
         <ul>
           <li>
@@ -106,7 +195,12 @@ import { I18n, TranslatePipe } from '@mmp/ui';
           geladen.
         </p>
         <h2 class="mt-6 text-lg font-semibold">Wo werden die Daten gespeichert?</h2>
-        <p>Ausschließlich auf Servern in der Europäischen Union.</p>
+        <p>
+          Ausschließlich auf Servern in der Europäischen Union.
+          @if (legal.info().hosting; as h) {
+            Hosting: {{ h }}.
+          }
+        </p>
         <h2 class="mt-6 text-lg font-semibold">Wer sieht meine Daten?</h2>
         <p>
           Nur du. Es gibt keine Lehrer- oder Elternkonten; dein Lernfortschritt ist ausschließlich
@@ -136,11 +230,12 @@ import { I18n, TranslatePipe } from '@mmp/ui';
 })
 export class PrivacyPage {
   protected readonly i18n = inject(I18n);
+  protected readonly legal = inject(LegalInfoStore);
 }
 
 @Component({
   selector: 'mmp-imprint-page',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, OperatorInfo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="mmp-prose">
@@ -148,7 +243,7 @@ export class PrivacyPage {
         <h1 class="text-2xl font-bold">Legal notice</h1>
         <p class="text-sm text-fg-muted">{{ 'legal.bindingNote' | t }}</p>
         <p>Disclosure pursuant to § 25 MedienG and information pursuant to § 5 ECG:</p>
-        <p>[Media owner, address, contact, VAT ID if applicable – to be filled in before launch]</p>
+        <mmp-operator [en]="true" [withUid]="true" />
         <p>
           Basic orientation: learning platform to prepare for the central mathematics Matura in
           Austria.
@@ -161,7 +256,7 @@ export class PrivacyPage {
       } @else {
         <h1 class="text-2xl font-bold">Impressum</h1>
         <p>Offenlegung gemäß § 25 MedienG und Informationen gemäß § 5 ECG:</p>
-        <p>[Medieninhaber:in, Anschrift, Kontakt, ggf. UID – vor Livegang eintragen]</p>
+        <mmp-operator [withUid]="true" />
         <p>
           Grundlegende Richtung: Lernplattform zur Vorbereitung auf die Mathematik-Zentralmatura in
           Österreich.
@@ -182,7 +277,7 @@ export class ImprintPage {
 
 @Component({
   selector: 'mmp-accessibility-page',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, OperatorEmail],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="mmp-prose">
@@ -209,8 +304,8 @@ export class ImprintPage {
         </ul>
         <h2 class="mt-6 text-lg font-semibold">Feedback</h2>
         <p>
-          Found a barrier? Write to us: [contact – to be filled in before launch]. If our answer is
-          not satisfactory, you can contact the FFG complaints office (Web Accessibility Act).
+          Found a barrier? Write to us: <mmp-operator-email />. If our answer is not satisfactory,
+          you can contact the FFG complaints office (Web Accessibility Act).
         </p>
       } @else {
         <h1 class="text-2xl font-bold">Erklärung zur Barrierefreiheit</h1>
@@ -233,8 +328,8 @@ export class ImprintPage {
         </ul>
         <h2 class="mt-6 text-lg font-semibold">Feedback</h2>
         <p>
-          Barrieren gefunden? Schreib uns: [Kontakt – vor Livegang eintragen]. Wenn wir nicht
-          zufriedenstellend antworten, kannst du dich an die Beschwerdestelle der FFG wenden
+          Barrieren gefunden? Schreib uns: <mmp-operator-email />. Wenn wir nicht zufriedenstellend
+          antworten, kannst du dich an die Beschwerdestelle der FFG wenden
           (Web-Zugänglichkeits-Gesetz).
         </p>
       }

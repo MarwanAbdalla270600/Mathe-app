@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- CLI-Ausgabe */
 import { resolve } from 'node:path';
 import { loadTasks } from '../load-tasks.js';
 import { instantiateTask } from '../template/instantiate.js';

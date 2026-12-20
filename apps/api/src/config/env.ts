@@ -30,7 +30,29 @@ const EnvSchema = z.object({
   AI_TUTOR_MODEL: z.string().default('claude-haiku-5-5'),
   /** Welche Aufgaben-Status Lernende sehen. Leer = Produktion: published, sonst published + review */
   CONTENT_VISIBLE_STATUSES: csv.optional(),
+  /** Betreiberangaben für Impressum und Datenschutzerklärung (in Produktion Pflicht) */
+  LEGAL_OPERATOR: z.string().optional(),
+  LEGAL_ADDRESS: z.string().optional(),
+  LEGAL_EMAIL: z.string().optional(),
+  LEGAL_UID: z.string().optional(),
+  LEGAL_HOSTING: z.string().optional(),
 });
+
+/** Zusätzliche Regeln für NODE_ENV=production: unsichere Entwicklungswerte brechen den Start ab. */
+const productionIssues = (env: z.infer<typeof EnvSchema>): string[] => {
+  if (env.NODE_ENV !== 'production') return [];
+  const issues: string[] = [];
+  if (/change-me|ci-only/i.test(env.AUTH_SECRET))
+    issues.push('AUTH_SECRET: Beispielwert ersetzen (openssl rand -base64 48)');
+  for (const [k, v] of [
+    ['API_PUBLIC_URL', env.API_PUBLIC_URL],
+    ['WEB_PUBLIC_URL', env.WEB_PUBLIC_URL],
+  ] as const)
+    if (!v.startsWith('https://')) issues.push(`${k}: in Produktion nur https`);
+  for (const k of ['LEGAL_OPERATOR', 'LEGAL_ADDRESS', 'LEGAL_EMAIL'] as const)
+    if (!env[k]?.trim()) issues.push(`${k}: für Impressum und Datenschutzerklärung erforderlich`);
+  return issues;
+};
 
 export type Env = Omit<z.infer<typeof EnvSchema>, 'CONTENT_VISIBLE_STATUSES'> & {
   readonly CONTENT_VISIBLE_STATUSES: string[];
@@ -46,6 +68,9 @@ export const loadEnv = (source: NodeJS.ProcessEnv = process.env): Env => {
     throw new Error(`Ungültige Konfiguration:\n${details}`);
   }
   const env = parsed.data;
+  const prod = productionIssues(env);
+  if (prod.length > 0)
+    throw new Error(`Ungültige Produktionskonfiguration:\n  ${prod.join('\n  ')}`);
   return {
     ...env,
     CONTENT_VISIBLE_STATUSES:
