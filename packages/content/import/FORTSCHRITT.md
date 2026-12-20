@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 976 übernommen · 212 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 981 übernommen · 207 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         47 |    30 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         52 |    25 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -168,11 +168,11 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 40: Skatepark b)–c) → srdp-bhs-a-skaterin-weg-beschleunigung-mittelwert
 - [x] S. 41: Fallschirmsprung a)–b) → srdp-bhs-a-fallschirmsprung-fallgesetz-flaeche
 - [x] S. 42: Bewegung von Roboterarmen b) → srdp-bhs-a-roboterarm-sinusgeschwindigkeit-nicht-zutreffend
-- [ ] S. 43: Freier Fall b)
-- [ ] S. 45: Zugfahrt (1) a)–b)
-- [ ] S. 47: Wiener U-Bahn b)
-- [ ] S. 47: Bremsvorgänge (2) a)–b)
-- [ ] S. 49: Bremsvorgänge* a) und d)
+- [x] S. 43: Freier Fall b) → srdp-bhs-a-fallschirm-tanh-modell-zuordnen
+- [x] S. 45: Zugfahrt (1) a)–b) → srdp-bhs-a-zug-hoechstgeschwindigkeit-flaeche-deuten
+- [x] S. 47: Wiener U-Bahn b) → srdp-bhs-a-u-bahn-polynom-weg-nicht-zutreffend
+- [x] S. 47: Bremsvorgänge (2) a)–b) → srdp-bhs-a-lkw-bremsvorgang-anfangsgeschwindigkeit-stillstand
+- [x] S. 49: Bremsvorgänge* a) und d) → srdp-bhs-a-bremsweg-linear-und-exponentiell
 - [ ] S. 52: San Francisco b)
 - [ ] S. 52: Wandern (2) a)–c)
 - [ ] S. 54: Fahrzeugtests (3) b)
