@@ -4,13 +4,13 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 833 übernommen · 380 offen · 3 zurückgestellt**
+**Gesamt: 1216 Einträge · 844 übernommen · 368 offen · 4 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         19 |    42 |
 | [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         20 |    57 |
-| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         22 |    46 |
+| [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         33 |    34 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         30 |    36 |
 | [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |          8 |    40 |
@@ -233,18 +233,18 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 21: Leistungskurve c)
-- [ ] S. 22: Koffein a)
-- [ ] S. 23: Weltbevölkerung c)
-- [ ] S. 23: Schwimmbecken c)
-- [ ] S. 24: Fressverhalten von Furchenwalen b)
-- [ ] S. 24: Sauna a)
-- [ ] S. 25: Papier d)
-- [ ] S. 26: Feinstaub a)
-- [ ] S. 26: Gartensauna c)
-- [ ] S. 27: Straßenrad-WM b)
-- [ ] S. 28: Windkraftanlagen a)
-- [ ] S. 29: Kinderfreundliches Restaurant c)
+- [ ] S. 21: Leistungskurve c) ⏸ zurückgestellt: In der Sammlung nur Einleitung und Grafik, kein Aufgabentext zu Teil c)
+- [x] S. 22: Koffein a) → srdp-bhs-a-koffein-maximum-steigung
+- [x] S. 23: Weltbevölkerung c) → srdp-bhs-a-weltbevoelkerung-maximum-jahr
+- [x] S. 23: Schwimmbecken c) → srdp-bhs-a-schwimmbecken-rutsche-steilste-stelle
+- [x] S. 24: Fressverhalten von Furchenwalen b) → srdp-bhs-a-furchenwale-maximale-mauloeffnung
+- [x] S. 24: Sauna a) → srdp-bhs-a-sauna-koerpertemperatur-ableitung
+- [x] S. 25: Papier d) → srdp-bhs-a-papier-zellstoff-differenz-ableitungsgraph
+- [x] S. 26: Feinstaub a) → srdp-bhs-a-feinstaub-differenzenquotient-uhrzeit
+- [x] S. 26: Gartensauna c) → srdp-bhs-a-gartensauna-tiefpunkt-dach
+- [x] S. 27: Straßenrad-WM b) → srdp-bhs-a-strassenrad-wm-hochpunkt
+- [x] S. 28: Windkraftanlagen a) → srdp-bhs-a-windkraftanlage-lokale-aenderungsrate
+- [x] S. 29: Kinderfreundliches Restaurant c) → srdp-bhs-a-restaurant-rutsche-steilster-punkt
 
 ### ★★
 
