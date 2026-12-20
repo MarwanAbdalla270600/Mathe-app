@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 738 übernommen · 477 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 751 übernommen · 464 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -25,7 +25,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Funktionen/Trigonometrische-funktionen](#funktionentrigonometrische-funktionen)                                        |       52 |         19 |    33 |
 | [Geometrie/Trigonometrie_allgemein](#geometrietrigonometrieallgemein)                                                   |       19 |         19 |     0 |
 | [Geometrie/Trigonometrie_rechtwinklig](#geometrietrigonometrierechtwinklig)                                             |       22 |         22 |     0 |
-| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         19 |    23 |
+| [Geometrie/Vektoren](#geometrievektoren)                                                                                |       42 |         32 |    10 |
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
@@ -950,22 +950,22 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 16: Triathlon a)
-- [ ] S. 17: Handball c)
-- [ ] S. 18: Zebraschnecken a)
-- [ ] S. 19: Der Grazbach b)
-- [ ] S. 20: PiratenschiE c)
-- [ ] S. 21: Vektorrennen a)
+- [x] S. 16: Triathlon a) → srdp-bhs-a-triathlon-schwimmstrecke-koordinate
+- [x] S. 17: Handball c) → srdp-bhs-a-handball-spielzug-vektoren
+- [x] S. 18: Zebraschnecken a) → srdp-bhs-a-zebraschnecke-vektor-entfernung
+- [x] S. 19: Der Grazbach b) → srdp-bhs-a-grazbach-punkt-winkel
+- [x] S. 20: PiratenschiE c) → srdp-bhs-a-piratenschiff-vektor-winkel
+- [x] S. 21: Vektorrennen a) → srdp-bhs-a-vektorrennen-streckenlaenge
 
 ### ★★
 
-- [ ] S. 22: ContainerschiEe a)
-- [ ] S. 23: Flughafen c)
-- [ ] S. 24: Schlosspark c)
-- [ ] S. 25: Attersee c)
-- [ ] S. 25: Grundstücke und Gebäude a)
-- [ ] S. 26: Landung eines Flugzeugs a)
-- [ ] S. 27: Kinderrätsel a)
+- [x] S. 22: ContainerschiEe a) → srdp-bhs-a-containerschiff-kurs-abdrift
+- [x] S. 23: Flughafen c) → srdp-bhs-a-flughafen-foerderband-normal
+- [x] S. 24: Schlosspark c) → srdp-bhs-a-schlosspark-labyrinth-weglaenge
+- [x] S. 25: Attersee c) → srdp-bhs-a-attersee-vektor-laenge
+- [x] S. 25: Grundstücke und Gebäude a) → srdp-bhs-a-betonsockel-parallel-winkel
+- [x] S. 26: Landung eines Flugzeugs a) → srdp-bhs-a-landung-flugzeug-gleitwinkel
+- [x] S. 27: Kinderrätsel a) → srdp-bhs-a-haus-vom-nikolaus-vektoren
 - [ ] S. 28: Distelsamen d)
 - [ ] S. 29: Schreibtischlampen a)
 - [ ] S. 30: Flugzeuge (3) b)
