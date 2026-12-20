@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 390 übernommen · 825 offen · 1 zurückgestellt**
+**Gesamt: 1216 Einträge · 403 übernommen · 812 offen · 1 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -34,7 +34,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |          0 |    62 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         60 |     8 |
-| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |          7 |    26 |
+| [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         20 |    13 |
 
 ## Analysis/Aenderungsmasse
 
@@ -1551,19 +1551,19 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### T
 
-- [ ] S. 5: Wahrscheinlichkeitsverteilungen (1_1590)
-- [ ] S. 6: Glücksrad (1_1589)
-- [ ] S. 7: Erwartungswert (1_1565)
-- [ ] S. 7: Wahrscheinlichkeitsverteilung einer Zufallsvariablen (1_1471)
-- [ ] S. 7: Wahrscheinlichkeitsverteilung (1_1447)
-- [ ] S. 8: Erwartungswerte und Standardabweichungen (1_1386)
-- [ ] S. 8: Wahrscheinlichkeitsverteilung (1_1362)
-- [ ] S. 9: Elfmetertraining (1_1338)
-- [ ] S. 10: Glücksrad (1_1290)
-- [ ] S. 10: Glücksrad (1_1267)
-- [ ] S. 11: Wahrscheinlichkeitsverteilung (1_1266)
-- [ ] S. 12: Erwartungswerte und Standardabweichungen (1_1243)
-- [ ] S. 13: Wahrscheinlichkeitsverteilung einer Zufallsvariablen (1_1201)
+- [x] S. 5: Wahrscheinlichkeitsverteilungen (1_1590) → srdp-ws-gespiegelte-binomialverteilungen
+- [x] S. 6: Glücksrad (1_1589) → srdp-ws-gluecksrad-zweimal-wertemenge-erwartungswert
+- [x] S. 7: Erwartungswert (1_1565) → srdp-ws-erwartungswert-tabelle-fehlende-wahrscheinlichkeit
+- [x] S. 7: Wahrscheinlichkeitsverteilung einer Zufallsvariablen (1_1471) → srdp-ws-wahrscheinlichkeitsverteilung-fehlender-wert
+- [x] S. 7: Wahrscheinlichkeitsverteilung (1_1447) → srdp-ws-wahrscheinlichkeitsverteilung-summe-ungleich-eins
+- [x] S. 8: Erwartungswerte und Standardabweichungen (1_1386) → srdp-ws-erwartungswerte-standardabweichungen-parameter-a
+- [x] S. 8: Wahrscheinlichkeitsverteilung (1_1362) → srdp-ws-wuerfel-zweimal-verteilung-anzahl
+- [x] S. 9: Elfmetertraining (1_1338) → srdp-ws-elfmetertraining-mehr-als-drei-tore
+- [x] S. 10: Glücksrad (1_1290) → srdp-ws-gluecksrad-parameter-aus-erwartungswert
+- [x] S. 10: Glücksrad (1_1267) → srdp-ws-gluecksrad-erwartungswert-anzahl-preise
+- [x] S. 11: Wahrscheinlichkeitsverteilung (1_1266) → srdp-ws-wahrscheinlichkeitsverteilung-erwartungswert-aus-graph
+- [x] S. 12: Erwartungswerte und Standardabweichungen (1_1243) → srdp-ws-erwartungswerte-standardabweichungen-aus-graphen
+- [x] S. 13: Wahrscheinlichkeitsverteilung einer Zufallsvariablen (1_1201) → srdp-ws-wahrscheinlichkeitsverteilung-fehlende-werte-ergaenzen
 
 ### ★
 
