@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 989 übernommen · 199 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 996 übernommen · 192 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         60 |    17 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         67 |    10 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -180,17 +180,17 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 56: Stau a)–b) → srdp-bhs-a-stau-maximale-geschwindigkeit-schnittpunkt
 - [x] S. 57: Olympische Sommerspiele 2008 in Peking a) → srdp-bhs-a-sprint-modell-groessen-zuordnen
 - [x] S. 57: Torre de Collserola a)–b) → srdp-bhs-a-aufzug-steigung-gesamtweg
-- [x] S. 58: Winterliche Fahrbahnverhältnisse im Straßenverkehr a)–b) → srdp-bhs-a-winterfahrbahn-bremsbeschleunigung-bremswegdifferenz
-- [ ] S. 60: Wasserski-Wettbewerb (1) a)
-- [ ] S. 61: Auf dem Laufband (1) a)–b)
-- [ ] S. 62: Bahnsteige (1) c)
-- [ ] S. 63: Eisenbahn a)–c)
-- [ ] S. 64: Fallschirmsprung a)–b)
+- [x] S. 58: Winterliche Fahrbahnverhältnisse im Straßenverkehr a)–b) → srdp-bhs-a-bremsversuche-abstand-geschwindigkeitsvergleich
+- [x] S. 60: Wasserski-Wettbewerb (1) a) → srdp-bhs-a-wasserski-bogenlaenge-mittlere-geschwindigkeit
+- [x] S. 61: Auf dem Laufband (1) a)–b) → srdp-bhs-a-laufband-abschnitt-gleichung-weg
+- [x] S. 62: Bahnsteige (1) c) → srdp-bhs-a-zugeinfahrt-anfangsgeschwindigkeit-gerade
+- [x] S. 63: Eisenbahn a)–c) → srdp-bhs-a-bildfahrplan-abfahrtszeit-gleiche-geschwindigkeit
+- [x] S. 64: Fallschirmsprung a)–b) → srdp-bhs-a-fallschirmsprung-fallgesetz-flaeche-aussagen
 
 ### ★★★
 
-- [ ] S. 64: Bungee-Jumping a)
-- [ ] S. 66: Zeit-Geschwindigkeit-Diagramm a)–c)
+- [x] S. 64: Bungee-Jumping a) → srdp-bhs-a-bungee-schwingung-groessen-zuordnen
+- [x] S. 66: Zeit-Geschwindigkeit-Diagramm a)–c) → srdp-bhs-a-zwei-pkw-weg-formel-differenz
 - [ ] S. 67: Fallschirmsprung a)–b)
 - [ ] S. 68: Aufzugsfahrt a)–b)
 - [ ] S. 69: Flugzeuge (2) b)
