@@ -4,12 +4,12 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 957 übernommen · 231 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 966 übernommen · 222 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
 | [Analysis/Aenderungsmasse](#analysisaenderungsmasse)                                                                    |       61 |         54 |     0 |
-| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         28 |    49 |
+| [Analysis/Bewegungsaufgaben](#analysisbewegungsaufgaben)                                                                |       77 |         37 |    40 |
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
@@ -144,20 +144,20 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 19: Haunold b) → srdp-bhs-a-haunold-spaziergang-einholen-weg-zeit
 - [x] S. 20: Im Vergnügungspark a) → srdp-bhs-a-freifallturm-geschwindigkeit-hoehenfunktion
 - [x] S. 21: Mondrakete Saturn V c) → srdp-bhs-a-mondrakete-weg-flaeche-schaetzen
-- [ ] S. 22: Straßenrad-WM c)
+- [x] S. 22: Straßenrad-WM c) → srdp-bhs-a-strassenrad-diagramm-deuten
 - [x] S. 23: SchiLsfähre b) → srdp-bhs-a-schiffsfaehre-weg-zeit-aussagen
 - [x] S. 23: Bordcomputer c) → srdp-bhs-a-bordcomputer-geschwindigkeit-aussagen
-- [ ] S. 25: Steig- bzw. Sinkflug von Flugzeugen b)
-- [ ] S. 26: Straßenbahn (3) c)
-- [ ] S. 27: Kontrolle der Geschwindigkeit c)
-- [ ] S. 27: Navigationsgeräte c)
-- [ ] S. 28: Der Pauliberg b)
+- [x] S. 25: Steig- bzw. Sinkflug von Flugzeugen b) → srdp-bhs-a-steig-sinkflug-maximale-flughoehe-integral
+- [x] S. 26: Straßenbahn (3) c) → srdp-bhs-a-strassenbahn-steigung-geschwindigkeitsformel
+- [x] S. 27: Kontrolle der Geschwindigkeit c) → srdp-bhs-a-geschwindigkeitsverlauf-weg-hoechstgeschwindigkeit
+- [x] S. 27: Navigationsgeräte c) → srdp-bhs-a-navigation-weghaelften-mittlere-geschwindigkeit
+- [x] S. 28: Der Pauliberg b) → srdp-bhs-a-pauliberg-mittlere-geschwindigkeit-formel
 
 ### ★★
 
-- [ ] S. 29: Blobbing a)
-- [ ] S. 30: Golf a)–b)
-- [ ] S. 31: Bremsvorgänge a)–b)
+- [x] S. 29: Blobbing a) → srdp-bhs-a-blobbing-tiefenwinkel-flugbahn
+- [x] S. 30: Golf a)–b) → srdp-bhs-a-golf-flugbahn-ableitung-vorzeichen
+- [x] S. 31: Bremsvorgänge a)–b) → srdp-bhs-a-bremsweg-anhalteweg-aussagen
 - [ ] S. 34: Beschleunigungstest a)–b)
 - [ ] S. 35: Wiener U-Bahn a)–b)
 - [ ] S. 36: Fußballspielen im Park b)–c)
