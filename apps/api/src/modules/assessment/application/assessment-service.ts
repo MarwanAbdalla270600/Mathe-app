@@ -104,6 +104,15 @@ export class AssessmentService {
         ? candidates.filter((t) => t.competenceCodes.some((c) => c.startsWith(`${clusterArea} `)))
         : candidates;
       const chosen = this.pick(pool, part.count, part.areas);
+      // Zu wenige Teil-B-Aufgaben im eigenen Cluster: mit Teil-B-Aufgaben anderer Cluster auffüllen
+      if (clusterArea && chosen.length < part.count)
+        chosen.push(
+          ...this.pick(
+            candidates.filter((t) => !pool.includes(t)),
+            part.count - chosen.length,
+            [],
+          ),
+        );
       if (chosen.length < part.count) {
         return err(
           domainError(
