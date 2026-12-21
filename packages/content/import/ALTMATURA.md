@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 20, offen 1703, übernommen 30
+**Gesamt:** 1753 Einträge – im-srdp-pool 23, offen 1694, übernommen 36
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 30         | 0        | 20           | 105   |
+| AHS    | 2    | 155    | 36         | 0        | 23           | 96    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1171,10 +1171,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Binomialkoeffizient
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 24 · Glücksrad
-- [ ] Teil 2 · T1 25 · Sonnenblumen
+- [s] Teil 2 · T1 25 · Sonnenblumen (Sonnenblumen: a2, a3, b als SRDP-Aufgaben; a1 nur mit Abbildung)
 - [s] Teil 2 · T1 26 · Schwimmkurs (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
-- [ ] Teil 2 · T1 27 · Spezielle Polynomfunktionen vierten Grades
-- [ ] Teil 2 · T1 28 · Bremsvorgänge
+- [s] Teil 2 · T1 27 · Spezielle Polynomfunktionen vierten Grades (Spezielle Polynomfunktionen vierten Grades: a, b als SRDP-Aufgaben; nur c1 (e = ±2) übrig)
+- [s] Teil 2 · T1 28 · Bremsvorgänge (Bremsvorgänge: a2, b2 in srdp-bhs-a-bremsweg-anhalteweg-aussagen; b1 Zeichnung, nur a1 übrig)
 
 ## AHS – Herbsttermin 2022
 
@@ -1202,9 +1202,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Weihnachtsgeschenke
 - [ ] Teil 1 · T1 23 · Binomialkoeffizienten
 - [ ] Teil 1 · T1 24 · Erwartungswerte und Standardabweichungen
-- [ ] Teil 2 · T1 25 · Firmenlogos
-- [ ] Teil 2 · T1 26 · Pelletsheizung
-- [ ] Teil 2 · T1 27 · Beschleunigungstest
+- [x] Teil 2 · T1 25 · Firmenlogos → `am-ahs2-firmenlogos`
+- [x] Teil 2 · T1 26 · Pelletsheizung → `am-ahs2-pelletsheizung`
+- [x] Teil 2 · T1 27 · Beschleunigungstest → `am-ahs2-beschleunigungstest`
 - [s] Teil 2 · T1 28 · Würfelspiel (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Haupttermin 2022
@@ -1233,9 +1233,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Sportwettbewerb
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen
 - [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
-- [ ] Teil 2 · T1 25 · Fahrradtour
-- [ ] Teil 2 · T1 26 · Biathlon
-- [ ] Teil 2 · T1 27 · Weltbevölkerung
+- [x] Teil 2 · T1 25 · Fahrradtour → `am-ahs2-fahrradtour`
+- [x] Teil 2 · T1 26 · Biathlon → `am-ahs2-biathlon`
+- [x] Teil 2 · T1 27 · Weltbevölkerung → `am-ahs2-weltbevoelkerung`
 - [s] Teil 2 · T1 28 · Vitamin C (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Wintertermin 2021
