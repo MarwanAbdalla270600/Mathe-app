@@ -24,7 +24,7 @@ for (m, t), es in sorted(by.items(), reverse=True):
     L += [f"## {m} – {es[0]['terminName']}", '']
     for e in sorted(es, key=lambda x: (x['teil'], min(x['nr'].values()))):
         nr = '/'.join(f'{k} {v}' for k, v in e['nr'].items())
-        mark = {'übernommen': 'x', 'dublette': '=', 'im-srdp-pool': 's'}.get(e['status'], ' ')
+        mark = {'übernommen': 'x', 'dublette': '=', 'im-srdp-pool': 's', 'grafikgebunden': 'g'}.get(e['status'], ' ')
         extra = f" → `{e['aufgabe']}`" if e.get('aufgabe') else ''
         note = f" ({e['notiz']})" if e.get('notiz') else ''
         L.append(f"- [{mark}] Teil {e['teil']} · {nr} · {e['titel'][:70]}{extra}{note}")

@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 25, offen 1661, übernommen 67
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1657, übernommen 70
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 67         | 0        | 25           | 63    |
+| AHS    | 2    | 155    | 70         | 0        | 25           | 59    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1605,10 +1605,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Vergleich zweier Wahrscheinlichkeitsverteilungen
 - [ ] Teil 1 · T1 23 · Massenproduktion
 - [ ] Teil 1 · T1 24 · Intervallbreite von Konfidenzintervallen
-- [ ] Teil 2 · T2 1 · Eigenschaften einer Polynomfunktion dritten Grades
-- [ ] Teil 2 · T2 2 · Hopfen
-- [ ] Teil 2 · T2 3 · Abstandsmessung
-- [ ] Teil 2 · T2 4 · Bitcoin
+- [x] Teil 2 · T2 1 · Eigenschaften einer Polynomfunktion dritten Grades → `am-ahs2-eigenschaften-polynomfunktion-dritten-grades`
+- [x] Teil 2 · T2 2 · Hopfen → `am-ahs2-hopfen`
+- [g] Teil 2 · T2 3 · Abstandsmessung (Abstandsmessung: alle Teile benötigen das Kastenschaubild bzw. eine Zeichnung)
+- [x] Teil 2 · T2 4 · Bitcoin → `am-ahs2-bitcoin`
 
 ## AHS – Wintertermin 2017
 
