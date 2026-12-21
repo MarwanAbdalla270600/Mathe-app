@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: basis-vektor-zwei-punkte
+version: 1
+status: review
+title: 'Vektor zwischen zwei Punkten'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - vektoren
+level: basis
+parameters:
+  a1: { int: [-5, 6] }
+  a2: { int: [-5, 6] }
+  b1: { int: [-5, 6] }
+  b2: { int: [-5, 6] }
+constraints:
+  - 'a1 != b1'
+  - 'a2 != b2'
+  - 'a1 != 0 || a2 != 0'
+  - 'b2 - a2 != b1 - a1'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 3.1
+    prompt: 'Gegeben sind die Punkte $A = ([[a1]] \mid [[a2]])$ und $B = ([[b1]] \mid [[b2]])$. Welcher Vektor ist $\overrightarrow{AB}$?'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$\begin{pmatrix} [[b1 - a1]] \\ [[b2 - a2]] \end{pmatrix}$'
+        - id: F1
+          text: '$\begin{pmatrix} [[a1 - b1]] \\ [[a2 - b2]] \end{pmatrix}$'
+        - id: F2
+          text: '$\begin{pmatrix} [[a1 + b1]] \\ [[a2 + b2]] \end{pmatrix}$'
+        - id: F3
+          text: '$\begin{pmatrix} [[b2 - a2]] \\ [[b1 - a1]] \end{pmatrix}$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - '„Spitze minus Schaft“: Der Vektor von $A$ nach $B$ ist $B - A$.'
+    solution: '$\overrightarrow{AB} = B - A = \begin{pmatrix} [[b1]] - ([[a1]]) \\ [[b2]] - ([[a2]]) \end{pmatrix} = \begin{pmatrix} [[b1 - a1]] \\ [[b2 - a2]] \end{pmatrix}$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: '$A - B$ statt $B - A$ gerechnet.'
+        hint: 'Das ist der Gegenvektor $\overrightarrow{BA}$.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-b-puzzles
+version: 1
+status: review
+title: Puzzles
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_609
+  - baumdiagramm
+  - laplace
+parameters:
+  m: { int: [4, 9] }
+  name:
+    {
+      pick:
+        [{ a: Andreas, b: Lena }, { a: Mia, b: Tim }, { a: Jonas, b: Ela }, { a: Sara, b: Ben }],
+    }
+context: |-
+  Bei einem Puzzle für Kinder sind noch $[[m]]$ Lücken für jeweils $1$ Teil frei. [[name.a]] nimmt eines der $[[m]]$ Teile und versucht so oft, es in jede der Lücken zu legen, bis die richtige Lücke gefunden ist. Jede noch nicht probierte Lücke ist gleich wahrscheinlich die richtige.
+subtasks:
+  - id: c1
+    label: c1
+    competences:
+      - B-BAFEP 1.3
+    prompt: Im Baumdiagramm stehen an den Ästen „passt“ der $1.$, $2.$ und $3.$ Lücke die Wahrscheinlichkeiten (1), (2) und (3). Ergänzen Sie diese.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '$[[frac(1, m)]]$' }
+            - { id: b, text: '$[[frac(m - 1, m)]]$' }
+            - { id: c, text: '$[[frac(1, m - 1)]]$' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '$[[frac(1, m - 1)]]$' }
+            - { id: b, text: '$[[frac(1, m)]]$' }
+            - { id: c, text: '$[[frac(m - 2, m - 1)]]$' }
+          correct: a
+        - id: '3'
+          options:
+            - { id: a, text: '$[[frac(1, m - 2)]]$' }
+            - { id: b, text: '$[[frac(1, m)]]$' }
+            - { id: c, text: '$[[frac(m - 3, m - 2)]]$' }
+          correct: a
+    points: 1
+    hints:
+      - Nach jedem Fehlversuch bleibt eine Lücke weniger übrig.
+    solution: (1) $\frac{1}{[[m]]}$, (2) $\frac{1}{[[m - 1]]}$, (3) $\frac{1}{[[m - 2]]}$ – die Zähler bleiben $1$, die Anzahl der verbleibenden Lücken sinkt.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 2:b
+        description: Die bereits probierte Lücke nicht ausgeschlossen.
+        hint: Nach einem Fehlversuch sind nur noch $[[m - 1]]$ Lücken möglich.
+  - id: c2
+    label: c2
+    competences:
+      - B-BAFEP 1.3
+    prompt: |-
+      [[name.b]] wählt ein Teil zufällig aus und betrachtet die Ereignisse $E_1$ … „das Teil passt in die 1. Lücke“ und $E_2$ … „das Teil passt nicht in die 1. Lücke, aber in die 2. Lücke“.
+
+      Kreuzen Sie die Rechnung an, die zeigt, dass $P(E_1) = P(E_2)$ gilt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $P(E_2) = \frac{[[m - 1]]}{[[m]]} \cdot \frac{1}{[[m - 1]]} = \frac{1}{[[m]]} = P(E_1)$
+        - id: B
+          text: $P(E_2) = \frac{[[m - 1]]}{[[m]]} + \frac{1}{[[m - 1]]} = P(E_1)$
+        - id: C
+          text: $P(E_2) = \frac{1}{[[m]]} \cdot \frac{1}{[[m - 1]]} = P(E_1)$
+        - id: D
+          text: $P(E_2) = 1 - \frac{1}{[[m]]} = P(E_1)$
+      correct:
+        - A
+    points: 1
+    hints:
+      - '$E_2$ ist ein Pfad mit zwei Ästen: zuerst „passt nicht“, dann „passt“.'
+    solution: Entlang des Pfades wird multipliziert; $[[m - 1]]$ kürzt sich weg, und es bleibt $\frac{1}{[[m]]} = P(E_1)$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Addiert statt multipliziert.
+        hint: Entlang eines Pfades wird multipliziert.
+      - match: C
+        description: Falscher erster Ast.
+        hint: Für $E_2$ darf das Teil zuerst **nicht** passen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_609 „Puzzles“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

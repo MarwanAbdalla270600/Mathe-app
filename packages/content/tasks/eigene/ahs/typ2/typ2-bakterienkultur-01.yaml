@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: typ2-bakterienkultur-01
+version: 2
+status: review
+title: Wachstum einer Bakterienkultur
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - typ 2
+  - exponentialfunktion
+context: |-
+  Die Anzahl der Bakterien in einer Nährlösung wird durch die Funktion $N$ beschrieben:
+
+  $$N(t) = 500 \cdot 1{,}2^t$$
+
+  $t$ … Zeit in Stunden ab Beobachtungsbeginn, $N(t)$ … Anzahl der Bakterien zum Zeitpunkt $t$
+contextFigures:
+  - kind: function
+    functions:
+      - expr: 500\cdot1.2^x
+        label: 'N'
+    points: []
+    xRange:
+      - 0
+      - 10
+    yRange:
+      - 0
+      - 3500
+    description: >-
+      Graph der exponentiell wachsenden Funktion N, beginnend bei 500 zum Zeitpunkt t = 0 und auf
+      etwa 3100 bei t = 10 ansteigend.
+subtasks:
+  - points: 1
+    hints:
+      - $N(3) = 500 \cdot 1{,}2^3$
+    typicalMistakes:
+      - match: C
+        description: Lineares Wachstum angenommen (3 · 20 % = 60 %).
+        hint: Die 20 % beziehen sich jede Stunde auf den aktuellen Bestand.
+    figures: []
+    id: a
+    label: a
+    competences:
+      - FA 5.1
+    prompt: |-
+      Berechnen Sie die Anzahl der Bakterien nach $3$ Stunden.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $720$
+        - id: B
+          text: $864$
+        - id: C
+          text: $800$
+        - id: D
+          text: $600$
+      correct:
+        - B
+    solution: $N(3) = 500 \cdot 1{,}728 = 864$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+  - points: 1
+    hints:
+      - Lösen Sie $1{,}2^t = 2$.
+      - $t = \dfrac{\ln 2}{\ln 1{,}2}$
+    typicalMistakes:
+      - match: C
+        description: Lineare Verdopplung angenommen (5 · 20 % = 100 %).
+        hint: Exponentielles Wachstum verdoppelt schneller als lineares.
+    figures: []
+    id: b
+    label: b
+    competences:
+      - FA 5.3
+    prompt: |-
+      Berechnen Sie die Verdopplungszeit in Stunden. Runden Sie auf zwei Nachkommastellen.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $4{,}17\text{ h}$
+        - id: B
+          text: $3{,}80\text{ h}$
+        - id: C
+          text: $5\text{ h}$
+        - id: D
+          text: $2{,}50\text{ h}$
+      correct:
+        - B
+    solution: $t = \dfrac{\ln 2}{\ln 1{,}2} \approx 3{,}80$ h
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+  - points: 1
+    hints:
+      - 'Schreiben Sie die Bedingung allgemein: $N_0 \cdot 1{,}2^t = 2 \cdot N_0$.'
+    typicalMistakes: []
+    figures: []
+    id: c
+    label: c
+    competences:
+      - FA 5.4
+    prompt: |-
+      Begründen Sie, warum die Verdopplungszeit nicht von der Anfangsanzahl der Bakterien abhängt.
+
+      Kreuzen Sie die zutreffende Begründung an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Weil die Bakterienanzahl linear wächst.
+        - id: B
+          text: Weil sich der Wachstumsfaktor mit der Zeit verdoppelt.
+        - id: C
+          text: >-
+            Aus $N_0 \cdot 1{,}2^t = 2 \cdot N_0$ folgt $1{,}2^t = 2$ – der Anfangswert kürzt sich
+            heraus.
+        - id: D
+          text: Weil 500 eine gerade Zahl ist.
+      correct:
+        - C
+    solution: >-
+      $N_0 \cdot 1{,}2^t = 2 N_0 \Leftrightarrow 1{,}2^t = 2$ – $N_0$ fällt heraus. In gleichen
+      Zeitspannen ändert sich der Bestand bei exponentiellem Wachstum immer um denselben Faktor.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+  - points: 1
+    hints:
+      - Der Wachstumsfaktor ist 1,2.
+    typicalMistakes:
+      - match: D
+        description: Wachstumsfaktor statt relativer Zunahme angegeben.
+        hint: Relative Zunahme $=$ Wachstumsfaktor $- 1$.
+    figures: []
+    id: d
+    label: d
+    competences:
+      - FA 5.5
+    prompt: |-
+      Geben Sie die relative Zunahme der Bakterienanzahl pro Stunde an.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $2\,\%$
+        - id: B
+          text: $12\,\%$
+        - id: C
+          text: $20\,\%$
+        - id: D
+          text: $1{,}2$
+      correct:
+        - C
+    solution: Wachstumsfaktor $1{,}2$ → relative Zunahme $0{,}2 = 20\,\%$ pro Stunde.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

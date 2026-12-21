@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ws-median-quartile-01
+version: 1
+status: review
+title: Median und Quartile
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - statistik
+  - median
+  - boxplot
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Gegeben ist die geordnete Liste der Wartezeiten (in Minuten) von neun Kund/innen:
+
+      $$2,\ 3,\ 3,\ 5,\ 6,\ 8,\ 9,\ 12,\ 25$$
+
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - id: A
+          text: Der Median beträgt 6 Minuten.
+        - id: B
+          text: Mindestens die Hälfte der Kund/innen wartete höchstens 6 Minuten.
+        - id: C
+          text: Das arithmetische Mittel ist kleiner als der Median.
+        - id: D
+          text: Wird der Wert 25 durch 40 ersetzt, ändert sich der Median.
+        - id: E
+          text: Die Spannweite beträgt 12 Minuten.
+      correct:
+        - A
+        - B
+    points: 1
+    hints:
+      - Bei neun Werten ist der Median der fünfte Wert.
+      - >-
+        Das arithmetische Mittel ist $73 / 9 \approx 8{,}1$. Ausreißer beeinflussen den Median
+        nicht.
+    solution: >-
+      Der 5. Wert ist $6$ → Median $6$ ✓. Fünf der neun Werte sind $\le 6$ ✓.
+
+
+      $\bar{x} \approx 8{,}1 > 6$; der Median ist robust gegenüber Ausreißern; Spannweite $25 - 2 =
+      23$.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: D
+        description: Median für ausreißerempfindlich gehalten.
+        hint: Der Median hängt nur von der Reihenfolge ab, nicht von der Größe der Extremwerte.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

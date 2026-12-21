@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-typ2-vitamin-c
+version: 1
+status: review
+title: Vitamin C
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-2_116
+  - typ 2
+  - histogramm
+  - ohne-zuruecklegen
+parameters:
+  nn: { pick: [40, 50, 60] }
+  n1: { int: [3, 8] }
+  n2: { int: [10, 20] }
+  n3: '= nn - n1 - n2'
+  g:
+    {
+      pick:
+        [
+          { name: Brokkoli, mittel: 100, lo: 80 },
+          { name: Paprika, mittel: 140, lo: 120 },
+          { name: Kohlsprossen, mittel: 110, lo: 90 },
+        ],
+    }
+  pr: '= 1 - binom(n3, 3) / binom(nn, 3)'
+constraints:
+  - isInt(n3 / 2)
+  - n3 >= 10
+context: |-
+  Vitamin C erfüllt viele wichtige Aufgaben im menschlichen Körper. [[g.name]] enthält durchschnittlich $[[g.mittel]]$ mg Vitamin C pro $100$ g.
+
+  Bei einem Gemüsegroßhändler wird eine Zufallsstichprobe von $[[nn]]$ Portionen frischem [[g.name]] entnommen und für jede Portion der Vitamin-C-Gehalt pro $100$ g gemessen. Der Flächeninhalt eines Rechtecks im nachstehenden Histogramm entspricht der absoluten Häufigkeit der Portionen dieser Stichprobe im jeweiligen Bereich.
+contextFigures:
+  - kind: histogram
+    classes:
+      - { from: { calc: g.lo }, to: { calc: g.lo + 10 }, height: { calc: n1 / 10 } }
+      - { from: { calc: g.lo + 10 }, to: { calc: g.lo + 20 }, height: { calc: n2 / 10 } }
+      - { from: { calc: g.lo + 20 }, to: { calc: g.lo + 40 }, height: { calc: n3 / 20 } }
+    xLabel: mg Vitamin C pro 100 g
+    description: 'Histogramm mit drei Klassen: [[g.lo]] bis unter [[g.lo + 10]] mg mit Höhe [[txt(n1 / 10)]], [[g.lo + 10]] bis unter [[g.lo + 20]] mg mit Höhe [[txt(n2 / 10)]], [[g.lo + 20]] bis [[g.lo + 40]] mg mit Höhe [[txt(n3 / 20)]].'
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - WS 1.1
+    prompt: Kreuzen Sie die Anzahl der Portionen in der Zufallsstichprobe an, die $[[g.lo + 20]]$ mg bis $[[g.lo + 40]]$ mg Vitamin C pro $100$ g aufweisen.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[n3]]$
+        - id: B
+          text: $[[num(n3 / 20, 2)]]$
+        - id: C
+          text: $[[n3 / 2]]$
+        - id: D
+          text: $[[nn - n3]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die Anzahl ist der Flächeninhalt des Rechtecks – Breite mal Höhe.
+    solution: 'Fläche des dritten Rechtecks: $20 \cdot [[num(n3 / 20, 2)]] = [[n3]]$ Portionen.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Die Höhe statt der Fläche abgelesen.
+        hint: Im Histogramm entspricht die **Fläche** der Häufigkeit.
+      - match: C
+        description: Mit der falschen Klassenbreite multipliziert.
+        hint: Das dritte Rechteck ist $20$ mg breit.
+  - id: a2
+    label: a2
+    competences:
+      - WS 2.3
+    prompt: |-
+      Von der Zufallsstichprobe werden $3$ Portionen ohne Zurücklegen entnommen.
+
+      Kreuzen Sie die Wahrscheinlichkeit an, dass höchstens $2$ dieser Portionen $[[g.lo + 20]]$ mg bis $[[g.lo + 40]]$ mg Vitamin C pro $100$ g aufweisen.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(pr, 4)]]$
+        - id: B
+          text: $\approx [[fix(1 - pr, 4)]]$
+        - id: C
+          text: $\approx [[fix(1 - (n3 / nn)^3, 4)]]$
+        - id: D
+          text: $\approx [[fix(3 * n3 * (n3 - 1) * (nn - n3) / (nn * (nn - 1) * (nn - 2)), 4)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Gegenereignis zu „höchstens $2$“ ist „alle $3$“.
+    solution: $$P = 1 - \frac{[[n3]]}{[[nn]]} \cdot \frac{[[n3 - 1]]}{[[nn - 1]]} \cdot \frac{[[n3 - 2]]}{[[nn - 2]]} \approx [[fix(pr, 4)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nur das Gegenereignis berechnet.
+        hint: Ziehen Sie die Wahrscheinlichkeit für „alle 3“ von $1$ ab.
+      - match: C
+        description: Mit Zurücklegen gerechnet.
+        hint: Die Portionen werden ohne Zurücklegen entnommen.
+      - match: D
+        description: Nur „genau 2“ berechnet.
+        hint: '„Höchstens 2“ umfasst auch 0 und 1.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 2_116 „Vitamin C“; bearbeitet: Auswahlformat, wechselnde Zahlen und Gemüsesorten)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

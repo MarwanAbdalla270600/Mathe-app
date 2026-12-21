@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-b-filmreihe
+version: 1
+status: review
+title: Filmreihe
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 7
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_655
+  - erwartungswert
+  - ohne-zuruecklegen
+parameters:
+  f1: { int: [3, 7] }
+  f2: { int: [4, 8] }
+  f3: { int: [4, 9] }
+  f4: { int: [1, 4] }
+  f5: { int: [0, 2] }
+  f6: { int: [0, 2] }
+  f7: { int: [1, 2] }
+  nn: '= f1 + f2 + f3 + f4 + f5 + f6 + f7'
+  c: { int: [4, 8] }
+  pa: '= 1 - binom(nn - c, 3) / binom(nn, 3)'
+  ew: '= (f1 + 2 * f2 + 3 * f3 + 4 * f4 + 5 * f5 + 6 * f6 + 7 * f7) / nn'
+context: |-
+  Eine erfundene Agentenfilm-Reihe umfasst bisher $[[nn]]$ Filme. In $[[c]]$ dieser Filme spielte derselbe Schauspieler die Hauptrolle.
+contextFigures:
+  - kind: table
+    columns: [Anzahl der Autos pro Film, '1', '2', '3', '4', '5', '6', '7']
+    rows:
+      - [
+          Anzahl der Filme,
+          { calc: f1 },
+          { calc: f2 },
+          { calc: f3 },
+          { calc: f4 },
+          { calc: f5 },
+          { calc: f6 },
+          { calc: f7 },
+        ]
+subtasks:
+  - id: c1
+    label: c1
+    competences:
+      - B-BAFEP 1.3
+    prompt: Für einen Filmabend werden $3$ verschiedene Filme der Reihe nach dem Zufallsprinzip ausgewählt. Kreuzen Sie die Wahrscheinlichkeit an, dass dieser Schauspieler in mindestens $1$ ausgewählten Film die Hauptrolle spielt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(pa, 4)]]$
+        - id: B
+          text: $\approx [[fix(1 - pa, 4)]]$
+        - id: C
+          text: $\approx [[fix(1 - ((nn - c) / nn)^3, 4)]]$
+        - id: D
+          text: $\approx [[fix(3 * c / nn, 4)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - 'Gegenereignis: In keinem der $3$ Filme spielt er mit. Die Filme sind verschieden – ohne Zurücklegen.'
+    solution: $$P = 1 - \frac{[[nn - c]]}{[[nn]]} \cdot \frac{[[nn - c - 1]]}{[[nn - 1]]} \cdot \frac{[[nn - c - 2]]}{[[nn - 2]]} \approx [[fix(pa, 4)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nur das Gegenereignis berechnet.
+        hint: Ziehen Sie „in keinem Film“ von $1$ ab.
+      - match: C
+        description: Mit Zurücklegen gerechnet.
+        hint: Es werden $3$ verschiedene Filme gewählt.
+      - match: D
+        description: Wahrscheinlichkeiten addiert.
+        hint: Für „mindestens 1“ ist das Gegenereignis der einfachste Weg.
+  - id: c2
+    label: c2
+    competences:
+      - B-BAFEP 1.3
+    prompt: Kreuzen Sie den Erwartungswert für die Anzahl der Autos an, mit denen der Agent in einem zufällig ausgewählten Film fährt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(ew, 2)]]$
+        - id: B
+          text: $4$
+        - id: C
+          text: $\approx [[fix(nn / 7, 2)]]$
+        - id: D
+          text: $\approx [[fix((f1 + 2 * f2 + 3 * f3 + 4 * f4 + 5 * f5 + 6 * f6 + 7 * f7) / 7, 2)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - $E = \frac{1}{[[nn]]} \sum k \cdot (\text{Anzahl der Filme mit } k \text{ Autos})$
+    solution: $$E = \frac{1 \cdot [[f1]] + 2 \cdot [[f2]] + 3 \cdot [[f3]] + 4 \cdot [[f4]] + 5 \cdot [[f5]] + 6 \cdot [[f6]] + 7 \cdot [[f7]]}{[[nn]]} \approx [[fix(ew, 2)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Mitte der möglichen Werte genommen.
+        hint: Die Werte sind unterschiedlich häufig – gewichten Sie mit den Anzahlen.
+      - match: D
+        description: Durch die Anzahl der Werte statt der Filme dividiert.
+        hint: Dividieren Sie durch die Gesamtzahl der Filme, $[[nn]]$.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_655 „Filmreihe“; bearbeitet: erfundener Filmkontext, Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

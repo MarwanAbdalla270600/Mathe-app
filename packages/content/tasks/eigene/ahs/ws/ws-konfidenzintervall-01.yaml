@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ws-konfidenzintervall-01
+version: 1
+status: review
+title: Breite eines Konfidenzintervalls
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - konfidenzintervall
+  - beurteilende statistik
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 4.1
+    prompt: >-
+      Bei einer Umfrage unter $n$ zufällig ausgewählten Personen wird ein Konfidenzintervall für den
+      Anteil $p$ der Befürworter/innen eines Projekts ermittelt.
+
+
+      Kreuzen Sie die zutreffende Aussage an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: >-
+            Vergrößert man den Stichprobenumfang n (bei gleichem relativem Anteil in der
+            Stichprobe), so wird das Intervall schmäler.
+        - id: B
+          text: Erhöht man das Konfidenzniveau von 95 % auf 99 %, so wird das Intervall schmäler.
+        - id: C
+          text: >-
+            Vervierfacht man n, so halbiert sich die Breite des Intervalls nicht, sondern sie
+            viertelt sich.
+        - id: D
+          text: Das 95-%-Konfidenzintervall enthält mit Sicherheit den wahren Anteil p.
+        - id: E
+          text: Die Breite des Intervalls hängt nicht von n ab.
+      correct:
+        - A
+    points: 1
+    hints:
+      - Die halbe Intervallbreite ist $z \cdot \sqrt{\dfrac{h(1-h)}{n}}$.
+      - $n$ steht unter der Wurzel im Nenner.
+    solution: >-
+      Die Breite ist proportional zu $\frac{1}{\sqrt{n}}$: Ein größeres $n$ macht das Intervall
+      schmäler ✓. Ein höheres Konfidenzniveau (größeres $z$) macht es breiter. Vervierfachen von $n$
+      halbiert die Breite. Ein Konfidenzintervall gibt keine Sicherheit.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffende Antwort angekreuzt ist.
+    typicalMistakes:
+      - match: B
+        description: Höhere Sicherheit mit höherer Genauigkeit verwechselt.
+        hint: Um sicherer zu sein, den wahren Anteil zu erfassen, muss das Intervall **breiter** werden.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

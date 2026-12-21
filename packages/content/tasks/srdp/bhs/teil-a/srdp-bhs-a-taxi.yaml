@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-a-taxi
+version: 1
+status: review
+title: Taxi
+format: BHS_TEIL_A
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-A_332
+  - baumdiagramm
+parameters:
+  p: { range: [0.6, 0.92], step: 0.01 }
+  q: '= 1 - p'
+  ctx:
+    pick:
+      - { was: Taxifahrt, pl: Taxifahrten, a: privaten Gründen, b: beruflichen Gründen }
+      - { was: Bahnreise, pl: Bahnreisen, a: privaten Gründen, b: beruflichen Gründen }
+      - { was: Hotelbuchung, pl: Hotelbuchungen, a: Urlaubsgründen, b: geschäftlichen Gründen }
+constraints:
+  - abs(p - 0.75) > 0.001
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A5 2.1
+    prompt: |-
+      Die Wahrscheinlichkeit, dass eine [[ctx.was]] aus [[ctx.a]] erfolgt, beträgt $[[num(100 * p, 0)]]\,\%$. Die Wahrscheinlichkeit, dass eine [[ctx.was]] aus [[ctx.b]] erfolgt, beträgt $[[num(100 * q, 0)]]\,\%$.
+
+      Kreuzen Sie die Wahrscheinlichkeit an, dass von $2$ zufällig ausgewählten [[ctx.pl]] $1$ aus [[ctx.a]] und $1$ aus [[ctx.b]] erfolgt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[num(2 * p * q, 4)]]$
+        - id: B
+          text: $[[num(p * q, 4)]]$
+        - id: C
+          text: $[[num(p^2 + q^2, 4)]]$
+        - id: D
+          text: $[[num(1 - p * q, 4)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Es gibt zwei Reihenfolgen – zuerst [[ctx.a]], dann [[ctx.b]], oder umgekehrt.
+    solution: |-
+      $$P = [[num(p, 2)]] \cdot [[num(q, 2)]] + [[num(q, 2)]] \cdot [[num(p, 2)]] = 2 \cdot [[num(p, 2)]] \cdot [[num(q, 2)]] = [[num(2 * p * q, 4)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nur eine Reihenfolge berücksichtigt.
+        hint: Auch die umgekehrte Reihenfolge gehört dazu.
+      - match: C
+        description: Beide gleich statt verschieden.
+        hint: $p^2 + q^2$ ist die Wahrscheinlichkeit, dass beide aus demselben Grund erfolgen.
+      - match: D
+        description: Gegenereignis falsch gebildet.
+        hint: Zeichnen Sie ein Baumdiagramm mit zwei Stufen und addieren Sie die passenden Pfade.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe A_332 „Taxi“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: fa-parameter-deuten-taxi-01
+version: 2
+status: review
+title: 'Parameter deuten: Taxitarif'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 9
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - lineare funktion
+  - kontext
+parameters:
+  ctx:
+    pick:
+      - {
+          name: einer Taxifahrt,
+          x: gefahrene Strecke in km,
+          je: gefahrenem Kilometer,
+          kurz: km,
+          ding: Eine Fahrt,
+        }
+      - {
+          name: eines Leihrads,
+          x: Leihdauer in Minuten,
+          je: Minute,
+          kurz: Minuten,
+          ding: Eine Ausleihe,
+        }
+      - {
+          name: eines Stromtarifs pro Monat,
+          x: verbrauchte Energie in kWh,
+          je: verbrauchter Kilowattstunde,
+          kurz: kWh,
+          ding: Ein Verbrauch,
+        }
+  k: { range: [0.2, 2.6], step: 0.1 }
+  d: { range: [2, 9], step: 0.5 }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 2.4
+    prompt: |-
+      Die Kosten [[ctx.name]] können durch die Funktion $K$ mit $K(x) = [[k]]x + [[d]]$ beschrieben
+      werden ($x$ … [[ctx.x]], $K(x)$ … Kosten in Euro).
+
+      Kreuzen Sie die zutreffende Interpretation der Zahl $[[k]]$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Die Grundgebühr beträgt [[eur(k)]] Euro.
+        - id: B
+          text: Pro [[ctx.je]] erhöhen sich die Kosten um [[eur(k)]] Euro.
+        - id: C
+          text: '[[ctx.ding]] von [[txt(k)]] [[ctx.kurz]] kostet [[eur(d)]] Euro.'
+        - id: D
+          text: Die Kosten erhöhen sich pro [[ctx.je]] um [[txt(k)]] %.
+        - id: E
+          text: Die durchschnittlichen Kosten pro [[ctx.je]] betragen immer [[eur(k)]] Euro.
+      correct:
+        - B
+    points: 1
+    hints:
+      - Bei $K(x) = kx + d$ ist $d$ der Wert bei $x = 0$, $k$ die Änderung pro Einheit von $x$.
+      - Die durchschnittlichen Kosten pro Einheit enthalten auch einen Anteil der Grundgebühr.
+    solution: >-
+      $[[k]]$ ist die Steigung: Pro zusätzlicher Einheit steigen die Kosten um [[eur(k)]] Euro. Die
+      Grundgebühr ist [[eur(d)]] Euro.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Steigung und Achsenabschnitt verwechselt.
+        hint: 'Die Grundgebühr fällt auch bei $x = 0$ an: $K(0) = [[d]]$.'
+      - match: E
+        description: Grenzkosten mit Durchschnittskosten verwechselt.
+        hint: Berechnen Sie $K(1)/1$ und $K(10)/10$ – sind die Werte gleich?
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

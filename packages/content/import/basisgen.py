@@ -138,9 +138,9 @@ def _task(area, slug, title, comp, *, grade, minutes, tags, params, prompt, resp
     if bhs:
         schools = None
     schools = schools or (BHS if bhs else AHS)
-    d = BASE / ('bhs/teil-a/basis' if bhs else f'ahs/{area}/basis')
+    d = BASE / ('eigene/bhs/teil-a/basis' if bhs else f'eigene/ahs/{area}/basis')
     tid = f"basis-{'bhs-' if bhs else ''}{slug}"
-    depth = '../' * 4
+    depth = '../' * 5
     aids = '  - FORMELSAMMLUNG\n' + ('  - TASCHENRECHNER\n' if calc else '')
     resp, scoring = _response(response)
     out = (f'# yaml-language-server: $schema={depth}schema/task.schema.json\n'

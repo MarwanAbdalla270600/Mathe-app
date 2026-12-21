@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: bhs-b-hum-zimmerpreis-01
+version: 1
+status: review
+title: Zimmerpreise eines Hotels
+format: BHS_TEIL_B
+schoolTypes:
+  - HUM
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - teil b
+  - quadratische funktion
+  - tourismus
+context: >-
+  Ein Hotel vermietet bei einem Preis von $100$ Euro pro Nacht durchschnittlich $80$ Zimmer. Eine
+  Marktanalyse zeigt: Jede Preiserhöhung um $5$ Euro führt zu $2$ vermieteten Zimmern weniger. $x$
+  bezeichnet die Anzahl der Preiserhöhungen um je $5$ Euro.
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HUM 1.1
+    prompt: |-
+      Welcher Term beschreibt den Erlös $E(x)$ (in Euro pro Nacht)?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $E(x) = (100 + 5x) \cdot (80 + 2x)$
+        - id: B
+          text: $E(x) = (100 + 5x) \cdot (80 - 2x)$
+        - id: C
+          text: $E(x) = (100 - 5x) \cdot (80 - 2x)$
+        - id: D
+          text: $E(x) = 100 \cdot 80 + 5x - 2x$
+      correct:
+        - B
+    points: 1
+    hints:
+      - Erlös = Preis · Anzahl der vermieteten Zimmer.
+    solution: 'Preis $100 + 5x$, Zimmer $80 - 2x$: $E(x) = (100 + 5x)(80 - 2x)$.'
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Die Zimmeranzahl steigt hier mit dem Preis.
+        hint: Mit jeder Erhöhung werden 2 Zimmer **weniger** vermietet.
+  - id: b
+    label: b
+    competences:
+      - B-HUM 1.1
+    prompt: |-
+      Bei welchem Zimmerpreis ist der Erlös maximal?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $100$ Euro
+        - id: B
+          text: $125$ Euro
+        - id: C
+          text: $150$ Euro
+        - id: D
+          text: $200$ Euro
+      correct:
+        - C
+    points: 1
+    hints:
+      - $E(x) = 8\,000 + 200x - 10x^2$
+      - $E'(x) = 200 - 20x$
+    solution: $E'(x) = 200 - 20x = 0 \Rightarrow x = 10$, Preis $100 + 50 = 150$ Euro (Erlös $9\,000$ Euro).
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Den Ausgangspreis gewählt.
+        hint: Eine Preiserhöhung steigert hier zunächst den Erlös.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

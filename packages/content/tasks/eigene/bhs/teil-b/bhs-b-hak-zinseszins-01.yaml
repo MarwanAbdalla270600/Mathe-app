@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: bhs-b-hak-zinseszins-01
+version: 1
+status: review
+title: Sparen und Barwert
+format: BHS_TEIL_B
+schoolTypes:
+  - HAK
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - teil b
+  - finanzmathematik
+context: >-
+  Eine Bank bietet ein Sparbuch mit jährlicher Verzinsung an (Zinseszins, keine Spesen und Steuern
+  berücksichtigt).
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HAK 1.1
+    prompt: >-
+      Jemand legt $5\,000$ Euro zu $2\,\%$ p. a. an. Wie hoch ist das Guthaben nach $6$ Jahren
+      (gerundet)?
+
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $5\,600{,}00$ Euro
+        - id: B
+          text: $5\,520{,}40$ Euro
+        - id: C
+          text: $5\,743{,}43$ Euro
+        - id: D
+          text: $5\,630{,}81$ Euro
+      correct:
+        - D
+    points: 1
+    hints:
+      - $K_n = K_0 \cdot (1 + i)^n$
+    solution: $5\,000 \cdot 1{,}02^6 \approx 5\,630{,}81$ Euro
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Einfache Verzinsung ohne Zinseszins.
+        hint: Die Zinsen werden jedes Jahr mitverzinst.
+      - match: B
+        description: Nur 5 Jahre gerechnet.
+        hint: Exponent $n = 6$.
+      - match: C
+        description: Sieben Jahre gerechnet.
+        hint: Exponent $n = 6$.
+  - id: b
+    label: b
+    competences:
+      - B-HAK 1.1
+    prompt: >-
+      Welcher Betrag muss heute zu $3\,\%$ p. a. angelegt werden, damit in $10$ Jahren $10\,000$
+      Euro verfügbar sind (gerundet)?
+
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $7\,440{,}94$ Euro
+        - id: B
+          text: $7\,000{,}00$ Euro
+        - id: C
+          text: $13\,439{,}16$ Euro
+        - id: D
+          text: $9\,700{,}00$ Euro
+      correct:
+        - A
+    points: 1
+    hints:
+      - 'Barwert: $K_0 = \dfrac{K_n}{(1 + i)^n}$'
+    solution: $K_0 = \dfrac{10\,000}{1{,}03^{10}} \approx 7\,440{,}94$ Euro
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: B
+        description: Linear abgezinst ($10 \cdot 3\,\% = 30\,\%$).
+        hint: >-
+          Abzinsen ist die Umkehrung des Zinseszinses – es wird durch den Aufzinsungsfaktor
+          dividiert.
+      - match: C
+        description: Aufgezinst statt abgezinst.
+        hint: Gesucht ist der heutige Wert – er ist kleiner als 10 000 Euro.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

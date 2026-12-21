@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-a-deepfakes
+version: 1
+status: review
+title: Deepfakes
+format: BHS_TEIL_A
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 7
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-A_383
+  - baumdiagramm
+  - unabhaengigkeit
+parameters:
+  re: { range: [200, 600], step: 50 }
+  ki: { range: [200, 600], step: 50 }
+  q: { range: [0.52, 0.75], step: 0.01 }
+  r: { range: [0.55, 0.7], step: 0.005 }
+  d: { range: [0.5, 0.65], step: 0.005 }
+  pr: '= re / (re + ki)'
+constraints:
+  - re != ki
+  - abs(r - d) > 0.02
+  - abs(r - (1 - d)) > 0.02
+context: |-
+  Deepfakes sind realistisch wirkende Fotos oder Videos, die mittels künstlicher Intelligenz erstellt worden sind. Im Rahmen verschiedener Experimente wird überprüft, ob Testpersonen reale Fotos bzw. Videos von Deepfakes unterscheiden und richtig einstufen können.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A5 2.1
+    prompt: |-
+      Beim zweiten Experiment werden $[[re]]$ Fotos realer Gesichter und $[[ki]]$ Fotos von Gesichtern verwendet, die mittels künstlicher Intelligenz erzeugt worden sind. Der Testperson B wird aus diesen insgesamt $[[re + ki]]$ Fotos $1$ zufällig ausgewähltes Foto vorgelegt, das sie anschließend einstuft. Die Testperson B kann jedes vorgelegte Foto mit einer Wahrscheinlichkeit von $[[num(100 * q, 0)]]\,\%$ richtig einstufen.
+
+      Ordnen Sie den Kästchen im Baumdiagramm jeweils die richtige Wahrscheinlichkeit zu.
+    figures:
+      - kind: tree
+        root:
+          children:
+            - label: reales Gesicht
+              edge: '\boxed{1}'
+              children:
+                - { label: richtig eingestuft, edge: '\boxed{3}' }
+                - { label: nicht richtig eingestuft, edge: '\boxed{4}' }
+            - label: KI-Gesicht
+              edge: '\boxed{2}'
+              children:
+                - { label: richtig eingestuft, edge: '\boxed{3}' }
+                - { label: nicht richtig eingestuft, edge: '\boxed{4}' }
+        description: 'Baumdiagramm: erste Stufe reales Gesicht (Kästchen 1) oder KI-Gesicht (Kästchen 2); danach jeweils richtig eingestuft (Kästchen 3) oder nicht richtig eingestuft (Kästchen 4).'
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: Kästchen 1 }
+        - { id: '2', text: Kästchen 2 }
+        - { id: '3', text: Kästchen 3 }
+        - { id: '4', text: Kästchen 4 }
+      right:
+        - { id: A, text: '$[[frac(re, re + ki)]]$' }
+        - { id: B, text: '$[[frac(ki, re + ki)]]$' }
+        - { id: C, text: '$[[num(q, 2)]]$' }
+        - { id: D, text: '$[[num(1 - q, 2)]]$' }
+        - { id: E, text: '$[[frac(re, ki)]]$' }
+        - { id: F, text: '$\approx [[fix(pr * q, 4)]]$' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - In der ersten Stufe entscheidet der Anteil der Fotos, in der zweiten die Trefferwahrscheinlichkeit der Testperson.
+    solution: |-
+      - Kästchen 1: $\frac{[[re]]}{[[re + ki]]} = [[frac(re, re + ki)]]$, Kästchen 2: $[[frac(ki, re + ki)]]$
+      - Kästchen 3: $[[num(q, 2)]]$, Kästchen 4: $[[num(1 - q, 2)]]$ (bei beiden Fotoarten gleich)
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+    typicalMistakes:
+      - description: Verhältnis statt Anteil gebildet oder Pfad- mit Astwahrscheinlichkeit verwechselt.
+        hint: An einem Ast steht ein Anteil zwischen $0$ und $1$ – kein Produkt und kein Verhältnis zweier Teilmengen.
+  - id: c1
+    label: c1
+    competences:
+      - A5 2.1
+    prompt: |-
+      Beim dritten Experiment werden der Testperson C hintereinander zuerst $1$ reales Video und danach $1$ Deepfake-Video gezeigt. Sie stuft jedes Video als reales Video oder als Deepfake-Video ein.
+
+      Die Wahrscheinlichkeit, dass das reale Video richtig eingestuft wird, beträgt $[[num(100 * r, 1)]]\,\%$. Die Wahrscheinlichkeit, dass das Deepfake-Video richtig eingestuft wird, beträgt $[[num(100 * d, 1)]]\,\%$.
+
+      Ordnen Sie den beiden Ereignissen jeweils die passende Wahrscheinlichkeit aus A bis D zu.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: Beide gezeigten Videos werden richtig eingestuft. }
+        - { id: '2', text: Beide gezeigten Videos werden als reale Videos eingestuft. }
+      right:
+        - { id: A, text: '$[[num(r, 3)]] \cdot [[num(d, 3)]]$' }
+        - { id: B, text: '$[[num(1 - d, 3)]] \cdot [[num(1 - r, 3)]]$' }
+        - { id: C, text: '$[[num(r, 3)]] \cdot [[num(1 - d, 3)]]$' }
+        - { id: D, text: '$[[num(d, 3)]] \cdot [[num(1 - r, 3)]]$' }
+      correct:
+        '1': A
+        '2': C
+    points: 1
+    hints:
+      - '„Als real eingestuft“ ist beim realen Video richtig, beim Deepfake-Video falsch.'
+    solution: |-
+      - Beide richtig: $[[num(r, 3)]] \cdot [[num(d, 3)]]$ (A)
+      - Beide als real: reales Video richtig ($[[num(r, 3)]]$), Deepfake falsch ($[[num(1 - d, 3)]]$): $[[num(r, 3)]] \cdot [[num(1 - d, 3)]]$ (C)
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+    typicalMistakes:
+      - description: '„Als real eingestuft“ mit „richtig eingestuft“ verwechselt.'
+        hint: Ein Deepfake-Video, das als real eingestuft wird, ist falsch eingestuft.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe A_383 „Deepfakes“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: basis-bhs-potenzregel
+version: 1
+status: review
+title: 'Ableitung mit der Potenzregel'
+format: BHS_TEIL_A
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - ableitung
+  - potenzregel
+level: basis
+parameters:
+  a: { int: [-5, 6], not: [0, 1] }
+  n: { int: [3, 7] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A4 1.2
+    prompt: 'Bestimmen Sie die Ableitung von $f(x) = [[a]]x^{[[n]]}$.'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: "$f'(x) = [[a * n]]x^{[[n - 1]]}$"
+        - id: F1
+          text: "$f'(x) = [[a]]x^{[[n - 1]]}$"
+        - id: F2
+          text: "$f'(x) = [[a * n]]x^{[[n]]}$"
+        - id: F3
+          text: "$f'(x) = [[a * (n - 1)]]x^{[[n - 1]]}$"
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Potenzregel: $(x^n)'' = n \cdot x^{n-1}$; konstante Faktoren bleiben stehen.'
+    solution: '$f''(x) = [[a]] \cdot [[n]] \cdot x^{[[n - 1]]} = [[a * n]]x^{[[n - 1]]}$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Hochzahl nicht als Faktor vorgezogen.'
+        hint: 'Die alte Hochzahl wird zum Faktor: $[[n]] \cdot [[a]]$.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

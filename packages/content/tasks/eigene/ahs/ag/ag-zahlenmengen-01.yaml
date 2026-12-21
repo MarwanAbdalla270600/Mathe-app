@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ag-zahlenmengen-01
+version: 2
+status: review
+title: Zahlenmengen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - zahlenmengen
+parameters:
+  n: { int: [2, 12] }
+  d: { int: [1, 8] }
+  m: { int: [2, 25] }
+  q: { int: [3, 9] }
+  p: { int: [1, 30] }
+  k: { pick: [2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 17] }
+constraints:
+  - '!isInt(p / q)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 1.1
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: $\sqrt{[[n^2]]} \in \mathbb{Z}$
+        - id: R2
+          text: $0{,}\overline{[[d]]} \in \mathbb{Q}$
+        - id: R3
+          text: $-[[m]] \in \mathbb{Z}$
+        - id: R4
+          text: $\frac{[[p]]}{[[q]]} \in \mathbb{Q}$
+        - id: R5
+          text: $\sqrt{[[k]]} \in \mathbb{R}$
+        - id: F1
+          text: $-[[m]] \in \mathbb{N}$
+        - id: F2
+          text: $\pi \in \mathbb{Q}$
+        - id: F3
+          text: $\sqrt{[[k]]} \in \mathbb{Q}$
+        - id: F4
+          text: $\frac{[[p]]}{[[q]]} \in \mathbb{Z}$
+        - id: F5
+          text: $\sqrt{-[[n^2]]} \in \mathbb{R}$
+        - id: F6
+          text: $0{,}\overline{[[d]]} \notin \mathbb{Q}$
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+        - R5
+    points: 1
+    hints:
+      - >-
+        Vereinfachen Sie Wurzeln, wo es geht, und überlegen Sie, ob sich eine Zahl als Bruch zweier
+        ganzer Zahlen schreiben lässt.
+      - >-
+        Periodische Dezimalzahlen sind immer rational. Die Wurzel aus einer Zahl, die keine
+        Quadratzahl ist, ist irrational.
+    solution: |-
+      - $\sqrt{[[n^2]]} = [[n]] \in \mathbb{Z}$, aber $\sqrt{-[[n^2]]}$ ist keine reelle Zahl.
+      - $0{,}\overline{[[d]]} = \frac{[[d]]}{9} \in \mathbb{Q}$ (periodische Dezimalzahlen sind rational).
+      - $-[[m]]$ ist eine ganze, aber keine natürliche Zahl.
+      - $\frac{[[p]]}{[[q]]}$ ist ein Bruch, also rational, aber keine ganze Zahl.
+      - $\sqrt{[[k]]}$ ist reell, aber irrational, weil $[[k]]$ keine Quadratzahl ist. Auch $\pi$ ist irrational.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: F1
+        description: Negative Zahlen zu den natürlichen Zahlen gezählt.
+        hint: $\mathbb{N} = \{0, 1, 2, 3, \dots\}$ enthält keine negativen Zahlen.
+      - match: F3
+        description: Wurzeln generell für rational gehalten.
+        hint: Die Wurzel aus einer Nicht-Quadratzahl lässt sich nicht als Bruch schreiben – sie ist irrational.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

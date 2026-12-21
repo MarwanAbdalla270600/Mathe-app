@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-typ2-sicherheitskontrolle
+version: 1
+status: review
+title: Sicherheitskontrolle
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-2_096
+  - typ 2
+  - erwartungswert
+  - wahrscheinlichkeitsverteilung
+parameters:
+  t: { pick: [10, 15, 20] }
+  t3: { pick: [240, 300, 360] }
+  p1: { range: [0.8, 0.95], step: 0.05 }
+  p2: { range: [0.5, 0.8], step: 0.1 }
+  q2: '= (1 - p1) * p2'
+  q3: '= (1 - p1) * (1 - p2)'
+  ew: '= t * p1 + 2 * t * q2 + (2 * t + t3) * q3'
+context: |-
+  Beim Einlass in ein bestimmtes Stadion findet bei einer Veranstaltung eine maximal dreistufige Sicherheitskontrolle statt. Liefert die erste Stufe kein eindeutiges Ergebnis, dann wird die zweite Stufe durchgeführt. Liegt dann noch immer kein eindeutiges Ergebnis vor, kommt die dritte Stufe zum Einsatz.
+
+  Die erste und die zweite Stufe dauern jeweils $[[t]]$ s, die dritte Stufe dauert $[[t3]]$ s. Ein eindeutiges Ergebnis liefert die erste Stufe mit einer Wahrscheinlichkeit von $[[num(100 * p1, 0)]]\,\%$, die zweite Stufe mit einer Wahrscheinlichkeit von $[[num(100 * p2, 0)]]\,\%$.
+
+  Die Zufallsvariable $X$ beschreibt die Dauer $d$ (in s) der Sicherheitskontrolle bei einer Person (ohne Wartezeiten).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - WS 3.1
+    prompt: Kreuzen Sie die zutreffende Wahrscheinlichkeitsverteilung von $X$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: '$P(X = [[t]]) = [[num(p1, 2)]]$, $P(X = [[2 * t]]) = [[num(q2, 4)]]$, $P(X = [[2 * t + t3]]) = [[num(q3, 4)]]$'
+        - id: B
+          text: '$P(X = [[t]]) = [[num(p1, 2)]]$, $P(X = [[2 * t]]) = [[num(1 - p1, 2)]]$, $P(X = [[2 * t + t3]]) = [[num(q3, 4)]]$'
+        - id: C
+          text: '$P(X = [[t]]) = [[num(p1, 2)]]$, $P(X = [[2 * t]]) = [[num(p2, 2)]]$, $P(X = [[2 * t + t3]]) = [[num(1 - p2, 2)]]$'
+        - id: D
+          text: '$P(X = [[t]]) = [[num(p1, 2)]]$, $P(X = [[2 * t]]) = [[num(q2, 4)]]$, $P(X = [[t3]]) = [[num(q3, 4)]]$'
+      correct:
+        - A
+    points: 1
+    hints:
+      - Wer in die dritte Stufe kommt, hat die ersten beiden Stufen schon durchlaufen – die Zeiten addieren sich.
+      - Die Wahrscheinlichkeiten müssen zusammen $1$ ergeben.
+    solution: |-
+      - Eindeutig nach Stufe 1: $d = [[t]]$, $P = [[num(p1, 2)]]$
+      - Eindeutig nach Stufe 2: $d = [[2 * t]]$, $P = [[num(1 - p1, 2)]] \cdot [[num(p2, 2)]] = [[num(q2, 4)]]$
+      - Stufe 3 nötig: $d = [[2 * t + t3]]$, $P = [[num(1 - p1, 2)]] \cdot [[num(1 - p2, 2)]] = [[num(q3, 4)]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Wahrscheinlichkeiten ergeben nicht $1$.
+        hint: Prüfen Sie, ob die Summe aller Wahrscheinlichkeiten $1$ ist.
+      - match: C
+        description: Bedingte Wahrscheinlichkeiten nicht mit der ersten Stufe multipliziert.
+        hint: Die zweite Stufe wird nur mit Wahrscheinlichkeit $[[num(1 - p1, 2)]]$ erreicht.
+      - match: D
+        description: Dauern nicht addiert.
+        hint: Die dritte Stufe folgt auf die ersten beiden – insgesamt $[[2 * t]] + [[t3]]$ s.
+  - id: a2
+    label: a2
+    competences:
+      - WS 3.1
+    prompt: Kreuzen Sie den Erwartungswert $E(X)$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $E(X) \approx [[fix(ew, 2)]]$ s
+        - id: B
+          text: $E(X) \approx [[fix((t + 2 * t + 2 * t + t3) / 3, 2)]]$ s
+        - id: C
+          text: $E(X) \approx [[fix(t * p1 + t * q2 + t3 * q3, 2)]]$ s
+        - id: D
+          text: $E(X) \approx [[fix(t * p1 + 2 * t * p2 + (2 * t + t3) * (1 - p2), 2)]]$ s
+      correct:
+        - A
+    points: 1
+    hints:
+      - $E(X) = \sum d_i \cdot P(X = d_i)$
+    solution: $$E(X) = [[t]] \cdot [[num(p1, 2)]] + [[2 * t]] \cdot [[num(q2, 4)]] + [[2 * t + t3]] \cdot [[num(q3, 4)]] \approx [[fix(ew, 2)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Ungewichteter Mittelwert.
+        hint: Gewichten Sie jede Dauer mit ihrer Wahrscheinlichkeit.
+      - match: C
+        description: Dauern nicht addiert.
+        hint: Die Dauer der späteren Stufen kommt zu den früheren hinzu.
+      - match: D
+        description: Bedingte statt absolute Wahrscheinlichkeiten verwendet.
+        hint: Multiplizieren Sie entlang der Pfade, bevor Sie gewichten.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 2_096 „Sicherheitskontrolle“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

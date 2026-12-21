@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: basis-normalvektor
+version: 1
+status: review
+title: 'Normalvektor auswählen'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - vektoren
+  - normalvektor
+  - skalarprodukt
+level: basis
+parameters:
+  a: { int: [-6, 6], not: [0] }
+  b: { int: [-6, 6], not: [0] }
+  k: { pick: [1, 2, -1, 3] }
+constraints:
+  - 'abs(a) != abs(b)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 3.5
+    prompt: 'Welcher der folgenden Vektoren steht normal (im rechten Winkel) auf $\vec a = \begin{pmatrix} [[a]] \\ [[b]] \end{pmatrix}$?'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$\begin{pmatrix} [[-k * b]] \\ [[k * a]] \end{pmatrix}$'
+        - id: F1
+          text: '$\begin{pmatrix} [[b]] \\ [[a]] \end{pmatrix}$'
+        - id: F2
+          text: '$\begin{pmatrix} [[-a]] \\ [[-b]] \end{pmatrix}$'
+        - id: F3
+          text: '$\begin{pmatrix} [[b]] \\ [[-b]] \end{pmatrix}$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt $0$ ist.'
+      - 'Ein Normalvektor zu $\binom{a}{b}$ ist z. B. $\binom{-b}{a}$ – und jedes Vielfache davon.'
+    solution: '$\begin{pmatrix} [[a]] \\ [[b]] \end{pmatrix} \cdot \begin{pmatrix} [[-k * b]] \\ [[k * a]] \end{pmatrix} = [[a]] \cdot ([[-k * b]]) + [[b]] \cdot [[k * a]] = 0$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Nur die Koordinaten vertauscht.'
+        hint: 'Beim Normalvektor wird vertauscht **und** ein Vorzeichen geändert.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

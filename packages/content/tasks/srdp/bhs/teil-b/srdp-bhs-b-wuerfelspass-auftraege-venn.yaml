@@ -1,0 +1,687 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-b-wuerfelspass-auftraege-venn
+version: 1
+status: review
+title: Würfelspass
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_499
+  - mengen
+  - venn-diagramm
+  - tabelle
+parameters:
+  o:
+    pick:
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | ja | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | ja | ja | ja |',
+          'r4': '| „Alle Achtung“ | ja | ja | nein |',
+          'r5': '| „8 gewinnt“ | ja | nein | nein |',
+          'g1a': "$B \\setminus (A \\cup C)$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“',
+          'g2c': '„Sieben“, „Nur nicht 2“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | ja | ja | ja |',
+          'r1': '| „Sieben“ | ja | nein | nein |',
+          'r2': '| „Nur nicht 2“ | ja | ja | ja |',
+          'r3': '| „Solo“ | nein | ja | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | nein | nein |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$(B \\cap C) \\setminus A$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Nur nicht 2“, „Alle Achtung“',
+          'g2c': '„Alle Achtung“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | ja | nein |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | ja | nein | nein |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | nein | nein |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$(A \\cap C) \\setminus B$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$(B \\cap C) \\setminus A$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Solo“, „8 gewinnt“',
+          'g2c': '„8 gewinnt“',
+        }
+      - {
+          'k': '„Nur nicht 2“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | ja | nein | nein |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | nein | nein | ja |',
+          'r4': '| „Alle Achtung“ | ja | nein | nein |',
+          'r5': '| „8 gewinnt“ | ja | nein | ja |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$G \\setminus (A \\cup B \\cup C)$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': '„Solo“',
+          'g2b': '„Größer“, „Nur nicht 2“, „Solo“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „Solo“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | ja | nein |',
+          'r1': '| „Sieben“ | nein | nein | nein |',
+          'r2': '| „Nur nicht 2“ | ja | nein | ja |',
+          'r3': '| „Solo“ | ja | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | ja |',
+          'g1a': "$B \\setminus (A \\cup C)$",
+          'g1b': "$A \\cap B \\cap C$",
+          'g1c': "$G \\setminus (A \\cup B \\cup C)$",
+          'g2a': '„8 gewinnt“',
+          'g2b': '„Nur nicht 2“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Alle Achtung“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | ja | ja |',
+          'r1': '| „Sieben“ | ja | ja | nein |',
+          'r2': '| „Nur nicht 2“ | ja | nein | nein |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | nein | nein |',
+          'r5': '| „8 gewinnt“ | ja | ja | nein |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$A \\setminus (B \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Solo“',
+          'g2c': '„Größer“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | nein |',
+          'r3': '| „Solo“ | ja | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$A \\setminus (B \\cup C)$",
+          'g1b': "$A \\cap B \\cap C$",
+          'g1c': "$G \\setminus (A \\cup B \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Sieben“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Alle Achtung“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | nein | nein | nein |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | ja | ja | nein |',
+          'r4': '| „Alle Achtung“ | nein | nein | nein |',
+          'r5': '| „8 gewinnt“ | nein | nein | ja |',
+          'g1a': "$(A \\cap B) \\setminus C$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': '„8 gewinnt“',
+          'g2b': '„Größer“, „Nur nicht 2“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Nur nicht 2“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | nein |',
+          'r3': '| „Solo“ | ja | ja | nein |',
+          'r4': '| „Alle Achtung“ | nein | nein | nein |',
+          'r5': '| „8 gewinnt“ | ja | ja | ja |',
+          'g1a': "$G \\setminus (A \\cup B \\cup C)$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „8 gewinnt“',
+          'g2c': '„Sieben“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | ja | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | ja | ja | ja |',
+          'r3': '| „Solo“ | ja | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | nein |',
+          'r5': '| „8 gewinnt“ | nein | ja | nein |',
+          'g1a': "$B \\setminus (A \\cup C)$",
+          'g1b': "$A \\cap B \\cap C$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Nur nicht 2“',
+          'g2c': '„Sieben“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | nein | nein | ja |',
+          'r1': '| „Sieben“ | ja | ja | nein |',
+          'r2': '| „Nur nicht 2“ | nein | nein | ja |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | nein |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$G \\setminus (A \\cup B \\cup C)$",
+          'g2a': '„Größer“, „Nur nicht 2“',
+          'g2b': '„Größer“, „Nur nicht 2“, „Solo“, „8 gewinnt“',
+          'g2c': '„Größer“, „Nur nicht 2“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Nur nicht 2“',
+          'r0': '| „Größer“ | nein | nein | nein |',
+          'r1': '| „Sieben“ | ja | nein | nein |',
+          'r2': '| „Nur nicht 2“ | ja | ja | ja |',
+          'r3': '| „Solo“ | nein | nein | nein |',
+          'r4': '| „Alle Achtung“ | ja | nein | nein |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': 'keines',
+          'g2b': '„Nur nicht 2“, „8 gewinnt“',
+          'g2c': '„8 gewinnt“',
+        }
+      - {
+          'k': '„Nur nicht 2“',
+          'r0': '| „Größer“ | ja | ja | nein |',
+          'r1': '| „Sieben“ | nein | nein | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | nein |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | ja | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$G \\setminus (A \\cup B \\cup C)$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$B \\setminus (A \\cup C)$",
+          'g2a': '„Sieben“',
+          'g2b': '„Sieben“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Sieben“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | nein | nein | ja |',
+          'r2': '| „Nur nicht 2“ | ja | nein | nein |',
+          'r3': '| „Solo“ | ja | ja | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | nein |',
+          'g1a': "$A \\setminus (B \\cup C)$",
+          'g1b': "$A \\cap B \\cap C$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': '„Sieben“',
+          'g2b': '„Sieben“, „Solo“, „Alle Achtung“',
+          'g2c': '„Sieben“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Alle Achtung“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | nein | nein | ja |',
+          'r2': '| „Nur nicht 2“ | ja | nein | nein |',
+          'r3': '| „Solo“ | ja | ja | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | ja | ja |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$C \\setminus (A \\cup B)$",
+          'g1c': "$A \\setminus (B \\cup C)$",
+          'g2a': '„Sieben“',
+          'g2b': '„Größer“, „Sieben“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Sieben“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Alle Achtung“',
+          'r0': '| „Größer“ | nein | nein | nein |',
+          'r1': '| „Sieben“ | nein | nein | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | nein |',
+          'r3': '| „Solo“ | nein | ja | ja |',
+          'r4': '| „Alle Achtung“ | ja | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | nein | ja |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': '„Sieben“',
+          'g2b': '„Sieben“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Sieben“, „Solo“',
+        }
+      - {
+          'k': '„Sieben“',
+          'r0': '| „Größer“ | nein | ja | nein |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | ja |',
+          'r3': '| „Solo“ | nein | nein | ja |',
+          'r4': '| „Alle Achtung“ | ja | ja | nein |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$C \\setminus (A \\cup B)$",
+          'g1c': "$(B \\cap C) \\setminus A$",
+          'g2a': '„Nur nicht 2“, „Solo“',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „Solo“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | nein | nein | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | ja | ja | ja |',
+          'r3': '| „Solo“ | ja | ja | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | nein |',
+          'r5': '| „8 gewinnt“ | nein | nein | nein |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$(B \\cap C) \\setminus A$",
+          'g1c': "$(A \\cap C) \\setminus B$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“',
+          'g2c': '„Sieben“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | ja |',
+          'r3': '| „Solo“ | ja | ja | ja |',
+          'r4': '| „Alle Achtung“ | nein | nein | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | ja |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$A \\cap B \\cap C$",
+          'g2a': '„Nur nicht 2“, „Alle Achtung“',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „Alle Achtung“, „8 gewinnt“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | ja | nein | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | nein |',
+          'r3': '| „Solo“ | nein | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | nein |',
+          'g1a': "$B \\setminus (A \\cup C)$",
+          'g1b': "$G \\setminus (A \\cup B \\cup C)$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Alle Achtung“',
+          'g2c': '„Alle Achtung“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | nein | nein | nein |',
+          'r4': '| „Alle Achtung“ | ja | ja | nein |',
+          'r5': '| „8 gewinnt“ | nein | nein | ja |',
+          'g1a': "$G \\setminus (A \\cup B \\cup C)$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$B \\setminus (A \\cup C)$",
+          'g2a': '„8 gewinnt“',
+          'g2b': '„Größer“, „Sieben“, „Nur nicht 2“, „8 gewinnt“',
+          'g2c': '„Sieben“, „Nur nicht 2“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | ja | ja | nein |',
+          'r2': '| „Nur nicht 2“ | ja | ja | nein |',
+          'r3': '| „Solo“ | ja | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | ja | ja |',
+          'g1a': "$A \\setminus (B \\cup C)$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': 'keines',
+          'g2b': '„Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Alle Achtung“',
+        }
+      - {
+          'k': '„Sieben“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | nein | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | ja |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': '„Solo“, „8 gewinnt“',
+          'g2b': '„Größer“, „Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | ja | ja | nein |',
+          'r4': '| „Alle Achtung“ | nein | ja | nein |',
+          'r5': '| „8 gewinnt“ | ja | nein | ja |',
+          'g1a': "$A \\setminus (B \\cup C)$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Nur nicht 2“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | ja | ja | ja |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | ja |',
+          'r3': '| „Solo“ | nein | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | nein | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | nein |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$(B \\cap C) \\setminus A$",
+          'g2a': '„Nur nicht 2“, „Alle Achtung“',
+          'g2b': '„Größer“, „Sieben“, „Nur nicht 2“, „Alle Achtung“',
+          'g2c': '„Sieben“, „Nur nicht 2“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Alle Achtung“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | ja | ja | ja |',
+          'r3': '| „Solo“ | nein | ja | nein |',
+          'r4': '| „Alle Achtung“ | ja | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | nein |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$G \\setminus (A \\cup B \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Sieben“, „Nur nicht 2“, „Alle Achtung“',
+          'g2c': '„Sieben“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | nein | nein | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | ja | nein | ja |',
+          'r3': '| „Solo“ | ja | nein | nein |',
+          'r4': '| „Alle Achtung“ | nein | nein | nein |',
+          'r5': '| „8 gewinnt“ | ja | nein | nein |',
+          'g1a': "$A \\setminus (B \\cup C)$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$B \\setminus (A \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Nur nicht 2“',
+          'g2c': '„Sieben“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | ja | ja |',
+          'r1': '| „Sieben“ | ja | ja | nein |',
+          'r2': '| „Nur nicht 2“ | ja | ja | nein |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | ja | nein | ja |',
+          'r5': '| „8 gewinnt“ | ja | ja | ja |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Größer“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | nein | ja | ja |',
+          'r1': '| „Sieben“ | nein | nein | nein |',
+          'r2': '| „Nur nicht 2“ | ja | nein | nein |',
+          'r3': '| „Solo“ | nein | nein | nein |',
+          'r4': '| „Alle Achtung“ | ja | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | ja | ja |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$G \\setminus (A \\cup B \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Größer“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | ja | ja | nein |',
+          'r1': '| „Sieben“ | nein | nein | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | nein |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | nein |',
+          'g1a': "$(A \\cap B) \\setminus C$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$(B \\cap C) \\setminus A$",
+          'g2a': '„Sieben“',
+          'g2b': '„Sieben“, „Solo“, „Alle Achtung“',
+          'g2c': '„Sieben“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | nein | ja |',
+          'r5': '| „8 gewinnt“ | nein | ja | nein |',
+          'g1a': "$(A \\cap C) \\setminus B$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': '„Alle Achtung“',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“',
+          'g2c': '„Nur nicht 2“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | nein |',
+          'r1': '| „Sieben“ | ja | nein | nein |',
+          'r2': '| „Nur nicht 2“ | nein | ja | nein |',
+          'r3': '| „Solo“ | nein | ja | ja |',
+          'r4': '| „Alle Achtung“ | ja | nein | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | nein |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$A \\setminus (B \\cup C)$",
+          'g1c': "$A \\cap B \\cap C$",
+          'g2a': 'keines',
+          'g2b': '„Solo“, „Alle Achtung“',
+          'g2c': '„Solo“',
+        }
+      - {
+          'k': '„Sieben“',
+          'r0': '| „Größer“ | nein | nein | nein |',
+          'r1': '| „Sieben“ | ja | nein | ja |',
+          'r2': '| „Nur nicht 2“ | ja | nein | ja |',
+          'r3': '| „Solo“ | nein | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | nein | nein |',
+          'g1a': "$(A \\cap C) \\setminus B$",
+          'g1b': "$A \\cap B \\cap C$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': '„Solo“',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“',
+          'g2c': '„Solo“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Alle Achtung“',
+          'r0': '| „Größer“ | ja | ja | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | nein | nein | nein |',
+          'r4': '| „Alle Achtung“ | ja | ja | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | nein |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$A \\setminus (B \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Alle Achtung“',
+          'g2c': '„Sieben“, „Nur nicht 2“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | ja | ja | ja |',
+          'r1': '| „Sieben“ | ja | ja | nein |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | ja | ja |',
+          'r5': '| „8 gewinnt“ | ja | nein | ja |',
+          'g1a': "$(A \\cap C) \\setminus B$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$G \\setminus (A \\cup B \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Nur nicht 2“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „Alle Achtung“',
+        }
+      - {
+          'k': '„8 gewinnt“',
+          'r0': '| „Größer“ | nein | ja | ja |',
+          'r1': '| „Sieben“ | nein | ja | nein |',
+          'r2': '| „Nur nicht 2“ | ja | nein | nein |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | ja | nein | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | ja |',
+          'g1a': "$C \\setminus (A \\cup B)$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$B \\setminus (A \\cup C)$",
+          'g2a': '„8 gewinnt“',
+          'g2b': '„Größer“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Größer“, „8 gewinnt“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | ja | nein |',
+          'r1': '| „Sieben“ | nein | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | nein | ja |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | ja | nein | ja |',
+          'r5': '| „8 gewinnt“ | nein | nein | nein |',
+          'g1a': "$B \\setminus (A \\cup C)$",
+          'g1b': "$(A \\cap B) \\setminus C$",
+          'g1c': "$C \\setminus (A \\cup B)$",
+          'g2a': '„Nur nicht 2“',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“',
+          'g2c': '„Sieben“, „Nur nicht 2“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | nein | nein | nein |',
+          'r1': '| „Sieben“ | ja | nein | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | ja | nein | ja |',
+          'r4': '| „Alle Achtung“ | nein | nein | ja |',
+          'r5': '| „8 gewinnt“ | ja | nein | ja |',
+          'g1a': "$G \\setminus (A \\cup B \\cup C)$",
+          'g1b': "$B \\setminus (A \\cup C)$",
+          'g1c': "$(B \\cap C) \\setminus A$",
+          'g2a': '„Alle Achtung“',
+          'g2b': '„Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“, „8 gewinnt“',
+          'g2c': '„Nur nicht 2“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Solo“',
+          'r0': '| „Größer“ | ja | nein | ja |',
+          'r1': '| „Sieben“ | ja | nein | ja |',
+          'r2': '| „Nur nicht 2“ | ja | ja | ja |',
+          'r3': '| „Solo“ | nein | ja | ja |',
+          'r4': '| „Alle Achtung“ | nein | nein | ja |',
+          'r5': '| „8 gewinnt“ | ja | ja | nein |',
+          'g1a': "$(B \\cap C) \\setminus A$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$(A \\cap B) \\setminus C$",
+          'g2a': '„Alle Achtung“',
+          'g2b': '„Größer“, „Sieben“, „Nur nicht 2“, „Solo“, „Alle Achtung“',
+          'g2c': '„Solo“, „Alle Achtung“',
+        }
+      - {
+          'k': '„Größer“',
+          'r0': '| „Größer“ | ja | ja | ja |',
+          'r1': '| „Sieben“ | ja | ja | ja |',
+          'r2': '| „Nur nicht 2“ | nein | ja | ja |',
+          'r3': '| „Solo“ | nein | ja | nein |',
+          'r4': '| „Alle Achtung“ | ja | nein | nein |',
+          'r5': '| „8 gewinnt“ | ja | ja | nein |',
+          'g1a': "$A \\cap B \\cap C$",
+          'g1b': "$(A \\cap C) \\setminus B$",
+          'g1c': "$B \\setminus (A \\cup C)$",
+          'g2a': 'keines',
+          'g2b': '„Größer“, „Sieben“, „Nur nicht 2“',
+          'g2c': '„Nur nicht 2“',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - B-BAFEP 1.2
+    prompt: |-
+      Die Aufträge bei einem Würfelspiel unterscheiden sich hinsichtlich der Anzahl der Mitspieler/innen, der Anzahl der verwendeten Würfel und der Anzahl der erlaubten Würfe.
+
+      $A$ … Menge der Aufträge, bei denen alle Spieler/innen mitspielen
+      $B$ … Menge der Aufträge, bei denen mehrere Würfel verwendet werden
+      $C$ … Menge der Aufträge, bei denen mehrere Würfe erlaubt sind
+
+      | Auftrag | Element von $A$ | Element von $B$ | Element von $C$ |
+      |---|---|---|---|
+      [[o.r0]]
+      [[o.r1]]
+      [[o.r2]]
+      [[o.r3]]
+      [[o.r4]]
+      [[o.r5]]
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Der Auftrag [[o.k]] liegt im Bereich **(1)**; in der Menge $C \setminus (A \cup B)$ liegen **(2)**.
+    figures:
+      - kind: diagram
+        xRange: [-1.6, 1.6]
+        yRange: [-1.35, 1.5]
+        elements:
+          - { type: circle, center: [-0.5, -0.3], r: 0.75 }
+          - { type: circle, center: [0, 0.5], r: 0.75 }
+          - { type: circle, center: [0.5, -0.3], r: 0.75 }
+          - { type: text, at: [-1.35, 0.3], text: 'A' }
+          - { type: text, at: [0.6, 1.25], text: 'C' }
+          - { type: text, at: [1.35, 0.3], text: 'B' }
+        description: 'Leeres Venn-Diagramm der Mengen A, B und C'
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - '$\cap$ bedeutet „und“ (sowohl … als auch), $\cup$ „oder“, $\setminus$ „ohne“ (aber nicht).'
+    solution: '[[o.k]] liegt in [[o.g1a]]. $C \setminus (A \cup B)$: nur bei $C$ „ja“ → [[o.g2a]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_499 „Würfelspass“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

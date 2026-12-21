@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ws-saeulendiagramm-01
+version: 2
+status: review
+title: Säulendiagramm lesen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - statistik
+  - diagramm
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 1.1
+    prompt: >-
+      In einer Klasse wurde erhoben, wie viele Geschwister die Schüler/innen haben. Das
+      Säulendiagramm zeigt die absoluten Häufigkeiten.
+
+
+      Geben Sie an, wie viele Schüler/innen **mindestens zwei** Geschwister haben.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
+    figures:
+      - kind: bars
+        data:
+          - label: '0'
+            value: 3
+          - label: '1'
+            value: 7
+          - label: '2'
+            value: 9
+          - label: '3'
+            value: 4
+          - label: '4'
+            value: 2
+        description: 'Anzahl der Geschwister: 0 Geschwister – 3 Personen, 1 – 7, 2 – 9, 3 – 4, 4 – 2.'
+        caption: Anzahl der Geschwister
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $6$
+        - id: B
+          text: $24$
+        - id: C
+          text: $15$
+        - id: D
+          text: $9$
+      correct:
+        - C
+    points: 1
+    hints:
+      - „Mindestens zwei“ bedeutet zwei, drei oder vier Geschwister.
+    solution: $$9 + 4 + 2 = 15$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: D
+        description: „Mindestens zwei“ als „genau zwei“ gelesen.
+        hint: Mindestens zwei schließt auch drei und vier Geschwister ein.
+      - match: A
+        description: „Mindestens“ als „mehr als“ gelesen.
+        hint: Zwei Geschwister zählen ebenfalls dazu.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: basis-integral-flaeche
+version: 1
+status: review
+title: 'Fläche unter einer Geraden'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - integral
+  - fläche
+level: basis
+parameters:
+  k: { int: [1, 8] }
+  b: { int: [2, 8] }
+constraints:
+  - 'isInt(k * b^2 / 2)'
+  - 'k * b^2 / 2 != k * b'
+  - 'k * b^2 / 2 != k * b^2'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: 'Berechnen Sie $\displaystyle\int_0^{[[b]]} [[coef(k)]]x\,\mathrm{d}x$.'
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$[[k * b^2 / 2]]$'
+        - id: F1
+          text: '$[[k * b^2]]$'
+        - id: F2
+          text: '$[[k * b]]$'
+        - id: F3
+          text: '$[[k]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Stammfunktion von $[[coef(k)]]x$ ist $\frac{[[k]]}{2}x^2$.'
+      - 'Alternativ: Fläche des Dreiecks mit Grundlinie $[[b]]$ und Höhe $[[k * b]]$.'
+    solution: '$\left[\frac{[[k]]}{2}x^2\right]_0^{[[b]]} = \frac{[[k]]}{2} \cdot [[b^2]] - 0 = [[k * b^2 / 2]]$'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: 'Den Faktor $\frac{1}{2}$ vergessen.'
+        hint: 'Die Stammfunktion von $x$ ist $\frac{x^2}{2}$.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

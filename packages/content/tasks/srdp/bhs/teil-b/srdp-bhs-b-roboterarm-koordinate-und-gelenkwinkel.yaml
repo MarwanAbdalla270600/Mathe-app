@@ -1,0 +1,546 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-b-roboterarm-koordinate-und-gelenkwinkel
+version: 1
+status: review
+title: Bewegung von Roboterarmen
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_tg06a
+  - kosinussatz
+  - koordinaten
+  - winkelfunktionen
+parameters:
+  o:
+    pick:
+      - {
+          'a': 50,
+          'b': 40,
+          'px': 15,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 95{,}02°$",
+          'g2b': "$\\delta \\approx 84{,}98°$",
+          'g2c': "$\\delta \\approx 77{,}01°$",
+        }
+      - {
+          'a': 55,
+          'b': 40,
+          'px': 10,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 70{,}07°$",
+          'g2b': "$\\delta \\approx 109{,}93°$",
+          'g2c': "$\\delta \\approx 79{,}7°$",
+        }
+      - {
+          'a': 60,
+          'b': 40,
+          'px': 15,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 81{,}01°$",
+          'g2b': "$\\delta \\approx 98{,}99°$",
+          'g2c': "$\\delta \\approx 77{,}01°$",
+        }
+      - {
+          'a': 45,
+          'b': 30,
+          'px': 10,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 106{,}68°$",
+          'g2b': "$\\delta \\approx 73{,}32°$",
+          'g2c': "$\\delta \\approx 80{,}54°$",
+        }
+      - {
+          'a': 60,
+          'b': 40,
+          'px': -10,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 57{,}2°$",
+          'g2b': "$\\delta \\approx 122{,}8°$",
+          'g2c': "$\\delta \\approx 101{,}31°$",
+        }
+      - {
+          'a': 40,
+          'b': 40,
+          'px': 15,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 101{,}26°$",
+          'g2b': "$\\delta \\approx 78{,}74°$",
+          'g2c': "$\\delta \\approx 75{,}96°$",
+        }
+      - {
+          'a': 40,
+          'b': 30,
+          'px': 15,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 108{,}21°$",
+          'g2b': "$\\delta \\approx 71{,}79°$",
+          'g2c': "$\\delta \\approx 74{,}74°$",
+        }
+      - {
+          'a': 55,
+          'b': 45,
+          'px': 10,
+          'py': 45,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 53{,}78°$",
+          'g2b': "$\\delta \\approx 126{,}22°$",
+          'g2c': "$\\delta \\approx 77{,}47°$",
+        }
+      - {
+          'a': 40,
+          'b': 40,
+          'px': 10,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 88{,}66°$",
+          'g2b': "$\\delta \\approx 91{,}34°$",
+          'g2c': "$\\delta \\approx 79{,}7°$",
+        }
+      - {
+          'a': 40,
+          'b': 35,
+          'px': 5,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 120{,}59°$",
+          'g2b': "$\\delta \\approx 59{,}41°$",
+          'g2c': "$\\delta \\approx 85{,}6°$",
+        }
+      - {
+          'a': 40,
+          'b': 35,
+          'px': 15,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 98{,}73°$",
+          'g2b': "$\\delta \\approx 81{,}27°$",
+          'g2c': "$\\delta \\approx 74{,}74°$",
+        }
+      - {
+          'a': 40,
+          'b': 30,
+          'px': 15,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 95{,}38°$",
+          'g2b': "$\\delta \\approx 84{,}62°$",
+          'g2c': "$\\delta \\approx 73{,}3°$",
+        }
+      - {
+          'a': 45,
+          'b': 30,
+          'px': 10,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 83{,}09°$",
+          'g2b': "$\\delta \\approx 96{,}91°$",
+          'g2c': "$\\delta \\approx 78{,}69°$",
+        }
+      - {
+          'a': 45,
+          'b': 35,
+          'px': 5,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 96{,}84°$",
+          'g2b': "$\\delta \\approx 83{,}16°$",
+          'g2c': "$\\delta \\approx 85{,}24°$",
+        }
+      - {
+          'a': 40,
+          'b': 35,
+          'px': -10,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 85{,}39°$",
+          'g2b': "$\\delta \\approx 94{,}61°$",
+          'g2c': "$\\delta \\approx 101{,}31°$",
+        }
+      - {
+          'a': 50,
+          'b': 40,
+          'px': 20,
+          'py': 45,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 65{,}24°$",
+          'g2b': "$\\delta \\approx 114{,}76°$",
+          'g2c': "$\\delta \\approx 66{,}04°$",
+        }
+      - {
+          'a': 45,
+          'b': 40,
+          'px': -10,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 101{,}21°$",
+          'g2b': "$\\delta \\approx 78{,}79°$",
+          'g2c': "$\\delta \\approx 98{,}75°$",
+        }
+      - {
+          'a': 45,
+          'b': 30,
+          'px': 20,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 113{,}46°$",
+          'g2b': "$\\delta \\approx 66{,}54°$",
+          'g2c': "$\\delta \\approx 71{,}57°$",
+        }
+      - {
+          'a': 45,
+          'b': 30,
+          'px': -10,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 106{,}68°$",
+          'g2b': "$\\delta \\approx 73{,}32°$",
+          'g2c': "$\\delta \\approx 99{,}46°$",
+        }
+      - {
+          'a': 45,
+          'b': 40,
+          'px': 20,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 86{,}82°$",
+          'g2b': "$\\delta \\approx 93{,}18°$",
+          'g2c': "$\\delta \\approx 70{,}02°$",
+        }
+      - {
+          'a': 55,
+          'b': 45,
+          'px': -10,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 81{,}58°$",
+          'g2b': "$\\delta \\approx 98{,}42°$",
+          'g2c': "$\\delta \\approx 98{,}75°$",
+        }
+      - {
+          'a': 50,
+          'b': 35,
+          'px': 20,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 104{,}9°$",
+          'g2b': "$\\delta \\approx 75{,}1°$",
+          'g2c': "$\\delta \\approx 72{,}9°$",
+        }
+      - {
+          'a': 55,
+          'b': 35,
+          'px': 20,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 95{,}59°$",
+          'g2b': "$\\delta \\approx 84{,}41°$",
+          'g2c': "$\\delta \\approx 72{,}9°$",
+        }
+      - {
+          'a': 55,
+          'b': 30,
+          'px': 10,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 96{,}96°$",
+          'g2b': "$\\delta \\approx 83{,}04°$",
+          'g2c': "$\\delta \\approx 81{,}25°$",
+        }
+      - {
+          'a': 55,
+          'b': 35,
+          'px': 20,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 69{,}47°$",
+          'g2b': "$\\delta \\approx 110{,}53°$",
+          'g2c': "$\\delta \\approx 68{,}2°$",
+        }
+      - {
+          'a': 60,
+          'b': 45,
+          'px': 5,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 75{,}25°$",
+          'g2b': "$\\delta \\approx 104{,}75°$",
+          'g2c': "$\\delta \\approx 85{,}6°$",
+        }
+      - {
+          'a': 45,
+          'b': 45,
+          'px': -10,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 93{,}89°$",
+          'g2b': "$\\delta \\approx 86{,}11°$",
+          'g2c': "$\\delta \\approx 98{,}75°$",
+        }
+      - {
+          'a': 45,
+          'b': 40,
+          'px': 15,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 75{,}52°$",
+          'g2b': "$\\delta \\approx 104{,}48°$",
+          'g2c': "$\\delta \\approx 73{,}3°$",
+        }
+      - {
+          'a': 60,
+          'b': 40,
+          'px': 20,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 61{,}37°$",
+          'g2b': "$\\delta \\approx 118{,}63°$",
+          'g2c': "$\\delta \\approx 68{,}2°$",
+        }
+      - {
+          'a': 45,
+          'b': 35,
+          'px': 20,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 103{,}77°$",
+          'g2b': "$\\delta \\approx 76{,}23°$",
+          'g2c': "$\\delta \\approx 71{,}57°$",
+        }
+      - {
+          'a': 40,
+          'b': 35,
+          'px': 5,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 94{,}61°$",
+          'g2b': "$\\delta \\approx 85{,}39°$",
+          'g2c': "$\\delta \\approx 84{,}81°$",
+        }
+      - {
+          'a': 60,
+          'b': 45,
+          'px': 20,
+          'py': 65,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 79{,}33°$",
+          'g2b': "$\\delta \\approx 100{,}67°$",
+          'g2c': "$\\delta \\approx 72{,}9°$",
+        }
+      - {
+          'a': 60,
+          'b': 45,
+          'px': 5,
+          'py': 50,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 54{,}97°$",
+          'g2b': "$\\delta \\approx 125{,}03°$",
+          'g2c': "$\\delta \\approx 84{,}29°$",
+        }
+      - {
+          'a': 45,
+          'b': 40,
+          'px': 5,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 80{,}81°$",
+          'g2b': "$\\delta \\approx 99{,}19°$",
+          'g2c': "$\\delta \\approx 84{,}81°$",
+        }
+      - {
+          'a': 55,
+          'b': 45,
+          'px': 20,
+          'py': 45,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 57{,}97°$",
+          'g2b': "$\\delta \\approx 122{,}03°$",
+          'g2c': "$\\delta \\approx 66{,}04°$",
+        }
+      - {
+          'a': 45,
+          'b': 45,
+          'px': 15,
+          'py': 45,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 63{,}61°$",
+          'g2b': "$\\delta \\approx 116{,}39°$",
+          'g2c': "$\\delta \\approx 71{,}57°$",
+        }
+      - {
+          'a': 50,
+          'b': 35,
+          'px': 10,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 89{,}59°$",
+          'g2b': "$\\delta \\approx 90{,}41°$",
+          'g2c': "$\\delta \\approx 80{,}54°$",
+        }
+      - {
+          'a': 45,
+          'b': 45,
+          'px': 20,
+          'py': 55,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 81{,}12°$",
+          'g2b': "$\\delta \\approx 98{,}88°$",
+          'g2c': "$\\delta \\approx 70{,}02°$",
+        }
+      - {
+          'a': 60,
+          'b': 40,
+          'px': 5,
+          'py': 60,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 70{,}84°$",
+          'g2b': "$\\delta \\approx 109{,}16°$",
+          'g2c': "$\\delta \\approx 85{,}24°$",
+        }
+      - {
+          'a': 40,
+          'b': 40,
+          'px': 10,
+          'py': 45,
+          'g1a': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha - \\beta)$",
+          'g1b': "$x_1 = a \\cdot \\cos(\\alpha) + b \\cdot \\cos(\\alpha + \\beta)$",
+          'g1c': "$x_1 = a \\cdot \\sin(\\alpha) + b \\cdot \\sin(\\alpha - \\beta)$",
+          'g2a': "$\\delta \\approx 70{,}37°$",
+          'g2b': "$\\delta \\approx 109{,}63°$",
+          'g2c': "$\\delta \\approx 77{,}47°$",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - B-HTL 1.1
+    prompt: |-
+      Ein Roboterarm besteht aus einem Teil mit der Länge $a$ (beginnend im Ursprung $O$) und einem weiteren Teil mit der Länge $b$, die mit einem Gelenk verbunden sind.
+
+      In einer Position schließt das Teil $a$ mit der positiven $x$-Achse den Winkel $\alpha$ ein; das Teil $b$ ist gegenüber der Verlängerung von $a$ um den Winkel $\beta$ nach unten (im Uhrzeigersinn) abgeknickt. Das Werkzeug befindet sich im Punkt $P_1 = (x_1 \mid y_1)$.
+
+      In einer anderen Position befindet sich das Werkzeug im Punkt $P_2 = ([[o.px]] \mid [[o.py]])$; $\delta$ ist der Winkel im Gelenk zwischen den beiden Teilen. Es gilt $a = [[o.a]]$ cm und $b = [[o.b]]$ cm.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Für die Koordinate gilt **(1)**; für den Winkel gilt **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - 'Das Teil $b$ hat gegenüber der $x$-Achse den Steigungswinkel $\alpha - \beta$. Für $\delta$: Dreieck $O$–Gelenk–$P_2$ mit dem Kosinussatz.'
+    solution: '$x_1 = a \cos(\alpha) + b \cos(\alpha - \beta)$; $\overline{OP_2} = \sqrt{[[o.px]]^2 + [[o.py]]^2}$ und $\cos(\delta) = \frac{a^2 + b^2 - \overline{OP_2}^2}{2ab}$. Also [[o.g1a]] und [[o.g2a]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Bewegung von Roboterarmen“ (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_tg06a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ws-binomialkoeffizient-01
+version: 2
+status: review
+title: Binomialkoeffizient im Kontext
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - kombinatorik
+  - binomialkoeffizient
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - WS 2.4
+    prompt: >-
+      Aus einer Gruppe von $10$ Personen sollen $3$ Personen für ein Organisationsteam ausgewählt
+      werden. Die Reihenfolge spielt keine Rolle.
+
+
+      Berechnen Sie die Anzahl der möglichen Teams.
+
+
+      Kreuzen Sie das zutreffende Ergebnis an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $1000$
+        - id: B
+          text: $120$
+        - id: C
+          text: $720$
+        - id: D
+          text: $30$
+      correct:
+        - B
+    points: 1
+    hints:
+      - Die Anzahl ist $\dbinom{10}{3}$.
+      - $\dbinom{10}{3} = \dfrac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1}$
+    solution: $$\binom{10}{3} = \frac{10 \cdot 9 \cdot 8}{3!} = \frac{720}{6} = 120$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: C
+        description: Reihenfolge berücksichtigt (Variation statt Kombination).
+        hint: Die drei Personen bilden ein Team ohne Rollen – dividieren Sie durch $3! = 6$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

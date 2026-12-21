@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: basis-gleichungssystem
+version: 1
+status: review
+title: 'Lineares Gleichungssystem'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - basis
+  - gleichungssysteme
+level: basis
+parameters:
+  x: { int: [-6, 9] }
+  y: { int: [-6, 9] }
+constraints:
+  - 'x != y'
+  - 'x != -y'
+  - 'x != 0'
+  - 'y != 0'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.5
+    prompt: |-
+      Lösen Sie das Gleichungssystem.
+
+      $\mathrm{I}\colon\ x + y = [[x + y]]$
+
+      $\mathrm{II}\colon\ x - y = [[x - y]]$
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: R1
+          text: '$x = [[x]],\ y = [[y]]$'
+        - id: F1
+          text: '$x = [[y]],\ y = [[x]]$'
+        - id: F2
+          text: '$x = [[x]],\ y = [[-y]]$'
+        - id: F3
+          text: '$x = [[x + y]],\ y = [[x - y]]$'
+      correct:
+        - R1
+    points: 1
+    hints:
+      - 'Addieren Sie die beiden Gleichungen – dabei fällt $y$ weg.'
+      - 'Aus $2x = [[2 * x]]$ folgt $x$; setzen Sie dann in Gleichung I ein.'
+    solution: 'I + II: $2x = [[2 * x]] \Rightarrow x = [[x]]$. Eingesetzt in I: $[[x]] + y = [[x + y]] \Rightarrow y = [[y]]$.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: F1
+        description: '$x$ und $y$ vertauscht.'
+        hint: 'Probe: Setzen Sie Ihre Lösung in **beide** Gleichungen ein.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

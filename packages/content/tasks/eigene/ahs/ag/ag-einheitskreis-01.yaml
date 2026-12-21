@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ag-einheitskreis-01
+version: 2
+status: review
+title: Sinus und Cosinus am Einheitskreis
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - trigonometrie
+  - einheitskreis
+parameters:
+  al: { pick: [10, 20, 25, 30, 35, 40, 50, 55, 60, 65, 70, 75, 80] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 4.2
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: $\sin([[180 - al]]°) = \sin([[al]]°)$
+        - id: R2
+          text: $\cos([[180 + al]]°) < 0$
+        - id: R3
+          text: $\sin([[360 - al]]°) < 0$
+        - id: R4
+          text: $\cos([[360 - al]]°) = \cos([[al]]°)$
+        - id: F1
+          text: $\cos([[180 - al]]°) = \cos([[al]]°)$
+        - id: F2
+          text: $\sin([[180 + al]]°) > 0$
+        - id: F3
+          text: $\cos([[90 + al]]°) > 0$
+        - id: F4
+          text: $\sin([[al]]°) = \sin([[180 + al]]°)$
+        - id: F5
+          text: $\cos(180°) = 1$
+        - id: F6
+          text: $\tan([[90 + al]]°) > 0$
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+    points: 1
+    hints:
+      - >-
+        Skizzieren Sie den Einheitskreis: Der Sinus ist die y-Koordinate, der Cosinus die
+        x-Koordinate.
+      - >-
+        Im zweiten Quadranten ($90°$ bis $180°$) ist der Cosinus negativ, im dritten ($180°$ bis
+        $270°$) sind Sinus und Cosinus negativ, im vierten ($270°$ bis $360°$) der Sinus.
+    solution: |-
+      Mit $\alpha = [[al]]°$ gilt am Einheitskreis:
+
+      - $\sin(180° - \alpha) = \sin \alpha$ und $\cos(180° - \alpha) = -\cos \alpha$ (Spiegelung an der y-Achse)
+      - $\sin(180° + \alpha) = -\sin \alpha < 0$ und $\cos(180° + \alpha) = -\cos \alpha < 0$ (dritter Quadrant)
+      - $\sin(360° - \alpha) = -\sin \alpha < 0$ und $\cos(360° - \alpha) = \cos \alpha$ (vierter Quadrant)
+      - $[[90 + al]]°$ liegt im zweiten Quadranten: Cosinus und Tangens sind dort negativ.
+      - $\cos(180°) = -1$
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: F5
+        description: Werte bei 180° verwechselt.
+        hint: Bei $180°$ liegt der Punkt am Einheitskreis bei $(-1 \mid 0)$.
+      - match: F1
+        description: Symmetrie von Sinus und Cosinus verwechselt.
+        hint: >-
+          Spiegelung an der y-Achse ändert das Vorzeichen der x-Koordinate – also des Cosinus,
+          nicht des Sinus.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

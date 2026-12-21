@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-typ2-mensch-aergere-dich-nicht
+version: 1
+status: review
+title: Mensch ärgere dich nicht
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-2_130
+  - typ 2
+  - ohne-zuruecklegen
+  - wahrscheinlichkeitsverteilung
+parameters:
+  f: { int: [4, 6] }
+  c: { pick: [3, 4] }
+  d: { pick: [3, 4] }
+  ff: '= c * f'
+  mk:
+    pick:
+      - { m: 3, k: 4 }
+      - { m: 3, k: 5 }
+      - { m: 4, k: 5 }
+      - { m: 4, k: 6 }
+      - { m: 4, k: 7 }
+      - { m: 5, k: 6 }
+      - { m: 5, k: 7 }
+      - { m: 5, k: 8 }
+      - { m: 5, k: 9 }
+  m: '= mk.m'
+  k: '= mk.k'
+  names: { pick: [{ a: Isabella, b: Fatima }, { a: Lukas, b: Deniz }, { a: Hannah, b: Elias }] }
+context: |-
+  „Mensch ärgere Dich nicht“ ist ein Brettspiel für mindestens zwei Personen. Ziel des Spieles ist es, die eigenen gleichfarbigen Spielfiguren möglichst schnell von den Startfeldern zu den Zielfeldern zu bewegen.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - WS 2.3
+    prompt: |-
+      In einem Stoffsäckchen befinden sich je $[[f]]$ Spielfiguren in $[[c]]$ Farben (darunter Rot), insgesamt also $[[ff]]$ Spielfiguren. [[names.a]] zieht zufällig und ohne Zurücklegen $[[d]]$ Spielfiguren.
+
+      Kreuzen Sie die Wahrscheinlichkeit an, dass alle $[[d]]$ gezogenen Spielfiguren rot sind.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[frac(binom(f, d), binom(ff, d))]]$
+        - id: B
+          text: $[[frac(f^d, ff^d)]]$
+        - id: C
+          text: $[[frac(f - d + 1, ff - d + 1)]]$
+        - id: D
+          text: $[[frac(d, ff)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Ohne Zurücklegen sinken bei jedem Zug Zähler und Nenner um $1$.
+    solution: |-
+      $$P = [[d == 3 ? '\frac{' + f + '}{' + ff + '} \cdot \frac{' + (f - 1) + '}{' + (ff - 1) + '} \cdot \frac{' + (f - 2) + '}{' + (ff - 2) + '}' : '\frac{' + f + '}{' + ff + '} \cdot \frac{' + (f - 1) + '}{' + (ff - 1) + '} \cdot \frac{' + (f - 2) + '}{' + (ff - 2) + '} \cdot \frac{' + (f - 3) + '}{' + (ff - 3) + '}']] = [[frac(binom(f, d), binom(ff, d))]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Mit Zurücklegen gerechnet.
+        hint: Gezogene Figuren kommen nicht zurück ins Säckchen.
+      - match: C
+        description: Nur den letzten Zug betrachtet.
+        hint: Alle $[[d]]$ Züge müssen rot sein – multiplizieren Sie die Wahrscheinlichkeiten aller Züge.
+      - match: D
+        description: Anteil statt Wahrscheinlichkeit.
+        hint: Zeichnen Sie einen Pfad im Baumdiagramm und multiplizieren Sie.
+  - id: a2
+    label: a2
+    competences:
+      - WS 3.1
+    prompt: |-
+      Ein anderes Säckchen enthält nur $[[m]]$ gelbe und $[[m]]$ blaue Spielfiguren. [[names.b]] zieht so oft ohne Zurücklegen je $1$ Spielfigur, bis alle $[[m]]$ gelben Spielfiguren gezogen sind.
+
+      Die Zufallsvariable $X$ beschreibt die Anzahl der dafür benötigten Züge. Kreuzen Sie $P(X = [[k]])$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[frac(binom(k - 1, m - 1), binom(2 * m, m))]]$
+        - id: B
+          text: $[[frac(binom(k, m), binom(2 * m, m))]]$
+        - id: C
+          text: $[[frac(1, m + 1)]]$
+        - id: D
+          text: $[[frac(binom(k - 1, m - 1), 2^k)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Alle $\binom{[[2 * m]]}{[[m]]}$ Anordnungen der gelben Figuren in der Zugreihenfolge sind gleich wahrscheinlich.
+      - Bei $X = [[k]]$ ist der $[[k]]$. Zug gelb, und davor liegen genau $[[m - 1]]$ gelbe Figuren unter den ersten $[[k - 1]]$ Zügen.
+    solution: |-
+      Günstig: Der $[[k]]$. Zug ist die letzte gelbe Figur, die übrigen $[[m - 1]]$ gelben liegen unter den ersten $[[k - 1]]$ Zügen: $\binom{[[k - 1]]}{[[m - 1]]} = [[binom(k - 1, m - 1)]]$ Möglichkeiten. Möglich: $\binom{[[2 * m]]}{[[m]]} = [[binom(2 * m, m)]]$.
+
+      $$P(X = [[k]]) = \frac{[[binom(k - 1, m - 1)]]}{[[binom(2 * m, m)]]} = [[frac(binom(k - 1, m - 1), binom(2 * m, m))]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Der letzte Zug ist nicht frei.
+        hint: Der $[[k]]$. Zug muss gelb sein – zählen Sie nur die Anordnungen der ersten $[[k - 1]]$ Züge.
+      - match: C
+        description: Gleichverteilung angenommen.
+        hint: Die möglichen Werte von $X$ sind nicht gleich wahrscheinlich.
+      - match: D
+        description: Wie beim Münzwurf gerechnet.
+        hint: Die Farben sind nicht unabhängig – es wird ohne Zurücklegen gezogen.
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 2_130 „Mensch ärgere dich nicht“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-a-karo
+version: 1
+status: review
+title: Karo
+format: BHS_TEIL_A
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 6
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-A_345
+  - baumdiagramm
+  - ohne-zuruecklegen
+parameters:
+  nn: { pick: [32, 36, 40, 52] }
+  k: '= nn / 4'
+  name: { pick: [Markus, Nina, Ali, Clara] }
+  sym: { pick: [Karo, Herz, Pik, Kreuz] }
+  pm: '= 1 - (nn - k) * (nn - k - 1) / (nn * (nn - 1))'
+context: |-
+  Ein Kartenspiel besteht aus $[[nn]]$ Karten. Auf $[[k]]$ dieser Karten ist das Symbol [[sym]] abgebildet, auf allen anderen nicht. [[name]] zieht nach dem Zufallsprinzip und ohne Zurücklegen $2$ Karten aus diesem Kartenspiel.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A5 2.1
+    prompt: |-
+      Im Baumdiagramm (1. Stufe: erste Karte, 2. Stufe: zweite Karte) sollen die Wahrscheinlichkeiten eingetragen werden.
+
+      Ergänzen Sie die Wahrscheinlichkeiten für die Äste (1) „erste Karte [[sym]] – zweite Karte [[sym]]“, (2) „erste Karte kein [[sym]] – zweite Karte [[sym]]“ und (3) erste Karte „kein [[sym]]“.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '$[[frac(k - 1, nn - 1)]]$' }
+            - { id: b, text: '$[[frac(k, nn)]]$' }
+            - { id: c, text: '$[[frac(k, nn - 1)]]$' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '$[[frac(k, nn - 1)]]$' }
+            - { id: b, text: '$[[frac(k - 1, nn - 1)]]$' }
+            - { id: c, text: '$[[frac(nn - k - 1, nn - 1)]]$' }
+          correct: a
+        - id: '3'
+          options:
+            - { id: a, text: '$[[frac(nn - k, nn)]]$' }
+            - { id: b, text: '$[[frac(nn - k - 1, nn - 1)]]$' }
+            - { id: c, text: '$[[frac(k, nn)]]$' }
+          correct: a
+    points: 1
+    hints:
+      - Nach der ersten Karte liegen nur noch $[[nn - 1]]$ Karten im Stapel.
+    solution: |-
+      (1) Ein [[sym]] ist schon weg: $\frac{[[k - 1]]}{[[nn - 1]]}$. (2) Alle $[[k]]$ [[sym]]-Karten sind noch da: $\frac{[[k]]}{[[nn - 1]]}$. (3) $\frac{[[nn - k]]}{[[nn]]} = [[frac(nn - k, nn)]]$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+    typicalMistakes:
+      - match: 1:b
+        description: Mit Zurücklegen gerechnet.
+        hint: Die erste Karte fehlt beim zweiten Zug.
+  - id: b2
+    label: b2
+    competences:
+      - A5 2.1
+    prompt: Kreuzen Sie die Wahrscheinlichkeit an, dass auf mindestens $1$ der $2$ gezogenen Karten [[sym]] abgebildet ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $\approx [[fix(pm, 4)]]$
+        - id: B
+          text: $\approx [[fix(1 - pm, 4)]]$
+        - id: C
+          text: $\approx [[fix(1 - ((nn - k) / nn)^2, 4)]]$
+        - id: D
+          text: $\approx [[fix(k * (k - 1) / (nn * (nn - 1)), 4)]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - 'Gegenereignis: beide Karten ohne [[sym]].'
+    solution: $$P = 1 - \frac{[[nn - k]]}{[[nn]]} \cdot \frac{[[nn - k - 1]]}{[[nn - 1]]} \approx [[fix(pm, 4)]]$$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+    typicalMistakes:
+      - match: B
+        description: Nur das Gegenereignis berechnet.
+        hint: Ziehen Sie das Ergebnis von $1$ ab.
+      - match: C
+        description: Mit Zurücklegen gerechnet.
+        hint: Beim zweiten Zug ist eine Karte weniger im Stapel.
+      - match: D
+        description: Beide statt mindestens eine.
+        hint: '„Mindestens 1“ umfasst auch genau eine Karte mit [[sym]].'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe A_345 „Karo“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

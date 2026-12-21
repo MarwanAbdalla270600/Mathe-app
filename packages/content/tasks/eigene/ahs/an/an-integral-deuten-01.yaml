@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: an-integral-deuten-01
+version: 1
+status: review
+title: Integral im Kontext deuten
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - integral
+  - kontext
+  - deuten
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 4.3
+    prompt: >-
+      Die Funktion $v$ beschreibt die Geschwindigkeit eines Zuges ($t$ … Zeit in Minuten, $v(t)$ …
+      Geschwindigkeit in km/min) mit $v(t) \ge 0$.
+
+
+      Kreuzen Sie die zutreffende Interpretation von $\displaystyle\int_{10}^{20} v(t)\,\mathrm{d}t$
+      an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: die Geschwindigkeit des Zuges zum Zeitpunkt t = 20
+        - id: B
+          text: die mittlere Geschwindigkeit des Zuges zwischen t = 10 und t = 20
+        - id: C
+          text: die Strecke, die der Zug zwischen t = 10 und t = 20 zurücklegt
+        - id: D
+          text: die Änderung der Geschwindigkeit zwischen t = 10 und t = 20
+        - id: E
+          text: die Beschleunigung des Zuges im Intervall [10; 20]
+      correct:
+        - C
+    points: 1
+    hints:
+      - Das Integral einer Änderungsrate ergibt die Gesamtänderung der zugehörigen Größe.
+      - Geschwindigkeit ist die Änderungsrate des Weges.
+    solution: >-
+      Da $v = s'$ gilt, ist $\int_{10}^{20} v(t)\,\mathrm{d}t = s(20) - s(10)$: die im Zeitintervall
+      zurückgelegte Strecke (in km).
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffende Antwort angekreuzt ist.
+    typicalMistakes:
+      - match: D
+        description: Integral als Änderung von $v$ statt als Änderung von $s$ gedeutet.
+        hint: Die Änderung von $v$ wäre $v(20) - v(10)$ – das ist das Integral von $v'$.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

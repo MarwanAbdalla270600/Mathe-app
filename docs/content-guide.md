@@ -11,12 +11,12 @@ Dieser Leitfaden richtet sich an Lehrkräfte und Redakteur:innen, die Aufgaben f
 
 ## 2. Datei anlegen
 
-1. Datei unter `packages/content/tasks/<schultyp>/<bereich>/<id>.yaml` anlegen, z. B. `tasks/ahs/fa/fa-lineare-funktion-steigung-03.yaml`.
+1. Datei unter `packages/content/tasks/<quelle>/<schultyp>/<bereich>/<id>.yaml` anlegen, z. B. `tasks/eigene/ahs/fa/fa-lineare-funktion-steigung-03.yaml`. Quellen: `eigene/` (Redaktion, inkl. `basis/`-Lernaufgaben), `srdp/` (SRDP-Aufgabenpool), `altmatura/` (Aufgaben aus Klausuren früherer Matura-Termine).
 2. Erste Zeile für Autovervollständigung in VS Code (Erweiterung „YAML“ von Red Hat):
    ```yaml
    # yaml-language-server: $schema=../../../schema/task.schema.json
    ```
-3. Vorlage: [`ag-lineare-gleichung-loesen-01.yaml`](../packages/content/tasks/ahs/ag/ag-lineare-gleichung-loesen-01.yaml).
+3. Vorlage: [`ag-lineare-gleichung-loesen-01.yaml`](../packages/content/tasks/eigene/ahs/ag/ag-lineare-gleichung-loesen-01.yaml).
 4. Prüfen: `pnpm content:validate`.
 
 **ID-Regeln:** Kleinbuchstaben, Ziffern und Bindestriche. Präfix ist der Inhaltsbereich, dann das Thema und eine laufende Nummer. Die ID ändert sich nie, auch nicht bei neuen Versionen.

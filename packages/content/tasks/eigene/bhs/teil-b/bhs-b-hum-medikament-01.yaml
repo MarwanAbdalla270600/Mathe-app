@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: bhs-b-hum-medikament-01
+version: 1
+status: review
+title: Abbau eines Medikaments
+format: BHS_TEIL_B
+schoolTypes:
+  - HUM
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - teil b
+  - exponentialfunktion
+  - gesundheit
+context: >-
+  Nach der Einnahme eines Medikaments wird der Wirkstoff im Körper abgebaut. Die Wirkstoffmenge wird
+  durch $m(t) = 400 \cdot 0{,}8^t$ beschrieben ($t$ in Stunden nach der Einnahme, $m(t)$ in mg).
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HUM 1.2
+    prompt: |-
+      Wie viel Wirkstoff ist nach $3$ Stunden noch vorhanden?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $160$ mg
+        - id: B
+          text: $204{,}8$ mg
+        - id: C
+          text: $320$ mg
+        - id: D
+          text: $256$ mg
+      correct:
+        - B
+    points: 1
+    hints:
+      - $m(3) = 400 \cdot 0{,}8^3$
+    solution: $m(3) = 400 \cdot 0{,}512 = 204{,}8$ mg
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: Linear gerechnet ($3 \cdot 20\,\% = 60\,\%$ Abbau).
+        hint: Pro Stunde werden 20 % der **aktuellen** Menge abgebaut.
+      - match: D
+        description: Nur 2 Stunden gerechnet.
+        hint: Exponent $3$.
+  - id: b
+    label: b
+    competences:
+      - B-HUM 1.2
+    prompt: |-
+      Wie groß ist die Halbwertszeit des Wirkstoffs (gerundet)?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $2{,}5$ h
+        - id: B
+          text: $4$ h
+        - id: C
+          text: $3{,}11$ h
+        - id: D
+          text: $1{,}25$ h
+      correct:
+        - C
+    points: 1
+    hints:
+      - Lösen Sie $0{,}8^t = 0{,}5$.
+    solution: $t = \dfrac{\ln 0{,}5}{\ln 0{,}8} \approx 3{,}11$ h
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: A
+        description: 'Linear gerechnet ($50\,\% : 20\,\%$).'
+        hint: Bei exponentieller Abnahme dauert die Halbierung länger als 2,5 Stunden.
+  - id: c
+    label: c
+    competences:
+      - B-HUM 1.2
+    prompt: |-
+      Welche Aussage beschreibt die Bedeutung der Zahl $0{,}8$ richtig?
+
+      Kreuzen Sie die zutreffende Antwort an.
+    figures: []
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: Pro Stunde werden 0,8 mg abgebaut.
+        - id: B
+          text: Pro Stunde nimmt die Wirkstoffmenge um 80 % ab.
+        - id: C
+          text: Nach 0,8 Stunden ist die Hälfte abgebaut.
+        - id: D
+          text: Pro Stunde nimmt die Wirkstoffmenge um 20 % ab.
+      correct:
+        - D
+    points: 1
+    hints:
+      - Der Faktor gibt an, welcher Anteil nach einer Stunde übrig bleibt.
+    solution: Nach jeder Stunde sind noch $80\,\%$ vorhanden, also werden $20\,\%$ abgebaut.
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: B
+        description: Den verbleibenden Anteil mit dem abgebauten Anteil verwechselt.
+        hint: $0{,}8$ = $80\,\%$ **bleiben** übrig.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

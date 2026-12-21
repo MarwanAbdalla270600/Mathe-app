@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: ag-term-kontext-01
+version: 2
+status: review
+title: 'Term im Kontext: Kinobesuch'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 9
+difficulty: 1
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - terme
+  - kontext
+parameters:
+  ort:
+    pick:
+      - { was: Eine Kinokarte, wo: Kino }
+      - { was: Eine Eintrittskarte für das Freibad, wo: Freibad }
+      - { was: Eine Tageskarte für den Tiergarten, wo: Tiergarten }
+      - { was: Eine Eintrittskarte für das Museum, wo: Museum }
+  n1: { int: [1, 4] }
+  n2: { int: [1, 5] }
+  g: { pick: [2, 3, 4, 5, 6, 8, 10] }
+constraints:
+  - 'n1 != n2'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AG 2.1
+    prompt: |-
+      [[ort.was]] kostet für Erwachsene $e$ Euro und für Kinder $k$ Euro. Eine Familie mit
+      [[n1 == 1 ? 'einem Erwachsenen' : txt(n1) + ' Erwachsenen']] und [[n2 == 1 ? 'einem Kind' : txt(n2) + ' Kindern']]
+      löst einen Gutschein über [[txt(g)]] Euro ein.
+
+      Kreuzen Sie denjenigen Term an, der den Gesamtpreis $P$ (in Euro) für diese Familie angibt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $P = [[coef(n1)]]e + [[coef(n2)]]k - [[g]]$
+        - id: B
+          text: $P = [[n1 + n2]] \cdot (e + k) - [[g]]$
+        - id: C
+          text: $P = [[coef(n1)]]e + [[coef(n2)]]k + [[g]]$
+        - id: D
+          text: $P = ([[coef(n1)]]e + [[coef(n2)]]k) \cdot [[1 - g / 100]]$
+        - id: E
+          text: $P = [[coef(n2)]]e + [[coef(n1)]]k - [[g]]$
+        - id: F
+          text: $P = [[n1 * n2]]ek - [[g]]$
+      correct:
+        - A
+    points: 1
+    hints:
+      - Was kosten die Karten für die Erwachsenen zusammen, was die Karten für die Kinder?
+      - Ein Gutschein über [[txt(g)]] Euro wird vom Gesamtpreis abgezogen – er ist kein Prozentrabatt.
+    solution: |-
+      Erwachsene: $[[coef(n1)]]e$, Kinder: $[[coef(n2)]]k$. Der Gutschein reduziert den Preis um $[[g]]$ Euro:
+
+      $$P = [[coef(n1)]]e + [[coef(n2)]]k - [[g]]$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: D
+        description: Euro-Betrag als Prozentsatz interpretiert.
+        hint: Ein Gutschein über einen Eurobetrag zieht einen festen Betrag ab, keinen Prozentsatz.
+      - match: E
+        description: Anzahlen vertauscht.
+        hint: Lesen Sie genau, wie viele Erwachsene und wie viele Kinder es sind.
+      - match: C
+        description: Gutschein addiert statt abgezogen.
+        hint: Ein Gutschein macht den Einkauf billiger.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

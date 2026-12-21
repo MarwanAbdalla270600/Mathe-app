@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: fa-polynomfunktion-01
+version: 2
+status: review
+title: Eigenschaften von Polynomfunktionen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - polynomfunktion
+parameters:
+  n: { pick: [3, 5, 7] }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 4.3
+    prompt: |-
+      Gegeben ist eine Polynomfunktion $f$ vom Grad $[[n]]$.
+
+      Kreuzen Sie die beiden Aussagen an, die für jede solche Funktion zutreffen.
+    response:
+      kind: multiple_choice
+      select: 2
+      draw: 5
+      options:
+        - id: R1
+          text: $f$ hat mindestens eine reelle Nullstelle.
+        - id: R2
+          text: $f$ hat höchstens $[[n - 1]]$ lokale Extremstellen.
+        - id: R3
+          text: $f$ hat höchstens $[[n]]$ reelle Nullstellen.
+        - id: R4
+          text: $f$ hat höchstens $[[n - 2]]$ Wendestellen.
+        - id: R5
+          text: Für $x \to \infty$ und $x \to -\infty$ haben die Funktionswerte unterschiedliche Vorzeichen.
+        - id: F1
+          text: $f$ hat genau $[[n]]$ reelle Nullstellen.
+        - id: F2
+          text: $f$ hat genau $[[n - 1]]$ Wendestellen.
+        - id: F3
+          text: Der Graph von $f$ ist symmetrisch zur $y$-Achse.
+        - id: F4
+          text: $f$ hat mindestens $[[n - 1]]$ lokale Extremstellen.
+        - id: F5
+          text: $f$ hat ein globales Maximum.
+        - id: F6
+          text: $f$ hat höchstens $[[n - 2]]$ reelle Nullstellen.
+      correct:
+        - R1
+        - R2
+        - R3
+        - R4
+        - R5
+    points: 1
+    hints:
+      - Wie verhält sich $f(x)$ für $x \to \infty$ und $x \to -\infty$?
+      - $f'$ ist eine Polynomfunktion vom Grad $[[n - 1]]$, $f''$ eine vom Grad $[[n - 2]]$.
+    solution: |-
+      Bei ungeradem Grad $[[n]]$ haben die Funktionswerte für $x \to \pm\infty$ unterschiedliche Vorzeichen; $f$ muss
+      die $x$-Achse also schneiden und hat weder ein globales Maximum noch eine Symmetrie zur $y$-Achse.
+
+      Höchstens $[[n]]$ Nullstellen, höchstens $[[n - 1]]$ Extremstellen ($f'$ vom Grad $[[n - 1]]$) und höchstens
+      $[[n - 2]]$ Wendestellen ($f''$ vom Grad $[[n - 2]]$). „Genau“ oder „mindestens“ gilt nicht für jede solche
+      Funktion: $f(x) = x^{[[n]]}$ hat nur eine Nullstelle und keine Extremstelle.
+    scoring: Ein Punkt ist nur dann zu geben, wenn genau die zutreffenden Aussagen angekreuzt sind.
+    typicalMistakes:
+      - match: F1
+        description: Maximale Anzahl mit tatsächlicher Anzahl verwechselt.
+        hint: 'Gegenbeispiel: $x^{[[n]]}$ hat nur die Nullstelle $0$.'
+      - match: F4
+        description: „höchstens“ und „mindestens“ verwechselt.
+        hint: '$x^{[[n]]}$ hat gar keine lokale Extremstelle.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []

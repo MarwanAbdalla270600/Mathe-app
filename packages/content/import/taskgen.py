@@ -18,7 +18,7 @@ import json, os, re, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = HERE.parent / 'tasks'
 SCHOOLS = {'AHS': ['AHS'], 'BHS': ['HTL', 'HAK', 'HUM', 'BAFEP']}
-DIRS = {'AHS_TYP_2': 'ahs/typ2', 'BHS_TEIL_A': 'bhs/teil-a', 'BHS_TEIL_B': 'bhs/teil-b'}
+DIRS = {'AHS_TYP_2': 'srdp/ahs/typ2', 'BHS_TEIL_A': 'srdp/bhs/teil-a', 'BHS_TEIL_B': 'srdp/bhs/teil-b'}
 PREFIX = {'AHS_TYP_2': 'srdp-typ2-', 'BHS_TEIL_A': 'srdp-bhs-a-', 'BHS_TEIL_B': 'srdp-bhs-b-'}
 
 SC1 = 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
@@ -58,7 +58,7 @@ def mark_inv(sammlung, seite, titel, aufgabe, srdp=None):
 def srdp_task(fmt, slug, srdp, title, grade, diff, minutes, tags, body, area='ws', calc=None,
               edit='Auswahlformat und wechselnde Zahlen', schools=None, teil=None, orig=None, mark=None):
     if fmt == 'AHS_TYP_1':
-        d, prefix = f'ahs/{area}/srdp', f'srdp-{area}-'
+        d, prefix = f'srdp/ahs/{area}', f'srdp-{area}-'
     else:
         d, prefix = DIRS[fmt], PREFIX[fmt]
     if calc is None:

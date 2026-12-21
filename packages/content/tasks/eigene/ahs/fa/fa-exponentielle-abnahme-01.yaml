@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: fa-exponentielle-abnahme-01
+version: 3
+status: review
+title: Halbwertszeit berechnen
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 3
+estimatedMinutes: 4
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - exponentialfunktion
+  - halbwertszeit
+parameters:
+  ctx:
+    pick:
+      - { was: Die Masse eines Medikaments im Körper, pro: Stunde, var: Stunden, u: h }
+      - { was: Die Masse eines radioaktiven Stoffes, pro: Jahr, var: Jahren, u: a }
+      - { was: Die Höhe des Schaums in einem Glas, pro: Minute, var: Minuten, u: min }
+  r: { pick: [4, 5, 6, 8, 10, 12, 15, 20, 25, 30] }
+  T: '= ln(0.5) / ln(1 - r / 100)'
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - FA 5.3
+    prompt: |-
+      [[ctx.was]] nimmt pro [[ctx.pro]] um $[[r]]\,\%$ ab, d. h. $m(t) = m_0 \cdot [[1 - r / 100]]^t$
+      ($t$ in [[ctx.var]]).
+
+      Berechnen Sie die Halbwertszeit. Runden Sie auf zwei Nachkommastellen.
+
+      Kreuzen Sie das zutreffende Ergebnis an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - id: A
+          text: $[[fix(T / 2, 2)]]\text{ [[ctx.u]]}$
+        - id: B
+          text: $[[fix(2 * T, 2)]]\text{ [[ctx.u]]}$
+        - id: C
+          text: $[[fix(T, 2)]]\text{ [[ctx.u]]}$
+        - id: D
+          text: $[[fix(50 / r, 2)]]\text{ [[ctx.u]]}$
+      correct:
+        - C
+    points: 1
+    hints:
+      - Gesucht ist $t$ mit $[[1 - r / 100]]^t = 0{,}5$.
+      - 'Logarithmieren Sie: $t = \dfrac{\ln(0{,}5)}{\ln([[1 - r / 100]])}$.'
+    solution: >-
+      $$m_0 \cdot [[1 - r / 100]]^t = 0{,}5 \cdot m_0 \;\Rightarrow\; t = \frac{\ln 0{,}5}{\ln [[1 - r / 100]]} \approx
+      [[fix(T, 2)]] \text{ [[ctx.u]]}$$
+    scoring: >-
+      Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit
+      angekreuzt ist.
+    typicalMistakes:
+      - match: D
+        description: Lineare Abnahme angenommen.
+        hint: >-
+          Die Abnahme bezieht sich jedes Mal auf den **aktuellen** Wert, nicht auf den
+          Anfangswert.
+      - match: B
+        description: Zeit bis auf ein Viertel statt auf die Hälfte berechnet.
+        hint: Gesucht ist der Zeitpunkt, an dem nur noch die Hälfte vorhanden ist.
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
+authors:
+  - redaktion
+reviewers: []
