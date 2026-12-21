@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1680, übernommen 49
+**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1673, übernommen 56
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 49         | 0        | 24           | 82    |
+| AHS    | 2    | 155    | 56         | 0        | 24           | 75    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1357,10 +1357,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Defekte Geräte
 - [ ] Teil 1 · T1 23 · Schokoladefiguren
 - [ ] Teil 1 · T1 24 · Wahlprognose
-- [ ] Teil 2 · T1 25 · Tee
-- [ ] Teil 2 · T1 26 · Erderwärmung
-- [ ] Teil 2 · T1 27 · Elektromobilität
-- [ ] Teil 2 · T1 28 · Müsliriegel
+- [x] Teil 2 · T1 25 · Tee → `am-ahs2-tee`
+- [x] Teil 2 · T1 26 · Erderwärmung → `am-ahs2-erderwaermung`
+- [x] Teil 2 · T1 27 · Elektromobilität → `am-ahs2-elektromobilitaet`
+- [x] Teil 2 · T1 28 · Müsliriegel → `am-ahs2-muesliriegel`
 
 ## AHS – Herbsttermin 2020
 
@@ -1388,9 +1388,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Binomialkoeffizient
 - [ ] Teil 1 · T1 23 · Wurf einer Münze
 - [ ] Teil 1 · T1 24 · Konfidenzintervall
-- [ ] Teil 2 · T1 25 · Solarthermie-Anlagen
-- [ ] Teil 2 · T1 26 · Benzinverbrauch
-- [ ] Teil 2 · T1 27 · Bevölkerungswachstum in Afrika
+- [x] Teil 2 · T1 25 · Solarthermie-Anlagen → `am-ahs2-solarthermie-anlagen`
+- [x] Teil 2 · T1 26 · Benzinverbrauch → `am-ahs2-benzinverbrauch`
+- [x] Teil 2 · T1 27 · Bevölkerungswachstum in Afrika → `am-ahs2-bevoelkerungswachstum-afrika`
 - [s] Teil 2 · T1 28 · Sicherheitskontrolle (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Haupttermin 2020
