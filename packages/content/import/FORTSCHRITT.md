@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1018 übernommen · 170 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1027 übernommen · 161 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -13,7 +13,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
-| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         20 |    28 |
+| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         29 |    19 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         59 |     0 |
@@ -415,15 +415,15 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 21: Waschmaschinen
-- [ ] S. 22: Malbedarf
-- [ ] S. 24: Socken
-- [ ] S. 25: Kleiderständer
-- [ ] S. 27: Sonnenbrillen
-- [ ] S. 28: Trinkflaschen
-- [ ] S. 30: Kaffeegetränke
-- [ ] S. 31: Müsliriegel
-- [ ] S. 32: Werkzeugproduktion
+- [x] S. 21: Waschmaschinen → srdp-bhs-a-waschmaschinen-kennzahlen-gleichungen
+- [x] S. 22: Malbedarf → srdp-bhs-a-farbstifte-durchschnittskosten-kostenkehre
+- [x] S. 24: Socken → srdp-bhs-a-socken-variable-durchschnittskosten-kruemmung
+- [x] S. 25: Kleiderständer → srdp-bhs-a-kleiderstaender-regression-cournot-preis
+- [x] S. 27: Sonnenbrillen → srdp-bhs-a-sonnenbrillen-gewinnfunktion-graph
+- [x] S. 28: Trinkflaschen → srdp-bhs-a-edelstahlflaschen-grenzkosten-kostenzuwachs
+- [x] S. 30: Kaffeegetränke → srdp-bhs-a-heissgetraenk-kostenkehre-gewinnbereich
+- [x] S. 31: Müsliriegel → srdp-bhs-a-muesliriegel-gozinto-rohstoffbedarf
+- [x] S. 32: Werkzeugproduktion → srdp-bhs-a-werkzeug-erloesfunktion-gewinngrenzen
 - [ ] S. 34: Getränke
 - [ ] S. 34: Küchengerät
 - [ ] S. 35: Farben und Lacke
