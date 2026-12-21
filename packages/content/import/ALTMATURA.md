@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 23, offen 1694, übernommen 36
+**Gesamt:** 1753 Einträge – im-srdp-pool 23, offen 1684, übernommen 46
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 36         | 0        | 23           | 96    |
+| AHS    | 2    | 155    | 46         | 0        | 23           | 86    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1265,9 +1265,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 23 · Gewinnspiel
 - [ ] Teil 1 · T1 24 · Approximation durch die Normalverteilung
 - [s] Teil 2 · T1 25 · Krankenstände (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
-- [ ] Teil 2 · T1 26 · Hurrikans – tropische Wirbelstürme
-- [ ] Teil 2 · T1 27 · Auslastung von Flügen
-- [ ] Teil 2 · T1 28 · Atemstromstärke
+- [x] Teil 2 · T1 26 · Hurrikans – tropische Wirbelstürme → `am-ahs2-hurrikans`
+- [x] Teil 2 · T1 27 · Auslastung von Flügen → `am-ahs2-auslastung-von-fluegen`
+- [x] Teil 2 · T1 28 · Atemstromstärke → `am-ahs2-atemstromstaerke`
 
 ## AHS – Herbsttermin 2021
 
@@ -1295,10 +1295,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Auswahlmöglichkeiten
 - [ ] Teil 1 · T1 23 · Kurzsichtigkeit
 - [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
-- [ ] Teil 2 · T1 25 · Maturaball
-- [ ] Teil 2 · T1 26 · Temperaturveränderungen
-- [ ] Teil 2 · T1 27 · Satelliten und ihre Umlaufbahnen
-- [ ] Teil 2 · T1 28 · Speichermedien
+- [x] Teil 2 · T1 25 · Maturaball → `am-ahs2-maturaball`
+- [x] Teil 2 · T1 26 · Temperaturveränderungen → `am-ahs2-temperaturveraenderungen`
+- [x] Teil 2 · T1 27 · Satelliten und ihre Umlaufbahnen → `am-ahs2-satelliten-umlaufbahnen`
+- [x] Teil 2 · T1 28 · Speichermedien → `am-ahs2-speichermedien`
 
 ## AHS – Haupttermin 2021
 
@@ -1326,9 +1326,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Wahrscheinlichkeiten einer Zufallsvariablen
 - [ ] Teil 1 · T1 23 · Rauchverhalten
 - [ ] Teil 1 · T1 24 · Korkender Wein
-- [ ] Teil 2 · T1 25 · Koffein
-- [ ] Teil 2 · T1 26 · CO2
-- [ ] Teil 2 · T1 27 · Zeit-Geschwindigkeit-Diagramm
+- [x] Teil 2 · T1 25 · Koffein → `am-ahs2-koffein`
+- [x] Teil 2 · T1 26 · CO2 → `am-ahs2-co2-und-klimaschutz`
+- [x] Teil 2 · T1 27 · Zeit-Geschwindigkeit-Diagramm → `am-ahs2-zeit-geschwindigkeit-diagramm`
 - [s] Teil 2 · T1 28 · Würfelspiel (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Wintertermin 2020
