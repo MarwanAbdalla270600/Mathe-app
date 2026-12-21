@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1653, übernommen 74
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1649, übernommen 78
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 74         | 0        | 25           | 55    |
+| AHS    | 2    | 155    | 78         | 0        | 25           | 51    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1543,10 +1543,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Computerchips
 - [ ] Teil 1 · T1 23 · Pfandflaschen
 - [ ] Teil 1 · T1 24 · Telefonumfrage
-- [ ] Teil 2 · T2 1 · Polynomfunktion dritten Grades
-- [ ] Teil 2 · T2 2 · Kondensator
-- [ ] Teil 2 · T2 3 · Vermögensverteilung
-- [ ] Teil 2 · T2 4 · Wahlhochrechnung
+- [x] Teil 2 · T2 1 · Polynomfunktion dritten Grades → `am-ahs2-polynomfunktion-dritten-grades-schar`
+- [x] Teil 2 · T2 2 · Kondensator → `am-ahs2-kondensator-energie-ladezeit`
+- [x] Teil 2 · T2 3 · Vermögensverteilung → `am-ahs2-vermoegensverteilung-lorenz-kurve`
+- [x] Teil 2 · T2 4 · Wahlhochrechnung → `am-ahs2-wahlhochrechnung`
 
 ## AHS – Herbsttermin 2018
 

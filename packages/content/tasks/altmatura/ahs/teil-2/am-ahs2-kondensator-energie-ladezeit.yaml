@@ -1,0 +1,741 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-ahs2-kondensator-energie-ladezeit
+version: 1
+status: review
+title: 'Kondensator: Energie und Ladezeit'
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 4
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2018-pt3
+  - typ 2
+  - integral
+  - exponentialfunktion
+  - ableitung
+  - logarithmus
+  - physik
+topics:
+  - Potenzen und Logarithmen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Änderungsmaße
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'C': '0{,}0022',
+          'U': 15,
+          'W': '0{,}2475',
+          'p': '90',
+          'pd': '0{,}9',
+          'q': '0{,}1',
+          'f': '2{,}303',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}2475$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}495$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 51136{,}4$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0165$ J",
+          'b1A': "$t \\approx 2{,}3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}105 \\cdot \\tau$",
+          'b1C': "$t = 0{,}9 \\cdot \\tau$",
+          'b1D': "$t \\approx 1 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0022',
+          'U': 15,
+          'W': '0{,}2475',
+          'p': '99',
+          'pd': '0{,}99',
+          'q': '0{,}01',
+          'f': '4{,}605',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}2475$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}495$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 51136{,}4$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0165$ J",
+          'b1A': "$t \\approx 4{,}61 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}01 \\cdot \\tau$",
+          'b1C': "$t = 0{,}99 \\cdot \\tau$",
+          'b1D': "$t \\approx 2 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}01',
+          'U': 6,
+          'W': '0{,}18',
+          'p': '95',
+          'pd': '0{,}95',
+          'q': '0{,}05',
+          'f': '2{,}996',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}18$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}36$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 1800$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}03$ J",
+          'b1A': "$t \\approx 3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}051 \\cdot \\tau$",
+          'b1C': "$t = 0{,}95 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}01',
+          'U': 6,
+          'W': '0{,}18',
+          'p': '98',
+          'pd': '0{,}98',
+          'q': '0{,}02',
+          'f': '3{,}912',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}18$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}36$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 1800$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}03$ J",
+          'b1A': "$t \\approx 3{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}02 \\cdot \\tau$",
+          'b1C': "$t = 0{,}98 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}7 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}002',
+          'U': 12,
+          'W': '0{,}144',
+          'p': '99',
+          'pd': '0{,}99',
+          'q': '0{,}01',
+          'f': '4{,}605',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}144$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}288$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 36000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 4{,}61 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}01 \\cdot \\tau$",
+          'b1C': "$t = 0{,}99 \\cdot \\tau$",
+          'b1D': "$t \\approx 2 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}002',
+          'U': 12,
+          'W': '0{,}144',
+          'p': '99{,}9',
+          'pd': '0{,}999',
+          'q': '0{,}001',
+          'f': '6{,}908',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}144$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}288$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 36000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 6{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}001 \\cdot \\tau$",
+          'b1C': "$t = 0{,}999 \\cdot \\tau$",
+          'b1D': "$t \\approx 3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}005',
+          'U': 10,
+          'W': '0{,}25',
+          'p': '99{,}9',
+          'pd': '0{,}999',
+          'q': '0{,}001',
+          'f': '6{,}908',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}25$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}5$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 10000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}025$ J",
+          'b1A': "$t \\approx 6{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}001 \\cdot \\tau$",
+          'b1C': "$t = 0{,}999 \\cdot \\tau$",
+          'b1D': "$t \\approx 3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0022',
+          'U': 15,
+          'W': '0{,}2475',
+          'p': '99{,}9',
+          'pd': '0{,}999',
+          'q': '0{,}001',
+          'f': '6{,}908',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}2475$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}495$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 51136{,}4$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0165$ J",
+          'b1A': "$t \\approx 6{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}001 \\cdot \\tau$",
+          'b1C': "$t = 0{,}999 \\cdot \\tau$",
+          'b1D': "$t \\approx 3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}005',
+          'U': 10,
+          'W': '0{,}25',
+          'p': '90',
+          'pd': '0{,}9',
+          'q': '0{,}1',
+          'f': '2{,}303',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}25$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}5$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 10000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}025$ J",
+          'b1A': "$t \\approx 2{,}3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}105 \\cdot \\tau$",
+          'b1C': "$t = 0{,}9 \\cdot \\tau$",
+          'b1D': "$t \\approx 1 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0047',
+          'U': 9,
+          'W': '0{,}1904',
+          'p': '99',
+          'pd': '0{,}99',
+          'q': '0{,}01',
+          'f': '4{,}605',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}1904$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}3807$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 8617$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0212$ J",
+          'b1A': "$t \\approx 4{,}61 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}01 \\cdot \\tau$",
+          'b1C': "$t = 0{,}99 \\cdot \\tau$",
+          'b1D': "$t \\approx 2 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}002',
+          'U': 12,
+          'W': '0{,}144',
+          'p': '90',
+          'pd': '0{,}9',
+          'q': '0{,}1',
+          'f': '2{,}303',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}144$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}288$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 36000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 2{,}3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}105 \\cdot \\tau$",
+          'b1C': "$t = 0{,}9 \\cdot \\tau$",
+          'b1D': "$t \\approx 1 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}001',
+          'U': 24,
+          'W': '0{,}288',
+          'p': '98',
+          'pd': '0{,}98',
+          'q': '0{,}02',
+          'f': '3{,}912',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}288$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}576$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 288000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 3{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}02 \\cdot \\tau$",
+          'b1C': "$t = 0{,}98 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}7 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}001',
+          'U': 24,
+          'W': '0{,}288',
+          'p': '95',
+          'pd': '0{,}95',
+          'q': '0{,}05',
+          'f': '2{,}996',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}288$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}576$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 288000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}051 \\cdot \\tau$",
+          'b1C': "$t = 0{,}95 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}01',
+          'U': 6,
+          'W': '0{,}18',
+          'p': '99{,}9',
+          'pd': '0{,}999',
+          'q': '0{,}001',
+          'f': '6{,}908',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}18$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}36$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 1800$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}03$ J",
+          'b1A': "$t \\approx 6{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}001 \\cdot \\tau$",
+          'b1C': "$t = 0{,}999 \\cdot \\tau$",
+          'b1D': "$t \\approx 3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0047',
+          'U': 9,
+          'W': '0{,}1904',
+          'p': '98',
+          'pd': '0{,}98',
+          'q': '0{,}02',
+          'f': '3{,}912',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}1904$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}3807$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 8617$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0212$ J",
+          'b1A': "$t \\approx 3{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}02 \\cdot \\tau$",
+          'b1C': "$t = 0{,}98 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}7 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0047',
+          'U': 9,
+          'W': '0{,}1904',
+          'p': '99{,}9',
+          'pd': '0{,}999',
+          'q': '0{,}001',
+          'f': '6{,}908',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}1904$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}3807$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 8617$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0212$ J",
+          'b1A': "$t \\approx 6{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}001 \\cdot \\tau$",
+          'b1C': "$t = 0{,}999 \\cdot \\tau$",
+          'b1D': "$t \\approx 3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0047',
+          'U': 9,
+          'W': '0{,}1904',
+          'p': '95',
+          'pd': '0{,}95',
+          'q': '0{,}05',
+          'f': '2{,}996',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}1904$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}3807$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 8617$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0212$ J",
+          'b1A': "$t \\approx 3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}051 \\cdot \\tau$",
+          'b1C': "$t = 0{,}95 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}005',
+          'U': 10,
+          'W': '0{,}25',
+          'p': '95',
+          'pd': '0{,}95',
+          'q': '0{,}05',
+          'f': '2{,}996',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}25$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}5$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 10000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}025$ J",
+          'b1A': "$t \\approx 3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}051 \\cdot \\tau$",
+          'b1C': "$t = 0{,}95 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}01',
+          'U': 6,
+          'W': '0{,}18',
+          'p': '90',
+          'pd': '0{,}9',
+          'q': '0{,}1',
+          'f': '2{,}303',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}18$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}36$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 1800$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}03$ J",
+          'b1A': "$t \\approx 2{,}3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}105 \\cdot \\tau$",
+          'b1C': "$t = 0{,}9 \\cdot \\tau$",
+          'b1D': "$t \\approx 1 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}001',
+          'U': 24,
+          'W': '0{,}288',
+          'p': '99{,}9',
+          'pd': '0{,}999',
+          'q': '0{,}001',
+          'f': '6{,}908',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}288$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}576$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 288000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 6{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}001 \\cdot \\tau$",
+          'b1C': "$t = 0{,}999 \\cdot \\tau$",
+          'b1D': "$t \\approx 3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0022',
+          'U': 15,
+          'W': '0{,}2475',
+          'p': '95',
+          'pd': '0{,}95',
+          'q': '0{,}05',
+          'f': '2{,}996',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}2475$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}495$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 51136{,}4$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0165$ J",
+          'b1A': "$t \\approx 3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}051 \\cdot \\tau$",
+          'b1C': "$t = 0{,}95 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}002',
+          'U': 12,
+          'W': '0{,}144',
+          'p': '95',
+          'pd': '0{,}95',
+          'q': '0{,}05',
+          'f': '2{,}996',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}144$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}288$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 36000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}051 \\cdot \\tau$",
+          'b1C': "$t = 0{,}95 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}3 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}001',
+          'U': 24,
+          'W': '0{,}288',
+          'p': '99',
+          'pd': '0{,}99',
+          'q': '0{,}01',
+          'f': '4{,}605',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}288$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}576$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 288000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 4{,}61 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}01 \\cdot \\tau$",
+          'b1C': "$t = 0{,}99 \\cdot \\tau$",
+          'b1D': "$t \\approx 2 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}002',
+          'U': 12,
+          'W': '0{,}144',
+          'p': '98',
+          'pd': '0{,}98',
+          'q': '0{,}02',
+          'f': '3{,}912',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}144$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}288$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 36000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 3{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}02 \\cdot \\tau$",
+          'b1C': "$t = 0{,}98 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}7 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}005',
+          'U': 10,
+          'W': '0{,}25',
+          'p': '98',
+          'pd': '0{,}98',
+          'q': '0{,}02',
+          'f': '3{,}912',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}25$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}5$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 10000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}025$ J",
+          'b1A': "$t \\approx 3{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}02 \\cdot \\tau$",
+          'b1C': "$t = 0{,}98 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}7 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}01',
+          'U': 6,
+          'W': '0{,}18',
+          'p': '99',
+          'pd': '0{,}99',
+          'q': '0{,}01',
+          'f': '4{,}605',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}18$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}36$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 1800$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}03$ J",
+          'b1A': "$t \\approx 4{,}61 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}01 \\cdot \\tau$",
+          'b1C': "$t = 0{,}99 \\cdot \\tau$",
+          'b1D': "$t \\approx 2 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}001',
+          'U': 24,
+          'W': '0{,}288',
+          'p': '90',
+          'pd': '0{,}9',
+          'q': '0{,}1',
+          'f': '2{,}303',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}288$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}576$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 288000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}012$ J",
+          'b1A': "$t \\approx 2{,}3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}105 \\cdot \\tau$",
+          'b1C': "$t = 0{,}9 \\cdot \\tau$",
+          'b1D': "$t \\approx 1 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0047',
+          'U': 9,
+          'W': '0{,}1904',
+          'p': '90',
+          'pd': '0{,}9',
+          'q': '0{,}1',
+          'f': '2{,}303',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}1904$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}3807$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 8617$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0212$ J",
+          'b1A': "$t \\approx 2{,}3 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}105 \\cdot \\tau$",
+          'b1C': "$t = 0{,}9 \\cdot \\tau$",
+          'b1D': "$t \\approx 1 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}0022',
+          'U': 15,
+          'W': '0{,}2475',
+          'p': '98',
+          'pd': '0{,}98',
+          'q': '0{,}02',
+          'f': '3{,}912',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}2475$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}495$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 51136{,}4$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}0165$ J",
+          'b1A': "$t \\approx 3{,}91 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}02 \\cdot \\tau$",
+          'b1C': "$t = 0{,}98 \\cdot \\tau$",
+          'b1D': "$t \\approx 1{,}7 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+      - {
+          'C': '0{,}005',
+          'U': 10,
+          'W': '0{,}25',
+          'p': '99',
+          'pd': '0{,}99',
+          'q': '0{,}01',
+          'f': '4{,}605',
+          'a2A': "$W = \\frac{C \\cdot U_1^2}{2} = 0{,}25$ J",
+          'a2B': "$W = C \\cdot U_1^2 = 0{,}5$ J",
+          'a2C': "$W = \\frac{U_1^2}{2 C} = 10000$ J",
+          'a2D': "$W = \\frac{C \\cdot U_1}{2} = 0{,}025$ J",
+          'b1A': "$t \\approx 4{,}61 \\cdot \\tau$",
+          'b1B': "$t \\approx 0{,}01 \\cdot \\tau$",
+          'b1C': "$t = 0{,}99 \\cdot \\tau$",
+          'b1D': "$t \\approx 2 \\cdot \\tau$",
+          'b2A': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2B': "$U'(t) = -\\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – stets negativ",
+          'b2C': "$U'(t) = U^* \\cdot e^{-\\frac{t}{\\tau}}$ – stets positiv",
+          'b2D': "$U'(t) = \\frac{U^*}{\\tau} e^{-\\frac{t}{\\tau}}$ – nimmt zu, weil die Spannung zunimmt",
+        }
+context: |-
+  Für einen Kondensator gilt $C = \frac{Q}{U}$ (Kapazität $C$ in Farad, Ladung $Q$, Spannung $U$). Er wird bis zur Ladung $Q_1$ aufgeladen, die Spannung beträgt dann $U_1$. Beim Ladevorgang gilt $U(t) = U^* \cdot \left(1 - e^{-\frac{t}{\tau}}\right)$ mit $U^* > 0$ und $\tau > 0$.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - AN 4.3
+    prompt: |-
+      Die gespeicherte Energie ist $W = \int_0^{Q_1} U(Q)\,\mathrm{d}Q$. Welche Formel gilt für $W$ in Abhängigkeit von $U_1$ und $C$, und wie groß ist $W$ für $C = [[o.C]]$ F und $U_1 = [[o.U]]$ V?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$U(Q) = \frac{Q}{C}$ integrieren, dann $Q_1 = C \cdot U_1$ einsetzen.'
+    solution: |-
+      $W = \frac{Q_1^2}{2C} = \frac{C \cdot U_1^2}{2} = [[o.W]]$ J
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - AN 1.3
+    prompt: |-
+      Nach welcher Zeit erreicht die Spannung $[[o.p]] \%$ von $U^*$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$1 - e^{-t/\tau} = [[o.pd]]$ nach $t$ auflösen.'
+    solution: |-
+      $e^{-t/\tau} = [[o.q]] \Rightarrow t = -\tau \cdot \ln([[o.q]]) \approx [[o.f]] \cdot \tau$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - AN 3.3
+    prompt: |-
+      Welche Formel beschreibt die momentane Änderungsrate der Spannung, und warum steigt die Spannung ständig?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Kettenregel.'
+    solution: |-
+      $U'(t) = \frac{U^*}{\tau} e^{-\frac{t}{\tau}} > 0$, da $U^* > 0$, $\tau > 0$ und $e^{\dots} > 0$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Wintertermin 2018, Aufgabe 2 „Kondensator“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
