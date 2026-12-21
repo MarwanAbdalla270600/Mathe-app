@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1657, übernommen 70
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1653, übernommen 74
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 70         | 0        | 25           | 59    |
+| AHS    | 2    | 155    | 74         | 0        | 25           | 55    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1574,10 +1574,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Anzahl an Möglichkeiten
 - [ ] Teil 1 · T1 23 · Binomialverteilung
 - [ ] Teil 1 · T1 24 · Konfidenzintervall verkürzen
-- [ ] Teil 2 · T2 1 · Quadratische Funktion
-- [ ] Teil 2 · T2 2 · Überlagerung von Schwingungen
-- [ ] Teil 2 · T2 3 · Lachsbestand
-- [ ] Teil 2 · T2 4 · Roulette
+- [x] Teil 2 · T2 1 · Quadratische Funktion → `am-ahs2-quadratische-funktion-scheitel-auf-x-achse`
+- [x] Teil 2 · T2 2 · Überlagerung von Schwingungen → `am-ahs2-ueberlagerung-von-schwingungen`
+- [x] Teil 2 · T2 3 · Lachsbestand → `am-ahs2-lachsbestand-ricker-modell`
+- [x] Teil 2 · T2 4 · Roulette → `am-ahs2-roulette-martingale`
 
 ## AHS – Haupttermin 2018
 
