@@ -66,6 +66,18 @@ interface Option {
       </mmp-form-field>
 
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <mmp-form-field [label]="'pool.f.topic' | t">
+          <select
+            mmpInput
+            [value]="filter().topic"
+            (change)="set('topic', $any($event.target).value)"
+          >
+            <option value="">{{ 'pool.all' | t }}</option>
+            @for (o of options().topic; track o.value) {
+              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+            }
+          </select>
+        </mmp-form-field>
         <mmp-form-field [label]="'pool.f.matura' | t">
           <select
             mmpInput
@@ -228,6 +240,9 @@ interface Option {
               </div>
               <p class="mt-2 line-clamp-2 text-sm text-fg-muted">{{ e.excerpt }}</p>
               <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+                @for (tp of e.topics; track tp) {
+                  <mmp-badge tone="primary">{{ tp }}</mmp-badge>
+                }
                 @for (c of e.competenceCodes; track c) {
                   <mmp-badge [attr.title]="competenceName(c)">{{ c }}</mmp-badge>
                 }
@@ -330,7 +345,11 @@ export class PoolListPage {
           .filter((c) => areaOfCode(c) === f.area)
           .sort((a, b) => a.localeCompare(b, 'de', { numeric: true }))
       : [];
+    const topics = [...new Set(all.flatMap((e) => e.topics))].sort((a, b) =>
+      a.localeCompare(b, 'de'),
+    );
     return {
+      topic: build('topic', topics, (v) => v),
       matura: build('matura', ['AHS', 'BHS'], (v) => t(`pool.matura.${v}`)),
       format: build('format', FORMATS, (v) => t(`pool.format.${v}`)),
       area: build('area', areaCodes, (v) => {

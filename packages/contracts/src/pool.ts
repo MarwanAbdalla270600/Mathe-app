@@ -17,6 +17,8 @@ export const TaskPoolEntryDtoSchema = z
     competenceCodes: z.array(z.string()),
     /** Schlagwörter ohne interne Kennungen */
     tags: z.array(z.string()),
+    /** Themengebiete, z. B. „Kurvendiskussion“ – für Suche und Filter */
+    topics: z.array(z.string()),
     /** SRDP-Aufgabennummer, z. B. „B_414“ oder „2_112“ */
     srdpRef: z.string().nullable(),
     source: z.string(),

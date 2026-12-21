@@ -126,3 +126,4 @@ if __name__ == '__main__':
     # Schultypen abgleichen (AHS ↔ BHS), siehe school-types.py
     import runpy
     runpy.run_path(str(pathlib.Path(__file__).with_name('school-types.py')), run_name='__main__')
+    runpy.run_path(str(pathlib.Path(__file__).with_name('topics.py')), run_name='__main__')

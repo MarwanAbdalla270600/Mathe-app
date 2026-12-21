@@ -3,6 +3,7 @@ import type { TaskPoolEntryDto } from '@mmp/contracts';
 /** Filter des Aufgabenpools – so stehen sie auch in der URL. */
 export interface PoolFilter {
   readonly q: string;
+  readonly topic: string;
   readonly matura: '' | 'AHS' | 'BHS';
   readonly format: string;
   readonly area: string;
@@ -20,6 +21,7 @@ export type PoolSort =
 
 export const EMPTY_FILTER: PoolFilter = {
   q: '',
+  topic: '',
   matura: '',
   format: '',
   area: '',
@@ -56,6 +58,8 @@ export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string
   switch (key) {
     case 'matura':
       return maturasOf(e);
+    case 'topic':
+      return e.topics;
     case 'format':
       return [e.format];
     case 'area':
@@ -76,6 +80,7 @@ export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string
 };
 
 export const FACETS: readonly FacetKey[] = [
+  'topic',
   'matura',
   'level',
   'format',
@@ -93,7 +98,15 @@ const haystack = (e: TaskPoolEntryDto): string => {
   let h = haystacks.get(e);
   if (h === undefined) {
     h = normalize(
-      [e.title, e.slug, e.srdpRef ?? '', ...e.tags, ...e.competenceCodes, e.excerpt].join(' '),
+      [
+        e.title,
+        e.slug,
+        e.srdpRef ?? '',
+        ...e.topics,
+        ...e.tags,
+        ...e.competenceCodes,
+        e.excerpt,
+      ].join(' '),
     );
     haystacks.set(e, h);
   }
@@ -103,7 +116,7 @@ const haystack = (e: TaskPoolEntryDto): string => {
 /** Trefferwert der Suche: 0 = kein Treffer; Titel und Schlagwörter zählen mehr als der Text. */
 export const score = (e: TaskPoolEntryDto, terms: readonly string[]): number => {
   if (terms.length === 0) return 1;
-  const title = normalize(`${e.title} ${e.srdpRef ?? ''}`);
+  const title = normalize(`${e.title} ${e.srdpRef ?? ''} ${e.topics.join(' ')}`);
   const tags = normalize([...e.tags, ...e.competenceCodes].join(' '));
   const all = haystack(e);
   let s = 0;

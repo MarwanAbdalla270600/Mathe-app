@@ -28,6 +28,7 @@ const task: StoredTask = {
     aids: [],
     technology: 'none',
     tags: [],
+    topics: [],
     level: 'matura',
     contextFigures: [],
     parameters: {},

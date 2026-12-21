@@ -324,6 +324,8 @@ const taskSchema = <N extends NumSchema>(num: N) =>
     aids: z.array(AidSchema).default([]),
     technology: z.enum(['none', 'allowed', 'required']).default('none'),
     tags: z.array(z.string()).default([]),
+    /** Themengebiete für die Suche, z. B. „Kurvendiskussion“ (erzeugt mit import/topics.py) */
+    topics: z.array(z.string()).default([]),
     /**
      * `matura`: Aufgabe auf Prüfungsniveau (SRDP-Stil), kommt auch in Simulationen und Klausuren.
      * `basis`: leichtere Einstiegsaufgabe zum Lernen und Üben – nie in Simulationen oder Klausuren.

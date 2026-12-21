@@ -175,7 +175,8 @@ export const toPoolEntry = (t: StoredTask): TaskPoolEntryDto => {
   const entry: TaskPoolEntryDto = {
     ...toTaskSummary(t),
     schoolTypes: [...d.schoolTypes],
-    tags: d.tags.filter((tag) => !tag.startsWith('srdp-')),
+    tags: d.tags.filter((tag) => !tag.startsWith('srdp-') && !tag.startsWith('altmatura-')),
+    topics: [...d.topics],
     srdpRef: ref && !ref.startsWith('ms_') ? ref : null,
     source: d.license.source,
     level: d.level,
