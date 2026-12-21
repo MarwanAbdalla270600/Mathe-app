@@ -21,8 +21,8 @@ export const AidSchema = z.enum([
 ]);
 
 export const LicenseSchema = z.object({
-  /** `original` = eigene Aufgabe des Projekts; sonst die Herkunft. */
-  source: z.enum(['original', 'srdp', 'other']),
+  /** `original` = eigene Aufgabe des Projekts; `altmatura` = Aufgabe einer früheren Reifeprüfung; sonst die Herkunft. */
+  source: z.enum(['original', 'srdp', 'altmatura', 'other']),
   license: z.string().min(1).describe('SPDX-Kennung oder Lizenzname, z. B. CC-BY-4.0'),
   attribution: z.string().min(1),
   url: z.url().optional(),

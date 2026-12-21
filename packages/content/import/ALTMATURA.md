@@ -1,0 +1,1986 @@
+# Altmatura-Import – Fortschritt
+
+Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.json`.
+Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
+Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
+
+**Gesamt:** 1753 Einträge – offen 1749, übernommen 4
+
+| Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
+| ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
+| AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
+| AHS    | 2    | 155    | 4          | 0        | 0            | 151   |
+| BHS    | A    | 201    | 0          | 0        | 0            | 201   |
+| BHS    | B    | 485    | 0          | 0        | 0            | 485   |
+
+## BHS – Herbsttermin 2026
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gartenzäune
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Bremsen
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · ChatGPT
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Neugeborene
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Spielfiguren
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bologna
+- [ ] Teil B · BAFEP 7 · Billard
+- [ ] Teil B · HAK 7 · Sparbücher
+- [ ] Teil B · HUM 7 · Sparbücher
+- [ ] Teil B · HTL 7 · Stahl
+- [ ] Teil B · BAFEP 8 · Stadtbibliothek
+- [ ] Teil B · HAK 8 · Autolacke
+- [ ] Teil B · HUM 8 · Autolacke
+- [ ] Teil B · HTL 8 · Bushaltestelle
+- [ ] Teil B · HTL 8 · Induktion
+- [ ] Teil B · BAFEP 9 · Hallgrímskirkja
+- [ ] Teil B · HAK 9 · Fußball-Sammelkarten
+- [ ] Teil B · HUM 9 · Veranstaltungen
+- [ ] Teil B · HTL 9 · Dosenspitzer
+- [ ] Teil B · HTL 9 · Küchengeräte
+
+## BHS – Haupttermin 2026
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Pilze
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Deepfakes
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Teesalon
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Haunold
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Fußball-WM der Frauen
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Autobus
+- [ ] Teil B · BAFEP 7 · Stricktuch
+- [ ] Teil B · HAK 7 · Waschmaschinen
+- [ ] Teil B · HUM 7 · Waschmaschinen
+- [ ] Teil B · HTL 7 · Elektroschrott
+- [ ] Teil B · BAFEP 8 · Mikroplastik
+- [ ] Teil B · HAK 8 · Pensionskasse
+- [ ] Teil B · HUM 8 · Pensionskasse
+- [ ] Teil B · HTL 8 · Teleskoplader
+- [ ] Teil B · HTL 8 · Bewegung von Roboterarmen
+- [ ] Teil B · BAFEP 9 · Unterwegs mit der Eisenbahn
+- [ ] Teil B · HAK 9 · Aktienfonds
+- [ ] Teil B · HUM 9 · Obst und Gemüse
+- [ ] Teil B · HTL 9 · Weizenbier
+- [ ] Teil B · HTL 9 · Sauna
+
+## BHS – Wintertermin 2025
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Hitzeindex
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Türen
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Teesalon
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingarten
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Grafikkarte
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Island
+- [ ] Teil B · BAFEP 7 · Musikschule
+- [ ] Teil B · HAK 7 · Videoplattform
+- [ ] Teil B · HUM 7 · Videoplattform
+- [ ] Teil B · HTL 7 · Standseilbahn Schwyz–Stoos
+- [ ] Teil B · BAFEP 8 · Kinderspielhaus
+- [ ] Teil B · HAK 8 · Restaurant-Eröffnung
+- [ ] Teil B · HUM 8 · Restaurant-Eröffnung
+- [ ] Teil B · HTL 8 · Punschstand
+- [ ] Teil B · HTL 8 · Im Vergnügungspark
+- [ ] Teil B · BAFEP 9 · Schafbergbahn
+- [ ] Teil B · HAK 9 · Malbedarf
+- [ ] Teil B · HUM 9 · Malbedarf
+- [ ] Teil B · HTL 9 · Mondrakete Saturn V
+- [ ] Teil B · HTL 9 · Photovoltaikanlagen
+
+## BHS – Herbsttermin 2025
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Kartenspiele
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Orchideen
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Seepocken
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Minigolf
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Nachhaltige Entwicklungsziele
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Forellen
+- [ ] Teil B · BAFEP 7 · Spiele
+- [ ] Teil B · HAK 7 · Socken
+- [ ] Teil B · HUM 7 · Socken
+- [ ] Teil B · HTL 7 · Freier Fall
+- [ ] Teil B · HTL 7 · Reha-Zentrum
+- [ ] Teil B · BAFEP 8 · Wölfe
+- [ ] Teil B · HAK 8 · Eigenheim
+- [ ] Teil B · HUM 8 · Eigenheim
+- [ ] Teil B · HTL 8 · Liegestuhl
+- [ ] Teil B · HTL 8 · Federelemente
+- [ ] Teil B · BAFEP 9 · Städtebausimulation
+- [ ] Teil B · HAK 9 · Mehl
+- [ ] Teil B · HUM 9 · Elektroautos
+- [ ] Teil B · HTL 9 · Die Brücke von Millau
+
+## BHS – Haupttermin 2025
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrzeiten
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Im Kino
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zugfahrt
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Erderwärmung
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Kunststoff
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Swimmingpools
+- [ ] Teil B · BAFEP 7 · James Bond
+- [ ] Teil B · HAK 7 · Kleiderständer
+- [ ] Teil B · HUM 7 · Kleiderständer
+- [ ] Teil B · HTL 7 · Bürohilfsmittel
+- [ ] Teil B · BAFEP 8 · Spielesammlung
+- [ ] Teil B · HAK 8 · Konsumkredite
+- [ ] Teil B · HUM 8 · Konsumkredite
+- [ ] Teil B · HTL 8 · Kaffee
+- [ ] Teil B · HTL 8 · Regelung der Temperatur
+- [ ] Teil B · BAFEP 9 · Windräder
+- [ ] Teil B · HAK 9 · Fruchtgetränke und Fruchtmus
+- [ ] Teil B · HUM 9 · Lauftraining
+- [ ] Teil B · HTL 9 · Wachstumsmodelle
+- [ ] Teil B · HTL 9 · Fotografi e
+
+## BHS – Wintertermin 2024
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Marmelade
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kinderfreundliches Restaurant
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Straßenbeleuchtung
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Wiener U-Bahn
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wasser
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Beryllium
+- [ ] Teil B · BAFEP 7 · Märchenbücher
+- [ ] Teil B · HAK 7 · Sonnenbrillen
+- [ ] Teil B · HUM 7 · Sonnenbrillen
+- [ ] Teil B · HTL 7 · Auf dem Eislaufplatz
+- [ ] Teil B · BAFEP 8 · Pfadfinder/innen
+- [ ] Teil B · HAK 8 · Weltbevölkerung
+- [ ] Teil B · HUM 8 · Weltbevölkerung
+- [ ] Teil B · HTL 8 · Zaha Hadid
+- [ ] Teil B · HTL 8 · Kran
+- [ ] Teil B · BAFEP 9 · Heißer Draht
+- [ ] Teil B · HAK 9 · Strategische Überlegungen
+- [ ] Teil B · HUM 9 · Lebensmittelautomaten
+- [ ] Teil B · HTL 9 · Trinkflasche
+- [ ] Teil B · HTL 9 · Forstwirtschaft
+
+## BHS – Herbsttermin 2024
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gitarre
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Grundstücke
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pendlersituation in Österreich
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Windkraftanlagen
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Blutzuckerwerte
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kunststoffmüll
+- [ ] Teil B · BAFEP 7 · Strickpullover und -westen
+- [ ] Teil B · HAK 7 · Almhütte
+- [ ] Teil B · HUM 7 · Almhütte
+- [ ] Teil B · HTL 7 · Thermosflasche
+- [ ] Teil B · BAFEP 8 · Lenkdrachen
+- [ ] Teil B · HAK 8 · Drucker
+- [ ] Teil B · HUM 8 · Drucker
+- [ ] Teil B · HTL 8 · Schulklassen
+- [ ] Teil B · HTL 8 · Keilriemen eines Motors
+- [ ] Teil B · BAFEP 9 · Fotoausarbeitung
+- [ ] Teil B · HAK 9 · Schilf
+- [ ] Teil B · HUM 9 · Schilf
+- [ ] Teil B · HTL 9 · Im Holzlabor
+- [ ] Teil B · HTL 9 · Kondensatoren und ihre Spannungen
+
+## BHS – Haupttermin 2024
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Karo
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Windparks
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Tomaten
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Judo
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Speiseeis
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Wasserstand
+- [ ] Teil B · BAFEP 7 · Bärenwald Arbesbach
+- [ ] Teil B · HAK 7 · Handcreme
+- [ ] Teil B · HUM 7 · Handcreme
+- [ ] Teil B · HTL 7 · Nussbaum und Nüsse
+- [ ] Teil B · BAFEP 8 · Wohnungen
+- [ ] Teil B · HAK 8 · Neuwagen
+- [ ] Teil B · HUM 8 · Neuwagen
+- [ ] Teil B · HTL 8 · Spargel
+- [ ] Teil B · HTL 8 · Backofen
+- [ ] Teil B · BAFEP 9 · Vektorrennen
+- [ ] Teil B · HAK 9 · Beton
+- [ ] Teil B · HUM 9 · IT-Ausstattung
+- [ ] Teil B · HTL 9 · Elektrofahrrad
+- [ ] Teil B · HTL 9 · Dreibein
+
+## BHS – Wintertermin 2023
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Straßenrad-WM
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Käse
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bremsvorgänge
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Ruderboot
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Fluggepäck
+- [ ] Teil B · BAFEP 6 · Avengers
+- [ ] Teil B · HAK 6 · Bauteile
+- [ ] Teil B · HUM 6 · Bauteile
+- [ ] Teil B · HTL 6 · Walnüsse
+- [ ] Teil B · BAFEP 7 · Puzzles
+- [ ] Teil B · HAK 7 · Swimmingpool
+- [ ] Teil B · HUM 7 · Swimmingpool
+- [ ] Teil B · HTL 7 · Stuttgarter Fernsehturm
+- [ ] Teil B · BAFEP 8 · Erde
+- [ ] Teil B · HAK 8 · Kraftfahrzeug-Bestand
+- [ ] Teil B · HUM 8 · Wandfarben
+- [ ] Teil B · HTL 8 · Schwimmbad
+- [ ] Teil B · HTL 8 · Pilzkultur
+
+## BHS – Herbsttermin 2023
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Lern-App
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · San Francisco
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pflanzenschutzmittel
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Raucherentwöhnung
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Burgernomics
+- [ ] Teil B · BAFEP 6 · Smoothies
+- [ ] Teil B · HAK 6 · Tischlerei
+- [ ] Teil B · HUM 6 · Tischlerei
+- [ ] Teil B · HTL 6 · Bremsvorgänge
+- [ ] Teil B · BAFEP 7 · Flugzeuge
+- [ ] Teil B · HAK 7 · Fahrradhelme
+- [ ] Teil B · HUM 7 · Fahrradhelme
+- [ ] Teil B · HTL 7 · Schreibtischlampen
+- [ ] Teil B · HTL 7 · Spirometrie
+- [ ] Teil B · BAFEP 8 · Gewinnspiele
+- [ ] Teil B · HAK 8 · Online-Shopping
+- [ ] Teil B · HUM 8 · Keramik
+- [ ] Teil B · HTL 8 · Reiseverhalten
+- [ ] Teil B · HTL 8 · Nähmaschine
+- [ ] Teil B · HTL 9 · Smartphones und Mobilfunk
+
+## BHS – Haupttermin 2023
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Wandern
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Flächenverbauung
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Taxi
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Alpentransit
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Tiefgarage
+- [ ] Teil B · BAFEP 6 · Klettern
+- [ ] Teil B · HAK 6 · Trinkflaschen
+- [ ] Teil B · HUM 6 · Trinkflaschen
+- [ ] Teil B · HTL 6 · Sitzgelegenheiten
+- [ ] Teil B · BAFEP 7 · Ferienwohnungen
+- [ ] Teil B · HAK 7 · Umbaufinanzierung
+- [ ] Teil B · HUM 7 · Umbaufinanzierung
+- [ ] Teil B · HTL 7 · Federung von Mountainbikes
+- [ ] Teil B · HTL 7 · Pferdesport
+- [ ] Teil B · BAFEP 8 · Wasserversorgung
+- [ ] Teil B · HAK 8 · Tennissocken
+- [ ] Teil B · HUM 8 · Vogelhäuschen
+- [ ] Teil B · HTL 8 · Kaffeegetränke
+- [ ] Teil B · HTL 8 · Heizungstechnik
+
+## BHS – Wintertermin 2022
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Kaffeekapseln
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Testfahrten
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Feinstaub
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gartensauna
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenblumen
+- [ ] Teil B · BAFEP 6 · Piratenschiff
+- [ ] Teil B · HAK 6 · Niedrigzinsphase
+- [ ] Teil B · HUM 6 · Niedrigzinsphase
+- [ ] Teil B · HTL 6 · Flugzeuge
+- [ ] Teil B · BAFEP 7 · Biologieunterricht
+- [ ] Teil B · HAK 7 · Werkzeugproduktion
+- [ ] Teil B · HUM 7 · Werkzeugproduktion
+- [ ] Teil B · HTL 7 · Smartphone-Akkus
+- [ ] Teil B · HTL 7 · Fischzucht
+- [ ] Teil B · BAFEP 8 · Spielshow
+- [ ] Teil B · HAK 8 · Müsliriegel
+- [ ] Teil B · HUM 8 · Müsli
+- [ ] Teil B · HTL 8 · Wasserpark
+- [ ] Teil B · HTL 8 · Fahrzeugtests
+- [ ] Teil B · HTL 9 · Getränke
+
+## BHS – Herbsttermin 2022
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Obst
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Stau
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zehnfingersystem
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Mit Pfeil und Bogen
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumstammwerfen
+- [ ] Teil B · BAFEP 6 · Erneuerbare Energie in Österreich
+- [ ] Teil B · HAK 6 · Parfumherstellung
+- [ ] Teil B · HUM 6 · Parfumherstellung
+- [ ] Teil B · HTL 6 · Distelsamen
+- [ ] Teil B · BAFEP 7 · Holzzug
+- [ ] Teil B · HAK 7 · Küchengerät
+- [ ] Teil B · HUM 7 · Küchengerät
+- [ ] Teil B · HTL 7 · Ballonfahren
+- [ ] Teil B · BAFEP 8 · Der Grazbach
+- [ ] Teil B · HAK 8 · Esszimmereinrichtung
+- [ ] Teil B · HUM 8 · Esszimmereinrichtung
+- [ ] Teil B · HTL 8 · Tischplatte
+- [ ] Teil B · HTL 8 · Sandfang einer Kläranlage
+
+## BHS – Haupttermin 2022
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Winterdienst
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Papier
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Stand-up-Paddling
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingartensiedlung
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Bluthochdruck bei Erwachsenen
+- [ ] Teil B · BAFEP 6 · Lärm
+- [ ] Teil B · HAK 6 · Süßwarenproduktion
+- [ ] Teil B · HUM 6 · Süßwarenproduktion
+- [ ] Teil B · HTL 6 · Werkzeuge
+- [ ] Teil B · BAFEP 7 · Wasser
+- [ ] Teil B · HAK 7 · Autokauf
+- [ ] Teil B · HUM 7 · Autokauf
+- [ ] Teil B · HTL 7 · Fässer
+- [ ] Teil B · HTL 7 · Sedimente
+- [ ] Teil B · BAFEP 8 · Kinderrätsel
+- [ ] Teil B · HAK 8 · Seminarprüfungen
+- [ ] Teil B · HUM 8 · Sonnencreme
+- [ ] Teil B · HTL 8 · Rasenmähroboter
+- [ ] Teil B · HTL 8 · Landung eines Flugzeugs
+
+## BHS – Wintertermin 2021
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Zirbenholzbetten
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Erkältung
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Trinkwasser
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Infusion
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Schiffsfähre
+- [ ] Teil B · BAFEP 6 · Körpermaße
+- [ ] Teil B · HAK 6 · Abfindung
+- [ ] Teil B · HUM 6 · Abfindung
+- [ ] Teil B · HTL 6 · Körpermaße
+- [ ] Teil B · BAFEP 7 · Desinfektion
+- [ ] Teil B · HAK 7 · Farben und Lacke
+- [ ] Teil B · HUM 7 · Farben und Lacke
+- [ ] Teil B · HTL 7 · Seifenkisten
+- [ ] Teil B · HTL 7 · Sinkgeschwindigkeit von Fässern
+- [ ] Teil B · BAFEP 8 · Zebraschnecken
+- [ ] Teil B · HAK 8 · Thermometer
+- [ ] Teil B · HUM 8 · Thermometer
+- [ ] Teil B · HTL 8 · Zebraschnecken
+- [ ] Teil B · HTL 8 · Grundstücke und Gebäude
+- [ ] Teil B · BAFEP 9 · Gesundheitsberichte
+
+## BHS – Herbsttermin 2021
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Speerwurf
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kartenspiel
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Leuchtdioden
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kosmetikartikel
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Holzfeuchte und Holztrocknung
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bordcomputer
+- [ ] Teil B · BAFEP 7 · Grundstücke
+- [ ] Teil B · HAK 7 · Puddingmischungen
+- [ ] Teil B · HUM 7 · Waldführungen
+- [ ] Teil B · HTL 7 · Tunnelvortrieb
+- [ ] Teil B · BAFEP 8 · Kino
+- [ ] Teil B · HAK 8 · Scheiben für PKWs
+- [ ] Teil B · HUM 8 · Scheiben für PKWs
+- [ ] Teil B · HTL 8 · Carport
+- [ ] Teil B · HTL 8 · Attersee
+- [ ] Teil B · BAFEP 9 · Kartenhaus
+- [ ] Teil B · HAK 9 · Zinsentwicklung
+- [ ] Teil B · HUM 9 · Zinsentwicklung
+- [ ] Teil B · HTL 9 · Martinigläser
+- [ ] Teil B · HTL 9 · Förderband
+
+## BHS – Haupttermin 2021
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Zirkus
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Bäume
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Sonnenlicht und Vitamin D
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Steig- bzw. Sinkflug von Flugzeugen
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Darts
+- [ ] Teil B · BAFEP 6 · Kinderlieder
+- [ ] Teil B · HAK 6 · Möbel
+- [ ] Teil B · HUM 6 · Möbel
+- [ ] Teil B · HTL 6 · Gewächshäuser
+- [ ] Teil B · HTL 6 · Olympische Sommerspiele 2008 in Peking
+- [ ] Teil B · BAFEP 7 · Schlosspark
+- [ ] Teil B · HAK 7 · Reisebus
+- [ ] Teil B · HUM 7 · Porzellan
+- [ ] Teil B · HTL 7 · Flughafen
+- [ ] Teil B · BAFEP 8 · Ressourcen
+- [ ] Teil B · HAK 8 · Handyproduktion
+- [ ] Teil B · HUM 8 · Öffentlicher Verkehr in Wien
+- [ ] Teil B · HTL 8 · Schlosspark
+- [ ] Teil B · HTL 8 · Meerwasser und mehr Wasser
+- [ ] Teil B · HTL 9 · Zahlen können auch komplex sein
+
+## BHS – Wintertermin 2020
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Sicherheit auf dem Schulweg
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · New Horizons
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Niederschlagsmessung
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Torre de Collserola
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sauna
+- [ ] Teil B · BAFEP 6 · Streaming
+- [ ] Teil B · HAK 6 · Streaming
+- [ ] Teil B · HUM 6 · Streaming
+- [ ] Teil B · HTL 6 · Streaming
+- [ ] Teil B · BAFEP 7 · Handball
+- [ ] Teil B · HAK 7 · Wohnanlage
+- [ ] Teil B · HUM 7 · Wohnanlage
+- [ ] Teil B · HTL 7 · Zirbenkugel-Wassergefäße
+- [ ] Teil B · HTL 7 · Kondensator
+- [ ] Teil B · BAFEP 8 · Würfelspaß
+- [ ] Teil B · HAK 8 · Scharniere
+- [ ] Teil B · HUM 8 · Scharniere
+- [ ] Teil B · HTL 8 · Grünbrücken
+- [ ] Teil B · HTL 8 · BMX-Bahn
+- [ ] Teil B · BAFEP 9 · Asymmetrisches Satteldach
+- [ ] Teil B · HTL 9 · Asymmetrisches Satteldach
+
+## BHS – Herbsttermin 2020
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrscheine
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Rund um die Heizung
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kühe auf der Weide
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Winterliche Fahrbahnverhältnisse im Straßenverkehr
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Pfl anzenwachstum
+- [ ] Teil B · BAFEP 6 · Schlafdauer
+- [ ] Teil B · HAK 6 · Seifenherstellung
+- [ ] Teil B · HUM 6 · Strandbar
+- [ ] Teil B · HTL 6 · Schlafdauer
+- [ ] Teil B · BAFEP 7 · Münzen
+- [ ] Teil B · HAK 7 · Obsthändler
+- [ ] Teil B · HUM 7 · Obsthändler
+- [ ] Teil B · HTL 7 · Wagenheber
+- [ ] Teil B · BAFEP 8 · Fitnessgymnastik
+- [ ] Teil B · HAK 8 · Produktion von CD-Rohlingen und DVD-Rohlingen
+- [ ] Teil B · HUM 8 · Produktion von CD-Rohlingen und DVD-Rohlingen
+- [ ] Teil B · HTL 8 · Grundstück am See
+- [ ] Teil B · HTL 8 · Elektromagnetische Strahlung
+- [ ] Teil B · HTL 9 · Obstfliegenfalle
+
+## BHS – Haupttermin 2020
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Eiffelturm
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fressverhalten von Furchenwalen
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kochzeit von Eiern
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Standseilbahnen
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Psi-Tests
+- [ ] Teil B · BAFEP 6 · Weihnachtsmarkt
+- [ ] Teil B · HAK 6 · Sozialausgaben
+- [ ] Teil B · HUM 6 · Sozialausgaben
+- [ ] Teil B · HTL 6 · Blumentopf
+- [ ] Teil B · BAFEP 7 · Stand­up­Paddling
+- [ ] Teil B · HAK 7 · Fruchtsaftproduktion
+- [ ] Teil B · HUM 7 · Fruchtsaftproduktion
+- [ ] Teil B · HTL 7 · W-LAN
+- [ ] Teil B · HTL 7 · Bitterfelder Bogen
+- [ ] Teil B · BAFEP 8 · Sozialausgaben
+- [ ] Teil B · HAK 8 · Parkgarage
+- [ ] Teil B · HUM 8 · Lagerhalle
+- [ ] Teil B · HTL 8 · Hochstuhl für Kleinkinder
+- [ ] Teil B · HTL 8 · Limnologie
+
+## BHS – Wintertermin 2019
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Flüssigkeitsbehälter
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Lieblingsfarbe
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Wandern
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Entwicklung von Katzen und Hunden
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumhaus
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kontrolle der Geschwindigkeit
+- [ ] Teil B · BAFEP 7 · Roborowski-Zwerghamster
+- [ ] Teil B · HAK 7 · Käseproduktion
+- [ ] Teil B · HUM 7 · Käseproduktion
+- [ ] Teil B · HTL 7 · Wasserski-Wettbewerb
+- [ ] Teil B · BAFEP 8 · Regenschirm
+- [ ] Teil B · HAK 8 · Kredit und Sparbuch
+- [ ] Teil B · HUM 8 · Kredit und Sparbuch
+- [ ] Teil B · HTL 8 · Straßenbahn
+- [ ] Teil B · BAFEP 9 · Straßenbahn
+- [ ] Teil B · HAK 9 · Kfz-Bestand
+- [ ] Teil B · HUM 9 · Kfz-Bestand
+- [ ] Teil B · HTL 9 · Kunstvolle Becher
+- [ ] Teil B · BAFEP 10 · Kfz-Bestand
+- [ ] Teil B · HTL 10 · Kfz-Bestand
+- [ ] Teil B · HTL 10 · Wasseräquivalent einer Schneedecke
+
+## BHS – Herbsttermin 2019
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Mathematik-Olympiade
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Der Pauliberg
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pelletsheizung
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gewitter
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Luftverschmutzung
+- [ ] Teil B · BAFEP 6 · Skulptur
+- [ ] Teil B · HAK 6 · Autokauf
+- [ ] Teil B · HUM 6 · Autokauf
+- [ ] Teil B · HTL 6 · Auf dem Laufband
+- [ ] Teil B · BAFEP 7 · Navigationsgeräte
+- [ ] Teil B · HAK 7 · Zweistufi ge Produktionsprozesse
+- [ ] Teil B · HUM 7 · Fahrräder
+- [ ] Teil B · HTL 7 · Ausstellungshalle
+- [ ] Teil B · BAFEP 8 · Brücken zwischen Gebäuden
+- [ ] Teil B · HAK 8 · Zeitschriften
+- [ ] Teil B · HUM 8 · Zeitschriften
+- [ ] Teil B · HTL 8 · Brücken zwischen Gebäuden
+- [ ] Teil B · HTL 8 · Champagner
+- [ ] Teil B · BAFEP 9 · Internet
+
+## BHS – Haupttermin 2019
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Die Adria-Wien-Pipeline
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Vitamin C
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Glücksspiel
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Bahnverkehr in Österreich
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenaufgang
+- [ ] Teil B · BAFEP 6 · Lauftraining
+- [ ] Teil B · HAK 6 · Betonrohre
+- [ ] Teil B · HUM 6 · Betonrohre
+- [ ] Teil B · HTL 6 · Gastwirtschaft
+- [ ] Teil B · BAFEP 7 · Boule
+- [ ] Teil B · HAK 7 · Küchenkauf
+- [ ] Teil B · HUM 7 · Küchenkauf
+- [ ] Teil B · HTL 7 · Boule
+- [ ] Teil B · HTL 7 · Wein
+- [ ] Teil B · BAFEP 8 · Studienabschlüsse
+- [ ] Teil B · HAK 8 · Speiseeis
+- [ ] Teil B · HUM 8 · Alkoholfreie Cocktails
+- [ ] Teil B · HTL 8 · Hängematten
+- [ ] Teil B · HTL 8 · Blutdruck
+- [ ] Teil B · BAFEP 9 · Bahnsteige
+- [ ] Teil B · HTL 9 · Bahnsteige
+
+## BHS – Wintertermin 2018
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Treppenlift
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kurvenfahrt
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Münzen
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Scheunentor
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Medikamentenabbau
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Statistische Verteilung der Körpermassen von 12-Jährigen
+- [ ] Teil B · BAFEP 7 · Bastelarbeit im Kindergarten
+- [ ] Teil B · HAK 7 · Werbung
+- [ ] Teil B · HUM 7 · Werbung
+- [ ] Teil B · HTL 7 · Werbung
+- [ ] Teil B · BAFEP 8 · Puppenrutsche
+- [ ] Teil B · HAK 8 · Ansparplan
+- [ ] Teil B · HUM 8 · Ansparplan
+- [ ] Teil B · HTL 8 · Flugbahn und Bewegungsgleichung
+- [ ] Teil B · BAFEP 9 · Tauchgang
+- [ ] Teil B · HAK 9 · Verkehrsbetriebe
+- [ ] Teil B · HUM 9 · Verkehrsbetriebe
+- [ ] Teil B · HTL 9 · Tauchgang
+- [ ] Teil B · HTL 9 · Sinusfunktionen
+- [ ] Teil B · BAFEP 10 · Staudamm
+- [ ] Teil B · HTL 10 · Staudamm
+
+## BHS – Herbsttermin 2018
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Pauschalreisen
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kugelstoßen
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Impfen und Auffrischen
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Eisenbahn
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Stausee
+- [ ] Teil B · BAFEP 6 · Qualitätstest bei Objektiven
+- [ ] Teil B · HAK 6 · Erbschaft
+- [ ] Teil B · HUM 6 · Erbschaft
+- [ ] Teil B · HTL 6 · Qualitätstest bei Objektiven
+- [ ] Teil B · BAFEP 7 · Schokoriegel
+- [ ] Teil B · HAK 7 · Kaffeeautomat
+- [ ] Teil B · HUM 7 · Marmelade
+- [ ] Teil B · HTL 7 · Motorbootrennen
+- [ ] Teil B · HTL 7 · Energieverbrauch
+- [ ] Teil B · BAFEP 8 · Papierflieger
+- [ ] Teil B · HAK 8 · Mixer
+- [ ] Teil B · HUM 8 · Mixer
+- [ ] Teil B · HTL 8 · Papierflieger
+- [ ] Teil B · HTL 8 · Gebäudetechnik
+
+## BHS – Haupttermin 2018
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fallschirmsprung
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Altenpflege
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Die Genussformel
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Pizzalieferdienst
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wahlmöglichkeiten beim Fliegen
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Flussläufe und Pegelstände
+- [ ] Teil B · BAFEP 7 · Abrissbirnen
+- [ ] Teil B · HAK 7 · Smartphones
+- [ ] Teil B · HUM 7 · Smartphones
+- [ ] Teil B · HTL 7 · Abrissbirnen
+- [ ] Teil B · HTL 7 · Wings for Life World Run
+- [ ] Teil B · BAFEP 8 · Höhe der Wolkenuntergrenze
+- [ ] Teil B · HAK 8 · Rohrproduktion
+- [ ] Teil B · HUM 8 · Rohrproduktion
+- [ ] Teil B · HTL 8 · Sternbild Großer Wagen
+- [ ] Teil B · BAFEP 9 · Würfel
+- [ ] Teil B · HAK 9 · Hotelerweiterung
+- [ ] Teil B · HUM 9 · Baugrundstücke
+- [ ] Teil B · HTL 9 · Durchmesser einer Stahlwelle
+- [ ] Teil B · HTL 9 · Bewegung eines Bootes
+- [ ] Teil B · BAFEP 10 · Wiener Öffis
+- [ ] Teil B · HTL 10 · Smartphones
+
+## BHS – Wintertermin 2017
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Internet
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Erfassen der Geschwindigkeit
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bevölkerungsentwicklung
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Fußball
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Genfer See
+- [ ] Teil B · BAFEP 6 · Fundamentale Wechselwirkungen
+- [ ] Teil B · HAK 6 · Lackproduktion
+- [ ] Teil B · HUM 6 · Lackproduktion
+- [ ] Teil B · HTL 6 · Widerstandstemperatursensoren
+- [ ] Teil B · BAFEP 7 · Baumkronenpfad
+- [ ] Teil B · HAK 7 · Epidemie
+- [ ] Teil B · HUM 7 · Epidemie
+- [ ] Teil B · HTL 7 · Federpendel
+- [ ] Teil B · BAFEP 8 · Epidemie
+- [ ] Teil B · HAK 8 · Liftgesellschaft
+- [ ] Teil B · HUM 8 · Liftgesellschaft
+- [ ] Teil B · HTL 8 · Ausbreitung von Licht
+- [ ] Teil B · BAFEP 9 · Sitzreihen
+- [ ] Teil B · HAK 9 · Verzinsung
+- [ ] Teil B · HUM 9 · Verzinsung
+- [ ] Teil B · HTL 9 · Elektrische Bauteile
+
+## BHS – Herbsttermin 2017
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Wellness
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Wechselkurse
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Äpfel
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Unter Wasser
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Maibaum aufstellen
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Buchsbäume
+- [ ] Teil B · BAFEP 7 · Wohnungen
+- [ ] Teil B · HAK 7 · Wohnungen
+- [ ] Teil B · HUM 7 · Wohnungen
+- [ ] Teil B · HTL 7 · Servomotor
+- [ ] Teil B · BAFEP 8 · Rolltreppen
+- [ ] Teil B · HAK 8 · Grenzkosten und Grenzerlös
+- [ ] Teil B · HUM 8 · Grenzkosten und Grenzerlös
+- [ ] Teil B · HTL 8 · Bügeleisen
+- [ ] Teil B · HTL 8 · Bewegte elektrische Ladungen
+- [ ] Teil B · BAFEP 9 · Buntes Spielzeug
+- [ ] Teil B · HAK 9 · Pensionsvorsorge
+- [ ] Teil B · HUM 9 · Buntes Spielzeug
+- [ ] Teil B · HTL 9 · Sport und Gesundheit
+- [ ] Teil B · BAFEP 10 · Deiche an der Nordseeküste
+- [ ] Teil B · HUM 10 · Pensionsvorsorge
+- [ ] Teil B · HTL 10 · Rolltreppen
+- [ ] Teil B · HTL 10 · Ebbe und Flut
+
+## BHS – Haupttermin 2017
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Vergnügungspark
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fußballspielen im Park
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Medikamentenabbau
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Rohmilchproduktion
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee
+- [ ] Teil B · BAFEP 6 · Weinbau
+- [ ] Teil B · HAK 6 · Spam
+- [ ] Teil B · HUM 6 · Catering
+- [ ] Teil B · HTL 6 · Bodenunebenheiten
+- [ ] Teil B · BAFEP 7 · Straßenbau
+- [ ] Teil B · HAK 7 · Lampenproduktion
+- [ ] Teil B · HUM 7 · Lampenproduktion
+- [ ] Teil B · HTL 7 · Weinbau
+- [ ] Teil B · HTL 7 · Dreieckspannung
+- [ ] Teil B · BAFEP 8 · Lego
+- [ ] Teil B · HAK 8 · Seegrundstück
+- [ ] Teil B · HUM 8 · Seegrundstück
+- [ ] Teil B · HTL 8 · Prismen und Linsen
+- [ ] Teil B · HTL 9 · Leistungsdiagnostik im Sport
+- [ ] Teil B · HTL 9 · Sinkende Kugeln
+
+## BHS – Wintertermin 2016
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Körpergröße
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Vernetzte Welt
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Skatepark
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Windräder
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Hausbau
+- [ ] Teil B · BAFEP 6 · Fairtrade
+- [ ] Teil B · HAK 6 · Fairtrade
+- [ ] Teil B · HUM 6 · Fairtrade
+- [ ] Teil B · HTL 6 · Flugbahnen
+- [ ] Teil B · BAFEP 7 · Snowboard
+- [ ] Teil B · HAK 7 · Druckmaschine
+- [ ] Teil B · HUM 7 · Fruchtsäfte
+- [ ] Teil B · HTL 7 · Seile
+- [ ] Teil B · HTL 7 · Widerstände
+- [ ] Teil B · BAFEP 8 · Silvesterlauf
+- [ ] Teil B · HAK 8 · Kunst und Kaffee
+- [ ] Teil B · HUM 8 · Kunst und Kaffee
+- [ ] Teil B · HTL 8 · Snowboard
+- [ ] Teil B · HTL 8 · Kalt – warm
+- [ ] Teil B · BAFEP 9 · Bienenwaben
+
+## BHS – Herbsttermin 2016
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Brennofen
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Baseball
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Riesen-Pizza
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Teilchenbeschleuniger
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Marathon
+- [ ] Teil B · BAFEP 6 · Lieblingsspielformen
+- [ ] Teil B · HAK 6 · Ansparpläne
+- [ ] Teil B · HUM 6 · Ansparpläne
+- [ ] Teil B · HTL 6 · Waschmittel
+- [ ] Teil B · HTL 6 · Lichtwellenleiter
+- [ ] Teil B · BAFEP 7 · Angry Birds
+- [ ] Teil B · HAK 7 · Kreativ-Workshop
+- [ ] Teil B · HUM 7 · Kreativ-Workshop
+- [ ] Teil B · HTL 7 · Angry Birds
+- [ ] Teil B · BAFEP 8 · Statuen und Skulpturen
+- [ ] Teil B · HAK 8 · Taxi
+- [ ] Teil B · HUM 8 · Blutgruppen
+- [ ] Teil B · HTL 8 · Statuen und Skulpturen
+- [ ] Teil B · HTL 8 · Skispringen
+- [ ] Teil B · BAFEP 9 · Blutgruppen
+- [ ] Teil B · HAK 9 · Konten
+
+## BHS – Haupttermin 2016
+
+- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gondelbahn auf den Untersberg
+- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Klimawandel und Ozon
+- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Section-Control
+- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Blutkreislauf
+- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Batterien
+- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Am Fluss
+- [ ] Teil B · BAFEP 7 · Größe von Mädchen
+- [ ] Teil B · HAK 7 · Sportartikel
+- [ ] Teil B · HUM 7 · Sportartikel
+- [ ] Teil B · HTL 7 · Grußkarte
+- [ ] Teil B · HTL 7 · Förderbänder
+- [ ] Teil B · BAFEP 8 · Gummibärchen ziehen
+- [ ] Teil B · HAK 8 · Renovierungskredit
+- [ ] Teil B · HUM 8 · Renovierungskredit
+- [ ] Teil B · HTL 8 · LKW-Test
+- [ ] Teil B · HTL 8 · Atemvolumen
+- [ ] Teil B · BAFEP 9 · Brieftauben
+- [ ] Teil B · HAK 9 · Staatseinnahmen und -ausgaben
+- [ ] Teil B · HUM 9 · Gürtelproduktion
+- [ ] Teil B · HTL 9 · Abbau von Arzneimitteln
+- [ ] Teil B · HTL 9 · Kondensatoren
+- [ ] Teil B · BAFEP 10 · WhatsApp
+- [ ] Teil B · HTL 10 · Fertigbetonelement mit dreieckiger Grundfläche
+
+## BHS – Herbsttermin 2015
+
+- [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Vergnügungspark
+- [ ] Teil A · BAFEP 2/HAK 2/HTL 2 · Luftdruck – Höhenformel
+- [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken
+- [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis
+- [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage
+- [ ] Teil B · BAFEP 6 · Segeln
+- [ ] Teil B · HAK 6 · Leihwagen
+- [ ] Teil B · HTL 6 · Stromversorgung einer Baustelle
+- [ ] Teil B · HTL 6 · Riesenräder
+- [ ] Teil B · BAFEP 7 · Schwangerschaft
+- [ ] Teil B · HAK 7 · Kosten
+- [ ] Teil B · HTL 7 · Länge eines Werkstücks
+- [ ] Teil B · BAFEP 8 · Minigolf
+- [ ] Teil B · HAK 8 · Produktionserweiterung
+- [ ] Teil B · HTL 8 · Wassergefäße
+- [ ] Teil B · HTL 8 · Periodische Spannungen
+- [ ] Teil B · HTL 9 · Förderband
+
+## BHS – Haupttermin 2015
+
+- [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Farbenfrohe Gummibären
+- [ ] Teil A · BAFEP 2/HAK 2/HTL 2 · Ganzkörperhyperthermie
+- [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Halbwertszeit des Wissens
+- [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold
+- [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm
+- [ ] Teil A · BAFEP 6 · Lernen
+- [ ] Teil A · HAK 6 · Kredit für einen Wohnungskauf
+- [ ] Teil A · HTL 6 · Schadstoffausbreitung
+- [ ] Teil A · BAFEP 7 · Brettspiele
+- [ ] Teil A · HAK 7 · E-Reader
+- [ ] Teil A · HTL 7 · Kransteuerung
+- [ ] Teil A · HTL 7 · Bakterienkultur
+- [ ] Teil A · BAFEP 8 · Füllstandmessung
+- [ ] Teil A · HAK 8 · Papierproduzent
+- [ ] Teil A · HTL 8 · Rohrleitungen
+- [ ] Teil A · HTL 8 · Thermistor
+- [ ] Teil A · BAFEP 9 · Flächeninhalt eines Parallelogramms
+
+## BHS – Haupttermin 2014
+
+- [ ] Teil A · HAK 1 · Die Übungsfirma einer Tourismusschule möchte selbstgemischtes Studente
+- [ ] Teil A · HAK 2 · Ein Hotel muss zusätzlich zur „normalen“ Treppe eine Rampe für Rollstü
+- [ ] Teil A · HAK 3 · Der Body-Mass-Index (BMI) ist eine Maßzahl für die Bewertung der Masse
+- [ ] Teil A · HAK 4 · In den USA gibt es eine Grillenart, die ihre Zirp-Rate abhängig von de
+- [ ] Teil A · HAK 5 · Bei einem Zwischenfall in einem Kernkraftwerk wurden in der näheren Um
+- [ ] Teil B · HAK 6 · Die Marketingabteilung einer Handelskette möchte wissen, ob ihre Werbe
+- [ ] Teil B · HAK 7 · a) In der Marketingabteilung eines Zahnpastaproduzenten stellt man fes
+- [ ] Teil B · HAK 8 · Ein Unternehmen will einen Lieferwagen anschaffen.
+
+## AHS – Herbsttermin 2026
+
+- [ ] Teil 1 · T1 1 · Orangensaft
+- [ ] Teil 1 · T1 2 · Spiegeln
+- [ ] Teil 1 · T1 3 · Vektoren im Raum
+- [ ] Teil 1 · T1 4 · Normalvektor
+- [ ] Teil 1 · T1 5 · Dreiecke
+- [ ] Teil 1 · T1 6 · Sinus im Einheitskreis
+- [ ] Teil 1 · T1 7 · Eigenschaften von Funktionen
+- [ ] Teil 1 · T1 8 · Lineare Funktion
+- [ ] Teil 1 · T1 9 · Potenzfunktionen
+- [ ] Teil 1 · T1 10 · Bakterienkulturen
+- [ ] Teil 1 · T1 11 · Kapital
+- [ ] Teil 1 · T1 12 · Halbwertszeit
+- [ ] Teil 1 · T1 13 · Absolute und relative Änderung
+- [ ] Teil 1 · T1 14 · Wassertemperatur
+- [ ] Teil 1 · T1 15 · Wert einer Stammfunktion
+- [ ] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion
+- [ ] Teil 1 · T1 17 · Verlauf von Graphen
+- [ ] Teil 1 · T1 18 · Baumwachstum
+- [ ] Teil 1 · T1 19 · Wahl
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Ereignis und Gegenereignis
+- [ ] Teil 1 · T1 22 · Lotterie
+- [ ] Teil 1 · T1 23 · Glücksspiel
+- [ ] Teil 1 · T1 24 · Farbfehlsichtigkeit
+- [ ] Teil 2 · T1 25 · Eier und Hühner
+- [ ] Teil 2 · T1 26 · Gitarre
+- [ ] Teil 2 · T1 27 · Zielscheibe
+- [ ] Teil 2 · T1 28 · Neusiedler See
+
+## AHS – Haupttermin 2026
+
+- [ ] Teil 1 · T1 1 · Zahlen und deren Eigenschaften
+- [ ] Teil 1 · T1 2 · Punkt auf einer Geraden
+- [ ] Teil 1 · T1 3 · Fruchtsäfte
+- [ ] Teil 1 · T1 4 · Addition von Vektoren
+- [ ] Teil 1 · T1 5 · Parallele Geraden
+- [ ] Teil 1 · T1 6 · Sinuswert eines Winkels
+- [ ] Teil 1 · T1 7 · Orangensaft
+- [ ] Teil 1 · T1 8 · Geschwindigkeit eines Körpers
+- [ ] Teil 1 · T1 9 · Lineare Funktion
+- [ ] Teil 1 · T1 10 · Potenzfunktion
+- [ ] Teil 1 · T1 11 · Indirekte Proportionalität
+- [ ] Teil 1 · T1 12 · Bakterienpopulation
+- [ ] Teil 1 · T1 13 · Radfahren
+- [ ] Teil 1 · T1 14 · Differenzen- und Differenzialquotient
+- [ ] Teil 1 · T1 15 · Autofahrt
+- [ ] Teil 1 · T1 16 · Rennwagen
+- [ ] Teil 1 · T1 17 · Näherung eines bestimmten Integrals
+- [ ] Teil 1 · T1 18 · Bestimmtes Integral
+- [ ] Teil 1 · T1 19 · Gartenprodukte
+- [ ] Teil 1 · T1 20 · Falsche Alarme
+- [ ] Teil 1 · T1 21 · Änderung einer Datenliste
+- [ ] Teil 1 · T1 22 · Wahlumfrage
+- [ ] Teil 1 · T1 23 · Spielwürfel
+- [ ] Teil 1 · T1 24 · Binomialverteilung
+- [x] Teil 2 · T1 25 · Golf → `am-ahs2-golf`
+- [x] Teil 2 · T1 26 · Blobbing → `am-ahs2-blobbing`
+- [x] Teil 2 · T1 27 · Freizeitpark → `am-ahs2-freizeitpark-riesenrad`
+- [x] Teil 2 · T1 28 · Pistazien → `am-ahs2-pistazien`
+
+## AHS – Wintertermin 2025
+
+- [ ] Teil 1 · T1 1 · Zahlenmengen
+- [ ] Teil 1 · T1 2 · Küchenaktion
+- [ ] Teil 1 · T1 3 · Lineares Gleichungssystem mit unendlich vielen Lösungen
+- [ ] Teil 1 · T1 4 · Vektoren in der Ebene
+- [ ] Teil 1 · T1 5 · Lagebeziehung von Geraden
+- [ ] Teil 1 · T1 6 · Sendemast
+- [ ] Teil 1 · T1 7 · Längenausdehnung
+- [ ] Teil 1 · T1 8 · Kostenfunktion
+- [ ] Teil 1 · T1 9 · Erdgas
+- [ ] Teil 1 · T1 10 · Weintank
+- [ ] Teil 1 · T1 11 · Wirkstoff
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · Differenzen- und Differenzialquotient
+- [ ] Teil 1 · T1 14 · Temperaturverlauf
+- [ ] Teil 1 · T1 15 · Stammfunktion
+- [ ] Teil 1 · T1 16 · Ableitungen
+- [ ] Teil 1 · T1 17 · Abschätzung eines bestimmten Integrals
+- [ ] Teil 1 · T1 18 · Zurückgelegter Weg
+- [ ] Teil 1 · T1 19 · Körpergröße
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Vogelzählung
+- [ ] Teil 1 · T1 22 · Brettspiel
+- [ ] Teil 1 · T1 23 · Glücksrad
+- [ ] Teil 1 · T1 24 · Wahrscheinlichkeitsverteilungen
+- [ ] Teil 2 · T1 25 · Hallenbad
+- [ ] Teil 2 · T1 26 · Polynomfunktionen dritten Grades
+- [ ] Teil 2 · T1 27 · Siebenkampf der Frauen
+- [ ] Teil 2 · T1 28 · Bevölkerungsentwicklung der USA
+
+## AHS – Herbsttermin 2025
+
+- [ ] Teil 1 · T1 1 · Definitionsmengen von Termen
+- [ ] Teil 1 · T1 2 · Preisreduktion
+- [ ] Teil 1 · T1 3 · Quadratische Gleichungen
+- [ ] Teil 1 · T1 4 · Quader
+- [ ] Teil 1 · T1 5 · Einzeichnen eines Vektors
+- [ ] Teil 1 · T1 6 · Bewegung eines Objekts
+- [ ] Teil 1 · T1 7 · Temperaturverlauf
+- [ ] Teil 1 · T1 8 · Umfang eines Rechtecks
+- [ ] Teil 1 · T1 9 · Direkte Proportionalität
+- [ ] Teil 1 · T1 10 · Höhe eines Körpers über dem Boden
+- [ ] Teil 1 · T1 11 · Potenzfunktion
+- [ ] Teil 1 · T1 12 · Polynomfunktion vom Grad n
+- [ ] Teil 1 · T1 13 · Wassertank
+- [ ] Teil 1 · T1 14 · Zurückgelegter Weg
+- [ ] Teil 1 · T1 15 · Ableitungsfunktionen
+- [ ] Teil 1 · T1 16 · Funktion und Stammfunktion
+- [ ] Teil 1 · T1 17 · Größter Funktionswert in einem Intervall
+- [ ] Teil 1 · T1 18 · Bestimmtes Integral
+- [ ] Teil 1 · T1 19 · Studium
+- [ ] Teil 1 · T1 20 · Diagramme
+- [ ] Teil 1 · T1 21 · Median
+- [ ] Teil 1 · T1 22 · Wahlpflichtgegenstände
+- [ ] Teil 1 · T1 23 · Erwartungswert
+- [ ] Teil 1 · T1 24 · Elektrobauteile
+- [ ] Teil 2 · T1 25 · Autokauf
+- [ ] Teil 2 · T1 26 · Wasserflöhe
+- [ ] Teil 2 · T1 27 · Seegrundstück
+- [ ] Teil 2 · T1 28 · Spielwürfel
+
+## AHS – Haupttermin 2025
+
+- [ ] Teil 1 · T1 1 · Terme
+- [ ] Teil 1 · T1 2 · Definitionsmenge
+- [ ] Teil 1 · T1 3 · Gleichung mit Parameter
+- [ ] Teil 1 · T1 4 · Punkte auf einer Geraden
+- [ ] Teil 1 · T1 5 · Normalvektor einer Geraden
+- [ ] Teil 1 · T1 6 · Gang
+- [ ] Teil 1 · T1 7 · Lohnsteuer
+- [ ] Teil 1 · T1 8 · Lineare Funktion
+- [ ] Teil 1 · T1 9 · Zuordnungen
+- [ ] Teil 1 · T1 10 · Argument einer quadratischen Funktion
+- [ ] Teil 1 · T1 11 · Exponentialfunktion
+- [ ] Teil 1 · T1 12 · Allgemeine Sinusfunktionen
+- [ ] Teil 1 · T1 13 · Regeln des Differenzierens
+- [ ] Teil 1 · T1 14 · Geschwindigkeit und Beschleunigung
+- [ ] Teil 1 · T1 15 · Polynomfunktion dritten Grades
+- [ ] Teil 1 · T1 16 · Abschätzung eines bestimmten Integrals
+- [ ] Teil 1 · T1 17 · Bestimmtes Integral
+- [ ] Teil 1 · T1 18 · Beschleunigungsphase
+- [ ] Teil 1 · T1 19 · Geschwister
+- [ ] Teil 1 · T1 20 · Tageshöchsttemperaturen
+- [ ] Teil 1 · T1 21 · Arithmetisches Mittel
+- [ ] Teil 1 · T1 22 · Würfel
+- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen
+- [ ] Teil 1 · T1 24 · Versuchsreihe
+- [ ] Teil 2 · T1 25 · Garten
+- [ ] Teil 2 · T1 26 · Wirkstoffe
+- [ ] Teil 2 · T1 27 · Mount-Everest-Marathon
+- [ ] Teil 2 · T1 28 · Schokolade
+
+## AHS – Wintertermin 2024
+
+- [ ] Teil 1 · T1 1 · Zahlenmengen
+- [ ] Teil 1 · T1 2 · Kasten kippen
+- [ ] Teil 1 · T1 3 · Vektoren im Drehzylinder
+- [ ] Teil 1 · T1 4 · Koordinaten zweier Punkte
+- [ ] Teil 1 · T1 5 · Geradengleichungen
+- [ ] Teil 1 · T1 6 · Hochstein
+- [ ] Teil 1 · T1 7 · Leistung von Windkraftanlagen
+- [ ] Teil 1 · T1 8 · Eigenschaften von Funktionen
+- [ ] Teil 1 · T1 9 · Eigenschaften linearer Funktionen
+- [ ] Teil 1 · T1 10 · Nullstellen und Extremstellen von Polynomfunktionen
+- [ ] Teil 1 · T1 11 · Anzahl an Brutpaaren
+- [ ] Teil 1 · T1 12 · Parameter einer Winkelfunktion
+- [ ] Teil 1 · T1 13 · Kontostand
+- [ ] Teil 1 · T1 14 · Differenzenquotient
+- [ ] Teil 1 · T1 15 · Differenzieren
+- [ ] Teil 1 · T1 16 · Ableitungsfunktion und Stammfunktion
+- [ ] Teil 1 · T1 17 · Ableitungsfunktion
+- [ ] Teil 1 · T1 18 · Zeichnen eines Funktionsgraphen
+- [ ] Teil 1 · T1 19 · Produktbeurteilung
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Pizzatemperatur
+- [ ] Teil 1 · T1 22 · Lieblingslied
+- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
+- [ ] Teil 1 · T1 24 · Medikament
+- [ ] Teil 2 · T1 25 · Heizen mit Erdgas
+- [ ] Teil 2 · T1 26 · E-Bikes
+- [ ] Teil 2 · T1 27 · Bauernhöfe in Österreich
+- [ ] Teil 2 · T1 28 · Hotel
+
+## AHS – Herbsttermin 2024
+
+- [ ] Teil 1 · T1 1 · Wissen über Zahlenmengen
+- [ ] Teil 1 · T1 2 · Kugelvolumen
+- [ ] Teil 1 · T1 3 · Sprachreise
+- [ ] Teil 1 · T1 4 · Vektoren in ℝ3
+- [ ] Teil 1 · T1 5 · Wegbeschreibung
+- [ ] Teil 1 · T1 6 · Sinus und Cosinus
+- [ ] Teil 1 · T1 7 · Gewinn
+- [ ] Teil 1 · T1 8 · Parameter einer linearen Funktion
+- [ ] Teil 1 · T1 9 · Wassermenge in einem Swimmingpool
+- [ ] Teil 1 · T1 10 · Sauerstoff
+- [ ] Teil 1 · T1 11 · Gammastrahlung
+- [ ] Teil 1 · T1 12 · Periodenlängen
+- [ ] Teil 1 · T1 13 · Preisunterschied
+- [ ] Teil 1 · T1 14 · Differenzen- und Differenzialquotient
+- [ ] Teil 1 · T1 15 · Funktionswerte einer Stammfunktion
+- [ ] Teil 1 · T1 16 · Ableitungen zweier Funktionen
+- [ ] Teil 1 · T1 17 · Bestimmtes Integral
+- [ ] Teil 1 · T1 18 · Geometrische Deutung der Summenregel
+- [ ] Teil 1 · T1 19 · Mailadressen
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Fußballmannschaft
+- [ ] Teil 1 · T1 22 · Kugeln in einem Gefäß
+- [ ] Teil 1 · T1 23 · Erwartungswerte und Standardabweichungen
+- [ ] Teil 1 · T1 24 · Experiment
+- [ ] Teil 2 · T1 25 · Containerschiffe
+- [ ] Teil 2 · T1 26 · Slackline
+- [ ] Teil 2 · T1 27 · Tauchen im Grundlsee
+- [ ] Teil 2 · T1 28 · Hausdach
+
+## AHS – Haupttermin 2024
+
+- [ ] Teil 1 · T1 1 · Vergleich zweier Mengen
+- [ ] Teil 1 · T1 2 · Äpfel und Marillen
+- [ ] Teil 1 · T1 3 · Gleichungssystem
+- [ ] Teil 1 · T1 4 · Vektoren
+- [ ] Teil 1 · T1 5 · Parameterdarstellung einer Geraden
+- [ ] Teil 1 · T1 6 · Einheitskreis
+- [ ] Teil 1 · T1 7 · Beschleunigung
+- [ ] Teil 1 · T1 8 · Rennrad
+- [ ] Teil 1 · T1 9 · Potenzfunktion
+- [ ] Teil 1 · T1 10 · Befüllen eines Wasserbeckens
+- [ ] Teil 1 · T1 11 · Halbwertszeit
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · CO2-Emissionen
+- [ ] Teil 1 · T1 14 · Bewegung eines Radfahrers
+- [ ] Teil 1 · T1 15 · Fallschirmsprung
+- [ ] Teil 1 · T1 16 · Funktion und Stammfunktion
+- [ ] Teil 1 · T1 17 · Eigenschaften von quadratischen Funktionen
+- [ ] Teil 1 · T1 18 · Flächeninhalt zwischen zwei Funktionsgraphen
+- [ ] Teil 1 · T1 19 · Vergleich zweier Diagramme
+- [ ] Teil 1 · T1 20 · Arithmetisches Mittel
+- [ ] Teil 1 · T1 21 · Lösungszeiten für Sudoku
+- [ ] Teil 1 · T1 22 · Ziehen von Kugeln
+- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
+- [ ] Teil 1 · T1 24 · Computerspiel
+- [ ] Teil 2 · T1 25 · Bogenschießen
+- [ ] Teil 2 · T1 26 · Bungee-Jumping
+- [ ] Teil 2 · T1 27 · Taschenlampen
+- [ ] Teil 2 · T1 28 · Belastungstests
+
+## AHS – Wintertermin 2023
+
+- [ ] Teil 1 · T1 1 · Lineare Gleichung
+- [ ] Teil 1 · T1 2 · Spenden
+- [ ] Teil 1 · T1 3 · Kraft und Beschleunigung
+- [ ] Teil 1 · T1 4 · Position eines Schiffes
+- [ ] Teil 1 · T1 5 · Paralleler Vektor
+- [ ] Teil 1 · T1 6 · Segelboot
+- [ ] Teil 1 · T1 7 · Monotonie- und Krümmungsverhalten einer Polynomfunktion
+- [ ] Teil 1 · T1 8 · Swimmingpool
+- [ ] Teil 1 · T1 9 · Graph einer quadratischen Funktion
+- [ ] Teil 1 · T1 10 · Anzahl von Nullstellen, Extremstellen und Wendestellen
+- [ ] Teil 1 · T1 11 · Aufrufe eines Videos
+- [ ] Teil 1 · T1 12 · Sinusfunktionen
+- [ ] Teil 1 · T1 13 · Staffelmarathon
+- [ ] Teil 1 · T1 14 · Graph und Sekante
+- [ ] Teil 1 · T1 15 · Luftdruck
+- [ ] Teil 1 · T1 16 · Graph einer Ableitungsfunktion
+- [ ] Teil 1 · T1 17 · Polynomfunktion dritten Grades
+- [ ] Teil 1 · T1 18 · Grenzkosten und Gesamtkosten
+- [ ] Teil 1 · T1 19 · Stängel-Blatt-Diagramm
+- [ ] Teil 1 · T1 20 · Vorzeichen statistischer Kennzahlen
+- [ ] Teil 1 · T1 21 · Kopf oder Zahl
+- [ ] Teil 1 · T1 22 · Kugeln
+- [ ] Teil 1 · T1 23 · Elfmetertraining
+- [ ] Teil 1 · T1 24 · Therapie
+- [ ] Teil 2 · T1 25 · Flugreisen
+- [ ] Teil 2 · T1 26 · Passwörter
+- [ ] Teil 2 · T1 27 · Hunde in Österreich
+- [ ] Teil 2 · T1 28 · Wachstum von Tierpopulationen
+
+## AHS – Herbsttermin 2023
+
+- [ ] Teil 1 · T1 1 · Ganze Zahlen und irrationale Zahlen
+- [ ] Teil 1 · T1 2 · Taxifahrt
+- [ ] Teil 1 · T1 3 · Apfelsaft und Orangensaft
+- [ ] Teil 1 · T1 4 · Quader
+- [ ] Teil 1 · T1 5 · Vektor und Gerade
+- [ ] Teil 1 · T1 6 · Dreieck
+- [ ] Teil 1 · T1 7 · Exponentialfunktionen
+- [ ] Teil 1 · T1 8 · Beschleunigung
+- [ ] Teil 1 · T1 9 · Quadratische Funktion
+- [ ] Teil 1 · T1 10 · Anzahl der Nullstellen einer Polynomfunktion
+- [ ] Teil 1 · T1 11 · Verdoppelungszeit
+- [ ] Teil 1 · T1 12 · Periodenlänge
+- [ ] Teil 1 · T1 13 · Bitcoin
+- [ ] Teil 1 · T1 14 · Mittlere Geschwindigkeit
+- [ ] Teil 1 · T1 15 · Stammfunktion einer Sinusfunktion
+- [ ] Teil 1 · T1 16 · Wert eines bestimmten Integrals
+- [ ] Teil 1 · T1 17 · Eigenschaften einer Polynomfunktion
+- [ ] Teil 1 · T1 18 · Integral und Flächeninhalt
+- [ ] Teil 1 · T1 19 · Datenliste
+- [ ] Teil 1 · T1 20 · Geburtenzahl
+- [ ] Teil 1 · T1 21 · Glücksspiel
+- [ ] Teil 1 · T1 22 · Eissalon
+- [ ] Teil 1 · T1 23 · Wahrscheinlichkeit eines Ereignisses
+- [ ] Teil 1 · T1 24 · Qualitätssicherung
+- [ ] Teil 2 · T1 25 · Triathlon
+- [ ] Teil 2 · T1 26 · „Mensch ärgere Dich nicht“
+- [ ] Teil 2 · T1 27 · Bienenhaltung in Österreich
+- [ ] Teil 2 · T1 28 · Teich
+
+## AHS – Haupttermin 2023
+
+- [ ] Teil 1 · T1 1 · Zahlen und Zahlenmengen
+- [ ] Teil 1 · T1 2 · Flugtickets
+- [ ] Teil 1 · T1 3 · Smoothie
+- [ ] Teil 1 · T1 4 · Grafische Darstellung von Vektoren
+- [ ] Teil 1 · T1 5 · Geradengleichungen
+- [ ] Teil 1 · T1 6 · Dreieck
+- [ ] Teil 1 · T1 7 · Graph einer Polynomfunktion
+- [ ] Teil 1 · T1 8 · Länge einer Kerze
+- [ ] Teil 1 · T1 9 · Parameter einer quadratischen Funktion
+- [ ] Teil 1 · T1 10 · Nullstellen, Extremstellen und Wendestellen
+- [ ] Teil 1 · T1 11 · Jahreszinssatz
+- [ ] Teil 1 · T1 12 · Windrad
+- [ ] Teil 1 · T1 13 · Tangentensteigung
+- [ ] Teil 1 · T1 14 · Radfahrerin
+- [ ] Teil 1 · T1 15 · Produktionskosten
+- [ ] Teil 1 · T1 16 · Ableitungsfunktion
+- [ ] Teil 1 · T1 17 · Punkte auf einem Graphen
+- [ ] Teil 1 · T1 18 · Flächeninhalt
+- [ ] Teil 1 · T1 19 · Monatsgehälter
+- [ ] Teil 1 · T1 20 · Zufallsversuch
+- [ ] Teil 1 · T1 21 · Kartenspiel
+- [ ] Teil 1 · T1 22 · Bit-Kombinationen
+- [ ] Teil 1 · T1 23 · Glücksrad
+- [ ] Teil 1 · T1 24 · Binomialverteilung
+- [ ] Teil 2 · T1 25 · Schwimmbecken
+- [ ] Teil 2 · T1 26 · Fitnessuhren
+- [ ] Teil 2 · T1 27 · Sauerstoffverbrauch von Säugetieren
+- [ ] Teil 2 · T1 28 · Flugreisen
+
+## AHS – Wintertermin 2022
+
+- [ ] Teil 1 · T1 1 · Summe und Produkt zweier Zahlen
+- [ ] Teil 1 · T1 2 · Reines Wasser
+- [ ] Teil 1 · T1 3 · Vermietung
+- [ ] Teil 1 · T1 4 · Teilungspunkt einer Rechteckseite
+- [ ] Teil 1 · T1 5 · Zwei Geraden im Raum
+- [ ] Teil 1 · T1 6 · Viereck
+- [ ] Teil 1 · T1 7 · Behälter
+- [ ] Teil 1 · T1 8 · Funktionseigenschaften
+- [ ] Teil 1 · T1 9 · Fallender Ball
+- [ ] Teil 1 · T1 10 · Kosten eines Betriebs
+- [ ] Teil 1 · T1 11 · Baumhöhe
+- [ ] Teil 1 · T1 12 · Graph einer Sinusfunktion
+- [ ] Teil 1 · T1 13 · Bevölkerungsentwicklung
+- [ ] Teil 1 · T1 14 · Treibstoffverbrauch
+- [ ] Teil 1 · T1 15 · Ableitungsregeln
+- [ ] Teil 1 · T1 16 · Überholvorgang
+- [ ] Teil 1 · T1 17 · Zweite Ableitung
+- [ ] Teil 1 · T1 18 · Bestimmte Integrale
+- [ ] Teil 1 · T1 19 · Kursbesuche
+- [ ] Teil 1 · T1 20 · Erfolg und Misserfolg
+- [ ] Teil 1 · T1 21 · Münzwurf
+- [ ] Teil 1 · T1 22 · Binomialkoeffizient
+- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
+- [ ] Teil 1 · T1 24 · Glücksrad
+- [ ] Teil 2 · T1 25 · Sonnenblumen
+- [ ] Teil 2 · T1 26 · Schwimmkurs
+- [ ] Teil 2 · T1 27 · Spezielle Polynomfunktionen vierten Grades
+- [ ] Teil 2 · T1 28 · Bremsvorgänge
+
+## AHS – Herbsttermin 2022
+
+- [ ] Teil 1 · T1 1 · Zahlenmengen
+- [ ] Teil 1 · T1 2 · Museumsbesuche
+- [ ] Teil 1 · T1 3 · Schulwechsel
+- [ ] Teil 1 · T1 4 · Punkte und Vektoren
+- [ ] Teil 1 · T1 5 · Vektoren im Rechteck
+- [ ] Teil 1 · T1 6 · Normale Geraden
+- [ ] Teil 1 · T1 7 · Zentripetalkraft
+- [ ] Teil 1 · T1 8 · Funktionsgraphen
+- [ ] Teil 1 · T1 9 · Erlös und Gewinn
+- [ ] Teil 1 · T1 10 · Abfüllmaschinen
+- [ ] Teil 1 · T1 11 · Grippeerkrankungen
+- [ ] Teil 1 · T1 12 · Eigenschaften einer Sinusfunktion
+- [ ] Teil 1 · T1 13 · Relative Änderung einer Polynomfunktion
+- [ ] Teil 1 · T1 14 · Rückgang einer Population
+- [ ] Teil 1 · T1 15 · Erste Ableitung
+- [ ] Teil 1 · T1 16 · Ableitungs- und Stammfunktion
+- [ ] Teil 1 · T1 17 · Ableitungsfunktion einer Polynomfunktion dritten Grades
+- [ ] Teil 1 · T1 18 · Pilzsporen
+- [ ] Teil 1 · T1 19 · Geschwindigkeitskontrolle
+- [ ] Teil 1 · T1 20 · Schularbeitspunkte
+- [ ] Teil 1 · T1 21 · Median und arithmetisches Mittel
+- [ ] Teil 1 · T1 22 · Weihnachtsgeschenke
+- [ ] Teil 1 · T1 23 · Binomialkoeffizienten
+- [ ] Teil 1 · T1 24 · Erwartungswerte und Standardabweichungen
+- [ ] Teil 2 · T1 25 · Firmenlogos
+- [ ] Teil 2 · T1 26 · Pelletsheizung
+- [ ] Teil 2 · T1 27 · Beschleunigungstest
+- [ ] Teil 2 · T1 28 · Würfelspiel
+
+## AHS – Haupttermin 2022
+
+- [ ] Teil 1 · T1 1 · Werte von Termen
+- [ ] Teil 1 · T1 2 · Quadratische Gleichung
+- [ ] Teil 1 · T1 3 · Punkt einer Geraden
+- [ ] Teil 1 · T1 4 · Normalvektoren
+- [ ] Teil 1 · T1 5 · Berechnungen am Dreieck
+- [ ] Teil 1 · T1 6 · Intervalle
+- [ ] Teil 1 · T1 7 · Eigenschaften reeller Funktionen
+- [ ] Teil 1 · T1 8 · Lineare Funktion
+- [ ] Teil 1 · T1 9 · Indirekte Proportionalität
+- [ ] Teil 1 · T1 10 · Ungerade Funktion
+- [ ] Teil 1 · T1 11 · Halbwertszeit
+- [ ] Teil 1 · T1 12 · Töne
+- [ ] Teil 1 · T1 13 · Körpermasse eines Babys
+- [ ] Teil 1 · T1 14 · Mittlere Geschwindigkeit
+- [ ] Teil 1 · T1 15 · Regeln des Differenzierens
+- [ ] Teil 1 · T1 16 · Stammfunktion
+- [ ] Teil 1 · T1 17 · Polynomfunktion dritten Grades
+- [ ] Teil 1 · T1 18 · Gartenteich
+- [ ] Teil 1 · T1 19 · Vermögensverteilung
+- [ ] Teil 1 · T1 20 · Durchschnittseinkommen
+- [ ] Teil 1 · T1 21 · Neugeborene
+- [ ] Teil 1 · T1 22 · Sportwettbewerb
+- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen
+- [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
+- [ ] Teil 2 · T1 25 · Fahrradtour
+- [ ] Teil 2 · T1 26 · Biathlon
+- [ ] Teil 2 · T1 27 · Weltbevölkerung
+- [ ] Teil 2 · T1 28 · Vitamin C
+
+## AHS – Wintertermin 2021
+
+- [ ] Teil 1 · T1 1 · Zahlendarstellungen
+- [ ] Teil 1 · T1 2 · Bremsvorgang
+- [ ] Teil 1 · T1 3 · Parameter einer quadratischen Gleichung
+- [ ] Teil 1 · T1 4 · Gleichungssystem
+- [ ] Teil 1 · T1 5 · Punkt auf einer Geraden
+- [ ] Teil 1 · T1 6 · Treppe
+- [ ] Teil 1 · T1 7 · Wertepaare
+- [ ] Teil 1 · T1 8 · Schnittpunkte einer Geraden mit der x-Achse
+- [ ] Teil 1 · T1 9 · Flächeninhalt von Rechtecken
+- [ ] Teil 1 · T1 10 · Grad einer Polynomfunktion
+- [ ] Teil 1 · T1 11 · Körperliche Leistungsfähigkeit
+- [ ] Teil 1 · T1 12 · Bevölkerungszahl
+- [ ] Teil 1 · T1 13 · Intervallgrenze
+- [ ] Teil 1 · T1 14 · Traubensaft
+- [ ] Teil 1 · T1 15 · Zeit-Geschwindigkeit-Funktion
+- [ ] Teil 1 · T1 16 · Monotonie- und Krümmungsverhalten
+- [ ] Teil 1 · T1 17 · Bestimmtes Integral
+- [ ] Teil 1 · T1 18 · Zufluss und Abfluss
+- [ ] Teil 1 · T1 19 · Vokabeltest
+- [ ] Teil 1 · T1 20 · Ergänzung von Werten
+- [ ] Teil 1 · T1 21 · Feuerwehreinsatz
+- [ ] Teil 1 · T1 22 · Sektoren eines Glücksrads
+- [ ] Teil 1 · T1 23 · Gewinnspiel
+- [ ] Teil 1 · T1 24 · Approximation durch die Normalverteilung
+- [ ] Teil 2 · T1 25 · Krankenstände
+- [ ] Teil 2 · T1 26 · Hurrikans – tropische Wirbelstürme
+- [ ] Teil 2 · T1 27 · Auslastung von Flügen
+- [ ] Teil 2 · T1 28 · Atemstromstärke
+
+## AHS – Herbsttermin 2021
+
+- [ ] Teil 1 · T1 1 · Differenz zwischen zwei natürlichen Zahlen
+- [ ] Teil 1 · T1 2 · Quadratische Gleichung
+- [ ] Teil 1 · T1 3 · Körpergröße
+- [ ] Teil 1 · T1 4 · Würfel und Vektor
+- [ ] Teil 1 · T1 5 · Vektoren
+- [ ] Teil 1 · T1 6 · Winkel und Seiten von rechtwinkeligen Dreiecken
+- [ ] Teil 1 · T1 7 · Trikots
+- [ ] Teil 1 · T1 8 · Erlösfunktion
+- [ ] Teil 1 · T1 9 · Längenausdehnung einer Brücke
+- [ ] Teil 1 · T1 10 · Zwei quadratische Funktionen
+- [ ] Teil 1 · T1 11 · Medikament
+- [ ] Teil 1 · T1 12 · Halbwertszeit
+- [ ] Teil 1 · T1 13 · Abkühlung
+- [ ] Teil 1 · T1 14 · Differenzengleichung
+- [ ] Teil 1 · T1 15 · Ableitungsfunktion und Stammfunktion
+- [ ] Teil 1 · T1 16 · Ableitungen
+- [ ] Teil 1 · T1 17 · Benzinverbrauch bei der Fahrt auf einer Landstraße
+- [ ] Teil 1 · T1 18 · Aussagen über bestimmte Integrale
+- [ ] Teil 1 · T1 19 · Ergebnisse einer Mathematikschularbeit
+- [ ] Teil 1 · T1 20 · Veränderung von Zahlen
+- [ ] Teil 1 · T1 21 · Zweistufiges Zufallsexperiment
+- [ ] Teil 1 · T1 22 · Auswahlmöglichkeiten
+- [ ] Teil 1 · T1 23 · Kurzsichtigkeit
+- [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
+- [ ] Teil 2 · T1 25 · Maturaball
+- [ ] Teil 2 · T1 26 · Temperaturveränderungen
+- [ ] Teil 2 · T1 27 · Satelliten und ihre Umlaufbahnen
+- [ ] Teil 2 · T1 28 · Speichermedien
+
+## AHS – Haupttermin 2021
+
+- [ ] Teil 1 · T1 1 · Rationale Zahlen
+- [ ] Teil 1 · T1 2 · Kleidungsstück
+- [ ] Teil 1 · T1 3 · Schulsportwoche
+- [ ] Teil 1 · T1 4 · Parameterdarstellung von Geraden
+- [ ] Teil 1 · T1 5 · Quadrat
+- [ ] Teil 1 · T1 6 · Rampe
+- [ ] Teil 1 · T1 7 · Ideales Gas
+- [ ] Teil 1 · T1 8 · Funktionstypen
+- [ ] Teil 1 · T1 9 · Direkte Proportionalität
+- [ ] Teil 1 · T1 10 · Quadratische Funktionen
+- [ ] Teil 1 · T1 11 · Halbwertszeiten von Zerfallsprozessen
+- [ ] Teil 1 · T1 12 · Funktionsterm
+- [ ] Teil 1 · T1 13 · Diät
+- [ ] Teil 1 · T1 14 · Änderungsraten einer Polynomfunktion
+- [ ] Teil 1 · T1 15 · Karpfen
+- [ ] Teil 1 · T1 16 · Bestimmtes Integral
+- [ ] Teil 1 · T1 17 · Funktionseigenschaften
+- [ ] Teil 1 · T1 18 · Wasserzufluss
+- [ ] Teil 1 · T1 19 · Aufnahmetest
+- [ ] Teil 1 · T1 20 · Gehälter
+- [ ] Teil 1 · T1 21 · Münzwurf
+- [ ] Teil 1 · T1 22 · Wahrscheinlichkeiten einer Zufallsvariablen
+- [ ] Teil 1 · T1 23 · Rauchverhalten
+- [ ] Teil 1 · T1 24 · Korkender Wein
+- [ ] Teil 2 · T1 25 · Koffein
+- [ ] Teil 2 · T1 26 · CO2
+- [ ] Teil 2 · T1 27 · Zeit-Geschwindigkeit-Diagramm
+- [ ] Teil 2 · T1 28 · Würfelspiel
+
+## AHS – Wintertermin 2020
+
+- [ ] Teil 1 · T1 1 · Dreieck verschieben
+- [ ] Teil 1 · T1 2 · Lösung einer Gleichung
+- [ ] Teil 1 · T1 3 · Radfahrer
+- [ ] Teil 1 · T1 4 · Quadratische Gleichung
+- [ ] Teil 1 · T1 5 · Parameterdarstellung
+- [ ] Teil 1 · T1 6 · Leiter
+- [ ] Teil 1 · T1 7 · Geografi sche Breite
+- [ ] Teil 1 · T1 8 · Eigenschaften von Funktionen
+- [ ] Teil 1 · T1 9 · Verlauf des Graphen einer linearen Funktion
+- [ ] Teil 1 · T1 10 · Polynomfunktion
+- [ ] Teil 1 · T1 11 · Halbwertszeit
+- [ ] Teil 1 · T1 12 · Winkelfunktion
+- [ ] Teil 1 · T1 13 · Messung der Geschwindigkeit
+- [ ] Teil 1 · T1 14 · Experiment
+- [ ] Teil 1 · T1 15 · Wachstum einer Sonnenblume
+- [ ] Teil 1 · T1 16 · Stammfunktionen
+- [ ] Teil 1 · T1 17 · Fläche zwischen Graph und x-Achse
+- [ ] Teil 1 · T1 18 · Arbeit bei der Dehnung einer Schraubenfeder
+- [ ] Teil 1 · T1 19 · Boxplot und statistische Kennzahlen
+- [ ] Teil 1 · T1 20 · Schätzwert
+- [ ] Teil 1 · T1 21 · Wahrscheinlichkeiten
+- [ ] Teil 1 · T1 22 · Defekte Geräte
+- [ ] Teil 1 · T1 23 · Schokoladefiguren
+- [ ] Teil 1 · T1 24 · Wahlprognose
+- [ ] Teil 2 · T1 25 · Tee
+- [ ] Teil 2 · T1 26 · Erderwärmung
+- [ ] Teil 2 · T1 27 · Elektromobilität
+- [ ] Teil 2 · T1 28 · Müsliriegel
+
+## AHS – Herbsttermin 2020
+
+- [ ] Teil 1 · T1 1 · Rechenoperationen
+- [ ] Teil 1 · T1 2 · Wirkstoff
+- [ ] Teil 1 · T1 3 · Bewegung eines Körpers
+- [ ] Teil 1 · T1 4 · Vektoren
+- [ ] Teil 1 · T1 5 · Geraden in ℝ2
+- [ ] Teil 1 · T1 6 · Leiter
+- [ ] Teil 1 · T1 7 · Graph einer Polynomfunktion
+- [ ] Teil 1 · T1 8 · Futterbedarf
+- [ ] Teil 1 · T1 9 · Potenzfunktion
+- [ ] Teil 1 · T1 10 · Druck und Volumen eines idealen Gases
+- [ ] Teil 1 · T1 11 · Halbwertszeit
+- [ ] Teil 1 · T1 12 · Wechselstrom
+- [ ] Teil 1 · T1 13 · Differenzenquotient und Differenzialquotient
+- [ ] Teil 1 · T1 14 · Änderungsraten
+- [ ] Teil 1 · T1 15 · Bakterienkultur
+- [ ] Teil 1 · T1 16 · Stammfunktion
+- [ ] Teil 1 · T1 17 · Polynomfunktion
+- [ ] Teil 1 · T1 18 · Geschwindigkeitsfunktion
+- [ ] Teil 1 · T1 19 · Boxplots von Körpergrößen
+- [ ] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit
+- [ ] Teil 1 · T1 21 · Testaufgaben
+- [ ] Teil 1 · T1 22 · Binomialkoeffizient
+- [ ] Teil 1 · T1 23 · Wurf einer Münze
+- [ ] Teil 1 · T1 24 · Konfidenzintervall
+- [ ] Teil 2 · T1 25 · Solarthermie-Anlagen
+- [ ] Teil 2 · T1 26 · Benzinverbrauch
+- [ ] Teil 2 · T1 27 · Bevölkerungswachstum in Afrika
+- [ ] Teil 2 · T1 28 · Sicherheitskontrolle
+
+## AHS – Haupttermin 2020
+
+- [ ] Teil 1 · T1 1 · Zahlen und Zahlenmengen
+- [ ] Teil 1 · T1 2 · Gewinnaufteilung
+- [ ] Teil 1 · T1 3 · Delegation
+- [ ] Teil 1 · T1 4 · Himmelsrichtungen
+- [ ] Teil 1 · T1 5 · Skalierung der Koordinatenachsen
+- [ ] Teil 1 · T1 6 · Bahntrasse
+- [ ] Teil 1 · T1 7 · Kostenfunktion
+- [ ] Teil 1 · T1 8 · Zug
+- [ ] Teil 1 · T1 9 · Lineare Funktion
+- [ ] Teil 1 · T1 10 · Weinlese
+- [ ] Teil 1 · T1 11 · Anzahl von Tieren
+- [ ] Teil 1 · T1 12 · Bewegung auf einem Kreis
+- [ ] Teil 1 · T1 13 · Absolute und relative Änderung einer Funktion
+- [ ] Teil 1 · T1 14 · Ölpreis
+- [ ] Teil 1 · T1 15 · Population
+- [ ] Teil 1 · T1 16 · Wachstum einer Pflanze
+- [ ] Teil 1 · T1 17 · Kurvenverlauf
+- [ ] Teil 1 · T1 18 · Vergleich bestimmter Integrale
+- [ ] Teil 1 · T1 19 · BIP 2018
+- [ ] Teil 1 · T1 20 · Zahlenliste
+- [ ] Teil 1 · T1 21 · Lieblingsfach
+- [ ] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung
+- [ ] Teil 1 · T1 23 · Zimmerbuchung
+- [ ] Teil 1 · T1 24 · Konditionierungsexperiment
+- [ ] Teil 2 · T1 25 · Fallschirmsprung
+- [ ] Teil 2 · T1 26 · Wachstumsprozesse
+- [ ] Teil 2 · T1 27 · Quiz mit Spielbrett
+- [ ] Teil 2 · T1 28 · Ozonmessungen
+
+## AHS – Wintertermin 2019
+
+- [ ] Teil 1 · T1 1 · Äquivalente Gleichungen
+- [ ] Teil 1 · T1 2 · Verkehrsunfallstatistik
+- [ ] Teil 1 · T1 3 · Löwenrudel
+- [ ] Teil 1 · T1 4 · Quadratische Gleichung
+- [ ] Teil 1 · T1 5 · Parallele Gerade durch einen Punkt
+- [ ] Teil 1 · T1 6 · Räumliches Sehen
+- [ ] Teil 1 · T1 7 · Gewinnfunktion
+- [ ] Teil 1 · T1 8 · Funktionale Zusammenhänge
+- [ ] Teil 1 · T1 9 · Graph zeichnen
+- [ ] Teil 1 · T1 10 · Bruttogehalt und Nettogehalt
+- [ ] Teil 1 · T1 11 · Verzinsung
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · Differenzenquotient und Differenzialquotient
+- [ ] Teil 1 · T1 14 · Bewegung
+- [ ] Teil 1 · T1 15 · Konzentration eines Arzneistoffs
+- [ ] Teil 1 · T1 16 · Graphen von Ableitungsfunktionen
+- [ ] Teil 1 · T1 17 · Eigenschaften einer Polynomfunktion
+- [ ] Teil 1 · T1 18 · Bestimmte Integrale
+- [ ] Teil 1 · T1 19 · Histogramm
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Grippe in Österreich
+- [ ] Teil 1 · T1 22 · Basketball
+- [ ] Teil 1 · T1 23 · Drei Würfe mit einem Kegel
+- [ ] Teil 1 · T1 24 · Frühstück
+- [ ] Teil 2 · T1 25 · Einsatz von Antibiotika
+- [ ] Teil 2 · T1 26 · Tennis
+- [ ] Teil 2 · T1 27 · Aufzugsfahrt
+- [ ] Teil 2 · T1 28 · E-Book
+
+## AHS – Herbsttermin 2019
+
+- [ ] Teil 1 · T1 1 · Zahlenmengen
+- [ ] Teil 1 · T1 2 · Lineares Gleichungssystem
+- [ ] Teil 1 · T1 3 · Darstellung im Koordinatensystem
+- [ ] Teil 1 · T1 4 · Gleichung einer Geraden aufstellen
+- [ ] Teil 1 · T1 5 · Drehkegel
+- [ ] Teil 1 · T1 6 · Winkel mit gleichem Sinuswert
+- [ ] Teil 1 · T1 7 · Quadratische Funktion
+- [ ] Teil 1 · T1 8 · Schwingung einer Saite
+- [ ] Teil 1 · T1 9 · Kerzenhöhe
+- [ ] Teil 1 · T1 10 · Parabeln
+- [ ] Teil 1 · T1 11 · Funktion mit einer besonderen Eigenschaft
+- [ ] Teil 1 · T1 12 · Periodenlänge
+- [ ] Teil 1 · T1 13 · Differenzenquotient
+- [ ] Teil 1 · T1 14 · Ableitungsfunktion und Stammfunktion
+- [ ] Teil 1 · T1 15 · Geschwindigkeit und Beschleunigung
+- [ ] Teil 1 · T1 16 · Eigenschaften einer Polynomfunktion dritten Grades
+- [ ] Teil 1 · T1 17 · Bestimmen eines Koeffizienten
+- [ ] Teil 1 · T1 18 · Wurfhöhe eines Körpers
+- [ ] Teil 1 · T1 19 · PKW-Dichte
+- [ ] Teil 1 · T1 20 · Datenliste
+- [ ] Teil 1 · T1 21 · Ziehungswahrscheinlichkeit
+- [ ] Teil 1 · T1 22 · Spielkarten
+- [ ] Teil 1 · T1 23 · Pasch
+- [ ] Teil 1 · T1 24 · Sonntagsfrage
+- [ ] Teil 2 · T1 25 · Bremsvorgang
+- [ ] Teil 2 · T1 26 · Kostenfunktion
+- [ ] Teil 2 · T1 27 · Fibonacci-Zahlen und der Goldene Schnitt
+- [ ] Teil 2 · T1 28 · Kino
+
+## AHS – Haupttermin 2019
+
+- [ ] Teil 1 · T1 1 · Rechenoperationen
+- [ ] Teil 1 · T1 2 · Anhalteweg
+- [ ] Teil 1 · T1 3 · Ungleichungen lösen
+- [ ] Teil 1 · T1 4 · Eckpunkte eines Quaders
+- [ ] Teil 1 · T1 5 · Parameterdarstellung einer Geraden
+- [ ] Teil 1 · T1 6 · Dreieck
+- [ ] Teil 1 · T1 7 · Funktionen zuordnen
+- [ ] Teil 1 · T1 8 · Arbeitslosenrate
+- [ ] Teil 1 · T1 9 · Wasserbehälter
+- [ ] Teil 1 · T1 10 · Verlauf einer Polynomfunktion vierten Grades
+- [ ] Teil 1 · T1 11 · Wirkstoff
+- [ ] Teil 1 · T1 12 · Graphen zweier Winkelfunktionen
+- [ ] Teil 1 · T1 13 · Kriminalstatistik 2010–2011
+- [ ] Teil 1 · T1 14 · Kapitalwachstum
+- [ ] Teil 1 · T1 15 · Werte einer Ableitungsfunktion
+- [ ] Teil 1 · T1 16 · Stammfunktion
+- [ ] Teil 1 · T1 17 · Polynomfunktion
+- [ ] Teil 1 · T1 18 · Flächeninhalte
+- [ ] Teil 1 · T1 19 · Freizeitverhalten von Jugendlichen
+- [ ] Teil 1 · T1 20 · Lawinengefahr
+- [ ] Teil 1 · T1 21 · Spielwürfel
+- [ ] Teil 1 · T1 22 · Häufigkeit von Nebenwirkungen
+- [ ] Teil 1 · T1 23 · Trefferwahrscheinlichkeit
+- [ ] Teil 1 · T1 24 · Konfidenzintervall
+- [ ] Teil 2 · T1 25 · Zuverlässigkeit eines Systems
+- [ ] Teil 2 · T1 26 · Algenteppich
+- [ ] Teil 2 · T1 27 · Vornamen in Österreich
+- [ ] Teil 2 · T1 28 · Wings for Life World Run
+
+## AHS – Wintertermin 2018
+
+- [ ] Teil 1 · T1 1 · Zahlen und Zahlenmengen
+- [ ] Teil 1 · T1 2 · Darstellung von Zusammenhängen durch Gleichungen
+- [ ] Teil 1 · T1 3 · Gleichungssystem
+- [ ] Teil 1 · T1 4 · Parallele Geraden
+- [ ] Teil 1 · T1 5 · Beziehung zwischen Vektoren
+- [ ] Teil 1 · T1 6 · Viereck
+- [ ] Teil 1 · T1 7 · Eigenschaften von Funktionsgraphen
+- [ ] Teil 1 · T1 8 · Kosten und Erlös
+- [ ] Teil 1 · T1 9 · Deutung einer Gleichung
+- [ ] Teil 1 · T1 10 · Polynomfunktionen dritten Grades
+- [ ] Teil 1 · T1 11 · Dicke einer Bleiplatte
+- [ ] Teil 1 · T1 12 · Winkelfunktionen
+- [ ] Teil 1 · T1 13 · Nächtigungen in österreichischen Jugendherbergen
+- [ ] Teil 1 · T1 14 · Veränderung eines Flüssigkeitsvolumens
+- [ ] Teil 1 · T1 15 · Zusammenhang zwischen Funktion und Stammfunktionen
+- [ ] Teil 1 · T1 16 · Eigenschaften einer Polynomfunktion dritten Grades
+- [ ] Teil 1 · T1 17 · Untersumme und Obersumme
+- [ ] Teil 1 · T1 18 · Wert eines bestimmten Integrals
+- [ ] Teil 1 · T1 19 · Erwerbstätige
+- [ ] Teil 1 · T1 20 · Median von Klassenschülerzahlen
+- [ ] Teil 1 · T1 21 · Jetons
+- [ ] Teil 1 · T1 22 · Computerchips
+- [ ] Teil 1 · T1 23 · Pfandflaschen
+- [ ] Teil 1 · T1 24 · Telefonumfrage
+- [ ] Teil 2 · T2 1 · Polynomfunktion dritten Grades
+- [ ] Teil 2 · T2 2 · Kondensator
+- [ ] Teil 2 · T2 3 · Vermögensverteilung
+- [ ] Teil 2 · T2 4 · Wahlhochrechnung
+
+## AHS – Herbsttermin 2018
+
+- [ ] Teil 1 · T1 1 · Zahlenmengen
+- [ ] Teil 1 · T1 2 · Lösungsmenge einer quadratischen Gleichung
+- [ ] Teil 1 · T1 3 · Erdgasanbieter
+- [ ] Teil 1 · T1 4 · Verkaufszahlen
+- [ ] Teil 1 · T1 5 · Zur x-Achse parallele Gerade
+- [ ] Teil 1 · T1 6 · Rechtwinkeliges Dreieck
+- [ ] Teil 1 · T1 7 · Grafisches Lösen einer quadratischen Gleichung
+- [ ] Teil 1 · T1 8 · Volumen eines Drehzylinders
+- [ ] Teil 1 · T1 9 · Lineare Zusammenhänge
+- [ ] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion
+- [ ] Teil 1 · T1 11 · Exponentialfunktion
+- [ ] Teil 1 · T1 12 · Halbwertszeit
+- [ ] Teil 1 · T1 13 · Wasserstand eines Flusses
+- [ ] Teil 1 · T1 14 · Mittlere Änderungsrate
+- [ ] Teil 1 · T1 15 · Eigenschaften von Stammfunktionen
+- [ ] Teil 1 · T1 16 · Zweite Ableitung
+- [ ] Teil 1 · T1 17 · Bestimmtes Integral
+- [ ] Teil 1 · T1 18 · Beschleunigung
+- [ ] Teil 1 · T1 19 · Bruttoinlandsprodukt
+- [ ] Teil 1 · T1 20 · Änderung einer Datenliste
+- [ ] Teil 1 · T1 21 · Rot-Grün-Sehschwäche
+- [ ] Teil 1 · T1 22 · Anzahl an Möglichkeiten
+- [ ] Teil 1 · T1 23 · Binomialverteilung
+- [ ] Teil 1 · T1 24 · Konfidenzintervall verkürzen
+- [ ] Teil 2 · T2 1 · Quadratische Funktion
+- [ ] Teil 2 · T2 2 · Überlagerung von Schwingungen
+- [ ] Teil 2 · T2 3 · Lachsbestand
+- [ ] Teil 2 · T2 4 · Roulette
+
+## AHS – Haupttermin 2018
+
+- [ ] Teil 1 · T1 1 · Zusammenhang zweier Variablen
+- [ ] Teil 1 · T1 2 · Solaranlagen
+- [ ] Teil 1 · T1 3 · Lösungsfälle quadratischer Gleichungen
+- [ ] Teil 1 · T1 4 · Kräfte
+- [ ] Teil 1 · T1 5 · Rechter Winkel
+- [ ] Teil 1 · T1 6 · Sinus und Cosinus
+- [ ] Teil 1 · T1 7 · Quadratische Pyramide
+- [ ] Teil 1 · T1 8 · Radfahrer
+- [ ] Teil 1 · T1 9 · Graphen quadratischer Funktionen
+- [ ] Teil 1 · T1 10 · Polynomfunktion
+- [ ] Teil 1 · T1 11 · Zellkulturen
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · Wertschöpfung
+- [ ] Teil 1 · T1 14 · Abkühlungsprozess
+- [ ] Teil 1 · T1 15 · Kredittilgung
+- [ ] Teil 1 · T1 16 · Beziehungen zwischen Funktion, Ableitungs- und Stammfunktion
+- [ ] Teil 1 · T1 17 · Funktionsgraph
+- [ ] Teil 1 · T1 18 · Wert eines bestimmten Integrals
+- [ ] Teil 1 · T1 19 · Hausübungen und Schularbeit
+- [ ] Teil 1 · T1 20 · Spenden
+- [ ] Teil 1 · T1 21 · Gummibären
+- [ ] Teil 1 · T1 22 · Vergleich zweier Wahrscheinlichkeitsverteilungen
+- [ ] Teil 1 · T1 23 · Massenproduktion
+- [ ] Teil 1 · T1 24 · Intervallbreite von Konfidenzintervallen
+- [ ] Teil 2 · T2 1 · Eigenschaften einer Polynomfunktion dritten Grades
+- [ ] Teil 2 · T2 2 · Hopfen
+- [ ] Teil 2 · T2 3 · Abstandsmessung
+- [ ] Teil 2 · T2 4 · Bitcoin
+
+## AHS – Wintertermin 2017
+
+- [ ] Teil 1 · T1 1 · Anzahl der Personen in einem Autobus
+- [ ] Teil 1 · T1 2 · Fahrzeit von Zügen
+- [ ] Teil 1 · T1 3 · Lösungen einer quadratischen Gleichung
+- [ ] Teil 1 · T1 4 · Orthogonale Vektoren
+- [ ] Teil 1 · T1 5 · Gefälle einer Regenrinne
+- [ ] Teil 1 · T1 6 · Winkel im Einheitskreis
+- [ ] Teil 1 · T1 7 · Stefan-Boltzmann-Gesetz
+- [ ] Teil 1 · T1 8 · Schnittpunkte
+- [ ] Teil 1 · T1 9 · Steigung einer linearen Funktion
+- [ ] Teil 1 · T1 10 · Änderungsprozess
+- [ ] Teil 1 · T1 11 · Halbwertszeiten
+- [ ] Teil 1 · T1 12 · Parameter einer Sinusfunktion
+- [ ] Teil 1 · T1 13 · Radioaktiver Zerfall
+- [ ] Teil 1 · T1 14 · Ableitung
+- [ ] Teil 1 · T1 15 · Flächeninhalt
+- [ ] Teil 1 · T1 16 · Wendestelle
+- [ ] Teil 1 · T1 17 · Bestimmtes Integral
+- [ ] Teil 1 · T1 18 · Schadstoffausstoß
+- [ ] Teil 1 · T1 19 · Statistische Darstellungen
+- [ ] Teil 1 · T1 20 · Arithmetisches Mittel
+- [ ] Teil 1 · T1 21 · Prüfung
+- [ ] Teil 1 · T1 22 · Wahrscheinlichkeit
+- [ ] Teil 1 · T1 23 · Rosenstöcke
+- [ ] Teil 1 · T1 24 · Sicherheit eines Konfidenzintervalls
+- [ ] Teil 2 · T2 1 · Funktion
+- [ ] Teil 2 · T2 2 · Ansteigende Straße
+- [ ] Teil 2 · T2 3 · Human Development Index
+- [ ] Teil 2 · T2 4 · Dichtefunktion und Verteilungsfunktion
+
+## AHS – Herbsttermin 2017
+
+- [ ] Teil 1 · T1 1 · Zahlenmengen
+- [ ] Teil 1 · T1 2 · Lösungen einer quadratischen Gleichung
+- [ ] Teil 1 · T1 3 · Projektwoche
+- [ ] Teil 1 · T1 4 · Würstelstand
+- [ ] Teil 1 · T1 5 · Vektoren in der Ebene
+- [ ] Teil 1 · T1 6 · Sinkgeschwindigkeit
+- [ ] Teil 1 · T1 7 · Funktionstypen
+- [ ] Teil 1 · T1 8 · Wert eines Gegenstandes
+- [ ] Teil 1 · T1 9 · Parameter reeller Funktionen
+- [ ] Teil 1 · T1 10 · Exponentialfunktion
+- [ ] Teil 1 · T1 11 · Dicke einer Bleischicht
+- [ ] Teil 1 · T1 12 · Periodizität
+- [ ] Teil 1 · T1 13 · Angestelltengehalt
+- [ ] Teil 1 · T1 14 · Schwimmbad
+- [ ] Teil 1 · T1 15 · Sinusfunktion und Cosinusfunktion
+- [ ] Teil 1 · T1 16 · Differenzieren einer Exponentialfunktion
+- [ ] Teil 1 · T1 17 · Zeit-Weg-Funktion
+- [ ] Teil 1 · T1 18 · Flächeninhaltsberechnung
+- [ ] Teil 1 · T1 19 · Stängel-Blatt-Diagramme
+- [ ] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit
+- [ ] Teil 1 · T1 21 · Mensch ärgere Dich nicht
+- [ ] Teil 1 · T1 22 · Wahrscheinlichkeit bestimmen
+- [ ] Teil 1 · T1 23 · Reifen
+- [ ] Teil 1 · T1 24 · Konfidenzintervall
+- [ ] Teil 2 · T2 1 · Aktivität und Altersbestimmung
+- [ ] Teil 2 · T2 2 · Schwimmzonen
+- [ ] Teil 2 · T2 3 · Brasilien
+- [ ] Teil 2 · T2 4 · Wachstumskurve von Kindern
+
+## AHS – Haupttermin 2017
+
+- [ ] Teil 1 · T1 1 · Ganze Zahlen
+- [ ] Teil 1 · T1 2 · Kapital
+- [ ] Teil 1 · T1 3 · Futtermittel
+- [ ] Teil 1 · T1 4 · Quader mit quadratischer Grundfl äche
+- [ ] Teil 1 · T1 5 · Parallelität von Geraden
+- [ ] Teil 1 · T1 6 · Koordinaten eines Punktes
+- [ ] Teil 1 · T1 7 · Zylindervolumen
+- [ ] Teil 1 · T1 8 · Krümmungsverhalten einer Polynomfunktion
+- [ ] Teil 1 · T1 9 · Räuber-Beute-Modell
+- [ ] Teil 1 · T1 10 · Lineare Funktionen
+- [ ] Teil 1 · T1 11 · Negative Funktionswerte
+- [ ] Teil 1 · T1 12 · Halbwertszeit von Cobalt-60
+- [ ] Teil 1 · T1 13 · Leistungsverbesserung
+- [ ] Teil 1 · T1 14 · Finanzschulden
+- [ ] Teil 1 · T1 15 · Differenzengleichung
+- [ ] Teil 1 · T1 16 · Tiefe eines Gerinnes
+- [ ] Teil 1 · T1 17 · Grafisch differenzieren
+- [ ] Teil 1 · T1 18 · Wassermenge in einem Behälter
+- [ ] Teil 1 · T1 19 · Wanderungsbilanz für Österreich
+- [ ] Teil 1 · T1 20 · Alarmanlagen
+- [ ] Teil 1 · T1 21 · Jugendgruppe
+- [ ] Teil 1 · T1 22 · Aussagen zu einer Zufallsvariablen
+- [ ] Teil 1 · T1 23 · Grafische Deutung
+- [ ] Teil 1 · T1 24 · Wahlprognose
+- [ ] Teil 2 · T2 1 · Quadratische Funktion
+- [ ] Teil 2 · T2 2 · Muskelkraft
+- [ ] Teil 2 · T2 3 · Zerstörung des Tropenwaldes
+- [ ] Teil 2 · T2 4 · Buccolam
+
+## AHS – Wintertermin 2016
+
+- [ ] Teil 1 · T1 1 · Mehrwertsteuer für Hörbücher
+- [ ] Teil 1 · T1 2 · Quadratische Gleichung
+- [ ] Teil 1 · T1 3 · Teilungspunkt
+- [ ] Teil 1 · T1 4 · Trapez
+- [ ] Teil 1 · T1 5 · Parallele Gerade
+- [ ] Teil 1 · T1 6 · Rhombus (Raute)
+- [ ] Teil 1 · T1 7 · Schnittpunkt
+- [ ] Teil 1 · T1 8 · Steigende Funktion
+- [ ] Teil 1 · T1 9 · Elektrischer Widerstand
+- [ ] Teil 1 · T1 10 · Funktion
+- [ ] Teil 1 · T1 11 · Wachstum einer Population
+- [ ] Teil 1 · T1 12 · Winkelfunktionen
+- [ ] Teil 1 · T1 13 · Fertilität
+- [ ] Teil 1 · T1 14 · Änderungsraten einer Polynomfunktion
+- [ ] Teil 1 · T1 15 · Ableitungs- und Stammfunktion
+- [ ] Teil 1 · T1 16 · Eigenschaften der zweiten Ableitung
+- [ ] Teil 1 · T1 17 · Flächeninhalt
+- [ ] Teil 1 · T1 18 · Tachograph
+- [ ] Teil 1 · T1 19 · Mittlere Fehlstundenanzahl
+- [ ] Teil 1 · T1 20 · Münzwurf
+- [ ] Teil 1 · T1 21 · Online-Glücksspiel
+- [ ] Teil 1 · T1 22 · Weiche und harte Eier
+- [ ] Teil 1 · T1 23 · Zufallsexperiment
+- [ ] Teil 1 · T1 24 · Blutgruppe
+- [ ] Teil 2 · T2 1 · Graphen von Polynomfunktionen dritten Grades
+- [ ] Teil 2 · T2 2 · Ebola
+- [ ] Teil 2 · T2 3 · Nettomonatseinkommen
+- [ ] Teil 2 · T2 4 · Sonnenstrom in Österreich
+
+## AHS – Herbsttermin 2016
+
+- [ ] Teil 1 · T1 1 · Eigenschaften von Zahlen
+- [ ] Teil 1 · T1 2 · Gleichungssystem
+- [ ] Teil 1 · T1 3 · Vektoren
+- [ ] Teil 1 · T1 4 · Geradengleichung
+- [ ] Teil 1 · T1 5 · Aufwölbung des Bodensees
+- [ ] Teil 1 · T1 6 · Winkel bestimmen
+- [ ] Teil 1 · T1 7 · Daten aus einem Diagramm ablesen
+- [ ] Teil 1 · T1 8 · Graphen und Funktionstypen
+- [ ] Teil 1 · T1 9 · Funktionsgleichung einer linearen Funktion
+- [ ] Teil 1 · T1 10 · Polynomfunktion vom Grad n
+- [ ] Teil 1 · T1 11 · Bienenbestand
+- [ ] Teil 1 · T1 12 · Periodische Funktion
+- [ ] Teil 1 · T1 13 · Aktienkurs
+- [ ] Teil 1 · T1 14 · Ableitungsregeln
+- [ ] Teil 1 · T1 15 · Graphen von Ableitungsfunktionen
+- [ ] Teil 1 · T1 16 · Differenzierbare Funktion
+- [ ] Teil 1 · T1 17 · Integral
+- [ ] Teil 1 · T1 18 · Halbierung einer Fläche
+- [ ] Teil 1 · T1 19 · Verurteilungen Jugendlicher
+- [ ] Teil 1 · T1 20 · Wahrscheinlichkeit für eine Mädchengeburt
+- [ ] Teil 1 · T1 21 · Einlasskontrolle
+- [ ] Teil 1 · T1 22 · Zufallsvariable
+- [ ] Teil 1 · T1 23 · Parameter einer Binomialverteilung
+- [ ] Teil 1 · T1 24 · 500-Euro-Scheine in Österreich
+- [ ] Teil 2 · T2 1 · Schilauf-Trainingsstrecke
+- [ ] Teil 2 · T2 2 · Bevölkerungswachstum in den USA
+- [ ] Teil 2 · T2 3 · Pong
+- [ ] Teil 2 · T2 4 · Roulette
+
+## AHS – Haupttermin 2016
+
+- [ ] Teil 1 · T1 1 · Menge von Zahlen
+- [ ] Teil 1 · T1 2 · Äquivalenzumformung
+- [ ] Teil 1 · T1 3 · Treibstoffkosten
+- [ ] Teil 1 · T1 4 · Quadratische Gleichung
+- [ ] Teil 1 · T1 5 · Vektoraddition
+- [ ] Teil 1 · T1 6 · Vermessung einer unzugänglichen Steilwand
+- [ ] Teil 1 · T1 7 · Funktionseigenschaften erkennen
+- [ ] Teil 1 · T1 8 · Kosten, Erlös und Gewinn
+- [ ] Teil 1 · T1 9 · Erwärmung von Wasser
+- [ ] Teil 1 · T1 10 · Potenzfunktionen
+- [ ] Teil 1 · T1 11 · Ausbreitung eines Ölteppichs
+- [ ] Teil 1 · T1 12 · Parameter von Exponentialfunktionen
+- [ ] Teil 1 · T1 13 · Mittlere Änderungsrate interpretieren
+- [ ] Teil 1 · T1 14 · Kapitalsparbuch
+- [ ] Teil 1 · T1 15 · Funktionen und Ableitungsfunktionen
+- [ ] Teil 1 · T1 16 · Nachweis eines lokalen Minimums
+- [ ] Teil 1 · T1 17 · Arbeit beim Verschieben eines Massestücks
+- [ ] Teil 1 · T1 18 · Integral
+- [ ] Teil 1 · T1 19 · Beladung von LKW
+- [ ] Teil 1 · T1 20 · Eishockeytore
+- [ ] Teil 1 · T1 21 · Zollkontrolle
+- [ ] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung
+- [ ] Teil 1 · T1 23 · Verschiedenfärbige Kugeln
+- [ ] Teil 1 · T1 24 · Vergleich zweier Konfidenzintervalle
+- [ ] Teil 2 · T2 1 · Intercity-Express (ICE)
+- [ ] Teil 2 · T2 2 · ZAMG-Wetterballon
+- [ ] Teil 2 · T2 3 · Einkommensteuer
+- [ ] Teil 2 · T2 4 · Würfel mit unterschiedlichen Zahlen
+
+## AHS – Wintertermin 2015
+
+- [ ] Teil 1 · T1 1 · Aussagen über Zahlen
+- [ ] Teil 1 · T1 2 · Quadratische Gleichung
+- [ ] Teil 1 · T1 3 · Gleichungssystem
+- [ ] Teil 1 · T1 4 · Normalvektoren
+- [ ] Teil 1 · T1 5 · Gleichung einer Geraden
+- [ ] Teil 1 · T1 6 · Standseilbahn Salzburg
+- [ ] Teil 1 · T1 7 · Asymptotisches Verhalten
+- [ ] Teil 1 · T1 8 · Gleichung einer Funktion
+- [ ] Teil 1 · T1 9 · Heizungstage
+- [ ] Teil 1 · T1 10 · Eigenschaften von Polynomfunktionen 3. Grades
+- [ ] Teil 1 · T1 11 · Eigenschaften einer Exponentialfunktion
+- [ ] Teil 1 · T1 12 · Parameter einer Sinusfunktion
+- [ ] Teil 1 · T1 13 · Mittlere Geschwindigkeit
+- [ ] Teil 1 · T1 14 · Reelle Funktion
+- [ ] Teil 1 · T1 15 · Eigenschaften der Ableitungsfunktion einer Polynomfunktion 3. Grades
+- [ ] Teil 1 · T1 16 · Lokale Extremstellen
+- [ ] Teil 1 · T1 17 · Stammfunktion
+- [ ] Teil 1 · T1 18 · Wasserversorgung
+- [ ] Teil 1 · T1 19 · Körpergrößen
+- [ ] Teil 1 · T1 20 · Median und Modus
+- [ ] Teil 1 · T1 21 · Augensumme
+- [ ] Teil 1 · T1 22 · Maturaball-Glücksspiele
+- [ ] Teil 1 · T1 23 · Erwartungswert
+- [ ] Teil 1 · T1 24 · Breite eines Konfidenzintervalls
+- [ ] Teil 2 · T2 1 · Quadratische Gleichungen und ihre Lösungen
+- [ ] Teil 2 · T2 2 · Design-Center Linz
+- [ ] Teil 2 · T2 3 · Schiefer Turm von Pisa
+- [ ] Teil 2 · T2 4 · Reaktionstest
+- [ ] Teil 2 · T2 5 · Überraschungseier
+
+## AHS – Herbsttermin 2015
+
+- [ ] Teil 1 · T1 1 · Gleichungen
+- [ ] Teil 1 · T1 2 · Gleichungssystem
+- [ ] Teil 1 · T1 3 · Vektoren
+- [ ] Teil 1 · T1 4 · Schnittpunkt einer Geraden mit der x-Achse
+- [ ] Teil 1 · T1 5 · Normalvektor
+- [ ] Teil 1 · T1 6 · Sonnenhöhe
+- [ ] Teil 1 · T1 7 · Bewegung
+- [ ] Teil 1 · T1 8 · Modellierung
+- [ ] Teil 1 · T1 9 · Potenzfunktion
+- [ ] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion
+- [ ] Teil 1 · T1 11 · Exponentialfunktion
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · Differenzen- und Differenzialquotient
+- [ ] Teil 1 · T1 14 · Ableitung einer Winkelfunktion
+- [ ] Teil 1 · T1 15 · Stammfunktion einer konstanten Funktion
+- [ ] Teil 1 · T1 16 · Graph einer Ableitungsfunktion
+- [ ] Teil 1 · T1 17 · Integrationsregeln
+- [ ] Teil 1 · T1 18 · Durchflussrate
+- [ ] Teil 1 · T1 19 · Entwicklung der Landwirtschaft in Österreich
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Rote und blaue Kugeln
+- [ ] Teil 1 · T1 22 · Augensumme beim Würfeln
+- [ ] Teil 1 · T1 23 · Gewinn beim Glücksrad
+- [ ] Teil 1 · T1 24 · Sammelwahrscheinlichkeit bei Überraschungseiern
+- [ ] Teil 2 · T2 1 · Die Bedeutung der Parameter in der Funktionsgleichung einer Polynomfun
+- [ ] Teil 2 · T2 2 · Mehrkampf
+- [ ] Teil 2 · T2 3 · Lorenz-Kurve
+- [ ] Teil 2 · T2 4 · FSME-Impfung
+
+## AHS – Haupttermin 2015
+
+- [ ] Teil 1 · T1 1 · Taschengeld
+- [ ] Teil 1 · T1 2 · Fahrenheit und Celsius
+- [ ] Teil 1 · T1 3 · Gehälter
+- [ ] Teil 1 · T1 4 · Parameterdarstellung einer Geraden
+- [ ] Teil 1 · T1 5 · Vektoren
+- [ ] Teil 1 · T1 6 · Sehwinkel
+- [ ] Teil 1 · T1 7 · Volumen eines Drehkegels
+- [ ] Teil 1 · T1 8 · Lorenz-Kurve
+- [ ] Teil 1 · T1 9 · Den Graphen einer Polynomfunktion skizzieren
+- [ ] Teil 1 · T1 10 · Produktionskosten
+- [ ] Teil 1 · T1 11 · Technetium
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · Preisänderungen
+- [ ] Teil 1 · T1 14 · Mittlere Änderungsrate der Temperatur
+- [ ] Teil 1 · T1 15 · Kredit
+- [ ] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion
+- [ ] Teil 1 · T1 17 · Graph einer Ableitungsfunktion
+- [ ] Teil 1 · T1 18 · Integral einer Funktion f
+- [ ] Teil 1 · T1 19 · Internetplattform
+- [ ] Teil 1 · T1 20 · Nettojahreseinkommen
+- [ ] Teil 1 · T1 21 · Mehrere Wahrscheinlichkeiten
+- [ ] Teil 1 · T1 22 · Elfmeterschießen
+- [ ] Teil 1 · T1 23 · Erwartungswert des Gewinns
+- [ ] Teil 1 · T1 24 · Tennisspiel
+- [ ] Teil 2 · T2 1 · 200-m-Lauf
+- [ ] Teil 2 · T2 2 · Altersbestimmung
+- [ ] Teil 2 · T2 3 · Blutgruppen
+- [ ] Teil 2 · T2 4 · Füllen eines Gefäßes
+
+## AHS – Wintertermin 2014
+
+- [ ] Teil 1 · T1 1 · Zahlen den Zahlenmengen zuordnen
+- [ ] Teil 1 · T1 2 · Praxisgemeinschaft
+- [ ] Teil 1 · T1 3 · Quadratische Gleichung mit genau zwei Lösungen
+- [ ] Teil 1 · T1 4 · Lineares Gleichungssystem
+- [ ] Teil 1 · T1 5 · Normalvektoren
+- [ ] Teil 1 · T1 6 · Geradengleichung
+- [ ] Teil 1 · T1 7 · Schnittpunkt zweier Funktionsgraphen
+- [ ] Teil 1 · T1 8 · Wasserkosten
+- [ ] Teil 1 · T1 9 · Parabeln zuordnen
+- [ ] Teil 1 · T1 10 · Symmetrische Polynomfunktion
+- [ ] Teil 1 · T1 11 · Exponentialfunktion
+- [ ] Teil 1 · T1 12 · Parameter der Schwingungsfunktionen
+- [ ] Teil 1 · T1 13 · Elektrische Spannung
+- [ ] Teil 1 · T1 14 · Freier Fall
+- [ ] Teil 1 · T1 15 · Graph einer Ableitungsfunktion
+- [ ] Teil 1 · T1 16 · Negative erste Ableitung
+- [ ] Teil 1 · T1 17 · Funktionsgleichungen
+- [ ] Teil 1 · T1 18 · Integral
+- [ ] Teil 1 · T1 19 · Temperaturaufzeichnungen von Braunschweig
+- [ ] Teil 1 · T1 20 · Änderung statistischer Kennzahlen
+- [ ] Teil 1 · T1 21 · Grundraum eines Zufallsversuchs
+- [ ] Teil 1 · T1 22 · Baumdiagramm
+- [ ] Teil 1 · T1 23 · Erwartungswert
+- [ ] Teil 1 · T1 24 · Würfeln
+- [ ] Teil 2 · T2 1 · Krippenstein/five fingers
+- [ ] Teil 2 · T2 2 · CO2-Gehalt der Atmosphäre
+- [ ] Teil 2 · T2 3 · Verkehrsunfälle
+- [ ] Teil 2 · T2 4 · Atmung
+
+## AHS – Herbsttermin 2014
+
+- [ ] Teil 1 · T1 1 · Aussagen über Zahlenmengen
+- [ ] Teil 1 · T1 2 · Definitionsmengen
+- [ ] Teil 1 · T1 3 · Quadratische Gleichung
+- [ ] Teil 1 · T1 4 · Vektoraddition
+- [ ] Teil 1 · T1 5 · Parameterdarstellung von Geraden
+- [ ] Teil 1 · T1 6 · Steigungswinkel
+- [ ] Teil 1 · T1 7 · Quadratische Funktion
+- [ ] Teil 1 · T1 8 · Eigenschaften von Funktionen zuordnen
+- [ ] Teil 1 · T1 9 · Steigung des Graphen einer linearen Funktion
+- [ ] Teil 1 · T1 10 · Vergleich dreier Geraden
+- [ ] Teil 1 · T1 11 · Eigenschaften einer linearen Funktion
+- [ ] Teil 1 · T1 12 · Graph einer quadratischen Funktion
+- [ ] Teil 1 · T1 13 · Differenzenquotient – Differenzialquotient
+- [ ] Teil 1 · T1 14 · Beschleunigungsfunktion bestimmen
+- [ ] Teil 1 · T1 15 · Ableitung einer Polynomfunktion
+- [ ] Teil 1 · T1 16 · Ableitung
+- [ ] Teil 1 · T1 17 · Extremstelle
+- [ ] Teil 1 · T1 18 · Geschwindigkeitsfunktion
+- [ ] Teil 1 · T1 19 · Computer- und Videospiele
+- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
+- [ ] Teil 1 · T1 21 · Adventkalender
+- [ ] Teil 1 · T1 22 · Binomialkoeffizient
+- [ ] Teil 1 · T1 23 · Binomialverteilung
+- [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
+- [ ] Teil 2 · T2 1 · Länderporträt Gambia
+- [ ] Teil 2 · T2 2 · Kosten und Erlös
+- [ ] Teil 2 · T2 3 · Bakterienkultur
+- [ ] Teil 2 · T2 4 · Baumwachstum
+- [ ] Teil 2 · T2 5 · Lottozahlen
+
+## AHS – Haupttermin 2014
+
+- [ ] Teil 1 · T1 1 · Positive rationale Zahlen
+- [ ] Teil 1 · T1 2 · Punktladungen
+- [ ] Teil 1 · T1 3 · Quadratische Gleichung
+- [ ] Teil 1 · T1 4 · Vektorkonstruktion
+- [ ] Teil 1 · T1 5 · Parallele Geraden
+- [ ] Teil 1 · T1 6 · Defi nition der Winkelfunktionen
+- [ ] Teil 1 · T1 7 · Zerfallsprozess
+- [ ] Teil 1 · T1 8 · Steigung einer linearen Funktion
+- [ ] Teil 1 · T1 9 · Gleichung einer quadratischen Funktion
+- [ ] Teil 1 · T1 10 · Wachstum
+- [ ] Teil 1 · T1 11 · Exponentialfunktion
+- [ ] Teil 1 · T1 12 · Sinusfunktion
+- [ ] Teil 1 · T1 13 · Prozente
+- [ ] Teil 1 · T1 14 · Ableitungswerte ordnen
+- [ ] Teil 1 · T1 15 · Nikotin
+- [ ] Teil 1 · T1 16 · Eigenschaften einer Funktion
+- [ ] Teil 1 · T1 17 · Schnitt zweier Funktionen
+- [ ] Teil 1 · T1 18 · Pflanzenwachstum
+- [ ] Teil 1 · T1 19 · Schulstatistik
+- [ ] Teil 1 · T1 20 · Boxplot-Analyse
+- [ ] Teil 1 · T1 21 · Arithmetisches Mittel
+- [ ] Teil 1 · T1 22 · Hausübungskontrolle
+- [ ] Teil 1 · T1 23 · Diskrete Zufallsvariable
+- [ ] Teil 1 · T1 24 · Multiple-Choice-Antwort
+- [ ] Teil 2 · T2 1 · Hallenbad
+- [ ] Teil 2 · T2 2 · Zustandsgleichung idealer Gase
+- [ ] Teil 2 · T2 3 · Chemische Reaktionsgeschwindigkeit
+- [ ] Teil 2 · T2 4 · Grenzkosten
+- [ ] Teil 2 · T2 5 · Sportwagen

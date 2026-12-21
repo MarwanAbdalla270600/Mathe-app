@@ -346,7 +346,7 @@ export class PoolListPage {
         t('pool.difficultyN', { n: v }),
       ),
       grade: build('grade', ['9', '10', '11', '12', '13'], (v) => t('pool.gradeN', { n: v })),
-      source: build('source', ['srdp', 'original'], (v) => t(`pool.sources.${v}`)),
+      source: build('source', ['altmatura', 'srdp', 'original'], (v) => t(`pool.sources.${v}`)),
       level: build('level', ['basis', 'matura'], (v) => t(`pool.levels.${v}`)),
     };
   });

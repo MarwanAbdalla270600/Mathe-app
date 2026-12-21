@@ -10,7 +10,7 @@ export interface PoolFilter {
   readonly kind: string;
   readonly difficulty: string;
   readonly grade: string;
-  readonly source: '' | 'srdp' | 'original';
+  readonly source: '' | 'srdp' | 'altmatura' | 'original';
   readonly level: '' | 'basis' | 'matura';
   readonly sort: PoolSort;
 }
@@ -49,6 +49,7 @@ export const maturasOf = (e: TaskPoolEntryDto): readonly ('AHS' | 'BHS')[] => {
   return m.length ? m : [maturaOf(e)];
 };
 export const isSrdp = (e: TaskPoolEntryDto): boolean => e.srdpRef !== null || e.source === 'srdp';
+export const isAltmatura = (e: TaskPoolEntryDto): boolean => e.source === 'altmatura';
 
 /** Wert eines Eintrags für eine Facette (mehrere Werte möglich, z. B. Kompetenzen). */
 export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string[] => {
@@ -68,7 +69,7 @@ export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string
     case 'grade':
       return [String(e.schoolGrade)];
     case 'source':
-      return [isSrdp(e) ? 'srdp' : 'original'];
+      return [isAltmatura(e) ? 'altmatura' : isSrdp(e) ? 'srdp' : 'original'];
     case 'level':
       return [e.level];
   }
