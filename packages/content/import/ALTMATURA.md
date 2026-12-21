@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 23, offen 1684, übernommen 46
+**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1680, übernommen 49
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 46         | 0        | 23           | 86    |
+| AHS    | 2    | 155    | 49         | 0        | 24           | 82    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1419,10 +1419,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 23 · Zimmerbuchung
 - [ ] Teil 1 · T1 24 · Konditionierungsexperiment
-- [ ] Teil 2 · T1 25 · Fallschirmsprung
-- [ ] Teil 2 · T1 26 · Wachstumsprozesse
-- [ ] Teil 2 · T1 27 · Quiz mit Spielbrett
-- [ ] Teil 2 · T1 28 · Ozonmessungen
+- [s] Teil 2 · T1 25 · Fallschirmsprung (Fallschirmsprung: alle Teile als SRDP-Aufgaben (Zeitpunkt/Beschleunigung, Fallgesetz, Luftwiderstand))
+- [x] Teil 2 · T1 26 · Wachstumsprozesse → `am-ahs2-wachstumsprozesse`
+- [x] Teil 2 · T1 27 · Quiz mit Spielbrett → `am-ahs2-quiz-mit-spielbrett`
+- [x] Teil 2 · T1 28 · Ozonmessungen → `am-ahs2-ozonmessungen`
 
 ## AHS – Wintertermin 2019
 
