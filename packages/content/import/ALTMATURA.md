@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 10, offen 1727, übernommen 16
+**Gesamt:** 1753 Einträge – im-srdp-pool 10, offen 1723, übernommen 20
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 16         | 0        | 10           | 129   |
+| AHS    | 2    | 155    | 20         | 0        | 10           | 125   |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -892,10 +892,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Brettspiel
 - [ ] Teil 1 · T1 23 · Glücksrad
 - [ ] Teil 1 · T1 24 · Wahrscheinlichkeitsverteilungen
-- [ ] Teil 2 · T1 25 · Hallenbad
-- [ ] Teil 2 · T1 26 · Polynomfunktionen dritten Grades
-- [ ] Teil 2 · T1 27 · Siebenkampf der Frauen
-- [ ] Teil 2 · T1 28 · Bevölkerungsentwicklung der USA
+- [x] Teil 2 · T1 25 · Hallenbad → `am-ahs2-hallenbad`
+- [x] Teil 2 · T1 26 · Polynomfunktionen dritten Grades → `am-ahs2-polynomfunktionen-dritten-grades`
+- [x] Teil 2 · T1 27 · Siebenkampf der Frauen → `am-ahs2-siebenkampf-der-frauen`
+- [x] Teil 2 · T1 28 · Bevölkerungsentwicklung der USA → `am-ahs2-bevoelkerungsentwicklung-usa`
 
 ## AHS – Herbsttermin 2025
 
