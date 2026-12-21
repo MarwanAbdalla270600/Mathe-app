@@ -46,7 +46,7 @@ for a, db, c in grid([1.8, 2, 2.2, 1.9, 2.4, 1.6], [0.04, 0.05, 0.06, 0.08], [0.
               f'$A = {INT(0, A_, "(f(x) - g(x))")} + ({B_} - {A_}) \\cdot {C_} + {INT(A_, B_, "g(x)")}$',
               f'$A = {INT(0, B_, "(f(x) - g(x))")}$',
               f'$A = {INT(0, A_, "(f(x) - g(x))")} + {B_} \\cdot {C_} - {INT(0, B_, "g(x)")}$'], a=A_, b=B_, c=C_)
-G.mc('moebelhaus-liege-profilflaeche', 'ms_moebelhaus-a', 'Im Möbelhaus', 3, 4, TAGS + ['flaeche-zwischen-graphen', 'formel'], V, 46, 'Im Möbelhaus', C3,
+G.mc('moebelhaus-liege-profilflaeche', 'ms_moebelhaus-a-int', 'Im Möbelhaus', 3, 4, TAGS + ['flaeche-zwischen-graphen', 'formel'], V, 46, 'Im Möbelhaus', C3,
      '''Der Profilverlauf einer Liege wird durch die Funktionen $f$ (obere Kante) und $g$ (untere Kante) beschrieben ($x$, $f(x)$, $g(x)$ in m). Beide Graphen beginnen im Ursprung und verlaufen oberhalb der $x$-Achse. Oben endet die Liege in der Höhe $[[o.c]]$ m: Der Graph von $f$ erreicht diese Höhe bei $x = [[o.a]]$, der Graph von $g$ erst bei $x = [[o.b]]$. Zwischen $x = [[o.a]]$ und $x = [[o.b]]$ bildet die waagrechte Strecke in der Höhe $[[o.c]]$ m den oberen Abschluss.
 
 Kreuzen Sie die Formel für den Inhalt $A$ der Profilfläche an.''',

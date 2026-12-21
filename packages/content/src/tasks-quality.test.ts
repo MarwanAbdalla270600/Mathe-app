@@ -1,7 +1,8 @@
 import { latexToFunction } from '@mmp/math';
 import { describe, expect, it } from 'vitest';
+import { loadCurricula } from './load-curricula.js';
 import { loadTasks } from './load-tasks.js';
-import { TASKS_DIR } from './paths.js';
+import { CURRICULUM_DIR, TASKS_DIR } from './paths.js';
 import { instantiateTask, variantFingerprint } from './template/instantiate.js';
 import { PENDING_TEMPLATES } from './pending-templates.js';
 import { checkInstance } from './validate-task.js';
@@ -35,6 +36,25 @@ describe('Aufgaben-Repository', async () => {
   it('Übergangsliste enthält nur noch existierende, unumgestellte Aufgaben', () => {
     const ids = new Set(tasks.map((t) => t.id));
     for (const id of PENDING_TEMPLATES) expect(ids.has(id), `${id} gibt es nicht mehr`).toBe(true);
+  });
+
+  it('nur Kompetenzen aus den offiziellen Katalogen, Teil B mit Cluster-Code', async () => {
+    const curricula = await loadCurricula(CURRICULUM_DIR);
+    const known = new Set(
+      curricula.flatMap((c) =>
+        c.areas.flatMap((a) => a.chapters.flatMap((ch) => ch.competences.map((x) => x.code))),
+      ),
+    );
+    const wrong: string[] = [];
+    for (const t of tasks) {
+      const codes = t.subtasks.flatMap((s) => s.competences);
+      for (const c of codes) if (!known.has(c)) wrong.push(`${t.id}: ${c} unbekannt`);
+      const teilB = codes.some((c) => c.startsWith('B-'));
+      if (t.format === 'BHS_TEIL_B' && !teilB) wrong.push(`${t.id}: Teil B ohne Cluster-Code`);
+      if (t.format !== 'BHS_TEIL_B' && teilB)
+        wrong.push(`${t.id}: Cluster-Code außerhalb von Teil B`);
+    }
+    expect(wrong).toEqual([]);
   });
 
   it('jede Aufgabe hat Herkunft, Lizenz und Namensnennung', () => {

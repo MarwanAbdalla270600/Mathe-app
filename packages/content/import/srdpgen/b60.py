@@ -316,7 +316,7 @@ V = []
 for Sz, I, D in grid([54, 48, 60, 45, 52], [147, 132, 155, 120, 140], [85, 90, 95, 80], n=300):
     addgap(V, [f'rund ${r((I / Sz - 1) * 100, 1)}\\,\\%$', f'rund ${r(I / Sz * 100, 1)}\\,\\%$', f'rund ${r((1 - Sz / I) * 100, 1)}\\,\\%$'],
            [f'$G = 6 \\cdot D - K - {Sz} - L - W - {I}$', f'$G = D - \\frac{{K + {Sz} + L + W + {I}}}{{6}}$', f'$G = 6 \\cdot D + K + {Sz} + L + W + {I}$'], Sz=Sz, I=I)
-G.gap('flugreisen-parkgebuehren-prozent-mittelwert', 'ms_flugreisen-a', 'Flugreisen', 1, 3, TAGS + ['relative-aenderung', 'mittelwert'], V, 19, 'Flugreisen', C1,
+G.gap('flugreisen-parkgebuehren-prozent-mittelwert', 'ms_flugreisen-a-am', 'Flugreisen', 1, 3, TAGS + ['relative-aenderung', 'mittelwert'], V, 19, 'Flugreisen', C1,
       f'''Die Parkgebühren pro Woche in der Nähe von sechs Flughäfen sind in der Tabelle angegeben (in Euro). Das arithmetische Mittel dieser 6 Parkgebühren beträgt $D$ (in Euro).
 
 {GAPTXT}

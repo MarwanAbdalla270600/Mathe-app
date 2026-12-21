@@ -1,0 +1,54 @@
+chapter: A4 4
+exam: BHS_ANGEWANDTE_MATHEMATIK
+title: 'Differential- und Integralrechnung'
+intro: 'Differential- und Integralrechnung – Teil A (gemeinsamer Kern) der SRDP-Reifeprüfung in Angewandter Mathematik. Die Abschnitte folgen den offiziellen Deskriptoren.'
+sections:
+  - competences: [A4 4.1]
+    heading: 'Grenzwert und Stetigkeit'
+    body: 'Der Grenzwert beschreibt, welchem Wert sich Funktionswerte annähern. Eine Funktion ist stetig, wenn man ihren Graphen ohne Absetzen zeichnen kann.'
+  - competences: [A4 4.2]
+    heading: 'Änderungsraten'
+    body: "Mittlere Änderungsrate (Differenzenquotient) $\\frac{f(b) - f(a)}{b - a}$ = Steigung der Sekante; lokale Änderungsrate (Differentialquotient) $f'(x)$ = Steigung der Tangente. Absolute Änderung $f(b) - f(a)$, relative Änderung $\\frac{f(b) - f(a)}{f(a)}$. Immer mit Einheit deuten, z. B. km/h."
+    keyFact: "$\\frac{f(b) - f(a)}{b - a}$"
+  - competences: [A4 4.3]
+    heading: 'Ableitungsregeln'
+    body: "$(x^n)' = n x^{n-1}$, konstanter Faktor und Summe bleiben erhalten: $(a f + g)' = a f' + g'$. Dazu $(e^x)' = e^x$, $(\\sin x)' = \\cos x$; Kettenregel für $f(kx)$."
+  - competences: [A4 4.4]
+    heading: 'Kurvendiskussion mit Ableitungen'
+    body: "$f' > 0$: steigend, $f' < 0$: fallend. Extremstellen: $f'(x) = 0$ mit Vorzeichenwechsel; $f''(x) < 0$ Maximum, $> 0$ Minimum. Wendestellen: $f''(x) = 0$, hier ändert sich die Krümmung. Tangente: $y = f'(x_0)(x - x_0) + f(x_0)$."
+  - competences: [A4 4.5]
+    heading: 'Funktion, Ableitung, Stammfunktion'
+    body: "Der Graph von $f'$ zeigt die Steigung von $f$; Nullstellen von $f'$ sind Extremstellen von $f$. Integral einer Änderungsrate = Gesamtänderung: $\\int_a^b f'(t)\\,\\mathrm{d}t = f(b) - f(a)$, z. B. Weg aus Geschwindigkeit."
+    keyFact: "$\\int_a^b f'(t)\\,\\mathrm{d}t = f(b) - f(a)$"
+  - competences: [A4 4.6]
+    heading: 'Stammfunktionen'
+    body: "$F$ ist Stammfunktion von $f$, wenn $F' = f$. $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + C$ ($n \\ne -1$). Die Konstante $C$ bestimmt man aus einer Bedingung."
+  - competences: [A4 4.7]
+    heading: 'Integral als Grenzwert von Summen'
+    body: "Das bestimmte Integral ist der Grenzwert von Ober- und Untersummen: Rechtecke mit Breite $\\Delta x$ und Höhe $f(x_i)$ werden immer schmäler."
+  - competences: [A4 4.8]
+    heading: 'Bestimmtes Integral und Flächen'
+    body: "$\\int_a^b f(x)\\,\\mathrm{d}x = F(b) - F(a)$. Unterhalb der $x$-Achse ist das Integral negativ: Flächen abschnittsweise zwischen den Nullstellen berechnen. Fläche zwischen zwei Graphen: $\\int_a^b (f - g)\\,\\mathrm{d}x$ mit $f \\ge g$."
+    keyFact: "$\\int_a^b f(x)\\,\\mathrm{d}x = F(b) - F(a)$"
+examples:
+  - competences: [A4 4.4]
+    title: 'Maximaler Gewinn'
+    problem: '$G(x) = -0{,}5x^2 + 40x - 300$ (x in Stück). Bei welcher Menge ist der Gewinn maximal?'
+    steps:
+      - "$G'(x) = -x + 40 = 0 \\Rightarrow x = 40$."
+      - "$G''(x) = -1 < 0$ → Maximum; $G(40) = 500$."
+    result: 'Bei 40 Stück, der Gewinn beträgt dann 500 €.'
+  - competences: [A4 4.5]
+    title: 'Weg aus Geschwindigkeit'
+    problem: 'Ein Auto bremst mit $v(t) = 20 - 4t$ (m/s). Welchen Weg legt es bis zum Stillstand zurück?'
+    steps:
+      - "Stillstand: $v(t) = 0 \\Rightarrow t = 5$."
+      - "$\\int_0^5 (20 - 4t)\\,\\mathrm{d}t = [20t - 2t^2]_0^5 = 50$."
+    result: '50 m.'
+pitfalls:
+  - 'Randwerte des Definitionsbereichs nicht mitprüfen.'
+  - 'Flächen unter der $x$-Achse ohne Betrag addieren.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion

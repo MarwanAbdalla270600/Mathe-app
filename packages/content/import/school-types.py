@@ -6,7 +6,7 @@ Regeln (idempotent, läuft nach jedem Import über sync-tracker.py):
 - BHS-Teil-A-Aufgaben bekommen zusätzlich „AHS“, wenn ihr Thema zu den AHS-Grundkompetenzen gehört.
   Maßgeblich ist die Sammlung (Kosten- und Preistheorie ist im Original ausdrücklich als
   „Geeignet für: AHS · HTL“ markiert); ohne bekannte Sammlung entscheiden Kompetenzen und Schlagwörter.
-- Teil-B-Aufgaben bleiben clusterspezifisch und damit BHS-only.
+- Teil-B-Aufgaben bleiben clusterspezifisch; AHS nur, wenn die Sammlung AHS-Stoff ist (AHS_TEIL_B).
 Die Klausur-Simulationen wählen weiterhin nach Format, bleiben also matura-echt.
 """
 import json, pathlib, re, sys
@@ -33,6 +33,14 @@ NOT_AHS_TAGS = {
     'venn-diagramm', 'mengen',
 }
 NOT_AHS_COMP = ('A5 2.3', 'B-')
+# Teil-B-Sammlungen (clusterspezifisch), deren Inhalt trotzdem zu den AHS-Grundkompetenzen gehört
+AHS_TEIL_B = {
+    'Geometrie/Vektoren',
+    'Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung',
+    'Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit',
+    'Analysis/Kosten-und-Preistheorie',
+    'Funktionen/Trigonometrische-funktionen',
+}
 
 
 def collections():
@@ -61,7 +69,7 @@ def block(text, key, indent=''):
 
 def main(dry=False):
     coll = collections()
-    changed, stats = 0, {'ahs->bhs': 0, 'bhs->ahs': 0, 'bhs-only': 0}
+    changed, stats = 0, {'ahs->bhs': 0, 'bhs->ahs': 0, 'teil-b->ahs': 0, 'bhs-only': 0}
     for f in sorted(TASKS.rglob('*.yaml')):
         text = f.read_text()
         fmt = re.search(r'^format: (\S+)', text, re.M).group(1)
@@ -82,6 +90,14 @@ def main(dry=False):
             if ok and 'AHS' not in want:
                 want = ['AHS'] + want
             stats['bhs->ahs' if ok else 'bhs-only'] += 1
+        elif fmt == 'BHS_TEIL_B':
+            c = coll.get(slug)
+            ok = c in AHS_TEIL_B and not (set(tags) & NOT_AHS_TAGS)
+            if ok and 'AHS' not in want:
+                want = ['AHS'] + want
+            if not ok and 'AHS' in want:
+                want.remove('AHS')
+            stats['teil-b->ahs' if ok else 'bhs-only'] += 1
         if want != st:
             new = 'schoolTypes:\n' + ''.join(f'  - {s}\n' for s in want)
             text = text[:mm.start()] + new + text[mm.end():]

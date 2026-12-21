@@ -1,9 +1,10 @@
 # BHS – Angewandte Mathematik: Teil A (gemeinsamer Kern) und Teil B (Cluster).
-# Struktur nach dem veröffentlichten Kompetenzkatalog; Bereichs-Präfixe (A1–A5, B-<Cluster>) sind eine
-# Plattform-Konvention (ADR-0018). Beschreibungen sind eigene, verkürzte Formulierungen.
-# Vor jedem Schuljahr mit der aktuellen Fassung abgleichen.
+# Nach den offiziellen SRDP-Katalogen „Mathematische Grundkompetenzen im gemeinsamen Kern“
+# (Stand 09.09.2019) und „Schulformspezifische Kompetenzen und Begriffe“ je Cluster.
+# Codes: A<Bereich> <Deskriptor> (Teil A), B-<Cluster> <Deskriptor> (Teil B); offizieller Code in Klammern.
+# Erzeugt mit import/bhs-catalog.py – nicht von Hand bearbeiten.
 exam: BHS_ANGEWANDTE_MATHEMATIK
-version: '2026.1'
+version: '2027.1'
 title: BHS – Angewandte Mathematik
 sourceUrl: https://www.matura.gv.at/srdp/angewandte-mathematik
 areas:
@@ -16,251 +17,790 @@ areas:
           - {
               code: A1 1.1,
               grades: [9, 13],
-              description: 'Zahlen in Gleitkomma- und wissenschaftlicher Schreibweise angeben und sinnvoll runden',
+              description: 'Mit natürlichen, ganzen, rationalen und reellen Zahlen rechnen und sie auf der Zahlengeraden darstellen',
             }
           - {
               code: A1 1.2,
               grades: [9, 13],
-              description: 'Größen mit Einheiten und Vorsilben (z. B. k, M, m, µ) umrechnen',
+              description: 'Zahlen in Fest- und Gleitkommadarstellung (a · 10^k) verstehen und anwenden',
               requires: [A1 1.1],
             }
           - {
               code: A1 1.3,
               grades: [9, 13],
-              description: 'Prozent- und Promillerechnungen im Kontext durchführen und deuten',
+              description: 'Einheiten mit Vorsilben (Nano bis Tera) umrechnen und Größen als Maßzahl mal Einheit verstehen',
+              requires: [A1 1.2],
+            }
+          - {
+              code: A1 1.4,
+              grades: [9, 13],
+              description: 'Ergebnisse abschätzen und in sinnvoller Genauigkeit runden',
+              requires: [A1 1.1],
+            }
+          - {
+              code: A1 1.5,
+              grades: [9, 13],
+              description: 'Prozent- und Promilleangaben im Kontext verstehen und anwenden',
+              requires: [A1 1.1],
+            }
+          - {
+              code: A1 1.6,
+              grades: [9, 13],
+              description: 'Den Betrag einer Zahl verstehen und anwenden',
+              requires: [A1 1.1],
             }
   - code: A2
     name: Algebra und Geometrie
     chapters:
-      - code: A2 1
-        title: Gleichungen und Gleichungssysteme
-        competences:
-          - {
-              code: A2 1.1,
-              grades: [9, 13],
-              description: 'Formeln nach einer Variablen umformen und im Kontext deuten',
-            }
-          - {
-              code: A2 1.2,
-              grades: [9, 13],
-              description: 'Lineare Gleichungssysteme aufstellen, lösen und die Lösung interpretieren',
-              requires: [A2 1.1],
-            }
       - code: A2 2
-        title: Geometrie und Trigonometrie
+        title: Terme, Gleichungen und Geometrie
         competences:
-          - {
-              code: A2 2.1,
-              grades: [9, 13],
-              description: 'Längen, Flächen und Volumina elementarer Figuren und Körper berechnen',
-            }
+          - { code: A2 2.1, grades: [9, 13], description: 'Mit Termen rechnen', requires: [A1 1.1] }
           - {
               code: A2 2.2,
               grades: [9, 13],
-              description: 'Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck anwenden',
+              description: 'Rechenregeln für Potenzen und Wurzeln anwenden',
               requires: [A2 2.1],
             }
           - {
               code: A2 2.3,
               grades: [9, 13],
-              description: 'Vektoren im ℝ² addieren, skalieren und im Kontext deuten',
+              description: 'Rechengesetze für Logarithmen anwenden',
+              requires: [A2 2.2],
+            }
+          - {
+              code: A2 2.4,
+              grades: [9, 13],
+              description: 'Probleme mit linearen Gleichungen in einer Unbekannten modellieren, lösen und deuten',
+              requires: [A2 2.1],
+            }
+          - {
+              code: A2 2.5,
+              grades: [9, 13],
+              description: 'Formeln der elementaren Geometrie (Flächen, Volumina, Pythagoras, Ähnlichkeit) anwenden und erstellen',
+              requires: [A2 2.1],
+            }
+          - {
+              code: A2 2.6,
+              grades: [9, 13],
+              description: 'Zusammenhänge durch Formeln modellieren, umformen und die Abhängigkeit der Größen deuten',
+              requires: [A2 2.4],
+            }
+          - {
+              code: A2 2.7,
+              grades: [9, 13],
+              description: 'Lineare Gleichungssysteme in zwei Variablen aufstellen, lösen und Lösungsfälle deuten',
+              requires: [A2 2.4],
+            }
+          - {
+              code: A2 2.8,
+              grades: [9, 13],
+              description: 'Lineare Gleichungssysteme in mehreren Variablen mit Technologie lösen und deuten',
+              requires: [A2 2.7],
+            }
+          - {
+              code: A2 2.9,
+              grades: [9, 13],
+              description: 'Quadratische Gleichungen aufstellen, lösen und Lösungsfälle deuten',
+              requires: [A2 2.4],
+            }
+          - {
+              code: A2 2.10,
+              grades: [9, 13],
+              description: 'Exponentialgleichungen vom Typ a^(k·x) = b lösen',
+              requires: [A2 2.3],
+            }
+          - {
+              code: A2 2.11,
+              grades: [9, 13],
+              description: 'Polynom-, Exponential- und trigonometrische Gleichungen mit Technologie lösen und deuten',
+              requires: [A2 2.9],
+            }
+          - {
+              code: A2 2.12,
+              grades: [9, 13],
+              description: 'Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck anwenden',
+              requires: [A2 2.5],
             }
   - code: A3
     name: Funktionale Zusammenhänge
     chapters:
-      - code: A3 1
-        title: Funktionstypen
+      - code: A3 3
+        title: Funktionen und Modelle
         competences:
           - {
-              code: A3 1.1,
+              code: A3 3.1,
               grades: [9, 13],
-              description: 'Lineare Funktionen aufstellen und Steigung sowie Achsenabschnitt deuten',
-              requires: [A2 1.1],
+              description: 'Funktionen als eindeutige Zuordnung verstehen, Graphen darstellen und Funktionswerte deuten',
+              requires: [A2 2.6],
             }
           - {
-              code: A3 1.2,
+              code: A3 3.2,
               grades: [9, 13],
-              description: 'Quadratische Funktionen und Polynomfunktionen kennen und im Kontext deuten',
-              requires: [A3 1.1],
+              description: 'Mit linearen Funktionen modellieren, Parameter deuten und Graphen skizzieren',
+              requires: [A3 3.1],
             }
           - {
-              code: A3 1.3,
+              code: A3 3.3,
               grades: [9, 13],
-              description: 'Exponentielle Zu- und Abnahme modellieren, Halbwerts- und Verdoppelungszeit berechnen',
-              requires: [A3 1.1],
+              description: 'Potenzfunktionen und ihre Eigenschaften (Symmetrie, Polstelle, Asymptoten) deuten',
+              requires: [A3 3.1],
             }
           - {
-              code: A3 1.4,
+              code: A3 3.4,
               grades: [9, 13],
-              description: 'Periodische Vorgänge mit Sinusfunktionen beschreiben (Amplitude, Periode)',
-              requires: [A2 2.2],
+              description: 'Null-, Extrem- und Wendestellen sowie Monotonie von Polynomfunktionen bestimmen und deuten',
+              requires: [A3 3.1],
+            }
+          - {
+              code: A3 3.5,
+              grades: [9, 13],
+              description: 'Exponentialfunktionen als Wachstums- und Abnahmemodelle deuten; Verdoppelungs- und Halbwertszeit',
+              requires: [A3 3.1, A2 2.10],
+            }
+          - {
+              code: A3 3.6,
+              grades: [9, 13],
+              description: 'Lineare und exponentielle Modelle vergleichen und ihre Angemessenheit beurteilen',
+              requires: [A3 3.2, A3 3.5],
+            }
+          - {
+              code: A3 3.7,
+              grades: [9, 13],
+              description: 'Nullstellen bestimmen und als Lösungen von Gleichungen deuten',
+              requires: [A3 3.1],
+            }
+          - {
+              code: A3 3.8,
+              grades: [9, 13],
+              description: 'Schnittpunkte zweier Funktionsgraphen bestimmen und deuten',
+              requires: [A3 3.7],
+            }
+          - {
+              code: A3 3.9,
+              grades: [9, 13],
+              description: 'Mit linearen, Polynom- und Exponentialfunktionen modellieren (inkl. Kosten, Erlös, Gewinn, Zinseszins)',
+              requires: [A3 3.2, A3 3.4, A3 3.5],
+            }
+          - {
+              code: A3 3.10,
+              grades: [9, 13],
+              description: 'Sinus-, Cosinus- und Tangensfunktion im Bogenmaß, Einheitskreis',
+              requires: [A2 2.12],
             }
   - code: A4
     name: Analysis
     chapters:
-      - code: A4 1
+      - code: A4 4
         title: Differential- und Integralrechnung
         competences:
           - {
-              code: A4 1.1,
+              code: A4 4.1,
               grades: [9, 13],
-              description: 'Mittlere und momentane Änderungsrate berechnen und im Kontext deuten',
-              requires: [A3 1.1],
+              description: 'Grenzwerte und Stetigkeit intuitiv deuten',
+              requires: [A3 3.1],
             }
           - {
-              code: A4 1.2,
+              code: A4 4.2,
               grades: [9, 13],
-              description: 'Polynomfunktionen ableiten und Extremstellen bestimmen',
-              requires: [A4 1.1],
+              description: 'Differenzen- und Differentialquotient als mittlere und lokale Änderungsrate deuten und anwenden',
+              requires: [A4 4.1],
             }
           - {
-              code: A4 1.3,
+              code: A4 4.3,
               grades: [9, 13],
-              description: 'Bestimmte Integrale berechnen und als Fläche oder Gesamtänderung deuten',
-              requires: [A4 1.2],
+              description: 'Ableitungsregeln (Faktor-, Summen-, Produkt-, Kettenregel) anwenden',
+              requires: [A4 4.2],
+            }
+          - {
+              code: A4 4.4,
+              grades: [9, 13],
+              description: 'Monotonie, Tangentensteigung, Extrema, Krümmung und Wendepunkte mit Ableitungen bestimmen und deuten',
+              requires: [A4 4.3],
+            }
+          - {
+              code: A4 4.5,
+              grades: [9, 13],
+              description: 'Zusammenhang zwischen Funktion, Ableitung und Stammfunktion deuten; Integral als Gesamteffekt',
+              requires: [A4 4.4],
+            }
+          - {
+              code: A4 4.6,
+              grades: [9, 13],
+              description: 'Stammfunktionen von Potenz- und Polynomfunktionen berechnen',
+              requires: [A4 4.5],
+            }
+          - {
+              code: A4 4.7,
+              grades: [9, 13],
+              description: 'Bestimmtes Integral als Grenzwert einer Produktsumme deuten',
+              requires: [A4 4.6],
+            }
+          - {
+              code: A4 4.8,
+              grades: [9, 13],
+              description: 'Bestimmtes Integral als orientierten Flächeninhalt berechnen und anwenden',
+              requires: [A4 4.6],
             }
   - code: A5
     name: Stochastik
     chapters:
-      - code: A5 1
-        title: Beschreibende Statistik
+      - code: A5 5
+        title: Statistik und Wahrscheinlichkeit
         competences:
           - {
-              code: A5 1.1,
+              code: A5 5.1,
               grades: [9, 13],
-              description: 'Mittelwert, Median und Standardabweichung berechnen und vergleichen',
+              description: 'Daten aufbereiten, Häufigkeiten bestimmen und in Diagrammen darstellen',
             }
           - {
-              code: A5 1.2,
+              code: A5 5.2,
               grades: [9, 13],
-              description: 'Boxplots und Histogramme lesen und interpretieren',
-              requires: [A5 1.1],
-            }
-      - code: A5 2
-        title: Wahrscheinlichkeit
-        competences:
-          - {
-              code: A5 2.1,
-              grades: [9, 13],
-              description: 'Wahrscheinlichkeiten mit Baumdiagrammen berechnen',
+              description: 'Lage- und Streuungsmaße berechnen und deuten; Boxplots erstellen und deuten',
+              requires: [A5 5.1],
             }
           - {
-              code: A5 2.2,
+              code: A5 5.3,
               grades: [9, 13],
-              description: 'Binomialverteilung anwenden (Erwartungswert, P(X = k), P(X ≤ k))',
-              requires: [A5 2.1],
+              description: 'Laplace-Wahrscheinlichkeit; Zusammenhang mit relativen Häufigkeiten',
+              requires: [A5 5.1],
             }
           - {
-              code: A5 2.3,
+              code: A5 5.4,
               grades: [9, 13],
-              description: 'Normalverteilung anwenden und Intervalle deuten',
-              requires: [A5 1.1],
+              description: 'Mehrstufige Zufallsexperimente mit Baumdiagrammen und Pfadregeln berechnen',
+              requires: [A5 5.3],
+            }
+          - {
+              code: A5 5.5,
+              grades: [9, 13],
+              description: 'Mit der Binomialverteilung modellieren, Wahrscheinlichkeiten und Erwartungswert berechnen',
+              requires: [A5 5.4],
+            }
+          - {
+              code: A5 5.6,
+              grades: [9, 13],
+              description: 'Mit der Normalverteilung modellieren, Wahrscheinlichkeiten und Quantile berechnen',
+              requires: [A5 5.2],
             }
   - code: B-HTL
     name: Teil B – Cluster HTL
     chapters:
       - code: B-HTL 1
-        title: Technische Anwendungen
+        title: Zahlen und Fehler
         competences:
           - {
               code: B-HTL 1.1,
               grades: [11, 13],
-              description: 'Bewegungsabläufe mit Weg-, Geschwindigkeits- und Beschleunigungsfunktionen beschreiben',
-              requires: [A4 1.2],
+              description: 'Absolute und relative Fehler verstehen und anwenden (B_T_1.1)',
+              requires: [A1 1.4],
               cluster: HTL,
             }
           - {
               code: B-HTL 1.2,
               grades: [11, 13],
-              description: 'Volumina von Rotationskörpern mit Integralen berechnen',
-              requires: [A4 1.3],
+              description: 'Komplexe Zahlen darstellen, umrechnen und mit ihnen rechnen – HTL 2 (B_T2_1.2)',
+              requires: [A1 1.1],
+              cluster: HTL,
+            }
+      - code: B-HTL 2
+        title: Algebra und Geometrie
+        competences:
+          - {
+              code: B-HTL 2.1,
+              grades: [11, 13],
+              description: 'Trigonometrie des allgemeinen Dreiecks: Sinussatz, Cosinussatz, Flächeninhalt (B_T_2.1)',
+              requires: [A2 2.12],
               cluster: HTL,
             }
           - {
-              code: B-HTL 1.3,
+              code: B-HTL 2.2,
               grades: [11, 13],
-              description: 'Einfache Differentialgleichungen (Wachstum, Abkühlung) lösen und deuten',
-              requires: [A3 1.3],
+              description: 'Exponential- und Logarithmusgleichungen mit Technologie lösen (B_T_2.2)',
+              requires: [A2 2.10],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 2.3,
+              grades: [11, 13],
+              description: 'Vektoren in ℝ² (HTL 2 auch ℝ³) verstehen und anwenden (B_T1_2.3, B_T2_2.4)',
+              requires: [A2 2.5],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 2.4,
+              grades: [11, 13],
+              description: 'Quadratische Gleichungen mit komplexen Lösungen lösen und deuten – HTL 2 (B_T2_2.3)',
+              requires: [A2 2.9],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 2.5,
+              grades: [11, 13],
+              description: 'Lineare Gleichungssysteme in Matrizenschreibweise darstellen – HTL 2 (B_T2_2.5)',
+              requires: [A2 2.8],
+              cluster: HTL,
+            }
+      - code: B-HTL 3
+        title: Funktionale Zusammenhänge
+        competences:
+          - {
+              code: B-HTL 3.1,
+              grades: [11, 13],
+              description: 'Funktion und Umkehrfunktion: Spiegelung an der 1. Mediane deuten (B_T_3.1)',
+              requires: [A3 3.1],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 3.2,
+              grades: [11, 13],
+              description: 'Lineare, quadratische, Wurzel-, Potenz-, Exponential-, Logarithmus- und Winkelfunktionen darstellen und verknüpfen (B_T_3.2)',
+              requires: [A3 3.5],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 3.3,
+              grades: [11, 13],
+              description: 'Mit Polynom- und Winkelfunktionen anwendungsbezogen modellieren (B_T1_3.3, B_T2_3.3)',
+              requires: [A3 3.9],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 3.4,
+              grades: [11, 13],
+              description: 'Logarithmische Skalierung deuten und anwenden – HTL 2 (B_T2_3.4)',
+              requires: [A2 2.3],
+              cluster: HTL,
+            }
+      - code: B-HTL 4
+        title: Analysis
+        competences:
+          - {
+              code: B-HTL 4.1,
+              grades: [11, 13],
+              description: 'Asymptotisches Verhalten bei Sättigungs- und Abklingfunktionen, Unstetigkeitsstellen (B_T_4.1)',
+              requires: [A4 4.1],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 4.2,
+              grades: [11, 13],
+              description: 'Ableitungen von Winkel-, Logarithmus- und zusammengesetzten Funktionen (B_T1_4.2, B_T2_4.2)',
+              requires: [A4 4.3],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 4.3,
+              grades: [11, 13],
+              description: 'Stammfunktionen von Winkel- und Exponentialfunktionen (B_T1_4.3, B_T2_4.3)',
+              requires: [A4 4.6],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 4.4,
+              grades: [11, 13],
+              description: 'Differentialrechnung anwendungsbezogen: modellieren, berechnen, deuten (B_T1_4.4, B_T2_4.4)',
+              requires: [A4 4.4],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 4.5,
+              grades: [11, 13],
+              description: 'Integralrechnung anwendungsbezogen: modellieren, berechnen, deuten (B_T1_4.5, B_T2_4.5)',
+              requires: [A4 4.8],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 4.6,
+              grades: [11, 13],
+              description: 'Änderungsraten mit Differentialgleichungen dy/dx = k·y bzw. k·(r − y) modellieren – HTL 2 (B_T2_4.6)',
+              requires: [A4 4.2],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 4.7,
+              grades: [11, 13],
+              description: 'Lineare Differentialgleichungen 1. Ordnung lösen (Trennen der Variablen) – HTL 2 (B_T2_4.7)',
+              requires: [B-HTL 4.6],
+              cluster: HTL,
+            }
+      - code: B-HTL 5
+        title: Stochastik
+        competences:
+          - {
+              code: B-HTL 5.1,
+              grades: [11, 13],
+              description: 'Normalverteilung: Dichte und Verteilungsfunktion, μ bzw. σ aus Bedingungen ermitteln (B_T_5.1)',
+              requires: [A5 5.6],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 5.2,
+              grades: [11, 13],
+              description: 'Verteilung des Stichprobenmittelwerts normalverteilter Werte (B_T_5.2)',
+              requires: [B-HTL 5.1],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 5.3,
+              grades: [11, 13],
+              description: 'Schätzwerte und zweiseitige Konfidenzintervalle für μ (B_T_5.3)',
+              requires: [B-HTL 5.2],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 5.4,
+              grades: [11, 13],
+              description: 'Lineare Regression und Korrelation (B_T_5.4)',
+              requires: [A5 5.2],
+              cluster: HTL,
+            }
+          - {
+              code: B-HTL 5.5,
+              grades: [11, 13],
+              description: 'Ausgleichsfunktionen und Methode der kleinsten Quadrate – HTL 2 (B_T2_5.5)',
+              requires: [B-HTL 5.4],
               cluster: HTL,
             }
   - code: B-HAK
-    name: Teil B – Cluster Wirtschaft (HAK)
+    name: Teil B – Cluster HAK
     chapters:
-      - code: B-HAK 1
-        title: Wirtschaftliche Anwendungen
+      - code: B-HAK 2
+        title: Matrizen
         competences:
           - {
-              code: B-HAK 1.1,
+              code: B-HAK 2.1,
               grades: [11, 13],
-              description: 'Zinseszins und Renten berechnen (Endwert, Barwert)',
-              requires: [A3 1.3],
+              description: 'Wirtschaftliche Sachverhalte mit Matrizen modellieren und deuten (B_W2_2.1)',
+              requires: [A2 2.8],
               cluster: HAK,
             }
           - {
-              code: B-HAK 1.2,
+              code: B-HAK 2.2,
               grades: [11, 13],
-              description: 'Kosten-, Erlös- und Gewinnfunktion aufstellen; Break-even und Gewinnmaximum bestimmen',
-              requires: [A4 1.2],
+              description: 'Mit Matrizen rechnen, Inverse mit Technologie bestimmen (B_W2_2.2)',
+              requires: [B-HAK 2.1],
               cluster: HAK,
             }
           - {
-              code: B-HAK 1.3,
+              code: B-HAK 2.3,
               grades: [11, 13],
-              description: 'Investitionen mit Kapitalwert und Annuität beurteilen',
-              requires: [B-HAK 1.1],
+              description: 'Produktionsprozesse mit Gozinto-Graphen und Matrizen modellieren (B_W2_2.3)',
+              requires: [B-HAK 2.2],
+              cluster: HAK,
+            }
+      - code: B-HAK 3
+        title: Finanzmathematik und Änderungsprozesse
+        competences:
+          - {
+              code: B-HAK 3.1,
+              grades: [11, 13],
+              description: 'Zahlungen auf einer Zeitachse darstellen und deuten (B_W_3.1)',
+              requires: [A3 3.9],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 3.2,
+              grades: [11, 13],
+              description: 'Zahlungsströme mit Zinseszinsrechnung: Barwert, Endwert, Zinssatz (B_W_3.2)',
+              requires: [B-HAK 3.1],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 3.3,
+              grades: [11, 13],
+              description: 'Rentenrechnung mit geometrischen Reihen (B_W_3.3)',
+              requires: [B-HAK 3.2],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 3.4,
+              grades: [11, 13],
+              description: 'Sparformen, Kredite und Schuldtilgung (B_W_3.4)',
+              requires: [B-HAK 3.3],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 3.5,
+              grades: [11, 13],
+              description: 'Änderungsprozesse linear, exponentiell, beschränkt und logistisch modellieren (B_W_3.5)',
+              requires: [A3 3.6],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 3.6,
+              grades: [11, 13],
+              description: 'Investitionsrechnung: Kapitalwert und interner Zinssatz (B_W2_3.6)',
+              requires: [B-HAK 3.2],
+              cluster: HAK,
+            }
+      - code: B-HAK 4
+        title: Kosten- und Preistheorie
+        competences:
+          - {
+              code: B-HAK 4.1,
+              grades: [11, 13],
+              description: 'Kosten-, Nachfrage-, Erlös- und Gewinnfunktionen mit Polynomfunktionen modellieren (B_W_4.1)',
+              requires: [A3 3.9],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 4.2,
+              grades: [11, 13],
+              description: 'Verläufe von Preis-, Erlös-, Kosten- und Gewinnfunktion deuten; Nullstellen, Extrema, Wendepunkt (B_W_4.2)',
+              requires: [A4 4.4],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 4.3,
+              grades: [11, 13],
+              description: 'Betriebsoptimum, Betriebsminimum und Preisuntergrenzen mit Stückkosten bestimmen (B_W_4.3)',
+              requires: [B-HAK 4.2],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 4.4,
+              grades: [11, 13],
+              description: 'Grenzfunktionen als Ableitungen; Stammfunktionen von Grenzfunktionen (B_W_4.4)',
+              requires: [A4 4.5],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 4.5,
+              grades: [11, 13],
+              description: 'Angebotsfunktion und Marktgleichgewicht (B_W2_4.5)',
+              requires: [B-HAK 4.1],
+              cluster: HAK,
+            }
+      - code: B-HAK 5
+        title: Stochastik und Statistik
+        competences:
+          - {
+              code: B-HAK 5.1,
+              grades: [11, 13],
+              description: 'Erwartungswert bzw. Standardabweichung einer Normalverteilung aus Bedingungen bestimmen (B_W_5.1)',
+              requires: [A5 5.6],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 5.2,
+              grades: [11, 13],
+              description: 'Lineare, quadratische, kubische und exponentielle Regression (B_W2_5.2)',
+              requires: [A5 5.2],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 5.3,
+              grades: [11, 13],
+              description: 'Korrelationskoeffizient nach Pearson ermitteln und deuten (B_W_5.3)',
+              requires: [B-HAK 5.2],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 5.4,
+              grades: [11, 13],
+              description: 'Additionssatz und bedingte Wahrscheinlichkeit (B_W2_5.4)',
+              requires: [A5 5.4],
+              cluster: HAK,
+            }
+          - {
+              code: B-HAK 5.5,
+              grades: [11, 13],
+              description: 'Mittlere prozentuelle Änderung mit dem geometrischen Mittel (B_W2_5.5)',
+              requires: [A1 1.5],
               cluster: HAK,
             }
   - code: B-HUM
-    name: Teil B – Cluster HUM
+    name: Teil B – Cluster HUM (inkl. HLFS)
     chapters:
-      - code: B-HUM 1
-        title: Anwendungen aus Gesundheit, Ernährung und Tourismus
+      - code: B-HUM 2
+        title: Lineare Optimierung
         competences:
           - {
-              code: B-HUM 1.1,
+              code: B-HUM 2.1,
               grades: [11, 13],
-              description: 'Kosten, Preise und Mengen mit Funktionen modellieren',
-              requires: [A3 1.2],
+              description: 'Lineare Ungleichungssysteme in zwei Variablen und ihren Lösungsbereich (B_W1_2.1)',
+              requires: [A2 2.7],
               cluster: HUM,
             }
           - {
-              code: B-HUM 1.2,
+              code: B-HUM 2.2,
               grades: [11, 13],
-              description: 'Wachstums- und Abbauvorgänge (z. B. Medikamente) modellieren',
-              requires: [A3 1.3],
+              description: 'Lineare Optimierung: Zielfunktion aufstellen und Optimum bestimmen (B_W1_2.2)',
+              requires: [B-HUM 2.1],
+              cluster: HUM,
+            }
+      - code: B-HUM 3
+        title: Finanzmathematik und Änderungsprozesse
+        competences:
+          - {
+              code: B-HUM 3.1,
+              grades: [11, 13],
+              description: 'Zahlungen auf einer Zeitachse darstellen und deuten (B_W_3.1)',
+              requires: [A3 3.9],
               cluster: HUM,
             }
           - {
-              code: B-HUM 1.3,
+              code: B-HUM 3.2,
               grades: [11, 13],
-              description: 'Erhebungen auswerten und Hypothesen mit Konfidenzintervallen beurteilen',
-              requires: [A5 2.3],
+              description: 'Zahlungsströme mit Zinseszinsrechnung: Barwert, Endwert, Zinssatz (B_W_3.2)',
+              requires: [B-HUM 3.1],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 3.3,
+              grades: [11, 13],
+              description: 'Rentenrechnung mit geometrischen Reihen (B_W_3.3)',
+              requires: [B-HUM 3.2],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 3.4,
+              grades: [11, 13],
+              description: 'Sparformen, Kredite und Schuldtilgung (B_W_3.4)',
+              requires: [B-HUM 3.3],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 3.5,
+              grades: [11, 13],
+              description: 'Änderungsprozesse linear, exponentiell, beschränkt und logistisch modellieren (B_W_3.5)',
+              requires: [A3 3.6],
+              cluster: HUM,
+            }
+      - code: B-HUM 4
+        title: Kosten- und Preistheorie
+        competences:
+          - {
+              code: B-HUM 4.1,
+              grades: [11, 13],
+              description: 'Kosten-, Nachfrage-, Erlös- und Gewinnfunktionen mit Polynomfunktionen modellieren (B_W_4.1)',
+              requires: [A3 3.9],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 4.2,
+              grades: [11, 13],
+              description: 'Verläufe von Preis-, Erlös-, Kosten- und Gewinnfunktion deuten; Nullstellen, Extrema, Wendepunkt (B_W_4.2)',
+              requires: [A4 4.4],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 4.3,
+              grades: [11, 13],
+              description: 'Betriebsoptimum, Betriebsminimum und Preisuntergrenzen mit Stückkosten bestimmen (B_W_4.3)',
+              requires: [B-HUM 4.2],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 4.4,
+              grades: [11, 13],
+              description: 'Grenzfunktionen als Ableitungen; Stammfunktionen von Grenzfunktionen (B_W_4.4)',
+              requires: [A4 4.5],
+              cluster: HUM,
+            }
+      - code: B-HUM 5
+        title: Stochastik und Statistik
+        competences:
+          - {
+              code: B-HUM 5.1,
+              grades: [11, 13],
+              description: 'Erwartungswert bzw. Standardabweichung einer Normalverteilung aus Bedingungen bestimmen (B_W_5.1)',
+              requires: [A5 5.6],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 5.2,
+              grades: [11, 13],
+              description: 'Lineare, quadratische, kubische und exponentielle Regression (B_W1_5.2)',
+              requires: [A5 5.2],
+              cluster: HUM,
+            }
+          - {
+              code: B-HUM 5.3,
+              grades: [11, 13],
+              description: 'Korrelationskoeffizient nach Pearson ermitteln und deuten (B_W_5.3)',
+              requires: [B-HUM 5.2],
               cluster: HUM,
             }
   - code: B-BAFEP
-    name: Teil B – Cluster BAfEP
+    name: Teil B – Cluster BAfEP (inkl. BASOP, BRP)
     chapters:
       - code: B-BAFEP 1
-        title: Anwendungen aus der Elementarpädagogik
+        title: Mengen
         competences:
           - {
               code: B-BAFEP 1.1,
               grades: [11, 13],
-              description: 'Entwicklungsdaten (z. B. Körpergröße) mit Funktionen beschreiben',
-              requires: [A3 1.1],
+              description: 'Mengenverknüpfungen und Venn-Diagramme (B_P_1.1)',
+              requires: [A1 1.1],
+              cluster: BAFEP,
+            }
+      - code: B-BAFEP 2
+        title: Vektoren und Trigonometrie
+        competences:
+          - {
+              code: B-BAFEP 2.1,
+              grades: [11, 13],
+              description: 'Vektoren in ℝ² verstehen und anwenden (B_P_2.1)',
+              requires: [A2 2.5],
               cluster: BAFEP,
             }
           - {
-              code: B-BAFEP 1.2,
+              code: B-BAFEP 2.2,
               grades: [11, 13],
-              description: 'Befragungen statistisch auswerten und darstellen',
-              requires: [A5 1.2],
+              description: 'Trigonometrie des allgemeinen Dreiecks (B_P_2.2)',
+              requires: [A2 2.12],
+              cluster: BAFEP,
+            }
+      - code: B-BAFEP 3
+        title: Funktionen und Folgen
+        competences:
+          - {
+              code: B-BAFEP 3.1,
+              grades: [11, 13],
+              description: 'Mit Polynomfunktionen bis Grad 4 modellieren (B_P_3.1)',
+              requires: [A3 3.4],
               cluster: BAFEP,
             }
           - {
-              code: B-BAFEP 1.3,
+              code: B-BAFEP 3.2,
               grades: [11, 13],
-              description: 'Wahrscheinlichkeiten in Alltagssituationen berechnen',
-              requires: [A5 2.1],
+              description: 'Mit arithmetischen und geometrischen Folgen modellieren (B_P_3.2)',
+              requires: [A3 3.6],
+              cluster: BAFEP,
+            }
+          - {
+              code: B-BAFEP 3.3,
+              grades: [11, 13],
+              description: 'Mit Logarithmusfunktionen (Basis e und 10) modellieren (B_P_3.3)',
+              requires: [A2 2.3],
+              cluster: BAFEP,
+            }
+      - code: B-BAFEP 4
+        title: Analysis
+        competences:
+          - {
+              code: B-BAFEP 4.1,
+              grades: [11, 13],
+              description: 'Polynomfunktionen bis Grad 4 aus Bedingungen aufstellen („Umkehraufgaben“) (B_P_4.1)',
+              requires: [A4 4.4],
+              cluster: BAFEP,
+            }
+      - code: B-BAFEP 5
+        title: Stochastik und Statistik
+        competences:
+          - {
+              code: B-BAFEP 5.1,
+              grades: [11, 13],
+              description: 'Ausgleichs- bzw. Regressionsfunktionen mit Technologie bestimmen und deuten (B_P_5.1)',
+              requires: [A5 5.2],
+              cluster: BAFEP,
+            }
+          - {
+              code: B-BAFEP 5.2,
+              grades: [11, 13],
+              description: 'Diskrete Zufallsvariablen: Verteilung, Erwartungswert und Varianz (B_P_5.2)',
+              requires: [A5 5.4],
               cluster: BAFEP,
             }

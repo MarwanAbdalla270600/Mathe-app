@@ -1,0 +1,40 @@
+chapter: A5 5
+exam: BHS_ANGEWANDTE_MATHEMATIK
+title: 'Statistik und Wahrscheinlichkeit'
+intro: 'Statistik und Wahrscheinlichkeit – Teil A (gemeinsamer Kern) der SRDP-Reifeprüfung in Angewandter Mathematik. Die Abschnitte folgen den offiziellen Deskriptoren.'
+sections:
+  - competences: [A5 5.1]
+    heading: 'Daten darstellen'
+    body: 'Absolute und relative Häufigkeiten in Tabellen, Säulen-, Kreis- und Liniendiagrammen sowie Histogrammen darstellen und ablesen. Achsenskalierungen kritisch prüfen.'
+  - competences: [A5 5.2]
+    heading: 'Lage- und Streuungsmaße'
+    body: 'Arithmetisches Mittel, Median (robust gegen Ausreißer), Modus; Spannweite, Quartile, Quartilsabstand, Standardabweichung. Im Boxplot: Minimum, $q_1$, Median, $q_3$, Maximum – in der Box liegt die mittlere Hälfte der Daten.'
+  - competences: [A5 5.3]
+    heading: 'Laplace-Wahrscheinlichkeit'
+    body: "Bei gleich wahrscheinlichen Ergebnissen: $P(E) = \\frac{\\text{günstige}}{\\text{mögliche}}$. Relative Häufigkeiten bei vielen Versuchen nähern sich der Wahrscheinlichkeit."
+  - competences: [A5 5.4]
+    heading: 'Baumdiagramme und Pfadregeln'
+    body: "Multiplikationsregel: entlang eines Pfades multiplizieren. Additionsregel: Wahrscheinlichkeiten mehrerer Pfade addieren. Gegenereignis: $P(\\text{mindestens einmal}) = 1 - P(\\text{keinmal})$. Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten von Stufe zu Stufe."
+    keyFact: "$P(\\bar E) = 1 - P(E)$"
+  - competences: [A5 5.5]
+    heading: 'Binomialverteilung'
+    body: "$n$ unabhängige Versuche mit gleicher Erfolgswahrscheinlichkeit $p$: $P(X = k) = \\binom{n}{k} p^k (1 - p)^{n-k}$, $\\mu = np$, $\\sigma = \\sqrt{np(1 - p)}$. „Höchstens“ und „mindestens“ als Summen bzw. über das Gegenereignis."
+    keyFact: "$P(X = k) = \\binom{n}{k}p^k(1-p)^{n-k}$"
+  - competences: [A5 5.6]
+    heading: 'Normalverteilung'
+    body: "Glockenkurve mit Maximum bei $\\mu$ und Wendestellen bei $\\mu \\pm \\sigma$; die Fläche unter der Kurve ist die Wahrscheinlichkeit. $P(\\mu - \\sigma \\le X \\le \\mu + \\sigma) \\approx 68\\,\\%$, $\\pm 2\\sigma \\approx 95\\,\\%$. Wahrscheinlichkeiten und Quantile mit Technologie."
+examples:
+  - competences: [A5 5.5]
+    title: 'Mindestens ein Treffer'
+    problem: 'Ein Bauteil ist mit 4 % Wahrscheinlichkeit defekt. Wie wahrscheinlich ist unter 20 Bauteilen mindestens eines defekt?'
+    steps:
+      - "$P(X \\ge 1) = 1 - P(X = 0)$."
+      - "$1 - 0{,}96^{20} \\approx 0{,}558$."
+    result: 'Ca. 55,8 %.'
+pitfalls:
+  - '„Mindestens einmal“ nicht über das Gegenereignis rechnen.'
+  - 'Binomialverteilung verwenden, obwohl ohne Zurücklegen gezogen wird und die Wahrscheinlichkeit sich stark ändert.'
+license:
+  source: original
+  license: CC-BY-SA-4.0
+  attribution: MatheMaturaPilot-Redaktion
