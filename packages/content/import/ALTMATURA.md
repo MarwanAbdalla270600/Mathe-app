@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1665, übernommen 64
+**Gesamt:** 1753 Einträge – im-srdp-pool 25, offen 1661, übernommen 67
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 64         | 0        | 24           | 67    |
+| AHS    | 2    | 155    | 67         | 0        | 25           | 63    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1450,10 +1450,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Basketball
 - [ ] Teil 1 · T1 23 · Drei Würfe mit einem Kegel
 - [ ] Teil 1 · T1 24 · Frühstück
-- [ ] Teil 2 · T1 25 · Einsatz von Antibiotika
-- [ ] Teil 2 · T1 26 · Tennis
-- [ ] Teil 2 · T1 27 · Aufzugsfahrt
-- [ ] Teil 2 · T1 28 · E-Book
+- [x] Teil 2 · T1 25 · Einsatz von Antibiotika → `am-ahs2-einsatz-von-antibiotika`
+- [x] Teil 2 · T1 26 · Tennis → `am-ahs2-tennis`
+- [s] Teil 2 · T1 27 · Aufzugsfahrt (Aufzugsfahrt: a, b nur mit Abbildung; c in srdp-bhs-a-aufzug-beschleunigung-ruck-flaechen)
+- [x] Teil 2 · T1 28 · E-Book → `am-ahs2-e-book`
 
 ## AHS – Herbsttermin 2019
 
