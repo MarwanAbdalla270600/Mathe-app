@@ -41,13 +41,20 @@ export const normalize = (s: string): string =>
 export const areaOfCode = (code: string): string => code.split(' ')[0] ?? code;
 export const maturaOf = (e: TaskPoolEntryDto): 'AHS' | 'BHS' =>
   e.format.startsWith('AHS') ? 'AHS' : 'BHS';
+/** Für welche Matura eine Aufgabe geeignet ist (nach Schultypen; eine Aufgabe kann beides sein). */
+export const maturasOf = (e: TaskPoolEntryDto): readonly ('AHS' | 'BHS')[] => {
+  const m: ('AHS' | 'BHS')[] = [];
+  if (e.schoolTypes.includes('AHS')) m.push('AHS');
+  if (e.schoolTypes.some((t) => t !== 'AHS')) m.push('BHS');
+  return m.length ? m : [maturaOf(e)];
+};
 export const isSrdp = (e: TaskPoolEntryDto): boolean => e.srdpRef !== null || e.source === 'srdp';
 
 /** Wert eines Eintrags für eine Facette (mehrere Werte möglich, z. B. Kompetenzen). */
 export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string[] => {
   switch (key) {
     case 'matura':
-      return [maturaOf(e)];
+      return maturasOf(e);
     case 'format':
       return [e.format];
     case 'area':
