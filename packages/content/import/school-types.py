@@ -33,6 +33,28 @@ NOT_AHS_TAGS = {
     'venn-diagramm', 'mengen',
 }
 NOT_AHS_COMP = ('A5 2.3', 'B-')
+
+# Eignung nach Schultyp je Thema (Tabelle „BMBWF Aufgabenpool – Themen nach Schultyp“, mathago.at):
+# AHS, BHS P (BAfEP), T1/T2 (HTL), W1 (HUM), W2 (HAK). „(X)“ zählt als geeignet.
+ALL = {'AHS', 'BAFEP', 'HTL', 'HUM', 'HAK'}
+NOAHS = ALL - {'AHS'}
+TABLE = {
+    'Analysis/Aenderungsmasse': ALL, 'Analysis/Bewegungsaufgaben': ALL, 'Analysis/Differentialrechnung': ALL,
+    'Analysis/Differentialrechnung_Umkehraufgaben': ALL, 'Analysis/Integralrechnung': ALL,
+    'Analysis/Kosten-und-Preistheorie': ALL, 'Analysis/Lineare-Optimierung': {'HUM'},
+    'Funktionen/Beschraenkte-und-logistische-Funktionen': {'AHS', 'HTL', 'HUM', 'HAK'},
+    'Funktionen/Exponentialfunktion': ALL, 'Funktionen/Finanzmathematik': {'HUM', 'HAK'},
+    'Funktionen/Folgen-und-Reihen': {'BAFEP'}, 'Funktionen/Lineare-Funktion': ALL, 'Funktionen/Polynomfunktionen': ALL,
+    'Funktionen/Quadratische-Funktion': ALL, 'Funktionen/Trigonometrische-funktionen': {'AHS', 'HTL'},
+    'Geometrie/Trigonometrie_allgemein': {'BAFEP', 'HTL'}, 'Geometrie/Trigonometrie_rechtwinklig': ALL,
+    'Geometrie/Vektoren': {'AHS', 'BAFEP', 'HTL'}, 'Sonstige/Gleichungssysteme': ALL,
+    'Sonstige/Mengen-und-Venn-Diagramme': {'BAFEP'}, 'Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit': {'HAK'},
+    'Wahrscheinlichkeit&Statistik/Binomialverteilung': ALL, 'Wahrscheinlichkeit&Statistik/Normalverteilung': NOAHS,
+    'Wahrscheinlichkeit&Statistik/Regression': NOAHS, 'Wahrscheinlichkeit&Statistik/Statistik': ALL,
+    'Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung': ALL,
+    'Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung': {'AHS', 'BAFEP'},
+}
+ORDER = ['AHS', 'HTL', 'HAK', 'HUM', 'BAFEP']
 # Teil-B-Sammlungen (clusterspezifisch), deren Inhalt trotzdem zu den AHS-Grundkompetenzen gehört
 AHS_TEIL_B = {
     'Geometrie/Vektoren',
@@ -98,6 +120,15 @@ def main(dry=False):
             if not ok and 'AHS' in want:
                 want.remove('AHS')
             stats['teil-b->ahs' if ok else 'bhs-only'] += 1
+        c = coll.get(slug)
+        if c in TABLE:
+            ok = set(TABLE[c])
+            if fmt == 'BHS_TEIL_B':
+                cl = {x.split()[0][2:] for x in comps if x.startswith('B-')}
+                ok = (ok & (cl | {'AHS'})) or cl
+            if fmt.startswith('AHS'):
+                ok.add('AHS')
+            want = [x for x in ORDER if x in ok]
         if want != st:
             new = 'schoolTypes:\n' + ''.join(f'  - {s}\n' for s in want)
             text = text[:mm.start()] + new + text[mm.end():]
