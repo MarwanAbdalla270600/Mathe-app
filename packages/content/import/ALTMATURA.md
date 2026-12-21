@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – offen 1745, übernommen 8
+**Gesamt:** 1753 Einträge – im-srdp-pool 10, offen 1731, übernommen 12
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 8          | 0        | 0            | 147   |
+| AHS    | 2    | 155    | 12         | 0        | 10           | 133   |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -954,10 +954,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Würfel
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen
 - [ ] Teil 1 · T1 24 · Versuchsreihe
-- [ ] Teil 2 · T1 25 · Garten
-- [ ] Teil 2 · T1 26 · Wirkstoffe
-- [ ] Teil 2 · T1 27 · Mount-Everest-Marathon
-- [ ] Teil 2 · T1 28 · Schokolade
+- [x] Teil 2 · T1 25 · Garten → `am-ahs2-garten`
+- [x] Teil 2 · T1 26 · Wirkstoffe → `am-ahs2-wirkstoffe`
+- [x] Teil 2 · T1 27 · Mount-Everest-Marathon → `am-ahs2-mount-everest-marathon`
+- [x] Teil 2 · T1 28 · Schokolade → `am-ahs2-schokolade`
 
 ## AHS – Wintertermin 2024
 
@@ -985,7 +985,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Lieblingslied
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 24 · Medikament
-- [ ] Teil 2 · T1 25 · Heizen mit Erdgas
+- [s] Teil 2 · T1 25 · Heizen mit Erdgas (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [ ] Teil 2 · T1 26 · E-Bikes
 - [ ] Teil 2 · T1 27 · Bauernhöfe in Österreich
 - [ ] Teil 2 · T1 28 · Hotel
@@ -1049,7 +1049,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 24 · Computerspiel
 - [ ] Teil 2 · T1 25 · Bogenschießen
 - [ ] Teil 2 · T1 26 · Bungee-Jumping
-- [ ] Teil 2 · T1 27 · Taschenlampen
+- [s] Teil 2 · T1 27 · Taschenlampen (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [ ] Teil 2 · T1 28 · Belastungstests
 
 ## AHS – Wintertermin 2023
@@ -1079,7 +1079,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 23 · Elfmetertraining
 - [ ] Teil 1 · T1 24 · Therapie
 - [ ] Teil 2 · T1 25 · Flugreisen
-- [ ] Teil 2 · T1 26 · Passwörter
+- [s] Teil 2 · T1 26 · Passwörter (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [ ] Teil 2 · T1 27 · Hunde in Österreich
 - [ ] Teil 2 · T1 28 · Wachstum von Tierpopulationen
 
@@ -1110,7 +1110,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeit eines Ereignisses
 - [ ] Teil 1 · T1 24 · Qualitätssicherung
 - [ ] Teil 2 · T1 25 · Triathlon
-- [ ] Teil 2 · T1 26 · „Mensch ärgere Dich nicht“
+- [s] Teil 2 · T1 26 · „Mensch ärgere Dich nicht“ (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [ ] Teil 2 · T1 27 · Bienenhaltung in Österreich
 - [ ] Teil 2 · T1 28 · Teich
 
@@ -1172,7 +1172,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 24 · Glücksrad
 - [ ] Teil 2 · T1 25 · Sonnenblumen
-- [ ] Teil 2 · T1 26 · Schwimmkurs
+- [s] Teil 2 · T1 26 · Schwimmkurs (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [ ] Teil 2 · T1 27 · Spezielle Polynomfunktionen vierten Grades
 - [ ] Teil 2 · T1 28 · Bremsvorgänge
 
@@ -1205,7 +1205,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 2 · T1 25 · Firmenlogos
 - [ ] Teil 2 · T1 26 · Pelletsheizung
 - [ ] Teil 2 · T1 27 · Beschleunigungstest
-- [ ] Teil 2 · T1 28 · Würfelspiel
+- [s] Teil 2 · T1 28 · Würfelspiel (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Haupttermin 2022
 
@@ -1236,7 +1236,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 2 · T1 25 · Fahrradtour
 - [ ] Teil 2 · T1 26 · Biathlon
 - [ ] Teil 2 · T1 27 · Weltbevölkerung
-- [ ] Teil 2 · T1 28 · Vitamin C
+- [s] Teil 2 · T1 28 · Vitamin C (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Wintertermin 2021
 
@@ -1264,7 +1264,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Sektoren eines Glücksrads
 - [ ] Teil 1 · T1 23 · Gewinnspiel
 - [ ] Teil 1 · T1 24 · Approximation durch die Normalverteilung
-- [ ] Teil 2 · T1 25 · Krankenstände
+- [s] Teil 2 · T1 25 · Krankenstände (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [ ] Teil 2 · T1 26 · Hurrikans – tropische Wirbelstürme
 - [ ] Teil 2 · T1 27 · Auslastung von Flügen
 - [ ] Teil 2 · T1 28 · Atemstromstärke
@@ -1329,7 +1329,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 2 · T1 25 · Koffein
 - [ ] Teil 2 · T1 26 · CO2
 - [ ] Teil 2 · T1 27 · Zeit-Geschwindigkeit-Diagramm
-- [ ] Teil 2 · T1 28 · Würfelspiel
+- [s] Teil 2 · T1 28 · Würfelspiel (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Wintertermin 2020
 
@@ -1391,7 +1391,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 2 · T1 25 · Solarthermie-Anlagen
 - [ ] Teil 2 · T1 26 · Benzinverbrauch
 - [ ] Teil 2 · T1 27 · Bevölkerungswachstum in Afrika
-- [ ] Teil 2 · T1 28 · Sicherheitskontrolle
+- [s] Teil 2 · T1 28 · Sicherheitskontrolle (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 
 ## AHS – Haupttermin 2020
 
