@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – offen 1749, übernommen 4
+**Gesamt:** 1753 Einträge – offen 1745, übernommen 8
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 4          | 0        | 0            | 151   |
+| AHS    | 2    | 155    | 8          | 0        | 0            | 147   |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -830,10 +830,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Lotterie
 - [ ] Teil 1 · T1 23 · Glücksspiel
 - [ ] Teil 1 · T1 24 · Farbfehlsichtigkeit
-- [ ] Teil 2 · T1 25 · Eier und Hühner
-- [ ] Teil 2 · T1 26 · Gitarre
-- [ ] Teil 2 · T1 27 · Zielscheibe
-- [ ] Teil 2 · T1 28 · Neusiedler See
+- [x] Teil 2 · T1 25 · Eier und Hühner → `am-ahs2-eier-und-huehner`
+- [x] Teil 2 · T1 26 · Gitarre → `am-ahs2-gitarre`
+- [x] Teil 2 · T1 27 · Zielscheibe → `am-ahs2-zielscheibe`
+- [x] Teil 2 · T1 28 · Neusiedler See → `am-ahs2-neusiedler-see`
 
 ## AHS – Haupttermin 2026
 
