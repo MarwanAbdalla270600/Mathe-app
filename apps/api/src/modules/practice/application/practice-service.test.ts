@@ -280,4 +280,10 @@ describe('Lernpfad-Niveaus', () => {
   it('nimmt ohne leichte Aufgaben die leichtesten auf Matura-Niveau', () => {
     expect(byLevel(pool.slice(1), 'basis').map((t) => t.id)).toEqual(['t1-mittel']);
   });
+
+  it('nimmt ohne Matura-Aufgaben die schwersten Basis-Aufgaben', () => {
+    const easy = [variant('t1-a', 'AHS_TYP_1', 1), variant('t1-b', 'AHS_TYP_1', 2), pool[3]!];
+    expect(byLevel(easy, 'matura').map((t) => t.id)).toEqual(['t1-b']);
+    expect(byLevel([pool[3]!], 'matura').map((t) => t.id)).toEqual(['t2']);
+  });
 });

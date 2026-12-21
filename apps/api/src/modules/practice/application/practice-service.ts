@@ -47,16 +47,20 @@ export interface ReviewSource {
 }
 
 /**
- * Aufgaben für ein Niveau des Lernpfads (ADR-0022). Gibt es keine leichten Aufgaben, nehmen
- * wir für „basis“ die leichtesten Aufgaben auf Matura-Niveau, damit der Einstieg nie leer bleibt.
+ * Aufgaben für ein Niveau des Lernpfads (ADR-0022). Fehlt ein Niveau, weichen wir auf das
+ * Nachbarniveau aus, damit Basis und Matura nie leer bleiben: für „basis“ die leichtesten
+ * Aufgaben auf Matura-Niveau, für „matura“ die schwersten Basis-Aufgaben, notfalls Textaufgaben.
  */
 export const byLevel = (tasks: readonly StoredTask[], level: LearningLevel): StoredTask[] => {
   const of = (t: StoredTask) => levelOfTask(t.document);
   const exact = tasks.filter((t) => of(t) === level);
-  if (exact.length || level !== 'basis') return exact;
-  const typ1 = tasks.filter((t) => of(t) === 'matura');
-  const easiest = Math.min(...typ1.map((t) => t.document.difficulty));
-  return typ1.filter((t) => t.document.difficulty === easiest);
+  if (exact.length || level === 'anwenden') return exact;
+  const other = tasks.filter((t) => of(t) === (level === 'basis' ? 'matura' : 'basis'));
+  // Nur Textaufgaben zum Thema: lieber diese als eine leere Sitzung.
+  if (!other.length) return tasks.filter((t) => of(t) === 'anwenden');
+  const d = other.map((t) => t.document.difficulty);
+  const target = level === 'basis' ? Math.min(...d) : Math.max(...d);
+  return other.filter((t) => t.document.difficulty === target);
 };
 
 export class PracticeService {
