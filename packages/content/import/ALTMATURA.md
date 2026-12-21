@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 10, offen 1723, übernommen 20
+**Gesamt:** 1753 Einträge – im-srdp-pool 13, offen 1713, übernommen 27
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 20         | 0        | 10           | 125   |
+| AHS    | 2    | 155    | 27         | 0        | 13           | 115   |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -986,9 +986,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 24 · Medikament
 - [s] Teil 2 · T1 25 · Heizen mit Erdgas (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
-- [ ] Teil 2 · T1 26 · E-Bikes
-- [ ] Teil 2 · T1 27 · Bauernhöfe in Österreich
-- [ ] Teil 2 · T1 28 · Hotel
+- [s] Teil 2 · T1 26 · E-Bikes (E-Bikes: srdp-bhs-a-e-bikes-umsatz-verdopplung und srdp-bhs-a-e-bikes-wegdifferenz-stammfunktion)
+- [s] Teil 2 · T1 27 · Bauernhöfe in Österreich (Bauernhöfe: Geflügel-e-Funktion, Rinder-Gleichungssystem und Stall-Trapez als SRDP-Aufgaben)
+- [x] Teil 2 · T1 28 · Hotel → `am-ahs2-hotel`
 
 ## AHS – Herbsttermin 2024
 
@@ -1016,10 +1016,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Kugeln in einem Gefäß
 - [ ] Teil 1 · T1 23 · Erwartungswerte und Standardabweichungen
 - [ ] Teil 1 · T1 24 · Experiment
-- [ ] Teil 2 · T1 25 · Containerschiffe
-- [ ] Teil 2 · T1 26 · Slackline
-- [ ] Teil 2 · T1 27 · Tauchen im Grundlsee
-- [ ] Teil 2 · T1 28 · Hausdach
+- [x] Teil 2 · T1 25 · Containerschiffe → `am-ahs2-containerschiffe`
+- [x] Teil 2 · T1 26 · Slackline → `am-ahs2-slackline`
+- [x] Teil 2 · T1 27 · Tauchen im Grundlsee → `am-ahs2-tauchen-im-grundlsee`
+- [x] Teil 2 · T1 28 · Hausdach → `am-ahs2-hausdach`
 
 ## AHS – Haupttermin 2024
 
@@ -1047,10 +1047,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Ziehen von Kugeln
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 24 · Computerspiel
-- [ ] Teil 2 · T1 25 · Bogenschießen
-- [ ] Teil 2 · T1 26 · Bungee-Jumping
+- [x] Teil 2 · T1 25 · Bogenschießen → `am-ahs2-bogenschiessen`
+- [x] Teil 2 · T1 26 · Bungee-Jumping → `am-ahs2-bungee-jumping`
 - [s] Teil 2 · T1 27 · Taschenlampen (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
-- [ ] Teil 2 · T1 28 · Belastungstests
+- [s] Teil 2 · T1 28 · Belastungstests (Belastungstests: a3/b1 als SRDP-Aufgaben (Herzfrequenz, Laktat), a1/a2 nur mit Grafik lösbar)
 
 ## AHS – Wintertermin 2023
 
