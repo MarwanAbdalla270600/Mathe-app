@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 13, offen 1713, übernommen 27
+**Gesamt:** 1753 Einträge – im-srdp-pool 20, offen 1703, übernommen 30
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 27         | 0        | 13           | 115   |
+| AHS    | 2    | 155    | 30         | 0        | 20           | 105   |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1078,10 +1078,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Kugeln
 - [ ] Teil 1 · T1 23 · Elfmetertraining
 - [ ] Teil 1 · T1 24 · Therapie
-- [ ] Teil 2 · T1 25 · Flugreisen
+- [s] Teil 2 · T1 25 · Flugreisen (Flugreisen (Parkgebühren): a, b als SRDP-Aufgaben; nur c1 (Lückentext Binomial) übrig)
 - [s] Teil 2 · T1 26 · Passwörter (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
-- [ ] Teil 2 · T1 27 · Hunde in Österreich
-- [ ] Teil 2 · T1 28 · Wachstum von Tierpopulationen
+- [s] Teil 2 · T1 27 · Hunde in Österreich (Hunde in Österreich: c als srdp-bhs-a-labrador-masse-linear-und-beschraenkt, a und b grafikgebunden)
+- [s] Teil 2 · T1 28 · Wachstum von Tierpopulationen (Wachstum von Tierpopulationen: a, b1, b3 als SRDP-Aufgaben; nur b2 (Interpretation) übrig)
 
 ## AHS – Herbsttermin 2023
 
@@ -1109,10 +1109,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Eissalon
 - [ ] Teil 1 · T1 23 · Wahrscheinlichkeit eines Ereignisses
 - [ ] Teil 1 · T1 24 · Qualitätssicherung
-- [ ] Teil 2 · T1 25 · Triathlon
+- [s] Teil 2 · T1 25 · Triathlon (Triathlon: a, b, d als SRDP-Aufgaben; nur c1 (Durchschnittsgeschwindigkeit) übrig)
 - [s] Teil 2 · T1 26 · „Mensch ärgere Dich nicht“ (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
-- [ ] Teil 2 · T1 27 · Bienenhaltung in Österreich
-- [ ] Teil 2 · T1 28 · Teich
+- [s] Teil 2 · T1 27 · Bienenhaltung in Österreich (Bienenhaltung: b, c als SRDP-Aufgaben; nur a1 (Interpretation Quotient) übrig)
+- [x] Teil 2 · T1 28 · Teich → `am-ahs2-teich`
 
 ## AHS – Haupttermin 2023
 
@@ -1140,10 +1140,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Bit-Kombinationen
 - [ ] Teil 1 · T1 23 · Glücksrad
 - [ ] Teil 1 · T1 24 · Binomialverteilung
-- [ ] Teil 2 · T1 25 · Schwimmbecken
-- [ ] Teil 2 · T1 26 · Fitnessuhren
-- [ ] Teil 2 · T1 27 · Sauerstoffverbrauch von Säugetieren
-- [ ] Teil 2 · T1 28 · Flugreisen
+- [s] Teil 2 · T1 25 · Schwimmbecken (Schwimmbecken: b, c als SRDP-Aufgaben; nur a1 (Lückentext Funktionstypen) übrig)
+- [x] Teil 2 · T1 26 · Fitnessuhren → `am-ahs2-fitnessuhren`
+- [x] Teil 2 · T1 27 · Sauerstoffverbrauch von Säugetieren → `am-ahs2-sauerstoffverbrauch-saeugetiere`
+- [s] Teil 2 · T1 28 · Flugreisen (Flugreisen (Fluggäste): a als srdp-bhs-a-flugreisen-parameter-abweichung, c grafikgebunden; nur b1 übrig)
 
 ## AHS – Wintertermin 2022
 
