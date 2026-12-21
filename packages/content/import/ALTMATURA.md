@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1673, übernommen 56
+**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1669, übernommen 60
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 56         | 0        | 24           | 75    |
+| AHS    | 2    | 155    | 60         | 0        | 24           | 71    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1512,10 +1512,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Häufigkeit von Nebenwirkungen
 - [ ] Teil 1 · T1 23 · Trefferwahrscheinlichkeit
 - [ ] Teil 1 · T1 24 · Konfidenzintervall
-- [ ] Teil 2 · T1 25 · Zuverlässigkeit eines Systems
-- [ ] Teil 2 · T1 26 · Algenteppich
-- [ ] Teil 2 · T1 27 · Vornamen in Österreich
-- [ ] Teil 2 · T1 28 · Wings for Life World Run
+- [x] Teil 2 · T1 25 · Zuverlässigkeit eines Systems → `am-ahs2-zuverlaessigkeit-eines-systems`
+- [x] Teil 2 · T1 26 · Algenteppich → `am-ahs2-algenteppich`
+- [x] Teil 2 · T1 27 · Vornamen in Österreich → `am-ahs2-vornamen-in-oesterreich`
+- [x] Teil 2 · T1 28 · Wings for Life World Run → `am-ahs2-wings-for-life-world-run`
 
 ## AHS – Wintertermin 2018
 
