@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 10, offen 1731, übernommen 12
+**Gesamt:** 1753 Einträge – im-srdp-pool 10, offen 1727, übernommen 16
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 12         | 0        | 10           | 133   |
+| AHS    | 2    | 155    | 16         | 0        | 10           | 129   |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -923,10 +923,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Wahlpflichtgegenstände
 - [ ] Teil 1 · T1 23 · Erwartungswert
 - [ ] Teil 1 · T1 24 · Elektrobauteile
-- [ ] Teil 2 · T1 25 · Autokauf
-- [ ] Teil 2 · T1 26 · Wasserflöhe
-- [ ] Teil 2 · T1 27 · Seegrundstück
-- [ ] Teil 2 · T1 28 · Spielwürfel
+- [x] Teil 2 · T1 25 · Autokauf → `am-ahs2-autokauf`
+- [x] Teil 2 · T1 26 · Wasserflöhe → `am-ahs2-wasserfloehe`
+- [x] Teil 2 · T1 27 · Seegrundstück → `am-ahs2-seegrundstueck`
+- [x] Teil 2 · T1 28 · Spielwürfel → `am-ahs2-spielwuerfel`
 
 ## AHS – Haupttermin 2025
 
