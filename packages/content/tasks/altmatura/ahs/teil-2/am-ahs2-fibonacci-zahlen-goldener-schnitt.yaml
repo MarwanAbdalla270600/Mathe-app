@@ -1,0 +1,909 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-ahs2-fibonacci-zahlen-goldener-schnitt
+version: 1
+status: review
+title: 'Fibonacci-Zahlen und der Goldene Schnitt'
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 4
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2019-pt2
+  - typ 2
+  - folgen
+  - rekursion
+  - logarithmus
+  - quadratische-gleichung
+topics:
+  - Terme und Formeln
+  - Potenzen und Logarithmen
+  - Quadratische Gleichungen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Folgen und Reihen
+parameters:
+  o:
+    pick:
+      - {
+          'n': 6,
+          'k': 6,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(12) = 144$ und $f(5) \\cdot f(6) + f(6) \\cdot f(7) = 5 \\cdot 8 + 8 \\cdot 13 = 144$",
+          'a2B': "$f(12) = 89$ und $f(5) \\cdot f(6) + f(6) \\cdot f(7) = 5 \\cdot 8 + 8 \\cdot 13 = 144$",
+          'a2C': "$f(12) = 144$ und $f(5) \\cdot f(6) + f(6) \\cdot f(7) = 8 \\cdot 8 + 13 \\cdot 13 = 233$",
+          'a2D': "$f(12) = 64$ und $f(6) \\cdot f(6) = 8 \\cdot 8$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 5,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(9) = 34$ und $f(3) \\cdot f(5) + f(4) \\cdot f(6) = 2 \\cdot 5 + 3 \\cdot 8 = 34$",
+          'a2B': "$f(9) = 21$ und $f(3) \\cdot f(5) + f(4) \\cdot f(6) = 2 \\cdot 5 + 3 \\cdot 8 = 34$",
+          'a2C': "$f(9) = 34$ und $f(3) \\cdot f(5) + f(4) \\cdot f(6) = 3 \\cdot 5 + 5 \\cdot 8 = 55$",
+          'a2D': "$f(9) = 15$ und $f(4) \\cdot f(5) = 3 \\cdot 5$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 5,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(9) = 34$ und $f(3) \\cdot f(5) + f(4) \\cdot f(6) = 2 \\cdot 5 + 3 \\cdot 8 = 34$",
+          'a2B': "$f(9) = 21$ und $f(3) \\cdot f(5) + f(4) \\cdot f(6) = 2 \\cdot 5 + 3 \\cdot 8 = 34$",
+          'a2C': "$f(9) = 34$ und $f(3) \\cdot f(5) + f(4) \\cdot f(6) = 3 \\cdot 5 + 5 \\cdot 8 = 55$",
+          'a2D': "$f(9) = 15$ und $f(4) \\cdot f(5) = 3 \\cdot 5$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 3,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(7) = 13$ und $f(3) \\cdot f(3) + f(4) \\cdot f(4) = 2 \\cdot 2 + 3 \\cdot 3 = 13$",
+          'a2B': "$f(7) = 8$ und $f(3) \\cdot f(3) + f(4) \\cdot f(4) = 2 \\cdot 2 + 3 \\cdot 3 = 13$",
+          'a2C': "$f(7) = 13$ und $f(3) \\cdot f(3) + f(4) \\cdot f(4) = 3 \\cdot 2 + 5 \\cdot 3 = 21$",
+          'a2D': "$f(7) = 6$ und $f(4) \\cdot f(3) = 3 \\cdot 2$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 3,
+          'k': 7,
+          'F': 17711,
+          'FT': '17.711',
+          'nx': '22',
+          'nn': 22,
+          'a2A': "$f(10) = 55$ und $f(2) \\cdot f(7) + f(3) \\cdot f(8) = 1 \\cdot 13 + 2 \\cdot 21 = 55$",
+          'a2B': "$f(10) = 34$ und $f(2) \\cdot f(7) + f(3) \\cdot f(8) = 1 \\cdot 13 + 2 \\cdot 21 = 55$",
+          'a2C': "$f(10) = 55$ und $f(2) \\cdot f(7) + f(3) \\cdot f(8) = 2 \\cdot 13 + 3 \\cdot 21 = 89$",
+          'a2D': "$f(10) = 26$ und $f(3) \\cdot f(7) = 2 \\cdot 13$",
+          'b1A': '$n = 22$',
+          'b1B': '$n = 21$',
+          'b1C': '$n = 23$',
+          'b1D': '$n = 20$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 5,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(11) = 89$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2B': "$f(11) = 55$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2C': "$f(11) = 89$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 8 \\cdot 5 + 13 \\cdot 8 = 144$",
+          'a2D': "$f(11) = 40$ und $f(6) \\cdot f(5) = 8 \\cdot 5$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 4,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2B': "$f(11) = 55$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2C': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 13 \\cdot 3 + 21 \\cdot 5 = 144$",
+          'a2D': "$f(11) = 39$ und $f(7) \\cdot f(4) = 13 \\cdot 3$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 5,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(12) = 144$ und $f(6) \\cdot f(5) + f(7) \\cdot f(6) = 8 \\cdot 5 + 13 \\cdot 8 = 144$",
+          'a2B': "$f(12) = 89$ und $f(6) \\cdot f(5) + f(7) \\cdot f(6) = 8 \\cdot 5 + 13 \\cdot 8 = 144$",
+          'a2C': "$f(12) = 144$ und $f(6) \\cdot f(5) + f(7) \\cdot f(6) = 13 \\cdot 5 + 21 \\cdot 8 = 233$",
+          'a2D': "$f(12) = 65$ und $f(7) \\cdot f(5) = 13 \\cdot 5$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 3,
+          'F': 6765,
+          'FT': '6.765',
+          'nx': '20',
+          'nn': 20,
+          'a2A': "$f(9) = 34$ und $f(5) \\cdot f(3) + f(6) \\cdot f(4) = 5 \\cdot 2 + 8 \\cdot 3 = 34$",
+          'a2B': "$f(9) = 21$ und $f(5) \\cdot f(3) + f(6) \\cdot f(4) = 5 \\cdot 2 + 8 \\cdot 3 = 34$",
+          'a2C': "$f(9) = 34$ und $f(5) \\cdot f(3) + f(6) \\cdot f(4) = 8 \\cdot 2 + 13 \\cdot 3 = 55$",
+          'a2D': "$f(9) = 16$ und $f(6) \\cdot f(3) = 8 \\cdot 2$",
+          'b1A': '$n = 20$',
+          'b1B': '$n = 19$',
+          'b1C': '$n = 21$',
+          'b1D': '$n = 18$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 6,
+          'F': 75025,
+          'FT': '75.025',
+          'nx': '25',
+          'nn': 25,
+          'a2A': "$f(11) = 89$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2B': "$f(11) = 55$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2C': "$f(11) = 89$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 5 \\cdot 8 + 8 \\cdot 13 = 144$",
+          'a2D': "$f(11) = 40$ und $f(5) \\cdot f(6) = 5 \\cdot 8$",
+          'b1A': '$n = 25$',
+          'b1B': '$n = 24$',
+          'b1C': '$n = 26$',
+          'b1D': '$n = 23$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 3,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(9) = 34$ und $f(5) \\cdot f(3) + f(6) \\cdot f(4) = 5 \\cdot 2 + 8 \\cdot 3 = 34$",
+          'a2B': "$f(9) = 21$ und $f(5) \\cdot f(3) + f(6) \\cdot f(4) = 5 \\cdot 2 + 8 \\cdot 3 = 34$",
+          'a2C': "$f(9) = 34$ und $f(5) \\cdot f(3) + f(6) \\cdot f(4) = 8 \\cdot 2 + 13 \\cdot 3 = 55$",
+          'a2D': "$f(9) = 16$ und $f(6) \\cdot f(3) = 8 \\cdot 2$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 4,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2B': "$f(11) = 55$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2C': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 13 \\cdot 3 + 21 \\cdot 5 = 144$",
+          'a2D': "$f(11) = 39$ und $f(7) \\cdot f(4) = 13 \\cdot 3$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 4,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(10) = 55$ und $f(5) \\cdot f(4) + f(6) \\cdot f(5) = 5 \\cdot 3 + 8 \\cdot 5 = 55$",
+          'a2B': "$f(10) = 34$ und $f(5) \\cdot f(4) + f(6) \\cdot f(5) = 5 \\cdot 3 + 8 \\cdot 5 = 55$",
+          'a2C': "$f(10) = 55$ und $f(5) \\cdot f(4) + f(6) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2D': "$f(10) = 24$ und $f(6) \\cdot f(4) = 8 \\cdot 3$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 6,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(10) = 55$ und $f(3) \\cdot f(6) + f(4) \\cdot f(7) = 2 \\cdot 8 + 3 \\cdot 13 = 55$",
+          'a2B': "$f(10) = 34$ und $f(3) \\cdot f(6) + f(4) \\cdot f(7) = 2 \\cdot 8 + 3 \\cdot 13 = 55$",
+          'a2C': "$f(10) = 55$ und $f(3) \\cdot f(6) + f(4) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2D': "$f(10) = 24$ und $f(4) \\cdot f(6) = 3 \\cdot 8$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 3,
+          'k': 6,
+          'F': 17711,
+          'FT': '17.711',
+          'nx': '22',
+          'nn': 22,
+          'a2A': "$f(9) = 34$ und $f(2) \\cdot f(6) + f(3) \\cdot f(7) = 1 \\cdot 8 + 2 \\cdot 13 = 34$",
+          'a2B': "$f(9) = 21$ und $f(2) \\cdot f(6) + f(3) \\cdot f(7) = 1 \\cdot 8 + 2 \\cdot 13 = 34$",
+          'a2C': "$f(9) = 34$ und $f(2) \\cdot f(6) + f(3) \\cdot f(7) = 2 \\cdot 8 + 3 \\cdot 13 = 55$",
+          'a2D': "$f(9) = 16$ und $f(3) \\cdot f(6) = 2 \\cdot 8$",
+          'b1A': '$n = 22$',
+          'b1B': '$n = 21$',
+          'b1C': '$n = 23$',
+          'b1D': '$n = 20$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 6,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(11) = 89$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2B': "$f(11) = 55$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2C': "$f(11) = 89$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 5 \\cdot 8 + 8 \\cdot 13 = 144$",
+          'a2D': "$f(11) = 40$ und $f(5) \\cdot f(6) = 5 \\cdot 8$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 5,
+          'F': 75025,
+          'FT': '75.025',
+          'nx': '25',
+          'nn': 25,
+          'a2A': "$f(11) = 89$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2B': "$f(11) = 55$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2C': "$f(11) = 89$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 8 \\cdot 5 + 13 \\cdot 8 = 144$",
+          'a2D': "$f(11) = 40$ und $f(6) \\cdot f(5) = 8 \\cdot 5$",
+          'b1A': '$n = 25$',
+          'b1B': '$n = 24$',
+          'b1C': '$n = 26$',
+          'b1D': '$n = 23$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 7,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(11) = 89$ und $f(3) \\cdot f(7) + f(4) \\cdot f(8) = 2 \\cdot 13 + 3 \\cdot 21 = 89$",
+          'a2B': "$f(11) = 55$ und $f(3) \\cdot f(7) + f(4) \\cdot f(8) = 2 \\cdot 13 + 3 \\cdot 21 = 89$",
+          'a2C': "$f(11) = 89$ und $f(3) \\cdot f(7) + f(4) \\cdot f(8) = 3 \\cdot 13 + 5 \\cdot 21 = 144$",
+          'a2D': "$f(11) = 39$ und $f(4) \\cdot f(7) = 3 \\cdot 13$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 4,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(8) = 21$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2B': "$f(8) = 13$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2C': "$f(8) = 21$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 3 \\cdot 3 + 5 \\cdot 5 = 34$",
+          'a2D': "$f(8) = 9$ und $f(4) \\cdot f(4) = 3 \\cdot 3$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 7,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(12) = 144$ und $f(4) \\cdot f(7) + f(5) \\cdot f(8) = 3 \\cdot 13 + 5 \\cdot 21 = 144$",
+          'a2B': "$f(12) = 89$ und $f(4) \\cdot f(7) + f(5) \\cdot f(8) = 3 \\cdot 13 + 5 \\cdot 21 = 144$",
+          'a2C': "$f(12) = 144$ und $f(4) \\cdot f(7) + f(5) \\cdot f(8) = 5 \\cdot 13 + 8 \\cdot 21 = 233$",
+          'a2D': "$f(12) = 65$ und $f(5) \\cdot f(7) = 5 \\cdot 13$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 6,
+          'F': 2178309,
+          'FT': '2.178.309',
+          'nx': '32',
+          'nn': 32,
+          'a2A': "$f(13) = 233$ und $f(6) \\cdot f(6) + f(7) \\cdot f(7) = 8 \\cdot 8 + 13 \\cdot 13 = 233$",
+          'a2B': "$f(13) = 144$ und $f(6) \\cdot f(6) + f(7) \\cdot f(7) = 8 \\cdot 8 + 13 \\cdot 13 = 233$",
+          'a2C': "$f(13) = 233$ und $f(6) \\cdot f(6) + f(7) \\cdot f(7) = 13 \\cdot 8 + 21 \\cdot 13 = 377$",
+          'a2D': "$f(13) = 104$ und $f(7) \\cdot f(6) = 13 \\cdot 8$",
+          'b1A': '$n = 32$',
+          'b1B': '$n = 31$',
+          'b1C': '$n = 33$',
+          'b1D': '$n = 30$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 5,
+          'F': 17711,
+          'FT': '17.711',
+          'nx': '22',
+          'nn': 22,
+          'a2A': "$f(11) = 89$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2B': "$f(11) = 55$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2C': "$f(11) = 89$ und $f(5) \\cdot f(5) + f(6) \\cdot f(6) = 8 \\cdot 5 + 13 \\cdot 8 = 144$",
+          'a2D': "$f(11) = 40$ und $f(6) \\cdot f(5) = 8 \\cdot 5$",
+          'b1A': '$n = 22$',
+          'b1B': '$n = 21$',
+          'b1C': '$n = 23$',
+          'b1D': '$n = 20$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 3,
+          'k': 5,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(8) = 21$ und $f(2) \\cdot f(5) + f(3) \\cdot f(6) = 1 \\cdot 5 + 2 \\cdot 8 = 21$",
+          'a2B': "$f(8) = 13$ und $f(2) \\cdot f(5) + f(3) \\cdot f(6) = 1 \\cdot 5 + 2 \\cdot 8 = 21$",
+          'a2C': "$f(8) = 21$ und $f(2) \\cdot f(5) + f(3) \\cdot f(6) = 2 \\cdot 5 + 3 \\cdot 8 = 34$",
+          'a2D': "$f(8) = 10$ und $f(3) \\cdot f(5) = 2 \\cdot 5$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 5,
+          'F': 75025,
+          'FT': '75.025',
+          'nx': '25',
+          'nn': 25,
+          'a2A': "$f(10) = 55$ und $f(4) \\cdot f(5) + f(5) \\cdot f(6) = 3 \\cdot 5 + 5 \\cdot 8 = 55$",
+          'a2B': "$f(10) = 34$ und $f(4) \\cdot f(5) + f(5) \\cdot f(6) = 3 \\cdot 5 + 5 \\cdot 8 = 55$",
+          'a2C': "$f(10) = 55$ und $f(4) \\cdot f(5) + f(5) \\cdot f(6) = 5 \\cdot 5 + 8 \\cdot 8 = 89$",
+          'a2D': "$f(10) = 25$ und $f(5) \\cdot f(5) = 5 \\cdot 5$",
+          'b1A': '$n = 25$',
+          'b1B': '$n = 24$',
+          'b1C': '$n = 26$',
+          'b1D': '$n = 23$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 6,
+          'k': 7,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(13) = 233$ und $f(5) \\cdot f(7) + f(6) \\cdot f(8) = 5 \\cdot 13 + 8 \\cdot 21 = 233$",
+          'a2B': "$f(13) = 144$ und $f(5) \\cdot f(7) + f(6) \\cdot f(8) = 5 \\cdot 13 + 8 \\cdot 21 = 233$",
+          'a2C': "$f(13) = 233$ und $f(5) \\cdot f(7) + f(6) \\cdot f(8) = 8 \\cdot 13 + 13 \\cdot 21 = 377$",
+          'a2D': "$f(13) = 104$ und $f(6) \\cdot f(7) = 8 \\cdot 13$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 4,
+          'F': 75025,
+          'FT': '75.025',
+          'nx': '25',
+          'nn': 25,
+          'a2A': "$f(8) = 21$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2B': "$f(8) = 13$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2C': "$f(8) = 21$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 3 \\cdot 3 + 5 \\cdot 5 = 34$",
+          'a2D': "$f(8) = 9$ und $f(4) \\cdot f(4) = 3 \\cdot 3$",
+          'b1A': '$n = 25$',
+          'b1B': '$n = 24$',
+          'b1C': '$n = 26$',
+          'b1D': '$n = 23$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 3,
+          'k': 4,
+          'F': 6765,
+          'FT': '6.765',
+          'nx': '20',
+          'nn': 20,
+          'a2A': "$f(7) = 13$ und $f(2) \\cdot f(4) + f(3) \\cdot f(5) = 1 \\cdot 3 + 2 \\cdot 5 = 13$",
+          'a2B': "$f(7) = 8$ und $f(2) \\cdot f(4) + f(3) \\cdot f(5) = 1 \\cdot 3 + 2 \\cdot 5 = 13$",
+          'a2C': "$f(7) = 13$ und $f(2) \\cdot f(4) + f(3) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2D': "$f(7) = 6$ und $f(3) \\cdot f(4) = 2 \\cdot 3$",
+          'b1A': '$n = 20$',
+          'b1B': '$n = 19$',
+          'b1C': '$n = 21$',
+          'b1D': '$n = 18$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 4,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(8) = 21$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2B': "$f(8) = 13$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 2 \\cdot 3 + 3 \\cdot 5 = 21$",
+          'a2C': "$f(8) = 21$ und $f(3) \\cdot f(4) + f(4) \\cdot f(5) = 3 \\cdot 3 + 5 \\cdot 5 = 34$",
+          'a2D': "$f(8) = 9$ und $f(4) \\cdot f(4) = 3 \\cdot 3$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 3,
+          'k': 3,
+          'F': 2178309,
+          'FT': '2.178.309',
+          'nx': '32',
+          'nn': 32,
+          'a2A': "$f(6) = 8$ und $f(2) \\cdot f(3) + f(3) \\cdot f(4) = 1 \\cdot 2 + 2 \\cdot 3 = 8$",
+          'a2B': "$f(6) = 5$ und $f(2) \\cdot f(3) + f(3) \\cdot f(4) = 1 \\cdot 2 + 2 \\cdot 3 = 8$",
+          'a2C': "$f(6) = 8$ und $f(2) \\cdot f(3) + f(3) \\cdot f(4) = 2 \\cdot 2 + 3 \\cdot 3 = 13$",
+          'a2D': "$f(6) = 4$ und $f(3) \\cdot f(3) = 2 \\cdot 2$",
+          'b1A': '$n = 32$',
+          'b1B': '$n = 31$',
+          'b1C': '$n = 33$',
+          'b1D': '$n = 30$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 3,
+          'k': 7,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(10) = 55$ und $f(2) \\cdot f(7) + f(3) \\cdot f(8) = 1 \\cdot 13 + 2 \\cdot 21 = 55$",
+          'a2B': "$f(10) = 34$ und $f(2) \\cdot f(7) + f(3) \\cdot f(8) = 1 \\cdot 13 + 2 \\cdot 21 = 55$",
+          'a2C': "$f(10) = 55$ und $f(2) \\cdot f(7) + f(3) \\cdot f(8) = 2 \\cdot 13 + 3 \\cdot 21 = 89$",
+          'a2D': "$f(10) = 26$ und $f(3) \\cdot f(7) = 2 \\cdot 13$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 7,
+          'F': 196418,
+          'FT': '196.418',
+          'nx': '27',
+          'nn': 27,
+          'a2A': "$f(12) = 144$ und $f(4) \\cdot f(7) + f(5) \\cdot f(8) = 3 \\cdot 13 + 5 \\cdot 21 = 144$",
+          'a2B': "$f(12) = 89$ und $f(4) \\cdot f(7) + f(5) \\cdot f(8) = 3 \\cdot 13 + 5 \\cdot 21 = 144$",
+          'a2C': "$f(12) = 144$ und $f(4) \\cdot f(7) + f(5) \\cdot f(8) = 5 \\cdot 13 + 8 \\cdot 21 = 233$",
+          'a2D': "$f(12) = 65$ und $f(5) \\cdot f(7) = 5 \\cdot 13$",
+          'b1A': '$n = 27$',
+          'b1B': '$n = 26$',
+          'b1C': '$n = 28$',
+          'b1D': '$n = 25$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 4,
+          'F': 2178309,
+          'FT': '2.178.309',
+          'nx': '32',
+          'nn': 32,
+          'a2A': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2B': "$f(11) = 55$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2C': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 13 \\cdot 3 + 21 \\cdot 5 = 144$",
+          'a2D': "$f(11) = 39$ und $f(7) \\cdot f(4) = 13 \\cdot 3$",
+          'b1A': '$n = 32$',
+          'b1B': '$n = 31$',
+          'b1C': '$n = 33$',
+          'b1D': '$n = 30$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 6,
+          'F': 2178309,
+          'FT': '2.178.309',
+          'nx': '32',
+          'nn': 32,
+          'a2A': "$f(11) = 89$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2B': "$f(11) = 55$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 3 \\cdot 8 + 5 \\cdot 13 = 89$",
+          'a2C': "$f(11) = 89$ und $f(4) \\cdot f(6) + f(5) \\cdot f(7) = 5 \\cdot 8 + 8 \\cdot 13 = 144$",
+          'a2D': "$f(11) = 40$ und $f(5) \\cdot f(6) = 5 \\cdot 8$",
+          'b1A': '$n = 32$',
+          'b1B': '$n = 31$',
+          'b1C': '$n = 33$',
+          'b1D': '$n = 30$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 3,
+          'F': 2178309,
+          'FT': '2.178.309',
+          'nx': '32',
+          'nn': 32,
+          'a2A': "$f(10) = 55$ und $f(6) \\cdot f(3) + f(7) \\cdot f(4) = 8 \\cdot 2 + 13 \\cdot 3 = 55$",
+          'a2B': "$f(10) = 34$ und $f(6) \\cdot f(3) + f(7) \\cdot f(4) = 8 \\cdot 2 + 13 \\cdot 3 = 55$",
+          'a2C': "$f(10) = 55$ und $f(6) \\cdot f(3) + f(7) \\cdot f(4) = 13 \\cdot 2 + 21 \\cdot 3 = 89$",
+          'a2D': "$f(10) = 26$ und $f(7) \\cdot f(3) = 13 \\cdot 2$",
+          'b1A': '$n = 32$',
+          'b1B': '$n = 31$',
+          'b1C': '$n = 33$',
+          'b1D': '$n = 30$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 3,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(10) = 55$ und $f(6) \\cdot f(3) + f(7) \\cdot f(4) = 8 \\cdot 2 + 13 \\cdot 3 = 55$",
+          'a2B': "$f(10) = 34$ und $f(6) \\cdot f(3) + f(7) \\cdot f(4) = 8 \\cdot 2 + 13 \\cdot 3 = 55$",
+          'a2C': "$f(10) = 55$ und $f(6) \\cdot f(3) + f(7) \\cdot f(4) = 13 \\cdot 2 + 21 \\cdot 3 = 89$",
+          'a2D': "$f(10) = 26$ und $f(7) \\cdot f(3) = 13 \\cdot 2$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 3,
+          'F': 75025,
+          'FT': '75.025',
+          'nx': '25',
+          'nn': 25,
+          'a2A': "$f(8) = 21$ und $f(4) \\cdot f(3) + f(5) \\cdot f(4) = 3 \\cdot 2 + 5 \\cdot 3 = 21$",
+          'a2B': "$f(8) = 13$ und $f(4) \\cdot f(3) + f(5) \\cdot f(4) = 3 \\cdot 2 + 5 \\cdot 3 = 21$",
+          'a2C': "$f(8) = 21$ und $f(4) \\cdot f(3) + f(5) \\cdot f(4) = 5 \\cdot 2 + 8 \\cdot 3 = 34$",
+          'a2D': "$f(8) = 10$ und $f(5) \\cdot f(3) = 5 \\cdot 2$",
+          'b1A': '$n = 25$',
+          'b1B': '$n = 24$',
+          'b1C': '$n = 26$',
+          'b1D': '$n = 23$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 5,
+          'k': 4,
+          'F': 832040,
+          'FT': '832.040',
+          'nx': '30',
+          'nn': 30,
+          'a2A': "$f(9) = 34$ und $f(4) \\cdot f(4) + f(5) \\cdot f(5) = 3 \\cdot 3 + 5 \\cdot 5 = 34$",
+          'a2B': "$f(9) = 21$ und $f(4) \\cdot f(4) + f(5) \\cdot f(5) = 3 \\cdot 3 + 5 \\cdot 5 = 34$",
+          'a2C': "$f(9) = 34$ und $f(4) \\cdot f(4) + f(5) \\cdot f(5) = 5 \\cdot 3 + 8 \\cdot 5 = 55$",
+          'a2D': "$f(9) = 15$ und $f(5) \\cdot f(4) = 5 \\cdot 3$",
+          'b1A': '$n = 30$',
+          'b1B': '$n = 29$',
+          'b1C': '$n = 31$',
+          'b1D': '$n = 28$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 4,
+          'k': 7,
+          'F': 2178309,
+          'FT': '2.178.309',
+          'nx': '32',
+          'nn': 32,
+          'a2A': "$f(11) = 89$ und $f(3) \\cdot f(7) + f(4) \\cdot f(8) = 2 \\cdot 13 + 3 \\cdot 21 = 89$",
+          'a2B': "$f(11) = 55$ und $f(3) \\cdot f(7) + f(4) \\cdot f(8) = 2 \\cdot 13 + 3 \\cdot 21 = 89$",
+          'a2C': "$f(11) = 89$ und $f(3) \\cdot f(7) + f(4) \\cdot f(8) = 3 \\cdot 13 + 5 \\cdot 21 = 144$",
+          'a2D': "$f(11) = 39$ und $f(4) \\cdot f(7) = 3 \\cdot 13$",
+          'b1A': '$n = 32$',
+          'b1B': '$n = 31$',
+          'b1C': '$n = 33$',
+          'b1D': '$n = 30$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 6,
+          'F': 9227465,
+          'FT': '9.227.465',
+          'nx': '35',
+          'nn': 35,
+          'a2A': "$f(13) = 233$ und $f(6) \\cdot f(6) + f(7) \\cdot f(7) = 8 \\cdot 8 + 13 \\cdot 13 = 233$",
+          'a2B': "$f(13) = 144$ und $f(6) \\cdot f(6) + f(7) \\cdot f(7) = 8 \\cdot 8 + 13 \\cdot 13 = 233$",
+          'a2C': "$f(13) = 233$ und $f(6) \\cdot f(6) + f(7) \\cdot f(7) = 13 \\cdot 8 + 21 \\cdot 13 = 377$",
+          'a2D': "$f(13) = 104$ und $f(7) \\cdot f(6) = 13 \\cdot 8$",
+          'b1A': '$n = 35$',
+          'b1B': '$n = 34$',
+          'b1C': '$n = 36$',
+          'b1D': '$n = 33$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+      - {
+          'n': 7,
+          'k': 4,
+          'F': 6765,
+          'FT': '6.765',
+          'nx': '20',
+          'nn': 20,
+          'a2A': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2B': "$f(11) = 55$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 8 \\cdot 3 + 13 \\cdot 5 = 89$",
+          'a2C': "$f(11) = 89$ und $f(6) \\cdot f(4) + f(7) \\cdot f(5) = 13 \\cdot 3 + 21 \\cdot 5 = 144$",
+          'a2D': "$f(11) = 39$ und $f(7) \\cdot f(4) = 13 \\cdot 3$",
+          'b1A': '$n = 20$',
+          'b1B': '$n = 19$',
+          'b1C': '$n = 21$',
+          'b1D': '$n = 18$',
+          'b2A': "$a = -1$, $x_2 \\approx -0{,}618$",
+          'b2B': "$a = 1$, $x_2 \\approx 0{,}618$",
+          'b2C': "$a = -1$, $x_2 \\approx 0{,}618$",
+          'b2D': "$a = 1$, $x_2 \\approx -1{,}618$",
+        }
+context: |-
+  Die Fibonacci-Zahlen sind durch $f(n) = f(n-1) + f(n-2)$ für $n > 2$ mit $f(1) = f(2) = 1$ definiert. Das Verhältnis $f(n) : f(n-1)$ nähert sich dem Goldenen Schnitt $\varphi = \frac{1 + \sqrt{5}}{2}$.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - AG 2.1
+    prompt: |-
+      Es gilt $f(n + k) = f(n-1) \cdot f(k) + f(n) \cdot f(k+1)$. Welche Rechnung bestätigt die Gleichung für $n = [[o.n]]$ und $k = [[o.k]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Die nötigen Fibonacci-Zahlen auflisten: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - FA 5.2
+    prompt: |-
+      Näherungsweise gilt $f(n) \approx g(n) = \frac{1}{\sqrt 5} \cdot \varphi^n$. Für welches $n$ gilt $f(n) = [[o.FT]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$g(n) = [[o.F]]$ nach $n$ lösen (Logarithmus) und runden.'
+    solution: |-
+      $n = \frac{\ln([[o.F]] \cdot \sqrt 5)}{\ln(\varphi)} \approx [[o.nx]]$, also $n = [[o.nn]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - AG 2.3
+    prompt: |-
+      Nach Moivre/Binet gilt $f(n) = \frac{1}{\sqrt 5}(x_1^n - x_2^n)$, wobei $x_1 = \varphi$ und $x_2$ die Lösungen von $x^2 + a x - 1 = 0$ sind. Welche Werte haben $a$ und $x_2$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Satz von Vieta: $x_1 \cdot x_2 = -1$ und $x_1 + x_2 = -a$.'
+    solution: |-
+      $x_2 = -\frac{1}{\varphi} = \frac{1 - \sqrt 5}{2} \approx -0{,}618$, $a = -(x_1 + x_2) = -1$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2019, Aufgabe 27 „Fibonacci-Zahlen und der Goldene Schnitt“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

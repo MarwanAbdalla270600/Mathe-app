@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1669, übernommen 60
+**Gesamt:** 1753 Einträge – im-srdp-pool 24, offen 1665, übernommen 64
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 60         | 0        | 24           | 71    |
+| AHS    | 2    | 155    | 64         | 0        | 24           | 67    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1481,10 +1481,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Spielkarten
 - [ ] Teil 1 · T1 23 · Pasch
 - [ ] Teil 1 · T1 24 · Sonntagsfrage
-- [ ] Teil 2 · T1 25 · Bremsvorgang
-- [ ] Teil 2 · T1 26 · Kostenfunktion
-- [ ] Teil 2 · T1 27 · Fibonacci-Zahlen und der Goldene Schnitt
-- [ ] Teil 2 · T1 28 · Kino
+- [x] Teil 2 · T1 25 · Bremsvorgang → `am-ahs2-bremsvorgang`
+- [x] Teil 2 · T1 26 · Kostenfunktion → `am-ahs2-kostenfunktion`
+- [x] Teil 2 · T1 27 · Fibonacci-Zahlen und der Goldene Schnitt → `am-ahs2-fibonacci-zahlen-goldener-schnitt`
+- [x] Teil 2 · T1 28 · Kino → `am-ahs2-kino`
 
 ## AHS – Haupttermin 2019
 
