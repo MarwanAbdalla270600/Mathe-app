@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { TaskPoolEntryDto } from '@mmp/contracts';
-import { isSchoolType, maturaExamFor } from '@mmp/domain';
 import { AreaBadge, Badge, Button, FormField, I18n, Input, Skeleton, TranslatePipe } from '@mmp/ui';
 import { CurriculumApi } from '../../core/api/curriculum-api';
 import { PoolApi } from '../../core/api/pool-api';
@@ -54,6 +53,12 @@ interface Option {
   template: `
     <h1 class="text-2xl font-bold tracking-tight">{{ 'pool.heading' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">{{ 'pool.lead' | t }}</p>
+    @if (schoolType(); as st) {
+      <p class="mt-2 text-sm text-fg-muted">
+        {{ 'pool.forSchoolType' | t: { type: ('schoolType.' + st | t) } }}
+        <a routerLink="/profil" class="text-primary underline">{{ 'pool.changeSchoolType' | t }}</a>
+      </p>
+    }
 
     <form class="mt-5 grid gap-3" role="search" (submit)="$event.preventDefault()">
       <mmp-form-field [label]="'pool.search' | t" [hint]="'pool.searchHint' | t">
@@ -74,30 +79,6 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().topic; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
-            }
-          </select>
-        </mmp-form-field>
-        <mmp-form-field [label]="'pool.f.matura' | t">
-          <select
-            mmpInput
-            [value]="filter().matura"
-            (change)="set('matura', $any($event.target).value)"
-          >
-            <option value="">{{ 'pool.all' | t }}</option>
-            @for (o of options().matura; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
-            }
-          </select>
-        </mmp-form-field>
-        <mmp-form-field [label]="'pool.f.level' | t">
-          <select
-            mmpInput
-            [value]="filter().level"
-            (change)="set('level', $any($event.target).value)"
-          >
-            <option value="">{{ 'pool.all' | t }}</option>
-            @for (o of options().level; track o.value) {
               <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
             }
           </select>
@@ -228,11 +209,6 @@ interface Option {
                 @if (e.srdpRef) {
                   <mmp-badge tone="primary">SRDP {{ e.srdpRef }}</mmp-badge>
                 }
-                @if (e.level === 'basis') {
-                  <mmp-badge tone="success" [attr.title]="'pool.basisHint' | t">{{
-                    'pool.levels.basis' | t
-                  }}</mmp-badge>
-                }
                 <span class="ml-auto text-xs text-fg-muted">
                   {{ 'pool.format.' + e.format | t }} ·
                   {{ 'pool.minutes' | t: { n: e.estimatedMinutes } }}
@@ -290,6 +266,7 @@ export class PoolListPage {
   protected readonly areaOf = areaOf;
 
   protected readonly pool = resource({ loader: () => this.api.pool() });
+  protected readonly schoolType = computed(() => this.auth.me()?.profile.schoolType ?? null);
   private readonly catalogs = resource({
     loader: () =>
       Promise.all([
@@ -350,7 +327,6 @@ export class PoolListPage {
     );
     return {
       topic: build('topic', topics, (v) => v),
-      matura: build('matura', ['AHS', 'BHS'], (v) => t(`pool.matura.${v}`)),
       format: build('format', FORMATS, (v) => t(`pool.format.${v}`)),
       area: build('area', areaCodes, (v) => {
         const name = this.names().areas.get(v);
@@ -365,8 +341,7 @@ export class PoolListPage {
         t('pool.difficultyN', { n: v }),
       ),
       grade: build('grade', ['9', '10', '11', '12', '13'], (v) => t('pool.gradeN', { n: v })),
-      source: build('source', ['altmatura', 'srdp', 'original'], (v) => t(`pool.sources.${v}`)),
-      level: build('level', ['basis', 'matura'], (v) => t(`pool.levels.${v}`)),
+      source: build('source', ['altmatura', 'srdp'], (v) => t(`pool.sources.${v}`)),
     };
   });
 
@@ -407,17 +382,9 @@ export class PoolListPage {
   }
   protected isSrdp = isSrdp;
 
-  /** Aus der URL; ohne Filter: die eigene Matura vorauswählen. */
+  /** Filter aus der URL (der Schultyp kommt aus dem Profil, nicht aus dem Filter). */
   private initialFilter(): PoolFilter {
     const p = this.route.snapshot.queryParamMap;
-    if (p.keys.length === 0) {
-      const st = this.auth.me()?.profile.schoolType;
-      return {
-        ...EMPTY_FILTER,
-        matura:
-          st && isSchoolType(st) ? (maturaExamFor(st) === 'AHS_MATHEMATIK' ? 'AHS' : 'BHS') : '',
-      };
-    }
     const f = { ...EMPTY_FILTER } as Record<string, string>;
     for (const k of Object.keys(EMPTY_FILTER)) {
       const v = p.get(k);

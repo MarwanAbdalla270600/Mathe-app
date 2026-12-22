@@ -72,19 +72,6 @@ export const routes: Routes = [
   },
 
   {
-    path: 'lernen',
-    title: 'title.learn',
-    canActivate: [learnerGuard],
-    loadComponent: () => import('./features/learn/learn.page').then((m) => m.LearnPage),
-  },
-  {
-    path: 'lernen/kompetenz/:code',
-    title: 'title.learn',
-    canActivate: [learnerGuard],
-    loadComponent: () => import('./features/learn/competence.page').then((m) => m.CompetencePage),
-  },
-
-  {
     path: 'ueben',
     title: 'title.practice',
     canActivate: [learnerGuard],

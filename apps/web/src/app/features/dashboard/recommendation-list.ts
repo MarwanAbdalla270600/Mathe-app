@@ -60,16 +60,12 @@ export class RecommendationList {
       case 'simulation':
         await this.router.navigate(['/simulation']);
         return;
-      case 'learn':
-        await this.router.navigate(
-          r.action.competence ? ['/lernen/kompetenz', r.action.competence] : ['/lernen'],
-        );
-        return;
       case 'review': {
         const s = await this.practice.start({ mode: 'review', count: 5 });
         await this.router.navigate(['/ueben/sitzung', s.id]);
         return;
       }
+      case 'learn':
       case 'practice': {
         const s = await this.practice.start(
           r.action.competence

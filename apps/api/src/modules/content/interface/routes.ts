@@ -51,7 +51,7 @@ const poolRoute = createRoute({
   method: 'get',
   path: '/api/v1/content/pool',
   tags,
-  summary: 'Aufgabenpool: alle sichtbaren Aufgaben mit Such- und Filterdaten',
+  summary: 'Aufgabenpool: alle Aufgaben für den eigenen Schultyp mit Such- und Filterdaten',
   responses: {
     200: {
       description: 'Aufgaben',
@@ -111,7 +111,14 @@ const checkRoute = createRoute({
   },
 });
 
-export const contentRoutes = (repo: TaskRepository, checker: EquivalenceChecker) => {
+/** Schultyp der angemeldeten Person (null = keiner gewählt, z. B. Redaktion) */
+type SchoolTypeOf = (userId: string) => Promise<string | null>;
+
+export const contentRoutes = (
+  repo: TaskRepository,
+  checker: EquivalenceChecker,
+  schoolTypeOf: SchoolTypeOf = () => Promise.resolve(null),
+) => {
   const app = new OpenAPIHono<AppEnv>();
   app.use('/api/v1/content/*', requireAuth);
   return app
@@ -120,7 +127,9 @@ export const contentRoutes = (repo: TaskRepository, checker: EquivalenceChecker)
       return c.json(tasks.map(toTaskSummary), 200);
     })
     .openapi(poolRoute, async (c) => {
-      const tasks = await repo.list({});
+      // Nur Aufgaben, die zur eigenen Matura kommen können (Schultyp aus dem Profil)
+      const schoolType = (await schoolTypeOf(c.get('user')!.id)) ?? undefined;
+      const tasks = await repo.list({ schoolType });
       return c.json(tasks.map(toPoolEntry), 200);
     })
     .openapi(getRoute, async (c) => {

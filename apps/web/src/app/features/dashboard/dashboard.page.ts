@@ -6,7 +6,7 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   AreaBadge,
   type AreaCode,
@@ -20,6 +20,7 @@ import {
 } from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 import { EngagementApi } from '../../core/api/engagement-api';
+import { PracticeApi } from '../../core/api/practice-api';
 import { AuthService } from '../../core/auth/auth.service';
 import { areaOf } from '../practice/area';
 import { DashboardLayout, type WidgetId } from './dashboard-layout';
@@ -64,7 +65,7 @@ import { RecommendationList } from './recommendation-list';
     @if (!isLearner()) {
       <mmp-card class="mt-6" [heading]="'dashboard.start' | t">
         <div class="flex flex-wrap gap-3">
-          <a routerLink="/lernen" mmpButton>{{ 'dashboard.curriculum' | t }}</a>
+          <a routerLink="/aufgaben" mmpButton>{{ 'title.pool' | t }}</a>
           @if (auth.can('content:review')) {
             <a routerLink="/redaktion" mmpButton variant="secondary">{{ 'title.editor' | t }}</a>
           }
@@ -117,44 +118,49 @@ import { RecommendationList } from './recommendation-list';
           @for (w of visible(); track w) {
             @switch (w) {
               @case ('next') {
-                @if (path.value(); as lp) {
-                  <section
-                    class="rounded-lg border border-border bg-surface p-5 shadow-[var(--shadow-card)]"
-                    aria-labelledby="next-h"
-                  >
-                    <h2 id="next-h" class="text-sm font-medium text-fg-muted">
-                      {{ 'path.heading' | t }}
-                    </h2>
-                    @if (lp.next; as n) {
+                <section
+                  class="rounded-lg border border-border bg-surface p-5 shadow-[var(--shadow-card)]"
+                  aria-labelledby="next-h"
+                >
+                  <h2 id="next-h" class="text-sm font-medium text-fg-muted">
+                    {{ 'path.heading' | t }}
+                  </h2>
+                  @if (topics.value(); as tp) {
+                    @if (nextTopic(); as n) {
                       <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                        <mmp-area-badge
-                          class="self-start sm:self-center"
-                          [code]="areaOf(n.competence)"
-                          [text]="n.competence"
-                        />
                         <div class="min-w-0 flex-1">
-                          <p class="font-semibold">{{ n.description }}</p>
+                          <p class="font-semibold">{{ n.topic }}</p>
                           <p class="mt-0.5 text-sm text-fg-muted">
-                            {{ 'stage.' + n.stage | t }} · {{ 'path.reason.' + n.stage | t }}
+                            {{ 'path.topicReason.' + n.status | t }}
                           </p>
                         </div>
-                        <a
-                          mmpButton
-                          class="self-start sm:self-center"
-                          [routerLink]="['/lernen/kompetenz', n.competence]"
-                          >{{ 'path.go' | t }}</a
-                        >
+                        <div class="flex flex-wrap gap-2 self-start sm:self-center">
+                          <button mmpButton [loading]="busy()" (click)="practice([n.topic])">
+                            {{ 'path.go' | t }}
+                          </button>
+                          <button
+                            mmpButton
+                            variant="secondary"
+                            [loading]="busy()"
+                            (click)="practice([])"
+                          >
+                            {{ 'practice.randomGo' | t }}
+                          </button>
+                        </div>
                       </div>
                     } @else {
                       <p class="mt-2 text-sm">{{ 'path.done' | t }}</p>
                     }
                     <mmp-progress-bar
                       class="mt-4 block"
-                      [value]="lp.passCoverage"
-                      [label]="'path.coverage' | t"
+                      [value]="safeShare()"
+                      color="var(--color-success)"
+                      [label]="'path.topicsSafe' | t: { n: safeCount(), total: tp.topics.length }"
                     />
-                  </section>
-                }
+                  } @else {
+                    <mmp-skeleton class="mt-2" height="4rem" />
+                  }
+                </section>
               }
               @case ('stats') {
                 <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -322,6 +328,8 @@ export class DashboardPage {
   protected readonly layout = inject(DashboardLayout);
   private readonly api = inject(AnalyticsApi);
   private readonly engagementApi = inject(EngagementApi);
+  private readonly practiceApi = inject(PracticeApi);
+  private readonly router = inject(Router);
 
   protected readonly editing = signal(false);
   protected readonly isLearner = computed(() => this.auth.me()?.role === 'student');
@@ -334,7 +342,26 @@ export class DashboardPage {
     params: this.learner,
     loader: () => this.api.dashboard(),
   });
-  protected readonly path = resource({ params: this.learner, loader: () => this.api.path() });
+  protected readonly topics = resource({ params: this.learner, loader: () => this.api.topics() });
+  protected readonly busy = signal(false);
+  /** Nächstes Thema: zuerst „üben“ (schwächstes), dann „fast sicher“, dann ein neues mit vielen Aufgaben */
+  protected readonly nextTopic = computed(() => {
+    const list = this.topics.value()?.topics ?? [];
+    const by = (s: string) => list.filter((t) => t.status === s);
+    return (
+      by('ueben').sort((a, b) => (a.recent ?? 0) - (b.recent ?? 0))[0] ??
+      by('fast').sort((a, b) => (a.recent ?? 0) - (b.recent ?? 0))[0] ??
+      by('neu').sort((a, b) => b.tasks - a.tasks)[0] ??
+      null
+    );
+  });
+  protected readonly safeCount = computed(
+    () => (this.topics.value()?.topics ?? []).filter((t) => t.status === 'sicher').length,
+  );
+  protected readonly safeShare = computed(() => {
+    const n = this.topics.value()?.topics.length ?? 0;
+    return n ? this.safeCount() / n : 0;
+  });
   protected readonly recommendations = resource({
     params: this.learner,
     loader: () => this.api.recommendations(),
@@ -357,6 +384,22 @@ export class DashboardPage {
     })),
   );
   protected readonly areaOf = areaOf;
+
+  protected async practice(topics: string[]): Promise<void> {
+    this.busy.set(true);
+    try {
+      const s = await this.practiceApi.start({
+        mode: 'mixed',
+        count: 5,
+        ...(topics.length ? { topics } : {}),
+      });
+      await this.router.navigate(['/ueben/sitzung', s.id]);
+    } catch {
+      await this.router.navigate(['/ueben']);
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   protected areaCode(a: string): AreaCode {
     return areaOf(`${a} `);

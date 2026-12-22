@@ -5,6 +5,7 @@ import type {
   LearningPath,
   Recommendation,
   StudyPlan,
+  TopicProgressDto,
   TutorAnswer,
   TutorRequest,
 } from '@mmp/contracts';
@@ -16,6 +17,10 @@ export class AnalyticsApi {
 
   dashboard(): Promise<DashboardDto> {
     return firstValueFrom(this.http.get<DashboardDto>('/api/v1/analytics/dashboard'));
+  }
+  /** Fortschritt je Themengebiet (eigener Schultyp) */
+  topics(): Promise<TopicProgressDto> {
+    return firstValueFrom(this.http.get<TopicProgressDto>('/api/v1/analytics/topics'));
   }
   recommendations(): Promise<Recommendation[]> {
     return firstValueFrom(this.http.get<Recommendation[]>('/api/v1/coaching/recommendations'));

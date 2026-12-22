@@ -95,7 +95,30 @@ export const TutorAnswerSchema = z
   .object({ answer: z.string(), disclaimer: z.string() })
   .meta({ id: 'TutorAnswer' });
 
+/** Fortschritt je Themengebiet (z. B. „Kurvendiskussion“) – verständlicher als Kompetenzcodes. */
+export const TopicProgressSchema = z.object({
+  topic: z.string(),
+  /** Aufgaben zu diesem Thema für den eigenen Schultyp */
+  tasks: z.number().int(),
+  /** davon mindestens einmal bearbeitet */
+  attempted: z.number().int(),
+  /** beantwortete Teilaufgaben */
+  answers: z.number().int(),
+  /** Anteil der erreichten Punkte (0–1), null = noch nicht geübt */
+  accuracy: z.number().nullable(),
+  /** Trefferquote der letzten 10 Antworten (0–1), null = noch nicht geübt */
+  recent: z.number().nullable(),
+  lastAnsweredAt: z.string().nullable(),
+  /** neu | ueben | fast | sicher */
+  status: z.enum(['neu', 'ueben', 'fast', 'sicher']),
+});
+export const TopicProgressDtoSchema = z
+  .object({ topics: z.array(TopicProgressSchema) })
+  .meta({ id: 'TopicProgress' });
+
 export type DashboardDto = z.infer<typeof DashboardDtoSchema>;
+export type TopicProgress = z.infer<typeof TopicProgressSchema>;
+export type TopicProgressDto = z.infer<typeof TopicProgressDtoSchema>;
 export type CompetenceProgress = z.infer<typeof CompetenceProgressSchema>;
 export type Recommendation = z.infer<typeof RecommendationSchema>;
 export type StudyPlan = z.infer<typeof StudyPlanSchema>;

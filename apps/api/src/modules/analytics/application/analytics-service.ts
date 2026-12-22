@@ -1,4 +1,4 @@
-import type { CompetenceProgress, DashboardDto } from '@mmp/contracts';
+import type { CompetenceProgress, DashboardDto, TopicProgressDto } from '@mmp/contracts';
 import { MASTERY_CONFIG, computeReadiness, masteryProbability } from '@mmp/domain';
 import type { Clock } from '../../../shared/clock.js';
 import type { CurriculumRepository } from '../../curriculum/index.js';
@@ -22,6 +22,41 @@ export class AnalyticsService {
     private readonly curriculum: CurriculumRepository,
     private readonly clock: Clock,
   ) {}
+
+  /**
+   * Fortschritt je Themengebiet. Status: neu (nie geübt), ueben (< 60 % der letzten Antworten),
+   * fast (60–85 % oder zu wenige Antworten), sicher (≥ 85 % bei mindestens 5 Antworten).
+   */
+  async topics(userId: string, schoolType: string | null): Promise<TopicProgressDto> {
+    const rows = await this.read.topics(userId, schoolType);
+    return {
+      topics: rows
+        .filter((r) => r.tasks > 0)
+        .map((r) => {
+          const accuracy = r.maxScore > 0 ? r.score / r.maxScore : null;
+          const recent = r.recentMax > 0 ? r.recentScore / r.recentMax : null;
+          const status =
+            recent === null
+              ? 'neu'
+              : recent < 0.6
+                ? 'ueben'
+                : recent >= 0.85 && r.answers >= 5
+                  ? 'sicher'
+                  : 'fast';
+          return {
+            topic: r.topic,
+            tasks: r.tasks,
+            attempted: r.attempted,
+            answers: r.answers,
+            accuracy,
+            recent,
+            lastAnsweredAt: r.lastAnsweredAt?.toISOString() ?? null,
+            status,
+          } as const;
+        })
+        .sort((a, b) => a.topic.localeCompare(b.topic, 'de')),
+    };
+  }
 
   /** Kompetenzen der eigenen Klausur; bei BHS nur Teil A und der eigene Teil-B-Cluster. */
   async competencesOf(exam: string, cluster: string | null = null): Promise<CatalogCompetence[]> {

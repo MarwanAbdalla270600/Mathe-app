@@ -324,6 +324,8 @@ export const StartSessionSchema = z
     competence: z.string().max(20).optional(),
     area: z.string().max(10).optional(),
     format: z.enum(['AHS_TYP_1', 'AHS_TYP_2', 'BHS_TEIL_A', 'BHS_TEIL_B']).optional(),
+    /** Themengebiete (mindestens eines muss passen); leer = alle Themen */
+    topics: z.array(z.string().min(1).max(80)).max(40).optional(),
     taskId: z.uuid().optional(),
     /** Lernpfad: basis (Schwierigkeit 1–2), matura (Typ 1 / Teil A), anwenden (Typ 2 / Teil B) */
     level: z.enum(['basis', 'matura', 'anwenden']).optional(),

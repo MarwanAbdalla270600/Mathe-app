@@ -306,19 +306,6 @@
     "heading": "Mathe-Matura in Österreich – sicher vorbereitet.",
     "lead": "Üben im Format der SRDP, Matura-Simulationen mit echter Zeit und Notenschlüssel, und ein persönlicher Plan, der genau zeigt, wo du stehst – für AHS und BHS."
   },
-  "learn": {
-    "catalog": "Katalog",
-    "error": "Der Katalog konnte nicht geladen werden.",
-    "heading": "Lernen nach Lehrplan",
-    "lead": "Alle Grundkompetenzen, geordnet nach Inhaltsbereich. Wähle eine Kompetenz, um sie zu lernen und zu üben.",
-    "learnAria": "{code} lernen",
-    "learnLink": "Lernen",
-    "locked": "Voraussetzungen noch offen",
-    "none": "Keine Kompetenz gefunden.",
-    "practiceAria": "{code} üben",
-    "search": "Kompetenzen durchsuchen",
-    "searchPlaceholder": "Suchen, z. B. „Binomial“ oder „FA 2.3“"
-  },
   "legal": {
     "bindingNote": ""
   },
@@ -344,9 +331,9 @@
   },
   "path": {
     "coverage": "Grundkompetenzen auf Matura-Niveau",
-    "done": "Alle Grundkompetenzen sitzen. Halte sie mit Simulationen und Wiederholungen frisch.",
-    "go": "Jetzt lernen",
-    "heading": "Dein nächster Schritt",
+    "done": "Alle Themen sitzen. Halte sie mit Simulationen und zufälligen Aufgaben frisch.",
+    "go": "Jetzt üben",
+    "heading": "Dein nächstes Thema",
     "phase": {
       "breite": "Phase 1: Erst alle Grundkompetenzen auf Matura-Niveau bringen – das sichert die positive Note.",
       "tiefe": "Phase 2: Fast alles sitzt. Jetzt Textaufgaben für Gut und Sehr gut."
@@ -357,6 +344,12 @@
       "matura": "Die Grundlagen sitzen. Jetzt Aufgaben auf Matura-Niveau.",
       "sicher": "Sitzt. Kurze Wiederholungen halten es frisch.",
       "verstehen": "Neu für dich – lies die Theorie und das Musterbeispiel, dann starte mit leichten Aufgaben."
+    },
+    "topicsSafe": "{n} von {total} Themen sicher",
+    "topicReason": {
+      "ueben": "Hier gehen noch viele Punkte verloren – übe dieses Thema als Nächstes.",
+      "fast": "Fast geschafft – noch ein paar Aufgaben, dann sitzt es.",
+      "neu": "Noch nicht geübt – ein großes Thema mit vielen Matura-Aufgaben."
     }
   },
   "plan": {
@@ -369,20 +362,26 @@
     "thisWeek": "diese Woche"
   },
   "practice": {
-    "byArea": "Nach Inhaltsbereich",
-    "chooseCompetence": "Kompetenz im Lehrplan wählen",
     "count": "Anzahl der Aufgaben",
     "go": "Los geht's",
     "lead": "Du bekommst Aufgaben im Matura-Format mit sofortiger Rückmeldung, gestuften Hinweisen und Lösungsweg. Aufgaben, die du länger nicht gesehen hast, kommen zuerst.",
-    "mixed": "Gemischt üben",
-    "more": "Weitere Möglichkeiten",
     "noTasks": "Für diese Auswahl gibt es noch keine Aufgaben.",
-    "partA": "Teil A – {name}",
-    "partB": "Teil B – Cluster {cluster}",
     "startError": "Die Übung konnte nicht gestartet werden. Bitte versuche es erneut.",
     "targeted": "Gezielt üben: {code}",
     "targetedText": "Aufgaben, die genau diese Grundkompetenz prüfen.",
-    "typ2": "Typ-2-Aufgaben (Kontext)"
+    "format": "Aufgabentyp",
+    "formatAll": "Alle",
+    "random": "Zufällig aus allen Themen",
+    "randomText": "Bunt gemischt aus {n} Aufgaben – ideal, um die Matura-Situation zu üben.",
+    "randomGo": "Zufällige Aufgaben",
+    "topics": "Themen auswählen",
+    "topicsText": "Wähle ein oder mehrere Themengebiete; die Aufgaben werden daraus gemischt.",
+    "topicSearch": "Thema suchen …",
+    "noTopicMatch": "Kein Thema passt zur Suche.",
+    "pickTopics": "Themen auswählen, um zu starten",
+    "startTopics": "Mit {n} Thema/Themen starten ({tasks} Aufgaben)",
+    "clearTopics": "Auswahl aufheben",
+    "byArea": "Nach Inhaltsbereich"
   },
   "profile": {
     "account": "Konto",
@@ -419,12 +418,44 @@
       "review": "Wiederholung",
       "solved": "Gelöst"
     },
-    "details": "Details",
     "due": "fällig",
     "fewData": "wenig Daten",
-    "lead": "Die Beherrschung schätzt, wie wahrscheinlich du eine mittelschwere Aufgabe zu dieser Kompetenz löst. Mit wenigen Antworten ist der Wert noch unsicher. Wähle eine Kachel, um gezielt zu üben.",
+    "lead": "So stehst du in jedem Themengebiet. Die Ampel richtet sich nach deinen letzten 10 Antworten zum Thema – übst du ein Thema erfolgreich, wird es grün.",
     "none": "Noch keine Kompetenz geübt.",
-    "overview": "Kompetenz-Übersicht"
+    "overview": "Kompetenz-Übersicht",
+    "readiness": "Matura-Bereitschaft",
+    "readinessHint": "Geschätzte Chance auf eine positive Klausur, wenn du heute antreten würdest.",
+    "topicsSafe": "Themen sicher",
+    "topicsSplit": "{ueben} zu üben · {fast} fast sicher · {neu} neu",
+    "answered": "Aufgaben bearbeitet",
+    "accuracyAll": "{pct} der Punkte erreicht",
+    "noAnswers": "Noch keine Aufgabe bearbeitet",
+    "topics": "Deine Themen",
+    "sort": "Sortieren",
+    "sorts": {
+      "status": "Zuerst üben",
+      "recent": "Zuletzt geübt",
+      "name": "Alphabetisch"
+    },
+    "status": {
+      "neu": "Neu",
+      "ueben": "Üben",
+      "fast": "Fast sicher",
+      "sicher": "Sicher"
+    },
+    "statusHint": {
+      "neu": "noch nicht geübt",
+      "ueben": "unter 60 % richtig",
+      "fast": "60–85 % richtig",
+      "sicher": "über 85 % richtig"
+    },
+    "recentLabel": "Richtig in den letzten Antworten",
+    "topicLine": "{attempted} von {tasks} Aufgaben bearbeitet",
+    "last": "zuletzt {date}",
+    "practice": "Üben",
+    "competences": "Details nach Grundkompetenz",
+    "competencesHint": "Für Fortgeschrittene: Beherrschung je Grundkompetenz laut offiziellem Katalog. Mit wenigen Antworten ist der Wert noch unsicher.",
+    "loadError": "Der Fortschritt konnte nicht geladen werden."
   },
   "recs": {
     "empty": "Gerade gibt es keine Empfehlung – mach einfach weiter so!",
@@ -603,7 +634,6 @@
     "forgot": "Passwort vergessen",
     "home": "MatheMaturaPilot",
     "imprint": "Impressum",
-    "learn": "Lernen",
     "login": "Anmelden",
     "notFound": "Seite nicht gefunden",
     "onboarding": "Profil einrichten",
@@ -714,15 +744,13 @@
     "all": "Alle",
     "f": {
       "topic": "Themengebiet",
-      "matura": "Matura",
       "format": "Format",
       "area": "Inhaltsbereich",
       "competence": "Grundkompetenz",
       "kind": "Antwortformat",
       "difficulty": "Schwierigkeit",
       "grade": "Schulstufe",
-      "source": "Herkunft",
-      "level": "Niveau"
+      "source": "Herkunft"
     },
     "competenceHint": "Zuerst einen Inhaltsbereich wählen",
     "sort": "Sortierung",
@@ -745,10 +773,6 @@
     "minutes": "{n} min",
     "difficultyN": "Schwierigkeit {n} von 5",
     "gradeN": "{n}. Schulstufe",
-    "matura": {
-      "AHS": "AHS (Mathematik)",
-      "BHS": "BHS (Angewandte Mathematik)"
-    },
     "format": {
       "AHS_TYP_1": "AHS Typ 1",
       "AHS_TYP_2": "AHS Typ 2",
@@ -765,14 +789,10 @@
     },
     "sources": {
       "altmatura": "Altmaturen (frühere Reifeprüfungen)",
-      "srdp": "SRDP (Matura-Aufgaben)",
-      "original": "Eigene Aufgaben"
+      "srdp": "SRDP (Matura-Aufgaben)"
     },
-    "levels": {
-      "basis": "Basis (zum Lernen)",
-      "matura": "Matura-Niveau"
-    },
-    "basisHint": "Einstiegsaufgabe zum Lernen – kommt nicht in Simulationen oder Klausuren"
+    "forSchoolType": "Du siehst nur Aufgaben, die zu deiner Matura ({type}) kommen können.",
+    "changeSchoolType": "Schultyp ändern"
   },
   "poolTask": {
     "nav": "Navigation im Aufgabenpool",

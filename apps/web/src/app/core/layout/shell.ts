@@ -332,7 +332,6 @@ export class Shell {
 
   protected readonly nav = computed<NavItem[]>(() => [
     { path: '/', label: 'nav.overview', icon: 'home' },
-    { path: '/lernen', label: 'title.learn', icon: 'learn' },
     { path: '/ueben', label: 'title.practice', icon: 'practice' },
     { path: '/aufgaben', label: 'title.pool', icon: 'pool' },
     { path: '/simulation', label: 'title.simulation', icon: 'exam' },

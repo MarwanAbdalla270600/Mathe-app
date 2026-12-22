@@ -51,6 +51,13 @@ export const createDrizzleTaskRepository = (
           sql`exists (select 1 from unnest(${tasks.competenceCodes}) c where c like ${`${filter.area} %`})`,
         );
       if (filter.format) where.push(eq(tasks.format, filter.format));
+      if (filter.topics?.length)
+        where.push(
+          sql`(${tasks.document}->'topics') ?| array[${sql.join(
+            filter.topics.map((t) => sql`${t}`),
+            sql`, `,
+          )}]::text[]`,
+        );
       if (filter.schoolType) where.push(arrayContains(tasks.schoolTypes, [filter.schoolType]));
       if (filter.ids) where.push(inArray(tasks.id, [...filter.ids]));
       if (filter.examOnly)

@@ -4,15 +4,13 @@ import type { TaskPoolEntryDto } from '@mmp/contracts';
 export interface PoolFilter {
   readonly q: string;
   readonly topic: string;
-  readonly matura: '' | 'AHS' | 'BHS';
   readonly format: string;
   readonly area: string;
   readonly competence: string;
   readonly kind: string;
   readonly difficulty: string;
   readonly grade: string;
-  readonly source: '' | 'srdp' | 'altmatura' | 'original';
-  readonly level: '' | 'basis' | 'matura';
+  readonly source: '' | 'srdp' | 'altmatura';
   readonly sort: PoolSort;
 }
 
@@ -22,7 +20,6 @@ export type PoolSort =
 export const EMPTY_FILTER: PoolFilter = {
   q: '',
   topic: '',
-  matura: '',
   format: '',
   area: '',
   competence: '',
@@ -30,7 +27,6 @@ export const EMPTY_FILTER: PoolFilter = {
   difficulty: '',
   grade: '',
   source: '',
-  level: '',
   sort: 'relevance',
 };
 
@@ -41,23 +37,12 @@ export const normalize = (s: string): string =>
   s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/\p{M}/gu, '');
 
 export const areaOfCode = (code: string): string => code.split(' ')[0] ?? code;
-export const maturaOf = (e: TaskPoolEntryDto): 'AHS' | 'BHS' =>
-  e.format.startsWith('AHS') ? 'AHS' : 'BHS';
-/** Für welche Matura eine Aufgabe geeignet ist (nach Schultypen; eine Aufgabe kann beides sein). */
-export const maturasOf = (e: TaskPoolEntryDto): readonly ('AHS' | 'BHS')[] => {
-  const m: ('AHS' | 'BHS')[] = [];
-  if (e.schoolTypes.includes('AHS')) m.push('AHS');
-  if (e.schoolTypes.some((t) => t !== 'AHS')) m.push('BHS');
-  return m.length ? m : [maturaOf(e)];
-};
 export const isSrdp = (e: TaskPoolEntryDto): boolean => e.srdpRef !== null || e.source === 'srdp';
 export const isAltmatura = (e: TaskPoolEntryDto): boolean => e.source === 'altmatura';
 
 /** Wert eines Eintrags für eine Facette (mehrere Werte möglich, z. B. Kompetenzen). */
 export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string[] => {
   switch (key) {
-    case 'matura':
-      return maturasOf(e);
     case 'topic':
       return e.topics;
     case 'format':
@@ -73,16 +58,12 @@ export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string
     case 'grade':
       return [String(e.schoolGrade)];
     case 'source':
-      return [isAltmatura(e) ? 'altmatura' : isSrdp(e) ? 'srdp' : 'original'];
-    case 'level':
-      return [e.level];
+      return [isAltmatura(e) ? 'altmatura' : 'srdp'];
   }
 };
 
 export const FACETS: readonly FacetKey[] = [
   'topic',
-  'matura',
-  'level',
   'format',
   'area',
   'competence',

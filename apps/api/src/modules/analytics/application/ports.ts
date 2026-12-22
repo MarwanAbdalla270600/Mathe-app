@@ -16,7 +16,21 @@ export interface ActivityRow {
   readonly durationMs: number;
 }
 
+export interface TopicRow {
+  readonly topic: string;
+  readonly tasks: number;
+  readonly attempted: number;
+  readonly answers: number;
+  readonly score: number;
+  readonly maxScore: number;
+  readonly recentScore: number;
+  readonly recentMax: number;
+  readonly lastAnsweredAt: Date | null;
+}
+
 export interface AnalyticsReadModel {
+  /** Je Themengebiet: verfügbare Aufgaben (Schultyp) und eigene Antworten */
+  topics(userId: string, schoolType: string | null): Promise<TopicRow[]>;
   mastery(userId: string): Promise<MasteryRow[]>;
   activity(userId: string, sinceDay: string): Promise<ActivityRow[]>;
   /** Durchschnittlicher Punkteanteil der Simulationen seit `since` (null = keine) */

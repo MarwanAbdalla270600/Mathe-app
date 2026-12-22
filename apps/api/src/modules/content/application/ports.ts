@@ -18,6 +18,8 @@ export interface TaskFilter {
   /** Inhaltsbereich als Code-Präfix, z. B. „AG“ */
   readonly area?: string | undefined;
   readonly format?: string | undefined;
+  /** Mindestens eines dieser Themengebiete (`topics` der Aufgabe) */
+  readonly topics?: readonly string[] | undefined;
   readonly schoolType?: string | undefined;
   readonly ids?: readonly string[] | undefined;
   /** Nur Aufgaben auf Prüfungsniveau (ohne `level: basis`) – für Simulationen und Klausuren */

@@ -5,10 +5,61 @@ import {
   simulationResults,
   subtaskDifficulty,
 } from '@mmp/db';
-import { and, asc, avg, eq, gte, max, sum } from 'drizzle-orm';
+import { and, asc, avg, eq, gte, max, sql, sum } from 'drizzle-orm';
 import type { AnalyticsReadModel } from '../application/ports.js';
 
 export const createDrizzleAnalyticsReadModel = (db: Database): AnalyticsReadModel => ({
+  async topics(userId, schoolType) {
+    const st = schoolType ? sql`and ${schoolType} = any(k.school_types)` : sql``;
+    const { rows } = await db.execute<{
+      topic: string;
+      tasks: number;
+      attempted: number;
+      answers: number;
+      score: number;
+      max_score: number;
+      recent_score: number;
+      recent_max: number;
+      last_at: Date | string | null;
+    }>(sql`
+      with avail as (
+        select t.topic, count(*)::int as tasks
+        from content.tasks k, jsonb_array_elements_text(k.document->'topics') t(topic)
+        where k.status not in ('retired', 'draft') ${st}
+        group by t.topic
+      ),
+      mine as (
+        select t.topic, a.task_id, a.score::float as score, a.max_score::float as max_score,
+               a.answered_at,
+               row_number() over (partition by t.topic order by a.answered_at desc) as rn
+        from practice.attempts a
+        join content.tasks k on k.id = a.task_id,
+             jsonb_array_elements_text(k.document->'topics') t(topic)
+        where a.user_id = ${userId}
+      )
+      select v.topic, v.tasks,
+             count(distinct m.task_id)::int as attempted,
+             count(m.task_id)::int as answers,
+             coalesce(sum(m.score), 0)::float as score,
+             coalesce(sum(m.max_score), 0)::float as max_score,
+             coalesce(sum(m.score) filter (where m.rn <= 10), 0)::float as recent_score,
+             coalesce(sum(m.max_score) filter (where m.rn <= 10), 0)::float as recent_max,
+             max(m.answered_at) as last_at
+      from avail v left join mine m on m.topic = v.topic
+      group by v.topic, v.tasks
+    `);
+    return rows.map((r) => ({
+      topic: r.topic,
+      tasks: Number(r.tasks),
+      attempted: Number(r.attempted),
+      answers: Number(r.answers),
+      score: Number(r.score),
+      maxScore: Number(r.max_score),
+      recentScore: Number(r.recent_score),
+      recentMax: Number(r.recent_max),
+      lastAnsweredAt: r.last_at ? new Date(r.last_at) : null,
+    }));
+  },
   async mastery(userId) {
     return db
       .select({

@@ -92,6 +92,7 @@ export class PracticeService {
         competence: input.competence,
         area: input.area,
         format: input.format,
+        topics: input.topics,
         schoolType: schoolType ?? undefined,
       });
       const pool = input.level ? byLevel(candidates, input.level) : candidates;
@@ -117,6 +118,7 @@ export class PracticeService {
         area: input.area,
         format: input.format,
         level: input.level,
+        topics: input.topics,
       },
       taskIds: chosen.map((t) => t.id),
       startedAt: this.clock.now(),

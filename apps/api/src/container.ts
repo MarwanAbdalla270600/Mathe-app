@@ -158,7 +158,11 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
         hosting: env.LEGAL_HOSTING,
       }),
       curriculumRoutes(curriculum),
-      contentRoutes(taskRepository, mathEquivalenceChecker),
+      contentRoutes(
+        taskRepository,
+        mathEquivalenceChecker,
+        async (id) => (await profiles.getMe(id))?.profile.schoolType ?? null,
+      ),
       practiceRoutes(practice, profiles),
       assessmentRoutes(assessment, profiles),
       analyticsRoutes(analytics, profiles),
