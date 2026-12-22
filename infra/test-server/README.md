@@ -6,15 +6,21 @@ Beides ist mit Basic Auth geschützt (Zugangsdaten in `/opt/mmp/.env.test` am Se
 
 ## Deployment
 
-Jeder Push oder Merge auf den Branch **`test`** wird automatisch ausgerollt:
-`mmp-deploy.timer` prüft jede Minute, ob `origin/test` einen neuen Commit hat, und führt dann
-[`deploy.sh`](deploy.sh) aus. Es baut die Images am Server und startet die Container neu
-(Migrationen und Aufgaben-Import laufen im `migrate`-Container). Ein Build dauert einige Minuten.
+Jeder Push oder Merge auf den Branch **`test`** startet in GitHub Actions den Workflow
+[„Deploy Testserver“](../../.github/workflows/deploy-test.yml):
+
+1. **Prüfen:** Lint, Typecheck, Unit-Tests und Inhaltsvalidierung. Schlägt etwas fehl, wird nicht deployt.
+2. **Ausrollen:** Per SSH mit dem Deploy-Schlüssel (Secret `TEST_SSH_KEY`) auf den Server. Der
+   Schlüssel darf dort nur `/usr/local/bin/mmp-deploy-ssh <commit>` ausführen
+   (erzwungener Befehl in `authorized_keys`), das [`deploy.sh`](deploy.sh) startet: Images am
+   Server bauen, Container neu starten (Migrationen und Aufgaben-Import im `migrate`-Container),
+   warten bis die API bereit ist. Das ganze Protokoll steht im Actions-Lauf.
+
+Von Hand: GitHub → Actions → Deploy Testserver → _Run workflow_, oder am Server:
 
 ```sh
 ssh root@5.222.0.163
-journalctl -u mmp-deploy -f              # Deploy-Protokoll
-FORCE=1 /opt/mmp/app/infra/test-server/deploy.sh   # Neuaufbau ohne neuen Commit
+/opt/mmp/app/infra/test-server/deploy.sh             # neuesten Stand von origin/test ausrollen
 cd /opt/mmp/app/infra/docker && docker compose -f docker-compose.prod.yml -f docker-compose.test.yml \
   --env-file /opt/mmp/.env.test logs -f api
 ```

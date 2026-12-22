@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Erzwungener Befehl für den Deploy-Schlüssel von GitHub Actions (authorized_keys: command="…").
+# Erlaubt nur „<40-stelliger Commit>“ als Argument und startet damit deploy.sh.
+set -euo pipefail
+SHA=${SSH_ORIGINAL_COMMAND:-}
+if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Erwartet: 40-stelliger Commit-Hash" >&2
+  exit 2
+fi
+exec env TARGET="$SHA" /opt/mmp/app/infra/test-server/deploy.sh

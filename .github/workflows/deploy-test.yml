@@ -1,0 +1,50 @@
+name: Deploy Testserver
+
+# Jeder Push/Merge auf `test`: erst prüfen, dann auf den Testserver ausrollen
+# (siehe infra/test-server/README.md). Von Hand: Actions → Deploy Testserver → Run workflow.
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+
+# Deployments nacheinander, nie abbrechen (sonst bleibt der Server halb aktualisiert)
+concurrency:
+  group: deploy-test
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Prüfen (Lint, Typecheck, Tests, Inhalte)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run lint typecheck test
+      - run: pnpm content:validate
+
+  deploy:
+    name: Auf Testserver ausrollen
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: test
+      url: https://5-222-0-163.sslip.io
+    steps:
+      - name: SSH einrichten
+        env:
+          TEST_SSH_KEY: ${{ secrets.TEST_SSH_KEY }}
+        run: |
+          test -n "$TEST_SSH_KEY" || { echo "::error::Secret TEST_SSH_KEY fehlt"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$TEST_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          # Hostschlüssel des Testservers (fest hinterlegt, schützt vor Man-in-the-Middle)
+          echo '5.222.0.163 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAIuB/3SIfjNurEeJrLL6rLAvxGjppeVYiFch6MC4qSn' > ~/.ssh/known_hosts
+      - name: Deployen (Build am Server, Migrationen, Neustart)
+        run: ssh -i ~/.ssh/deploy -o BatchMode=yes -o ServerAliveInterval=30 root@5.222.0.163 "$GITHUB_SHA"
