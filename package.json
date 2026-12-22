@@ -19,7 +19,7 @@
     "db:down": "docker compose -f infra/docker/docker-compose.yml down",
     "db:generate": "pnpm --filter @mmp/db db:generate",
     "db:migrate": "pnpm --filter @mmp/db db:migrate",
-    "content:validate": "pnpm --filter @mmp/content validate",
+    "content:validate": "turbo run build --filter=@mmp/content --output-logs=errors-only && pnpm --filter @mmp/content validate",
     "prepare": "husky",
     "db:seed": "pnpm --filter @mmp/api db:seed",
     "db:setup": "pnpm db:migrate && pnpm db:seed",
