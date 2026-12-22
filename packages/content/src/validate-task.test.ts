@@ -5,7 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { validateTask } from './validate-task.js';
 
 const example = fileURLToPath(
-  new URL('../tasks/eigene/ahs/ag/ag-lineare-gleichung-loesen-01.yaml', import.meta.url),
+  new URL(
+    '../tasks/srdp/ahs/ag/srdp-ag-apfelsaft-orangensaft-gleichungssystem.yaml',
+    import.meta.url,
+  ),
 );
 const load = async () => yaml.load(await readFile(example, 'utf8')) as Record<string, unknown>;
 

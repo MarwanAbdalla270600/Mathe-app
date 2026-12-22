@@ -1,7 +1,7 @@
 import { TASKS_DIR, loadTasks } from '@mmp/content';
 import { type Database, taskRevisions, tasks } from '@mmp/db';
 import { createHash } from 'node:crypto';
-import { sql } from 'drizzle-orm';
+import { and, ne, notInArray, sql } from 'drizzle-orm';
 
 /**
  * Importiert alle gültigen Aufgaben aus dem Content-Repository (idempotent über den Inhalts-Hash).
@@ -63,6 +63,12 @@ export const seedTasks = async (
         });
       imported++;
     }
+    // Aus dem Repository entfernte Aufgaben zurückziehen (Antworten verweisen weiter auf sie)
+    const slugs = loaded.filter((t) => t.status !== 'draft').map((t) => t.id);
+    await tx
+      .update(tasks)
+      .set({ status: 'retired', updatedAt: new Date() })
+      .where(and(ne(tasks.status, 'retired'), notInArray(tasks.slug, slugs)));
   });
   return { imported, skipped, errors: errors.length };
 };
