@@ -1,0 +1,24 @@
+# Testserver: Ergänzung zu docker-compose.prod.yml (siehe infra/test-server/README.md).
+#
+#   docker compose -f docker-compose.prod.yml -f docker-compose.test.yml --env-file /opt/mmp/.env.test up -d --build
+#
+# Unterschiede zur Produktion: Mailpit statt echtem SMTP (Postfach unter mail.<DOMAIN>),
+# ganze Seite hinter Basic Auth, Demo-Konten, auch Aufgaben im Status „review“ sichtbar.
+services:
+  migrate:
+    environment:
+      SEED_DEMO_ACCOUNTS: 'true'
+  caddy:
+    environment:
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?BASIC_AUTH_USER fehlt}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?BASIC_AUTH_HASH fehlt}
+    volumes:
+      - ./Caddyfile.test:/etc/caddy/Caddyfile:ro
+    depends_on: [web, mailpit]
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    environment:
+      MP_MAX_MESSAGES: 500
+      TZ: Europe/Vienna
+    # Kein veröffentlichter Port: SMTP (1025) nur intern, Weboberfläche nur über Caddy

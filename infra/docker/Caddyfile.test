@@ -1,0 +1,35 @@
+# Testserver: wie Caddyfile, aber alles hinter Basic Auth und nicht indexierbar.
+# Mailpit-Postfach unter mail.{$DOMAIN}.
+(common) {
+	encode zstd gzip
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+}
+
+{$DOMAIN} {
+	import common
+	reverse_proxy web:80
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>client_ip delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+			}
+		}
+	}
+}
+
+mail.{$DOMAIN} {
+	import common
+	reverse_proxy mailpit:8025
+}

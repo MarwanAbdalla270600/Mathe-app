@@ -1,0 +1,9 @@
+[Unit]
+Description=MatheMaturaPilot Testserver: Branch test deployen
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/mmp/app/infra/test-server/deploy.sh
+TimeoutStartSec=3600
