@@ -123,7 +123,7 @@ if __name__ == '__main__':
     inv = sync(inv)
     INV.write_text(json.dumps(inv, ensure_ascii=False, indent=2) + '\n')
     print(dict(write_md(inv)), len(inv))
-    # Schultypen abgleichen (AHS ↔ BHS), siehe school-types.py
+    # Schultypen streng nach Herkunft setzen (AHS nur AHS, BHS nur BHS), siehe school-types.py
     import runpy
     runpy.run_path(str(pathlib.Path(__file__).with_name('school-types.py')), run_name='__main__')
     runpy.run_path(str(pathlib.Path(__file__).with_name('topics.py')), run_name='__main__')

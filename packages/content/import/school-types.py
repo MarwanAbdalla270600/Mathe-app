@@ -1,13 +1,11 @@
-"""Schultypen der Aufgaben abgleichen: was für die AHS geeignet ist, soll auch bei AHS erscheinen – und umgekehrt.
+"""Schultypen der Aufgaben streng nach Herkunft (Entscheidung 2026-12-22: „AHS nur AHS, BHS nur BHS“).
 
 Regeln (idempotent, läuft nach jedem Import über sync-tracker.py):
-- AHS-Aufgaben (AHS_TYP_1/AHS_TYP_2) bekommen zusätzlich alle BHS-Schultypen. Der BHS-Lehrplan
-  (Teil A) deckt die AHS-Grundkompetenzen weitgehend ab.
-- BHS-Teil-A-Aufgaben bekommen zusätzlich „AHS“, wenn ihr Thema zu den AHS-Grundkompetenzen gehört.
-  Maßgeblich ist die Sammlung (Kosten- und Preistheorie ist im Original ausdrücklich als
-  „Geeignet für: AHS · HTL“ markiert); ohne bekannte Sammlung entscheiden Kompetenzen und Schlagwörter.
-- Teil-B-Aufgaben bleiben clusterspezifisch; AHS nur, wenn die Sammlung AHS-Stoff ist (AHS_TEIL_B).
-Die Klausur-Simulationen wählen weiterhin nach Format, bleiben also matura-echt.
+- AHS-Aufgaben (AHS_TYP_1/AHS_TYP_2, aus dem AHS-Aufgabenpool bzw. der AHS-Matura) → nur „AHS“.
+- BHS-Teil-A-Aufgaben → alle BHS-Schultypen (Teil A ist für alle Cluster gleich); ist die Sammlung
+  im SRDP-Aufgabenpool nur für bestimmte Schultypen angegeben (Tabelle unten), dann nur diese.
+- BHS-Teil-B-Aufgaben → nur die Cluster ihrer Teil-B-Kompetenzen (B-HTL, B-HAK, B-HUM, B-BAFEP).
+Eine BHS-Aufgabe erscheint nie bei AHS und umgekehrt.
 """
 import json, pathlib, re, sys
 
@@ -91,7 +89,7 @@ def block(text, key, indent=''):
 
 def main(dry=False):
     coll = collections()
-    changed, stats = 0, {'ahs->bhs': 0, 'bhs->ahs': 0, 'teil-b->ahs': 0, 'bhs-only': 0}
+    changed, stats = 0, {'ahs': 0, 'bhs-a': 0, 'bhs-b': 0}
     for f in sorted(TASKS.rglob('*.yaml')):
         text = f.read_text()
         fmt = re.search(r'^format: (\S+)', text, re.M).group(1)
@@ -99,36 +97,19 @@ def main(dry=False):
         mm, st = block(text, 'schoolTypes')
         if not mm:
             continue
-        _, tags = block(text, 'tags')
         comps = re.findall(r'^\s+- ([A-Z][\w-]* \d[\d.]*)\s*$', text, re.M)
-        want = list(st)
-        if fmt.startswith('AHS'):
-            want += [s for s in BHS if s not in want]
-            stats['ahs->bhs'] += 1
-        elif fmt == 'BHS_TEIL_A':
-            c = coll.get(slug)
-            ok = (c not in NOT_AHS) if c else True
-            ok = ok and not (set(tags) & NOT_AHS_TAGS) and not any(x.startswith(NOT_AHS_COMP) for x in comps)
-            if ok and 'AHS' not in want:
-                want = ['AHS'] + want
-            stats['bhs->ahs' if ok else 'bhs-only'] += 1
-        elif fmt == 'BHS_TEIL_B':
-            c = coll.get(slug)
-            ok = c in AHS_TEIL_B and not (set(tags) & NOT_AHS_TAGS)
-            if ok and 'AHS' not in want:
-                want = ['AHS'] + want
-            if not ok and 'AHS' in want:
-                want.remove('AHS')
-            stats['teil-b->ahs' if ok else 'bhs-only'] += 1
         c = coll.get(slug)
-        if c in TABLE:
-            ok = set(TABLE[c])
-            if fmt == 'BHS_TEIL_B':
-                cl = {x.split()[0][2:] for x in comps if x.startswith('B-')}
-                ok = (ok & (cl | {'AHS'})) or cl
-            if fmt.startswith('AHS'):
-                ok.add('AHS')
-            want = [x for x in ORDER if x in ok]
+        if fmt.startswith('AHS'):
+            want = ['AHS']
+            stats['ahs'] += 1
+        elif fmt == 'BHS_TEIL_A':
+            ok = (set(TABLE[c]) - {'AHS'}) if c in TABLE else set(BHS)
+            want = [x for x in ORDER if x in (ok or set(BHS))]
+            stats['bhs-a'] += 1
+        else:
+            cl = {x.split()[0][2:] for x in comps if x.startswith('B-')}
+            want = [x for x in ORDER if x in cl] or [x for x in st if x != 'AHS']
+            stats['bhs-b'] += 1
         if want != st:
             new = 'schoolTypes:\n' + ''.join(f'  - {s}\n' for s in want)
             text = text[:mm.start()] + new + text[mm.end():]
