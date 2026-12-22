@@ -39,7 +39,7 @@ test.describe('Barrierefreiheit – Lernbereich', () => {
 
   test('Übungsaufgabe mit Rückmeldung', async ({ page }) => {
     await page.goto('/ueben');
-    await page.getByRole('button', { name: /Algebra und Geometrie/ }).click();
+    await page.getByRole('button', { name: 'Zufällige Aufgaben' }).click();
     await expect(page).toHaveURL(/\/ueben\/sitzung\//);
     await page.getByRole('radio').or(page.getByRole('checkbox')).first().check();
     await page.getByRole('button', { name: 'Antwort prüfen' }).first().click();

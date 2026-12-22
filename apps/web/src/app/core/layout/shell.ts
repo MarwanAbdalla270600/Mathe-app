@@ -210,7 +210,6 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
                 <details #profileMenu class="relative">
                   <summary
                     class="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 pr-2 text-sm font-medium text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden"
-                    [attr.aria-label]="'shell.profileMenu' | t"
                   >
                     <span
                       class="flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary"
@@ -218,6 +217,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
                       >{{ initials() }}</span
                     >
                     <span class="hidden max-w-40 truncate sm:inline">{{ auth.me()?.name }}</span>
+                    <span class="sr-only">{{ 'shell.profileMenu' | t }}</span>
                   </summary>
                   <div
                     class="absolute right-0 z-40 mt-2 w-52 rounded-lg border border-border bg-surface p-1 shadow-lg"

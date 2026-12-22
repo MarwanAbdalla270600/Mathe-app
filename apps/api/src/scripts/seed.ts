@@ -27,12 +27,15 @@ try {
   );
   const ex = await seedExams(container.db);
   console.warn(`✓ ${ex.blueprints} Simulations-Baupläne, ${ex.schemes} Notenschlüssel`);
-  if (env.NODE_ENV !== 'production' || process.env['SEED_DEMO_ACCOUNTS'] === 'true') {
-    const created = await seedDemoAccounts(container.db, container.auth);
+  const demo = process.env['SEED_DEMO_ACCOUNTS'];
+  if (env.NODE_ENV !== 'production' || demo === 'true' || demo === 'students') {
+    // „students“: nur Schüler-Konten (öffentlicher Testserver – kein Redaktions-/Admin-Zugang)
+    const created = await seedDemoAccounts(container.db, container.auth, demo === 'students');
     console.warn(
       `✓ Demo-Konten bereit (${created.length} neu). Passwort für alle: ${DEMO_PASSWORD}`,
     );
-    for (const a of DEMO_ACCOUNTS) console.warn(`   ${a.role.padEnd(8)} ${a.email}`);
+    for (const a of DEMO_ACCOUNTS.filter((d) => demo !== 'students' || d.role === 'student'))
+      console.warn(`   ${a.role.padEnd(8)} ${a.email}`);
   } else {
     console.warn('✓ Produktion: keine Demo-Konten angelegt');
   }

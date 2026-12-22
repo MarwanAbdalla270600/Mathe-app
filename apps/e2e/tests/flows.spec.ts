@@ -26,7 +26,7 @@ test.describe('Schüler:in', () => {
 
   test('übt eine Aufgabe nur durch Ankreuzen', async ({ page }) => {
     await page.goto('/ueben');
-    await page.getByRole('button', { name: /Algebra und Geometrie/ }).click();
+    await page.getByRole('button', { name: 'Zufällige Aufgaben' }).click();
     await expect(page).toHaveURL(/\/ueben\/sitzung\//);
     // Kein Texteingabefeld für Ergebnisse (ADR-0019)
     await expect(page.getByRole('textbox')).toHaveCount(0);
@@ -49,7 +49,7 @@ test.describe('Schüler:in', () => {
 
   test('nimmt Rückmeldungen nicht in die nächste Aufgabe mit', async ({ page }) => {
     await page.goto('/ueben');
-    await page.getByRole('button', { name: /Algebra und Geometrie/ }).click();
+    await page.getByRole('button', { name: 'Zufällige Aufgaben' }).click();
     await expect(page).toHaveURL(/\/ueben\/sitzung\//);
     const solve = page.getByRole('button', { name: 'Lösung anzeigen' });
     await solve.first().waitFor();
@@ -68,19 +68,20 @@ test.describe('Schüler:in', () => {
     await expect(solve.first()).toBeEnabled();
   });
 
-  test('lernt eine Grundkompetenz über den Lernpfad: Theorie, dann leichte Aufgaben', async ({
-    page,
-  }) => {
+  test('übt mehrere gewählte Themen', async ({ page }) => {
+    await page.goto('/ueben');
+    await page.getByRole('button', { name: /^Kurvendiskussion/ }).click();
+    await page.getByRole('button', { name: /^Integralrechnung/ }).click();
+    await page.getByRole('button', { name: /Mit 2 Thema\/Themen starten/ }).click();
+    await expect(page).toHaveURL(/\/ueben\/sitzung\//);
+  });
+
+  test('startet aus dem Fortschritt direkt eine Übung zu einem Thema', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Dein nächster Schritt' })).toBeVisible();
-    await page.goto('/lernen');
-    await page.getByRole('link', { name: 'AG 2.1 lernen' }).click();
-    await expect(page).toHaveURL(/\/lernen\/kompetenz\/AG%202\.1/);
-    await expect(page.getByRole('heading', { name: 'Dein Weg zu dieser Kompetenz' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /^Theorie: / })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Musterbeispiele' })).toBeVisible();
-    await expectAccessible(page);
-    await page.getByRole('button', { name: 'Leichte Aufgaben' }).click();
+    await expect(page.getByRole('heading', { name: 'Dein nächstes Thema' })).toBeVisible();
+    await page.goto('/fortschritt');
+    await expect(page.getByRole('heading', { name: 'Deine Themen' })).toBeVisible();
+    await page.getByRole('button', { name: 'Üben', exact: true }).first().click();
     await expect(page).toHaveURL(/\/ueben\/sitzung\//);
   });
 

@@ -1,10 +1,7 @@
-# Testserver: wie Caddyfile, aber alles hinter Basic Auth und nicht indexierbar.
-# Mailpit-Postfach unter mail.{$DOMAIN}.
+# Testserver: wie Caddyfile, aber nicht indexierbar. Die App ist öffentlich; das Mailpit-Postfach
+# unter mail.{$DOMAIN} enthält alle Mails und steht deshalb hinter Basic Auth.
 (common) {
 	encode zstd gzip
-	basic_auth {
-		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
-	}
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Robots-Tag "noindex, nofollow"
@@ -31,5 +28,8 @@
 
 mail.{$DOMAIN} {
 	import common
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
 	reverse_proxy mailpit:8025
 }

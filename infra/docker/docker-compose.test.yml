@@ -2,12 +2,13 @@
 #
 #   docker compose -f docker-compose.prod.yml -f docker-compose.test.yml --env-file /opt/mmp/.env.test up -d --build
 #
-# Unterschiede zur Produktion: Mailpit statt echtem SMTP (Postfach unter mail.<DOMAIN>),
-# ganze Seite hinter Basic Auth, Demo-Konten, auch Aufgaben im Status „review“ sichtbar.
+# Unterschiede zur Produktion: öffentlich erreichbar, aber nicht indexierbar; Mailpit statt echtem
+# SMTP (Postfach unter mail.<DOMAIN>, hinter Basic Auth); nur Schüler-Demo-Konten;
+# auch Aufgaben im Status „review“ sichtbar.
 services:
   migrate:
     environment:
-      SEED_DEMO_ACCOUNTS: 'true'
+      SEED_DEMO_ACCOUNTS: students
   caddy:
     environment:
       BASIC_AUTH_USER: ${BASIC_AUTH_USER:?BASIC_AUTH_USER fehlt}

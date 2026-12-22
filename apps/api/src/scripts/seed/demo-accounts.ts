@@ -43,9 +43,10 @@ export const DEMO_ACCOUNTS: readonly DemoAccount[] = [
 export const seedDemoAccounts = async (
   db: Database,
   auth: Pick<Auth, 'api'>,
+  studentsOnly = false,
 ): Promise<string[]> => {
   const created: string[] = [];
-  for (const account of DEMO_ACCOUNTS) {
+  for (const account of DEMO_ACCOUNTS.filter((a) => !studentsOnly || a.role === 'student')) {
     const [existing] = await db
       .select({ id: users.id })
       .from(users)
