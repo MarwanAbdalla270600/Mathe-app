@@ -26,6 +26,8 @@ export APP_VERSION=${NEW:0:12}
 COMPOSE=(docker compose -f docker-compose.prod.yml -f docker-compose.test.yml --env-file "$ENV_FILE")
 "${COMPOSE[@]}" build --pull
 "${COMPOSE[@]}" up -d --remove-orphans
+# Caddyfile ist als Einzeldatei gemountet; nach git checkout zeigt der Mount auf die alte Datei.
+"${COMPOSE[@]}" up -d --force-recreate --no-deps caddy
 
 echo "Warte, bis die API bereit ist …"
 for i in $(seq 1 60); do

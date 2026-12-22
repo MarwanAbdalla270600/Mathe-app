@@ -15,11 +15,11 @@ export const FORMULA_SHEET_SOURCE = 'https://www.matura.gv.at/srdp/mathematik';
     <button
       type="button"
       class="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-fg-muted hover:text-fg sm:px-3"
-      [attr.aria-label]="'formula.open' | t"
+      [attr.title]="'formula.open' | t"
       (click)="open.set(true)"
     >
       <span aria-hidden="true" class="font-serif text-base leading-none">Σ</span>
-      <span class="hidden whitespace-nowrap xl:inline">{{ 'formula.button' | t }}</span>
+      <span class="sr-only whitespace-nowrap xl:not-sr-only">{{ 'formula.button' | t }}</span>
     </button>
     <mmp-dialog [heading]="'formula.heading' | t" [wide]="true" [(open)]="open">
       @if (open()) {
