@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 132, offen 1185, übernommen 392
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 146, offen 1161, übernommen 402
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 134        | 0        | 106          | 672   |
+| AHS    | 1    | 912    | 144        | 0        | 120          | 648   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1116,30 +1116,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2023
 
-- [ ] Teil 1 · T1 1 · Zahlen und Zahlenmengen
-- [ ] Teil 1 · T1 2 · Flugtickets
-- [ ] Teil 1 · T1 3 · Smoothie
-- [ ] Teil 1 · T1 4 · Grafische Darstellung von Vektoren
-- [ ] Teil 1 · T1 5 · Geradengleichungen
-- [ ] Teil 1 · T1 6 · Dreieck
-- [ ] Teil 1 · T1 7 · Graph einer Polynomfunktion
-- [ ] Teil 1 · T1 8 · Länge einer Kerze
-- [ ] Teil 1 · T1 9 · Parameter einer quadratischen Funktion
-- [ ] Teil 1 · T1 10 · Nullstellen, Extremstellen und Wendestellen
-- [ ] Teil 1 · T1 11 · Jahreszinssatz
-- [ ] Teil 1 · T1 12 · Windrad
-- [ ] Teil 1 · T1 13 · Tangentensteigung
-- [ ] Teil 1 · T1 14 · Radfahrerin
-- [ ] Teil 1 · T1 15 · Produktionskosten
-- [ ] Teil 1 · T1 16 · Ableitungsfunktion
-- [ ] Teil 1 · T1 17 · Punkte auf einem Graphen
-- [ ] Teil 1 · T1 18 · Flächeninhalt
-- [ ] Teil 1 · T1 19 · Monatsgehälter
-- [ ] Teil 1 · T1 20 · Zufallsversuch
-- [ ] Teil 1 · T1 21 · Kartenspiel
-- [ ] Teil 1 · T1 22 · Bit-Kombinationen
-- [ ] Teil 1 · T1 23 · Glücksrad
-- [ ] Teil 1 · T1 24 · Binomialverteilung
+- [x] Teil 1 · T1 1 · Zahlen und Zahlenmengen → `am-ahs1-zahlen-zahlenmengen-aussagen-wurzeln`
+- [x] Teil 1 · T1 2 · Flugtickets → `am-ahs1-flugtickets-durchschnittspreis-term`
+- [s] Teil 1 · T1 3 · Smoothie (srdp-ag-smoothie-mischung-vitamin-c)
+- [s] Teil 1 · T1 4 · Grafische Darstellung von Vektoren (srdp-ag-grafische-darstellung-vektoraddition)
+- [x] Teil 1 · T1 5 · Geradengleichungen → `am-ahs1-identische-geraden-parameter-bestimmen`
+- [s] Teil 1 · T1 6 · Dreieck (srdp-ag-dreieck-winkelfunktionen-seitenverhaeltnisse)
+- [x] Teil 1 · T1 7 · Graph einer Polynomfunktion → `am-ahs1-polynom-4-grades-symmetrie-maximum`
+- [x] Teil 1 · T1 8 · Länge einer Kerze → `am-ahs1-kerze-laenge-lineare-funktion`
+- [s] Teil 1 · T1 9 · Parameter einer quadratischen Funktion (srdp-fa-parameter-scheitel-und-punkt)
+- [s] Teil 1 · T1 10 · Nullstellen, Extremstellen und Wendestellen (srdp-fa-grad-nullstellen-extremstellen-aussagen)
+- [x] Teil 1 · T1 11 · Jahreszinssatz → `am-ahs1-jahreszinssatz-aus-gesamtzunahme`
+- [s] Teil 1 · T1 12 · Windrad (srdp-fa-windrad-durchmesser-umdrehungszeit)
+- [x] Teil 1 · T1 13 · Tangentensteigung → `am-ahs1-tangentensteigung-grenzwerte-erkennen`
+- [x] Teil 1 · T1 14 · Radfahrerin → `am-ahs1-geschwindigkeit-ungleichung-im-kontext`
+- [x] Teil 1 · T1 15 · Produktionskosten → `am-ahs1-kostenfunktion-aus-grenzkosten-fixkosten`
+- [s] Teil 1 · T1 16 · Ableitungsfunktion (srdp-an-ableitungsfunktion-vierten-grades-sattelpunkt)
+- [s] Teil 1 · T1 17 · Punkte auf einem Graphen (srdp-an-punkte-auf-einem-graphen-ableitungsvorzeichen)
+- [s] Teil 1 · T1 18 · Flächeninhalt (srdp-an-flaecheninhalt-symmetrische-bereiche)
+- [s] Teil 1 · T1 19 · Monatsgehälter (srdp-ws-monatsgehaelter-zwei-abteilungen)
+- [s] Teil 1 · T1 20 · Zufallsversuch (srdp-ws-zufallsversuch)
+- [s] Teil 1 · T1 21 · Kartenspiel (srdp-ws-kartenspiel)
+- [s] Teil 1 · T1 22 · Bit-Kombinationen (srdp-ws-bit-kombinationen)
+- [s] Teil 1 · T1 23 · Glücksrad (srdp-ws-gluecksrad-erwartungswert-preise)
+- [x] Teil 1 · T1 24 · Binomialverteilung → `am-ahs1-binomialverteilung-tabellen-erkennen`
 - [s] Teil 2 · T1 25 · Schwimmbecken (Schwimmbecken: b, c als SRDP-Aufgaben; nur a1 (Lückentext Funktionstypen) übrig)
 - [x] Teil 2 · T1 26 · Fitnessuhren → `am-ahs2-fitnessuhren`
 - [x] Teil 2 · T1 27 · Sauerstoffverbrauch von Säugetieren → `am-ahs2-sauerstoffverbrauch-saeugetiere`
