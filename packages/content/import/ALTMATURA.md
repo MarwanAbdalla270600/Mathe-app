@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1548, übernommen 178
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1541, übernommen 183
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 49         | 0        | 1            | 435   |
+| BHS    | B    | 485    | 54         | 2        | 1            | 428   |
 
 ## BHS – Herbsttermin 2026
 
@@ -545,17 +545,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Medikamentenabbau
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Statistische Verteilung der Körpermassen von 12-Jährigen
 - [ ] Teil B · BAFEP 7 · Bastelarbeit im Kindergarten
-- [ ] Teil B · HAK 7 · Werbung
-- [ ] Teil B · HUM 7 · Werbung
-- [ ] Teil B · HTL 7 · Werbung
+- [=] Teil B · HAK 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
+- [=] Teil B · HUM 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
+- [x] Teil B · HTL 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
 - [ ] Teil B · BAFEP 8 · Puppenrutsche
 - [ ] Teil B · HAK 8 · Ansparplan
-- [ ] Teil B · HUM 8 · Ansparplan
-- [ ] Teil B · HTL 8 · Flugbahn und Bewegungsgleichung
+- [x] Teil B · HUM 8 · Ansparplan → `am-bhs-b-ansparplan-stufenzins-rente`
+- [x] Teil B · HTL 8 · Flugbahn und Bewegungsgleichung → `am-bhs-b-flugbahn-abschusswinkel-ausrollen`
 - [ ] Teil B · BAFEP 9 · Tauchgang
 - [ ] Teil B · HAK 9 · Verkehrsbetriebe
-- [ ] Teil B · HUM 9 · Verkehrsbetriebe
-- [ ] Teil B · HTL 9 · Tauchgang
+- [x] Teil B · HUM 9 · Verkehrsbetriebe → `am-bhs-b-verkehrsbetriebe-erloes-preisfunktion`
+- [x] Teil B · HTL 9 · Tauchgang → `am-bhs-b-tauchgang-brechung-sinussatz`
 - [ ] Teil B · HTL 9 · Sinusfunktionen
 - [ ] Teil B · BAFEP 10 · Staudamm
 - [ ] Teil B · HTL 10 · Staudamm
