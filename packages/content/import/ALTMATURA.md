@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 95, offen 1257, übernommen 357
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 114, offen 1233, übernommen 362
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 99         | 0        | 69           | 744   |
+| AHS    | 1    | 912    | 104        | 0        | 88           | 720   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1023,30 +1023,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2024
 
-- [ ] Teil 1 · T1 1 · Vergleich zweier Mengen
-- [ ] Teil 1 · T1 2 · Äpfel und Marillen
-- [ ] Teil 1 · T1 3 · Gleichungssystem
-- [ ] Teil 1 · T1 4 · Vektoren
-- [ ] Teil 1 · T1 5 · Parameterdarstellung einer Geraden
-- [ ] Teil 1 · T1 6 · Einheitskreis
-- [ ] Teil 1 · T1 7 · Beschleunigung
-- [ ] Teil 1 · T1 8 · Rennrad
-- [ ] Teil 1 · T1 9 · Potenzfunktion
-- [ ] Teil 1 · T1 10 · Befüllen eines Wasserbeckens
-- [ ] Teil 1 · T1 11 · Halbwertszeit
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · CO2-Emissionen
-- [ ] Teil 1 · T1 14 · Bewegung eines Radfahrers
-- [ ] Teil 1 · T1 15 · Fallschirmsprung
-- [ ] Teil 1 · T1 16 · Funktion und Stammfunktion
-- [ ] Teil 1 · T1 17 · Eigenschaften von quadratischen Funktionen
-- [ ] Teil 1 · T1 18 · Flächeninhalt zwischen zwei Funktionsgraphen
-- [ ] Teil 1 · T1 19 · Vergleich zweier Diagramme
-- [ ] Teil 1 · T1 20 · Arithmetisches Mittel
-- [ ] Teil 1 · T1 21 · Lösungszeiten für Sudoku
-- [ ] Teil 1 · T1 22 · Ziehen von Kugeln
-- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
-- [ ] Teil 1 · T1 24 · Computerspiel
+- [x] Teil 1 · T1 1 · Vergleich zweier Mengen → `am-ahs1-mengen-natuerlich-rational-vergleich`
+- [x] Teil 1 · T1 2 · Äpfel und Marillen → `am-ahs1-preise-prozent-und-differenz-gleichungen`
+- [s] Teil 1 · T1 3 · Gleichungssystem (srdp-ag-gleichungssystem-keine-loesung)
+- [s] Teil 1 · T1 4 · Vektoren (srdp-ag-vektoren-beziehungen-zuordnen)
+- [x] Teil 1 · T1 5 · Parameterdarstellung einer Geraden → `am-ahs1-gerade-richtungsvektor-aus-zwei-punkten`
+- [s] Teil 1 · T1 6 · Einheitskreis (srdp-ag-einheitskreis-winkel-aus-sinus-und-vorzeichen)
+- [s] Teil 1 · T1 7 · Beschleunigung (srdp-bhs-a-beschleunigung-konstant-bis-stillstand)
+- [s] Teil 1 · T1 8 · Rennrad (srdp-bhs-a-rennrad-geschwindigkeit-trittfrequenz)
+- [x] Teil 1 · T1 9 · Potenzfunktion → `am-ahs1-potenzfunktion-exponent-aus-verdopplung`
+- [x] Teil 1 · T1 10 · Befüllen eines Wasserbeckens → `am-ahs1-wasserbecken-befuellen-indirekt-proportional`
+- [s] Teil 1 · T1 11 · Halbwertszeit (srdp-fa-halbwertszeit-aequivalenter-ausdruck)
+- [s] Teil 1 · T1 12 · Sinusfunktion (srdp-fa-sinusfunktion-parameter-aus-nullstellen)
+- [s] Teil 1 · T1 13 · CO2-Emissionen (srdp-an-co2-emissionen-aenderung)
+- [s] Teil 1 · T1 14 · Bewegung eines Radfahrers (srdp-bhs-a-bewegung-radfahrer-grenzwert-differenzenquotient)
+- [s] Teil 1 · T1 15 · Fallschirmsprung (srdp-bhs-a-fallschirmsprung-zeitpunkt-beschleunigung)
+- [s] Teil 1 · T1 16 · Funktion und Stammfunktion (srdp-an-strecke-und-flaeche-stammfunktion)
+- [s] Teil 1 · T1 17 · Eigenschaften von quadratischen Funktionen (srdp-an-quadratische-funktionen-gleiche-ableitung)
+- [s] Teil 1 · T1 18 · Flächeninhalt zwischen zwei Funktionsgraphen (srdp-an-flaeche-zwischen-graphen-stammfunktionen)
+- [s] Teil 1 · T1 19 · Vergleich zweier Diagramme (srdp-ws-vergleich-staengel-blatt-boxplot)
+- [s] Teil 1 · T1 20 · Arithmetisches Mittel (srdp-ws-arithmetisches-mittel-werte-entfernen)
+- [s] Teil 1 · T1 21 · Lösungszeiten für Sudoku (srdp-ws-sudoku-loesungszeit-median)
+- [s] Teil 1 · T1 22 · Ziehen von Kugeln (srdp-ws-ziehen-von-kugeln)
+- [s] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung (srdp-ws-wuerfel-zweimal-verteilung-anzahl)
+- [s] Teil 1 · T1 24 · Computerspiel (srdp-ws-computerspiel-raten-gewinnen)
 - [x] Teil 2 · T1 25 · Bogenschießen → `am-ahs2-bogenschiessen`
 - [x] Teil 2 · T1 26 · Bungee-Jumping → `am-ahs2-bungee-jumping`
 - [s] Teil 2 · T1 27 · Taschenlampen (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
