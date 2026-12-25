@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1438, übernommen 246
+**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1434, übernommen 250
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 117        | 40       | 1            | 325   |
+| BHS    | B    | 485    | 121        | 40       | 1            | 321   |
 
 ## BHS – Herbsttermin 2026
 
@@ -665,7 +665,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Rohmilchproduktion
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee
 - [ ] Teil B · BAFEP 6 · Weinbau
-- [ ] Teil B · HAK 6 · Spam
+- [x] Teil B · HAK 6 · Spam → `am-bhs-b-spam-exponentialmodell-vierfeldertafel`
 - [x] Teil B · HUM 6 · Catering → `am-bhs-b-catering-lineare-optimierung`
 - [x] Teil B · HTL 6 · Bodenunebenheiten → `am-bhs-b-bodenunebenheiten-polynom-tangente`
 - [ ] Teil B · BAFEP 7 · Straßenbau
@@ -692,7 +692,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
 - [ ] Teil B · HTL 6 · Flugbahnen
 - [ ] Teil B · BAFEP 7 · Snowboard
-- [ ] Teil B · HAK 7 · Druckmaschine
+- [x] Teil B · HAK 7 · Druckmaschine → `am-bhs-b-druckmaschine-rueckfluesse-kapitalwert-mirr`
 - [x] Teil B · HUM 7 · Fruchtsäfte → `am-bhs-b-fruchtsaefte-lineare-optimierung`
 - [x] Teil B · HTL 7 · Seile → `am-bhs-b-seile-kettenlinie-kraefte`
 - [x] Teil B · HTL 7 · Widerstände → `am-bhs-b-widerstaende-normalverteilung-komplex`
@@ -725,7 +725,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 8 · Statuen und Skulpturen → `am-bhs-b-statuen-hoehenwinkel-rotationskoerper`
 - [x] Teil B · HTL 8 · Skispringen → `am-bhs-b-skispringen-winkel-kreisbogen-regression`
 - [=] Teil B · BAFEP 9 · Blutgruppen → `am-bhs-b-blutgruppen-kreisdiagramm-binomial`
-- [ ] Teil B · HAK 9 · Konten
+- [x] Teil B · HAK 9 · Konten → `am-bhs-b-konten-vierfeldertafel-unabhaengigkeit`
 
 ## BHS – Haupttermin 2016
 
@@ -746,7 +746,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 8 · LKW-Test → `am-bhs-b-lkw-test-geschwindigkeit-weg`
 - [s] Teil B · HTL 8 · Atemvolumen (srdp-bhs-a-atemvolumen-sinus-parameter, srdp-bhs-a-atemvolumen-quadratische-ausgleichsfunktion)
 - [ ] Teil B · BAFEP 9 · Brieftauben
-- [ ] Teil B · HAK 9 · Staatseinnahmen und -ausgaben
+- [x] Teil B · HAK 9 · Staatseinnahmen und -ausgaben → `am-bhs-b-staatsausgaben-regression-geometrisches-mittel`
 - [x] Teil B · HUM 9 · Gürtelproduktion → `am-bhs-b-guertelproduktion-lineare-optimierung`
 - [x] Teil B · HTL 9 · Abbau von Arzneimitteln → `am-bhs-b-arzneimittel-abbau-modelle`
 - [x] Teil B · HTL 9 · Kondensatoren → `am-bhs-b-kondensatoren-entladung-dgl`
