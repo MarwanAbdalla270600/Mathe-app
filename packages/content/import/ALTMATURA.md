@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1633, übernommen 94
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1629, übernommen 98
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 94         | 0        | 25           | 35    |
+| AHS    | 2    | 155    | 98         | 0        | 25           | 31    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1760,10 +1760,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Zufallsvariable
 - [ ] Teil 1 · T1 23 · Parameter einer Binomialverteilung
 - [ ] Teil 1 · T1 24 · 500-Euro-Scheine in Österreich
-- [ ] Teil 2 · T2 1 · Schilauf-Trainingsstrecke
-- [ ] Teil 2 · T2 2 · Bevölkerungswachstum in den USA
-- [ ] Teil 2 · T2 3 · Pong
-- [ ] Teil 2 · T2 4 · Roulette
+- [x] Teil 2 · T2 1 · Schilauf-Trainingsstrecke → `am-ahs2-schilauf-trainingsstrecke`
+- [x] Teil 2 · T2 2 · Bevölkerungswachstum in den USA → `am-ahs2-bevoelkerungswachstum-usa`
+- [x] Teil 2 · T2 3 · Pong → `am-ahs2-pong-vektoren-reflexion`
+- [x] Teil 2 · T2 4 · Roulette → `am-ahs2-roulette-bankvorteil`
 
 ## AHS – Haupttermin 2016
 
