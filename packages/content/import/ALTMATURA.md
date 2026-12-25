@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1588, übernommen 138
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1582, übernommen 144
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 9          | 0        | 1            | 475   |
+| BHS    | B    | 485    | 15         | 0        | 1            | 469   |
 
 ## BHS – Herbsttermin 2026
 
@@ -712,18 +712,18 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Marathon
 - [ ] Teil B · BAFEP 6 · Lieblingsspielformen
 - [ ] Teil B · HAK 6 · Ansparpläne
-- [ ] Teil B · HUM 6 · Ansparpläne
+- [x] Teil B · HUM 6 · Ansparpläne → `am-bhs-b-ansparplaene-zinseszins-rate`
 - [ ] Teil B · HTL 6 · Waschmittel
-- [ ] Teil B · HTL 6 · Lichtwellenleiter
+- [x] Teil B · HTL 6 · Lichtwellenleiter → `am-bhs-b-lichtwellenleiter-daempfung-dgl`
 - [ ] Teil B · BAFEP 7 · Angry Birds
 - [ ] Teil B · HAK 7 · Kreativ-Workshop
-- [ ] Teil B · HUM 7 · Kreativ-Workshop
+- [x] Teil B · HUM 7 · Kreativ-Workshop → `am-bhs-b-kreativ-workshop-preis-gewinn`
 - [ ] Teil B · HTL 7 · Angry Birds
 - [ ] Teil B · BAFEP 8 · Statuen und Skulpturen
 - [ ] Teil B · HAK 8 · Taxi
-- [ ] Teil B · HUM 8 · Blutgruppen
-- [ ] Teil B · HTL 8 · Statuen und Skulpturen
-- [ ] Teil B · HTL 8 · Skispringen
+- [x] Teil B · HUM 8 · Blutgruppen → `am-bhs-b-blutgruppen-kreisdiagramm-binomial`
+- [x] Teil B · HTL 8 · Statuen und Skulpturen → `am-bhs-b-statuen-hoehenwinkel-rotationskoerper`
+- [x] Teil B · HTL 8 · Skispringen → `am-bhs-b-skispringen-winkel-kreisbogen-regression`
 - [ ] Teil B · BAFEP 9 · Blutgruppen
 - [ ] Teil B · HAK 9 · Konten
 
