@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 162, offen 1137, übernommen 410
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 177, offen 1113, übernommen 419
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 152        | 0        | 136          | 624   |
+| AHS    | 1    | 912    | 161        | 0        | 151          | 600   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1178,30 +1178,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2022
 
-- [ ] Teil 1 · T1 1 · Zahlenmengen
-- [ ] Teil 1 · T1 2 · Museumsbesuche
-- [ ] Teil 1 · T1 3 · Schulwechsel
-- [ ] Teil 1 · T1 4 · Punkte und Vektoren
-- [ ] Teil 1 · T1 5 · Vektoren im Rechteck
-- [ ] Teil 1 · T1 6 · Normale Geraden
-- [ ] Teil 1 · T1 7 · Zentripetalkraft
-- [ ] Teil 1 · T1 8 · Funktionsgraphen
-- [ ] Teil 1 · T1 9 · Erlös und Gewinn
-- [ ] Teil 1 · T1 10 · Abfüllmaschinen
-- [ ] Teil 1 · T1 11 · Grippeerkrankungen
-- [ ] Teil 1 · T1 12 · Eigenschaften einer Sinusfunktion
-- [ ] Teil 1 · T1 13 · Relative Änderung einer Polynomfunktion
-- [ ] Teil 1 · T1 14 · Rückgang einer Population
-- [ ] Teil 1 · T1 15 · Erste Ableitung
-- [ ] Teil 1 · T1 16 · Ableitungs- und Stammfunktion
-- [ ] Teil 1 · T1 17 · Ableitungsfunktion einer Polynomfunktion dritten Grades
-- [ ] Teil 1 · T1 18 · Pilzsporen
-- [ ] Teil 1 · T1 19 · Geschwindigkeitskontrolle
-- [ ] Teil 1 · T1 20 · Schularbeitspunkte
-- [ ] Teil 1 · T1 21 · Median und arithmetisches Mittel
-- [ ] Teil 1 · T1 22 · Weihnachtsgeschenke
-- [ ] Teil 1 · T1 23 · Binomialkoeffizienten
-- [ ] Teil 1 · T1 24 · Erwartungswerte und Standardabweichungen
+- [x] Teil 1 · T1 1 · Zahlenmengen → `am-ahs1-zahlenmengen-teilmengen-aussagen`
+- [x] Teil 1 · T1 2 · Museumsbesuche → `am-ahs1-museum-eintritt-gesamteinnahmen-formel`
+- [x] Teil 1 · T1 3 · Schulwechsel → `am-ahs1-schulwechsel-gleichungen-aus-text`
+- [s] Teil 1 · T1 4 · Punkte und Vektoren (srdp-ag-punkte-und-vektoren-parallelitaet)
+- [s] Teil 1 · T1 5 · Vektoren im Rechteck (srdp-ag-vektoren-im-rechteck-aussagen)
+- [x] Teil 1 · T1 6 · Normale Geraden → `am-ahs1-normale-gerade-im-raum-durch-punkt`
+- [x] Teil 1 · T1 7 · Zentripetalkraft → `am-ahs1-formel-als-funktion-graph-und-wirkung`
+- [x] Teil 1 · T1 8 · Funktionsgraphen → `am-ahs1-funktionstypen-gleichungen-zuordnen`
+- [s] Teil 1 · T1 9 · Erlös und Gewinn (srdp-fa-erloes-und-gewinn-preis-fixkosten)
+- [x] Teil 1 · T1 10 · Abfüllmaschinen → `am-ahs1-abfuellmaschinen-indirekte-proportionalitaet`
+- [x] Teil 1 · T1 11 · Grippeerkrankungen → `am-ahs1-grippe-taeglicher-prozentsatz`
+- [s] Teil 1 · T1 12 · Eigenschaften einer Sinusfunktion (srdp-fa-eigenschaften-sinusfunktion-parameteraenderung)
+- [s] Teil 1 · T1 13 · Relative Änderung einer Polynomfunktion (srdp-an-relative-aenderung-graph)
+- [s] Teil 1 · T1 14 · Rückgang einer Population (srdp-an-rueckgang-population)
+- [s] Teil 1 · T1 15 · Erste Ableitung (srdp-an-erste-ableitung-kettenregel-formel)
+- [s] Teil 1 · T1 16 · Ableitungs- und Stammfunktion (srdp-an-ableitungs-und-stammfunktion-aussagen)
+- [s] Teil 1 · T1 17 · Ableitungsfunktion einer Polynomfunktion dritten Grades (srdp-an-ableitungsfunktion-polynom-dritten-grades-extremstellen)
+- [s] Teil 1 · T1 18 · Pilzsporen (srdp-an-pilzsporen-interpretation)
+- [x] Teil 1 · T1 19 · Geschwindigkeitskontrolle → `am-ahs1-histogramm-flaeche-absolute-haeufigkeit`
+- [s] Teil 1 · T1 20 · Schularbeitspunkte (srdp-ws-schularbeitspunkte-gesamtmittel)
+- [s] Teil 1 · T1 21 · Median und arithmetisches Mittel (srdp-ws-median-und-mittel-aussagen)
+- [s] Teil 1 · T1 22 · Weihnachtsgeschenke (srdp-ws-weihnachtsgeschenke)
+- [s] Teil 1 · T1 23 · Binomialkoeffizienten (srdp-ws-binomialkoeffizienten-symmetrie)
+- [s] Teil 1 · T1 24 · Erwartungswerte und Standardabweichungen (srdp-ws-erwartungswerte-standardabweichungen-aus-graphen)
 - [x] Teil 2 · T1 25 · Firmenlogos → `am-ahs2-firmenlogos`
 - [x] Teil 2 · T1 26 · Pelletsheizung → `am-ahs2-pelletsheizung`
 - [x] Teil 2 · T1 27 · Beschleunigungstest → `am-ahs2-beschleunigungstest`
