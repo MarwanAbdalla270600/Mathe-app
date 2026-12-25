@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1434, übernommen 250
+**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1431, übernommen 253
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 121        | 40       | 1            | 321   |
+| BHS    | B    | 485    | 124        | 40       | 1            | 318   |
 
 ## BHS – Herbsttermin 2026
 
@@ -761,14 +761,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis
 - [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage
 - [ ] Teil B · BAFEP 6 · Segeln
-- [ ] Teil B · HAK 6 · Leihwagen
+- [x] Teil B · HAK 6 · Leihwagen → `am-bhs-b-leihwagen-vierfeldertafel-normalverteilung`
 - [x] Teil B · HTL 6 · Stromversorgung einer Baustelle → `am-bhs-b-stromleitung-parabel-seilkraft`
 - [ ] Teil B · HTL 6 · Riesenräder
 - [ ] Teil B · BAFEP 7 · Schwangerschaft
-- [ ] Teil B · HAK 7 · Kosten
+- [x] Teil B · HAK 7 · Kosten → `am-bhs-b-kosten-kubisch-betriebsoptimum-kostenkehre`
 - [x] Teil B · HTL 7 · Länge eines Werkstücks → `am-bhs-b-werkstueck-laenge-ausschuss`
 - [ ] Teil B · BAFEP 8 · Minigolf
-- [ ] Teil B · HAK 8 · Produktionserweiterung
+- [x] Teil B · HAK 8 · Produktionserweiterung → `am-bhs-b-produktionserweiterung-tilgungsplan-nachfrage`
 - [x] Teil B · HTL 8 · Wassergefäße → `am-bhs-b-wassergefaesse-potenzfunktion`
 - [g] Teil B · HTL 8 · Periodische Spannungen (Gleichanteil und Fourier-Koeffizienten am Graphen, Lösungsanteile kennzeichnen)
 - [ ] Teil B · HTL 9 · Förderband
