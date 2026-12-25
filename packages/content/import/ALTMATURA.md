@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 177, offen 1113, übernommen 419
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 193, offen 1089, übernommen 427
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 161        | 0        | 151          | 600   |
+| AHS    | 1    | 912    | 169        | 0        | 167          | 576   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1209,30 +1209,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2022
 
-- [ ] Teil 1 · T1 1 · Werte von Termen
-- [ ] Teil 1 · T1 2 · Quadratische Gleichung
-- [ ] Teil 1 · T1 3 · Punkt einer Geraden
-- [ ] Teil 1 · T1 4 · Normalvektoren
-- [ ] Teil 1 · T1 5 · Berechnungen am Dreieck
-- [ ] Teil 1 · T1 6 · Intervalle
-- [ ] Teil 1 · T1 7 · Eigenschaften reeller Funktionen
-- [ ] Teil 1 · T1 8 · Lineare Funktion
-- [ ] Teil 1 · T1 9 · Indirekte Proportionalität
-- [ ] Teil 1 · T1 10 · Ungerade Funktion
-- [ ] Teil 1 · T1 11 · Halbwertszeit
-- [ ] Teil 1 · T1 12 · Töne
-- [ ] Teil 1 · T1 13 · Körpermasse eines Babys
-- [ ] Teil 1 · T1 14 · Mittlere Geschwindigkeit
-- [ ] Teil 1 · T1 15 · Regeln des Differenzierens
-- [ ] Teil 1 · T1 16 · Stammfunktion
-- [ ] Teil 1 · T1 17 · Polynomfunktion dritten Grades
-- [ ] Teil 1 · T1 18 · Gartenteich
-- [ ] Teil 1 · T1 19 · Vermögensverteilung
-- [ ] Teil 1 · T1 20 · Durchschnittseinkommen
-- [ ] Teil 1 · T1 21 · Neugeborene
-- [ ] Teil 1 · T1 22 · Sportwettbewerb
-- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen
-- [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
+- [x] Teil 1 · T1 1 · Werte von Termen → `am-ahs1-terme-vorzeichen-auf-jeden-fall-positiv`
+- [x] Teil 1 · T1 2 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-parameter-zwei-loesungen`
+- [x] Teil 1 · T1 3 · Punkt einer Geraden → `am-ahs1-punkt-auf-gerade-fehlende-koordinate`
+- [s] Teil 1 · T1 4 · Normalvektoren (srdp-ag-normalvektoren-im-raum-skalarprodukt)
+- [s] Teil 1 · T1 5 · Berechnungen am Dreieck (srdp-ag-berechnungen-am-dreieck-hoehe-zuordnen)
+- [s] Teil 1 · T1 6 · Intervalle (srdp-ag-intervalle-winkelfunktionen-vorzeichen)
+- [x] Teil 1 · T1 7 · Eigenschaften reeller Funktionen → `am-ahs1-funktionseigenschaften-formal-zuordnen`
+- [s] Teil 1 · T1 8 · Lineare Funktion (srdp-fa-lineare-funktion-differenzenquotient)
+- [x] Teil 1 · T1 9 · Indirekte Proportionalität → `am-ahs1-indirekte-proportionalitaet-zuordnung-erkennen`
+- [s] Teil 1 · T1 10 · Ungerade Funktion (srdp-fa-ungerade-potenzfunktion-werte)
+- [s] Teil 1 · T1 11 · Halbwertszeit (srdp-fa-halbwertszeit-gleichungen)
+- [s] Teil 1 · T1 12 · Töne (srdp-fa-toene-amplitude-und-frequenz)
+- [s] Teil 1 · T1 13 · Körpermasse eines Babys (srdp-an-koerpermasse-baby)
+- [s] Teil 1 · T1 14 · Mittlere Geschwindigkeit (srdp-an-mittlere-geschwindigkeit-graph)
+- [s] Teil 1 · T1 15 · Regeln des Differenzierens (srdp-an-regeln-des-differenzierens)
+- [s] Teil 1 · T1 16 · Stammfunktion (srdp-an-stammfunktion-werte-aus-flaechen)
+- [s] Teil 1 · T1 17 · Polynomfunktion dritten Grades (srdp-an-polynomfunktion-dritten-grades-tiefpunkt-hochpunkt)
+- [x] Teil 1 · T1 18 · Gartenteich → `am-ahs1-integral-aenderungsrate-absolute-aenderung`
+- [x] Teil 1 · T1 19 · Vermögensverteilung → `am-ahs1-vermoegensverteilung-anteile-gegenteil`
+- [x] Teil 1 · T1 20 · Durchschnittseinkommen → `am-ahs1-durchschnittseinkommen-gewichtetes-mittel`
+- [s] Teil 1 · T1 21 · Neugeborene (srdp-ws-neugeborene)
+- [s] Teil 1 · T1 22 · Sportwettbewerb (srdp-ws-sportwettbewerb)
+- [s] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen (srdp-ws-wahrscheinlichkeitsverteilung-fehlende-werte-ergaenzen)
+- [s] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable (srdp-ws-binomial-intervallwahrscheinlichkeit-aus-erwartungswert)
 - [x] Teil 2 · T1 25 · Fahrradtour → `am-ahs2-fahrradtour`
 - [x] Teil 2 · T1 26 · Biathlon → `am-ahs2-biathlon`
 - [x] Teil 2 · T1 27 · Weltbevölkerung → `am-ahs2-weltbevoelkerung`
