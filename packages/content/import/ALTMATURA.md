@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1595, übernommen 132
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1588, übernommen 138
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 3          | 0        | 0            | 482   |
+| BHS    | B    | 485    | 9          | 0        | 1            | 475   |
 
 ## BHS – Herbsttermin 2026
 
@@ -738,20 +738,20 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Größe von Mädchen
 - [ ] Teil B · HAK 7 · Sportartikel
 - [x] Teil B · HUM 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
-- [ ] Teil B · HTL 7 · Grußkarte
-- [ ] Teil B · HTL 7 · Förderbänder
+- [x] Teil B · HTL 7 · Grußkarte → `am-bhs-b-grusskarte-polynom-flaeche`
+- [x] Teil B · HTL 7 · Förderbänder → `am-bhs-b-foerderbaender-bewegung-ableitung`
 - [ ] Teil B · BAFEP 8 · Gummibärchen ziehen
 - [ ] Teil B · HAK 8 · Renovierungskredit
 - [x] Teil B · HUM 8 · Renovierungskredit → `am-bhs-b-renovierungskredit-raten-zinssatz`
-- [ ] Teil B · HTL 8 · LKW-Test
-- [ ] Teil B · HTL 8 · Atemvolumen
+- [x] Teil B · HTL 8 · LKW-Test → `am-bhs-b-lkw-test-geschwindigkeit-weg`
+- [s] Teil B · HTL 8 · Atemvolumen (srdp-bhs-a-atemvolumen-sinus-parameter, srdp-bhs-a-atemvolumen-quadratische-ausgleichsfunktion)
 - [ ] Teil B · BAFEP 9 · Brieftauben
 - [ ] Teil B · HAK 9 · Staatseinnahmen und -ausgaben
 - [x] Teil B · HUM 9 · Gürtelproduktion → `am-bhs-b-guertelproduktion-lineare-optimierung`
-- [ ] Teil B · HTL 9 · Abbau von Arzneimitteln
-- [ ] Teil B · HTL 9 · Kondensatoren
+- [x] Teil B · HTL 9 · Abbau von Arzneimitteln → `am-bhs-b-arzneimittel-abbau-modelle`
+- [x] Teil B · HTL 9 · Kondensatoren → `am-bhs-b-kondensatoren-entladung-dgl`
 - [ ] Teil B · BAFEP 10 · WhatsApp
-- [ ] Teil B · HTL 10 · Fertigbetonelement mit dreieckiger Grundfläche
+- [x] Teil B · HTL 10 · Fertigbetonelement mit dreieckiger Grundfläche → `am-bhs-b-fertigbetonelement-dreieck-kosten`
 
 ## BHS – Herbsttermin 2015
 
