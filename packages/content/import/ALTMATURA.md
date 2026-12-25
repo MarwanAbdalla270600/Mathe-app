@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 3, im-srdp-pool 26, offen 1510, übernommen 212
+**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1505, übernommen 215
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 83         | 2        | 1            | 397   |
+| BHS    | B    | 485    | 86         | 4        | 1            | 392   |
 
 ## BHS – Herbsttermin 2026
 
@@ -315,9 +315,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingartensiedlung
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Bluthochdruck bei Erwachsenen
 - [ ] Teil B · BAFEP 6 · Lärm
-- [ ] Teil B · HAK 6 · Süßwarenproduktion
-- [ ] Teil B · HUM 6 · Süßwarenproduktion
-- [ ] Teil B · HTL 6 · Werkzeuge
+- [=] Teil B · HAK 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
+- [x] Teil B · HUM 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
+- [x] Teil B · HTL 6 · Werkzeuge → `am-bhs-b-werkzeuge-folge-saegeblatt-vertrauensbereich`
 - [ ] Teil B · BAFEP 7 · Wasser
 - [ ] Teil B · HAK 7 · Autokauf
 - [ ] Teil B · HUM 7 · Autokauf
@@ -341,8 +341,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 6 · Abfindung
 - [ ] Teil B · HTL 6 · Körpermaße
 - [ ] Teil B · BAFEP 7 · Desinfektion
-- [ ] Teil B · HAK 7 · Farben und Lacke
-- [ ] Teil B · HUM 7 · Farben und Lacke
+- [=] Teil B · HAK 7 · Farben und Lacke → `am-bhs-b-farben-lacke-kosten-gewinngrenze-preisfunktion`
+- [x] Teil B · HUM 7 · Farben und Lacke → `am-bhs-b-farben-lacke-kosten-gewinngrenze-preisfunktion`
 - [ ] Teil B · HTL 7 · Seifenkisten
 - [ ] Teil B · HTL 7 · Sinkgeschwindigkeit von Fässern
 - [ ] Teil B · BAFEP 8 · Zebraschnecken
