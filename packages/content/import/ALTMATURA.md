@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1625, übernommen 102
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1621, übernommen 106
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 102        | 0        | 25           | 27    |
+| AHS    | 2    | 155    | 106        | 0        | 25           | 23    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1885,10 +1885,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Elfmeterschießen
 - [ ] Teil 1 · T1 23 · Erwartungswert des Gewinns
 - [ ] Teil 1 · T1 24 · Tennisspiel
-- [ ] Teil 2 · T2 1 · 200-m-Lauf
-- [ ] Teil 2 · T2 2 · Altersbestimmung
-- [ ] Teil 2 · T2 3 · Blutgruppen
-- [ ] Teil 2 · T2 4 · Füllen eines Gefäßes
+- [x] Teil 2 · T2 1 · 200-m-Lauf → `am-ahs2-lauf-weg-zeit-polynom`
+- [x] Teil 2 · T2 2 · Altersbestimmung → `am-ahs2-radiokohlenstoff-altersbestimmung`
+- [x] Teil 2 · T2 3 · Blutgruppen → `am-ahs2-blutgruppen-wahrscheinlichkeiten`
+- [x] Teil 2 · T2 4 · Füllen eines Gefäßes → `am-ahs2-fuellen-eines-gefaesses`
 
 ## AHS – Wintertermin 2014
 
