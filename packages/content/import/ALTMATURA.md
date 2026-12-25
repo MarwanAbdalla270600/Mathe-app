@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1541, übernommen 183
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1536, übernommen 188
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 54         | 2        | 1            | 428   |
+| BHS    | B    | 485    | 59         | 2        | 1            | 423   |
 
 ## BHS – Herbsttermin 2026
 
@@ -521,17 +521,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenaufgang
 - [ ] Teil B · BAFEP 6 · Lauftraining
 - [ ] Teil B · HAK 6 · Betonrohre
-- [ ] Teil B · HUM 6 · Betonrohre
-- [ ] Teil B · HTL 6 · Gastwirtschaft
+- [x] Teil B · HUM 6 · Betonrohre → `am-bhs-b-betonrohre-preisfunktion-kostenfunktion`
+- [x] Teil B · HTL 6 · Gastwirtschaft → `am-bhs-b-gastwirtschaft-abfuellung-bierglas`
 - [ ] Teil B · BAFEP 7 · Boule
 - [ ] Teil B · HAK 7 · Küchenkauf
-- [ ] Teil B · HUM 7 · Küchenkauf
-- [ ] Teil B · HTL 7 · Boule
+- [x] Teil B · HUM 7 · Küchenkauf → `am-bhs-b-kuechenkauf-sparbuch-semesterraten`
+- [x] Teil B · HTL 7 · Boule → `am-bhs-b-boule-wurfparabel-vektoren`
 - [ ] Teil B · HTL 7 · Wein
 - [ ] Teil B · BAFEP 8 · Studienabschlüsse
 - [ ] Teil B · HAK 8 · Speiseeis
 - [ ] Teil B · HUM 8 · Alkoholfreie Cocktails
-- [ ] Teil B · HTL 8 · Hängematten
+- [x] Teil B · HTL 8 · Hängematten → `am-bhs-b-haengematten-parabel-kraefte`
 - [ ] Teil B · HTL 8 · Blutdruck
 - [ ] Teil B · BAFEP 9 · Bahnsteige
 - [ ] Teil B · HTL 9 · Bahnsteige
