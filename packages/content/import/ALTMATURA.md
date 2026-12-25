@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 54, offen 1329, übernommen 326
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 62, offen 1305, übernommen 342
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 68         | 0        | 28           | 816   |
+| AHS    | 1    | 912    | 84         | 0        | 36           | 792   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -930,30 +930,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2025
 
-- [ ] Teil 1 · T1 1 · Terme
-- [ ] Teil 1 · T1 2 · Definitionsmenge
-- [ ] Teil 1 · T1 3 · Gleichung mit Parameter
-- [ ] Teil 1 · T1 4 · Punkte auf einer Geraden
-- [ ] Teil 1 · T1 5 · Normalvektor einer Geraden
-- [ ] Teil 1 · T1 6 · Gang
-- [ ] Teil 1 · T1 7 · Lohnsteuer
-- [ ] Teil 1 · T1 8 · Lineare Funktion
-- [ ] Teil 1 · T1 9 · Zuordnungen
-- [ ] Teil 1 · T1 10 · Argument einer quadratischen Funktion
-- [ ] Teil 1 · T1 11 · Exponentialfunktion
-- [ ] Teil 1 · T1 12 · Allgemeine Sinusfunktionen
-- [ ] Teil 1 · T1 13 · Regeln des Differenzierens
-- [ ] Teil 1 · T1 14 · Geschwindigkeit und Beschleunigung
-- [ ] Teil 1 · T1 15 · Polynomfunktion dritten Grades
-- [ ] Teil 1 · T1 16 · Abschätzung eines bestimmten Integrals
-- [ ] Teil 1 · T1 17 · Bestimmtes Integral
-- [ ] Teil 1 · T1 18 · Beschleunigungsphase
-- [ ] Teil 1 · T1 19 · Geschwister
-- [ ] Teil 1 · T1 20 · Tageshöchsttemperaturen
-- [ ] Teil 1 · T1 21 · Arithmetisches Mittel
-- [ ] Teil 1 · T1 22 · Würfel
-- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen
-- [ ] Teil 1 · T1 24 · Versuchsreihe
+- [x] Teil 1 · T1 1 · Terme → `am-ahs1-terme-natuerliche-zahl-erkennen`
+- [x] Teil 1 · T1 2 · Definitionsmenge → `am-ahs1-definitionsmenge-term-auswaehlen`
+- [x] Teil 1 · T1 3 · Gleichung mit Parameter → `am-ahs1-lineare-gleichung-parameter-loesungsfaelle`
+- [x] Teil 1 · T1 4 · Punkte auf einer Geraden → `am-ahs1-punkt-auf-gerade-im-raum`
+- [x] Teil 1 · T1 5 · Normalvektor einer Geraden → `am-ahs1-normalvektor-gerade-durch-zwei-punkte`
+- [x] Teil 1 · T1 6 · Gang → `am-ahs1-gang-ecke-streckenlaenge-formel`
+- [x] Teil 1 · T1 7 · Lohnsteuer → `am-ahs1-lohnsteuer-abschnittsweise-funktion`
+- [x] Teil 1 · T1 8 · Lineare Funktion → `am-ahs1-lineare-funktion-nullstelle-aenderung`
+- [x] Teil 1 · T1 9 · Zuordnungen → `am-ahs1-indirekte-proportionalitaet-tabellen`
+- [x] Teil 1 · T1 10 · Argument einer quadratischen Funktion → `am-ahs1-quadratische-funktion-gleicher-funktionswert`
+- [x] Teil 1 · T1 11 · Exponentialfunktion → `am-ahs1-exponentialfunktion-basis-aus-punkt`
+- [s] Teil 1 · T1 12 · Allgemeine Sinusfunktionen (srdp-fa-allgemeine-sinusfunktionen-parametervergleich)
+- [x] Teil 1 · T1 13 · Regeln des Differenzierens → `am-ahs1-potenzregel-koeffizienten-beziehung`
+- [s] Teil 1 · T1 14 · Geschwindigkeit und Beschleunigung (srdp-bhs-a-geschwindigkeit-und-beschleunigung-zuordnen)
+- [x] Teil 1 · T1 15 · Polynomfunktion dritten Grades → `am-ahs1-polynom-dritten-grades-sattelpunkt`
+- [x] Teil 1 · T1 16 · Abschätzung eines bestimmten Integrals → `am-ahs1-integral-abschaetzen-monotonieabschnitte`
+- [x] Teil 1 · T1 17 · Bestimmtes Integral → `am-ahs1-integrationsregeln-gleichung-erkennen`
+- [s] Teil 1 · T1 18 · Beschleunigungsphase (srdp-bhs-a-beschleunigungsphase-geschwindigkeit-integral)
+- [s] Teil 1 · T1 19 · Geschwister (srdp-ws-geschwister-modus-mittel-vergleich)
+- [x] Teil 1 · T1 20 · Tageshöchsttemperaturen → `am-ahs1-histogramm-relative-haeufigkeit-rechteckshoehen`
+- [s] Teil 1 · T1 21 · Arithmetisches Mittel (srdp-ws-arithmetisches-mittel-erweiterte-liste)
+- [s] Teil 1 · T1 22 · Würfel (srdp-ws-wuerfel-schaetzwert)
+- [s] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung einer Zufallsvariablen (srdp-ws-wahrscheinlichkeitsverteilung-fehlender-wert)
+- [s] Teil 1 · T1 24 · Versuchsreihe (srdp-ws-versuchsreihe-genau-k-erfolge-term)
 - [x] Teil 2 · T1 25 · Garten → `am-ahs2-garten`
 - [x] Teil 2 · T1 26 · Wirkstoffe → `am-ahs2-wirkstoffe`
 - [x] Teil 2 · T1 27 · Mount-Everest-Marathon → `am-ahs2-mount-everest-marathon`
