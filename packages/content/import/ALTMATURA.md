@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1559, übernommen 167
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1554, übernommen 172
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 38         | 0        | 1            | 446   |
+| BHS    | B    | 485    | 43         | 0        | 1            | 441   |
 
 ## BHS – Herbsttermin 2026
 
@@ -593,16 +593,16 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Abrissbirnen
 - [ ] Teil B · HAK 7 · Smartphones
 - [ ] Teil B · HUM 7 · Smartphones
-- [ ] Teil B · HTL 7 · Abrissbirnen
+- [x] Teil B · HTL 7 · Abrissbirnen → `am-bhs-b-abrissbirnen-kugel-rotationsvolumen`
 - [ ] Teil B · HTL 7 · Wings for Life World Run
 - [ ] Teil B · BAFEP 8 · Höhe der Wolkenuntergrenze
 - [ ] Teil B · HAK 8 · Rohrproduktion
-- [ ] Teil B · HUM 8 · Rohrproduktion
-- [ ] Teil B · HTL 8 · Sternbild Großer Wagen
+- [x] Teil B · HUM 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
+- [x] Teil B · HTL 8 · Sternbild Großer Wagen → `am-bhs-b-sternbild-koordinaten-vektoren`
 - [ ] Teil B · BAFEP 9 · Würfel
 - [ ] Teil B · HAK 9 · Hotelerweiterung
-- [ ] Teil B · HUM 9 · Baugrundstücke
-- [ ] Teil B · HTL 9 · Durchmesser einer Stahlwelle
+- [x] Teil B · HUM 9 · Baugrundstücke → `am-bhs-b-baugrundstuecke-zinssatz-kredit`
+- [x] Teil B · HTL 9 · Durchmesser einer Stahlwelle → `am-bhs-b-stahlwelle-normalverteilung-streubereich`
 - [ ] Teil B · HTL 9 · Bewegung eines Bootes
 - [ ] Teil B · BAFEP 10 · Wiener Öffis
 - [ ] Teil B · HTL 10 · Smartphones
