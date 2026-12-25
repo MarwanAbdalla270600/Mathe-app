@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1501, übernommen 219
+**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1495, übernommen 225
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 90         | 4        | 1            | 388   |
+| BHS    | B    | 485    | 96         | 4        | 1            | 382   |
 
 ## BHS – Herbsttermin 2026
 
@@ -139,7 +139,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Märchenbücher
 - [ ] Teil B · HAK 7 · Sonnenbrillen
 - [ ] Teil B · HUM 7 · Sonnenbrillen
-- [ ] Teil B · HTL 7 · Auf dem Eislaufplatz
+- [x] Teil B · HTL 7 · Auf dem Eislaufplatz → `am-bhs-b-eislaufplatz-vektoren-konfidenzintervall`
 - [ ] Teil B · BAFEP 8 · Pfadfinder/innen
 - [ ] Teil B · HAK 8 · Weltbevölkerung
 - [ ] Teil B · HUM 8 · Weltbevölkerung
@@ -165,14 +165,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 7 · Thermosflasche
 - [ ] Teil B · BAFEP 8 · Lenkdrachen
 - [ ] Teil B · HAK 8 · Drucker
-- [ ] Teil B · HUM 8 · Drucker
+- [x] Teil B · HUM 8 · Drucker → `am-bhs-b-drucker-preisuntergrenze-cournot`
 - [ ] Teil B · HTL 8 · Schulklassen
 - [ ] Teil B · HTL 8 · Keilriemen eines Motors
 - [ ] Teil B · BAFEP 9 · Fotoausarbeitung
 - [ ] Teil B · HAK 9 · Schilf
 - [ ] Teil B · HUM 9 · Schilf
 - [ ] Teil B · HTL 9 · Im Holzlabor
-- [ ] Teil B · HTL 9 · Kondensatoren und ihre Spannungen
+- [x] Teil B · HTL 9 · Kondensatoren und ihre Spannungen → `am-bhs-b-kondensatoren-stichprobe-dgl-logskala`
 
 ## BHS – Haupttermin 2024
 
@@ -184,18 +184,18 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Wasserstand
 - [ ] Teil B · BAFEP 7 · Bärenwald Arbesbach
 - [ ] Teil B · HAK 7 · Handcreme
-- [ ] Teil B · HUM 7 · Handcreme
+- [x] Teil B · HUM 7 · Handcreme → `am-bhs-b-handcreme-preisfunktion-grenzkosten`
 - [ ] Teil B · HTL 7 · Nussbaum und Nüsse
 - [ ] Teil B · BAFEP 8 · Wohnungen
 - [ ] Teil B · HAK 8 · Neuwagen
 - [ ] Teil B · HUM 8 · Neuwagen
 - [ ] Teil B · HTL 8 · Spargel
-- [ ] Teil B · HTL 8 · Backofen
+- [x] Teil B · HTL 8 · Backofen → `am-bhs-b-backofen-kerntemperatur-abkuehlung-dgl`
 - [ ] Teil B · BAFEP 9 · Vektorrennen
 - [ ] Teil B · HAK 9 · Beton
 - [ ] Teil B · HUM 9 · IT-Ausstattung
 - [ ] Teil B · HTL 9 · Elektrofahrrad
-- [ ] Teil B · HTL 9 · Dreibein
+- [x] Teil B · HTL 9 · Dreibein → `am-bhs-b-dreibein-vektoren-rotation-abkuehlung`
 
 ## BHS – Wintertermin 2023
 
