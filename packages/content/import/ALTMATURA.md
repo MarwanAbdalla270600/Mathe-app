@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 114, offen 1233, übernommen 362
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 127, offen 1209, übernommen 373
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 104        | 0        | 88           | 720   |
+| AHS    | 1    | 912    | 115        | 0        | 101          | 696   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1054,30 +1054,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2023
 
-- [ ] Teil 1 · T1 1 · Lineare Gleichung
-- [ ] Teil 1 · T1 2 · Spenden
-- [ ] Teil 1 · T1 3 · Kraft und Beschleunigung
-- [ ] Teil 1 · T1 4 · Position eines Schiffes
-- [ ] Teil 1 · T1 5 · Paralleler Vektor
-- [ ] Teil 1 · T1 6 · Segelboot
-- [ ] Teil 1 · T1 7 · Monotonie- und Krümmungsverhalten einer Polynomfunktion
-- [ ] Teil 1 · T1 8 · Swimmingpool
-- [ ] Teil 1 · T1 9 · Graph einer quadratischen Funktion
-- [ ] Teil 1 · T1 10 · Anzahl von Nullstellen, Extremstellen und Wendestellen
-- [ ] Teil 1 · T1 11 · Aufrufe eines Videos
-- [ ] Teil 1 · T1 12 · Sinusfunktionen
-- [ ] Teil 1 · T1 13 · Staffelmarathon
-- [ ] Teil 1 · T1 14 · Graph und Sekante
-- [ ] Teil 1 · T1 15 · Luftdruck
-- [ ] Teil 1 · T1 16 · Graph einer Ableitungsfunktion
-- [ ] Teil 1 · T1 17 · Polynomfunktion dritten Grades
-- [ ] Teil 1 · T1 18 · Grenzkosten und Gesamtkosten
-- [ ] Teil 1 · T1 19 · Stängel-Blatt-Diagramm
-- [ ] Teil 1 · T1 20 · Vorzeichen statistischer Kennzahlen
-- [ ] Teil 1 · T1 21 · Kopf oder Zahl
-- [ ] Teil 1 · T1 22 · Kugeln
-- [ ] Teil 1 · T1 23 · Elfmetertraining
-- [ ] Teil 1 · T1 24 · Therapie
+- [x] Teil 1 · T1 1 · Lineare Gleichung → `am-ahs1-lineare-gleichung-ganzzahlige-loesung-parameter`
+- [x] Teil 1 · T1 2 · Spenden → `am-ahs1-spenden-durchschnittlicher-betrag-term`
+- [s] Teil 1 · T1 3 · Kraft und Beschleunigung (srdp-ag-kraft-und-beschleunigung)
+- [x] Teil 1 · T1 4 · Position eines Schiffes → `am-ahs1-schiff-position-vektor-zeitintervall`
+- [x] Teil 1 · T1 5 · Paralleler Vektor → `am-ahs1-paralleler-vektor-groessere-laenge`
+- [x] Teil 1 · T1 6 · Segelboot → `am-ahs1-segel-rechtwinkeliges-dreieck-winkel-formel`
+- [x] Teil 1 · T1 7 · Monotonie- und Krümmungsverhalten einer Polynomfunktion → `am-ahs1-polynom-3-grades-monotonie-wendestelle`
+- [x] Teil 1 · T1 8 · Swimmingpool → `am-ahs1-wasser-ablassen-lineare-funktion-koeffizienten`
+- [x] Teil 1 · T1 9 · Graph einer quadratischen Funktion → `am-ahs1-quadratische-funktion-parameter-bedingungen`
+- [s] Teil 1 · T1 10 · Anzahl von Nullstellen, Extremstellen und Wendestellen (srdp-fa-anzahl-null-extrem-wendestellen-moeglich)
+- [s] Teil 1 · T1 11 · Aufrufe eines Videos (srdp-fa-aufrufe-video-zeitpunkt)
+- [s] Teil 1 · T1 12 · Sinusfunktionen (srdp-fa-sinusfunktionen-bedingungen-zuordnen)
+- [s] Teil 1 · T1 13 · Staffelmarathon (srdp-an-staffelmarathon-prozentuelle-aenderung)
+- [x] Teil 1 · T1 14 · Graph und Sekante → `am-ahs1-grenzwert-differenzenquotient-deuten`
+- [s] Teil 1 · T1 15 · Luftdruck (srdp-an-luftdruck-differenzenquotient)
+- [s] Teil 1 · T1 16 · Graph einer Ableitungsfunktion (srdp-an-graph-einer-ableitungsfunktion-aussagen-ueber-f)
+- [s] Teil 1 · T1 17 · Polynomfunktion dritten Grades (srdp-an-polynomfunktion-dritten-grades-stelle-null)
+- [x] Teil 1 · T1 18 · Grenzkosten und Gesamtkosten → `am-ahs1-grenzkosten-kostenzuwachs-integral`
+- [s] Teil 1 · T1 19 · Stängel-Blatt-Diagramm (srdp-ws-staengel-blatt-kennzahlen-zuordnen)
+- [s] Teil 1 · T1 20 · Vorzeichen statistischer Kennzahlen (srdp-ws-vorzeichen-statistischer-kennzahlen)
+- [x] Teil 1 · T1 21 · Kopf oder Zahl → `am-ahs1-muenzwurf-ereignis-als-teilmenge`
+- [s] Teil 1 · T1 22 · Kugeln (srdp-ws-kugeln-genau-zwei)
+- [s] Teil 1 · T1 23 · Elfmetertraining (srdp-ws-elfmetertraining-mehr-als-drei-tore)
+- [s] Teil 1 · T1 24 · Therapie (srdp-ws-therapie-groesser-als-erwartungswert)
 - [s] Teil 2 · T1 25 · Flugreisen (Flugreisen (Parkgebühren): a, b als SRDP-Aufgaben; nur c1 (Lückentext Binomial) übrig)
 - [s] Teil 2 · T1 26 · Passwörter (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [s] Teil 2 · T1 27 · Hunde in Österreich (Hunde in Österreich: c als srdp-bhs-a-labrador-masse-linear-und-beschraenkt, a und b grafikgebunden)
