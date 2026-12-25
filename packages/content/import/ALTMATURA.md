@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1564, übernommen 162
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1559, übernommen 167
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 33         | 0        | 1            | 451   |
+| BHS    | B    | 485    | 38         | 0        | 1            | 446   |
 
 ## BHS – Herbsttermin 2026
 
@@ -616,19 +616,19 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Genfer See
 - [ ] Teil B · BAFEP 6 · Fundamentale Wechselwirkungen
 - [ ] Teil B · HAK 6 · Lackproduktion
-- [ ] Teil B · HUM 6 · Lackproduktion
-- [ ] Teil B · HTL 6 · Widerstandstemperatursensoren
+- [x] Teil B · HUM 6 · Lackproduktion → `am-bhs-b-lackproduktion-kostenkehre-regression`
+- [x] Teil B · HTL 6 · Widerstandstemperatursensoren → `am-bhs-b-widerstandssensoren-fehler-streubereich`
 - [ ] Teil B · BAFEP 7 · Baumkronenpfad
 - [ ] Teil B · HAK 7 · Epidemie
 - [ ] Teil B · HUM 7 · Epidemie
 - [ ] Teil B · HTL 7 · Federpendel
 - [ ] Teil B · BAFEP 8 · Epidemie
 - [ ] Teil B · HAK 8 · Liftgesellschaft
-- [ ] Teil B · HUM 8 · Liftgesellschaft
-- [ ] Teil B · HTL 8 · Ausbreitung von Licht
+- [x] Teil B · HUM 8 · Liftgesellschaft → `am-bhs-b-liftgesellschaft-kredit-ruecklage`
+- [x] Teil B · HTL 8 · Ausbreitung von Licht → `am-bhs-b-licht-spalt-paraboloid-brennpunkt`
 - [ ] Teil B · BAFEP 9 · Sitzreihen
 - [ ] Teil B · HAK 9 · Verzinsung
-- [ ] Teil B · HUM 9 · Verzinsung
+- [x] Teil B · HUM 9 · Verzinsung → `am-bhs-b-verzinsung-effektivzins-verdopplung`
 - [ ] Teil B · HTL 9 · Elektrische Bauteile
 
 ## BHS – Herbsttermin 2017
