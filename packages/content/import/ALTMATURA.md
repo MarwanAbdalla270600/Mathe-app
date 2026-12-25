@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1649, übernommen 78
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1645, übernommen 82
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 78         | 0        | 25           | 51    |
+| AHS    | 2    | 155    | 82         | 0        | 25           | 47    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1698,10 +1698,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Aussagen zu einer Zufallsvariablen
 - [ ] Teil 1 · T1 23 · Grafische Deutung
 - [ ] Teil 1 · T1 24 · Wahlprognose
-- [ ] Teil 2 · T2 1 · Quadratische Funktion
-- [ ] Teil 2 · T2 2 · Muskelkraft
-- [ ] Teil 2 · T2 3 · Zerstörung des Tropenwaldes
-- [ ] Teil 2 · T2 4 · Buccolam
+- [x] Teil 2 · T2 1 · Quadratische Funktion → `am-ahs2-quadratische-funktion-koeffizienten-flaeche`
+- [x] Teil 2 · T2 2 · Muskelkraft → `am-ahs2-muskelkraft-hill-gleichung`
+- [x] Teil 2 · T2 3 · Zerstörung des Tropenwaldes → `am-ahs2-zerstoerung-des-tropenwaldes`
+- [x] Teil 2 · T2 4 · Buccolam → `am-ahs2-buccolam-nebenwirkungen-konfidenzintervall`
 
 ## AHS – Wintertermin 2016
 
