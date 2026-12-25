@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 46, offen 1353, übernommen 310
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 54, offen 1329, übernommen 326
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 52         | 0        | 20           | 840   |
+| AHS    | 1    | 912    | 68         | 0        | 28           | 816   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -899,30 +899,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2025
 
-- [ ] Teil 1 · T1 1 · Definitionsmengen von Termen
-- [ ] Teil 1 · T1 2 · Preisreduktion
-- [ ] Teil 1 · T1 3 · Quadratische Gleichungen
-- [ ] Teil 1 · T1 4 · Quader
-- [ ] Teil 1 · T1 5 · Einzeichnen eines Vektors
-- [ ] Teil 1 · T1 6 · Bewegung eines Objekts
-- [ ] Teil 1 · T1 7 · Temperaturverlauf
-- [ ] Teil 1 · T1 8 · Umfang eines Rechtecks
-- [ ] Teil 1 · T1 9 · Direkte Proportionalität
-- [ ] Teil 1 · T1 10 · Höhe eines Körpers über dem Boden
-- [ ] Teil 1 · T1 11 · Potenzfunktion
-- [ ] Teil 1 · T1 12 · Polynomfunktion vom Grad n
-- [ ] Teil 1 · T1 13 · Wassertank
-- [ ] Teil 1 · T1 14 · Zurückgelegter Weg
-- [ ] Teil 1 · T1 15 · Ableitungsfunktionen
-- [ ] Teil 1 · T1 16 · Funktion und Stammfunktion
-- [ ] Teil 1 · T1 17 · Größter Funktionswert in einem Intervall
-- [ ] Teil 1 · T1 18 · Bestimmtes Integral
-- [ ] Teil 1 · T1 19 · Studium
-- [ ] Teil 1 · T1 20 · Diagramme
-- [ ] Teil 1 · T1 21 · Median
-- [ ] Teil 1 · T1 22 · Wahlpflichtgegenstände
-- [ ] Teil 1 · T1 23 · Erwartungswert
-- [ ] Teil 1 · T1 24 · Elektrobauteile
+- [x] Teil 1 · T1 1 · Definitionsmengen von Termen → `am-ahs1-definitionsmengen-wurzel-bruchterme`
+- [x] Teil 1 · T1 2 · Preisreduktion → `am-ahs1-preisreduktion-mehrfach-formel`
+- [x] Teil 1 · T1 3 · Quadratische Gleichungen → `am-ahs1-quadratische-gleichungen-ohne-reelle-loesung`
+- [s] Teil 1 · T1 4 · Quader (srdp-ag-quader-vektor-zwischen-eckpunkten)
+- [x] Teil 1 · T1 5 · Einzeichnen eines Vektors → `am-ahs1-normalvektor-gleich-lang-endpunkt`
+- [x] Teil 1 · T1 6 · Bewegung eines Objekts → `am-ahs1-bewegung-winkel-tangens-formel`
+- [x] Teil 1 · T1 7 · Temperaturverlauf → `am-ahs1-umkehrbarkeit-streng-monoton-begruendung`
+- [x] Teil 1 · T1 8 · Umfang eines Rechtecks → `am-ahs1-umfang-rechteck-lineare-funktion`
+- [x] Teil 1 · T1 9 · Direkte Proportionalität → `am-ahs1-direkte-proportionalitaet-funktionswert`
+- [x] Teil 1 · T1 10 · Höhe eines Körpers über dem Boden → `am-ahs1-fallender-koerper-hoehe-werte`
+- [x] Teil 1 · T1 11 · Potenzfunktion → `am-ahs1-potenzfunktion-parameter-aus-bedingungen`
+- [x] Teil 1 · T1 12 · Polynomfunktion vom Grad n → `am-ahs1-polynomfunktion-grad-null-extrem-wendestellen`
+- [s] Teil 1 · T1 13 · Wassertank (srdp-an-wassertank-relative-aenderung)
+- [s] Teil 1 · T1 14 · Zurückgelegter Weg (srdp-bhs-a-zurueckgelegter-weg-differenzenquotient-vergleich)
+- [x] Teil 1 · T1 15 · Ableitungsfunktionen → `am-ahs1-ableitungen-vielfache-zuordnen`
+- [x] Teil 1 · T1 16 · Funktion und Stammfunktion → `am-ahs1-stammfunktionen-ableitungen-aussagen`
+- [x] Teil 1 · T1 17 · Größter Funktionswert in einem Intervall → `am-ahs1-groesster-funktionswert-aus-ableitung`
+- [x] Teil 1 · T1 18 · Bestimmtes Integral → `am-ahs1-integral-differenz-punktsymmetrischer-funktionen`
+- [x] Teil 1 · T1 19 · Studium → `am-ahs1-studium-prozentuelle-zunahme-anteil`
+- [s] Teil 1 · T1 20 · Diagramme (srdp-ws-histogramm-rechteckshoehen)
+- [s] Teil 1 · T1 21 · Median (srdp-ws-median-nach-entfernen-zweier-werte)
+- [s] Teil 1 · T1 22 · Wahlpflichtgegenstände (srdp-ws-wahlpflichtgegenstaende)
+- [s] Teil 1 · T1 23 · Erwartungswert (srdp-ws-erwartungswert-tabelle-fehlende-wahrscheinlichkeit)
+- [s] Teil 1 · T1 24 · Elektrobauteile (srdp-ws-elektrobauteile-hoechstens-k-defekt)
 - [x] Teil 2 · T1 25 · Autokauf → `am-ahs2-autokauf`
 - [x] Teil 2 · T1 26 · Wasserflöhe → `am-ahs2-wasserfloehe`
 - [x] Teil 2 · T1 27 · Seegrundstück → `am-ahs2-seegrundstueck`
