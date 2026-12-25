@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1442, übernommen 242
+**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1438, übernommen 246
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 113        | 40       | 1            | 329   |
+| BHS    | B    | 485    | 117        | 40       | 1            | 325   |
 
 ## BHS – Herbsttermin 2026
 
@@ -430,7 +430,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Winterliche Fahrbahnverhältnisse im Straßenverkehr
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Pfl anzenwachstum
 - [ ] Teil B · BAFEP 6 · Schlafdauer
-- [ ] Teil B · HAK 6 · Seifenherstellung
+- [x] Teil B · HAK 6 · Seifenherstellung → `am-bhs-b-seifen-zweistufige-produktion-lager`
 - [ ] Teil B · HUM 6 · Strandbar
 - [ ] Teil B · HTL 6 · Schlafdauer
 - [ ] Teil B · BAFEP 7 · Münzen
@@ -461,7 +461,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 7 · W-LAN
 - [x] Teil B · HTL 7 · Bitterfelder Bogen → `am-bhs-b-bitterfelder-bogen-kreis-exponential`
 - [ ] Teil B · BAFEP 8 · Sozialausgaben
-- [ ] Teil B · HAK 8 · Parkgarage
+- [x] Teil B · HAK 8 · Parkgarage → `am-bhs-b-parkgarage-barwert-wartung-auslastung`
 - [x] Teil B · HUM 8 · Lagerhalle → `am-bhs-b-lagerhalle-ruecklagen-quartalsraten`
 - [x] Teil B · HTL 8 · Hochstuhl für Kleinkinder → `am-bhs-b-hochstuhl-polynom-flaeche`
 - [ ] Teil B · HTL 8 · Limnologie
@@ -572,7 +572,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
 - [x] Teil B · HTL 6 · Qualitätstest bei Objektiven → `am-bhs-b-objektive-cosinussatz-normalverteilung`
 - [ ] Teil B · BAFEP 7 · Schokoriegel
-- [ ] Teil B · HAK 7 · Kaffeeautomat
+- [x] Teil B · HAK 7 · Kaffeeautomat → `am-bhs-b-kaffeeautomat-leasing-kapitalwert-bayes`
 - [x] Teil B · HUM 7 · Marmelade → `am-bhs-b-marmelade-ungleichungssystem`
 - [ ] Teil B · HTL 7 · Motorbootrennen
 - [ ] Teil B · HTL 7 · Energieverbrauch
@@ -600,7 +600,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
 - [x] Teil B · HTL 8 · Sternbild Großer Wagen → `am-bhs-b-sternbild-koordinaten-vektoren`
 - [ ] Teil B · BAFEP 9 · Würfel
-- [ ] Teil B · HAK 9 · Hotelerweiterung
+- [x] Teil B · HAK 9 · Hotelerweiterung → `am-bhs-b-hotelerweiterung-kapitalwert-mirr-kredit`
 - [x] Teil B · HUM 9 · Baugrundstücke → `am-bhs-b-baugrundstuecke-zinssatz-kredit`
 - [x] Teil B · HTL 9 · Durchmesser einer Stahlwelle → `am-bhs-b-stahlwelle-normalverteilung-streubereich`
 - [ ] Teil B · HTL 9 · Bewegung eines Bootes
