@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1495, übernommen 225
+**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1490, übernommen 230
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 96         | 4        | 1            | 382   |
+| BHS    | B    | 485    | 101        | 4        | 1            | 377   |
 
 ## BHS – Herbsttermin 2026
 
@@ -70,7 +70,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Musikschule
 - [ ] Teil B · HAK 7 · Videoplattform
 - [ ] Teil B · HUM 7 · Videoplattform
-- [ ] Teil B · HTL 7 · Standseilbahn Schwyz–Stoos
+- [x] Teil B · HTL 7 · Standseilbahn Schwyz–Stoos → `am-bhs-b-standseilbahn-steigung-kraefte-konfidenz`
 - [ ] Teil B · BAFEP 8 · Kinderspielhaus
 - [ ] Teil B · HAK 8 · Restaurant-Eröffnung
 - [ ] Teil B · HUM 8 · Restaurant-Eröffnung
@@ -94,7 +94,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HAK 7 · Socken
 - [ ] Teil B · HUM 7 · Socken
 - [ ] Teil B · HTL 7 · Freier Fall
-- [ ] Teil B · HTL 7 · Reha-Zentrum
+- [x] Teil B · HTL 7 · Reha-Zentrum → `am-bhs-b-reha-infusion-dgl-stichprobe`
 - [ ] Teil B · BAFEP 8 · Wölfe
 - [ ] Teil B · HAK 8 · Eigenheim
 - [ ] Teil B · HUM 8 · Eigenheim
@@ -116,17 +116,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · James Bond
 - [ ] Teil B · HAK 7 · Kleiderständer
 - [ ] Teil B · HUM 7 · Kleiderständer
-- [ ] Teil B · HTL 7 · Bürohilfsmittel
+- [x] Teil B · HTL 7 · Bürohilfsmittel → `am-bhs-b-buerohilfsmittel-wurzelfunktion-parabel-konfidenz`
 - [ ] Teil B · BAFEP 8 · Spielesammlung
 - [ ] Teil B · HAK 8 · Konsumkredite
 - [ ] Teil B · HUM 8 · Konsumkredite
 - [ ] Teil B · HTL 8 · Kaffee
-- [ ] Teil B · HTL 8 · Regelung der Temperatur
+- [x] Teil B · HTL 8 · Regelung der Temperatur → `am-bhs-b-temperaturregelung-dgl-gedaempfte-schwingung`
 - [ ] Teil B · BAFEP 9 · Windräder
 - [ ] Teil B · HAK 9 · Fruchtgetränke und Fruchtmus
 - [ ] Teil B · HUM 9 · Lauftraining
 - [ ] Teil B · HTL 9 · Wachstumsmodelle
-- [ ] Teil B · HTL 9 · Fotografi e
+- [x] Teil B · HTL 9 · Fotografi e → `am-bhs-b-fotografie-dreieck-stativ-logskala`
 
 ## BHS – Wintertermin 2024
 
