@@ -1,0 +1,705 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-em-strahlung-dgl-kreuzprodukt
+version: 1
+status: review
+title: 'Elektromagnetische Strahlung: Differentialgleichung, Grenzwert und Kreuzprodukt'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 4
+estimatedMinutes: 25
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2020-pt2
+  - teil b
+  - differentialgleichung
+  - trennen-der-variablen
+  - grenzwert
+  - kreuzprodukt
+topics:
+  - Gleichungssysteme
+  - Matrizen und Gozinto-Graphen
+  - Funktionen allgemein
+  - Differentialrechnung
+  - Differentialgleichungen
+parameters:
+  o:
+    pick:
+      - {
+          'k': '0{,}4',
+          'S': 6,
+          'Sk': '15',
+          'c': '0{,}0106',
+          'l': '0{,}7',
+          'Al': '0{,}0432',
+          'a1A': '$C e^{-0{,}4 x} + 15$',
+          'a1B': '$C e^{-0{,}4 x} - 15$',
+          'a1C': '$C e^{0{,}4 x} + 15$',
+          'a1D': '$C e^{-0{,}4 x} + 2{,}4$',
+          'b1A': "$\\to 0$; $\\approx 0{,}0432$",
+          'b1B': "$\\to 1$; $\\approx 0{,}0432$",
+          'b1C': "$\\to 0$; $\\approx 0{,}9568$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0025$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '2',
+          'S': 5,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}3',
+          'Al': '0{,}7298',
+          'a1A': '$C e^{-2 x} + 2{,}5$',
+          'a1B': '$C e^{-2 x} - 2{,}5$',
+          'a1C': '$C e^{2 x} + 2{,}5$',
+          'a1D': '$C e^{-2 x} + 10$',
+          'b1A': "$\\to 0$; $\\approx 0{,}7298$",
+          'b1B': "$\\to 1$; $\\approx 0{,}7298$",
+          'b1C': "$\\to 0$; $\\approx 0{,}2702$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0001$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '2',
+          'S': 5,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}5',
+          'Al': '0{,}156',
+          'a1A': '$C e^{-2 x} + 2{,}5$',
+          'a1B': '$C e^{-2 x} - 2{,}5$',
+          'a1C': '$C e^{2 x} + 2{,}5$',
+          'a1D': '$C e^{-2 x} + 10$',
+          'b1A': "$\\to 0$; $\\approx 0{,}156$",
+          'b1B': "$\\to 1$; $\\approx 0{,}156$",
+          'b1C': "$\\to 0$; $\\approx 0{,}844$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0007$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}4',
+          'S': 6,
+          'Sk': '15',
+          'c': '0{,}0106',
+          'l': '0{,}35',
+          'Al': '0{,}5066',
+          'a1A': '$C e^{-0{,}4 x} + 15$',
+          'a1B': '$C e^{-0{,}4 x} - 15$',
+          'a1C': '$C e^{0{,}4 x} + 15$',
+          'a1D': '$C e^{-0{,}4 x} + 2{,}4$',
+          'b1A': "$\\to 0$; $\\approx 0{,}5066$",
+          'b1B': "$\\to 1$; $\\approx 0{,}5066$",
+          'b1C': "$\\to 0$; $\\approx 0{,}4934$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0002$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '2',
+          'S': 5,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}7',
+          'Al': '0{,}0432',
+          'a1A': '$C e^{-2 x} + 2{,}5$',
+          'a1B': '$C e^{-2 x} - 2{,}5$',
+          'a1C': '$C e^{2 x} + 2{,}5$',
+          'a1D': '$C e^{-2 x} + 10$',
+          'b1A': "$\\to 0$; $\\approx 0{,}0432$",
+          'b1B': "$\\to 1$; $\\approx 0{,}0432$",
+          'b1C': "$\\to 0$; $\\approx 0{,}9568$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0025$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}5',
+          'S': 2,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}35',
+          'Al': '0{,}5066',
+          'a1A': '$C e^{-0{,}5 x} + 4$',
+          'a1B': '$C e^{-0{,}5 x} - 4$',
+          'a1C': '$C e^{0{,}5 x} + 4$',
+          'a1D': '$C e^{-0{,}5 x} + 1$',
+          'b1A': "$\\to 0$; $\\approx 0{,}5066$",
+          'b1B': "$\\to 1$; $\\approx 0{,}5066$",
+          'b1C': "$\\to 0$; $\\approx 0{,}4934$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0002$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '1{,}2',
+          'S': 3,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}3',
+          'Al': '0{,}7298',
+          'a1A': '$C e^{-1{,}2 x} + 2{,}5$',
+          'a1B': '$C e^{-1{,}2 x} - 2{,}5$',
+          'a1C': '$C e^{1{,}2 x} + 2{,}5$',
+          'a1D': '$C e^{-1{,}2 x} + 3{,}6$',
+          'b1A': "$\\to 0$; $\\approx 0{,}7298$",
+          'b1B': "$\\to 1$; $\\approx 0{,}7298$",
+          'b1C': "$\\to 0$; $\\approx 0{,}2702$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0001$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}25',
+          'S': 1,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}7',
+          'Al': '0{,}0432',
+          'a1A': '$C e^{-0{,}25 x} + 4$',
+          'a1B': '$C e^{-0{,}25 x} - 4$',
+          'a1C': '$C e^{0{,}25 x} + 4$',
+          'a1D': '$C e^{-0{,}25 x} + 0{,}25$',
+          'b1A': "$\\to 0$; $\\approx 0{,}0432$",
+          'b1B': "$\\to 1$; $\\approx 0{,}0432$",
+          'b1C': "$\\to 0$; $\\approx 0{,}9568$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0025$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}25',
+          'S': 1,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}3',
+          'Al': '0{,}7298',
+          'a1A': '$C e^{-0{,}25 x} + 4$',
+          'a1B': '$C e^{-0{,}25 x} - 4$',
+          'a1C': '$C e^{0{,}25 x} + 4$',
+          'a1D': '$C e^{-0{,}25 x} + 0{,}25$',
+          'b1A': "$\\to 0$; $\\approx 0{,}7298$",
+          'b1B': "$\\to 1$; $\\approx 0{,}7298$",
+          'b1C': "$\\to 0$; $\\approx 0{,}2702$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0001$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '1{,}2',
+          'S': 3,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}5',
+          'Al': '0{,}156',
+          'a1A': '$C e^{-1{,}2 x} + 2{,}5$',
+          'a1B': '$C e^{-1{,}2 x} - 2{,}5$',
+          'a1C': '$C e^{1{,}2 x} + 2{,}5$',
+          'a1D': '$C e^{-1{,}2 x} + 3{,}6$',
+          'b1A': "$\\to 0$; $\\approx 0{,}156$",
+          'b1B': "$\\to 1$; $\\approx 0{,}156$",
+          'b1C': "$\\to 0$; $\\approx 0{,}844$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0007$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}8',
+          'S': 4,
+          'Sk': '5',
+          'c': '0{,}0106',
+          'l': '0{,}5',
+          'Al': '0{,}156',
+          'a1A': '$C e^{-0{,}8 x} + 5$',
+          'a1B': '$C e^{-0{,}8 x} - 5$',
+          'a1C': '$C e^{0{,}8 x} + 5$',
+          'a1D': '$C e^{-0{,}8 x} + 3{,}2$',
+          'b1A': "$\\to 0$; $\\approx 0{,}156$",
+          'b1B': "$\\to 1$; $\\approx 0{,}156$",
+          'b1C': "$\\to 0$; $\\approx 0{,}844$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0007$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}4',
+          'S': 6,
+          'Sk': '15',
+          'c': '0{,}0106',
+          'l': '0{,}3',
+          'Al': '0{,}7298',
+          'a1A': '$C e^{-0{,}4 x} + 15$',
+          'a1B': '$C e^{-0{,}4 x} - 15$',
+          'a1C': '$C e^{0{,}4 x} + 15$',
+          'a1D': '$C e^{-0{,}4 x} + 2{,}4$',
+          'b1A': "$\\to 0$; $\\approx 0{,}7298$",
+          'b1B': "$\\to 1$; $\\approx 0{,}7298$",
+          'b1C': "$\\to 0$; $\\approx 0{,}2702$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0001$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '2',
+          'S': 5,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}35',
+          'Al': '0{,}5066',
+          'a1A': '$C e^{-2 x} + 2{,}5$',
+          'a1B': '$C e^{-2 x} - 2{,}5$',
+          'a1C': '$C e^{2 x} + 2{,}5$',
+          'a1D': '$C e^{-2 x} + 10$',
+          'b1A': "$\\to 0$; $\\approx 0{,}5066$",
+          'b1B': "$\\to 1$; $\\approx 0{,}5066$",
+          'b1C': "$\\to 0$; $\\approx 0{,}4934$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0002$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}4',
+          'S': 6,
+          'Sk': '15',
+          'c': '0{,}0106',
+          'l': '0{,}4',
+          'Al': '0{,}339',
+          'a1A': '$C e^{-0{,}4 x} + 15$',
+          'a1B': '$C e^{-0{,}4 x} - 15$',
+          'a1C': '$C e^{0{,}4 x} + 15$',
+          'a1D': '$C e^{-0{,}4 x} + 2{,}4$',
+          'b1A': "$\\to 0$; $\\approx 0{,}339$",
+          'b1B': "$\\to 1$; $\\approx 0{,}339$",
+          'b1C': "$\\to 0$; $\\approx 0{,}661$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0003$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '1{,}2',
+          'S': 3,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}4',
+          'Al': '0{,}339',
+          'a1A': '$C e^{-1{,}2 x} + 2{,}5$',
+          'a1B': '$C e^{-1{,}2 x} - 2{,}5$',
+          'a1C': '$C e^{1{,}2 x} + 2{,}5$',
+          'a1D': '$C e^{-1{,}2 x} + 3{,}6$',
+          'b1A': "$\\to 0$; $\\approx 0{,}339$",
+          'b1B': "$\\to 1$; $\\approx 0{,}339$",
+          'b1C': "$\\to 0$; $\\approx 0{,}661$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0003$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}8',
+          'S': 4,
+          'Sk': '5',
+          'c': '0{,}0106',
+          'l': '0{,}4',
+          'Al': '0{,}339',
+          'a1A': '$C e^{-0{,}8 x} + 5$',
+          'a1B': '$C e^{-0{,}8 x} - 5$',
+          'a1C': '$C e^{0{,}8 x} + 5$',
+          'a1D': '$C e^{-0{,}8 x} + 3{,}2$',
+          'b1A': "$\\to 0$; $\\approx 0{,}339$",
+          'b1B': "$\\to 1$; $\\approx 0{,}339$",
+          'b1C': "$\\to 0$; $\\approx 0{,}661$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0003$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}25',
+          'S': 1,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}4',
+          'Al': '0{,}339',
+          'a1A': '$C e^{-0{,}25 x} + 4$',
+          'a1B': '$C e^{-0{,}25 x} - 4$',
+          'a1C': '$C e^{0{,}25 x} + 4$',
+          'a1D': '$C e^{-0{,}25 x} + 0{,}25$',
+          'b1A': "$\\to 0$; $\\approx 0{,}339$",
+          'b1B': "$\\to 1$; $\\approx 0{,}339$",
+          'b1C': "$\\to 0$; $\\approx 0{,}661$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0003$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '1{,}2',
+          'S': 3,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}35',
+          'Al': '0{,}5066',
+          'a1A': '$C e^{-1{,}2 x} + 2{,}5$',
+          'a1B': '$C e^{-1{,}2 x} - 2{,}5$',
+          'a1C': '$C e^{1{,}2 x} + 2{,}5$',
+          'a1D': '$C e^{-1{,}2 x} + 3{,}6$',
+          'b1A': "$\\to 0$; $\\approx 0{,}5066$",
+          'b1B': "$\\to 1$; $\\approx 0{,}5066$",
+          'b1C': "$\\to 0$; $\\approx 0{,}4934$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0002$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}8',
+          'S': 4,
+          'Sk': '5',
+          'c': '0{,}0106',
+          'l': '0{,}35',
+          'Al': '0{,}5066',
+          'a1A': '$C e^{-0{,}8 x} + 5$',
+          'a1B': '$C e^{-0{,}8 x} - 5$',
+          'a1C': '$C e^{0{,}8 x} + 5$',
+          'a1D': '$C e^{-0{,}8 x} + 3{,}2$',
+          'b1A': "$\\to 0$; $\\approx 0{,}5066$",
+          'b1B': "$\\to 1$; $\\approx 0{,}5066$",
+          'b1C': "$\\to 0$; $\\approx 0{,}4934$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0002$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}5',
+          'S': 2,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}5',
+          'Al': '0{,}156',
+          'a1A': '$C e^{-0{,}5 x} + 4$',
+          'a1B': '$C e^{-0{,}5 x} - 4$',
+          'a1C': '$C e^{0{,}5 x} + 4$',
+          'a1D': '$C e^{-0{,}5 x} + 1$',
+          'b1A': "$\\to 0$; $\\approx 0{,}156$",
+          'b1B': "$\\to 1$; $\\approx 0{,}156$",
+          'b1C': "$\\to 0$; $\\approx 0{,}844$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0007$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}8',
+          'S': 4,
+          'Sk': '5',
+          'c': '0{,}0106',
+          'l': '0{,}7',
+          'Al': '0{,}0432',
+          'a1A': '$C e^{-0{,}8 x} + 5$',
+          'a1B': '$C e^{-0{,}8 x} - 5$',
+          'a1C': '$C e^{0{,}8 x} + 5$',
+          'a1D': '$C e^{-0{,}8 x} + 3{,}2$',
+          'b1A': "$\\to 0$; $\\approx 0{,}0432$",
+          'b1B': "$\\to 1$; $\\approx 0{,}0432$",
+          'b1C': "$\\to 0$; $\\approx 0{,}9568$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0025$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}5',
+          'S': 2,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}3',
+          'Al': '0{,}7298',
+          'a1A': '$C e^{-0{,}5 x} + 4$',
+          'a1B': '$C e^{-0{,}5 x} - 4$',
+          'a1C': '$C e^{0{,}5 x} + 4$',
+          'a1D': '$C e^{-0{,}5 x} + 1$',
+          'b1A': "$\\to 0$; $\\approx 0{,}7298$",
+          'b1B': "$\\to 1$; $\\approx 0{,}7298$",
+          'b1C': "$\\to 0$; $\\approx 0{,}2702$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0001$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}25',
+          'S': 1,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}35',
+          'Al': '0{,}5066',
+          'a1A': '$C e^{-0{,}25 x} + 4$',
+          'a1B': '$C e^{-0{,}25 x} - 4$',
+          'a1C': '$C e^{0{,}25 x} + 4$',
+          'a1D': '$C e^{-0{,}25 x} + 0{,}25$',
+          'b1A': "$\\to 0$; $\\approx 0{,}5066$",
+          'b1B': "$\\to 1$; $\\approx 0{,}5066$",
+          'b1C': "$\\to 0$; $\\approx 0{,}4934$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0002$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '1{,}2',
+          'S': 3,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}7',
+          'Al': '0{,}0432',
+          'a1A': '$C e^{-1{,}2 x} + 2{,}5$',
+          'a1B': '$C e^{-1{,}2 x} - 2{,}5$',
+          'a1C': '$C e^{1{,}2 x} + 2{,}5$',
+          'a1D': '$C e^{-1{,}2 x} + 3{,}6$',
+          'b1A': "$\\to 0$; $\\approx 0{,}0432$",
+          'b1B': "$\\to 1$; $\\approx 0{,}0432$",
+          'b1C': "$\\to 0$; $\\approx 0{,}9568$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0025$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '2',
+          'S': 5,
+          'Sk': '2{,}5',
+          'c': '0{,}0106',
+          'l': '0{,}4',
+          'Al': '0{,}339',
+          'a1A': '$C e^{-2 x} + 2{,}5$',
+          'a1B': '$C e^{-2 x} - 2{,}5$',
+          'a1C': '$C e^{2 x} + 2{,}5$',
+          'a1D': '$C e^{-2 x} + 10$',
+          'b1A': "$\\to 0$; $\\approx 0{,}339$",
+          'b1B': "$\\to 1$; $\\approx 0{,}339$",
+          'b1C': "$\\to 0$; $\\approx 0{,}661$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0003$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}5',
+          'S': 2,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}7',
+          'Al': '0{,}0432',
+          'a1A': '$C e^{-0{,}5 x} + 4$',
+          'a1B': '$C e^{-0{,}5 x} - 4$',
+          'a1C': '$C e^{0{,}5 x} + 4$',
+          'a1D': '$C e^{-0{,}5 x} + 1$',
+          'b1A': "$\\to 0$; $\\approx 0{,}0432$",
+          'b1B': "$\\to 1$; $\\approx 0{,}0432$",
+          'b1C': "$\\to 0$; $\\approx 0{,}9568$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0025$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}8',
+          'S': 4,
+          'Sk': '5',
+          'c': '0{,}0106',
+          'l': '0{,}3',
+          'Al': '0{,}7298',
+          'a1A': '$C e^{-0{,}8 x} + 5$',
+          'a1B': '$C e^{-0{,}8 x} - 5$',
+          'a1C': '$C e^{0{,}8 x} + 5$',
+          'a1D': '$C e^{-0{,}8 x} + 3{,}2$',
+          'b1A': "$\\to 0$; $\\approx 0{,}7298$",
+          'b1B': "$\\to 1$; $\\approx 0{,}7298$",
+          'b1C': "$\\to 0$; $\\approx 0{,}2702$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0001$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}5',
+          'S': 2,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}4',
+          'Al': '0{,}339',
+          'a1A': '$C e^{-0{,}5 x} + 4$',
+          'a1B': '$C e^{-0{,}5 x} - 4$',
+          'a1C': '$C e^{0{,}5 x} + 4$',
+          'a1D': '$C e^{-0{,}5 x} + 1$',
+          'b1A': "$\\to 0$; $\\approx 0{,}339$",
+          'b1B': "$\\to 1$; $\\approx 0{,}339$",
+          'b1C': "$\\to 0$; $\\approx 0{,}661$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0003$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}25',
+          'S': 1,
+          'Sk': '4',
+          'c': '0{,}0106',
+          'l': '0{,}5',
+          'Al': '0{,}156',
+          'a1A': '$C e^{-0{,}25 x} + 4$',
+          'a1B': '$C e^{-0{,}25 x} - 4$',
+          'a1C': '$C e^{0{,}25 x} + 4$',
+          'a1D': '$C e^{-0{,}25 x} + 0{,}25$',
+          'b1A': "$\\to 0$; $\\approx 0{,}156$",
+          'b1B': "$\\to 1$; $\\approx 0{,}156$",
+          'b1C': "$\\to 0$; $\\approx 0{,}844$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0007$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+      - {
+          'k': '0{,}4',
+          'S': 6,
+          'Sk': '15',
+          'c': '0{,}0106',
+          'l': '0{,}5',
+          'Al': '0{,}156',
+          'a1A': '$C e^{-0{,}4 x} + 15$',
+          'a1B': '$C e^{-0{,}4 x} - 15$',
+          'a1C': '$C e^{0{,}4 x} + 15$',
+          'a1D': '$C e^{-0{,}4 x} + 2{,}4$',
+          'b1A': "$\\to 0$; $\\approx 0{,}156$",
+          'b1B': "$\\to 1$; $\\approx 0{,}156$",
+          'b1C': "$\\to 0$; $\\approx 0{,}844$",
+          'b1D': "$\\to 0$; $\\approx 0{,}0007$",
+          'c1A': "$90°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1B': "$90°$; $\\vec{S} = -k (\\vec{E} \\times \\vec{B})$",
+          'c1C': "$0°$; $-\\vec{S} = k (\\vec{B} \\times \\vec{E})$",
+          'c1D': "$180°$; $k \\vec{S} = \\vec{E} \\times \\vec{B}$",
+        }
+context: |-
+  Die Intensität $E$ elektromagnetischer Strahlung nimmt mit der Eindringtiefe $x$ ab.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.7
+    prompt: |-
+      Es gilt $\frac{dE}{dx} = -[[o.k]] E + [[o.S]]$ (Störeinfluss $[[o.S]]$). Wie lautet die allgemeine Lösung, und welchem Wert nähert sich $E$ für große $x$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Trennen der Variablen.'
+    solution: |-
+      $E(x) = C \cdot e^{-[[o.k]] x} + [[o.Sk]]$; $E \to [[o.Sk]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - A3 3.8
+    prompt: |-
+      Für den Streuanteil gilt $A(\lambda) = 1 - e^{-\frac{[[o.c]]}{\lambda^4}}$. Was passiert für wachsendes $\lambda$, und wie groß ist $A([[o.l]])$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\frac{[[o.c]]}{\lambda^4} \to 0$, $e^0 = 1$.'
+    solution: |-
+      $A(\lambda) \to 0$; $A([[o.l]]) \approx [[o.Al]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 2.5
+    prompt: |-
+      Für den Poynting-Vektor gilt $\vec{S} = k \cdot (\vec{E} \times \vec{B})$ mit $k > 0$. Welcher Winkel liegt zwischen $\vec{S}$ und $\vec{B}$, und welcher Ausdruck ist äquivalent?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Kreuzprodukt steht normal; $\vec{B} \times \vec{E} = -\vec{E} \times \vec{B}$.'
+    solution: |-
+      $90°$; $-\vec{S} = k \cdot (\vec{B} \times \vec{E})$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Herbsttermin 2020, Aufgabe 8 „Elektromagnetische Strahlung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

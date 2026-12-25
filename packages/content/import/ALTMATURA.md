@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1527, übernommen 197
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 2, im-srdp-pool 26, offen 1522, übernommen 201
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 68         | 2        | 1            | 414   |
+| BHS    | B    | 485    | 72         | 2        | 1            | 409   |
 
 ## BHS – Herbsttermin 2026
 
@@ -435,14 +435,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 6 · Schlafdauer
 - [ ] Teil B · BAFEP 7 · Münzen
 - [ ] Teil B · HAK 7 · Obsthändler
-- [ ] Teil B · HUM 7 · Obsthändler
-- [ ] Teil B · HTL 7 · Wagenheber
+- [x] Teil B · HUM 7 · Obsthändler → `am-bhs-b-obsthaendler-semesterraten-bestandsmenge`
+- [x] Teil B · HTL 7 · Wagenheber → `am-bhs-b-wagenheber-sinussatz-kraftvektoren`
 - [ ] Teil B · BAFEP 8 · Fitnessgymnastik
 - [ ] Teil B · HAK 8 · Produktion von CD-Rohlingen und DVD-Rohlingen
-- [ ] Teil B · HUM 8 · Produktion von CD-Rohlingen und DVD-Rohlingen
+- [g] Teil B · HUM 8 · Produktion von CD-Rohlingen und DVD-Rohlingen (Ablesen und Einzeichnen in Kosten-, Gewinn- und Erlösgraphen)
 - [ ] Teil B · HTL 8 · Grundstück am See
-- [ ] Teil B · HTL 8 · Elektromagnetische Strahlung
-- [ ] Teil B · HTL 9 · Obstfliegenfalle
+- [x] Teil B · HTL 8 · Elektromagnetische Strahlung → `am-bhs-b-em-strahlung-dgl-kreuzprodukt`
+- [x] Teil B · HTL 9 · Obstfliegenfalle → `am-bhs-b-obstfliegenfalle-volumen-polynom`
 
 ## BHS – Haupttermin 2020
 
