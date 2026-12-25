@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 116, offen 1209, übernommen 384
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 132, offen 1185, übernommen 392
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 126        | 0        | 90           | 696   |
+| AHS    | 1    | 912    | 134        | 0        | 106          | 672   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1085,30 +1085,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2023
 
-- [ ] Teil 1 · T1 1 · Ganze Zahlen und irrationale Zahlen
-- [ ] Teil 1 · T1 2 · Taxifahrt
-- [ ] Teil 1 · T1 3 · Apfelsaft und Orangensaft
-- [ ] Teil 1 · T1 4 · Quader
-- [ ] Teil 1 · T1 5 · Vektor und Gerade
-- [ ] Teil 1 · T1 6 · Dreieck
-- [ ] Teil 1 · T1 7 · Exponentialfunktionen
-- [ ] Teil 1 · T1 8 · Beschleunigung
-- [ ] Teil 1 · T1 9 · Quadratische Funktion
-- [ ] Teil 1 · T1 10 · Anzahl der Nullstellen einer Polynomfunktion
-- [ ] Teil 1 · T1 11 · Verdoppelungszeit
-- [ ] Teil 1 · T1 12 · Periodenlänge
-- [ ] Teil 1 · T1 13 · Bitcoin
-- [ ] Teil 1 · T1 14 · Mittlere Geschwindigkeit
-- [ ] Teil 1 · T1 15 · Stammfunktion einer Sinusfunktion
-- [ ] Teil 1 · T1 16 · Wert eines bestimmten Integrals
-- [ ] Teil 1 · T1 17 · Eigenschaften einer Polynomfunktion
-- [ ] Teil 1 · T1 18 · Integral und Flächeninhalt
-- [ ] Teil 1 · T1 19 · Datenliste
-- [ ] Teil 1 · T1 20 · Geburtenzahl
-- [ ] Teil 1 · T1 21 · Glücksspiel
-- [ ] Teil 1 · T1 22 · Eissalon
-- [ ] Teil 1 · T1 23 · Wahrscheinlichkeit eines Ereignisses
-- [ ] Teil 1 · T1 24 · Qualitätssicherung
+- [x] Teil 1 · T1 1 · Ganze Zahlen und irrationale Zahlen → `am-ahs1-zahlen-ganz-irrational-vorzeichen-zuordnen`
+- [x] Teil 1 · T1 2 · Taxifahrt → `am-ahs1-taxi-nachtaufschlag-kostenformel`
+- [s] Teil 1 · T1 3 · Apfelsaft und Orangensaft (srdp-ag-apfelsaft-orangensaft-gleichungssystem)
+- [s] Teil 1 · T1 4 · Quader (srdp-ag-quader-vektor-zwischen-eckpunkten)
+- [x] Teil 1 · T1 5 · Vektor und Gerade → `am-ahs1-vektor-normal-auf-gerade-erkennen`
+- [s] Teil 1 · T1 6 · Dreieck (srdp-ag-dreieck-winkelfunktionen-seitenverhaeltnisse)
+- [x] Teil 1 · T1 7 · Exponentialfunktionen → `am-ahs1-exponentialfunktion-eigenschaften-jedenfalls`
+- [x] Teil 1 · T1 8 · Beschleunigung → `am-ahs1-gleichmaessige-beschleunigung-geschwindigkeitsgraph`
+- [s] Teil 1 · T1 9 · Quadratische Funktion (srdp-fa-bedingung-zwei-nullstellen)
+- [s] Teil 1 · T1 10 · Anzahl der Nullstellen einer Polynomfunktion (srdp-fa-anzahl-nullstellen-luecken)
+- [x] Teil 1 · T1 11 · Verdoppelungszeit → `am-ahs1-verdoppelungen-pro-stunde-wachstumsfaktor-zuordnen`
+- [s] Teil 1 · T1 12 · Periodenlänge (srdp-fa-periodenlaenge-parameter-c-bestimmen)
+- [s] Teil 1 · T1 13 · Bitcoin (srdp-an-bitcoin-relative-aenderung)
+- [s] Teil 1 · T1 14 · Mittlere Geschwindigkeit (srdp-an-mittlere-geschwindigkeit-parameter)
+- [s] Teil 1 · T1 15 · Stammfunktion einer Sinusfunktion (srdp-an-stammfunktion-sinusfunktion-parameter-b)
+- [s] Teil 1 · T1 16 · Wert eines bestimmten Integrals (srdp-an-integral-aus-wertetabelle)
+- [s] Teil 1 · T1 17 · Eigenschaften einer Polynomfunktion (srdp-an-eigenschaften-polynomfunktion-zwei-extremstellen)
+- [s] Teil 1 · T1 18 · Integral und Flächeninhalt (srdp-an-integral-und-flaecheninhalt-zuordnen)
+- [s] Teil 1 · T1 19 · Datenliste (srdp-ws-datenliste-verschiebung-kennzahlen)
+- [x] Teil 1 · T1 20 · Geburtenzahl → `am-ahs1-wert-ueber-durchschnitt-folgerungen`
+- [s] Teil 1 · T1 21 · Glücksspiel (srdp-ws-gluecksspiel)
+- [s] Teil 1 · T1 22 · Eissalon (srdp-ws-eissalon)
+- [x] Teil 1 · T1 23 · Wahrscheinlichkeit eines Ereignisses → `am-ahs1-wahrscheinlichkeit-mindestens-k-folgerungen`
+- [s] Teil 1 · T1 24 · Qualitätssicherung (srdp-ws-qualitaetssicherung-formel-mit-n)
 - [s] Teil 2 · T1 25 · Triathlon (Triathlon: a, b, d als SRDP-Aufgaben; nur c1 (Durchschnittsgeschwindigkeit) übrig)
 - [s] Teil 2 · T1 26 · „Mensch ärgere Dich nicht“ (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [s] Teil 2 · T1 27 · Bienenhaltung in Österreich (Bienenhaltung: b, c als SRDP-Aufgaben; nur a1 (Interpretation Quotient) übrig)
