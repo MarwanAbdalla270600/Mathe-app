@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1629, übernommen 98
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1625, übernommen 102
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 98         | 0        | 25           | 31    |
+| AHS    | 2    | 155    | 102        | 0        | 25           | 27    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1729,10 +1729,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Weiche und harte Eier
 - [ ] Teil 1 · T1 23 · Zufallsexperiment
 - [ ] Teil 1 · T1 24 · Blutgruppe
-- [ ] Teil 2 · T2 1 · Graphen von Polynomfunktionen dritten Grades
-- [ ] Teil 2 · T2 2 · Ebola
-- [ ] Teil 2 · T2 3 · Nettomonatseinkommen
-- [ ] Teil 2 · T2 4 · Sonnenstrom in Österreich
+- [x] Teil 2 · T2 1 · Graphen von Polynomfunktionen dritten Grades → `am-ahs2-polynomfunktion-dritten-grades-eigenschaften`
+- [x] Teil 2 · T2 2 · Ebola → `am-ahs2-epidemie-lineares-exponentielles-modell`
+- [x] Teil 2 · T2 3 · Nettomonatseinkommen → `am-ahs2-nettomonatseinkommen-statistik`
+- [x] Teil 2 · T2 4 · Sonnenstrom in Österreich → `am-ahs2-sonnenstrom-oesterreich`
 
 ## AHS – Herbsttermin 2016
 
