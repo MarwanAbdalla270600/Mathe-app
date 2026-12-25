@@ -100,7 +100,7 @@ T = Alt('bhs-2016-PT2-B-HUM-blutgruppen', 'blutgruppen-kreisdiagramm-binomial', 
 T.context = ('In einem Land kommen die Blutgruppen mit folgenden relativen Häufigkeiten vor: 0: [[o.p0]] %, A: [[o.pA]] %, B: [[o.pB]] %, AB: [[o.pAB]] %. '
              '[[o.rh]] % aller Personen sind Rhesus-positiv, unabhängig von der Blutgruppe.')
 T.mc('a1', 'A5 5.1', 'Welchen Winkel hat der Sektor der Blutgruppe [[o.g]] in einem Kreisdiagramm?', 'Anteil mal 360°.', '$[[o.pgd]] \\cdot 360° = [[o.w]]°$')
-T.mc('b1', 'A5 5.5', 'Mit welcher Wahrscheinlichkeit haben in einer Zufallsstichprobe von [[o.n]] Personen mindestens [[o.k]] Personen die Blutgruppe 0?', 'Binomialverteilung mit $p = [[o.p0d]]$.',
+T.mc('b1', ['A5 5.5', 'B-HUM 5.1'], 'Mit welcher Wahrscheinlichkeit haben in einer Zufallsstichprobe von [[o.n]] Personen mindestens [[o.k]] Personen die Blutgruppe 0?', 'Binomialverteilung mit $p = [[o.p0d]]$.',
      '$P(X \\ge [[o.k]]) = 1 - P(X \\le [[o.km]]) \\approx [[o.P]]$')
 T.mc('c1', 'A5 5.4', 'Mit welcher Wahrscheinlichkeit hat eine zufällig ausgewählte Person die Blutgruppe [[o.g2]] und ist Rhesus-negativ?', 'Pfadregel.', '$[[o.pg2]] \\cdot [[o.rn]] = [[o.Pc]]$')
 T.mc('c2', 'A5 5.4', 'Welches Ereignis beschreibt $[[o.pAd]] \\cdot [[o.rhd]] + [[o.pABd]] \\cdot [[o.rhd]]$?', 'Welche Pfade werden addiert?', 'Die Person hat Blutgruppe A oder AB und ist Rhesus-positiv.')

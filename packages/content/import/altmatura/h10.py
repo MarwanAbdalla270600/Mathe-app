@@ -12,7 +12,7 @@ T = Alt('bhs-2018-PT3-B-HTL-werbung', 'werbung-geruecht-logistisch', 'Werbung: G
         grade=12, diff=3, mins=25, also=('bhs-2018-PT3-B-HUM-werbung', 'bhs-2018-PT3-B-HAK-werbung'), schools=['HTL', 'HUM', 'HAK'])
 T.context = ('Auf einem Campus mit [[o.N]] Studierenden verbreitet sich ein Gerücht: $N_G(t) = \\frac{[[o.N]]}{1 + [[o.N1]] \\cdot e^{-[[o.k]] t}}$ ($t$ in Tagen). '
              'Auf einem vergleichbaren Campus erreicht eine Plakatkampagne $N_W(t) = [[o.N]] \\cdot (1 - e^{-[[o.m]] t})$ Studierende ($t \\ge 1$).')
-T.mc('a1', 'A3 3.8', 'Wie viele Studierende haben nach [[o.t1]] Tagen vom Gerücht erfahren?', '$N_G([[o.t1]])$ berechnen.', '$N_G([[o.t1]]) \\approx [[o.Nt]]$')
+T.mc('a1', ['A3 3.8', 'B-HUM 3.5', 'B-HAK 3.5', 'B-HTL 4.1'], 'Wie viele Studierende haben nach [[o.t1]] Tagen vom Gerücht erfahren?', '$N_G([[o.t1]])$ berechnen.', '$N_G([[o.t1]]) \\approx [[o.Nt]]$')
 T.mc('b1', 'A2 2.3', 'Zu welchem Zeitpunkt $t \\ge 1$ haben gleich viele Studierende vom Gerücht erfahren, wie von der Kampagne erreicht wurden?', '$N_G(t) = N_W(t)$ mit Technologie lösen.', '$t \\approx [[o.ts]]$ Tage')
 T.mc('c1', 'A4 4.5', 'An der Stelle $t_0$ hat $N_G\'$ ein Maximum. Was gilt dort, und was bedeutet $t_0$?', 'Maximum der Ableitung = Wendestelle.',
      '$t_0 = \\frac{\\ln [[o.N1]]}{[[o.k]]} \\approx [[o.t0]]$: Wendepunkt von $N_G$; dort verbreitet sich das Gerücht am schnellsten. Danach ist $N_G\'\' < 0$.')
@@ -73,7 +73,7 @@ T.mc('a1', 'B-HUM 4.2', 'In Stadt A gilt $E(x) = -[[o.a]] x^2 + [[o.b]] x$ ($E$ 
      '$E_{max} = E([[o.xm]]) = [[o.Em]]$ Mio. €; $p([[o.xm]]) = [[o.pm]]$ €')
 T.mc('b1', 'B-HUM 4.2', 'In Stadt B werden zum Preis von € [[o.P1t]] insgesamt [[o.m1]] Mio. Fahrscheine nachgefragt, zum Preis von € [[o.P2t]] nur [[o.m2]] Mio. (linearer Zusammenhang). Wie groß sind Höchstpreis und Sättigungsmenge?',
      'Preisfunktion $p(x) = k x + d$ aufstellen.', 'Höchstpreis $[[o.hp]]$ €; Sättigungsmenge $[[o.sm]]$ Mio. (so viele Fahrscheine würden bei Preis 0 nachgefragt)')
-T.mc('c1', 'B-HUM 2.3', 'In Stadt C gilt $p(x) = a x^2 + b x + c$: Zum Preis von € [[o.c1t]] werden [[o.cx1]] Mio. nachgefragt, zum Preis von € [[o.c2t]] nur [[o.cx2]] Mio.; der Höchstpreis ist € [[o.c0t]]. Wie lauten die Koeffizienten?',
+T.mc('c1', 'B-HUM 4.1', 'In Stadt C gilt $p(x) = a x^2 + b x + c$: Zum Preis von € [[o.c1t]] werden [[o.cx1]] Mio. nachgefragt, zum Preis von € [[o.c2t]] nur [[o.cx2]] Mio.; der Höchstpreis ist € [[o.c0t]]. Wie lauten die Koeffizienten?',
      '$p([[o.cx1]]) = [[o.c1]]$, $p([[o.cx2]]) = [[o.c2]]$, $p(0) = [[o.c0]]$.', '$a \\approx [[o.ca]]$, $b \\approx [[o.cb]]$, $c = [[o.c0]]$')
 V = []
 for (a, b), (P1, m1, P2, m2), (c1, x1, c2, x2, c0) in grid([(0.1, 6.6), (0.2, 8), (0.05, 4.5), (0.15, 9), (0.08, 5.6)], [(2, 40, 3, 30), (1.5, 45, 2.5, 35), (2.4, 30, 3.6, 20), (1, 50, 2, 40)],

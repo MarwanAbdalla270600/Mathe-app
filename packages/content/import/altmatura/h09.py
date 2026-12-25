@@ -144,7 +144,7 @@ T.context = 'Für den Strömungskoeffizienten gilt $c = \\frac{F_W}{\\frac{1}{2}
 T.mc('a1', 'A3 3.8', 'Wie lautet $F_W$, und wie ändert sich $F_W$, wenn $v$ [[o.kw]] wird?', 'Nach $F_W$ umformen; $F_W \\sim v^2$.', '$F_W = \\frac{1}{2} c \\varrho v^2 A$; $F_W$ wird [[o.k2w]].')
 T.mc('b1', 'A3 3.1', 'Warum kann die Flugbahn eines Loopings nicht als Graph einer Funktion (Höhe abhängig von der horizontalen Entfernung) aufgefasst werden?', 'Eindeutigkeit der Zuordnung.',
      'Manchen horizontalen Entfernungen sind mehrere Höhen zugeordnet.')
-T.mc('d1', 'A2 2.6', 'Nach der ersten Faltung (beide oberen Ecken zur Mittellinie) entsteht ein Fünfeck mit $A = \\sqrt{2} a^2 - \\frac{a^2}{4}$. Wie groß ist $A$ für die kürzere Seite $a = [[o.a]]$ cm?',
+T.mc('d1', 'B-HTL 2.1', 'Nach der ersten Faltung (beide oberen Ecken zur Mittellinie) entsteht ein Fünfeck mit $A = \\sqrt{2} a^2 - \\frac{a^2}{4}$. Wie groß ist $A$ für die kürzere Seite $a = [[o.a]]$ cm?',
      'Rechteck minus zwei rechtwinkelig-gleichschenkelige Dreiecke mit Kathete $\\frac{a}{2}$.', '$A \\approx [[o.A]]$ cm²')
 V = []
 for (kw, k2w, w2), (a, nm) in grid([('verdoppelt', 'vervierfacht', 'verdoppelt'), ('verdreifacht', 'verneunfacht', 'verdreifacht'), ('halbiert', 'geviertelt', 'halbiert'), ('vervierfacht', 'versechzehnfacht', 'vervierfacht')],

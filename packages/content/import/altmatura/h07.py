@@ -13,7 +13,7 @@ T = Alt('bhs-2017-PT3-B-HUM-lackproduktion', 'lackproduktion-kostenkehre-regress
 T.context = 'Ein Unternehmen stellt verschiedene Lacke her ($x$ in ME pro Monat, Beträge in GE).'
 T.mc('a1', 'B-HUM 4.3', 'Für $K(x) = a x^3 + b x^2 + c x + d$ gilt: Fixkosten [[o.F]] GE, Kostenkehre bei [[o.xk]] ME, dort Gesamtkosten [[o.Kk]] GE und Grenzkosten [[o.Gk]] GE/ME. Welche Koeffizienten ergeben sich?',
      '$K(0) = [[o.F]]$, $K\'\'([[o.xk]]) = 0$, $K([[o.xk]]) = [[o.Kk]]$, $K\'([[o.xk]]) = [[o.Gk]]$.', '$a = [[o.a]]$, $b = [[o.b]]$, $c = [[o.c]]$, $d = [[o.F]]$')
-T.mc('c1', 'B-HUM 2.3', 'Für eine Grundierung wurden folgende Wertepaare (Absatzmenge in ME; Preis in GE/ME) erhoben: [[o.tab]]. Wie lautet die lineare Preisfunktion der Nachfrage, und wie groß ist der maximale Erlös?',
+T.mc('c1', 'B-HUM 5.2', 'Für eine Grundierung wurden folgende Wertepaare (Absatzmenge in ME; Preis in GE/ME) erhoben: [[o.tab]]. Wie lautet die lineare Preisfunktion der Nachfrage, und wie groß ist der maximale Erlös?',
      'Lineare Regression mit Technologie; $E(x) = x \\cdot p_N(x)$, Scheitelpunkt.', '$p_N(x) \\approx [[o.k]] x + [[o.d]]$; $E_{max} \\approx [[o.Em]]$ GE')
 T.mc('d1', 'B-HUM 4.2', 'Für einen anderen Lack gilt $G(x) = -[[o.g3]] x^3 - [[o.g2]] x^2 + [[o.g1]] x - [[o.g0]]$. Wie hoch sind die Fixkosten, und wie ändert sich der Graph von $G$, wenn sie steigen?',
      '$G(0) = -$Fixkosten.', 'Fixkosten [[o.g0]] GE; der Graph wird nach unten verschoben.')
