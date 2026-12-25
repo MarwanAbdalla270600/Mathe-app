@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1612, übernommen 115
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1607, übernommen 120
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 115        | 0        | 25           | 14    |
+| AHS    | 2    | 155    | 120        | 0        | 25           | 9     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1979,8 +1979,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Hausübungskontrolle
 - [ ] Teil 1 · T1 23 · Diskrete Zufallsvariable
 - [ ] Teil 1 · T1 24 · Multiple-Choice-Antwort
-- [ ] Teil 2 · T2 1 · Hallenbad
-- [ ] Teil 2 · T2 2 · Zustandsgleichung idealer Gase
-- [ ] Teil 2 · T2 3 · Chemische Reaktionsgeschwindigkeit
-- [ ] Teil 2 · T2 4 · Grenzkosten
-- [ ] Teil 2 · T2 5 · Sportwagen
+- [x] Teil 2 · T2 1 · Hallenbad → `am-ahs2-hallenbad-besucherstatistik`
+- [x] Teil 2 · T2 2 · Zustandsgleichung idealer Gase → `am-ahs2-zustandsgleichung-ideales-gas`
+- [x] Teil 2 · T2 3 · Chemische Reaktionsgeschwindigkeit → `am-ahs2-chemische-reaktionsgeschwindigkeit`
+- [x] Teil 2 · T2 4 · Grenzkosten → `am-ahs2-grenzkosten-stueckkosten`
+- [x] Teil 2 · T2 5 · Sportwagen → `am-ahs2-sportwagen-beschleunigung-weg`
