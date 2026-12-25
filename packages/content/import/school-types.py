@@ -4,7 +4,9 @@ Regeln (idempotent, läuft nach jedem Import über sync-tracker.py):
 - AHS-Aufgaben (AHS_TYP_1/AHS_TYP_2, aus dem AHS-Aufgabenpool bzw. der AHS-Matura) → nur „AHS“.
 - BHS-Teil-A-Aufgaben → alle BHS-Schultypen (Teil A ist für alle Cluster gleich); ist die Sammlung
   im SRDP-Aufgabenpool nur für bestimmte Schultypen angegeben (Tabelle unten), dann nur diese.
-- BHS-Teil-B-Aufgaben → nur die Cluster ihrer Teil-B-Kompetenzen (B-HTL, B-HAK, B-HUM, B-BAFEP).
+- BHS-Teil-B-Aufgaben → nur die Cluster ihrer Teil-B-Kompetenzen (B-HTL, B-HAK, B-HUM, B-BAFEP);
+  Altmatura-Teil-B-Aufgaben → die Cluster der Prüfungshefte, in denen sie wortgleich gestellt wurden
+  (altmatura/inventory.json, Haupteintrag plus Dubletten aus altmatura/cluster-dubletten.json).
 Eine BHS-Aufgabe erscheint nie bei AHS und umgekehrt.
 """
 import json, pathlib, re, sys
@@ -82,6 +84,15 @@ def collections():
     return m
 
 
+def altmatura_clusters():
+    """Altmatura-Teil-B-Aufgabe -> Cluster aller Prüfungshefte, in denen sie (wortgleich) gestellt wurde."""
+    m = {}
+    for e in json.load(open(ROOT / 'altmatura' / 'inventory.json')):
+        if e['matura'] == 'BHS' and e['teil'] == 'B' and e.get('aufgabe') and e['status'] in ('übernommen', 'dublette'):
+            m.setdefault(e['aufgabe'], set()).update(e['cluster'])
+    return m
+
+
 def block(text, key, indent=''):
     mm = re.search(rf'^{indent}{key}:\n((?:{indent}  - .*\n)+)', text, re.M)
     return (mm, [l.strip()[2:].strip() for l in mm.group(1).splitlines()]) if mm else (None, [])
@@ -89,6 +100,7 @@ def block(text, key, indent=''):
 
 def main(dry=False):
     coll = collections()
+    amc = altmatura_clusters()
     changed, stats = 0, {'ahs': 0, 'bhs-a': 0, 'bhs-b': 0}
     for f in sorted(TASKS.rglob('*.yaml')):
         text = f.read_text()
@@ -106,6 +118,10 @@ def main(dry=False):
             ok = (set(TABLE[c]) - {'AHS'}) if c in TABLE else set(BHS)
             want = [x for x in ORDER if x in (ok or set(BHS))]
             stats['bhs-a'] += 1
+        elif slug in amc:
+            # Altmatura: streng nach Herkunft (Cluster der Prüfungshefte, in denen die Aufgabe vorkam)
+            want = [x for x in ORDER if x in amc[slug]]
+            stats['bhs-b'] += 1
         else:
             cl = {x.split()[0][2:] for x in comps if x.startswith('B-')}
             want = [x for x in ORDER if x in cl] or [x for x in st if x != 'AHS']

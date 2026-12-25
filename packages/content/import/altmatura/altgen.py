@@ -25,6 +25,11 @@ DIRS = {'AHS_TYP_1': 'ahs/teil-1/{area}', 'AHS_TYP_2': 'ahs/teil-2', 'BHS_TEIL_A
 PREFIX = {'AHS_TYP_1': 'am-ahs1-', 'AHS_TYP_2': 'am-ahs2-', 'BHS_TEIL_A': 'am-bhs-a-', 'BHS_TEIL_B': 'am-bhs-b-'}
 
 
+# Wortgleiche Teil-B-Aufgaben, die in mehreren Clustern gestellt wurden (Textvergleich der Aufgabenhefte):
+# Haupteintrag -> weitere Inventar-Einträge. Sie werden als Dublette markiert, die Schultypen vereinigt.
+CLUSTER_DUPS = json.loads((HERE / 'cluster-dubletten.json').read_text()) if (HERE / 'cluster-dubletten.json').exists() else {}
+
+
 def yq(x):
     return str(x).replace("'", "''")
 
@@ -44,6 +49,7 @@ class Alt:
         self.fmt = self.e['format']
         self.slug, self.title, self.tags, self.grade, self.diff = slug, title, tags, grade, diff
         self.mins, self.also, self.calc, self.schools = mins, list(also), calc, schools
+        self.also += [x for x in CLUSTER_DUPS.get(ref, []) if x not in self.also]
         self.R = random.Random(seed if seed is not None else sum(map(ord, ref)))
         self.context, self.cfigs, self.subs = '', '', []
         self.keys = []  # (Feldgruppen, die je Teilaufgabe verschieden sein müssen)
@@ -113,7 +119,11 @@ class Alt:
         calc = self.calc if self.calc is not None else fmt != 'AHS_TYP_1'
         depth = '../' * (d.count('/') + 3)
         mins = self.mins or (5 if fmt == 'AHS_TYP_1' else 10 * len(self.subs))
-        st = self.schools or SCHOOLS[e['matura']] if fmt != 'BHS_TEIL_B' else self.schools or e['cluster']
+        if fmt == 'BHS_TEIL_B' and not self.schools:
+            cl = set(e['cluster']) | {c for x in self.also if x in self.inv for c in self.inv[x]['cluster']}
+            st = [c for c in SCHOOLS['BHS'] if c in cl]
+        else:
+            st = self.schools or SCHOOLS[e['matura']] if fmt != 'BHS_TEIL_B' else self.schools
         nr = e['nr'].get('T1') or e['nr'].get('T2') or e['nr'].get('AHS') or next(iter(e['nr'].values()))
         heft = '' if e['matura'] == 'AHS' else ' (' + ', '.join(sorted(set(e['cluster']))) + ')'
         quelle = (f"Reifeprüfung {'AHS Mathematik' if e['matura'] == 'AHS' else 'BHS Angewandte Mathematik'}{heft}, "
