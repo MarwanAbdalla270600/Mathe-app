@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1431, übernommen 253
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 26, offen 1425, übernommen 258
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 124        | 40       | 1            | 318   |
+| BHS    | B    | 485    | 129        | 41       | 1            | 312   |
 
 ## BHS – Herbsttermin 2026
 
@@ -619,11 +619,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 6 · Lackproduktion → `am-bhs-b-lackproduktion-kostenkehre-regression`
 - [x] Teil B · HTL 6 · Widerstandstemperatursensoren → `am-bhs-b-widerstandssensoren-fehler-streubereich`
 - [ ] Teil B · BAFEP 7 · Baumkronenpfad
-- [ ] Teil B · HAK 7 · Epidemie
+- [x] Teil B · HAK 7 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
 - [ ] Teil B · HUM 7 · Epidemie
 - [ ] Teil B · HTL 7 · Federpendel
-- [ ] Teil B · BAFEP 8 · Epidemie
-- [ ] Teil B · HAK 8 · Liftgesellschaft
+- [=] Teil B · BAFEP 8 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
+- [x] Teil B · HAK 8 · Liftgesellschaft → `am-bhs-b-liftgesellschaft-kapitalwert-ruecklage`
 - [x] Teil B · HUM 8 · Liftgesellschaft → `am-bhs-b-liftgesellschaft-kredit-ruecklage`
 - [x] Teil B · HTL 8 · Ausbreitung von Licht → `am-bhs-b-licht-spalt-paraboloid-brennpunkt`
 - [ ] Teil B · BAFEP 9 · Sitzreihen
@@ -640,7 +640,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Maibaum aufstellen
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Buchsbäume
 - [ ] Teil B · BAFEP 7 · Wohnungen
-- [ ] Teil B · HAK 7 · Wohnungen
+- [x] Teil B · HAK 7 · Wohnungen → `am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel`
 - [ ] Teil B · HUM 7 · Wohnungen
 - [ ] Teil B · HTL 7 · Servomotor
 - [=] Teil B · BAFEP 8 · Rolltreppen → `am-bhs-b-rolltreppen-parabel-knickfrei`
@@ -669,7 +669,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 6 · Catering → `am-bhs-b-catering-lineare-optimierung`
 - [x] Teil B · HTL 6 · Bodenunebenheiten → `am-bhs-b-bodenunebenheiten-polynom-tangente`
 - [ ] Teil B · BAFEP 7 · Straßenbau
-- [ ] Teil B · HAK 7 · Lampenproduktion
+- [x] Teil B · HAK 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-grenzkosten-elastizitaet-gewinn`
 - [x] Teil B · HUM 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-kosten-gewinn`
 - [ ] Teil B · HTL 7 · Weinbau
 - [ ] Teil B · HTL 7 · Dreieckspannung
@@ -720,7 +720,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 7 · Kreativ-Workshop → `am-bhs-b-kreativ-workshop-preis-gewinn`
 - [ ] Teil B · HTL 7 · Angry Birds
 - [ ] Teil B · BAFEP 8 · Statuen und Skulpturen
-- [ ] Teil B · HAK 8 · Taxi
+- [x] Teil B · HAK 8 · Taxi → `am-bhs-b-taxi-kapitalwert-foerderung`
 - [x] Teil B · HUM 8 · Blutgruppen → `am-bhs-b-blutgruppen-kreisdiagramm-binomial`
 - [x] Teil B · HTL 8 · Statuen und Skulpturen → `am-bhs-b-statuen-hoehenwinkel-rotationskoerper`
 - [x] Teil B · HTL 8 · Skispringen → `am-bhs-b-skispringen-winkel-kreisbogen-regression`
