@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 3, im-srdp-pool 26, offen 1516, übernommen 206
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 3, im-srdp-pool 26, offen 1510, übernommen 212
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 77         | 2        | 1            | 403   |
+| BHS    | B    | 485    | 83         | 2        | 1            | 397   |
 
 ## BHS – Herbsttermin 2026
 
@@ -363,16 +363,16 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Grundstücke
 - [ ] Teil B · HAK 7 · Puddingmischungen
 - [ ] Teil B · HUM 7 · Waldführungen
-- [ ] Teil B · HTL 7 · Tunnelvortrieb
+- [x] Teil B · HTL 7 · Tunnelvortrieb → `am-bhs-b-tunnelvortrieb-dreieck-kegel-stichprobe`
 - [ ] Teil B · BAFEP 8 · Kino
 - [ ] Teil B · HAK 8 · Scheiben für PKWs
-- [ ] Teil B · HUM 8 · Scheiben für PKWs
-- [ ] Teil B · HTL 8 · Carport
+- [x] Teil B · HUM 8 · Scheiben für PKWs → `am-bhs-b-pkw-scheiben-preisuntergrenze-cournot`
+- [x] Teil B · HTL 8 · Carport → `am-bhs-b-carport-wurzelfunktion-kreis-bogen`
 - [ ] Teil B · HTL 8 · Attersee
 - [ ] Teil B · BAFEP 9 · Kartenhaus
 - [ ] Teil B · HAK 9 · Zinsentwicklung
 - [ ] Teil B · HUM 9 · Zinsentwicklung
-- [ ] Teil B · HTL 9 · Martinigläser
+- [x] Teil B · HTL 9 · Martinigläser → `am-bhs-b-martiniglaeser-kegel-fuellhoehe`
 - [ ] Teil B · HTL 9 · Förderband
 
 ## BHS – Haupttermin 2021
@@ -385,7 +385,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 6 · Kinderlieder
 - [ ] Teil B · HAK 6 · Möbel
 - [ ] Teil B · HUM 6 · Möbel
-- [ ] Teil B · HTL 6 · Gewächshäuser
+- [x] Teil B · HTL 6 · Gewächshäuser → `am-bhs-b-gewaechshaus-parabeln-bogenlaenge`
 - [ ] Teil B · HTL 6 · Olympische Sommerspiele 2008 in Peking
 - [ ] Teil B · BAFEP 7 · Schlosspark
 - [ ] Teil B · HAK 7 · Reisebus
@@ -396,7 +396,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 8 · Öffentlicher Verkehr in Wien
 - [ ] Teil B · HTL 8 · Schlosspark
 - [ ] Teil B · HTL 8 · Meerwasser und mehr Wasser
-- [ ] Teil B · HTL 9 · Zahlen können auch komplex sein
+- [x] Teil B · HTL 9 · Zahlen können auch komplex sein → `am-bhs-b-komplexe-zahlen-polarform-konjugiert`
 
 ## BHS – Wintertermin 2020
 

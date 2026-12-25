@@ -17,9 +17,9 @@ def simpson(f, a, b, n=400):
 T = Alt('bhs-2021-PT1-B-HTL-gewächshäuser', 'gewaechshaus-parabeln-bogenlaenge', 'Gewächshäuser: verschobene Parabeln und Umfang', ['teil b', 'quadratische-funktion', 'verschiebung', 'tangente', 'bogenlaenge'],
         grade=12, diff=3, mins=20)
 T.context = 'Die Vorderseite eines Gewächshauses wird durch $f(x) = [[o.H]] - [[o.k]] x^2$ ($0 \\le x \\le [[o.w]]$, Angaben in m) und daraus verschobene Parabeln $g$ und $h$ beschrieben (symmetrisch zur $y$-Achse).'
-T.mc('a1', 'B-HTL 3.1', 'Der Graph von $g$ entsteht aus $f$ durch Verschiebung um [[o.w]] m nach rechts und [[o.dy]] m nach unten. Wie lautet $g$?', 'Verschiebung nach rechts: $x - [[o.w]]$.', '$g(x) = f(x - [[o.w]]) - [[o.dy]]$')
-T.mc('a2', 'B-HTL 4.3', 'Welchen stumpfen Winkel $\\alpha$ schließt die Tangente an $f$ bei $x = [[o.w]]$ mit der horizontalen Scheiteltangente von $g$ ein?', '$\\alpha = 180° - |\\arctan f\'([[o.w]])|$.', '$f\'([[o.w]]) \\approx [[o.fd]]$; $\\alpha \\approx [[o.al]]°$')
-T.mc('a3', 'B-HTL 4.7', 'Die grau markierte Fläche wird von der Bodenlinie der Länge $[[o.base]]$ m und 6 gleich langen Parabelbögen (je so lang wie $f$ auf $[0; [[o.w]]]$) begrenzt. Wie groß ist ihr Umfang?',
+T.mc('a1', 'B-HTL 3.2', 'Der Graph von $g$ entsteht aus $f$ durch Verschiebung um $[[o.w]]$ m nach rechts und $[[o.dy]]$ m nach unten. Wie lautet $g$?', 'Verschiebung nach rechts: $x - [[o.w]]$.', '$g(x) = f(x - [[o.w]]) - [[o.dy]]$')
+T.mc('a2', 'B-HTL 4.4', 'Welchen stumpfen Winkel $\\alpha$ schließt die Tangente an $f$ bei $x = [[o.w]]$ mit der horizontalen Scheiteltangente von $g$ ein?', '$\\alpha = 180° - |\\arctan f\'([[o.w]])|$.', '$f\'([[o.w]]) \\approx [[o.fd]]$; $\\alpha \\approx [[o.al]]°$')
+T.mc('a3', 'B-HTL 4.5', 'Die grau markierte Fläche wird von der Bodenlinie der Länge $[[o.base]]$ m und 6 gleich langen Parabelbögen (je so lang wie $f$ auf $[0; [[o.w]]]$) begrenzt. Wie groß ist ihr Umfang?',
      'Bogenlänge $\\int_0^{[[o.w]]} \\sqrt{1 + f\'(x)^2} \\, dx$.', '$[[o.base]] + 6 \\cdot [[o.L]] \\approx [[o.U]]$ m')
 V = []
 for (w, dy), k in grid([(7.5, 5.8), (6, 4.5), (8, 6), (7, 5), (9, 6.5)], [0.1031, 0.12, 0.09, 0.08, 0.11, 0.1]):
@@ -60,9 +60,9 @@ T = Alt('bhs-2021-PT2-B-HTL-tunnelvortrieb', 'tunnelvortrieb-dreieck-kegel-stich
 T.context = 'Für eine Eisenbahnstrecke wird ein Tunnel gegraben.'
 T.mc('a1', 'B-HTL 2.1', 'Die Baggerarme haben die Längen $a = [[o.a]]$ m und $b = [[o.b]]$ m und schließen den Winkel $\\beta = [[o.be]]°$ ein. Wie lang ist die Verbindungsstrecke $d$?', 'Cosinussatz.', '$d \\approx [[o.d]]$ m')
 T.mc('b1', 'B-HTL 2.1', 'Ein Schüttkegel hat den Neigungswinkel $[[o.ph]]°$ und das Volumen $[[o.V]]$ m³. Wie groß ist sein Radius $r$?', '$h = r \\tan([[o.ph]]°)$, $V = \\frac{1}{3} \\pi r^2 h$.', '$r \\approx [[o.r]]$ m')
-T.mc('c1', 'B-HTL 5.3', 'Die Breite von Betonelementen ist normalverteilt mit $\\mu = [[o.mu]]$ m und $\\sigma = [[o.sg]]$ m. Mit welcher Wahrscheinlichkeit liegt der Mittelwert einer Stichprobe vom Umfang $n = [[o.n]]$ zwischen $[[o.lo]]$ m und $[[o.hi]]$ m?',
+T.mc('c1', 'B-HTL 5.2', 'Die Breite von Betonelementen ist normalverteilt mit $\\mu = [[o.mu]]$ m und $\\sigma = [[o.sg]]$ m. Mit welcher Wahrscheinlichkeit liegt der Mittelwert einer Stichprobe vom Umfang $n = [[o.n]]$ zwischen $[[o.lo]]$ m und $[[o.hi]]$ m?',
      '$\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$.', '$\\sigma_{\\bar{x}} \\approx [[o.se]]$ m; $P \\approx [[o.P]]$')
-T.mc('c2', 'B-HTL 5.3', 'Die Wendepunkte der Dichte für $n_1 = [[o.n1]]$ liegen bei $\\mu \\pm \\sigma_1$, jene für $n_2$ bei $\\mu \\pm \\frac{\\sigma_1}{[[o.kk]]}$. Wie groß ist $n_2$?', 'Wendepunkte bei $\\mu \\pm \\sigma_{\\bar{x}}$; $\\sigma_{\\bar{x}} \\sim \\frac{1}{\\sqrt{n}}$.',
+T.mc('c2', 'B-HTL 5.2', 'Die Wendepunkte der Dichte für $n_1 = [[o.n1]]$ liegen bei $\\mu \\pm \\sigma_1$, jene für $n_2$ bei $\\mu \\pm \\frac{\\sigma_1}{[[o.kk]]}$. Wie groß ist $n_2$?', 'Wendepunkte bei $\\mu \\pm \\sigma_{\\bar{x}}$; $\\sigma_{\\bar{x}} \\sim \\frac{1}{\\sqrt{n}}$.',
      '$n_2 = [[o.kk2]] \\cdot [[o.n1]] = [[o.n2]]$')
 V = []
 for (a, b, be), (ph, Vk), (mu, sg, n, dd), (n1, kk) in grid([(4.65, 4.5, 110), (4.2, 3.8, 105), (5, 4.6, 115), (3.9, 4.1, 100)], [(32, 200), (30, 150), (35, 250), (34, 180)],
@@ -83,12 +83,12 @@ T.write(V)
 T = Alt('bhs-2021-PT2-B-HTL-carport', 'carport-wurzelfunktion-kreis-bogen', 'Carport: Wurzelfunktionen, Kreistangente und Bogenlänge', ['teil b', 'wurzelfunktion', 'verschiebung', 'kreis', 'bogenlaenge'],
         grade=12, diff=3, mins=25)
 T.context = 'Ein Carport wird durch Graphen von Funktionen modelliert ($x$, $y$ in m).'
-T.mc('a1', 'B-HTL 3.1', 'Für $f(x) = a \\sqrt{x}$ entsteht $h$ durch Verschiebung um [[o.sx]] m nach links und [[o.sy]] m nach unten; $g(x) = b \\sqrt{x}$ verläuft durch $E = ([[o.ex]] \\mid [[o.ey]])$. Wie lauten $h$ und $b$?',
+T.mc('a1', 'B-HTL 3.2', 'Für $f(x) = a \\sqrt{x}$ entsteht $h$ durch Verschiebung um $[[o.sx]]$ m nach links und $[[o.sy]]$ m nach unten; $g(x) = b \\sqrt{x}$ verläuft durch $E = ([[o.ex]] \\mid [[o.ey]])$. Wie lauten $h$ und $b$?',
      'Links: $x + [[o.sx]]$; $b = \\frac{[[o.ey]]}{\\sqrt{[[o.ex]]}}$.', '$h(x) = a \\sqrt{x + [[o.sx]]} - [[o.sy]]$; $b \\approx [[o.b]]$')
-T.mc('a2', 'B-HTL 4.1', 'Welche Aussage über $f$ und $h$ (aus Teil 1) trifft zu?', 'Verschobene Graphen haben an entsprechenden Stellen gleiche Steigung.', '$f\'(0{,}1) = h\'(0{,}1 - [[o.sx]])$')
-T.mc('b1', 'B-HTL 2.2', 'Ein Kreisbogen hat den Mittelpunkt $M = ([[o.mx]] \\mid [[o.my]])$ und geht durch $G = ([[o.gx]] \\mid [[o.gy]])$. Welche Steigung hat die Tangente in $G$?', 'Die Tangente steht normal auf $\\overrightarrow{MG}$.',
+T.mc('a2', 'B-HTL 4.4', 'Welche Aussage über $f$ und $h$ (aus Teil 1) trifft zu?', 'Verschobene Graphen haben an entsprechenden Stellen gleiche Steigung.', '$f\'(0{,}1) = h\'(0{,}1 - [[o.sx]])$')
+T.mc('b1', 'B-HTL 2.3', 'Ein Kreisbogen hat den Mittelpunkt $M = ([[o.mx]] \\mid [[o.my]])$ und geht durch $G = ([[o.gx]] \\mid [[o.gy]])$. Welche Steigung hat die Tangente in $G$?', 'Die Tangente steht normal auf $\\overrightarrow{MG}$.',
      '$\\overrightarrow{MG} = \\begin{pmatrix} [[o.vx]] \\\\ [[o.vy]] \\end{pmatrix}$, Tangentensteigung $= [[o.kt]]$')
-T.mc('b2', 'B-HTL 4.7', 'Wie lang ist die Begrenzungslinie $q(x) = -0{,}00078 x^4 + 0{,}0312 x^3 - 0{,}366 x^2 + 1{,}74 x - 0{,}593$ im Intervall $[1{,}18; [[o.xe]]]$?', '$\\int \\sqrt{1 + q\'(x)^2} \\, dx$.', '$\\approx [[o.Lq]]$ m')
+T.mc('b2', 'B-HTL 4.5', 'Wie lang ist die Begrenzungslinie $q(x) = -0{,}00078 x^4 + 0{,}0312 x^3 - 0{,}366 x^2 + 1{,}74 x - 0{,}593$ im Intervall $[1{,}18; [[o.xe]]]$?', '$\\int \\sqrt{1 + q\'(x)^2} \\, dx$.', '$\\approx [[o.Lq]]$ m')
 qd = lambda x: -0.00312 * x ** 3 + 0.0936 * x ** 2 - 0.732 * x + 1.74
 V = []
 for (sx, sy), (ex, ey), (mx, my, gx, gy), xe in grid([(1, 0.5), (0.5, 0.3), (1.5, 0.4), (2, 0.6)], [(0.4, -1.62), (0.5, -1.5), (0.36, -1.2), (0.64, -2)],
@@ -109,10 +109,10 @@ T.write(V)
 T = Alt('bhs-2021-PT2-B-HTL-martinigläser', 'martiniglaeser-kegel-fuellhoehe', 'Martinigläser: Kegelvolumen, Füllhöhe und Preisfunktion', ['teil b', 'rotationskoerper', 'kegel', 'strahlensatz', 'preisfunktion'],
         grade=11, diff=3, mins=25)
 T.context = 'Der obere Teil eines Martiniglases ist ein Drehkegel (Durchmesser $D$, Höhe $H$), der durch Rotation einer linearen Funktion $f$ um die $x$-Achse entsteht (Spitze im Ursprung).'
-T.mc('a1', 'B-HTL 4.7', 'Wie lautet $f$, und welche Füllhöhe ergibt sich für $g(x) = \\frac{[[o.p]]}{[[o.q]]} x$ (in mm) bei einer Füllmenge von [[o.dl]] dl?', '$f(x) = \\frac{D}{2H} x$; $\\pi \\int_0^h g(x)^2 \\, dx = [[o.Vmm]]$ mm³.',
+T.mc('a1', 'B-HTL 4.5', 'Wie lautet $f$, und welche Füllhöhe ergibt sich für $g(x) = \\frac{[[o.p]]}{[[o.q]]} x$ (in mm) bei einer Füllmenge von [[o.dl]] dl?', '$f(x) = \\frac{D}{2H} x$; $\\pi \\int_0^h g(x)^2 \\, dx = [[o.Vmm]]$ mm³.',
      '$f(x) = \\frac{D}{2H} x$; Füllhöhe $\\approx [[o.h]]$ mm')
-T.mc('b1', 'B-HTL 2.6', 'Das Glas ist bis zur Höhe $x$ gefüllt; das Füllvolumen ist [[o.fr]] des Kegelvolumens. Welcher Anteil von $H$ ist $x$?', '$z = \\frac{D x}{H}$; Volumen $\\sim x^3$.', '$x = \\sqrt[3]{[[o.frm]]} \\cdot H \\approx [[o.pc]] \\% \\cdot H$')
-T.mc('c1', 'B-HTL 3.1', 'Bei einem Preis von [[o.p0]] GE/ME werden [[o.x0]] ME verkauft; sinkt der Preis um [[o.dp]] GE/ME, werden [[o.dx]] ME mehr verkauft. Wie lautet die lineare Preisfunktion der Nachfrage?', 'Gerade durch zwei Punkte.', '$p_N(x) = -[[o.k]] x + [[o.d]]$')
+T.mc('b1', 'B-HTL 3.2', 'Das Glas ist bis zur Höhe $x$ gefüllt; das Füllvolumen ist [[o.fr]] des Kegelvolumens. Welcher Anteil von $H$ ist $x$?', '$z = \\frac{D x}{H}$; Volumen $\\sim x^3$.', '$x = \\sqrt[3]{[[o.frm]]} \\cdot H \\approx [[o.pc]] \\% \\cdot H$')
+T.mc('c1', 'B-HTL 3.2', 'Bei einem Preis von $[[o.p0]]$ GE/ME werden [[o.x0]] ME verkauft; sinkt der Preis um $[[o.dp]]$ GE/ME, werden [[o.dx]] ME mehr verkauft. Wie lautet die lineare Preisfunktion der Nachfrage?', 'Gerade durch zwei Punkte.', '$p_N(x) = -[[o.k]] x + [[o.d]]$')
 FR = [('die Hälfte', '0{,}5', 0.5), ('ein Viertel', '0{,}25', 0.25), ('ein Drittel', '\\frac{1}{3}', 1 / 3), ('drei Viertel', '0{,}75', 0.75)]
 V = []
 for (p, q), dl, (frt, frm, fr), (p0, x0, dp, dx) in grid([(13, 17), (11, 15), (3, 4), (7, 10), (5, 8)], [2, 1.5, 1, 2.5], FR, [(5, 100, 1.5, 200), (8, 50, 2, 100), (6, 120, 1, 80), (4, 200, 0.5, 100)]):
@@ -131,9 +131,9 @@ T.write(V)
 T = Alt('bhs-2021-PT2-B-HUM-scheiben für pkws', 'pkw-scheiben-preisuntergrenze-cournot', 'Scheiben für PKWs: Preisuntergrenze und Cournot’scher Punkt', ['teil b', 'kostenfunktion', 'preisuntergrenze', 'preisfunktion', 'cournot'],
         grade=12, diff=3, mins=25)
 T.context = 'Für Heckscheiben gilt $K_v(x) = [[o.k3]] x^3 - [[o.k2]] x^2 + [[o.k1]] x$ ($x$ in ME, $K_v$ in GE), die Fixkosten betragen [[o.F]] GE; $p_N(x) = -[[o.a]] x + [[o.b]]$.'
-T.mc('b1', 'B-HUM 4.4', 'Wie groß ist die langfristige Preisuntergrenze?', 'Minimum der Durchschnittskosten $\\overline{K}(x) = \\frac{K_v(x) + [[o.F]]}{x}$.', 'Betriebsoptimum $\\approx [[o.xo]]$ ME; langfristige Preisuntergrenze $\\approx [[o.lp]]$ GE/ME')
+T.mc('b1', 'B-HUM 4.3', 'Wie groß ist die langfristige Preisuntergrenze?', 'Minimum der Durchschnittskosten $\\overline{K}(x) = \\frac{K_v(x) + [[o.F]]}{x}$.', 'Betriebsoptimum $\\approx [[o.xo]]$ ME; langfristige Preisuntergrenze $\\approx [[o.lp]]$ GE/ME')
 T.mc('b2', 'B-HUM 4.2', 'Wie groß sind der Höchstpreis und der Cournot’sche Preis?', 'Höchstpreis $p_N(0)$; Cournot: $G(x) = x \\cdot p_N(x) - K(x)$ maximieren.', 'Höchstpreis [[o.b]] GE/ME; $x_C \\approx [[o.xc]]$ ME, $p_C \\approx [[o.pc]]$ GE/ME')
-T.mc('b3', 'B-HUM 4.4', 'Welche Größe kann nicht aus den Graphen von $\\overline{K}$, $K\'$ und $\\overline{K}_v$ abgelesen werden?', 'Fixkosten sind ein Gesamtbetrag.', 'die Fixkosten')
+T.mc('b3', 'B-HUM 4.3', 'Welche Größe kann nicht aus den Graphen von $\\overline{K}$, $K\'$ und $\\overline{K}_v$ abgelesen werden?', 'Fixkosten sind ein Gesamtbetrag.', 'die Fixkosten')
 V = []
 for (k3, k2, k1, F), (a, b) in grid([(0.0029, 0.45, 24, 450), (0.002, 0.3, 20, 400), (0.004, 0.5, 25, 500), (0.003, 0.36, 18, 350), (0.0025, 0.4, 22, 300)], [(0.16, 30), (0.2, 35), (0.12, 28), (0.25, 40), (0.1, 25)]):
     Kq = lambda x: k3 * x * x - k2 * x + k1 + F / x
