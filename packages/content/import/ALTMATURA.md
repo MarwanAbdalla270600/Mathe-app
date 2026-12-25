@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1532, übernommen 192
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1527, übernommen 197
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 63         | 2        | 1            | 419   |
+| BHS    | B    | 485    | 68         | 2        | 1            | 414   |
 
 ## BHS – Herbsttermin 2026
 
@@ -454,16 +454,16 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 6 · Weihnachtsmarkt
 - [ ] Teil B · HAK 6 · Sozialausgaben
 - [ ] Teil B · HUM 6 · Sozialausgaben
-- [ ] Teil B · HTL 6 · Blumentopf
+- [x] Teil B · HTL 6 · Blumentopf → `am-bhs-b-blumentopf-rotationsvolumen-normalverteilung`
 - [ ] Teil B · BAFEP 7 · Stand­up­Paddling
 - [ ] Teil B · HAK 7 · Fruchtsaftproduktion
-- [ ] Teil B · HUM 7 · Fruchtsaftproduktion
+- [x] Teil B · HUM 7 · Fruchtsaftproduktion → `am-bhs-b-fruchtsaft-kostenkehre-grenzgewinn`
 - [ ] Teil B · HTL 7 · W-LAN
-- [ ] Teil B · HTL 7 · Bitterfelder Bogen
+- [x] Teil B · HTL 7 · Bitterfelder Bogen → `am-bhs-b-bitterfelder-bogen-kreis-exponential`
 - [ ] Teil B · BAFEP 8 · Sozialausgaben
 - [ ] Teil B · HAK 8 · Parkgarage
-- [ ] Teil B · HUM 8 · Lagerhalle
-- [ ] Teil B · HTL 8 · Hochstuhl für Kleinkinder
+- [x] Teil B · HUM 8 · Lagerhalle → `am-bhs-b-lagerhalle-ruecklagen-quartalsraten`
+- [x] Teil B · HTL 8 · Hochstuhl für Kleinkinder → `am-bhs-b-hochstuhl-polynom-flaeche`
 - [ ] Teil B · HTL 8 · Limnologie
 
 ## BHS – Wintertermin 2019
