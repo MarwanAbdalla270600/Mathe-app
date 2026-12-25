@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 37, offen 1377, übernommen 295
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 46, offen 1353, übernommen 310
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 37         | 0        | 11           | 864   |
+| AHS    | 1    | 912    | 52         | 0        | 20           | 840   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -868,30 +868,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2025
 
-- [ ] Teil 1 · T1 1 · Zahlenmengen
-- [ ] Teil 1 · T1 2 · Küchenaktion
-- [ ] Teil 1 · T1 3 · Lineares Gleichungssystem mit unendlich vielen Lösungen
-- [ ] Teil 1 · T1 4 · Vektoren in der Ebene
-- [ ] Teil 1 · T1 5 · Lagebeziehung von Geraden
-- [ ] Teil 1 · T1 6 · Sendemast
-- [ ] Teil 1 · T1 7 · Längenausdehnung
-- [ ] Teil 1 · T1 8 · Kostenfunktion
-- [ ] Teil 1 · T1 9 · Erdgas
-- [ ] Teil 1 · T1 10 · Weintank
-- [ ] Teil 1 · T1 11 · Wirkstoff
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · Differenzen- und Differenzialquotient
-- [ ] Teil 1 · T1 14 · Temperaturverlauf
-- [ ] Teil 1 · T1 15 · Stammfunktion
-- [ ] Teil 1 · T1 16 · Ableitungen
-- [ ] Teil 1 · T1 17 · Abschätzung eines bestimmten Integrals
-- [ ] Teil 1 · T1 18 · Zurückgelegter Weg
-- [ ] Teil 1 · T1 19 · Körpergröße
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Vogelzählung
-- [ ] Teil 1 · T1 22 · Brettspiel
-- [ ] Teil 1 · T1 23 · Glücksrad
-- [ ] Teil 1 · T1 24 · Wahrscheinlichkeitsverteilungen
+- [x] Teil 1 · T1 1 · Zahlenmengen → `am-ahs1-zahlenmengen-zahlen-zuordnen`
+- [x] Teil 1 · T1 2 · Küchenaktion → `am-ahs1-kuechenaktion-nettopreis-formel`
+- [s] Teil 1 · T1 3 · Lineares Gleichungssystem mit unendlich vielen Lösungen (srdp-ag-gleichungssystem-unendlich-viele-loesungen)
+- [x] Teil 1 · T1 4 · Vektoren in der Ebene → `am-ahs1-vektoren-ebene-linearkombination`
+- [x] Teil 1 · T1 5 · Lagebeziehung von Geraden → `am-ahs1-lagebeziehung-geraden-begruendung`
+- [s] Teil 1 · T1 6 · Sendemast (srdp-ag-sendemast-strecke-aus-formel)
+- [x] Teil 1 · T1 7 · Längenausdehnung → `am-ahs1-laengenausdehnung-lineare-modelle-aussagen`
+- [x] Teil 1 · T1 8 · Kostenfunktion → `am-ahs1-kostenfunktion-variable-kosten-fixkosten`
+- [x] Teil 1 · T1 9 · Erdgas → `am-ahs1-erdgas-grundgebuehr-arbeitspreis`
+- [x] Teil 1 · T1 10 · Weintank → `am-ahs1-proportionalitaet-erkennen-funktionsgleichung`
+- [x] Teil 1 · T1 11 · Wirkstoff → `am-ahs1-exponentialfunktion-parameter-vorzeichen`
+- [x] Teil 1 · T1 12 · Sinusfunktion → `am-ahs1-sinusfunktion-wert-bei-bruchteil-der-periode`
+- [x] Teil 1 · T1 13 · Differenzen- und Differenzialquotient → `am-ahs1-mittelwertsatz-stelle-tangente-parallel-sekante`
+- [s] Teil 1 · T1 14 · Temperaturverlauf (srdp-an-temperaturverlauf-differenzenquotient)
+- [x] Teil 1 · T1 15 · Stammfunktion → `am-ahs1-stammfunktion-maximum-wendestelle-aus-f`
+- [x] Teil 1 · T1 16 · Ableitungen → `am-ahs1-ableitungen-aussagen-intervalle`
+- [x] Teil 1 · T1 17 · Abschätzung eines bestimmten Integrals → `am-ahs1-integral-abschaetzen-wertetabelle`
+- [s] Teil 1 · T1 18 · Zurückgelegter Weg (srdp-bhs-a-zurueckgelegter-weg-bis-hoechstgeschwindigkeit)
+- [s] Teil 1 · T1 19 · Körpergröße (srdp-ws-koerpergroesse-boxplot-aussagen)
+- [s] Teil 1 · T1 20 · Statistische Kennzahlen (srdp-ws-kennzahlen-datenliste-mit-parameter)
+- [s] Teil 1 · T1 21 · Vogelzählung (srdp-ws-vogelzaehlung)
+- [x] Teil 1 · T1 22 · Brettspiel → `am-ahs1-brettspiel-terme-ereignisse-zuordnen`
+- [s] Teil 1 · T1 23 · Glücksrad (srdp-ws-gluecksrad-zweimal-wertemenge-erwartungswert)
+- [s] Teil 1 · T1 24 · Wahrscheinlichkeitsverteilungen (srdp-ws-gespiegelte-binomialverteilungen)
 - [x] Teil 2 · T1 25 · Hallenbad → `am-ahs2-hallenbad`
 - [x] Teil 2 · T1 26 · Polynomfunktionen dritten Grades → `am-ahs2-polynomfunktionen-dritten-grades`
 - [x] Teil 2 · T1 27 · Siebenkampf der Frauen → `am-ahs2-siebenkampf-der-frauen`

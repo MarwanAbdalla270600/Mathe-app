@@ -1,0 +1,708 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-brettspiel-terme-ereignisse-zuordnen
+version: 1
+status: review
+title: 'Brettspiel'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2025-pt3
+  - typ 1
+  - binomialverteilung
+  - gegenereignis
+  - ereignisse
+topics:
+  - Wahrscheinlichkeit
+  - Binomialverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 80,
+          'sol': "$1 - 0{,}2^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$: Lisa verliert höchstens 1 Partie.; $0{,}2^n$: Lisa verliert alle Partien.; $n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}2^n$',
+          'a1r1': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$",
+          'a1r2': 'Lisa verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}2^n$',
+          'a1r3': 'Lisa verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert mindestens 1 Partie.',
+          'a1r6': 'Lisa gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 65,
+          'sol': "$1 - 0{,}65^n$: Ben verliert mindestens 1 Partie.; $1 - 0{,}35^n$: Ben gewinnt mindestens 1 Partie.; $0{,}35^n$: Ben verliert alle Partien.; $n \\cdot 0{,}35^{n - 1} \\cdot 0{,}65 + 0{,}35^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}65^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}35^n$',
+          'a1r2': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}35^n$',
+          'a1r3': 'Ben verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}35^{n - 1} \\cdot 0{,}65 + 0{,}35^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert höchstens 1 Partie.',
+          'a1r6': 'Ben gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 75,
+          'sol': "$1 - 0{,}75^n$: Nora verliert mindestens 1 Partie.; $n \\cdot 0{,}75^{n - 1} \\cdot 0{,}25 + 0{,}75^n$: Nora verliert höchstens 1 Partie.; $0{,}75^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}25^{n - 1} \\cdot 0{,}75 + 0{,}25^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}75^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}75^{n - 1} \\cdot 0{,}25 + 0{,}75^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}75^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}25^{n - 1} \\cdot 0{,}75 + 0{,}25^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora gewinnt mindestens 1 Partie.',
+          'a1r6': 'Nora verliert alle Partien.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 60,
+          'sol': "$1 - 0{,}4^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$: Lisa verliert höchstens 1 Partie.; $0{,}6^n$: Lisa gewinnt alle Partien.; $n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}4^n$',
+          'a1r1': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$",
+          'a1r2': 'Lisa verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}6^n$',
+          'a1r3': 'Lisa gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert mindestens 1 Partie.',
+          'a1r6': 'Lisa verliert alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 80,
+          'sol': '$1 - 0{,}8^n$: Ben verliert mindestens 1 Partie.; $1 - 0{,}2^n$: Ben gewinnt mindestens 1 Partie.; $0{,}2^n$: Ben verliert alle Partien.; $0{,}8^n$: Ben gewinnt alle Partien.',
+          'a1l1': '$1 - 0{,}8^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}2^n$',
+          'a1r2': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}2^n$',
+          'a1r3': 'Ben verliert alle Partien.',
+          'a1l4': '$0{,}8^n$',
+          'a1r4': 'Ben gewinnt alle Partien.',
+          'a1r5': 'Ben verliert höchstens 1 Partie.',
+          'a1r6': 'Ben gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 80,
+          'sol': "$n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$: Nora verliert höchstens 1 Partie.; $0{,}2^n$: Nora verliert alle Partien.; $0{,}8^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': "$n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$",
+          'a1r1': 'Nora verliert höchstens 1 Partie.',
+          'a1l2': '$0{,}2^n$',
+          'a1r2': 'Nora verliert alle Partien.',
+          'a1l3': '$0{,}8^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert mindestens 1 Partie.',
+          'a1r6': 'Nora gewinnt mindestens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 70,
+          'sol': "$1 - 0{,}7^n$: Nora verliert mindestens 1 Partie.; $0{,}3^n$: Nora verliert alle Partien.; $0{,}7^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': '$0{,}3^n$',
+          'a1r2': 'Nora verliert alle Partien.',
+          'a1l3': '$0{,}7^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora gewinnt mindestens 1 Partie.',
+          'a1r6': 'Nora verliert höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 65,
+          'sol': "$1 - 0{,}35^n$: Ben gewinnt mindestens 1 Partie.; $n \\cdot 0{,}65^{n - 1} \\cdot 0{,}35 + 0{,}65^n$: Ben verliert höchstens 1 Partie.; $0{,}35^n$: Ben verliert alle Partien.; $0{,}65^n$: Ben gewinnt alle Partien.",
+          'a1l1': '$1 - 0{,}35^n$',
+          'a1r1': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}65^{n - 1} \\cdot 0{,}35 + 0{,}65^n$",
+          'a1r2': 'Ben verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}35^n$',
+          'a1r3': 'Ben verliert alle Partien.',
+          'a1l4': '$0{,}65^n$',
+          'a1r4': 'Ben gewinnt alle Partien.',
+          'a1r5': 'Ben verliert mindestens 1 Partie.',
+          'a1r6': 'Ben gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 70,
+          'sol': '$1 - 0{,}7^n$: Nora verliert mindestens 1 Partie.; $1 - 0{,}3^n$: Nora gewinnt mindestens 1 Partie.; $0{,}3^n$: Nora verliert alle Partien.; $0{,}7^n$: Nora gewinnt alle Partien.',
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}3^n$',
+          'a1r2': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}3^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': '$0{,}7^n$',
+          'a1r4': 'Nora gewinnt alle Partien.',
+          'a1r5': 'Nora verliert höchstens 1 Partie.',
+          'a1r6': 'Nora gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 55,
+          'sol': "$1 - 0{,}55^n$: Nora verliert mindestens 1 Partie.; $1 - 0{,}45^n$: Nora gewinnt mindestens 1 Partie.; $0{,}45^n$: Nora verliert alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}55^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}45^n$',
+          'a1r2': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}45^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert höchstens 1 Partie.',
+          'a1r6': 'Nora gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 60,
+          'sol': "$1 - 0{,}4^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$: Lisa verliert höchstens 1 Partie.; $0{,}4^n$: Lisa verliert alle Partien.; $n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}4^n$',
+          'a1r1': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$",
+          'a1r2': 'Lisa verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}4^n$',
+          'a1r3': 'Lisa verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert mindestens 1 Partie.',
+          'a1r6': 'Lisa gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 65,
+          'sol': "$1 - 0{,}65^n$: Ben verliert mindestens 1 Partie.; $n \\cdot 0{,}65^{n - 1} \\cdot 0{,}35 + 0{,}65^n$: Ben verliert höchstens 1 Partie.; $0{,}65^n$: Ben gewinnt alle Partien.; $n \\cdot 0{,}35^{n - 1} \\cdot 0{,}65 + 0{,}35^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}65^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}65^{n - 1} \\cdot 0{,}35 + 0{,}65^n$",
+          'a1r2': 'Ben verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}65^n$',
+          'a1r3': 'Ben gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}35^{n - 1} \\cdot 0{,}65 + 0{,}35^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben gewinnt mindestens 1 Partie.',
+          'a1r6': 'Ben verliert alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 55,
+          'sol': "$1 - 0{,}45^n$: Nora gewinnt mindestens 1 Partie.; $0{,}45^n$: Nora verliert alle Partien.; $0{,}55^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}45^n$',
+          'a1r1': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l2': '$0{,}45^n$',
+          'a1r2': 'Nora verliert alle Partien.',
+          'a1l3': '$0{,}55^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert mindestens 1 Partie.',
+          'a1r6': 'Nora verliert höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 60,
+          'sol': "$1 - 0{,}4^n$: Nora gewinnt mindestens 1 Partie.; $n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$: Nora verliert höchstens 1 Partie.; $0{,}4^n$: Nora verliert alle Partien.; $n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}4^n$',
+          'a1r1': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}4^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert mindestens 1 Partie.',
+          'a1r6': 'Nora gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 80,
+          'sol': "$1 - 0{,}8^n$: Ben verliert mindestens 1 Partie.; $1 - 0{,}2^n$: Ben gewinnt mindestens 1 Partie.; $0{,}2^n$: Ben verliert alle Partien.; $n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}8^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}2^n$',
+          'a1r2': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}2^n$',
+          'a1r3': 'Ben verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert höchstens 1 Partie.',
+          'a1r6': 'Ben gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 70,
+          'sol': "$1 - 0{,}3^n$: Ben gewinnt mindestens 1 Partie.; $n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Ben verliert höchstens 1 Partie.; $0{,}7^n$: Ben gewinnt alle Partien.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}3^n$',
+          'a1r1': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r2': 'Ben verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}7^n$',
+          'a1r3': 'Ben gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert mindestens 1 Partie.',
+          'a1r6': 'Ben verliert alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 80,
+          'sol': "$1 - 0{,}2^n$: Ben gewinnt mindestens 1 Partie.; $n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$: Ben verliert höchstens 1 Partie.; $0{,}8^n$: Ben gewinnt alle Partien.; $n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}2^n$',
+          'a1r1': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$",
+          'a1r2': 'Ben verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}8^n$',
+          'a1r3': 'Ben gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert mindestens 1 Partie.',
+          'a1r6': 'Ben verliert alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 70,
+          'sol': "$1 - 0{,}3^n$: Nora gewinnt mindestens 1 Partie.; $n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Nora verliert höchstens 1 Partie.; $0{,}3^n$: Nora verliert alle Partien.; $0{,}7^n$: Nora gewinnt alle Partien.",
+          'a1l1': '$1 - 0{,}3^n$',
+          'a1r1': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}3^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': '$0{,}7^n$',
+          'a1r4': 'Nora gewinnt alle Partien.',
+          'a1r5': 'Nora verliert mindestens 1 Partie.',
+          'a1r6': 'Nora gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 55,
+          'sol': "$1 - 0{,}45^n$: Ben gewinnt mindestens 1 Partie.; $n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$: Ben verliert höchstens 1 Partie.; $0{,}55^n$: Ben gewinnt alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}45^n$',
+          'a1r1': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$",
+          'a1r2': 'Ben verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}55^n$',
+          'a1r3': 'Ben gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert mindestens 1 Partie.',
+          'a1r6': 'Ben verliert alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 60,
+          'sol': "$1 - 0{,}6^n$: Nora verliert mindestens 1 Partie.; $1 - 0{,}4^n$: Nora gewinnt mindestens 1 Partie.; $0{,}4^n$: Nora verliert alle Partien.; $n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}6^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}4^n$',
+          'a1r2': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}4^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert höchstens 1 Partie.',
+          'a1r6': 'Nora gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 70,
+          'sol': "$1 - 0{,}3^n$: Nora gewinnt mindestens 1 Partie.; $0{,}3^n$: Nora verliert alle Partien.; $0{,}7^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}3^n$',
+          'a1r1': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l2': '$0{,}3^n$',
+          'a1r2': 'Nora verliert alle Partien.',
+          'a1l3': '$0{,}7^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert mindestens 1 Partie.',
+          'a1r6': 'Nora verliert höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 55,
+          'sol': "$1 - 0{,}55^n$: Nora verliert mindestens 1 Partie.; $1 - 0{,}45^n$: Nora gewinnt mindestens 1 Partie.; $0{,}55^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}55^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}45^n$',
+          'a1r2': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}55^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert höchstens 1 Partie.',
+          'a1r6': 'Nora verliert alle Partien.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 70,
+          'sol': "$1 - 0{,}7^n$: Lisa verliert mindestens 1 Partie.; $n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Lisa verliert höchstens 1 Partie.; $0{,}3^n$: Lisa verliert alle Partien.; $0{,}7^n$: Lisa gewinnt alle Partien.",
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r2': 'Lisa verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}3^n$',
+          'a1r3': 'Lisa verliert alle Partien.',
+          'a1l4': '$0{,}7^n$',
+          'a1r4': 'Lisa gewinnt alle Partien.',
+          'a1r5': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1r6': 'Lisa gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 80,
+          'sol': '$1 - 0{,}8^n$: Nora verliert mindestens 1 Partie.; $1 - 0{,}2^n$: Nora gewinnt mindestens 1 Partie.; $0{,}2^n$: Nora verliert alle Partien.; $0{,}8^n$: Nora gewinnt alle Partien.',
+          'a1l1': '$1 - 0{,}8^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}2^n$',
+          'a1r2': 'Nora gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}2^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': '$0{,}8^n$',
+          'a1r4': 'Nora gewinnt alle Partien.',
+          'a1r5': 'Nora verliert höchstens 1 Partie.',
+          'a1r6': 'Nora gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 55,
+          'sol': "$1 - 0{,}55^n$: Lisa verliert mindestens 1 Partie.; $1 - 0{,}45^n$: Lisa gewinnt mindestens 1 Partie.; $0{,}45^n$: Lisa verliert alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}55^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}45^n$',
+          'a1r2': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}45^n$',
+          'a1r3': 'Lisa verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert höchstens 1 Partie.',
+          'a1r6': 'Lisa gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 55,
+          'sol': "$1 - 0{,}45^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$: Lisa verliert höchstens 1 Partie.; $0{,}55^n$: Lisa gewinnt alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}45^n$',
+          'a1r1': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$",
+          'a1r2': 'Lisa verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}55^n$',
+          'a1r3': 'Lisa gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert mindestens 1 Partie.',
+          'a1r6': 'Lisa verliert alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 80,
+          'sol': "$1 - 0{,}8^n$: Nora verliert mindestens 1 Partie.; $n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$: Nora verliert höchstens 1 Partie.; $0{,}2^n$: Nora verliert alle Partien.; $n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}8^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}8^{n - 1} \\cdot 0{,}2 + 0{,}8^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}2^n$',
+          'a1r3': 'Nora verliert alle Partien.',
+          'a1l4': "$n \\cdot 0{,}2^{n - 1} \\cdot 0{,}8 + 0{,}2^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora gewinnt mindestens 1 Partie.',
+          'a1r6': 'Nora gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 60,
+          'sol': '$1 - 0{,}6^n$: Ben verliert mindestens 1 Partie.; $1 - 0{,}4^n$: Ben gewinnt mindestens 1 Partie.; $0{,}4^n$: Ben verliert alle Partien.; $0{,}6^n$: Ben gewinnt alle Partien.',
+          'a1l1': '$1 - 0{,}6^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}4^n$',
+          'a1r2': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}4^n$',
+          'a1r3': 'Ben verliert alle Partien.',
+          'a1l4': '$0{,}6^n$',
+          'a1r4': 'Ben gewinnt alle Partien.',
+          'a1r5': 'Ben verliert höchstens 1 Partie.',
+          'a1r6': 'Ben gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 75,
+          'sol': "$1 - 0{,}75^n$: Lisa verliert mindestens 1 Partie.; $n \\cdot 0{,}75^{n - 1} \\cdot 0{,}25 + 0{,}75^n$: Lisa verliert höchstens 1 Partie.; $0{,}75^n$: Lisa gewinnt alle Partien.; $n \\cdot 0{,}25^{n - 1} \\cdot 0{,}75 + 0{,}25^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}75^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}75^{n - 1} \\cdot 0{,}25 + 0{,}75^n$",
+          'a1r2': 'Lisa verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}75^n$',
+          'a1r3': 'Lisa gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}25^{n - 1} \\cdot 0{,}75 + 0{,}25^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1r6': 'Lisa verliert alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 55,
+          'sol': "$1 - 0{,}55^n$: Nora verliert mindestens 1 Partie.; $n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$: Nora verliert höchstens 1 Partie.; $0{,}55^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}55^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}55^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora gewinnt mindestens 1 Partie.',
+          'a1r6': 'Nora verliert alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 70,
+          'sol': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Nora verliert höchstens 1 Partie.; $0{,}3^n$: Nora verliert alle Partien.; $0{,}7^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r1': 'Nora verliert höchstens 1 Partie.',
+          'a1l2': '$0{,}3^n$',
+          'a1r2': 'Nora verliert alle Partien.',
+          'a1l3': '$0{,}7^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora verliert mindestens 1 Partie.',
+          'a1r6': 'Nora gewinnt mindestens 1 Partie.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 65,
+          'sol': "$1 - 0{,}65^n$: Nora verliert mindestens 1 Partie.; $n \\cdot 0{,}65^{n - 1} \\cdot 0{,}35 + 0{,}65^n$: Nora verliert höchstens 1 Partie.; $0{,}65^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}35^{n - 1} \\cdot 0{,}65 + 0{,}35^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}65^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}65^{n - 1} \\cdot 0{,}35 + 0{,}65^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}65^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}35^{n - 1} \\cdot 0{,}65 + 0{,}35^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora gewinnt mindestens 1 Partie.',
+          'a1r6': 'Nora verliert alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 70,
+          'sol': "$1 - 0{,}7^n$: Ben verliert mindestens 1 Partie.; $0{,}3^n$: Ben verliert alle Partien.; $0{,}7^n$: Ben gewinnt alle Partien.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': '$0{,}3^n$',
+          'a1r2': 'Ben verliert alle Partien.',
+          'a1l3': '$0{,}7^n$',
+          'a1r3': 'Ben gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben gewinnt mindestens 1 Partie.',
+          'a1r6': 'Ben verliert höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 70,
+          'sol': "$1 - 0{,}7^n$: Lisa verliert mindestens 1 Partie.; $1 - 0{,}3^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Lisa verliert höchstens 1 Partie.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}3^n$',
+          'a1r2': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l3': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r3': 'Lisa verliert höchstens 1 Partie.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert alle Partien.',
+          'a1r6': 'Lisa gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 60,
+          'sol': "$1 - 0{,}4^n$: Ben gewinnt mindestens 1 Partie.; $n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$: Ben verliert höchstens 1 Partie.; $0{,}6^n$: Ben gewinnt alle Partien.; $n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}4^n$',
+          'a1r1': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$",
+          'a1r2': 'Ben verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}6^n$',
+          'a1r3': 'Ben gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert mindestens 1 Partie.',
+          'a1r6': 'Ben verliert alle Partien.',
+        }
+      - {
+          'a': 'Ben',
+          'b': 'Ida',
+          'pp': 60,
+          'sol': "$1 - 0{,}6^n$: Ben verliert mindestens 1 Partie.; $1 - 0{,}4^n$: Ben gewinnt mindestens 1 Partie.; $n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$: Ben verliert höchstens 1 Partie.; $n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$: Ben gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}6^n$',
+          'a1r1': 'Ben verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}4^n$',
+          'a1r2': 'Ben gewinnt mindestens 1 Partie.',
+          'a1l3': "$n \\cdot 0{,}6^{n - 1} \\cdot 0{,}4 + 0{,}6^n$",
+          'a1r3': 'Ben verliert höchstens 1 Partie.',
+          'a1l4': "$n \\cdot 0{,}4^{n - 1} \\cdot 0{,}6 + 0{,}4^n$",
+          'a1r4': 'Ben gewinnt höchstens 1 Partie.',
+          'a1r5': 'Ben verliert alle Partien.',
+          'a1r6': 'Ben gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Nora',
+          'b': 'Emil',
+          'pp': 70,
+          'sol': "$1 - 0{,}7^n$: Nora verliert mindestens 1 Partie.; $n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Nora verliert höchstens 1 Partie.; $0{,}7^n$: Nora gewinnt alle Partien.; $n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$: Nora gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Nora verliert mindestens 1 Partie.',
+          'a1l2': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r2': 'Nora verliert höchstens 1 Partie.',
+          'a1l3': '$0{,}7^n$',
+          'a1r3': 'Nora gewinnt alle Partien.',
+          'a1l4': "$n \\cdot 0{,}3^{n - 1} \\cdot 0{,}7 + 0{,}3^n$",
+          'a1r4': 'Nora gewinnt höchstens 1 Partie.',
+          'a1r5': 'Nora gewinnt mindestens 1 Partie.',
+          'a1r6': 'Nora verliert alle Partien.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 55,
+          'sol': "$1 - 0{,}55^n$: Lisa verliert mindestens 1 Partie.; $1 - 0{,}45^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$: Lisa verliert höchstens 1 Partie.; $n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$: Lisa gewinnt höchstens 1 Partie.",
+          'a1l1': '$1 - 0{,}55^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}45^n$',
+          'a1r2': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l3': "$n \\cdot 0{,}55^{n - 1} \\cdot 0{,}45 + 0{,}55^n$",
+          'a1r3': 'Lisa verliert höchstens 1 Partie.',
+          'a1l4': "$n \\cdot 0{,}45^{n - 1} \\cdot 0{,}55 + 0{,}45^n$",
+          'a1r4': 'Lisa gewinnt höchstens 1 Partie.',
+          'a1r5': 'Lisa verliert alle Partien.',
+          'a1r6': 'Lisa gewinnt alle Partien.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 70,
+          'sol': "$1 - 0{,}7^n$: Lisa verliert mindestens 1 Partie.; $1 - 0{,}3^n$: Lisa gewinnt mindestens 1 Partie.; $n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$: Lisa verliert höchstens 1 Partie.; $0{,}7^n$: Lisa gewinnt alle Partien.",
+          'a1l1': '$1 - 0{,}7^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}3^n$',
+          'a1r2': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l3': "$n \\cdot 0{,}7^{n - 1} \\cdot 0{,}3 + 0{,}7^n$",
+          'a1r3': 'Lisa verliert höchstens 1 Partie.',
+          'a1l4': '$0{,}7^n$',
+          'a1r4': 'Lisa gewinnt alle Partien.',
+          'a1r5': 'Lisa verliert alle Partien.',
+          'a1r6': 'Lisa gewinnt höchstens 1 Partie.',
+        }
+      - {
+          'a': 'Lisa',
+          'b': 'Peter',
+          'pp': 75,
+          'sol': '$1 - 0{,}75^n$: Lisa verliert mindestens 1 Partie.; $1 - 0{,}25^n$: Lisa gewinnt mindestens 1 Partie.; $0{,}25^n$: Lisa verliert alle Partien.; $0{,}75^n$: Lisa gewinnt alle Partien.',
+          'a1l1': '$1 - 0{,}75^n$',
+          'a1r1': 'Lisa verliert mindestens 1 Partie.',
+          'a1l2': '$1 - 0{,}25^n$',
+          'a1r2': 'Lisa gewinnt mindestens 1 Partie.',
+          'a1l3': '$0{,}25^n$',
+          'a1r3': 'Lisa verliert alle Partien.',
+          'a1l4': '$0{,}75^n$',
+          'a1r4': 'Lisa gewinnt alle Partien.',
+          'a1r5': 'Lisa verliert höchstens 1 Partie.',
+          'a1r6': 'Lisa gewinnt höchstens 1 Partie.',
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - WS 3.2
+    prompt: |-
+      [[o.a]] spielt gegen [[o.b]] ein Spiel, bei dem man entweder gewinnt oder verliert. [[o.a]] gewinnt jede Partie unabhängig von den anderen mit der Wahrscheinlichkeit [[o.pp]] %. An einem Tag werden $n$ Partien gespielt ($n > 2$).
+
+      Ordnen Sie den vier Wahrscheinlichkeiten jeweils das mit dieser Wahrscheinlichkeit eintretende Ereignis aus A bis F zu.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: '[[o.a1l1]]' }
+        - { id: '2', text: '[[o.a1l2]]' }
+        - { id: '3', text: '[[o.a1l3]]' }
+        - { id: '4', text: '[[o.a1l4]]' }
+      right:
+        - { id: A, text: '[[o.a1r1]]' }
+        - { id: B, text: '[[o.a1r2]]' }
+        - { id: C, text: '[[o.a1r3]]' }
+        - { id: D, text: '[[o.a1r4]]' }
+        - { id: E, text: '[[o.a1r5]]' }
+        - { id: F, text: '[[o.a1r6]]' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - 'Überlegen Sie jeweils, was das Gegenereignis ist.'
+    solution: |-
+      [[o.sol]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Wintertermin 2025, Aufgabe 22 „Brettspiel“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
