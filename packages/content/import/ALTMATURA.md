@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1576, übernommen 150
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1570, übernommen 156
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 21         | 0        | 1            | 463   |
+| BHS    | B    | 485    | 27         | 0        | 1            | 457   |
 
 ## BHS – Herbsttermin 2026
 
@@ -666,18 +666,18 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee
 - [ ] Teil B · BAFEP 6 · Weinbau
 - [ ] Teil B · HAK 6 · Spam
-- [ ] Teil B · HUM 6 · Catering
-- [ ] Teil B · HTL 6 · Bodenunebenheiten
+- [x] Teil B · HUM 6 · Catering → `am-bhs-b-catering-lineare-optimierung`
+- [x] Teil B · HTL 6 · Bodenunebenheiten → `am-bhs-b-bodenunebenheiten-polynom-tangente`
 - [ ] Teil B · BAFEP 7 · Straßenbau
 - [ ] Teil B · HAK 7 · Lampenproduktion
-- [ ] Teil B · HUM 7 · Lampenproduktion
+- [x] Teil B · HUM 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-kosten-gewinn`
 - [ ] Teil B · HTL 7 · Weinbau
 - [ ] Teil B · HTL 7 · Dreieckspannung
 - [ ] Teil B · BAFEP 8 · Lego
 - [ ] Teil B · HAK 8 · Seegrundstück
-- [ ] Teil B · HUM 8 · Seegrundstück
-- [ ] Teil B · HTL 8 · Prismen und Linsen
-- [ ] Teil B · HTL 9 · Leistungsdiagnostik im Sport
+- [x] Teil B · HUM 8 · Seegrundstück → `am-bhs-b-seegrundstueck-kredit-tilgung`
+- [x] Teil B · HTL 8 · Prismen und Linsen → `am-bhs-b-prismen-linsen-strahlengang`
+- [x] Teil B · HTL 9 · Leistungsdiagnostik im Sport → `am-bhs-b-leistungsdiagnostik-laktat-sauerstoff`
 - [ ] Teil B · HTL 9 · Sinkende Kugeln
 
 ## BHS – Wintertermin 2016
