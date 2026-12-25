@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1598, übernommen 129
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1595, übernommen 132
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 0          | 0        | 0            | 485   |
+| BHS    | B    | 485    | 3          | 0        | 0            | 482   |
 
 ## BHS – Herbsttermin 2026
 
@@ -737,17 +737,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Am Fluss
 - [ ] Teil B · BAFEP 7 · Größe von Mädchen
 - [ ] Teil B · HAK 7 · Sportartikel
-- [ ] Teil B · HUM 7 · Sportartikel
+- [x] Teil B · HUM 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
 - [ ] Teil B · HTL 7 · Grußkarte
 - [ ] Teil B · HTL 7 · Förderbänder
 - [ ] Teil B · BAFEP 8 · Gummibärchen ziehen
 - [ ] Teil B · HAK 8 · Renovierungskredit
-- [ ] Teil B · HUM 8 · Renovierungskredit
+- [x] Teil B · HUM 8 · Renovierungskredit → `am-bhs-b-renovierungskredit-raten-zinssatz`
 - [ ] Teil B · HTL 8 · LKW-Test
 - [ ] Teil B · HTL 8 · Atemvolumen
 - [ ] Teil B · BAFEP 9 · Brieftauben
 - [ ] Teil B · HAK 9 · Staatseinnahmen und -ausgaben
-- [ ] Teil B · HUM 9 · Gürtelproduktion
+- [x] Teil B · HUM 9 · Gürtelproduktion → `am-bhs-b-guertelproduktion-lineare-optimierung`
 - [ ] Teil B · HTL 9 · Abbau von Arzneimitteln
 - [ ] Teil B · HTL 9 · Kondensatoren
 - [ ] Teil B · BAFEP 10 · WhatsApp
