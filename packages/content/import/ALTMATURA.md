@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1554, übernommen 172
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1548, übernommen 178
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 43         | 0        | 1            | 441   |
+| BHS    | B    | 485    | 49         | 0        | 1            | 435   |
 
 ## BHS – Herbsttermin 2026
 
@@ -569,18 +569,18 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Stausee
 - [ ] Teil B · BAFEP 6 · Qualitätstest bei Objektiven
 - [ ] Teil B · HAK 6 · Erbschaft
-- [ ] Teil B · HUM 6 · Erbschaft
-- [ ] Teil B · HTL 6 · Qualitätstest bei Objektiven
+- [x] Teil B · HUM 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
+- [x] Teil B · HTL 6 · Qualitätstest bei Objektiven → `am-bhs-b-objektive-cosinussatz-normalverteilung`
 - [ ] Teil B · BAFEP 7 · Schokoriegel
 - [ ] Teil B · HAK 7 · Kaffeeautomat
-- [ ] Teil B · HUM 7 · Marmelade
+- [x] Teil B · HUM 7 · Marmelade → `am-bhs-b-marmelade-ungleichungssystem`
 - [ ] Teil B · HTL 7 · Motorbootrennen
 - [ ] Teil B · HTL 7 · Energieverbrauch
 - [ ] Teil B · BAFEP 8 · Papierflieger
 - [ ] Teil B · HAK 8 · Mixer
-- [ ] Teil B · HUM 8 · Mixer
-- [ ] Teil B · HTL 8 · Papierflieger
-- [ ] Teil B · HTL 8 · Gebäudetechnik
+- [x] Teil B · HUM 8 · Mixer → `am-bhs-b-mixer-erloes-gewinn-betriebsoptimum`
+- [x] Teil B · HTL 8 · Papierflieger → `am-bhs-b-papierflieger-formel-din-format`
+- [x] Teil B · HTL 8 · Gebäudetechnik → `am-bhs-b-gebaeudetechnik-schalldaemmung-co2-dgl`
 
 ## BHS – Haupttermin 2018
 
