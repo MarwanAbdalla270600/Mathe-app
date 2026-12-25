@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 37, offen 1401, übernommen 271
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 37, offen 1377, übernommen 295
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 13         | 0        | 11           | 888   |
+| AHS    | 1    | 912    | 37         | 0        | 11           | 864   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -806,30 +806,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2026
 
-- [ ] Teil 1 · T1 1 · Orangensaft
-- [ ] Teil 1 · T1 2 · Spiegeln
-- [ ] Teil 1 · T1 3 · Vektoren im Raum
-- [ ] Teil 1 · T1 4 · Normalvektor
-- [ ] Teil 1 · T1 5 · Dreiecke
-- [ ] Teil 1 · T1 6 · Sinus im Einheitskreis
-- [ ] Teil 1 · T1 7 · Eigenschaften von Funktionen
-- [ ] Teil 1 · T1 8 · Lineare Funktion
-- [ ] Teil 1 · T1 9 · Potenzfunktionen
-- [ ] Teil 1 · T1 10 · Bakterienkulturen
-- [ ] Teil 1 · T1 11 · Kapital
-- [ ] Teil 1 · T1 12 · Halbwertszeit
-- [ ] Teil 1 · T1 13 · Absolute und relative Änderung
-- [ ] Teil 1 · T1 14 · Wassertemperatur
-- [ ] Teil 1 · T1 15 · Wert einer Stammfunktion
-- [ ] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion
-- [ ] Teil 1 · T1 17 · Verlauf von Graphen
-- [ ] Teil 1 · T1 18 · Baumwachstum
-- [ ] Teil 1 · T1 19 · Wahl
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Ereignis und Gegenereignis
-- [ ] Teil 1 · T1 22 · Lotterie
-- [ ] Teil 1 · T1 23 · Glücksspiel
-- [ ] Teil 1 · T1 24 · Farbfehlsichtigkeit
+- [x] Teil 1 · T1 1 · Orangensaft → `am-ahs1-mischung-gleichungssystem-zuckergehalt`
+- [x] Teil 1 · T1 2 · Spiegeln → `am-ahs1-spiegeln-an-gerade-koordinaten`
+- [x] Teil 1 · T1 3 · Vektoren im Raum → `am-ahs1-vektoren-im-raum-parallel-laenge`
+- [x] Teil 1 · T1 4 · Normalvektor → `am-ahs1-normalvektor-fehlende-koordinate`
+- [x] Teil 1 · T1 5 · Dreiecke → `am-ahs1-zwei-rechtwinkelige-dreiecke-formel`
+- [x] Teil 1 · T1 6 · Sinus im Einheitskreis → `am-ahs1-sinus-cosinus-einheitskreis-winkel`
+- [x] Teil 1 · T1 7 · Eigenschaften von Funktionen → `am-ahs1-eigenschaften-funktionstypen-zuordnen`
+- [s] Teil 1 · T1 8 · Lineare Funktion (srdp-fa-lineare-funktion-differenzenquotient (gleiche Aufgabenidee f(b) - f(a) = n·k))
+- [x] Teil 1 · T1 9 · Potenzfunktionen → `am-ahs1-potenzfunktionen-parameter-vergleich`
+- [x] Teil 1 · T1 10 · Bakterienkulturen → `am-ahs1-bakterienkulturen-darstellungen-zuordnen`
+- [x] Teil 1 · T1 11 · Kapital → `am-ahs1-kapital-anfangswert-aus-tabelle`
+- [x] Teil 1 · T1 12 · Halbwertszeit → `am-ahs1-halbwertszeit-anzahl-aus-prozent`
+- [x] Teil 1 · T1 13 · Absolute und relative Änderung → `am-ahs1-absolute-relative-aenderung-funktionswerte`
+- [x] Teil 1 · T1 14 · Wassertemperatur → `am-ahs1-wassertemperatur-mittlere-aenderungsrate-term`
+- [x] Teil 1 · T1 15 · Wert einer Stammfunktion → `am-ahs1-wert-einer-stammfunktion-aus-integral`
+- [x] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion → `am-ahs1-polynom-dritten-grades-ableitungen-aussagen`
+- [x] Teil 1 · T1 17 · Verlauf von Graphen → `am-ahs1-positiv-gekruemmte-funktionen-erkennen`
+- [x] Teil 1 · T1 18 · Baumwachstum → `am-ahs1-hoehenzunahme-integral-der-rate`
+- [x] Teil 1 · T1 19 · Wahl → `am-ahs1-wahl-prozentstreifen-saeulenhoehen`
+- [x] Teil 1 · T1 20 · Statistische Kennzahlen → `am-ahs1-kennzahlen-unbekannte-werte-datenliste`
+- [x] Teil 1 · T1 21 · Ereignis und Gegenereignis → `am-ahs1-ereignis-gegenereignis-zwei-zuege`
+- [x] Teil 1 · T1 22 · Lotterie → `am-ahs1-lotterie-restliche-zahlen-wahrscheinlichkeit`
+- [x] Teil 1 · T1 23 · Glücksspiel → `am-ahs1-gluecksspiel-einsatz-aus-erwartungswert`
+- [x] Teil 1 · T1 24 · Farbfehlsichtigkeit → `am-ahs1-binomialverteilung-terme-mehr-als-k`
 - [x] Teil 2 · T1 25 · Eier und Hühner → `am-ahs2-eier-und-huehner`
 - [x] Teil 2 · T1 26 · Gitarre → `am-ahs2-gitarre`
 - [x] Teil 2 · T1 27 · Zielscheibe → `am-ahs2-zielscheibe`
@@ -845,7 +845,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [s] Teil 1 · T1 6 · Sinuswert eines Winkels (srdp-ag-sinuswert-eines-winkels-symmetrie-einheitskreis)
 - [x] Teil 1 · T1 7 · Orangensaft → `am-ahs1-orangensaft-gewinnintervall`
 - [s] Teil 1 · T1 8 · Geschwindigkeit eines Körpers (srdp-bhs-a-geschwindigkeit-eines-koerpers-linear)
-- [s] Teil 1 · T1 9 · Lineare Funktion (srdp-fa-lineare-funktion-differenzenquotient)
+- [x] Teil 1 · T1 9 · Lineare Funktion → `am-ahs1-lineare-funktion-verschobene-argumente` (srdp-fa-lineare-funktion-differenzenquotient)
 - [x] Teil 1 · T1 10 · Potenzfunktion → `am-ahs1-potenzfunktion-exponent-aus-bedingung`
 - [x] Teil 1 · T1 11 · Indirekte Proportionalität → `am-ahs1-indirekte-proportionalitaet-formel`
 - [x] Teil 1 · T1 12 · Bakterienpopulation → `am-ahs1-bakterienpopulation-prozent-pro-minute`

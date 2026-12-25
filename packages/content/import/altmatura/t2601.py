@@ -115,7 +115,21 @@ for (a, b, c, d), xm, Gm in grid([(-0.0001, 0.2, -75, -10000), (-0.0002, 0.3, -6
 T.write(V)
 
 skip(P + '08', 'im-srdp-pool', 'srdp-bhs-a-geschwindigkeit-eines-koerpers-linear')
-skip(P + '09', 'im-srdp-pool', 'srdp-fa-lineare-funktion-differenzenquotient')
+# ---------------------------------------------------------------- 09 Lineare Funktion
+T = Alt(P + '09', 'lineare-funktion-verschobene-argumente', 'Lineare Funktion', ['typ 1', 'lineare-funktion', 'steigung', 'funktionswerte'], grade=9, diff=3)
+T.mc2('a1', 'FA 2.4', 'Gegeben ist eine lineare Funktion $f\\colon \\mathbb{R} \\to \\mathbb{R}$ mit $f(x) = a \\cdot x + b$ mit $a, b \\in \\mathbb{R} \\setminus \\{0\\}$ und $a \\neq b$.\n\n'
+      'Kreuzen Sie die beiden Aussagen an, die auf alle $x \\in \\mathbb{R}$ zutreffen.',
+      'Erhöht man das Argument um $m$, so ändert sich der Funktionswert um $m \\cdot a$.', 'Es gilt $f(x + m) = f(x) + m \\cdot a$ für jedes $m$: [[o.a1R1]] und [[o.a1R2]].')
+V = []
+for m, n, drop in grid([1, 2, 3, 4], [1, 2, 3], range(5)):
+    sh = lambda k: f'x + {k}' if k > 0 else f'x - {-k}'
+    tr = [f'$f({sh(m)}) = f(x) + {m if m > 1 else ""}{" \\cdot " if m > 1 else ""}a$', f'$f({sh(-n)}) = f(x) - {n if n > 1 else ""}{" \\cdot " if n > 1 else ""}a$']
+    fa = [f'$f({sh(-n)}) = f(x) - f({n if n > 1 else 0})$', f'$f({sh(m + 1)}) = f(x) + {m + 1} \\cdot b$', f'$f({sh(m + 1)}) = f({sh(m)}) + f(1)$',
+          f'$f({sh(m)}) = f(x) + f({m})$', f'$f({sh(-n)}) = f(x) - {n if n > 1 else ""}{" \\cdot " if n > 1 else ""}b$']
+    fa.pop(drop)
+    fa = fa[:3]
+    V.append(dict(a1R1=tr[0], a1R2=tr[1], a1F1=fa[0], a1F2=fa[1], a1F3=fa[2]))
+T.write(V)
 
 # ---------------------------------------------------------------- 10 Potenzfunktion
 T = Alt(P + '10', 'potenzfunktion-exponent-aus-bedingung', 'Potenzfunktion', ['typ 1', 'potenzfunktion', 'exponent', 'gleichung'], grade=10, diff=2)
