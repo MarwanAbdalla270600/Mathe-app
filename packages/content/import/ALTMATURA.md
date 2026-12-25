@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1602, übernommen 125
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1598, übernommen 129
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 125        | 0        | 25           | 4     |
+| AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1916,10 +1916,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Baumdiagramm
 - [ ] Teil 1 · T1 23 · Erwartungswert
 - [ ] Teil 1 · T1 24 · Würfeln
-- [ ] Teil 2 · T2 1 · Krippenstein/five fingers
-- [ ] Teil 2 · T2 2 · CO2-Gehalt der Atmosphäre
-- [ ] Teil 2 · T2 3 · Verkehrsunfälle
-- [ ] Teil 2 · T2 4 · Atmung
+- [x] Teil 2 · T2 1 · Krippenstein/five fingers → `am-ahs2-seilbahn-steigung-luftdruck`
+- [x] Teil 2 · T2 2 · CO2-Gehalt der Atmosphäre → `am-ahs2-co2-gehalt-atmosphaere`
+- [x] Teil 2 · T2 3 · Verkehrsunfälle → `am-ahs2-verkehrsunfaelle-statistik`
+- [x] Teil 2 · T2 4 · Atmung → `am-ahs2-atmung-sinusfunktion-luftstrom`
 
 ## AHS – Herbsttermin 2014
 
