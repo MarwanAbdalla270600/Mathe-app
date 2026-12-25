@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1536, übernommen 188
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 1, im-srdp-pool 26, offen 1532, übernommen 192
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 59         | 2        | 1            | 423   |
+| BHS    | B    | 485    | 63         | 2        | 1            | 419   |
 
 ## BHS – Herbsttermin 2026
 
@@ -476,11 +476,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kontrolle der Geschwindigkeit
 - [ ] Teil B · BAFEP 7 · Roborowski-Zwerghamster
 - [ ] Teil B · HAK 7 · Käseproduktion
-- [ ] Teil B · HUM 7 · Käseproduktion
+- [x] Teil B · HUM 7 · Käseproduktion → `am-bhs-b-kaeseproduktion-grenzkosten-gewinn`
 - [ ] Teil B · HTL 7 · Wasserski-Wettbewerb
 - [ ] Teil B · BAFEP 8 · Regenschirm
 - [ ] Teil B · HAK 8 · Kredit und Sparbuch
-- [ ] Teil B · HUM 8 · Kredit und Sparbuch
+- [x] Teil B · HUM 8 · Kredit und Sparbuch → `am-bhs-b-kredit-sparbuch-raten-abhebungen`
 - [ ] Teil B · HTL 8 · Straßenbahn
 - [ ] Teil B · BAFEP 9 · Straßenbahn
 - [ ] Teil B · HAK 9 · Kfz-Bestand
@@ -507,8 +507,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 7 · Ausstellungshalle
 - [ ] Teil B · BAFEP 8 · Brücken zwischen Gebäuden
 - [ ] Teil B · HAK 8 · Zeitschriften
-- [ ] Teil B · HUM 8 · Zeitschriften
-- [ ] Teil B · HTL 8 · Brücken zwischen Gebäuden
+- [x] Teil B · HUM 8 · Zeitschriften → `am-bhs-b-zeitschriften-kostenfunktion-kruemmung`
+- [x] Teil B · HTL 8 · Brücken zwischen Gebäuden → `am-bhs-b-bruecken-stuetzen-parabelbogen`
 - [ ] Teil B · HTL 8 · Champagner
 - [ ] Teil B · BAFEP 9 · Internet
 
