@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1607, übernommen 120
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1602, übernommen 125
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 120        | 0        | 25           | 9     |
+| AHS    | 2    | 155    | 125        | 0        | 25           | 4     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1947,11 +1947,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Binomialkoeffizient
 - [ ] Teil 1 · T1 23 · Binomialverteilung
 - [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
-- [ ] Teil 2 · T2 1 · Länderporträt Gambia
-- [ ] Teil 2 · T2 2 · Kosten und Erlös
-- [ ] Teil 2 · T2 3 · Bakterienkultur
-- [ ] Teil 2 · T2 4 · Baumwachstum
-- [ ] Teil 2 · T2 5 · Lottozahlen
+- [x] Teil 2 · T2 1 · Länderporträt Gambia → `am-ahs2-gambia-bevoelkerungsentwicklung`
+- [x] Teil 2 · T2 2 · Kosten und Erlös → `am-ahs2-kosten-erloes-gewinnschwellen`
+- [x] Teil 2 · T2 3 · Bakterienkultur → `am-ahs2-bakterienkultur-petrischale`
+- [x] Teil 2 · T2 4 · Baumwachstum → `am-ahs2-baumwachstum-wachstumsgeschwindigkeit`
+- [x] Teil 2 · T2 5 · Lottozahlen → `am-ahs2-lottozahlen-gesetz-grosse-zahlen`
 
 ## AHS – Haupttermin 2014
 
