@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1582, übernommen 144
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1576, übernommen 150
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 15         | 0        | 1            | 469   |
+| BHS    | B    | 485    | 21         | 0        | 1            | 463   |
 
 ## BHS – Herbsttermin 2026
 
@@ -689,17 +689,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Hausbau
 - [ ] Teil B · BAFEP 6 · Fairtrade
 - [ ] Teil B · HAK 6 · Fairtrade
-- [ ] Teil B · HUM 6 · Fairtrade
+- [x] Teil B · HUM 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
 - [ ] Teil B · HTL 6 · Flugbahnen
 - [ ] Teil B · BAFEP 7 · Snowboard
 - [ ] Teil B · HAK 7 · Druckmaschine
-- [ ] Teil B · HUM 7 · Fruchtsäfte
-- [ ] Teil B · HTL 7 · Seile
-- [ ] Teil B · HTL 7 · Widerstände
+- [x] Teil B · HUM 7 · Fruchtsäfte → `am-bhs-b-fruchtsaefte-lineare-optimierung`
+- [x] Teil B · HTL 7 · Seile → `am-bhs-b-seile-kettenlinie-kraefte`
+- [x] Teil B · HTL 7 · Widerstände → `am-bhs-b-widerstaende-normalverteilung-komplex`
 - [ ] Teil B · BAFEP 8 · Silvesterlauf
 - [ ] Teil B · HAK 8 · Kunst und Kaffee
-- [ ] Teil B · HUM 8 · Kunst und Kaffee
-- [ ] Teil B · HTL 8 · Snowboard
+- [x] Teil B · HUM 8 · Kunst und Kaffee → `am-bhs-b-kunst-und-kaffee-erloes-gewinn`
+- [x] Teil B · HTL 8 · Snowboard → `am-bhs-b-snowboard-polynom-gewinn`
 - [ ] Teil B · HTL 8 · Kalt – warm
 - [ ] Teil B · BAFEP 9 · Bienenwaben
 
