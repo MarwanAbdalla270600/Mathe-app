@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 62, offen 1305, übernommen 342
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 78, offen 1281, übernommen 350
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 84         | 0        | 36           | 792   |
+| AHS    | 1    | 912    | 92         | 0        | 52           | 768   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -961,30 +961,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2024
 
-- [ ] Teil 1 · T1 1 · Zahlenmengen
-- [ ] Teil 1 · T1 2 · Kasten kippen
-- [ ] Teil 1 · T1 3 · Vektoren im Drehzylinder
-- [ ] Teil 1 · T1 4 · Koordinaten zweier Punkte
-- [ ] Teil 1 · T1 5 · Geradengleichungen
-- [ ] Teil 1 · T1 6 · Hochstein
-- [ ] Teil 1 · T1 7 · Leistung von Windkraftanlagen
-- [ ] Teil 1 · T1 8 · Eigenschaften von Funktionen
-- [ ] Teil 1 · T1 9 · Eigenschaften linearer Funktionen
-- [ ] Teil 1 · T1 10 · Nullstellen und Extremstellen von Polynomfunktionen
-- [ ] Teil 1 · T1 11 · Anzahl an Brutpaaren
-- [ ] Teil 1 · T1 12 · Parameter einer Winkelfunktion
-- [ ] Teil 1 · T1 13 · Kontostand
-- [ ] Teil 1 · T1 14 · Differenzenquotient
-- [ ] Teil 1 · T1 15 · Differenzieren
-- [ ] Teil 1 · T1 16 · Ableitungsfunktion und Stammfunktion
-- [ ] Teil 1 · T1 17 · Ableitungsfunktion
-- [ ] Teil 1 · T1 18 · Zeichnen eines Funktionsgraphen
-- [ ] Teil 1 · T1 19 · Produktbeurteilung
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Pizzatemperatur
-- [ ] Teil 1 · T1 22 · Lieblingslied
-- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
-- [ ] Teil 1 · T1 24 · Medikament
+- [x] Teil 1 · T1 1 · Zahlenmengen → `am-ahs1-zahlenmengen-intervalle-reell-rational`
+- [x] Teil 1 · T1 2 · Kasten kippen → `am-ahs1-kasten-kippen-maximale-hoehe-term`
+- [x] Teil 1 · T1 3 · Vektoren im Drehzylinder → `am-ahs1-vektor-drehzylinder-punkte-mantel`
+- [s] Teil 1 · T1 4 · Koordinaten zweier Punkte (srdp-ag-koordinaten-zweier-punkte-aus-vektor)
+- [x] Teil 1 · T1 5 · Geradengleichungen → `am-ahs1-identische-geraden-punkt-richtungsvektor`
+- [s] Teil 1 · T1 6 · Hochstein (srdp-ag-hochstein-steigungswinkel)
+- [x] Teil 1 · T1 7 · Leistung von Windkraftanlagen → `am-ahs1-windkraft-leistung-formel-faktoren`
+- [x] Teil 1 · T1 8 · Eigenschaften von Funktionen → `am-ahs1-funktionstypen-f-von-x-plus-h-zuordnen`
+- [s] Teil 1 · T1 9 · Eigenschaften linearer Funktionen (srdp-fa-eigenschaften-linearer-funktionen-steigungsvergleich)
+- [s] Teil 1 · T1 10 · Nullstellen und Extremstellen von Polynomfunktionen (srdp-fa-nullstellen-extremstellen-moeglich)
+- [s] Teil 1 · T1 11 · Anzahl an Brutpaaren (srdp-fa-brutpaare-verdopplungszeit)
+- [s] Teil 1 · T1 12 · Parameter einer Winkelfunktion (srdp-fa-parameter-einer-winkelfunktion-lueckentext)
+- [s] Teil 1 · T1 13 · Kontostand (srdp-an-kontostand-prozentuelle-abnahme)
+- [s] Teil 1 · T1 14 · Differenzenquotient (srdp-an-differenzenquotient-punkt-q)
+- [s] Teil 1 · T1 15 · Differenzieren (srdp-an-differenzieren-summenregel)
+- [x] Teil 1 · T1 16 · Ableitungsfunktion und Stammfunktion → `am-ahs1-funktion-ableitung-stammfunktion-zuordnen`
+- [s] Teil 1 · T1 17 · Ableitungsfunktion (srdp-an-ableitungsfunktion-vierten-grades-sattelpunkt)
+- [s] Teil 1 · T1 18 · Zeichnen eines Funktionsgraphen (srdp-an-integral-abschnittsweise-linear-ergaenzen)
+- [x] Teil 1 · T1 19 · Produktbeurteilung → `am-ahs1-produktbeurteilung-anteile-zweier-tabellen`
+- [s] Teil 1 · T1 20 · Statistische Kennzahlen (srdp-ws-kennzahlen-terme-zuordnen)
+- [s] Teil 1 · T1 21 · Pizzatemperatur (srdp-ws-temperaturen-boxplot-kennzahlen)
+- [s] Teil 1 · T1 22 · Lieblingslied (srdp-ws-lieblingslied)
+- [s] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung (srdp-ws-wahrscheinlichkeitsverteilung-summe-ungleich-eins)
+- [s] Teil 1 · T1 24 · Medikament (srdp-ws-medikament-ereignis-beschreiben)
 - [s] Teil 2 · T1 25 · Heizen mit Erdgas (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [s] Teil 2 · T1 26 · E-Bikes (E-Bikes: srdp-bhs-a-e-bikes-umsatz-verdopplung und srdp-bhs-a-e-bikes-wegdifferenz-stammfunktion)
 - [s] Teil 2 · T1 27 · Bauernhöfe in Österreich (Bauernhöfe: Geflügel-e-Funktion, Rinder-Gleichungssystem und Stall-Trapez als SRDP-Aufgaben)
