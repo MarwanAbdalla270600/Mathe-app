@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1446, übernommen 238
+**Gesamt:** 1753 Einträge – dublette 40, grafikgebunden 3, im-srdp-pool 26, offen 1442, übernommen 242
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 109        | 40       | 1            | 333   |
+| BHS    | B    | 485    | 113        | 40       | 1            | 329   |
 
 ## BHS – Herbsttermin 2026
 
@@ -31,7 +31,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 8 · Bushaltestelle → `am-bhs-b-bushaltestelle-kreissektor-bremsvorgang`
 - [x] Teil B · HTL 8 · Induktion → `am-bhs-b-induktion-leiterschleife-sinus-kreuzprodukt`
 - [ ] Teil B · BAFEP 9 · Hallgrímskirkja
-- [ ] Teil B · HAK 9 · Fußball-Sammelkarten
+- [x] Teil B · HAK 9 · Fußball-Sammelkarten → `am-bhs-b-sammelkarten-wahrscheinlichkeit-kostenvektor`
 - [x] Teil B · HUM 9 · Veranstaltungen → `am-bhs-b-veranstaltungen-lineare-optimierung`
 - [x] Teil B · HTL 9 · Dosenspitzer → `am-bhs-b-dosenspitzer-hyperbel-verschiebung-gewinn`
 - [x] Teil B · HTL 9 · Küchengeräte → `am-bhs-b-kuechengeraete-wurzelfunktion-rotation-dgl`
@@ -101,7 +101,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 8 · Liegestuhl
 - [ ] Teil B · HTL 8 · Federelemente
 - [ ] Teil B · BAFEP 9 · Städtebausimulation
-- [ ] Teil B · HAK 9 · Mehl
+- [x] Teil B · HAK 9 · Mehl → `am-bhs-b-mehl-verflechtungsmatrix-backsets`
 - [ ] Teil B · HUM 9 · Elektroautos
 - [ ] Teil B · HTL 9 · Die Brücke von Millau
 
@@ -146,7 +146,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 8 · Zaha Hadid
 - [ ] Teil B · HTL 8 · Kran
 - [ ] Teil B · BAFEP 9 · Heißer Draht
-- [ ] Teil B · HAK 9 · Strategische Überlegungen
+- [x] Teil B · HAK 9 · Strategische Überlegungen → `am-bhs-b-strategie-kapitalwertkurve-spam-bayes`
 - [ ] Teil B · HUM 9 · Lebensmittelautomaten
 - [ ] Teil B · HTL 9 · Trinkflasche
 - [ ] Teil B · HTL 9 · Forstwirtschaft
@@ -192,7 +192,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 8 · Spargel
 - [x] Teil B · HTL 8 · Backofen → `am-bhs-b-backofen-kerntemperatur-abkuehlung-dgl`
 - [ ] Teil B · BAFEP 9 · Vektorrennen
-- [ ] Teil B · HAK 9 · Beton
+- [x] Teil B · HAK 9 · Beton → `am-bhs-b-beton-rohstoffbedarf-kapitalwert`
 - [ ] Teil B · HUM 9 · IT-Ausstattung
 - [ ] Teil B · HTL 9 · Elektrofahrrad
 - [x] Teil B · HTL 9 · Dreibein → `am-bhs-b-dreibein-vektoren-rotation-abkuehlung`
