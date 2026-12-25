@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1490, übernommen 230
+**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1482, übernommen 238
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 101        | 4        | 1            | 377   |
+| BHS    | B    | 485    | 109        | 4        | 1            | 369   |
 
 ## BHS – Herbsttermin 2026
 
@@ -23,18 +23,18 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bologna
 - [ ] Teil B · BAFEP 7 · Billard
 - [ ] Teil B · HAK 7 · Sparbücher
-- [ ] Teil B · HUM 7 · Sparbücher
-- [ ] Teil B · HTL 7 · Stahl
+- [x] Teil B · HUM 7 · Sparbücher → `am-bhs-b-sparbuecher-rente-zinssatz-zeitachse`
+- [x] Teil B · HTL 7 · Stahl → `am-bhs-b-stahl-regression-vektoren-streubereich`
 - [ ] Teil B · BAFEP 8 · Stadtbibliothek
 - [ ] Teil B · HAK 8 · Autolacke
-- [ ] Teil B · HUM 8 · Autolacke
-- [ ] Teil B · HTL 8 · Bushaltestelle
-- [ ] Teil B · HTL 8 · Induktion
+- [x] Teil B · HUM 8 · Autolacke → `am-bhs-b-autolacke-preisfunktion-gewinnfunktion`
+- [x] Teil B · HTL 8 · Bushaltestelle → `am-bhs-b-bushaltestelle-kreissektor-bremsvorgang`
+- [x] Teil B · HTL 8 · Induktion → `am-bhs-b-induktion-leiterschleife-sinus-kreuzprodukt`
 - [ ] Teil B · BAFEP 9 · Hallgrímskirkja
 - [ ] Teil B · HAK 9 · Fußball-Sammelkarten
-- [ ] Teil B · HUM 9 · Veranstaltungen
-- [ ] Teil B · HTL 9 · Dosenspitzer
-- [ ] Teil B · HTL 9 · Küchengeräte
+- [x] Teil B · HUM 9 · Veranstaltungen → `am-bhs-b-veranstaltungen-lineare-optimierung`
+- [x] Teil B · HTL 9 · Dosenspitzer → `am-bhs-b-dosenspitzer-hyperbel-verschiebung-gewinn`
+- [x] Teil B · HTL 9 · Küchengeräte → `am-bhs-b-kuechengeraete-wurzelfunktion-rotation-dgl`
 
 ## BHS – Haupttermin 2026
 
