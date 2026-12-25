@@ -1,0 +1,963 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-ahs2-reaktionstest-statistik
+version: 1
+status: review
+title: 'Reaktionstest: Kennzahlen und Binomialverteilung'
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 3
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2015-pt3
+  - typ 2
+  - mittelwert
+  - standardabweichung
+  - median
+  - boxplot
+  - binomialverteilung
+topics:
+  - Statistik
+  - Binomialverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}05',
+          'k': 1,
+          'P': '0{,}2642',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}2642$",
+          'c2B': "$\\approx 0{,}7358$",
+          'c2C': "$\\approx 0{,}6415$",
+          'c2D': "$\\approx 0{,}1887$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}2',
+          'k': 3,
+          'P': '0{,}5886',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5886$",
+          'c2B': "$\\approx 0{,}4114$",
+          'c2C': "$\\approx 0{,}7939$",
+          'c2D': "$\\approx 0{,}2182$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}2',
+          'k': 2,
+          'P': '0{,}7939',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}7939$",
+          'c2B': "$\\approx 0{,}2061$",
+          'c2C': "$\\approx 0{,}9308$",
+          'c2D': "$\\approx 0{,}2054$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}25',
+          'k': 4,
+          'P': '0{,}5852',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5852$",
+          'c2B': "$\\approx 0{,}4148$",
+          'c2C': "$\\approx 0{,}7748$",
+          'c2D': "$\\approx 0{,}2023$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}15',
+          'k': 2,
+          'P': '0{,}5951',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5951$",
+          'c2B': "$\\approx 0{,}4049$",
+          'c2C': "$\\approx 0{,}8244$",
+          'c2D': "$\\approx 0{,}2428$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}15',
+          'k': 3,
+          'P': '0{,}3523',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}3523$",
+          'c2B': "$\\approx 0{,}6477$",
+          'c2C': "$\\approx 0{,}5951$",
+          'c2D': "$\\approx 0{,}1821$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}2',
+          'k': 3,
+          'P': '0{,}5886',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5886$",
+          'c2B': "$\\approx 0{,}4114$",
+          'c2C': "$\\approx 0{,}7939$",
+          'c2D': "$\\approx 0{,}2182$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}1',
+          'k': 2,
+          'P': '0{,}3231',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}3231$",
+          'c2B': "$\\approx 0{,}6769$",
+          'c2C': "$\\approx 0{,}6083$",
+          'c2D': "$\\approx 0{,}1901$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}15',
+          'k': 2,
+          'P': '0{,}5951',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5951$",
+          'c2B': "$\\approx 0{,}4049$",
+          'c2C': "$\\approx 0{,}8244$",
+          'c2D': "$\\approx 0{,}2428$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}15',
+          'k': 3,
+          'P': '0{,}3523',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}3523$",
+          'c2B': "$\\approx 0{,}6477$",
+          'c2C': "$\\approx 0{,}5951$",
+          'c2D': "$\\approx 0{,}1821$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}2',
+          'k': 3,
+          'P': '0{,}5886',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5886$",
+          'c2B': "$\\approx 0{,}4114$",
+          'c2C': "$\\approx 0{,}7939$",
+          'c2D': "$\\approx 0{,}2182$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}1',
+          'k': 1,
+          'P': '0{,}6083',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}6083$",
+          'c2B': "$\\approx 0{,}3917$",
+          'c2C': "$\\approx 0{,}8784$",
+          'c2D': "$\\approx 0{,}2852$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}1',
+          'k': 2,
+          'P': '0{,}3231',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}3231$",
+          'c2B': "$\\approx 0{,}6769$",
+          'c2C': "$\\approx 0{,}6083$",
+          'c2D': "$\\approx 0{,}1901$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}15',
+          'k': 3,
+          'P': '0{,}3523',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}3523$",
+          'c2B': "$\\approx 0{,}6477$",
+          'c2C': "$\\approx 0{,}5951$",
+          'c2D': "$\\approx 0{,}1821$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}05',
+          'k': 1,
+          'P': '0{,}2642',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}2642$",
+          'c2B': "$\\approx 0{,}7358$",
+          'c2C': "$\\approx 0{,}6415$",
+          'c2D': "$\\approx 0{,}1887$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}05',
+          'k': 1,
+          'P': '0{,}2642',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}2642$",
+          'c2B': "$\\approx 0{,}7358$",
+          'c2C': "$\\approx 0{,}6415$",
+          'c2D': "$\\approx 0{,}1887$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}25',
+          'k': 4,
+          'P': '0{,}5852',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5852$",
+          'c2B': "$\\approx 0{,}4148$",
+          'c2C': "$\\approx 0{,}7748$",
+          'c2D': "$\\approx 0{,}2023$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}2',
+          'k': 2,
+          'P': '0{,}7939',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}7939$",
+          'c2B': "$\\approx 0{,}2061$",
+          'c2C': "$\\approx 0{,}9308$",
+          'c2D': "$\\approx 0{,}2054$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}1',
+          'k': 1,
+          'P': '0{,}6083',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}6083$",
+          'c2B': "$\\approx 0{,}3917$",
+          'c2C': "$\\approx 0{,}8784$",
+          'c2D': "$\\approx 0{,}2852$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}1',
+          'k': 1,
+          'P': '0{,}6083',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}6083$",
+          'c2B': "$\\approx 0{,}3917$",
+          'c2C': "$\\approx 0{,}8784$",
+          'c2D': "$\\approx 0{,}2852$",
+        }
+      - {
+          'ts': '$25{,}2$ | $24{,}8$ | $26{,}1$ | $37{,}5$ | $25$ | $24{,}6$ | $25{,}5$ | $36{,}2$ | $25{,}3$ | $24{,}8$',
+          'm': '27{,}5',
+          's': '4{,}7',
+          'out': '$36{,}2$, $37{,}5$',
+          'p': '0{,}2',
+          'k': 2,
+          'P': '0{,}7939',
+          'a1A': "$\\bar t = 27{,}5$ s, $s_t \\approx 4{,}7$ s",
+          'a1B': "$\\bar t = 25{,}25$ s, $s_t \\approx 4{,}7$ s",
+          'a1C': "$\\bar t = 27{,}5$ s, $s_t \\approx 22{,}1$ s",
+          'a1D': "$\\bar t = 27{,}5$ s, $s_t \\approx 12{,}9$ s",
+          'a2A': '$t_{11} = 25{,}9$, $t_{12} = 29{,}1$',
+          'a2B': '$t_{11} = 18{,}1$, $t_{12} = 36{,}9$',
+          'a2C': '$t_{11} = 27{,}5$, $t_{12} = 29{,}1$',
+          'a2D': '$t_{11} = 29{,}1$, $t_{12} = 30{,}7$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}7939$",
+          'c2B': "$\\approx 0{,}2061$",
+          'c2C': "$\\approx 0{,}9308$",
+          'c2D': "$\\approx 0{,}2054$",
+        }
+      - {
+          'ts': '$22{,}3$ | $24{,}6$ | $21{,}8$ | $23{,}5$ | $32{,}8$ | $21{,}7$ | $22{,}6$ | $22{,}8$ | $35{,}4$ | $22{,}5$',
+          'm': '25',
+          's': '4{,}65',
+          'out': '$32{,}8$, $35{,}4$',
+          'p': '0{,}15',
+          'k': 2,
+          'P': '0{,}5951',
+          'a1A': "$\\bar t = 25$ s, $s_t \\approx 4{,}65$ s",
+          'a1B': "$\\bar t = 22{,}7$ s, $s_t \\approx 4{,}65$ s",
+          'a1C': "$\\bar t = 25$ s, $s_t \\approx 21{,}67$ s",
+          'a1D': "$\\bar t = 25$ s, $s_t \\approx 13{,}7$ s",
+          'a2A': '$t_{11} = 23{,}4$, $t_{12} = 26{,}6$',
+          'a2B': '$t_{11} = 15{,}69$, $t_{12} = 34{,}31$',
+          'a2C': '$t_{11} = 25$, $t_{12} = 26{,}6$',
+          'a2D': '$t_{11} = 26{,}6$, $t_{12} = 28{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5951$",
+          'c2B': "$\\approx 0{,}4049$",
+          'c2C': "$\\approx 0{,}8244$",
+          'c2D': "$\\approx 0{,}2428$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}25',
+          'k': 4,
+          'P': '0{,}5852',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}5852$",
+          'c2B': "$\\approx 0{,}4148$",
+          'c2C': "$\\approx 0{,}7748$",
+          'c2D': "$\\approx 0{,}2023$",
+        }
+      - {
+          'ts': '$20{,}1$ | $21{,}4$ | $30{,}2$ | $20{,}8$ | $21{,}9$ | $20{,}5$ | $33{,}6$ | $21{,}2$ | $20{,}9$ | $21{,}4$',
+          'm': '23{,}2',
+          's': '4{,}44',
+          'out': '$30{,}2$, $33{,}6$',
+          'p': '0{,}1',
+          'k': 2,
+          'P': '0{,}3231',
+          'a1A': "$\\bar t = 23{,}2$ s, $s_t \\approx 4{,}44$ s",
+          'a1B': "$\\bar t = 21{,}3$ s, $s_t \\approx 4{,}44$ s",
+          'a1C': "$\\bar t = 23{,}2$ s, $s_t \\approx 19{,}73$ s",
+          'a1D': "$\\bar t = 23{,}2$ s, $s_t \\approx 13{,}5$ s",
+          'a2A': '$t_{11} = 21{,}7$, $t_{12} = 24{,}7$',
+          'a2B': '$t_{11} = 14{,}32$, $t_{12} = 32{,}08$',
+          'a2C': '$t_{11} = 23{,}2$, $t_{12} = 24{,}7$',
+          'a2D': '$t_{11} = 24{,}7$, $t_{12} = 26{,}2$',
+          'b1A': 'Ausreißer verzerren das Mittel; besser der Median',
+          'b1B': 'Das Mittel ist immer zu klein; besser das Maximum',
+          'b1C': 'Die Daten sind symmetrisch; besser der Modus',
+          'b1D': 'Es gibt zu wenige Daten; besser die Spannweite',
+          'b2A': 'Nein, es können mehr Werte genau $22{,}4$ s betragen.',
+          'b2B': 'Ja, ein Viertel von 500 ist 125.',
+          'b2C': 'Ja, das 1. Quartil teilt die Daten immer genau im Verhältnis $1 : 3$.',
+          'b2D': 'Nein, es sind höchstens 100 Werte.',
+          'c1A': 'nur richtig/falsch, gleiche Fehlerwahrscheinlichkeit, Unabhängigkeit',
+          'c1B': 'gleiche Reaktionszeit bei allen Mustern',
+          'c1C': 'genau ein Fehler pro Durchgang',
+          'c1D': 'normalverteilte Reaktionszeiten',
+          'c2A': "$\\approx 0{,}3231$",
+          'c2B': "$\\approx 0{,}6769$",
+          'c2C': "$\\approx 0{,}6083$",
+          'c2D': "$\\approx 0{,}1901$",
+        }
+context: |-
+  Bei einem Reaktionstest werden 20 Muster gezeigt; protokolliert werden die Gesamtzeit $t$ (in s) und die Anzahl $f$ der Fehler. Zehn Durchgänge einer Person:
+
+  | Nr. | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | $t$ | [[o.ts]] |
+  | $f$ | 3 | 2 | 3 | 1 | 5 | 4 | 3 | 2 | 3 | 1 |
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Wie groß sind das arithmetische Mittel $\bar t$ und die Standardabweichung $s_t$ der zehn Zeiten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Standardabweichung: Wurzel aus der mittleren quadratischen Abweichung.'
+    solution: |-
+      $\bar t = [[o.m]]$ s, $s_t \approx [[o.s]]$ s
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - WS 1.3
+    prompt: |-
+      Zwei weitere Zeiten $t_{11} \neq t_{12}$ sollen das Mittel nicht ändern und die Standardabweichung verkleinern. Welche Wahl erfüllt das?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Symmetrisch um $\bar t$, näher als $s_t$.'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - WS 1.3
+    prompt: |-
+      Warum beschreibt das arithmetische Mittel diese Daten nicht optimal, und welches Zentralmaß ist besser?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gibt es Ausreißer?'
+    solution: |-
+      Die Ausreißer [[o.out]] verzerren das Mittel nach oben; der Median ist robuster.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - WS 1.3
+    prompt: |-
+      Für 500 Reaktionszeiten ist das 1. Quartil $22{,}4$ s. Ist „Höchstens 125 Zeiten betragen höchstens $22{,}4$ s“ jedenfalls korrekt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Was ist, wenn mehrere Werte genau $22{,}4$ s betragen?'
+    solution: |-
+      Nein: Es können mehr als 125 Werte genau $22{,}4$ s betragen; das Quartil schließt das nicht aus.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - WS 3.2
+    prompt: |-
+      Unter welchen Voraussetzungen ist die Anzahl $H$ der Fehler in einem Durchgang binomialverteilt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Bernoulli-Kette.'
+    solution: |-
+      Jede der 20 Reaktionen ist richtig oder falsch, die Fehlerwahrscheinlichkeit ist bei jedem Muster gleich, und die Reaktionen sind unabhängig.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c2
+    label: c2
+    competences:
+      - WS 3.2
+    prompt: |-
+      Wie groß ist $P(H > [[o.k]])$ bei einer Fehlerwahrscheinlichkeit $p = [[o.p]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c2A]]' }
+        - { id: B, text: '[[o.c2B]]' }
+        - { id: C, text: '[[o.c2C]]' }
+        - { id: D, text: '[[o.c2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$1 - P(H \le [[o.k]])$ mit $n = 20$.'
+    solution: |-
+      $P(H > [[o.k]]) \approx [[o.P]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Wintertermin 2015, Aufgabe 4 „Reaktionstest“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
