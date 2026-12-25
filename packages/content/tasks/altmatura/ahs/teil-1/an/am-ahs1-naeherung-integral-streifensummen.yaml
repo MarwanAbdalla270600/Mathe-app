@@ -1,0 +1,707 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-naeherung-integral-streifensummen
+version: 1
+status: review
+title: 'Näherung eines bestimmten Integrals'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2026-pt1
+  - typ 1
+  - bestimmtes-integral
+  - untersumme
+  - obersumme
+  - monotonie
+topics:
+  - Kurvendiskussion
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "3 \\cdot (f(0) + f(3))",
+          'A2': "1{,}5 \\cdot (f(0) + f(1{,}5) + f(3) + f(4{,}5))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "1 \\cdot (f(0) + f(1))",
+          'A2': "0{,}5 \\cdot (f(0) + f(0{,}5) + f(1) + f(1{,}5))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': 'f(2) + f(3) + f(4) + f(5)',
+          'A2': "2 \\cdot (f(2) + f(4))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': 'f(2) + f(3) + f(4) + f(5)',
+          'A2': "2 \\cdot (f(3) + f(5))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "2 \\cdot (f(1) + f(3))",
+          'A2': 'f(1) + f(2) + f(3) + f(4)',
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "2 \\cdot (f(1) + f(3))",
+          'A2': 'f(1) + f(2) + f(3) + f(4)',
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "0{,}5 \\cdot (f(0{,}5) + f(1) + f(1{,}5) + f(2))",
+          'A2': "1 \\cdot (f(1) + f(2))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "2 \\cdot (f(2) + f(4))",
+          'A2': 'f(1) + f(2) + f(3) + f(4)',
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': 'f(2) + f(3) + f(4) + f(5)',
+          'A2': "2 \\cdot (f(2) + f(4))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "1{,}5 \\cdot (f(1{,}5) + f(3) + f(4{,}5) + f(6))",
+          'A2': "3 \\cdot (f(3) + f(6))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "2 \\cdot (f(3) + f(5))",
+          'A2': 'f(2) + f(3) + f(4) + f(5)',
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "3 \\cdot (f(0) + f(3))",
+          'A2': "1{,}5 \\cdot (f(0) + f(1{,}5) + f(3) + f(4{,}5))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': 'f(1) + f(2) + f(3) + f(4)',
+          'A2': "2 \\cdot (f(2) + f(4))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': 'f(3) + f(4) + f(5) + f(6)',
+          'A2': "2 \\cdot (f(4) + f(6))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': 'f(2) + f(3) + f(4) + f(5)',
+          'A2': "2 \\cdot (f(3) + f(5))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "1{,}5 \\cdot (f(1{,}5) + f(3) + f(4{,}5) + f(6))",
+          'A2': "3 \\cdot (f(3) + f(6))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "1{,}5 \\cdot (f(0) + f(1{,}5) + f(3) + f(4{,}5))",
+          'A2': "3 \\cdot (f(0) + f(3))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "1 \\cdot (f(1) + f(2))",
+          'A2': "0{,}5 \\cdot (f(0{,}5) + f(1) + f(1{,}5) + f(2))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': 'f(0) + f(1) + f(2) + f(3)',
+          'A2': "2 \\cdot (f(0) + f(2))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': 'f(0) + f(1) + f(2) + f(3)',
+          'A2': "2 \\cdot (f(0) + f(2))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "1 \\cdot (f(0) + f(1))",
+          'A2': "0{,}5 \\cdot (f(0) + f(0{,}5) + f(1) + f(1{,}5))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "1 \\cdot (f(1) + f(2))",
+          'A2': "0{,}5 \\cdot (f(0{,}5) + f(1) + f(1{,}5) + f(2))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "0{,}5 \\cdot (f(0) + f(0{,}5) + f(1) + f(1{,}5))",
+          'A2': "1 \\cdot (f(0) + f(1))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': 'f(1) + f(2) + f(3) + f(4)',
+          'A2': "2 \\cdot (f(2) + f(4))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "1{,}5 \\cdot (f(0) + f(1{,}5) + f(3) + f(4{,}5))",
+          'A2': "3 \\cdot (f(0) + f(3))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "3 \\cdot (f(3) + f(6))",
+          'A2': "1{,}5 \\cdot (f(1{,}5) + f(3) + f(4{,}5) + f(6))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "2 \\cdot (f(3) + f(5))",
+          'A2': 'f(2) + f(3) + f(4) + f(5)',
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "2 \\cdot (f(2) + f(4))",
+          'A2': 'f(1) + f(2) + f(3) + f(4)',
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': 'f(1) + f(2) + f(3) + f(4)',
+          'A2': "2 \\cdot (f(1) + f(3))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "2 \\cdot (f(2) + f(4))",
+          'A2': 'f(2) + f(3) + f(4) + f(5)',
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "2 \\cdot (f(4) + f(6))",
+          'A2': 'f(3) + f(4) + f(5) + f(6)',
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "2 \\cdot (f(0) + f(2))",
+          'A2': 'f(0) + f(1) + f(2) + f(3)',
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "0{,}5 \\cdot (f(0) + f(0{,}5) + f(1) + f(1{,}5))",
+          'A2': "1 \\cdot (f(0) + f(1))",
+          'rand': 'linken',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': "2 \\cdot (f(4) + f(6))",
+          'A2': 'f(3) + f(4) + f(5) + f(6)',
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 2,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "0{,}5 \\cdot (f(0{,}5) + f(1) + f(1{,}5) + f(2))",
+          'A2': "1 \\cdot (f(1) + f(2))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A < A_1$',
+          'a1g2b': '$A = A_1$',
+          'a1g2c': '$A > A_1$',
+        }
+      - {
+          'u': 1,
+          'o': 5,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': 'f(1) + f(2) + f(3) + f(4)',
+          'A2': "2 \\cdot (f(1) + f(3))",
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "2 \\cdot (f(2) + f(4))",
+          'A2': 'f(2) + f(3) + f(4) + f(5)',
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+      - {
+          'u': 0,
+          'o': 6,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "3 \\cdot (f(3) + f(6))",
+          'A2': "1{,}5 \\cdot (f(1{,}5) + f(3) + f(4{,}5) + f(6))",
+          'rand': 'rechten',
+          'art': 'Obersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A < A_2$',
+          'a1g2b': '$A = A_2$',
+          'a1g2c': '$A > A_2$',
+        }
+      - {
+          'u': 2,
+          'o': 6,
+          'mono': 'fallend',
+          'mono2': 'fallende',
+          'A1': 'f(3) + f(4) + f(5) + f(6)',
+          'A2': "2 \\cdot (f(4) + f(6))",
+          'rand': 'rechten',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 > A_2$',
+          'a1g1b': '$A_1 < A_2$',
+          'a1g1c': '$A_1 = A_2$',
+          'a1g2a': '$A > A_1$',
+          'a1g2b': '$A < A_1$',
+          'a1g2c': '$A = A_1$',
+        }
+      - {
+          'u': 0,
+          'o': 4,
+          'mono': 'steigend',
+          'mono2': 'steigende',
+          'A1': "2 \\cdot (f(0) + f(2))",
+          'A2': 'f(0) + f(1) + f(2) + f(3)',
+          'rand': 'linken',
+          'art': 'Untersumme',
+          'a1g1a': '$A_1 < A_2$',
+          'a1g1b': '$A_1 = A_2$',
+          'a1g1c': '$A_1 > A_2$',
+          'a1g2a': '$A > A_2$',
+          'a1g2b': '$A < A_2$',
+          'a1g2c': '$A = A_2$',
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - AN 4.1
+    prompt: |-
+      Die Polynomfunktion $f\colon \mathbb{R} \to \mathbb{R}_0^+$ ist auf dem Intervall $\lbrack [[o.u]]; [[o.o]] \rbrack$ streng monoton [[o.mono]]. Es gilt:
+
+      $A = \int_{[[o.u]]}^{[[o.o]]} f(x) \, \mathrm{d}x$, $\quad A_1 = [[o.A1]]$, $\quad A_2 = [[o.A2]]$
+
+      Ergänzen Sie die Textlücken so, dass eine richtige Aussage entsteht. Es ist **(1)** und **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.a1g1a]]' }
+            - { id: b, text: '[[o.a1g1b]]' }
+            - { id: c, text: '[[o.a1g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.a1g2a]]' }
+            - { id: b, text: '[[o.a1g2b]]' }
+            - { id: c, text: '[[o.a1g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - 'Beide Summen sind Rechteckssummen; die Funktionswerte werden am [[o.rand]] Rand der Streifen genommen. Je schmäler die Streifen, desto genauer die Näherung.'
+    solution: |-
+      Für eine [[o.mono2]] Funktion liefern Rechtecke mit Höhe am [[o.rand]] Rand eine [[o.art]]; feinere Streifen sind näher an $A$. Also [[o.a1g1a]] und [[o.a1g2a]].
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Haupttermin 2026, Aufgabe 17 „Näherung eines bestimmten Integrals“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

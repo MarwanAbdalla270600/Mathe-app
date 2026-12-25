@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 26, offen 1425, übernommen 258
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 37, offen 1401, übernommen 271
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
+| AHS    | 1    | 912    | 13         | 0        | 11           | 888   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -837,30 +837,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2026
 
-- [ ] Teil 1 · T1 1 · Zahlen und deren Eigenschaften
-- [ ] Teil 1 · T1 2 · Punkt auf einer Geraden
-- [ ] Teil 1 · T1 3 · Fruchtsäfte
-- [ ] Teil 1 · T1 4 · Addition von Vektoren
-- [ ] Teil 1 · T1 5 · Parallele Geraden
-- [ ] Teil 1 · T1 6 · Sinuswert eines Winkels
-- [ ] Teil 1 · T1 7 · Orangensaft
-- [ ] Teil 1 · T1 8 · Geschwindigkeit eines Körpers
-- [ ] Teil 1 · T1 9 · Lineare Funktion
-- [ ] Teil 1 · T1 10 · Potenzfunktion
-- [ ] Teil 1 · T1 11 · Indirekte Proportionalität
-- [ ] Teil 1 · T1 12 · Bakterienpopulation
-- [ ] Teil 1 · T1 13 · Radfahren
-- [ ] Teil 1 · T1 14 · Differenzen- und Differenzialquotient
-- [ ] Teil 1 · T1 15 · Autofahrt
-- [ ] Teil 1 · T1 16 · Rennwagen
-- [ ] Teil 1 · T1 17 · Näherung eines bestimmten Integrals
-- [ ] Teil 1 · T1 18 · Bestimmtes Integral
-- [ ] Teil 1 · T1 19 · Gartenprodukte
-- [ ] Teil 1 · T1 20 · Falsche Alarme
-- [ ] Teil 1 · T1 21 · Änderung einer Datenliste
-- [ ] Teil 1 · T1 22 · Wahlumfrage
-- [ ] Teil 1 · T1 23 · Spielwürfel
-- [ ] Teil 1 · T1 24 · Binomialverteilung
+- [x] Teil 1 · T1 1 · Zahlen und deren Eigenschaften → `am-ahs1-zahlen-eigenschaften-wurzeln`
+- [s] Teil 1 · T1 2 · Punkt auf einer Geraden (srdp-ag-punkt-auf-einer-geraden-parameter)
+- [x] Teil 1 · T1 3 · Fruchtsäfte → `am-ahs1-fruchtsaefte-mischungsungleichung`
+- [x] Teil 1 · T1 4 · Addition von Vektoren → `am-ahs1-addition-von-vektoren-kraefte`
+- [x] Teil 1 · T1 5 · Parallele Geraden → `am-ahs1-parallele-geraden-parameter`
+- [s] Teil 1 · T1 6 · Sinuswert eines Winkels (srdp-ag-sinuswert-eines-winkels-symmetrie-einheitskreis)
+- [x] Teil 1 · T1 7 · Orangensaft → `am-ahs1-orangensaft-gewinnintervall`
+- [s] Teil 1 · T1 8 · Geschwindigkeit eines Körpers (srdp-bhs-a-geschwindigkeit-eines-koerpers-linear)
+- [s] Teil 1 · T1 9 · Lineare Funktion (srdp-fa-lineare-funktion-differenzenquotient)
+- [x] Teil 1 · T1 10 · Potenzfunktion → `am-ahs1-potenzfunktion-exponent-aus-bedingung`
+- [x] Teil 1 · T1 11 · Indirekte Proportionalität → `am-ahs1-indirekte-proportionalitaet-formel`
+- [x] Teil 1 · T1 12 · Bakterienpopulation → `am-ahs1-bakterienpopulation-prozent-pro-minute`
+- [s] Teil 1 · T1 13 · Radfahren (srdp-an-relative-aenderung-term)
+- [x] Teil 1 · T1 14 · Differenzen- und Differenzialquotient → `am-ahs1-differenzen-differenzialquotient-vergleich`
+- [s] Teil 1 · T1 15 · Autofahrt (srdp-bhs-a-autofahrt-ableitungen-deuten)
+- [s] Teil 1 · T1 16 · Rennwagen (srdp-bhs-a-rennwagen-weg-aus-beschleunigung)
+- [x] Teil 1 · T1 17 · Näherung eines bestimmten Integrals → `am-ahs1-naeherung-integral-streifensummen`
+- [x] Teil 1 · T1 18 · Bestimmtes Integral → `am-ahs1-bestimmtes-integral-streckenzug`
+- [x] Teil 1 · T1 19 · Gartenprodukte → `am-ahs1-gartenprodukte-prozentstreifen-saeule`
+- [x] Teil 1 · T1 20 · Falsche Alarme → `am-ahs1-falsche-alarme-relativer-anteil`
+- [s] Teil 1 · T1 21 · Änderung einer Datenliste (srdp-ws-aenderung-einer-datenliste-mittel)
+- [s] Teil 1 · T1 22 · Wahlumfrage (srdp-ws-wahlumfrage)
+- [s] Teil 1 · T1 23 · Spielwürfel (srdp-ws-spielwuerfel)
+- [s] Teil 1 · T1 24 · Binomialverteilung (Fast-Duplikat von srdp-ws-binomialverteilung-graph-aussagen (gleiches Format, andere Parameter))
 - [x] Teil 2 · T1 25 · Golf → `am-ahs2-golf`
 - [x] Teil 2 · T1 26 · Blobbing → `am-ahs2-blobbing`
 - [x] Teil 2 · T1 27 · Freizeitpark → `am-ahs2-freizeitpark-riesenrad`
