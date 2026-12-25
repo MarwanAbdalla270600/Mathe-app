@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 2, im-srdp-pool 26, offen 1520, übernommen 203
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 3, im-srdp-pool 26, offen 1516, übernommen 206
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 74         | 2        | 1            | 407   |
+| BHS    | B    | 485    | 77         | 2        | 1            | 403   |
 
 ## BHS – Herbsttermin 2026
 
@@ -762,15 +762,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage
 - [ ] Teil B · BAFEP 6 · Segeln
 - [ ] Teil B · HAK 6 · Leihwagen
-- [ ] Teil B · HTL 6 · Stromversorgung einer Baustelle
+- [x] Teil B · HTL 6 · Stromversorgung einer Baustelle → `am-bhs-b-stromleitung-parabel-seilkraft`
 - [ ] Teil B · HTL 6 · Riesenräder
 - [ ] Teil B · BAFEP 7 · Schwangerschaft
 - [ ] Teil B · HAK 7 · Kosten
-- [ ] Teil B · HTL 7 · Länge eines Werkstücks
+- [x] Teil B · HTL 7 · Länge eines Werkstücks → `am-bhs-b-werkstueck-laenge-ausschuss`
 - [ ] Teil B · BAFEP 8 · Minigolf
 - [ ] Teil B · HAK 8 · Produktionserweiterung
-- [ ] Teil B · HTL 8 · Wassergefäße
-- [ ] Teil B · HTL 8 · Periodische Spannungen
+- [x] Teil B · HTL 8 · Wassergefäße → `am-bhs-b-wassergefaesse-potenzfunktion`
+- [g] Teil B · HTL 8 · Periodische Spannungen (Gleichanteil und Fourier-Koeffizienten am Graphen, Lösungsanteile kennzeichnen)
 - [ ] Teil B · HTL 9 · Förderband
 
 ## BHS – Haupttermin 2015
