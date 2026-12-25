@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 2, im-srdp-pool 26, offen 1522, übernommen 201
+**Gesamt:** 1753 Einträge – dublette 2, grafikgebunden 2, im-srdp-pool 26, offen 1520, übernommen 203
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 72         | 2        | 1            | 409   |
+| BHS    | B    | 485    | 74         | 2        | 1            | 407   |
 
 ## BHS – Herbsttermin 2026
 
@@ -412,11 +412,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Handball
 - [ ] Teil B · HAK 7 · Wohnanlage
 - [ ] Teil B · HUM 7 · Wohnanlage
-- [ ] Teil B · HTL 7 · Zirbenkugel-Wassergefäße
+- [x] Teil B · HTL 7 · Zirbenkugel-Wassergefäße → `am-bhs-b-zirbenkugel-gefaess-volumen`
 - [ ] Teil B · HTL 7 · Kondensator
 - [ ] Teil B · BAFEP 8 · Würfelspaß
 - [ ] Teil B · HAK 8 · Scharniere
-- [ ] Teil B · HUM 8 · Scharniere
+- [x] Teil B · HUM 8 · Scharniere → `am-bhs-b-scharniere-grenzkosten-gewinn`
 - [ ] Teil B · HTL 8 · Grünbrücken
 - [ ] Teil B · HTL 8 · BMX-Bahn
 - [ ] Teil B · BAFEP 9 · Asymmetrisches Satteldach
