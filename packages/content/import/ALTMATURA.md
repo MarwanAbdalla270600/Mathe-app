@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1505, übernommen 215
+**Gesamt:** 1753 Einträge – dublette 4, grafikgebunden 3, im-srdp-pool 26, offen 1501, übernommen 219
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 86         | 4        | 1            | 392   |
+| BHS    | B    | 485    | 90         | 4        | 1            | 388   |
 
 ## BHS – Herbsttermin 2026
 
@@ -231,7 +231,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 6 · Bremsvorgänge
 - [ ] Teil B · BAFEP 7 · Flugzeuge
 - [ ] Teil B · HAK 7 · Fahrradhelme
-- [ ] Teil B · HUM 7 · Fahrradhelme
+- [x] Teil B · HUM 7 · Fahrradhelme → `am-bhs-b-fahrradhelme-fixkosten-preis-gewinnfunktion`
 - [ ] Teil B · HTL 7 · Schreibtischlampen
 - [ ] Teil B · HTL 7 · Spirometrie
 - [ ] Teil B · BAFEP 8 · Gewinnspiele
@@ -239,7 +239,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 8 · Keramik
 - [ ] Teil B · HTL 8 · Reiseverhalten
 - [ ] Teil B · HTL 8 · Nähmaschine
-- [ ] Teil B · HTL 9 · Smartphones und Mobilfunk
+- [x] Teil B · HTL 9 · Smartphones und Mobilfunk → `am-bhs-b-smartphones-logskala-sar-vertrauensbereich`
 
 ## BHS – Haupttermin 2023
 
@@ -278,7 +278,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HAK 7 · Werkzeugproduktion
 - [ ] Teil B · HUM 7 · Werkzeugproduktion
 - [ ] Teil B · HTL 7 · Smartphone-Akkus
-- [ ] Teil B · HTL 7 · Fischzucht
+- [x] Teil B · HTL 7 · Fischzucht → `am-bhs-b-fischzucht-stichprobe-logskala-dgl`
 - [ ] Teil B · BAFEP 8 · Spielshow
 - [ ] Teil B · HAK 8 · Müsliriegel
 - [ ] Teil B · HUM 8 · Müsli
@@ -295,7 +295,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumstammwerfen
 - [ ] Teil B · BAFEP 6 · Erneuerbare Energie in Österreich
 - [ ] Teil B · HAK 6 · Parfumherstellung
-- [ ] Teil B · HUM 6 · Parfumherstellung
+- [x] Teil B · HUM 6 · Parfumherstellung → `am-bhs-b-parfum-grenzkosten-gewinnbereich`
 - [ ] Teil B · HTL 6 · Distelsamen
 - [ ] Teil B · BAFEP 7 · Holzzug
 - [ ] Teil B · HAK 7 · Küchengerät
