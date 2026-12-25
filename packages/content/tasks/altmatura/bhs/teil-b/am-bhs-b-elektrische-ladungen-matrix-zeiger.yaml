@@ -1,0 +1,780 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-elektrische-ladungen-matrix-zeiger
+version: 1
+status: review
+title: 'Bewegte elektrische Ladungen: Matrix, Zeigerdiagramm und Skalarprodukt'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 25
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2017-pt2
+  - teil b
+  - matrix
+  - gleichungssystem
+  - zeigerdiagramm
+  - skalarprodukt
+topics:
+  - Potenzen und Logarithmen
+  - Gleichungssysteme
+  - Matrizen und Gozinto-Graphen
+  - Vektoren
+  - Komplexe Zahlen
+parameters:
+  o:
+    pick:
+      - {
+          'p': 9,
+          'q': 5,
+          'r': 1,
+          's': 6,
+          'u': 4,
+          'w': 3,
+          'A1': 4,
+          'A2': 3,
+          'f1': '0{,}75',
+          'f2': '0{,}5',
+          'dp': '1{,}25',
+          'al': '1{,}89',
+          'A': '5{,}71',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 6 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & -4 & 3 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}89$; $A \\approx 5{,}71$",
+          'b1B': "$\\alpha \\approx 1{,}25$; $A \\approx 4{,}18$",
+          'b1C': "$\\alpha \\approx 1{,}89$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}25$; $A \\approx 5$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 7,
+          'q': 6,
+          'r': 5,
+          's': 1,
+          'u': 8,
+          'w': 2,
+          'A1': 5,
+          'A2': 3,
+          'f1': '0{,}9',
+          'f2': '0{,}7',
+          'dp': '1{,}6',
+          'al': '1{,}54',
+          'A': '5{,}76',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 5 \\\\ 1 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & -8 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}54$; $A \\approx 5{,}76$",
+          'b1B': "$\\alpha \\approx 1{,}6$; $A \\approx 5{,}91$",
+          'b1C': "$\\alpha \\approx 1{,}54$; $A = 8$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}83$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 8,
+          'q': 4,
+          'r': 3,
+          's': 2,
+          'u': 5,
+          'w': 4,
+          'A1': 6,
+          'A2': 4,
+          'f1': '0{,}3',
+          'f2': '0{,}8',
+          'dp': '1{,}1',
+          'al': '2{,}04',
+          'A': '8{,}59',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 2 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & -5 & 4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}04$; $A \\approx 8{,}59$",
+          'b1B': "$\\alpha \\approx 1{,}1$; $A \\approx 5{,}5$",
+          'b1C': "$\\alpha \\approx 2{,}04$; $A = 10$",
+          'b1D': "$\\alpha \\approx 0{,}5$; $A \\approx 7{,}21$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 8,
+          'q': 4,
+          'r': 3,
+          's': 2,
+          'u': 5,
+          'w': 4,
+          'A1': 5,
+          'A2': 3,
+          'f1': '0{,}9',
+          'f2': '0{,}7',
+          'dp': '1{,}6',
+          'al': '1{,}54',
+          'A': '5{,}76',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 2 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & -5 & 4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}54$; $A \\approx 5{,}76$",
+          'b1B': "$\\alpha \\approx 1{,}6$; $A \\approx 5{,}91$",
+          'b1C': "$\\alpha \\approx 1{,}54$; $A = 8$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}83$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 5,
+          'q': 2,
+          'r': 4,
+          's': 3,
+          'u': 6,
+          'w': 5,
+          'A1': 5,
+          'A2': 3,
+          'f1': '0{,}9',
+          'f2': '0{,}7',
+          'dp': '1{,}6',
+          'al': '1{,}54',
+          'A': '5{,}76',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 4 \\\\ 3 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & -6 & 5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}54$; $A \\approx 5{,}76$",
+          'b1B': "$\\alpha \\approx 1{,}6$; $A \\approx 5{,}91$",
+          'b1C': "$\\alpha \\approx 1{,}54$; $A = 8$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}83$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 9,
+          'q': 5,
+          'r': 1,
+          's': 6,
+          'u': 4,
+          'w': 3,
+          'A1': 5,
+          'A2': 2,
+          'f1': '0{,}6',
+          'f2': '0{,}4',
+          'dp': '1',
+          'al': '2{,}14',
+          'A': '6{,}31',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 6 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & -4 & 3 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}14$; $A \\approx 6{,}31$",
+          'b1B': "$\\alpha \\approx 1$; $A \\approx 4{,}27$",
+          'b1C': "$\\alpha \\approx 2{,}14$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}39$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 6,
+          'q': 3,
+          'r': 2,
+          's': 4,
+          'u': 7,
+          'w': 2,
+          'A1': 6,
+          'A2': 4,
+          'f1': '0{,}3',
+          'f2': '0{,}8',
+          'dp': '1{,}1',
+          'al': '2{,}04',
+          'A': '8{,}59',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 4 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & -7 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}04$; $A \\approx 8{,}59$",
+          'b1B': "$\\alpha \\approx 1{,}1$; $A \\approx 5{,}5$",
+          'b1C': "$\\alpha \\approx 2{,}04$; $A = 10$",
+          'b1D': "$\\alpha \\approx 0{,}5$; $A \\approx 7{,}21$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 5,
+          'q': 2,
+          'r': 4,
+          's': 3,
+          'u': 6,
+          'w': 5,
+          'A1': 4,
+          'A2': 3,
+          'f1': '0{,}75',
+          'f2': '0{,}5',
+          'dp': '1{,}25',
+          'al': '1{,}89',
+          'A': '5{,}71',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 4 \\\\ 3 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & -6 & 5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}89$; $A \\approx 5{,}71$",
+          'b1B': "$\\alpha \\approx 1{,}25$; $A \\approx 4{,}18$",
+          'b1C': "$\\alpha \\approx 1{,}89$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}25$; $A \\approx 5$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 7,
+          'q': 6,
+          'r': 5,
+          's': 1,
+          'u': 8,
+          'w': 2,
+          'A1': 4,
+          'A2': 3,
+          'f1': '0{,}75',
+          'f2': '0{,}5',
+          'dp': '1{,}25',
+          'al': '1{,}89',
+          'A': '5{,}71',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 5 \\\\ 1 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & -8 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}89$; $A \\approx 5{,}71$",
+          'b1B': "$\\alpha \\approx 1{,}25$; $A \\approx 4{,}18$",
+          'b1C': "$\\alpha \\approx 1{,}89$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}25$; $A \\approx 5$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 6,
+          'q': 3,
+          'r': 2,
+          's': 4,
+          'u': 7,
+          'w': 2,
+          'A1': 4,
+          'A2': 3,
+          'f1': '0{,}75',
+          'f2': '0{,}5',
+          'dp': '1{,}25',
+          'al': '1{,}89',
+          'A': '5{,}71',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 4 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & -7 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}89$; $A \\approx 5{,}71$",
+          'b1B': "$\\alpha \\approx 1{,}25$; $A \\approx 4{,}18$",
+          'b1C': "$\\alpha \\approx 1{,}89$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}25$; $A \\approx 5$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 6,
+          'q': 3,
+          'r': 2,
+          's': 4,
+          'u': 7,
+          'w': 2,
+          'A1': 5,
+          'A2': 2,
+          'f1': '0{,}6',
+          'f2': '0{,}4',
+          'dp': '1',
+          'al': '2{,}14',
+          'A': '6{,}31',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 4 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & -7 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}14$; $A \\approx 6{,}31$",
+          'b1B': "$\\alpha \\approx 1$; $A \\approx 4{,}27$",
+          'b1C': "$\\alpha \\approx 2{,}14$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}39$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 6,
+          'q': 3,
+          'r': 2,
+          's': 4,
+          'u': 7,
+          'w': 2,
+          'A1': 3,
+          'A2': 2,
+          'f1': '1',
+          'f2': '0{,}2',
+          'dp': '1{,}2',
+          'al': '1{,}94',
+          'A': '4{,}17',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 4 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & -7 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}94$; $A \\approx 4{,}17$",
+          'b1B': "$\\alpha \\approx 1{,}2$; $A \\approx 2{,}94$",
+          'b1C': "$\\alpha \\approx 1{,}94$; $A = 5$",
+          'b1D': "$\\alpha \\approx 0{,}8$; $A \\approx 3{,}61$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 5,
+          'q': 2,
+          'r': 4,
+          's': 3,
+          'u': 6,
+          'w': 5,
+          'A1': 3,
+          'A2': 2,
+          'f1': '1',
+          'f2': '0{,}2',
+          'dp': '1{,}2',
+          'al': '1{,}94',
+          'A': '4{,}17',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 4 \\\\ 3 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & -6 & 5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}94$; $A \\approx 4{,}17$",
+          'b1B': "$\\alpha \\approx 1{,}2$; $A \\approx 2{,}94$",
+          'b1C': "$\\alpha \\approx 1{,}94$; $A = 5$",
+          'b1D': "$\\alpha \\approx 0{,}8$; $A \\approx 3{,}61$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 8,
+          'q': 4,
+          'r': 3,
+          's': 2,
+          'u': 5,
+          'w': 4,
+          'A1': 4,
+          'A2': 3,
+          'f1': '0{,}75',
+          'f2': '0{,}5',
+          'dp': '1{,}25',
+          'al': '1{,}89',
+          'A': '5{,}71',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 2 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & -5 & 4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}89$; $A \\approx 5{,}71$",
+          'b1B': "$\\alpha \\approx 1{,}25$; $A \\approx 4{,}18$",
+          'b1C': "$\\alpha \\approx 1{,}89$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}25$; $A \\approx 5$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 7,
+          'q': 6,
+          'r': 5,
+          's': 1,
+          'u': 8,
+          'w': 2,
+          'A1': 5,
+          'A2': 2,
+          'f1': '0{,}6',
+          'f2': '0{,}4',
+          'dp': '1',
+          'al': '2{,}14',
+          'A': '6{,}31',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 5 \\\\ 1 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & -8 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}14$; $A \\approx 6{,}31$",
+          'b1B': "$\\alpha \\approx 1$; $A \\approx 4{,}27$",
+          'b1C': "$\\alpha \\approx 2{,}14$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}39$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 5,
+          'q': 2,
+          'r': 4,
+          's': 3,
+          'u': 6,
+          'w': 5,
+          'A1': 6,
+          'A2': 4,
+          'f1': '0{,}3',
+          'f2': '0{,}8',
+          'dp': '1{,}1',
+          'al': '2{,}04',
+          'A': '8{,}59',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 4 \\\\ 3 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & -6 & 5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}04$; $A \\approx 8{,}59$",
+          'b1B': "$\\alpha \\approx 1{,}1$; $A \\approx 5{,}5$",
+          'b1C': "$\\alpha \\approx 2{,}04$; $A = 10$",
+          'b1D': "$\\alpha \\approx 0{,}5$; $A \\approx 7{,}21$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 7,
+          'q': 6,
+          'r': 5,
+          's': 1,
+          'u': 8,
+          'w': 2,
+          'A1': 6,
+          'A2': 4,
+          'f1': '0{,}3',
+          'f2': '0{,}8',
+          'dp': '1{,}1',
+          'al': '2{,}04',
+          'A': '8{,}59',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 5 \\\\ 1 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & -8 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}04$; $A \\approx 8{,}59$",
+          'b1B': "$\\alpha \\approx 1{,}1$; $A \\approx 5{,}5$",
+          'b1C': "$\\alpha \\approx 2{,}04$; $A = 10$",
+          'b1D': "$\\alpha \\approx 0{,}5$; $A \\approx 7{,}21$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 9,
+          'q': 5,
+          'r': 1,
+          's': 6,
+          'u': 4,
+          'w': 3,
+          'A1': 5,
+          'A2': 3,
+          'f1': '0{,}9',
+          'f2': '0{,}7',
+          'dp': '1{,}6',
+          'al': '1{,}54',
+          'A': '5{,}76',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 6 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & -4 & 3 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}54$; $A \\approx 5{,}76$",
+          'b1B': "$\\alpha \\approx 1{,}6$; $A \\approx 5{,}91$",
+          'b1C': "$\\alpha \\approx 1{,}54$; $A = 8$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}83$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 6,
+          'q': 3,
+          'r': 2,
+          's': 4,
+          'u': 7,
+          'w': 2,
+          'A1': 5,
+          'A2': 3,
+          'f1': '0{,}9',
+          'f2': '0{,}7',
+          'dp': '1{,}6',
+          'al': '1{,}54',
+          'A': '5{,}76',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 4 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 6 & -3 & 0 \\\\ 0 & 2 & -7 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 6 & -3 & 0 \\\\ 0 & -7 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ -4 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}54$; $A \\approx 5{,}76$",
+          'b1B': "$\\alpha \\approx 1{,}6$; $A \\approx 5{,}91$",
+          'b1C': "$\\alpha \\approx 1{,}54$; $A = 8$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}83$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 8,
+          'q': 4,
+          'r': 3,
+          's': 2,
+          'u': 5,
+          'w': 4,
+          'A1': 3,
+          'A2': 2,
+          'f1': '1',
+          'f2': '0{,}2',
+          'dp': '1{,}2',
+          'al': '1{,}94',
+          'A': '4{,}17',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 2 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & -5 & 4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}94$; $A \\approx 4{,}17$",
+          'b1B': "$\\alpha \\approx 1{,}2$; $A \\approx 2{,}94$",
+          'b1C': "$\\alpha \\approx 1{,}94$; $A = 5$",
+          'b1D': "$\\alpha \\approx 0{,}8$; $A \\approx 3{,}61$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 9,
+          'q': 5,
+          'r': 1,
+          's': 6,
+          'u': 4,
+          'w': 3,
+          'A1': 6,
+          'A2': 4,
+          'f1': '0{,}3',
+          'f2': '0{,}8',
+          'dp': '1{,}1',
+          'al': '2{,}04',
+          'A': '8{,}59',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 6 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & -4 & 3 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}04$; $A \\approx 8{,}59$",
+          'b1B': "$\\alpha \\approx 1{,}1$; $A \\approx 5{,}5$",
+          'b1C': "$\\alpha \\approx 2{,}04$; $A = 10$",
+          'b1D': "$\\alpha \\approx 0{,}5$; $A \\approx 7{,}21$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 5,
+          'q': 2,
+          'r': 4,
+          's': 3,
+          'u': 6,
+          'w': 5,
+          'A1': 5,
+          'A2': 2,
+          'f1': '0{,}6',
+          'f2': '0{,}4',
+          'dp': '1',
+          'al': '2{,}14',
+          'A': '6{,}31',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 4 \\\\ 3 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 5 & -2 & 0 \\\\ 0 & 5 & -6 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 5 & -2 & 0 \\\\ 0 & -6 & 5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}14$; $A \\approx 6{,}31$",
+          'b1B': "$\\alpha \\approx 1$; $A \\approx 4{,}27$",
+          'b1C': "$\\alpha \\approx 2{,}14$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}39$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 7,
+          'q': 6,
+          'r': 5,
+          's': 1,
+          'u': 8,
+          'w': 2,
+          'A1': 3,
+          'A2': 2,
+          'f1': '1',
+          'f2': '0{,}2',
+          'dp': '1{,}2',
+          'al': '1{,}94',
+          'A': '4{,}17',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 5 \\\\ 1 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 7 & -6 & 0 \\\\ 0 & 2 & -8 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 7 & -6 & 0 \\\\ 0 & -8 & 2 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -5 \\\\ -1 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}94$; $A \\approx 4{,}17$",
+          'b1B': "$\\alpha \\approx 1{,}2$; $A \\approx 2{,}94$",
+          'b1C': "$\\alpha \\approx 1{,}94$; $A = 5$",
+          'b1D': "$\\alpha \\approx 0{,}8$; $A \\approx 3{,}61$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 8,
+          'q': 4,
+          'r': 3,
+          's': 2,
+          'u': 5,
+          'w': 4,
+          'A1': 5,
+          'A2': 2,
+          'f1': '0{,}6',
+          'f2': '0{,}4',
+          'dp': '1',
+          'al': '2{,}14',
+          'A': '6{,}31',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 2 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 8 & -4 & 0 \\\\ 0 & 4 & -5 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 8 & -4 & 0 \\\\ 0 & -5 & 4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -3 \\\\ -2 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 2{,}14$; $A \\approx 6{,}31$",
+          'b1B': "$\\alpha \\approx 1$; $A \\approx 4{,}27$",
+          'b1C': "$\\alpha \\approx 2{,}14$; $A = 7$",
+          'b1D': "$\\alpha \\approx 0{,}2$; $A \\approx 5{,}39$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+      - {
+          'p': 9,
+          'q': 5,
+          'r': 1,
+          's': 6,
+          'u': 4,
+          'w': 3,
+          'A1': 3,
+          'A2': 2,
+          'f1': '1',
+          'f2': '0{,}2',
+          'dp': '1{,}2',
+          'al': '1{,}94',
+          'A': '4{,}17',
+          'a1A': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1B': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 6 \\end{pmatrix}$",
+          'a1C': "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 9 & -5 & 0 \\\\ 0 & 3 & -4 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'a1D': "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 9 & -5 & 0 \\\\ 0 & -4 & 3 \\end{pmatrix} \\cdot \\begin{pmatrix} I_1 \\\\ I_2 \\\\ I_3 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ -6 \\end{pmatrix}$",
+          'b1A': "$\\alpha \\approx 1{,}94$; $A \\approx 4{,}17$",
+          'b1B': "$\\alpha \\approx 1{,}2$; $A \\approx 2{,}94$",
+          'b1C': "$\\alpha \\approx 1{,}94$; $A = 5$",
+          'b1D': "$\\alpha \\approx 0{,}8$; $A \\approx 3{,}61$",
+          'c1A': "$90° < \\varphi \\le 180°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$ (mit Vorzeichen)",
+          'c1B': "$0° \\le \\varphi < 90°$; Länge der Projektion von $\\vec{b}$ auf $\\vec{a}$",
+          'c1C': "$90° < \\varphi \\le 180°$; Länge von $\\vec{a} - \\vec{b}$",
+          'c1D': "nur für $\\varphi = 180°$; Länge der Projektion von $\\vec{a}$ auf $\\vec{b}$",
+        }
+context: |-
+  In der Elektrotechnik werden Ströme mit Gleichungssystemen und Zeigern beschrieben.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 2.3
+    prompt: |-
+      In einem Netzwerk gilt $I_1 + I_2 = -I_3$, $[[o.p]] I_1 - [[o.q]] I_2 + [[o.r]] = 0$ und $[[o.s]] - [[o.u]] I_3 + [[o.w]] I_2 = 0$. Welche Matrixschreibweise $A \cdot \vec{I} = \vec{c}$ ist richtig?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Alle Unbekannten nach links, Konstanten nach rechts; Reihenfolge $I_1, I_2, I_3$.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 2.4
+    prompt: |-
+      Es gilt $i_1(t) = [[o.A1]] \sin(100 \pi t + [[o.f1]])$ und $i_2(t) = [[o.A2]] \sin(100 \pi t - [[o.f2]])$. Im Zeigerdiagramm wird die Amplitude des Gesamtstroms mit dem Cosinussatz $A = \sqrt{[[o.A1]]^2 + [[o.A2]]^2 - 2 \cdot [[o.A1]] \cdot [[o.A2]] \cos \alpha}$ berechnet. Wie groß sind $\alpha$ und $A$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\alpha$ ist der Winkel im Zeigerdreieck: $\pi$ minus Phasendifferenz.'
+    solution: |-
+      $\alpha = \pi - [[o.dp]] \approx [[o.al]]$ rad; $A \approx [[o.A]]$ A
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 2.2
+    prompt: |-
+      Für welche Winkel $\varphi$ (mit $0° \le \varphi \le 180°$) ist das Skalarprodukt $\vec{a} \cdot \vec{b} = |\vec{a}| \cdot |\vec{b}| \cdot \cos \varphi$ negativ, und was ist $|\vec{b}| \cos \varphi$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Vorzeichen des Cosinus.'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Herbsttermin 2017, Aufgabe 8 „Bewegte elektrische Ladungen“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

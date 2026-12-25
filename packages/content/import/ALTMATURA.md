@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1570, übernommen 156
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 26, offen 1564, übernommen 162
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 27         | 0        | 1            | 457   |
+| BHS    | B    | 485    | 33         | 0        | 1            | 451   |
 
 ## BHS – Herbsttermin 2026
 
@@ -645,16 +645,16 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 7 · Servomotor
 - [ ] Teil B · BAFEP 8 · Rolltreppen
 - [ ] Teil B · HAK 8 · Grenzkosten und Grenzerlös
-- [ ] Teil B · HUM 8 · Grenzkosten und Grenzerlös
-- [ ] Teil B · HTL 8 · Bügeleisen
-- [ ] Teil B · HTL 8 · Bewegte elektrische Ladungen
+- [x] Teil B · HUM 8 · Grenzkosten und Grenzerlös → `am-bhs-b-grenzkosten-grenzerloes-flaeche`
+- [x] Teil B · HTL 8 · Bügeleisen → `am-bhs-b-buegeleisen-kosten-erloes-gewinn`
+- [x] Teil B · HTL 8 · Bewegte elektrische Ladungen → `am-bhs-b-elektrische-ladungen-matrix-zeiger`
 - [ ] Teil B · BAFEP 9 · Buntes Spielzeug
 - [ ] Teil B · HAK 9 · Pensionsvorsorge
 - [ ] Teil B · HUM 9 · Buntes Spielzeug
-- [ ] Teil B · HTL 9 · Sport und Gesundheit
+- [x] Teil B · HTL 9 · Sport und Gesundheit → `am-bhs-b-sport-gesundheit-golf-slackline`
 - [ ] Teil B · BAFEP 10 · Deiche an der Nordseeküste
-- [ ] Teil B · HUM 10 · Pensionsvorsorge
-- [ ] Teil B · HTL 10 · Rolltreppen
+- [x] Teil B · HUM 10 · Pensionsvorsorge → `am-bhs-b-pensionsvorsorge-rente-zinssatz`
+- [x] Teil B · HTL 10 · Rolltreppen → `am-bhs-b-rolltreppen-parabel-knickfrei`
 - [ ] Teil B · HTL 10 · Ebbe und Flut
 
 ## BHS – Haupttermin 2017
