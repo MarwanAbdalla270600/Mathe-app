@@ -1,4 +1,5 @@
 import {
+  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -250,6 +251,7 @@ export class PrintExamPage {
 
   private readonly api = inject(AssessmentApi);
   private readonly doc = inject(DOCUMENT);
+  private readonly appRef = inject(ApplicationRef);
 
   protected readonly modes: Mode[] = ['exam', 'solution'];
   protected readonly view = signal<Mode>('exam');
@@ -288,8 +290,10 @@ export class PrintExamPage {
       this.doc.defaultView?.removeEventListener('afterprint', restore);
     };
     this.doc.defaultView?.addEventListener('afterprint', restore);
-    // Erst rendern lassen (richtiges Dokument sichtbar), dann den Druckdialog öffnen
-    setTimeout(() => this.doc.defaultView?.print(), 50);
+    // Synchron rendern (richtiges Dokument sichtbar) und sofort drucken: Safari auf iOS öffnet den
+    // Druckdialog nur innerhalb der Klick-Geste – ein setTimeout davor wird stillschweigend ignoriert.
+    this.appRef.tick();
+    this.doc.defaultView?.print();
   }
 
   /** Am Bildschirm zeigt der Reiter, beim Drucken nur das gewählte Dokument. */
