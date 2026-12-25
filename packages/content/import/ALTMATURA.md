@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 146, offen 1161, übernommen 402
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 162, offen 1137, übernommen 410
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 144        | 0        | 120          | 648   |
+| AHS    | 1    | 912    | 152        | 0        | 136          | 624   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1147,30 +1147,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2022
 
-- [ ] Teil 1 · T1 1 · Summe und Produkt zweier Zahlen
-- [ ] Teil 1 · T1 2 · Reines Wasser
-- [ ] Teil 1 · T1 3 · Vermietung
-- [ ] Teil 1 · T1 4 · Teilungspunkt einer Rechteckseite
-- [ ] Teil 1 · T1 5 · Zwei Geraden im Raum
-- [ ] Teil 1 · T1 6 · Viereck
-- [ ] Teil 1 · T1 7 · Behälter
-- [ ] Teil 1 · T1 8 · Funktionseigenschaften
-- [ ] Teil 1 · T1 9 · Fallender Ball
-- [ ] Teil 1 · T1 10 · Kosten eines Betriebs
-- [ ] Teil 1 · T1 11 · Baumhöhe
-- [ ] Teil 1 · T1 12 · Graph einer Sinusfunktion
-- [ ] Teil 1 · T1 13 · Bevölkerungsentwicklung
-- [ ] Teil 1 · T1 14 · Treibstoffverbrauch
-- [ ] Teil 1 · T1 15 · Ableitungsregeln
-- [ ] Teil 1 · T1 16 · Überholvorgang
-- [ ] Teil 1 · T1 17 · Zweite Ableitung
-- [ ] Teil 1 · T1 18 · Bestimmte Integrale
-- [ ] Teil 1 · T1 19 · Kursbesuche
-- [ ] Teil 1 · T1 20 · Erfolg und Misserfolg
-- [ ] Teil 1 · T1 21 · Münzwurf
-- [ ] Teil 1 · T1 22 · Binomialkoeffizient
-- [ ] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung
-- [ ] Teil 1 · T1 24 · Glücksrad
+- [x] Teil 1 · T1 1 · Summe und Produkt zweier Zahlen → `am-ahs1-summe-gleich-produkt-vorzeichen-begruendung`
+- [x] Teil 1 · T1 2 · Reines Wasser → `am-ahs1-molekuelanzahl-gleitkommadarstellung`
+- [x] Teil 1 · T1 3 · Vermietung → `am-ahs1-vermietung-gewinnvektor`
+- [s] Teil 1 · T1 4 · Teilungspunkt einer Rechteckseite (srdp-ag-teilungspunkt-rechteckseite-parameter)
+- [x] Teil 1 · T1 5 · Zwei Geraden im Raum → `am-ahs1-lagebeziehung-geraden-bedingungen`
+- [s] Teil 1 · T1 6 · Viereck (srdp-ag-viereck-winkelfunktion-trapez)
+- [x] Teil 1 · T1 7 · Behälter → `am-ahs1-behaelter-volumen-indirekt-proportional`
+- [s] Teil 1 · T1 8 · Funktionseigenschaften (srdp-an-funktionseigenschaften-aus-ableitungsgraph)
+- [x] Teil 1 · T1 9 · Fallender Ball → `am-ahs1-fallender-ball-zeitpunkt-hoehe`
+- [x] Teil 1 · T1 10 · Kosten eines Betriebs → `am-ahs1-kostenfunktion-menge-bei-kostenzuwachs`
+- [s] Teil 1 · T1 11 · Baumhöhe (srdp-fa-baumhoehe-anfangswert)
+- [s] Teil 1 · T1 12 · Graph einer Sinusfunktion (srdp-fa-graph-einer-sinusfunktion-parameter-aus-punkten)
+- [s] Teil 1 · T1 13 · Bevölkerungsentwicklung (srdp-an-bevoelkerung-relative-aenderung)
+- [s] Teil 1 · T1 14 · Treibstoffverbrauch (srdp-an-treibstoffverbrauch-term)
+- [s] Teil 1 · T1 15 · Ableitungsregeln (srdp-an-ableitungsregeln-aussagen)
+- [x] Teil 1 · T1 16 · Überholvorgang → `am-ahs1-ueberholvorgang-geschwindigkeit-aus-beschleunigung`
+- [s] Teil 1 · T1 17 · Zweite Ableitung (srdp-an-zweite-ableitung-gerade-aussagen)
+- [s] Teil 1 · T1 18 · Bestimmte Integrale (srdp-an-bestimmte-integrale-flaechen)
+- [s] Teil 1 · T1 19 · Kursbesuche (srdp-ws-kursbesuche-fehlender-wert)
+- [s] Teil 1 · T1 20 · Erfolg und Misserfolg (srdp-ws-erfolg-und-misserfolg)
+- [s] Teil 1 · T1 21 · Münzwurf (srdp-ws-muenzwurf-bis-zum-zweiten-mal)
+- [s] Teil 1 · T1 22 · Binomialkoeffizient (srdp-ws-binomialkoeffizient-anzahlen)
+- [s] Teil 1 · T1 23 · Wahrscheinlichkeitsverteilung (srdp-ws-wahrscheinlichkeitsverteilung-erwartungswert-aus-graph)
+- [s] Teil 1 · T1 24 · Glücksrad (srdp-ws-gluecksrad-erwartungswert-preise)
 - [s] Teil 2 · T1 25 · Sonnenblumen (Sonnenblumen: a2, a3, b als SRDP-Aufgaben; a1 nur mit Abbildung)
 - [s] Teil 2 · T1 26 · Schwimmkurs (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [s] Teil 2 · T1 27 · Spezielle Polynomfunktionen vierten Grades (Spezielle Polynomfunktionen vierten Grades: a, b als SRDP-Aufgaben; nur c1 (e = ±2) übrig)
