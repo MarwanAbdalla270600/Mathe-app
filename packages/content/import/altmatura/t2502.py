@@ -199,7 +199,7 @@ for n1, n2, sh in grid([3, 4, 5, 6], [3, 4, 5, 6], range(6)):
 T.write(V)
 
 skip(P + '13', 'im-srdp-pool', 'srdp-an-wassertank-relative-aenderung')
-skip(P + '14', 'im-srdp-pool', 'srdp-bhs-a-zurueckgelegter-weg-differenzenquotient-vergleich')
+# 14: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
 
 # ---------------------------------------------------------------- 15 Ableitungsfunktionen
 T = Alt(P + '15', 'ableitungen-vielfache-zuordnen', 'Ableitungsfunktionen', ['typ 1', 'ableitung', 'faktorregel', 'summenregel'], grade=11, diff=2)

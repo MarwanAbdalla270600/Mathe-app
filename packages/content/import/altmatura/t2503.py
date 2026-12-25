@@ -329,7 +329,8 @@ for _ in range(400):
         break
 T.write(V)
 
-for nr, src in [('18', 'srdp-bhs-a-zurueckgelegter-weg-bis-hoechstgeschwindigkeit'), ('19', 'srdp-ws-koerpergroesse-boxplot-aussagen'), ('20', 'srdp-ws-kennzahlen-datenliste-mit-parameter'),
+# 18: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
+for nr, src in [('19', 'srdp-ws-koerpergroesse-boxplot-aussagen'), ('20', 'srdp-ws-kennzahlen-datenliste-mit-parameter'),
                 ('21', 'srdp-ws-vogelzaehlung')]:
     skip(P + nr, 'im-srdp-pool', src)
 

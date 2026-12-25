@@ -183,7 +183,7 @@ for (A, B, C, D), sh in grid([('a', 'b', 'c', 'd'), ('p', 'q', 'r', 's'), ('k', 
     V.append(dict(a=A, b=B, c=C, d=D, a1A=tr[sh % 4], a1B=fa[0], a1C=fa[1], a1D=fa[2], a1E=fa[3], a1F=fa[4]))
 T.write(V)
 
-skip(P + '14', 'im-srdp-pool', 'srdp-bhs-a-geschwindigkeit-und-beschleunigung-zuordnen')
+# 14: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
 
 # ---------------------------------------------------------------- 15 Polynomfunktion dritten Grades
 T = Alt(P + '15', 'polynom-dritten-grades-sattelpunkt', 'Polynomfunktion dritten Grades', ['typ 1', 'polynomfunktion', 'sattelpunkt', 'ableitung'], grade=11, diff=3)
@@ -239,7 +239,8 @@ for k, sh in grid([2, 3, 'b', 'k', 5], range(6)):
     V.append(dict(a1A=TRU[sh % 4], a1B=FAL[0], a1C=FAL[1], a1D=FAL[2], a1E=FAL[3], a1F=FAL[4]))
 T.write(V)
 
-for nr, src in [('18', 'srdp-bhs-a-beschleunigungsphase-geschwindigkeit-integral'), ('19', 'srdp-ws-geschwister-modus-mittel-vergleich')]:
+# 18: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
+for nr, src in [('19', 'srdp-ws-geschwister-modus-mittel-vergleich')]:
     skip(P + nr, 'im-srdp-pool', src)
 
 # ---------------------------------------------------------------- 20 Tageshöchsttemperaturen

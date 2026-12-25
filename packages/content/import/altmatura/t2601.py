@@ -114,7 +114,7 @@ for (a, b, c, d), xm, Gm in grid([(-0.0001, 0.2, -75, -10000), (-0.0002, 0.3, -6
                   a1C=f'$\\lbrack 0; {r1(x1)} \\rbrack$', a1D=f'$\\lbrack {r1(hi)}; {xm + 200} \\rbrack$'))
 T.write(V)
 
-skip(P + '08', 'im-srdp-pool', 'srdp-bhs-a-geschwindigkeit-eines-koerpers-linear')
+# 08: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
 # ---------------------------------------------------------------- 09 Lineare Funktion
 T = Alt(P + '09', 'lineare-funktion-verschobene-argumente', 'Lineare Funktion', ['typ 1', 'lineare-funktion', 'steigung', 'funktionswerte'], grade=9, diff=3)
 T.mc2('a1', 'FA 2.4', 'Gegeben ist eine lineare Funktion $f\\colon \\mathbb{R} \\to \\mathbb{R}$ mit $f(x) = a \\cdot x + b$ mit $a, b \\in \\mathbb{R} \\setminus \\{0\\}$ und $a \\neq b$.\n\n'
@@ -196,8 +196,7 @@ for (fx, f, df), (x1, x2) in grid([('x^2', lambda x: x * x, lambda x: 2 * x), ('
                   a1g2a='$b = c$', a1g2b='$b < c$', a1g2c='$b > c$'))
 T.write(V)
 
-skip(P + '15', 'im-srdp-pool', 'srdp-bhs-a-autofahrt-ableitungen-deuten')
-skip(P + '16', 'im-srdp-pool', 'srdp-bhs-a-rennwagen-weg-aus-beschleunigung')
+# 15, 16: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
 
 # ---------------------------------------------------------------- 17 Näherung eines bestimmten Integrals
 T = Alt(P + '17', 'naeherung-integral-streifensummen', 'Näherung eines bestimmten Integrals', ['typ 1', 'bestimmtes-integral', 'untersumme', 'obersumme', 'monotonie'], grade=12, diff=3)

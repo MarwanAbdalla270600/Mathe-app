@@ -69,8 +69,7 @@ T.write(V)
 
 # ---------------------------------------------------------------- 06–08 im SRDP-Pool
 skip(P + '06', 'im-srdp-pool', 'srdp-ag-einheitskreis-winkel-aus-sinus-und-vorzeichen')
-skip(P + '07', 'im-srdp-pool', 'srdp-bhs-a-beschleunigung-konstant-bis-stillstand')
-skip(P + '08', 'im-srdp-pool', 'srdp-bhs-a-rennrad-geschwindigkeit-trittfrequenz')
+# 07, 08: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
 
 # ---------------------------------------------------------------- 09 Potenzfunktion
 T = Alt(P + '09', 'potenzfunktion-exponent-aus-verdopplung', 'Potenzfunktion', ['typ 1', 'potenzfunktion', 'parameter', 'exponent'], grade=10, diff=3)
@@ -118,8 +117,7 @@ T.write(V)
 skip(P + '11', 'im-srdp-pool', 'srdp-fa-halbwertszeit-aequivalenter-ausdruck')
 skip(P + '12', 'im-srdp-pool', 'srdp-fa-sinusfunktion-parameter-aus-nullstellen')
 skip(P + '13', 'im-srdp-pool', 'srdp-an-co2-emissionen-aenderung')
-skip(P + '14', 'im-srdp-pool', 'srdp-bhs-a-bewegung-radfahrer-grenzwert-differenzenquotient')
-skip(P + '15', 'im-srdp-pool', 'srdp-bhs-a-fallschirmsprung-zeitpunkt-beschleunigung')
+# 14, 15: im SRDP-Pool nur als BHS-Teil-A → für AHS in tbhsa.py
 skip(P + '16', 'im-srdp-pool', 'srdp-an-strecke-und-flaeche-stammfunktion')
 skip(P + '17', 'im-srdp-pool', 'srdp-an-quadratische-funktionen-gleiche-ableitung')
 skip(P + '18', 'im-srdp-pool', 'srdp-an-flaeche-zwischen-graphen-stammfunktionen')
