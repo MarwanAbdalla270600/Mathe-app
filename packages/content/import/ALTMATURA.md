@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1641, übernommen 86
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1637, übernommen 90
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 86         | 0        | 25           | 43    |
+| AHS    | 2    | 155    | 90         | 0        | 25           | 39    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1636,10 +1636,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Wahrscheinlichkeit
 - [ ] Teil 1 · T1 23 · Rosenstöcke
 - [ ] Teil 1 · T1 24 · Sicherheit eines Konfidenzintervalls
-- [ ] Teil 2 · T2 1 · Funktion
-- [ ] Teil 2 · T2 2 · Ansteigende Straße
-- [ ] Teil 2 · T2 3 · Human Development Index
-- [ ] Teil 2 · T2 4 · Dichtefunktion und Verteilungsfunktion
+- [x] Teil 2 · T2 1 · Funktion → `am-ahs2-quadratische-funktion-tangente-nullstelle`
+- [x] Teil 2 · T2 2 · Ansteigende Straße → `am-ahs2-ansteigende-strasse`
+- [x] Teil 2 · T2 3 · Human Development Index → `am-ahs2-human-development-index`
+- [x] Teil 2 · T2 4 · Dichtefunktion und Verteilungsfunktion → `am-ahs2-dichtefunktion-sinus`
 
 ## AHS – Herbsttermin 2017
 
