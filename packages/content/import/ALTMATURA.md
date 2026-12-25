@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1621, übernommen 106
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1617, übernommen 110
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 106        | 0        | 25           | 23    |
+| AHS    | 2    | 155    | 110        | 0        | 25           | 19    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1854,10 +1854,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Augensumme beim Würfeln
 - [ ] Teil 1 · T1 23 · Gewinn beim Glücksrad
 - [ ] Teil 1 · T1 24 · Sammelwahrscheinlichkeit bei Überraschungseiern
-- [ ] Teil 2 · T2 1 · Die Bedeutung der Parameter in der Funktionsgleichung einer Polynomfun
-- [ ] Teil 2 · T2 2 · Mehrkampf
-- [ ] Teil 2 · T2 3 · Lorenz-Kurve
-- [ ] Teil 2 · T2 4 · FSME-Impfung
+- [x] Teil 2 · T2 1 · Die Bedeutung der Parameter in der Funktionsgleichung einer Polynomfun → `am-ahs2-parameter-quadratische-funktion`
+- [x] Teil 2 · T2 2 · Mehrkampf → `am-ahs2-mehrkampf-punkteformel`
+- [x] Teil 2 · T2 3 · Lorenz-Kurve → `am-ahs2-lorenz-kurve-gini-polynom`
+- [x] Teil 2 · T2 4 · FSME-Impfung → `am-ahs2-fsme-zecken-wahrscheinlichkeit`
 
 ## AHS – Haupttermin 2015
 

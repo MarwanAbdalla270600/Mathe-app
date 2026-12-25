@@ -1,0 +1,910 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-ahs2-lorenz-kurve-gini-polynom
+version: 1
+status: review
+title: 'Lorenz-Kurve und Gini-Koeffizient'
+format: AHS_TYP_2
+schoolTypes:
+  - AHS
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2015-pt2
+  - typ 2
+  - polynomfunktion
+  - integral
+  - kruemmung
+  - gini-koeffizient
+  - interpretieren
+topics:
+  - Funktionen allgemein
+  - Polynomfunktionen
+  - Kurvendiskussion
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'al': "2{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '33{,}76',
+          'al12': "30 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3833{,}33',
+          'G': '0{,}233',
+          'a1A': "$\\approx 33{,}8 \\%$",
+          'a1B': "$\\approx 11 \\%$",
+          'a1C': "$\\approx 66{,}2 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}23$",
+          'b1B': "$\\approx 0{,}38$",
+          'b1C': "$\\approx 0{,}77$",
+          'b1D': "$\\approx 0{,}12$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3{,}5 \\cdot 10^{-7}",
+          'be': "1{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '49{,}25',
+          'al12': "42 \\cdot 10^{-7}",
+          'be2': "3 \\cdot 10^{-3}",
+          'I': '3700',
+          'G': '0{,}26',
+          'a1A': "$\\approx 49{,}2 \\%$",
+          'a1B': "$\\approx 16{,}6 \\%$",
+          'a1C': "$\\approx 50{,}8 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}26$",
+          'b1B': "$\\approx 0{,}37$",
+          'b1C': "$\\approx 0{,}74$",
+          'b1D': "$\\approx 0{,}13$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '20{,}02',
+          'al12': "36 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3600',
+          'G': '0{,}28',
+          'a1A': "$\\approx 20 \\%$",
+          'a1B': "$\\approx 4{,}3 \\%$",
+          'a1C': "$\\approx 80 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}28$",
+          'b1B': "$\\approx 0{,}36$",
+          'b1C': "$\\approx 0{,}72$",
+          'b1D': "$\\approx 0{,}14$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "5 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '42{,}72',
+          'al12': "60 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3166{,}67',
+          'G': '0{,}367',
+          'a1A': "$\\approx 42{,}7 \\%$",
+          'a1B': "$\\approx 6{,}9 \\%$",
+          'a1C': "$\\approx 57{,}3 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}37$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}63$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '18{,}35',
+          'al12': "30 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3833{,}33',
+          'G': '0{,}233',
+          'a1A': "$\\approx 18{,}3 \\%$",
+          'a1B': "$\\approx 5{,}3 \\%$",
+          'a1C': "$\\approx 81{,}7 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}23$",
+          'b1B': "$\\approx 0{,}38$",
+          'b1C': "$\\approx 0{,}77$",
+          'b1D': "$\\approx 0{,}12$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '38{,}82',
+          'al12': "48 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3466{,}67',
+          'G': '0{,}307',
+          'a1A': "$\\approx 38{,}8 \\%$",
+          'a1B': "$\\approx 8{,}9 \\%$",
+          'a1C': "$\\approx 61{,}2 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}31$",
+          'b1B': "$\\approx 0{,}35$",
+          'b1C': "$\\approx 0{,}69$",
+          'b1D': "$\\approx 0{,}15$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '17{,}58',
+          'al12': "24 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3900',
+          'G': '0{,}22',
+          'a1A': "$\\approx 17{,}6 \\%$",
+          'a1B': "$\\approx 5{,}3 \\%$",
+          'a1C': "$\\approx 82{,}4 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}22$",
+          'b1B': "$\\approx 0{,}39$",
+          'b1C': "$\\approx 0{,}78$",
+          'b1D': "$\\approx 0{,}11$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '21{,}56',
+          'al12': "48 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3466{,}67',
+          'G': '0{,}307',
+          'a1A': "$\\approx 21{,}6 \\%$",
+          'a1B': "$\\approx 4{,}2 \\%$",
+          'a1C': "$\\approx 78{,}4 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}31$",
+          'b1B': "$\\approx 0{,}35$",
+          'b1C': "$\\approx 0{,}69$",
+          'b1D': "$\\approx 0{,}15$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '52{,}6',
+          'al12': "48 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3466{,}67',
+          'G': '0{,}307',
+          'a1A': "$\\approx 52{,}6 \\%$",
+          'a1B': "$\\approx 14{,}1 \\%$",
+          'a1C': "$\\approx 47{,}4 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}31$",
+          'b1B': "$\\approx 0{,}35$",
+          'b1C': "$\\approx 0{,}69$",
+          'b1D': "$\\approx 0{,}15$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3{,}5 \\cdot 10^{-7}",
+          'be': "1{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '60{,}06',
+          'al12': "42 \\cdot 10^{-7}",
+          'be2': "3 \\cdot 10^{-3}",
+          'I': '3700',
+          'G': '0{,}26',
+          'a1A': "$\\approx 60{,}1 \\%$",
+          'a1B': "$\\approx 23{,}3 \\%$",
+          'a1C': "$\\approx 39{,}9 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}26$",
+          'b1B': "$\\approx 0{,}37$",
+          'b1C': "$\\approx 0{,}74$",
+          'b1D': "$\\approx 0{,}13$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '41{,}57',
+          'al12': "54 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3233{,}33',
+          'G': '0{,}353',
+          'a1A': "$\\approx 41{,}6 \\%$",
+          'a1B': "$\\approx 7{,}1 \\%$",
+          'a1C': "$\\approx 58{,}4 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}35$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}65$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '67{,}17',
+          'al12': "54 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3233{,}33',
+          'G': '0{,}353',
+          'a1A': "$\\approx 67{,}2 \\%$",
+          'a1B': "$\\approx 17{,}2 \\%$",
+          'a1C': "$\\approx 32{,}8 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}35$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}65$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3{,}5 \\cdot 10^{-7}",
+          'be': "1{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '19{,}89',
+          'al12': "42 \\cdot 10^{-7}",
+          'be2': "3 \\cdot 10^{-3}",
+          'I': '3700',
+          'G': '0{,}26',
+          'a1A': "$\\approx 19{,}9 \\%$",
+          'a1B': "$\\approx 5{,}2 \\%$",
+          'a1C': "$\\approx 80{,}1 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}26$",
+          'b1B': "$\\approx 0{,}37$",
+          'b1C': "$\\approx 0{,}74$",
+          'b1D': "$\\approx 0{,}13$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '36{,}51',
+          'al12': "36 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3600',
+          'G': '0{,}28',
+          'a1A': "$\\approx 36{,}5 \\%$",
+          'a1B': "$\\approx 9{,}2 \\%$",
+          'a1C': "$\\approx 63{,}5 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}28$",
+          'b1B': "$\\approx 0{,}36$",
+          'b1C': "$\\approx 0{,}72$",
+          'b1D': "$\\approx 0{,}14$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "5 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '68{,}32',
+          'al12': "60 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3166{,}67',
+          'G': '0{,}367',
+          'a1A': "$\\approx 68{,}3 \\%$",
+          'a1B': "$\\approx 16{,}5 \\%$",
+          'a1C': "$\\approx 31{,}7 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}37$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}63$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "5 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '24',
+          'al12': "60 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3166{,}67',
+          'G': '0{,}367',
+          'a1A': "$\\approx 24 \\%$",
+          'a1B': "$\\approx 3{,}2 \\%$",
+          'a1C': "$\\approx 76 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}37$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}63$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '57{,}76',
+          'al12': "30 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3833{,}33',
+          'G': '0{,}233',
+          'a1A': "$\\approx 57{,}8 \\%$",
+          'a1B': "$\\approx 24{,}6 \\%$",
+          'a1C': "$\\approx 42{,}2 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}23$",
+          'b1B': "$\\approx 0{,}38$",
+          'b1C': "$\\approx 0{,}77$",
+          'b1D': "$\\approx 0{,}12$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '46{,}75',
+          'al12': "30 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3833{,}33',
+          'G': '0{,}233',
+          'a1A': "$\\approx 46{,}7 \\%$",
+          'a1B': "$\\approx 17{,}5 \\%$",
+          'a1C': "$\\approx 53{,}3 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}23$",
+          'b1B': "$\\approx 0{,}38$",
+          'b1C': "$\\approx 0{,}77$",
+          'b1D': "$\\approx 0{,}12$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "5 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '57{,}2',
+          'al12': "60 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3166{,}67',
+          'G': '0{,}367',
+          'a1A': "$\\approx 57{,}2 \\%$",
+          'a1B': "$\\approx 11{,}2 \\%$",
+          'a1C': "$\\approx 42{,}8 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}37$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}63$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '56{,}61',
+          'al12': "24 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3900',
+          'G': '0{,}22',
+          'a1A': "$\\approx 56{,}6 \\%$",
+          'a1B': "$\\approx 25{,}3 \\%$",
+          'a1C': "$\\approx 43{,}4 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}22$",
+          'b1B': "$\\approx 0{,}39$",
+          'b1C': "$\\approx 0{,}78$",
+          'b1D': "$\\approx 0{,}11$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3{,}5 \\cdot 10^{-7}",
+          'be': "1{,}5 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '36{,}06',
+          'al12': "42 \\cdot 10^{-7}",
+          'be2': "3 \\cdot 10^{-3}",
+          'I': '3700',
+          'G': '0{,}26',
+          'a1A': "$\\approx 36{,}1 \\%$",
+          'a1B': "$\\approx 10{,}7 \\%$",
+          'a1C': "$\\approx 63{,}9 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}26$",
+          'b1B': "$\\approx 0{,}37$",
+          'b1C': "$\\approx 0{,}74$",
+          'b1D': "$\\approx 0{,}13$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '50{,}1',
+          'al12': "36 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3600',
+          'G': '0{,}28',
+          'a1A': "$\\approx 50{,}1 \\%$",
+          'a1B': "$\\approx 14{,}9 \\%$",
+          'a1C': "$\\approx 49{,}9 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}28$",
+          'b1B': "$\\approx 0{,}36$",
+          'b1C': "$\\approx 0{,}72$",
+          'b1D': "$\\approx 0{,}14$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 10,
+          'x0': 90,
+          'sh': '23{,}23',
+          'al12': "54 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3233{,}33',
+          'G': '0{,}353',
+          'a1A': "$\\approx 23{,}2 \\%$",
+          'a1B': "$\\approx 3{,}3 \\%$",
+          'a1C': "$\\approx 76{,}8 \\%$",
+          'a1D': "$10 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}35$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}65$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "3 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '61{,}31',
+          'al12': "36 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3600',
+          'G': '0{,}28',
+          'a1A': "$\\approx 61{,}3 \\%$",
+          'a1B': "$\\approx 21{,}6 \\%$",
+          'a1C': "$\\approx 38{,}7 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}28$",
+          'b1B': "$\\approx 0{,}36$",
+          'b1C': "$\\approx 0{,}72$",
+          'b1D': "$\\approx 0{,}14$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 20,
+          'x0': 80,
+          'sh': '32{,}61',
+          'al12': "24 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3900',
+          'G': '0{,}22',
+          'a1A': "$\\approx 32{,}6 \\%$",
+          'a1B': "$\\approx 11{,}2 \\%$",
+          'a1C': "$\\approx 67{,}4 \\%$",
+          'a1D': "$20 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}22$",
+          'b1B': "$\\approx 0{,}39$",
+          'b1C': "$\\approx 0{,}78$",
+          'b1D': "$\\approx 0{,}11$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "2 \\cdot 10^{-7}",
+          'be': "3 \\cdot 10^{-3}",
+          'ga': "5 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '45{,}5',
+          'al12': "24 \\cdot 10^{-7}",
+          'be2': "6 \\cdot 10^{-3}",
+          'I': '3900',
+          'G': '0{,}22',
+          'a1A': "$\\approx 45{,}5 \\%$",
+          'a1B': "$\\approx 17{,}9 \\%$",
+          'a1C': "$\\approx 54{,}5 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}22$",
+          'b1B': "$\\approx 0{,}39$",
+          'b1C': "$\\approx 0{,}78$",
+          'b1D': "$\\approx 0{,}11$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4{,}5 \\cdot 10^{-7}",
+          'be': "2{,}5 \\cdot 10^{-3}",
+          'ga': "3 \\cdot 10^{-1}",
+          'q': 30,
+          'x0': 70,
+          'sh': '55{,}95',
+          'al12': "54 \\cdot 10^{-7}",
+          'be2': "5 \\cdot 10^{-3}",
+          'I': '3233{,}33',
+          'G': '0{,}353',
+          'a1A': "$\\approx 55{,}9 \\%$",
+          'a1B': "$\\approx 11{,}6 \\%$",
+          'a1C': "$\\approx 44{,}1 \\%$",
+          'a1D': "$30 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}35$",
+          'b1B': "$\\approx 0{,}32$",
+          'b1C': "$\\approx 0{,}65$",
+          'b1D': "$\\approx 0{,}18$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+      - {
+          'al': "4 \\cdot 10^{-7}",
+          'be': "2 \\cdot 10^{-3}",
+          'ga': "4 \\cdot 10^{-1}",
+          'q': 40,
+          'x0': 60,
+          'sh': '63{,}62',
+          'al12': "48 \\cdot 10^{-7}",
+          'be2': "4 \\cdot 10^{-3}",
+          'I': '3466{,}67',
+          'G': '0{,}307',
+          'a1A': "$\\approx 63{,}6 \\%$",
+          'a1B': "$\\approx 20{,}2 \\%$",
+          'a1C': "$\\approx 36{,}4 \\%$",
+          'a1D': "$40 \\%$",
+          'a2A': "$f'' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2B': "$f' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'a2C': '$f(x) < x$ in $(0; 100)$',
+          'a2D': "$f''' > 0$ in $\\lbrack 0; 100 \\rbrack$",
+          'b1A': "$\\approx 0{,}31$",
+          'b1B': "$\\approx 0{,}35$",
+          'b1C': "$\\approx 0{,}69$",
+          'b1D': "$\\approx 0{,}15$",
+          'b2A': '0',
+          'b2B': '1',
+          'b2C': '$0{,}5$',
+          'b2D': '100',
+        }
+context: |-
+  Die Lorenz-Kurve gibt an, welcher Prozentsatz des Gesamteinkommens auf die unteren $x$ % der Haushalte entfällt. Für ein Land gilt $f(x) = [[o.al]] x^4 + [[o.be]] x^2 + [[o.ga]] x$ ($x$ und $f(x)$ in %), die Gleichverteilungsgerade ist $g(x) = x$.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - FA 1.4
+    prompt: |-
+      Wie viel Prozent des Gesamteinkommens entfallen auf die reichsten [[o.q]] % der Haushalte?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$100 - f([[o.x0]])$.'
+    solution: |-
+      $100 - f([[o.x0]]) \approx [[o.sh]] \%$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - AN 3.3
+    prompt: |-
+      Warum ist $f$ in $\lbrack 0; 100 \rbrack$ linksgekrümmt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - "$f''$ berechnen."
+    solution: |-
+      $f''(x) = [[o.al12]] x^2 + [[o.be2]] > 0$ für alle $x$.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - AN 4.3
+    prompt: |-
+      Der Gini-Koeffizient ist der Anteil der Fläche zwischen $g$ und $f$ an der Fläche unter $g$ in $\lbrack 0; 100 \rbrack$. Wie groß ist er?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\int_0^{100} f(x)\,\mathrm{d}x$ berechnen.'
+    solution: |-
+      $\int_0^{100} f = [[o.I]]$; Gini $= \frac{5000 - [[o.I]]}{5000} \approx [[o.G]]$
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - AN 4.3
+    prompt: |-
+      Welchen Gini-Koeffizienten hat ein Land, in dem alle Haushalte gleich viel verdienen?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Dann fällt die Lorenz-Kurve mit $g$ zusammen.'
+    solution: |-
+      0
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2015, Aufgabe 3 „Lorenz-Kurve“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
