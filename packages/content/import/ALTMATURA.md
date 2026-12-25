@@ -4,12 +4,12 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1637, übernommen 90
+**Gesamt:** 1753 Einträge – grafikgebunden 1, im-srdp-pool 25, offen 1633, übernommen 94
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 0          | 0        | 0            | 912   |
-| AHS    | 2    | 155    | 90         | 0        | 25           | 39    |
+| AHS    | 2    | 155    | 94         | 0        | 25           | 35    |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 0          | 0        | 0            | 485   |
 
@@ -1791,10 +1791,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung
 - [ ] Teil 1 · T1 23 · Verschiedenfärbige Kugeln
 - [ ] Teil 1 · T1 24 · Vergleich zweier Konfidenzintervalle
-- [ ] Teil 2 · T2 1 · Intercity-Express (ICE)
-- [ ] Teil 2 · T2 2 · ZAMG-Wetterballon
-- [ ] Teil 2 · T2 3 · Einkommensteuer
-- [ ] Teil 2 · T2 4 · Würfel mit unterschiedlichen Zahlen
+- [x] Teil 2 · T2 1 · Intercity-Express (ICE) → `am-ahs2-intercity-express-beschleunigung-bremsweg`
+- [x] Teil 2 · T2 2 · ZAMG-Wetterballon → `am-ahs2-wetterballon-luftdruck-temperatur`
+- [x] Teil 2 · T2 3 · Einkommensteuer → `am-ahs2-einkommensteuer-2015-2016`
+- [x] Teil 2 · T2 4 · Würfel mit unterschiedlichen Zahlen → `am-ahs2-wuerfel-mit-unterschiedlichen-zahlen`
 
 ## AHS – Wintertermin 2015
 
