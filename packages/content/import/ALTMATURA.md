@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 78, offen 1281, übernommen 350
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 95, offen 1257, übernommen 357
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 92         | 0        | 52           | 768   |
+| AHS    | 1    | 912    | 99         | 0        | 69           | 744   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -992,30 +992,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2024
 
-- [ ] Teil 1 · T1 1 · Wissen über Zahlenmengen
-- [ ] Teil 1 · T1 2 · Kugelvolumen
-- [ ] Teil 1 · T1 3 · Sprachreise
-- [ ] Teil 1 · T1 4 · Vektoren in ℝ3
-- [ ] Teil 1 · T1 5 · Wegbeschreibung
-- [ ] Teil 1 · T1 6 · Sinus und Cosinus
-- [ ] Teil 1 · T1 7 · Gewinn
-- [ ] Teil 1 · T1 8 · Parameter einer linearen Funktion
-- [ ] Teil 1 · T1 9 · Wassermenge in einem Swimmingpool
-- [ ] Teil 1 · T1 10 · Sauerstoff
-- [ ] Teil 1 · T1 11 · Gammastrahlung
-- [ ] Teil 1 · T1 12 · Periodenlängen
-- [ ] Teil 1 · T1 13 · Preisunterschied
-- [ ] Teil 1 · T1 14 · Differenzen- und Differenzialquotient
-- [ ] Teil 1 · T1 15 · Funktionswerte einer Stammfunktion
-- [ ] Teil 1 · T1 16 · Ableitungen zweier Funktionen
-- [ ] Teil 1 · T1 17 · Bestimmtes Integral
-- [ ] Teil 1 · T1 18 · Geometrische Deutung der Summenregel
-- [ ] Teil 1 · T1 19 · Mailadressen
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Fußballmannschaft
-- [ ] Teil 1 · T1 22 · Kugeln in einem Gefäß
-- [ ] Teil 1 · T1 23 · Erwartungswerte und Standardabweichungen
-- [ ] Teil 1 · T1 24 · Experiment
+- [x] Teil 1 · T1 1 · Wissen über Zahlenmengen → `am-ahs1-zahlenmengen-terme-natuerlicher-zahlen`
+- [x] Teil 1 · T1 2 · Kugelvolumen → `am-ahs1-volumen-skalierung-faktor`
+- [x] Teil 1 · T1 3 · Sprachreise → `am-ahs1-ungleichung-teilnehmende-begleitpersonen`
+- [s] Teil 1 · T1 4 · Vektoren in ℝ3 (srdp-ag-vektoren-in-r3-normalvektor-aussagen)
+- [s] Teil 1 · T1 5 · Wegbeschreibung (srdp-ag-wegbeschreibung-rechter-winkel)
+- [s] Teil 1 · T1 6 · Sinus und Cosinus (srdp-ag-sinus-und-cosinus-groesstes-intervall)
+- [x] Teil 1 · T1 7 · Gewinn → `am-ahs1-gewinn-gewinnschwelle-gewinnmaximum`
+- [s] Teil 1 · T1 8 · Parameter einer linearen Funktion (srdp-fa-parameter-lineare-funktion)
+- [s] Teil 1 · T1 9 · Wassermenge in einem Swimmingpool (srdp-fa-wassermenge-differenz-interpretieren)
+- [x] Teil 1 · T1 10 · Sauerstoff → `am-ahs1-sauerstoff-exponentialfunktion-halbierung`
+- [s] Teil 1 · T1 11 · Gammastrahlung (srdp-fa-gammastrahlung-abnahme-pro-cm)
+- [s] Teil 1 · T1 12 · Periodenlängen (srdp-fa-periodenlaengen-verhaeltnis-lueckentext)
+- [s] Teil 1 · T1 13 · Preisunterschied (srdp-an-preisunterschied-relativ)
+- [x] Teil 1 · T1 14 · Differenzen- und Differenzialquotient → `am-ahs1-differenzenquotient-differenzialquotient-polynom-3-grades`
+- [s] Teil 1 · T1 15 · Funktionswerte einer Stammfunktion (srdp-an-stammfunktionswerte-aus-flaechen)
+- [s] Teil 1 · T1 16 · Ableitungen zweier Funktionen (srdp-an-ableitungen-zweier-funktionen-graphisch)
+- [s] Teil 1 · T1 17 · Bestimmtes Integral (srdp-an-integral-null-obere-grenze)
+- [s] Teil 1 · T1 18 · Geometrische Deutung der Summenregel (srdp-an-summenregel-geometrisch)
+- [x] Teil 1 · T1 19 · Mailadressen → `am-ahs1-mailadressen-relative-anteile-vierfeldertafel`
+- [s] Teil 1 · T1 20 · Statistische Kennzahlen (srdp-ws-statistische-kennzahlen-geordnete-liste)
+- [s] Teil 1 · T1 21 · Fußballmannschaft (srdp-ws-fussballmannschaft-koerpergroessen)
+- [s] Teil 1 · T1 22 · Kugeln in einem Gefäß (srdp-ws-kugeln-im-gefaess)
+- [s] Teil 1 · T1 23 · Erwartungswerte und Standardabweichungen (srdp-ws-erwartungswerte-standardabweichungen-parameter-a)
+- [s] Teil 1 · T1 24 · Experiment (srdp-ws-experiment-term-hoechstens-k)
 - [x] Teil 2 · T1 25 · Containerschiffe → `am-ahs2-containerschiffe`
 - [x] Teil 2 · T1 26 · Slackline → `am-ahs2-slackline`
 - [x] Teil 2 · T1 27 · Tauchen im Grundlsee → `am-ahs2-tauchen-im-grundlsee`
