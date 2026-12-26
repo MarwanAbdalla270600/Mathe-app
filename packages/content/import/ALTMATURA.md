@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 63, grafikgebunden 15, im-srdp-pool 315, offen 681, übernommen 679
+**Gesamt:** 1753 Einträge – dublette 67, grafikgebunden 16, im-srdp-pool 318, offen 657, übernommen 695
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 421        | 22       | 289          | 168   |
+| AHS    | 1    | 912    | 437        | 26       | 292          | 144   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1767,30 +1767,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2016
 
-- [ ] Teil 1 · T1 1 · Menge von Zahlen
-- [ ] Teil 1 · T1 2 · Äquivalenzumformung
-- [ ] Teil 1 · T1 3 · Treibstoffkosten
-- [ ] Teil 1 · T1 4 · Quadratische Gleichung
-- [ ] Teil 1 · T1 5 · Vektoraddition
-- [ ] Teil 1 · T1 6 · Vermessung einer unzugänglichen Steilwand
-- [ ] Teil 1 · T1 7 · Funktionseigenschaften erkennen
-- [ ] Teil 1 · T1 8 · Kosten, Erlös und Gewinn
-- [ ] Teil 1 · T1 9 · Erwärmung von Wasser
-- [ ] Teil 1 · T1 10 · Potenzfunktionen
-- [ ] Teil 1 · T1 11 · Ausbreitung eines Ölteppichs
-- [ ] Teil 1 · T1 12 · Parameter von Exponentialfunktionen
-- [ ] Teil 1 · T1 13 · Mittlere Änderungsrate interpretieren
-- [ ] Teil 1 · T1 14 · Kapitalsparbuch
-- [ ] Teil 1 · T1 15 · Funktionen und Ableitungsfunktionen
-- [ ] Teil 1 · T1 16 · Nachweis eines lokalen Minimums
-- [ ] Teil 1 · T1 17 · Arbeit beim Verschieben eines Massestücks
-- [ ] Teil 1 · T1 18 · Integral
-- [ ] Teil 1 · T1 19 · Beladung von LKW
-- [ ] Teil 1 · T1 20 · Eishockeytore
-- [ ] Teil 1 · T1 21 · Zollkontrolle
-- [ ] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung
-- [ ] Teil 1 · T1 23 · Verschiedenfärbige Kugeln
-- [ ] Teil 1 · T1 24 · Vergleich zweier Konfidenzintervalle
+- [=] Teil 1 · T1 1 · Menge von Zahlen (am-ahs1-mengen-natuerlich-rational-vergleich)
+- [x] Teil 1 · T1 2 · Äquivalenzumformung → `am-ahs1-keine-aequivalenzumformung-begruenden`
+- [x] Teil 1 · T1 3 · Treibstoffkosten → `am-ahs1-treibstoffkosten-term-aus-verbrauch-und-preis`
+- [x] Teil 1 · T1 4 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-koeffizient-aus-loesungsmenge`
+- [x] Teil 1 · T1 5 · Vektoraddition → `am-ahs1-fehlenden-vektor-aus-vektorsumme-bestimmen`
+- [x] Teil 1 · T1 6 · Vermessung einer unzugänglichen Steilwand → `am-ahs1-hoehe-steilwandstueck-zwei-hoehenwinkel`
+- [x] Teil 1 · T1 7 · Funktionseigenschaften erkennen → `am-ahs1-polynom-dritten-grades-eigenschaften-in-intervallen`
+- [s] Teil 1 · T1 8 · Kosten, Erlös und Gewinn (srdp-fa-kosten-erloes-gewinn-kostenfunktion)
+- [x] Teil 1 · T1 9 · Erwärmung von Wasser → `am-ahs1-lineare-funktion-steigung-aus-zwei-messwerten`
+- [x] Teil 1 · T1 10 · Potenzfunktionen → `am-ahs1-potenzfunktionen-eigenschaften-parameter-zuordnen`
+- [x] Teil 1 · T1 11 · Ausbreitung eines Ölteppichs → `am-ahs1-exponentielles-wachstum-erstmals-schwellenwert`
+- [x] Teil 1 · T1 12 · Parameter von Exponentialfunktionen → `am-ahs1-exponentialfunktionen-parameter-aus-lage-der-graphen`
+- [x] Teil 1 · T1 13 · Mittlere Änderungsrate interpretieren → `am-ahs1-mittlere-aenderungsrate-sichere-folgerungen`
+- [x] Teil 1 · T1 14 · Kapitalsparbuch → `am-ahs1-rekursive-kapitalentwicklung-aussagen`
+- [g] Teil 1 · T1 15 · Funktionen und Ableitungsfunktionen (Zuordnung von vier nur grafisch gegebenen Polynomfunktionen zu Graphen ihrer Ableitungsfunktionen)
+- [x] Teil 1 · T1 16 · Nachweis eines lokalen Minimums → `am-ahs1-lokales-extremum-nachweis-zweite-ableitung`
+- [s] Teil 1 · T1 17 · Arbeit beim Verschieben eines Massestücks (srdp-an-arbeit-kraft-weg)
+- [x] Teil 1 · T1 18 · Integral → `am-ahs1-integrationsgrenzen-bedingung-symmetrie`
+- [=] Teil 1 · T1 19 · Beladung von LKW (am-ahs1-histogramm-relative-haeufigkeit-rechteckshoehen)
+- [=] Teil 1 · T1 20 · Eishockeytore (am-ahs1-median-aus-haeufigkeitstabelle-klassenschuelerzahl)
+- [x] Teil 1 · T1 21 · Zollkontrolle → `am-ahs1-zufallsauswahl-ohne-zuruecklegen-schmuggler`
+- [x] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung → `am-ahs1-wahrscheinlichkeitsverteilung-fehlende-werte-verhaeltnis`
+- [s] Teil 1 · T1 23 · Verschiedenfärbige Kugeln (srdp-ws-kugeln-mit-zuruecklegen-ausdruck-deuten)
+- [=] Teil 1 · T1 24 · Vergleich zweier Konfidenzintervalle (am-ahs1-konfidenzintervall-breite-stichprobenumfang-vergleichen)
 - [x] Teil 2 · T2 1 · Intercity-Express (ICE) → `am-ahs2-intercity-express-beschleunigung-bremsweg`
 - [x] Teil 2 · T2 2 · ZAMG-Wetterballon → `am-ahs2-wetterballon-luftdruck-temperatur`
 - [x] Teil 2 · T2 3 · Einkommensteuer → `am-ahs2-einkommensteuer-2015-2016`

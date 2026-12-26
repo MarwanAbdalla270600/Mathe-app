@@ -1,0 +1,502 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-rekursive-kapitalentwicklung-aussagen
+version: 1
+status: review
+title: 'Kapitalsparbuch'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2016-pt1
+  - typ 1
+  - differenzengleichung
+  - zinsen
+  - rekursion
+topics:
+  - Lineare Funktionen
+parameters:
+  o:
+    pick:
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}015',
+          'sR': '- 800',
+          'a1R1': 'Es werden jährlich € 800 vom Sparbuch abgehoben.',
+          'a1R2': "Der jährliche Zinssatz beträgt $1{,}5\\,\\%$.",
+          'a1F1': 'Es werden jährlich € 800 auf das Sparbuch eingezahlt.',
+          'a1F2': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 800 ab.',
+          'a1F3': "Der jährliche Zinssatz beträgt $101{,}5\\,\\%$.",
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}02',
+          'sR': "+ 1\\,200",
+          'a1R1': "Der jährliche Zinssatz beträgt $2\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2\\,\\%$.",
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $2\\,\\%$.",
+          'a1F2': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}03',
+          'sR': "+ 5\\,000",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3\\,\\%$.",
+          'a1R2': "Der jährliche Zinssatz beträgt $3\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 5.000.',
+          'a1F2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $3\\,\\%$.",
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}025',
+          'sR': "+ 2\\,400",
+          'a1R1': 'Es werden jährlich € 2.400 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $2{,}5\\,\\%$.",
+          'a1F1': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F2': 'Das Kapital auf dem Sparbuch wächst jährlich um € 2.400.',
+          'a1F3': "Der jährliche Zinssatz beträgt $102{,}5\\,\\%$.",
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}025',
+          'sR': "+ 2\\,400",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 2.400 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 2.400.',
+          'a1F2': "Der jährliche Zinssatz beträgt $102{,}5\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}015',
+          'sR': '+ 800',
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $1{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 800 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Es werden jährlich € 800 vom Sparbuch abgehoben.',
+          'a1F2': 'Das Kapital auf dem Sparbuch wächst jährlich um € 800.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}015',
+          'sR': '+ 800',
+          'a1R1': "Der jährliche Zinssatz beträgt $1{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 800 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F2': "Der jährliche Zinssatz beträgt $101{,}5\\,\\%$.",
+          'a1F3': 'Es werden jährlich € 800 vom Sparbuch abgehoben.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}02',
+          'sR': "+ 1\\,200",
+          'a1R1': 'Es werden jährlich € 1.200 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $2\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 1.200.',
+          'a1F2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $2\\,\\%$.",
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}02',
+          'sR': "- 1\\,200",
+          'a1R1': "Der jährliche Zinssatz beträgt $2\\,\\%$.",
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $2\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 1.200 ab.',
+          'a1F2': 'Es werden jährlich € 1.200 auf das Sparbuch eingezahlt.',
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}025',
+          'sR': "+ 2\\,400",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 2.400 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Es werden jährlich € 2.400 vom Sparbuch abgehoben.',
+          'a1F2': "Der jährliche Zinssatz beträgt $102{,}5\\,\\%$.",
+          'a1F3': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $2{,}5\\,\\%$.",
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}025',
+          'sR': "+ 2\\,400",
+          'a1R1': "Der jährliche Zinssatz beträgt $2{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 2.400 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst linear an.',
+          'a1F2': "Der jährliche Zinssatz beträgt $102{,}5\\,\\%$.",
+          'a1F3': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $2{,}5\\,\\%$.",
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}035',
+          'sR': "+ 1\\,500",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3{,}5\\,\\%$.",
+          'a1R2': "Der jährliche Zinssatz beträgt $3{,}5\\,\\%$.",
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $3{,}5\\,\\%$.",
+          'a1F2': "Der jährliche Zinssatz beträgt $103{,}5\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst jährlich um € 1.500.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}04',
+          'sR': "+ 3\\,000",
+          'a1R1': "Der jährliche Zinssatz beträgt $4\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 3.000 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 3.000.',
+          'a1F2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $4\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}015',
+          'sR': '- 800',
+          'a1R1': "Der jährliche Zinssatz beträgt $1{,}5\\,\\%$.",
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $1{,}5\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 800 ab.',
+          'a1F2': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F3': 'Das Kapital auf dem Sparbuch nimmt linear ab.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}03',
+          'sR': "+ 5\\,000",
+          'a1R1': "Der jährliche Zinssatz beträgt $3\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3\\,\\%$.",
+          'a1F1': "Der jährliche Zinssatz beträgt $103\\,\\%$.",
+          'a1F2': 'Das Kapital auf dem Sparbuch wächst jährlich um € 5.000.',
+          'a1F3': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $3\\,\\%$.",
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}04',
+          'sR': "+ 3\\,000",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $4\\,\\%$.",
+          'a1R2': "Der jährliche Zinssatz beträgt $4\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst linear an.',
+          'a1F2': 'Das Kapital auf dem Sparbuch wächst jährlich um € 3.000.',
+          'a1F3': 'Es werden jährlich € 3.000 vom Sparbuch abgehoben.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}035',
+          'sR': "+ 1\\,500",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3{,}5\\,\\%$.",
+          'a1R2': "Der jährliche Zinssatz beträgt $3{,}5\\,\\%$.",
+          'a1F1': "Der jährliche Zinssatz beträgt $103{,}5\\,\\%$.",
+          'a1F2': 'Es werden jährlich € 1.500 vom Sparbuch abgehoben.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}03',
+          'sR': "- 5\\,000",
+          'a1R1': 'Es werden jährlich € 5.000 vom Sparbuch abgehoben.',
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $3\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch nimmt linear ab.',
+          'a1F2': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 5.000 ab.',
+          'a1F3': "Der jährliche Zinssatz beträgt $103\\,\\%$.",
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}015',
+          'sR': '+ 800',
+          'a1R1': 'Es werden jährlich € 800 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $1{,}5\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst linear an.',
+          'a1F2': 'Es werden jährlich € 800 vom Sparbuch abgehoben.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst jährlich um € 800.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}04',
+          'sR': "+ 3\\,000",
+          'a1R1': 'Es werden jährlich € 3.000 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $4\\,\\%$.",
+          'a1F1': "Der jährliche Zinssatz beträgt $104\\,\\%$.",
+          'a1F2': 'Es werden jährlich € 3.000 vom Sparbuch abgehoben.',
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}015',
+          'sR': '+ 800',
+          'a1R1': "Der jährliche Zinssatz beträgt $1{,}5\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $1{,}5\\,\\%$.",
+          'a1F1': "Der jährliche Zinssatz beträgt $101{,}5\\,\\%$.",
+          'a1F2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $1{,}5\\,\\%$.",
+          'a1F3': 'Es werden jährlich € 800 vom Sparbuch abgehoben.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}02',
+          'sR': "+ 1\\,200",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 1.200 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 1.200.',
+          'a1F2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $2\\,\\%$.",
+          'a1F3': 'Es werden jährlich € 1.200 vom Sparbuch abgehoben.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}035',
+          'sR': "- 1\\,500",
+          'a1R1': 'Es werden jährlich € 1.500 vom Sparbuch abgehoben.',
+          'a1R2': "Der jährliche Zinssatz beträgt $3{,}5\\,\\%$.",
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3{,}5\\,\\%$.",
+          'a1F2': "Der jährliche Zinssatz beträgt $103{,}5\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch nimmt linear ab.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}035',
+          'sR': "- 1\\,500",
+          'a1R1': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $3{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 1.500 vom Sparbuch abgehoben.',
+          'a1F1': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 1.500 ab.',
+          'a1F2': 'Es werden jährlich € 1.500 auf das Sparbuch eingezahlt.',
+          'a1F3': "Der jährliche Zinssatz beträgt $103{,}5\\,\\%$.",
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}03',
+          'sR': "+ 5\\,000",
+          'a1R1': "Der jährliche Zinssatz beträgt $3\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3\\,\\%$.",
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $3\\,\\%$.",
+          'a1F2': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F3': 'Es werden jährlich € 5.000 vom Sparbuch abgehoben.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}04',
+          'sR': "+ 3\\,000",
+          'a1R1': "Der jährliche Zinssatz beträgt $4\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $4\\,\\%$.",
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $4\\,\\%$.",
+          'a1F2': 'Es werden jährlich € 3.000 vom Sparbuch abgehoben.',
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}04',
+          'sR': "+ 3\\,000",
+          'a1R1': 'Es werden jährlich € 3.000 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $4\\,\\%$.",
+          'a1F1': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F2': "Der jährliche Zinssatz beträgt $104\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}035',
+          'sR': "+ 1\\,500",
+          'a1R1': "Der jährliche Zinssatz beträgt $3{,}5\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 1.500 auf das Sparbuch eingezahlt.',
+          'a1F1': "Der jährliche Zinssatz beträgt $103{,}5\\,\\%$.",
+          'a1F2': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}025',
+          'sR': "- 2\\,400",
+          'a1R1': "Der jährliche Zinssatz beträgt $2{,}5\\,\\%$.",
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $2{,}5\\,\\%$.",
+          'a1F1': "Der jährliche Zinssatz beträgt $102{,}5\\,\\%$.",
+          'a1F2': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 2.400 ab.',
+          'a1F3': 'Es werden jährlich € 2.400 auf das Sparbuch eingezahlt.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}035',
+          'sR': "+ 1\\,500",
+          'a1R1': 'Es werden jährlich € 1.500 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $3{,}5\\,\\%$.",
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals beträgt genau $3{,}5\\,\\%$.",
+          'a1F2': "Der jährliche Zinssatz beträgt $103{,}5\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}03',
+          'sR': "+ 5\\,000",
+          'a1R1': "Der jährliche Zinssatz beträgt $3\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 5.000.',
+          'a1F2': 'Es werden jährlich € 5.000 vom Sparbuch abgehoben.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}02',
+          'sR': "+ 1\\,200",
+          'a1R1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2\\,\\%$.",
+          'a1R2': "Der jährliche Zinssatz beträgt $2\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst linear an.',
+          'a1F2': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst jährlich um € 1.200.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}02',
+          'sR': "+ 1\\,200",
+          'a1R1': "Der jährliche Zinssatz beträgt $2\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 1.200 auf das Sparbuch eingezahlt.',
+          'a1F1': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F2': 'Es werden jährlich € 1.200 vom Sparbuch abgehoben.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst jährlich um € 1.200.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}02',
+          'sR': "- 1\\,200",
+          'a1R1': 'Es werden jährlich € 1.200 vom Sparbuch abgehoben.',
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $2\\,\\%$.",
+          'a1F1': 'Es werden jährlich € 1.200 auf das Sparbuch eingezahlt.',
+          'a1F2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2\\,\\%$.",
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}03',
+          'sR': "+ 5\\,000",
+          'a1R1': 'Es werden jährlich € 5.000 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der jährliche Zinssatz beträgt $3\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst jährlich um € 5.000.',
+          'a1F2': 'Es werden jährlich € 5.000 vom Sparbuch abgehoben.',
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst linear an.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}02',
+          'sR': "- 1\\,200",
+          'a1R1': 'Es werden jährlich € 1.200 vom Sparbuch abgehoben.',
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $2\\,\\%$.",
+          'a1F1': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F2': 'Es werden jährlich € 1.200 auf das Sparbuch eingezahlt.',
+          'a1F3': 'Das Kapital auf dem Sparbuch nimmt linear ab.',
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}025',
+          'sR': "+ 2\\,400",
+          'a1R1': "Der jährliche Zinssatz beträgt $2{,}5\\,\\%$.",
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $2{,}5\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst linear an.',
+          'a1F2': "Der jährliche Zinssatz beträgt $102{,}5\\,\\%$.",
+          'a1F3': 'Das Kapital auf dem Sparbuch wächst jährlich um € 2.400.',
+        }
+      - {
+          'who': 'Frau Fröhlich',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}035',
+          'sR': "- 1\\,500",
+          'a1R1': "Der jährliche Zinssatz beträgt $3{,}5\\,\\%$.",
+          'a1R2': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $3{,}5\\,\\%$.",
+          'a1F1': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+          'a1F2': 'Es werden jährlich € 1.500 auf das Sparbuch eingezahlt.',
+          'a1F3': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3{,}5\\,\\%$.",
+        }
+      - {
+          'who': 'Herr Berger',
+          'act': 'derselbe Geldbetrag abgehoben wird',
+          'q': '1{,}03',
+          'sR': "- 5\\,000",
+          'a1R1': "Solange $K_{i-1}$ positiv ist, ist der relative jährliche Zuwachs des ausgewiesenen Kapitals kleiner als $3\\,\\%$.",
+          'a1R2': 'Es werden jährlich € 5.000 vom Sparbuch abgehoben.',
+          'a1F1': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $3\\,\\%$.",
+          'a1F2': 'Das Kapital auf dem Sparbuch nimmt jährlich um € 5.000 ab.',
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+      - {
+          'who': 'Familie Huber',
+          'act': 'derselbe Geldbetrag eingezahlt wird',
+          'q': '1{,}015',
+          'sR': '+ 800',
+          'a1R1': 'Es werden jährlich € 800 auf das Sparbuch eingezahlt.',
+          'a1R2': "Der relative jährliche Zuwachs des ausgewiesenen Kapitals ist größer als $1{,}5\\,\\%$.",
+          'a1F1': 'Das Kapital auf dem Sparbuch wächst linear an.',
+          'a1F2': 'Es werden jährlich € 800 vom Sparbuch abgehoben.',
+          'a1F3': 'Die Differenz des Kapitals zweier aufeinanderfolgender Jahre ist immer dieselbe.',
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - FA 2.2
+    prompt: |-
+      [[o.who]] hat ein Sparbuch, auf das jährlich am ersten Banköffnungstag des Jahres [[o.act]]. An diesem Tag werden auch die Zinserträge des Vorjahres gutgeschrieben; danach wird der neue Kontostand ausgedruckt.
+
+      Zwischen dem Kontostand $K_{i-1}$ des Vorjahres und dem Kontostand $K_i$ des aktuellen Jahres besteht folgender Zusammenhang:
+
+      $K_i = [[o.q]] \cdot K_{i-1} [[o.sR]]$
+
+      Kreuzen Sie die beiden Aussagen an, die in diesem Zusammenhang korrekt sind.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - { id: R1, text: '[[o.a1R1]]' }
+        - { id: R2, text: '[[o.a1R2]]' }
+        - { id: F1, text: '[[o.a1F1]]' }
+        - { id: F2, text: '[[o.a1F2]]' }
+        - { id: F3, text: '[[o.a1F3]]' }
+      correct: [R1, R2]
+    points: 1
+    hints:
+      - 'Der Faktor $[[o.q]]$ beschreibt die Verzinsung, der konstante Summand eine jährliche Ein- bzw. Auszahlung. Die Differenz $K_i - K_{i-1}$ hängt vom Kontostand ab.'
+    solution: |-
+      Zutreffend sind die Aussagen „[[o.a1R1]]“ und „[[o.a1R2]]“
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Haupttermin 2016, Aufgabe 14 „Kapitalsparbuch“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
