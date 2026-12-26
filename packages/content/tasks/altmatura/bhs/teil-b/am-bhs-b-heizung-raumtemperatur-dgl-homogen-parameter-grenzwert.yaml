@@ -1,0 +1,781 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-heizung-raumtemperatur-dgl-homogen-parameter-grenzwert
+version: 1
+status: review
+title: 'Heizungstechnik: Raumtemperatur als Differenzialgleichung – homogene Gleichung, Parameter und Grenztemperatur'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 2
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2023-pt1
+  - teil b
+  - differenzialgleichung
+  - homogene-dgl
+  - exponentialfunktion
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Differentialgleichungen
+parameters:
+  o:
+    pick:
+      - {
+          'k': 20,
+          'T0': 16,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 20$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{20}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': "$a = \\frac{1}{20}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 21 - 5 \\cdot e^{-\\frac{t}{20}}$",
+          'a3B': "$T(t) = 16 + 5 \\cdot e^{-\\frac{t}{20}}$",
+          'a3C': "$T(t) = 21 + 5 \\cdot e^{-\\frac{t}{20}}$",
+          'a3D': "$T(t) = 16 \\cdot e^{\\frac{t}{20}}$",
+        }
+      - {
+          'k': 16,
+          'T0': 16,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 16$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 20 - 4 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 20 - 4 \\cdot e^{-16 t}$",
+          'a3C': "$T(t) = 16 \\cdot e^{\\frac{t}{16}}$",
+          'a3D': "$T(t) = 20 + 4 \\cdot e^{-\\frac{t}{16}}$",
+        }
+      - {
+          'k': 16,
+          'T0': 15,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = -\\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': '$a = 16$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 20 - 5 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 15 + 5 \\cdot e^{-\\frac{t}{16}}$",
+          'a3C': "$T(t) = 15 \\cdot e^{\\frac{t}{16}}$",
+          'a3D': "$T(t) = 20 - 5 \\cdot e^{-16 t}$",
+        }
+      - {
+          'k': 40,
+          'T0': 12,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': "$a = \\frac{1}{40}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': "$a = \\frac{1}{40}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 21 - 9 \\cdot e^{-\\frac{t}{40}}$",
+          'a3B': "$T(t) = 12 + 9 \\cdot e^{-\\frac{t}{40}}$",
+          'a3C': "$T(t) = 21 - 9 \\cdot e^{-40 t}$",
+          'a3D': "$T(t) = 12 \\cdot e^{\\frac{t}{40}}$",
+        }
+      - {
+          'k': 20,
+          'T0': 15,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': '$a = 20$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = \\frac{1}{20}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 20 - 5 \\cdot e^{-\\frac{t}{20}}$",
+          'a3B': "$T(t) = 20 + 5 \\cdot e^{-\\frac{t}{20}}$",
+          'a3C': "$T(t) = 20 - 5 \\cdot e^{-20 t}$",
+          'a3D': "$T(t) = 15 \\cdot e^{\\frac{t}{20}}$",
+        }
+      - {
+          'k': 25,
+          'T0': 16,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = -\\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 24 - 8 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 24 + 8 \\cdot e^{-\\frac{t}{25}}$",
+          'a3C': "$T(t) = 16 \\cdot e^{\\frac{t}{25}}$",
+          'a3D': "$T(t) = 16 + 8 \\cdot e^{-\\frac{t}{25}}$",
+        }
+      - {
+          'k': 40,
+          'T0': 10,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': '$a = 40$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = \\frac{1}{40}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 24 - 14 \\cdot e^{-\\frac{t}{40}}$",
+          'a3B': "$T(t) = 10 \\cdot e^{\\frac{t}{40}}$",
+          'a3C': "$T(t) = 24 + 14 \\cdot e^{-\\frac{t}{40}}$",
+          'a3D': "$T(t) = 10 + 14 \\cdot e^{-\\frac{t}{40}}$",
+        }
+      - {
+          'k': 50,
+          'T0': 12,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': "$a = \\frac{1}{50}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': '$a = 50$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 24 - 12 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 12 + 12 \\cdot e^{-\\frac{t}{50}}$",
+          'a3C': "$T(t) = 24 - 12 \\cdot e^{-50 t}$",
+          'a3D': "$T(t) = 12 \\cdot e^{\\frac{t}{50}}$",
+        }
+      - {
+          'k': 16,
+          'T0': 16,
+          'b': 22,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': '$a = 16$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = -\\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 22 - 6 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 22 + 6 \\cdot e^{-\\frac{t}{16}}$",
+          'a3C': "$T(t) = 16 + 6 \\cdot e^{-\\frac{t}{16}}$",
+          'a3D': "$T(t) = 22 - 6 \\cdot e^{-16 t}$",
+        }
+      - {
+          'k': 16,
+          'T0': 10,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 24 - 14 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 10 \\cdot e^{\\frac{t}{16}}$",
+          'a3C': "$T(t) = 24 - 14 \\cdot e^{-16 t}$",
+          'a3D': "$T(t) = 10 + 14 \\cdot e^{-\\frac{t}{16}}$",
+        }
+      - {
+          'k': 30,
+          'T0': 12,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{30}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': '$a = 30$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = -\\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 20 - 8 \\cdot e^{-\\frac{t}{30}}$",
+          'a3B': "$T(t) = 20 + 8 \\cdot e^{-\\frac{t}{30}}$",
+          'a3C': "$T(t) = 12 \\cdot e^{\\frac{t}{30}}$",
+          'a3D': "$T(t) = 20 - 8 \\cdot e^{-30 t}$",
+        }
+      - {
+          'k': 16,
+          'T0': 12,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': "$a = -\\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 21 - 9 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 12 \\cdot e^{\\frac{t}{16}}$",
+          'a3C': "$T(t) = 21 - 9 \\cdot e^{-16 t}$",
+          'a3D': "$T(t) = 21 + 9 \\cdot e^{-\\frac{t}{16}}$",
+        }
+      - {
+          'k': 30,
+          'T0': 15,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 30$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{30}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': "$a = \\frac{1}{30}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 21 - 6 \\cdot e^{-\\frac{t}{30}}$",
+          'a3B': "$T(t) = 21 + 6 \\cdot e^{-\\frac{t}{30}}$",
+          'a3C': "$T(t) = 15 \\cdot e^{\\frac{t}{30}}$",
+          'a3D': "$T(t) = 21 - 6 \\cdot e^{-30 t}$",
+        }
+      - {
+          'k': 25,
+          'T0': 15,
+          'b': 22,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = \\frac{1}{25}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 22 - 7 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 22 + 7 \\cdot e^{-\\frac{t}{25}}$",
+          'a3C': "$T(t) = 15 + 7 \\cdot e^{-\\frac{t}{25}}$",
+          'a3D': "$T(t) = 22 - 7 \\cdot e^{-25 t}$",
+        }
+      - {
+          'k': 50,
+          'T0': 12,
+          'b': 22,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{50}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{50}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 22 - 10 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 12 + 10 \\cdot e^{-\\frac{t}{50}}$",
+          'a3C': "$T(t) = 12 \\cdot e^{\\frac{t}{50}}$",
+          'a3D': "$T(t) = 22 - 10 \\cdot e^{-50 t}$",
+        }
+      - {
+          'k': 20,
+          'T0': 10,
+          'b': 22,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 20$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = -\\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{20}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 22 - 12 \\cdot e^{-\\frac{t}{20}}$",
+          'a3B': "$T(t) = 10 \\cdot e^{\\frac{t}{20}}$",
+          'a3C': "$T(t) = 22 - 12 \\cdot e^{-20 t}$",
+          'a3D': "$T(t) = 22 + 12 \\cdot e^{-\\frac{t}{20}}$",
+        }
+      - {
+          'k': 25,
+          'T0': 16,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{25}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = -\\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 21 - 5 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 21 + 5 \\cdot e^{-\\frac{t}{25}}$",
+          'a3C': "$T(t) = 16 + 5 \\cdot e^{-\\frac{t}{25}}$",
+          'a3D': "$T(t) = 16 \\cdot e^{\\frac{t}{25}}$",
+        }
+      - {
+          'k': 50,
+          'T0': 15,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{50}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': '$a = 50$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 21 - 6 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 15 \\cdot e^{\\frac{t}{50}}$",
+          'a3C': "$T(t) = 15 + 6 \\cdot e^{-\\frac{t}{50}}$",
+          'a3D': "$T(t) = 21 + 6 \\cdot e^{-\\frac{t}{50}}$",
+        }
+      - {
+          'k': 50,
+          'T0': 10,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{50}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': '$a = 50$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 24 - 14 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 10 + 14 \\cdot e^{-\\frac{t}{50}}$",
+          'a3C': "$T(t) = 24 + 14 \\cdot e^{-\\frac{t}{50}}$",
+          'a3D': "$T(t) = 10 \\cdot e^{\\frac{t}{50}}$",
+        }
+      - {
+          'k': 40,
+          'T0': 15,
+          'b': 22,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 40$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{40}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': "$a = \\frac{1}{40}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 22 - 7 \\cdot e^{-\\frac{t}{40}}$",
+          'a3B': "$T(t) = 15 \\cdot e^{\\frac{t}{40}}$",
+          'a3C': "$T(t) = 22 + 7 \\cdot e^{-\\frac{t}{40}}$",
+          'a3D': "$T(t) = 22 - 7 \\cdot e^{-40 t}$",
+        }
+      - {
+          'k': 25,
+          'T0': 10,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = -\\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 21 - 11 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 21 + 11 \\cdot e^{-\\frac{t}{25}}$",
+          'a3C': "$T(t) = 10 \\cdot e^{\\frac{t}{25}}$",
+          'a3D': "$T(t) = 10 + 11 \\cdot e^{-\\frac{t}{25}}$",
+        }
+      - {
+          'k': 16,
+          'T0': 15,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': "$a = -\\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 21 - 6 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 15 + 6 \\cdot e^{-\\frac{t}{16}}$",
+          'a3C': "$T(t) = 15 \\cdot e^{\\frac{t}{16}}$",
+          'a3D': "$T(t) = 21 - 6 \\cdot e^{-16 t}$",
+        }
+      - {
+          'k': 20,
+          'T0': 15,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': '$a = 20$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = \\frac{1}{20}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 21 - 6 \\cdot e^{-\\frac{t}{20}}$",
+          'a3B': "$T(t) = 15 \\cdot e^{\\frac{t}{20}}$",
+          'a3C': "$T(t) = 15 + 6 \\cdot e^{-\\frac{t}{20}}$",
+          'a3D': "$T(t) = 21 - 6 \\cdot e^{-20 t}$",
+        }
+      - {
+          'k': 25,
+          'T0': 15,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': "$a = \\frac{1}{25}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 20 - 5 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 20 - 5 \\cdot e^{-25 t}$",
+          'a3C': "$T(t) = 15 + 5 \\cdot e^{-\\frac{t}{25}}$",
+          'a3D': "$T(t) = 15 \\cdot e^{\\frac{t}{25}}$",
+        }
+      - {
+          'k': 30,
+          'T0': 12,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 30$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{30}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': "$a = \\frac{1}{30}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 24 - 12 \\cdot e^{-\\frac{t}{30}}$",
+          'a3B': "$T(t) = 24 + 12 \\cdot e^{-\\frac{t}{30}}$",
+          'a3C': "$T(t) = 12 \\cdot e^{\\frac{t}{30}}$",
+          'a3D': "$T(t) = 24 - 12 \\cdot e^{-30 t}$",
+        }
+      - {
+          'k': 16,
+          'T0': 16,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': '$a = 16$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 21 - 5 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 16 \\cdot e^{\\frac{t}{16}}$",
+          'a3C': "$T(t) = 16 + 5 \\cdot e^{-\\frac{t}{16}}$",
+          'a3D': "$T(t) = 21 - 5 \\cdot e^{-16 t}$",
+        }
+      - {
+          'k': 20,
+          'T0': 12,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{20}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = \\frac{1}{20}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': "$a = -\\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 24 - 12 \\cdot e^{-\\frac{t}{20}}$",
+          'a3B': "$T(t) = 12 + 12 \\cdot e^{-\\frac{t}{20}}$",
+          'a3C': "$T(t) = 24 - 12 \\cdot e^{-20 t}$",
+          'a3D': "$T(t) = 24 + 12 \\cdot e^{-\\frac{t}{20}}$",
+        }
+      - {
+          'k': 30,
+          'T0': 16,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{30}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': "$a = \\frac{1}{30}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': '$a = 30$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 21 - 5 \\cdot e^{-\\frac{t}{30}}$",
+          'a3B': "$T(t) = 21 + 5 \\cdot e^{-\\frac{t}{30}}$",
+          'a3C': "$T(t) = 16 + 5 \\cdot e^{-\\frac{t}{30}}$",
+          'a3D': "$T(t) = 16 \\cdot e^{\\frac{t}{30}}$",
+        }
+      - {
+          'k': 16,
+          'T0': 16,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': '$a = 16$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 24 - 8 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 24 + 8 \\cdot e^{-\\frac{t}{16}}$",
+          'a3C': "$T(t) = 16 \\cdot e^{\\frac{t}{16}}$",
+          'a3D': "$T(t) = 16 + 8 \\cdot e^{-\\frac{t}{16}}$",
+        }
+      - {
+          'k': 30,
+          'T0': 15,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{30}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = -\\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': '$a = 30$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 20 - 5 \\cdot e^{-\\frac{t}{30}}$",
+          'a3B': "$T(t) = 20 + 5 \\cdot e^{-\\frac{t}{30}}$",
+          'a3C': "$T(t) = 15 \\cdot e^{\\frac{t}{30}}$",
+          'a3D': "$T(t) = 15 + 5 \\cdot e^{-\\frac{t}{30}}$",
+        }
+      - {
+          'k': 16,
+          'T0': 12,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{16}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': '$a = 16$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = -\\frac{1}{16}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 20 - 8 \\cdot e^{-\\frac{t}{16}}$",
+          'a3B': "$T(t) = 20 + 8 \\cdot e^{-\\frac{t}{16}}$",
+          'a3C': "$T(t) = 12 + 8 \\cdot e^{-\\frac{t}{16}}$",
+          'a3D': "$T(t) = 20 - 8 \\cdot e^{-16 t}$",
+        }
+      - {
+          'k': 25,
+          'T0': 16,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': "$a = \\frac{1}{25}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 20 - 4 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 16 + 4 \\cdot e^{-\\frac{t}{25}}$",
+          'a3C': "$T(t) = 20 - 4 \\cdot e^{-25 t}$",
+          'a3D': "$T(t) = 16 \\cdot e^{\\frac{t}{25}}$",
+        }
+      - {
+          'k': 40,
+          'T0': 10,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = 0$",
+          'a2A': "$a = \\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{40}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2C': '$a = 40$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = -\\frac{1}{40}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 20 - 10 \\cdot e^{-\\frac{t}{40}}$",
+          'a3B': "$T(t) = 10 + 10 \\cdot e^{-\\frac{t}{40}}$",
+          'a3C': "$T(t) = 20 + 10 \\cdot e^{-\\frac{t}{40}}$",
+          'a3D': "$T(t) = 20 - 10 \\cdot e^{-40 t}$",
+        }
+      - {
+          'k': 50,
+          'T0': 12,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 50$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{50}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 21 - 9 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 21 + 9 \\cdot e^{-\\frac{t}{50}}$",
+          'a3C': "$T(t) = 21 - 9 \\cdot e^{-50 t}$",
+          'a3D': "$T(t) = 12 \\cdot e^{\\frac{t}{50}}$",
+        }
+      - {
+          'k': 50,
+          'T0': 15,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = \\frac{1}{50}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2C': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{50}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 24 - 9 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 15 \\cdot e^{\\frac{t}{50}}$",
+          'a3C': "$T(t) = 24 - 9 \\cdot e^{-50 t}$",
+          'a3D': "$T(t) = 24 + 9 \\cdot e^{-\\frac{t}{50}}$",
+        }
+      - {
+          'k': 25,
+          'T0': 12,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{25}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 24 - 12 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 12 \\cdot e^{\\frac{t}{25}}$",
+          'a3C': "$T(t) = 24 + 12 \\cdot e^{-\\frac{t}{25}}$",
+          'a3D': "$T(t) = 12 + 12 \\cdot e^{-\\frac{t}{25}}$",
+        }
+      - {
+          'k': 20,
+          'T0': 16,
+          'b': 20,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = 0$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a2A': "$a = \\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{20}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': "$a = \\frac{1}{20}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a2D': '$a = 20$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a3A': "$T(t) = 20 - 4 \\cdot e^{-\\frac{t}{20}}$",
+          'a3B': "$T(t) = 16 \\cdot e^{\\frac{t}{20}}$",
+          'a3C': "$T(t) = 20 - 4 \\cdot e^{-20 t}$",
+          'a3D': "$T(t) = 20 + 4 \\cdot e^{-\\frac{t}{20}}$",
+        }
+      - {
+          'k': 25,
+          'T0': 12,
+          'b': 22,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1C': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 25$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = \\frac{1}{25}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a2D': "$a = -\\frac{1}{25}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a3A': "$T(t) = 22 - 10 \\cdot e^{-\\frac{t}{25}}$",
+          'a3B': "$T(t) = 22 - 10 \\cdot e^{-25 t}$",
+          'a3C': "$T(t) = 12 + 10 \\cdot e^{-\\frac{t}{25}}$",
+          'a3D': "$T(t) = 12 \\cdot e^{\\frac{t}{25}}$",
+        }
+      - {
+          'k': 50,
+          'T0': 16,
+          'b': 21,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = 0$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a2A': "$a = \\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': '$a = 50$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2C': "$a = -\\frac{1}{50}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2D': "$a = \\frac{1}{50}$; $b$ ist die Raumtemperatur beim Einschalten der Heizung",
+          'a3A': "$T(t) = 21 - 5 \\cdot e^{-\\frac{t}{50}}$",
+          'a3B': "$T(t) = 21 - 5 \\cdot e^{-50 t}$",
+          'a3C': "$T(t) = 21 + 5 \\cdot e^{-\\frac{t}{50}}$",
+          'a3D': "$T(t) = 16 \\cdot e^{\\frac{t}{50}}$",
+        }
+      - {
+          'k': 30,
+          'T0': 10,
+          'b': 24,
+          'a1A': "$\\frac{dT}{dt} = -a \\cdot T$",
+          'a1B': "$\\frac{dT}{dt} = -a \\cdot (b - T)$",
+          'a1C': "$\\frac{dT}{dt} = a \\cdot T$",
+          'a1D': "$\\frac{dT}{dt} = a \\cdot b$",
+          'a2A': "$a = \\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2B': "$a = -\\frac{1}{30}$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert",
+          'a2C': '$a = 30$; $b$ ist die Temperatur, der sich die Raumtemperatur langfristig nähert',
+          'a2D': "$a = \\frac{1}{30}$; $b$ ist die Temperaturzunahme pro Minute",
+          'a3A': "$T(t) = 24 - 14 \\cdot e^{-\\frac{t}{30}}$",
+          'a3B': "$T(t) = 10 \\cdot e^{\\frac{t}{30}}$",
+          'a3C': "$T(t) = 24 - 14 \\cdot e^{-30 t}$",
+          'a3D': "$T(t) = 10 + 14 \\cdot e^{-\\frac{t}{30}}$",
+        }
+context: |-
+  Nach dem Einschalten der Heizung wird die Raumtemperatur $T$ (in °C) durch $\frac{dT}{dt} = a \cdot (b - T)$ beschrieben ($t$ in min; $a$, $b$ positive Parameter).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Wie lautet die zugehörige homogene Differenzialgleichung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Störglied weglassen: $\frac{dT}{dt} = a b - a T$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Die allgemeine Lösung der homogenen Differenzialgleichung ist $T_h(t) = C \cdot e^{-\frac{t}{[[o.k]]}}$. Wie groß ist $a$, und welche Bedeutung hat $b$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Vergleich der Exponenten; $\lim_{t \to \infty} T(t)$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a3
+    label: a3
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Für eine Lösung gilt $T(0) = [[o.T0]]$ und $\lim_{t \to \infty} T(t) = [[o.b]]$. Welche Funktion ist diese Lösung (mit $a$ von oben)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$T(t) = b + (T(0) - b) \cdot e^{-a t}$'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2023, Aufgabe 8 „Heizungstechnik“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
