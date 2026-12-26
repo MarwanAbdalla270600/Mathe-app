@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 38, im-srdp-pool 405, offen 1, übernommen 1156
+**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 38, im-srdp-pool 405, übernommen 1157
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 353        | 100      | 30           | 1     |
+| BHS    | B    | 485    | 354        | 100      | 30           | 0     |
 
 ## BHS – Herbsttermin 2026
 
@@ -47,7 +47,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 7 · Stricktuch → `am-bhs-b-stricktuch-vollstaendige-reihen-wollfaden-symmetrisches-intervall`
 - [x] Teil B · HAK 7 · Waschmaschinen → `am-bhs-b-waschmaschinen-gewinn-eindeutigkeit-kostenfunktion-sigma-asymmetrisch`
 - [=] Teil B · HUM 7 · Waschmaschinen → `am-bhs-b-waschmaschinen-gewinn-eindeutigkeit-kostenfunktion-sigma-asymmetrisch`
-- [ ] Teil B · HTL 7 · Elektroschrott
+- [x] Teil B · HTL 7 · Elektroschrott → `am-bhs-b-elektroschrott-korrelationskoeffizient-wendestelle-aus-ableitungsgraph`
 - [x] Teil B · BAFEP 8 · Mikroplastik → `am-bhs-b-mikroplastik-logarithmusmodell-parameter-abweichung-wochenmenge`
 - [x] Teil B · HAK 8 · Pensionskasse → `am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten`
 - [=] Teil B · HUM 8 · Pensionskasse → `am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten`
