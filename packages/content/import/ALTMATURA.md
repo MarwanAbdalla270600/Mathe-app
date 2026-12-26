@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 431, übernommen 831
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 426, übernommen 836
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 52         | 0        | 0            | 149   |
+| BHS    | A    | 201    | 57         | 0        | 0            | 144   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -756,7 +756,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Herbsttermin 2015
 
 - [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Vergnügungspark
-- [ ] Teil A · BAFEP 2/HAK 2/HTL 2 · Luftdruck – Höhenformel
+- [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Luftdruck – Höhenformel → `am-bhs-a-luftdruck-hoehenformel-halbwertshoehe-lineare-modelle`
 - [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis
 - [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage
@@ -795,10 +795,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2014
 
-- [ ] Teil A · HAK 1 · Die Übungsfirma einer Tourismusschule möchte selbstgemischtes Studente
-- [ ] Teil A · HAK 2 · Ein Hotel muss zusätzlich zur „normalen“ Treppe eine Rampe für Rollstü
-- [ ] Teil A · HAK 3 · Der Body-Mass-Index (BMI) ist eine Maßzahl für die Bewertung der Masse
-- [ ] Teil A · HAK 4 · In den USA gibt es eine Grillenart, die ihre Zirp-Rate abhängig von de
+- [x] Teil A · HAK 1 · Die Übungsfirma einer Tourismusschule möchte selbstgemischtes Studente → `am-bhs-a-studentenfutter-mischungsrechnung-mittelwert-normalverteilung`
+- [x] Teil A · HAK 2 · Ein Hotel muss zusätzlich zur „normalen“ Treppe eine Rampe für Rollstü → `am-bhs-a-rollstuhlrampe-steigung-prozent-winkel-binomial`
+- [x] Teil A · HAK 3 · Der Body-Mass-Index (BMI) ist eine Maßzahl für die Bewertung der Masse → `am-bhs-a-body-mass-index-formel-prozent-indirekte-proportionalitaet`
+- [x] Teil A · HAK 4 · In den USA gibt es eine Grillenart, die ihre Zirp-Rate abhängig von de → `am-bhs-a-thermometergrille-lineares-modell-steigung-umkehrung`
 - [ ] Teil A · HAK 5 · Bei einem Zwischenfall in einem Kernkraftwerk wurden in der näheren Um
 - [x] Teil B · HAK 6 · Die Marketingabteilung einer Handelskette möchte wissen, ob ihre Werbe → `am-bhs-b-marketingausgaben-umsatz-korrelation-regression`
 - [x] Teil B · HAK 7 · a) In der Marketingabteilung eines Zahnpastaproduzenten stellt man fes → `am-bhs-b-zahnpasta-bogenelastizitaet-quadratische-preisfunktion`
