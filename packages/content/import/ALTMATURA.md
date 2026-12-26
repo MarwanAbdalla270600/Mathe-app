@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 326, übernommen 936
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 322, übernommen 940
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 157        | 0        | 0            | 44    |
+| BHS    | A    | 201    | 161        | 0        | 0            | 40    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -154,11 +154,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Herbsttermin 2024
 
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gitarre
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Grundstücke
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pendlersituation in Österreich
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Windkraftanlagen
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Grundstücke → `am-bhs-a-grundstueck-trapez-seite-flaeche-massstab-hangweg`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pendlersituation in Österreich → `am-bhs-a-pendler-entfernung-quartile-binomial-fernpendler`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Windkraftanlagen → `am-bhs-a-windkraftanlagen-einheiten-gigawatt-kreisflaeche-prozent`
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Blutzuckerwerte
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kunststoffmüll
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kunststoffmüll → `am-bhs-a-kunststoffverpackung-verteilungsfunktion-parameter`
 - [ ] Teil B · BAFEP 7 · Strickpullover und -westen
 - [ ] Teil B · HAK 7 · Almhütte
 - [ ] Teil B · HUM 7 · Almhütte
