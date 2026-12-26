@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 124, grafikgebunden 38, im-srdp-pool 381, offen 189, übernommen 1021
+**Gesamt:** 1753 Einträge – dublette 126, grafikgebunden 38, im-srdp-pool 381, offen 183, übernommen 1025
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 218        | 71       | 6            | 189   |
+| BHS    | B    | 485    | 222        | 73       | 6            | 183   |
 
 ## BHS – Herbsttermin 2026
 
@@ -382,19 +382,19 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Sonnenlicht und Vitamin D → `am-bhs-a-vitamin-d-mindestkonzentration-herbstbeginn`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Steig- bzw. Sinkflug von Flugzeugen → `am-bhs-a-sinkflug-lineare-flughoehe-vergleich`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Darts → `am-bhs-a-darts-kreisflaechen-prozent-sehwinkel`
-- [ ] Teil B · BAFEP 6 · Kinderlieder
-- [ ] Teil B · HAK 6 · Möbel
-- [ ] Teil B · HUM 6 · Möbel
+- [x] Teil B · BAFEP 6 · Kinderlieder → `am-bhs-b-kinderlieder-prozentsaetze-kreisdiagramm-mengen`
+- [x] Teil B · HAK 6 · Möbel → `am-bhs-b-moebel-erloesfunktion-grenzkosten-fixkosten-betriebsoptimum-break-even`
+- [=] Teil B · HUM 6 · Möbel → `am-bhs-b-moebel-erloesfunktion-grenzkosten-fixkosten-betriebsoptimum-break-even`
 - [x] Teil B · HTL 6 · Gewächshäuser → `am-bhs-b-gewaechshaus-parabeln-bogenlaenge`
-- [ ] Teil B · HTL 6 · Olympische Sommerspiele 2008 in Peking
-- [ ] Teil B · BAFEP 7 · Schlosspark
+- [x] Teil B · HTL 6 · Olympische Sommerspiele 2008 in Peking → `am-bhs-b-kugelstoss-geschwindigkeitsvektor-abwurfwinkel-flugbahn`
+- [x] Teil B · BAFEP 7 · Schlosspark → `am-bhs-b-schlosspark-blumenbeet-cosinussatz-kosten-polynom-4-punkte`
 - [ ] Teil B · HAK 7 · Reisebus
 - [ ] Teil B · HUM 7 · Porzellan
 - [ ] Teil B · HTL 7 · Flughafen
 - [ ] Teil B · BAFEP 8 · Ressourcen
 - [ ] Teil B · HAK 8 · Handyproduktion
 - [ ] Teil B · HUM 8 · Öffentlicher Verkehr in Wien
-- [ ] Teil B · HTL 8 · Schlosspark
+- [=] Teil B · HTL 8 · Schlosspark → `am-bhs-b-schlosspark-blumenbeet-cosinussatz-kosten-polynom-4-punkte`
 - [ ] Teil B · HTL 8 · Meerwasser und mehr Wasser
 - [x] Teil B · HTL 9 · Zahlen können auch komplex sein → `am-bhs-b-komplexe-zahlen-polarform-konjugiert`
 

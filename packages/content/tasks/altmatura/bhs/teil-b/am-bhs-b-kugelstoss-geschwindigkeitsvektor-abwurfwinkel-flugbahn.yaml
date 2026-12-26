@@ -1,0 +1,789 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-kugelstoss-geschwindigkeitsvektor-abwurfwinkel-flugbahn
+version: 1
+status: review
+title: 'Kugelstoß: Geschwindigkeitsvektor, Abwurfwinkel und Parabel-Flugbahn'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt1
+  - teil b
+  - vektoren
+  - trigonometrie
+  - quadratische-funktion
+  - ableitung
+topics:
+  - Funktionen allgemein
+  - Quadratische Funktionen
+  - Allgemeines Dreieck
+  - Vektoren
+  - Differentialrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'a': '0{,}04',
+          'b': '0{,}7',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 35°$; rund $20{,}22$ m",
+          'b3B': "$\\alpha \\approx 55°$; rund $20{,}22$ m",
+          'b3C': "$\\alpha \\approx 35°$; rund $8{,}75$ m",
+          'b3D': "$\\alpha \\approx 4{,}6°$; rund $20{,}22$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}7',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 35°$; rund $13{,}94$ m",
+          'b3B': "$\\alpha \\approx 55°$; rund $13{,}94$ m",
+          'b3C': "$\\alpha \\approx 35°$; rund $5{,}83$ m",
+          'b3D': "$\\alpha \\approx 6{,}8°$; rund $13{,}94$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}9',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 42°$; rund $16{,}88$ m",
+          'b3B': "$\\alpha \\approx 42°$; rund $7{,}5$ m",
+          'b3C': "$\\alpha \\approx 42°$; rund $15$ m",
+          'b3D': "$\\alpha \\approx 6{,}8°$; rund $16{,}88$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}85',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $21{,}2$ m",
+          'b3B': "$\\alpha \\approx 40{,}4°$; rund $18{,}89$ m",
+          'b3C': "$\\alpha \\approx 40{,}4°$; rund $9{,}44$ m",
+          'b3D': "$\\alpha \\approx 5{,}1°$; rund $21{,}2$ m",
+        }
+      - {
+          'a': '0{,}05',
+          'b': '0{,}75',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $17{,}21$ m",
+          'b3B': "$\\alpha \\approx 36{,}9°$; rund $7{,}5$ m",
+          'b3C': "$\\alpha \\approx 53{,}1°$; rund $17{,}21$ m",
+          'b3D': "$\\alpha \\approx 36{,}9°$; rund $15$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}8',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $20{,}2$ m",
+          'b3B': "$\\alpha \\approx 38{,}7°$; rund $17{,}78$ m",
+          'b3C': "$\\alpha \\approx 5{,}1°$; rund $20{,}2$ m",
+          'b3D': "$\\alpha \\approx 51{,}3°$; rund $20{,}2$ m",
+        }
+      - {
+          'a': '0{,}05',
+          'b': '0{,}9',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b3A': "$\\alpha \\approx 42°$; rund $20$ m",
+          'b3B': "$\\alpha \\approx 5{,}7°$; rund $20$ m",
+          'b3C': "$\\alpha \\approx 42°$; rund $18$ m",
+          'b3D': "$\\alpha \\approx 48°$; rund $20$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}85',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $23{,}29$ m",
+          'b3B': "$\\alpha \\approx 40{,}4°$; rund $21{,}25$ m",
+          'b3C': "$\\alpha \\approx 40{,}4°$; rund $10{,}62$ m",
+          'b3D': "$\\alpha \\approx 4{,}6°$; rund $23{,}29$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}85',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $20{,}91$ m",
+          'b3B': "$\\alpha \\approx 49{,}6°$; rund $20{,}91$ m",
+          'b3C': "$\\alpha \\approx 5{,}1°$; rund $20{,}91$ m",
+          'b3D': "$\\alpha \\approx 40{,}4°$; rund $18{,}89$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}85',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $23{,}58$ m",
+          'b3B': "$\\alpha \\approx 40{,}4°$; rund $10{,}62$ m",
+          'b3C': "$\\alpha \\approx 40{,}4°$; rund $21{,}25$ m",
+          'b3D': "$\\alpha \\approx 49{,}6°$; rund $23{,}58$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}9',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 42°$; rund $24{,}63$ m",
+          'b3B': "$\\alpha \\approx 42°$; rund $11{,}25$ m",
+          'b3C': "$\\alpha \\approx 48°$; rund $24{,}63$ m",
+          'b3D': "$\\alpha \\approx 4{,}6°$; rund $24{,}63$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}8',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $19{,}9$ m",
+          'b3B': "$\\alpha \\approx 38{,}7°$; rund $17{,}78$ m",
+          'b3C': "$\\alpha \\approx 5{,}1°$; rund $19{,}9$ m",
+          'b3D': "$\\alpha \\approx 51{,}3°$; rund $19{,}9$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}75',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $19{,}01$ m",
+          'b3B': "$\\alpha \\approx 36{,}9°$; rund $16{,}67$ m",
+          'b3C': "$\\alpha \\approx 5{,}1°$; rund $19{,}01$ m",
+          'b3D': "$\\alpha \\approx 53{,}1°$; rund $19{,}01$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}8',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $15{,}67$ m",
+          'b3B': "$\\alpha \\approx 6{,}8°$; rund $15{,}67$ m",
+          'b3C': "$\\alpha \\approx 38{,}7°$; rund $6{,}67$ m",
+          'b3D': "$\\alpha \\approx 38{,}7°$; rund $13{,}33$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}8',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $22{,}25$ m",
+          'b3B': "$\\alpha \\approx 38{,}7°$; rund $10$ m",
+          'b3C': "$\\alpha \\approx 38{,}7°$; rund $20$ m",
+          'b3D': "$\\alpha \\approx 4{,}6°$; rund $22{,}25$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}75',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $14{,}66$ m",
+          'b3B': "$\\alpha \\approx 6{,}8°$; rund $14{,}66$ m",
+          'b3C': "$\\alpha \\approx 36{,}9°$; rund $12{,}5$ m",
+          'b3D': "$\\alpha \\approx 53{,}1°$; rund $14{,}66$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}7',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 35°$; rund $17{,}91$ m",
+          'b3B': "$\\alpha \\approx 35°$; rund $7{,}78$ m",
+          'b3C': "$\\alpha \\approx 55°$; rund $17{,}91$ m",
+          'b3D': "$\\alpha \\approx 5{,}1°$; rund $17{,}91$ m",
+        }
+      - {
+          'a': '0{,}05',
+          'b': '0{,}75',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $17{,}51$ m",
+          'b3B': "$\\alpha \\approx 5{,}7°$; rund $17{,}51$ m",
+          'b3C': "$\\alpha \\approx 53{,}1°$; rund $17{,}51$ m",
+          'b3D': "$\\alpha \\approx 36{,}9°$; rund $15$ m",
+        }
+      - {
+          'a': '0{,}05',
+          'b': '0{,}85',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $19{,}19$ m",
+          'b3B': "$\\alpha \\approx 40{,}4°$; rund $8{,}5$ m",
+          'b3C': "$\\alpha \\approx 5{,}7°$; rund $19{,}19$ m",
+          'b3D': "$\\alpha \\approx 49{,}6°$; rund $19{,}19$ m",
+        }
+      - {
+          'a': '0{,}05',
+          'b': '0{,}8',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $18{,}3$ m",
+          'b3B': "$\\alpha \\approx 5{,}7°$; rund $18{,}3$ m",
+          'b3C': "$\\alpha \\approx 51{,}3°$; rund $18{,}3$ m",
+          'b3D': "$\\alpha \\approx 38{,}7°$; rund $16$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}85',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $23{,}49$ m",
+          'b3B': "$\\alpha \\approx 4{,}6°$; rund $23{,}49$ m",
+          'b3C': "$\\alpha \\approx 40{,}4°$; rund $21{,}25$ m",
+          'b3D': "$\\alpha \\approx 40{,}4°$; rund $10{,}62$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}8',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $15{,}58$ m",
+          'b3B': "$\\alpha \\approx 38{,}7°$; rund $6{,}67$ m",
+          'b3C': "$\\alpha \\approx 51{,}3°$; rund $15{,}58$ m",
+          'b3D': "$\\alpha \\approx 38{,}7°$; rund $13{,}33$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}7',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 35°$; rund $14{,}24$ m",
+          'b3B': "$\\alpha \\approx 35°$; rund $5{,}83$ m",
+          'b3C': "$\\alpha \\approx 6{,}8°$; rund $14{,}24$ m",
+          'b3D': "$\\alpha \\approx 55°$; rund $14{,}24$ m",
+        }
+      - {
+          'a': '0{,}055',
+          'b': '0{,}7',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 35°$; rund $15{,}03$ m",
+          'b3B': "$\\alpha \\approx 55°$; rund $15{,}03$ m",
+          'b3C': "$\\alpha \\approx 35°$; rund $6{,}36$ m",
+          'b3D': "$\\alpha \\approx 35°$; rund $12{,}73$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}85',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $16{,}22$ m",
+          'b3B': "$\\alpha \\approx 40{,}4°$; rund $7{,}08$ m",
+          'b3C': "$\\alpha \\approx 40{,}4°$; rund $14{,}17$ m",
+          'b3D': "$\\alpha \\approx 6{,}8°$; rund $16{,}22$ m",
+        }
+      - {
+          'a': '0{,}055',
+          'b': '0{,}9',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 42°$; rund $18{,}26$ m",
+          'b3B': "$\\alpha \\approx 48°$; rund $18{,}26$ m",
+          'b3C': "$\\alpha \\approx 42°$; rund $8{,}18$ m",
+          'b3D': "$\\alpha \\approx 6{,}3°$; rund $18{,}26$ m",
+        }
+      - {
+          'a': '0{,}055',
+          'b': '0{,}75',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $16{,}02$ m",
+          'b3B': "$\\alpha \\approx 53{,}1°$; rund $16{,}02$ m",
+          'b3C': "$\\alpha \\approx 36{,}9°$; rund $13{,}64$ m",
+          'b3D': "$\\alpha \\approx 36{,}9°$; rund $6{,}82$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}85',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 40{,}4°$; rund $21{,}1$ m",
+          'b3B': "$\\alpha \\approx 40{,}4°$; rund $18{,}89$ m",
+          'b3C': "$\\alpha \\approx 49{,}6°$; rund $21{,}1$ m",
+          'b3D': "$\\alpha \\approx 5{,}1°$; rund $21{,}1$ m",
+        }
+      - {
+          'a': '0{,}055',
+          'b': '0{,}8',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $16{,}82$ m",
+          'b3B': "$\\alpha \\approx 51{,}3°$; rund $16{,}82$ m",
+          'b3C': "$\\alpha \\approx 6{,}3°$; rund $16{,}82$ m",
+          'b3D': "$\\alpha \\approx 38{,}7°$; rund $14{,}55$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}7',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 35°$; rund $20$ m",
+          'b3B': "$\\alpha \\approx 4{,}6°$; rund $20$ m",
+          'b3C': "$\\alpha \\approx 55°$; rund $20$ m",
+          'b3D': "$\\alpha \\approx 35°$; rund $17{,}5$ m",
+        }
+      - {
+          'a': '0{,}05',
+          'b': '0{,}9',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 42°$; rund $19{,}91$ m",
+          'b3B': "$\\alpha \\approx 5{,}7°$; rund $19{,}91$ m",
+          'b3C': "$\\alpha \\approx 48°$; rund $19{,}91$ m",
+          'b3D': "$\\alpha \\approx 42°$; rund $9$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}8',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 38{,}7°$; rund $20$ m",
+          'b3B': "$\\alpha \\approx 38{,}7°$; rund $17{,}78$ m",
+          'b3C': "$\\alpha \\approx 5{,}1°$; rund $20$ m",
+          'b3D': "$\\alpha \\approx 51{,}3°$; rund $20$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}9',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 42°$; rund $24{,}72$ m",
+          'b3B': "$\\alpha \\approx 48°$; rund $24{,}72$ m",
+          'b3C': "$\\alpha \\approx 42°$; rund $11{,}25$ m",
+          'b3D': "$\\alpha \\approx 4{,}6°$; rund $24{,}72$ m",
+        }
+      - {
+          'a': '0{,}055',
+          'b': '0{,}9',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b3A': "$\\alpha \\approx 42°$; rund $18{,}52$ m",
+          'b3B': "$\\alpha \\approx 48°$; rund $18{,}52$ m",
+          'b3C': "$\\alpha \\approx 6{,}3°$; rund $18{,}52$ m",
+          'b3D': "$\\alpha \\approx 42°$; rund $8{,}18$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}75',
+          'c': '1{,}9',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $18{,}9$ m",
+          'b3B': "$\\alpha \\approx 36{,}9°$; rund $16{,}67$ m",
+          'b3C': "$\\alpha \\approx 36{,}9°$; rund $8{,}33$ m",
+          'b3D': "$\\alpha \\approx 5{,}1°$; rund $18{,}9$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}9',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 42°$; rund $16{,}96$ m",
+          'b3B': "$\\alpha \\approx 42°$; rund $7{,}5$ m",
+          'b3C': "$\\alpha \\approx 42°$; rund $15$ m",
+          'b3D': "$\\alpha \\approx 48°$; rund $16{,}96$ m",
+        }
+      - {
+          'a': '0{,}045',
+          'b': '0{,}7',
+          'c': '2{,}2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} -\\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 35°$; rund $18{,}24$ m",
+          'b3B': "$\\alpha \\approx 35°$; rund $15{,}56$ m",
+          'b3C': "$\\alpha \\approx 55°$; rund $18{,}24$ m",
+          'b3D': "$\\alpha \\approx 35°$; rund $7{,}78$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}7',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2D': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b3A': "$\\alpha \\approx 35°$; rund $14{,}04$ m",
+          'b3B': "$\\alpha \\approx 55°$; rund $14{,}04$ m",
+          'b3C': "$\\alpha \\approx 35°$; rund $11{,}67$ m",
+          'b3D': "$\\alpha \\approx 35°$; rund $5{,}83$ m",
+        }
+      - {
+          'a': '0{,}04',
+          'b': '0{,}75',
+          'c': '2{,}1',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': "Weil $\\tan(\\alpha) = \\frac{|\\vec{v}_M|}{b}$ gilt.",
+          'b2C': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b2D': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $21{,}22$ m",
+          'b3B': "$\\alpha \\approx 36{,}9°$; rund $18{,}75$ m",
+          'b3C': "$\\alpha \\approx 36{,}9°$; rund $9{,}38$ m",
+          'b3D': "$\\alpha \\approx 4{,}6°$; rund $21{,}22$ m",
+        }
+      - {
+          'a': '0{,}06',
+          'b': '0{,}75',
+          'c': '2',
+          'b1A': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\sin(\\alpha) \\end{pmatrix}$",
+          'b1B': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b1C': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\sin(\\alpha) \\\\ \\cos(\\alpha) \\end{pmatrix}$",
+          'b1D': "$\\vec{v}_M = |\\vec{v}_M| \\cdot \\begin{pmatrix} \\cos(\\alpha) \\\\ \\tan(\\alpha) \\end{pmatrix}$",
+          'b2A': "Die Steigung der Tangente in $x = 0$ ist $h'(0) = 2a \\cdot 0 + b = b$, und die Steigung einer Geraden ist $\\tan$ ihres Steigungswinkels.",
+          'b2B': 'Weil $h(0) = b$ die Abwurfhöhe ist.',
+          'b2C': "Weil $\\alpha$ der Winkel im Scheitelpunkt der Parabel ist.",
+          'b2D': "Weil $h'(0) = 2a$ gilt und $a$ und $b$ gleich groß sind.",
+          'b3A': "$\\alpha \\approx 36{,}9°$; rund $14{,}76$ m",
+          'b3B': "$\\alpha \\approx 36{,}9°$; rund $12{,}5$ m",
+          'b3C': "$\\alpha \\approx 6{,}8°$; rund $14{,}76$ m",
+          'b3D': "$\\alpha \\approx 53{,}1°$; rund $14{,}76$ m",
+        }
+context: |-
+  Die Flugbahn einer Kugel beim Kugelstoßen wird modellhaft durch $h(x) = a \cdot x^2 + b \cdot x + c$ beschrieben ($x$, $h(x)$ in m). An der Stelle $x = 0$ hat die Kugel den Geschwindigkeitsvektor $\vec{v}_M$, der mit der Waagrechten den Winkel $\alpha$ einschließt.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 2.1
+      - A2 2.11
+    prompt: |-
+      Wie lässt sich $\vec{v}_M$ mithilfe von $\alpha$ darstellen?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Einheitsvektor in Richtung $\alpha$'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HTL 4.4
+      - A4 4.3
+    prompt: |-
+      Warum gilt $\tan(\alpha) = b$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\vec{v}_M$ liegt auf der Tangente in $x = 0$'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b3
+    label: b3
+    competences:
+      - B-HTL 4.4
+      - B-HTL 2.1
+      - A4 4.3
+    prompt: |-
+      Für einen Stoß gilt $h(x) = -[[o.a]] \cdot x^2 + [[o.b]] \cdot x + [[o.c]]$. Unter welchem Winkel $\alpha$ wurde die Kugel abgestoßen, und wie weit fliegt sie (bis $h(x) = 0$)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b3A]]' }
+        - { id: B, text: '[[o.b3B]]' }
+        - { id: C, text: '[[o.b3C]]' }
+        - { id: D, text: '[[o.b3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\alpha = \arctan(b)$; Nullstelle von $h$'
+    solution: |-
+      [[o.b3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2021, Aufgabe 6 „Olympische Sommerspiele 2008 in Peking“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
