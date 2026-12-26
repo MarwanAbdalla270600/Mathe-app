@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 208, offen 1065, übernommen 436
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 220, offen 1041, übernommen 448
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 178        | 0        | 182          | 552   |
+| AHS    | 1    | 912    | 190        | 0        | 194          | 528   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1271,30 +1271,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2021
 
-- [ ] Teil 1 · T1 1 · Differenz zwischen zwei natürlichen Zahlen
-- [ ] Teil 1 · T1 2 · Quadratische Gleichung
-- [ ] Teil 1 · T1 3 · Körpergröße
-- [ ] Teil 1 · T1 4 · Würfel und Vektor
-- [ ] Teil 1 · T1 5 · Vektoren
-- [ ] Teil 1 · T1 6 · Winkel und Seiten von rechtwinkeligen Dreiecken
-- [ ] Teil 1 · T1 7 · Trikots
-- [ ] Teil 1 · T1 8 · Erlösfunktion
-- [ ] Teil 1 · T1 9 · Längenausdehnung einer Brücke
-- [ ] Teil 1 · T1 10 · Zwei quadratische Funktionen
-- [ ] Teil 1 · T1 11 · Medikament
-- [ ] Teil 1 · T1 12 · Halbwertszeit
-- [ ] Teil 1 · T1 13 · Abkühlung
-- [ ] Teil 1 · T1 14 · Differenzengleichung
-- [ ] Teil 1 · T1 15 · Ableitungsfunktion und Stammfunktion
-- [ ] Teil 1 · T1 16 · Ableitungen
-- [ ] Teil 1 · T1 17 · Benzinverbrauch bei der Fahrt auf einer Landstraße
-- [ ] Teil 1 · T1 18 · Aussagen über bestimmte Integrale
-- [ ] Teil 1 · T1 19 · Ergebnisse einer Mathematikschularbeit
-- [ ] Teil 1 · T1 20 · Veränderung von Zahlen
-- [ ] Teil 1 · T1 21 · Zweistufiges Zufallsexperiment
-- [ ] Teil 1 · T1 22 · Auswahlmöglichkeiten
-- [ ] Teil 1 · T1 23 · Kurzsichtigkeit
-- [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
+- [x] Teil 1 · T1 1 · Differenz zwischen zwei natürlichen Zahlen → `am-ahs1-natuerliche-zahlen-differenz-quotient-bedingung`
+- [x] Teil 1 · T1 2 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-parameter-c-loesungsanzahl`
+- [x] Teil 1 · T1 3 · Körpergröße → `am-ahs1-vektoren-messwerte-differenz-interpretieren`
+- [s] Teil 1 · T1 4 · Würfel und Vektor (srdp-ag-wuerfel-und-vektor-richtung)
+- [s] Teil 1 · T1 5 · Vektoren (srdp-ag-vektoren-linearkombination-vektor-b)
+- [s] Teil 1 · T1 6 · Winkel und Seiten von rechtwinkeligen Dreiecken (srdp-ag-winkel-und-seiten-rechtwinkeliges-dreieck)
+- [x] Teil 1 · T1 7 · Trikots → `am-ahs1-kosten-erloes-schnittpunkt-fixkosten-aussagen`
+- [s] Teil 1 · T1 8 · Erlösfunktion (srdp-fa-erloesfunktion-aus-preisfunktion)
+- [x] Teil 1 · T1 9 · Längenausdehnung einer Brücke → `am-ahs1-laengenausdehnung-lineare-funktion-aufstellen`
+- [x] Teil 1 · T1 10 · Zwei quadratische Funktionen → `am-ahs1-zwei-quadratische-funktionen-koeffizienten-vergleichen`
+- [x] Teil 1 · T1 11 · Medikament → `am-ahs1-medikament-exponentieller-abbau-zeit-berechnen`
+- [s] Teil 1 · T1 12 · Halbwertszeit (srdp-fa-halbwertszeit-graph-ablesen)
+- [x] Teil 1 · T1 13 · Abkühlung → `am-ahs1-abkuehlung-momentane-und-mittlere-aenderungsrate`
+- [x] Teil 1 · T1 14 · Differenzengleichung → `am-ahs1-differenzengleichung-glied-durch-startwert`
+- [s] Teil 1 · T1 15 · Ableitungsfunktion und Stammfunktion (srdp-an-stammfunktion-aussagen-steigung)
+- [s] Teil 1 · T1 16 · Ableitungen (srdp-an-ableitungen-an-markanten-stellen)
+- [x] Teil 1 · T1 17 · Benzinverbrauch bei der Fahrt auf einer Landstraße → `am-ahs1-integral-durch-intervalllaenge-interpretieren`
+- [s] Teil 1 · T1 18 · Aussagen über bestimmte Integrale (srdp-an-aussagen-bestimmte-integrale-graph)
+- [s] Teil 1 · T1 19 · Ergebnisse einer Mathematikschularbeit (srdp-ws-schularbeit-boxplot-staengel-blatt)
+- [s] Teil 1 · T1 20 · Veränderung von Zahlen (srdp-ws-veraenderung-von-zahlen-mittel-spannweite)
+- [s] Teil 1 · T1 21 · Zweistufiges Zufallsexperiment (srdp-ws-zweistufiges-zufallsexperiment)
+- [x] Teil 1 · T1 22 · Auswahlmöglichkeiten → `am-ahs1-auswahlmoeglichkeiten-binomialkoeffizient-gewinner`
+- [x] Teil 1 · T1 23 · Kurzsichtigkeit → `am-ahs1-normalverteilung-flaeche-symmetrie-wahrscheinlichkeit`
+- [s] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable (srdp-ws-binomial-p-und-sigma-aus-erwartungswert)
 - [x] Teil 2 · T1 25 · Maturaball → `am-ahs2-maturaball`
 - [x] Teil 2 · T1 26 · Temperaturveränderungen → `am-ahs2-temperaturveraenderungen`
 - [x] Teil 2 · T1 27 · Satelliten und ihre Umlaufbahnen → `am-ahs2-satelliten-umlaufbahnen`
