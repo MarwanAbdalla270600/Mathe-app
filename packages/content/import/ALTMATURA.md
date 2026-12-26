@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 111, grafikgebunden 39, im-srdp-pool 379, offen 226, übernommen 998
+**Gesamt:** 1753 Einträge – dublette 111, grafikgebunden 39, im-srdp-pool 380, offen 222, übernommen 1001
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 195        | 58       | 4            | 226   |
+| BHS    | B    | 485    | 198        | 58       | 5            | 222   |
 
 ## BHS – Herbsttermin 2026
 
@@ -474,11 +474,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [g] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Entwicklung von Katzen und Hunden (Alle Teilaufgaben beruhen auf Abbildungen (Ablesen/Zeichnen))
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumhaus → `am-bhs-a-baumhaus-leiter-neigungswinkel`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kontrolle der Geschwindigkeit → `am-bhs-a-geschwindigkeitskontrolle-binomial-formel-erwartungswert`
-- [ ] Teil B · BAFEP 7 · Roborowski-Zwerghamster
+- [x] Teil B · BAFEP 7 · Roborowski-Zwerghamster → `am-bhs-b-zwerghamster-wendestelle-nahrungsmenge-logarithmus-boxplot`
 - [=] Teil B · HAK 7 · Käseproduktion → `am-bhs-b-kaeseproduktion-grenzkosten-gewinn`
 - [x] Teil B · HUM 7 · Käseproduktion → `am-bhs-b-kaeseproduktion-grenzkosten-gewinn`
-- [ ] Teil B · HTL 7 · Wasserski-Wettbewerb
-- [ ] Teil B · BAFEP 8 · Regenschirm
+- [x] Teil B · HTL 7 · Wasserski-Wettbewerb → `am-bhs-b-wasserski-reifen-tangentialvektor-aufprallpunkt`
+- [x] Teil B · BAFEP 8 · Regenschirm → `am-bhs-b-regenschirm-schnur-cosinussatz-rechter-winkel`
 - [=] Teil B · HAK 8 · Kredit und Sparbuch → `am-bhs-b-kredit-sparbuch-raten-abhebungen`
 - [x] Teil B · HUM 8 · Kredit und Sparbuch → `am-bhs-b-kredit-sparbuch-raten-abhebungen`
 - [ ] Teil B · HTL 8 · Straßenbahn
@@ -510,7 +510,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 8 · Zeitschriften → `am-bhs-b-zeitschriften-kostenfunktion-kruemmung`
 - [x] Teil B · HTL 8 · Brücken zwischen Gebäuden → `am-bhs-b-bruecken-stuetzen-parabelbogen`
 - [x] Teil B · HTL 8 · Champagner → `am-bhs-b-champagner-abkuehlung-differenzialgleichung-loesung`
-- [ ] Teil B · BAFEP 9 · Internet
+- [s] Teil B · BAFEP 9 · Internet (a im SRDP-Pool (srdp-bhs-a-internet-nutzer-exponentielle-regression), c (srdp-bhs-b-modem-kabel-mobilfunk); b1 reine Einheitenumrechnung)
 
 ## BHS – Haupttermin 2019
 
