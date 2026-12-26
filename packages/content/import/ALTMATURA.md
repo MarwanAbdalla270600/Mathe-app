@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 220, offen 1041, übernommen 448
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 235, offen 1017, übernommen 457
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 190        | 0        | 194          | 528   |
+| AHS    | 1    | 912    | 199        | 0        | 209          | 504   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1302,30 +1302,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2021
 
-- [ ] Teil 1 · T1 1 · Rationale Zahlen
-- [ ] Teil 1 · T1 2 · Kleidungsstück
-- [ ] Teil 1 · T1 3 · Schulsportwoche
-- [ ] Teil 1 · T1 4 · Parameterdarstellung von Geraden
-- [ ] Teil 1 · T1 5 · Quadrat
-- [ ] Teil 1 · T1 6 · Rampe
-- [ ] Teil 1 · T1 7 · Ideales Gas
-- [ ] Teil 1 · T1 8 · Funktionstypen
-- [ ] Teil 1 · T1 9 · Direkte Proportionalität
-- [ ] Teil 1 · T1 10 · Quadratische Funktionen
-- [ ] Teil 1 · T1 11 · Halbwertszeiten von Zerfallsprozessen
-- [ ] Teil 1 · T1 12 · Funktionsterm
-- [ ] Teil 1 · T1 13 · Diät
-- [ ] Teil 1 · T1 14 · Änderungsraten einer Polynomfunktion
-- [ ] Teil 1 · T1 15 · Karpfen
-- [ ] Teil 1 · T1 16 · Bestimmtes Integral
-- [ ] Teil 1 · T1 17 · Funktionseigenschaften
-- [ ] Teil 1 · T1 18 · Wasserzufluss
-- [ ] Teil 1 · T1 19 · Aufnahmetest
-- [ ] Teil 1 · T1 20 · Gehälter
-- [ ] Teil 1 · T1 21 · Münzwurf
-- [ ] Teil 1 · T1 22 · Wahrscheinlichkeiten einer Zufallsvariablen
-- [ ] Teil 1 · T1 23 · Rauchverhalten
-- [ ] Teil 1 · T1 24 · Korkender Wein
+- [x] Teil 1 · T1 1 · Rationale Zahlen → `am-ahs1-rationale-zahlen-aussagen-rechenregeln`
+- [x] Teil 1 · T1 2 · Kleidungsstück → `am-ahs1-preisaenderung-prozent-geldbetrag-rueckrechnen`
+- [s] Teil 1 · T1 3 · Schulsportwoche (srdp-ag-schulsportwoche-gleichungssystem-aussagen)
+- [x] Teil 1 · T1 4 · Parameterdarstellung von Geraden → `am-ahs1-geraden-parameterdarstellung-punkte-richtungsvektoren`
+- [s] Teil 1 · T1 5 · Quadrat (srdp-ag-quadrat-eckpunkte-aus-mittelpunkt)
+- [s] Teil 1 · T1 6 · Rampe (srdp-ag-rampe-winkelfunktionen)
+- [x] Teil 1 · T1 7 · Ideales Gas → `am-ahs1-ideales-gas-formel-als-funktion-graph`
+- [x] Teil 1 · T1 8 · Funktionstypen → `am-ahs1-funktionstypen-wertetabellen-zuordnen`
+- [s] Teil 1 · T1 9 · Direkte Proportionalität (srdp-fa-direkte-proportionalitaet-punkt)
+- [s] Teil 1 · T1 10 · Quadratische Funktionen (srdp-fa-gespiegelte-parabeln-aussagen)
+- [s] Teil 1 · T1 11 · Halbwertszeiten von Zerfallsprozessen (srdp-fa-halbwertszeiten-vergleichen)
+- [s] Teil 1 · T1 12 · Funktionsterm (srdp-fa-funktionsterm-prozentuelle-zunahme)
+- [s] Teil 1 · T1 13 · Diät (srdp-an-diaet-absolute-relative-aenderung)
+- [x] Teil 1 · T1 14 · Änderungsraten einer Polynomfunktion → `am-ahs1-differenzenquotient-null-differenzialquotient-negativ-tabelle`
+- [x] Teil 1 · T1 15 · Karpfen → `am-ahs1-beschraenktes-wachstum-differenzengleichung-waehlen`
+- [s] Teil 1 · T1 16 · Bestimmtes Integral (srdp-an-bestimmtes-integral-ausdruck)
+- [s] Teil 1 · T1 17 · Funktionseigenschaften (srdp-an-funktionseigenschaften-aus-ableitungsgraph)
+- [s] Teil 1 · T1 18 · Wasserzufluss (srdp-an-wasserzufluss-linear)
+- [s] Teil 1 · T1 19 · Aufnahmetest (srdp-ws-aufnahmetest-boxplot-quartile)
+- [s] Teil 1 · T1 20 · Gehälter (srdp-ws-gehaelter-median-unveraendert)
+- [s] Teil 1 · T1 21 · Münzwurf (srdp-ws-muenzwurf-mindestens)
+- [x] Teil 1 · T1 22 · Wahrscheinlichkeiten einer Zufallsvariablen → `am-ahs1-zufallsvariable-wahrscheinlichkeiten-aus-erwartungswert`
+- [s] Teil 1 · T1 23 · Rauchverhalten (srdp-ws-binomialterm-deuten-genau-k)
+- [x] Teil 1 · T1 24 · Korkender Wein → `am-ahs1-konfidenzintervall-anteil-symmetrisch-angeben`
 - [x] Teil 2 · T1 25 · Koffein → `am-ahs2-koffein`
 - [x] Teil 2 · T1 26 · CO2 → `am-ahs2-co2-und-klimaschutz`
 - [x] Teil 2 · T1 27 · Zeit-Geschwindigkeit-Diagramm → `am-ahs2-zeit-geschwindigkeit-diagramm`
