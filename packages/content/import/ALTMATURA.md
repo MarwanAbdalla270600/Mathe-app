@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 94, grafikgebunden 38, im-srdp-pool 353, offen 513, übernommen 755
+**Gesamt:** 1753 Einträge – dublette 99, grafikgebunden 38, im-srdp-pool 353, offen 504, übernommen 759
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 129        | 41       | 1            | 312   |
+| BHS    | B    | 485    | 133        | 46       | 1            | 303   |
 
 ## BHS – Herbsttermin 2026
 
@@ -502,11 +502,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 6 · Autokauf
 - [ ] Teil B · HTL 6 · Auf dem Laufband
 - [ ] Teil B · BAFEP 7 · Navigationsgeräte
-- [ ] Teil B · HAK 7 · Zweistufi ge Produktionsprozesse
+- [x] Teil B · HAK 7 · Zweistufi ge Produktionsprozesse → `am-bhs-b-zweistufige-produktion-matrizen-gesamtbedarf`
 - [ ] Teil B · HUM 7 · Fahrräder
 - [ ] Teil B · HTL 7 · Ausstellungshalle
 - [ ] Teil B · BAFEP 8 · Brücken zwischen Gebäuden
-- [ ] Teil B · HAK 8 · Zeitschriften
+- [=] Teil B · HAK 8 · Zeitschriften → `am-bhs-b-zeitschriften-kostenfunktion-kruemmung` (HAK-Fassung der HUM-Aufgabe Zeitschriften (gleiche Teilaufgaben a und b))
 - [x] Teil B · HUM 8 · Zeitschriften → `am-bhs-b-zeitschriften-kostenfunktion-kruemmung`
 - [x] Teil B · HTL 8 · Brücken zwischen Gebäuden → `am-bhs-b-bruecken-stuetzen-parabelbogen`
 - [ ] Teil B · HTL 8 · Champagner
@@ -567,7 +567,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Impfen und Auffrischen
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Eisenbahn
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Stausee
-- [ ] Teil B · BAFEP 6 · Qualitätstest bei Objektiven
+- [=] Teil B · BAFEP 6 · Qualitätstest bei Objektiven (gekürzte BAfEP-Fassung von am-bhs-b-objektive-cosinussatz-normalverteilung (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [=] Teil B · HAK 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
 - [x] Teil B · HUM 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
 - [x] Teil B · HTL 6 · Qualitätstest bei Objektiven → `am-bhs-b-objektive-cosinussatz-normalverteilung`
@@ -590,7 +590,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Pizzalieferdienst
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wahlmöglichkeiten beim Fliegen
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Flussläufe und Pegelstände
-- [ ] Teil B · BAFEP 7 · Abrissbirnen
+- [=] Teil B · BAFEP 7 · Abrissbirnen (gekürzte BAfEP-Fassung von am-bhs-b-abrissbirnen-kugel-rotationsvolumen (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [ ] Teil B · HAK 7 · Smartphones
 - [ ] Teil B · HUM 7 · Smartphones
 - [x] Teil B · HTL 7 · Abrissbirnen → `am-bhs-b-abrissbirnen-kugel-rotationsvolumen`
@@ -691,7 +691,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
 - [x] Teil B · HUM 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
 - [ ] Teil B · HTL 6 · Flugbahnen
-- [ ] Teil B · BAFEP 7 · Snowboard
+- [=] Teil B · BAFEP 7 · Snowboard (gekürzte BAfEP-Fassung von am-bhs-b-snowboard-polynom-gewinn (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [x] Teil B · HAK 7 · Druckmaschine → `am-bhs-b-druckmaschine-rueckfluesse-kapitalwert-mirr`
 - [x] Teil B · HUM 7 · Fruchtsäfte → `am-bhs-b-fruchtsaefte-lineare-optimierung`
 - [x] Teil B · HTL 7 · Seile → `am-bhs-b-seile-kettenlinie-kraefte`
@@ -719,7 +719,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 7 · Kreativ-Workshop → `am-bhs-b-kreativ-workshop-preis-gewinn`
 - [x] Teil B · HUM 7 · Kreativ-Workshop → `am-bhs-b-kreativ-workshop-preis-gewinn`
 - [ ] Teil B · HTL 7 · Angry Birds
-- [ ] Teil B · BAFEP 8 · Statuen und Skulpturen
+- [=] Teil B · BAFEP 8 · Statuen und Skulpturen (gekürzte BAfEP-Fassung von am-bhs-b-statuen-hoehenwinkel-rotationskoerper (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [x] Teil B · HAK 8 · Taxi → `am-bhs-b-taxi-kapitalwert-foerderung`
 - [x] Teil B · HUM 8 · Blutgruppen → `am-bhs-b-blutgruppen-kreisdiagramm-binomial`
 - [x] Teil B · HTL 8 · Statuen und Skulpturen → `am-bhs-b-statuen-hoehenwinkel-rotationskoerper`
@@ -800,9 +800,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · HAK 3 · Der Body-Mass-Index (BMI) ist eine Maßzahl für die Bewertung der Masse
 - [ ] Teil A · HAK 4 · In den USA gibt es eine Grillenart, die ihre Zirp-Rate abhängig von de
 - [ ] Teil A · HAK 5 · Bei einem Zwischenfall in einem Kernkraftwerk wurden in der näheren Um
-- [ ] Teil B · HAK 6 · Die Marketingabteilung einer Handelskette möchte wissen, ob ihre Werbe
-- [ ] Teil B · HAK 7 · a) In der Marketingabteilung eines Zahnpastaproduzenten stellt man fes
-- [ ] Teil B · HAK 8 · Ein Unternehmen will einen Lieferwagen anschaffen.
+- [x] Teil B · HAK 6 · Die Marketingabteilung einer Handelskette möchte wissen, ob ihre Werbe → `am-bhs-b-marketingausgaben-umsatz-korrelation-regression`
+- [x] Teil B · HAK 7 · a) In der Marketingabteilung eines Zahnpastaproduzenten stellt man fes → `am-bhs-b-zahnpasta-bogenelastizitaet-quadratische-preisfunktion`
+- [x] Teil B · HAK 8 · Ein Unternehmen will einen Lieferwagen anschaffen. → `am-bhs-b-lieferwagen-zahlungsstroeme-kapitalwert-mirr`
 
 ## AHS – Herbsttermin 2026
 
