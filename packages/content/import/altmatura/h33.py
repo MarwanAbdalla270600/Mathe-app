@@ -17,11 +17,11 @@ def four(p, ok, wrong):
 T = Alt('bhs-2015-PT2-B-HTL-riesenräder', 'riesenrad-hoehe-zeitdauer-gondelgeschwindigkeit-phase', 'Riesenräder: Zeitpunkte und Zeitdauer in einer Höhe, Bahngeschwindigkeit und Phasenverschiebung',
         ['teil b', 'sinusfunktion', 'trigonometrische-gleichung', 'bogenmass', 'geschwindigkeit'], grade=12, diff=2, mins=20)
 T.context = 'Dreht sich ein Riesenrad mit konstanter Geschwindigkeit, so gilt für die Höhe einer Gondel über dem Boden $h(t) = A \\cdot \\sin(\\omega \\cdot t + \\varphi) + c$.'
-T.mc('b1', 'A2 2.8', 'Für eine Gondel gilt $h(t) = [[o.A]] \\cdot \\sin([[o.w]] \\cdot t) + [[o.c]]$ ($t$ in s, $h$ in m). Wann erreicht sie erstmals eine Höhe von [[o.H]] m, und wie lange befindet sie sich während einer Umdrehung mindestens in dieser Höhe?',
+T.mc('b1', ['B-HTL 3.3', 'A2 2.8'], 'Für eine Gondel gilt $h(t) = [[o.A]] \\cdot \\sin([[o.w]] \\cdot t) + [[o.c]]$ ($t$ in s, $h$ in m). Wann erreicht sie erstmals eine Höhe von [[o.H]] m, und wie lange befindet sie sich während einer Umdrehung mindestens in dieser Höhe?',
      '$\\sin([[o.w]] t) = \\frac{[[o.H]] - [[o.c]]}{[[o.A]]}$; die zweite Lösung in der ersten Periode ist $\\frac{\\pi - \\arcsin(\\dots)}{[[o.w]]}$ (Bogenmaß!).', '[[o.b1A]]')
 T.mc('c1', ['A2 2.5', 'A1 1.3'], 'Ein Riesenrad: $h(t) = [[o.R]] \\cdot \\sin\\left(\\frac{\\pi}{[[o.k]]} \\cdot t + \\varphi\\right) + [[o.c2]]$ ($t$ in s, $h$ in m). Mit welcher Geschwindigkeit in km/h bewegt sich eine Gondel entlang der Kreisbahn?',
      'Periodendauer $T = \\frac{2\\pi}{\\omega}$, Weg pro Umdrehung $2 r \\pi$.', '[[o.c1A]]')
-T.mc('c2', 'A2 2.8', 'Das Rad dreht sich gegen den Uhrzeigersinn. Zur Zeit $t = 0$ schließt die Strecke vom Mittelpunkt zur Gondel G mit der nach rechts weisenden Waagrechten einen Winkel von [[o.g]]° ein; G liegt [[o.lage]] dieser Waagrechten (rechte Hälfte des Rades). Welcher Wert von $\\varphi$ beschreibt die Höhe von G?',
+T.mc('c2', 'B-HTL 3.3', 'Das Rad dreht sich gegen den Uhrzeigersinn. Zur Zeit $t = 0$ schließt die Strecke vom Mittelpunkt zur Gondel G mit der nach rechts weisenden Waagrechten einen Winkel von [[o.g]]° ein; G liegt [[o.lage]] dieser Waagrechten (rechte Hälfte des Rades). Welcher Wert von $\\varphi$ beschreibt die Höhe von G?',
      '$\\varphi$ ist der Winkel (im Bogenmaß) der Startposition, gegen den Uhrzeigersinn von der rechten Waagrechten aus gemessen.', '[[o.c2A]]')
 V = []
 for (A, w, c, H), (R_, k, c2), (g, up) in grid([(30.48, 0.02464, 34.27, 60), (25, 0.03, 30, 45), (40, 0.02, 45, 75), (20, 0.035, 24, 38), (35, 0.025, 40, 62)], [(15, 60, 20), (12, 45, 16), (20, 90, 25), (25, 120, 30)],
@@ -53,7 +53,7 @@ T.write(V)
 T = Alt('bhs-2015-PT2-B-HTL-förderband', 'foerderband-sinussatz-stumpfer-winkel-schuettkegel', 'Förderband: stumpfer Winkel mit dem Sinussatz und Grundfläche eines Schüttkegels',
         ['teil b', 'sinussatz', 'trigonometrie', 'kegel', 'formel-aufstellen'], grade=11, diff=2, mins=15)
 T.context = 'Ein Förderband schüttet Material zu einem kegelförmigen Schüttkegel auf.'
-T.mc('a1', 'A2 2.12', 'In einem Dreieck der Skizze liegt die Seite $a = [[o.a]]$ m dem Winkel $\\alpha = [[o.al]]°$ gegenüber, die Seite $b = [[o.b]]$ m dem gesuchten Winkel $\\beta$. Wie groß ist $\\beta$, wenn $\\beta$ stumpf ist?',
+T.mc('a1', 'B-HTL 2.1', 'In einem Dreieck der Skizze liegt die Seite $a = [[o.a]]$ m dem Winkel $\\alpha = [[o.al]]°$ gegenüber, die Seite $b = [[o.b]]$ m dem gesuchten Winkel $\\beta$. Wie groß ist $\\beta$, wenn $\\beta$ stumpf ist?',
      'Sinussatz: $\\frac{\\sin(\\alpha)}{a} = \\frac{\\sin(\\beta)}{b}$; die Gleichung hat einen spitzen und einen stumpfen Lösungswinkel.', '[[o.a1A]]')
 T.mc('b1', ['A2 2.12', 'A2 2.6'], 'Der Schüttkegel hat die Höhe $h$, seine Mantellinie ist um den Winkel $\\delta$ gegen den Boden geneigt. Welche Formel beschreibt den Flächeninhalt $A$ des Grundkreises, und wie ändert sich das Volumen, wenn $\\delta$ bei gleicher Höhe größer wird?',
      '$\\tan(\\delta) = \\frac{h}{r}$; $V = \\frac{A \\cdot h}{3}$.', '[[o.b1A]]')
@@ -77,7 +77,7 @@ T.write(V, minv=22)
 T = Alt('bhs-2015-PT2-B-BAFEP-minigolf', 'minigolf-bahn-polynom-dritten-grades-weg-normalverteilung', 'Minigolf: Bahnverlauf als Polynom 3. Grades, zurückgelegter Weg und aussortierte Bälle',
         ['teil b', 'polynomfunktion', 'gleichungssystem', 'integral', 'normalverteilung'], grade=12, diff=2, mins=25)
 T.context = 'Auf Minigolfbahnen werden Funktionen zur Beschreibung von Bahnverlauf und Bewegung des Balles verwendet.'
-T.mc('a1', 'A3 3.3', 'Ein Ball soll von einer waagrechten Abschlagfläche (Punkt $A = (0 \\mid 0)$) auf eine höhere waagrechte Plattform (Punkt $B = ([[o.L]] \\mid [[o.H]])$) rollen. Die Bahn wird durch ein Polynom 3. Grades $f(x) = a x^3 + b x^2 + c x + d$ beschrieben und soll in $A$ und $B$ knickfrei in die Ebenen übergehen ($x$, $f(x)$ in m). Welche Koeffizienten ergeben sich?',
+T.mc('a1', 'B-BAFEP 4.1', 'Ein Ball soll von einer waagrechten Abschlagfläche (Punkt $A = (0 \\mid 0)$) auf eine höhere waagrechte Plattform (Punkt $B = ([[o.L]] \\mid [[o.H]])$) rollen. Die Bahn wird durch ein Polynom 3. Grades $f(x) = a x^3 + b x^2 + c x + d$ beschrieben und soll in $A$ und $B$ knickfrei in die Ebenen übergehen ($x$, $f(x)$ in m). Welche Koeffizienten ergeben sich?',
      'Knickfrei: $f\'(0) = 0$ und $f\'([[o.L]]) = 0$; dazu $f(0) = 0$ und $f([[o.L]]) = [[o.H]]$.', '[[o.a1A]]')
 T.mc('b1', 'A4 4.1', 'Die Geschwindigkeit eines Balles ist in der ersten Sekunde konstant $[[o.v0]]$ m/s und danach $v(t) = \\frac{[[o.s]]}{245} \\cdot (16 t^3 - 132 t^2 + 216 t + 243)$ für $1 \\leq t \\leq 4{,}5$ ($t$ in s, $v$ in m/s). Was gibt $v\'(t_0)$ an, und wie lang ist der in den ersten 4,5 s zurückgelegte Weg?',
      'Die Ableitung der Geschwindigkeit ist die Beschleunigung; Weg = Fläche unter dem Geschwindigkeitsgraphen (Rechteck plus Integral).', '[[o.b1A]]')
