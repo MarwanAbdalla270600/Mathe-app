@@ -1,0 +1,905 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-seevolumen-dgl-zunahme-spezielle-loesung-regenrate
+version: 1
+status: review
+title: 'Wasservolumen eines Sees: Differenzialgleichung deuten und lösen, Änderungsrate des Wasserstands'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 2
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt1
+  - teil b
+  - differenzialgleichung
+  - trennen-der-variablen
+  - exponentialfunktion
+  - gleichung-loesen
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Differentialrechnung
+  - Differentialgleichungen
+parameters:
+  o:
+    pick:
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 80,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V > 350$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'nur für $V = 350$',
+          'a2A': "$V(t) = 350 - 270 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 430 \\cdot e^{-0{,}001 t}$",
+          'a2C': "$V(t) = 350 - 270 \\cdot e^{-0{,}35 t}$",
+          'a2D': "$V(t) = 80 \\cdot e^{0{,}001 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 3{,}33 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+          'b1D': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 80,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für $V > 500$',
+          'a1C': 'für $V < 1$',
+          'a1D': 'nur für $V = 500$',
+          'a2A': "$V(t) = 500 - 420 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 80 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 500 - 420 \\cdot e^{-1 t}$",
+          'a2D': "$V(t) = 500 - 580 \\cdot e^{-0{,}002 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 80,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'nur für $V = 420$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'für $V > 420$',
+          'a2A': "$V(t) = 420 - 340 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 340 \\cdot e^{-0{,}63 t}$",
+          'a2C': "$V(t) = 80 \\cdot e^{0{,}0015 t}$",
+          'a2D': "$V(t) = 420 - 500 \\cdot e^{-0{,}0015 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 0{,}86;\\ 3{,}33 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 80,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V < 0{,}63$',
+          'a1C': 'für $V > 420$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 420 - 340 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 340 \\cdot e^{-0{,}63 t}$",
+          'a2C': "$V(t) = 420 - 80 \\cdot e^{-0{,}0015 t}$",
+          'a2D': "$V(t) = 420 - 500 \\cdot e^{-0{,}0015 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 200,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'nur für $V = 350$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'für $V < 0{,}35$',
+          'a2A': "$V(t) = 350 - 150 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 200 \\cdot e^{0{,}001 t}$",
+          'a2C': "$V(t) = 350 - 150 \\cdot e^{-0{,}35 t}$",
+          'a2D': "$V(t) = 350 - 550 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 200,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'nur für $V = 500$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'für $V > 500$',
+          'a2A': "$V(t) = 500 - 300 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 200 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 200 \\cdot e^{0{,}002 t}$",
+          'a2D': "$V(t) = 500 - 700 \\cdot e^{-0{,}002 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 3{,}33 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 100,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für $V < 1{,}12$',
+          'a1C': 'für $V > 280$',
+          'a1D': 'nur für $V = 280$',
+          'a2A': "$V(t) = 280 - 180 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 280 - 100 \\cdot e^{-0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 380 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 180 \\cdot e^{-1{,}12 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+          'b1D': "$\\lbrack 0{,}84;\\ 2{,}5 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 200,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V < 0{,}63$',
+          'a1C': 'nur für $V = 420$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 420 - 220 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 620 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 200 \\cdot e^{0{,}0015 t}$",
+          'a2D': "$V(t) = 420 - 200 \\cdot e^{-0{,}0015 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 3{,}33 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 80,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'nur für $V = 500$',
+          'a1D': 'für $V > 500$',
+          'a2A': "$V(t) = 500 - 420 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 580 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 80 \\cdot e^{0{,}002 t}$",
+          'a2D': "$V(t) = 500 - 80 \\cdot e^{-0{,}002 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}33;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 80,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für $V > 280$',
+          'a1C': 'für $V < 1{,}12$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 280 - 200 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 280 - 360 \\cdot e^{-0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 80 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 80 \\cdot e^{0{,}004 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}84;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 100,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V < 0{,}35$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'nur für $V = 350$',
+          'a2A': "$V(t) = 350 - 250 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 250 \\cdot e^{-0{,}35 t}$",
+          'a2C': "$V(t) = 100 \\cdot e^{0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 100 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}33;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 200,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V > 420$',
+          'a1C': 'nur für $V = 420$',
+          'a1D': 'für $V < 0{,}63$',
+          'a2A': "$V(t) = 420 - 220 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 620 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 200 \\cdot e^{-0{,}0015 t}$",
+          'a2D': "$V(t) = 200 \\cdot e^{0{,}0015 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 15 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 150,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'nur für $V = 280$',
+          'a1D': 'für $V < 1{,}12$',
+          'a2A': "$V(t) = 280 - 130 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 280 - 430 \\cdot e^{-0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 150 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 130 \\cdot e^{-1{,}12 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 80,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für $V > 500$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'für $V < 1$',
+          'a2A': "$V(t) = 500 - 420 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 80 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 500 - 580 \\cdot e^{-0{,}002 t}$",
+          'a2D': "$V(t) = 500 - 420 \\cdot e^{-1 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}84;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 200,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'nur für $V = 280$',
+          'a1D': 'für $V > 280$',
+          'a2A': "$V(t) = 280 - 80 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 200 \\cdot e^{0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 480 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 200 \\cdot e^{-0{,}004 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 2{,}86 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 80,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für $V > 280$',
+          'a1C': 'nur für $V = 280$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 280 - 200 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 280 - 200 \\cdot e^{-1{,}12 t}$",
+          'a2C': "$V(t) = 80 \\cdot e^{0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 360 \\cdot e^{-0{,}004 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 3{,}33 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 3{,}33 \\rbrack$ min",
+          'b1D': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 150,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V > 420$',
+          'a1C': 'für $V < 0{,}63$',
+          'a1D': 'nur für $V = 420$',
+          'a2A': "$V(t) = 420 - 270 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 570 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 150 \\cdot e^{-0{,}0015 t}$",
+          'a2D': "$V(t) = 150 \\cdot e^{0{,}0015 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}86;\\ 3{,}33 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 3{,}33 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 100,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für $V < 1$',
+          'a1C': 'nur für $V = 500$',
+          'a1D': 'für $V > 500$',
+          'a2A': "$V(t) = 500 - 400 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 100 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 500 - 400 \\cdot e^{-1 t}$",
+          'a2D': "$V(t) = 500 - 600 \\cdot e^{-0{,}002 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}33;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 200,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V > 350$',
+          'a1C': 'nur für $V = 350$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 350 - 150 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 200 \\cdot e^{-0{,}001 t}$",
+          'a2C': "$V(t) = 200 \\cdot e^{0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 550 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 2{,}86 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 150,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V < 0{,}35$',
+          'a1C': 'nur für $V = 350$',
+          'a1D': 'für $V > 350$',
+          'a2A': "$V(t) = 350 - 200 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 200 \\cdot e^{-0{,}35 t}$",
+          'a2C': "$V(t) = 150 \\cdot e^{0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 150 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 3{,}33 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 3{,}33 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 100,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'für $V > 420$',
+          'a1D': 'für $V < 0{,}63$',
+          'a2A': "$V(t) = 420 - 320 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 520 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 100 \\cdot e^{0{,}0015 t}$",
+          'a2D': "$V(t) = 420 - 100 \\cdot e^{-0{,}0015 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 100,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V < 0{,}35$',
+          'a1C': 'für $V > 350$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 350 - 250 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 450 \\cdot e^{-0{,}001 t}$",
+          'a2C': "$V(t) = 350 - 100 \\cdot e^{-0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 250 \\cdot e^{-0{,}35 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+          'b1D': "$\\lbrack 0{,}86;\\ 3{,}33 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 150,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'nur für $V = 280$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'für $V < 1{,}12$',
+          'a2A': "$V(t) = 280 - 130 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 150 \\cdot e^{0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 150 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 430 \\cdot e^{-0{,}004 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}84;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 200,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für $V > 280$',
+          'a1C': 'nur für $V = 280$',
+          'a1D': 'für $V < 1{,}12$',
+          'a2A': "$V(t) = 280 - 80 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 200 \\cdot e^{0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 80 \\cdot e^{-1{,}12 t}$",
+          'a2D': "$V(t) = 280 - 480 \\cdot e^{-0{,}004 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 150,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V > 420$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'nur für $V = 420$',
+          'a2A': "$V(t) = 420 - 270 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 150 \\cdot e^{0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 150 \\cdot e^{-0{,}0015 t}$",
+          'a2D': "$V(t) = 420 - 270 \\cdot e^{-0{,}63 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}33;\\ 15 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 150,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V > 350$',
+          'a1C': 'nur für $V = 350$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 350 - 200 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 150 \\cdot e^{-0{,}001 t}$",
+          'a2C': "$V(t) = 150 \\cdot e^{0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 200 \\cdot e^{-0{,}35 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 2{,}86 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 200,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'für $V > 350$',
+          'a1D': 'nur für $V = 350$',
+          'a2A': "$V(t) = 350 - 150 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 200 \\cdot e^{0{,}001 t}$",
+          'a2C': "$V(t) = 350 - 550 \\cdot e^{-0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 200 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}84;\\ 2{,}5 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 150,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für $V > 280$',
+          'a1C': 'nur für $V = 280$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 280 - 130 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 280 - 430 \\cdot e^{-0{,}004 t}$",
+          'a2C': "$V(t) = 150 \\cdot e^{0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 150 \\cdot e^{-0{,}004 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 2{,}86 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 100,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'für $V > 500$',
+          'a1D': 'für $V < 1$',
+          'a2A': "$V(t) = 500 - 400 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 100 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 500 - 600 \\cdot e^{-0{,}002 t}$",
+          'a2D': "$V(t) = 100 \\cdot e^{0{,}002 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 150,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'für $V > 350$',
+          'a1D': 'nur für $V = 350$',
+          'a2A': "$V(t) = 350 - 200 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 350 - 500 \\cdot e^{-0{,}001 t}$",
+          'a2C': "$V(t) = 150 \\cdot e^{0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 150 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 100,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V > 420$',
+          'a1C': 'für $V < 0{,}63$',
+          'a1D': 'nur für $V = 420$',
+          'a2A': "$V(t) = 420 - 320 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 100 \\cdot e^{0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 320 \\cdot e^{-0{,}63 t}$",
+          'a2D': "$V(t) = 420 - 100 \\cdot e^{-0{,}0015 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}84;\\ 2{,}5 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 200,
+          'c': '1{,}5',
+          'l': '0{,}3',
+          'g': '1',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'für alle $V > 0$',
+          'a1C': 'für $V < 1{,}12$',
+          'a1D': 'für $V > 280$',
+          'a2A': "$V(t) = 280 - 80 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 280 - 480 \\cdot e^{-0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 200 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 200 \\cdot e^{0{,}004 t}$",
+          'b1A': "$\\lbrack 0{,}86;\\ 8{,}48 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}86;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 8{,}48 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 3{,}33 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}001',
+          'M': 350,
+          'V0': 100,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 350$',
+          'a1B': 'für $V < 0{,}35$',
+          'a1C': 'für $V > 350$',
+          'a1D': 'nur für $V = 350$',
+          'a2A': "$V(t) = 350 - 250 \\cdot e^{-0{,}001 t}$",
+          'a2B': "$V(t) = 100 \\cdot e^{0{,}001 t}$",
+          'a2C': "$V(t) = 350 - 450 \\cdot e^{-0{,}001 t}$",
+          'a2D': "$V(t) = 350 - 100 \\cdot e^{-0{,}001 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 150,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V > 420$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'nur für $V = 420$',
+          'a2A': "$V(t) = 420 - 270 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 570 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 270 \\cdot e^{-0{,}63 t}$",
+          'a2D': "$V(t) = 150 \\cdot e^{0{,}0015 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0{,}84;\\ 15 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 200,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V < 0{,}63$',
+          'a1C': 'für $V > 420$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 420 - 220 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 200 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 620 \\cdot e^{-0{,}0015 t}$",
+          'a2D': "$V(t) = 200 \\cdot e^{0{,}0015 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}84;\\ 2{,}5 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 2{,}5 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 150,
+          'c': '2',
+          'l': '0{,}4',
+          'g': '1{,}2',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für $V < 1$',
+          'a1C': 'für $V > 500$',
+          'a1D': 'nur für $V = 500$',
+          'a2A': "$V(t) = 500 - 350 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 150 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 500 - 350 \\cdot e^{-1 t}$",
+          'a2D': "$V(t) = 500 - 650 \\cdot e^{-0{,}002 t}$",
+          'b1A': "$\\lbrack 0{,}84;\\ 5{,}57 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}57 \\rbrack$ min",
+          'b1C': "$\\lbrack 0{,}84;\\ 2{,}5 \\rbrack$ min",
+          'b1D': "$\\lbrack 0{,}84;\\ 15 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}0015',
+          'M': 420,
+          'V0': 150,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 420$',
+          'a1B': 'für $V > 420$',
+          'a1C': 'nur für $V = 420$',
+          'a1D': 'für alle $V > 0$',
+          'a2A': "$V(t) = 420 - 270 \\cdot e^{-0{,}0015 t}$",
+          'a2B': "$V(t) = 420 - 150 \\cdot e^{-0{,}0015 t}$",
+          'a2C': "$V(t) = 420 - 270 \\cdot e^{-0{,}63 t}$",
+          'a2D': "$V(t) = 150 \\cdot e^{0{,}0015 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 200,
+          'c': '1{,}8',
+          'l': '0{,}35',
+          'g': '1{,}5',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'nur für $V = 500$',
+          'a1C': 'für $V < 1$',
+          'a1D': 'für $V > 500$',
+          'a2A': "$V(t) = 500 - 300 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 700 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 200 \\cdot e^{0{,}002 t}$",
+          'a2D': "$V(t) = 500 - 200 \\cdot e^{-0{,}002 t}$",
+          'b1A': "$\\lbrack 1{,}33;\\ 5{,}27 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 5{,}27 \\rbrack$ min",
+          'b1C': "$\\lbrack 1{,}33;\\ 2{,}86 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}33;\\ 15 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}004',
+          'M': 280,
+          'V0': 80,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 280$',
+          'a1B': 'nur für $V = 280$',
+          'a1C': 'für $V > 280$',
+          'a1D': 'für $V < 1{,}12$',
+          'a2A': "$V(t) = 280 - 200 \\cdot e^{-0{,}004 t}$",
+          'a2B': "$V(t) = 80 \\cdot e^{0{,}004 t}$",
+          'a2C': "$V(t) = 280 - 360 \\cdot e^{-0{,}004 t}$",
+          'a2D': "$V(t) = 280 - 80 \\cdot e^{-0{,}004 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 1{,}1;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+          'b1D': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+        }
+      - {
+          'k': '0{,}002',
+          'M': 500,
+          'V0': 200,
+          'c': '1{,}2',
+          'l': '0{,}25',
+          'g': '1',
+          'a1A': 'für $0 < V < 500$',
+          'a1B': 'für $V < 1$',
+          'a1C': 'für alle $V > 0$',
+          'a1D': 'für $V > 500$',
+          'a2A': "$V(t) = 500 - 300 \\cdot e^{-0{,}002 t}$",
+          'a2B': "$V(t) = 500 - 700 \\cdot e^{-0{,}002 t}$",
+          'a2C': "$V(t) = 500 - 200 \\cdot e^{-0{,}002 t}$",
+          'a2D': "$V(t) = 200 \\cdot e^{0{,}002 t}$",
+          'b1A': "$\\lbrack 1{,}1;\\ 9{,}9 \\rbrack$ min",
+          'b1B': "$\\lbrack 0;\\ 4 \\rbrack$ min",
+          'b1C': "$\\lbrack 0;\\ 9{,}9 \\rbrack$ min",
+          'b1D': "$\\lbrack 1{,}1;\\ 15 \\rbrack$ min",
+        }
+context: |-
+  Das Wasservolumen $V$ eines Sees (in m³, $t$ in Tagen) erfüllt die Differenzialgleichung $\frac{dV}{dt} = [[o.k]] \cdot ([[o.M]] - V)$ mit $V > 0$.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.6
+      - A4 4.3
+    prompt: |-
+      Für welche Werte von $V$ nimmt das Wasservolumen gemäß diesem Modell zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\frac{dV}{dt} > 0$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Zur Zeit $t = 0$ beträgt das Volumen $[[o.V0]]$ m³. Wie lautet die spezielle Lösung der Differenzialgleichung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Allgemeine Lösung $V(t) = [[o.M]] - C \cdot e^{-[[o.k]] t}$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 4.4
+      - A4 4.3
+    prompt: |-
+      Bei einem Regenschauer gilt für die Änderungsrate des Wasserstands in einem Gefäß $h'(t) = [[o.c]] \cdot t \cdot e^{-[[o.l]] t}$ ($0 \leq t \leq 15$, $t$ in min, $h'(t)$ in mm/min). In welchem Zeitintervall beträgt sie mindestens $[[o.g]]$ mm/min?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - "Gleichung $h'(t) = [[o.g]]$ mit Technologie lösen"
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2021, Aufgabe 8 „Meerwasser und mehr Wasser“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

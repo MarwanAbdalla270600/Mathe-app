@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 126, grafikgebunden 38, im-srdp-pool 382, offen 178, übernommen 1029
+**Gesamt:** 1753 Einträge – dublette 126, grafikgebunden 38, im-srdp-pool 383, offen 174, übernommen 1032
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 226        | 73       | 7            | 178   |
+| BHS    | B    | 485    | 229        | 73       | 8            | 174   |
 
 ## BHS – Herbsttermin 2026
 
@@ -362,13 +362,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [s] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bordcomputer (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [ ] Teil B · BAFEP 7 · Grundstücke
 - [x] Teil B · HAK 7 · Puddingmischungen → `am-bhs-b-puddingmischungen-gozinto-bedarf-gesamtbedarfsvektor`
-- [ ] Teil B · HUM 7 · Waldführungen
+- [s] Teil B · HUM 7 · Waldführungen (b und c im SRDP-Pool; a1 nur ein kurzes Ungleichungssystem)
 - [x] Teil B · HTL 7 · Tunnelvortrieb → `am-bhs-b-tunnelvortrieb-dreieck-kegel-stichprobe`
 - [ ] Teil B · BAFEP 8 · Kino
 - [=] Teil B · HAK 8 · Scheiben für PKWs → `am-bhs-b-pkw-scheiben-preisuntergrenze-cournot`
 - [x] Teil B · HUM 8 · Scheiben für PKWs → `am-bhs-b-pkw-scheiben-preisuntergrenze-cournot`
 - [x] Teil B · HTL 8 · Carport → `am-bhs-b-carport-wurzelfunktion-kreis-bogen`
-- [ ] Teil B · HTL 8 · Attersee
+- [x] Teil B · HTL 8 · Attersee → `am-bhs-b-attersee-quadratsumme-ph-wert-prozentuelle-abweichung`
 - [ ] Teil B · BAFEP 9 · Kartenhaus
 - [ ] Teil B · HAK 9 · Zinsentwicklung
 - [ ] Teil B · HUM 9 · Zinsentwicklung
@@ -393,9 +393,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 7 · Flughafen → `am-bhs-b-kerosinverbrauch-symmetrisches-intervall-konfidenzintervall`
 - [x] Teil B · BAFEP 8 · Ressourcen → `am-bhs-b-rohstoffverbrauch-pro-kopf-zehnerpotenz-kruemmung`
 - [x] Teil B · HAK 8 · Handyproduktion → `am-bhs-b-handyproduktion-matrizen-bedarf-gozinto-gesamtbedarf`
-- [ ] Teil B · HUM 8 · Öffentlicher Verkehr in Wien
+- [x] Teil B · HUM 8 · Öffentlicher Verkehr in Wien → `am-bhs-b-jahreskarte-effektivzinssatz-beschraenktes-wachstum`
 - [=] Teil B · HTL 8 · Schlosspark → `am-bhs-b-schlosspark-blumenbeet-cosinussatz-kosten-polynom-4-punkte`
-- [ ] Teil B · HTL 8 · Meerwasser und mehr Wasser
+- [x] Teil B · HTL 8 · Meerwasser und mehr Wasser → `am-bhs-b-seevolumen-dgl-zunahme-spezielle-loesung-regenrate`
 - [x] Teil B · HTL 9 · Zahlen können auch komplex sein → `am-bhs-b-komplexe-zahlen-polarform-konjugiert`
 
 ## BHS – Wintertermin 2020

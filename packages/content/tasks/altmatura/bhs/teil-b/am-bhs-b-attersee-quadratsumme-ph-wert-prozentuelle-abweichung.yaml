@@ -1,0 +1,646 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-attersee-quadratsumme-ph-wert-prozentuelle-abweichung
+version: 1
+status: review
+title: 'Attersee: Summe der Fehlerquadrate und pH-Wert mit prozentueller Abweichung der Konzentration'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 10
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt2
+  - teil b
+  - methode-der-kleinsten-quadrate
+  - logarithmus
+  - prozentrechnung
+topics:
+  - Prozentrechnung
+  - Potenzen und Logarithmen
+  - Potenzfunktionen
+  - Beschränktes und logistisches Wachstum
+  - Regression und Korrelation
+  - Wahrscheinlichkeit
+parameters:
+  o:
+    pick:
+      - {
+          'n': 200,
+          'p': '7{,}5',
+          'lo': '7{,}35',
+          'hi': '7{,}65',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} |y_i - f(t_i)|$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{200} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 2 % darunter bzw. 2 % darüber',
+          'b2C': 'höchstens rund 41,3 % darunter bzw. 29,2 % darüber',
+          'b2D': 'höchstens rund 15 % darunter bzw. 15 % darüber',
+        }
+      - {
+          'n': 500,
+          'p': '8{,}2',
+          'lo': '8{,}05',
+          'hi': '8{,}35',
+          'a4A': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{500} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{500} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 41,3 % darunter bzw. 29,2 % darüber',
+          'b2C': 'höchstens rund 1,8 % darunter bzw. 1,8 % darüber',
+          'b2D': 'höchstens rund 15 % darunter bzw. 15 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '7{,}8',
+          'lo': '7{,}7',
+          'hi': '7{,}9',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 1,3 % darunter bzw. 1,3 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '8',
+          'lo': '7{,}9',
+          'hi': '8{,}1',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{365} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{365} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2C': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '8',
+          'lo': '7{,}8',
+          'hi': '8{,}2',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 58,5 % darunter bzw. 36,9 % darüber',
+          'b2C': 'höchstens rund 36,9 % darunter bzw. 36,9 % darüber',
+          'b2D': 'höchstens rund 2,5 % darunter bzw. 2,5 % darüber',
+        }
+      - {
+          'n': 500,
+          'p': '7{,}5',
+          'lo': '7{,}45',
+          'hi': '7{,}55',
+          'a4A': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{500} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{500} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 0,7 % darunter bzw. 0,7 % darüber',
+          'b2C': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2D': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+        }
+      - {
+          'n': 800,
+          'p': '8',
+          'lo': '7{,}9',
+          'hi': '8{,}1',
+          'a4A': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{800} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{800} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2C': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '8{,}2',
+          'lo': '8{,}1',
+          'hi': '8{,}3',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\left(\\sum_{i=1}^{365} (y_i - f(t_i))\\right)^2$",
+          'a4C': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{365} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2D': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+        }
+      - {
+          'n': 800,
+          'p': '7{,}5',
+          'lo': '7{,}4',
+          'hi': '7{,}6',
+          'a4A': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))$",
+          'a4C': "$s = \\sum_{i=1}^{800} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{800} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+          'b2D': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '7{,}5',
+          'lo': '7{,}4',
+          'hi': '7{,}6',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} |y_i - f(t_i)|$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{200} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{200} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 1,3 % darunter bzw. 1,3 % darüber',
+        }
+      - {
+          'n': 1000,
+          'p': '7{,}5',
+          'lo': '7{,}3',
+          'hi': '7{,}7',
+          'a4A': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{1000} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{1000} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 2,7 % darunter bzw. 2,7 % darüber',
+          'b2C': 'höchstens rund 20 % darunter bzw. 20 % darüber',
+          'b2D': 'höchstens rund 36,9 % darunter bzw. 36,9 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '8{,}2',
+          'lo': '8{,}15',
+          'hi': '8{,}25',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2C': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+          'b2D': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+        }
+      - {
+          'n': 1000,
+          'p': '7{,}5',
+          'lo': '7{,}4',
+          'hi': '7{,}6',
+          'a4A': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{1000} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{1000} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 1,3 % darunter bzw. 1,3 % darüber',
+          'b2C': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '7{,}5',
+          'lo': '7{,}45',
+          'hi': '7{,}55',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+          'b2C': 'höchstens rund 0,7 % darunter bzw. 0,7 % darüber',
+          'b2D': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '7{,}5',
+          'lo': '7{,}3',
+          'hi': '7{,}7',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{200} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 2,7 % darunter bzw. 2,7 % darüber',
+          'b2C': 'höchstens rund 58,5 % darunter bzw. 36,9 % darüber',
+          'b2D': 'höchstens rund 20 % darunter bzw. 20 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '7{,}5',
+          'lo': '7{,}35',
+          'hi': '7{,}65',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 29,2 % darunter bzw. 29,2 % darüber',
+          'b2C': 'höchstens rund 15 % darunter bzw. 15 % darüber',
+          'b2D': 'höchstens rund 2 % darunter bzw. 2 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '8{,}2',
+          'lo': '8{,}05',
+          'hi': '8{,}35',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{200} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 15 % darunter bzw. 15 % darüber',
+          'b2C': 'höchstens rund 29,2 % darunter bzw. 29,2 % darüber',
+          'b2D': 'höchstens rund 1,8 % darunter bzw. 1,8 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '7{,}8',
+          'lo': '7{,}6',
+          'hi': '8',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{200} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 58,5 % darunter bzw. 36,9 % darüber',
+          'b2C': 'höchstens rund 2,6 % darunter bzw. 2,6 % darüber',
+          'b2D': 'höchstens rund 36,9 % darunter bzw. 36,9 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '8{,}2',
+          'lo': '8{,}15',
+          'hi': '8{,}25',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{365} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{365} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 0,6 % darunter bzw. 0,6 % darüber',
+          'b2C': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2D': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '8{,}2',
+          'lo': '8',
+          'hi': '8{,}4',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{200} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{200} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 58,5 % darunter bzw. 36,9 % darüber',
+          'b2C': 'höchstens rund 2,4 % darunter bzw. 2,4 % darüber',
+          'b2D': 'höchstens rund 36,9 % darunter bzw. 36,9 % darüber',
+        }
+      - {
+          'n': 800,
+          'p': '7{,}5',
+          'lo': '7{,}45',
+          'hi': '7{,}55',
+          'a4A': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{800} |y_i - f(t_i)|$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{800} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+          'b2C': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+          'b2D': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '7{,}5',
+          'lo': '7{,}3',
+          'hi': '7{,}7',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 20 % darunter bzw. 20 % darüber',
+          'b2C': 'höchstens rund 36,9 % darunter bzw. 36,9 % darüber',
+          'b2D': 'höchstens rund 58,5 % darunter bzw. 36,9 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '8',
+          'lo': '7{,}85',
+          'hi': '8{,}15',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))$",
+          'a4C': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 1,9 % darunter bzw. 1,9 % darüber',
+          'b2C': 'höchstens rund 41,3 % darunter bzw. 29,2 % darüber',
+          'b2D': 'höchstens rund 15 % darunter bzw. 15 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '8',
+          'lo': '7{,}95',
+          'hi': '8{,}05',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'a4C': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 0,6 % darunter bzw. 0,6 % darüber',
+          'b2C': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2D': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+        }
+      - {
+          'n': 1000,
+          'p': '8{,}2',
+          'lo': '8{,}1',
+          'hi': '8{,}3',
+          'a4A': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{1000} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{1000} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2C': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+          'b2D': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 800,
+          'p': '8{,}2',
+          'lo': '8{,}1',
+          'hi': '8{,}3',
+          'a4A': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))$",
+          'a4C': "$s = \\sum_{i=1}^{800} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\sum_{i=1}^{800} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2D': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '8{,}2',
+          'lo': '8{,}1',
+          'hi': '8{,}3',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\left(\\sum_{i=1}^{200} (y_i - f(t_i))\\right)^2$",
+          'a4C': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'a4D': "$s = \\sum_{i=1}^{200} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+        }
+      - {
+          'n': 500,
+          'p': '8',
+          'lo': '7{,}9',
+          'hi': '8{,}1',
+          'a4A': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))$",
+          'a4C': "$s = \\sum_{i=1}^{500} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\sum_{i=1}^{500} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+          'b2C': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '8',
+          'lo': '7{,}85',
+          'hi': '8{,}15',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{365} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{365} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 29,2 % darunter bzw. 29,2 % darüber',
+          'b2C': 'höchstens rund 15 % darunter bzw. 15 % darüber',
+          'b2D': 'höchstens rund 1,9 % darunter bzw. 1,9 % darüber',
+        }
+      - {
+          'n': 500,
+          'p': '8{,}2',
+          'lo': '8{,}15',
+          'hi': '8{,}25',
+          'a4A': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{500} |y_i - f(t_i)|$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{500} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+          'b2C': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+          'b2D': 'höchstens rund 0,6 % darunter bzw. 0,6 % darüber',
+        }
+      - {
+          'n': 500,
+          'p': '8{,}2',
+          'lo': '8{,}1',
+          'hi': '8{,}3',
+          'a4A': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{500} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{500} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+          'b2C': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2D': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 800,
+          'p': '7{,}8',
+          'lo': '7{,}7',
+          'hi': '7{,}9',
+          'a4A': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{800} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{800} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{800} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+          'b2C': 'höchstens rund 1,3 % darunter bzw. 1,3 % darüber',
+          'b2D': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+        }
+      - {
+          'n': 1000,
+          'p': '7{,}8',
+          'lo': '7{,}7',
+          'hi': '7{,}9',
+          'a4A': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\left(\\sum_{i=1}^{1000} (y_i - f(t_i))\\right)^2$",
+          'a4C': "$s = \\sum_{i=1}^{1000} |y_i - f(t_i)|$",
+          'a4D': "$s = \\sum_{i=1}^{1000} (y_i - f(t_i))$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 1,3 % darunter bzw. 1,3 % darüber',
+          'b2C': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+          'b2D': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 800,
+          'p': '8',
+          'lo': '7{,}8',
+          'hi': '8{,}2',
+          'a4A': "$s = \\sum_{i=1}^{800} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{800} |y_i - f(t_i)|$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{800} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{800} y_i^2 - f(t_i)^2$",
+          'b2A': 'höchstens rund 36,9 % darunter bzw. 58,5 % darüber',
+          'b2B': 'höchstens rund 20 % darunter bzw. 20 % darüber',
+          'b2C': 'höchstens rund 36,9 % darunter bzw. 36,9 % darüber',
+          'b2D': 'höchstens rund 2,5 % darunter bzw. 2,5 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '7{,}5',
+          'lo': '7{,}4',
+          'hi': '7{,}6',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{365} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{365} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{365} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+          'b2C': 'höchstens rund 1,3 % darunter bzw. 1,3 % darüber',
+          'b2D': 'höchstens rund 25,9 % darunter bzw. 20,6 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '8',
+          'lo': '7{,}95',
+          'hi': '8{,}05',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\left(\\sum_{i=1}^{365} (y_i - f(t_i))\\right)^2$",
+          'a4C': "$s = \\sum_{i=1}^{365} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\sum_{i=1}^{365} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+          'b2C': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2D': 'höchstens rund 0,6 % darunter bzw. 0,6 % darüber',
+        }
+      - {
+          'n': 500,
+          'p': '8',
+          'lo': '7{,}95',
+          'hi': '8{,}05',
+          'a4A': "$s = \\sum_{i=1}^{500} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{500} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\left(\\sum_{i=1}^{500} (y_i - f(t_i))\\right)^2$",
+          'a4D': "$s = \\sum_{i=1}^{500} |y_i - f(t_i)|$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 0,6 % darunter bzw. 0,6 % darüber',
+          'b2C': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2D': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+        }
+      - {
+          'n': 200,
+          'p': '8{,}2',
+          'lo': '8{,}15',
+          'hi': '8{,}25',
+          'a4A': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{200} (y_i - f(t_i))$",
+          'a4C': "$s = \\sum_{i=1}^{200} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{200} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 10,9 % darunter bzw. 12,2 % darüber',
+          'b2B': 'höchstens rund 5 % darunter bzw. 5 % darüber',
+          'b2C': 'höchstens rund 10,9 % darunter bzw. 10,9 % darüber',
+          'b2D': 'höchstens rund 12,2 % darunter bzw. 10,9 % darüber',
+        }
+      - {
+          'n': 365,
+          'p': '8{,}2',
+          'lo': '8{,}05',
+          'hi': '8{,}35',
+          'a4A': "$s = \\sum_{i=1}^{365} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{365} |y_i - f(t_i)|$",
+          'a4C': "$s = \\sum_{i=1}^{365} y_i^2 - f(t_i)^2$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{365} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 29,2 % darunter bzw. 41,3 % darüber',
+          'b2B': 'höchstens rund 29,2 % darunter bzw. 29,2 % darüber',
+          'b2C': 'höchstens rund 1,8 % darunter bzw. 1,8 % darüber',
+          'b2D': 'höchstens rund 41,3 % darunter bzw. 29,2 % darüber',
+        }
+      - {
+          'n': 120,
+          'p': '8',
+          'lo': '7{,}9',
+          'hi': '8{,}1',
+          'a4A': "$s = \\sum_{i=1}^{120} (y_i - f(t_i))^2$",
+          'a4B': "$s = \\sum_{i=1}^{120} y_i^2 - f(t_i)^2$",
+          'a4C': "$s = \\sum_{i=1}^{120} |y_i - f(t_i)|$",
+          'a4D': "$s = \\left(\\sum_{i=1}^{120} (y_i - f(t_i))\\right)^2$",
+          'b2A': 'höchstens rund 20,6 % darunter bzw. 25,9 % darüber',
+          'b2B': 'höchstens rund 10 % darunter bzw. 10 % darüber',
+          'b2C': 'höchstens rund 1,2 % darunter bzw. 1,2 % darüber',
+          'b2D': 'höchstens rund 20,6 % darunter bzw. 20,6 % darüber',
+        }
+context: |-
+  Am Attersee werden Wassertemperatur und Wasserqualität untersucht.
+subtasks:
+  - id: a4
+    label: a4
+    competences:
+      - B-HTL 5.5
+      - A5 5.4
+    prompt: |-
+      Zur Überprüfung der Modellfunktion $f$ für die Temperatur werden [[o.n]] Messpunkte $(t_i \mid y_i)$ erhoben. Die Differenzen von Messwert und Funktionswert werden quadriert und aufsummiert. Welche Formel beschreibt diese Summe $s$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a4A]]' }
+        - { id: B, text: '[[o.a4B]]' }
+        - { id: C, text: '[[o.a4C]]' }
+        - { id: D, text: '[[o.a4D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Abweichung je Messpunkt: $y_i - f(t_i)$'
+    solution: |-
+      [[o.a4A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HTL 4.1
+      - A3 3.3
+    prompt: |-
+      Für den pH-Wert gilt $\text{pH} = -\lg(c)$ ($c$ … Konzentration der Wasserstoffionen in mol/L). Ein Messgerät zeigt $\text{pH} = [[o.p]]$; wegen der Messungenauigkeit liegt der tatsächliche Wert zwischen $[[o.lo]]$ und $[[o.hi]]$. Um wie viel Prozent liegt die Konzentration höchstens unter bzw. über $c_2 = 10^{-[[o.p]]}$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\frac{10^{-[[o.hi]]}}{10^{-[[o.p]]}}$ und $\frac{10^{-[[o.lo]]}}{10^{-[[o.p]]}}$'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Herbsttermin 2021, Aufgabe 8 „Attersee“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
