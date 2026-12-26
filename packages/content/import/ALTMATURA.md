@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 426, übernommen 836
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 421, übernommen 841
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 57         | 0        | 0            | 144   |
+| BHS    | A    | 201    | 62         | 0        | 0            | 139   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -492,7 +492,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Herbsttermin 2019
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Mathematik-Olympiade
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Mathematik-Olympiade → `am-bhs-a-mathematik-olympiade-boxplots-vergleich-varianzformel`
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Der Pauliberg
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pelletsheizung
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gewitter
@@ -540,7 +540,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Treppenlift → `am-bhs-a-treppenlift-schienenlaenge-steigung-kostenvergleich`
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kurvenfahrt → `am-bhs-a-kurvenfahrt-fliehkraft-formel-abhaengigkeit-prozent`
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Münzen
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Münzen → `am-bhs-a-muenzen-ziehen-gesamtwert-binomial-mindestanzahl`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Scheunentor
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Medikamentenabbau → `am-bhs-a-medikamentenabbau-zwei-einnahmen-wirkdauer`
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Statistische Verteilung der Körpermassen von 12-Jährigen
@@ -734,7 +734,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Section-Control
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Blutkreislauf
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Batterien
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Am Fluss
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Am Fluss → `am-bhs-a-am-fluss-querschnitt-wendestelle-ballon-hoehenwinkel`
 - [ ] Teil B · BAFEP 7 · Größe von Mädchen
 - [=] Teil B · HAK 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
 - [x] Teil B · HUM 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
@@ -757,9 +757,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Vergnügungspark
 - [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Luftdruck – Höhenformel → `am-bhs-a-luftdruck-hoehenformel-halbwertshoehe-lineare-modelle`
-- [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken
+- [x] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken → `am-bhs-a-rucksaecke-unabhaengige-fehler-gegenereignis-binomial`
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis
-- [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage
+- [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage → `am-bhs-a-solaranlage-polynom-maximum-parameter-energie-integral`
 - [x] Teil B · BAFEP 6 · Segeln → `am-bhs-b-segeln-cosinussatz-skalarprodukt-vortriebskraft`
 - [x] Teil B · HAK 6 · Leihwagen → `am-bhs-b-leihwagen-vierfeldertafel-normalverteilung`
 - [x] Teil B · HTL 6 · Stromversorgung einer Baustelle → `am-bhs-b-stromleitung-parabel-seilkraft`
