@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 139, grafikgebunden 38, im-srdp-pool 396, offen 89, übernommen 1091
+**Gesamt:** 1753 Einträge – dublette 140, grafikgebunden 38, im-srdp-pool 396, offen 84, übernommen 1095
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 288        | 86       | 21           | 89    |
+| BHS    | B    | 485    | 292        | 87       | 21           | 84    |
 
 ## BHS – Herbsttermin 2026
 
@@ -209,11 +209,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HUM 6 · Bauteile → `am-bhs-b-bauteile-grenzkosten-betriebsminimum-gewinn-pro-stueck-erloesfunktion`
 - [x] Teil B · HTL 6 · Walnüsse → `am-bhs-b-walnuss-nussknacker-einheitsvektor-schalenvolumen-formeln`
 - [x] Teil B · BAFEP 7 · Puzzles → `am-bhs-b-puzzles-arithmetisch-pruefen-geometrische-teilezahlen-quotient`
-- [ ] Teil B · HAK 7 · Swimmingpool
-- [ ] Teil B · HUM 7 · Swimmingpool
-- [ ] Teil B · HTL 7 · Stuttgarter Fernsehturm
-- [ ] Teil B · BAFEP 8 · Erde
-- [ ] Teil B · HAK 8 · Kraftfahrzeug-Bestand
+- [x] Teil B · HAK 7 · Swimmingpool → `am-bhs-b-swimmingpool-sparen-zinssatz-ablesen-zeitwerte-tilgungsplan-annuitaet`
+- [=] Teil B · HUM 7 · Swimmingpool → `am-bhs-b-swimmingpool-sparen-zinssatz-ablesen-zeitwerte-tilgungsplan-annuitaet`
+- [x] Teil B · HTL 7 · Stuttgarter Fernsehturm → `am-bhs-b-fernsehturm-hoehe-zwei-hoehenwinkel-beton-druckfestigkeit-parameter`
+- [x] Teil B · BAFEP 8 · Erde → `am-bhs-b-erde-gegenvektor-sinussatz-triangulation-kugelvolumen-skalierung`
+- [x] Teil B · HAK 8 · Kraftfahrzeug-Bestand → `am-bhs-b-kfz-bestand-prozentzunahme-steigung-logistischer-grenzwert-mittlere-aenderung`
 - [ ] Teil B · HUM 8 · Wandfarben
 - [ ] Teil B · HTL 8 · Schwimmbad
 - [ ] Teil B · HTL 8 · Pilzkultur

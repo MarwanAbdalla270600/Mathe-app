@@ -1,0 +1,465 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-erde-gegenvektor-sinussatz-triangulation-kugelvolumen-skalierung
+version: 1
+status: review
+title: 'Erde: Gegenvektoren, Sinussatz bei der Triangulation und Volumen bei vergrößertem Durchmesser'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 10
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2023-pt3
+  - teil b
+  - vektoren
+  - gegenvektor
+  - sinussatz
+  - kugel
+  - skalierung
+topics:
+  - Gleichungssysteme
+  - Winkelfunktionen
+  - Allgemeines Dreieck
+  - Vektoren
+parameters:
+  o:
+    pick:
+      - {
+          'ch': 'Verdoppelt',
+          'a3A': "$|\\vec{f} + \\vec{a}| = 2 \\cdot |\\vec{a}|$",
+          'a3B': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3C': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3D': "$\\vec{f} = -\\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $8$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $3$ multipliziert.',
+        }
+      - {
+          'ch': 'Verfünffacht',
+          'a3A': "$\\vec{f} = \\vec{a}$",
+          'a3B': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3C': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3D': "$\\vec{f} = -\\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $62{,}5$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $6$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $10$ multipliziert.',
+        }
+      - {
+          'ch': 'Halbiert',
+          'a3A': "$\\vec{f} = \\vec{a}$",
+          'a3B': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3C': "$\\vec{f} = -\\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $0{,}125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $0{,}5$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $1{,}5$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $0{,}25$ multipliziert.',
+        }
+      - {
+          'ch': 'Verfünffacht',
+          'a3A': "$\\vec{f} + \\vec{a} = 2 \\cdot \\vec{a}$",
+          'a3B': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3C': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $5$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $250$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $62{,}5$ multipliziert.',
+        }
+      - {
+          'ch': 'Vervierfacht',
+          'a3A': "$\\vec{f} + \\vec{a} = 2 \\cdot \\vec{a}$",
+          'a3B': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3C': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3D': "$\\vec{f} = -\\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $64$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $8$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdoppelt',
+          'a3A': "$\\vec{f} + \\vec{a} = 2 \\cdot \\vec{a}$",
+          'a3B': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3C': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3D': "$|\\vec{f}| = |\\vec{a}|$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $8$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $3$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $2$ multipliziert.',
+        }
+      - {
+          'ch': 'Verzehnfacht',
+          'a3A': "$\\vec{f} \\cdot \\vec{a} = 0$",
+          'a3B': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $1000$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $20$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $2000$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $10$ multipliziert.',
+        }
+      - {
+          'ch': 'Verzehnfacht',
+          'a3A': "$|\\vec{f} + \\vec{a}| = 2 \\cdot |\\vec{a}|$",
+          'a3B': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3C': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3D': "$\\vec{f} = -\\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $1000$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $10$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $20$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $500$ multipliziert.',
+        }
+      - {
+          'ch': 'Halbiert',
+          'a3A': "$\\vec{f} \\cdot \\vec{a} = 0$",
+          'a3B': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $0{,}125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $0{,}25$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $0{,}5$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $1{,}5$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdreifacht',
+          'a3A': "$\\vec{f} + \\vec{a} = 2 \\cdot \\vec{a}$",
+          'a3B': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3C': "$\\vec{f} = -\\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $27$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $13{,}5$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $9$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+        }
+      - {
+          'ch': 'Verfünffacht',
+          'a3A': "$|\\vec{f} + \\vec{a}| = 2 \\cdot |\\vec{a}|$",
+          'a3B': "$\\vec{f} = -\\vec{a}$",
+          'a3C': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3D': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $25$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $6$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $5$ multipliziert.',
+        }
+      - {
+          'ch': 'Verzehnfacht',
+          'a3A': "$\\vec{f} + \\vec{a} = 2 \\cdot \\vec{a}$",
+          'a3B': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3C': "$\\vec{f} = -\\vec{a}$",
+          'a3D': "$|\\vec{f}| = |\\vec{a}|$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $1000$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $100$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $11$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $10$ multipliziert.',
+        }
+      - {
+          'ch': 'Halbiert',
+          'a3A': "$|\\vec{f} + \\vec{a}| = 2 \\cdot |\\vec{a}|$",
+          'a3B': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3C': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3D': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $0{,}125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $1{,}5$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $0{,}5$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $0{,}0625$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdreifacht',
+          'a3A': "$\\vec{f} = \\vec{a}$",
+          'a3B': "$\\vec{f} = -\\vec{a}$",
+          'a3C': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3D': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $27$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $54$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $9$ multipliziert.',
+        }
+      - {
+          'ch': 'Vervierfacht',
+          'a3A': "$\\vec{f} = \\vec{a}$",
+          'a3B': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3C': "$\\vec{f} = -\\vec{a}$",
+          'a3D': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $64$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $32$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+        }
+      - {
+          'ch': 'Halbiert',
+          'a3A': "$\\vec{f} + \\vec{a} = 2 \\cdot \\vec{a}$",
+          'a3B': "$\\vec{f} = -\\vec{a}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $0{,}125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $1{,}5$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $0{,}5$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $0{,}0625$ multipliziert.',
+        }
+      - {
+          'ch': 'Verfünffacht',
+          'a3A': "$\\vec{f} \\cdot \\vec{a} = 0$",
+          'a3B': "$\\vec{f} = -\\vec{a}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $125$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $25$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $10$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $250$ multipliziert.',
+        }
+      - {
+          'ch': 'Verzehnfacht',
+          'a3A': "$\\vec{f} = \\vec{a}$",
+          'a3B': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$|\\vec{f}| = |\\vec{a}|$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $1000$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $10$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $20$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $11$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdreifacht',
+          'a3A': "$\\vec{f} \\cdot \\vec{a} = 0$",
+          'a3B': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $27$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $9$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $6$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+        }
+      - {
+          'ch': 'Vervierfacht',
+          'a3A': "$|\\vec{f} + \\vec{a}| = 2 \\cdot |\\vec{a}|$",
+          'a3B': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3C': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3D': "$\\vec{f} = -\\vec{a}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $64$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $128$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $32$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+        }
+      - {
+          'ch': 'Vervierfacht',
+          'a3A': "$\\vec{f} \\cdot \\vec{a} = 0$",
+          'a3B': "$\\vec{f} = -\\vec{a}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $64$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $128$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdoppelt',
+          'a3A': "$\\vec{f} = \\vec{a}$",
+          'a3B': "$|\\vec{f}| = |\\vec{a}|$",
+          'a3C': "$\\vec{f} = -\\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $8$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $16$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $2$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdreifacht',
+          'a3A': "$|\\vec{f} + \\vec{a}| = 2 \\cdot |\\vec{a}|$",
+          'a3B': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'a3C': "$\\vec{a} - \\vec{f} = 2 \\cdot \\vec{a}$",
+          'a3D': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{\\sin(\\alpha)}{r \\cdot e}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $27$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $9$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $3$ multipliziert.',
+        }
+      - {
+          'ch': 'Verdoppelt',
+          'a3A': "$\\vec{f} \\cdot \\vec{a} = 0$",
+          'a3B': "$\\vec{f} = -\\vec{a}$",
+          'a3C': "$\\vec{f} + \\vec{a} = \\vec{0}$",
+          'a3D': "$\\vec{f} - \\vec{a} = 2 \\cdot \\vec{f}$",
+          'b2A': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\sin(\\alpha)}{e}$",
+          'b2B': "$\\sin(\\varepsilon_1) = \\frac{e \\cdot \\sin(\\alpha)}{r}$",
+          'b2C': "$\\sin(\\varepsilon_1) = \\frac{r \\cdot \\cos(\\alpha)}{e}$",
+          'b2D': "$\\sin(\\varepsilon_1) = \\frac{r}{e \\cdot \\sin(\\alpha)}$",
+          'c1A': 'wird ihr Volumen mit dem Faktor $8$ multipliziert.',
+          'c1B': 'wird ihr Volumen mit dem Faktor $2$ multipliziert.',
+          'c1C': 'wird ihr Volumen mit dem Faktor $3$ multipliziert.',
+          'c1D': 'wird ihr Volumen mit dem Faktor $4$ multipliziert.',
+        }
+context: |-
+  Es werden Überlegungen zur Erde und zum Mond angestellt.
+subtasks:
+  - id: a3
+    label: a3
+    competences:
+      - B-BAFEP 2.1
+    prompt: |-
+      Im Erdmittelpunkt ist der Vektor der Trägheitskraft $\vec{f}$ der Gegenvektor zur Anziehungskraft $\vec{a}$ des Mondes ($\vec{f}, \vec{a} \neq \vec{0}$). Welche Aussage ist **nicht** zutreffend?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gegenvektor: gleiche Länge, entgegengesetzte Richtung'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-BAFEP 2.2
+    prompt: |-
+      Bei der Triangulation bilden der Erdmittelpunkt $M$, ein Punkt $P$ auf der Erdoberfläche und der Mond $E$ ein Dreieck mit $\overline{MP} = r$ und $\overline{ME} = e$. Der Winkel bei $P$ ist $\alpha$, der Winkel bei $E$ ist $\varepsilon_1$. Welche Formel gilt für $\sin(\varepsilon_1)$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Sinussatz: $\frac{\sin(\varepsilon_1)}{r} = \frac{\sin(\alpha)}{e}$'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - A2 2.7
+    prompt: |-
+      [[o.ch]] man den Durchmesser einer Kugel, so … 
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$V = \frac{4}{3} \pi r^3$'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Wintertermin 2023, Aufgabe 8 „Erde“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
