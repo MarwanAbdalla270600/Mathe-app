@@ -1,0 +1,981 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-wein-gaerung-differenzenquotient-oechsle-erwaermung-dgl
+version: 1
+status: review
+title: 'Wein: Differenzenquotient beim Gären, Oechsle-Funktion und Erwärmung als Differenzialgleichung'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 3
+estimatedMinutes: 25
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2019-pt1
+  - teil b
+  - differenzenquotient
+  - quadratische-funktion
+  - differenzialgleichung
+  - exponentialfunktion
+topics:
+  - Lineare Funktionen
+  - Quadratische Funktionen
+  - Polynomfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Winkelfunktionen
+  - Änderungsmaße
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Differentialgleichungen
+parameters:
+  o:
+    pick:
+      - {
+          'd1': 4,
+          'd2': 7,
+          'p1': '3,6',
+          'p2': '7,8',
+          'p1m': '3{,}6',
+          'p2m': '7{,}8',
+          'T0': 10,
+          'TU': 20,
+          't1': 20,
+          'T1': 12,
+          'T2': 15,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 4 und Tag 7 (rund 1,4 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 7',
+          'a1C': 'die Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7 (rund 4,2 Prozentpunkte)',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 4 und Tag 7',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (20 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = -k \\cdot (20 - T) \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (20 - 10)$",
+          'c2A': "$T(t) = 20 - 10 \\cdot e^{-0{,}01116 t}$",
+          'c2B': "$T(t) = 20 - 10 \\cdot e^{-0{,}22314 t}$",
+          'c2C': "$T(t) = 20 - 20 \\cdot e^{-0{,}01116 t}$",
+          'c2D': "$T(t) = 20 - 10 \\cdot e^{-0{,}00558 t}$",
+          'c3A': 'rund 62,1 min',
+          'c3B': 'rund 31,1 min',
+          'c3C': 'rund 124,3 min',
+          'c3D': 'rund 50 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 4,
+          'p1': '1,4',
+          'p2': '3,6',
+          'p1m': '1{,}4',
+          'p2m': '3{,}6',
+          'T0': 6,
+          'TU': 18,
+          't1': 25,
+          'T1': 8,
+          'T2': 12,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 4 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4 (rund 2,2 Prozentpunkte)',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 4',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1C': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (18 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (18 - 6)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (T - 6)$",
+          'c1D': "$\\frac{dT}{dt} = -k \\cdot (18 - T) \\cdot T$",
+          'c2A': "$T(t) = 18 - 12 \\cdot e^{-0{,}00729 t}$",
+          'c2B': "$T(t) = 18 - 18 \\cdot e^{-0{,}00729 t}$",
+          'c2C': "$T(t) = 18 - 12 \\cdot e^{-0{,}00365 t}$",
+          'c2D': "$T(t) = 18 - 12 \\cdot e^{-0{,}18232 t}$",
+          'c3A': 'rund 95 min',
+          'c3B': 'rund 75 min',
+          'c3C': 'rund 47,5 min',
+          'c3D': 'rund 190,1 min',
+        }
+      - {
+          'd1': 3,
+          'd2': 6,
+          'p1': '2,5',
+          'p2': '6,1',
+          'p1m': '2{,}5',
+          'p2m': '6{,}1',
+          'T0': 8,
+          'TU': 22,
+          't1': 15,
+          'T1': 10,
+          'T2': 16,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 3 und Tag 6 (rund 1,2 Prozentpunkte pro Tag)',
+          'a1B': 'die Zunahme des Alkoholgehalts zwischen Tag 3 und Tag 6 (rund 3,6 Prozentpunkte)',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 3 und Tag 6',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 6',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (22 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (22 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (22 - 8)$",
+          'c2A': "$T(t) = 22 - 14 \\cdot e^{-0{,}01028 t}$",
+          'c2B': "$T(t) = 22 - 22 \\cdot e^{-0{,}01028 t}$",
+          'c2C': "$T(t) = 22 - 8 \\cdot e^{-0{,}01028 t}$",
+          'c2D': "$T(t) = 22 - 14 \\cdot e^{-0{,}00514 t}$",
+          'c3A': 'rund 82,4 min',
+          'c3B': 'rund 41,2 min',
+          'c3C': 'rund 134,9 min',
+          'c3D': 'rund 60 min',
+        }
+      - {
+          'd1': 4,
+          'd2': 7,
+          'p1': '3,6',
+          'p2': '7,8',
+          'p1m': '3{,}6',
+          'p2m': '7{,}8',
+          'T0': 6,
+          'TU': 18,
+          't1': 25,
+          'T1': 8,
+          'T2': 12,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 4 und Tag 7 (rund 1,4 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7',
+          'a1C': 'die momentane Zunahme des Alkoholgehalts am Tag 7',
+          'a1D': 'die Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7 (rund 4,2 Prozentpunkte)',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1D': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (18 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (T - 6)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (18 - 6)$",
+          'c1D': "$\\frac{dT}{dt} = -k \\cdot (18 - T) \\cdot T$",
+          'c2A': "$T(t) = 18 - 12 \\cdot e^{-0{,}00729 t}$",
+          'c2B': "$T(t) = 18 - 6 \\cdot e^{-0{,}00729 t}$",
+          'c2C': "$T(t) = 18 - 12 \\cdot e^{-0{,}18232 t}$",
+          'c2D': "$T(t) = 18 - 12 \\cdot e^{-0{,}00365 t}$",
+          'c3A': 'rund 95 min',
+          'c3B': 'rund 190,1 min',
+          'c3C': 'rund 75 min',
+          'c3D': 'rund 47,5 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 4,
+          'p1': '1,4',
+          'p2': '3,6',
+          'p1m': '1{,}4',
+          'p2m': '3{,}6',
+          'T0': 12,
+          'TU': 24,
+          't1': 30,
+          'T1': 15,
+          'T2': 20,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 4 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 4',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 2 und Tag 4',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (24 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = -k \\cdot (24 - T) \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 12)$",
+          'c2A': "$T(t) = 24 - 12 \\cdot e^{-0{,}00959 t}$",
+          'c2B': "$T(t) = 24 - 12 \\cdot e^{-0{,}28768 t}$",
+          'c2C': "$T(t) = 24 - 24 \\cdot e^{-0{,}00959 t}$",
+          'c2D': "$T(t) = 24 - 12 \\cdot e^{-0{,}00479 t}$",
+          'c3A': 'rund 114,6 min',
+          'c3B': 'rund 144,6 min',
+          'c3C': 'rund 42,3 min',
+          'c3D': 'rund 57,3 min',
+        }
+      - {
+          'd1': 1,
+          'd2': 3,
+          'p1': '0,8',
+          'p2': '2,9',
+          'p1m': '0{,}8',
+          'p2m': '2{,}9',
+          'T0': 10,
+          'TU': 20,
+          't1': 20,
+          'T1': 12,
+          'T2': 15,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 1 und Tag 3 (rund 1,05 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 1 und Tag 3',
+          'a1C': 'die momentane Zunahme des Alkoholgehalts am Tag 3',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 1 und Tag 3',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (20 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (T - 10)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (20 - 10)$",
+          'c2A': "$T(t) = 20 - 10 \\cdot e^{-0{,}01116 t}$",
+          'c2B': "$T(t) = 20 - 20 \\cdot e^{-0{,}01116 t}$",
+          'c2C': "$T(t) = 20 - 10 \\cdot e^{-0{,}00558 t}$",
+          'c2D': "$T(t) = 20 - 10 \\cdot e^{-0{,}22314 t}$",
+          'c3A': 'rund 62,1 min',
+          'c3B': 'rund 124,3 min',
+          'c3C': 'rund 31,1 min',
+          'c3D': 'rund 50 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 5,
+          'p1': '1,9',
+          'p2': '5,2',
+          'p1m': '1{,}9',
+          'p2m': '5{,}2',
+          'T0': 12,
+          'TU': 24,
+          't1': 30,
+          'T1': 15,
+          'T2': 20,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 5 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 5',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5',
+          'a1D': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5 (rund 3,3 Prozentpunkte)',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (24 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (24 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (T - 12)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (24 - 12)$",
+          'c2A': "$T(t) = 24 - 12 \\cdot e^{-0{,}00959 t}$",
+          'c2B': "$T(t) = 24 - 12 \\cdot e^{-0{,}28768 t}$",
+          'c2C': "$T(t) = 24 - 24 \\cdot e^{-0{,}00959 t}$",
+          'c2D': "$T(t) = 24 - 12 \\cdot e^{-0{,}00479 t}$",
+          'c3A': 'rund 114,6 min',
+          'c3B': 'rund 42,3 min',
+          'c3C': 'rund 144,6 min',
+          'c3D': 'rund 80 min',
+        }
+      - {
+          'd1': 3,
+          'd2': 6,
+          'p1': '2,5',
+          'p2': '6,1',
+          'p1m': '2{,}5',
+          'p2m': '6{,}1',
+          'T0': 10,
+          'TU': 20,
+          't1': 20,
+          'T1': 12,
+          'T2': 15,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 3 und Tag 6 (rund 1,2 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 6',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 3 und Tag 6',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 3 und Tag 6',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1D': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (20 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (20 - 10)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = -k \\cdot (20 - T) \\cdot T$",
+          'c2A': "$T(t) = 20 - 10 \\cdot e^{-0{,}01116 t}$",
+          'c2B': "$T(t) = 20 - 10 \\cdot e^{-0{,}00558 t}$",
+          'c2C': "$T(t) = 20 - 20 \\cdot e^{-0{,}01116 t}$",
+          'c2D': "$T(t) = 20 - 10 \\cdot e^{-0{,}22314 t}$",
+          'c3A': 'rund 62,1 min',
+          'c3B': 'rund 124,3 min',
+          'c3C': 'rund 50 min',
+          'c3D': 'rund 31,1 min',
+        }
+      - {
+          'd1': 1,
+          'd2': 3,
+          'p1': '0,8',
+          'p2': '2,9',
+          'p1m': '0{,}8',
+          'p2m': '2{,}9',
+          'T0': 10,
+          'TU': 25,
+          't1': 10,
+          'T1': 12,
+          'T2': 18,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 1 und Tag 3 (rund 1,05 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 3',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 1 und Tag 3',
+          'a1D': 'die Zunahme des Alkoholgehalts zwischen Tag 1 und Tag 3 (rund 2,1 Prozentpunkte)',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (25 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (25 - 10)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 10)$",
+          'c2A': "$T(t) = 25 - 15 \\cdot e^{-0{,}01431 t}$",
+          'c2B': "$T(t) = 25 - 25 \\cdot e^{-0{,}01431 t}$",
+          'c2C': "$T(t) = 25 - 10 \\cdot e^{-0{,}01431 t}$",
+          'c2D': "$T(t) = 25 - 15 \\cdot e^{-0{,}00716 t}$",
+          'c3A': 'rund 53,3 min',
+          'c3B': 'rund 96,9 min',
+          'c3C': 'rund 40 min',
+          'c3D': 'rund 43,9 min',
+        }
+      - {
+          'd1': 4,
+          'd2': 7,
+          'p1': '3,6',
+          'p2': '7,8',
+          'p1m': '3{,}6',
+          'p2m': '7{,}8',
+          'T0': 10,
+          'TU': 25,
+          't1': 10,
+          'T1': 12,
+          'T2': 18,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 4 und Tag 7 (rund 1,4 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 4 und Tag 7',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 7',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (25 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (25 - 10)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = -k \\cdot (25 - T) \\cdot T$",
+          'c2A': "$T(t) = 25 - 15 \\cdot e^{-0{,}01431 t}$",
+          'c2B': "$T(t) = 25 - 25 \\cdot e^{-0{,}01431 t}$",
+          'c2C': "$T(t) = 25 - 15 \\cdot e^{-0{,}1431 t}$",
+          'c2D': "$T(t) = 25 - 15 \\cdot e^{-0{,}00716 t}$",
+          'c3A': 'rund 53,3 min',
+          'c3B': 'rund 43,9 min',
+          'c3C': 'rund 40 min',
+          'c3D': 'rund 96,9 min',
+        }
+      - {
+          'd1': 1,
+          'd2': 3,
+          'p1': '0,8',
+          'p2': '2,9',
+          'p1m': '0{,}8',
+          'p2m': '2{,}9',
+          'T0': 6,
+          'TU': 18,
+          't1': 25,
+          'T1': 8,
+          'T2': 12,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 1 und Tag 3 (rund 1,05 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 1 und Tag 3',
+          'a1C': 'die momentane Zunahme des Alkoholgehalts am Tag 3',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 1 und Tag 3',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (18 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (T - 6)$",
+          'c1C': "$\\frac{dT}{dt} = -k \\cdot (18 - T) \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (18 - 6)$",
+          'c2A': "$T(t) = 18 - 12 \\cdot e^{-0{,}00729 t}$",
+          'c2B': "$T(t) = 18 - 12 \\cdot e^{-0{,}00365 t}$",
+          'c2C': "$T(t) = 18 - 18 \\cdot e^{-0{,}00729 t}$",
+          'c2D': "$T(t) = 18 - 6 \\cdot e^{-0{,}00729 t}$",
+          'c3A': 'rund 95 min',
+          'c3B': 'rund 190,1 min',
+          'c3C': 'rund 47,5 min',
+          'c3D': 'rund 75 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 4,
+          'p1': '1,4',
+          'p2': '3,6',
+          'p1m': '1{,}4',
+          'p2m': '3{,}6',
+          'T0': 10,
+          'TU': 25,
+          't1': 10,
+          'T1': 12,
+          'T2': 18,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 4 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 4',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 2 und Tag 4',
+          'a1D': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4 (rund 2,2 Prozentpunkte)',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (25 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (T - 10)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = -k \\cdot (25 - T) \\cdot T$",
+          'c2A': "$T(t) = 25 - 15 \\cdot e^{-0{,}01431 t}$",
+          'c2B': "$T(t) = 25 - 15 \\cdot e^{-0{,}00716 t}$",
+          'c2C': "$T(t) = 25 - 15 \\cdot e^{-0{,}1431 t}$",
+          'c2D': "$T(t) = 25 - 25 \\cdot e^{-0{,}01431 t}$",
+          'c3A': 'rund 53,3 min',
+          'c3B': 'rund 40 min',
+          'c3C': 'rund 43,9 min',
+          'c3D': 'rund 96,9 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 5,
+          'p1': '1,9',
+          'p2': '5,2',
+          'p1m': '1{,}9',
+          'p2m': '5{,}2',
+          'T0': 8,
+          'TU': 22,
+          't1': 15,
+          'T1': 10,
+          'T2': 16,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 5 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5 (rund 3,3 Prozentpunkte)',
+          'a1C': 'die momentane Zunahme des Alkoholgehalts am Tag 5',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 2 und Tag 5',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (22 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (22 - 8)$",
+          'c1C': "$\\frac{dT}{dt} = -k \\cdot (22 - T) \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 8)$",
+          'c2A': "$T(t) = 22 - 14 \\cdot e^{-0{,}01028 t}$",
+          'c2B': "$T(t) = 22 - 8 \\cdot e^{-0{,}01028 t}$",
+          'c2C': "$T(t) = 22 - 22 \\cdot e^{-0{,}01028 t}$",
+          'c2D': "$T(t) = 22 - 14 \\cdot e^{-0{,}00514 t}$",
+          'c3A': 'rund 82,4 min',
+          'c3B': 'rund 41,2 min',
+          'c3C': 'rund 60 min',
+          'c3D': 'rund 54,5 min',
+        }
+      - {
+          'd1': 3,
+          'd2': 6,
+          'p1': '2,5',
+          'p2': '6,1',
+          'p1m': '2{,}5',
+          'p2m': '6{,}1',
+          'T0': 6,
+          'TU': 18,
+          't1': 25,
+          'T1': 8,
+          'T2': 12,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 3 und Tag 6 (rund 1,2 Prozentpunkte pro Tag)',
+          'a1B': 'den mittleren Alkoholgehalt zwischen Tag 3 und Tag 6',
+          'a1C': 'die Zunahme des Alkoholgehalts zwischen Tag 3 und Tag 6 (rund 3,6 Prozentpunkte)',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 6',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (18 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (18 - 6)$",
+          'c1C': "$\\frac{dT}{dt} = -k \\cdot (18 - T) \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 6)$",
+          'c2A': "$T(t) = 18 - 12 \\cdot e^{-0{,}00729 t}$",
+          'c2B': "$T(t) = 18 - 12 \\cdot e^{-0{,}00365 t}$",
+          'c2C': "$T(t) = 18 - 12 \\cdot e^{-0{,}18232 t}$",
+          'c2D': "$T(t) = 18 - 18 \\cdot e^{-0{,}00729 t}$",
+          'c3A': 'rund 95 min',
+          'c3B': 'rund 47,5 min',
+          'c3C': 'rund 190,1 min',
+          'c3D': 'rund 75 min',
+        }
+      - {
+          'd1': 4,
+          'd2': 7,
+          'p1': '3,6',
+          'p2': '7,8',
+          'p1m': '3{,}6',
+          'p2m': '7{,}8',
+          'T0': 12,
+          'TU': 24,
+          't1': 30,
+          'T1': 15,
+          'T2': 20,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 4 und Tag 7 (rund 1,4 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 7',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 4 und Tag 7',
+          'a1D': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1C': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (24 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (T - 12)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (24 - 12)$",
+          'c2A': "$T(t) = 24 - 12 \\cdot e^{-0{,}00959 t}$",
+          'c2B': "$T(t) = 24 - 12 \\cdot e^{-0{,}00479 t}$",
+          'c2C': "$T(t) = 24 - 12 \\cdot e^{-0{,}28768 t}$",
+          'c2D': "$T(t) = 24 - 24 \\cdot e^{-0{,}00959 t}$",
+          'c3A': 'rund 114,6 min',
+          'c3B': 'rund 42,3 min',
+          'c3C': 'rund 80 min',
+          'c3D': 'rund 57,3 min',
+        }
+      - {
+          'd1': 1,
+          'd2': 3,
+          'p1': '0,8',
+          'p2': '2,9',
+          'p1m': '0{,}8',
+          'p2m': '2{,}9',
+          'T0': 8,
+          'TU': 22,
+          't1': 15,
+          'T1': 10,
+          'T2': 16,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 1 und Tag 3 (rund 1,05 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 1 und Tag 3',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 1 und Tag 3',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 3',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (22 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (T - 8)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (22 - 8)$",
+          'c2A': "$T(t) = 22 - 14 \\cdot e^{-0{,}01028 t}$",
+          'c2B': "$T(t) = 22 - 14 \\cdot e^{-0{,}15415 t}$",
+          'c2C': "$T(t) = 22 - 14 \\cdot e^{-0{,}00514 t}$",
+          'c2D': "$T(t) = 22 - 22 \\cdot e^{-0{,}01028 t}$",
+          'c3A': 'rund 82,4 min',
+          'c3B': 'rund 41,2 min',
+          'c3C': 'rund 54,5 min',
+          'c3D': 'rund 60 min',
+        }
+      - {
+          'd1': 3,
+          'd2': 6,
+          'p1': '2,5',
+          'p2': '6,1',
+          'p1m': '2{,}5',
+          'p2m': '6{,}1',
+          'T0': 12,
+          'TU': 24,
+          't1': 30,
+          'T1': 15,
+          'T2': 20,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 3 und Tag 6 (rund 1,2 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 3 und Tag 6',
+          'a1C': 'den mittleren Alkoholgehalt zwischen Tag 3 und Tag 6',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 6',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (24 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (24 - 12)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 12)$",
+          'c2A': "$T(t) = 24 - 12 \\cdot e^{-0{,}00959 t}$",
+          'c2B': "$T(t) = 24 - 12 \\cdot e^{-0{,}28768 t}$",
+          'c2C': "$T(t) = 24 - 12 \\cdot e^{-0{,}00479 t}$",
+          'c2D': "$T(t) = 24 - 24 \\cdot e^{-0{,}00959 t}$",
+          'c3A': 'rund 114,6 min',
+          'c3B': 'rund 144,6 min',
+          'c3C': 'rund 80 min',
+          'c3D': 'rund 57,3 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 4,
+          'p1': '1,4',
+          'p2': '3,6',
+          'p1m': '1{,}4',
+          'p2m': '3{,}6',
+          'T0': 8,
+          'TU': 22,
+          't1': 15,
+          'T1': 10,
+          'T2': 16,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 4 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4 (rund 2,2 Prozentpunkte)',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4',
+          'a1D': 'den mittleren Alkoholgehalt zwischen Tag 2 und Tag 4',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1D': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (22 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (22 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (T - 8)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c2A': "$T(t) = 22 - 14 \\cdot e^{-0{,}01028 t}$",
+          'c2B': "$T(t) = 22 - 22 \\cdot e^{-0{,}01028 t}$",
+          'c2C': "$T(t) = 22 - 14 \\cdot e^{-0{,}15415 t}$",
+          'c2D': "$T(t) = 22 - 8 \\cdot e^{-0{,}01028 t}$",
+          'c3A': 'rund 82,4 min',
+          'c3B': 'rund 134,9 min',
+          'c3C': 'rund 41,2 min',
+          'c3D': 'rund 54,5 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 5,
+          'p1': '1,9',
+          'p2': '5,2',
+          'p1m': '1{,}9',
+          'p2m': '5{,}2',
+          'T0': 10,
+          'TU': 20,
+          't1': 20,
+          'T1': 12,
+          'T2': 15,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 5 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'den mittleren Alkoholgehalt zwischen Tag 2 und Tag 5',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 5',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (20 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (20 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (20 - 10)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c2A': "$T(t) = 20 - 10 \\cdot e^{-0{,}01116 t}$",
+          'c2B': "$T(t) = 20 - 10 \\cdot e^{-0{,}22314 t}$",
+          'c2C': "$T(t) = 20 - 10 \\cdot e^{-0{,}00558 t}$",
+          'c2D': "$T(t) = 20 - 20 \\cdot e^{-0{,}01116 t}$",
+          'c3A': 'rund 62,1 min',
+          'c3B': 'rund 31,1 min',
+          'c3C': 'rund 124,3 min',
+          'c3D': 'rund 50 min',
+        }
+      - {
+          'd1': 3,
+          'd2': 6,
+          'p1': '2,5',
+          'p2': '6,1',
+          'p1m': '2{,}5',
+          'p2m': '6{,}1',
+          'T0': 10,
+          'TU': 25,
+          't1': 10,
+          'T1': 12,
+          'T2': 18,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 3 und Tag 6 (rund 1,2 Prozentpunkte pro Tag)',
+          'a1B': 'den mittleren Alkoholgehalt zwischen Tag 3 und Tag 6',
+          'a1C': 'die Zunahme des Alkoholgehalts zwischen Tag 3 und Tag 6 (rund 3,6 Prozentpunkte)',
+          'a1D': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 3 und Tag 6',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (25 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (25 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (25 - 10)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 10)$",
+          'c2A': "$T(t) = 25 - 15 \\cdot e^{-0{,}01431 t}$",
+          'c2B': "$T(t) = 25 - 15 \\cdot e^{-0{,}00716 t}$",
+          'c2C': "$T(t) = 25 - 25 \\cdot e^{-0{,}01431 t}$",
+          'c2D': "$T(t) = 25 - 15 \\cdot e^{-0{,}1431 t}$",
+          'c3A': 'rund 53,3 min',
+          'c3B': 'rund 43,9 min',
+          'c3C': 'rund 26,6 min',
+          'c3D': 'rund 40 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 5,
+          'p1': '1,9',
+          'p2': '5,2',
+          'p1m': '1{,}9',
+          'p2m': '5{,}2',
+          'T0': 10,
+          'TU': 25,
+          't1': 10,
+          'T1': 12,
+          'T2': 18,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 5 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'den mittleren Alkoholgehalt zwischen Tag 2 und Tag 5',
+          'a1C': 'die momentane Zunahme des Alkoholgehalts am Tag 5',
+          'a1D': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1D': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (25 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot (25 - 10)$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 10)$",
+          'c2A': "$T(t) = 25 - 15 \\cdot e^{-0{,}01431 t}$",
+          'c2B': "$T(t) = 25 - 10 \\cdot e^{-0{,}01431 t}$",
+          'c2C': "$T(t) = 25 - 25 \\cdot e^{-0{,}01431 t}$",
+          'c2D': "$T(t) = 25 - 15 \\cdot e^{-0{,}1431 t}$",
+          'c3A': 'rund 53,3 min',
+          'c3B': 'rund 43,9 min',
+          'c3C': 'rund 40 min',
+          'c3D': 'rund 26,6 min',
+        }
+      - {
+          'd1': 4,
+          'd2': 7,
+          'p1': '3,6',
+          'p2': '7,8',
+          'p1m': '3{,}6',
+          'p2m': '7{,}8',
+          'T0': 8,
+          'TU': 22,
+          't1': 15,
+          'T1': 10,
+          'T2': 16,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 4 und Tag 7 (rund 1,4 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7',
+          'a1C': 'die Zunahme des Alkoholgehalts zwischen Tag 4 und Tag 7 (rund 4,2 Prozentpunkte)',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 7',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1D': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (22 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (22 - 8)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 8)$",
+          'c2A': "$T(t) = 22 - 14 \\cdot e^{-0{,}01028 t}$",
+          'c2B': "$T(t) = 22 - 14 \\cdot e^{-0{,}15415 t}$",
+          'c2C': "$T(t) = 22 - 8 \\cdot e^{-0{,}01028 t}$",
+          'c2D': "$T(t) = 22 - 22 \\cdot e^{-0{,}01028 t}$",
+          'c3A': 'rund 82,4 min',
+          'c3B': 'rund 41,2 min',
+          'c3C': 'rund 54,5 min',
+          'c3D': 'rund 60 min',
+        }
+      - {
+          'd1': 1,
+          'd2': 3,
+          'p1': '0,8',
+          'p2': '2,9',
+          'p1m': '0{,}8',
+          'p2m': '2{,}9',
+          'T0': 12,
+          'TU': 24,
+          't1': 30,
+          'T1': 15,
+          'T2': 20,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 1 und Tag 3 (rund 1,05 Prozentpunkte pro Tag)',
+          'a1B': 'die momentane Zunahme des Alkoholgehalts am Tag 3',
+          'a1C': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 1 und Tag 3',
+          'a1D': 'die Zunahme des Alkoholgehalts zwischen Tag 1 und Tag 3 (rund 2,1 Prozentpunkte)',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine Gerade durch den Ursprung mit der Steigung $\\frac{b}{a}$",
+          'b1C': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1D': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (24 - T)$",
+          'c1B': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = -k \\cdot (24 - T) \\cdot T$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 12)$",
+          'c2A': "$T(t) = 24 - 12 \\cdot e^{-0{,}00959 t}$",
+          'c2B': "$T(t) = 24 - 12 \\cdot e^{-0{,}00479 t}$",
+          'c2C': "$T(t) = 24 - 24 \\cdot e^{-0{,}00959 t}$",
+          'c2D': "$T(t) = 24 - 12 \\cdot e^{-0{,}28768 t}$",
+          'c3A': 'rund 114,6 min',
+          'c3B': 'rund 57,3 min',
+          'c3C': 'rund 42,3 min',
+          'c3D': 'rund 80 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 5,
+          'p1': '1,9',
+          'p2': '5,2',
+          'p1m': '1{,}9',
+          'p2m': '5{,}2',
+          'T0': 6,
+          'TU': 18,
+          't1': 25,
+          'T1': 8,
+          'T2': 12,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 5 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5',
+          'a1C': 'die momentane Zunahme des Alkoholgehalts am Tag 5',
+          'a1D': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 5 (rund 3,3 Prozentpunkte)',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (18 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (18 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (18 - 6)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot T$",
+          'c2A': "$T(t) = 18 - 12 \\cdot e^{-0{,}00729 t}$",
+          'c2B': "$T(t) = 18 - 6 \\cdot e^{-0{,}00729 t}$",
+          'c2C': "$T(t) = 18 - 12 \\cdot e^{-0{,}18232 t}$",
+          'c2D': "$T(t) = 18 - 12 \\cdot e^{-0{,}00365 t}$",
+          'c3A': 'rund 95 min',
+          'c3B': 'rund 190,1 min',
+          'c3C': 'rund 75 min',
+          'c3D': 'rund 47,5 min',
+        }
+      - {
+          'd1': 2,
+          'd2': 4,
+          'p1': '1,4',
+          'p2': '3,6',
+          'p1m': '1{,}4',
+          'p2m': '3{,}6',
+          'T0': 10,
+          'TU': 20,
+          't1': 20,
+          'T1': 12,
+          'T2': 15,
+          'a1A': 'die mittlere Zunahme des Alkoholgehalts pro Tag zwischen Tag 2 und Tag 4 (rund 1,1 Prozentpunkte pro Tag)',
+          'a1B': 'die prozentuelle Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4',
+          'a1C': 'die Zunahme des Alkoholgehalts zwischen Tag 2 und Tag 4 (rund 2,2 Prozentpunkte)',
+          'a1D': 'die momentane Zunahme des Alkoholgehalts am Tag 4',
+          'b1A': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'b1B': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = \\frac{b}{a}$",
+          'b1C': "eine nach oben offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{a}{b}$",
+          'b1D': "eine nach unten offene Parabel mit den Nullstellen $K = 0$ und $K = -\\frac{b}{a}$",
+          'c1A': "$\\frac{dT}{dt} = k \\cdot (20 - T)$",
+          'c1B': "$\\frac{dT}{dt} = -k \\cdot (20 - T) \\cdot T$",
+          'c1C': "$\\frac{dT}{dt} = k \\cdot (20 - 10)$",
+          'c1D': "$\\frac{dT}{dt} = k \\cdot (T - 10)$",
+          'c2A': "$T(t) = 20 - 10 \\cdot e^{-0{,}01116 t}$",
+          'c2B': "$T(t) = 20 - 10 \\cdot e^{-0{,}22314 t}$",
+          'c2C': "$T(t) = 20 - 10 \\cdot e^{-0{,}00558 t}$",
+          'c2D': "$T(t) = 20 - 20 \\cdot e^{-0{,}01116 t}$",
+          'c3A': 'rund 62,1 min',
+          'c3B': 'rund 124,3 min',
+          'c3C': 'rund 50 min',
+          'c3D': 'rund 31,1 min',
+        }
+context: |-
+  Ein Winzer beobachtet Gärung, Zuckergehalt und Lagertemperatur seines Weins.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.4
+      - A4 4.1
+    prompt: |-
+      Der Alkoholgehalt liegt am Tag [[o.d1]] bei [[o.p1]] % und am Tag [[o.d2]] bei [[o.p2]] %. Was bedeutet der Ausdruck $\frac{[[o.p2m]] - [[o.p1m]]}{[[o.d2]] - [[o.d1]]}$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Differenzenquotient'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 3.3
+      - A3 3.4
+    prompt: |-
+      Der Zusammenhang zweier Messskalen für den Zuckergehalt ist $O(K) = K \cdot (a K + b)$ mit $a, b > 0$. Welche Beschreibung passt zum Graphen von $O$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Nullstellen von $K \cdot (aK + b)$; Vorzeichen von $a$'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 4.6
+      - A4 4.4
+    prompt: |-
+      Ein Wein mit [[o.T0]] °C wird in einen Raum mit [[o.TU]] °C gebracht. Die momentane Änderungsrate seiner Temperatur ist direkt proportional zur Differenz zwischen Umgebungs- und Weintemperatur (Faktor $k$). Welche Differenzialgleichung beschreibt die Erwärmung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Änderungsrate $\frac{dT}{dt}$ proportional zu $T_U - T$'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c2
+    label: c2
+    competences:
+      - B-HTL 4.6
+      - A4 4.4
+    prompt: |-
+      Nach [[o.t1]] min hat der Wein [[o.T1]] °C. Welche Lösung der Differenzialgleichung beschreibt den Erwärmungsprozess ($t$ in min)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c2A]]' }
+        - { id: B, text: '[[o.c2B]]' }
+        - { id: C, text: '[[o.c2C]]' }
+        - { id: D, text: '[[o.c2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Allgemeine Lösung $T(t) = T_U - C \cdot e^{-k t}$; $C$ aus $T(0)$, $k$ aus $T([[o.t1]])$'
+    solution: |-
+      [[o.c2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c3
+    label: c3
+    competences:
+      - B-HTL 4.6
+      - A3 3.2
+    prompt: |-
+      Wie lange dauert es, bis der Wein ausgehend von [[o.T0]] °C eine Temperatur von [[o.T2]] °C erreicht?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c3A]]' }
+        - { id: B, text: '[[o.c3B]]' }
+        - { id: C, text: '[[o.c3C]]' }
+        - { id: D, text: '[[o.c3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$T(t) = [[o.T2]]$ nach $t$ lösen'
+    solution: |-
+      [[o.c3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2019, Aufgabe 7 „Wein“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

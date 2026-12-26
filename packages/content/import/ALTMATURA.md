@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 109, grafikgebunden 39, im-srdp-pool 378, offen 238, übernommen 989
+**Gesamt:** 1753 Einträge – dublette 110, grafikgebunden 39, im-srdp-pool 379, offen 234, übernommen 991
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 186        | 56       | 3            | 238   |
+| BHS    | B    | 485    | 188        | 57       | 4            | 234   |
 
 ## BHS – Herbsttermin 2026
 
@@ -527,14 +527,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 7 · Küchenkauf → `am-bhs-b-kuechenkauf-sparbuch-semesterraten`
 - [x] Teil B · HUM 7 · Küchenkauf → `am-bhs-b-kuechenkauf-sparbuch-semesterraten`
 - [x] Teil B · HTL 7 · Boule → `am-bhs-b-boule-wurfparabel-vektoren`
-- [ ] Teil B · HTL 7 · Wein
+- [x] Teil B · HTL 7 · Wein → `am-bhs-b-wein-gaerung-differenzenquotient-oechsle-erwaermung-dgl`
 - [x] Teil B · BAFEP 8 · Studienabschlüsse → `am-bhs-b-studienabschluesse-regression-korrelation-prognose-anteil`
 - [x] Teil B · HAK 8 · Speiseeis → `am-bhs-b-speiseeis-verflechtungsmatrix-rohstoffbedarf-vierfeldertafel`
 - [x] Teil B · HUM 8 · Alkoholfreie Cocktails → `am-bhs-b-alkoholfreie-cocktails-ungleichung-interpretation-zielfunktion`
 - [x] Teil B · HTL 8 · Hängematten → `am-bhs-b-haengematten-parabel-kraefte`
-- [ ] Teil B · HTL 8 · Blutdruck
-- [ ] Teil B · BAFEP 9 · Bahnsteige
-- [ ] Teil B · HTL 9 · Bahnsteige
+- [s] Teil B · HTL 8 · Blutdruck (a und b2/b3 im SRDP-Pool (srdp-bhs-a-blutdruck-wirkstoff-stammfunktion-abbau, srdp-bhs-a-blutdruck-sinus-parameter); b1 nur in der Abbildung)
+- [x] Teil B · BAFEP 9 · Bahnsteige → `am-bhs-b-bahnsteige-holzkonstruktion-formel-sinussatz`
+- [=] Teil B · HTL 9 · Bahnsteige → `am-bhs-b-bahnsteige-holzkonstruktion-formel-sinussatz`
 
 ## BHS – Wintertermin 2018
 
