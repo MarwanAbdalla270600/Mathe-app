@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 135, grafikgebunden 38, im-srdp-pool 389, offen 127, übernommen 1064
+**Gesamt:** 1753 Einträge – dublette 135, grafikgebunden 38, im-srdp-pool 390, offen 123, übernommen 1067
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 261        | 82       | 14           | 127   |
+| BHS    | B    | 485    | 264        | 82       | 15           | 123   |
 
 ## BHS – Herbsttermin 2026
 
@@ -279,10 +279,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HUM 7 · Werkzeugproduktion → `am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma`
 - [ ] Teil B · HTL 7 · Smartphone-Akkus
 - [x] Teil B · HTL 7 · Fischzucht → `am-bhs-b-fischzucht-stichprobe-logskala-dgl`
-- [ ] Teil B · BAFEP 8 · Spielshow
-- [ ] Teil B · HAK 8 · Müsliriegel
-- [ ] Teil B · HUM 8 · Müsli
-- [ ] Teil B · HTL 8 · Wasserpark
+- [s] Teil B · BAFEP 8 · Spielshow (a und c im SRDP-Pool; b nur grafisch veranschaulichen)
+- [x] Teil B · HAK 8 · Müsliriegel → `am-bhs-b-muesliriegel-bedarfsmatrix-packungen-element-deuten-rohstoffvorrat`
+- [x] Teil B · HUM 8 · Müsli → `am-bhs-b-muesli-ungleichungssystem-aufstellen-verhaeltnis-ungleichungen`
+- [x] Teil B · HTL 8 · Wasserpark → `am-bhs-b-wasserpark-steigungswinkel-parabel-viereck-flaeche-winkel`
 - [ ] Teil B · HTL 8 · Fahrzeugtests
 - [ ] Teil B · HTL 9 · Getränke
 
