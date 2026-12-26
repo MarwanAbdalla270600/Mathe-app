@@ -1,0 +1,648 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma
+version: 1
+status: review
+title: 'Werkzeugproduktion: Bedingungen an Erlös und Kosten, Standardabweichung der Packungsmasse'
+format: BHS_TEIL_B
+schoolTypes:
+  - HAK
+  - HUM
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt3
+  - teil b
+  - gewinnmaximum
+  - grenzkosten
+  - normalverteilung
+  - standardabweichung
+topics:
+  - Kosten- und Preistheorie
+  - Statistik
+  - Regression und Korrelation
+  - Binomialverteilung
+  - Normalverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 90,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}304$ kg",
+          'b2B': "$\\sigma \\approx 0{,}608$ kg",
+          'b2C': "$\\sigma \\approx 0{,}8224$ kg",
+          'b2D': "$\\sigma \\approx 0{,}2551$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 80,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}1561$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2376$ kg",
+          'b2C': "$\\sigma \\approx 0{,}3121$ kg",
+          'b2D': "$\\sigma \\approx 0{,}102$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 85,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0 = 0$',
+          'a4D': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}0347$ kg",
+          'b2B': "$\\sigma \\approx 0{,}072$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0255$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0482$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 90,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}0304$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0822$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0255$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 80,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4C': '$x_0 = 0$',
+          'a4D': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}039$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0594$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0641$ kg",
+          'b2D': "$\\sigma \\approx 0{,}078$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 80,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}039$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0594$ kg",
+          'b2C': "$\\sigma \\approx 0{,}078$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0255$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 90,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4C': '$x_0 = 0$',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2B': "$\\sigma \\approx 0{,}1216$ kg",
+          'b2C': "$\\sigma \\approx 0{,}051$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1645$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 80,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}3902$ kg",
+          'b2B': "$\\sigma \\approx 0{,}7803$ kg",
+          'b2C': "$\\sigma \\approx 0{,}2551$ kg",
+          'b2D': "$\\sigma \\approx 0{,}5941$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 95,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4D': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'b2A': "$\\sigma \\approx 0{,}0408$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0486$ kg",
+          'b2C': "$\\sigma \\approx 0{,}1568$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0816$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 90,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}304$ kg",
+          'b2B': "$\\sigma \\approx 0{,}8224$ kg",
+          'b2C': "$\\sigma \\approx 0{,}608$ kg",
+          'b2D': "$\\sigma \\approx 0{,}3902$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 85,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}0695$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0965$ kg",
+          'b2C': "$\\sigma \\approx 0{,}051$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1389$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 90,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4C': '$x_0 = 0$',
+          'a4D': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}0304$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0822$ kg",
+          'b2C': "$\\sigma \\approx 0{,}039$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0255$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 85,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': '$x_0 = 0$',
+          'a4C': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4D': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}0347$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0482$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0695$ kg",
+          'b2D': "$\\sigma \\approx 0{,}072$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 80,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}078$ kg",
+          'b2B': "$\\sigma \\approx 0{,}1561$ kg",
+          'b2C': "$\\sigma \\approx 0{,}051$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1188$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 95,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}051$ kg",
+          'b2B': "$\\sigma \\approx 0{,}196$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2D': "$\\sigma \\approx 0{,}102$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 80,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4D': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'b2A': "$\\sigma \\approx 0{,}1561$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2563$ kg",
+          'b2C': "$\\sigma \\approx 0{,}2376$ kg",
+          'b2D': "$\\sigma \\approx 0{,}3121$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 90,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4D': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'b2A': "$\\sigma \\approx 0{,}1216$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2432$ kg",
+          'b2C': "$\\sigma \\approx 0{,}329$ kg",
+          'b2D': "$\\sigma \\approx 0{,}102$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 90,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4C': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}0486$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0624$ kg",
+          'b2C': "$\\sigma \\approx 0{,}1316$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0973$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 90,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4C': '$x_0 = 0$',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}1216$ kg",
+          'b2B': "$\\sigma \\approx 0{,}329$ kg",
+          'b2C': "$\\sigma \\approx 0{,}2432$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1561$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 85,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': '$x_0 = 0$',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}0556$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0772$ kg",
+          'b2C': "$\\sigma \\approx 0{,}1111$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0408$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 85,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': '$x_0 = 0$',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}1389$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2779$ kg",
+          'b2C': "$\\sigma \\approx 0{,}2879$ kg",
+          'b2D': "$\\sigma \\approx 0{,}102$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 95,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}2551$ kg",
+          'b2B': "$\\sigma \\approx 0{,}98$ kg",
+          'b2C': "$\\sigma \\approx 0{,}5102$ kg",
+          'b2D': "$\\sigma \\approx 0{,}304$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 85,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0 = 0$',
+          'a4D': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'b2A': "$\\sigma \\approx 0{,}3473$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2551$ kg",
+          'b2C': "$\\sigma \\approx 0{,}6947$ kg",
+          'b2D': "$\\sigma \\approx 0{,}4824$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 90,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}0486$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0624$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0973$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0408$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 85,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0 = 0$',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}0556$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0772$ kg",
+          'b2C': "$\\sigma \\approx 0{,}1152$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0408$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 80,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0 = 0$',
+          'a4D': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}1561$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2563$ kg",
+          'b2C': "$\\sigma \\approx 0{,}2376$ kg",
+          'b2D': "$\\sigma \\approx 0{,}102$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 95,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4C': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}0255$ kg",
+          'b2B': "$\\sigma \\approx 0{,}098$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0304$ kg",
+          'b2D': "$\\sigma \\approx 0{,}051$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 90,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2B': "$\\sigma \\approx 0{,}1645$ kg",
+          'b2C': "$\\sigma \\approx 0{,}078$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1216$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 90,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0 = 0$',
+          'a4D': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2B': "$\\sigma \\approx 0{,}051$ kg",
+          'b2C': "$\\sigma \\approx 0{,}078$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1645$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 85,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0 = 0$',
+          'a4D': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'b2A': "$\\sigma \\approx 0{,}0695$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0965$ kg",
+          'b2C': "$\\sigma \\approx 0{,}051$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1389$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 5,
+          'd': '0,1',
+          'p': 95,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}051$ kg",
+          'b2B': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2C': "$\\sigma \\approx 0{,}102$ kg",
+          'b2D': "$\\sigma \\approx 0{,}196$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 90,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}304$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2551$ kg",
+          'b2C': "$\\sigma \\approx 0{,}3902$ kg",
+          'b2D': "$\\sigma \\approx 0{,}608$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 80,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0 = 0$',
+          'a4D': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'b2A': "$\\sigma \\approx 0{,}3902$ kg",
+          'b2B': "$\\sigma \\approx 0{,}6408$ kg",
+          'b2C': "$\\sigma \\approx 0{,}7803$ kg",
+          'b2D': "$\\sigma \\approx 0{,}5941$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 95,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}102$ kg",
+          'b2B': "$\\sigma \\approx 0{,}392$ kg",
+          'b2C': "$\\sigma \\approx 0{,}1216$ kg",
+          'b2D': "$\\sigma \\approx 0{,}2041$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 85,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}1389$ kg",
+          'b2B': "$\\sigma \\approx 0{,}2879$ kg",
+          'b2C': "$\\sigma \\approx 0{,}102$ kg",
+          'b2D': "$\\sigma \\approx 0{,}2779$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 2,
+          'd': '0,05',
+          'p': 90,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': '$x_0$ ist der Break-even-Point.',
+          'a4D': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'b2A': "$\\sigma \\approx 0{,}0304$ kg",
+          'b2B': "$\\sigma \\approx 0{,}039$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0608$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0822$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 80,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}0624$ kg",
+          'b2B': "$\\sigma \\approx 0{,}1248$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0951$ kg",
+          'b2D': "$\\sigma \\approx 0{,}0408$ kg",
+        }
+      - {
+          'cond': "E'(x_0) > K'(x_0)",
+          'mu': 25,
+          'd': '0,5',
+          'p': 85,
+          'a4A': 'Der Gewinn steigt an der Stelle $x_0$ (Erhöhung der Menge erhöht den Gewinn).',
+          'a4B': '$x_0 = 0$',
+          'a4C': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}3473$ kg",
+          'b2B': "$\\sigma \\approx 0{,}7198$ kg",
+          'b2C': "$\\sigma \\approx 0{,}6947$ kg",
+          'b2D': "$\\sigma \\approx 0{,}2551$ kg",
+        }
+      - {
+          'cond': "E'(x_0) < K'(x_0)",
+          'mu': 4,
+          'd': '0,08',
+          'p': 80,
+          'a4A': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4B': '$x_0$ ist der Break-even-Point.',
+          'a4C': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4D': '$x_0 = 0$',
+          'b2A': "$\\sigma \\approx 0{,}0624$ kg",
+          'b2B': "$\\sigma \\approx 0{,}1248$ kg",
+          'b2C': "$\\sigma \\approx 0{,}0951$ kg",
+          'b2D': "$\\sigma \\approx 0{,}1025$ kg",
+        }
+      - {
+          'cond': "E'(x_0) = K'(x_0)",
+          'mu': 10,
+          'd': '0,2',
+          'p': 90,
+          'a4A': '$x_0$ ist diejenige Menge, bei der der Gewinn maximal ist.',
+          'a4B': '$x_0 = 0$',
+          'a4C': 'Der Gewinn fällt an der Stelle $x_0$ (Erhöhung der Menge verringert den Gewinn).',
+          'a4D': '$x_0$ ist der Break-even-Point.',
+          'b2A': "$\\sigma \\approx 0{,}1216$ kg",
+          'b2B': "$\\sigma \\approx 0{,}102$ kg",
+          'b2C': "$\\sigma \\approx 0{,}2432$ kg",
+          'b2D': "$\\sigma \\approx 0{,}329$ kg",
+        }
+context: |-
+  In einer Fabrik werden Werkzeuge hergestellt. $E$ ist die Erlösfunktion, $K$ die Kostenfunktion (ertragsgesetzlicher Verlauf, Gewinnbereich vorhanden).
+subtasks:
+  - id: a4
+    label: a4
+    competences:
+      - B-HAK 4.4
+      - B-HUM 4.4
+    prompt: |-
+      Für eine Menge $x_0$ im Gewinnbereich gilt $[[o.cond]]$. Was folgt daraus?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a4A]]' }
+        - { id: B, text: '[[o.a4B]]' }
+        - { id: C, text: '[[o.a4C]]' }
+        - { id: D, text: '[[o.a4D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gewinn $G = E - K$'
+    solution: |-
+      [[o.a4A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HAK 5.3
+      - B-HUM 5.3
+      - A5 5.5
+    prompt: |-
+      Die Masse der Rohstoffpackungen ist normalverteilt mit $\mu = [[o.mu]]$ kg. Mit [[o.p]] % Wahrscheinlichkeit weicht die Masse um höchstens [[o.d]] kg vom Erwartungswert ab. Wie groß ist die Standardabweichung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$P(\mu - \delta \leq X \leq \mu + \delta) = 2\Phi(z) - 1$'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HAK), Wintertermin 2022, Aufgabe 7 „Werkzeugproduktion“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

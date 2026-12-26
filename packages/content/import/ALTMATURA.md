@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 133, grafikgebunden 38, im-srdp-pool 389, offen 133, übernommen 1060
+**Gesamt:** 1753 Einträge – dublette 135, grafikgebunden 38, im-srdp-pool 389, offen 127, übernommen 1064
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 257        | 80       | 14           | 133   |
+| BHS    | B    | 485    | 261        | 82       | 14           | 127   |
 
 ## BHS – Herbsttermin 2026
 
@@ -270,13 +270,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Feinstaub → `am-bhs-a-feinstaub-kreisdiagramm-winkel-prozent-groesser`
 - [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gartensauna (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenblumen → `am-bhs-a-sonnenblumen-gleichungssystem-vervierfachung-binomial-zuordnen`
-- [ ] Teil B · BAFEP 6 · Piratenschiff
-- [ ] Teil B · HAK 6 · Niedrigzinsphase
-- [ ] Teil B · HUM 6 · Niedrigzinsphase
+- [x] Teil B · BAFEP 6 · Piratenschiff → `am-bhs-b-piratenschiff-matte-ln-parameter-langbaenke-reckstange-winkel`
+- [x] Teil B · HAK 6 · Niedrigzinsphase → `am-bhs-b-niedrigzinsphase-tilgungsplanzeile-zinssatz-kredithoehe-zinssenkung`
+- [=] Teil B · HUM 6 · Niedrigzinsphase → `am-bhs-b-niedrigzinsphase-tilgungsplanzeile-zinssatz-kredithoehe-zinssenkung`
 - [ ] Teil B · HTL 6 · Flugzeuge
-- [ ] Teil B · BAFEP 7 · Biologieunterricht
-- [ ] Teil B · HAK 7 · Werkzeugproduktion
-- [ ] Teil B · HUM 7 · Werkzeugproduktion
+- [x] Teil B · BAFEP 7 · Biologieunterricht → `am-bhs-b-biologie-sprungweite-koerperlaenge-funktion-quadratische-regression`
+- [x] Teil B · HAK 7 · Werkzeugproduktion → `am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma`
+- [=] Teil B · HUM 7 · Werkzeugproduktion → `am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma`
 - [ ] Teil B · HTL 7 · Smartphone-Akkus
 - [x] Teil B · HTL 7 · Fischzucht → `am-bhs-b-fischzucht-stichprobe-logskala-dgl`
 - [ ] Teil B · BAFEP 8 · Spielshow

@@ -25,7 +25,7 @@ eur = lambda v: f'€ {et(round(v, 2), 2)}'
 T = Alt('bhs-2022-PT2-B-BAFEP-erneuerbare energie in österreich', 'erneuerbare-energie-kreissektor-saeulendiagramm-windgeschwindigkeit-ln', 'Erneuerbare Energie: Kreissektor, irreführendes Säulendiagramm und Windgeschwindigkeit mit ln',
         ['teil b', 'kreisdiagramm', 'diagramme-interpretieren', 'logarithmusfunktion', 'gleichung-loesen'], grade=11, diff=1, mins=10)
 T.context = 'In Österreich wird Energie aus verschiedenen erneuerbaren Energieträgern gewonnen.'
-T.mc('a1', ['B-BAFEP 1.1', 'A1 1.4'], 'Der Anteil der Wasserkraft an der Energieproduktion aus erneuerbaren Energieträgern betrug [[o.p]] %. Wie groß ist der Mittelpunktswinkel des zugehörigen Sektors im Kreisdiagramm?', 'Anteil mal $360°$', '[[o.a1A]]')
+T.mc('a1', ['A5 5.1', 'A1 1.4'], 'Der Anteil der Wasserkraft an der Energieproduktion aus erneuerbaren Energieträgern betrug [[o.p]] %. Wie groß ist der Mittelpunktswinkel des zugehörigen Sektors im Kreisdiagramm?', 'Anteil mal $360°$', '[[o.a1A]]')
 T.mc('c1', ['A5 5.1'], 'In einem Säulendiagramm beginnt die senkrechte Achse bei [[o.y0]] TJ. Jemand behauptet: „Im Jahr [[o.j2]] wurde rund doppelt so viel Energie gewonnen wie im Jahr [[o.j1]], weil die Säule doppelt so hoch ist.“ Warum ist diese Argumentation falsch?', 'Wo beginnt die Achse?', '[[o.c1A]]')
 T.mc('d2', ['B-BAFEP 3.3', 'A3 3.3'], 'Die Windgeschwindigkeit in der Höhe $h$ (in m) wird durch $v(h) = [[o.k]] \\cdot \\ln(h)$ mit $h \\geq 1$ beschrieben ($v$ in m/s). In welcher Höhe beträgt sie [[o.v]] m/s?', '$h = e^{\\frac{v}{[[o.k]]}}$', '[[o.d2A]]')
 V = []
