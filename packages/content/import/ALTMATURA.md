@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 141, grafikgebunden 38, im-srdp-pool 399, offen 72, übernommen 1103
+**Gesamt:** 1753 Einträge – dublette 142, grafikgebunden 38, im-srdp-pool 399, offen 67, übernommen 1107
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 300        | 88       | 24           | 72    |
+| BHS    | B    | 485    | 304        | 89       | 24           | 67    |
 
 ## BHS – Herbsttermin 2026
 
@@ -159,11 +159,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Windkraftanlagen → `am-bhs-a-windkraftanlagen-einheiten-gigawatt-kreisflaeche-prozent`
 - [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Blutzuckerwerte (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kunststoffmüll → `am-bhs-a-kunststoffverpackung-verteilungsfunktion-parameter`
-- [ ] Teil B · BAFEP 7 · Strickpullover und -westen
-- [ ] Teil B · HAK 7 · Almhütte
-- [ ] Teil B · HUM 7 · Almhütte
-- [ ] Teil B · HTL 7 · Thermosflasche
-- [ ] Teil B · BAFEP 8 · Lenkdrachen
+- [x] Teil B · BAFEP 7 · Strickpullover und -westen → `am-bhs-b-strickwesten-wunschwesten-mengensymbolik`
+- [x] Teil B · HAK 7 · Almhütte → `am-bhs-b-almhuette-tilgungsplanzeile-restschuld-formel-vorschuessig-nachschuessig`
+- [=] Teil B · HUM 7 · Almhütte → `am-bhs-b-almhuette-tilgungsplanzeile-restschuld-formel-vorschuessig-nachschuessig`
+- [x] Teil B · HTL 7 · Thermosflasche → `am-bhs-b-thermosflasche-fuellvolumen-fuellhoehe-teetemperatur-lambda`
+- [x] Teil B · BAFEP 8 · Lenkdrachen → `am-bhs-b-lenkdrachen-entfernungsdifferenz-vektoren-flugfigur-keine-funktion`
 - [=] Teil B · HAK 8 · Drucker → `am-bhs-b-drucker-preisuntergrenze-cournot`
 - [x] Teil B · HUM 8 · Drucker → `am-bhs-b-drucker-preisuntergrenze-cournot`
 - [ ] Teil B · HTL 8 · Schulklassen

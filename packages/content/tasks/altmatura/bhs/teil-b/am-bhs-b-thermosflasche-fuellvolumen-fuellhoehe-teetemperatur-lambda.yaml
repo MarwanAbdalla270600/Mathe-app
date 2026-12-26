@@ -1,0 +1,770 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-thermosflasche-fuellvolumen-fuellhoehe-teetemperatur-lambda
+version: 1
+status: review
+title: 'Thermosflasche: Füllvolumen, Füllhöhe im gekrümmten Teil und Abkühlung des Tees'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 14
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2024-pt2
+  - teil b
+  - rotationskoerper
+  - volumen
+  - integral
+  - exponentialfunktion
+  - asymptote
+topics:
+  - Potenzen und Logarithmen
+  - Potenzfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 900,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 24{,}52$ cm",
+          'a1B': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 24{,}52$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}39$ cm",
+          'a1D': "$V_1 \\approx 197{,}9$ cm³, $z \\approx 24{,}52$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 900,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}95$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}45$ cm",
+          'a1C': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 17{,}95$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}9$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+          'b1C': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}0564$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 800,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}89$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}79$ cm",
+          'a1C': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 20{,}89$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}39$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1C': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}132$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}064$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 800,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 25{,}01$ cm",
+          'a1B': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 25{,}01$ cm",
+          'a1C': "$V_1 \\approx 442{,}3$ cm³, $z \\approx 25{,}01$ cm",
+          'a1D': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 26{,}51$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1C': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1D': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}214$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 850,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 27{,}05$ cm",
+          'a1B': "$V_1 \\approx 442{,}3$ cm³, $z \\approx 27{,}05$ cm",
+          'a1C': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 27{,}05$ cm",
+          'a1D': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 28{,}55$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 850,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 16{,}91$ cm",
+          'a1B': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}02$ cm",
+          'a1D': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}064$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}132$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 850,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 27{,}05$ cm",
+          'a1B': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 27{,}05$ cm",
+          'a1C': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 28{,}55$ cm",
+          'a1D': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 26{,}42$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+          'b1C': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}0564$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 1000,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}35$ cm",
+          'a1B': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 20{,}35$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}89$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 21{,}85$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 800,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 25{,}01$ cm",
+          'a1B': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 24{,}87$ cm",
+          'a1C': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 26{,}51$ cm",
+          'a1D': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 25{,}01$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+          'b1D': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 950,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}06$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}56$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 19{,}06$ cm",
+          'a1D': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 19{,}06$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 850,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 16{,}91$ cm",
+          'a1B': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}02$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1C': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1783$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 950,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}06$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 18{,}9$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}56$ cm",
+          'a1D': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 19{,}06$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1C': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 800,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}89$ cm",
+          'a1B': "$V_1 \\approx 197{,}9$ cm³, $z \\approx 20{,}89$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}39$ cm",
+          'a1D': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 20{,}89$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}0564$",
+          'b1C': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 800,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}89$ cm",
+          'a1B': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 20{,}89$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}79$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}39$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+          'b1C': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 850,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}47$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}97$ cm",
+          'a1C': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 22{,}47$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}09$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+          'b1D': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 850,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}47$ cm",
+          'a1B': "$V_1 \\approx 197{,}9$ cm³, $z \\approx 22{,}47$ cm",
+          'a1C': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 22{,}47$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}09$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}064$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+          'b1D': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 800,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 25{,}01$ cm",
+          'a1B': "$V_1 \\approx 442{,}3$ cm³, $z \\approx 25{,}01$ cm",
+          'a1C': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 26{,}51$ cm",
+          'a1D': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 24{,}87$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}0564$",
+          'b1C': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1052$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 900,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}95$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}45$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 17{,}95$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}9$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}064$",
+          'b1C': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 800,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}89$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}39$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 20{,}79$ cm",
+          'a1D': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 20{,}89$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1C': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}214$",
+          'b1D': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 900,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}95$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}9$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 17{,}95$ cm",
+          'a1D': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 17{,}95$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1C': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 1000,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}35$ cm",
+          'a1B': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 20{,}35$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 20{,}35$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 21{,}85$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1C': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}0564$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 900,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 24{,}52$ cm",
+          'a1B': "$V_1 \\approx 197{,}9$ cm³, $z \\approx 24{,}52$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}39$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 26{,}02$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}132$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 900,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 24{,}52$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 26{,}02$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}39$ cm",
+          'a1D': "$V_1 \\approx 197{,}9$ cm³, $z \\approx 24{,}52$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1C': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1D': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 950,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}06$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 18{,}9$ cm",
+          'a1C': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 19{,}06$ cm",
+          'a1D': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 19{,}06$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}132$",
+          'b1C': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+          'b1D': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 850,
+          'Tu': 20,
+          'd': 65,
+          't1': 10,
+          'T1': 35,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 16{,}91$ cm",
+          'a1B': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}02$ cm",
+          'a1D': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1B': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}0887$",
+          'b1C': "$T_{\\text{Ende}} = 85$ °C; $\\lambda \\approx 0{,}1466$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1466$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 1000,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}35$ cm",
+          'a1B': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 20{,}35$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 20{,}35$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}89$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+          'b1C': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}214$",
+          'b1D': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 850,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 27{,}05$ cm",
+          'a1B': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 27{,}05$ cm",
+          'a1C': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 28{,}55$ cm",
+          'a1D': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 26{,}42$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+          'b1C': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1D': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1783$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 1000,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}35$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}89$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 21{,}85$ cm",
+          'a1D': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 20{,}35$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+          'b1C': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}064$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 900,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}95$ cm",
+          'a1B': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 17{,}95$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 17{,}9$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}45$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}214$",
+          'b1C': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+          'b1D': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 950,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}06$ cm",
+          'a1B': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 20{,}56$ cm",
+          'a1C': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 19{,}06$ cm",
+          'a1D': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 18{,}9$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}214$",
+          'b1C': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1D': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 900,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 24{,}52$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}39$ cm",
+          'a1C': "$V_1 \\approx 197{,}9$ cm³, $z \\approx 24{,}52$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 26{,}02$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1C': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 850,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 27{,}05$ cm",
+          'a1B': "$V_1 \\approx 442{,}3$ cm³, $z \\approx 27{,}05$ cm",
+          'a1C': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 28{,}55$ cm",
+          'a1D': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 27{,}05$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+          'b1C': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}064$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 850,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}47$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}09$ cm",
+          'a1C': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 22{,}47$ cm",
+          'a1D': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}97$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1C': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}0564$",
+          'b1D': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+        }
+      - {
+          'r': '4',
+          'L': 16,
+          'k': '0{,}035',
+          'L2': 24,
+          'V': 850,
+          'Tu': 18,
+          'd': 75,
+          't1': 24,
+          'T1': 24,
+          'a1A': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 16{,}91$ cm",
+          'a1B': "$V_1 \\approx 402{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'a1C': "$V_1 \\approx 804{,}2$ cm³, $z \\approx 19{,}02$ cm",
+          'a1D': "$V_1 \\approx 201{,}1$ cm³, $z \\approx 16{,}91$ cm",
+          'b1A': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1052$",
+          'b1C': "$T_{\\text{Ende}} = 18$ °C; $\\lambda \\approx 0{,}2526$",
+          'b1D': "$T_{\\text{Ende}} = 93$ °C; $\\lambda \\approx 0{,}1052$",
+        }
+      - {
+          'r': '3{,}5',
+          'L': 18,
+          'k': "\\frac{3}{128}",
+          'L2': 26,
+          'V': 850,
+          'Tu': 22,
+          'd': 68,
+          't1': 12,
+          'T1': 30,
+          'a1A': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}47$ cm",
+          'a1B': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 23{,}97$ cm",
+          'a1C': "$V_1 \\approx 692{,}7$ cm³, $z \\approx 22{,}09$ cm",
+          'a1D': "$V_1 \\approx 395{,}8$ cm³, $z \\approx 22{,}47$ cm",
+          'b1A': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1B': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}1783$",
+          'b1C': "$T_{\\text{Ende}} = 22$ °C; $\\lambda \\approx 0{,}0916$",
+          'b1D': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}1783$",
+        }
+      - {
+          'r': '3{,}2',
+          'L': 22,
+          'k': '0{,}025',
+          'L2': 30,
+          'V': 800,
+          'Tu': 20,
+          'd': 70,
+          't1': 20,
+          'T1': 25,
+          'a1A': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 25{,}01$ cm",
+          'a1B': "$V_1 \\approx 221{,}2$ cm³, $z \\approx 25{,}01$ cm",
+          'a1C': "$V_1 \\approx 442{,}3$ cm³, $z \\approx 25{,}01$ cm",
+          'a1D': "$V_1 \\approx 707{,}7$ cm³, $z \\approx 24{,}87$ cm",
+          'b1A': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}132$",
+          'b1B': "$T_{\\text{Ende}} = 90$ °C; $\\lambda \\approx 0{,}132$",
+          'b1C': "$T_{\\text{Ende}} = 0$ °C; $\\lambda \\approx 0{,}132$",
+          'b1D': "$T_{\\text{Ende}} = 20$ °C; $\\lambda \\approx 0{,}2639$",
+        }
+context: |-
+  Die Innenwand einer liegenden Thermosflasche entsteht durch Rotation von $f(x) = [[o.r]]$ für $0 \leq x \leq [[o.L]]$ und $g(x) = -[[o.k]] \cdot (x - [[o.L]])^2 + [[o.r]]$ für $[[o.L]] \leq x \leq [[o.L2]]$ um die $x$-Achse ($x$, $f(x)$, $g(x)$ in cm).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.5
+      - A4 4.6
+    prompt: |-
+      Die Flasche wird bis $x = [[o.L]]$ befüllt (Volumen $V_1$) und dann weiter bis zu einem Volumen von [[o.V]] cm³. Wie groß sind $V_1$ und die Füllhöhe $z$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$V_1 = \pi r^2 \cdot [[o.L]]$; $[[o.V]] = V_1 + \pi \int_{[[o.L]]}^z g(x)^2\,dx$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 2.2
+      - A3 3.3
+    prompt: |-
+      Die Temperatur von Tee in der Flasche ist $T(t) = [[o.Tu]] + [[o.d]] \cdot e^{-\lambda t}$ ($t$ in h, $T$ in °C). Nach [[o.t1]] h beträgt sie [[o.T1]] °C. Welcher Temperatur nähert sich der Tee langfristig, und wie groß ist $\lambda$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$e^{-\lambda t} \to 0$; Gleichung nach $\lambda$ lösen'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Herbsttermin 2024, Aufgabe 7 „Thermosflasche“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
