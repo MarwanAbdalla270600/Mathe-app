@@ -86,9 +86,19 @@ export const FigureDtoSchema = z
           samples: z.array(z.number().nullable()).optional(),
           /** Fläche zwischen Graph und x-Achse schraffieren */
           fill: z.tuple([z.number(), z.number()]).optional(),
+          domain: z.tuple([z.number(), z.number()]).optional(),
         }),
       ),
       points: z.array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() })),
+      arrows: z
+        .array(
+          z.object({
+            from: z.tuple([z.number(), z.number()]),
+            to: z.tuple([z.number(), z.number()]),
+            label: z.string().optional(),
+          }),
+        )
+        .default([]),
       xRange: z.tuple([z.number(), z.number()]),
       yRange: z.tuple([z.number(), z.number()]),
       yLabel: z.string().optional(),
@@ -178,6 +188,7 @@ export const PublicResponseSchema = z
       points: z.number().int(),
       mode: z.enum(['points', 'line', 'interval']).default('points'),
       snap: z.number().optional(),
+      from: z.object({ x: z.number(), y: z.number() }).optional(),
     }),
   ])
   .meta({ id: 'PublicResponse' });

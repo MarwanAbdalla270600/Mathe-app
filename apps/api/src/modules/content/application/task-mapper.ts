@@ -49,6 +49,7 @@ export const toPublicResponse = (r: TaskResponse): PublicResponse => {
         points: r.target.length,
         mode: r.mode,
         ...(r.snap === undefined ? {} : { snap: r.snap }),
+        ...(r.from === undefined ? {} : { from: { x: r.from.x, y: r.from.y } }),
       };
   }
 };
@@ -60,13 +61,20 @@ const sampleCache = new Map<string, (number | null)[]>();
  * Funktionsgraphen werden serverseitig abgetastet: Der Browser braucht dann keine
  * Computer-Algebra (spart ~1,5 MB) und kann Graphen auch offline zeichnen.
  */
-const sample = (expr: string, [from, to]: readonly [number, number]): (number | null)[] => {
-  const key = `${expr}|${from}|${to}`;
+const sample = (
+  expr: string,
+  [from, to]: readonly [number, number],
+  domain?: readonly [number, number],
+): (number | null)[] => {
+  const key = `${expr}|${from}|${to}|${domain?.join(';') ?? ''}`;
   let values = sampleCache.get(key);
   if (!values) {
     const fn = latexToFunction(expr, 'x');
+    const eps = ((to - from) / (SAMPLE_COUNT - 1)) * 0.5;
     values = Array.from({ length: SAMPLE_COUNT }, (_, i) => {
-      const y = fn(from + ((to - from) * i) / (SAMPLE_COUNT - 1));
+      const x = from + ((to - from) * i) / (SAMPLE_COUNT - 1);
+      if (domain && (x < domain[0] - eps || x > domain[1] + eps)) return null;
+      const y = fn(x);
       return Number.isFinite(y) ? Math.round(y * 1e6) / 1e6 : null;
     });
     sampleCache.set(key, values);
@@ -76,7 +84,13 @@ const sample = (expr: string, [from, to]: readonly [number, number]): (number | 
 
 export const toFigureDto = (f: Figure): FigureDto =>
   f.kind === 'function'
-    ? { ...f, functions: f.functions.map((fn) => ({ ...fn, samples: sample(fn.expr, f.xRange) })) }
+    ? {
+        ...f,
+        functions: f.functions.map((fn) => ({
+          ...fn,
+          samples: sample(fn.expr, f.xRange, fn.domain),
+        })),
+      }
     : f;
 
 const VARIANT_CACHE_SIZE = 2000;

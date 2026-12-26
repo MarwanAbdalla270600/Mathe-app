@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 38, im-srdp-pool 405, übernommen 1157
+**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 16, im-srdp-pool 405, übernommen 1179
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
+| AHS    | 1    | 912    | 519        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
 | BHS    | B    | 485    | 354        | 100      | 30           | 0     |
@@ -1599,7 +1599,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [s] Teil 1 · T1 16 · Beziehungen zwischen Funktion, Ableitungs- und Stammfunktion (srdp-an-zweite-ableitung-stammfunktion)
 - [x] Teil 1 · T1 17 · Funktionsgraph → `am-ahs1-sattelpunkt-monoton-fallend-funktionsterm-waehlen`
 - [s] Teil 1 · T1 18 · Wert eines bestimmten Integrals (srdp-an-integral-aus-wertetabelle)
-- [g] Teil 1 · T1 19 · Hausübungen und Schularbeit (Aussagen über ein Punktwolkendiagramm mit 20 Datenpunkten – ohne Diagramm nicht sinnvoll umsetzbar)
+- [x] Teil 1 · T1 19 · Hausübungen und Schularbeit → `am-ahs1-punktwolke-hausuebungen-schularbeit` (Aussagen über ein Punktwolkendiagramm mit 20 Datenpunkten – ohne Diagramm nicht sinnvoll umsetzbar)
 - [x] Teil 1 · T1 20 · Spenden → `am-ahs1-statistische-kennzahl-zu-frage-zuordnen-spenden`
 - [x] Teil 1 · T1 21 · Gummibären → `am-ahs1-ziehen-ohne-zuruecklegen-mindestens-eins-gegenereignis`
 - [x] Teil 1 · T1 22 · Vergleich zweier Wahrscheinlichkeitsverteilungen → `am-ahs1-zwei-verteilungen-tabellen-erwartungswert-streuung-aussagen`
@@ -1651,20 +1651,20 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil 1 · T1 6 · Sinkgeschwindigkeit (am-ahs1-neigung-hoehenunterschied-laenge-winkel-formel)
 - [x] Teil 1 · T1 7 · Funktionstypen → `am-ahs1-funktionsgleichungen-grapheneigenschaften-zuordnen`
 - [x] Teil 1 · T1 8 · Wert eines Gegenstandes → `am-ahs1-lineare-wertminderung-parameter-deuten`
-- [g] Teil 1 · T1 9 · Parameter reeller Funktionen (Parametervergleich zweier kubischer Funktionen nur aus der Abbildung ablesbar)
+- [x] Teil 1 · T1 9 · Parameter reeller Funktionen → `am-ahs1-parameter-kubischer-funktionen-aus-graphen` (Parametervergleich zweier kubischer Funktionen nur aus der Abbildung ablesbar)
 - [x] Teil 1 · T1 10 · Exponentialfunktion → `am-ahs1-exponentialfunktion-aus-zwei-funktionswerten`
 - [=] Teil 1 · T1 11 · Dicke einer Bleischicht (am-ahs1-bleiplatte-strahlungsintensitaet-dicke-berechnen)
 - [s] Teil 1 · T1 12 · Periodizität (srdp-fa-periodizitaet-periodenlaenge-1-aus-6)
 - [x] Teil 1 · T1 13 · Angestelltengehalt → `am-ahs1-gehalt-durchschnittliche-erhoehung-prozentuelle-aenderung`
 - [=] Teil 1 · T1 14 · Schwimmbad (am-ahs1-wasserstand-differenzenquotient-grenzwert-deuten)
 - [x] Teil 1 · T1 15 · Sinusfunktion und Cosinusfunktion → `am-ahs1-funktion-und-ableitung-beziehung-mit-parameter`
-- [g] Teil 1 · T1 16 · Differenzieren einer Exponentialfunktion (Parameter λ nur aus den abgebildeten Graphen von f und f′ ablesbar)
+- [x] Teil 1 · T1 16 · Differenzieren einer Exponentialfunktion → `am-ahs1-exponentialfunktion-lambda-aus-graphen` (Parameter λ nur aus den abgebildeten Graphen von f und f′ ablesbar)
 - [x] Teil 1 · T1 17 · Zeit-Weg-Funktion → `am-ahs1-monotonie-kruemmung-im-kontext-ableitungsaussagen`
 - [x] Teil 1 · T1 18 · Flächeninhaltsberechnung → `am-ahs1-flaeche-zwischen-zwei-graphen-integralausdruecke`
 - [x] Teil 1 · T1 19 · Stängel-Blatt-Diagramme → `am-ahs1-zwei-staengel-blatt-diagramme-vergleichen`
 - [x] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit → `am-ahs1-stichproben-zusammenfassen-schaetzwert-wahrscheinlichkeit`
 - [x] Teil 1 · T1 21 · Mensch ärgere Dich nicht → `am-ahs1-hoechstens-n-versuche-mindestens-ein-erfolg`
-- [g] Teil 1 · T1 22 · Wahrscheinlichkeit bestimmen (Wahrscheinlichkeiten müssen aus einem Säulendiagramm abgelesen werden)
+- [x] Teil 1 · T1 22 · Wahrscheinlichkeit bestimmen → `am-ahs1-wahrscheinlichkeit-aus-saeulendiagramm` (Wahrscheinlichkeiten müssen aus einem Säulendiagramm abgelesen werden)
 - [s] Teil 1 · T1 23 · Reifen (srdp-ws-reifen-mindestens-einer-defekt)
 - [=] Teil 1 · T1 24 · Konfidenzintervall (am-ahs1-telefonumfrage-symmetrisches-konfidenzintervall-bestimmen)
 - [x] Teil 2 · T2 1 · Aktivität und Altersbestimmung → `am-ahs2-aktivitaet-und-altersbestimmung`
@@ -1682,7 +1682,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil 1 · T1 6 · Koordinaten eines Punktes → `am-ahs1-punkt-polarwinkel-berechnen`
 - [=] Teil 1 · T1 7 · Zylindervolumen (am-ahs1-volumen-zylinder-kegel-radius-hoehe-skalieren-faktor)
 - [x] Teil 1 · T1 8 · Krümmungsverhalten einer Polynomfunktion → `am-ahs1-polynom-dritten-grades-kruemmungsintervall-aus-extrempunkten`
-- [g] Teil 1 · T1 9 · Räuber-Beute-Modell (Zeitintervalle müssen aus den abgebildeten Graphen R und B abgelesen werden)
+- [x] Teil 1 · T1 9 · Räuber-Beute-Modell → `am-ahs1-raeuber-beute-modell-intervall-markieren` (Zeitintervalle müssen aus den abgebildeten Graphen R und B abgelesen werden)
 - [s] Teil 1 · T1 10 · Lineare Funktionen (srdp-fa-lineare-funktionen-parameter-vorzeichen)
 - [x] Teil 1 · T1 11 · Negative Funktionswerte → `am-ahs1-quadratische-ungleichung-negative-funktionswerte`
 - [x] Teil 1 · T1 12 · Halbwertszeit von Cobalt-60 → `am-ahs1-halbwertszeit-aus-zerfallskonstante`
@@ -1690,13 +1690,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil 1 · T1 14 · Finanzschulden → `am-ahs1-differenzenquotient-zehn-jahre-deuten`
 - [x] Teil 1 · T1 15 · Differenzengleichung → `am-ahs1-differenzengleichung-parameter-aus-tabelle`
 - [x] Teil 1 · T1 16 · Tiefe eines Gerinnes → `am-ahs1-momentane-aenderungsrate-polynom-ableiten-kontext`
-- [g] Teil 1 · T1 17 · Grafisch differenzieren (Skizze des Ableitungsgraphen zu einem nur grafisch gegebenen Polynom)
+- [x] Teil 1 · T1 17 · Grafisch differenzieren → `am-ahs1-grafisch-differenzieren-nullstellen-ableitung` (Skizze des Ableitungsgraphen zu einem nur grafisch gegebenen Polynom)
 - [=] Teil 1 · T1 18 · Wassermenge in einem Behälter (am-ahs1-aenderungsrate-volumen-tabelle-aussagen)
 - [g] Teil 1 · T1 19 · Wanderungsbilanz für Österreich (Aussagen über ein Diagramm mit realen Daten (Wanderungsbilanz 1961–2012))
 - [=] Teil 1 · T1 20 · Alarmanlagen (am-ahs1-hoechstens-n-versuche-mindestens-ein-erfolg)
 - [x] Teil 1 · T1 21 · Jugendgruppe → `am-ahs1-binomialkoeffizient-bedeutung-und-wert`
 - [x] Teil 1 · T1 22 · Aussagen zu einer Zufallsvariablen → `am-ahs1-symmetrische-verteilung-drei-werte-aussagen`
-- [g] Teil 1 · T1 23 · Grafische Deutung (Fläche unter der Dichtefunktion nur aus der Abbildung erkennbar)
+- [x] Teil 1 · T1 23 · Grafische Deutung → `am-ahs1-grafische-deutung-flaeche-normalapproximation` (Fläche unter der Dichtefunktion nur aus der Abbildung erkennbar)
 - [x] Teil 1 · T1 24 · Wahlprognose → `am-ahs1-konfidenzintervall-wahlprognose-aussagen`
 - [x] Teil 2 · T2 1 · Quadratische Funktion → `am-ahs2-quadratische-funktion-koeffizienten-flaeche`
 - [x] Teil 2 · T2 2 · Muskelkraft → `am-ahs2-muskelkraft-hill-gleichung`
@@ -1836,7 +1836,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil 1 · T1 4 · Schnittpunkt einer Geraden mit der x-Achse → `am-ahs1-gerade-parameterform-schnittpunkt-mit-achse`
 - [=] Teil 1 · T1 5 · Normalvektor (am-ahs1-normalvektor-gerade-durch-zwei-punkte)
 - [x] Teil 1 · T1 6 · Sonnenhöhe → `am-ahs1-sonnenhoehe-schattenlaenge-tangens`
-- [g] Teil 1 · T1 7 · Bewegung (Zeit-Weg-Funktion zu beschriebenem Bewegungsablauf skizzieren)
+- [x] Teil 1 · T1 7 · Bewegung → `am-ahs1-bewegung-zeit-weg-graph-auswaehlen` (Zeit-Weg-Funktion zu beschriebenem Bewegungsablauf skizzieren)
 - [x] Teil 1 · T1 8 · Modellierung → `am-ahs1-sachverhalte-mit-linearer-funktion-modellierbar`
 - [x] Teil 1 · T1 9 · Potenzfunktion → `am-ahs1-potenzfunktion-ganzzahliger-exponent-aus-punkten`
 - [=] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion (am-ahs1-polynomfunktionen-grad-3-und-4-existenzaussagen)
@@ -1868,15 +1868,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil 1 · T1 5 · Vektoren (am-ahs1-normalvektor-fehlende-koordinate)
 - [x] Teil 1 · T1 6 · Sehwinkel → `am-ahs1-sehwinkel-reale-ausdehnung-formel`
 - [=] Teil 1 · T1 7 · Volumen eines Drehkegels (am-ahs1-formel-funktion-einer-groesse-funktionstyp-erkennen)
-- [g] Teil 1 · T1 8 · Lorenz-Kurve (Aussagen über eine nur grafisch gegebene Lorenz-Kurve)
-- [g] Teil 1 · T1 9 · Den Graphen einer Polynomfunktion skizzieren (Skizze eines Polynomgraphen aus Monotonie- und Extremwerteigenschaften)
+- [x] Teil 1 · T1 8 · Lorenz-Kurve → `am-ahs1-lorenz-kurve-aussagen-ablesen` (Aussagen über eine nur grafisch gegebene Lorenz-Kurve)
+- [x] Teil 1 · T1 9 · Den Graphen einer Polynomfunktion skizzieren → `am-ahs1-graph-polynomfunktion-aus-eigenschaften-auswaehlen` (Skizze eines Polynomgraphen aus Monotonie- und Extremwerteigenschaften)
 - [s] Teil 1 · T1 10 · Produktionskosten (srdp-fa-kostenfunktion-variable-kosten-fixkosten)
 - [s] Teil 1 · T1 11 · Technetium (srdp-fa-masse-nach-halbwertszeiten)
 - [s] Teil 1 · T1 12 · Sinusfunktion (srdp-fa-sinusfunktion-parameter-aus-nullstellen)
 - [x] Teil 1 · T1 13 · Preisänderungen → `am-ahs1-absolute-und-relative-aenderung-terme-zuordnen`
 - [s] Teil 1 · T1 14 · Mittlere Änderungsrate der Temperatur (srdp-an-experiment-temperatur-mittlere-aenderungsrate)
 - [=] Teil 1 · T1 15 · Kredit (am-ahs1-rekursive-kapitalentwicklung-aussagen)
-- [g] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion (Vorzeichen der Ableitung aus einem nur grafisch gegebenen Polynomgraphen)
+- [x] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion → `am-ahs1-vorzeichen-ableitung-aus-graph` (Vorzeichen der Ableitung aus einem nur grafisch gegebenen Polynomgraphen)
 - [s] Teil 1 · T1 17 · Graph einer Ableitungsfunktion (srdp-an-graph-einer-ableitungsfunktion-aussagen-ueber-f)
 - [x] Teil 1 · T1 18 · Integral einer Funktion f → `am-ahs1-flaecheninhalt-zwischen-graph-und-achse-integralausdruck`
 - [=] Teil 1 · T1 19 · Internetplattform (am-ahs1-zwei-boxplots-kennzahlen-vergleichen)
@@ -1898,7 +1898,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [s] Teil 1 · T1 4 · Lineares Gleichungssystem (srdp-ag-lineares-gleichungssystem-grundmenge-n)
 - [=] Teil 1 · T1 5 · Normalvektoren (am-ahs1-normalvektor-gerade-durch-zwei-punkte)
 - [=] Teil 1 · T1 6 · Geradengleichung (am-ahs1-parallele-gerade-normalvektorform-durch-punkt)
-- [g] Teil 1 · T1 7 · Schnittpunkt zweier Funktionsgraphen (Schnittpunkt mit einem nur grafisch gegebenen Funktionsgraphen)
+- [x] Teil 1 · T1 7 · Schnittpunkt zweier Funktionsgraphen → `am-ahs1-schnittpunkt-graph-und-gerade-markieren` (Schnittpunkt mit einem nur grafisch gegebenen Funktionsgraphen)
 - [s] Teil 1 · T1 8 · Wasserkosten (srdp-fa-kostenfunktion-variable-kosten-fixkosten)
 - [s] Teil 1 · T1 9 · Parabeln zuordnen (srdp-fa-parabeln-vorzeichen-zuordnen)
 - [s] Teil 1 · T1 10 · Symmetrische Polynomfunktion (srdp-fa-symmetrische-polynomfunktion-tiefpunkt)
@@ -1906,8 +1906,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil 1 · T1 12 · Parameter der Schwingungsfunktionen (am-ahs1-sinusfunktionen-amplitude-periode-zuordnen)
 - [=] Teil 1 · T1 13 · Elektrische Spannung (am-ahs1-aktienkurs-aenderungsmasse-deuten)
 - [x] Teil 1 · T1 14 · Freier Fall → `am-ahs1-momentangeschwindigkeit-aus-weg-zeit-funktion`
-- [g] Teil 1 · T1 15 · Graph einer Ableitungsfunktion (Skizze des Ableitungsgraphen zu einem nur grafisch gegebenen Polynom)
-- [g] Teil 1 · T1 16 · Negative erste Ableitung (Monotonieintervall aus einem nur grafisch gegebenen Funktionsgraphen ablesen)
+- [x] Teil 1 · T1 15 · Graph einer Ableitungsfunktion → `am-ahs1-graph-ableitungsfunktion-auswaehlen` (Skizze des Ableitungsgraphen zu einem nur grafisch gegebenen Polynom)
+- [x] Teil 1 · T1 16 · Negative erste Ableitung → `am-ahs1-negative-erste-ableitung-intervall-markieren` (Monotonieintervall aus einem nur grafisch gegebenen Funktionsgraphen ablesen)
 - [x] Teil 1 · T1 17 · Funktionsgleichungen → `am-ahs1-zwei-stammfunktionen-einer-polynomfunktion-erkennen`
 - [x] Teil 1 · T1 18 · Integral → `am-ahs1-integrale-punktsymmetrischer-funktion-aus-flaeche`
 - [g] Teil 1 · T1 19 · Temperaturaufzeichnungen von Braunschweig (Aussagen über Boxplots realer Temperaturdaten (Braunschweig 2002–2006))
@@ -1926,7 +1926,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil 1 · T1 1 · Aussagen über Zahlenmengen (am-ahs1-zahlenmengen-allgemeine-aussagen-z-q-r-c)
 - [x] Teil 1 · T1 2 · Definitionsmengen → `am-ahs1-groesstmoegliche-definitionsmengen-ln-wurzel-bruch`
 - [x] Teil 1 · T1 3 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-scheitelform-parameter-loesungsanzahl`
-- [g] Teil 1 · T1 4 · Vektoraddition (Vektoren a und b nur als Pfeile im Koordinatensystem gegeben; Pfeil zeichnen (vgl. srdp-ag-grafische-darstellung-vektoraddition))
+- [x] Teil 1 · T1 4 · Vektoraddition → `am-ahs1-vektoraddition-pfeil-einzeichnen` (Vektoren a und b nur als Pfeile im Koordinatensystem gegeben; Pfeil zeichnen (vgl. srdp-ag-grafische-darstellung-vektoraddition))
 - [x] Teil 1 · T1 5 · Parameterdarstellung von Geraden → `am-ahs1-parallele-geraden-in-parameterdarstellung-erkennen`
 - [=] Teil 1 · T1 6 · Steigungswinkel (am-ahs1-steigung-promille-prozent-steigungswinkel)
 - [s] Teil 1 · T1 7 · Quadratische Funktion (srdp-fa-aussagen-ax2-plus-b)
@@ -1934,11 +1934,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil 1 · T1 9 · Steigung des Graphen einer linearen Funktion → `am-ahs1-steigung-aus-allgemeiner-geradengleichung`
 - [s] Teil 1 · T1 10 · Vergleich dreier Geraden (srdp-fa-vergleich-dreier-geraden-parameter)
 - [s] Teil 1 · T1 11 · Eigenschaften einer linearen Funktion (srdp-fa-eigenschaften-einer-linearen-funktion-aussagen)
-- [g] Teil 1 · T1 12 · Graph einer quadratischen Funktion (Parameter a und b aus einem nur grafisch gegebenen Parabelgraphen ablesen)
-- [g] Teil 1 · T1 13 · Differenzenquotient – Differenzialquotient (Differenzen- und Differenzialquotienten aus einem nur grafisch gegebenen Polynomgraphen)
+- [x] Teil 1 · T1 12 · Graph einer quadratischen Funktion → `am-ahs1-quadratische-funktion-parameter-aus-graph` (Parameter a und b aus einem nur grafisch gegebenen Parabelgraphen ablesen)
+- [x] Teil 1 · T1 13 · Differenzenquotient – Differenzialquotient → `am-ahs1-differenzen-differenzialquotient-aus-graph` (Differenzen- und Differenzialquotienten aus einem nur grafisch gegebenen Polynomgraphen)
 - [x] Teil 1 · T1 14 · Beschleunigungsfunktion bestimmen → `am-ahs1-beschleunigung-aus-weg-zeit-polynom`
 - [x] Teil 1 · T1 15 · Ableitung einer Polynomfunktion → `am-ahs1-polynom-und-ableitung-lueckentext`
-- [g] Teil 1 · T1 16 · Ableitung (Extremstellen aus einem nur grafisch gegebenen Graphen von f′ bestimmen)
+- [x] Teil 1 · T1 16 · Ableitung → `am-ahs1-extremstellen-aus-graph-der-ableitung` (Extremstellen aus einem nur grafisch gegebenen Graphen von f′ bestimmen)
 - [x] Teil 1 · T1 17 · Extremstelle → `am-ahs1-lokale-extremstellen-stets-zutreffende-aussagen`
 - [x] Teil 1 · T1 18 · Geschwindigkeitsfunktion → `am-ahs1-vergleich-zweier-integrale-einer-aenderungsrate-deuten`
 - [g] Teil 1 · T1 19 · Computer- und Videospiele (Aussagen über ein reales Balkendiagramm zur Alterseinstufung von Computerspielen)
@@ -1958,7 +1958,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil 1 · T1 1 · Positive rationale Zahlen → `am-ahs1-elemente-einer-zahlenmenge-q-plus-z-r-erkennen`
 - [x] Teil 1 · T1 2 · Punktladungen → `am-ahs1-formel-faktor-bei-veraenderung-mehrerer-groessen`
 - [x] Teil 1 · T1 3 · Quadratische Gleichung → `am-ahs1-diskriminante-loesungsanzahl-lueckentext`
-- [g] Teil 1 · T1 4 · Vektorkonstruktion (Pfeil für a − b in eine Abbildung mit nur grafisch gegebenen Vektoren zeichnen)
+- [x] Teil 1 · T1 4 · Vektorkonstruktion → `am-ahs1-vektorkonstruktion-differenz-einzeichnen` (Pfeil für a − b in eine Abbildung mit nur grafisch gegebenen Vektoren zeichnen)
 - [x] Teil 1 · T1 5 · Parallele Geraden → `am-ahs1-parallelitaet-gerade-funktion-und-parameterform-begruenden`
 - [x] Teil 1 · T1 6 · Defi nition der Winkelfunktionen → `am-ahs1-winkelfunktionen-im-rechtwinkeligen-dreieck-mit-beschriftung`
 - [x] Teil 1 · T1 7 · Zerfallsprozess → `am-ahs1-halbwertszeit-aus-zwei-messwerten-aussagen`
@@ -1966,15 +1966,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [s] Teil 1 · T1 9 · Gleichung einer quadratischen Funktion (srdp-fa-parameter-aus-graph)
 - [x] Teil 1 · T1 10 · Wachstum → `am-ahs1-exponentielles-wachstum-werte-aus-tabelle-fortsetzen`
 - [x] Teil 1 · T1 11 · Exponentialfunktion → `am-ahs1-exponentialfunktion-funktionalgleichungen-pruefen`
-- [g] Teil 1 · T1 12 · Sinusfunktion (Parameteränderung aus zwei nur grafisch gegebenen Sinusgraphen ablesen)
+- [x] Teil 1 · T1 12 · Sinusfunktion → `am-ahs1-sinusfunktion-parameteraenderung-aus-graphen` (Parameteränderung aus zwei nur grafisch gegebenen Sinusgraphen ablesen)
 - [x] Teil 1 · T1 13 · Prozente → `am-ahs1-prozentaussagen-relative-aenderung-beurteilen`
-- [g] Teil 1 · T1 14 · Ableitungswerte ordnen (Ableitungswerte aus einem nur grafisch gegebenen Polynomgraphen ordnen)
+- [x] Teil 1 · T1 14 · Ableitungswerte ordnen → `am-ahs1-ableitungswerte-aus-graph-ordnen` (Ableitungswerte aus einem nur grafisch gegebenen Polynomgraphen ordnen)
 - [x] Teil 1 · T1 15 · Nikotin → `am-ahs1-differenzengleichung-zufuhr-und-abbau-deuten`
 - [x] Teil 1 · T1 16 · Eigenschaften einer Funktion → `am-ahs1-eigenschaften-von-f-aus-linearer-ableitung`
 - [x] Teil 1 · T1 17 · Schnitt zweier Funktionen → `am-ahs1-differenz-zweier-integrale-flaeche-beschreiben`
 - [g] Teil 1 · T1 18 · Pflanzenwachstum (Gesamtwachstum als Fläche unter einem nur grafisch gegebenen Geschwindigkeitsgraphen)
 - [g] Teil 1 · T1 19 · Schulstatistik (Aussagen über ein reales Balkendiagramm der Schulstatistik 2009/10)
-- [g] Teil 1 · T1 20 · Boxplot-Analyse (Aussagen über zwei nur grafisch gegebene Boxplots (Schulweg))
+- [x] Teil 1 · T1 20 · Boxplot-Analyse → `am-ahs1-boxplot-analyse-schulweg` (Aussagen über zwei nur grafisch gegebene Boxplots (Schulweg))
 - [s] Teil 1 · T1 21 · Arithmetisches Mittel (srdp-ws-arithmetisches-mittel-erweiterte-liste)
 - [x] Teil 1 · T1 22 · Hausübungskontrolle → `am-ahs1-zufallsauswahl-ohne-zuruecklegen-zwei-gruppen`
 - [g] Teil 1 · T1 23 · Diskrete Zufallsvariable (Schraffierte Fläche nur in der Abbildung einer diskreten Verteilung gegeben)

@@ -41,6 +41,14 @@ def fix_plain(body):
     return '\n'.join(out)
 
 
+GRAFIK_MARK = '# grafik:'
+
+
+def grafik_locked(path):
+    """Zu Zeichen-/Graphaufgaben umgebaute Dateien (srdpgen/b80+) nicht mehr von alten Generatoren überschreiben."""
+    return path.exists() and GRAFIK_MARK in path.read_text()
+
+
 def mark_inv(sammlung, seite, titel, aufgabe, srdp=None):
     p = HERE / 'srdp-inventory.json'
     inv = json.loads(p.read_text())
@@ -84,7 +92,10 @@ def srdp_task(fmt, slug, srdp, title, grade, diff, minutes, tags, body, area='ws
         body = body.replace(k, v)
     body = fix_plain(body.strip('\n'))
     os.makedirs(BASE / d, exist_ok=True)
-    (BASE / d / f'{prefix}{slug}.yaml').write_text(head + body + '\n' + lic)
+    out = BASE / d / f'{prefix}{slug}.yaml'
+    if grafik_locked(out):
+        return prefix + slug
+    out.write_text(head + body + '\n' + lic)
     if mark:
         mark_inv(mark[0], mark[1], mark[2], prefix + slug, None if srdp.startswith('ms_') else srdp)
     return prefix + slug

@@ -129,6 +129,8 @@ const responseSchema = <N extends NumSchema>(num: N) =>
       tolerance: num,
       /** Raster, auf das gesetzte Punkte einrasten (z. B. 0.5); ohne Angabe 0.1 */
       snap: num.optional(),
+      /** Nur `points`: Pfeil von diesem Punkt zum gesetzten Punkt zeichnen (Vektor einzeichnen) */
+      from: z.object({ x: num, y: num }).optional(),
     }),
   ]);
 
@@ -227,10 +229,22 @@ const figureSchema = <N extends NumSchema>(num: N) =>
             dashed: z.boolean().optional(),
             /** Fläche zwischen Graph und x-Achse von … bis schraffieren (z. B. Normalverteilung, Integral) */
             fill: z.tuple([num, num]).optional(),
+            /** Graph nur auf diesem Intervall zeichnen (Definitionsmenge) */
+            domain: z.tuple([num, num]).optional(),
           }),
         )
         .default([]),
       points: z.array(z.object({ x: num, y: num, label: z.string().optional() })).default([]),
+      /** Pfeile (Vektoren) im Koordinatensystem */
+      arrows: z
+        .array(
+          z.object({
+            from: z.tuple([num, num]),
+            to: z.tuple([num, num]),
+            label: z.string().optional(),
+          }),
+        )
+        .default([]),
       xRange: z.tuple([num, num]),
       yRange: z.tuple([num, num]),
       yLabel: z.string().optional(),

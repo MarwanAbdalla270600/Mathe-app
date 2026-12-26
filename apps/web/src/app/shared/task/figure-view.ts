@@ -30,9 +30,11 @@ export const interpolate =
 
 /** Mehrere Funktionsgraphen (z. B. „Welcher Graph passt?“) nebeneinander statt untereinander. */
 export const figureLayout = (figures: readonly FigureDto[]): string =>
-  figures.filter((f) => f.kind === 'function').length >= 2
-    ? 'grid gap-3 sm:grid-cols-2'
-    : 'block space-y-4';
+  figures.filter(isChoiceGraph).length >= 2 ? 'grid gap-3 sm:grid-cols-2' : 'block space-y-4';
+
+/** Auswahlgraph („Graph 1“ …) – steht im Raster; alle anderen Abbildungen nehmen die volle Breite ein. */
+export const isChoiceGraph = (f: FigureDto): boolean =>
+  f.kind === 'function' && /^Graph \d+$/.test(f.caption ?? '');
 
 /** Lösung einer Konstruktionsaufgabe in Worten (LaTeX in $…$), z. B. für Ergebnislisten. */
 export const constructionText = (
@@ -57,9 +59,9 @@ export const constructionText = (
 
 const COLORS = [
   'var(--color-primary)',
-  'var(--color-area-fa)',
-  'var(--color-area-ws)',
   'var(--color-area-an)',
+  'var(--color-area-ws)',
+  'var(--color-area-fa)',
 ];
 
 /** Rendert eine Abbildung aus dem Aufgaben-Dokument (Graph, Tabelle, Diagramm, Baum, Boxplot, Zeichnung). */
@@ -74,6 +76,7 @@ const COLORS = [
         <mmp-function-plot
           [functions]="plotFunctions()"
           [points]="allPoints()"
+          [arrows]="f.arrows ?? []"
           [xRange]="f.xRange"
           [yRange]="f.yRange"
           [yLabel]="f.yLabel ?? 'y'"
@@ -84,6 +87,7 @@ const COLORS = [
           [mode]="mode()"
           [snap]="snap()"
           [solution]="solution()"
+          [anchor]="anchor()"
           (pointPicked)="pointPicked.emit($event)"
           (handleMoved)="handleMoved.emit($event)"
         />
@@ -144,17 +148,20 @@ export class FigureView {
   readonly mode = input<PlotMode>('points');
   readonly snap = input(0.1);
   readonly solution = input<readonly PlotPoint[] | null>(null);
+  readonly anchor = input<PlotPoint | null>(null);
   readonly handleMoved = output<{ index: number; point: PlotPoint }>();
 
   protected readonly plotFunctions = computed<PlotFunction[]>(() => {
     const f = this.figure();
     if (f.kind !== 'function') return [];
-    return f.functions.map((fn, i) => ({
+    // Abschnittsweise Funktionen (gleiche Beschriftung) in derselben Farbe
+    const labels = [...new Set(f.functions.map((fn) => fn.label))];
+    return f.functions.map((fn) => ({
       fn: interpolate(fn.samples ?? [], f.xRange),
       label: fn.label,
       dashed: fn.dashed ?? false,
       fill: fn.fill,
-      color: COLORS[i % COLORS.length]!,
+      color: COLORS[labels.indexOf(fn.label) % COLORS.length]!,
     }));
   });
 

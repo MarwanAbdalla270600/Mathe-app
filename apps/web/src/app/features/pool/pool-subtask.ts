@@ -8,7 +8,12 @@ import type {
 import { Button, HintBox, MarkdownMath, SolutionSteps, ToastService, TranslatePipe } from '@mmp/ui';
 import { PoolApi } from '../../core/api/pool-api';
 import { problemMessage } from '../../core/api/problem';
-import { constructionText, FigureView, figureLayout } from '../../shared/task/figure-view';
+import {
+  constructionText,
+  FigureView,
+  figureLayout,
+  isChoiceGraph,
+} from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
 
 type Subtask = LearnerTaskDto['subtasks'][number];
@@ -40,7 +45,9 @@ const STATUS: Record<string, { text: string; tone: string }> = {
       <div [class]="figureLayout(s.figures)">
         @for (f of s.figures; track $index) {
           @if (s.response.kind !== 'construction' || f.kind !== 'function') {
-            <mmp-figure-view [figure]="f" />
+            <div [class]="isChoiceGraph(f) ? '' : 'sm:col-span-2'">
+              <mmp-figure-view [figure]="f" />
+            </div>
           }
         }
       </div>
@@ -115,6 +122,7 @@ const STATUS: Record<string, { text: string; tone: string }> = {
 })
 export class PoolSubtask {
   protected readonly figureLayout = figureLayout;
+  protected readonly isChoiceGraph = isChoiceGraph;
   readonly task = input.required<LearnerTaskDto>();
   readonly subtask = input.required<Subtask>();
   /** Lösung, wenn eingeblendet */

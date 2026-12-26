@@ -21,7 +21,7 @@ import {
   TranslatePipe,
 } from '@mmp/ui';
 import { AssessmentApi, type SelfAssessment } from '../../core/api/assessment-api';
-import { FigureView, figureLayout } from '../../shared/task/figure-view';
+import { FigureView, figureLayout, isChoiceGraph } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
 import { areaOf } from '../practice/area';
 import { SimulationResult } from './simulation-result';
@@ -119,7 +119,9 @@ const AUTOSAVE_MS = 3000;
                     <div class="mt-3" [class]="figureLayout(st.figures)">
                       @for (f of st.figures; track $index) {
                         @if (st.response.kind !== 'construction' || f.kind !== 'function') {
-                          <mmp-figure-view [figure]="f" />
+                          <div [class]="isChoiceGraph(f) ? '' : 'sm:col-span-2'">
+                            <mmp-figure-view [figure]="f" />
+                          </div>
                         }
                       }
                     </div>
@@ -179,6 +181,7 @@ const AUTOSAVE_MS = 3000;
 })
 export class SimulationPage {
   protected readonly figureLayout = figureLayout;
+  protected readonly isChoiceGraph = isChoiceGraph;
   readonly id = input.required<string>();
 
   private readonly api = inject(AssessmentApi);

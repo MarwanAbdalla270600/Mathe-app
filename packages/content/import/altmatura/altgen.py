@@ -53,6 +53,7 @@ class Alt:
         self.R = random.Random(seed if seed is not None else sum(map(ord, ref)))
         self.context, self.cfigs, self.subs = '', '', []
         self.keys = []  # (Feldgruppen, die je Teilaufgabe verschieden sein müssen)
+        self.edit = 'Auswahlformat und wechselnde Zahlen'
 
     # ---------------------------------------------------------------- Teilaufgaben
     def _sub(self, sid, comp, prompt, response, hint, sol, scoring, mist, figs, points=1):
@@ -141,10 +142,12 @@ class Alt:
             body += f'context: |-\n{ind(self.context, 2)}\n'
         body += 'subtasks:\n' + ''.join(self.subs)
         lic = ('license:\n  source: altmatura\n  license: Amtliches Werk (§ 7 UrhG)\n'
-               f"  attribution: 'Datenquelle: Bundesministerium für Bildung ({yq(quelle)}; bearbeitet: Auswahlformat und wechselnde Zahlen)'\n"
+               f"  attribution: 'Datenquelle: Bundesministerium für Bildung ({yq(quelle)}; bearbeitet: {self.edit})'\n"
                '  url: https://www.matura.gv.at/srdp/ueberblick\nauthors:\n  - redaktion\nreviewers: []\n')
         out = BASE / d / f'{sid}.yaml'
         out.parent.mkdir(parents=True, exist_ok=True)
+        if out.exists() and '# grafik:' in out.read_text():
+            return sid  # zu einer Zeichenaufgabe umgebaut (srdpgen/b80+)
         out.write_text(head + fix_plain(body.rstrip('\n')) + '\n' + lic)
         self.mark(sid)
         return sid

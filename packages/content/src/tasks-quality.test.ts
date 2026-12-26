@@ -8,7 +8,8 @@ import { PENDING_TEMPLATES } from './pending-templates.js';
 import { checkInstance } from './validate-task.js';
 
 /** Antwortformate für Lernende: nur Auswahl (Ankreuzen, Dropdown, Zuordnen). */
-const CHOICE_KINDS = ['multiple_choice', 'gap_fill', 'matching'];
+/** Auswahlformate (ADR-0019) und Zeichenaufgaben (ADR-0024) – kein Eintippen. */
+const CHOICE_KINDS = ['multiple_choice', 'gap_fill', 'matching', 'construction'];
 /** So viele Varianten werden je Aufgabe erzeugt und geprüft. */
 const SEEDS = 150;
 /** Mindestanzahl verschiedener Varianten je Aufgabe – keine fixen Zahlen (ADR-0020). */

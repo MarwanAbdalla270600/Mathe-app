@@ -22,7 +22,7 @@ import { PracticeApi } from '../../core/api/practice-api';
 import { problemMessage } from '../../core/api/problem';
 import { TutorBox } from './tutor-box';
 import { AnswerQueueService } from '../../core/offline/answer-queue.service';
-import { FigureView, figureLayout } from '../../shared/task/figure-view';
+import { FigureView, figureLayout, isChoiceGraph } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
 
 type Subtask = LearnerTaskDto['subtasks'][number];
@@ -63,7 +63,9 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
       <div [class]="figureLayout(s.figures)">
         @for (f of s.figures; track $index) {
           @if (s.response.kind !== 'construction' || f.kind !== 'function') {
-            <mmp-figure-view [figure]="f" />
+            <div [class]="isChoiceGraph(f) ? '' : 'sm:col-span-2'">
+              <mmp-figure-view [figure]="f" />
+            </div>
           }
         }
       </div>
@@ -156,6 +158,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
 })
 export class PracticeSubtask {
   protected readonly figureLayout = figureLayout;
+  protected readonly isChoiceGraph = isChoiceGraph;
   readonly task = input.required<LearnerTaskDto>();
   readonly subtask = input.required<Subtask>();
   readonly sessionId = input<string | null>(null);

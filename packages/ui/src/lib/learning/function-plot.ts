@@ -27,6 +27,13 @@ export interface PlotPoint {
 /** Was die gesetzten Punkte bedeuten: einzelne Punkte, Gerade durch zwei Punkte, Bereich auf der x-Achse. */
 export type PlotMode = 'points' | 'line' | 'interval';
 
+/** Pfeil (Vektor) von `from` nach `to` */
+export interface PlotArrow {
+  readonly from: readonly [number, number];
+  readonly to: readonly [number, number];
+  readonly label?: string | undefined;
+}
+
 let plotIds = 0;
 
 const W = 480;
@@ -63,6 +70,8 @@ const niceStep = (range: number): number => {
         (pointerup)="onPointerUp($event)"
         (pointercancel)="dragging.set(null)"
         (keydown)="onKey($event)"
+        (focus)="focused.set(true)"
+        (blur)="focused.set(false)"
         [class.cursor-crosshair]="interactive() && dragging() === null"
         [class.cursor-grabbing]="dragging() !== null"
       >
@@ -142,7 +151,7 @@ const niceStep = (range: number): number => {
         @for (a of areas(); track $index) {
           <path [attr.d]="a.d" [attr.fill]="a.color" fill-opacity="0.22" stroke="none" />
         }
-        @for (p of paths(); track p.label) {
+        @for (p of paths(); track $index) {
           <path
             [attr.d]="p.d"
             fill="none"
@@ -154,7 +163,17 @@ const niceStep = (range: number): number => {
         <g [attr.clip-path]="'url(#' + clipId + ')'">
           @for (o of overlays(); track $index) {
             @for (b of o.bands; track $index) {
-              <path [attr.d]="b.d" [attr.fill]="o.color" fill-opacity="0.2" stroke="none" />
+              <path [attr.d]="b.d" [attr.fill]="o.color" fill-opacity="0.12" stroke="none" />
+              <line
+                [attr.x1]="b.from"
+                [attr.x2]="b.to"
+                [attr.y1]="axisY()"
+                [attr.y2]="axisY()"
+                [attr.stroke]="o.color"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-opacity="0.8"
+              />
               @for (x of b.edges; track $index) {
                 <line
                   [attr.x1]="sx(x)"
@@ -180,6 +199,28 @@ const niceStep = (range: number): number => {
             }
           }
         </g>
+        @for (a of arrowView(); track $index) {
+          <line
+            [attr.x1]="a.x1"
+            [attr.y1]="a.y1"
+            [attr.x2]="a.bx"
+            [attr.y2]="a.by"
+            [attr.stroke]="a.color"
+            stroke-width="2"
+          />
+          <polygon [attr.points]="a.head" [attr.fill]="a.color" />
+          @if (a.label) {
+            <text
+              [attr.x]="a.lx"
+              [attr.y]="a.ly"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              class="fill-fg text-[12px] font-semibold italic"
+            >
+              {{ a.label }}
+            </text>
+          }
+        }
         @for (pt of points(); track $index) {
           <circle
             [attr.cx]="sx(pt.x)"
@@ -223,7 +264,7 @@ const niceStep = (range: number): number => {
             {{ h.label }}
           </text>
         }
-        @if (interactive()) {
+        @if (interactive() && focused()) {
           <circle
             [attr.cx]="sx(cursor().x)"
             [attr.cy]="sy(cursor().y)"
@@ -240,9 +281,9 @@ const niceStep = (range: number): number => {
           {{ 'ui.plot.keyboard' | t: { x: fmt(cursor().x), y: fmt(cursor().y) } }}
         </p>
       }
-      @if (functions().length > 1 || caption()) {
+      @if (legend().length > 1 || caption()) {
         <figcaption class="mt-2 flex flex-wrap gap-4 text-sm text-fg-muted">
-          @for (p of paths(); track p.label) {
+          @for (p of legend().length > 1 ? legend() : []; track p.label) {
             <span class="inline-flex items-center gap-1.5">
               <span class="inline-block h-0.5 w-5" [style.background-color]="p.color"></span
               >{{ p.label }}
@@ -259,6 +300,9 @@ const niceStep = (range: number): number => {
 export class FunctionPlot {
   readonly functions = input<readonly PlotFunction[]>([]);
   readonly points = input<readonly PlotPoint[]>([]);
+  readonly arrows = input<readonly PlotArrow[]>([]);
+  /** Vektor einzeichnen: Pfeile von diesem Punkt zu den Griffen bzw. zur Lösung */
+  readonly anchor = input<PlotPoint | null>(null);
   readonly xRange = input<readonly [number, number]>([-5, 5]);
   readonly yRange = input<readonly [number, number]>([-5, 5]);
   readonly description = input.required<string>();
@@ -278,6 +322,8 @@ export class FunctionPlot {
 
   protected readonly clipId = `mmp-plot-clip-${++plotIds}`;
   protected readonly dragging = signal<number | null>(null);
+  /** Tastatur-Cursor nur zeigen, wenn die Zeichenfläche den Fokus hat */
+  protected readonly focused = signal(false);
   private downAt: { x: number; y: number } | null = null;
 
   protected readonly width = W;
@@ -347,6 +393,12 @@ export class FunctionPlot {
         dashed: f.dashed ?? false,
       };
     });
+  });
+
+  /** Legende: abschnittsweise Funktionen (gleiche Beschriftung) nur einmal */
+  protected readonly legend = computed(() => {
+    const seen = new Set<string>();
+    return this.paths().filter((p) => !seen.has(p.label) && seen.add(p.label));
   });
 
   /** Schraffierte Flächen zwischen Graph und x-Achse (z. B. Wahrscheinlichkeit als Fläche) */
@@ -480,13 +532,54 @@ export class FunctionPlot {
     this.pointPicked.emit(point);
   }
 
+  /** Pfeile mit Spitze; Beschriftung seitlich der Pfeilmitte */
+  protected readonly arrowView = computed(() => {
+    const anchor = this.anchor();
+    const all: (PlotArrow & { color: string })[] = this.arrows().map((a) => ({
+      ...a,
+      color: 'var(--color-fg)',
+    }));
+    if (anchor) {
+      const from = [anchor.x, anchor.y] as const;
+      for (const h of this.handles())
+        all.push({ from, to: [h.x, h.y], color: 'var(--color-primary)' });
+      for (const p of this.solution() ?? [])
+        all.push({ from, to: [p.x, p.y], color: 'var(--color-success)' });
+    }
+    return all.map((a) => {
+      const x1 = this.sx(a.from[0]);
+      const y1 = this.sy(a.from[1]);
+      const x2 = this.sx(a.to[0]);
+      const y2 = this.sy(a.to[1]);
+      const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const ux = (x2 - x1) / len;
+      const uy = (y2 - y1) / len;
+      const s = 9;
+      const bx = x2 - ux * s;
+      const by = y2 - uy * s;
+      const head = `${x2},${y2} ${bx - uy * s * 0.45},${by + ux * s * 0.45} ${bx + uy * s * 0.45},${by - ux * s * 0.45}`;
+      return {
+        x1,
+        y1,
+        bx,
+        by,
+        head,
+        label: a.label,
+        color: a.color,
+        lx: (x1 + x2) / 2 - uy * 11,
+        ly: (y1 + y2) / 2 + ux * 11,
+      };
+    });
+  });
+
   /** Griffe mit Beschriftung je nach Modus */
   protected readonly handleView = computed(() => {
     const mode = this.mode();
     const names = mode === 'line' ? ['P', 'Q'] : mode === 'interval' ? ['a', 'b'] : [];
     return this.handles().map((h, i) => ({
       ...h,
-      label: h.label ?? names[i] ?? (this.handles().length > 1 ? `P${i + 1}` : 'P'),
+      label:
+        h.label ?? names[i] ?? (this.anchor() ? '' : this.handles().length > 1 ? `P${i + 1}` : 'P'),
     }));
   });
 
@@ -500,7 +593,7 @@ export class FunctionPlot {
       color: string;
       dashed: boolean;
       lines: { x1: number; y1: number; x2: number; y2: number }[];
-      bands: { d: string; edges: number[] }[];
+      bands: { d: string; edges: number[]; from: number; to: number }[];
     }[] = [];
     const build = (pts: readonly PlotPoint[], color: string, dashed: boolean) => {
       const mode = this.mode();
@@ -530,25 +623,10 @@ export class FunctionPlot {
     return { x1: x1 - dx * k, y1: y1 - dy * k, x2: x2 + dx * k, y2: y2 + dy * k };
   }
 
-  /** Bereich zwischen zwei x-Werten: unter dem ersten Graphen schraffiert, sonst als Streifen */
+  /** Bereich zwischen zwei x-Werten: heller Streifen über die ganze Höhe (Markierung auf der x-Achse) */
   private band(u: number, v: number) {
     const [a, b] = u <= v ? [u, v] : [v, u];
-    const f = this.functions()[0];
-    const [ymin, ymax] = this.yRange();
-    if (!f || !(b > a)) {
-      const d = `M${this.sx(a)},${PAD}L${this.sx(b)},${PAD}L${this.sx(b)},${H - PAD}L${this.sx(a)},${H - PAD}Z`;
-      return { d, edges: [a, b] };
-    }
-    const clamp = (y: number) => Math.min(Math.max(y, ymin), ymax);
-    const base = this.sy(clamp(0));
-    const n = 120;
-    let d = `M${this.sx(a).toFixed(2)},${base.toFixed(2)}`;
-    for (let k = 0; k <= n; k++) {
-      const x = a + ((b - a) * k) / n;
-      const y = f.fn(x);
-      d += `L${this.sx(x).toFixed(2)},${this.sy(Number.isFinite(y) ? clamp(y) : 0).toFixed(2)}`;
-    }
-    d += `L${this.sx(b).toFixed(2)},${base.toFixed(2)}Z`;
-    return { d, edges: [a, b] };
+    const d = `M${this.sx(a)},${PAD}L${this.sx(b)},${PAD}L${this.sx(b)},${H - PAD}L${this.sx(a)},${H - PAD}Z`;
+    return { d, edges: [a, b], from: this.sx(a), to: this.sx(b) };
   }
 }

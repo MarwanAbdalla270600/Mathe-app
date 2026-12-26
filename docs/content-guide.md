@@ -45,6 +45,11 @@ Dieser Leitfaden richtet sich an Lehrkräfte und Redakteur:innen, die Aufgaben f
 > Distraktoren gestellt. Distraktoren möglichst aus den typischen Fehlern ableiten und diese per
 > `match: <Options-ID>` verknüpfen. Begründen und Interpretieren: eine zutreffende und drei unzutreffende
 > Aussagen. Der Qualitätstest erzwingt das.
+>
+> **Zeichenaufgaben (ADR-0024):** `construction` mit `mode: points | line | interval`, `tolerance`, `snap`
+> (Raster) und optional `from` (Pfeil vom Startpunkt). Die Zeichenfläche ist die erste `function`-Abbildung
+> der Teilaufgabe. „Graph skizzieren“ als Auswahl aus vier Graphen mit `caption: Graph 1` … `Graph 4`.
+> Generator-Bausteine: `import/altmatura/grafik.py`.
 
 | `response.kind`             | SRDP-Entsprechung             | Besonderheiten                                                                                                        |
 | --------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
