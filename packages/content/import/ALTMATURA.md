@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 138, grafikgebunden 38, im-srdp-pool 396, offen 94, übernommen 1087
+**Gesamt:** 1753 Einträge – dublette 139, grafikgebunden 38, im-srdp-pool 396, offen 89, übernommen 1091
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 284        | 85       | 21           | 94    |
+| BHS    | B    | 485    | 288        | 86       | 21           | 89    |
 
 ## BHS – Herbsttermin 2026
 
@@ -204,11 +204,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bremsvorgänge → `am-bhs-a-bremsvorgang-lkw-anfangsgeschwindigkeit-stillstand`
 - [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Ruderboot (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Fluggepäck → `am-bhs-a-fluggepaeck-mittelwert-standardabweichung-median-normalverteilung`
-- [ ] Teil B · BAFEP 6 · Avengers
-- [ ] Teil B · HAK 6 · Bauteile
-- [ ] Teil B · HUM 6 · Bauteile
-- [ ] Teil B · HTL 6 · Walnüsse
-- [ ] Teil B · BAFEP 7 · Puzzles
+- [x] Teil B · BAFEP 6 · Avengers → `am-bhs-b-superhelden-filme-mengen-nicht-leer-erwartungswert-zwei-filme`
+- [x] Teil B · HAK 6 · Bauteile → `am-bhs-b-bauteile-grenzkosten-betriebsminimum-gewinn-pro-stueck-erloesfunktion`
+- [=] Teil B · HUM 6 · Bauteile → `am-bhs-b-bauteile-grenzkosten-betriebsminimum-gewinn-pro-stueck-erloesfunktion`
+- [x] Teil B · HTL 6 · Walnüsse → `am-bhs-b-walnuss-nussknacker-einheitsvektor-schalenvolumen-formeln`
+- [x] Teil B · BAFEP 7 · Puzzles → `am-bhs-b-puzzles-arithmetisch-pruefen-geometrische-teilezahlen-quotient`
 - [ ] Teil B · HAK 7 · Swimmingpool
 - [ ] Teil B · HUM 7 · Swimmingpool
 - [ ] Teil B · HTL 7 · Stuttgarter Fernsehturm
