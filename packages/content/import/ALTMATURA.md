@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 388, übernommen 874
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 383, übernommen 879
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 95         | 0        | 0            | 106   |
+| BHS    | A    | 201    | 100        | 0        | 0            | 101   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -584,12 +584,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2018
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fallschirmsprung
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Altenpflege
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Die Genussformel
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Pizzalieferdienst
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fallschirmsprung → `am-bhs-a-fallschirmsprung-sinkflug-lineare-hoehe-sprungdauer`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Altenpflege → `am-bhs-a-altenpflege-bett-drehen-aufzug-rampenlaenge`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Die Genussformel → `am-bhs-a-genussformel-maximum-ei-kochzeit`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Pizzalieferdienst → `am-bhs-a-pizzalieferdienst-klassen-median-standardabweichung-term`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wahlmöglichkeiten beim Fliegen → `am-bhs-a-fliegen-baumdiagramm-fensterplatz-mindestens-einer`
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Flussläufe und Pegelstände
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Flussläufe und Pegelstände → `am-bhs-a-pegelstand-hochwasser-maximum-wendestelle-deuten`
 - [=] Teil B · BAFEP 7 · Abrissbirnen (gekürzte BAfEP-Fassung von am-bhs-b-abrissbirnen-kugel-rotationsvolumen (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [ ] Teil B · HAK 7 · Smartphones
 - [ ] Teil B · HUM 7 · Smartphones
