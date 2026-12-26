@@ -1,0 +1,957 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch
+version: 1
+status: review
+title: 'Streaming: exponentielles Kundenwachstum und Zeitpunkt des stärksten Wachstums'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2020-pt3
+  - teil b
+  - exponentialfunktion
+  - logarithmus
+  - logistisches-wachstum
+  - wendepunkt
+topics:
+  - Potenzen und Logarithmen
+  - Potenzfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Beschränktes und logistisches Wachstum
+  - Kurvendiskussion
+parameters:
+  o:
+    pick:
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 5,
+          'S': '8.000',
+          'G': "150\\,000",
+          'c': '149',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 + 200 \\cdot t$",
+          'a1C': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1D': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a2A': 'rund 2.488 Kunden; nach rund 11,4 Monaten',
+          'a2B': 'rund 2.488 Kunden; nach rund 0,7 Monaten',
+          'a2C': 'rund 2.488 Kunden; nach rund 6,7 Monaten',
+          'a2D': 'rund 2.488 Kunden; nach rund 35 Monaten',
+          'cA': 'nach rund 27,8 Monaten',
+          'cB': 'nach rund 8,3 Monaten',
+          'cC': 'nach rund 5,6 Monaten',
+          'cD': 'nach rund 66,2 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 7,
+          'S': '6.000',
+          'G': "200\\,000",
+          'c': '249',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a1C': "$N(t) = 800 + 200 \\cdot t$",
+          'a1D': "$N(t) = 800 \\cdot 25^t$",
+          'a2A': 'rund 3.815 Kunden; nach rund 9 Monaten',
+          'a2B': 'rund 2.200 Kunden; nach rund 9 Monaten',
+          'a2C': 'rund 3.815 Kunden; nach rund 6 Monaten',
+          'a2D': 'rund 3.815 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 36,8 Monaten',
+          'cB': 'nach rund 16,6 Monaten',
+          'cC': 'nach rund 6,7 Monaten',
+          'cD': 'nach rund 18,4 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 6,
+          'S': '6.000',
+          'G': "90\\,000",
+          'c': '179',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 + 150 \\cdot t$",
+          'a1C': "$N(t) = 500 \\cdot 30^t$",
+          'a1D': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a2A': 'rund 2.413 Kunden; nach rund 9,5 Monaten',
+          'a2B': 'rund 2.413 Kunden; nach rund 36,7 Monaten',
+          'a2C': 'rund 2.413 Kunden; nach rund 0,7 Monaten',
+          'a2D': 'rund 1.400 Kunden; nach rund 9,5 Monaten',
+          'cA': 'nach rund 20,7 Monaten',
+          'cB': 'nach rund 7,2 Monaten',
+          'cC': 'nach rund 4 Monaten',
+          'cD': 'nach rund 45,6 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 5,
+          'S': '8.000',
+          'G': "200\\,000",
+          'c': '132{,}3',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 + 225 \\cdot t$",
+          'a1C': "$N(t) = 1500 \\cdot 15^t$",
+          'a1D': "$N(t) = 1500 \\cdot e^{0{,}15 t}$",
+          'a2A': 'rund 3.017 Kunden; nach rund 12 Monaten',
+          'a2B': 'rund 2.625 Kunden; nach rund 12 Monaten',
+          'a2C': 'rund 3.017 Kunden; nach rund 4,6 Monaten',
+          'a2D': 'rund 3.017 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 32,6 Monaten',
+          'cB': 'nach rund 81,4 Monaten',
+          'cC': 'nach rund 16,3 Monaten',
+          'cD': 'nach rund 8,8 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 7,
+          'S': '8.000',
+          'G': "200\\,000",
+          'c': '199',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a1C': "$N(t) = 1000 \\cdot 20^t$",
+          'a1D': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a2A': 'rund 3.583 Kunden; nach rund 11,4 Monaten',
+          'a2B': 'rund 3.583 Kunden; nach rund 35 Monaten',
+          'a2C': 'rund 3.583 Kunden; nach rund 6,7 Monaten',
+          'a2D': 'rund 2.400 Kunden; nach rund 11,4 Monaten',
+          'cA': 'nach rund 35,3 Monaten',
+          'cB': 'nach rund 81,4 Monaten',
+          'cC': 'nach rund 13,3 Monaten',
+          'cD': 'nach rund 17,6 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 5,
+          'S': '6.000',
+          'G': "150\\,000",
+          'c': '149',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1C': "$N(t) = 1000 + 200 \\cdot t$",
+          'a1D': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a2A': 'rund 2.488 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 2.488 Kunden; nach rund 5 Monaten',
+          'a2C': 'rund 2.488 Kunden; nach rund 0,6 Monaten',
+          'a2D': 'rund 2.000 Kunden; nach rund 9,8 Monaten',
+          'cA': 'nach rund 27,8 Monaten',
+          'cB': 'nach rund 66,2 Monaten',
+          'cC': 'nach rund 5,6 Monaten',
+          'cD': 'nach rund 8,3 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 9,
+          'S': '8.000',
+          'G': "90\\,000",
+          'c': '59',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 \\cdot 0{,}15^t$",
+          'a1C': "$N(t) = 1500 \\cdot e^{0{,}15 t}$",
+          'a1D': "$N(t) = 1500 + 225 \\cdot t$",
+          'a2A': 'rund 5.277 Kunden; nach rund 12 Monaten',
+          'a2B': 'rund 3.525 Kunden; nach rund 12 Monaten',
+          'a2C': 'rund 5.277 Kunden; nach rund 4,6 Monaten',
+          'a2D': 'rund 5.277 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 16,3 Monaten',
+          'cB': 'nach rund 2,4 Monaten',
+          'cC': 'nach rund 8,2 Monaten',
+          'cD': 'nach rund 45,6 Monaten',
+        }
+      - {
+          'N0': '1.200',
+          'p': 18,
+          't': 9,
+          'S': '6.000',
+          'G': "150\\,000",
+          'c': '124',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1200 \\cdot 1{,}18^t$",
+          'a1B': "$N(t) = 1200 \\cdot 18^t$",
+          'a1C': "$N(t) = 1200 \\cdot 0{,}18^t$",
+          'a1D': "$N(t) = 1200 + 216 \\cdot t$",
+          'a2A': 'rund 5.323 Kunden; nach rund 9,7 Monaten',
+          'a2B': 'rund 5.323 Kunden; nach rund 22,2 Monaten',
+          'a2C': 'rund 5.323 Kunden; nach rund 4,2 Monaten',
+          'a2D': 'rund 5.323 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 26,8 Monaten',
+          'cB': 'nach rund 66,2 Monaten',
+          'cC': 'nach rund 6,9 Monaten',
+          'cD': 'nach rund 13,4 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 6,
+          'S': '6.000',
+          'G': "120\\,000",
+          'c': '79',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 \\cdot e^{0{,}15 t}$",
+          'a1C': "$N(t) = 1500 \\cdot 15^t$",
+          'a1D': "$N(t) = 1500 + 225 \\cdot t$",
+          'a2A': 'rund 3.470 Kunden; nach rund 9,9 Monaten',
+          'a2B': 'rund 3.470 Kunden; nach rund 20 Monaten',
+          'a2C': 'rund 3.470 Kunden; nach rund 0,5 Monaten',
+          'a2D': 'rund 2.850 Kunden; nach rund 9,9 Monaten',
+          'cA': 'nach rund 21,8 Monaten',
+          'cB': 'nach rund 58,5 Monaten',
+          'cC': 'nach rund 10,9 Monaten',
+          'cD': 'nach rund 5 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 7,
+          'S': '8.000',
+          'G': "90\\,000",
+          'c': '179',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 + 150 \\cdot t$",
+          'a1C': "$N(t) = 500 \\cdot 0{,}3^t$",
+          'a1D': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a2A': 'rund 3.137 Kunden; nach rund 10,6 Monaten',
+          'a2B': 'rund 3.137 Kunden; nach rund 50 Monaten',
+          'a2C': 'rund 1.550 Kunden; nach rund 10,6 Monaten',
+          'a2D': 'rund 3.137 Kunden; nach rund 0,8 Monaten',
+          'cA': 'nach rund 20,7 Monaten',
+          'cB': 'nach rund 10,4 Monaten',
+          'cC': 'nach rund 45,6 Monaten',
+          'cD': 'nach rund 4 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 6,
+          'S': '6.000',
+          'G': "120\\,000",
+          'c': '149',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 + 200 \\cdot t$",
+          'a1C': "$N(t) = 800 \\cdot e^{0{,}25 t}$",
+          'a1D': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a2A': 'rund 3.052 Kunden; nach rund 9 Monaten',
+          'a2B': 'rund 2.000 Kunden; nach rund 9 Monaten',
+          'a2C': 'rund 3.052 Kunden; nach rund 26 Monaten',
+          'a2D': 'rund 3.052 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 25 Monaten',
+          'cB': 'nach rund 5 Monaten',
+          'cC': 'nach rund 58,5 Monaten',
+          'cD': 'nach rund 12,5 Monaten',
+        }
+      - {
+          'N0': '1.200',
+          'p': 18,
+          't': 7,
+          'S': '8.000',
+          'G': "90\\,000",
+          'c': '74',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 1200 \\cdot 1{,}18^t$",
+          'a1B': "$N(t) = 1200 \\cdot 18^t$",
+          'a1C': "$N(t) = 1200 + 216 \\cdot t$",
+          'a1D': "$N(t) = 1200 \\cdot 0{,}18^t$",
+          'a2A': 'rund 3.823 Kunden; nach rund 11,5 Monaten',
+          'a2B': 'rund 3.823 Kunden; nach rund 5,6 Monaten',
+          'a2C': 'rund 2.712 Kunden; nach rund 11,5 Monaten',
+          'a2D': 'rund 3.823 Kunden; nach rund 0,7 Monaten',
+          'cA': 'nach rund 17,2 Monaten',
+          'cB': 'nach rund 45,6 Monaten',
+          'cC': 'nach rund 3 Monaten',
+          'cD': 'nach rund 8,6 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 9,
+          'S': '6.000',
+          'G': "200\\,000",
+          'c': '199',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 + 200 \\cdot t$",
+          'a1C': "$N(t) = 1000 \\cdot 20^t$",
+          'a1D': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a2A': 'rund 5.160 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 5.160 Kunden; nach rund 25 Monaten',
+          'a2C': 'rund 5.160 Kunden; nach rund 5 Monaten',
+          'a2D': 'rund 2.800 Kunden; nach rund 9,8 Monaten',
+          'cA': 'nach rund 35,3 Monaten',
+          'cB': 'nach rund 13,3 Monaten',
+          'cC': 'nach rund 6,7 Monaten',
+          'cD': 'nach rund 17,6 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 5,
+          'S': '8.000',
+          'G': "90\\,000",
+          'c': '89',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 20^t$",
+          'a1C': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1D': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a2A': 'rund 2.488 Kunden; nach rund 11,4 Monaten',
+          'a2B': 'rund 2.000 Kunden; nach rund 11,4 Monaten',
+          'a2C': 'rund 2.488 Kunden; nach rund 35 Monaten',
+          'a2D': 'rund 2.488 Kunden; nach rund 0,7 Monaten',
+          'cA': 'nach rund 18 Monaten',
+          'cB': 'nach rund 45,6 Monaten',
+          'cC': 'nach rund 9 Monaten',
+          'cD': 'nach rund 3,6 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 5,
+          'S': '8.000',
+          'G': "90\\,000",
+          'c': '111{,}5',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 + 200 \\cdot t$",
+          'a1C': "$N(t) = 800 \\cdot 25^t$",
+          'a1D': "$N(t) = 800 \\cdot e^{0{,}25 t}$",
+          'a2A': 'rund 2.441 Kunden; nach rund 10,3 Monaten',
+          'a2B': 'rund 2.441 Kunden; nach rund 0,7 Monaten',
+          'a2C': 'rund 2.441 Kunden; nach rund 8 Monaten',
+          'a2D': 'rund 1.800 Kunden; nach rund 10,3 Monaten',
+          'cA': 'nach rund 18,9 Monaten',
+          'cB': 'nach rund 4,5 Monaten',
+          'cC': 'nach rund 4 Monaten',
+          'cD': 'nach rund 9,4 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 6,
+          'S': '8.000',
+          'G': "120\\,000",
+          'c': '79',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 \\cdot 0{,}15^t$",
+          'a1C': "$N(t) = 1500 + 225 \\cdot t$",
+          'a1D': "$N(t) = 1500 \\cdot 15^t$",
+          'a2A': 'rund 3.470 Kunden; nach rund 12 Monaten',
+          'a2B': 'rund 2.850 Kunden; nach rund 12 Monaten',
+          'a2C': 'rund 3.470 Kunden; nach rund 28,9 Monaten',
+          'a2D': 'rund 3.470 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 21,8 Monaten',
+          'cB': 'nach rund 5 Monaten',
+          'cC': 'nach rund 10,9 Monaten',
+          'cD': 'nach rund 58,5 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 6,
+          'S': '6.000',
+          'G': "200\\,000",
+          'c': '399',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 \\cdot 30^t$",
+          'a1C': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a1D': "$N(t) = 500 + 150 \\cdot t$",
+          'a2A': 'rund 2.413 Kunden; nach rund 9,5 Monaten',
+          'a2B': 'rund 2.413 Kunden; nach rund 0,7 Monaten',
+          'a2C': 'rund 2.413 Kunden; nach rund 36,7 Monaten',
+          'a2D': 'rund 1.400 Kunden; nach rund 9,5 Monaten',
+          'cA': 'nach rund 39,9 Monaten',
+          'cB': 'nach rund 81,4 Monaten',
+          'cC': 'nach rund 20 Monaten',
+          'cD': 'nach rund 6,7 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 6,
+          'S': '6.000',
+          'G': "120\\,000",
+          'c': '119',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 + 200 \\cdot t$",
+          'a1C': "$N(t) = 1000 \\cdot 20^t$",
+          'a1D': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a2A': 'rund 2.986 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 2.986 Kunden; nach rund 0,6 Monaten',
+          'a2C': 'rund 2.986 Kunden; nach rund 25 Monaten',
+          'a2D': 'rund 2.200 Kunden; nach rund 9,8 Monaten',
+          'cA': 'nach rund 23,9 Monaten',
+          'cB': 'nach rund 6 Monaten',
+          'cC': 'nach rund 11,9 Monaten',
+          'cD': 'nach rund 58,5 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 6,
+          'S': '6.000',
+          'G': "200\\,000",
+          'c': '199',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 20^t$",
+          'a1C': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1D': "$N(t) = 1000 + 200 \\cdot t$",
+          'a2A': 'rund 2.986 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 2.986 Kunden; nach rund 0,6 Monaten',
+          'a2C': 'rund 2.986 Kunden; nach rund 5 Monaten',
+          'a2D': 'rund 2.200 Kunden; nach rund 9,8 Monaten',
+          'cA': 'nach rund 35,3 Monaten',
+          'cB': 'nach rund 6,7 Monaten',
+          'cC': 'nach rund 81,4 Monaten',
+          'cD': 'nach rund 13,3 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 6,
+          'S': '6.000',
+          'G': "90\\,000",
+          'c': '111{,}5',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a1C': "$N(t) = 800 \\cdot 25^t$",
+          'a1D': "$N(t) = 800 + 200 \\cdot t$",
+          'a2A': 'rund 3.052 Kunden; nach rund 9 Monaten',
+          'a2B': 'rund 3.052 Kunden; nach rund 26 Monaten',
+          'a2C': 'rund 3.052 Kunden; nach rund 6 Monaten',
+          'a2D': 'rund 2.000 Kunden; nach rund 9 Monaten',
+          'cA': 'nach rund 18,9 Monaten',
+          'cB': 'nach rund 4,5 Monaten',
+          'cC': 'nach rund 9,4 Monaten',
+          'cD': 'nach rund 45,6 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 7,
+          'S': '10.000',
+          'G': "150\\,000",
+          'c': '186{,}5',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 \\cdot e^{0{,}25 t}$",
+          'a1C': "$N(t) = 800 \\cdot 25^t$",
+          'a1D': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a2A': 'rund 3.815 Kunden; nach rund 11,3 Monaten',
+          'a2B': 'rund 3.815 Kunden; nach rund 46 Monaten',
+          'a2C': 'rund 3.815 Kunden; nach rund 0,8 Monaten',
+          'a2D': 'rund 2.200 Kunden; nach rund 11,3 Monaten',
+          'cA': 'nach rund 29 Monaten',
+          'cB': 'nach rund 66,2 Monaten',
+          'cC': 'nach rund 10,4 Monaten',
+          'cD': 'nach rund 14,5 Monaten',
+        }
+      - {
+          'N0': '1.200',
+          'p': 18,
+          't': 9,
+          'S': '8.000',
+          'G': "200\\,000",
+          'c': '165{,}7',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1200 \\cdot 1{,}18^t$",
+          'a1B': "$N(t) = 1200 \\cdot 0{,}18^t$",
+          'a1C': "$N(t) = 1200 \\cdot e^{0{,}18 t}$",
+          'a1D': "$N(t) = 1200 \\cdot 18^t$",
+          'a2A': 'rund 5.323 Kunden; nach rund 11,5 Monaten',
+          'a2B': 'rund 5.323 Kunden; nach rund 31,5 Monaten',
+          'a2C': 'rund 3.144 Kunden; nach rund 11,5 Monaten',
+          'a2D': 'rund 5.323 Kunden; nach rund 5,6 Monaten',
+          'cA': 'nach rund 34,1 Monaten',
+          'cB': 'nach rund 6,7 Monaten',
+          'cC': 'nach rund 17 Monaten',
+          'cD': 'nach rund 11 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 9,
+          'S': '10.000',
+          'G': "90\\,000",
+          'c': '179',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 \\cdot 30^t$",
+          'a1C': "$N(t) = 500 \\cdot 0{,}3^t$",
+          'a1D': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a2A': 'rund 5.302 Kunden; nach rund 11,4 Monaten',
+          'a2B': 'rund 5.302 Kunden; nach rund 0,9 Monaten',
+          'a2C': 'rund 1.850 Kunden; nach rund 11,4 Monaten',
+          'a2D': 'rund 5.302 Kunden; nach rund 63,3 Monaten',
+          'cA': 'nach rund 20,7 Monaten',
+          'cB': 'nach rund 10,4 Monaten',
+          'cC': 'nach rund 7,2 Monaten',
+          'cD': 'nach rund 4 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 5,
+          'S': '10.000',
+          'G': "200\\,000",
+          'c': '249',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a1C': "$N(t) = 800 + 200 \\cdot t$",
+          'a1D': "$N(t) = 800 \\cdot e^{0{,}25 t}$",
+          'a2A': 'rund 2.441 Kunden; nach rund 11,3 Monaten',
+          'a2B': 'rund 1.800 Kunden; nach rund 11,3 Monaten',
+          'a2C': 'rund 2.441 Kunden; nach rund 0,8 Monaten',
+          'a2D': 'rund 2.441 Kunden; nach rund 46 Monaten',
+          'cA': 'nach rund 36,8 Monaten',
+          'cB': 'nach rund 81,4 Monaten',
+          'cC': 'nach rund 16,6 Monaten',
+          'cD': 'nach rund 18,4 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 7,
+          'S': '6.000',
+          'G': "150\\,000",
+          'c': '149',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1C': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N(t) = 1000 \\cdot 20^t$",
+          'a2A': 'rund 3.583 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 2.400 Kunden; nach rund 9,8 Monaten',
+          'a2C': 'rund 3.583 Kunden; nach rund 25 Monaten',
+          'a2D': 'rund 3.583 Kunden; nach rund 0,6 Monaten',
+          'cA': 'nach rund 27,8 Monaten',
+          'cB': 'nach rund 8,3 Monaten',
+          'cC': 'nach rund 66,2 Monaten',
+          'cD': 'nach rund 13,9 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 7,
+          'S': '6.000',
+          'G': "90\\,000",
+          'c': '179',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 \\cdot 0{,}3^t$",
+          'a1C': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a1D': "$N(t) = 500 \\cdot 30^t$",
+          'a2A': 'rund 3.137 Kunden; nach rund 9,5 Monaten',
+          'a2B': 'rund 1.550 Kunden; nach rund 9,5 Monaten',
+          'a2C': 'rund 3.137 Kunden; nach rund 9,2 Monaten',
+          'a2D': 'rund 3.137 Kunden; nach rund 0,7 Monaten',
+          'cA': 'nach rund 20,7 Monaten',
+          'cB': 'nach rund 7,2 Monaten',
+          'cC': 'nach rund 10,4 Monaten',
+          'cD': 'nach rund 4 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 5,
+          'S': '6.000',
+          'G': "90\\,000",
+          'c': '179',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 + 150 \\cdot t$",
+          'a1C': "$N(t) = 500 \\cdot 30^t$",
+          'a1D': "$N(t) = 500 \\cdot 0{,}3^t$",
+          'a2A': 'rund 1.856 Kunden; nach rund 9,5 Monaten',
+          'a2B': 'rund 1.856 Kunden; nach rund 0,7 Monaten',
+          'a2C': 'rund 1.856 Kunden; nach rund 9,2 Monaten',
+          'a2D': 'rund 1.856 Kunden; nach rund 36,7 Monaten',
+          'cA': 'nach rund 20,7 Monaten',
+          'cB': 'nach rund 4 Monaten',
+          'cC': 'nach rund 45,6 Monaten',
+          'cD': 'nach rund 7,2 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 7,
+          'S': '6.000',
+          'G': "200\\,000",
+          'c': '132{,}3',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 \\cdot 15^t$",
+          'a1C': "$N(t) = 1500 \\cdot e^{0{,}15 t}$",
+          'a1D': "$N(t) = 1500 + 225 \\cdot t$",
+          'a2A': 'rund 3.990 Kunden; nach rund 9,9 Monaten',
+          'a2B': 'rund 3.075 Kunden; nach rund 9,9 Monaten',
+          'a2C': 'rund 3.990 Kunden; nach rund 0,5 Monaten',
+          'a2D': 'rund 3.990 Kunden; nach rund 3,5 Monaten',
+          'cA': 'nach rund 32,6 Monaten',
+          'cB': 'nach rund 16,3 Monaten',
+          'cC': 'nach rund 6,7 Monaten',
+          'cD': 'nach rund 81,4 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 6,
+          'S': '6.000',
+          'G': "150\\,000",
+          'c': '99',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 \\cdot 0{,}15^t$",
+          'a1C': "$N(t) = 1500 + 225 \\cdot t$",
+          'a1D': "$N(t) = 1500 \\cdot e^{0{,}15 t}$",
+          'a2A': 'rund 3.470 Kunden; nach rund 9,9 Monaten',
+          'a2B': 'rund 3.470 Kunden; nach rund 0,5 Monaten',
+          'a2C': 'rund 3.470 Kunden; nach rund 20 Monaten',
+          'a2D': 'rund 2.850 Kunden; nach rund 9,9 Monaten',
+          'cA': 'nach rund 25,5 Monaten',
+          'cB': 'nach rund 5,5 Monaten',
+          'cC': 'nach rund 5,6 Monaten',
+          'cD': 'nach rund 66,2 Monaten',
+        }
+      - {
+          'N0': '1.200',
+          'p': 18,
+          't': 9,
+          'S': '8.000',
+          'G': "150\\,000",
+          'c': '124',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1200 \\cdot 1{,}18^t$",
+          'a1B': "$N(t) = 1200 + 216 \\cdot t$",
+          'a1C': "$N(t) = 1200 \\cdot 18^t$",
+          'a1D': "$N(t) = 1200 \\cdot 0{,}18^t$",
+          'a2A': 'rund 5.323 Kunden; nach rund 11,5 Monaten',
+          'a2B': 'rund 5.323 Kunden; nach rund 31,5 Monaten',
+          'a2C': 'rund 5.323 Kunden; nach rund 0,7 Monaten',
+          'a2D': 'rund 5.323 Kunden; nach rund 5,6 Monaten',
+          'cA': 'nach rund 26,8 Monaten',
+          'cB': 'nach rund 13,4 Monaten',
+          'cC': 'nach rund 6,9 Monaten',
+          'cD': 'nach rund 66,2 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 9,
+          'S': '8.000',
+          'G': "120\\,000",
+          'c': '239',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 + 150 \\cdot t$",
+          'a1C': "$N(t) = 500 \\cdot 30^t$",
+          'a1D': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a2A': 'rund 5.302 Kunden; nach rund 10,6 Monaten',
+          'a2B': 'rund 5.302 Kunden; nach rund 0,8 Monaten',
+          'a2C': 'rund 1.850 Kunden; nach rund 10,6 Monaten',
+          'a2D': 'rund 5.302 Kunden; nach rund 50 Monaten',
+          'cA': 'nach rund 27,4 Monaten',
+          'cB': 'nach rund 13,7 Monaten',
+          'cC': 'nach rund 58,5 Monaten',
+          'cD': 'nach rund 5 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 7,
+          'S': '8.000',
+          'G': "150\\,000",
+          'c': '149',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 20^t$",
+          'a1C': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a2A': 'rund 3.583 Kunden; nach rund 11,4 Monaten',
+          'a2B': 'rund 3.583 Kunden; nach rund 6,7 Monaten',
+          'a2C': 'rund 3.583 Kunden; nach rund 35 Monaten',
+          'a2D': 'rund 3.583 Kunden; nach rund 0,7 Monaten',
+          'cA': 'nach rund 27,8 Monaten',
+          'cB': 'nach rund 5,6 Monaten',
+          'cC': 'nach rund 13,9 Monaten',
+          'cD': 'nach rund 8,3 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 6,
+          'S': '6.000',
+          'G': "90\\,000",
+          'c': '89',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1C': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N(t) = 1000 \\cdot 20^t$",
+          'a2A': 'rund 2.986 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 2.200 Kunden; nach rund 9,8 Monaten',
+          'a2C': 'rund 2.986 Kunden; nach rund 5 Monaten',
+          'a2D': 'rund 2.986 Kunden; nach rund 25 Monaten',
+          'cA': 'nach rund 18 Monaten',
+          'cB': 'nach rund 3,6 Monaten',
+          'cC': 'nach rund 4 Monaten',
+          'cD': 'nach rund 45,6 Monaten',
+        }
+      - {
+          'N0': '1.500',
+          'p': 15,
+          't': 6,
+          'S': '6.000',
+          'G': "90\\,000",
+          'c': '59',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 1500 \\cdot 1{,}15^t$",
+          'a1B': "$N(t) = 1500 + 225 \\cdot t$",
+          'a1C': "$N(t) = 1500 \\cdot 15^t$",
+          'a1D': "$N(t) = 1500 \\cdot 0{,}15^t$",
+          'a2A': 'rund 3.470 Kunden; nach rund 9,9 Monaten',
+          'a2B': 'rund 3.470 Kunden; nach rund 20 Monaten',
+          'a2C': 'rund 2.850 Kunden; nach rund 9,9 Monaten',
+          'a2D': 'rund 3.470 Kunden; nach rund 0,5 Monaten',
+          'cA': 'nach rund 16,3 Monaten',
+          'cB': 'nach rund 4 Monaten',
+          'cC': 'nach rund 45,6 Monaten',
+          'cD': 'nach rund 2,4 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 5,
+          'S': '10.000',
+          'G': "90\\,000",
+          'c': '111{,}5',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 + 200 \\cdot t$",
+          'a1C': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a1D': "$N(t) = 800 \\cdot 25^t$",
+          'a2A': 'rund 2.441 Kunden; nach rund 11,3 Monaten',
+          'a2B': 'rund 1.800 Kunden; nach rund 11,3 Monaten',
+          'a2C': 'rund 2.441 Kunden; nach rund 0,8 Monaten',
+          'a2D': 'rund 2.441 Kunden; nach rund 10 Monaten',
+          'cA': 'nach rund 18,9 Monaten',
+          'cB': 'nach rund 9,4 Monaten',
+          'cC': 'nach rund 4 Monaten',
+          'cD': 'nach rund 45,6 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 7,
+          'S': '6.000',
+          'G': "120\\,000",
+          'c': '119',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1C': "$N(t) = 1000 + 200 \\cdot t$",
+          'a1D': "$N(t) = 1000 \\cdot 20^t$",
+          'a2A': 'rund 3.583 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 3.583 Kunden; nach rund 0,6 Monaten',
+          'a2C': 'rund 3.583 Kunden; nach rund 5 Monaten',
+          'a2D': 'rund 3.583 Kunden; nach rund 25 Monaten',
+          'cA': 'nach rund 23,9 Monaten',
+          'cB': 'nach rund 6 Monaten',
+          'cC': 'nach rund 11,9 Monaten',
+          'cD': 'nach rund 5 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 6,
+          'S': '10.000',
+          'G': "120\\,000",
+          'c': '239',
+          'lam': '0{,}2',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 \\cdot e^{0{,}3 t}$",
+          'a1C': "$N(t) = 500 + 150 \\cdot t$",
+          'a1D': "$N(t) = 500 \\cdot 0{,}3^t$",
+          'a2A': 'rund 2.413 Kunden; nach rund 11,4 Monaten',
+          'a2B': 'rund 2.413 Kunden; nach rund 63,3 Monaten',
+          'a2C': 'rund 2.413 Kunden; nach rund 15,4 Monaten',
+          'a2D': 'rund 1.400 Kunden; nach rund 11,4 Monaten',
+          'cA': 'nach rund 27,4 Monaten',
+          'cB': 'nach rund 11,9 Monaten',
+          'cC': 'nach rund 58,5 Monaten',
+          'cD': 'nach rund 5 Monaten',
+        }
+      - {
+          'N0': '500',
+          'p': 30,
+          't': 7,
+          'S': '6.000',
+          'G': "150\\,000",
+          'c': '299',
+          'lam': '0{,}18',
+          'a1A': "$N(t) = 500 \\cdot 1{,}3^t$",
+          'a1B': "$N(t) = 500 + 150 \\cdot t$",
+          'a1C': "$N(t) = 500 \\cdot 0{,}3^t$",
+          'a1D': "$N(t) = 500 \\cdot 30^t$",
+          'a2A': 'rund 3.137 Kunden; nach rund 9,5 Monaten',
+          'a2B': 'rund 3.137 Kunden; nach rund 0,7 Monaten',
+          'a2C': 'rund 3.137 Kunden; nach rund 36,7 Monaten',
+          'a2D': 'rund 3.137 Kunden; nach rund 9,2 Monaten',
+          'cA': 'nach rund 31,7 Monaten',
+          'cB': 'nach rund 5,6 Monaten',
+          'cC': 'nach rund 15,8 Monaten',
+          'cD': 'nach rund 16,6 Monaten',
+        }
+      - {
+          'N0': '800',
+          'p': 25,
+          't': 9,
+          'S': '10.000',
+          'G': "90\\,000",
+          'c': '111{,}5',
+          'lam': '0{,}25',
+          'a1A': "$N(t) = 800 \\cdot 1{,}25^t$",
+          'a1B': "$N(t) = 800 \\cdot 0{,}25^t$",
+          'a1C': "$N(t) = 800 + 200 \\cdot t$",
+          'a1D': "$N(t) = 800 \\cdot 25^t$",
+          'a2A': 'rund 5.960 Kunden; nach rund 11,3 Monaten',
+          'a2B': 'rund 2.600 Kunden; nach rund 11,3 Monaten',
+          'a2C': 'rund 5.960 Kunden; nach rund 10 Monaten',
+          'a2D': 'rund 5.960 Kunden; nach rund 46 Monaten',
+          'cA': 'nach rund 18,9 Monaten',
+          'cB': 'nach rund 4,5 Monaten',
+          'cC': 'nach rund 9,4 Monaten',
+          'cD': 'nach rund 45,6 Monaten',
+        }
+      - {
+          'N0': '1.000',
+          'p': 20,
+          't': 7,
+          'S': '6.000',
+          'G': "200\\,000",
+          'c': '199',
+          'lam': '0{,}15',
+          'a1A': "$N(t) = 1000 \\cdot 1{,}2^t$",
+          'a1B': "$N(t) = 1000 \\cdot e^{0{,}2 t}$",
+          'a1C': "$N(t) = 1000 \\cdot 0{,}2^t$",
+          'a1D': "$N(t) = 1000 \\cdot 20^t$",
+          'a2A': 'rund 3.583 Kunden; nach rund 9,8 Monaten',
+          'a2B': 'rund 3.583 Kunden; nach rund 5 Monaten',
+          'a2C': 'rund 3.583 Kunden; nach rund 25 Monaten',
+          'a2D': 'rund 2.400 Kunden; nach rund 9,8 Monaten',
+          'cA': 'nach rund 35,3 Monaten',
+          'cB': 'nach rund 6,7 Monaten',
+          'cC': 'nach rund 13,3 Monaten',
+          'cD': 'nach rund 81,4 Monaten',
+        }
+context: |-
+  Ein Fernsehsender bringt einen Streaming-Dienst für Filme auf den Markt. $t$ … Zeit nach der Markteinführung in Monaten. Bei der Markteinführung nutzen [[o.N0]] Kunden das Angebot; im 1. Jahr steigt die Anzahl pro Monat um etwa [[o.p]] % bezogen auf den Vormonat.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+      - B-HTL 4.1
+      - B-BAFEP 3.3
+      - A3 3.3
+    prompt: |-
+      Welche Funktion $N$ beschreibt die Anzahl der Kunden in Abhängigkeit von $t$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Wachstumsfaktor $1 + \frac{p}{100}$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+      - B-HTL 4.1
+      - A3 3.3
+    prompt: |-
+      Wie viele Kunden gibt es gemäß diesem Modell für $t = [[o.t]]$, und wann übersteigt die Anzahl erstmals [[o.S]]?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$N(t) = [[o.S]]$ mit Logarithmus lösen'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c
+    label: c
+    competences:
+      - B-HAK 3.5
+      - B-HTL 4.1
+      - A4 4.4
+    prompt: |-
+      Langfristig wird die Anzahl durch $f(t) = \dfrac{[[o.G]]}{1 + [[o.c]] \cdot e^{-[[o.lam]] \cdot t}}$ beschrieben. Zu welchem Zeitpunkt wächst die Anzahl der Kunden am stärksten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.cA]]' }
+        - { id: B, text: '[[o.cB]]' }
+        - { id: C, text: '[[o.cC]]' }
+        - { id: D, text: '[[o.cD]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Wendestelle der logistischen Funktion: $f(t) = \frac{G}{2}$'
+    solution: |-
+      [[o.cA]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HAK), Wintertermin 2020, Aufgabe 6 „Streaming“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

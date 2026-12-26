@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 118, grafikgebunden 39, im-srdp-pool 380, offen 203, übernommen 1013
+**Gesamt:** 1753 Einträge – dublette 122, grafikgebunden 38, im-srdp-pool 380, offen 196, übernommen 1017
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 210        | 65       | 5            | 203   |
+| BHS    | B    | 485    | 214        | 69       | 5            | 196   |
 
 ## BHS – Herbsttermin 2026
 
@@ -405,11 +405,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Niederschlagsmessung → `am-bhs-a-niederschlagsmessung-boxplot-prozent-stueckweise`
 - [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Torre de Collserola (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sauna (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
-- [ ] Teil B · BAFEP 6 · Streaming
-- [ ] Teil B · HAK 6 · Streaming
-- [ ] Teil B · HUM 6 · Streaming
-- [ ] Teil B · HTL 6 · Streaming
-- [ ] Teil B · BAFEP 7 · Handball
+- [=] Teil B · BAFEP 6 · Streaming → `am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch`
+- [x] Teil B · HAK 6 · Streaming → `am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch`
+- [=] Teil B · HUM 6 · Streaming → `am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch`
+- [=] Teil B · HTL 6 · Streaming → `am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch`
+- [x] Teil B · BAFEP 7 · Handball → `am-bhs-b-handball-renovierungskosten-torraum-flaeche`
 - [ ] Teil B · HAK 7 · Wohnanlage
 - [ ] Teil B · HUM 7 · Wohnanlage
 - [x] Teil B · HTL 7 · Zirbenkugel-Wassergefäße → `am-bhs-b-zirbenkugel-gefaess-volumen`
@@ -438,9 +438,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 7 · Obsthändler → `am-bhs-b-obsthaendler-semesterraten-bestandsmenge`
 - [x] Teil B · HTL 7 · Wagenheber → `am-bhs-b-wagenheber-sinussatz-kraftvektoren`
 - [x] Teil B · BAFEP 8 · Fitnessgymnastik → `am-bhs-b-fitnessgymnastik-prozentsaetze-fitnessband-cosinussatz-vektor`
-- [ ] Teil B · HAK 8 · Produktion von CD-Rohlingen und DVD-Rohlingen
-- [g] Teil B · HUM 8 · Produktion von CD-Rohlingen und DVD-Rohlingen (Ablesen und Einzeichnen in Kosten-, Gewinn- und Erlösgraphen)
-- [ ] Teil B · HTL 8 · Grundstück am See
+- [x] Teil B · HAK 8 · Produktion von CD-Rohlingen und DVD-Rohlingen → `am-bhs-b-dvd-rohlinge-saettigungsmenge-grenzerloes-preisfunktion`
+- [=] Teil B · HUM 8 · Produktion von CD-Rohlingen und DVD-Rohlingen → `am-bhs-b-dvd-rohlinge-saettigungsmenge-grenzerloes-preisfunktion` (Ablesen und Einzeichnen in Kosten-, Gewinn- und Erlösgraphen)
+- [x] Teil B · HTL 8 · Grundstück am See → `am-bhs-b-grundstueck-see-flaeche-teilung-umfang-grunderwerbsteuer`
 - [x] Teil B · HTL 8 · Elektromagnetische Strahlung → `am-bhs-b-em-strahlung-dgl-kreuzprodukt`
 - [x] Teil B · HTL 9 · Obstfliegenfalle → `am-bhs-b-obstfliegenfalle-volumen-polynom`
 
