@@ -1,0 +1,972 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-sinkende-kugeln-monotonie-beschleunigung-weg-integral
+version: 1
+status: review
+title: 'Sinkende Kugeln: Monotonie, Beschleunigung im Graphen und zurückgelegter Weg als Integral'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2017-pt1
+  - teil b
+  - exponentialfunktion
+  - ableitung
+  - monotonie
+  - integral
+  - weg-zeit
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Änderungsmaße
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Integralrechnung
+  - Bewegungsaufgaben
+parameters:
+  o:
+    pick:
+      - {
+          'tau': '0{,}3',
+          'T': '2',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 5 m',
+          'c1B': 'rund 0,88 m',
+          'c1C': 'rund 19,62 m',
+          'c1D': 'rund 2,94 m',
+          'c2A': "$t_1 \\approx 4{,}38$ s",
+          'c2B': "$t_1 \\approx 4{,}68$ s",
+          'c2C': "$t_1 \\approx 1{,}56$ s",
+          'c2D': "$t_1 \\approx 4{,}08$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 3,02 m',
+          'c1B': 'rund 4,77 m',
+          'c1C': 'rund 2,86 m',
+          'c1D': 'rund 5,89 m',
+          'c2A': "$t_1 \\approx 2{,}29$ s",
+          'c2B': "$t_1 \\approx 2{,}89$ s",
+          'c2C': "$t_1 \\approx 1{,}43$ s",
+          'c2D': "$t_1 \\approx 1{,}7$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '1',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 2,48 m',
+          'c1B': 'rund 1,44 m',
+          'c1C': 'rund 3,92 m',
+          'c1D': 'rund 3,6 m',
+          'c2A': "$t_1 \\approx 3{,}46$ s",
+          'c2B': "$t_1 \\approx 3{,}86$ s",
+          'c2C': "$t_1 \\approx 1{,}56$ s",
+          'c2D': "$t_1 \\approx 3{,}06$ s",
+        }
+      - {
+          'tau': '0{,}25',
+          'T': '2',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 4,29 m',
+          'c1B': 'rund 4,91 m',
+          'c1C': 'rund 2,45 m',
+          'c1D': 'rund 0,61 m',
+          'c2A': "$t_1 \\approx 5{,}14$ s",
+          'c2B': "$t_1 \\approx 4{,}89$ s",
+          'c2C': "$t_1 \\approx 1{,}56$ s",
+          'c2D': "$t_1 \\approx 5{,}39$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '2',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aC': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 8,37 m',
+          'c1B': 'rund 19,62 m',
+          'c1C': 'rund 5,68 m',
+          'c1D': 'rund 3,41 m',
+          'c2A': "$t_1 \\approx 2{,}63$ s",
+          'c2B': "$t_1 \\approx 1{,}56$ s",
+          'c2C': "$t_1 \\approx 2{,}04$ s",
+          'c2D': "$t_1 \\approx 2{,}03$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '2',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 8,37 m',
+          'c1B': 'rund 19,62 m',
+          'c1C': 'rund 11,77 m',
+          'c1D': 'rund 3,41 m',
+          'c2A': "$t_1 \\approx 1{,}94$ s",
+          'c2B': "$t_1 \\approx 1{,}36$ s",
+          'c2C': "$t_1 \\approx 2{,}54$ s",
+          'c2D': "$t_1 \\approx 1{,}28$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 2,09 m',
+          'c1B': 'rund 0,85 m',
+          'c1C': 'rund 2,84 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 4{,}38$ s",
+          'c2B': "$t_1 \\approx 1{,}56$ s",
+          'c2C': "$t_1 \\approx 4{,}68$ s",
+          'c2D': "$t_1 \\approx 4{,}08$ s",
+        }
+      - {
+          'tau': '0{,}2',
+          'T': '1',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 1,57 m',
+          'c1B': 'rund 1,95 m',
+          'c1C': 'rund 1,96 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 4{,}28$ s",
+          'c2B': "$t_1 \\approx 4{,}08$ s",
+          'c2C': "$t_1 \\approx 4{,}48$ s",
+          'c2D': "$t_1 \\approx 1{,}28$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '2',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 6,29 m',
+          'c1B': 'rund 3,9 m',
+          'c1C': 'rund 1,56 m',
+          'c1D': 'rund 19,62 m',
+          'c2A': "$t_1 \\approx 1{,}67$ s",
+          'c2B': "$t_1 \\approx 1{,}27$ s",
+          'c2C': "$t_1 \\approx 1{,}01$ s",
+          'c2D': "$t_1 \\approx 2{,}07$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 3,02 m',
+          'c1B': 'rund 4,91 m',
+          'c1C': 'rund 2,86 m',
+          'c1D': 'rund 5,89 m',
+          'c2A': "$t_1 \\approx 2{,}63$ s",
+          'c2B': "$t_1 \\approx 1{,}56$ s",
+          'c2C': "$t_1 \\approx 2{,}04$ s",
+          'c2D': "$t_1 \\approx 3{,}23$ s",
+        }
+      - {
+          'tau': '0{,}25',
+          'T': '2',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 4,29 m',
+          'c1B': 'rund 2,45 m',
+          'c1C': 'rund 19,62 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 2{,}29$ s",
+          'c2B': "$t_1 \\approx 2{,}54$ s",
+          'c2C': "$t_1 \\approx 2{,}04$ s",
+          'c2D': "$t_1 \\approx 1{,}01$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '2',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 5 m',
+          'c1B': 'rund 0,88 m',
+          'c1C': 'rund 2,94 m',
+          'c1D': 'rund 19,62 m',
+          'c2A': "$t_1 \\approx 2$ s",
+          'c2B': "$t_1 \\approx 1{,}01$ s",
+          'c2C': "$t_1 \\approx 1{,}7$ s",
+          'c2D': "$t_1 \\approx 2{,}3$ s",
+        }
+      - {
+          'tau': '0{,}2',
+          'T': '2',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 3,53 m',
+          'c1B': 'rund 3,92 m',
+          'c1C': 'rund 0,39 m',
+          'c1D': 'rund 1,96 m',
+          'c2A': "$t_1 \\approx 4{,}28$ s",
+          'c2B': "$t_1 \\approx 4{,}08$ s",
+          'c2C': "$t_1 \\approx 1{,}28$ s",
+          'c2D': "$t_1 \\approx 4{,}48$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '1',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 2,48 m',
+          'c1B': 'rund 3,6 m',
+          'c1C': 'rund 1,44 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 2{,}44$ s",
+          'c2B': "$t_1 \\approx 2{,}04$ s",
+          'c2C': "$t_1 \\approx 2{,}84$ s",
+          'c2D': "$t_1 \\approx 1{,}28$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1,5',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 5,59 m',
+          'c1B': 'rund 5,4 m',
+          'c1C': 'rund 8,83 m',
+          'c1D': 'rund 3,24 m',
+          'c2A': "$t_1 \\approx 2{,}63$ s",
+          'c2B': "$t_1 \\approx 3{,}23$ s",
+          'c2C': "$t_1 \\approx 1{,}56$ s",
+          'c2D': "$t_1 \\approx 2{,}04$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1,5',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 3,54 m',
+          'c1B': 'rund 11,04 m',
+          'c1C': 'rund 2,92 m',
+          'c1D': 'rund 4,41 m',
+          'c2A': "$t_1 \\approx 3{,}02$ s",
+          'c2B': "$t_1 \\approx 1{,}28$ s",
+          'c2C': "$t_1 \\approx 2{,}72$ s",
+          'c2D': "$t_1 \\approx 3{,}32$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 2,09 m',
+          'c1B': 'rund 4,91 m',
+          'c1C': 'rund 0,85 m',
+          'c1D': 'rund 2,94 m',
+          'c2A': "$t_1 \\approx 3{,}02$ s",
+          'c2B': "$t_1 \\approx 2{,}72$ s",
+          'c2C': "$t_1 \\approx 1{,}28$ s",
+          'c2D': "$t_1 \\approx 3{,}32$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '2',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 6,29 m',
+          'c1B': 'rund 7,85 m',
+          'c1C': 'rund 1,56 m',
+          'c1D': 'rund 19,62 m',
+          'c2A': "$t_1 \\approx 2{,}95$ s",
+          'c2B': "$t_1 \\approx 2{,}55$ s",
+          'c2C': "$t_1 \\approx 1{,}43$ s",
+          'c2D': "$t_1 \\approx 3{,}35$ s",
+        }
+      - {
+          'tau': '0{,}2',
+          'T': '1,5',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 2,55 m',
+          'c1B': 'rund 0,39 m',
+          'c1C': 'rund 2,94 m',
+          'c1D': 'rund 1,96 m',
+          'c2A': "$t_1 \\approx 2{,}75$ s",
+          'c2B': "$t_1 \\approx 2{,}55$ s",
+          'c2C': "$t_1 \\approx 2{,}95$ s",
+          'c2D': "$t_1 \\approx 1{,}01$ s",
+        }
+      - {
+          'tau': '0{,}5',
+          'T': '2',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 7,4 m',
+          'c1B': 'rund 19,62 m',
+          'c1C': 'rund 4,82 m',
+          'c1D': 'rund 9,81 m',
+          'c2A': "$t_1 \\approx 2{,}95$ s",
+          'c2B': "$t_1 \\approx 3{,}45$ s",
+          'c2C': "$t_1 \\approx 1{,}56$ s",
+          'c2D': "$t_1 \\approx 2{,}45$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 2,09 m',
+          'c1B': 'rund 4,91 m',
+          'c1C': 'rund 0,85 m',
+          'c1D': 'rund 2,84 m',
+          'c2A': "$t_1 \\approx 2$ s",
+          'c2B': "$t_1 \\approx 1{,}01$ s",
+          'c2C': "$t_1 \\approx 1{,}7$ s",
+          'c2D': "$t_1 \\approx 2{,}3$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1,5',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 3,54 m',
+          'c1B': 'rund 11,04 m',
+          'c1C': 'rund 4,41 m',
+          'c1D': 'rund 0,88 m',
+          'c2A': "$t_1 \\approx 3{,}7$ s",
+          'c2B': "$t_1 \\approx 1{,}43$ s",
+          'c2C': "$t_1 \\approx 4$ s",
+          'c2D': "$t_1 \\approx 3{,}4$ s",
+        }
+      - {
+          'tau': '0{,}25',
+          'T': '1,5',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 3,07 m',
+          'c1B': 'rund 0,61 m',
+          'c1C': 'rund 3,68 m',
+          'c1D': 'rund 2,45 m',
+          'c2A': "$t_1 \\approx 3{,}51$ s",
+          'c2B': "$t_1 \\approx 3{,}76$ s",
+          'c2C': "$t_1 \\approx 1{,}28$ s",
+          'c2D': "$t_1 \\approx 3{,}26$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 2,09 m',
+          'c1B': 'rund 4,91 m',
+          'c1C': 'rund 2,94 m',
+          'c1D': 'rund 2,84 m',
+          'c2A': "$t_1 \\approx 3{,}7$ s",
+          'c2B': "$t_1 \\approx 3{,}4$ s",
+          'c2C': "$t_1 \\approx 4$ s",
+          'c2D': "$t_1 \\approx 1{,}43$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1,5',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 5,59 m',
+          'c1B': 'rund 11,04 m',
+          'c1C': 'rund 3,24 m',
+          'c1D': 'rund 5,4 m',
+          'c2A': "$t_1 \\approx 2{,}29$ s",
+          'c2B': "$t_1 \\approx 2{,}89$ s",
+          'c2C': "$t_1 \\approx 1{,}69$ s",
+          'c2D': "$t_1 \\approx 1{,}7$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '1',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 2,48 m',
+          'c1B': 'rund 1,44 m',
+          'c1C': 'rund 3,6 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 2{,}95$ s",
+          'c2B': "$t_1 \\approx 1{,}43$ s",
+          'c2C': "$t_1 \\approx 3{,}35$ s",
+          'c2D': "$t_1 \\approx 2{,}55$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1,5',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 5,59 m',
+          'c1B': 'rund 5,4 m',
+          'c1C': 'rund 3,24 m',
+          'c1D': 'rund 11,04 m',
+          'c2A': "$t_1 \\approx 1{,}39$ s",
+          'c2B': "$t_1 \\approx 0{,}85$ s",
+          'c2C': "$t_1 \\approx 0{,}79$ s",
+          'c2D': "$t_1 \\approx 1{,}99$ s",
+        }
+      - {
+          'tau': '0{,}5',
+          'T': '2',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 7,4 m',
+          'c1B': 'rund 19,62 m',
+          'c1C': 'rund 9,81 m',
+          'c1D': 'rund 2,41 m',
+          'c2A': "$t_1 \\approx 2{,}12$ s",
+          'c2B': "$t_1 \\approx 1{,}28$ s",
+          'c2C': "$t_1 \\approx 2{,}62$ s",
+          'c2D': "$t_1 \\approx 1{,}62$ s",
+        }
+      - {
+          'tau': '0{,}2',
+          'T': '1',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 1,57 m',
+          'c1B': 'rund 1,96 m',
+          'c1C': 'rund 4,91 m',
+          'c1D': 'rund 1,95 m',
+          'c2A': "$t_1 \\approx 6{,}32$ s",
+          'c2B': "$t_1 \\approx 1{,}56$ s",
+          'c2C': "$t_1 \\approx 6{,}52$ s",
+          'c2D': "$t_1 \\approx 6{,}12$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1,5',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 5,59 m',
+          'c1B': 'rund 11,04 m',
+          'c1C': 'rund 5,4 m',
+          'c1D': 'rund 8,83 m',
+          'c2A': "$t_1 \\approx 1{,}94$ s",
+          'c2B': "$t_1 \\approx 1{,}28$ s",
+          'c2C': "$t_1 \\approx 2{,}54$ s",
+          'c2D': "$t_1 \\approx 1{,}36$ s",
+        }
+      - {
+          'tau': '0{,}25',
+          'T': '1',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 1,85 m',
+          'c1B': 'rund 0,6 m',
+          'c1C': 'rund 2,41 m',
+          'c1D': 'rund 2,45 m',
+          'c2A': "$t_1 \\approx 5{,}14$ s",
+          'c2B': "$t_1 \\approx 5{,}39$ s",
+          'c2C': "$t_1 \\approx 4{,}89$ s",
+          'c2D': "$t_1 \\approx 1{,}56$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '2',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 8,37 m',
+          'c1B': 'rund 3,41 m',
+          'c1C': 'rund 11,77 m',
+          'c1D': 'rund 5,68 m',
+          'c2A': "$t_1 \\approx 1{,}39$ s",
+          'c2B': "$t_1 \\approx 0{,}85$ s",
+          'c2C': "$t_1 \\approx 1{,}01$ s",
+          'c2D': "$t_1 \\approx 0{,}79$ s",
+        }
+      - {
+          'tau': '0{,}5',
+          'T': '1,5',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 5,03 m',
+          'c1B': 'rund 7,36 m',
+          'c1C': 'rund 11,04 m',
+          'c1D': 'rund 4,66 m',
+          'c2A': "$t_1 \\approx 2{,}54$ s",
+          'c2B': "$t_1 \\approx 1{,}43$ s",
+          'c2C': "$t_1 \\approx 2{,}04$ s",
+          'c2D': "$t_1 \\approx 3{,}04$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '2',
+          'S': 12,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 6,29 m',
+          'c1B': 'rund 3,9 m',
+          'c1C': 'rund 1,56 m',
+          'c1D': 'rund 7,85 m',
+          'c2A': "$t_1 \\approx 3{,}46$ s",
+          'c2B': "$t_1 \\approx 3{,}06$ s",
+          'c2C': "$t_1 \\approx 1{,}56$ s",
+          'c2D': "$t_1 \\approx 3{,}86$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 3,02 m',
+          'c1B': 'rund 5,89 m',
+          'c1C': 'rund 2,86 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 1{,}94$ s",
+          'c2B': "$t_1 \\approx 1{,}36$ s",
+          'c2C': "$t_1 \\approx 1{,}28$ s",
+          'c2D': "$t_1 \\approx 1{,}34$ s",
+        }
+      - {
+          'tau': '0{,}6',
+          'T': '1',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'c1A': 'rund 3,02 m',
+          'c1B': 'rund 5,89 m',
+          'c1C': 'rund 4,77 m',
+          'c1D': 'rund 2,86 m',
+          'c2A': "$t_1 \\approx 1{,}39$ s",
+          'c2B': "$t_1 \\approx 0{,}79$ s",
+          'c2C': "$t_1 \\approx 0{,}85$ s",
+          'c2D': "$t_1 \\approx 1{,}01$ s",
+        }
+      - {
+          'tau': '0{,}5',
+          'T': '1',
+          'S': 10,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'c1A': 'rund 2,78 m',
+          'c1B': 'rund 2,12 m',
+          'c1C': 'rund 4,91 m',
+          'c1D': 'rund 4,24 m',
+          'c2A': "$t_1 \\approx 2{,}54$ s",
+          'c2B': "$t_1 \\approx 1{,}43$ s",
+          'c2C': "$t_1 \\approx 2{,}04$ s",
+          'c2D': "$t_1 \\approx 3{,}04$ s",
+        }
+      - {
+          'tau': '0{,}3',
+          'T': '1,5',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'b2C': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2D': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'c1A': 'rund 3,54 m',
+          'c1B': 'rund 11,04 m',
+          'c1C': 'rund 2,92 m',
+          'c1D': 'rund 4,41 m',
+          'c2A': "$t_1 \\approx 2$ s",
+          'c2B': "$t_1 \\approx 1{,}7$ s",
+          'c2C': "$t_1 \\approx 1{,}01$ s",
+          'c2D': "$t_1 \\approx 2{,}3$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '2',
+          'S': 8,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'aC': '$v(t) > 0$ für alle $t > 0$, also ist $v$ streng monoton steigend.',
+          'aD': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2C': 'Die Fläche unter dem Graphen von $v_2$ bis $t_0$ ist größer als jene unter $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 6,29 m',
+          'c1B': 'rund 7,85 m',
+          'c1C': 'rund 19,62 m',
+          'c1D': 'rund 1,56 m',
+          'c2A': "$t_1 \\approx 2{,}44$ s",
+          'c2B': "$t_1 \\approx 2{,}04$ s",
+          'c2C': "$t_1 \\approx 1{,}28$ s",
+          'c2D': "$t_1 \\approx 2{,}84$ s",
+        }
+      - {
+          'tau': '0{,}4',
+          'T': '1',
+          'S': 5,
+          'aA': "$v'(t) = g \\cdot e^{-t/\\tau} > 0$ für alle $t \\geq 0$, also ist $v$ streng monoton steigend.",
+          'aB': "$v'(t) = -g \\cdot e^{-t/\\tau} < 0$, also ist $v$ streng monoton steigend.",
+          'aC': "$v''(t) < 0$ für alle $t \\geq 0$, also nimmt $v$ ständig zu.",
+          'aD': "$v(0) = 0$ und $v$ nähert sich $g \\cdot \\tau$, also nimmt $v$ ständig zu.",
+          'b2A': 'Die Tangente an den Graphen von $v_2$ an der Stelle $t_0$ ist steiler als die Tangente an den Graphen von $v_1$.',
+          'b2B': 'Der Graph von $v_2$ hat an der Stelle $t_0$ eine waagrechte Tangente.',
+          'b2C': 'Der Graph von $v_2$ liegt an der Stelle $t_0$ höher als der Graph von $v_1$.',
+          'b2D': 'Der Graph von $v_2$ beginnt später als der Graph von $v_1$.',
+          'c1A': 'rund 2,48 m',
+          'c1B': 'rund 3,92 m',
+          'c1C': 'rund 1,44 m',
+          'c1D': 'rund 4,91 m',
+          'c2A': "$t_1 \\approx 1{,}67$ s",
+          'c2B': "$t_1 \\approx 2{,}07$ s",
+          'c2C': "$t_1 \\approx 1{,}27$ s",
+          'c2D': "$t_1 \\approx 1{,}01$ s",
+        }
+context: |-
+  Die Sinkgeschwindigkeit einer in einer Flüssigkeit sinkenden Metallkugel ist $v(t) = g \cdot \tau \cdot \left(1 - e^{-t/\tau}\right)$ mit $t \geq 0$ ($t$ in s, $v(t)$ in m/s, Zeitkonstante $\tau > 0$ in s, $g \approx 9{,}81$ m/s²).
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HTL 4.4
+      - A4 4.3
+    prompt: |-
+      Welche Begründung zeigt mathematisch, dass die Sinkgeschwindigkeit ständig zunimmt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.aA]]' }
+        - { id: B, text: '[[o.aB]]' }
+        - { id: C, text: '[[o.aC]]' }
+        - { id: D, text: '[[o.aD]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Vorzeichen der 1. Ableitung'
+    solution: |-
+      [[o.aA]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HTL 4.4
+      - A4 4.2
+    prompt: |-
+      Zum Zeitpunkt $t_0$ ist die Beschleunigung einer Kugel $K_2$ größer als die einer Kugel $K_1$. Woran erkennt man das im Geschwindigkeit-Zeit-Diagramm?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Beschleunigung = Ableitung der Geschwindigkeit'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 4.5
+      - A4 4.8
+    prompt: |-
+      Für eine bestimmte Kugel ist $\tau = [[o.tau]]$ s. Welchen Weg legt sie in den ersten [[o.T]] s zurück?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$s = \int_0^{[[o.T]]} v(t)\,dt$'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c2
+    label: c2
+    competences:
+      - B-HTL 4.5
+      - A4 4.8
+    prompt: |-
+      Im Zeitintervall $\lbrack 0;\ t_1 \rbrack$ legt dieselbe Kugel ($\tau = [[o.tau]]$ s) einen Weg von [[o.S]] m zurück. Wie groß ist $t_1$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c2A]]' }
+        - { id: B, text: '[[o.c2B]]' }
+        - { id: C, text: '[[o.c2C]]' }
+        - { id: D, text: '[[o.c2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\int_0^{t_1} v(t)\,dt = [[o.S]]$ mit Technologie lösen.'
+    solution: |-
+      [[o.c2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2017, Aufgabe 9 „Sinkende Kugeln“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 101, grafikgebunden 39, im-srdp-pool 377, offen 270, übernommen 966
+**Gesamt:** 1753 Einträge – dublette 102, grafikgebunden 39, im-srdp-pool 377, offen 266, übernommen 969
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 163        | 48       | 2            | 270   |
+| BHS    | B    | 485    | 166        | 49       | 2            | 266   |
 
 ## BHS – Herbsttermin 2026
 
@@ -664,21 +664,21 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Medikamentenabbau → `am-bhs-a-medikamentenabbau-tabelle-halbwertszeit-wiederverabreichung`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Rohmilchproduktion → `am-bhs-a-rohmilchproduktion-lineares-modell-prozent-keime`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee → `am-bhs-a-bodensee-erdkruemmung-sichthoehe-radfahrer-einholen`
-- [ ] Teil B · BAFEP 6 · Weinbau
+- [=] Teil B · BAFEP 6 · Weinbau → `am-bhs-b-weinbau-handpresse-zylinder-mostanteil-normalverteilung-mu-sigma`
 - [x] Teil B · HAK 6 · Spam → `am-bhs-b-spam-exponentialmodell-vierfeldertafel`
 - [x] Teil B · HUM 6 · Catering → `am-bhs-b-catering-lineare-optimierung`
 - [x] Teil B · HTL 6 · Bodenunebenheiten → `am-bhs-b-bodenunebenheiten-polynom-tangente`
 - [x] Teil B · BAFEP 7 · Straßenbau → `am-bhs-b-strassenbau-polynom-3-grades-vektor-dreieck`
 - [x] Teil B · HAK 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-grenzkosten-elastizitaet-gewinn`
 - [x] Teil B · HUM 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-kosten-gewinn`
-- [ ] Teil B · HTL 7 · Weinbau
+- [x] Teil B · HTL 7 · Weinbau → `am-bhs-b-weinbau-handpresse-zylinder-mostanteil-normalverteilung-mu-sigma`
 - [x] Teil B · HTL 7 · Dreieckspannung → `am-bhs-b-dreieckspannung-effektivwert-fourier-gleichanteil`
-- [ ] Teil B · BAFEP 8 · Lego
+- [x] Teil B · BAFEP 8 · Lego → `am-bhs-b-lego-turm-zehnerpotenzen-mauer-zufallsvariable-erwartungswert`
 - [=] Teil B · HAK 8 · Seegrundstück → `am-bhs-b-seegrundstueck-kredit-tilgung`
 - [x] Teil B · HUM 8 · Seegrundstück → `am-bhs-b-seegrundstueck-kredit-tilgung`
 - [x] Teil B · HTL 8 · Prismen und Linsen → `am-bhs-b-prismen-linsen-strahlengang`
 - [x] Teil B · HTL 9 · Leistungsdiagnostik im Sport → `am-bhs-b-leistungsdiagnostik-laktat-sauerstoff`
-- [ ] Teil B · HTL 9 · Sinkende Kugeln
+- [x] Teil B · HTL 9 · Sinkende Kugeln → `am-bhs-b-sinkende-kugeln-monotonie-beschleunigung-weg-integral`
 
 ## BHS – Wintertermin 2016
 
