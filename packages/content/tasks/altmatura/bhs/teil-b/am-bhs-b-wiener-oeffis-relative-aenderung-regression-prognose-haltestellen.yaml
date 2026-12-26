@@ -1,0 +1,798 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-wiener-oeffis-relative-aenderung-regression-prognose-haltestellen
+version: 1
+status: review
+title: 'Wiener Öffis: relative Änderung, lineare Regression der Fahrgastzahlen und Haltestellen'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2018-pt1
+  - teil b
+  - relative-aenderung
+  - lineare-regression
+  - prognose
+  - laplace
+topics:
+  - Zahlen und Zahlenmengen
+  - Potenzfunktionen
+  - Statistik
+  - Regression und Korrelation
+  - Wahrscheinlichkeit
+  - Mengen und Venn-Diagramme
+parameters:
+  o:
+    pick:
+      - {
+          'tab': '2006: $650$; 2009: $668$; 2012: $689{,}3$; 2015: $720{,}5$',
+          'y0': '650',
+          'y3': '720{,}5',
+          'rel': '0{,}11',
+          'j0': 2006,
+          'jp': 2021,
+          'tp': 15,
+          'n': 11,
+          'm': 2,
+          'a1A': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 11 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 11 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 11 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist von 2006 bis 2015 jährlich um rund 11 % gestiegen.',
+          'a2A': "$f(t) = 7{,}76 \\cdot t + 647$; Prognose rund $763{,}4$ Mio.",
+          'a2B': "$f(t) = 23{,}28 \\cdot t + 647$; Prognose rund $996{,}2$ Mio.",
+          'a2C': "$f(t) = 7{,}76 \\cdot t + 647$; Prognose rund $755{,}7$ Mio.",
+          'a2D': "$f(t) = 11{,}64 \\cdot t + 637$; Prognose rund $811{,}6$ Mio.",
+          'bA': "$\\frac{2}{11} \\approx 0{,}182$",
+          'bB': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bC': "$\\frac{1}{11} \\approx 0{,}091$",
+          'bD': "$\\frac{3}{11} \\approx 0{,}273$",
+        }
+      - {
+          'tab': '2006: $722{,}4$; 2009: $742{,}7$; 2012: $783{,}7$; 2015: $803{,}9$',
+          'y0': '722{,}4',
+          'y3': '803{,}9',
+          'rel': '0{,}11',
+          'j0': 2006,
+          'jp': 2021,
+          'tp': 15,
+          'n': 13,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 11 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 11 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2015 rund 11-mal so groß wie 2006.',
+          'a1D': 'Die Fahrgastzahl ist von 2006 bis 2015 jährlich um rund 11 % gestiegen.',
+          'a2A': "$f(t) = 9{,}52 \\cdot t + 720{,}3$; Prognose rund $863{,}1$ Mio.",
+          'a2B': "$f(t) = 28{,}55 \\cdot t + 720{,}3$; Prognose rund $1148{,}6$ Mio.",
+          'a2C': "$f(t) = 9{,}52 \\cdot t + 720{,}3$; Prognose rund $853{,}6$ Mio.",
+          'a2D': "$f(t) = 9{,}52 \\cdot t + 720{,}3$; Prognose rund $891{,}6$ Mio.",
+          'bA': "$\\frac{3}{13} \\approx 0{,}231$",
+          'bB': "$\\frac{3}{10} \\approx 0{,}3$",
+          'bC': "$\\frac{2}{13} \\approx 0{,}154$",
+          'bD': "$\\frac{4}{13} \\approx 0{,}308$",
+        }
+      - {
+          'tab': '2004: $810{,}5$; 2008: $871{,}7$; 2012: $910{,}5$; 2016: $951{,}7$',
+          'y0': '810{,}5',
+          'y3': '951{,}7',
+          'rel': '0{,}17',
+          'j0': 2004,
+          'jp': 2023,
+          'tp': 19,
+          'n': 14,
+          'm': 5,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 17 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2016 jährlich um rund 17 % gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 17 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 17 Millionen gestiegen.',
+          'a2A': "$f(t) = 11{,}56 \\cdot t + 816{,}7$; Prognose rund $1036{,}4$ Mio.",
+          'a2B': "$f(t) = 17{,}34 \\cdot t + 806{,}7$; Prognose rund $1136{,}2$ Mio.",
+          'a2C': "$f(t) = 11{,}56 \\cdot t + 816{,}7$; Prognose rund $1071{,}1$ Mio.",
+          'a2D': "$f(t) = 11{,}56 \\cdot t + 816{,}7$; Prognose rund $1024{,}8$ Mio.",
+          'bA': "$\\frac{5}{14} \\approx 0{,}357$",
+          'bB': "$\\frac{3}{7} \\approx 0{,}429$",
+          'bC': "$\\frac{5}{9} \\approx 0{,}556$",
+          'bD': "$\\frac{2}{7} \\approx 0{,}286$",
+        }
+      - {
+          'tab': '2006: $810{,}5$; 2009: $845{,}7$; 2012: $874{,}3$; 2015: $905{,}5$',
+          'y0': '810{,}5',
+          'y3': '905{,}5',
+          'rel': '0{,}12',
+          'j0': 2006,
+          'jp': 2022,
+          'tp': 16,
+          'n': 11,
+          'm': 2,
+          'a1A': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 12 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2006 bis 2015 jährlich um rund 12 % gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2015 rund 12-mal so groß wie 2006.',
+          'a1D': 'Die Fahrgastzahl ist von 2006 bis 2015 um rund 12 Millionen gestiegen.',
+          'a2A': "$f(t) = 10{,}45 \\cdot t + 812$; Prognose rund $979{,}2$ Mio.",
+          'a2B': "$f(t) = 31{,}36 \\cdot t + 812$; Prognose rund $1313{,}7$ Mio.",
+          'a2C': "$f(t) = 10{,}45 \\cdot t + 812$; Prognose rund $968{,}8$ Mio.",
+          'a2D': "$f(t) = 10{,}45 \\cdot t + 812$; Prognose rund $1010{,}6$ Mio.",
+          'bA': "$\\frac{2}{11} \\approx 0{,}182$",
+          'bB': "$\\frac{2}{9} \\approx 0{,}222$",
+          'bC': "$\\frac{9}{11} \\approx 0{,}818$",
+          'bD': "$\\frac{1}{11} \\approx 0{,}091$",
+        }
+      - {
+          'tab': '2004: $905{,}8$; 2007: $957{,}4$; 2010: $990{,}9$; 2013: $1048{,}9$',
+          'y0': '905{,}8',
+          'y3': '1048{,}9',
+          'rel': '0{,}16',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 12,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 16 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 16 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 16 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2013 rund 16-mal so groß wie 2004.',
+          'a2A': "$f(t) = 15{,}43 \\cdot t + 906{,}3$; Prognose rund $1106{,}9$ Mio.",
+          'a2B': "$f(t) = 23{,}14 \\cdot t + 896{,}3$; Prognose rund $1197{,}2$ Mio.",
+          'a2C': "$f(t) = 15{,}43 \\cdot t + 906{,}3$; Prognose rund $1091{,}5$ Mio.",
+          'a2D': "$f(t) = 15{,}43 \\cdot t + 906{,}3$; Prognose rund $1153{,}2$ Mio.",
+          'bA': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bB': "$\\frac{5}{12} \\approx 0{,}417$",
+          'bC': "$\\frac{2}{3} \\approx 0{,}667$",
+          'bD': "$\\frac{1}{4} \\approx 0{,}25$",
+        }
+      - {
+          'tab': '2002: $722{,}4$; 2004: $749{,}5$; 2006: $770$; 2008: $795{,}9$',
+          'y0': '722{,}4',
+          'y3': '795{,}9',
+          'rel': '0{,}1',
+          'j0': 2002,
+          'jp': 2015,
+          'tp': 13,
+          'n': 16,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 10 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist im Jahr 2008 rund 10-mal so groß wie 2002.',
+          'a1C': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 10 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 10 Millionen gestiegen.',
+          'a2A': "$f(t) = 12{,}05 \\cdot t + 723{,}3$; Prognose rund $880$ Mio.",
+          'a2B': "$f(t) = 24{,}1 \\cdot t + 723{,}3$; Prognose rund $1036{,}6$ Mio.",
+          'a2C': "$f(t) = 12{,}05 \\cdot t + 723{,}3$; Prognose rund $867{,}9$ Mio.",
+          'a2D': "$f(t) = 12{,}05 \\cdot t + 723{,}3$; Prognose rund $916{,}1$ Mio.",
+          'bA': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bB': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bC': "$\\frac{3}{16} \\approx 0{,}188$",
+          'bD': "$\\frac{5}{16} \\approx 0{,}312$",
+        }
+      - {
+          'tab': '2004: $540{,}2$; 2007: $565{,}9$; 2010: $596{,}9$; 2013: $625{,}1$',
+          'y0': '540{,}2',
+          'y3': '625{,}1',
+          'rel': '0{,}16',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 12,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 16 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 16 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 16 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2013 jährlich um rund 16 % gestiegen.',
+          'a2A': "$f(t) = 9{,}52 \\cdot t + 539{,}2$; Prognose rund $663$ Mio.",
+          'a2B': "$f(t) = 14{,}28 \\cdot t + 529{,}2$; Prognose rund $714{,}9$ Mio.",
+          'a2C': "$f(t) = 9{,}52 \\cdot t + 539{,}2$; Prognose rund $691{,}5$ Mio.",
+          'a2D': "$f(t) = 9{,}52 \\cdot t + 539{,}2$; Prognose rund $653{,}4$ Mio.",
+          'bA': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bB': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bC': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bD': "$\\frac{5}{12} \\approx 0{,}417$",
+        }
+      - {
+          'tab': '2004: $650$; 2007: $667$; 2010: $682{,}6$; 2013: $711{,}1$',
+          'y0': '650',
+          'y3': '711{,}1',
+          'rel': '0{,}09',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 12,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 9 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 jährlich um rund 9 % gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 9 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 9 % gesunken.',
+          'a2A': "$f(t) = 6{,}63 \\cdot t + 647{,}8$; Prognose rund $734$ Mio.",
+          'a2B': "$f(t) = 6{,}63 \\cdot t + 647{,}8$; Prognose rund $753{,}9$ Mio.",
+          'a2C': "$f(t) = 9{,}95 \\cdot t + 637{,}8$; Prognose rund $767{,}1$ Mio.",
+          'a2D': "$f(t) = 6{,}63 \\cdot t + 647{,}8$; Prognose rund $727{,}4$ Mio.",
+          'bA': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bB': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bC': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bD': "$\\frac{2}{3} \\approx 0{,}667$",
+        }
+      - {
+          'tab': '2004: $650$; 2007: $666{,}8$; 2010: $701$; 2013: $728{,}2$',
+          'y0': '650',
+          'y3': '728{,}2',
+          'rel': '0{,}12',
+          'j0': 2004,
+          'jp': 2020,
+          'tp': 16,
+          'n': 13,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 12 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 12 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 12 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2013 rund 12-mal so groß wie 2004.',
+          'a2A': "$f(t) = 8{,}96 \\cdot t + 646{,}2$; Prognose rund $789{,}5$ Mio.",
+          'a2B': "$f(t) = 8{,}96 \\cdot t + 646{,}2$; Prognose rund $780{,}6$ Mio.",
+          'a2C': "$f(t) = 13{,}44 \\cdot t + 636{,}2$; Prognose rund $851{,}2$ Mio.",
+          'a2D': "$f(t) = 26{,}88 \\cdot t + 646{,}2$; Prognose rund $1076{,}3$ Mio.",
+          'bA': "$\\frac{3}{13} \\approx 0{,}231$",
+          'bB': "$\\frac{3}{10} \\approx 0{,}3$",
+          'bC': "$\\frac{10}{13} \\approx 0{,}769$",
+          'bD': "$\\frac{1}{3} \\approx 0{,}333$",
+        }
+      - {
+          'tab': '2002: $540{,}2$; 2005: $565{,}3$; 2008: $592{,}2$; 2011: $606{,}5$',
+          'y0': '540{,}2',
+          'y3': '606{,}5',
+          'rel': '0{,}12',
+          'j0': 2002,
+          'jp': 2017,
+          'tp': 15,
+          'n': 13,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 12 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 12 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2011 rund 12-mal so groß wie 2002.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2011 jährlich um rund 12 % gestiegen.',
+          'a2A': "$f(t) = 7{,}53 \\cdot t + 542{,}2$; Prognose rund $655{,}1$ Mio.",
+          'a2B': "$f(t) = 7{,}53 \\cdot t + 542{,}2$; Prognose rund $647{,}6$ Mio.",
+          'a2C': "$f(t) = 11{,}29 \\cdot t + 532{,}2$; Prognose rund $701{,}5$ Mio.",
+          'a2D': "$f(t) = 7{,}53 \\cdot t + 542{,}2$; Prognose rund $677{,}7$ Mio.",
+          'bA': "$\\frac{3}{13} \\approx 0{,}231$",
+          'bB': "$\\frac{10}{13} \\approx 0{,}769$",
+          'bC': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bD': "$\\frac{3}{10} \\approx 0{,}3$",
+        }
+      - {
+          'tab': '2002: $905{,}8$; 2004: $925$; 2006: $956{,}1$; 2008: $974{,}4$',
+          'y0': '905{,}8',
+          'y3': '974{,}4',
+          'rel': '0{,}08',
+          'j0': 2002,
+          'jp': 2015,
+          'tp': 13,
+          'n': 15,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist im Jahr 2008 rund 8-mal so groß wie 2002.',
+          'a1C': 'Die Fahrgastzahl ist von 2002 bis 2008 jährlich um rund 8 % gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 Millionen gestiegen.',
+          'a2A': "$f(t) = 11{,}85 \\cdot t + 904{,}8$; Prognose rund $1058{,}8$ Mio.",
+          'a2B': "$f(t) = 11{,}85 \\cdot t + 904{,}8$; Prognose rund $1046{,}9$ Mio.",
+          'a2C': "$f(t) = 11{,}85 \\cdot t + 904{,}8$; Prognose rund $1094{,}3$ Mio.",
+          'a2D': "$f(t) = 23{,}69 \\cdot t + 904{,}8$; Prognose rund $1212{,}8$ Mio.",
+          'bA': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bB': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bC': "$\\frac{4}{5} \\approx 0{,}8$",
+          'bD': "$\\frac{1}{4} \\approx 0{,}25$",
+        }
+      - {
+          'tab': '2004: $650$; 2008: $674{,}2$; 2012: $720{,}7$; 2016: $773{,}3$',
+          'y0': '650',
+          'y3': '773{,}3',
+          'rel': '0{,}19',
+          'j0': 2004,
+          'jp': 2020,
+          'tp': 16,
+          'n': 14,
+          'm': 5,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 19 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 19 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2016 jährlich um rund 19 % gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2016 rund 19-mal so groß wie 2004.',
+          'a2A': "$f(t) = 10{,}41 \\cdot t + 642{,}1$; Prognose rund $808{,}6$ Mio.",
+          'a2B': "$f(t) = 15{,}61 \\cdot t + 632{,}1$; Prognose rund $881{,}9$ Mio.",
+          'a2C': "$f(t) = 10{,}41 \\cdot t + 642{,}1$; Prognose rund $839{,}9$ Mio.",
+          'a2D': "$f(t) = 10{,}41 \\cdot t + 642{,}1$; Prognose rund $798{,}2$ Mio.",
+          'bA': "$\\frac{5}{14} \\approx 0{,}357$",
+          'bB': "$\\frac{9}{14} \\approx 0{,}643$",
+          'bC': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bD': "$\\frac{2}{7} \\approx 0{,}286$",
+        }
+      - {
+          'tab': '2006: $810{,}5$; 2008: $841{,}5$; 2010: $864{,}4$; 2012: $887{,}8$',
+          'y0': '810{,}5',
+          'y3': '887{,}8',
+          'rel': '0{,}1',
+          'j0': 2006,
+          'jp': 2019,
+          'tp': 13,
+          'n': 16,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2006 bis 2012 um rund 10 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist im Jahr 2012 rund 10-mal so groß wie 2006.',
+          'a1C': 'Die Fahrgastzahl ist von 2006 bis 2012 jährlich um rund 10 % gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2006 bis 2012 um rund 10 % gesunken.',
+          'a2A': "$f(t) = 12{,}74 \\cdot t + 812{,}8$; Prognose rund $978{,}4$ Mio.",
+          'a2B': "$f(t) = 19{,}11 \\cdot t + 802{,}8$; Prognose rund $1051{,}3$ Mio.",
+          'a2C': "$f(t) = 25{,}48 \\cdot t + 812{,}8$; Prognose rund $1144{,}1$ Mio.",
+          'a2D': "$f(t) = 12{,}74 \\cdot t + 812{,}8$; Prognose rund $965{,}7$ Mio.",
+          'bA': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bB': "$\\frac{5}{16} \\approx 0{,}312$",
+          'bC': "$\\frac{3}{16} \\approx 0{,}188$",
+          'bD': "$\\frac{1}{3} \\approx 0{,}333$",
+        }
+      - {
+          'tab': '2002: $722{,}4$; 2005: $751$; 2008: $773{,}6$; 2011: $798{,}6$',
+          'y0': '722{,}4',
+          'y3': '798{,}6',
+          'rel': '0{,}11',
+          'j0': 2002,
+          'jp': 2015,
+          'tp': 13,
+          'n': 11,
+          'm': 2,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 11 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 11 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 11 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2011 jährlich um rund 11 % gestiegen.',
+          'a2A': "$f(t) = 8{,}37 \\cdot t + 723{,}7$; Prognose rund $832{,}6$ Mio.",
+          'a2B': "$f(t) = 8{,}37 \\cdot t + 723{,}7$; Prognose rund $824{,}2$ Mio.",
+          'a2C': "$f(t) = 12{,}56 \\cdot t + 713{,}7$; Prognose rund $877$ Mio.",
+          'a2D': "$f(t) = 8{,}37 \\cdot t + 723{,}7$; Prognose rund $857{,}7$ Mio.",
+          'bA': "$\\frac{2}{11} \\approx 0{,}182$",
+          'bB': "$\\frac{3}{11} \\approx 0{,}273$",
+          'bC': "$\\frac{9}{11} \\approx 0{,}818$",
+          'bD': "$\\frac{1}{11} \\approx 0{,}091$",
+        }
+      - {
+          'tab': '2004: $540{,}2$; 2006: $559{,}4$; 2008: $571{,}7$; 2010: $583$',
+          'y0': '540{,}2',
+          'y3': '583',
+          'rel': '0{,}08',
+          'j0': 2004,
+          'jp': 2014,
+          'tp': 10,
+          'n': 16,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2010 um rund 8 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist im Jahr 2010 rund 8-mal so groß wie 2004.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2010 um rund 8 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2010 jährlich um rund 8 % gestiegen.',
+          'a2A': "$f(t) = 7{,}03 \\cdot t + 542{,}5$; Prognose rund $612{,}8$ Mio.",
+          'a2B': "$f(t) = 7{,}03 \\cdot t + 542{,}5$; Prognose rund $605{,}8$ Mio.",
+          'a2C': "$f(t) = 14{,}07 \\cdot t + 542{,}5$; Prognose rund $683{,}2$ Mio.",
+          'a2D': "$f(t) = 10{,}55 \\cdot t + 532{,}5$; Prognose rund $638$ Mio.",
+          'bA': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bB': "$\\frac{5}{16} \\approx 0{,}312$",
+          'bC': "$\\frac{3}{16} \\approx 0{,}188$",
+          'bD': "$\\frac{1}{3} \\approx 0{,}333$",
+        }
+      - {
+          'tab': '2004: $722{,}4$; 2006: $740{,}3$; 2008: $752{,}6$; 2010: $768{,}3$',
+          'y0': '722{,}4',
+          'y3': '768{,}3',
+          'rel': '0{,}06',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 15,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2010 um rund 6 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2010 jährlich um rund 6 % gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2010 rund 6-mal so groß wie 2004.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2010 um rund 6 % gesunken.',
+          'a2A': "$f(t) = 7{,}5 \\cdot t + 723{,}4$; Prognose rund $820{,}9$ Mio.",
+          'a2B': "$f(t) = 7{,}5 \\cdot t + 723{,}4$; Prognose rund $843{,}4$ Mio.",
+          'a2C': "$f(t) = 11{,}25 \\cdot t + 713{,}4$; Prognose rund $859{,}6$ Mio.",
+          'a2D': "$f(t) = 15 \\cdot t + 723{,}4$; Prognose rund $918{,}4$ Mio.",
+          'bA': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bB': "$\\frac{4}{15} \\approx 0{,}267$",
+          'bC': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bD': "$\\frac{4}{5} \\approx 0{,}8$",
+        }
+      - {
+          'tab': '2004: $722{,}4$; 2008: $774{,}5$; 2012: $823{,}3$; 2016: $864{,}3$',
+          'y0': '722{,}4',
+          'y3': '864{,}3',
+          'rel': '0{,}2',
+          'j0': 2004,
+          'jp': 2022,
+          'tp': 18,
+          'n': 14,
+          'm': 5,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 20 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 20 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2016 um rund 20 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2016 rund 20-mal so groß wie 2004.',
+          'a2A': "$f(t) = 11{,}86 \\cdot t + 725$; Prognose rund $938{,}5$ Mio.",
+          'a2B': "$f(t) = 11{,}86 \\cdot t + 725$; Prognose rund $926{,}6$ Mio.",
+          'a2C': "$f(t) = 17{,}79 \\cdot t + 715$; Prognose rund $1035{,}2$ Mio.",
+          'a2D': "$f(t) = 11{,}86 \\cdot t + 725$; Prognose rund $974{,}1$ Mio.",
+          'bA': "$\\frac{5}{14} \\approx 0{,}357$",
+          'bB': "$\\frac{9}{14} \\approx 0{,}643$",
+          'bC': "$\\frac{5}{9} \\approx 0{,}556$",
+          'bD': "$\\frac{2}{7} \\approx 0{,}286$",
+        }
+      - {
+          'tab': '2002: $810{,}5$; 2004: $824$; 2006: $848{,}2$; 2008: $873{,}2$',
+          'y0': '810{,}5',
+          'y3': '873{,}2',
+          'rel': '0{,}08',
+          'j0': 2002,
+          'jp': 2015,
+          'tp': 13,
+          'n': 15,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2008 rund 8-mal so groß wie 2002.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 % gesunken.',
+          'a2A': "$f(t) = 10{,}62 \\cdot t + 807{,}1$; Prognose rund $945{,}1$ Mio.",
+          'a2B': "$f(t) = 10{,}62 \\cdot t + 807{,}1$; Prognose rund $977$ Mio.",
+          'a2C': "$f(t) = 21{,}23 \\cdot t + 807{,}1$; Prognose rund $1083{,}1$ Mio.",
+          'a2D': "$f(t) = 15{,}92 \\cdot t + 797{,}1$; Prognose rund $1004{,}1$ Mio.",
+          'bA': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bB': "$\\frac{4}{15} \\approx 0{,}267$",
+          'bC': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bD': "$\\frac{4}{5} \\approx 0{,}8$",
+        }
+      - {
+          'tab': '2004: $905{,}8$; 2007: $937{,}2$; 2010: $970{,}1$; 2013: $997{,}7$',
+          'y0': '905{,}8',
+          'y3': '997{,}7',
+          'rel': '0{,}1',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 13,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 10 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 10 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2013 rund 10-mal so groß wie 2004.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2013 jährlich um rund 10 % gestiegen.',
+          'a2A': "$f(t) = 10{,}29 \\cdot t + 906{,}4$; Prognose rund $1040{,}1$ Mio.",
+          'a2B': "$f(t) = 15{,}43 \\cdot t + 896{,}4$; Prognose rund $1097$ Mio.",
+          'a2C': "$f(t) = 10{,}29 \\cdot t + 906{,}4$; Prognose rund $1029{,}9$ Mio.",
+          'a2D': "$f(t) = 10{,}29 \\cdot t + 906{,}4$; Prognose rund $1071$ Mio.",
+          'bA': "$\\frac{3}{13} \\approx 0{,}231$",
+          'bB': "$\\frac{2}{13} \\approx 0{,}154$",
+          'bC': "$\\frac{10}{13} \\approx 0{,}769$",
+          'bD': "$\\frac{3}{10} \\approx 0{,}3$",
+        }
+      - {
+          'tab': '2004: $810{,}5$; 2007: $853{,}3$; 2010: $903{,}2$; 2013: $935{,}1$',
+          'y0': '810{,}5',
+          'y3': '935{,}1',
+          'rel': '0{,}15',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 12,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 15 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 15 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 15 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2013 jährlich um rund 15 % gestiegen.',
+          'a2A': "$f(t) = 14{,}12 \\cdot t + 812$; Prognose rund $995{,}6$ Mio.",
+          'a2B': "$f(t) = 42{,}37 \\cdot t + 812$; Prognose rund $1362{,}8$ Mio.",
+          'a2C': "$f(t) = 21{,}19 \\cdot t + 802$; Prognose rund $1077{,}4$ Mio.",
+          'a2D': "$f(t) = 14{,}12 \\cdot t + 812$; Prognose rund $1037{,}9$ Mio.",
+          'bA': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bB': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bC': "$\\frac{5}{12} \\approx 0{,}417$",
+          'bD': "$\\frac{2}{3} \\approx 0{,}667$",
+        }
+      - {
+          'tab': '2002: $905{,}8$; 2004: $924{,}7$; 2006: $939{,}9$; 2008: $976{,}4$',
+          'y0': '905{,}8',
+          'y3': '976{,}4',
+          'rel': '0{,}08',
+          'j0': 2002,
+          'jp': 2014,
+          'tp': 12,
+          'n': 16,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist im Jahr 2008 rund 8-mal so groß wie 2002.',
+          'a1C': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 8 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2008 jährlich um rund 8 % gestiegen.',
+          'a2A': "$f(t) = 11{,}35 \\cdot t + 902{,}7$; Prognose rund $1038{,}9$ Mio.",
+          'a2B': "$f(t) = 11{,}35 \\cdot t + 902{,}7$; Prognose rund $1072{,}9$ Mio.",
+          'a2C': "$f(t) = 11{,}35 \\cdot t + 902{,}7$; Prognose rund $1027{,}5$ Mio.",
+          'a2D': "$f(t) = 17{,}02 \\cdot t + 892{,}7$; Prognose rund $1097$ Mio.",
+          'bA': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bB': "$\\frac{3}{16} \\approx 0{,}188$",
+          'bC': "$\\frac{5}{16} \\approx 0{,}312$",
+          'bD': "$\\frac{1}{3} \\approx 0{,}333$",
+        }
+      - {
+          'tab': '2006: $540{,}2$; 2010: $581$; 2014: $616{,}4$; 2018: $644{,}5$',
+          'y0': '540{,}2',
+          'y3': '644{,}5',
+          'rel': '0{,}19',
+          'j0': 2006,
+          'jp': 2022,
+          'tp': 16,
+          'n': 14,
+          'm': 5,
+          'a1A': 'Die Fahrgastzahl ist von 2006 bis 2018 um rund 19 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2006 bis 2018 um rund 19 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2018 rund 19-mal so groß wie 2006.',
+          'a1D': 'Die Fahrgastzahl ist von 2006 bis 2018 jährlich um rund 19 % gestiegen.',
+          'a2A': "$f(t) = 8{,}71 \\cdot t + 543{,}3$; Prognose rund $682{,}6$ Mio.",
+          'a2B': "$f(t) = 8{,}71 \\cdot t + 543{,}3$; Prognose rund $708{,}7$ Mio.",
+          'a2C': "$f(t) = 34{,}83 \\cdot t + 543{,}3$; Prognose rund $1100{,}6$ Mio.",
+          'a2D': "$f(t) = 8{,}71 \\cdot t + 543{,}3$; Prognose rund $673{,}9$ Mio.",
+          'bA': "$\\frac{5}{14} \\approx 0{,}357$",
+          'bB': "$\\frac{5}{9} \\approx 0{,}556$",
+          'bC': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bD': "$\\frac{3}{7} \\approx 0{,}429$",
+        }
+      - {
+          'tab': '2004: $540{,}2$; 2007: $562{,}2$; 2010: $588{,}5$; 2013: $621{,}5$',
+          'y0': '540{,}2',
+          'y3': '621{,}5',
+          'rel': '0{,}15',
+          'j0': 2004,
+          'jp': 2020,
+          'tp': 16,
+          'n': 11,
+          'm': 2,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 15 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 15 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2013 rund 15-mal so groß wie 2004.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 15 Millionen gestiegen.',
+          'a2A': "$f(t) = 9{,}01 \\cdot t + 537{,}6$; Prognose rund $681{,}7$ Mio.",
+          'a2B': "$f(t) = 9{,}01 \\cdot t + 537{,}6$; Prognose rund $708{,}7$ Mio.",
+          'a2C': "$f(t) = 27{,}02 \\cdot t + 537{,}6$; Prognose rund $969{,}9$ Mio.",
+          'a2D': "$f(t) = 13{,}51 \\cdot t + 527{,}6$; Prognose rund $743{,}7$ Mio.",
+          'bA': "$\\frac{2}{11} \\approx 0{,}182$",
+          'bB': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bC': "$\\frac{2}{9} \\approx 0{,}222$",
+          'bD': "$\\frac{9}{11} \\approx 0{,}818$",
+        }
+      - {
+          'tab': '2002: $810{,}5$; 2005: $847{,}4$; 2008: $871{,}3$; 2011: $920{,}8$',
+          'y0': '810{,}5',
+          'y3': '920{,}8',
+          'rel': '0{,}14',
+          'j0': 2002,
+          'jp': 2015,
+          'tp': 13,
+          'n': 13,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 14 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2011 jährlich um rund 14 % gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 14 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2011 rund 14-mal so groß wie 2002.',
+          'a2A': "$f(t) = 11{,}83 \\cdot t + 809{,}3$; Prognose rund $963$ Mio.",
+          'a2B': "$f(t) = 11{,}83 \\cdot t + 809{,}3$; Prognose rund $951{,}2$ Mio.",
+          'a2C': "$f(t) = 17{,}74 \\cdot t + 799{,}3$; Prognose rund $1029{,}9$ Mio.",
+          'a2D': "$f(t) = 11{,}83 \\cdot t + 809{,}3$; Prognose rund $998{,}5$ Mio.",
+          'bA': "$\\frac{3}{13} \\approx 0{,}231$",
+          'bB': "$\\frac{2}{13} \\approx 0{,}154$",
+          'bC': "$\\frac{4}{13} \\approx 0{,}308$",
+          'bD': "$\\frac{3}{10} \\approx 0{,}3$",
+        }
+      - {
+          'tab': '2006: $905{,}8$; 2010: $942{,}6$; 2014: $998{,}3$; 2018: $1032{,}9$',
+          'y0': '905{,}8',
+          'y3': '1032{,}9',
+          'rel': '0{,}14',
+          'j0': 2006,
+          'jp': 2025,
+          'tp': 19,
+          'n': 14,
+          'm': 5,
+          'a1A': 'Die Fahrgastzahl ist von 2006 bis 2018 um rund 14 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2006 bis 2018 um rund 14 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2006 bis 2018 um rund 14 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2018 rund 14-mal so groß wie 2006.',
+          'a2A': "$f(t) = 10{,}93 \\cdot t + 904{,}3$; Prognose rund $1111{,}9$ Mio.",
+          'a2B': "$f(t) = 43{,}7 \\cdot t + 904{,}3$; Prognose rund $1734{,}7$ Mio.",
+          'a2C': "$f(t) = 16{,}39 \\cdot t + 894{,}3$; Prognose rund $1205{,}7$ Mio.",
+          'a2D': "$f(t) = 10{,}93 \\cdot t + 904{,}3$; Prognose rund $1144{,}7$ Mio.",
+          'bA': "$\\frac{5}{14} \\approx 0{,}357$",
+          'bB': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bC': "$\\frac{3}{7} \\approx 0{,}429$",
+          'bD': "$\\frac{5}{9} \\approx 0{,}556$",
+        }
+      - {
+          'tab': '2004: $722{,}4$; 2007: $737{,}5$; 2010: $756$; 2013: $775{,}9$',
+          'y0': '722{,}4',
+          'y3': '775{,}9',
+          'rel': '0{,}07',
+          'j0': 2004,
+          'jp': 2019,
+          'tp': 15,
+          'n': 12,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 7 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist im Jahr 2013 rund 7-mal so groß wie 2004.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2013 um rund 7 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist von 2004 bis 2013 jährlich um rund 7 % gestiegen.',
+          'a2A': "$f(t) = 5{,}97 \\cdot t + 721{,}1$; Prognose rund $810{,}6$ Mio.",
+          'a2B': "$f(t) = 5{,}97 \\cdot t + 721{,}1$; Prognose rund $804{,}6$ Mio.",
+          'a2C': "$f(t) = 5{,}97 \\cdot t + 721{,}1$; Prognose rund $828{,}5$ Mio.",
+          'a2D': "$f(t) = 8{,}95 \\cdot t + 711{,}1$; Prognose rund $845{,}4$ Mio.",
+          'bA': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bB': "$\\frac{2}{3} \\approx 0{,}667$",
+          'bC': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bD': "$\\frac{1}{4} \\approx 0{,}25$",
+        }
+      - {
+          'tab': '2004: $650$; 2006: $668{,}2$; 2008: $682{,}8$; 2010: $694{,}7$',
+          'y0': '650',
+          'y3': '694{,}7',
+          'rel': '0{,}07',
+          'j0': 2004,
+          'jp': 2017,
+          'tp': 13,
+          'n': 16,
+          'm': 4,
+          'a1A': 'Die Fahrgastzahl ist von 2004 bis 2010 um rund 7 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2004 bis 2010 jährlich um rund 7 % gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2004 bis 2010 um rund 7 Millionen gestiegen.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2010 rund 7-mal so groß wie 2004.',
+          'a2A': "$f(t) = 7{,}44 \\cdot t + 651{,}6$; Prognose rund $748{,}3$ Mio.",
+          'a2B': "$f(t) = 7{,}44 \\cdot t + 651{,}6$; Prognose rund $740{,}8$ Mio.",
+          'a2C': "$f(t) = 11{,}15 \\cdot t + 641{,}6$; Prognose rund $786{,}6$ Mio.",
+          'a2D': "$f(t) = 14{,}87 \\cdot t + 651{,}6$; Prognose rund $844{,}9$ Mio.",
+          'bA': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bB': "$\\frac{3}{16} \\approx 0{,}188$",
+          'bC': "$\\frac{5}{16} \\approx 0{,}312$",
+          'bD': "$\\frac{1}{3} \\approx 0{,}333$",
+        }
+      - {
+          'tab': '2002: $905{,}8$; 2005: $937{,}8$; 2008: $989{,}9$; 2011: $1042{,}7$',
+          'y0': '905{,}8',
+          'y3': '1042{,}7',
+          'rel': '0{,}15',
+          'j0': 2002,
+          'jp': 2015,
+          'tp': 13,
+          'n': 11,
+          'm': 2,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 15 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 15 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2011 rund 15-mal so groß wie 2002.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2011 um rund 15 Millionen gestiegen.',
+          'a2A': "$f(t) = 15{,}43 \\cdot t + 899{,}6$; Prognose rund $1100{,}2$ Mio.",
+          'a2B': "$f(t) = 15{,}43 \\cdot t + 899{,}6$; Prognose rund $1084{,}8$ Mio.",
+          'a2C': "$f(t) = 46{,}28 \\cdot t + 899{,}6$; Prognose rund $1501{,}3$ Mio.",
+          'a2D': "$f(t) = 23{,}14 \\cdot t + 889{,}6$; Prognose rund $1190{,}5$ Mio.",
+          'bA': "$\\frac{2}{11} \\approx 0{,}182$",
+          'bB': "$\\frac{1}{2} \\approx 0{,}5$",
+          'bC': "$\\frac{9}{11} \\approx 0{,}818$",
+          'bD': "$\\frac{2}{9} \\approx 0{,}222$",
+        }
+      - {
+          'tab': '2002: $540{,}2$; 2004: $549$; 2006: $569{,}6$; 2008: $588{,}3$',
+          'y0': '540{,}2',
+          'y3': '588{,}3',
+          'rel': '0{,}09',
+          'j0': 2002,
+          'jp': 2012,
+          'tp': 10,
+          'n': 15,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 9 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 9 % gesunken.',
+          'a1C': 'Die Fahrgastzahl ist im Jahr 2008 rund 9-mal so groß wie 2002.',
+          'a1D': 'Die Fahrgastzahl ist von 2002 bis 2008 jährlich um rund 9 % gestiegen.',
+          'a2A': "$f(t) = 8{,}24 \\cdot t + 537$; Prognose rund $619{,}5$ Mio.",
+          'a2B': "$f(t) = 8{,}24 \\cdot t + 537$; Prognose rund $644{,}2$ Mio.",
+          'a2C': "$f(t) = 8{,}24 \\cdot t + 537$; Prognose rund $611{,}2$ Mio.",
+          'a2D': "$f(t) = 16{,}49 \\cdot t + 537$; Prognose rund $701{,}9$ Mio.",
+          'bA': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bB': "$\\frac{4}{5} \\approx 0{,}8$",
+          'bC': "$\\frac{1}{4} \\approx 0{,}25$",
+          'bD': "$\\frac{1}{3} \\approx 0{,}333$",
+        }
+      - {
+          'tab': '2002: $650$; 2004: $668{,}4$; 2006: $686$; 2008: $708{,}3$',
+          'y0': '650',
+          'y3': '708{,}3',
+          'rel': '0{,}09',
+          'j0': 2002,
+          'jp': 2012,
+          'tp': 10,
+          'n': 15,
+          'm': 3,
+          'a1A': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 9 % gestiegen.',
+          'a1B': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 9 Millionen gestiegen.',
+          'a1C': 'Die Fahrgastzahl ist von 2002 bis 2008 um rund 9 % gesunken.',
+          'a1D': 'Die Fahrgastzahl ist im Jahr 2008 rund 9-mal so groß wie 2002.',
+          'a2A': "$f(t) = 9{,}62 \\cdot t + 649{,}3$; Prognose rund $745{,}5$ Mio.",
+          'a2B': "$f(t) = 14{,}44 \\cdot t + 639{,}3$; Prognose rund $783{,}7$ Mio.",
+          'a2C': "$f(t) = 19{,}25 \\cdot t + 649{,}3$; Prognose rund $841{,}8$ Mio.",
+          'a2D': "$f(t) = 9{,}62 \\cdot t + 649{,}3$; Prognose rund $774{,}4$ Mio.",
+          'bA': "$\\frac{1}{5} \\approx 0{,}2$",
+          'bB': "$\\frac{2}{15} \\approx 0{,}133$",
+          'bC': "$\\frac{1}{3} \\approx 0{,}333$",
+          'bD': "$\\frac{1}{4} \\approx 0{,}25$",
+        }
+context: |-
+  Die Fahrgastzahl eines städtischen Verkehrsbetriebs (in Millionen pro Jahr) entwickelte sich so: [[o.tab]].
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - A1 1.4
+    prompt: |-
+      Was gibt das Ergebnis der Berechnung $\frac{[[o.y3]] - [[o.y0]]}{[[o.y0]]} \approx [[o.rel]]$ an?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Absolute Änderung im Verhältnis zum Ausgangswert'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-BAFEP 5.1
+      - A3 3.3
+    prompt: |-
+      Die Fahrgastzahl soll durch eine lineare Regressionsfunktion $f$ beschrieben werden ($t$ in Jahren, $t = 0$ für das Jahr [[o.j0]]). Welche Gleichung hat $f$, und welche Prognose liefert sie für das Jahr [[o.jp]]?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Lineare Regression mit Technologie; dann $t = [[o.tp]]$ einsetzen.'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b
+    label: b
+    competences:
+      - B-BAFEP 1.1
+      - A5 5.1
+    prompt: |-
+      In einem Ausschnitt des U-Bahn-Netzes liegen [[o.n]] verschiedene Haltestellen; [[o.m]] davon liegen an mehr als einer Linie. Eine Haltestelle wird zufällig ausgewählt. Wie groß ist die Wahrscheinlichkeit, dass sie an mehr als einer Linie liegt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.bA]]' }
+        - { id: B, text: '[[o.bB]]' }
+        - { id: C, text: '[[o.bC]]' }
+        - { id: D, text: '[[o.bD]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Laplace: günstige durch mögliche Fälle'
+    solution: |-
+      [[o.bA]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Haupttermin 2018, Aufgabe 10 „Wiener Öffis“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 108, grafikgebunden 39, im-srdp-pool 378, offen 252, übernommen 976
+**Gesamt:** 1753 Einträge – dublette 108, grafikgebunden 39, im-srdp-pool 378, offen 249, übernommen 979
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 173        | 55       | 3            | 252   |
+| BHS    | B    | 485    | 176        | 55       | 3            | 249   |
 
 ## BHS – Herbsttermin 2026
 
@@ -599,12 +599,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
 - [x] Teil B · HUM 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
 - [x] Teil B · HTL 8 · Sternbild Großer Wagen → `am-bhs-b-sternbild-koordinaten-vektoren`
-- [ ] Teil B · BAFEP 9 · Würfel
+- [x] Teil B · BAFEP 9 · Würfel → `am-bhs-b-wuerfel-augensumme-gewinnwahrscheinlichkeit-treppe-rekursiv`
 - [x] Teil B · HAK 9 · Hotelerweiterung → `am-bhs-b-hotelerweiterung-kapitalwert-mirr-kredit`
 - [x] Teil B · HUM 9 · Baugrundstücke → `am-bhs-b-baugrundstuecke-zinssatz-kredit`
 - [x] Teil B · HTL 9 · Durchmesser einer Stahlwelle → `am-bhs-b-stahlwelle-normalverteilung-streubereich`
-- [ ] Teil B · HTL 9 · Bewegung eines Bootes
-- [ ] Teil B · BAFEP 10 · Wiener Öffis
+- [x] Teil B · HTL 9 · Bewegung eines Bootes → `am-bhs-b-boot-differenzialgleichung-exponentielle-ausgleichsfunktion-asymptote`
+- [x] Teil B · BAFEP 10 · Wiener Öffis → `am-bhs-b-wiener-oeffis-relative-aenderung-regression-prognose-haltestellen`
 - [=] Teil B · HTL 10 · Smartphones → `am-bhs-b-smartphones-ladestand-grenzwert-verkaufszahlen-logistisch-wendestelle`
 
 ## BHS – Wintertermin 2017
