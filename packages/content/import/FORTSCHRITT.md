@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1174 übernommen · 14 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1188 übernommen · 0 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -32,7 +32,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         92 |     0 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         92 |     0 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
-| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         40 |    14 |
+| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         54 |     0 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         68 |     0 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         33 |     0 |
 
@@ -1431,35 +1431,35 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 28: Kosmetikartikel – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4
-- [ ] S. 29: Pflanzenschutzmittel – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
-- [ ] S. 30: Pendlersituation in Österreich – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
-- [ ] S. 31: Judo – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4
-- [ ] S. 32: Forellen – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 6
-- [ ] S. 33: Wasser – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+- [x] S. 28: Kosmetikartikel – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4 → srdp-bhs-a-kosmetik-kundenalter-zwei-boxplots
+- [x] S. 29: Pflanzenschutzmittel – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3 → srdp-bhs-a-marillen-rueckstaende-mittelwert-haeufigkeit
+- [x] S. 30: Pendlersituation in Österreich – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3 → srdp-bhs-a-pendler-entfernung-median-quartil-klasse
+- [x] S. 31: Judo – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4 → srdp-bhs-a-judoverband-mitglieder-spannweite
+- [x] S. 32: Forellen – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 6 → srdp-bhs-a-forellen-koerperlaenge-median
+- [x] S. 33: Wasser – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5 → srdp-bhs-a-trinkwasser-kosten-median-spannweite
 
 ### ★★
 
 - [x] S. 34: Fluggepäck – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5 → srdp-bhs-a-fluggepaeck-abweichung-veranschaulichen
-- [ ] S. 35: Marmelade – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1
+- [x] S. 35: Marmelade – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1 → srdp-bhs-a-marmelade-fehlende-anzahl-median
 - [x] S. 36: Erderwärmung – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4 → am-ahs2-erderwaermung
 - [x] S. 37: Schwimmkurs – AHS-Matura 2022 (2. Nebentermin), Aufgabe 26 → srdp-typ2-schwimmkurs
 - [x] S. 38: Flugreisen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 25 → srdp-bhs-a-flugreisen-parkgebuehren-prozent-mittelwert
-- [ ] S. 39: Hunde in Österreich – AHS-Matura 2023 (2. Nebentermin), Aufgabe 27
+- [x] S. 39: Hunde in Österreich – AHS-Matura 2023 (2. Nebentermin), Aufgabe 27 → srdp-typ2-hunde-pro-tausend-median-bundesland
 - [x] S. 40: Siebenkampf der Frauen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 27 → am-ahs2-siebenkampf-der-frauen
-- [ ] S. 41: Erkältung – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2
+- [x] S. 41: Erkältung – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2 → srdp-bhs-a-erkaeltung-koerpertemperatur-boxplots-tage
 - [x] S. 42: Hurrikans – tropische Wirbelstürme – AHS-Matura 2021, Aufgabe 26 → am-ahs2-hurrikans, srdp-typ2-hurrikans-schadenspotenzial
-- [ ] S. 43: Testfahrten – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2
-- [ ] S. 44: Zehnfingersystem – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
-- [ ] S. 45: Feinstaub – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
+- [x] S. 43: Testfahrten – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2 → srdp-bhs-a-testfahrten-wert-hinzufuegen-auswirkung
+- [x] S. 44: Zehnfingersystem – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3 → srdp-bhs-a-tippwettbewerb-aussagen-kennzahlen
+- [x] S. 45: Feinstaub – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3 → srdp-bhs-a-feinstaub-boxplot-vervollstaendigen
 - [x] S. 46: Tiefgarage – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5 → srdp-bhs-a-tiefgarage-keine-dichtefunktion
 - [x] S. 47: Containerschiffe – AHS-Matura 2024, Aufgabe 25 → am-ahs2-containerschiffe
-- [ ] S. 48: Hitzeindex – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1
+- [x] S. 48: Hitzeindex – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1 → srdp-bhs-a-hitzeindex-median-mit-unbekannten
 - [x] S. 49: Schokolade – AHS-Matura 2025, Aufgabe 28 → am-ahs2-schokolade
 
 ### ★★★
 
-- [ ] S. 50: Fußball-WM der Frauen – BHS-Matura 2026 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+- [x] S. 50: Fußball-WM der Frauen – BHS-Matura 2026 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5 → srdp-bhs-a-frauen-wm-zuschauer-nicht-zutreffend
 - [x] S. 52: Fitnessuhren – AHS-Matura 2023, Aufgabe 26 → am-ahs2-fitnessuhren
 - [x] S. 53: Golf – AHS-Matura 2026, Aufgabe 25 → am-ahs2-golf
 - [x] S. 54: Blobbing – AHS-Matura 2026, Aufgabe 26 → am-ahs2-blobbing
