@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1027 übernommen · 161 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1079 übernommen · 109 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -13,7 +13,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
-| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         29 |    19 |
+| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         33 |    15 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         59 |     0 |
@@ -29,10 +29,10 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
-| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         32 |    60 |
-| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         36 |    56 |
+| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         55 |    37 |
+| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         49 |    43 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
-| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         28 |    26 |
+| [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         40 |    14 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         68 |     0 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsverteilung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsverteilung) |       33 |         33 |     0 |
 
@@ -429,7 +429,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 35: Farben und Lacke
 - [ ] S. 37: Martinigläser
 - [ ] S. 38: Scharniere
-- [ ] S. 39: Gewinnfunktion (2_009)
+- [x] S. 39: Gewinnfunktion (2_009) → srdp-fa-gewinnfunktion-aus-kosten-und-erloes
 - [x] S. 40: Taschenlampen – Teilaufgabe c) (2_139) → srdp-typ2-taschenlampen
 
 ### ★★★
@@ -437,13 +437,13 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 41: Drucker
 - [ ] S. 42: Handcreme
 - [ ] S. 44: Bauteile
-- [ ] S. 47: Fahrradhelme
+- [x] S. 47: Fahrradhelme → srdp-bhs-b-marktpreis-hoechstpreis-saettigungsmenge
 - [ ] S. 50: Parfumherstellung
 - [ ] S. 51: Süßwarenproduktion
 - [ ] S. 54: Scheiben für PKWs
 - [ ] S. 57: Möbel
-- [ ] S. 59: Erlös und Gewinn (2_011)
-- [ ] S. 60: Kostenfunktion (2_012)
+- [x] S. 59: Erlös und Gewinn (2_011) → srdp-fa-erloes-und-gewinn-preis-fixkosten
+- [x] S. 60: Kostenfunktion (2_012) → am-ahs2-kostenfunktion
 - [ ] S. 61: Kostenfunktion (2_052)
 - [ ] S. 63: Produktionskosten (2_016)
 - [ ] S. 64: Angebot und Nachfrage (2_056)
@@ -1107,7 +1107,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 11: Computerspiel a) → srdp-ws-computerspiel-raten-gewinnen
 - [x] S. 11: Therapie a) → srdp-ws-therapie-groesser-als-erwartungswert
 - [x] S. 12: Qualitätssicherung a) → srdp-ws-qualitaetssicherung-formel-mit-n
-- [ ] S. 12: Binomialverteilung a)
+- [x] S. 12: Binomialverteilung a) → am-ahs1-binomialverteilung-tabellen-erkennen
 - [x] S. 13: Glücksrad a) → srdp-ws-gluecksrad-erwartungswert-preise
 - [x] S. 14: Binomialverteilte Zufallsvariable a) → srdp-ws-binomial-intervallwahrscheinlichkeit-aus-erwartungswert
 - [x] S. 14: Binomialverteilte Zufallsvariable a) → srdp-ws-binomial-p-und-sigma-aus-erwartungswert
@@ -1134,12 +1134,12 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★
 
-- [ ] S. 22: Hotel a)
-- [ ] S. 22: Bogenschießen c)
+- [x] S. 22: Hotel a) → am-ahs2-hotel
+- [x] S. 22: Bogenschießen c) → am-ahs2-bogenschiessen, srdp-bhs-b-bogenschiessen-drei-ziele
 - [ ] S. 22: Flugreisen c)
-- [ ] S. 23: Fitnessuhren b)
-- [ ] S. 24: Krankenstände b)
-- [ ] S. 24: Maturaball b)
+- [x] S. 23: Fitnessuhren b) → am-ahs2-fitnessuhren
+- [x] S. 24: Krankenstände b) → srdp-typ2-krankenstaende
+- [x] S. 24: Maturaball b) → am-ahs2-maturaball
 - [ ] S. 25: Aufnahmetest a)
 - [ ] S. 25: Deepfakes a)
 - [ ] S. 25: Teesalon c)
@@ -1154,37 +1154,37 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 29: Sicherheit auf dem Schulweg a)
 - [ ] S. 30: Fahrscheine b)
 - [ ] S. 30: Kontrolle der Geschwindigkeit a)
-- [ ] S. 31: Münzen (1) b)
+- [x] S. 31: Münzen (1) b) → srdp-typ2-muenzen
 - [ ] S. 31: Wahlmöglichkeiten beim Fliegen b)
 - [ ] S. 31: Würfelspiele d)
 - [ ] S. 32: Fußball b)
 - [ ] S. 32: Äpfel d)
 - [ ] S. 33: Vergnügungspark (2) c)
 - [ ] S. 33: Vernetzte Welt c)
-- [ ] S. 33: Blutgruppen b)
+- [x] S. 33: Blutgruppen b) → am-ahs2-blutgruppen-wahrscheinlichkeiten
 - [ ] S. 34: Teilchenbeschleuniger b)
 
 ### ★★
 
-- [ ] S. 35: Wirkstoffe c)
-- [ ] S. 35: Heizen mit Erdgas c)
-- [ ] S. 36: Passwörter b)
-- [ ] S. 37: Würfelspiel a)
-- [ ] S. 37: Hurrikans - tropische Wirbelstürme b)
-- [ ] S. 39: Würfelspiel c)
+- [x] S. 35: Wirkstoffe c) → am-ahs2-wirkstoffe
+- [x] S. 35: Heizen mit Erdgas c) → srdp-typ2-heizen-mit-erdgas
+- [x] S. 36: Passwörter b) → srdp-typ2-passwoerter
+- [x] S. 37: Würfelspiel a) → srdp-typ2-wuerfelspiel
+- [x] S. 37: Hurrikans - tropische Wirbelstürme b) → am-ahs2-hurrikans, srdp-typ2-hurrikans-schadenspotenzial
+- [x] S. 39: Würfelspiel c) → srdp-typ2-wuerfelspiel
 - [ ] S. 39: Schularbeiten b)
 - [ ] S. 40: Aufnahmetest b)–c)
-- [ ] S. 41: Sicherheitskontrolle b)
-- [ ] S. 42: E-Book c)
-- [ ] S. 43: Speichermedien b)
-- [ ] S. 43: Maturaball c)
-- [ ] S. 44: Müsliriegel c)
+- [x] S. 41: Sicherheitskontrolle b) → srdp-typ2-sicherheitskontrolle
+- [x] S. 42: E-Book c) → am-ahs2-e-book
+- [x] S. 43: Speichermedien b) → am-ahs2-speichermedien
+- [x] S. 43: Maturaball c) → am-ahs2-maturaball
+- [x] S. 44: Müsliriegel c) → am-ahs2-muesliriegel
 - [ ] S. 45: Straßenbeleuchtung b)
 - [ ] S. 45: Pendlersituation in Österreich b)
 - [ ] S. 46: Fluggepäck c)
 - [ ] S. 47: Taxi (2) a)
 - [ ] S. 48: Bluthochdruck bei Erwachsenen b)
-- [ ] S. 48: Navigationsgeräte b)
+- [x] S. 48: Navigationsgeräte b) → srdp-bhs-a-radarboxen-folge-binomial
 - [ ] S. 49: Glücksspiel b)–c)
 - [ ] S. 49: Pauschalreisen a)–b)
 - [ ] S. 50: Gummibärchen ziehen b)
@@ -1192,11 +1192,11 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★★
 
-- [ ] S. 51: Mensch ärgere dich nicht b)
-- [ ] S. 51: Auslastung von Flügen a)
+- [x] S. 51: Mensch ärgere dich nicht b) → srdp-typ2-mensch-aergere-dich-nicht
+- [x] S. 51: Auslastung von Flügen a) → am-ahs2-auslastung-von-fluegen
 - [ ] S. 52: Roulette a)
 - [ ] S. 53: Abstandsmessung b)
-- [ ] S. 54: Slackline a)
+- [x] S. 54: Slackline a) → am-ahs2-slackline
 - [ ] S. 56: Psi-Tests a)–b)
 - [ ] S. 57: Lieblingsfarbe a)–c)
 
@@ -1253,19 +1253,19 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 27: Marmelade (1)
 - [ ] S. 27: Schilf
 - [ ] S. 28: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 28: Fluggepäck
-- [ ] S. 28: Trinkflaschen
+- [x] S. 28: Fluggepäck → srdp-bhs-a-fluggepaeck-abweichung-veranschaulichen
+- [x] S. 28: Trinkflaschen → srdp-bhs-a-thermosflasche-anfangstemperatur-sigma
 - [ ] S. 29: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 29: Tiefgarage
+- [x] S. 29: Tiefgarage → srdp-bhs-a-tiefgarage-keine-dichtefunktion
 - [ ] S. 29: Werkzeugproduktion
 - [ ] S. 30: Werkzeuge
 - [ ] S. 30: Körpermaße (1)
-- [ ] S. 31: Kontrolle der Geschwindigkeit
+- [x] S. 31: Kontrolle der Geschwindigkeit → srdp-bhs-a-geschwindigkeitskontrolle-ueberschreitung
 - [ ] S. 31: Entwicklung von Katzen und Hunden
 - [ ] S. 31: Betonrohre
 - [ ] S. 32: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 32: Vitamin C
-- [ ] S. 32: Statistische Verteilung der Körpermassen von 12-Jährigen
+- [x] S. 32: Vitamin C → srdp-typ2-vitamin-c
+- [x] S. 32: Statistische Verteilung der Körpermassen von 12-Jährigen → srdp-bhs-a-koerpermassen-symmetrisches-90-intervall
 
 ### ★★
 
@@ -1278,18 +1278,18 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 37: Kunststoffmüll
 - [ ] S. 38: Nussbaum und Nüsse
 - [ ] S. 39: Tomaten
-- [ ] S. 39: Windparks
+- [x] S. 39: Windparks → srdp-bhs-a-windparks-dichtefunktion-vergleichen
 - [ ] S. 40: Schwimmbad (2)
 - [ ] S. 41: Nähmaschine
 - [ ] S. 42: Lern-App
 - [ ] S. 43: Spielshow
 - [ ] S. 44: Fischzucht
-- [ ] S. 44: Smartphone-Akkus
+- [x] S. 44: Smartphone-Akkus → srdp-bhs-a-smartphone-akkus-kruemmung
 - [ ] S. 45: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 45: Küchengerät
 - [ ] S. 46: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 46: Bluthochdruck bei Erwachsenen
-- [ ] S. 47: Winterdienst
+- [x] S. 46: Bluthochdruck bei Erwachsenen → srdp-bhs-a-bluthochdruck-wahrscheinlichkeit
+- [x] S. 47: Winterdienst → srdp-bhs-a-winterdienst-ereignisse-zuordnen
 - [ ] S. 48: Thermometer
 - [ ] S. 49: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 49: Kosmetikartikel
@@ -1302,7 +1302,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 54: Qualitätstest bei Objektiven (1)
 - [ ] S. 55: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 55: Schokoriegel
-- [ ] S. 56: Pizzalieferdienst
+- [x] S. 56: Pizzalieferdienst → srdp-bhs-a-pizzalieferdienst-flaeche-ergaenzen
 
 ### ★★★
 
@@ -1317,9 +1317,9 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 63: Baumstammwerfen
 - [ ] S. 64: Hinweis: c) 1) gehört zum Themenbereich Statistik ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [ ] S. 64: Zirkus
-- [ ] S. 65: Schlafdauer
+- [x] S. 65: Schlafdauer → srdp-bhs-a-schlafdauer-symmetrische-wahrscheinlichkeit, srdp-bhs-a-schlafdauer-verschobene-dichtefunktion
 - [ ] S. 66: Obsthändler
-- [ ] S. 68: Kochzeit von Eiern
+- [x] S. 68: Kochzeit von Eiern → srdp-bhs-a-kochzeit-eier-nicht-zutreffende-aussage, srdp-bhs-a-kochzeit-eier-symmetrisches-intervall
 - [ ] S. 69: Durchmesser einer Stahlwelle
 - [ ] S. 70: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 
@@ -1440,29 +1440,29 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 ### ★★
 
-- [ ] S. 34: Fluggepäck – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
+- [x] S. 34: Fluggepäck – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5 → srdp-bhs-a-fluggepaeck-abweichung-veranschaulichen
 - [ ] S. 35: Marmelade – BHS-Matura 2024 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1
-- [ ] S. 36: Erderwärmung – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4
-- [ ] S. 37: Schwimmkurs – AHS-Matura 2022 (2. Nebentermin), Aufgabe 26
-- [ ] S. 38: Flugreisen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 25
+- [x] S. 36: Erderwärmung – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 4 → am-ahs2-erderwaermung
+- [x] S. 37: Schwimmkurs – AHS-Matura 2022 (2. Nebentermin), Aufgabe 26 → srdp-typ2-schwimmkurs
+- [x] S. 38: Flugreisen – AHS-Matura 2023 (2. Nebentermin), Aufgabe 25 → srdp-bhs-a-flugreisen-parkgebuehren-prozent-mittelwert
 - [ ] S. 39: Hunde in Österreich – AHS-Matura 2023 (2. Nebentermin), Aufgabe 27
-- [ ] S. 40: Siebenkampf der Frauen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 27
+- [x] S. 40: Siebenkampf der Frauen – AHS-Matura 2025 (2. Nebentermin), Aufgabe 27 → am-ahs2-siebenkampf-der-frauen
 - [ ] S. 41: Erkältung – BHS-Matura 2021 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2
-- [ ] S. 42: Hurrikans – tropische Wirbelstürme – AHS-Matura 2021, Aufgabe 26
+- [x] S. 42: Hurrikans – tropische Wirbelstürme – AHS-Matura 2021, Aufgabe 26 → am-ahs2-hurrikans, srdp-typ2-hurrikans-schadenspotenzial
 - [ ] S. 43: Testfahrten – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 2
 - [ ] S. 44: Zehnfingersystem – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
 - [ ] S. 45: Feinstaub – BHS-Matura 2022 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 3
-- [ ] S. 46: Tiefgarage – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
-- [ ] S. 47: Containerschiffe – AHS-Matura 2024, Aufgabe 25
+- [x] S. 46: Tiefgarage – BHS-Matura 2023 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5 → srdp-bhs-a-tiefgarage-keine-dichtefunktion
+- [x] S. 47: Containerschiffe – AHS-Matura 2024, Aufgabe 25 → am-ahs2-containerschiffe
 - [ ] S. 48: Hitzeindex – BHS-Matura 2025 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 1
-- [ ] S. 49: Schokolade – AHS-Matura 2025, Aufgabe 28
+- [x] S. 49: Schokolade – AHS-Matura 2025, Aufgabe 28 → am-ahs2-schokolade
 
 ### ★★★
 
 - [ ] S. 50: Fußball-WM der Frauen – BHS-Matura 2026 – HAK/HTL1/HTL2/HLFS-HUM/BAfEP, Aufgabe 5
-- [ ] S. 52: Fitnessuhren – AHS-Matura 2023, Aufgabe 26
-- [ ] S. 53: Golf – AHS-Matura 2026, Aufgabe 25
-- [ ] S. 54: Blobbing – AHS-Matura 2026, Aufgabe 26
+- [x] S. 52: Fitnessuhren – AHS-Matura 2023, Aufgabe 26 → am-ahs2-fitnessuhren
+- [x] S. 53: Golf – AHS-Matura 2026, Aufgabe 25 → am-ahs2-golf
+- [x] S. 54: Blobbing – AHS-Matura 2026, Aufgabe 26 → am-ahs2-blobbing
 
 ## Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung
 
