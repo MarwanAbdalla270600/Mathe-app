@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 43, grafikgebunden 4, im-srdp-pool 283, offen 873, übernommen 550
+**Gesamt:** 1753 Einträge – dublette 45, grafikgebunden 5, im-srdp-pool 287, offen 849, übernommen 567
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 292        | 2        | 257          | 360   |
+| AHS    | 1    | 912    | 309        | 4        | 261          | 336   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1519,30 +1519,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2018
 
-- [ ] Teil 1 · T1 1 · Zahlen und Zahlenmengen
-- [ ] Teil 1 · T1 2 · Darstellung von Zusammenhängen durch Gleichungen
-- [ ] Teil 1 · T1 3 · Gleichungssystem
-- [ ] Teil 1 · T1 4 · Parallele Geraden
-- [ ] Teil 1 · T1 5 · Beziehung zwischen Vektoren
-- [ ] Teil 1 · T1 6 · Viereck
-- [ ] Teil 1 · T1 7 · Eigenschaften von Funktionsgraphen
-- [ ] Teil 1 · T1 8 · Kosten und Erlös
-- [ ] Teil 1 · T1 9 · Deutung einer Gleichung
-- [ ] Teil 1 · T1 10 · Polynomfunktionen dritten Grades
-- [ ] Teil 1 · T1 11 · Dicke einer Bleiplatte
-- [ ] Teil 1 · T1 12 · Winkelfunktionen
-- [ ] Teil 1 · T1 13 · Nächtigungen in österreichischen Jugendherbergen
-- [ ] Teil 1 · T1 14 · Veränderung eines Flüssigkeitsvolumens
-- [ ] Teil 1 · T1 15 · Zusammenhang zwischen Funktion und Stammfunktionen
-- [ ] Teil 1 · T1 16 · Eigenschaften einer Polynomfunktion dritten Grades
-- [ ] Teil 1 · T1 17 · Untersumme und Obersumme
-- [ ] Teil 1 · T1 18 · Wert eines bestimmten Integrals
-- [ ] Teil 1 · T1 19 · Erwerbstätige
-- [ ] Teil 1 · T1 20 · Median von Klassenschülerzahlen
-- [ ] Teil 1 · T1 21 · Jetons
-- [ ] Teil 1 · T1 22 · Computerchips
-- [ ] Teil 1 · T1 23 · Pfandflaschen
-- [ ] Teil 1 · T1 24 · Telefonumfrage
+- [x] Teil 1 · T1 1 · Zahlen und Zahlenmengen → `am-ahs1-konkrete-zahlen-zahlenmengen-zugehoerigkeit`
+- [x] Teil 1 · T1 2 · Darstellung von Zusammenhängen durch Gleichungen → `am-ahs1-zusammenhaenge-zweier-zahlen-gleichungen-zuordnen`
+- [s] Teil 1 · T1 3 · Gleichungssystem (srdp-ag-gleichungssystem-unendlich-viele-loesungen-a-und-b)
+- [x] Teil 1 · T1 4 · Parallele Geraden → `am-ahs1-parallele-nicht-identische-geraden-aussagen`
+- [x] Teil 1 · T1 5 · Beziehung zwischen Vektoren → `am-ahs1-normale-vektoren-parameter-in-abhaengigkeit`
+- [s] Teil 1 · T1 6 · Viereck (srdp-ag-viereck-winkelfunktion-trapez)
+- [x] Teil 1 · T1 7 · Eigenschaften von Funktionsgraphen → `am-ahs1-eigenschaften-monotonie-kruemmung-funktionsterme-zuordnen`
+- [s] Teil 1 · T1 8 · Kosten und Erlös (srdp-fa-kosten-und-erloes-schnittpunkt-deuten)
+- [x] Teil 1 · T1 9 · Deutung einer Gleichung → `am-ahs1-lineare-funktion-differenz-h-t-plus-1-deuten`
+- [x] Teil 1 · T1 10 · Polynomfunktionen dritten Grades → `am-ahs1-polynom-dritten-grades-monotoniewechsel-term-waehlen`
+- [x] Teil 1 · T1 11 · Dicke einer Bleiplatte → `am-ahs1-bleiplatte-strahlungsintensitaet-dicke-berechnen`
+- [x] Teil 1 · T1 12 · Winkelfunktionen → `am-ahs1-sinus-cosinus-gleiche-werte-stellenabstand-k-pi`
+- [x] Teil 1 · T1 13 · Nächtigungen in österreichischen Jugendherbergen → `am-ahs1-quotient-zweier-jahreswerte-prozentuelle-aenderung-deuten`
+- [x] Teil 1 · T1 14 · Veränderung eines Flüssigkeitsvolumens → `am-ahs1-aenderungsrate-volumen-tabelle-aussagen`
+- [=] Teil 1 · T1 15 · Zusammenhang zwischen Funktion und Stammfunktionen (am-ahs1-stammfunktionen-ableitungen-aussagen)
+- [=] Teil 1 · T1 16 · Eigenschaften einer Polynomfunktion dritten Grades (am-ahs1-polynom-dritten-grades-extremstellen-ableitungsaussagen)
+- [x] Teil 1 · T1 17 · Untersumme und Obersumme → `am-ahs1-mittelwert-ober-untersumme-gleich-integral`
+- [x] Teil 1 · T1 18 · Wert eines bestimmten Integrals → `am-ahs1-integral-aus-zwei-flaechen-ober-unterhalb`
+- [g] Teil 1 · T1 19 · Erwerbstätige (Aussagen über ein Balkendiagramm mit realen Daten (Statistik Austria) – ohne Diagramm nicht sinnvoll umsetzbar)
+- [x] Teil 1 · T1 20 · Median von Klassenschülerzahlen → `am-ahs1-median-aus-haeufigkeitstabelle-klassenschuelerzahl`
+- [x] Teil 1 · T1 21 · Jetons → `am-ahs1-jetons-zwei-schachteln-gleicher-betrag-wahrscheinlichkeit`
+- [s] Teil 1 · T1 22 · Computerchips (srdp-ws-computerchips-erwartungswert-standardabweichung)
+- [x] Teil 1 · T1 23 · Pfandflaschen → `am-ahs1-normalverteilung-flaeche-dichte-deuten-pfandflaschen`
+- [x] Teil 1 · T1 24 · Telefonumfrage → `am-ahs1-telefonumfrage-symmetrisches-konfidenzintervall-bestimmen`
 - [x] Teil 2 · T2 1 · Polynomfunktion dritten Grades → `am-ahs2-polynomfunktion-dritten-grades-schar`
 - [x] Teil 2 · T2 2 · Kondensator → `am-ahs2-kondensator-energie-ladezeit`
 - [x] Teil 2 · T2 3 · Vermögensverteilung → `am-ahs2-vermoegensverteilung-lorenz-kurve`
