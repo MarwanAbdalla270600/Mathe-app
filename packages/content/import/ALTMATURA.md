@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 491, übernommen 771
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 486, übernommen 776
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 145        | 47       | 1            | 290   |
+| BHS    | B    | 485    | 150        | 47       | 1            | 285   |
 
 ## BHS – Herbsttermin 2026
 
@@ -21,16 +21,16 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Neugeborene
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Spielfiguren
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bologna
-- [ ] Teil B · BAFEP 7 · Billard
+- [x] Teil B · BAFEP 7 · Billard → `am-bhs-b-billard-vektoren-winkel-reflexion`
 - [=] Teil B · HAK 7 · Sparbücher → `am-bhs-b-sparbuecher-rente-zinssatz-zeitachse`
 - [x] Teil B · HUM 7 · Sparbücher → `am-bhs-b-sparbuecher-rente-zinssatz-zeitachse`
 - [x] Teil B · HTL 7 · Stahl → `am-bhs-b-stahl-regression-vektoren-streubereich`
-- [ ] Teil B · BAFEP 8 · Stadtbibliothek
+- [x] Teil B · BAFEP 8 · Stadtbibliothek → `am-bhs-b-stadtbibliothek-verlaengerungen-venn-exponentielle-regression`
 - [=] Teil B · HAK 8 · Autolacke → `am-bhs-b-autolacke-preisfunktion-gewinnfunktion`
 - [x] Teil B · HUM 8 · Autolacke → `am-bhs-b-autolacke-preisfunktion-gewinnfunktion`
 - [x] Teil B · HTL 8 · Bushaltestelle → `am-bhs-b-bushaltestelle-kreissektor-bremsvorgang`
 - [x] Teil B · HTL 8 · Induktion → `am-bhs-b-induktion-leiterschleife-sinus-kreuzprodukt`
-- [ ] Teil B · BAFEP 9 · Hallgrímskirkja
+- [x] Teil B · BAFEP 9 · Hallgrímskirkja → `am-bhs-b-hallgrimskirkja-wechselkurs-geometrische-folge`
 - [x] Teil B · HAK 9 · Fußball-Sammelkarten → `am-bhs-b-sammelkarten-wahrscheinlichkeit-kostenvektor`
 - [x] Teil B · HUM 9 · Veranstaltungen → `am-bhs-b-veranstaltungen-lineare-optimierung`
 - [x] Teil B · HTL 9 · Dosenspitzer → `am-bhs-b-dosenspitzer-hyperbel-verschiebung-gewinn`
@@ -145,7 +145,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 8 · Weltbevölkerung
 - [ ] Teil B · HTL 8 · Zaha Hadid
 - [ ] Teil B · HTL 8 · Kran
-- [ ] Teil B · BAFEP 9 · Heißer Draht
+- [x] Teil B · BAFEP 9 · Heißer Draht → `am-bhs-b-heisser-draht-vektorkette-laenge-normalvektoren`
 - [x] Teil B · HAK 9 · Strategische Überlegungen → `am-bhs-b-strategie-kapitalwertkurve-spam-bayes`
 - [ ] Teil B · HUM 9 · Lebensmittelautomaten
 - [ ] Teil B · HTL 9 · Trinkflasche
@@ -248,7 +248,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Taxi
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Alpentransit
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Tiefgarage
-- [ ] Teil B · BAFEP 6 · Klettern
+- [x] Teil B · BAFEP 6 · Klettern → `am-bhs-b-klettern-dreiecksflaeche-vektoren-kreisdiagramm-energie`
 - [ ] Teil B · HAK 6 · Trinkflaschen
 - [ ] Teil B · HUM 6 · Trinkflaschen
 - [ ] Teil B · HTL 6 · Sitzgelegenheiten
