@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 439, übernommen 823
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 435, übernommen 827
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 44         | 0        | 0            | 157   |
+| BHS    | A    | 201    | 48         | 0        | 0            | 153   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -779,17 +779,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 2/HAK 2/HTL 2 · Ganzkörperhyperthermie
 - [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Halbwertszeit des Wissens
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold
-- [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm
+- [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm → `am-bhs-a-stadtturm-doppelter-hoehenwinkel-schatten-glasverkleidung`
 - [ ] Teil A · BAFEP 6 · Lernen
 - [ ] Teil A · HAK 6 · Kredit für einen Wohnungskauf
-- [ ] Teil A · HTL 6 · Schadstoffausbreitung
+- [x] Teil A · HTL 6 · Schadstoffausbreitung → `am-bhs-a-schadstoffausbreitung-mittelwert-median-streubereich`
 - [ ] Teil A · BAFEP 7 · Brettspiele
 - [ ] Teil A · HAK 7 · E-Reader
-- [ ] Teil A · HTL 7 · Kransteuerung
+- [x] Teil A · HTL 7 · Kransteuerung → `am-bhs-a-kransteuerung-polynom-bedingungen-bremsweg-bremsverzoegerung`
 - [ ] Teil A · HTL 7 · Bakterienkultur
 - [ ] Teil A · BAFEP 8 · Füllstandmessung
 - [ ] Teil A · HAK 8 · Papierproduzent
-- [ ] Teil A · HTL 8 · Rohrleitungen
+- [x] Teil A · HTL 8 · Rohrleitungen → `am-bhs-a-rohrleitungen-sinussatz-stumpfer-winkel-lineare-interpolation`
 - [ ] Teil A · HTL 8 · Thermistor
 - [ ] Teil A · BAFEP 9 · Flächeninhalt eines Parallelogramms
 

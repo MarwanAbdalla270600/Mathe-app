@@ -1,0 +1,539 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-kransteuerung-polynom-bedingungen-bremsweg-bremsverzoegerung
+version: 1
+status: review
+title: 'Kransteuerung: Polynom aus Bedingungen, Bremsweg und maximale Bremsverzögerung'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2015-pt1
+  - teil a
+  - polynomfunktion
+  - gleichungssystem
+  - integral
+  - ableitung
+topics:
+  - Gleichungssysteme
+  - Polynomfunktionen
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'v0': '2',
+          'v0p': '2',
+          't0': 1,
+          't1': 5,
+          'A': '0{,}1',
+          'B': '0{,}6',
+          'C': '3{,}2',
+          'T': 4,
+          'a1A': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'a1B': "$v(0) = 2$, $v'(0) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'a1C': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v(5 - 1) = 0$",
+          'a1D': "$v(1) = 0$, $v'(1) = 2$, $v(5) = 0$, $v'(5) = 0$",
+          'b1A': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1B': 'Bremsweg rund 12,8 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1C': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 0,8 m/s²',
+          'b1D': 'Bremsweg rund 3,2 m; maximale Bremsverzögerung 0,8 m/s²',
+        }
+      - {
+          'v0': '1{,}2',
+          'v0p': '1,2',
+          't0': 3,
+          't1': 8,
+          'A': '0{,}1',
+          'B': '0{,}6',
+          'C': '3{,}2',
+          'T': 4,
+          'a1A': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'a1B': "$v(3) = 1{,}2$, $v''(3) = 0$, $v(8) = 0$, $v''(8) = 0$",
+          'a1C': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v(8 - 3) = 0$",
+          'a1D': "$v(0) = 1{,}2$, $v'(0) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'b1A': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1B': 'Bremsweg rund 12,8 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1C': 'Bremsweg rund 3,2 m; maximale Bremsverzögerung 0,8 m/s²',
+          'b1D': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 0,8 m/s²',
+        }
+      - {
+          'v0': '2',
+          'v0p': '2',
+          't0': 1,
+          't1': 5,
+          'A': '0{,}08',
+          'B': '0{,}6',
+          'C': '5',
+          'T': 5,
+          'a1A': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'a1B': "$v(1) = 2$, $v''(1) = 0$, $v(5) = 0$, $v''(5) = 0$",
+          'a1C': "$v(1) = 0$, $v'(1) = 2$, $v(5) = 0$, $v'(5) = 0$",
+          'a1D': "$v(0) = 2$, $v'(0) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'b1A': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1B': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1 m/s²',
+          'b1C': 'Bremsweg rund 5 m; maximale Bremsverzögerung 1 m/s²',
+          'b1D': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,2 m/s²',
+        }
+      - {
+          'v0': '2{,}5',
+          'v0p': '2,5',
+          't0': 2,
+          't1': 7,
+          'A': '0{,}08',
+          'B': '0{,}6',
+          'C': '5',
+          'T': 5,
+          'a1A': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1B': "$v(0) = 2{,}5$, $v'(0) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1C': "$v(2) = 0$, $v'(2) = 2{,}5$, $v(7) = 0$, $v'(7) = 0$",
+          'a1D': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v(7 - 2) = 0$",
+          'b1A': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1B': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1C': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1 m/s²',
+          'b1D': 'Bremsweg rund 5 m; maximale Bremsverzögerung 1 m/s²',
+        }
+      - {
+          'v0': '2{,}5',
+          'v0p': '2,5',
+          't0': 2,
+          't1': 7,
+          'A': '0{,}16',
+          'B': '0{,}72',
+          'C': '2{,}16',
+          'T': 3,
+          'a1A': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1B': "$v(0) = 2{,}5$, $v'(0) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1C': "$v(2) = 2{,}5$, $v''(2) = 0$, $v(7) = 0$, $v''(7) = 0$",
+          'a1D': "$v(2) = 0$, $v'(2) = 2{,}5$, $v(7) = 0$, $v'(7) = 0$",
+          'b1A': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1B': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,44 m/s²',
+          'b1C': 'Bremsweg rund 2,16 m; maximale Bremsverzögerung 0,72 m/s²',
+          'b1D': 'Bremsweg rund 6,48 m; maximale Bremsverzögerung 1,08 m/s²',
+        }
+      - {
+          'v0': '2',
+          'v0p': '2',
+          't0': 1,
+          't1': 5,
+          'A': '0{,}05',
+          'B': '0{,}45',
+          'C': '5{,}4',
+          'T': 6,
+          'a1A': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'a1B': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v(5 - 1) = 0$",
+          'a1C': "$v(1) = 2$, $v''(1) = 0$, $v(5) = 0$, $v''(5) = 0$",
+          'a1D': "$v(1) = 0$, $v'(1) = 2$, $v(5) = 0$, $v'(5) = 0$",
+          'b1A': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1B': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 0,9 m/s²',
+          'b1C': 'Bremsweg rund 5,4 m; maximale Bremsverzögerung 0,9 m/s²',
+          'b1D': 'Bremsweg rund 32,4 m; maximale Bremsverzögerung 1,35 m/s²',
+        }
+      - {
+          'v0': '1{,}2',
+          'v0p': '1,2',
+          't0': 3,
+          't1': 8,
+          'A': '0{,}05',
+          'B': '0{,}45',
+          'C': '5{,}4',
+          'T': 6,
+          'a1A': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'a1B': "$v(3) = 1{,}2$, $v''(3) = 0$, $v(8) = 0$, $v''(8) = 0$",
+          'a1C': "$v(3) = 0$, $v'(3) = 1{,}2$, $v(8) = 0$, $v'(8) = 0$",
+          'a1D': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v(8 - 3) = 0$",
+          'b1A': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1B': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 0,9 m/s²',
+          'b1C': 'Bremsweg rund 32,4 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1D': 'Bremsweg rund 5,4 m; maximale Bremsverzögerung 0,9 m/s²',
+        }
+      - {
+          'v0': '1{,}8',
+          'v0p': '1,8',
+          't0': 1,
+          't1': 4,
+          'A': '0{,}08',
+          'B': '0{,}6',
+          'C': '5',
+          'T': 5,
+          'a1A': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1B': "$v(0) = 1{,}8$, $v'(0) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1C': "$v(1) = 1{,}8$, $v''(1) = 0$, $v(4) = 0$, $v''(4) = 0$",
+          'a1D': "$v(1) = 0$, $v'(1) = 1{,}8$, $v(4) = 0$, $v'(4) = 0$",
+          'b1A': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1B': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1C': 'Bremsweg rund 25 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1D': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1 m/s²',
+        }
+      - {
+          'v0': '1{,}5',
+          'v0p': '1,5',
+          't0': 2,
+          't1': 6,
+          'A': '0{,}02',
+          'B': '0{,}24',
+          'C': '5{,}12',
+          'T': 8,
+          'a1A': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1B': "$v(2) = 1{,}5$, $v''(2) = 0$, $v(6) = 0$, $v''(6) = 0$",
+          'a1C': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v(6 - 2) = 0$",
+          'a1D': "$v(0) = 1{,}5$, $v'(0) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'b1A': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1B': 'Bremsweg rund 40,96 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1C': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,64 m/s²',
+          'b1D': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,48 m/s²',
+        }
+      - {
+          'v0': '1{,}8',
+          'v0p': '1,8',
+          't0': 1,
+          't1': 4,
+          'A': '0{,}1',
+          'B': '0{,}6',
+          'C': '3{,}2',
+          'T': 4,
+          'a1A': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1B': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v(4 - 1) = 0$",
+          'a1C': "$v(1) = 0$, $v'(1) = 1{,}8$, $v(4) = 0$, $v'(4) = 0$",
+          'a1D': "$v(1) = 1{,}8$, $v''(1) = 0$, $v(4) = 0$, $v''(4) = 0$",
+          'b1A': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1B': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 0,8 m/s²',
+          'b1C': 'Bremsweg rund 3,2 m; maximale Bremsverzögerung 0,8 m/s²',
+          'b1D': 'Bremsweg rund 12,8 m; maximale Bremsverzögerung 1,2 m/s²',
+        }
+      - {
+          'v0': '1{,}5',
+          'v0p': '1,5',
+          't0': 2,
+          't1': 6,
+          'A': '0{,}1',
+          'B': '0{,}6',
+          'C': '3{,}2',
+          'T': 4,
+          'a1A': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1B': "$v(2) = 0$, $v'(2) = 1{,}5$, $v(6) = 0$, $v'(6) = 0$",
+          'a1C': "$v(0) = 1{,}5$, $v'(0) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1D': "$v(2) = 1{,}5$, $v''(2) = 0$, $v(6) = 0$, $v''(6) = 0$",
+          'b1A': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1B': 'Bremsweg rund 12,8 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1C': 'Bremsweg rund 3,2 m; maximale Bremsverzögerung 0,8 m/s²',
+          'b1D': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 0,8 m/s²',
+        }
+      - {
+          'v0': '1{,}5',
+          'v0p': '1,5',
+          't0': 2,
+          't1': 6,
+          'A': '0{,}08',
+          'B': '0{,}6',
+          'C': '5',
+          'T': 5,
+          'a1A': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1B': "$v(0) = 1{,}5$, $v'(0) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1C': "$v(2) = 1{,}5$, $v''(2) = 0$, $v(6) = 0$, $v''(6) = 0$",
+          'a1D': "$v(2) = 0$, $v'(2) = 1{,}5$, $v(6) = 0$, $v'(6) = 0$",
+          'b1A': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1B': 'Bremsweg rund 25 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1C': 'Bremsweg rund 5 m; maximale Bremsverzögerung 1 m/s²',
+          'b1D': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1 m/s²',
+        }
+      - {
+          'v0': '2{,}5',
+          'v0p': '2,5',
+          't0': 2,
+          't1': 7,
+          'A': '0{,}05',
+          'B': '0{,}45',
+          'C': '5{,}4',
+          'T': 6,
+          'a1A': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1B': "$v(2) = 2{,}5$, $v''(2) = 0$, $v(7) = 0$, $v''(7) = 0$",
+          'a1C': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v(7 - 2) = 0$",
+          'a1D': "$v(2) = 0$, $v'(2) = 2{,}5$, $v(7) = 0$, $v'(7) = 0$",
+          'b1A': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1B': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 0,9 m/s²',
+          'b1C': 'Bremsweg rund 32,4 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1D': 'Bremsweg rund 5,4 m; maximale Bremsverzögerung 0,9 m/s²',
+        }
+      - {
+          'v0': '1{,}8',
+          'v0p': '1,8',
+          't0': 1,
+          't1': 4,
+          'A': '0{,}16',
+          'B': '0{,}72',
+          'C': '2{,}16',
+          'T': 3,
+          'a1A': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1B': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v(4 - 1) = 0$",
+          'a1C': "$v(1) = 0$, $v'(1) = 1{,}8$, $v(4) = 0$, $v'(4) = 0$",
+          'a1D': "$v(1) = 1{,}8$, $v''(1) = 0$, $v(4) = 0$, $v''(4) = 0$",
+          'b1A': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1B': 'Bremsweg rund 6,48 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1C': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 0,72 m/s²',
+          'b1D': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,44 m/s²',
+        }
+      - {
+          'v0': '2{,}5',
+          'v0p': '2,5',
+          't0': 2,
+          't1': 7,
+          'A': '0{,}02',
+          'B': '0{,}24',
+          'C': '5{,}12',
+          'T': 8,
+          'a1A': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1B': "$v(2) = 0$, $v'(2) = 2{,}5$, $v(7) = 0$, $v'(7) = 0$",
+          'a1C': "$v(2) = 2{,}5$, $v''(2) = 0$, $v(7) = 0$, $v''(7) = 0$",
+          'a1D': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v(7 - 2) = 0$",
+          'b1A': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1B': 'Bremsweg rund 40,96 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1C': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,64 m/s²',
+          'b1D': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,48 m/s²',
+        }
+      - {
+          'v0': '1{,}5',
+          'v0p': '1,5',
+          't0': 2,
+          't1': 6,
+          'A': '0{,}05',
+          'B': '0{,}45',
+          'C': '5{,}4',
+          'T': 6,
+          'a1A': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1B': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v(6 - 2) = 0$",
+          'a1C': "$v(2) = 0$, $v'(2) = 1{,}5$, $v(6) = 0$, $v'(6) = 0$",
+          'a1D': "$v(2) = 1{,}5$, $v''(2) = 0$, $v(6) = 0$, $v''(6) = 0$",
+          'b1A': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1B': 'Bremsweg rund 32,4 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1C': 'Bremsweg rund 5,4 m; maximale Bremsverzögerung 0,9 m/s²',
+          'b1D': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 0,9 m/s²',
+        }
+      - {
+          'v0': '1{,}8',
+          'v0p': '1,8',
+          't0': 1,
+          't1': 4,
+          'A': '0{,}05',
+          'B': '0{,}45',
+          'C': '5{,}4',
+          'T': 6,
+          'a1A': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1B': "$v(1) = 0$, $v'(1) = 1{,}8$, $v(4) = 0$, $v'(4) = 0$",
+          'a1C': "$v(1) = 1{,}8$, $v''(1) = 0$, $v(4) = 0$, $v''(4) = 0$",
+          'a1D': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v(4 - 1) = 0$",
+          'b1A': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1B': 'Bremsweg rund 32,4 m; maximale Bremsverzögerung 1,35 m/s²',
+          'b1C': 'Bremsweg rund 16,2 m; maximale Bremsverzögerung 0,9 m/s²',
+          'b1D': 'Bremsweg rund 5,4 m; maximale Bremsverzögerung 0,9 m/s²',
+        }
+      - {
+          'v0': '1{,}5',
+          'v0p': '1,5',
+          't0': 2,
+          't1': 6,
+          'A': '0{,}16',
+          'B': '0{,}72',
+          'C': '2{,}16',
+          'T': 3,
+          'a1A': "$v(2) = 1{,}5$, $v'(2) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1B': "$v(2) = 0$, $v'(2) = 1{,}5$, $v(6) = 0$, $v'(6) = 0$",
+          'a1C': "$v(0) = 1{,}5$, $v'(0) = 0$, $v(6) = 0$, $v'(6) = 0$",
+          'a1D': "$v(2) = 1{,}5$, $v''(2) = 0$, $v(6) = 0$, $v''(6) = 0$",
+          'b1A': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1B': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 0,72 m/s²',
+          'b1C': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,44 m/s²',
+          'b1D': 'Bremsweg rund 6,48 m; maximale Bremsverzögerung 1,08 m/s²',
+        }
+      - {
+          'v0': '1{,}2',
+          'v0p': '1,2',
+          't0': 3,
+          't1': 8,
+          'A': '0{,}08',
+          'B': '0{,}6',
+          'C': '5',
+          'T': 5,
+          'a1A': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'a1B': "$v(3) = 0$, $v'(3) = 1{,}2$, $v(8) = 0$, $v'(8) = 0$",
+          'a1C': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v(8 - 3) = 0$",
+          'a1D': "$v(0) = 1{,}2$, $v'(0) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'b1A': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,5 m/s²',
+          'b1B': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1C': 'Bremsweg rund 5 m; maximale Bremsverzögerung 1 m/s²',
+          'b1D': 'Bremsweg rund 12,5 m; maximale Bremsverzögerung 1 m/s²',
+        }
+      - {
+          'v0': '1{,}2',
+          'v0p': '1,2',
+          't0': 3,
+          't1': 8,
+          'A': '0{,}16',
+          'B': '0{,}72',
+          'C': '2{,}16',
+          'T': 3,
+          'a1A': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'a1B': "$v(3) = 1{,}2$, $v''(3) = 0$, $v(8) = 0$, $v''(8) = 0$",
+          'a1C': "$v(3) = 0$, $v'(3) = 1{,}2$, $v(8) = 0$, $v'(8) = 0$",
+          'a1D': "$v(0) = 1{,}2$, $v'(0) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'b1A': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1B': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 0,72 m/s²',
+          'b1C': 'Bremsweg rund 6,48 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1D': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,44 m/s²',
+        }
+      - {
+          'v0': '2',
+          'v0p': '2',
+          't0': 1,
+          't1': 5,
+          'A': '0{,}02',
+          'B': '0{,}24',
+          'C': '5{,}12',
+          'T': 8,
+          'a1A': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'a1B': "$v(1) = 0$, $v'(1) = 2$, $v(5) = 0$, $v'(5) = 0$",
+          'a1C': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v(5 - 1) = 0$",
+          'a1D': "$v(1) = 2$, $v''(1) = 0$, $v(5) = 0$, $v''(5) = 0$",
+          'b1A': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1B': 'Bremsweg rund 5,12 m; maximale Bremsverzögerung 0,64 m/s²',
+          'b1C': 'Bremsweg rund 40,96 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1D': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,64 m/s²',
+        }
+      - {
+          'v0': '1{,}8',
+          'v0p': '1,8',
+          't0': 1,
+          't1': 4,
+          'A': '0{,}02',
+          'B': '0{,}24',
+          'C': '5{,}12',
+          'T': 8,
+          'a1A': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1B': "$v(0) = 1{,}8$, $v'(0) = 0$, $v(4) = 0$, $v'(4) = 0$",
+          'a1C': "$v(1) = 1{,}8$, $v'(1) = 0$, $v(4) = 0$, $v(4 - 1) = 0$",
+          'a1D': "$v(1) = 0$, $v'(1) = 1{,}8$, $v(4) = 0$, $v'(4) = 0$",
+          'b1A': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1B': 'Bremsweg rund 40,96 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1C': 'Bremsweg rund 5,12 m; maximale Bremsverzögerung 0,64 m/s²',
+          'b1D': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,64 m/s²',
+        }
+      - {
+          'v0': '2',
+          'v0p': '2',
+          't0': 1,
+          't1': 5,
+          'A': '0{,}16',
+          'B': '0{,}72',
+          'C': '2{,}16',
+          'T': 3,
+          'a1A': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'a1B': "$v(1) = 2$, $v''(1) = 0$, $v(5) = 0$, $v''(5) = 0$",
+          'a1C': "$v(1) = 2$, $v'(1) = 0$, $v(5) = 0$, $v(5 - 1) = 0$",
+          'a1D': "$v(0) = 2$, $v'(0) = 0$, $v(5) = 0$, $v'(5) = 0$",
+          'b1A': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1B': 'Bremsweg rund 2,16 m; maximale Bremsverzögerung 0,72 m/s²',
+          'b1C': 'Bremsweg rund 6,48 m; maximale Bremsverzögerung 1,08 m/s²',
+          'b1D': 'Bremsweg rund 3,24 m; maximale Bremsverzögerung 1,44 m/s²',
+        }
+      - {
+          'v0': '1{,}2',
+          'v0p': '1,2',
+          't0': 3,
+          't1': 8,
+          'A': '0{,}02',
+          'B': '0{,}24',
+          'C': '5{,}12',
+          'T': 8,
+          'a1A': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v'(8) = 0$",
+          'a1B': "$v(3) = 1{,}2$, $v'(3) = 0$, $v(8) = 0$, $v(8 - 3) = 0$",
+          'a1C': "$v(3) = 0$, $v'(3) = 1{,}2$, $v(8) = 0$, $v'(8) = 0$",
+          'a1D': "$v(3) = 1{,}2$, $v''(3) = 0$, $v(8) = 0$, $v''(8) = 0$",
+          'b1A': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1B': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,48 m/s²',
+          'b1C': 'Bremsweg rund 40,96 m; maximale Bremsverzögerung 0,96 m/s²',
+          'b1D': 'Bremsweg rund 20,48 m; maximale Bremsverzögerung 0,64 m/s²',
+        }
+      - {
+          'v0': '2{,}5',
+          'v0p': '2,5',
+          't0': 2,
+          't1': 7,
+          'A': '0{,}1',
+          'B': '0{,}6',
+          'C': '3{,}2',
+          'T': 4,
+          'a1A': "$v(2) = 2{,}5$, $v'(2) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1B': "$v(2) = 2{,}5$, $v''(2) = 0$, $v(7) = 0$, $v''(7) = 0$",
+          'a1C': "$v(0) = 2{,}5$, $v'(0) = 0$, $v(7) = 0$, $v'(7) = 0$",
+          'a1D': "$v(2) = 0$, $v'(2) = 2{,}5$, $v(7) = 0$, $v'(7) = 0$",
+          'b1A': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1B': 'Bremsweg rund 6,4 m; maximale Bremsverzögerung 0,8 m/s²',
+          'b1C': 'Bremsweg rund 12,8 m; maximale Bremsverzögerung 1,2 m/s²',
+          'b1D': 'Bremsweg rund 3,2 m; maximale Bremsverzögerung 0,8 m/s²',
+        }
+context: |-
+  Beim Transport von Lasten mit Kränen ist die richtige Steuerung des Abbremsvorgangs wichtig ($t$ in s, $v(t)$ in m/s).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - A2 2.8
+      - A4 4.4
+    prompt: |-
+      Eine Last bewegt sich zunächst mit [[o.v0p]] m/s. Ab $t = [[o.t0]]$ wird gebremst; zu diesem Zeitpunkt ist die Beschleunigung noch 0 m/s². Bei $t = [[o.t1]]$ sind Geschwindigkeit und Beschleunigung 0. Der Verlauf in $[\, [[o.t0]]; [[o.t1]] \,]$ wird durch $v(t) = a t^3 + b t^2 + c t + d$ beschrieben. Welche Bedingungen bestimmen die Koeffizienten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - "Die Beschleunigung ist $v'(t)$; je zwei Bedingungen am Anfang und am Ende des Bremsvorgangs."
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - A4 4.5
+      - A4 4.4
+    prompt: |-
+      Während eines Bremsvorgangs gilt $v(t) = [[o.A]] \cdot t^3 - [[o.B]] \cdot t^2 + [[o.C]]$ mit $0 \leq t \leq [[o.T]]$. Wie groß sind der Bremsweg und die maximale Bremsverzögerung (Betrag der negativen Beschleunigung)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Bremsweg: $\int_0^{[[o.T]]} v(t)\,\mathrm{d}t$. Bremsverzögerung maximal, wo $v''''(t) = 0$.'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2015, Aufgabe 7 „Kransteuerung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
