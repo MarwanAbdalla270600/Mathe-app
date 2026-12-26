@@ -126,3 +126,31 @@ def scatterfig(n, xr, yr, desc, pre='p', yl=None):
 def th(n):
     """Tausendertrennzeichen (schmales Leerzeichen) für Zahlen in $…$."""
     return f'{int(n):,}'.replace(',', '\\,')
+
+
+def merge(fmt, slugs, area=None):
+    """Mehrere generierte Einzelaufgaben derselben SRDP-Nummer zu einer Aufgabe mit Teilaufgaben a1, a2, … zusammenführen."""
+    import re
+    from taskgen import BASE, DIRS, PREFIX
+    d, prefix = (f'srdp/ahs/{area}', f'srdp-{area}-') if fmt == 'AHS_TYP_1' else (DIRS[fmt], PREFIX[fmt])
+    paths = [BASE / d / f'{prefix}{s}.yaml' for s in slugs]
+    txt = [p.read_text() for p in paths]
+    base = txt[0]
+    tags = re.search(r'\ntags:\n((?:  - .*\n)+)', base).group(1).splitlines()
+    mins = int(re.search(r'estimatedMinutes: (\d+)', base).group(1))
+    calc = 'technology: allowed' in base
+    for i, t in enumerate(txt[1:], 1):
+        params = t.split('\nparameters:\n', 1)[1].split('\nsubtasks:\n', 1)[0].replace('  o:\n', f'  o{i}:\n', 1)
+        subs = t.split('\nsubtasks:\n', 1)[1].split('\nlicense:', 1)[0].replace('[[o.', f'[[o{i}.')
+        subs = subs.replace('  - id: a\n    label: a1\n', f'  - id: {chr(97 + i)}\n    label: a{i + 1}\n', 1)
+        base = base.replace('\nsubtasks:\n', f'\n{params}\nsubtasks:\n', 1).replace('\nlicense:', f'\n{subs}\nlicense:', 1)
+        tags += [x for x in re.search(r'\ntags:\n((?:  - .*\n)+)', t).group(1).splitlines() if x not in tags]
+        mins += int(re.search(r'estimatedMinutes: (\d+)', t).group(1))
+        calc = calc or 'technology: allowed' in t
+    base = re.sub(r'\ntags:\n(?:  - .*\n)+', '\ntags:\n' + '\n'.join(tags) + '\n', base, count=1)
+    base = re.sub(r'estimatedMinutes: \d+', f'estimatedMinutes: {mins}', base, count=1)
+    if calc and 'technology: allowed' not in base:
+        base = base.replace('  - FORMELSAMMLUNG\n', '  - FORMELSAMMLUNG\n  - TASCHENRECHNER\n', 1).replace('technology: none', 'technology: allowed')
+    paths[0].write_text(base)
+    for p in paths[1:]:
+        p.unlink()
