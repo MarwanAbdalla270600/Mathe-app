@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 408, übernommen 854
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 405, übernommen 857
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 75         | 0        | 0            | 126   |
+| BHS    | A    | 201    | 78         | 0        | 0            | 123   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -778,12 +778,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 1/HAK 1/HTL 1 · Farbenfrohe Gummibären → `am-bhs-a-gummibaeren-mittelwert-anteil-aussortieren`
 - [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Ganzkörperhyperthermie → `am-bhs-a-hyperthermie-zeitpunkt-temperatur-wendepunkt-mittelwert`
 - [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Halbwertszeit des Wissens
-- [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold
+- [x] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold → `am-bhs-a-gold-wuerfel-kantenlaenge-nuggetwert-prozentsteigerung`
 - [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm → `am-bhs-a-stadtturm-doppelter-hoehenwinkel-schatten-glasverkleidung`
-- [ ] Teil A · BAFEP 6 · Lernen
+- [x] Teil A · BAFEP 6 · Lernen → `am-bhs-a-lernen-lernzeit-punkte-regressionsgerade`
 - [x] Teil A · HAK 6 · Kredit für einen Wohnungskauf → `am-bhs-a-wohnungskredit-monatszins-effektivzins-laufzeit`
 - [x] Teil A · HTL 6 · Schadstoffausbreitung → `am-bhs-a-schadstoffausbreitung-mittelwert-median-streubereich`
-- [ ] Teil A · BAFEP 7 · Brettspiele
+- [x] Teil A · BAFEP 7 · Brettspiele → `am-bhs-a-brettspiele-start-in-hoechstens-n-versuchen`
 - [x] Teil A · HAK 7 · E-Reader → `am-bhs-a-e-reader-exponentielle-darstellungen-verdopplung-logistisch`
 - [x] Teil A · HTL 7 · Kransteuerung → `am-bhs-a-kransteuerung-polynom-bedingungen-bremsweg-bremsverzoegerung`
 - [x] Teil A · HTL 7 · Bakterienkultur → `am-bhs-a-bakterienkultur-differenzialgleichung-wachstum-logistisch`
