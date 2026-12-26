@@ -1,0 +1,430 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-reisedauer-korrelationskoeffizient-vertrauensbereich-sigma-n
+version: 1
+status: review
+title: 'Reiseverhalten: Korrelationskoeffizient deuten und Vertrauensbereich rückwärts auswerten'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 2
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2023-pt2
+  - teil b
+  - korrelation
+  - regression
+  - konfidenzintervall
+topics:
+  - Regression und Korrelation
+  - Konfidenzintervalle
+parameters:
+  o:
+    pick:
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}8)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}4)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '47{,}5',
+          'hi': '52{,}5',
+          'a3A': "$r \\approx -0{,}965$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}965$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}931$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx 0{,}965$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 4$, $n = 16$",
+          'c1B': "$\\sigma = 4$, $n = 4$",
+          'c1C': "$\\sigma = 8$, $n = 16$",
+          'c1D': "$\\sigma = 16$, $n = 4$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}4)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '56',
+          'hi': '64',
+          'a3A': "$r \\approx -0{,}968$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}968$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3C': "$r \\approx 0{,}937$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx 0{,}968$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 8$, $n = 16$",
+          'c1B': "$\\sigma = 16$, $n = 16$",
+          'c1C': "$\\sigma = 16$, $n = 8$",
+          'c1D': "$\\sigma = 8$, $n = 4$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}6)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}2)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '47{,}5',
+          'hi': '52{,}5',
+          'a3A': "$r \\approx -0{,}969$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}939$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx 0{,}969$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}969$; kein linearer Zusammenhang",
+          'c1A': "$\\sigma = 4$, $n = 16$",
+          'c1B': "$\\sigma = 16$, $n = 4$",
+          'c1C': "$\\sigma = 4$, $n = 4$",
+          'c1D': "$\\sigma = 4$, $n = 32$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}2)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}8)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '56',
+          'hi': '64',
+          'a3A': "$r \\approx -0{,}962$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}962$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}926$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}962$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 8$, $n = 16$",
+          'c1B': "$\\sigma = 16$, $n = 8$",
+          'c1C': "$\\sigma = 8$, $n = 4$",
+          'c1D': "$\\sigma = 16$, $n = 16$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}8)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}4)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '40',
+          'hi': '50',
+          'a3A': "$r \\approx -0{,}965$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}965$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx -0{,}965$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3D': "$r \\approx 0{,}931$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 6$, $n = 9$",
+          'c1B': "$\\sigma = 9$, $n = 6$",
+          'c1C': "$\\sigma = 6$, $n = 18$",
+          'c1D': "$\\sigma = 12$, $n = 9$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}1)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}7)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '56',
+          'hi': '64',
+          'a3A': "$r \\approx -0{,}958$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}958$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}917$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}958$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 8$, $n = 16$",
+          'c1B': "$\\sigma = 16$, $n = 16$",
+          'c1C': "$\\sigma = 8$, $n = 4$",
+          'c1D': "$\\sigma = 8$, $n = 32$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}1)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}7)$; $(2015 \\mid 12{,}1)$",
+          'z': '3',
+          'lo': '27',
+          'hi': '33',
+          'a3A': "$r \\approx -0{,}958$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}958$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx -0{,}958$; kein linearer Zusammenhang",
+          'a3D': "$r \\approx -0{,}958$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 5$, $n = 25$",
+          'c1B': "$\\sigma = 10$, $n = 25$",
+          'c1C': "$\\sigma = 5$, $n = 5$",
+          'c1D': "$\\sigma = 5$, $n = 50$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}1)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}7)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '64',
+          'hi': '76',
+          'a3A': "$r \\approx -0{,}958$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}958$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3C': "$r \\approx 0{,}917$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}958$; kein linearer Zusammenhang",
+          'c1A': "$\\sigma = 9$, $n = 9$",
+          'c1B': "$\\sigma = 18$, $n = 9$",
+          'c1C': "$\\sigma = 9$, $n = 18$",
+          'c1D': "$\\sigma = 9$, $n = 3$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}4)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '64',
+          'hi': '76',
+          'a3A': "$r \\approx -0{,}968$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}968$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3C': "$r \\approx 0{,}937$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx 0{,}968$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 9$, $n = 9$",
+          'c1B': "$\\sigma = 18$, $n = 9$",
+          'c1C': "$\\sigma = 9$, $n = 18$",
+          'c1D': "$\\sigma = 9$, $n = 3$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}6)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}2)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '40',
+          'hi': '50',
+          'a3A': "$r \\approx -0{,}969$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}969$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx -0{,}969$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3D': "$r \\approx 0{,}939$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 6$, $n = 9$",
+          'c1B': "$\\sigma = 6$, $n = 18$",
+          'c1C': "$\\sigma = 6$, $n = 3$",
+          'c1D': "$\\sigma = 9$, $n = 6$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}8)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}4)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '64',
+          'hi': '76',
+          'a3A': "$r \\approx -0{,}965$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}931$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx 0{,}965$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}965$; kein linearer Zusammenhang",
+          'c1A': "$\\sigma = 9$, $n = 9$",
+          'c1B': "$\\sigma = 18$, $n = 9$",
+          'c1C': "$\\sigma = 9$, $n = 18$",
+          'c1D': "$\\sigma = 9$, $n = 3$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}2)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}8)$; $(2015 \\mid 12{,}1)$",
+          'z': '3',
+          'lo': '27',
+          'hi': '33',
+          'a3A': "$r \\approx -0{,}962$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}962$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx -0{,}962$; kein linearer Zusammenhang",
+          'a3D': "$r \\approx 0{,}926$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 5$, $n = 25$",
+          'c1B': "$\\sigma = 5$, $n = 5$",
+          'c1C': "$\\sigma = 10$, $n = 25$",
+          'c1D': "$\\sigma = 25$, $n = 5$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}4)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '40',
+          'hi': '50',
+          'a3A': "$r \\approx -0{,}968$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}968$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}937$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}968$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 6$, $n = 9$",
+          'c1B': "$\\sigma = 6$, $n = 3$",
+          'c1C': "$\\sigma = 6$, $n = 18$",
+          'c1D': "$\\sigma = 12$, $n = 9$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}8)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}4)$; $(2015 \\mid 12{,}1)$",
+          'z': '3',
+          'lo': '27',
+          'hi': '33',
+          'a3A': "$r \\approx -0{,}965$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}931$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx 0{,}965$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}965$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 5$, $n = 25$",
+          'c1B': "$\\sigma = 5$, $n = 50$",
+          'c1C': "$\\sigma = 25$, $n = 5$",
+          'c1D': "$\\sigma = 10$, $n = 25$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}4)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '47{,}5',
+          'hi': '52{,}5',
+          'a3A': "$r \\approx -0{,}968$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}968$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3C': "$r \\approx 0{,}937$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx 0{,}968$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 4$, $n = 16$",
+          'c1B': "$\\sigma = 4$, $n = 4$",
+          'c1C': "$\\sigma = 8$, $n = 16$",
+          'c1D': "$\\sigma = 16$, $n = 4$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}2)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}8)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '40',
+          'hi': '50',
+          'a3A': "$r \\approx -0{,}962$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}926$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx 0{,}962$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}962$; kein linearer Zusammenhang",
+          'c1A': "$\\sigma = 6$, $n = 9$",
+          'c1B': "$\\sigma = 6$, $n = 18$",
+          'c1C': "$\\sigma = 6$, $n = 3$",
+          'c1D': "$\\sigma = 9$, $n = 6$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}6)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}2)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '56',
+          'hi': '64',
+          'a3A': "$r \\approx -0{,}969$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}969$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx 0{,}939$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}969$; kein linearer Zusammenhang",
+          'c1A': "$\\sigma = 8$, $n = 16$",
+          'c1B': "$\\sigma = 16$, $n = 8$",
+          'c1C': "$\\sigma = 16$, $n = 16$",
+          'c1D': "$\\sigma = 8$, $n = 4$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}2)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}8)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '64',
+          'hi': '76',
+          'a3A': "$r \\approx -0{,}962$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}962$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3C': "$r \\approx -0{,}962$; kein linearer Zusammenhang",
+          'a3D': "$r \\approx 0{,}962$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 9$, $n = 9$",
+          'c1B': "$\\sigma = 9$, $n = 3$",
+          'c1C': "$\\sigma = 18$, $n = 9$",
+          'c1D': "$\\sigma = 9$, $n = 18$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}1)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}7)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '47{,}5',
+          'hi': '52{,}5',
+          'a3A': "$r \\approx -0{,}958$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx 0{,}917$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3C': "$r \\approx 0{,}958$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}958$; kein linearer Zusammenhang",
+          'c1A': "$\\sigma = 4$, $n = 16$",
+          'c1B': "$\\sigma = 4$, $n = 4$",
+          'c1C': "$\\sigma = 16$, $n = 4$",
+          'c1D': "$\\sigma = 8$, $n = 16$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}8)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}4)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '56',
+          'hi': '64',
+          'a3A': "$r \\approx -0{,}965$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}965$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}965$; starker positiver linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}965$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 8$, $n = 16$",
+          'c1B': "$\\sigma = 8$, $n = 32$",
+          'c1C': "$\\sigma = 16$, $n = 8$",
+          'c1D': "$\\sigma = 16$, $n = 16$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}1)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}7)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '40',
+          'hi': '50',
+          'a3A': "$r \\approx -0{,}958$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}958$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}917$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}958$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 6$, $n = 9$",
+          'c1B': "$\\sigma = 9$, $n = 6$",
+          'c1C': "$\\sigma = 12$, $n = 9$",
+          'c1D': "$\\sigma = 6$, $n = 3$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}4)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13)$; $(2015 \\mid 12{,}1)$",
+          'z': '3',
+          'lo': '27',
+          'hi': '33',
+          'a3A': "$r \\approx -0{,}968$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}968$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}937$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}968$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 5$, $n = 25$",
+          'c1B': "$\\sigma = 10$, $n = 25$",
+          'c1C': "$\\sigma = 5$, $n = 5$",
+          'c1D': "$\\sigma = 5$, $n = 50$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}6)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}2)$; $(2015 \\mid 12{,}1)$",
+          'z': '2',
+          'lo': '64',
+          'hi': '76',
+          'a3A': "$r \\approx -0{,}969$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}969$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}939$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}969$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 9$, $n = 9$",
+          'c1B': "$\\sigma = 9$, $n = 18$",
+          'c1C': "$\\sigma = 18$, $n = 9$",
+          'c1D': "$\\sigma = 9$, $n = 3$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}2)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 12{,}8)$; $(2015 \\mid 12{,}1)$",
+          'z': '2{,}5',
+          'lo': '47{,}5',
+          'hi': '52{,}5',
+          'a3A': "$r \\approx -0{,}962$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}962$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx -0{,}962$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'a3D': "$r \\approx 0{,}926$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'c1A': "$\\sigma = 4$, $n = 16$",
+          'c1B': "$\\sigma = 16$, $n = 4$",
+          'c1C': "$\\sigma = 4$, $n = 4$",
+          'c1D': "$\\sigma = 8$, $n = 16$",
+        }
+      - {
+          'tab': "$(1999 \\mid 16{,}1)$; $(2003 \\mid 14{,}6)$; $(2007 \\mid 13{,}3)$; $(2011 \\mid 13{,}2)$; $(2015 \\mid 12{,}1)$",
+          'z': '3',
+          'lo': '27',
+          'hi': '33',
+          'a3A': "$r \\approx -0{,}969$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3B': "$r \\approx -0{,}969$; kein linearer Zusammenhang",
+          'a3C': "$r \\approx 0{,}939$; starker negativer linearer Zusammenhang, $g$ ist ein geeignetes Modell",
+          'a3D': "$r \\approx -0{,}969$; da $r < 0$ ist, ist $g$ ungeeignet",
+          'c1A': "$\\sigma = 5$, $n = 25$",
+          'c1B': "$\\sigma = 5$, $n = 5$",
+          'c1C': "$\\sigma = 10$, $n = 25$",
+          'c1D': "$\\sigma = 25$, $n = 5$",
+        }
+context: |-
+  Im Rahmen verschiedener Studien wurde das Reiseverhalten untersucht.
+subtasks:
+  - id: a3
+    label: a3
+    competences:
+      - B-HTL 5.4
+    prompt: |-
+      Die durchschnittliche Reisedauer (Jahr | Tage): [[o.tab]] wird durch eine lineare Funktion $g$ modelliert. Wie lautet der Korrelationskoeffizient, und was folgt daraus?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Je näher $|r|$ bei 1 liegt, desto besser passt ein linearer Zusammenhang.'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 5.3
+    prompt: |-
+      Die Anzahl der Busreisenden ist normalverteilt mit der Standardabweichung $\sigma$. Aus einer Stichprobe vom Umfang $n$ ergab sich der Vertrauensbereich $\bar{x} \pm [[o.z]] \cdot \frac{\sigma}{\sqrt{n}} = \lbrack [[o.lo]];\ [[o.hi]] \rbrack$. Welche Kombination aus $\sigma$ und $n$ ist möglich?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Halbe Breite $= [[o.z]] \cdot \frac{\sigma}{\sqrt{n}}$'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Herbsttermin 2023, Aufgabe 8 „Reiseverhalten“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 138, grafikgebunden 38, im-srdp-pool 394, offen 101, übernommen 1082
+**Gesamt:** 1753 Einträge – dublette 138, grafikgebunden 38, im-srdp-pool 396, offen 94, übernommen 1087
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 279        | 85       | 19           | 101   |
+| BHS    | B    | 485    | 284        | 85       | 21           | 94    |
 
 ## BHS – Herbsttermin 2026
 
@@ -232,13 +232,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 7 · Flugzeuge → `am-bhs-b-flugzeuge-steigflug-formeln-kurs-vektoren-landeanflug-polynom-temperatur`
 - [=] Teil B · HAK 7 · Fahrradhelme → `am-bhs-b-fahrradhelme-fixkosten-preis-gewinnfunktion`
 - [x] Teil B · HUM 7 · Fahrradhelme → `am-bhs-b-fahrradhelme-fixkosten-preis-gewinnfunktion`
-- [ ] Teil B · HTL 7 · Schreibtischlampen
-- [ ] Teil B · HTL 7 · Spirometrie
-- [ ] Teil B · BAFEP 8 · Gewinnspiele
-- [ ] Teil B · HAK 8 · Online-Shopping
-- [ ] Teil B · HUM 8 · Keramik
-- [ ] Teil B · HTL 8 · Reiseverhalten
-- [ ] Teil B · HTL 8 · Nähmaschine
+- [x] Teil B · HTL 7 · Schreibtischlampen → `am-bhs-b-schreibtischlampe-gelenkarme-abstand-hoehe-trigonometrie`
+- [x] Teil B · HTL 7 · Spirometrie → `am-bhs-b-spirometrie-ausatmen-parabel-verschieben-einheit-druckabfall`
+- [s] Teil B · BAFEP 8 · Gewinnspiele (a2, a3, b2 im SRDP-Pool; a1/b1 Abzählen, b3 Säulendiagramm)
+- [x] Teil B · HAK 8 · Online-Shopping → `am-bhs-b-online-shopping-vierfeldertafel-bedingte-wahrscheinlichkeit`
+- [s] Teil B · HUM 8 · Keramik (a und b1 im SRDP-Pool; b2 und c grafikgebunden)
+- [x] Teil B · HTL 8 · Reiseverhalten → `am-bhs-b-reisedauer-korrelationskoeffizient-vertrauensbereich-sigma-n`
+- [x] Teil B · HTL 8 · Nähmaschine → `am-bhs-b-naehmaschine-faden-gerade-orthogonal-laenge-dgl`
 - [x] Teil B · HTL 9 · Smartphones und Mobilfunk → `am-bhs-b-smartphones-logskala-sar-vertrauensbereich`
 
 ## BHS – Haupttermin 2023
