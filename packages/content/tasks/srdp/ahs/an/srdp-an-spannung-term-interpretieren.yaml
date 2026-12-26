@@ -1,0 +1,536 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-spannung-term-interpretieren
+version: 1
+status: review
+title: Elektrische Spannung
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_385
+  - aenderungsmasse
+  - relative-aenderung
+  - absolute-aenderung
+  - differenzenquotient
+topics:
+  - Änderungsmaße
+parameters:
+  o:
+    pick:
+      - {
+          'f': 'h',
+          'what': 'die Höhe einer Kerze während des Abbrennens',
+          'ft': 'h(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Stunden',
+          'term': "\\frac{h(t_2) - h(t_1)}{h(t_1)}",
+          'A': 'die relative Änderung der Höhe der Kerze im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Höhe der Kerze (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Höhe der Kerze (in Zentimeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Höhe der Kerze zum Zeitpunkt $t_2$ zur Höhe der Kerze zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'U',
+          'what': 'die elektrische Spannung während eines physikalischen Experiments',
+          'ft': 'U(t)',
+          'unit': 'Volt',
+          'tu': 'Sekunden',
+          'term': 'U(t_2) - U(t_1)',
+          'A': 'die absolute Änderung der Spannung (in Volt) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Spannung im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Spannung (in Volt pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Spannung zum Zeitpunkt $t_2$ zur Spannung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'V',
+          'what': 'das Wasservolumen in einem Speicherbecken',
+          'ft': 'V(t)',
+          'unit': 'Kubikmeter',
+          'tu': 'Minuten',
+          'term': 'V(t_2) - V(t_1)',
+          'A': 'die absolute Änderung der Wasservolumen (in Kubikmeter) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Wasservolumen im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Wasservolumen (in Kubikmeter pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasservolumen zum Zeitpunkt $t_2$ zur Wasservolumen zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Stunden',
+          'term': "\\frac{K(t_2) - K(t_1)}{K(t_1)}",
+          'A': 'die relative Änderung der Aktienkurs im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'W',
+          'what': 'den Wasserstand eines Flusses an einer Messstelle',
+          'ft': 'W(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Stunden',
+          'term': "\\frac{W(t_2) - W(t_1)}{W(t_1)}",
+          'A': 'die relative Änderung der Wasserstand im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Wasserstand (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Wasserstand (in Zentimeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasserstand zum Zeitpunkt $t_2$ zur Wasserstand zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'h',
+          'what': 'die Höhe einer Kerze während des Abbrennens',
+          'ft': 'h(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Minuten',
+          'term': "\\frac{h(t_2) - h(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Höhe der Kerze (in Zentimeter pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Höhe der Kerze im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Höhe der Kerze (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Höhe der Kerze zum Zeitpunkt $t_2$ zur Höhe der Kerze zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'N',
+          'what': 'die Anzahl der Bakterien in einer Nährlösung',
+          'ft': 'N(t)',
+          'unit': 'Stück',
+          'tu': 'Minuten',
+          'term': 'N(t_2) - N(t_1)',
+          'A': 'die absolute Änderung der Bakterienanzahl (in Stück) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Bakterienanzahl im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Bakterienanzahl (in Stück pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Bakterienanzahl zum Zeitpunkt $t_2$ zur Bakterienanzahl zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'h',
+          'what': 'die Höhe einer Kerze während des Abbrennens',
+          'ft': 'h(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Sekunden',
+          'term': "\\frac{h(t_2)}{h(t_1)}",
+          'A': 'das Verhältnis der Höhe der Kerze zum Zeitpunkt $t_2$ zur Höhe der Kerze zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Höhe der Kerze zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Höhe der Kerze (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Höhe der Kerze (in Zentimeter pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'T',
+          'what': 'die Temperatur in einem Kühlraum',
+          'ft': 'T(t)',
+          'unit': '°C',
+          'tu': 'Minuten',
+          'term': "\\frac{T(t_2) - T(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Temperatur (in °C pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Temperatur im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Temperatur (in °C) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Temperatur zum Zeitpunkt $t_2$ zur Temperatur zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'N',
+          'what': 'die Anzahl der Bakterien in einer Nährlösung',
+          'ft': 'N(t)',
+          'unit': 'Stück',
+          'tu': 'Stunden',
+          'term': "\\frac{N(t_2)}{N(t_1)}",
+          'A': 'das Verhältnis der Bakterienanzahl zum Zeitpunkt $t_2$ zur Bakterienanzahl zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Bakterienanzahl zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Bakterienanzahl (in Stück) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Bakterienanzahl (in Stück pro Stunde) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'T',
+          'what': 'die Temperatur in einem Kühlraum',
+          'ft': 'T(t)',
+          'unit': '°C',
+          'tu': 'Stunden',
+          'term': 'T(t_2) - T(t_1)',
+          'A': 'die absolute Änderung der Temperatur (in °C) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Temperatur im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Temperatur (in °C pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Temperatur zum Zeitpunkt $t_2$ zur Temperatur zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'N',
+          'what': 'die Anzahl der Bakterien in einer Nährlösung',
+          'ft': 'N(t)',
+          'unit': 'Stück',
+          'tu': 'Sekunden',
+          'term': 'N(t_2) - N(t_1)',
+          'A': 'die absolute Änderung der Bakterienanzahl (in Stück) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Bakterienanzahl im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Bakterienanzahl (in Stück pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Bakterienanzahl zum Zeitpunkt $t_2$ zur Bakterienanzahl zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'U',
+          'what': 'die elektrische Spannung während eines physikalischen Experiments',
+          'ft': 'U(t)',
+          'unit': 'Volt',
+          'tu': 'Sekunden',
+          'term': "\\frac{U(t_2) - U(t_1)}{U(t_1)}",
+          'A': 'die relative Änderung der Spannung im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Spannung (in Volt) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Spannung (in Volt pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Spannung zum Zeitpunkt $t_2$ zur Spannung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'V',
+          'what': 'das Wasservolumen in einem Speicherbecken',
+          'ft': 'V(t)',
+          'unit': 'Kubikmeter',
+          'tu': 'Stunden',
+          'term': 'V(t_2) - V(t_1)',
+          'A': 'die absolute Änderung der Wasservolumen (in Kubikmeter) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Wasservolumen im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Wasservolumen (in Kubikmeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasservolumen zum Zeitpunkt $t_2$ zur Wasservolumen zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'P',
+          'what': 'die Leistung einer Photovoltaikanlage im Laufe eines Tages',
+          'ft': 'P(t)',
+          'unit': 'Kilowatt',
+          'tu': 'Sekunden',
+          'term': "\\frac{P(t_2) - P(t_1)}{P(t_1)}",
+          'A': 'die relative Änderung der Leistung im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Leistung (in Kilowatt) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Leistung (in Kilowatt pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Leistung zum Zeitpunkt $t_2$ zur Leistung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'U',
+          'what': 'die elektrische Spannung während eines physikalischen Experiments',
+          'ft': 'U(t)',
+          'unit': 'Volt',
+          'tu': 'Minuten',
+          'term': "\\frac{U(t_2) - U(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Spannung (in Volt pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Spannung im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Spannung (in Volt) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Spannung zum Zeitpunkt $t_2$ zur Spannung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Minuten',
+          'term': "\\frac{K(t_2)}{K(t_1)}",
+          'A': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Aktienkurs zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Minute) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Minuten',
+          'term': 'K(t_2) - K(t_1)',
+          'A': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Aktienkurs im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Minuten',
+          'term': "\\frac{K(t_2) - K(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Aktienkurs im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'T',
+          'what': 'die Temperatur in einem Kühlraum',
+          'ft': 'T(t)',
+          'unit': '°C',
+          'tu': 'Stunden',
+          'term': "\\frac{T(t_2) - T(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Temperatur (in °C pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Temperatur im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Temperatur (in °C) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Temperatur zum Zeitpunkt $t_2$ zur Temperatur zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'N',
+          'what': 'die Anzahl der Bakterien in einer Nährlösung',
+          'ft': 'N(t)',
+          'unit': 'Stück',
+          'tu': 'Sekunden',
+          'term': "\\frac{N(t_2) - N(t_1)}{N(t_1)}",
+          'A': 'die relative Änderung der Bakterienanzahl im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Bakterienanzahl (in Stück) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Bakterienanzahl (in Stück pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Bakterienanzahl zum Zeitpunkt $t_2$ zur Bakterienanzahl zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Stunden',
+          'term': 'K(t_2) - K(t_1)',
+          'A': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Aktienkurs im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'U',
+          'what': 'die elektrische Spannung während eines physikalischen Experiments',
+          'ft': 'U(t)',
+          'unit': 'Volt',
+          'tu': 'Stunden',
+          'term': "\\frac{U(t_2) - U(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Spannung (in Volt pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Spannung im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Spannung (in Volt) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Spannung zum Zeitpunkt $t_2$ zur Spannung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'P',
+          'what': 'die Leistung einer Photovoltaikanlage im Laufe eines Tages',
+          'ft': 'P(t)',
+          'unit': 'Kilowatt',
+          'tu': 'Stunden',
+          'term': 'P(t_2) - P(t_1)',
+          'A': 'die absolute Änderung der Leistung (in Kilowatt) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Leistung im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Leistung (in Kilowatt pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Leistung zum Zeitpunkt $t_2$ zur Leistung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'N',
+          'what': 'die Anzahl der Bakterien in einer Nährlösung',
+          'ft': 'N(t)',
+          'unit': 'Stück',
+          'tu': 'Stunden',
+          'term': "\\frac{N(t_2) - N(t_1)}{N(t_1)}",
+          'A': 'die relative Änderung der Bakterienanzahl im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Bakterienanzahl (in Stück) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Bakterienanzahl (in Stück pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Bakterienanzahl zum Zeitpunkt $t_2$ zur Bakterienanzahl zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'V',
+          'what': 'das Wasservolumen in einem Speicherbecken',
+          'ft': 'V(t)',
+          'unit': 'Kubikmeter',
+          'tu': 'Stunden',
+          'term': "\\frac{V(t_2) - V(t_1)}{V(t_1)}",
+          'A': 'die relative Änderung der Wasservolumen im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Wasservolumen (in Kubikmeter) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Wasservolumen (in Kubikmeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasservolumen zum Zeitpunkt $t_2$ zur Wasservolumen zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'W',
+          'what': 'den Wasserstand eines Flusses an einer Messstelle',
+          'ft': 'W(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Sekunden',
+          'term': 'W(t_2) - W(t_1)',
+          'A': 'die absolute Änderung der Wasserstand (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Wasserstand im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Wasserstand (in Zentimeter pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasserstand zum Zeitpunkt $t_2$ zur Wasserstand zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Minuten',
+          'term': "\\frac{K(t_2) - K(t_1)}{K(t_1)}",
+          'A': 'die relative Änderung der Aktienkurs im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'T',
+          'what': 'die Temperatur in einem Kühlraum',
+          'ft': 'T(t)',
+          'unit': '°C',
+          'tu': 'Minuten',
+          'term': "\\frac{T(t_2)}{T(t_1)}",
+          'A': 'das Verhältnis der Temperatur zum Zeitpunkt $t_2$ zur Temperatur zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Temperatur zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Temperatur (in °C) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Temperatur (in °C pro Minute) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'W',
+          'what': 'den Wasserstand eines Flusses an einer Messstelle',
+          'ft': 'W(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Stunden',
+          'term': "\\frac{W(t_2) - W(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Wasserstand (in Zentimeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Wasserstand im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Wasserstand (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasserstand zum Zeitpunkt $t_2$ zur Wasserstand zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'U',
+          'what': 'die elektrische Spannung während eines physikalischen Experiments',
+          'ft': 'U(t)',
+          'unit': 'Volt',
+          'tu': 'Stunden',
+          'term': 'U(t_2) - U(t_1)',
+          'A': 'die absolute Änderung der Spannung (in Volt) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Spannung im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Spannung (in Volt pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Spannung zum Zeitpunkt $t_2$ zur Spannung zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'h',
+          'what': 'die Höhe einer Kerze während des Abbrennens',
+          'ft': 'h(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Stunden',
+          'term': "\\frac{h(t_2)}{h(t_1)}",
+          'A': 'das Verhältnis der Höhe der Kerze zum Zeitpunkt $t_2$ zur Höhe der Kerze zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Höhe der Kerze zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Höhe der Kerze (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Höhe der Kerze (in Zentimeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'W',
+          'what': 'den Wasserstand eines Flusses an einer Messstelle',
+          'ft': 'W(t)',
+          'unit': 'Zentimeter',
+          'tu': 'Minuten',
+          'term': "\\frac{W(t_2) - W(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Wasserstand (in Zentimeter pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Wasserstand im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Wasserstand (in Zentimeter) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasserstand zum Zeitpunkt $t_2$ zur Wasserstand zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Sekunden',
+          'term': 'K(t_2) - K(t_1)',
+          'A': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Aktienkurs im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'T',
+          'what': 'die Temperatur in einem Kühlraum',
+          'ft': 'T(t)',
+          'unit': '°C',
+          'tu': 'Sekunden',
+          'term': "\\frac{T(t_2) - T(t_1)}{T(t_1)}",
+          'A': 'die relative Änderung der Temperatur im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Temperatur (in °C) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Temperatur (in °C pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Temperatur zum Zeitpunkt $t_2$ zur Temperatur zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'V',
+          'what': 'das Wasservolumen in einem Speicherbecken',
+          'ft': 'V(t)',
+          'unit': 'Kubikmeter',
+          'tu': 'Stunden',
+          'term': "\\frac{V(t_2) - V(t_1)}{t_2 - t_1}",
+          'A': 'die mittlere Änderungsrate der Wasservolumen (in Kubikmeter pro Stunde) im Zeitintervall $[t_1; t_2]$',
+          'B': 'die relative Änderung der Wasservolumen im Zeitintervall $[t_1; t_2]$',
+          'C': 'die absolute Änderung der Wasservolumen (in Kubikmeter) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasservolumen zum Zeitpunkt $t_2$ zur Wasservolumen zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Sekunden',
+          'term': "\\frac{K(t_2)}{K(t_1)}",
+          'A': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Aktienkurs zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Sekunde) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'N',
+          'what': 'die Anzahl der Bakterien in einer Nährlösung',
+          'ft': 'N(t)',
+          'unit': 'Stück',
+          'tu': 'Minuten',
+          'term': "\\frac{N(t_2) - N(t_1)}{N(t_1)}",
+          'A': 'die relative Änderung der Bakterienanzahl im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Bakterienanzahl (in Stück) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Bakterienanzahl (in Stück pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Bakterienanzahl zum Zeitpunkt $t_2$ zur Bakterienanzahl zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+      - {
+          'f': 'K',
+          'what': 'den Kurs einer Aktie',
+          'ft': 'K(t)',
+          'unit': 'Euro',
+          'tu': 'Stunden',
+          'term': "\\frac{K(t_2)}{K(t_1)}",
+          'A': 'das Verhältnis der Aktienkurs zum Zeitpunkt $t_2$ zur Aktienkurs zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+          'B': 'die momentane Änderungsrate der Aktienkurs zum Zeitpunkt $t_2$',
+          'C': 'die absolute Änderung der Aktienkurs (in Euro) im Zeitintervall $[t_1; t_2]$',
+          'D': 'die mittlere Änderungsrate der Aktienkurs (in Euro pro Stunde) im Zeitintervall $[t_1; t_2]$',
+        }
+      - {
+          'f': 'V',
+          'what': 'das Wasservolumen in einem Speicherbecken',
+          'ft': 'V(t)',
+          'unit': 'Kubikmeter',
+          'tu': 'Minuten',
+          'term': "\\frac{V(t_2) - V(t_1)}{V(t_1)}",
+          'A': 'die relative Änderung der Wasservolumen im Zeitintervall $[t_1; t_2]$',
+          'B': 'die absolute Änderung der Wasservolumen (in Kubikmeter) im Zeitintervall $[t_1; t_2]$',
+          'C': 'die mittlere Änderungsrate der Wasservolumen (in Kubikmeter pro Minute) im Zeitintervall $[t_1; t_2]$',
+          'D': 'das Verhältnis der Wasservolumen zum Zeitpunkt $t_2$ zur Wasservolumen zum Zeitpunkt $t_1$ (Änderungsfaktor)',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.1
+    prompt: |-
+      Die Funktion $[[o.f]]$ beschreibt [[o.what]] in Abhängigkeit von der Zeit $t$ ($[[o.ft]]$ in [[o.unit]], $t$ in [[o.tu]]). Es gilt $t_1 < t_2$.
+
+      Kreuzen Sie an, was der Term $[[o.term]]$ in diesem Zusammenhang angibt.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Differenz $=$ absolute Änderung, Differenz durch Anfangswert $=$ relative Änderung, Differenz durch Zeitdifferenz $=$ mittlere Änderungsrate, Quotient der Werte $=$ Änderungsfaktor.'
+    solution: 'Der Term $[[o.term]]$ gibt [[o.A]] an.'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_385 „Elektrische Spannung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

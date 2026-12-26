@@ -1,0 +1,658 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-an-abkuehlungsprozess-ableitung-interpretieren
+version: 1
+status: review
+title: Abkühlungsprozess
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-1_627
+  - aenderungsmasse
+  - momentane-aenderungsrate
+  - ableitung-interpretieren
+topics:
+  - Änderungsmaße
+  - Differentialrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'intro': 'Aus einem Ballon entweicht Gas.',
+          'of': 'des Gases im Ballon',
+          'f': 'p',
+          'u': 'bar',
+          'tu': 'Stunden',
+          'ts': 'h',
+          't0': 15,
+          'rs': '-0{,}35',
+          'name': 'Druck',
+          'A': '15 Stunden nach Beginn nimmt die Druck des Gases im Ballon momentan mit einer Geschwindigkeit von $0{,}35$ bar pro Stunde ab.',
+          'B': 'In den ersten 15 Stunden nimmt die Druck des Gases im Ballon um $0{,}35$ bar ab.',
+          'C': 'In den ersten 15 Stunden nimmt die Druck des Gases im Ballon durchschnittlich um $0{,}35$ bar pro Stunde ab.',
+          'D': '15 Stunden nach Beginn beträgt die Druck des Gases im Ballon $-0{,}35$ bar.',
+        }
+      - {
+          'intro': 'Aus einem Ballon entweicht Gas.',
+          'of': 'des Gases im Ballon',
+          'f': 'p',
+          'u': 'bar',
+          'tu': 'Stunden',
+          'ts': 'h',
+          't0': 30,
+          'rs': '-0{,}35',
+          'name': 'Druck',
+          'A': '30 Stunden nach Beginn nimmt die Druck des Gases im Ballon momentan mit einer Geschwindigkeit von $0{,}35$ bar pro Stunde ab.',
+          'B': 'In den ersten 30 Stunden nimmt die Druck des Gases im Ballon um $0{,}35$ bar ab.',
+          'C': 'In den ersten 30 Stunden nimmt die Druck des Gases im Ballon durchschnittlich um $0{,}35$ bar pro Stunde ab.',
+          'D': '30 Stunden nach Beginn beträgt die Druck des Gases im Ballon $-0{,}35$ bar.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 30,
+          'rs': '-0{,}6',
+          'name': 'Temperatur',
+          'A': '30 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $0{,}6$ °C pro Sekunde ab.',
+          'B': 'In den ersten 30 Sekunden nimmt die Temperatur des Werkstücks um $0{,}6$ °C ab.',
+          'C': 'In den ersten 30 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $0{,}6$ °C pro Sekunde ab.',
+          'D': '30 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-0{,}6$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 5,
+          'rs': '-0{,}6',
+          'name': 'Temperatur',
+          'A': '5 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $0{,}6$ °C pro Minute ab.',
+          'B': 'In den ersten 5 Minuten nimmt die Temperatur der Flüssigkeit um $0{,}6$ °C ab.',
+          'C': 'In den ersten 5 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $0{,}6$ °C pro Minute ab.',
+          'D': '5 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-0{,}6$ °C.',
+        }
+      - {
+          'intro': 'Aus einem Ballon entweicht Gas.',
+          'of': 'des Gases im Ballon',
+          'f': 'p',
+          'u': 'bar',
+          'tu': 'Stunden',
+          'ts': 'h',
+          't0': 15,
+          'rs': '-0{,}045',
+          'name': 'Druck',
+          'A': '15 Stunden nach Beginn nimmt die Druck des Gases im Ballon momentan mit einer Geschwindigkeit von $0{,}045$ bar pro Stunde ab.',
+          'B': 'In den ersten 15 Stunden nimmt die Druck des Gases im Ballon um $0{,}045$ bar ab.',
+          'C': 'In den ersten 15 Stunden nimmt die Druck des Gases im Ballon durchschnittlich um $0{,}045$ bar pro Stunde ab.',
+          'D': '15 Stunden nach Beginn beträgt die Druck des Gases im Ballon $-0{,}045$ bar.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 5,
+          'rs': '-2{,}3',
+          'name': 'Temperatur',
+          'A': '5 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $2{,}3$ °C pro Sekunde ab.',
+          'B': 'In den ersten 5 Sekunden nimmt die Temperatur des Werkstücks um $2{,}3$ °C ab.',
+          'C': 'In den ersten 5 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $2{,}3$ °C pro Sekunde ab.',
+          'D': '5 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-2{,}3$ °C.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 25,
+          'rs': '-23',
+          'name': 'Ladung',
+          'A': '25 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $23$ mAh pro Minute ab.',
+          'B': 'In den ersten 25 Minuten nimmt die Ladung des Akkus um $23$ mAh ab.',
+          'C': 'In den ersten 25 Minuten nimmt die Ladung des Akkus durchschnittlich um $23$ mAh pro Minute ab.',
+          'D': '25 Minuten nach Beginn beträgt die Ladung des Akkus $-23$ mAh.',
+        }
+      - {
+          'intro': 'Ein Becher Tee kühlt ab.',
+          'of': 'des Tees',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 25,
+          'rs': '-0{,}45',
+          'name': 'Temperatur',
+          'A': '25 Minuten nach Beginn nimmt die Temperatur des Tees momentan mit einer Geschwindigkeit von $0{,}45$ °C pro Minute ab.',
+          'B': 'In den ersten 25 Minuten nimmt die Temperatur des Tees um $0{,}45$ °C ab.',
+          'C': 'In den ersten 25 Minuten nimmt die Temperatur des Tees durchschnittlich um $0{,}45$ °C pro Minute ab.',
+          'D': '25 Minuten nach Beginn beträgt die Temperatur des Tees $-0{,}45$ °C.',
+        }
+      - {
+          'intro': 'Ein Becher Tee kühlt ab.',
+          'of': 'des Tees',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 25,
+          'rs': '-2{,}3',
+          'name': 'Temperatur',
+          'A': '25 Minuten nach Beginn nimmt die Temperatur des Tees momentan mit einer Geschwindigkeit von $2{,}3$ °C pro Minute ab.',
+          'B': 'In den ersten 25 Minuten nimmt die Temperatur des Tees um $2{,}3$ °C ab.',
+          'C': 'In den ersten 25 Minuten nimmt die Temperatur des Tees durchschnittlich um $2{,}3$ °C pro Minute ab.',
+          'D': '25 Minuten nach Beginn beträgt die Temperatur des Tees $-2{,}3$ °C.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 10,
+          'rs': '-2{,}3',
+          'name': 'Temperatur',
+          'A': '10 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $2{,}3$ °C pro Sekunde ab.',
+          'B': 'In den ersten 10 Sekunden nimmt die Temperatur des Werkstücks um $2{,}3$ °C ab.',
+          'C': 'In den ersten 10 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $2{,}3$ °C pro Sekunde ab.',
+          'D': '10 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-2{,}3$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 20,
+          'rs': '-0{,}45',
+          'name': 'Temperatur',
+          'A': '20 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $0{,}45$ °C pro Minute ab.',
+          'B': 'In den ersten 20 Minuten nimmt die Temperatur der Flüssigkeit um $0{,}45$ °C ab.',
+          'C': 'In den ersten 20 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $0{,}45$ °C pro Minute ab.',
+          'D': '20 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-0{,}45$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-0{,}97',
+          'name': 'Temperatur',
+          'A': '40 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $0{,}97$ °C pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit um $0{,}97$ °C ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $0{,}97$ °C pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-0{,}97$ °C.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 20,
+          'rs': '-23',
+          'name': 'Ladung',
+          'A': '20 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $23$ mAh pro Minute ab.',
+          'B': 'In den ersten 20 Minuten nimmt die Ladung des Akkus um $23$ mAh ab.',
+          'C': 'In den ersten 20 Minuten nimmt die Ladung des Akkus durchschnittlich um $23$ mAh pro Minute ab.',
+          'D': '20 Minuten nach Beginn beträgt die Ladung des Akkus $-23$ mAh.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-0{,}45',
+          'name': 'Temperatur',
+          'A': '40 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $0{,}45$ °C pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit um $0{,}45$ °C ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $0{,}45$ °C pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-0{,}45$ °C.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 40,
+          'rs': '-0{,}45',
+          'name': 'Temperatur',
+          'A': '40 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $0{,}45$ °C pro Sekunde ab.',
+          'B': 'In den ersten 40 Sekunden nimmt die Temperatur des Werkstücks um $0{,}45$ °C ab.',
+          'C': 'In den ersten 40 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $0{,}45$ °C pro Sekunde ab.',
+          'D': '40 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-0{,}45$ °C.',
+        }
+      - {
+          'intro': 'Aus einem Ballon entweicht Gas.',
+          'of': 'des Gases im Ballon',
+          'f': 'p',
+          'u': 'bar',
+          'tu': 'Stunden',
+          'ts': 'h',
+          't0': 40,
+          'rs': '-0{,}097',
+          'name': 'Druck',
+          'A': '40 Stunden nach Beginn nimmt die Druck des Gases im Ballon momentan mit einer Geschwindigkeit von $0{,}097$ bar pro Stunde ab.',
+          'B': 'In den ersten 40 Stunden nimmt die Druck des Gases im Ballon um $0{,}097$ bar ab.',
+          'C': 'In den ersten 40 Stunden nimmt die Druck des Gases im Ballon durchschnittlich um $0{,}097$ bar pro Stunde ab.',
+          'D': '40 Stunden nach Beginn beträgt die Druck des Gases im Ballon $-0{,}097$ bar.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 5,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '5 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Sekunde ab.',
+          'B': 'In den ersten 5 Sekunden nimmt die Temperatur des Werkstücks um $1{,}2$ °C ab.',
+          'C': 'In den ersten 5 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $1{,}2$ °C pro Sekunde ab.',
+          'D': '5 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Aus einem Ballon entweicht Gas.',
+          'of': 'des Gases im Ballon',
+          'f': 'p',
+          'u': 'bar',
+          'tu': 'Stunden',
+          'ts': 'h',
+          't0': 5,
+          'rs': '-0{,}097',
+          'name': 'Druck',
+          'A': '5 Stunden nach Beginn nimmt die Druck des Gases im Ballon momentan mit einer Geschwindigkeit von $0{,}097$ bar pro Stunde ab.',
+          'B': 'In den ersten 5 Stunden nimmt die Druck des Gases im Ballon um $0{,}097$ bar ab.',
+          'C': 'In den ersten 5 Stunden nimmt die Druck des Gases im Ballon durchschnittlich um $0{,}097$ bar pro Stunde ab.',
+          'D': '5 Stunden nach Beginn beträgt die Druck des Gases im Ballon $-0{,}097$ bar.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 15,
+          'rs': '-3{,}5',
+          'name': 'Temperatur',
+          'A': '15 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $3{,}5$ °C pro Minute ab.',
+          'B': 'In den ersten 15 Minuten nimmt die Temperatur der Flüssigkeit um $3{,}5$ °C ab.',
+          'C': 'In den ersten 15 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $3{,}5$ °C pro Minute ab.',
+          'D': '15 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-3{,}5$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 10,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '10 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Minute ab.',
+          'B': 'In den ersten 10 Minuten nimmt die Temperatur der Flüssigkeit um $1{,}2$ °C ab.',
+          'C': 'In den ersten 10 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $1{,}2$ °C pro Minute ab.',
+          'D': '10 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 10,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '10 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Sekunde ab.',
+          'B': 'In den ersten 10 Sekunden nimmt die Temperatur des Werkstücks um $1{,}2$ °C ab.',
+          'C': 'In den ersten 10 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $1{,}2$ °C pro Sekunde ab.',
+          'D': '10 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 30,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '30 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Sekunde ab.',
+          'B': 'In den ersten 30 Sekunden nimmt die Temperatur des Werkstücks um $1{,}2$ °C ab.',
+          'C': 'In den ersten 30 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $1{,}2$ °C pro Sekunde ab.',
+          'D': '30 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Ein Becher Tee kühlt ab.',
+          'of': 'des Tees',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-0{,}97',
+          'name': 'Temperatur',
+          'A': '40 Minuten nach Beginn nimmt die Temperatur des Tees momentan mit einer Geschwindigkeit von $0{,}97$ °C pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Temperatur des Tees um $0{,}97$ °C ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Temperatur des Tees durchschnittlich um $0{,}97$ °C pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Temperatur des Tees $-0{,}97$ °C.',
+        }
+      - {
+          'intro': 'Ein Becher Tee kühlt ab.',
+          'of': 'des Tees',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 30,
+          'rs': '-0{,}97',
+          'name': 'Temperatur',
+          'A': '30 Minuten nach Beginn nimmt die Temperatur des Tees momentan mit einer Geschwindigkeit von $0{,}97$ °C pro Minute ab.',
+          'B': 'In den ersten 30 Minuten nimmt die Temperatur des Tees um $0{,}97$ °C ab.',
+          'C': 'In den ersten 30 Minuten nimmt die Temperatur des Tees durchschnittlich um $0{,}97$ °C pro Minute ab.',
+          'D': '30 Minuten nach Beginn beträgt die Temperatur des Tees $-0{,}97$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 20,
+          'rs': '-3{,}5',
+          'name': 'Temperatur',
+          'A': '20 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $3{,}5$ °C pro Minute ab.',
+          'B': 'In den ersten 20 Minuten nimmt die Temperatur der Flüssigkeit um $3{,}5$ °C ab.',
+          'C': 'In den ersten 20 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $3{,}5$ °C pro Minute ab.',
+          'D': '20 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-3{,}5$ °C.',
+        }
+      - {
+          'intro': 'Ein Becher Tee kühlt ab.',
+          'of': 'des Tees',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 25,
+          'rs': '-0{,}6',
+          'name': 'Temperatur',
+          'A': '25 Minuten nach Beginn nimmt die Temperatur des Tees momentan mit einer Geschwindigkeit von $0{,}6$ °C pro Minute ab.',
+          'B': 'In den ersten 25 Minuten nimmt die Temperatur des Tees um $0{,}6$ °C ab.',
+          'C': 'In den ersten 25 Minuten nimmt die Temperatur des Tees durchschnittlich um $0{,}6$ °C pro Minute ab.',
+          'D': '25 Minuten nach Beginn beträgt die Temperatur des Tees $-0{,}6$ °C.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 25,
+          'rs': '-4{,}5',
+          'name': 'Ladung',
+          'A': '25 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $4{,}5$ mAh pro Minute ab.',
+          'B': 'In den ersten 25 Minuten nimmt die Ladung des Akkus um $4{,}5$ mAh ab.',
+          'C': 'In den ersten 25 Minuten nimmt die Ladung des Akkus durchschnittlich um $4{,}5$ mAh pro Minute ab.',
+          'D': '25 Minuten nach Beginn beträgt die Ladung des Akkus $-4{,}5$ mAh.',
+        }
+      - {
+          'intro': 'Aus einem Ballon entweicht Gas.',
+          'of': 'des Gases im Ballon',
+          'f': 'p',
+          'u': 'bar',
+          'tu': 'Stunden',
+          'ts': 'h',
+          't0': 10,
+          'rs': '-0{,}045',
+          'name': 'Druck',
+          'A': '10 Stunden nach Beginn nimmt die Druck des Gases im Ballon momentan mit einer Geschwindigkeit von $0{,}045$ bar pro Stunde ab.',
+          'B': 'In den ersten 10 Stunden nimmt die Druck des Gases im Ballon um $0{,}045$ bar ab.',
+          'C': 'In den ersten 10 Stunden nimmt die Druck des Gases im Ballon durchschnittlich um $0{,}045$ bar pro Stunde ab.',
+          'D': '10 Stunden nach Beginn beträgt die Druck des Gases im Ballon $-0{,}045$ bar.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 5,
+          'rs': '-2{,}3',
+          'name': 'Temperatur',
+          'A': '5 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $2{,}3$ °C pro Minute ab.',
+          'B': 'In den ersten 5 Minuten nimmt die Temperatur der Flüssigkeit um $2{,}3$ °C ab.',
+          'C': 'In den ersten 5 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $2{,}3$ °C pro Minute ab.',
+          'D': '5 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-2{,}3$ °C.',
+        }
+      - {
+          'intro': 'Ein Becher Tee kühlt ab.',
+          'of': 'des Tees',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '40 Minuten nach Beginn nimmt die Temperatur des Tees momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Temperatur des Tees um $1{,}2$ °C ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Temperatur des Tees durchschnittlich um $1{,}2$ °C pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Temperatur des Tees $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 40,
+          'rs': '-3{,}5',
+          'name': 'Temperatur',
+          'A': '40 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $3{,}5$ °C pro Sekunde ab.',
+          'B': 'In den ersten 40 Sekunden nimmt die Temperatur des Werkstücks um $3{,}5$ °C ab.',
+          'C': 'In den ersten 40 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $3{,}5$ °C pro Sekunde ab.',
+          'D': '40 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-3{,}5$ °C.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 30,
+          'rs': '-4{,}5',
+          'name': 'Ladung',
+          'A': '30 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $4{,}5$ mAh pro Minute ab.',
+          'B': 'In den ersten 30 Minuten nimmt die Ladung des Akkus um $4{,}5$ mAh ab.',
+          'C': 'In den ersten 30 Minuten nimmt die Ladung des Akkus durchschnittlich um $4{,}5$ mAh pro Minute ab.',
+          'D': '30 Minuten nach Beginn beträgt die Ladung des Akkus $-4{,}5$ mAh.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 15,
+          'rs': '-3{,}5',
+          'name': 'Temperatur',
+          'A': '15 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $3{,}5$ °C pro Sekunde ab.',
+          'B': 'In den ersten 15 Sekunden nimmt die Temperatur des Werkstücks um $3{,}5$ °C ab.',
+          'C': 'In den ersten 15 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $3{,}5$ °C pro Sekunde ab.',
+          'D': '15 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-3{,}5$ °C.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 20,
+          'rs': '-6',
+          'name': 'Ladung',
+          'A': '20 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $6$ mAh pro Minute ab.',
+          'B': 'In den ersten 20 Minuten nimmt die Ladung des Akkus um $6$ mAh ab.',
+          'C': 'In den ersten 20 Minuten nimmt die Ladung des Akkus durchschnittlich um $6$ mAh pro Minute ab.',
+          'D': '20 Minuten nach Beginn beträgt die Ladung des Akkus $-6$ mAh.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '40 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit um $1{,}2$ °C ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $1{,}2$ °C pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-2{,}3',
+          'name': 'Temperatur',
+          'A': '40 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $2{,}3$ °C pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit um $2{,}3$ °C ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $2{,}3$ °C pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-2{,}3$ °C.',
+        }
+      - {
+          'intro': 'Ein Werkstück wird nach dem Härten abgeschreckt.',
+          'of': 'des Werkstücks',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Sekunden',
+          'ts': 's',
+          't0': 25,
+          'rs': '-0{,}97',
+          'name': 'Temperatur',
+          'A': '25 Sekunden nach Beginn nimmt die Temperatur des Werkstücks momentan mit einer Geschwindigkeit von $0{,}97$ °C pro Sekunde ab.',
+          'B': 'In den ersten 25 Sekunden nimmt die Temperatur des Werkstücks um $0{,}97$ °C ab.',
+          'C': 'In den ersten 25 Sekunden nimmt die Temperatur des Werkstücks durchschnittlich um $0{,}97$ °C pro Sekunde ab.',
+          'D': '25 Sekunden nach Beginn beträgt die Temperatur des Werkstücks $-0{,}97$ °C.',
+        }
+      - {
+          'intro': 'Eine Flüssigkeit wird abgekühlt.',
+          'of': 'der Flüssigkeit',
+          'f': 'T',
+          'u': '°C',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 20,
+          'rs': '-1{,}2',
+          'name': 'Temperatur',
+          'A': '20 Minuten nach Beginn nimmt die Temperatur der Flüssigkeit momentan mit einer Geschwindigkeit von $1{,}2$ °C pro Minute ab.',
+          'B': 'In den ersten 20 Minuten nimmt die Temperatur der Flüssigkeit um $1{,}2$ °C ab.',
+          'C': 'In den ersten 20 Minuten nimmt die Temperatur der Flüssigkeit durchschnittlich um $1{,}2$ °C pro Minute ab.',
+          'D': '20 Minuten nach Beginn beträgt die Temperatur der Flüssigkeit $-1{,}2$ °C.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 15,
+          'rs': '-6',
+          'name': 'Ladung',
+          'A': '15 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $6$ mAh pro Minute ab.',
+          'B': 'In den ersten 15 Minuten nimmt die Ladung des Akkus um $6$ mAh ab.',
+          'C': 'In den ersten 15 Minuten nimmt die Ladung des Akkus durchschnittlich um $6$ mAh pro Minute ab.',
+          'D': '15 Minuten nach Beginn beträgt die Ladung des Akkus $-6$ mAh.',
+        }
+      - {
+          'intro': 'Ein Akku wird entladen.',
+          'of': 'des Akkus',
+          'f': 'Q',
+          'u': 'mAh',
+          'tu': 'Minuten',
+          'ts': 'min',
+          't0': 40,
+          'rs': '-35',
+          'name': 'Ladung',
+          'A': '40 Minuten nach Beginn nimmt die Ladung des Akkus momentan mit einer Geschwindigkeit von $35$ mAh pro Minute ab.',
+          'B': 'In den ersten 40 Minuten nimmt die Ladung des Akkus um $35$ mAh ab.',
+          'C': 'In den ersten 40 Minuten nimmt die Ladung des Akkus durchschnittlich um $35$ mAh pro Minute ab.',
+          'D': '40 Minuten nach Beginn beträgt die Ladung des Akkus $-35$ mAh.',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - AN 1.3
+    prompt: |-
+      [[o.intro]] Die Funktion $[[o.f]]$ beschreibt modellhaft diesen Vorgang. Dabei gibt $[[o.f]](t)$ die [[o.name]] [[o.of]] zum Zeitpunkt $t \geq 0$ an ($[[o.f]](t)$ in [[o.u]], $t$ in [[o.tu]]). Der Vorgang startet zum Zeitpunkt $t = 0$.
+
+      Es gilt: $[[o.f]]'([[o.t0]]) = [[o.rs]]$
+
+      Kreuzen Sie die zutreffende Interpretation dieser Gleichung an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.A]]' }
+        - { id: B, text: '[[o.B]]' }
+        - { id: C, text: '[[o.C]]' }
+        - { id: D, text: '[[o.D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Der Wert der Ableitung an einer Stelle ist die momentane Änderungsrate zu diesem Zeitpunkt (Einheit: Einheit der Größe pro Zeiteinheit). Ein negativer Wert bedeutet Abnahme.'
+    solution: "$[[o.f]]'([[o.t0]])$ ist die momentane Änderungsrate zum Zeitpunkt $t = [[o.t0]]$: [[o.A]]"
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe 1_627 „Abkühlungsprozess“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
