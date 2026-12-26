@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 39, im-srdp-pool 376, offen 279, übernommen 959
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 39, im-srdp-pool 376, offen 276, übernommen 962
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 156        | 47       | 1            | 279   |
+| BHS    | B    | 485    | 159        | 47       | 1            | 276   |
 
 ## BHS – Herbsttermin 2026
 
@@ -735,12 +735,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Blutkreislauf → `am-bhs-a-blutkreislauf-blutzellen-pro-mm3-pumpleistung-linear`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Batterien → `am-bhs-a-batterien-stichprobe-binomial-erwartungswert-deuten`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Am Fluss → `am-bhs-a-am-fluss-querschnitt-wendestelle-ballon-hoehenwinkel`
-- [ ] Teil B · BAFEP 7 · Größe von Mädchen
+- [x] Teil B · BAFEP 7 · Größe von Mädchen → `am-bhs-b-maedchen-koerpergroesse-zuwachs-korrelation-masse`
 - [=] Teil B · HAK 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
 - [x] Teil B · HUM 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
 - [x] Teil B · HTL 7 · Grußkarte → `am-bhs-b-grusskarte-polynom-flaeche`
 - [x] Teil B · HTL 7 · Förderbänder → `am-bhs-b-foerderbaender-bewegung-ableitung`
-- [ ] Teil B · BAFEP 8 · Gummibärchen ziehen
+- [x] Teil B · BAFEP 8 · Gummibärchen ziehen → `am-bhs-b-gummibaerchen-baumdiagramm-ohne-zuruecklegen-binomial`
 - [=] Teil B · HAK 8 · Renovierungskredit → `am-bhs-b-renovierungskredit-raten-zinssatz`
 - [x] Teil B · HUM 8 · Renovierungskredit → `am-bhs-b-renovierungskredit-raten-zinssatz`
 - [x] Teil B · HTL 8 · LKW-Test → `am-bhs-b-lkw-test-geschwindigkeit-weg`
@@ -750,7 +750,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 9 · Gürtelproduktion → `am-bhs-b-guertelproduktion-lineare-optimierung`
 - [x] Teil B · HTL 9 · Abbau von Arzneimitteln → `am-bhs-b-arzneimittel-abbau-modelle`
 - [x] Teil B · HTL 9 · Kondensatoren → `am-bhs-b-kondensatoren-entladung-dgl`
-- [ ] Teil B · BAFEP 10 · WhatsApp
+- [x] Teil B · BAFEP 10 · WhatsApp → `am-bhs-b-whatsapp-nutzer-exponentialmodell-verdopplungszeit-pruefen`
 - [x] Teil B · HTL 10 · Fertigbetonelement mit dreieckiger Grundfläche → `am-bhs-b-fertigbetonelement-dreieck-kosten`
 
 ## BHS – Herbsttermin 2015
