@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 110, grafikgebunden 39, im-srdp-pool 379, offen 234, übernommen 991
+**Gesamt:** 1753 Einträge – dublette 111, grafikgebunden 39, im-srdp-pool 379, offen 231, übernommen 993
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 188        | 57       | 4            | 234   |
+| BHS    | B    | 485    | 190        | 58       | 4            | 231   |
 
 ## BHS – Herbsttermin 2026
 
@@ -497,9 +497,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pelletsheizung → `am-bhs-a-pelletsheizung-online-rechner-linearitaet-pruefen`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gewitter → `am-bhs-a-gewitter-unabhaengige-ereignisse-blitzschutz-kegel`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Luftverschmutzung → `am-bhs-a-luftverschmutzung-prozent-ueberschreitung-lineares-modell-exponentiell`
-- [ ] Teil B · BAFEP 6 · Skulptur
-- [ ] Teil B · HAK 6 · Autokauf
-- [ ] Teil B · HUM 6 · Autokauf
+- [x] Teil B · BAFEP 6 · Skulptur → `am-bhs-b-skulptur-polynom-bedingungen-vektoren-viereck`
+- [x] Teil B · HAK 6 · Autokauf → `am-bhs-b-autokauf-null-prozent-drittelfinanzierung-tilgungsplan-zinssatz`
+- [=] Teil B · HUM 6 · Autokauf → `am-bhs-b-autokauf-null-prozent-drittelfinanzierung-tilgungsplan-zinssatz`
 - [ ] Teil B · HTL 6 · Auf dem Laufband
 - [ ] Teil B · BAFEP 7 · Navigationsgeräte
 - [x] Teil B · HAK 7 · Zweistufi ge Produktionsprozesse → `am-bhs-b-zweistufige-produktion-matrizen-gesamtbedarf`
