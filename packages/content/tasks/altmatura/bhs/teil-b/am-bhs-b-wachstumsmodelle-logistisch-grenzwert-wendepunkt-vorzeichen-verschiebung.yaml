@@ -1,0 +1,579 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-wachstumsmodelle-logistisch-grenzwert-wendepunkt-vorzeichen-verschiebung
+version: 1
+status: review
+title: 'Wachstumsmodelle: Logistische Funktion – Grenzwert, Vorzeichen im Wendepunkt und verschobener Graph'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 9
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2025-pt1
+  - teil b
+  - logistisches wachstum
+  - asymptote
+  - wendepunkt
+  - verschiebung
+topics:
+  - Funktionen allgemein
+  - Beschränktes und logistisches Wachstum
+  - Differentialrechnung
+  - Kurvendiskussion
+parameters:
+  o:
+    pick:
+      - {
+          'c': 500,
+          'a': 19,
+          'b': '0{,}5',
+          'cv': '$500$',
+          's': 8,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 500$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 19$, also $p(t) \\to \\frac{500}{20}$.",
+          'a1C': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1D': 'Für $t = 0$ gilt $p(0) = 500$, danach bleibt $p$ konstant.',
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 8) + d$',
+          'a4B': '$f(t) = p(t) - 8 + d$',
+          'a4C': "$f(t) = p(t - 8) \\cdot d$",
+          'a4D': '$f(t) = p(t - d) + 8$',
+        }
+      - {
+          'c': 800,
+          'a': 39,
+          'b': '0{,}4',
+          'cv': '$800$',
+          's': 12,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 800$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 39$, also $p(t) \\to \\frac{800}{40}$.",
+          'a1C': 'Für $t = 0$ gilt $p(0) = 800$, danach bleibt $p$ konstant.',
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 12) + d$',
+          'a4B': "$f(t) = p(t - 12) \\cdot d$",
+          'a4C': '$f(t) = p(t + 12) + d$',
+          'a4D': '$f(t) = p(t) - 12 + d$',
+        }
+      - {
+          'c': 1200,
+          'a': 24,
+          'b': '0{,}3',
+          'cv': '$1200$',
+          's': 10,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 1200$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to \\infty$, also $p(t) \\to 1200$.",
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 24$, also $p(t) \\to \\frac{1200}{25}$.",
+          'a1D': 'Für $t = 0$ gilt $p(0) = 1200$, danach bleibt $p$ konstant.',
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 10) + d$',
+          'a4B': "$f(t) = p(t - 10) \\cdot d$",
+          'a4C': '$f(t) = p(t - d) + 10$',
+          'a4D': '$f(t) = p(t + 10) + d$',
+        }
+      - {
+          'c': 950,
+          'a': 49,
+          'b': '0{,}35',
+          'cv': '$950$',
+          's': 8,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 950$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 49$, also $p(t) \\to \\frac{950}{50}$.",
+          'a1C': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to \\infty$, also $p(t) \\to 950$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 8) + d$',
+          'a4B': '$f(t) = p(t - d) + 8$',
+          'a4C': "$f(t) = p(t - 8) \\cdot d$",
+          'a4D': '$f(t) = p(t + 8) + d$',
+        }
+      - {
+          'c': 650,
+          'a': 29,
+          'b': '0{,}45',
+          'cv': '$650$',
+          's': 8,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 650$.",
+          'a1B': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 29$, also $p(t) \\to \\frac{650}{30}$.",
+          'a1D': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to \\infty$, also $p(t) \\to 650$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 8) + d$',
+          'a4B': '$f(t) = p(t - d) + 8$',
+          'a4C': '$f(t) = p(t) - 8 + d$',
+          'a4D': "$f(t) = p(t - 8) \\cdot d$",
+        }
+      - {
+          'c': 650,
+          'a': 29,
+          'b': '0{,}45',
+          'cv': '$650$',
+          's': 15,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 650$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 29$, also $p(t) \\to \\frac{650}{30}$.",
+          'a1C': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to \\infty$, also $p(t) \\to 650$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 15) + d$',
+          'a4B': '$f(t) = p(t) - 15 + d$',
+          'a4C': '$f(t) = p(t + 15) + d$',
+          'a4D': '$f(t) = p(t - d) + 15$',
+        }
+      - {
+          'c': 1200,
+          'a': 24,
+          'b': '0{,}3',
+          'cv': '$1200$',
+          's': 20,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 1200$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 1200$, danach bleibt $p$ konstant.',
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 24$, also $p(t) \\to \\frac{1200}{25}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 20) + d$',
+          'a4B': '$f(t) = p(t) - 20 + d$',
+          'a4C': '$f(t) = p(t + 20) + d$',
+          'a4D': "$f(t) = p(t - 20) \\cdot d$",
+        }
+      - {
+          'c': 500,
+          'a': 19,
+          'b': '0{,}5',
+          'cv': '$500$',
+          's': 12,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 500$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to \\infty$, also $p(t) \\to 500$.",
+          'a1C': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1D': 'Für $t = 0$ gilt $p(0) = 500$, danach bleibt $p$ konstant.',
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 12) + d$',
+          'a4B': "$f(t) = p(t - 12) \\cdot d$",
+          'a4C': '$f(t) = p(t) - 12 + d$',
+          'a4D': '$f(t) = p(t - d) + 12$',
+        }
+      - {
+          'c': 500,
+          'a': 19,
+          'b': '0{,}5',
+          'cv': '$500$',
+          's': 20,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 500$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 500$, danach bleibt $p$ konstant.',
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 19$, also $p(t) \\to \\frac{500}{20}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 20) + d$',
+          'a4B': '$f(t) = p(t + 20) + d$',
+          'a4C': '$f(t) = p(t) - 20 + d$',
+          'a4D': "$f(t) = p(t - 20) \\cdot d$",
+        }
+      - {
+          'c': 650,
+          'a': 29,
+          'b': '0{,}45',
+          'cv': '$650$',
+          's': 12,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 650$.",
+          'a1B': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1C': 'Für $t = 0$ gilt $p(0) = 650$, danach bleibt $p$ konstant.',
+          'a1D': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to \\infty$, also $p(t) \\to 650$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 12) + d$',
+          'a4B': "$f(t) = p(t - 12) \\cdot d$",
+          'a4C': '$f(t) = p(t + 12) + d$',
+          'a4D': '$f(t) = p(t) - 12 + d$',
+        }
+      - {
+          'c': 800,
+          'a': 39,
+          'b': '0{,}4',
+          'cv': '$800$',
+          's': 10,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 800$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to \\infty$, also $p(t) \\to 800$.",
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 39$, also $p(t) \\to \\frac{800}{40}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 10) + d$',
+          'a4B': '$f(t) = p(t - d) + 10$',
+          'a4C': "$f(t) = p(t - 10) \\cdot d$",
+          'a4D': '$f(t) = p(t) - 10 + d$',
+        }
+      - {
+          'c': 950,
+          'a': 49,
+          'b': '0{,}35',
+          'cv': '$950$',
+          's': 12,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 950$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 49$, also $p(t) \\to \\frac{950}{50}$.",
+          'a1C': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to \\infty$, also $p(t) \\to 950$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 12) + d$',
+          'a4B': '$f(t) = p(t - d) + 12$',
+          'a4C': '$f(t) = p(t) - 12 + d$',
+          'a4D': "$f(t) = p(t - 12) \\cdot d$",
+        }
+      - {
+          'c': 950,
+          'a': 49,
+          'b': '0{,}35',
+          'cv': '$950$',
+          's': 10,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 950$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 950$, danach bleibt $p$ konstant.',
+          'a1C': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to \\infty$, also $p(t) \\to 950$.",
+          'a1D': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 49$, also $p(t) \\to \\frac{950}{50}$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 10) + d$',
+          'a4B': "$f(t) = p(t - 10) \\cdot d$",
+          'a4C': '$f(t) = p(t + 10) + d$',
+          'a4D': '$f(t) = p(t) - 10 + d$',
+        }
+      - {
+          'c': 500,
+          'a': 19,
+          'b': '0{,}5',
+          'cv': '$500$',
+          's': 15,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 500$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to \\infty$, also $p(t) \\to 500$.",
+          'a1C': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1D': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 19$, also $p(t) \\to \\frac{500}{20}$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 15) + d$',
+          'a4B': "$f(t) = p(t - 15) \\cdot d$",
+          'a4C': '$f(t) = p(t) - 15 + d$',
+          'a4D': '$f(t) = p(t - d) + 15$',
+        }
+      - {
+          'c': 1200,
+          'a': 24,
+          'b': '0{,}3',
+          'cv': '$1200$',
+          's': 12,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 1200$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to \\infty$, also $p(t) \\to 1200$.",
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 24$, also $p(t) \\to \\frac{1200}{25}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 12) + d$',
+          'a4B': '$f(t) = p(t - d) + 12$',
+          'a4C': '$f(t) = p(t) - 12 + d$',
+          'a4D': "$f(t) = p(t - 12) \\cdot d$",
+        }
+      - {
+          'c': 1200,
+          'a': 24,
+          'b': '0{,}3',
+          'cv': '$1200$',
+          's': 15,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 1200$.",
+          'a1B': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1C': 'Für $t = 0$ gilt $p(0) = 1200$, danach bleibt $p$ konstant.',
+          'a1D': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to \\infty$, also $p(t) \\to 1200$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 15) + d$',
+          'a4B': '$f(t) = p(t) - 15 + d$',
+          'a4C': "$f(t) = p(t - 15) \\cdot d$",
+          'a4D': '$f(t) = p(t - d) + 15$',
+        }
+      - {
+          'c': 800,
+          'a': 39,
+          'b': '0{,}4',
+          'cv': '$800$',
+          's': 20,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 800$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 800$, danach bleibt $p$ konstant.',
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 39$, also $p(t) \\to \\frac{800}{40}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 20) + d$',
+          'a4B': '$f(t) = p(t + 20) + d$',
+          'a4C': "$f(t) = p(t - 20) \\cdot d$",
+          'a4D': '$f(t) = p(t) - 20 + d$',
+        }
+      - {
+          'c': 1200,
+          'a': 24,
+          'b': '0{,}3',
+          'cv': '$1200$',
+          's': 8,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 1200$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}3 t} \\to \\infty$, also $p(t) \\to 1200$.",
+          'a1C': 'Für $t = 0$ gilt $p(0) = 1200$, danach bleibt $p$ konstant.',
+          'a1D': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 24$, also $p(t) \\to \\frac{1200}{25}$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 8) + d$',
+          'a4B': '$f(t) = p(t - d) + 8$',
+          'a4C': '$f(t) = p(t) - 8 + d$',
+          'a4D': '$f(t) = p(t + 8) + d$',
+        }
+      - {
+          'c': 500,
+          'a': 19,
+          'b': '0{,}5',
+          'cv': '$500$',
+          's': 10,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 500$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}5 t} \\to \\infty$, also $p(t) \\to 500$.",
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 19$, also $p(t) \\to \\frac{500}{20}$.",
+          'a1D': 'Für $t = 0$ gilt $p(0) = 500$, danach bleibt $p$ konstant.',
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 10) + d$',
+          'a4B': '$f(t) = p(t - d) + 10$',
+          'a4C': "$f(t) = p(t - 10) \\cdot d$",
+          'a4D': '$f(t) = p(t + 10) + d$',
+        }
+      - {
+          'c': 650,
+          'a': 29,
+          'b': '0{,}45',
+          'cv': '$650$',
+          's': 20,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 650$.",
+          'a1B': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to \\infty$, also $p(t) \\to 650$.",
+          'a1C': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1D': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 29$, also $p(t) \\to \\frac{650}{30}$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 20) + d$',
+          'a4B': "$f(t) = p(t - 20) \\cdot d$",
+          'a4C': '$f(t) = p(t) - 20 + d$',
+          'a4D': '$f(t) = p(t + 20) + d$',
+        }
+      - {
+          'c': 800,
+          'a': 39,
+          'b': '0{,}4',
+          'cv': '$800$',
+          's': 15,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 800$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 39$, also $p(t) \\to \\frac{800}{40}$.",
+          'a1C': 'Für $t = 0$ gilt $p(0) = 800$, danach bleibt $p$ konstant.',
+          'a1D': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to \\infty$, also $p(t) \\to 800$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 15) + d$',
+          'a4B': "$f(t) = p(t - 15) \\cdot d$",
+          'a4C': '$f(t) = p(t - d) + 15$',
+          'a4D': '$f(t) = p(t + 15) + d$',
+        }
+      - {
+          'c': 650,
+          'a': 29,
+          'b': '0{,}45',
+          'cv': '$650$',
+          's': 10,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}45 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 650$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 650$, danach bleibt $p$ konstant.',
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 29$, also $p(t) \\to \\frac{650}{30}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 10) + d$',
+          'a4B': '$f(t) = p(t) - 10 + d$',
+          'a4C': '$f(t) = p(t + 10) + d$',
+          'a4D': '$f(t) = p(t - d) + 10$',
+        }
+      - {
+          'c': 950,
+          'a': 49,
+          'b': '0{,}35',
+          'cv': '$950$',
+          's': 20,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 950$.",
+          'a1B': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 49$, also $p(t) \\to \\frac{950}{50}$.",
+          'a1C': 'Für $t = 0$ gilt $p(0) = 950$, danach bleibt $p$ konstant.',
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2D': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a4A': '$f(t) = p(t - 20) + d$',
+          'a4B': "$f(t) = p(t - 20) \\cdot d$",
+          'a4C': '$f(t) = p(t) - 20 + d$',
+          'a4D': '$f(t) = p(t + 20) + d$',
+        }
+      - {
+          'c': 800,
+          'a': 39,
+          'b': '0{,}4',
+          'cv': '$800$',
+          's': 8,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}4 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 800$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 800$, danach bleibt $p$ konstant.',
+          'a1C': "Für $t \\to \\infty$ geht der Nenner gegen $1 + 39$, also $p(t) \\to \\frac{800}{40}$.",
+          'a1D': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) > 0$, $p'(t_W) < 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 8) + d$',
+          'a4B': '$f(t) = p(t - d) + 8$',
+          'a4C': '$f(t) = p(t + 8) + d$',
+          'a4D': '$f(t) = p(t) - 8 + d$',
+        }
+      - {
+          'c': 950,
+          'a': 49,
+          'b': '0{,}35',
+          'cv': '$950$',
+          's': 15,
+          'a1A': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to 0$, also geht der Nenner gegen $1$ und $p(t) \\to 950$.",
+          'a1B': 'Für $t = 0$ gilt $p(0) = 950$, danach bleibt $p$ konstant.',
+          'a1C': "Der Zähler wächst für $t \\to \\infty$ über alle Grenzen.",
+          'a1D': "Für $t \\to \\infty$ gilt $e^{-0{,}35 t} \\to \\infty$, also $p(t) \\to 950$.",
+          'a2A': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2B': "$p(t_W) > 0$, $p'(t_W) = 0$, $p''(t_W) > 0$",
+          'a2C': "$p(t_W) = 0$, $p'(t_W) > 0$, $p''(t_W) = 0$",
+          'a2D': "$p(t_W) > 0$, $p'(t_W) > 0$, $p''(t_W) > 0$",
+          'a4A': '$f(t) = p(t - 15) + d$',
+          'a4B': "$f(t) = p(t - 15) \\cdot d$",
+          'a4C': '$f(t) = p(t) - 15 + d$',
+          'a4D': '$f(t) = p(t + 15) + d$',
+        }
+context: |-
+  Die Anzahl der bis zur Zeit $t$ (in Jahren) aus der Informatik in ein Wörterbuch übernommenen Fachbegriffe wird durch $p(t) = \frac{[[o.c]]}{1 + [[o.a]] \cdot e^{-[[o.b]] t}}$ beschrieben; $W$ ist der Wendepunkt des Graphen.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.1
+    prompt: |-
+      Welche Begründung zeigt, dass sich $p(t)$ für $t \to \infty$ asymptotisch dem Wert [[o.cv]] nähert?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Verhalten von $e^{-[[o.b]] t}$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.4
+    prompt: |-
+      Welche Vorzeichen gelten an der Wendestelle $t_W$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - "$p$ ist positiv und streng monoton steigend; im Wendepunkt gilt $p'' = 0$"
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a4
+    label: a4
+    competences:
+      - B-HTL 3.2
+    prompt: |-
+      Der Graph von $f$ (Fachbegriffe aus dem Umweltschutz, $t \geq [[o.s]]$) entsteht aus dem Graphen von $p$ durch Verschiebung um [[o.s]] Jahre nach rechts und um $d$ nach oben. Welche Gleichung trifft zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a4A]]' }
+        - { id: B, text: '[[o.a4B]]' }
+        - { id: C, text: '[[o.a4C]]' }
+        - { id: D, text: '[[o.a4D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Verschiebung nach rechts: $t$ durch $t - [[o.s]]$ ersetzen'
+    solution: |-
+      [[o.a4A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2025, Aufgabe 9 „Wachstumsmodelle“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

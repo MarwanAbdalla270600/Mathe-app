@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 147, grafikgebunden 38, im-srdp-pool 400, offen 44, übernommen 1124
+**Gesamt:** 1753 Einträge – dublette 147, grafikgebunden 38, im-srdp-pool 400, offen 39, übernommen 1129
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 321        | 94       | 25           | 44    |
+| BHS    | B    | 485    | 326        | 94       | 25           | 39    |
 
 ## BHS – Herbsttermin 2026
 
@@ -120,12 +120,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 8 · Spielesammlung → `am-bhs-b-spielesammlung-skalarprodukt-gegenvektor-gleiche-laenge`
 - [x] Teil B · HAK 8 · Konsumkredite → `am-bhs-b-konsumkredite-ueberziehung-gleichung-barwert-zeitachse-tilgungsplan-letzte-zeile`
 - [=] Teil B · HUM 8 · Konsumkredite → `am-bhs-b-konsumkredite-ueberziehung-gleichung-barwert-zeitachse-tilgungsplan-letzte-zeile`
-- [ ] Teil B · HTL 8 · Kaffee
+- [x] Teil B · HTL 8 · Kaffee → `am-bhs-b-kaffee-becher-rotation-y-achse-degressiv-standardabweichung`
 - [x] Teil B · HTL 8 · Regelung der Temperatur → `am-bhs-b-temperaturregelung-dgl-gedaempfte-schwingung`
-- [ ] Teil B · BAFEP 9 · Windräder
-- [ ] Teil B · HAK 9 · Fruchtgetränke und Fruchtmus
-- [ ] Teil B · HUM 9 · Lauftraining
-- [ ] Teil B · HTL 9 · Wachstumsmodelle
+- [x] Teil B · BAFEP 9 · Windräder → `am-bhs-b-windraeder-geometrisch-nicht-ganzzahlig-arithmetisch-rekursiv-teilmenge`
+- [x] Teil B · HAK 9 · Fruchtgetränke und Fruchtmus → `am-bhs-b-fruchtmus-matrixprodukt-dimension-element-kostenvektor-sigma-promille`
+- [x] Teil B · HUM 9 · Lauftraining → `am-bhs-b-lauftraining-zielfunktion-energie-ungleichung-deuten`
+- [x] Teil B · HTL 9 · Wachstumsmodelle → `am-bhs-b-wachstumsmodelle-logistisch-grenzwert-wendepunkt-vorzeichen-verschiebung`
 - [x] Teil B · HTL 9 · Fotografi e → `am-bhs-b-fotografie-dreieck-stativ-logskala`
 
 ## BHS – Wintertermin 2024

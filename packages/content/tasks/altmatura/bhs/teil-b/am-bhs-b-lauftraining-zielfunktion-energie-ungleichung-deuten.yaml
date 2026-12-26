@@ -1,0 +1,404 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-lauftraining-zielfunktion-energie-ungleichung-deuten
+version: 1
+status: review
+title: 'Lauftraining: Zielfunktion für den Energiebedarf und Ungleichung im Sachzusammenhang deuten'
+format: BHS_TEIL_B
+schoolTypes:
+  - HUM
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 6
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2025-pt1
+  - teil b
+  - lineare optimierung
+  - zielfunktion
+  - ungleichungen
+topics:
+  - Lineare Optimierung
+parameters:
+  o:
+    pick:
+      - {
+          'e1': 60,
+          'e2': 90,
+          'b1A': '$Z(x, y) = 60 x + 90 y$',
+          'b1B': '$Z(x, y) = 90 x + 60 y$',
+          'b1C': "$Z(x, y) = 150 \\cdot (x + y)$",
+          'b1D': "$Z(x, y) = \\frac{x}{60} + \\frac{y}{90}$",
+          'ineq': "y \\leq 0{,}75 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Höchstens 75 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Mindestens 75 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll mindestens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 55,
+          'e2': 80,
+          'b1A': '$Z(x, y) = 55 x + 80 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{55} + \\frac{y}{80}$",
+          'b1C': "$Z(x, y) = 135 \\cdot (x + y)$",
+          'b1D': '$Z(x, y) = 80 x + 55 y$',
+          'ineq': "x \\geq 0{,}6 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 60 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 50,
+          'e2': 70,
+          'b1A': '$Z(x, y) = 50 x + 70 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{50} + \\frac{y}{70}$",
+          'b1C': '$Z(x, y) = 70 x + 50 y$',
+          'b1D': "$Z(x, y) = 50 x \\cdot 70 y$",
+          'ineq': "y \\leq 0{,}6 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Höchstens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll mindestens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 45,
+          'e2': 75,
+          'b1A': '$Z(x, y) = 45 x + 75 y$',
+          'b1B': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1C': '$Z(x, y) = 75 x + 45 y$',
+          'b1D': "$Z(x, y) = 45 x \\cdot 75 y$",
+          'ineq': "y \\leq 0{,}6 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Höchstens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3D': 'Mindestens 60 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 48,
+          'e2': 72,
+          'b1A': '$Z(x, y) = 48 x + 72 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{48} + \\frac{y}{72}$",
+          'b1C': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1D': "$Z(x, y) = 48 x \\cdot 72 y$",
+          'ineq': "x \\geq 0{,}8 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 80 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 80 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Die Teilstrecke mit geringer Intensität soll höchstens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+        }
+      - {
+          'e1': 48,
+          'e2': 72,
+          'b1A': '$Z(x, y) = 48 x + 72 y$',
+          'b1B': "$Z(x, y) = 48 x \\cdot 72 y$",
+          'b1C': "$Z(x, y) = \\frac{x}{48} + \\frac{y}{72}$",
+          'b1D': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'ineq': "y \\leq 0{,}6 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Höchstens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Mindestens 60 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll mindestens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 45,
+          'e2': 75,
+          'b1A': '$Z(x, y) = 45 x + 75 y$',
+          'b1B': "$Z(x, y) = 45 x \\cdot 75 y$",
+          'b1C': "$Z(x, y) = \\frac{x}{45} + \\frac{y}{75}$",
+          'b1D': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'ineq': "x \\geq 0{,}5 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 50 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 50 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 50 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 55,
+          'e2': 80,
+          'b1A': '$Z(x, y) = 55 x + 80 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{55} + \\frac{y}{80}$",
+          'b1C': "$Z(x, y) = 55 x \\cdot 80 y$",
+          'b1D': "$Z(x, y) = 135 \\cdot (x + y)$",
+          'ineq': "y \\leq 0{,}6 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Höchstens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Mindestens 60 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll mindestens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 55,
+          'e2': 80,
+          'b1A': '$Z(x, y) = 55 x + 80 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{55} + \\frac{y}{80}$",
+          'b1C': "$Z(x, y) = 55 x \\cdot 80 y$",
+          'b1D': '$Z(x, y) = 80 x + 55 y$',
+          'ineq': "x \\geq 0{,}5 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 50 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit geringer Intensität soll höchstens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3D': 'Mindestens 50 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 48,
+          'e2': 72,
+          'b1A': '$Z(x, y) = 48 x + 72 y$',
+          'b1B': "$Z(x, y) = 48 x \\cdot 72 y$",
+          'b1C': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1D': "$Z(x, y) = \\frac{x}{48} + \\frac{y}{72}$",
+          'ineq': "y \\leq 0{,}75 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 75 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Mindestens 75 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll mindestens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 50,
+          'e2': 70,
+          'b1A': '$Z(x, y) = 50 x + 70 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{50} + \\frac{y}{70}$",
+          'b1C': "$Z(x, y) = 50 x \\cdot 70 y$",
+          'b1D': '$Z(x, y) = 70 x + 50 y$',
+          'ineq': "x \\geq 0{,}8 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Mindestens 80 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll höchstens 80 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 60,
+          'e2': 90,
+          'b1A': '$Z(x, y) = 60 x + 90 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{60} + \\frac{y}{90}$",
+          'b1C': "$Z(x, y) = 60 x \\cdot 90 y$",
+          'b1D': "$Z(x, y) = 150 \\cdot (x + y)$",
+          'ineq': "x \\geq 0{,}6 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+        }
+      - {
+          'e1': 48,
+          'e2': 72,
+          'b1A': '$Z(x, y) = 48 x + 72 y$',
+          'b1B': "$Z(x, y) = 48 x \\cdot 72 y$",
+          'b1C': '$Z(x, y) = 72 x + 48 y$',
+          'b1D': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'ineq': "x \\geq 0{,}6 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Mindestens 60 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 48,
+          'e2': 72,
+          'b1A': '$Z(x, y) = 48 x + 72 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{48} + \\frac{y}{72}$",
+          'b1C': '$Z(x, y) = 72 x + 48 y$',
+          'b1D': "$Z(x, y) = 48 x \\cdot 72 y$",
+          'ineq': "x \\geq 0{,}5 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 50 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 50 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 45,
+          'e2': 75,
+          'b1A': '$Z(x, y) = 45 x + 75 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{45} + \\frac{y}{75}$",
+          'b1C': "$Z(x, y) = 45 x \\cdot 75 y$",
+          'b1D': '$Z(x, y) = 75 x + 45 y$',
+          'ineq': "y \\leq 0{,}75 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Mindestens 75 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit geringer Intensität soll höchstens 75 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll mindestens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 45,
+          'e2': 75,
+          'b1A': '$Z(x, y) = 45 x + 75 y$',
+          'b1B': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1C': "$Z(x, y) = 45 x \\cdot 75 y$",
+          'b1D': "$Z(x, y) = \\frac{x}{45} + \\frac{y}{75}$",
+          'ineq': "x \\geq 0{,}8 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 80 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 80 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 45,
+          'e2': 75,
+          'b1A': '$Z(x, y) = 45 x + 75 y$',
+          'b1B': "$Z(x, y) = 45 x \\cdot 75 y$",
+          'b1C': '$Z(x, y) = 75 x + 45 y$',
+          'b1D': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'ineq': "x \\geq 0{,}6 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 60,
+          'e2': 90,
+          'b1A': '$Z(x, y) = 60 x + 90 y$',
+          'b1B': "$Z(x, y) = 60 x \\cdot 90 y$",
+          'b1C': "$Z(x, y) = \\frac{x}{60} + \\frac{y}{90}$",
+          'b1D': "$Z(x, y) = 150 \\cdot (x + y)$",
+          'ineq': "y \\leq 0{,}6 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit hoher Intensität soll mindestens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3C': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3D': 'Mindestens 60 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 50,
+          'e2': 70,
+          'b1A': '$Z(x, y) = 50 x + 70 y$',
+          'b1B': '$Z(x, y) = 70 x + 50 y$',
+          'b1C': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1D': "$Z(x, y) = 50 x \\cdot 70 y$",
+          'ineq': "y \\leq 0{,}75 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit hoher Intensität soll mindestens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3C': 'Höchstens 75 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3D': 'Die Teilstrecke mit geringer Intensität soll höchstens 75 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+        }
+      - {
+          'e1': 60,
+          'e2': 90,
+          'b1A': '$Z(x, y) = 60 x + 90 y$',
+          'b1B': '$Z(x, y) = 90 x + 60 y$',
+          'b1C': "$Z(x, y) = \\frac{x}{60} + \\frac{y}{90}$",
+          'b1D': "$Z(x, y) = 150 \\cdot (x + y)$",
+          'ineq': "x \\geq 0{,}5 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 50 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit geringer Intensität soll höchstens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3D': 'Mindestens 50 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 60,
+          'e2': 90,
+          'b1A': '$Z(x, y) = 60 x + 90 y$',
+          'b1B': "$Z(x, y) = 150 \\cdot (x + y)$",
+          'b1C': "$Z(x, y) = 60 x \\cdot 90 y$",
+          'b1D': "$Z(x, y) = \\frac{x}{60} + \\frac{y}{90}$",
+          'ineq': "x \\geq 0{,}8 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 80 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 80 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 80 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 50,
+          'e2': 70,
+          'b1A': '$Z(x, y) = 50 x + 70 y$',
+          'b1B': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1C': '$Z(x, y) = 70 x + 50 y$',
+          'b1D': "$Z(x, y) = \\frac{x}{50} + \\frac{y}{70}$",
+          'ineq': "x \\geq 0{,}6 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Mindestens 60 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit geringer Intensität soll höchstens 60 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3D': 'Die Teilstrecke mit hoher Intensität soll höchstens 60 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+        }
+      - {
+          'e1': 55,
+          'e2': 80,
+          'b1A': '$Z(x, y) = 55 x + 80 y$',
+          'b1B': "$Z(x, y) = \\frac{x}{55} + \\frac{y}{80}$",
+          'b1C': '$Z(x, y) = 80 x + 55 y$',
+          'b1D': "$Z(x, y) = 55 x \\cdot 80 y$",
+          'ineq': "x \\geq 0{,}8 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 80 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit hoher Intensität soll höchstens 80 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3C': 'Mindestens 80 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3D': 'Mindestens 80 % der gesamten Laufstrecke sollen mit geringer Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 50,
+          'e2': 70,
+          'b1A': '$Z(x, y) = 50 x + 70 y$',
+          'b1B': "$Z(x, y) = 120 \\cdot (x + y)$",
+          'b1C': '$Z(x, y) = 70 x + 50 y$',
+          'b1D': "$Z(x, y) = 50 x \\cdot 70 y$",
+          'ineq': "x \\geq 0{,}5 \\cdot y",
+          'c3A': 'Die Teilstrecke mit geringer Intensität soll mindestens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3B': 'Die Teilstrecke mit geringer Intensität soll höchstens 50 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll höchstens 50 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Mindestens 50 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+        }
+      - {
+          'e1': 55,
+          'e2': 80,
+          'b1A': '$Z(x, y) = 55 x + 80 y$',
+          'b1B': "$Z(x, y) = 55 x \\cdot 80 y$",
+          'b1C': "$Z(x, y) = \\frac{x}{55} + \\frac{y}{80}$",
+          'b1D': "$Z(x, y) = 135 \\cdot (x + y)$",
+          'ineq': "y \\leq 0{,}75 \\cdot x",
+          'c3A': 'Die Teilstrecke mit hoher Intensität soll höchstens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3B': 'Höchstens 75 % der gesamten Laufstrecke sollen mit hoher Intensität gelaufen werden.',
+          'c3C': 'Die Teilstrecke mit hoher Intensität soll mindestens 75 % der Länge der Teilstrecke mit geringer Intensität betragen.',
+          'c3D': 'Die Teilstrecke mit geringer Intensität soll höchstens 75 % der Länge der Teilstrecke mit hoher Intensität betragen.',
+        }
+context: |-
+  $x$ … Länge der Teilstrecke mit geringer Intensität in km, $y$ … Länge der Teilstrecke mit hoher Intensität in km.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HUM 2.2
+    prompt: |-
+      Für 1 km mit geringer Intensität benötigt Philip [[o.e1]] kcal, für 1 km mit hoher Intensität [[o.e2]] kcal. Welche Zielfunktion beschreibt die insgesamt benötigte Energiemenge?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Energie je km mal Strecke, summiert'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c3
+    label: c3
+    competences:
+      - B-HUM 2.1
+    prompt: |-
+      Für einen Trainingsplan gilt die Ungleichung $[[o.ineq]]$. Welche Aussage trifft darauf zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c3A]]' }
+        - { id: B, text: '[[o.c3B]]' }
+        - { id: C, text: '[[o.c3C]]' }
+        - { id: D, text: '[[o.c3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Welche Strecke wird mit welcher verglichen?'
+    solution: |-
+      [[o.c3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HUM), Haupttermin 2025, Aufgabe 9 „Lauftraining“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
