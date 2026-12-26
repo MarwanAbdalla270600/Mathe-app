@@ -1,0 +1,762 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-kartenspiel-strategien-totale-wahrscheinlichkeit
+version: 1
+status: review
+title: 'Kartenspiel: Gewinnwahrscheinlichkeit bei zwei Strategien'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt2
+  - teil a
+  - baumdiagramm
+  - totale-wahrscheinlichkeit
+  - gleichung
+topics:
+  - Wahrscheinlichkeit
+parameters:
+  o:
+    pick:
+      - {
+          'a': 30,
+          'd': 48,
+          'g': '51',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}48',
+          'gd': '0{,}51',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}174$",
+          'b1C': "$p \\approx 0{,}523$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}364$",
+          'b2B': "$\\approx 0{,}52$",
+          'b2C': "$\\approx 0{,}336$",
+          'b2D': "$\\approx 0{,}49$",
+        }
+      - {
+          'a': 40,
+          'd': 54,
+          'g': '55,6',
+          'ad': '0{,}4',
+          'rd': '0{,}6',
+          'dd': '0{,}54',
+          'gd': '0{,}556',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}567$",
+          'b1C': "$p \\approx 0{,}04$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}276$",
+          'b2B': "$\\approx 0{,}324$",
+          'b2C': "$\\approx 0{,}444$",
+          'b2D': "$\\approx 0{,}216$",
+        }
+      - {
+          'a': 60,
+          'd': 52,
+          'g': '55,6',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}52',
+          'gd': '0{,}556',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}348$",
+          'b1C': "$p \\approx 0{,}06$",
+          'b1D': "$p \\approx 0{,}61$",
+          'b2A': "$\\approx 0{,}192$",
+          'b2B': "$\\approx 0{,}288$",
+          'b2C': "$\\approx 0{,}312$",
+          'b2D': "$\\approx 0{,}444$",
+        }
+      - {
+          'a': 25,
+          'd': 54,
+          'g': '58',
+          'ad': '0{,}25',
+          'rd': '0{,}75',
+          'dd': '0{,}54',
+          'gd': '0{,}58',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}175$",
+          'b1C': "$p \\approx 0{,}593$",
+          'b1D': "$p \\approx 0{,}3$",
+          'b2A': "$\\approx 0{,}345$",
+          'b2B': "$\\approx 0{,}46$",
+          'b2C': "$\\approx 0{,}75$",
+          'b2D': "$\\approx 0{,}405$",
+        }
+      - {
+          'a': 35,
+          'd': 45,
+          'g': '47,5',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}45',
+          'gd': '0{,}475',
+          'b1A': "$p \\approx 0{,}521$",
+          'b1B': "$p \\approx 0{,}182$",
+          'b1C': "$p \\approx 0{,}479$",
+          'b1D': "$p \\approx 0{,}071$",
+          'b2A': "$\\approx 0{,}3575$",
+          'b2B': "$\\approx 0{,}65$",
+          'b2C': "$\\approx 0{,}55$",
+          'b2D': "$\\approx 0{,}1575$",
+        }
+      - {
+          'a': 30,
+          'd': 48,
+          'g': '54,6',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}48',
+          'gd': '0{,}546',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}3$",
+          'b1C': "$p \\approx 0{,}22$",
+          'b1D': "$p \\approx 0{,}21$",
+          'b2A': "$\\approx 0{,}364$",
+          'b2B': "$\\approx 0{,}156$",
+          'b2C': "$\\approx 0{,}336$",
+          'b2D': "$\\approx 0{,}144$",
+        }
+      - {
+          'a': 50,
+          'd': 60,
+          'g': '65',
+          'ad': '0{,}5',
+          'rd': '0{,}5',
+          'dd': '0{,}6',
+          'gd': '0{,}65',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}35$",
+          'b1C': "$p \\approx 0{,}3$",
+          'b1D': "$p \\approx 0{,}1$",
+          'b2A': "$\\approx 0{,}2$",
+          'b2B': "$\\approx 0{,}5$",
+          'b2C': "$\\approx 0{,}35$",
+          'b2D': "$\\approx 0{,}4$",
+        }
+      - {
+          'a': 35,
+          'd': 54,
+          'g': '57,9',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}54',
+          'gd': '0{,}579',
+          'b1A': "$p \\approx 0{,}651$",
+          'b1B': "$p \\approx 0{,}228$",
+          'b1C': "$p \\approx 0{,}6$",
+          'b1D': "$p \\approx 0{,}349$",
+          'b2A': "$\\approx 0{,}299$",
+          'b2B': "$\\approx 0{,}161$",
+          'b2C': "$\\approx 0{,}351$",
+          'b2D': "$\\approx 0{,}46$",
+        }
+      - {
+          'a': 60,
+          'd': 54,
+          'g': '52,8',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}54',
+          'gd': '0{,}528',
+          'b1A': "$p \\approx 0{,}52$",
+          'b1B': "$p \\approx 0{,}312$",
+          'b1C': "$p \\approx 0{,}88$",
+          'b1D': "$p \\approx 0{,}51$",
+          'b2A': "$\\approx 0{,}184$",
+          'b2B': "$\\approx 0{,}46$",
+          'b2C': "$\\approx 0{,}472$",
+          'b2D': "$\\approx 0{,}324$",
+        }
+      - {
+          'a': 30,
+          'd': 54,
+          'g': '49,8',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}54',
+          'gd': '0{,}498',
+          'b1A': "$p \\approx 0{,}4$",
+          'b1B': "$p \\approx 0{,}6$",
+          'b1C': "$p \\approx 0{,}48$",
+          'b1D': "$p \\approx 0{,}12$",
+          'b2A': "$\\approx 0{,}322$",
+          'b2B': "$\\approx 0{,}502$",
+          'b2C': "$\\approx 0{,}378$",
+          'b2D': "$\\approx 0{,}138$",
+        }
+      - {
+          'a': 30,
+          'd': 60,
+          'g': '59,4',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}6',
+          'gd': '0{,}594',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}42$",
+          'b1C': "$p \\approx 1{,}98$",
+          'b1D': "$p \\approx 0{,}174$",
+          'b2A': "$\\approx 0{,}28$",
+          'b2B': "$\\approx 0{,}12$",
+          'b2C': "$\\approx 0{,}406$",
+          'b2D': "$\\approx 0{,}42$",
+        }
+      - {
+          'a': 35,
+          'd': 52,
+          'g': '47,8',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}52',
+          'gd': '0{,}478',
+          'b1A': "$p \\approx 0{,}4$",
+          'b1B': "$p \\approx 0{,}6$",
+          'b1C': "$p \\approx 0{,}14$",
+          'b1D': "$p \\approx 0{,}455$",
+          'b2A': "$\\approx 0{,}312$",
+          'b2B': "$\\approx 0{,}522$",
+          'b2C': "$\\approx 0{,}168$",
+          'b2D': "$\\approx 0{,}48$",
+        }
+      - {
+          'a': 35,
+          'd': 60,
+          'g': '61,7',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}6',
+          'gd': '0{,}617',
+          'b1A': "$p \\approx 0{,}649$",
+          'b1B': "$p \\approx 0{,}351$",
+          'b1C': "$p \\approx 0{,}626$",
+          'b1D': "$p \\approx 0{,}049$",
+          'b2A': "$\\approx 0{,}26$",
+          'b2B': "$\\approx 0{,}3825$",
+          'b2C': "$\\approx 0{,}65$",
+          'b2D': "$\\approx 0{,}21$",
+        }
+      - {
+          'a': 35,
+          'd': 45,
+          'g': '49,6',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}45',
+          'gd': '0{,}496',
+          'b1A': "$p \\approx 0{,}581$",
+          'b1B': "$p \\approx 0{,}203$",
+          'b1C': "$p \\approx 0{,}419$",
+          'b1D': "$p \\approx 0{,}131$",
+          'b2A': "$\\approx 0{,}3575$",
+          'b2B': "$\\approx 0{,}2925$",
+          'b2C': "$\\approx 0{,}55$",
+          'b2D': "$\\approx 0{,}1925$",
+        }
+      - {
+          'a': 25,
+          'd': 45,
+          'g': '46,8',
+          'ad': '0{,}25',
+          'rd': '0{,}75',
+          'dd': '0{,}45',
+          'gd': '0{,}468',
+          'b1A': "$p \\approx 0{,}522$",
+          'b1B': "$p \\approx 0{,}072$",
+          'b1C': "$p \\approx 0{,}13$",
+          'b1D': "$p \\approx 0{,}474$",
+          'b2A': "$\\approx 0{,}4125$",
+          'b2B': "$\\approx 0{,}1125$",
+          'b2C': "$\\approx 0{,}75$",
+          'b2D': "$\\approx 0{,}5325$",
+        }
+      - {
+          'a': 35,
+          'd': 52,
+          'g': '52',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}52',
+          'gd': '0{,}52',
+          'b1A': "$p \\approx 0{,}52$",
+          'b1B': "$p \\approx 0{,}48$",
+          'b1C': "$p \\approx 0{,}182$",
+          'b1D': "$p \\approx 1{,}486$",
+          'b2A': "$\\approx 0{,}312$",
+          'b2B': "$\\approx 0{,}338$",
+          'b2C': "$\\approx 0{,}65$",
+          'b2D': "$\\approx 0{,}182$",
+        }
+      - {
+          'a': 50,
+          'd': 48,
+          'g': '53',
+          'ad': '0{,}5',
+          'rd': '0{,}5',
+          'dd': '0{,}48',
+          'gd': '0{,}53',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}42$",
+          'b1C': "$p \\approx 0{,}1$",
+          'b1D': "$p \\approx 0{,}29$",
+          'b2A': "$\\approx 0{,}26$",
+          'b2B': "$\\approx 0{,}47$",
+          'b2C': "$\\approx 0{,}52$",
+          'b2D': "$\\approx 0{,}5$",
+        }
+      - {
+          'a': 25,
+          'd': 48,
+          'g': '52,2',
+          'ad': '0{,}25',
+          'rd': '0{,}75',
+          'dd': '0{,}48',
+          'gd': '0{,}522',
+          'b1A': "$p \\approx 0{,}648$",
+          'b1B': "$p \\approx 0{,}168$",
+          'b1C': "$p \\approx 0{,}536$",
+          'b1D': "$p \\approx 0{,}162$",
+          'b2A': "$\\approx 0{,}39$",
+          'b2B': "$\\approx 0{,}36$",
+          'b2C': "$\\approx 0{,}12$",
+          'b2D': "$\\approx 0{,}75$",
+        }
+      - {
+          'a': 60,
+          'd': 52,
+          'g': '44,8',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}52',
+          'gd': '0{,}448',
+          'b1A': "$p \\approx 0{,}4$",
+          'b1B': "$p \\approx 0{,}24$",
+          'b1C': "$p \\approx 0{,}6$",
+          'b1D': "$p \\approx 0{,}747$",
+          'b2A': "$\\approx 0{,}192$",
+          'b2B': "$\\approx 0{,}312$",
+          'b2C': "$\\approx 0{,}4$",
+          'b2D': "$\\approx 0{,}288$",
+        }
+      - {
+          'a': 30,
+          'd': 52,
+          'g': '57,4',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}52',
+          'gd': '0{,}574',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}3$",
+          'b1C': "$p \\approx 0{,}597$",
+          'b1D': "$p \\approx 0{,}18$",
+          'b2A': "$\\approx 0{,}336$",
+          'b2B': "$\\approx 0{,}156$",
+          'b2C': "$\\approx 0{,}364$",
+          'b2D': "$\\approx 0{,}144$",
+        }
+      - {
+          'a': 30,
+          'd': 45,
+          'g': '43,5',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}45',
+          'gd': '0{,}435',
+          'b1A': "$p \\approx 0{,}4$",
+          'b1B': "$p \\approx 0{,}6$",
+          'b1C': "$p \\approx 0{,}12$",
+          'b1D': "$p \\approx 0{,}429$",
+          'b2A': "$\\approx 0{,}385$",
+          'b2B': "$\\approx 0{,}7$",
+          'b2C': "$\\approx 0{,}55$",
+          'b2D': "$\\approx 0{,}315$",
+        }
+      - {
+          'a': 35,
+          'd': 45,
+          'g': '52',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}45',
+          'gd': '0{,}52',
+          'b1A': "$p \\approx 0{,}65$",
+          'b1B': "$p \\approx 0{,}2$",
+          'b1C': "$p \\approx 0{,}227$",
+          'b1D': "$p \\approx 0{,}558$",
+          'b2A': "$\\approx 0{,}3575$",
+          'b2B': "$\\approx 0{,}65$",
+          'b2C': "$\\approx 0{,}48$",
+          'b2D': "$\\approx 0{,}1925$",
+        }
+      - {
+          'a': 60,
+          'd': 45,
+          'g': '60',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}45',
+          'gd': '0{,}6',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}25$",
+          'b1C': "$p \\approx 0{,}3$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}22$",
+          'b2B': "$\\approx 0{,}33$",
+          'b2C': "$\\approx 0{,}4$",
+          'b2D': "$\\approx 0{,}27$",
+        }
+      - {
+          'a': 25,
+          'd': 60,
+          'g': '59,5',
+          'ad': '0{,}25',
+          'rd': '0{,}75',
+          'dd': '0{,}6',
+          'gd': '0{,}595',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}145$",
+          'b1C': "$p \\approx 2{,}38$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}3$",
+          'b2B': "$\\approx 0{,}45$",
+          'b2C': "$\\approx 0{,}15$",
+          'b2D': "$\\approx 0{,}1$",
+        }
+      - {
+          'a': 60,
+          'd': 48,
+          'g': '50,4',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}48',
+          'gd': '0{,}504',
+          'b1A': "$p \\approx 0{,}52$",
+          'b1B': "$p \\approx 0{,}312$",
+          'b1C': "$p \\approx 0{,}04$",
+          'b1D': "$p \\approx 0{,}48$",
+          'b2A': "$\\approx 0{,}208$",
+          'b2B': "$\\approx 0{,}4$",
+          'b2C': "$\\approx 0{,}496$",
+          'b2D': "$\\approx 0{,}192$",
+        }
+      - {
+          'a': 25,
+          'd': 45,
+          'g': '51,2',
+          'ad': '0{,}25',
+          'rd': '0{,}75',
+          'dd': '0{,}45',
+          'gd': '0{,}512',
+          'b1A': "$p \\approx 0{,}698$",
+          'b1B': "$p \\approx 0{,}174$",
+          'b1C': "$p \\approx 0{,}302$",
+          'b1D': "$p \\approx 0{,}248$",
+          'b2A': "$\\approx 0{,}4125$",
+          'b2B': "$\\approx 0{,}55$",
+          'b2C': "$\\approx 0{,}1375$",
+          'b2D': "$\\approx 0{,}1125$",
+        }
+      - {
+          'a': 50,
+          'd': 45,
+          'g': '51,5',
+          'ad': '0{,}5',
+          'rd': '0{,}5',
+          'dd': '0{,}45',
+          'gd': '0{,}515',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}13$",
+          'b1C': "$p \\approx 0{,}29$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}275$",
+          'b2B': "$\\approx 0{,}225$",
+          'b2C': "$\\approx 0{,}55$",
+          'b2D': "$\\approx 0{,}485$",
+        }
+      - {
+          'a': 50,
+          'd': 60,
+          'g': '62,5',
+          'ad': '0{,}5',
+          'rd': '0{,}5',
+          'dd': '0{,}6',
+          'gd': '0{,}625',
+          'b1A': "$p \\approx 0{,}65$",
+          'b1B': "$p \\approx 0{,}05$",
+          'b1C': "$p \\approx 0{,}325$",
+          'b1D': "$p \\approx 0{,}35$",
+          'b2A': "$\\approx 0{,}2$",
+          'b2B': "$\\approx 0{,}375$",
+          'b2C': "$\\approx 0{,}4$",
+          'b2D': "$\\approx 0{,}5$",
+        }
+      - {
+          'a': 30,
+          'd': 60,
+          'g': '57,6',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}6',
+          'gd': '0{,}576',
+          'b1A': "$p \\approx 0{,}52$",
+          'b1B': "$p \\approx 0{,}48$",
+          'b1C': "$p \\approx 0{,}156$",
+          'b1D': "$p \\approx 1{,}92$",
+          'b2A': "$\\approx 0{,}28$",
+          'b2B': "$\\approx 0{,}42$",
+          'b2C': "$\\approx 0{,}12$",
+          'b2D': "$\\approx 0{,}424$",
+        }
+      - {
+          'a': 40,
+          'd': 60,
+          'g': '64',
+          'ad': '0{,}4',
+          'rd': '0{,}6',
+          'dd': '0{,}6',
+          'gd': '0{,}64',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}1$",
+          'b1C': "$p \\approx 0{,}667$",
+          'b1D': "$p \\approx 0{,}3$",
+          'b2A': "$\\approx 0{,}24$",
+          'b2B': "$\\approx 0{,}6$",
+          'b2C': "$\\approx 0{,}16$",
+          'b2D': "$\\approx 0{,}4$",
+        }
+      - {
+          'a': 30,
+          'd': 45,
+          'g': '52,5',
+          'ad': '0{,}3',
+          'rd': '0{,}7',
+          'dd': '0{,}45',
+          'gd': '0{,}525',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}21$",
+          'b1C': "$p \\approx 0{,}25$",
+          'b1D': "$p \\approx 0{,}557$",
+          'b2A': "$\\approx 0{,}385$",
+          'b2B': "$\\approx 0{,}315$",
+          'b2C': "$\\approx 0{,}165$",
+          'b2D': "$\\approx 0{,}7$",
+        }
+      - {
+          'a': 50,
+          'd': 54,
+          'g': '56',
+          'ad': '0{,}5',
+          'rd': '0{,}5',
+          'dd': '0{,}54',
+          'gd': '0{,}56',
+          'b1A': "$p \\approx 0{,}58$",
+          'b1B': "$p \\approx 0{,}29$",
+          'b1C': "$p \\approx 0{,}04$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}23$",
+          'b2B': "$\\approx 0{,}27$",
+          'b2C': "$\\approx 0{,}5$",
+          'b2D': "$\\approx 0{,}46$",
+        }
+      - {
+          'a': 50,
+          'd': 52,
+          'g': '61',
+          'ad': '0{,}5',
+          'rd': '0{,}5',
+          'dd': '0{,}52',
+          'gd': '0{,}61',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}18$",
+          'b1C': "$p \\approx 0{,}35$",
+          'b1D': "$p \\approx 0{,}3$",
+          'b2A': "$\\approx 0{,}24$",
+          'b2B': "$\\approx 0{,}5$",
+          'b2C': "$\\approx 0{,}39$",
+          'b2D': "$\\approx 0{,}26$",
+        }
+      - {
+          'a': 35,
+          'd': 52,
+          'g': '58,3',
+          'ad': '0{,}35',
+          'rd': '0{,}65',
+          'dd': '0{,}52',
+          'gd': '0{,}583',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}245$",
+          'b1C': "$p \\approx 0{,}3$",
+          'b1D': "$p \\approx 0{,}18$",
+          'b2A': "$\\approx 0{,}312$",
+          'b2B': "$\\approx 0{,}65$",
+          'b2C': "$\\approx 0{,}417$",
+          'b2D': "$\\approx 0{,}48$",
+        }
+      - {
+          'a': 60,
+          'd': 48,
+          'g': '61,2',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}48',
+          'gd': '0{,}612',
+          'b1A': "$p \\approx 0{,}7$",
+          'b1B': "$p \\approx 0{,}22$",
+          'b1C': "$p \\approx 0{,}3$",
+          'b1D': "$p \\approx 0{,}42$",
+          'b2A': "$\\approx 0{,}208$",
+          'b2B': "$\\approx 0{,}388$",
+          'b2C': "$\\approx 0{,}312$",
+          'b2D': "$\\approx 0{,}4$",
+        }
+      - {
+          'a': 25,
+          'd': 52,
+          'g': '52',
+          'ad': '0{,}25',
+          'rd': '0{,}75',
+          'dd': '0{,}52',
+          'gd': '0{,}52',
+          'b1A': "$p \\approx 0{,}52$",
+          'b1B': "$p \\approx 0{,}48$",
+          'b1C': "$p \\approx 0{,}13$",
+          'b1D': "$p \\approx 2{,}08$",
+          'b2A': "$\\approx 0{,}36$",
+          'b2B': "$\\approx 0{,}13$",
+          'b2C': "$\\approx 0{,}48$",
+          'b2D': "$\\approx 0{,}12$",
+        }
+      - {
+          'a': 60,
+          'd': 52,
+          'g': '59,8',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}52',
+          'gd': '0{,}598',
+          'b1A': "$p \\approx 0{,}65$",
+          'b1B': "$p \\approx 0{,}39$",
+          'b1C': "$p \\approx 0{,}35$",
+          'b1D': "$p \\approx 0{,}13$",
+          'b2A': "$\\approx 0{,}192$",
+          'b2B': "$\\approx 0{,}4$",
+          'b2C': "$\\approx 0{,}312$",
+          'b2D': "$\\approx 0{,}48$",
+        }
+      - {
+          'a': 60,
+          'd': 48,
+          'g': '58,2',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}48',
+          'gd': '0{,}582',
+          'b1A': "$p \\approx 0{,}65$",
+          'b1B': "$p \\approx 0{,}17$",
+          'b1C': "$p \\approx 0{,}35$",
+          'b1D': "$p \\approx 0{,}735$",
+          'b2A': "$\\approx 0{,}208$",
+          'b2B': "$\\approx 0{,}192$",
+          'b2C': "$\\approx 0{,}52$",
+          'b2D': "$\\approx 0{,}4$",
+        }
+      - {
+          'a': 40,
+          'd': 48,
+          'g': '44,8',
+          'ad': '0{,}4',
+          'rd': '0{,}6',
+          'dd': '0{,}48',
+          'gd': '0{,}448',
+          'b1A': "$p \\approx 0{,}4$",
+          'b1B': "$p \\approx 1{,}12$",
+          'b1C': "$p \\approx 0{,}16$",
+          'b1D': "$p \\approx 0{,}427$",
+          'b2A': "$\\approx 0{,}312$",
+          'b2B': "$\\approx 0{,}288$",
+          'b2C': "$\\approx 0{,}208$",
+          'b2D': "$\\approx 0{,}552$",
+        }
+      - {
+          'a': 60,
+          'd': 45,
+          'g': '42',
+          'ad': '0{,}6',
+          'rd': '0{,}4',
+          'dd': '0{,}45',
+          'gd': '0{,}42',
+          'b1A': "$p \\approx 0{,}4$",
+          'b1B': "$p \\approx 0{,}7$",
+          'b1C': "$p \\approx 0{,}24$",
+          'b1D': "$p \\approx 0{,}6$",
+          'b2A': "$\\approx 0{,}22$",
+          'b2B': "$\\approx 0{,}4$",
+          'b2C': "$\\approx 0{,}33$",
+          'b2D': "$\\approx 0{,}27$",
+        }
+context: |-
+  Lukas wählt für [[o.a]] % seiner Spiele eine aggressive Strategie, sonst eine defensive. Mit der aggressiven Strategie gewinnt er mit der Wahrscheinlichkeit $p$, mit der defensiven mit [[o.d]] %.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A5 5.4
+    prompt: |-
+      Die Wahrscheinlichkeit, ein zufällig ausgewähltes Spiel zu gewinnen, beträgt [[o.g]] %. Wie groß ist $p$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$[[o.ad]] \cdot p + [[o.rd]] \cdot [[o.dd]] = [[o.gd]]$.'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - A5 5.4
+    prompt: |-
+      Mit welcher Wahrscheinlichkeit wählt Lukas in einem zufällig ausgewählten Spiel die defensive Strategie und verliert?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Pfad: defensiv, dann verlieren.'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP, HAK, HTL, HUM), Herbsttermin 2021, Aufgabe 2 „Kartenspiel“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
