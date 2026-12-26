@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 322, übernommen 940
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 319, übernommen 943
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 161        | 0        | 0            | 40    |
+| BHS    | A    | 201    | 164        | 0        | 0            | 37    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -131,11 +131,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Wintertermin 2024
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Marmelade → `am-bhs-a-marmelade-median-fehlende-haeufigkeit-normalverteilung`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kinderfreundliches Restaurant
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kinderfreundliches Restaurant → `am-bhs-a-kindertuer-parabel-symmetrie-gleichungssystem`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Straßenbeleuchtung → `am-bhs-a-strassenbeleuchtung-led-ausfall-binomialsummen`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Wiener U-Bahn
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Wiener U-Bahn → `am-bhs-a-u-bahn-fahrstrecke-grundwert-rolltreppe-steigung`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wasser → `am-bhs-a-wasser-verbrauch-einheiten-siedetemperatur-integral`
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Beryllium
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Beryllium → `am-bhs-a-beryllium-gehalt-einheiten-vergleich`
 - [ ] Teil B · BAFEP 7 · Märchenbücher
 - [ ] Teil B · HAK 7 · Sonnenbrillen
 - [ ] Teil B · HUM 7 · Sonnenbrillen
