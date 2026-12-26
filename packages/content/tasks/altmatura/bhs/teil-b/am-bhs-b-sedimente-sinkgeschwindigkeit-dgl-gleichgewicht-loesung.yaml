@@ -1,0 +1,782 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-sedimente-sinkgeschwindigkeit-dgl-gleichgewicht-loesung
+version: 1
+status: review
+title: 'Sedimente: Sinkgeschwindigkeit als Differenzialgleichung (Gleichgewicht, allgemeine und spezielle Lösung)'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 2
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt1
+  - teil b
+  - differenzialgleichung
+  - trennen-der-variablen
+  - anfangswertproblem
+topics:
+  - Differentialrechnung
+  - Differentialgleichungen
+parameters:
+  o:
+    pick:
+      - {
+          'a': 6,
+          'b': 15,
+          'v0': '0',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$2{,}5$ m/s',
+          'a1C': '$0{,}8$ m/s',
+          'a1D': '$0{,}9$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-15 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-15 t}$",
+          'a2C': "$v(t) = 0{,}4 + C \\cdot e^{15 t}$",
+          'a2D': "$v(t) = 6 + C \\cdot e^{-15 t}$",
+          'a3A': "$v(t) = 0{,}4 - 0{,}4 \\cdot e^{-15 t}$",
+          'a3B': "$v(t) = 0{,}4 + 0{,}4 \\cdot e^{-15 t}$",
+          'a3C': "$v(t) = 0{,}4 + 0 \\cdot e^{-15 t}$",
+          'a3D': "$v(t) = 0{,}4 \\cdot e^{-15 t} + 0$",
+        }
+      - {
+          'a': 15,
+          'b': 20,
+          'v0': '0{,}8',
+          'a1A': '$0{,}75$ m/s',
+          'a1B': '$1{,}5$ m/s',
+          'a1C': '$1{,}3333$ m/s',
+          'a1D': '$3$ m/s',
+          'a2A': "$v(t) = 0{,}75 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}75 \\cdot t + C$",
+          'a2D': "$v(t) = 15 + C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}75 + 0{,}05 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}75 + 0{,}8 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}75 + 1{,}55 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}75 - 0{,}05 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 15,
+          'b': 20,
+          'v0': '1',
+          'a1A': '$0{,}75$ m/s',
+          'a1B': '$3$ m/s',
+          'a1C': '$15$ m/s',
+          'a1D': '$1{,}3333$ m/s',
+          'a2A': "$v(t) = 0{,}75 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 15 + C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}75 \\cdot t + C$",
+          'a2D': "$v(t) = 0{,}75 + C \\cdot e^{20 t}$",
+          'a3A': "$v(t) = 0{,}75 + 0{,}25 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}75 \\cdot e^{-20 t} + 1$",
+          'a3C': "$v(t) = 0{,}75 + 1{,}75 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}75 + 1 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 15,
+          'v0': '0',
+          'a1A': '$0{,}5333$ m/s',
+          'a1B': '$1{,}2$ m/s',
+          'a1C': '$8$ m/s',
+          'a1D': '$1{,}875$ m/s',
+          'a2A': "$v(t) = 0{,}5333 + C \\cdot e^{-15 t}$",
+          'a2B': "$v(t) = 0{,}5333 + C \\cdot e^{15 t}$",
+          'a2C': "$v(t) = 8 + C \\cdot e^{-15 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-15 t}$",
+          'a3A': "$v(t) = 0{,}5333 - 0{,}5333 \\cdot e^{-15 t}$",
+          'a3B': "$v(t) = 0{,}5333 + 0 \\cdot e^{-15 t}$",
+          'a3C': "$v(t) = 0{,}5333 \\cdot e^{-15 t} + 0$",
+          'a3D': "$v(t) = 0{,}5333 + 0{,}5333 \\cdot e^{-15 t}$",
+        }
+      - {
+          'a': 12,
+          'b': 25,
+          'v0': '0',
+          'a1A': '$0{,}48$ m/s',
+          'a1B': '$3$ m/s',
+          'a1C': '$0{,}96$ m/s',
+          'a1D': '$12$ m/s',
+          'a2A': "$v(t) = 0{,}48 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 12 + C \\cdot e^{-25 t}$",
+          'a2C': "$v(t) = C \\cdot e^{-25 t}$",
+          'a2D': "$v(t) = 0{,}48 + C \\cdot e^{25 t}$",
+          'a3A': "$v(t) = 0{,}48 - 0{,}48 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}48 + 0 \\cdot e^{-25 t}$",
+          'a3C': "$v(t) = 0{,}48 \\cdot e^{-25 t} + 0$",
+          'a3D': "$v(t) = 0{,}48 + 0{,}48 \\cdot e^{-25 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 40,
+          'v0': '1',
+          'a1A': '$0{,}15$ m/s',
+          'a1B': '$0{,}3$ m/s',
+          'a1C': '$6$ m/s',
+          'a1D': '$2{,}4$ m/s',
+          'a2A': "$v(t) = 0{,}15 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 6 + C \\cdot e^{-40 t}$",
+          'a2C': "$v(t) = 0{,}15 + C \\cdot e^{40 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-40 t}$",
+          'a3A': "$v(t) = 0{,}15 + 0{,}85 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}15 + 1{,}15 \\cdot e^{-40 t}$",
+          'a3C': "$v(t) = 0{,}15 \\cdot e^{-40 t} + 1$",
+          'a3D': "$v(t) = 0{,}15 + 1 \\cdot e^{-40 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 25,
+          'v0': '0',
+          'a1A': '$0{,}24$ m/s',
+          'a1B': '$4{,}1667$ m/s',
+          'a1C': '$1{,}5$ m/s',
+          'a1D': '$0{,}48$ m/s',
+          'a2A': "$v(t) = 0{,}24 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 0{,}24 \\cdot t + C$",
+          'a2C': "$v(t) = 0{,}24 + C \\cdot e^{25 t}$",
+          'a2D': "$v(t) = 6 + C \\cdot e^{-25 t}$",
+          'a3A': "$v(t) = 0{,}24 - 0{,}24 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}24 + 0{,}24 \\cdot e^{-25 t}$",
+          'a3C': "$v(t) = 0{,}24 + 0 \\cdot e^{-25 t}$",
+          'a3D': "$v(t) = 0{,}24 \\cdot e^{-25 t} + 0$",
+        }
+      - {
+          'a': 6,
+          'b': 20,
+          'v0': '1',
+          'a1A': '$0{,}3$ m/s',
+          'a1B': '$0{,}6$ m/s',
+          'a1C': '$3{,}3333$ m/s',
+          'a1D': '$1{,}2$ m/s',
+          'a2A': "$v(t) = 0{,}3 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 6 + C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}3 + C \\cdot e^{20 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}3 + 0{,}7 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}3 - 0{,}7 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}3 + 1 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}3 \\cdot e^{-20 t} + 1$",
+        }
+      - {
+          'a': 8,
+          'b': 20,
+          'v0': '0{,}1',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$2{,}5$ m/s',
+          'a1C': '$0{,}8$ m/s',
+          'a1D': '$8$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}4 + C \\cdot e^{20 t}$",
+          'a2D': "$v(t) = 0{,}4 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}4 - 0{,}3 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}4 \\cdot e^{-20 t} + 0{,}1$",
+          'a3C': "$v(t) = 0{,}4 + 0{,}1 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}4 + 0{,}5 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 30,
+          'v0': '1',
+          'a1A': '$0{,}2$ m/s',
+          'a1B': '$0{,}4$ m/s',
+          'a1C': '$6$ m/s',
+          'a1D': '$5$ m/s',
+          'a2A': "$v(t) = 0{,}2 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-30 t}$",
+          'a2C': "$v(t) = 6 + C \\cdot e^{-30 t}$",
+          'a2D': "$v(t) = 0{,}2 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}2 + 0{,}8 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}2 + 1 \\cdot e^{-30 t}$",
+          'a3C': "$v(t) = 0{,}2 + 1{,}2 \\cdot e^{-30 t}$",
+          'a3D': "$v(t) = 0{,}2 - 0{,}8 \\cdot e^{-30 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 20,
+          'v0': '0{,}8',
+          'a1A': '$0{,}3$ m/s',
+          'a1B': '$1{,}2$ m/s',
+          'a1C': '$0{,}6$ m/s',
+          'a1D': '$3{,}3333$ m/s',
+          'a2A': "$v(t) = 0{,}3 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 0{,}3 + C \\cdot e^{20 t}$",
+          'a2C': "$v(t) = 0{,}3 \\cdot t + C$",
+          'a2D': "$v(t) = 6 + C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}3 + 0{,}5 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}3 + 1{,}1 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}3 - 0{,}5 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}3 \\cdot e^{-20 t} + 0{,}8$",
+        }
+      - {
+          'a': 12,
+          'b': 30,
+          'v0': '0{,}1',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$12$ m/s',
+          'a1C': '$0{,}8$ m/s',
+          'a1D': '$3{,}6$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-30 t}$",
+          'a2C': "$v(t) = 12 + C \\cdot e^{-30 t}$",
+          'a2D': "$v(t) = 0{,}4 + C \\cdot e^{30 t}$",
+          'a3A': "$v(t) = 0{,}4 - 0{,}3 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}4 \\cdot e^{-30 t} + 0{,}1$",
+          'a3C': "$v(t) = 0{,}4 + 0{,}3 \\cdot e^{-30 t}$",
+          'a3D': "$v(t) = 0{,}4 + 0{,}5 \\cdot e^{-30 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 20,
+          'v0': '0{,}8',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$8$ m/s',
+          'a1C': '$2{,}5$ m/s',
+          'a1D': '$1{,}6$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 8 + C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}4 + C \\cdot e^{20 t}$",
+          'a2D': "$v(t) = 0{,}4 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}4 + 0{,}4 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}4 + 1{,}2 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}4 + 0{,}8 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}4 \\cdot e^{-20 t} + 0{,}8$",
+        }
+      - {
+          'a': 10,
+          'b': 25,
+          'v0': '1',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$0{,}8$ m/s',
+          'a1C': '$2{,}5$ m/s',
+          'a1D': '$10$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 0{,}4 \\cdot t + C$",
+          'a2C': "$v(t) = C \\cdot e^{-25 t}$",
+          'a2D': "$v(t) = 0{,}4 + C \\cdot e^{25 t}$",
+          'a3A': "$v(t) = 0{,}4 + 0{,}6 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}4 + 1{,}4 \\cdot e^{-25 t}$",
+          'a3C': "$v(t) = 0{,}4 \\cdot e^{-25 t} + 1$",
+          'a3D': "$v(t) = 0{,}4 - 0{,}6 \\cdot e^{-25 t}$",
+        }
+      - {
+          'a': 10,
+          'b': 15,
+          'v0': '0{,}1',
+          'a1A': '$0{,}6667$ m/s',
+          'a1B': '$1{,}3333$ m/s',
+          'a1C': '$1{,}5$ m/s',
+          'a1D': '$10$ m/s',
+          'a2A': "$v(t) = 0{,}6667 + C \\cdot e^{-15 t}$",
+          'a2B': "$v(t) = 10 + C \\cdot e^{-15 t}$",
+          'a2C': "$v(t) = 0{,}6667 \\cdot t + C$",
+          'a2D': "$v(t) = C \\cdot e^{-15 t}$",
+          'a3A': "$v(t) = 0{,}6667 - 0{,}5667 \\cdot e^{-15 t}$",
+          'a3B': "$v(t) = 0{,}6667 + 0{,}1 \\cdot e^{-15 t}$",
+          'a3C': "$v(t) = 0{,}6667 + 0{,}5667 \\cdot e^{-15 t}$",
+          'a3D': "$v(t) = 0{,}6667 + 0{,}7667 \\cdot e^{-15 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 25,
+          'v0': '1',
+          'a1A': '$0{,}24$ m/s',
+          'a1B': '$4{,}1667$ m/s',
+          'a1C': '$1{,}5$ m/s',
+          'a1D': '$0{,}48$ m/s',
+          'a2A': "$v(t) = 0{,}24 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 0{,}24 + C \\cdot e^{25 t}$",
+          'a2C': "$v(t) = 6 + C \\cdot e^{-25 t}$",
+          'a2D': "$v(t) = 0{,}24 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}24 + 0{,}76 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}24 \\cdot e^{-25 t} + 1$",
+          'a3C': "$v(t) = 0{,}24 - 0{,}76 \\cdot e^{-25 t}$",
+          'a3D': "$v(t) = 0{,}24 + 1 \\cdot e^{-25 t}$",
+        }
+      - {
+          'a': 15,
+          'b': 25,
+          'v0': '1',
+          'a1A': '$0{,}6$ m/s',
+          'a1B': '$15$ m/s',
+          'a1C': '$1{,}6667$ m/s',
+          'a1D': '$1{,}2$ m/s',
+          'a2A': "$v(t) = 0{,}6 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 0{,}6 + C \\cdot e^{25 t}$",
+          'a2C': "$v(t) = C \\cdot e^{-25 t}$",
+          'a2D': "$v(t) = 15 + C \\cdot e^{-25 t}$",
+          'a3A': "$v(t) = 0{,}6 + 0{,}4 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}6 - 0{,}4 \\cdot e^{-25 t}$",
+          'a3C': "$v(t) = 0{,}6 + 1{,}6 \\cdot e^{-25 t}$",
+          'a3D': "$v(t) = 0{,}6 \\cdot e^{-25 t} + 1$",
+        }
+      - {
+          'a': 12,
+          'b': 20,
+          'v0': '1',
+          'a1A': '$0{,}6$ m/s',
+          'a1B': '$2{,}4$ m/s',
+          'a1C': '$1{,}2$ m/s',
+          'a1D': '$1{,}6667$ m/s',
+          'a2A': "$v(t) = 0{,}6 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 0{,}6 \\cdot t + C$",
+          'a2C': "$v(t) = 12 + C \\cdot e^{-20 t}$",
+          'a2D': "$v(t) = 0{,}6 + C \\cdot e^{20 t}$",
+          'a3A': "$v(t) = 0{,}6 + 0{,}4 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}6 - 0{,}4 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}6 + 1{,}6 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}6 + 1 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 15,
+          'b': 40,
+          'v0': '0{,}1',
+          'a1A': '$0{,}375$ m/s',
+          'a1B': '$2{,}6667$ m/s',
+          'a1C': '$0{,}75$ m/s',
+          'a1D': '$15$ m/s',
+          'a2A': "$v(t) = 0{,}375 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 0{,}375 \\cdot t + C$",
+          'a2C': "$v(t) = 15 + C \\cdot e^{-40 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-40 t}$",
+          'a3A': "$v(t) = 0{,}375 - 0{,}275 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}375 \\cdot e^{-40 t} + 0{,}1$",
+          'a3C': "$v(t) = 0{,}375 + 0{,}1 \\cdot e^{-40 t}$",
+          'a3D': "$v(t) = 0{,}375 + 0{,}275 \\cdot e^{-40 t}$",
+        }
+      - {
+          'a': 15,
+          'b': 15,
+          'v0': '0{,}1',
+          'a1A': '$1$ m/s',
+          'a1B': '$2{,}25$ m/s',
+          'a1C': '$15$ m/s',
+          'a1D': '$2$ m/s',
+          'a2A': "$v(t) = 1 + C \\cdot e^{-15 t}$",
+          'a2B': "$v(t) = 1 \\cdot t + C$",
+          'a2C': "$v(t) = 1 + C \\cdot e^{15 t}$",
+          'a2D': "$v(t) = 15 + C \\cdot e^{-15 t}$",
+          'a3A': "$v(t) = 1 - 0{,}9 \\cdot e^{-15 t}$",
+          'a3B': "$v(t) = 1 + 0{,}9 \\cdot e^{-15 t}$",
+          'a3C': "$v(t) = 1 \\cdot e^{-15 t} + 0{,}1$",
+          'a3D': "$v(t) = 1 + 0{,}1 \\cdot e^{-15 t}$",
+        }
+      - {
+          'a': 12,
+          'b': 20,
+          'v0': '0{,}8',
+          'a1A': '$0{,}6$ m/s',
+          'a1B': '$1{,}6667$ m/s',
+          'a1C': '$2{,}4$ m/s',
+          'a1D': '$1{,}2$ m/s',
+          'a2A': "$v(t) = 0{,}6 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 12 + C \\cdot e^{-20 t}$",
+          'a2D': "$v(t) = 0{,}6 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}6 + 0{,}2 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}6 \\cdot e^{-20 t} + 0{,}8$",
+          'a3C': "$v(t) = 0{,}6 - 0{,}2 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}6 + 0{,}8 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 30,
+          'v0': '0',
+          'a1A': '$0{,}2$ m/s',
+          'a1B': '$1{,}8$ m/s',
+          'a1C': '$6$ m/s',
+          'a1D': '$0{,}4$ m/s',
+          'a2A': "$v(t) = 0{,}2 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = 6 + C \\cdot e^{-30 t}$",
+          'a2C': "$v(t) = 0{,}2 + C \\cdot e^{30 t}$",
+          'a2D': "$v(t) = 0{,}2 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}2 - 0{,}2 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}2 + 0{,}2 \\cdot e^{-30 t}$",
+          'a3C': "$v(t) = 0{,}2 \\cdot e^{-30 t} + 0$",
+          'a3D': "$v(t) = 0{,}2 + 0 \\cdot e^{-30 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 20,
+          'v0': '0',
+          'a1A': '$0{,}3$ m/s',
+          'a1B': '$6$ m/s',
+          'a1C': '$1{,}2$ m/s',
+          'a1D': '$0{,}6$ m/s',
+          'a2A': "$v(t) = 0{,}3 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 0{,}3 \\cdot t + C$",
+          'a2C': "$v(t) = C \\cdot e^{-20 t}$",
+          'a2D': "$v(t) = 6 + C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}3 - 0{,}3 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}3 \\cdot e^{-20 t} + 0$",
+          'a3C': "$v(t) = 0{,}3 + 0{,}3 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}3 + 0 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 6,
+          'b': 40,
+          'v0': '0{,}8',
+          'a1A': '$0{,}15$ m/s',
+          'a1B': '$6{,}6667$ m/s',
+          'a1C': '$2{,}4$ m/s',
+          'a1D': '$0{,}3$ m/s',
+          'a2A': "$v(t) = 0{,}15 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 0{,}15 + C \\cdot e^{40 t}$",
+          'a2C': "$v(t) = C \\cdot e^{-40 t}$",
+          'a2D': "$v(t) = 6 + C \\cdot e^{-40 t}$",
+          'a3A': "$v(t) = 0{,}15 + 0{,}65 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}15 + 0{,}95 \\cdot e^{-40 t}$",
+          'a3C': "$v(t) = 0{,}15 \\cdot e^{-40 t} + 0{,}8$",
+          'a3D': "$v(t) = 0{,}15 - 0{,}65 \\cdot e^{-40 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 40,
+          'v0': '1',
+          'a1A': '$0{,}2$ m/s',
+          'a1B': '$5$ m/s',
+          'a1C': '$3{,}2$ m/s',
+          'a1D': '$0{,}4$ m/s',
+          'a2A': "$v(t) = 0{,}2 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 0{,}2 + C \\cdot e^{40 t}$",
+          'a2C': "$v(t) = 8 + C \\cdot e^{-40 t}$",
+          'a2D': "$v(t) = 0{,}2 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}2 + 0{,}8 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}2 - 0{,}8 \\cdot e^{-40 t}$",
+          'a3C': "$v(t) = 0{,}2 + 1{,}2 \\cdot e^{-40 t}$",
+          'a3D': "$v(t) = 0{,}2 \\cdot e^{-40 t} + 1$",
+        }
+      - {
+          'a': 12,
+          'b': 15,
+          'v0': '0{,}2',
+          'a1A': '$0{,}8$ m/s',
+          'a1B': '$1{,}8$ m/s',
+          'a1C': '$1{,}6$ m/s',
+          'a1D': '$1{,}25$ m/s',
+          'a2A': "$v(t) = 0{,}8 + C \\cdot e^{-15 t}$",
+          'a2B': "$v(t) = 0{,}8 \\cdot t + C$",
+          'a2C': "$v(t) = C \\cdot e^{-15 t}$",
+          'a2D': "$v(t) = 0{,}8 + C \\cdot e^{15 t}$",
+          'a3A': "$v(t) = 0{,}8 - 0{,}6 \\cdot e^{-15 t}$",
+          'a3B': "$v(t) = 0{,}8 + 1 \\cdot e^{-15 t}$",
+          'a3C': "$v(t) = 0{,}8 + 0{,}6 \\cdot e^{-15 t}$",
+          'a3D': "$v(t) = 0{,}8 \\cdot e^{-15 t} + 0{,}2$",
+        }
+      - {
+          'a': 6,
+          'b': 25,
+          'v0': '0{,}8',
+          'a1A': '$0{,}24$ m/s',
+          'a1B': '$0{,}48$ m/s',
+          'a1C': '$1{,}5$ m/s',
+          'a1D': '$4{,}1667$ m/s',
+          'a2A': "$v(t) = 0{,}24 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 0{,}24 + C \\cdot e^{25 t}$",
+          'a2C': "$v(t) = 6 + C \\cdot e^{-25 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-25 t}$",
+          'a3A': "$v(t) = 0{,}24 + 0{,}56 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}24 + 0{,}8 \\cdot e^{-25 t}$",
+          'a3C': "$v(t) = 0{,}24 \\cdot e^{-25 t} + 0{,}8$",
+          'a3D': "$v(t) = 0{,}24 + 1{,}04 \\cdot e^{-25 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 20,
+          'v0': '0',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$2{,}5$ m/s',
+          'a1C': '$1{,}6$ m/s',
+          'a1D': '$8$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 0{,}4 + C \\cdot e^{20 t}$",
+          'a2C': "$v(t) = 8 + C \\cdot e^{-20 t}$",
+          'a2D': "$v(t) = 0{,}4 \\cdot t + C$",
+          'a3A': "$v(t) = 0{,}4 - 0{,}4 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}4 + 0 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}4 \\cdot e^{-20 t} + 0$",
+          'a3D': "$v(t) = 0{,}4 + 0{,}4 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 30,
+          'v0': '0{,}2',
+          'a1A': '$0{,}2667$ m/s',
+          'a1B': '$8$ m/s',
+          'a1C': '$3{,}75$ m/s',
+          'a1D': '$2{,}4$ m/s',
+          'a2A': "$v(t) = 0{,}2667 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = 0{,}2667 + C \\cdot e^{30 t}$",
+          'a2C': "$v(t) = 8 + C \\cdot e^{-30 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-30 t}$",
+          'a3A': "$v(t) = 0{,}2667 - 0{,}0667 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}2667 + 0{,}4667 \\cdot e^{-30 t}$",
+          'a3C': "$v(t) = 0{,}2667 \\cdot e^{-30 t} + 0{,}2$",
+          'a3D': "$v(t) = 0{,}2667 + 0{,}0667 \\cdot e^{-30 t}$",
+        }
+      - {
+          'a': 12,
+          'b': 30,
+          'v0': '1',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$3{,}6$ m/s',
+          'a1C': '$2{,}5$ m/s',
+          'a1D': '$0{,}8$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = 0{,}4 + C \\cdot e^{30 t}$",
+          'a2C': "$v(t) = 0{,}4 \\cdot t + C$",
+          'a2D': "$v(t) = 12 + C \\cdot e^{-30 t}$",
+          'a3A': "$v(t) = 0{,}4 + 0{,}6 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}4 - 0{,}6 \\cdot e^{-30 t}$",
+          'a3C': "$v(t) = 0{,}4 + 1 \\cdot e^{-30 t}$",
+          'a3D': "$v(t) = 0{,}4 \\cdot e^{-30 t} + 1$",
+        }
+      - {
+          'a': 15,
+          'b': 40,
+          'v0': '0{,}2',
+          'a1A': '$0{,}375$ m/s',
+          'a1B': '$6$ m/s',
+          'a1C': '$0{,}75$ m/s',
+          'a1D': '$2{,}6667$ m/s',
+          'a2A': "$v(t) = 0{,}375 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 15 + C \\cdot e^{-40 t}$",
+          'a2C': "$v(t) = 0{,}375 \\cdot t + C$",
+          'a2D': "$v(t) = 0{,}375 + C \\cdot e^{40 t}$",
+          'a3A': "$v(t) = 0{,}375 - 0{,}175 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}375 \\cdot e^{-40 t} + 0{,}2$",
+          'a3C': "$v(t) = 0{,}375 + 0{,}575 \\cdot e^{-40 t}$",
+          'a3D': "$v(t) = 0{,}375 + 0{,}2 \\cdot e^{-40 t}$",
+        }
+      - {
+          'a': 10,
+          'b': 20,
+          'v0': '1',
+          'a1A': '$0{,}5$ m/s',
+          'a1B': '$1$ m/s',
+          'a1C': '$2$ m/s',
+          'a1D': '$10$ m/s',
+          'a2A': "$v(t) = 0{,}5 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 0{,}5 + C \\cdot e^{20 t}$",
+          'a2C': "$v(t) = 10 + C \\cdot e^{-20 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}5 + 0{,}5 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}5 + 1 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}5 \\cdot e^{-20 t} + 1$",
+          'a3D': "$v(t) = 0{,}5 - 0{,}5 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 12,
+          'b': 40,
+          'v0': '0{,}8',
+          'a1A': '$0{,}3$ m/s',
+          'a1B': '$4{,}8$ m/s',
+          'a1C': '$3{,}3333$ m/s',
+          'a1D': '$0{,}6$ m/s',
+          'a2A': "$v(t) = 0{,}3 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 0{,}3 \\cdot t + C$",
+          'a2C': "$v(t) = 12 + C \\cdot e^{-40 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-40 t}$",
+          'a3A': "$v(t) = 0{,}3 + 0{,}5 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}3 \\cdot e^{-40 t} + 0{,}8$",
+          'a3C': "$v(t) = 0{,}3 + 0{,}8 \\cdot e^{-40 t}$",
+          'a3D': "$v(t) = 0{,}3 - 0{,}5 \\cdot e^{-40 t}$",
+        }
+      - {
+          'a': 15,
+          'b': 30,
+          'v0': '0{,}1',
+          'a1A': '$0{,}5$ m/s',
+          'a1B': '$2$ m/s',
+          'a1C': '$1$ m/s',
+          'a1D': '$15$ m/s',
+          'a2A': "$v(t) = 0{,}5 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = 0{,}5 \\cdot t + C$",
+          'a2C': "$v(t) = 0{,}5 + C \\cdot e^{30 t}$",
+          'a2D': "$v(t) = 15 + C \\cdot e^{-30 t}$",
+          'a3A': "$v(t) = 0{,}5 - 0{,}4 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}5 \\cdot e^{-30 t} + 0{,}1$",
+          'a3C': "$v(t) = 0{,}5 + 0{,}6 \\cdot e^{-30 t}$",
+          'a3D': "$v(t) = 0{,}5 + 0{,}4 \\cdot e^{-30 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 15,
+          'v0': '0{,}8',
+          'a1A': '$0{,}5333$ m/s',
+          'a1B': '$1{,}875$ m/s',
+          'a1C': '$8$ m/s',
+          'a1D': '$1{,}2$ m/s',
+          'a2A': "$v(t) = 0{,}5333 + C \\cdot e^{-15 t}$",
+          'a2B': "$v(t) = 8 + C \\cdot e^{-15 t}$",
+          'a2C': "$v(t) = 0{,}5333 \\cdot t + C$",
+          'a2D': "$v(t) = 0{,}5333 + C \\cdot e^{15 t}$",
+          'a3A': "$v(t) = 0{,}5333 + 0{,}2667 \\cdot e^{-15 t}$",
+          'a3B': "$v(t) = 0{,}5333 + 0{,}8 \\cdot e^{-15 t}$",
+          'a3C': "$v(t) = 0{,}5333 \\cdot e^{-15 t} + 0{,}8$",
+          'a3D': "$v(t) = 0{,}5333 - 0{,}2667 \\cdot e^{-15 t}$",
+        }
+      - {
+          'a': 8,
+          'b': 40,
+          'v0': '0',
+          'a1A': '$0{,}2$ m/s',
+          'a1B': '$0{,}4$ m/s',
+          'a1C': '$5$ m/s',
+          'a1D': '$3{,}2$ m/s',
+          'a2A': "$v(t) = 0{,}2 + C \\cdot e^{-40 t}$",
+          'a2B': "$v(t) = 0{,}2 \\cdot t + C$",
+          'a2C': "$v(t) = 0{,}2 + C \\cdot e^{40 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-40 t}$",
+          'a3A': "$v(t) = 0{,}2 - 0{,}2 \\cdot e^{-40 t}$",
+          'a3B': "$v(t) = 0{,}2 + 0 \\cdot e^{-40 t}$",
+          'a3C': "$v(t) = 0{,}2 + 0{,}2 \\cdot e^{-40 t}$",
+          'a3D': "$v(t) = 0{,}2 \\cdot e^{-40 t} + 0$",
+        }
+      - {
+          'a': 8,
+          'b': 20,
+          'v0': '1',
+          'a1A': '$0{,}4$ m/s',
+          'a1B': '$1{,}6$ m/s',
+          'a1C': '$0{,}8$ m/s',
+          'a1D': '$8$ m/s',
+          'a2A': "$v(t) = 0{,}4 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}4 + C \\cdot e^{20 t}$",
+          'a2D': "$v(t) = 8 + C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}4 + 0{,}6 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}4 + 1{,}4 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}4 \\cdot e^{-20 t} + 1$",
+          'a3D': "$v(t) = 0{,}4 + 1 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 10,
+          'b': 20,
+          'v0': '0{,}8',
+          'a1A': '$0{,}5$ m/s',
+          'a1B': '$1$ m/s',
+          'a1C': '$2$ m/s',
+          'a1D': '$10$ m/s',
+          'a2A': "$v(t) = 0{,}5 + C \\cdot e^{-20 t}$",
+          'a2B': "$v(t) = 10 + C \\cdot e^{-20 t}$",
+          'a2C': "$v(t) = 0{,}5 + C \\cdot e^{20 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-20 t}$",
+          'a3A': "$v(t) = 0{,}5 + 0{,}3 \\cdot e^{-20 t}$",
+          'a3B': "$v(t) = 0{,}5 + 1{,}3 \\cdot e^{-20 t}$",
+          'a3C': "$v(t) = 0{,}5 - 0{,}3 \\cdot e^{-20 t}$",
+          'a3D': "$v(t) = 0{,}5 + 0{,}8 \\cdot e^{-20 t}$",
+        }
+      - {
+          'a': 15,
+          'b': 25,
+          'v0': '0{,}2',
+          'a1A': '$0{,}6$ m/s',
+          'a1B': '$3{,}75$ m/s',
+          'a1C': '$1{,}6667$ m/s',
+          'a1D': '$15$ m/s',
+          'a2A': "$v(t) = 0{,}6 + C \\cdot e^{-25 t}$",
+          'a2B': "$v(t) = 0{,}6 + C \\cdot e^{25 t}$",
+          'a2C': "$v(t) = 15 + C \\cdot e^{-25 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-25 t}$",
+          'a3A': "$v(t) = 0{,}6 - 0{,}4 \\cdot e^{-25 t}$",
+          'a3B': "$v(t) = 0{,}6 + 0{,}4 \\cdot e^{-25 t}$",
+          'a3C': "$v(t) = 0{,}6 + 0{,}8 \\cdot e^{-25 t}$",
+          'a3D': "$v(t) = 0{,}6 \\cdot e^{-25 t} + 0{,}2$",
+        }
+      - {
+          'a': 8,
+          'b': 30,
+          'v0': '0{,}1',
+          'a1A': '$0{,}2667$ m/s',
+          'a1B': '$3{,}75$ m/s',
+          'a1C': '$0{,}5333$ m/s',
+          'a1D': '$2{,}4$ m/s',
+          'a2A': "$v(t) = 0{,}2667 + C \\cdot e^{-30 t}$",
+          'a2B': "$v(t) = 8 + C \\cdot e^{-30 t}$",
+          'a2C': "$v(t) = 0{,}2667 + C \\cdot e^{30 t}$",
+          'a2D': "$v(t) = C \\cdot e^{-30 t}$",
+          'a3A': "$v(t) = 0{,}2667 - 0{,}1667 \\cdot e^{-30 t}$",
+          'a3B': "$v(t) = 0{,}2667 \\cdot e^{-30 t} + 0{,}1$",
+          'a3C': "$v(t) = 0{,}2667 + 0{,}1667 \\cdot e^{-30 t}$",
+          'a3D': "$v(t) = 0{,}2667 + 0{,}3667 \\cdot e^{-30 t}$",
+        }
+context: |-
+  Die Sinkgeschwindigkeit $v$ (in m/s) eines Teilchens in einer Flüssigkeit wird durch $\frac{dv}{dt} = [[o.a]] - [[o.b]] \cdot v$ beschrieben ($t$ in s).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.6
+      - A4 4.3
+    prompt: |-
+      Bei welcher Sinkgeschwindigkeit ist die Beschleunigung null?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\frac{dv}{dt} = 0$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Welche Funktion ist die allgemeine Lösung (mit $C \in \mathbb{R}$)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\int \frac{dv}{[[o.a]] - [[o.b]] v} = \int dt$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a3
+    label: a3
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Welche Lösung erfüllt $v(0) = [[o.v0]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Anfangsbedingung einsetzen'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2022, Aufgabe 7 „Sedimente“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

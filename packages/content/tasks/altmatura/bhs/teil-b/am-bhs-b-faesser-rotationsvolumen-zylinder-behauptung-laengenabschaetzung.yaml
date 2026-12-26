@@ -1,0 +1,658 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-faesser-rotationsvolumen-zylinder-behauptung-laengenabschaetzung
+version: 1
+status: review
+title: 'Fässer: Rotationsvolumen, Behauptung zum Ersatzzylinder und Abschätzung der Bogenlänge'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt1
+  - teil b
+  - rotationskoerper
+  - volumen
+  - integral
+  - bogenlaenge
+  - relativer-fehler
+topics:
+  - Zahlen und Zahlenmengen
+  - Funktionen allgemein
+  - Allgemeines Dreieck
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'k': 20,
+          'R': '3{,}2',
+          'h2': '4',
+          'e': '-0{,}008',
+          'b1A': 'rund $217{,}68$ dm³',
+          'b1B': 'rund $257{,}36$ dm³',
+          'b1C': 'rund $73{,}72$ dm³',
+          'b1D': 'rund $197{,}04$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $197{,}04$ dm³, das Fassvolumen rund $217{,}68$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $217{,}68$ dm³.',
+          'b2C': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 0,8 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 0,008 % kürzer als $L$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,8 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,008 dm von $L$ ab.',
+        }
+      - {
+          'k': 18,
+          'R': '3',
+          'h2': '3{,}5',
+          'e': '-0{,}008',
+          'b1A': 'rund $170{,}03$ dm³',
+          'b1B': 'rund $54{,}12$ dm³',
+          'b1C': 'rund $197{,}92$ dm³',
+          'b1D': 'rund $60{,}98$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $155{,}57$ dm³, das Fassvolumen rund $170{,}03$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $170{,}03$ dm³.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $202{,}24$ dm³ größer.',
+          'b2D': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 0,8 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung weicht um 0,008 dm von $L$ ab.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,008 % kürzer als $L$.',
+          'c2D': 'Die tatsächliche Länge $L$ ist um 0,8 % kürzer als $L_1$.',
+        }
+      - {
+          'k': 18,
+          'R': '3',
+          'h2': '3{,}5',
+          'e': '-0{,}015',
+          'b1A': 'rund $170{,}03$ dm³',
+          'b1B': 'rund $54{,}12$ dm³',
+          'b1C': 'rund $197{,}92$ dm³',
+          'b1D': 'rund $60{,}98$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $155{,}57$ dm³, das Fassvolumen rund $170{,}03$ dm³.',
+          'b2B': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $202{,}24$ dm³ größer.',
+          'b2C': 'Die Behauptung ist richtig: Beide Volumina betragen rund $170{,}03$ dm³.',
+          'b2D': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,5 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 1,5 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung weicht um 0,015 dm von $L$ ab.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,015 % kürzer als $L$.',
+        }
+      - {
+          'k': 18,
+          'R': '3',
+          'h2': '3{,}5',
+          'e': '-0{,}02',
+          'b1A': 'rund $170{,}03$ dm³',
+          'b1B': 'rund $60{,}98$ dm³',
+          'b1C': 'rund $155{,}57$ dm³',
+          'b1D': 'rund $197{,}92$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $155{,}57$ dm³, das Fassvolumen rund $170{,}03$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist richtig: Beide Volumina betragen rund $170{,}03$ dm³.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 2 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die tatsächliche Länge $L$ ist um 2 % kürzer als $L_1$.',
+          'c2D': 'Die Abschätzung weicht um 0,02 dm von $L$ ab.',
+        }
+      - {
+          'k': 25,
+          'R': '3{,}5',
+          'h2': '5',
+          'e': '-0{,}015',
+          'b1A': 'rund $317{,}82$ dm³',
+          'b1B': 'rund $99{,}48$ dm³',
+          'b1C': 'rund $384{,}85$ dm³',
+          'b1D': 'rund $282{,}74$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $282{,}74$ dm³, das Fassvolumen rund $317{,}82$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $367{,}57$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1C': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,5 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 1,5 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,5 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,015 dm von $L$ ab.',
+        }
+      - {
+          'k': 10,
+          'R': '2{,}5',
+          'h2': '2{,}5',
+          'e': '-0{,}008',
+          'b1A': 'rund $83{,}04$ dm³',
+          'b1B': 'rund $75{,}17$ dm³',
+          'b1C': 'rund $36$ dm³',
+          'b1D': 'rund $98{,}17$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $75{,}17$ dm³, das Fassvolumen rund $83{,}04$ dm³.',
+          'b2B': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $97{,}71$ dm³ größer.',
+          'b2C': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 0,8 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 0,8 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,8 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,008 dm von $L$ ab.',
+        }
+      - {
+          'k': 10,
+          'R': '2{,}5',
+          'h2': '2{,}5',
+          'e': '-0{,}012',
+          'b1A': 'rund $83{,}04$ dm³',
+          'b1B': 'rund $98{,}17$ dm³',
+          'b1C': 'rund $36$ dm³',
+          'b1D': 'rund $75{,}17$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $75{,}17$ dm³, das Fassvolumen rund $83{,}04$ dm³.',
+          'b2B': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2C': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2D': 'Die Behauptung ist richtig: Beide Volumina betragen rund $83{,}04$ dm³.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung weicht um 0,012 dm von $L$ ab.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,2 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die tatsächliche Länge $L$ ist um 1,2 % kürzer als $L_1$.',
+        }
+      - {
+          'k': 12,
+          'R': '2{,}8',
+          'h2': '3',
+          'e': '-0{,}015',
+          'b1A': 'rund $123{,}51$ dm³',
+          'b1B': 'rund $48{,}07$ dm³',
+          'b1C': 'rund $39{,}32$ dm³',
+          'b1D': 'rund $147{,}78$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $110{,}85$ dm³, das Fassvolumen rund $123{,}51$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist richtig: Beide Volumina betragen rund $123{,}51$ dm³.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,5 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 1,5 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,5 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,015 % kürzer als $L$.',
+        }
+      - {
+          'k': 16,
+          'R': '3',
+          'h2': '4',
+          'e': '-0{,}012',
+          'b1A': 'rund $180{,}96$ dm³',
+          'b1B': 'rund $67{,}02$ dm³',
+          'b1C': 'rund $57{,}6$ dm³',
+          'b1D': 'rund $226{,}19$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $157{,}08$ dm³, das Fassvolumen rund $180{,}96$ dm³.',
+          'b2B': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $204{,}2$ dm³ größer.',
+          'b2C': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 0,012 % kürzer als $L$.',
+          'c2C': 'Die Abschätzung weicht um 0,012 dm von $L$ ab.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 1,2 % länger als die tatsächliche Länge $L$.',
+        }
+      - {
+          'k': 12,
+          'R': '2{,}8',
+          'h2': '3',
+          'e': '-0{,}008',
+          'b1A': 'rund $123{,}51$ dm³',
+          'b1B': 'rund $39{,}32$ dm³',
+          'b1C': 'rund $48{,}07$ dm³',
+          'b1D': 'rund $110{,}85$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $110{,}85$ dm³, das Fassvolumen rund $123{,}51$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $144{,}1$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 0,8 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 0,8 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die Abschätzung weicht um 0,008 dm von $L$ ab.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,008 % kürzer als $L$.',
+        }
+      - {
+          'k': 12,
+          'R': '2{,}8',
+          'h2': '3',
+          'e': '-0{,}02',
+          'b1A': 'rund $123{,}51$ dm³',
+          'b1B': 'rund $110{,}85$ dm³',
+          'b1C': 'rund $147{,}78$ dm³',
+          'b1D': 'rund $39{,}32$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $110{,}85$ dm³, das Fassvolumen rund $123{,}51$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $123{,}51$ dm³.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $144{,}1$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 0,02 % kürzer als $L$.',
+          'c2C': 'Die Abschätzung weicht um 0,02 dm von $L$ ab.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 2 % länger als die tatsächliche Länge $L$.',
+        }
+      - {
+          'k': 20,
+          'R': '3{,}2',
+          'h2': '4',
+          'e': '-0{,}02',
+          'b1A': 'rund $217{,}68$ dm³',
+          'b1B': 'rund $257{,}36$ dm³',
+          'b1C': 'rund $197{,}04$ dm³',
+          'b1D': 'rund $69{,}29$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $197{,}04$ dm³, das Fassvolumen rund $217{,}68$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $256{,}15$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 2 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,02 % kürzer als $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,02 dm von $L$ ab.',
+        }
+      - {
+          'k': 16,
+          'R': '3',
+          'h2': '4',
+          'e': '-0{,}008',
+          'b1A': 'rund $180{,}96$ dm³',
+          'b1B': 'rund $67{,}02$ dm³',
+          'b1C': 'rund $226{,}19$ dm³',
+          'b1D': 'rund $157{,}08$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $157{,}08$ dm³, das Fassvolumen rund $180{,}96$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig: Beide Volumina betragen rund $180{,}96$ dm³.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $204{,}2$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 0,8 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 0,8 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,008 % kürzer als $L$.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,8 % länger als die tatsächliche Länge $L$.',
+        }
+      - {
+          'k': 20,
+          'R': '3{,}2',
+          'h2': '4',
+          'e': '-0{,}015',
+          'b1A': 'rund $217{,}68$ dm³',
+          'b1B': 'rund $257{,}36$ dm³',
+          'b1C': 'rund $73{,}72$ dm³',
+          'b1D': 'rund $197{,}04$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $197{,}04$ dm³, das Fassvolumen rund $217{,}68$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $217{,}68$ dm³.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $256{,}15$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1C': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,5 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 1,5 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,015 % kürzer als $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,015 dm von $L$ ab.',
+        }
+      - {
+          'k': 10,
+          'R': '2{,}5',
+          'h2': '2{,}5',
+          'e': '-0{,}02',
+          'b1A': 'rund $83{,}04$ dm³',
+          'b1B': 'rund $75{,}17$ dm³',
+          'b1C': 'rund $26{,}43$ dm³',
+          'b1D': 'rund $98{,}17$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $75{,}17$ dm³, das Fassvolumen rund $83{,}04$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $97{,}71$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig: Beide Volumina betragen rund $83{,}04$ dm³.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung weicht um 0,02 dm von $L$ ab.',
+          'c2C': 'Die tatsächliche Länge $L$ ist um 2 % kürzer als $L_1$.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,02 % kürzer als $L$.',
+        }
+      - {
+          'k': 10,
+          'R': '2{,}5',
+          'h2': '2{,}5',
+          'e': '-0{,}015',
+          'b1A': 'rund $83{,}04$ dm³',
+          'b1B': 'rund $98{,}17$ dm³',
+          'b1C': 'rund $36$ dm³',
+          'b1D': 'rund $75{,}17$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $75{,}17$ dm³, das Fassvolumen rund $83{,}04$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $97{,}71$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,5 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 1,5 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,015 % kürzer als $L$.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 1,5 % länger als die tatsächliche Länge $L$.',
+        }
+      - {
+          'k': 25,
+          'R': '3{,}5',
+          'h2': '5',
+          'e': '-0{,}02',
+          'b1A': 'rund $317{,}82$ dm³',
+          'b1B': 'rund $99{,}48$ dm³',
+          'b1C': 'rund $282{,}74$ dm³',
+          'b1D': 'rund $101{,}17$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $282{,}74$ dm³, das Fassvolumen rund $317{,}82$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $317{,}82$ dm³.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $367{,}57$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1C': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 2 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die Abschätzung weicht um 0,02 dm von $L$ ab.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,02 % kürzer als $L$.',
+        }
+      - {
+          'k': 20,
+          'R': '3{,}2',
+          'h2': '4',
+          'e': '-0{,}012',
+          'b1A': 'rund $217{,}68$ dm³',
+          'b1B': 'rund $197{,}04$ dm³',
+          'b1C': 'rund $73{,}72$ dm³',
+          'b1D': 'rund $69{,}29$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $197{,}04$ dm³, das Fassvolumen rund $217{,}68$ dm³.',
+          'b2B': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $256{,}15$ dm³ größer.',
+          'b2C': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung weicht um 0,012 dm von $L$ ab.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,012 % kürzer als $L$.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 1,2 % länger als die tatsächliche Länge $L$.',
+        }
+      - {
+          'k': 18,
+          'R': '3',
+          'h2': '3{,}5',
+          'e': '-0{,}012',
+          'b1A': 'rund $170{,}03$ dm³',
+          'b1B': 'rund $197{,}92$ dm³',
+          'b1C': 'rund $155{,}57$ dm³',
+          'b1D': 'rund $54{,}12$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $155{,}57$ dm³, das Fassvolumen rund $170{,}03$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $170{,}03$ dm³.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $202{,}24$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung weicht um 0,012 dm von $L$ ab.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,2 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die tatsächliche Länge $L$ ist um 1,2 % kürzer als $L_1$.',
+        }
+      - {
+          'k': 25,
+          'R': '3{,}5',
+          'h2': '5',
+          'e': '-0{,}012',
+          'b1A': 'rund $317{,}82$ dm³',
+          'b1B': 'rund $384{,}85$ dm³',
+          'b1C': 'rund $99{,}48$ dm³',
+          'b1D': 'rund $282{,}74$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $282{,}74$ dm³, das Fassvolumen rund $317{,}82$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $367{,}57$ dm³ größer.',
+          'b2D': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 0,012 % kürzer als $L$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,2 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die tatsächliche Länge $L$ ist um 1,2 % kürzer als $L_1$.',
+        }
+      - {
+          'k': 12,
+          'R': '2{,}8',
+          'h2': '3',
+          'e': '-0{,}012',
+          'b1A': 'rund $123{,}51$ dm³',
+          'b1B': 'rund $110{,}85$ dm³',
+          'b1C': 'rund $48{,}07$ dm³',
+          'b1D': 'rund $39{,}32$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $110{,}85$ dm³, das Fassvolumen rund $123{,}51$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $123{,}51$ dm³.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $144{,}1$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die tatsächliche Länge $L$ ist um 1,2 % kürzer als $L_1$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,2 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,012 dm von $L$ ab.',
+        }
+      - {
+          'k': 16,
+          'R': '3',
+          'h2': '4',
+          'e': '-0{,}02',
+          'b1A': 'rund $180{,}96$ dm³',
+          'b1B': 'rund $57{,}6$ dm³',
+          'b1C': 'rund $67{,}02$ dm³',
+          'b1D': 'rund $157{,}08$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $157{,}08$ dm³, das Fassvolumen rund $180{,}96$ dm³.',
+          'b2B': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2C': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $204{,}2$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1D': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 2 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 2 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,02 % kürzer als $L$.',
+          'c2D': 'Die Abschätzung weicht um 0,02 dm von $L$ ab.',
+        }
+      - {
+          'k': 25,
+          'R': '3{,}5',
+          'h2': '5',
+          'e': '-0{,}008',
+          'b1A': 'rund $317{,}82$ dm³',
+          'b1B': 'rund $99{,}48$ dm³',
+          'b1C': 'rund $384{,}85$ dm³',
+          'b1D': 'rund $282{,}74$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $282{,}74$ dm³, das Fassvolumen rund $317{,}82$ dm³.',
+          'b2B': 'Die Behauptung lässt sich ohne Kenntnis von $h$ nicht überprüfen.',
+          'b2C': 'Die Behauptung ist richtig: Beide Volumina betragen rund $317{,}82$ dm³.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $367{,}57$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\sqrt{h^2 + (R - r)^2}$",
+          'c1D': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 0,8 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung $L_1$ ist um 0,8 % länger als die tatsächliche Länge $L$.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 0,008 % kürzer als $L$.',
+          'c2D': 'Die tatsächliche Länge $L$ ist um 0,8 % kürzer als $L_1$.',
+        }
+      - {
+          'k': 16,
+          'R': '3',
+          'h2': '4',
+          'e': '-0{,}015',
+          'b1A': 'rund $180{,}96$ dm³',
+          'b1B': 'rund $67{,}02$ dm³',
+          'b1C': 'rund $57{,}6$ dm³',
+          'b1D': 'rund $226{,}19$ dm³',
+          'b2A': 'Die Behauptung ist falsch: Das Zylindervolumen beträgt rund $157{,}08$ dm³, das Fassvolumen rund $180{,}96$ dm³.',
+          'b2B': 'Die Behauptung ist richtig: Beide Volumina betragen rund $180{,}96$ dm³.',
+          'b2C': 'Die Behauptung ist richtig, weil $f$ eine quadratische Funktion ist.',
+          'b2D': 'Die Behauptung ist falsch: Das Zylindervolumen ist mit rund $204{,}2$ dm³ größer.',
+          'c1A': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R - r)^2}$",
+          'c1B': "$L_1 = 2 \\cdot \\sqrt{\\left(\\frac{h}{2}\\right)^2 + (R + r)^2}$",
+          'c1C': "$L_1 = 2 \\cdot \\left(\\frac{h}{2} + R - r\\right)$",
+          'c1D': "$L_1 = \\sqrt{h^2 + (R - r)^2}$",
+          'c2A': 'Die Abschätzung $L_1$ ist um 1,5 % kürzer als die tatsächliche Länge $L$.',
+          'c2B': 'Die Abschätzung weicht um 0,015 dm von $L$ ab.',
+          'c2C': 'Die Abschätzung $L_1$ ist um 1,5 % länger als die tatsächliche Länge $L$.',
+          'c2D': 'Die Abschätzung $L_1$ ist um 0,015 % kürzer als $L$.',
+        }
+context: |-
+  Ein Fass entsteht durch Rotation des Graphen von $f(x) = -\frac{1}{[[o.k]]} \cdot x^2 + [[o.R]]$ mit $-[[o.h2]] \leq x \leq [[o.h2]]$ um die $x$-Achse ($x$, $f(x)$ in dm). $R$ ist der Radius in der Mitte, $r$ der Radius an Boden und Deckel, $h$ die Höhe.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 4.5
+      - A4 4.6
+    prompt: |-
+      Wie groß ist das Volumen des Fasses?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$V = \pi \int_{-[[o.h2]]}^{[[o.h2]]} f(x)^2\,dx$'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HTL 4.5
+      - A4 4.6
+    prompt: |-
+      Jemand behauptet: „Das Volumen lässt sich auch als Volumen eines Zylinders mit der Höhe $h$ berechnen, dessen Radius das arithmetische Mittel aus $r$ und $R$ ist.“ Was trifft zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Zylindervolumen $\pi \cdot \left(\frac{r + R}{2}\right)^2 \cdot h$ berechnen und vergleichen'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 2.1
+      - A2 2.11
+    prompt: |-
+      Die Länge $L$ des Graphen wird durch die Gesamtlänge $L_1$ der beiden Strecken von $(-\frac{h}{2} \mid r)$ nach $(0 \mid R)$ und von $(0 \mid R)$ nach $(\frac{h}{2} \mid r)$ abgeschätzt. Welche Formel gilt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Pythagoras'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c2
+    label: c2
+    competences:
+      - B-HTL 4.5
+      - A1 1.6
+    prompt: |-
+      Für ein Fass ergibt sich $\frac{L_1}{L} - 1 = [[o.e]]$. Was bedeutet das?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c2A]]' }
+        - { id: B, text: '[[o.c2B]]' }
+        - { id: C, text: '[[o.c2C]]' }
+        - { id: D, text: '[[o.c2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Relativer Fehler mit Vorzeichen'
+    solution: |-
+      [[o.c2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2022, Aufgabe 7 „Fässer“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

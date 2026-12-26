@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 131, grafikgebunden 38, im-srdp-pool 385, offen 151, übernommen 1048
+**Gesamt:** 1753 Einträge – dublette 131, grafikgebunden 38, im-srdp-pool 386, offen 147, übernommen 1051
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 245        | 78       | 10           | 151   |
+| BHS    | B    | 485    | 248        | 78       | 11           | 147   |
 
 ## BHS – Herbsttermin 2026
 
@@ -321,10 +321,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 7 · Wasser → `am-bhs-b-wasser-verbrauchskategorien-overshoot-regression-wassermolekuel`
 - [x] Teil B · HAK 7 · Autokauf → `am-bhs-b-autokauf-monatszinssatz-tilgungsplan-spareinlagen-wertverlust`
 - [=] Teil B · HUM 7 · Autokauf → `am-bhs-b-autokauf-monatszinssatz-tilgungsplan-spareinlagen-wertverlust`
-- [ ] Teil B · HTL 7 · Fässer
-- [ ] Teil B · HTL 7 · Sedimente
-- [ ] Teil B · BAFEP 8 · Kinderrätsel
-- [ ] Teil B · HAK 8 · Seminarprüfungen
+- [x] Teil B · HTL 7 · Fässer → `am-bhs-b-faesser-rotationsvolumen-zylinder-behauptung-laengenabschaetzung`
+- [x] Teil B · HTL 7 · Sedimente → `am-bhs-b-sedimente-sinkgeschwindigkeit-dgl-gleichgewicht-loesung`
+- [s] Teil B · BAFEP 8 · Kinderrätsel (a und b im SRDP-Pool; c nur ein kurzes Gleichungssystem)
+- [x] Teil B · HAK 8 · Seminarprüfungen → `am-bhs-b-seminarpruefungen-gozinto-bedarfsvektor-vorbereitungszeit-matrixformate`
 - [ ] Teil B · HUM 8 · Sonnencreme
 - [ ] Teil B · HTL 8 · Rasenmähroboter
 - [ ] Teil B · HTL 8 · Landung eines Flugzeugs
