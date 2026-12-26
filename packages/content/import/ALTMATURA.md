@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 4, im-srdp-pool 266, offen 921, übernommen 521
+**Gesamt:** 1753 Einträge – dublette 43, grafikgebunden 4, im-srdp-pool 277, offen 897, übernommen 532
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 263        | 0        | 240          | 408   |
+| AHS    | 1    | 912    | 274        | 2        | 251          | 384   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1457,30 +1457,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2019
 
-- [ ] Teil 1 · T1 1 · Zahlenmengen
-- [ ] Teil 1 · T1 2 · Lineares Gleichungssystem
-- [ ] Teil 1 · T1 3 · Darstellung im Koordinatensystem
-- [ ] Teil 1 · T1 4 · Gleichung einer Geraden aufstellen
-- [ ] Teil 1 · T1 5 · Drehkegel
-- [ ] Teil 1 · T1 6 · Winkel mit gleichem Sinuswert
-- [ ] Teil 1 · T1 7 · Quadratische Funktion
-- [ ] Teil 1 · T1 8 · Schwingung einer Saite
-- [ ] Teil 1 · T1 9 · Kerzenhöhe
-- [ ] Teil 1 · T1 10 · Parabeln
-- [ ] Teil 1 · T1 11 · Funktion mit einer besonderen Eigenschaft
-- [ ] Teil 1 · T1 12 · Periodenlänge
-- [ ] Teil 1 · T1 13 · Differenzenquotient
-- [ ] Teil 1 · T1 14 · Ableitungsfunktion und Stammfunktion
-- [ ] Teil 1 · T1 15 · Geschwindigkeit und Beschleunigung
-- [ ] Teil 1 · T1 16 · Eigenschaften einer Polynomfunktion dritten Grades
-- [ ] Teil 1 · T1 17 · Bestimmen eines Koeffizienten
-- [ ] Teil 1 · T1 18 · Wurfhöhe eines Körpers
-- [ ] Teil 1 · T1 19 · PKW-Dichte
-- [ ] Teil 1 · T1 20 · Datenliste
-- [ ] Teil 1 · T1 21 · Ziehungswahrscheinlichkeit
-- [ ] Teil 1 · T1 22 · Spielkarten
-- [ ] Teil 1 · T1 23 · Pasch
-- [ ] Teil 1 · T1 24 · Sonntagsfrage
+- [=] Teil 1 · T1 1 · Zahlenmengen (am-ahs1-zahlenmengen-teilmengen-aussagen)
+- [s] Teil 1 · T1 2 · Lineares Gleichungssystem (srdp-ag-lineares-gleichungssystem-parameter-aus-loesung)
+- [x] Teil 1 · T1 3 · Darstellung im Koordinatensystem → `am-ahs1-punkt-plus-vielfaches-vektor-parameter-bestimmen`
+- [x] Teil 1 · T1 4 · Gleichung einer Geraden aufstellen → `am-ahs1-gerade-normal-auf-verbindungsgerade-gleichung`
+- [x] Teil 1 · T1 5 · Drehkegel → `am-ahs1-drehkegel-radius-hoehe-winkel-berechnen`
+- [=] Teil 1 · T1 6 · Winkel mit gleichem Sinuswert (am-ahs1-sinus-cosinus-einheitskreis-winkel)
+- [s] Teil 1 · T1 7 · Quadratische Funktion (srdp-fa-bedingung-folgerung-luecken)
+- [x] Teil 1 · T1 8 · Schwingung einer Saite → `am-ahs1-formel-mehrere-variablen-aenderungsfaktor-saite`
+- [s] Teil 1 · T1 9 · Kerzenhöhe (srdp-fa-kerzenhoehe-vorzeichen)
+- [s] Teil 1 · T1 10 · Parabeln (srdp-fa-parabeln-normalparabel-zuordnen)
+- [s] Teil 1 · T1 11 · Funktion mit einer besonderen Eigenschaft (srdp-fa-besondere-eigenschaft-faktor)
+- [s] Teil 1 · T1 12 · Periodenlänge (srdp-fa-periodenlaenge-parameter-c-bestimmen)
+- [s] Teil 1 · T1 13 · Differenzenquotient (srdp-an-differenzenquotient-punkt-q)
+- [s] Teil 1 · T1 14 · Ableitungsfunktion und Stammfunktion (srdp-an-aussagen-polynomfunktion-stammfunktion)
+- [x] Teil 1 · T1 15 · Geschwindigkeit und Beschleunigung → `am-ahs1-beschleunigung-geschwindigkeit-funktionen-zuordnen`
+- [x] Teil 1 · T1 16 · Eigenschaften einer Polynomfunktion dritten Grades → `am-ahs1-polynom-dritten-grades-hoch-tiefpunkt-folgerungen`
+- [x] Teil 1 · T1 17 · Bestimmen eines Koeffizienten → `am-ahs1-integral-wert-koeffizient-bestimmen`
+- [x] Teil 1 · T1 18 · Wurfhöhe eines Körpers → `am-ahs1-senkrechter-wurf-hoehe-aus-geschwindigkeit-integral`
+- [x] Teil 1 · T1 19 · PKW-Dichte → `am-ahs1-histogramm-flaechen-absolute-haeufigkeit-ablesen`
+- [s] Teil 1 · T1 20 · Datenliste (srdp-ws-datenliste-verschiebung-kennzahlen)
+- [s] Teil 1 · T1 21 · Ziehungswahrscheinlichkeit (srdp-ws-ziehen-von-kugeln)
+- [x] Teil 1 · T1 22 · Spielkarten → `am-ahs1-aufdecken-bis-erste-dame-erwartungswert`
+- [s] Teil 1 · T1 23 · Pasch (srdp-ws-pasch-unter-erwartungswert)
+- [x] Teil 1 · T1 24 · Sonntagsfrage → `am-ahs1-konfidenzintervall-tatsaechlicher-anteil-enthalten`
 - [x] Teil 2 · T1 25 · Bremsvorgang → `am-ahs2-bremsvorgang`
 - [x] Teil 2 · T1 26 · Kostenfunktion → `am-ahs2-kostenfunktion`
 - [x] Teil 2 · T1 27 · Fibonacci-Zahlen und der Goldene Schnitt → `am-ahs2-fibonacci-zahlen-goldener-schnitt`
