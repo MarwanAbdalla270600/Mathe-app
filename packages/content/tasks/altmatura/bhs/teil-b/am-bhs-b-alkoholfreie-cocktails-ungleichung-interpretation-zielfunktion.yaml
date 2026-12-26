@@ -1,0 +1,906 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-alkoholfreie-cocktails-ungleichung-interpretation-zielfunktion
+version: 1
+status: review
+title: 'Alkoholfreie Cocktails: Mindestverhältnis als Ungleichung, Bedeutung einer Einschränkung und Zielfunktion'
+format: BHS_TEIL_B
+schoolTypes:
+  - HUM
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2019-pt1
+  - teil b
+  - lineare-optimierung
+  - ungleichung
+  - zielfunktion
+  - interpretation
+topics:
+  - Terme und Formeln
+  - Lineare Optimierung
+  - Geometrie (Flächen und Körper)
+parameters:
+  o:
+    pick:
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 20,
+          'p': 20,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$y \\geq 4 \\cdot x$",
+          'a2C': "$x + y \\geq 4$",
+          'a2D': "$4 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 20 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden insgesamt mindestens 20 Cocktails zubereitet.',
+          'b2C': 'Es werden mindestens 20 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden höchstens 20 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 20 \\cdot y$",
+          'c1D': "$Z(x, y) = x + 0{,}2 \\cdot y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 15,
+          'p': 30,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$x + y \\geq 2$",
+          'a2C': "$y \\geq 2 \\cdot x$",
+          'a2D': "$x \\leq 2 \\cdot y$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 15 Cocktails zubereitet.',
+          'b2D': 'Es werden höchstens 15 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 30,
+          'p': 30,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$x + y \\geq 3$",
+          'a2C': "$3 \\cdot x \\geq y$",
+          'a2D': "$y \\geq 3 \\cdot x$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 30 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 30 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 10,
+          'p': 50,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$4 \\cdot x \\geq y$",
+          'a2D': "$y \\geq 4 \\cdot x$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 10 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 10 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 10 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 50 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+          'c1D': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 25,
+          'p': 50,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$x + y \\geq 3$",
+          'a2C': "$y \\geq 3 \\cdot x$",
+          'a2D': "$x \\leq 3 \\cdot y$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'b2C': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 30,
+          'p': 50,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$1{,}5 \\cdot x \\geq y$",
+          'a2C': "$x \\leq 1{,}5 \\cdot y$",
+          'a2D': "$y \\geq 1{,}5 \\cdot x$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 30 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 50 \\cdot y$",
+          'c1C': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 25,
+          'p': 25,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$y \\geq 3 \\cdot x$",
+          'a2C': "$x + y \\geq 3$",
+          'a2D': "$x \\leq 3 \\cdot y$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 25 \\cdot y$",
+          'c1D': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 25,
+          'p': 20,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$x \\leq 2 \\cdot y$",
+          'a2C': "$x + y \\geq 2$",
+          'a2D': "$y \\geq 2 \\cdot x$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'b2C': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 0{,}2 \\cdot y$",
+          'c1D': "$Z(x, y) = x + 20 \\cdot y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 15,
+          'p': 20,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$1{,}5 \\cdot x \\geq y$",
+          'a2C': "$x \\leq 1{,}5 \\cdot y$",
+          'a2D': "$y \\geq 1{,}5 \\cdot x$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 15 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden mindestens 15 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 20 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 0{,}2 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 30,
+          'p': 50,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$2 \\cdot x \\geq y$",
+          'a2C': "$x \\leq 2 \\cdot y$",
+          'a2D': "$x + y \\geq 2$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 30 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 50 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 30,
+          'p': 25,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$x + y \\geq 1{,}5$",
+          'a2C': "$1{,}5 \\cdot x \\geq y$",
+          'a2D': "$y \\geq 1{,}5 \\cdot x$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 30 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'b2D': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 25 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 25,
+          'p': 50,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$x \\leq 3 \\cdot y$",
+          'a2C': "$3 \\cdot x \\geq y$",
+          'a2D': "$x + y \\geq 3$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 50 \\cdot y$",
+          'c1D': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 20,
+          'p': 50,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$x \\leq 2 \\cdot y$",
+          'a2C': "$x + y \\geq 2$",
+          'a2D': "$y \\geq 2 \\cdot x$",
+          'b2A': 'Es werden mindestens 20 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 20 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 20 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 20 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+          'c1C': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 25,
+          'p': 20,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$x + y \\geq 4$",
+          'a2D': "$y \\geq 4 \\cdot x$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}2 \\cdot x + y$",
+          'c1C': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 0{,}2 \\cdot y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 10,
+          'p': 40,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$4 \\cdot x \\geq y$",
+          'a2D': "$x + y \\geq 4$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 10 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 10 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 10 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}4 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 40 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}4 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}4 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 30,
+          'p': 25,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$1{,}5 \\cdot x \\geq y$",
+          'a2C': "$y \\geq 1{,}5 \\cdot x$",
+          'a2D': "$x + y \\geq 1{,}5$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'b2D': 'Es werden höchstens 30 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 25 \\cdot y$",
+          'c1D': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 20,
+          'p': 40,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$x + y \\geq 3$",
+          'a2C': "$3 \\cdot x \\geq y$",
+          'a2D': "$y \\geq 3 \\cdot x$",
+          'b2A': 'Es werden mindestens 20 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 20 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 20 Cocktails zubereitet.',
+          'b2D': 'Es werden höchstens 20 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}4 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 40 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 0{,}4 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}4 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 20,
+          'p': 30,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$y \\geq 2 \\cdot x$",
+          'a2C': "$x + y \\geq 2$",
+          'a2D': "$x \\leq 2 \\cdot y$",
+          'b2A': 'Es werden mindestens 20 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 20 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 20 Cocktails zubereitet.',
+          'b2D': 'Es werden mindestens 20 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 30 \\cdot y$",
+          'c1D': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 30,
+          'p': 50,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$x + y \\geq 3$",
+          'a2C': "$x \\leq 3 \\cdot y$",
+          'a2D': "$3 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'b2C': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden mindestens 30 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+          'c1D': "$Z(x, y) = x + 50 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 10,
+          'p': 25,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$x + y \\geq 1{,}5$",
+          'a2C': "$y \\geq 1{,}5 \\cdot x$",
+          'a2D': "$x \\leq 1{,}5 \\cdot y$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden insgesamt mindestens 10 Cocktails zubereitet.',
+          'b2C': 'Es werden mindestens 10 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden mindestens 10 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1C': "$Z(x, y) = 1{,}25 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 25,
+          'p': 30,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$4 \\cdot x \\geq y$",
+          'a2D': "$x + y \\geq 4$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'b2C': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+          'c1C': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 30 \\cdot y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 10,
+          'p': 20,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$3 \\cdot x \\geq y$",
+          'a2C': "$x + y \\geq 3$",
+          'a2D': "$x \\leq 3 \\cdot y$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 10 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden mindestens 10 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden mindestens 10 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}2 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 0{,}2 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 10,
+          'p': 30,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$x \\leq 1{,}5 \\cdot y$",
+          'a2C': "$1{,}5 \\cdot x \\geq y$",
+          'a2D': "$x + y \\geq 1{,}5$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 10 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden mindestens 10 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 10 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 30 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 15,
+          'p': 50,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$y \\geq 4 \\cdot x$",
+          'a2D': "$x + y \\geq 4$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 15 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden höchstens 15 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 15,
+          'p': 25,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$y \\geq 4 \\cdot x$",
+          'a2D': "$4 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 15 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 15 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+          'c1C': "$Z(x, y) = 1{,}25 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 25 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 30,
+          'p': 30,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$2 \\cdot x \\geq y$",
+          'a2C': "$y \\geq 2 \\cdot x$",
+          'a2D': "$x \\leq 2 \\cdot y$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 30 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 20,
+          'p': 50,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$y \\geq 4 \\cdot x$",
+          'a2D': "$4 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 20 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 20 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 20 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 20 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+          'c1C': "$Z(x, y) = 1{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 50 \\cdot y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 25,
+          'p': 30,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$x + y \\geq 1{,}5$",
+          'a2C': "$x \\leq 1{,}5 \\cdot y$",
+          'a2D': "$y \\geq 1{,}5 \\cdot x$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 30 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 10,
+          'p': 25,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$x + y \\geq 1{,}5$",
+          'a2C': "$x \\leq 1{,}5 \\cdot y$",
+          'a2D': "$1{,}5 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 10 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 10 Cocktails zubereitet.',
+          'b2D': 'Es werden mindestens 10 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}25 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 25,
+          'p': 40,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$4 \\cdot x \\geq y$",
+          'a2D': "$x + y \\geq 4$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden insgesamt mindestens 25 Cocktails zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}4 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 40 \\cdot y$",
+          'c1C': "$Z(x, y) = x + 0{,}4 \\cdot y$",
+          'c1D': "$Z(x, y) = 0{,}4 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 15,
+          'p': 50,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$4 \\cdot x \\geq y$",
+          'a2C': "$x \\leq 4 \\cdot y$",
+          'a2D': "$x + y \\geq 4$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 15 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 15 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}5 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}5 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}5 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 50 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 10,
+          'p': 30,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$y \\geq 1{,}5 \\cdot x$",
+          'a2C': "$1{,}5 \\cdot x \\geq y$",
+          'a2D': "$x \\leq 1{,}5 \\cdot y$",
+          'b2A': 'Es werden mindestens 10 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 10 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 10 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 10 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 30 \\cdot y$",
+          'c1D': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 25,
+          'p': 25,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$x \\leq 1{,}5 \\cdot y$",
+          'a2C': "$x + y \\geq 1{,}5$",
+          'a2D': "$y \\geq 1{,}5 \\cdot x$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 25 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 25 \\cdot y$",
+        }
+      - {
+          'c1': 'Virgin Colada',
+          'c2': 'Fruit Punch',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 20,
+          'p': 20,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$x \\leq 2 \\cdot y$",
+          'a2C': "$2 \\cdot x \\geq y$",
+          'a2D': "$x + y \\geq 2$",
+          'b2A': 'Es werden mindestens 20 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 20 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 20 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 20 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+          'c1C': "$Z(x, y) = 0{,}2 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 20 \\cdot y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '2',
+          'fw': 'doppelt',
+          'm': 25,
+          'p': 30,
+          'a2A': "$x \\geq 2 \\cdot y$",
+          'a2B': "$x \\leq 2 \\cdot y$",
+          'a2C': "$x + y \\geq 2$",
+          'a2D': "$2 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 25 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 15,
+          'p': 20,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$4 \\cdot x \\geq y$",
+          'a2C': "$y \\geq 4 \\cdot x$",
+          'a2D': "$x + y \\geq 4$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden höchstens 15 Cocktails Targa 911 zubereitet.',
+          'b2C': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 15 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}2 \\cdot y$",
+          'c1C': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 0{,}2 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Yellow Fun',
+          'c2': 'Exotic Punch',
+          'f': '3',
+          'fw': 'dreimal',
+          'm': 30,
+          'p': 25,
+          'a2A': "$x \\geq 3 \\cdot y$",
+          'a2B': "$x \\leq 3 \\cdot y$",
+          'a2C': "$x + y \\geq 3$",
+          'a2D': "$y \\geq 3 \\cdot x$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 30 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}25 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}25 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}25 \\cdot x + y$",
+          'c1D': "$Z(x, y) = x + 25 \\cdot y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 25,
+          'p': 40,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$1{,}5 \\cdot x \\geq y$",
+          'a2C': "$x + y \\geq 1{,}5$",
+          'a2D': "$x \\leq 1{,}5 \\cdot y$",
+          'b2A': 'Es werden mindestens 25 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 25 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden höchstens 25 Cocktails Targa 911 zubereitet.',
+          'b2D': 'Es werden mindestens 25 Cocktails Tropic Star zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}4 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 40 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}4 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}4 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '4',
+          'fw': 'viermal',
+          'm': 30,
+          'p': 20,
+          'a2A': "$x \\geq 4 \\cdot y$",
+          'a2B': "$x \\leq 4 \\cdot y$",
+          'a2C': "$x + y \\geq 4$",
+          'a2D': "$4 \\cdot x \\geq y$",
+          'b2A': 'Es werden mindestens 30 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 30 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 30 Cocktails Tropic Star zubereitet.',
+          'b2D': 'Es werden insgesamt mindestens 30 Cocktails zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}2 \\cdot y$",
+          'c1B': "$Z(x, y) = 0{,}2 \\cdot x + y$",
+          'c1C': "$Z(x, y) = x + 20 \\cdot y$",
+          'c1D': "$Z(x, y) = 1{,}2 \\cdot x + y$",
+        }
+      - {
+          'c1': 'Safari',
+          'c2': 'Sunrise',
+          'f': '1,5',
+          'fw': 'eineinhalbmal',
+          'm': 15,
+          'p': 30,
+          'a2A': "$x \\geq 1{,}5 \\cdot y$",
+          'a2B': "$1{,}5 \\cdot x \\geq y$",
+          'a2C': "$x \\leq 1{,}5 \\cdot y$",
+          'a2D': "$x + y \\geq 1{,}5$",
+          'b2A': 'Es werden mindestens 15 Cocktails Targa 911 zubereitet.',
+          'b2B': 'Es werden mindestens 15 Cocktails Tropic Star zubereitet.',
+          'b2C': 'Es werden mindestens 15 Cocktails Targa 911 mehr als Tropic Star zubereitet.',
+          'b2D': 'Es werden höchstens 15 Cocktails Targa 911 zubereitet.',
+          'c1A': "$Z(x, y) = x + 1{,}3 \\cdot y$",
+          'c1B': "$Z(x, y) = x + 0{,}3 \\cdot y$",
+          'c1C': "$Z(x, y) = 0{,}3 \\cdot x + y$",
+          'c1D': "$Z(x, y) = 1{,}3 \\cdot x + y$",
+        }
+context: |-
+  Eine Bar stellt alkoholfreie Cocktails her; die Mengen werden mit linearer Optimierung geplant.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - B-HUM 2.1
+      - A2 2.6
+    prompt: |-
+      Es werden $x$ Cocktails [[o.c1]] und $y$ Cocktails [[o.c2]] hergestellt. Man braucht mindestens [[o.fw]] so viele [[o.c1]] wie [[o.c2]]. Welche Ungleichung beschreibt diese Bedingung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Die Anzahl [[o.c1]] ist mindestens das [[o.f]]-Fache der Anzahl [[o.c2]].'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HUM 2.1
+      - A2 2.6
+    prompt: |-
+      Für $x$ Cocktails Targa 911 und $y$ Cocktails Tropic Star gilt unter anderem $x \geq [[o.m]]$. Was bedeutet diese Ungleichung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$x$ … Anzahl Targa 911'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HUM 2.2
+      - A2 2.5
+    prompt: |-
+      Für $x$ Cocktails Augustsüße und $y$ Cocktails Goldener Oktober gilt: Ein Goldener Oktober kostet in der Produktion um [[o.p]] % mehr als eine Augustsüße. Welche Zielfunktion beschreibt die gesamten Produktionskosten (bis auf einen positiven Faktor)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Kosten Augustsüße $= 1$ setzen.'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HUM), Haupttermin 2019, Aufgabe 8 „Alkoholfreie Cocktails“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

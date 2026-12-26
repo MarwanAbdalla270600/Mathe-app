@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 109, grafikgebunden 39, im-srdp-pool 378, offen 240, übernommen 987
+**Gesamt:** 1753 Einträge – dublette 109, grafikgebunden 39, im-srdp-pool 378, offen 238, übernommen 989
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 184        | 56       | 3            | 240   |
+| BHS    | B    | 485    | 186        | 56       | 3            | 238   |
 
 ## BHS – Herbsttermin 2026
 
@@ -529,8 +529,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 7 · Boule → `am-bhs-b-boule-wurfparabel-vektoren`
 - [ ] Teil B · HTL 7 · Wein
 - [x] Teil B · BAFEP 8 · Studienabschlüsse → `am-bhs-b-studienabschluesse-regression-korrelation-prognose-anteil`
-- [ ] Teil B · HAK 8 · Speiseeis
-- [ ] Teil B · HUM 8 · Alkoholfreie Cocktails
+- [x] Teil B · HAK 8 · Speiseeis → `am-bhs-b-speiseeis-verflechtungsmatrix-rohstoffbedarf-vierfeldertafel`
+- [x] Teil B · HUM 8 · Alkoholfreie Cocktails → `am-bhs-b-alkoholfreie-cocktails-ungleichung-interpretation-zielfunktion`
 - [x] Teil B · HTL 8 · Hängematten → `am-bhs-b-haengematten-parabel-kraefte`
 - [ ] Teil B · HTL 8 · Blutdruck
 - [ ] Teil B · BAFEP 9 · Bahnsteige
