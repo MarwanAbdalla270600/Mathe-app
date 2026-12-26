@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 151, grafikgebunden 38, im-srdp-pool 404, offen 14, übernommen 1146
+**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 38, im-srdp-pool 404, offen 8, übernommen 1150
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 343        | 98       | 29           | 14    |
+| BHS    | B    | 485    | 347        | 100      | 29           | 8     |
 
 ## BHS – Herbsttermin 2026
 
@@ -44,13 +44,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Haunold (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Fußball-WM der Frauen → `am-bhs-a-zuschauerzahlen-standardabweichung-kennzahlen-aussagen`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Autobus → `am-bhs-a-autobus-bremsweg-lineare-geschwindigkeit`
-- [ ] Teil B · BAFEP 7 · Stricktuch
-- [ ] Teil B · HAK 7 · Waschmaschinen
-- [ ] Teil B · HUM 7 · Waschmaschinen
+- [x] Teil B · BAFEP 7 · Stricktuch → `am-bhs-b-stricktuch-vollstaendige-reihen-wollfaden-symmetrisches-intervall`
+- [x] Teil B · HAK 7 · Waschmaschinen → `am-bhs-b-waschmaschinen-gewinn-eindeutigkeit-kostenfunktion-sigma-asymmetrisch`
+- [=] Teil B · HUM 7 · Waschmaschinen → `am-bhs-b-waschmaschinen-gewinn-eindeutigkeit-kostenfunktion-sigma-asymmetrisch`
 - [ ] Teil B · HTL 7 · Elektroschrott
-- [ ] Teil B · BAFEP 8 · Mikroplastik
-- [ ] Teil B · HAK 8 · Pensionskasse
-- [ ] Teil B · HUM 8 · Pensionskasse
+- [x] Teil B · BAFEP 8 · Mikroplastik → `am-bhs-b-mikroplastik-logarithmusmodell-parameter-abweichung-wochenmenge`
+- [x] Teil B · HAK 8 · Pensionskasse → `am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten`
+- [=] Teil B · HUM 8 · Pensionskasse → `am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten`
 - [ ] Teil B · HTL 8 · Teleskoplader
 - [ ] Teil B · HTL 8 · Bewegung von Roboterarmen
 - [ ] Teil B · BAFEP 9 · Unterwegs mit der Eisenbahn
