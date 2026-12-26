@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 131, grafikgebunden 38, im-srdp-pool 387, offen 144, übernommen 1053
+**Gesamt:** 1753 Einträge – dublette 133, grafikgebunden 38, im-srdp-pool 389, offen 133, übernommen 1060
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 250        | 78       | 12           | 144   |
+| BHS    | B    | 485    | 257        | 80       | 14           | 133   |
 
 ## BHS – Herbsttermin 2026
 
@@ -293,19 +293,19 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zehnfingersystem → `am-bhs-a-zehnfingersystem-lineare-funktion-prozent-integral`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Mit Pfeil und Bogen → `am-bhs-a-bogenschiessen-trefferwahrscheinlichkeit-ereignis-binomial`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumstammwerfen → `am-bhs-a-baumstammwerfen-masse-zoll-fuss-boxplot-minimum`
-- [ ] Teil B · BAFEP 6 · Erneuerbare Energie in Österreich
+- [x] Teil B · BAFEP 6 · Erneuerbare Energie in Österreich → `am-bhs-b-erneuerbare-energie-kreissektor-saeulendiagramm-windgeschwindigkeit-ln`
 - [=] Teil B · HAK 6 · Parfumherstellung → `am-bhs-b-parfum-grenzkosten-gewinnbereich`
 - [x] Teil B · HUM 6 · Parfumherstellung → `am-bhs-b-parfum-grenzkosten-gewinnbereich`
-- [ ] Teil B · HTL 6 · Distelsamen
-- [ ] Teil B · BAFEP 7 · Holzzug
-- [ ] Teil B · HAK 7 · Küchengerät
-- [ ] Teil B · HUM 7 · Küchengerät
-- [ ] Teil B · HTL 7 · Ballonfahren
-- [ ] Teil B · BAFEP 8 · Der Grazbach
-- [ ] Teil B · HAK 8 · Esszimmereinrichtung
-- [ ] Teil B · HUM 8 · Esszimmereinrichtung
-- [ ] Teil B · HTL 8 · Tischplatte
-- [ ] Teil B · HTL 8 · Sandfang einer Kläranlage
+- [x] Teil B · HTL 6 · Distelsamen → `am-bhs-b-distelsamen-masse-stichprobe-konfidenzintervall`
+- [s] Teil B · BAFEP 7 · Holzzug (a und d im SRDP-Pool; b grafikgebunden, c nur eine Prozentsteigung)
+- [x] Teil B · HAK 7 · Küchengerät → `am-bhs-b-kuechengeraet-lebensdauer-sigma-break-even-exponentielle-preisfunktion`
+- [=] Teil B · HUM 7 · Küchengerät → `am-bhs-b-kuechengeraet-lebensdauer-sigma-break-even-exponentielle-preisfunktion`
+- [x] Teil B · HTL 7 · Ballonfahren → `am-bhs-b-heissluftballon-durchmesser-tangente-rotationsvolumen`
+- [x] Teil B · BAFEP 8 · Der Grazbach → `am-bhs-b-grazbach-dreieckiger-platz-cosinussatz-flaeche-winkel`
+- [x] Teil B · HAK 8 · Esszimmereinrichtung → `am-bhs-b-esszimmer-sparziel-einzahlung-barwert-monatsraten`
+- [=] Teil B · HUM 8 · Esszimmereinrichtung → `am-bhs-b-esszimmer-sparziel-einzahlung-barwert-monatsraten`
+- [s] Teil B · HTL 8 · Tischplatte (b und c im SRDP-Pool; a grafikgebunden)
+- [x] Teil B · HTL 8 · Sandfang einer Kläranlage → `am-bhs-b-sandfang-sinkgeschwindigkeit-dgl-grenzwert-monotonie`
 
 ## BHS – Haupttermin 2022
 
