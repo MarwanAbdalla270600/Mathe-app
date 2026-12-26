@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 369, übernommen 893
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 363, übernommen 899
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 114        | 0        | 0            | 87    |
+| BHS    | A    | 201    | 120        | 0        | 0            | 81    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -424,11 +424,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Herbsttermin 2020
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrscheine
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Rund um die Heizung
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kühe auf der Weide
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrscheine → `am-bhs-a-fahrscheine-kontrolle-schwarzfahren-pfadwahrscheinlichkeit`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Rund um die Heizung → `am-bhs-a-heizung-oeltank-radius-volumen-prozent`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kühe auf der Weide → `am-bhs-a-kuehe-weide-begrenzung-gleichungssystem`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Winterliche Fahrbahnverhältnisse im Straßenverkehr
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Pfl anzenwachstum
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Pfl anzenwachstum → `am-bhs-a-pflanzenwachstum-boxplot-kennzahlen-exponentielles-wachstum`
 - [ ] Teil B · BAFEP 6 · Schlafdauer
 - [x] Teil B · HAK 6 · Seifenherstellung → `am-bhs-b-seifen-zweistufige-produktion-lager`
 - [ ] Teil B · HUM 6 · Strandbar
@@ -448,8 +448,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Eiffelturm → `am-bhs-a-eiffelturm-gleitkomma-quaderhoehe-lineares-modell-hoehenwinkel`
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fressverhalten von Furchenwalen
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kochzeit von Eiern
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Standseilbahnen
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kochzeit von Eiern → `am-bhs-a-kochzeit-eier-durchmesser-prozent-lagertemperatur`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Standseilbahnen → `am-bhs-a-standseilbahn-steigung-hoehenunterschied-umsatz-vorjahr`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Psi-Tests → `am-bhs-a-psi-tests-binomial-erwartungswert-summenterme`
 - [ ] Teil B · BAFEP 6 · Weihnachtsmarkt
 - [ ] Teil B · HAK 6 · Sozialausgaben

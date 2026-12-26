@@ -1,0 +1,603 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-fahrscheine-kontrolle-schwarzfahren-pfadwahrscheinlichkeit
+version: 1
+status: review
+title: 'Fahrscheine: Wahrscheinlichkeit, kontrolliert zu werden und keinen gültigen Fahrschein zu haben'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2020-pt2
+  - teil a
+  - baumdiagramm
+  - wahrscheinlichkeit
+  - prozent
+topics:
+  - Prozentrechnung
+  - Wahrscheinlichkeit
+parameters:
+  o:
+    pick:
+      - {
+          'N': '930',
+          'K': '5,2',
+          'p': '1,7',
+          'a1A': "$\\approx 9{,}505 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 8{,}84 \\cdot 10^{-4}$",
+          'a1C': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 2{,}259 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9944$",
+          'a2B': "$\\approx 0{,}9774$",
+          'a2C': "$\\approx 0{,}0056$",
+          'a2D': "$\\approx 0{,}983$",
+        }
+      - {
+          'N': '954,2',
+          'K': '7,3',
+          'p': '1,4',
+          'a1A': "$\\approx 1{,}071 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}022 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 7{,}65 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9923$",
+          'a2B': "$\\approx 0{,}986$",
+          'a2C': "$\\approx 0{,}0077$",
+          'a2D': "$\\approx 0{,}9783$",
+        }
+      - {
+          'N': '954,2',
+          'K': '7,3',
+          'p': '1,9',
+          'a1A': "$\\approx 1{,}454 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 7{,}65 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 1{,}9 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}387 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9923$",
+          'a2B': "$\\approx 0{,}9733$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}0077$",
+        }
+      - {
+          'N': '1012,3',
+          'K': '6,6',
+          'p': '1,9',
+          'a1A': "$\\approx 1{,}239 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}552 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}9 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 6{,}52 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9935$",
+          'a2B': "$\\approx 0{,}9745$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}0065$",
+        }
+      - {
+          'N': '930',
+          'K': '8,1',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}829 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}701 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}1 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 2{,}971 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9913$",
+          'a2B': "$\\approx 0{,}9998$",
+          'a2C': "$\\approx 0{,}9703$",
+          'a2D': "$\\approx 0{,}0087$",
+        }
+      - {
+          'N': '954,2',
+          'K': '8,1',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}443 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 8{,}489 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}377 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9915$",
+          'a2B': "$\\approx 0{,}9745$",
+          'a2C': "$\\approx 0{,}0085$",
+          'a2D': "$\\approx 0{,}983$",
+        }
+      - {
+          'N': '930',
+          'K': '4,4',
+          'p': '2,5',
+          'a1A': "$\\approx 1{,}183 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}973 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}1 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 4{,}731 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9953$",
+          'a2B': "$\\approx 0{,}975$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}9703$",
+        }
+      - {
+          'N': '880,5',
+          'K': '8,1',
+          'p': '2,5',
+          'a1A': "$\\approx 2{,}3 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 3{,}42 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 9{,}199 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}025 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9908$",
+          'a2B': "$\\approx 0{,}0092$",
+          'a2C': "$\\approx 0{,}975$",
+          'a2D': "$\\approx 0{,}9998$",
+        }
+      - {
+          'N': '765,8',
+          'K': '8,1',
+          'p': '2,5',
+          'a1A': "$\\approx 2{,}644 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}025 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}058 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9894$",
+          'a2B': "$\\approx 0{,}0106$",
+          'a2C': "$\\approx 0{,}975$",
+          'a2D': "$\\approx 0{,}9997$",
+        }
+      - {
+          'N': '954,2',
+          'K': '6,6',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}176 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}122 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 6{,}917 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}392 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9931$",
+          'a2B': "$\\approx 0{,}983$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}9761$",
+        }
+      - {
+          'N': '930',
+          'K': '4,4',
+          'p': '1,7',
+          'a1A': "$\\approx 8{,}043 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 2{,}173 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 4{,}731 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9953$",
+          'a2B': "$\\approx 0{,}9783$",
+          'a2C': "$\\approx 0{,}0047$",
+          'a2D': "$\\approx 0{,}9999$",
+        }
+      - {
+          'N': '954,2',
+          'K': '8,1',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}783 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}701 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 8{,}489 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}1 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9915$",
+          'a2B': "$\\approx 0{,}9998$",
+          'a2C': "$\\approx 0{,}0085$",
+          'a2D': "$\\approx 0{,}979$",
+        }
+      - {
+          'N': '880,5',
+          'K': '6,6',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}574 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 7{,}496 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}1 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}386 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9925$",
+          'a2B': "$\\approx 0{,}979$",
+          'a2C': "$\\approx 0{,}9998$",
+          'a2D': "$\\approx 0{,}0075$",
+        }
+      - {
+          'N': '880,5',
+          'K': '8,1',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}564 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 9{,}199 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}62 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9908$",
+          'a2B': "$\\approx 0{,}983$",
+          'a2C': "$\\approx 0{,}9738$",
+          'a2D': "$\\approx 0{,}9998$",
+        }
+      - {
+          'N': '930',
+          'K': '4,4',
+          'p': '1,4',
+          'a1A': "$\\approx 6{,}624 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 4{,}731 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 6{,}16 \\cdot 10^{-4}$",
+          'a1D': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9953$",
+          'a2B': "$\\approx 0{,}986$",
+          'a2C': "$\\approx 0{,}9813$",
+          'a2D': "$\\approx 0{,}0047$",
+        }
+      - {
+          'N': '765,8',
+          'K': '4,4',
+          'p': '1,9',
+          'a1A': "$\\approx 1{,}092 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}9 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 8{,}36 \\cdot 10^{-4}$",
+          'a1D': "$\\approx 5{,}746 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9943$",
+          'a2B': "$\\approx 0{,}0057$",
+          'a2C': "$\\approx 0{,}981$",
+          'a2D': "$\\approx 0{,}9999$",
+        }
+      - {
+          'N': '954,2',
+          'K': '7,3',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}301 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}241 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 7{,}65 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}465 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9923$",
+          'a2B': "$\\approx 0{,}0077$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}983$",
+        }
+      - {
+          'N': '1012,3',
+          'K': '6,6',
+          'p': '1,4',
+          'a1A': "$\\approx 9{,}128 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 6{,}52 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}052 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9935$",
+          'a2B': "$\\approx 0{,}9795$",
+          'a2C': "$\\approx 0{,}0065$",
+          'a2D': "$\\approx 0{,}986$",
+        }
+      - {
+          'N': '1012,3',
+          'K': '8,1',
+          'p': '1,4',
+          'a1A': "$\\approx 1{,}12 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}2 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}134 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}992$",
+          'a2B': "$\\approx 0{,}978$",
+          'a2C': "$\\approx 0{,}008$",
+          'a2D': "$\\approx 0{,}986$",
+        }
+      - {
+          'N': '765,8',
+          'K': '8,1',
+          'p': '1,9',
+          'a1A': "$\\approx 2{,}01 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}9 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}539 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}958 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9894$",
+          'a2B': "$\\approx 0{,}0106$",
+          'a2C': "$\\approx 0{,}9704$",
+          'a2D': "$\\approx 0{,}9998$",
+        }
+      - {
+          'N': '930',
+          'K': '8,1',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}481 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}571 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}377 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9913$",
+          'a2B': "$\\approx 0{,}0087$",
+          'a2C': "$\\approx 0{,}9743$",
+          'a2D': "$\\approx 0{,}983$",
+        }
+      - {
+          'N': '954,2',
+          'K': '7,3',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}607 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 7{,}65 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}865 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 2{,}1 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9923$",
+          'a2B': "$\\approx 0{,}9713$",
+          'a2C': "$\\approx 0{,}9998$",
+          'a2D': "$\\approx 0{,}979$",
+        }
+      - {
+          'N': '954,2',
+          'K': '6,6',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}453 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}386 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}1 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 6{,}917 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9931$",
+          'a2B': "$\\approx 0{,}9721$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}979$",
+        }
+      - {
+          'N': '1012,3',
+          'K': '5,2',
+          'p': '1,9',
+          'a1A': "$\\approx 9{,}76 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 1{,}9 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 9{,}88 \\cdot 10^{-4}$",
+          'a1D': "$\\approx 5{,}137 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9949$",
+          'a2B': "$\\approx 0{,}9999$",
+          'a2C': "$\\approx 0{,}981$",
+          'a2D': "$\\approx 0{,}0051$",
+        }
+      - {
+          'N': '930',
+          'K': '4,4',
+          'p': '2,1',
+          'a1A': "$\\approx 9{,}935 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 9{,}24 \\cdot 10^{-4}$",
+          'a1C': "$\\approx 4{,}731 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}573 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9953$",
+          'a2B': "$\\approx 0{,}0047$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}9743$",
+        }
+      - {
+          'N': '880,5',
+          'K': '4,4',
+          'p': '1,9',
+          'a1A': "$\\approx 9{,}495 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 2{,}4 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 4{,}997 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 8{,}36 \\cdot 10^{-4}$",
+          'a2A': "$\\approx 0{,}995$",
+          'a2B': "$\\approx 0{,}976$",
+          'a2C': "$\\approx 0{,}005$",
+          'a2D': "$\\approx 0{,}981$",
+        }
+      - {
+          'N': '954,2',
+          'K': '7,3',
+          'p': '2,5',
+          'a1A': "$\\approx 1{,}913 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 3{,}265 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}825 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9923$",
+          'a2B': "$\\approx 0{,}0077$",
+          'a2C': "$\\approx 0{,}9673$",
+          'a2D': "$\\approx 0{,}9998$",
+        }
+      - {
+          'N': '954,2',
+          'K': '5,2',
+          'p': '1,4',
+          'a1A': "$\\approx 7{,}629 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 5{,}45 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 1{,}945 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9946$",
+          'a2B': "$\\approx 0{,}986$",
+          'a2C': "$\\approx 0{,}0054$",
+          'a2D': "$\\approx 0{,}9806$",
+        }
+      - {
+          'N': '765,8',
+          'K': '7,3',
+          'p': '2,5',
+          'a1A': "$\\approx 2{,}383 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}825 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 3{,}453 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9905$",
+          'a2B': "$\\approx 0{,}9998$",
+          'a2C': "$\\approx 0{,}0095$",
+          'a2D': "$\\approx 0{,}9655$",
+        }
+      - {
+          'N': '765,8',
+          'K': '5,2',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}154 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 8{,}84 \\cdot 10^{-4}$",
+          'a1C': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 2{,}379 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9932$",
+          'a2B': "$\\approx 0{,}0068$",
+          'a2C': "$\\approx 0{,}983$",
+          'a2D': "$\\approx 0{,}9762$",
+        }
+      - {
+          'N': '765,8',
+          'K': '4,4',
+          'p': '2,5',
+          'a1A': "$\\approx 1{,}436 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}1 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 5{,}746 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9943$",
+          'a2B': "$\\approx 0{,}0057$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}975$",
+        }
+      - {
+          'N': '765,8',
+          'K': '5,2',
+          'p': '2,5',
+          'a1A': "$\\approx 1{,}698 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 6{,}79 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 1{,}3 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9932$",
+          'a2B': "$\\approx 0{,}0068$",
+          'a2C': "$\\approx 0{,}975$",
+          'a2D': "$\\approx 0{,}9682$",
+        }
+      - {
+          'N': '880,5',
+          'K': '7,3',
+          'p': '2,5',
+          'a1A': "$\\approx 2{,}073 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}825 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 3{,}329 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9917$",
+          'a2B': "$\\approx 0{,}0083$",
+          'a2C': "$\\approx 0{,}9667$",
+          'a2D': "$\\approx 0{,}9998$",
+        }
+      - {
+          'N': '930',
+          'K': '6,6',
+          'p': '2,5',
+          'a1A': "$\\approx 1{,}774 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 3{,}21 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}65 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 7{,}097 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9929$",
+          'a2B': "$\\approx 0{,}975$",
+          'a2C': "$\\approx 0{,}9679$",
+          'a2D': "$\\approx 0{,}0071$",
+        }
+      - {
+          'N': '765,8',
+          'K': '4,4',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}207 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 5{,}746 \\cdot 10^{-3}$",
+          'a1C': "$\\approx 2{,}675 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 9{,}24 \\cdot 10^{-4}$",
+          'a2A': "$\\approx 0{,}9943$",
+          'a2B': "$\\approx 0{,}0057$",
+          'a2C': "$\\approx 0{,}979$",
+          'a2D': "$\\approx 0{,}9733$",
+        }
+      - {
+          'N': '880,5',
+          'K': '8,1',
+          'p': '1,4',
+          'a1A': "$\\approx 1{,}288 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}134 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 9{,}199 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9908$",
+          'a2B': "$\\approx 0{,}9768$",
+          'a2C': "$\\approx 0{,}0092$",
+          'a2D': "$\\approx 0{,}986$",
+        }
+      - {
+          'N': '930',
+          'K': '7,3',
+          'p': '2,5',
+          'a1A': "$\\approx 1{,}962 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}5 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}825 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 3{,}285 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9922$",
+          'a2B': "$\\approx 0{,}0078$",
+          'a2C': "$\\approx 0{,}9998$",
+          'a2D': "$\\approx 0{,}9672$",
+        }
+      - {
+          'N': '1012,3',
+          'K': '7,3',
+          'p': '2,1',
+          'a1A': "$\\approx 1{,}514 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}821 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 2{,}1 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 7{,}211 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9928$",
+          'a2B': "$\\approx 0{,}9718$",
+          'a2C': "$\\approx 0{,}979$",
+          'a2D': "$\\approx 0{,}0072$",
+        }
+      - {
+          'N': '765,8',
+          'K': '4,4',
+          'p': '1,4',
+          'a1A': "$\\approx 8{,}044 \\cdot 10^{-5}$",
+          'a1B': "$\\approx 1{,}975 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 5{,}746 \\cdot 10^{-3}$",
+          'a1D': "$\\approx 1{,}4 \\cdot 10^{-2}$",
+          'a2A': "$\\approx 0{,}9943$",
+          'a2B': "$\\approx 0{,}0057$",
+          'a2C': "$\\approx 0{,}986$",
+          'a2D': "$\\approx 0{,}9803$",
+        }
+      - {
+          'N': '765,8',
+          'K': '6,6',
+          'p': '1,7',
+          'a1A': "$\\approx 1{,}465 \\cdot 10^{-4}$",
+          'a1B': "$\\approx 2{,}562 \\cdot 10^{-2}$",
+          'a1C': "$\\approx 1{,}7 \\cdot 10^{-2}$",
+          'a1D': "$\\approx 8{,}618 \\cdot 10^{-3}$",
+          'a2A': "$\\approx 0{,}9914$",
+          'a2B': "$\\approx 0{,}983$",
+          'a2C': "$\\approx 0{,}9999$",
+          'a2D': "$\\approx 0{,}0086$",
+        }
+context: |-
+  Ein Verkehrsbetrieb transportierte in einem Jahr [[o.N]] Millionen Fahrgäste. Bei [[o.K]] Millionen Fahrgästen wurden die Fahrscheine kontrolliert; [[o.p]] % davon hatten keinen gültigen Fahrschein.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - A5 5.4
+    prompt: |-
+      Mit welcher Wahrscheinlichkeit wird ein zufällig ausgewählter Fahrgast kontrolliert und hat keinen gültigen Fahrschein?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Pfad im Baumdiagramm: $P(\text{kontrolliert}) \cdot P(\text{ungültig} \mid \text{kontrolliert})$.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - A5 5.4
+    prompt: |-
+      Mit welcher Wahrscheinlichkeit wird ein zufällig ausgewählter Fahrgast nicht kontrolliert?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gegenereignis zu „kontrolliert“.'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP, HAK, HTL, HUM), Herbsttermin 2020, Aufgabe 1 „Fahrscheine“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

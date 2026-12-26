@@ -1,0 +1,535 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-pflanzenwachstum-boxplot-kennzahlen-exponentielles-wachstum
+version: 1
+status: review
+title: 'Pflanzenwachstum: Boxplot-Kennzahlen ergänzen und tägliches prozentuelles Wachstum'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2020-pt2
+  - teil a
+  - boxplot
+  - quartile
+  - exponentialfunktion
+  - prozent
+topics:
+  - Prozentrechnung
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Statistik
+parameters:
+  o:
+    pick:
+      - {
+          'mn': 15,
+          'q1': 18,
+          'md': 22,
+          'iqr': 7,
+          'sp': 18,
+          'p': '0,5',
+          'n': 10,
+          'pd': '0{,}005',
+          'b1A': '$q_3 = 25$ cm; Maximum 33 cm',
+          'b1B': '$q_3 = 7$ cm; Maximum 33 cm',
+          'b1C': '$q_3 = 25$ cm; Maximum 18 cm',
+          'b1D': '$q_3 = 25$ cm; Maximum 36 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}005^{10}$; rund 105,11 %",
+          'c1B': "$H = H_0 \\cdot (1 + 0{,}05)$; rund 105 %",
+          'c1C': '$H = H_0 + 1{,}005^{10}$; rund 105,11 %',
+          'c1D': "$H = H_0 \\cdot 1{,}005^{9}$; rund 104,59 %",
+        }
+      - {
+          'mn': 15,
+          'q1': 18,
+          'md': 22,
+          'iqr': 7,
+          'sp': 18,
+          'p': '1,2',
+          'n': 14,
+          'pd': '0{,}012',
+          'b1A': '$q_3 = 25$ cm; Maximum 33 cm',
+          'b1B': '$q_3 = 7$ cm; Maximum 33 cm',
+          'b1C': '$q_3 = 29$ cm; Maximum 33 cm',
+          'b1D': '$q_3 = 25$ cm; Maximum 18 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}012^{14}$; rund 118,18 %",
+          'c1B': '$H = H_0 + 1{,}012^{14}$; rund 118,18 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}168)$; rund 116,8 %",
+          'c1D': "$H = H_0 \\cdot 1{,}012^{13}$; rund 116,77 %",
+        }
+      - {
+          'mn': 19,
+          'q1': 21,
+          'md': 25,
+          'iqr': 6,
+          'sp': 16,
+          'p': '0,8',
+          'n': 20,
+          'pd': '0{,}008',
+          'b1A': '$q_3 = 27$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 31$ cm; Maximum 35 cm',
+          'b1C': '$q_3 = 6$ cm; Maximum 35 cm',
+          'b1D': '$q_3 = 27$ cm; Maximum 37 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}008^{20}$; rund 117,28 %",
+          'c1B': '$H = H_0 + 1{,}008^{20}$; rund 117,28 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}16)$; rund 116 %",
+          'c1D': "$H = H_0 \\cdot 1{,}008^{19}$; rund 116,35 %",
+        }
+      - {
+          'mn': 19,
+          'q1': 21,
+          'md': 25,
+          'iqr': 6,
+          'sp': 16,
+          'p': '2',
+          'n': 7,
+          'pd': '0{,}02',
+          'b1A': '$q_3 = 27$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 31$ cm; Maximum 35 cm',
+          'b1C': '$q_3 = 27$ cm; Maximum 16 cm',
+          'b1D': '$q_3 = 27$ cm; Maximum 37 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}02^{7}$; rund 114,87 %",
+          'c1B': "$H = H_0 \\cdot (1 + 0{,}14)$; rund 114 %",
+          'c1C': "$H = H_0 \\cdot 1{,}02^{6}$; rund 112,62 %",
+          'c1D': '$H = H_0 + 1{,}02^{7}$; rund 114,87 %',
+        }
+      - {
+          'mn': 17,
+          'q1': 20,
+          'md': 24,
+          'iqr': 8,
+          'sp': 17,
+          'p': '2',
+          'n': 7,
+          'pd': '0{,}02',
+          'b1A': '$q_3 = 28$ cm; Maximum 34 cm',
+          'b1B': '$q_3 = 8$ cm; Maximum 34 cm',
+          'b1C': '$q_3 = 28$ cm; Maximum 37 cm',
+          'b1D': '$q_3 = 28$ cm; Maximum 17 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}02^{7}$; rund 114,87 %",
+          'c1B': "$H = H_0 \\cdot 1{,}02^{6}$; rund 112,62 %",
+          'c1C': "$H = H_0 \\cdot 1{,}02 \\cdot 7$; rund 714 %",
+          'c1D': '$H = H_0 + 1{,}02^{7}$; rund 114,87 %',
+        }
+      - {
+          'mn': 20,
+          'q1': 23,
+          'md': 26,
+          'iqr': 6,
+          'sp': 15,
+          'p': '1,2',
+          'n': 14,
+          'pd': '0{,}012',
+          'b1A': '$q_3 = 29$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 29$ cm; Maximum 15 cm',
+          'b1C': '$q_3 = 32$ cm; Maximum 35 cm',
+          'b1D': '$q_3 = 6$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}012^{14}$; rund 118,18 %",
+          'c1B': "$H = H_0 \\cdot 1{,}012 \\cdot 14$; rund 1416,8 %",
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}168)$; rund 116,8 %",
+          'c1D': "$H = H_0 \\cdot 1{,}012^{13}$; rund 116,77 %",
+        }
+      - {
+          'mn': 17,
+          'q1': 20,
+          'md': 24,
+          'iqr': 8,
+          'sp': 17,
+          'p': '1,2',
+          'n': 14,
+          'pd': '0{,}012',
+          'b1A': '$q_3 = 28$ cm; Maximum 34 cm',
+          'b1B': '$q_3 = 8$ cm; Maximum 34 cm',
+          'b1C': '$q_3 = 28$ cm; Maximum 17 cm',
+          'b1D': '$q_3 = 32$ cm; Maximum 34 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}012^{14}$; rund 118,18 %",
+          'c1B': "$H = H_0 \\cdot 1{,}012^{13}$; rund 116,77 %",
+          'c1C': "$H = H_0 \\cdot 1{,}012 \\cdot 14$; rund 1416,8 %",
+          'c1D': '$H = H_0 + 1{,}012^{14}$; rund 118,18 %',
+        }
+      - {
+          'mn': 12,
+          'q1': 16,
+          'md': 19,
+          'iqr': 5,
+          'sp': 14,
+          'p': '0,8',
+          'n': 20,
+          'pd': '0{,}008',
+          'b1A': '$q_3 = 21$ cm; Maximum 26 cm',
+          'b1B': '$q_3 = 24$ cm; Maximum 26 cm',
+          'b1C': '$q_3 = 5$ cm; Maximum 26 cm',
+          'b1D': '$q_3 = 21$ cm; Maximum 14 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}008^{20}$; rund 117,28 %",
+          'c1B': '$H = H_0 + 1{,}008^{20}$; rund 117,28 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}16)$; rund 116 %",
+          'c1D': "$H = H_0 \\cdot 1{,}008 \\cdot 20$; rund 2016 %",
+        }
+      - {
+          'mn': 15,
+          'q1': 18,
+          'md': 22,
+          'iqr': 7,
+          'sp': 18,
+          'p': '2',
+          'n': 7,
+          'pd': '0{,}02',
+          'b1A': '$q_3 = 25$ cm; Maximum 33 cm',
+          'b1B': '$q_3 = 25$ cm; Maximum 36 cm',
+          'b1C': '$q_3 = 29$ cm; Maximum 33 cm',
+          'b1D': '$q_3 = 7$ cm; Maximum 33 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}02^{7}$; rund 114,87 %",
+          'c1B': '$H = H_0 + 1{,}02^{7}$; rund 114,87 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}14)$; rund 114 %",
+          'c1D': "$H = H_0 \\cdot 1{,}02^{6}$; rund 112,62 %",
+        }
+      - {
+          'mn': 15,
+          'q1': 18,
+          'md': 22,
+          'iqr': 7,
+          'sp': 18,
+          'p': '1,5',
+          'n': 30,
+          'pd': '0{,}015',
+          'b1A': '$q_3 = 25$ cm; Maximum 33 cm',
+          'b1B': '$q_3 = 7$ cm; Maximum 33 cm',
+          'b1C': '$q_3 = 29$ cm; Maximum 33 cm',
+          'b1D': '$q_3 = 25$ cm; Maximum 36 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}015^{30}$; rund 156,31 %",
+          'c1B': "$H = H_0 \\cdot 1{,}015^{29}$; rund 154 %",
+          'c1C': '$H = H_0 + 1{,}015^{30}$; rund 156,31 %',
+          'c1D': "$H = H_0 \\cdot 1{,}015 \\cdot 30$; rund 3045 %",
+        }
+      - {
+          'mn': 17,
+          'q1': 20,
+          'md': 24,
+          'iqr': 8,
+          'sp': 17,
+          'p': '1,5',
+          'n': 30,
+          'pd': '0{,}015',
+          'b1A': '$q_3 = 28$ cm; Maximum 34 cm',
+          'b1B': '$q_3 = 28$ cm; Maximum 17 cm',
+          'b1C': '$q_3 = 28$ cm; Maximum 37 cm',
+          'b1D': '$q_3 = 32$ cm; Maximum 34 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}015^{30}$; rund 156,31 %",
+          'c1B': "$H = H_0 \\cdot 1{,}015^{29}$; rund 154 %",
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}45)$; rund 145 %",
+          'c1D': '$H = H_0 + 1{,}015^{30}$; rund 156,31 %',
+        }
+      - {
+          'mn': 12,
+          'q1': 16,
+          'md': 19,
+          'iqr': 5,
+          'sp': 14,
+          'p': '1,5',
+          'n': 30,
+          'pd': '0{,}015',
+          'b1A': '$q_3 = 21$ cm; Maximum 26 cm',
+          'b1B': '$q_3 = 24$ cm; Maximum 26 cm',
+          'b1C': '$q_3 = 21$ cm; Maximum 30 cm',
+          'b1D': '$q_3 = 5$ cm; Maximum 26 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}015^{30}$; rund 156,31 %",
+          'c1B': "$H = H_0 \\cdot (1 + 0{,}45)$; rund 145 %",
+          'c1C': "$H = H_0 \\cdot 1{,}015^{29}$; rund 154 %",
+          'c1D': '$H = H_0 + 1{,}015^{30}$; rund 156,31 %',
+        }
+      - {
+          'mn': 20,
+          'q1': 23,
+          'md': 26,
+          'iqr': 6,
+          'sp': 15,
+          'p': '2',
+          'n': 7,
+          'pd': '0{,}02',
+          'b1A': '$q_3 = 29$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 29$ cm; Maximum 15 cm',
+          'b1C': '$q_3 = 29$ cm; Maximum 38 cm',
+          'b1D': '$q_3 = 6$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}02^{7}$; rund 114,87 %",
+          'c1B': '$H = H_0 + 1{,}02^{7}$; rund 114,87 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}14)$; rund 114 %",
+          'c1D': "$H = H_0 \\cdot 1{,}02^{6}$; rund 112,62 %",
+        }
+      - {
+          'mn': 15,
+          'q1': 18,
+          'md': 22,
+          'iqr': 7,
+          'sp': 18,
+          'p': '0,8',
+          'n': 20,
+          'pd': '0{,}008',
+          'b1A': '$q_3 = 25$ cm; Maximum 33 cm',
+          'b1B': '$q_3 = 29$ cm; Maximum 33 cm',
+          'b1C': '$q_3 = 25$ cm; Maximum 18 cm',
+          'b1D': '$q_3 = 7$ cm; Maximum 33 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}008^{20}$; rund 117,28 %",
+          'c1B': "$H = H_0 \\cdot 1{,}008^{19}$; rund 116,35 %",
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}16)$; rund 116 %",
+          'c1D': "$H = H_0 \\cdot 1{,}008 \\cdot 20$; rund 2016 %",
+        }
+      - {
+          'mn': 12,
+          'q1': 16,
+          'md': 19,
+          'iqr': 5,
+          'sp': 14,
+          'p': '1,2',
+          'n': 14,
+          'pd': '0{,}012',
+          'b1A': '$q_3 = 21$ cm; Maximum 26 cm',
+          'b1B': '$q_3 = 21$ cm; Maximum 30 cm',
+          'b1C': '$q_3 = 24$ cm; Maximum 26 cm',
+          'b1D': '$q_3 = 21$ cm; Maximum 14 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}012^{14}$; rund 118,18 %",
+          'c1B': '$H = H_0 + 1{,}012^{14}$; rund 118,18 %',
+          'c1C': "$H = H_0 \\cdot 1{,}012^{13}$; rund 116,77 %",
+          'c1D': "$H = H_0 \\cdot (1 + 0{,}168)$; rund 116,8 %",
+        }
+      - {
+          'mn': 20,
+          'q1': 23,
+          'md': 26,
+          'iqr': 6,
+          'sp': 15,
+          'p': '0,8',
+          'n': 20,
+          'pd': '0{,}008',
+          'b1A': '$q_3 = 29$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 29$ cm; Maximum 38 cm',
+          'b1C': '$q_3 = 32$ cm; Maximum 35 cm',
+          'b1D': '$q_3 = 6$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}008^{20}$; rund 117,28 %",
+          'c1B': "$H = H_0 \\cdot 1{,}008^{19}$; rund 116,35 %",
+          'c1C': '$H = H_0 + 1{,}008^{20}$; rund 117,28 %',
+          'c1D': "$H = H_0 \\cdot 1{,}008 \\cdot 20$; rund 2016 %",
+        }
+      - {
+          'mn': 19,
+          'q1': 21,
+          'md': 25,
+          'iqr': 6,
+          'sp': 16,
+          'p': '1,2',
+          'n': 14,
+          'pd': '0{,}012',
+          'b1A': '$q_3 = 27$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 31$ cm; Maximum 35 cm',
+          'b1C': '$q_3 = 6$ cm; Maximum 35 cm',
+          'b1D': '$q_3 = 27$ cm; Maximum 16 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}012^{14}$; rund 118,18 %",
+          'c1B': "$H = H_0 \\cdot 1{,}012^{13}$; rund 116,77 %",
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}168)$; rund 116,8 %",
+          'c1D': '$H = H_0 + 1{,}012^{14}$; rund 118,18 %',
+        }
+      - {
+          'mn': 20,
+          'q1': 23,
+          'md': 26,
+          'iqr': 6,
+          'sp': 15,
+          'p': '0,5',
+          'n': 10,
+          'pd': '0{,}005',
+          'b1A': '$q_3 = 29$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 29$ cm; Maximum 38 cm',
+          'b1C': '$q_3 = 32$ cm; Maximum 35 cm',
+          'b1D': '$q_3 = 6$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}005^{10}$; rund 105,11 %",
+          'c1B': "$H = H_0 \\cdot 1{,}005 \\cdot 10$; rund 1005 %",
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}05)$; rund 105 %",
+          'c1D': '$H = H_0 + 1{,}005^{10}$; rund 105,11 %',
+        }
+      - {
+          'mn': 20,
+          'q1': 23,
+          'md': 26,
+          'iqr': 6,
+          'sp': 15,
+          'p': '1,5',
+          'n': 30,
+          'pd': '0{,}015',
+          'b1A': '$q_3 = 29$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 29$ cm; Maximum 15 cm',
+          'b1C': '$q_3 = 6$ cm; Maximum 35 cm',
+          'b1D': '$q_3 = 32$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}015^{30}$; rund 156,31 %",
+          'c1B': '$H = H_0 + 1{,}015^{30}$; rund 156,31 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}45)$; rund 145 %",
+          'c1D': "$H = H_0 \\cdot 1{,}015^{29}$; rund 154 %",
+        }
+      - {
+          'mn': 17,
+          'q1': 20,
+          'md': 24,
+          'iqr': 8,
+          'sp': 17,
+          'p': '0,5',
+          'n': 10,
+          'pd': '0{,}005',
+          'b1A': '$q_3 = 28$ cm; Maximum 34 cm',
+          'b1B': '$q_3 = 28$ cm; Maximum 17 cm',
+          'b1C': '$q_3 = 8$ cm; Maximum 34 cm',
+          'b1D': '$q_3 = 28$ cm; Maximum 37 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}005^{10}$; rund 105,11 %",
+          'c1B': '$H = H_0 + 1{,}005^{10}$; rund 105,11 %',
+          'c1C': "$H = H_0 \\cdot 1{,}005 \\cdot 10$; rund 1005 %",
+          'c1D': "$H = H_0 \\cdot (1 + 0{,}05)$; rund 105 %",
+        }
+      - {
+          'mn': 19,
+          'q1': 21,
+          'md': 25,
+          'iqr': 6,
+          'sp': 16,
+          'p': '1,5',
+          'n': 30,
+          'pd': '0{,}015',
+          'b1A': '$q_3 = 27$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 27$ cm; Maximum 16 cm',
+          'b1C': '$q_3 = 27$ cm; Maximum 37 cm',
+          'b1D': '$q_3 = 31$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}015^{30}$; rund 156,31 %",
+          'c1B': "$H = H_0 \\cdot (1 + 0{,}45)$; rund 145 %",
+          'c1C': "$H = H_0 \\cdot 1{,}015^{29}$; rund 154 %",
+          'c1D': "$H = H_0 \\cdot 1{,}015 \\cdot 30$; rund 3045 %",
+        }
+      - {
+          'mn': 17,
+          'q1': 20,
+          'md': 24,
+          'iqr': 8,
+          'sp': 17,
+          'p': '0,8',
+          'n': 20,
+          'pd': '0{,}008',
+          'b1A': '$q_3 = 28$ cm; Maximum 34 cm',
+          'b1B': '$q_3 = 8$ cm; Maximum 34 cm',
+          'b1C': '$q_3 = 32$ cm; Maximum 34 cm',
+          'b1D': '$q_3 = 28$ cm; Maximum 37 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}008^{20}$; rund 117,28 %",
+          'c1B': "$H = H_0 \\cdot 1{,}008^{19}$; rund 116,35 %",
+          'c1C': "$H = H_0 \\cdot 1{,}008 \\cdot 20$; rund 2016 %",
+          'c1D': '$H = H_0 + 1{,}008^{20}$; rund 117,28 %',
+        }
+      - {
+          'mn': 12,
+          'q1': 16,
+          'md': 19,
+          'iqr': 5,
+          'sp': 14,
+          'p': '0,5',
+          'n': 10,
+          'pd': '0{,}005',
+          'b1A': '$q_3 = 21$ cm; Maximum 26 cm',
+          'b1B': '$q_3 = 21$ cm; Maximum 14 cm',
+          'b1C': '$q_3 = 24$ cm; Maximum 26 cm',
+          'b1D': '$q_3 = 21$ cm; Maximum 30 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}005^{10}$; rund 105,11 %",
+          'c1B': "$H = H_0 \\cdot 1{,}005 \\cdot 10$; rund 1005 %",
+          'c1C': "$H = H_0 \\cdot 1{,}005^{9}$; rund 104,59 %",
+          'c1D': "$H = H_0 \\cdot (1 + 0{,}05)$; rund 105 %",
+        }
+      - {
+          'mn': 19,
+          'q1': 21,
+          'md': 25,
+          'iqr': 6,
+          'sp': 16,
+          'p': '0,5',
+          'n': 10,
+          'pd': '0{,}005',
+          'b1A': '$q_3 = 27$ cm; Maximum 35 cm',
+          'b1B': '$q_3 = 27$ cm; Maximum 16 cm',
+          'b1C': '$q_3 = 27$ cm; Maximum 37 cm',
+          'b1D': '$q_3 = 31$ cm; Maximum 35 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}005^{10}$; rund 105,11 %",
+          'c1B': "$H = H_0 \\cdot 1{,}005 \\cdot 10$; rund 1005 %",
+          'c1C': "$H = H_0 \\cdot 1{,}005^{9}$; rund 104,59 %",
+          'c1D': "$H = H_0 \\cdot (1 + 0{,}05)$; rund 105 %",
+        }
+      - {
+          'mn': 12,
+          'q1': 16,
+          'md': 19,
+          'iqr': 5,
+          'sp': 14,
+          'p': '2',
+          'n': 7,
+          'pd': '0{,}02',
+          'b1A': '$q_3 = 21$ cm; Maximum 26 cm',
+          'b1B': '$q_3 = 24$ cm; Maximum 26 cm',
+          'b1C': '$q_3 = 21$ cm; Maximum 30 cm',
+          'b1D': '$q_3 = 5$ cm; Maximum 26 cm',
+          'c1A': "$H = H_0 \\cdot 1{,}02^{7}$; rund 114,87 %",
+          'c1B': '$H = H_0 + 1{,}02^{7}$; rund 114,87 %',
+          'c1C': "$H = H_0 \\cdot (1 + 0{,}14)$; rund 114 %",
+          'c1D': "$H = H_0 \\cdot 1{,}02^{6}$; rund 112,62 %",
+        }
+context: |-
+  Das Wachstum von Pflanzen wird beobachtet.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A5 5.2
+    prompt: |-
+      Für die Höhen gedüngter Pflanzen gilt: Minimum [[o.mn]] cm, 1. Quartil [[o.q1]] cm, Median [[o.md]] cm, Interquartilsabstand [[o.iqr]] cm, Spannweite [[o.sp]] cm. Wie groß sind das 3. Quartil und das Maximum?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$q_3 = q_1 + $ IQR; Maximum = Minimum + Spannweite.'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - A3 3.5
+    prompt: |-
+      Eine Pflanze hat zu Beobachtungsbeginn die Höhe $H_0$ und wächst um [[o.p]] % pro Tag (bezogen auf den Vortag). Welche Formel gibt die Höhe $H$ nach [[o.n]] Tagen an, und auf wie viel Prozent von $H_0$ ist sie dann gewachsen?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Wachstumsfaktor pro Tag: $1 + [[o.pd]]$.'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP, HAK, HTL, HUM), Herbsttermin 2020, Aufgabe 5 „Pfl anzenwachstum“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
