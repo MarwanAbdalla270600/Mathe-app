@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 416, übernommen 846
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 413, übernommen 849
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 67         | 0        | 0            | 134   |
+| BHS    | A    | 201    | 70         | 0        | 0            | 131   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -781,7 +781,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold
 - [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm → `am-bhs-a-stadtturm-doppelter-hoehenwinkel-schatten-glasverkleidung`
 - [ ] Teil A · BAFEP 6 · Lernen
-- [ ] Teil A · HAK 6 · Kredit für einen Wohnungskauf
+- [x] Teil A · HAK 6 · Kredit für einen Wohnungskauf → `am-bhs-a-wohnungskredit-monatszins-effektivzins-laufzeit`
 - [x] Teil A · HTL 6 · Schadstoffausbreitung → `am-bhs-a-schadstoffausbreitung-mittelwert-median-streubereich`
 - [ ] Teil A · BAFEP 7 · Brettspiele
 - [x] Teil A · HAK 7 · E-Reader → `am-bhs-a-e-reader-exponentielle-darstellungen-verdopplung-logistisch`
@@ -791,7 +791,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · HAK 8 · Papierproduzent → `am-bhs-a-papierproduzent-bogenelastizitaet-punktelastizitaet-gewinnmaximum`
 - [x] Teil A · HTL 8 · Rohrleitungen → `am-bhs-a-rohrleitungen-sinussatz-stumpfer-winkel-lineare-interpolation`
 - [x] Teil A · HTL 8 · Thermistor → `am-bhs-a-thermistor-monotonie-tangente-relativer-fehler`
-- [ ] Teil A · BAFEP 9 · Flächeninhalt eines Parallelogramms
+- [x] Teil A · BAFEP 9 · Flächeninhalt eines Parallelogramms → `am-bhs-a-parallelogramm-flaecheninhalt-sinus-diagonale-cosinussatz`
 
 ## BHS – Haupttermin 2014
 
@@ -799,7 +799,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · HAK 2 · Ein Hotel muss zusätzlich zur „normalen“ Treppe eine Rampe für Rollstü → `am-bhs-a-rollstuhlrampe-steigung-prozent-winkel-binomial`
 - [x] Teil A · HAK 3 · Der Body-Mass-Index (BMI) ist eine Maßzahl für die Bewertung der Masse → `am-bhs-a-body-mass-index-formel-prozent-indirekte-proportionalitaet`
 - [x] Teil A · HAK 4 · In den USA gibt es eine Grillenart, die ihre Zirp-Rate abhängig von de → `am-bhs-a-thermometergrille-lineares-modell-steigung-umkehrung`
-- [ ] Teil A · HAK 5 · Bei einem Zwischenfall in einem Kernkraftwerk wurden in der näheren Um
+- [x] Teil A · HAK 5 · Bei einem Zwischenfall in einem Kernkraftwerk wurden in der näheren Um → `am-bhs-a-kernkraftwerk-dosisleistung-gleichungssystem-gesamtdosis`
 - [x] Teil B · HAK 6 · Die Marketingabteilung einer Handelskette möchte wissen, ob ihre Werbe → `am-bhs-b-marketingausgaben-umsatz-korrelation-regression`
 - [x] Teil B · HAK 7 · a) In der Marketingabteilung eines Zahnpastaproduzenten stellt man fes → `am-bhs-b-zahnpasta-bogenelastizitaet-quadratische-preisfunktion`
 - [x] Teil B · HAK 8 · Ein Unternehmen will einen Lieferwagen anschaffen. → `am-bhs-b-lieferwagen-zahlungsstroeme-kapitalwert-mirr`
