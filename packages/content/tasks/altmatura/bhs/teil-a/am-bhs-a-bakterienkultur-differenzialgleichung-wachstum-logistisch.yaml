@@ -1,0 +1,904 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-bakterienkultur-differenzialgleichung-wachstum-logistisch
+version: 1
+status: review
+title: 'Bakterienkultur: exponentielles Wachstum aus der Differenzialgleichung und logistisches Wachstum'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 30
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2015-pt1
+  - teil a
+  - differenzialgleichung
+  - exponentialfunktion
+  - logistisches-wachstum
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Beschränktes und logistisches Wachstum
+parameters:
+  o:
+    pick:
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 5,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 750 \\cdot e^{0{,}02708 t}$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 50 + 0{,}01354 t^2$",
+          'a1D': "$N' = k$; $N(t) = 50 + 7 t$",
+          'a2A': 'rund 168.750 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 57 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 2.150 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 168.750 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für alle $B > 0$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 800$; am größten bei $B = 800$',
+          'c1D': 'für $B > 800$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 2,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k$; $N(t) = 60 + 7 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}125 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a2A': 'rund 900 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 900 Bakterien; die Anzahl wächst langsamer.',
+          'a2C': 'rund 63 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 900 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1D': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 5,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a1C': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a2A': 'rund 156.250 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 156.250 Bakterien; die Anzahl wächst langsamer.',
+          'a2C': 'rund 91 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 2.840 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': "für $0 < B < 1\\,500$; am größten bei $B = 1\\,500$",
+          'c1C': 'für alle $B > 0$; am größten bei $B = 750$',
+          'c1D': "für $B > 1\\,500$; am größten bei $B = 750$",
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 5,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a1C': "$N' = k$; $N(t) = 30 + 5{,}62 t$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a2A': 'rund 983.040 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.718 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 983.040 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 983.040 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $B > 800$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 800$; am größten bei $B = 800$',
+          'c1D': 'für $0 < B < 400$; am größten bei $B = 200$',
+        }
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 3,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k$; $N(t) = 50 + 7 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}15 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 750 \\cdot e^{0{,}02708 t}$",
+          'a2A': 'rund 6.545 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 54 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 6.545 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 6.545 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für alle $B > 0$; am größten bei $B = 400$',
+          'c1C': 'für $B > 800$; am größten bei $B = 400$',
+          'c1D': 'für $0 < B < 400$; am größten bei $B = 200$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 4,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 1000 \\cdot e^{0{,}02526 t}$",
+          'a2A': 'rund 34.330 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 89 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 2.288 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 34.330 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1D': 'für alle $B > 0$; am größten bei $B = 500$',
+        }
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 5,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 50 + 0{,}01354 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 750 \\cdot e^{0{,}02708 t}$",
+          'a1D': "$N' = k$; $N(t) = 50 + 7 t$",
+          'a2A': 'rund 168.750 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 2.150 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 168.750 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 168.750 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1C': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+          'c1D': 'für alle $B > 0$; am größten bei $B = 500$',
+        }
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 2,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}15 t}$",
+          'a1C': "$N' = k$; $N(t) = 50 + 7 t$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 50 + 0{,}01354 t^2$",
+          'a2A': 'rund 1.289 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.289 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 53 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 890 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 500$',
+          'c1C': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 3,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k$; $N(t) = 30 + 5{,}62 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a2A': 'rund 15.360 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 33 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 1.042 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 15.360 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+          'c1D': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 5,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k$; $N(t) = 60 + 7 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 60 + 0{,}01128 t^2$",
+          'a2A': 'rund 52.285 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 67 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 52.285 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 52.285 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 750$',
+          'c1C': "für $B > 1\\,500$; am größten bei $B = 750$",
+          'c1D': 'für $0 < B < 750$; am größten bei $B = 375$',
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 5,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a1D': "$N' = k$; $N(t) = 30 + 5{,}62 t$",
+          'a2A': 'rund 983.040 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 983.040 Bakterien; die Anzahl wächst langsamer.',
+          'a2C': 'rund 36 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 983.040 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': "für $B > 1\\,000$; am größten bei $B = 500$",
+          'c1D': 'für alle $B > 0$; am größten bei $B = 500$',
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 2,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 40 + 0{,}01504 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}16667 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 600 \\cdot e^{0{,}03009 t}$",
+          'a2A': 'rund 1.480 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 787 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 42 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 1.480 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1C': 'für alle $B > 0$; am größten bei $B = 400$',
+          'c1D': 'für $B > 800$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 3,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 1000 \\cdot e^{0{,}02526 t}$",
+          'a1C': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a2A': 'rund 7.543 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 7.543 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 86 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 1.736 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1C': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1D': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+        }
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 4,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 50 + 0{,}01354 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}15 t}$",
+          'a1D': "$N' = k$; $N(t) = 50 + 7 t$",
+          'a2A': 'rund 33.234 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.730 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 33.234 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 33.234 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 750$',
+          'c1C': "für $B > 1\\,500$; am größten bei $B = 750$",
+          'c1D': 'für $0 < B < 750$; am größten bei $B = 375$',
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 3,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}125 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 60 + 0{,}01128 t^2$",
+          'a2A': 'rund 3.486 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 3.486 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 64 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 1.320 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1C': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1D': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 5,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 40 + 0{,}01504 t^2$",
+          'a1C': "$N' = k$; $N(t) = 40 + 6{,}22 t$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 600 \\cdot e^{0{,}03009 t}$",
+          'a2A': 'rund 332.939 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 332.939 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 332.939 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 46 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1C': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 4,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 60 + 0{,}01128 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}125 t}$",
+          'a2A': 'rund 13.500 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 66 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 1.740 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 13.500 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 2,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k$; $N(t) = 30 + 5{,}62 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 30 + 0{,}01733 t^2$",
+          'a2A': 'rund 1.920 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.920 Bakterien; die Anzahl wächst langsamer.',
+          'a2C': 'rund 32 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 1.920 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1C': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 2,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k$; $N(t) = 60 + 7 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}125 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a2A': 'rund 900 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 63 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 900 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 900 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 500$',
+          'c1C': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 3,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 30 + 0{,}01733 t^2$",
+          'a1D': "$N' = k$; $N(t) = 30 + 5{,}62 t$",
+          'a2A': 'rund 15.360 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.042 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 15.360 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 33 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $B > 800$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1D': 'für $0 < B < 800$; am größten bei $B = 800$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 5,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a2A': 'rund 156.250 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 156.250 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 2.840 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 91 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1C': 'für $0 < B < 800$; am größten bei $B = 800$',
+          'c1D': 'für alle $B > 0$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 4,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 600 \\cdot e^{0{,}03009 t}$",
+          'a1C': "$N' = k$; $N(t) = 40 + 6{,}22 t$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}16667 t}$",
+          'a2A': 'rund 54.740 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.533 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 54.740 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 45 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1C': 'für alle $B > 0$; am größten bei $B = 500$',
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+        }
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 3,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 50 + 0{,}01354 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}15 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 750 \\cdot e^{0{,}02708 t}$",
+          'a2A': 'rund 6.545 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 6.545 Bakterien; die Anzahl wächst langsamer.',
+          'a2C': 'rund 6.545 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 54 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1D': 'für alle $B > 0$; am größten bei $B = 500$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 2,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a2A': 'rund 1.657 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 84 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 1.657 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 1.184 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 750$',
+          'c1C': "für $B > 1\\,500$; am größten bei $B = 750$",
+          'c1D': 'für $0 < B < 750$; am größten bei $B = 375$',
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 2,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 60 + 0{,}01128 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a1D': "$N' = k$; $N(t) = 60 + 7 t$",
+          'a2A': 'rund 900 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 900 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 63 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 900 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1C': 'für $0 < B < 800$; am größten bei $B = 800$',
+          'c1D': 'für $B > 800$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 2,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 30 + 0{,}01733 t^2$",
+          'a2A': 'rund 1.920 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.920 Bakterien; die Anzahl wächst langsamer.',
+          'a2C': 'rund 1.920 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 705 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 750$',
+          'c1C': "für $0 < B < 1\\,500$; am größten bei $B = 1\\,500$",
+          'c1D': 'für $0 < B < 750$; am größten bei $B = 375$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 5,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 1000 \\cdot e^{0{,}02526 t}$",
+          'a1D': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a2A': 'rund 156.250 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 91 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 156.250 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 2.840 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+          'c1C': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1D': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 4,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 1000 \\cdot e^{0{,}02526 t}$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a1D': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a2A': 'rund 34.330 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 2.288 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 34.330 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 89 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $0 < B < 2\\,000$; am größten bei $B = 2\\,000$",
+          'c1C': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1D': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 3,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k$; $N(t) = 40 + 6{,}22 t$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 600 \\cdot e^{0{,}03009 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 40 + 0{,}01504 t^2$",
+          'a2A': 'rund 9.000 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 44 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 9.000 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 1.160 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $B > 800$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1D': 'für $0 < B < 800$; am größten bei $B = 800$',
+        }
+      - {
+          'N0': 50,
+          't1': 100,
+          'N1': 750,
+          'h': 4,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}02708 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 50 \\cdot e^{0{,}15 t}$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 50 + 0{,}01354 t^2$",
+          'a1D': "$N' = k$; $N(t) = 50 + 7 t$",
+          'a2A': 'rund 33.234 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.730 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 33.234 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 56 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $B > 800$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1D': 'für alle $B > 0$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 3,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a1C': "$N' = k \\cdot t$; $N(t) = 30 + 0{,}01733 t^2$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a2A': 'rund 15.360 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 33 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 15.360 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 15.360 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': 'für $0 < B < 750$; am größten bei $B = 375$',
+          'c1C': "für $0 < B < 1\\,500$; am größten bei $B = 1\\,500$",
+          'c1D': 'für alle $B > 0$; am größten bei $B = 750$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 2,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 1000 \\cdot e^{0{,}02526 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a2A': 'rund 1.657 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.184 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 1.657 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 84 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $B > 800$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1D': 'für alle $B > 0$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 4,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a1D': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a2A': 'rund 34.330 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 2.288 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 34.330 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 89 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': "für $0 < B < 1\\,500$; am größten bei $B = 1\\,500$",
+          'c1C': "für $B > 1\\,500$; am größten bei $B = 750$",
+          'c1D': 'für $0 < B < 750$; am größten bei $B = 375$',
+        }
+      - {
+          'N0': 30,
+          't1': 80,
+          'N1': 480,
+          'h': 5,
+          'kl': "4{,}1 \\cdot 10^{-5}",
+          'G': "2\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}03466 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 30 + 0{,}01733 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 30 \\cdot e^{0{,}2 t}$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 480 \\cdot e^{0{,}03466 t}$",
+          'a2A': 'rund 983.040 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.718 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 983.040 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 36 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1B': "für $B > 2\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': "für alle $B > 0$; am größten bei $B = 1\\,000$",
+          'c1D': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 5,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 600 \\cdot e^{0{,}03009 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}16667 t}$",
+          'a1D': "$N' = k$; $N(t) = 40 + 6{,}22 t$",
+          'a2A': 'rund 332.939 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.907 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 46 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 332.939 Bakterien; nur der Anfangsbestand wird größer.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': 'für $0 < B < 500$; am größten bei $B = 250$',
+          'c1C': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+          'c1D': "für $B > 1\\,000$; am größten bei $B = 500$",
+        }
+      - {
+          'N0': 80,
+          't1': 100,
+          'N1': 1000,
+          'h': 4,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}02526 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 80 \\cdot e^{0{,}125 t}$",
+          'a1C': "$N' = k$; $N(t) = 80 + 9{,}2 t$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 80 + 0{,}01263 t^2$",
+          'a2A': 'rund 34.330 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 2.288 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 34.330 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2D': 'rund 34.330 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $0 < B < 800$; am größten bei $B = 800$',
+          'c1C': 'für alle $B > 0$; am größten bei $B = 400$',
+          'c1D': 'für $B > 800$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 3,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}125 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 60 + 0{,}01128 t^2$",
+          'a2A': 'rund 3.486 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 3.486 Bakterien; nur der Anfangsbestand wird größer.',
+          'a2C': 'rund 3.486 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 64 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für $B > 800$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 400$; am größten bei $B = 200$',
+          'c1D': 'für alle $B > 0$; am größten bei $B = 400$',
+        }
+      - {
+          'N0': 60,
+          't1': 120,
+          'N1': 900,
+          'h': 5,
+          'kl': "8{,}35 \\cdot 10^{-5}",
+          'G': "1\\,000",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}02257 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 60 \\cdot e^{0{,}125 t}$",
+          'a1C': "$N' = k$; $N(t) = 60 + 7 t$",
+          'a1D': "$N' = k \\cdot N$; $N(t) = 900 \\cdot e^{0{,}02257 t}$",
+          'a2A': 'rund 52.285 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 67 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 52.285 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 2.160 Bakterien; die Anzahl wächst schneller.',
+          'c1A': "für $0 < B < 1\\,000$; am größten bei $B = 500$",
+          'c1B': "für $0 < B < 1\\,000$; am größten bei $B = 1\\,000$",
+          'c1C': "für $B > 1\\,000$; am größten bei $B = 500$",
+          'c1D': 'für $0 < B < 500$; am größten bei $B = 250$',
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 3,
+          'kl': "6{,}2 \\cdot 10^{-5}",
+          'G': "1\\,500",
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}16667 t}$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 600 \\cdot e^{0{,}03009 t}$",
+          'a1D': "$N' = k \\cdot t$; $N(t) = 40 + 0{,}01504 t^2$",
+          'a2A': 'rund 9.000 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 44 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 1.160 Bakterien; die Anzahl wächst schneller.',
+          'a2D': 'rund 9.000 Bakterien; die Anzahl wächst langsamer.',
+          'c1A': "für $0 < B < 1\\,500$; am größten bei $B = 750$",
+          'c1B': 'für alle $B > 0$; am größten bei $B = 750$',
+          'c1C': "für $0 < B < 1\\,500$; am größten bei $B = 1\\,500$",
+          'c1D': "für $B > 1\\,500$; am größten bei $B = 750$",
+        }
+      - {
+          'N0': 40,
+          't1': 90,
+          'N1': 600,
+          'h': 5,
+          'kl': "1{,}2 \\cdot 10^{-4}",
+          'G': '800',
+          'a1A': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}03009 t}$",
+          'a1B': "$N' = k \\cdot t$; $N(t) = 40 + 0{,}01504 t^2$",
+          'a1C': "$N' = k \\cdot N$; $N(t) = 40 \\cdot e^{0{,}16667 t}$",
+          'a1D': "$N' = k$; $N(t) = 40 + 6{,}22 t$",
+          'a2A': 'rund 332.939 Bakterien; die Anzahl wächst schneller.',
+          'a2B': 'rund 1.907 Bakterien; die Anzahl wächst schneller.',
+          'a2C': 'rund 332.939 Bakterien; die Anzahl wächst langsamer.',
+          'a2D': 'rund 46 Bakterien; die Anzahl wächst schneller.',
+          'c1A': 'für $0 < B < 800$; am größten bei $B = 400$',
+          'c1B': 'für alle $B > 0$; am größten bei $B = 400$',
+          'c1C': 'für $0 < B < 800$; am größten bei $B = 800$',
+          'c1D': 'für $0 < B < 400$; am größten bei $B = 200$',
+        }
+context: |-
+  Eine Bakterienkultur mit [[o.N0]] Bakterien wird zum Zeitpunkt $t = 0$ angelegt. Nach [[o.t1]] Minuten werden [[o.N1]] Bakterien gezählt. Die Änderungsrate $N'(t)$ ist proportional zu $N(t)$ ($t$ in Minuten).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - A3 3.5
+    prompt: |-
+      Welche Differenzialgleichung beschreibt das Wachstum, und wie lautet ihre Lösung mit den gegebenen Daten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Trennen der Variablen liefert $N(t) = N_0 \cdot e^{k t}$; $k$ aus dem zweiten Messwert.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - A3 3.5
+    prompt: |-
+      Wie viele Bakterien sind nach [[o.h]] Stunden vorhanden, und wie ändert sich das Wachstum bei größerer Wachstumsrate $k$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Stunden in Minuten umrechnen.'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - A3 3.5
+    prompt: |-
+      Eine andere Kultur wird durch $\frac{\mathrm{d}B}{\mathrm{d}t} = [[o.kl]] \cdot B \cdot ([[o.G]] - B)$ mit $B > 0$ beschrieben. Für welche Werte von $B$ nimmt die Bakterienanzahl zu, und bei welcher Anzahl ist das Wachstum am größten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Vorzeichen der rechten Seite untersuchen; das Produkt $B \cdot (G - B)$ ist bei $B = \frac{G}{2}$ maximal.'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2015, Aufgabe 7 „Bakterienkultur“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

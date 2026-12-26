@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 413, übernommen 849
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 408, übernommen 854
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 70         | 0        | 0            | 131   |
+| BHS    | A    | 201    | 75         | 0        | 0            | 126   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -707,7 +707,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Brennofen
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Baseball
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Riesen-Pizza
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Riesen-Pizza → `am-bhs-a-riesenpizza-flaeche-skalierung-preisminimum-normalverteilung`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Teilchenbeschleuniger → `am-bhs-a-teilchenbeschleuniger-formel-binomial-massstab`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Marathon → `am-bhs-a-marathon-pace-wartezeit-geschwindigkeit-integral`
 - [ ] Teil B · BAFEP 6 · Lieblingsspielformen
@@ -758,7 +758,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Vergnügungspark
 - [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Luftdruck – Höhenformel → `am-bhs-a-luftdruck-hoehenformel-halbwertshoehe-lineare-modelle`
 - [x] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken → `am-bhs-a-rucksaecke-unabhaengige-fehler-gegenereignis-binomial`
-- [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis
+- [x] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis → `am-bhs-a-tennis-boxplot-quartile-aufschlag-netzhoehe`
 - [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage → `am-bhs-a-solaranlage-polynom-maximum-parameter-energie-integral`
 - [x] Teil B · BAFEP 6 · Segeln → `am-bhs-b-segeln-cosinussatz-skalarprodukt-vortriebskraft`
 - [x] Teil B · HAK 6 · Leihwagen → `am-bhs-b-leihwagen-vierfeldertafel-normalverteilung`
@@ -775,8 +775,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2015
 
-- [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Farbenfrohe Gummibären
-- [ ] Teil A · BAFEP 2/HAK 2/HTL 2 · Ganzkörperhyperthermie
+- [x] Teil A · BAFEP 1/HAK 1/HTL 1 · Farbenfrohe Gummibären → `am-bhs-a-gummibaeren-mittelwert-anteil-aussortieren`
+- [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Ganzkörperhyperthermie → `am-bhs-a-hyperthermie-zeitpunkt-temperatur-wendepunkt-mittelwert`
 - [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Halbwertszeit des Wissens
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold
 - [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm → `am-bhs-a-stadtturm-doppelter-hoehenwinkel-schatten-glasverkleidung`
@@ -786,7 +786,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 7 · Brettspiele
 - [x] Teil A · HAK 7 · E-Reader → `am-bhs-a-e-reader-exponentielle-darstellungen-verdopplung-logistisch`
 - [x] Teil A · HTL 7 · Kransteuerung → `am-bhs-a-kransteuerung-polynom-bedingungen-bremsweg-bremsverzoegerung`
-- [ ] Teil A · HTL 7 · Bakterienkultur
+- [x] Teil A · HTL 7 · Bakterienkultur → `am-bhs-a-bakterienkultur-differenzialgleichung-wachstum-logistisch`
 - [x] Teil A · BAFEP 8 · Füllstandmessung → `am-bhs-a-fuellstandmessung-zylinder-radius-fuellgraph`
 - [x] Teil A · HAK 8 · Papierproduzent → `am-bhs-a-papierproduzent-bogenelastizitaet-punktelastizitaet-gewinnmaximum`
 - [x] Teil A · HTL 8 · Rohrleitungen → `am-bhs-a-rohrleitungen-sinussatz-stumpfer-winkel-lineare-interpolation`
