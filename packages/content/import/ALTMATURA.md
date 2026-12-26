@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 99, grafikgebunden 38, im-srdp-pool 353, offen 504, übernommen 759
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 497, übernommen 765
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 133        | 46       | 1            | 303   |
+| BHS    | B    | 485    | 139        | 47       | 1            | 296   |
 
 ## BHS – Herbsttermin 2026
 
@@ -648,9 +648,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 8 · Grenzkosten und Grenzerlös → `am-bhs-b-grenzkosten-grenzerloes-flaeche`
 - [x] Teil B · HTL 8 · Bügeleisen → `am-bhs-b-buegeleisen-kosten-erloes-gewinn`
 - [x] Teil B · HTL 8 · Bewegte elektrische Ladungen → `am-bhs-b-elektrische-ladungen-matrix-zeiger`
-- [ ] Teil B · BAFEP 9 · Buntes Spielzeug
+- [x] Teil B · BAFEP 9 · Buntes Spielzeug → `am-bhs-b-buntes-spielzeug-unabhaengige-ereignisse-median-mittelwert`
 - [=] Teil B · HAK 9 · Pensionsvorsorge → `am-bhs-b-pensionsvorsorge-rente-zinssatz`
-- [ ] Teil B · HUM 9 · Buntes Spielzeug
+- [=] Teil B · HUM 9 · Buntes Spielzeug → `am-bhs-b-buntes-spielzeug-unabhaengige-ereignisse-median-mittelwert`
 - [x] Teil B · HTL 9 · Sport und Gesundheit → `am-bhs-b-sport-gesundheit-golf-slackline`
 - [ ] Teil B · BAFEP 10 · Deiche an der Nordseeküste
 - [x] Teil B · HUM 10 · Pensionsvorsorge → `am-bhs-b-pensionsvorsorge-rente-zinssatz`
@@ -668,7 +668,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HAK 6 · Spam → `am-bhs-b-spam-exponentialmodell-vierfeldertafel`
 - [x] Teil B · HUM 6 · Catering → `am-bhs-b-catering-lineare-optimierung`
 - [x] Teil B · HTL 6 · Bodenunebenheiten → `am-bhs-b-bodenunebenheiten-polynom-tangente`
-- [ ] Teil B · BAFEP 7 · Straßenbau
+- [x] Teil B · BAFEP 7 · Straßenbau → `am-bhs-b-strassenbau-polynom-3-grades-vektor-dreieck`
 - [x] Teil B · HAK 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-grenzkosten-elastizitaet-gewinn`
 - [x] Teil B · HUM 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-kosten-gewinn`
 - [ ] Teil B · HTL 7 · Weinbau
@@ -696,7 +696,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 7 · Fruchtsäfte → `am-bhs-b-fruchtsaefte-lineare-optimierung`
 - [x] Teil B · HTL 7 · Seile → `am-bhs-b-seile-kettenlinie-kraefte`
 - [x] Teil B · HTL 7 · Widerstände → `am-bhs-b-widerstaende-normalverteilung-komplex`
-- [ ] Teil B · BAFEP 8 · Silvesterlauf
+- [x] Teil B · BAFEP 8 · Silvesterlauf → `am-bhs-b-silvesterlauf-vektoren-normal-boxplot`
 - [=] Teil B · HAK 8 · Kunst und Kaffee → `am-bhs-b-kunst-und-kaffee-erloes-gewinn`
 - [x] Teil B · HUM 8 · Kunst und Kaffee → `am-bhs-b-kunst-und-kaffee-erloes-gewinn`
 - [x] Teil B · HTL 8 · Snowboard → `am-bhs-b-snowboard-polynom-gewinn`
@@ -745,7 +745,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 8 · Renovierungskredit → `am-bhs-b-renovierungskredit-raten-zinssatz`
 - [x] Teil B · HTL 8 · LKW-Test → `am-bhs-b-lkw-test-geschwindigkeit-weg`
 - [s] Teil B · HTL 8 · Atemvolumen (srdp-bhs-a-atemvolumen-sinus-parameter, srdp-bhs-a-atemvolumen-quadratische-ausgleichsfunktion)
-- [ ] Teil B · BAFEP 9 · Brieftauben
+- [x] Teil B · BAFEP 9 · Brieftauben → `am-bhs-b-brieftauben-vektoren-betrag-einheitsvektor`
 - [x] Teil B · HAK 9 · Staatseinnahmen und -ausgaben → `am-bhs-b-staatsausgaben-regression-geometrisches-mittel`
 - [x] Teil B · HUM 9 · Gürtelproduktion → `am-bhs-b-guertelproduktion-lineare-optimierung`
 - [x] Teil B · HTL 9 · Abbau von Arzneimitteln → `am-bhs-b-arzneimittel-abbau-modelle`
@@ -760,11 +760,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken
 - [ ] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis
 - [ ] Teil A · BAFEP 5/HAK 5/HTL 5 · Leistung einer Solaranlage
-- [ ] Teil B · BAFEP 6 · Segeln
+- [x] Teil B · BAFEP 6 · Segeln → `am-bhs-b-segeln-cosinussatz-skalarprodukt-vortriebskraft`
 - [x] Teil B · HAK 6 · Leihwagen → `am-bhs-b-leihwagen-vierfeldertafel-normalverteilung`
 - [x] Teil B · HTL 6 · Stromversorgung einer Baustelle → `am-bhs-b-stromleitung-parabel-seilkraft`
 - [ ] Teil B · HTL 6 · Riesenräder
-- [ ] Teil B · BAFEP 7 · Schwangerschaft
+- [x] Teil B · BAFEP 7 · Schwangerschaft → `am-bhs-b-schwangerschaft-regression-logistisches-wachstum`
 - [x] Teil B · HAK 7 · Kosten → `am-bhs-b-kosten-kubisch-betriebsoptimum-kostenkehre`
 - [x] Teil B · HTL 7 · Länge eines Werkstücks → `am-bhs-b-werkstueck-laenge-ausschuss`
 - [ ] Teil B · BAFEP 8 · Minigolf
