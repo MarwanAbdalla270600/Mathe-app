@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 59, grafikgebunden 14, im-srdp-pool 310, offen 705, übernommen 665
+**Gesamt:** 1753 Einträge – dublette 63, grafikgebunden 15, im-srdp-pool 315, offen 681, übernommen 679
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 407        | 18       | 284          | 192   |
+| AHS    | 1    | 912    | 421        | 22       | 289          | 168   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1736,30 +1736,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2016
 
-- [ ] Teil 1 · T1 1 · Eigenschaften von Zahlen
-- [ ] Teil 1 · T1 2 · Gleichungssystem
-- [ ] Teil 1 · T1 3 · Vektoren
-- [ ] Teil 1 · T1 4 · Geradengleichung
-- [ ] Teil 1 · T1 5 · Aufwölbung des Bodensees
-- [ ] Teil 1 · T1 6 · Winkel bestimmen
-- [ ] Teil 1 · T1 7 · Daten aus einem Diagramm ablesen
-- [ ] Teil 1 · T1 8 · Graphen und Funktionstypen
-- [ ] Teil 1 · T1 9 · Funktionsgleichung einer linearen Funktion
-- [ ] Teil 1 · T1 10 · Polynomfunktion vom Grad n
-- [ ] Teil 1 · T1 11 · Bienenbestand
-- [ ] Teil 1 · T1 12 · Periodische Funktion
-- [ ] Teil 1 · T1 13 · Aktienkurs
-- [ ] Teil 1 · T1 14 · Ableitungsregeln
-- [ ] Teil 1 · T1 15 · Graphen von Ableitungsfunktionen
-- [ ] Teil 1 · T1 16 · Differenzierbare Funktion
-- [ ] Teil 1 · T1 17 · Integral
-- [ ] Teil 1 · T1 18 · Halbierung einer Fläche
-- [ ] Teil 1 · T1 19 · Verurteilungen Jugendlicher
-- [ ] Teil 1 · T1 20 · Wahrscheinlichkeit für eine Mädchengeburt
-- [ ] Teil 1 · T1 21 · Einlasskontrolle
-- [ ] Teil 1 · T1 22 · Zufallsvariable
-- [ ] Teil 1 · T1 23 · Parameter einer Binomialverteilung
-- [ ] Teil 1 · T1 24 · 500-Euro-Scheine in Österreich
+- [=] Teil 1 · T1 1 · Eigenschaften von Zahlen (am-ahs1-zahlen-zahlenmengen-aussagen-wurzeln)
+- [s] Teil 1 · T1 2 · Gleichungssystem (srdp-ag-gleichungssystem-unendlich-viele-loesungen-a-und-c)
+- [x] Teil 1 · T1 3 · Vektoren → `am-ahs1-punkte-in-gleichen-abstaenden-auf-gerade-vektoren`
+- [x] Teil 1 · T1 4 · Geradengleichung → `am-ahs1-normale-gerade-koeffizienten-aus-richtungsvektor`
+- [x] Teil 1 · T1 5 · Aufwölbung des Bodensees → `am-ahs1-aufwoelbung-see-erdkruemmung-cosinus`
+- [x] Teil 1 · T1 6 · Winkel bestimmen → `am-ahs1-winkel-aus-sinus-und-vorzeichen-des-cosinus`
+- [x] Teil 1 · T1 7 · Daten aus einem Diagramm ablesen → `am-ahs1-zeit-weg-funktionen-zwei-fahrzeuge-aussagen`
+- [=] Teil 1 · T1 8 · Graphen und Funktionstypen (am-ahs1-funktionsgleichungen-grapheneigenschaften-zuordnen)
+- [s] Teil 1 · T1 9 · Funktionsgleichung einer linearen Funktion (srdp-fa-funktionsgleichung-lineare-funktion-aus-aenderung)
+- [x] Teil 1 · T1 10 · Polynomfunktion vom Grad n → `am-ahs1-polynomgrad-aus-charakteristischen-punkten-begruenden`
+- [x] Teil 1 · T1 11 · Bienenbestand → `am-ahs1-taeglicher-prozentsatz-aus-gesamtverlust`
+- [s] Teil 1 · T1 12 · Periodische Funktion (srdp-fa-periodische-funktion-kleinste-periode)
+- [x] Teil 1 · T1 13 · Aktienkurs → `am-ahs1-aktienkurs-aenderungsmasse-deuten`
+- [x] Teil 1 · T1 14 · Ableitungsregeln → `am-ahs1-ableitung-aus-linearem-zusammenhang-zweier-funktionen`
+- [x] Teil 1 · T1 15 · Graphen von Ableitungsfunktionen → `am-ahs1-funktion-erste-und-zweite-ableitung-erkennen`
+- [x] Teil 1 · T1 16 · Differenzierbare Funktion → `am-ahs1-maximale-tangentensteigung-ableitungsaussagen`
+- [s] Teil 1 · T1 17 · Integral (srdp-an-integral-linearitaet)
+- [x] Teil 1 · T1 18 · Halbierung einer Fläche → `am-ahs1-flaeche-unter-potenzfunktion-halbieren-stelle-b`
+- [g] Teil 1 · T1 19 · Verurteilungen Jugendlicher (Anzahl der Jugendlichen aus zwei abgebildeten Datenreihen (Statistik Austria) ablesen)
+- [=] Teil 1 · T1 20 · Wahrscheinlichkeit für eine Mädchengeburt (am-ahs1-wahrscheinlichkeit-aus-relativer-haeufigkeit-schaetzen)
+- [x] Teil 1 · T1 21 · Einlasskontrolle → `am-ahs1-unabhaengige-kontrollen-entdeckungswahrscheinlichkeit`
+- [x] Teil 1 · T1 22 · Zufallsvariable → `am-ahs1-wuerfel-symbole-wahrscheinlichkeitsverteilung`
+- [s] Teil 1 · T1 23 · Parameter einer Binomialverteilung (srdp-ws-parameter-n-aus-sigma)
+- [=] Teil 1 · T1 24 · 500-Euro-Scheine in Österreich (am-ahs1-konfidenzintervall-95-prozent-aus-stichprobe)
 - [x] Teil 2 · T2 1 · Schilauf-Trainingsstrecke → `am-ahs2-schilauf-trainingsstrecke`
 - [x] Teil 2 · T2 2 · Bevölkerungswachstum in den USA → `am-ahs2-bevoelkerungswachstum-usa`
 - [x] Teil 2 · T2 3 · Pong → `am-ahs2-pong-vektoren-reflexion`

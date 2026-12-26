@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-funktion-erste-und-zweite-ableitung-erkennen
+version: 1
+status: review
+title: 'Graphen von Ableitungsfunktionen'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2016-pt2
+  - typ 1
+  - ableitung
+  - zweite ableitung
+  - ableitungsregeln
+topics:
+  - Differentialrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'a1A': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1B': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1C': "$f(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = \\mathrm{e}^{2 \\cdot x}$",
+          'a1D': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = \\mathrm{e}^{2 \\cdot x}$, $h(x) = 8 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+        }
+      - {
+          'a1A': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = -\\mathrm{e}^{-x}$, $h(x) = \\mathrm{e}^{-x}$",
+          'a1B': "$f(x) = -\\mathrm{e}^{-x}$, $g(x) = \\mathrm{e}^{-x}$, $h(x) = \\mathrm{e}^{-x}$",
+          'a1C': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = \\mathrm{e}^{-x}$, $h(x) = -\\mathrm{e}^{-x}$",
+          'a1D': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = -\\mathrm{e}^{-x}$, $h(x) = -\\mathrm{e}^{-x}$",
+        }
+      - {
+          'a1A': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = 6 \\cdot x + 12$",
+          'a1B': "$f(x) = 6 \\cdot x + 12$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = x^3 + 6 \\cdot x^2$",
+          'a1C': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 6 \\cdot x$, $h(x) = 6 \\cdot x + 12$",
+          'a1D': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = 6$",
+        }
+      - {
+          'a1A': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = 12 \\cdot x^2 - 4$",
+          'a1B': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 12 \\cdot x^2 - 4$, $h(x) = 4 \\cdot x^3 - 4 \\cdot x$",
+          'a1C': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 4 \\cdot x^3 - 2 \\cdot x$, $h(x) = 12 \\cdot x^2 - 4$",
+          'a1D': "$f(x) = 12 \\cdot x^2 - 4$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = x^4 - 2 \\cdot x^2$",
+        }
+      - {
+          'a1A': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = 6 \\cdot x$",
+          'a1B': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3 \\cdot x$, $h(x) = 6 \\cdot x$",
+          'a1C': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 6 \\cdot x$, $h(x) = 3 \\cdot x^2 - 3$",
+          'a1D': "$f(x) = 6 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = x^3 - 3 \\cdot x$",
+        }
+      - {
+          'a1A': "$f(x) = x^5 - x$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = 20 \\cdot x^3$",
+          'a1B': "$f(x) = x^5 - x$, $g(x) = 5 \\cdot x^4 - x$, $h(x) = 20 \\cdot x^3$",
+          'a1C': "$f(x) = x^5 - x$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = 60 \\cdot x^2$",
+          'a1D': "$f(x) = x^5 - x$, $g(x) = 20 \\cdot x^3$, $h(x) = 5 \\cdot x^4 - 1$",
+        }
+      - {
+          'a1A': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = -4 \\cdot \\cos(2 \\cdot x)$",
+          'a1B': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = 8 \\cdot \\sin(2 \\cdot x)$",
+          'a1C': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = 2 \\cdot \\sin(2 \\cdot x)$, $h(x) = -4 \\cdot \\cos(2 \\cdot x)$",
+          'a1D': "$f(x) = -4 \\cdot \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = \\cos(2 \\cdot x)$",
+        }
+      - {
+          'a1A': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = -\\mathrm{e}^{-x}$, $h(x) = \\mathrm{e}^{-x}$",
+          'a1B': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = -\\mathrm{e}^{-x}$, $h(x) = -\\mathrm{e}^{-x}$",
+          'a1C': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = \\mathrm{e}^{-x}$, $h(x) = -\\mathrm{e}^{-x}$",
+          'a1D': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = \\mathrm{e}^{-x} \\cdot (-x)$, $h(x) = -\\mathrm{e}^{-x}$",
+        }
+      - {
+          'a1A': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1B': "$f(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = \\mathrm{e}^{2 \\cdot x}$",
+          'a1C': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = 8 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1D': "$f(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $g(x) = \\mathrm{e}^{2 \\cdot x}$, $h(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+        }
+      - {
+          'a1A': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + 2 \\cdot x$, $h(x) = 12 \\cdot x + 2$",
+          'a1B': "$f(x) = 6 \\cdot x^2 + 2 \\cdot x$, $g(x) = 2 \\cdot x^3 + x^2$, $h(x) = 12 \\cdot x + 2$",
+          'a1C': "$f(x) = 12 \\cdot x + 2$, $g(x) = 6 \\cdot x^2 + 2 \\cdot x$, $h(x) = 2 \\cdot x^3 + x^2$",
+          'a1D': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + 2 \\cdot x$, $h(x) = 12$",
+        }
+      - {
+          'a1A': "$f(x) = x^5 - x$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = 20 \\cdot x^3$",
+          'a1B': "$f(x) = 5 \\cdot x^4 - 1$, $g(x) = x^5 - x$, $h(x) = 20 \\cdot x^3$",
+          'a1C': "$f(x) = 20 \\cdot x^3$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = x^5 - x$",
+          'a1D': "$f(x) = x^5 - x$, $g(x) = 20 \\cdot x^3$, $h(x) = 5 \\cdot x^4 - 1$",
+        }
+      - {
+          'a1A': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + 2 \\cdot x$, $h(x) = 12 \\cdot x + 2$",
+          'a1B': "$f(x) = 12 \\cdot x + 2$, $g(x) = 6 \\cdot x^2 + 2 \\cdot x$, $h(x) = 2 \\cdot x^3 + x^2$",
+          'a1C': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + x$, $h(x) = 12$",
+          'a1D': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 12 \\cdot x + 2$, $h(x) = 6 \\cdot x^2 + 2 \\cdot x$",
+        }
+      - {
+          'a1A': "$f(x) = \\sin(x)$, $g(x) = \\cos(x)$, $h(x) = -\\sin(x)$",
+          'a1B': "$f(x) = \\sin(x)$, $g(x) = -\\cos(x)$, $h(x) = -\\cos(x)$",
+          'a1C': "$f(x) = -\\sin(x)$, $g(x) = \\cos(x)$, $h(x) = \\sin(x)$",
+          'a1D': "$f(x) = \\cos(x)$, $g(x) = \\sin(x)$, $h(x) = -\\sin(x)$",
+        }
+      - {
+          'a1A': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = 12 \\cdot x^2 - 4$",
+          'a1B': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = 24 \\cdot x$",
+          'a1C': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 12 \\cdot x^2 - 4$, $h(x) = 4 \\cdot x^3 - 4 \\cdot x$",
+          'a1D': "$f(x) = 4 \\cdot x^3 - 4 \\cdot x$, $g(x) = x^4 - 2 \\cdot x^2$, $h(x) = 12 \\cdot x^2 - 4$",
+        }
+      - {
+          'a1A': "$f(x) = \\sin(x)$, $g(x) = \\cos(x)$, $h(x) = -\\sin(x)$",
+          'a1B': "$f(x) = \\sin(x)$, $g(x) = -\\sin(x)$, $h(x) = \\cos(x)$",
+          'a1C': "$f(x) = -\\sin(x)$, $g(x) = \\cos(x)$, $h(x) = \\sin(x)$",
+          'a1D': "$f(x) = \\sin(x)$, $g(x) = \\cos(x)$, $h(x) = -\\cos(x)$",
+        }
+      - {
+          'a1A': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = 6 \\cdot x + 12$",
+          'a1B': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 6 \\cdot x + 12$, $h(x) = 3 \\cdot x^2 + 12 \\cdot x$",
+          'a1C': "$f(x) = 6 \\cdot x + 12$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = x^3 + 6 \\cdot x^2$",
+          'a1D': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = 6$",
+        }
+      - {
+          'a1A': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = -\\mathrm{e}^{-x}$, $h(x) = \\mathrm{e}^{-x}$",
+          'a1B': "$f(x) = -\\mathrm{e}^{-x}$, $g(x) = \\mathrm{e}^{-x}$, $h(x) = \\mathrm{e}^{-x}$",
+          'a1C': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = -\\mathrm{e}^{-x}$, $h(x) = -\\mathrm{e}^{-x}$",
+          'a1D': "$f(x) = \\mathrm{e}^{-x}$, $g(x) = \\mathrm{e}^{-x} \\cdot (-x)$, $h(x) = -\\mathrm{e}^{-x}$",
+        }
+      - {
+          'a1A': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -2 \\cdot x + 4$, $h(x) = -2$",
+          'a1B': "$f(x) = -2$, $g(x) = -2 \\cdot x + 4$, $h(x) = -x^2 + 4 \\cdot x$",
+          'a1C': "$f(x) = -2 \\cdot x + 4$, $g(x) = -x^2 + 4 \\cdot x$, $h(x) = -2$",
+          'a1D': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -x + 4$, $h(x) = 0$",
+        }
+      - {
+          'a1A': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -2 \\cdot x + 4$, $h(x) = -2$",
+          'a1B': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -x + 4$, $h(x) = 0$",
+          'a1C': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -x + 4$, $h(x) = -2$",
+          'a1D': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -2$, $h(x) = -2 \\cdot x + 4$",
+        }
+      - {
+          'a1A': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -2 \\cdot x + 4$, $h(x) = -2$",
+          'a1B': "$f(x) = -2 \\cdot x + 4$, $g(x) = -x^2 + 4 \\cdot x$, $h(x) = -2$",
+          'a1C': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -2 \\cdot x + 4$, $h(x) = 0$",
+          'a1D': "$f(x) = -x^2 + 4 \\cdot x$, $g(x) = -x + 4$, $h(x) = 0$",
+        }
+      - {
+          'a1A': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + 2 \\cdot x$, $h(x) = 12 \\cdot x + 2$",
+          'a1B': "$f(x) = 6 \\cdot x^2 + 2 \\cdot x$, $g(x) = 2 \\cdot x^3 + x^2$, $h(x) = 12 \\cdot x + 2$",
+          'a1C': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + x$, $h(x) = 12 \\cdot x + 2$",
+          'a1D': "$f(x) = 2 \\cdot x^3 + x^2$, $g(x) = 6 \\cdot x^2 + x$, $h(x) = 12$",
+        }
+      - {
+          'a1A': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = -4 \\cdot \\cos(2 \\cdot x)$",
+          'a1B': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = 8 \\cdot \\sin(2 \\cdot x)$",
+          'a1C': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = 2 \\cdot \\sin(2 \\cdot x)$, $h(x) = 8 \\cdot \\sin(2 \\cdot x)$",
+          'a1D': "$f(x) = -2 \\cdot \\sin(2 \\cdot x)$, $g(x) = \\cos(2 \\cdot x)$, $h(x) = -4 \\cdot \\cos(2 \\cdot x)$",
+        }
+      - {
+          'a1A': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = 6 \\cdot x$",
+          'a1B': "$f(x) = 3 \\cdot x^2 - 3$, $g(x) = x^3 - 3 \\cdot x$, $h(x) = 6 \\cdot x$",
+          'a1C': "$f(x) = 6 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = x^3 - 3 \\cdot x$",
+          'a1D': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = 6$",
+        }
+      - {
+          'a1A': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = 6 \\cdot x + 12$",
+          'a1B': "$f(x) = 3 \\cdot x^2 + 12 \\cdot x$, $g(x) = x^3 + 6 \\cdot x^2$, $h(x) = 6 \\cdot x + 12$",
+          'a1C': "$f(x) = 6 \\cdot x + 12$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = x^3 + 6 \\cdot x^2$",
+          'a1D': "$f(x) = x^3 + 6 \\cdot x^2$, $g(x) = 3 \\cdot x^2 + 12 \\cdot x$, $h(x) = 6$",
+        }
+      - {
+          'a1A': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = 6 \\cdot x$",
+          'a1B': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 6 \\cdot x$, $h(x) = 3 \\cdot x^2 - 3$",
+          'a1C': "$f(x) = x^3 - 3 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3 \\cdot x$, $h(x) = 6$",
+          'a1D': "$f(x) = 6 \\cdot x$, $g(x) = 3 \\cdot x^2 - 3$, $h(x) = x^3 - 3 \\cdot x$",
+        }
+      - {
+          'a1A': "$f(x) = x^5 - x$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = 20 \\cdot x^3$",
+          'a1B': "$f(x) = x^5 - x$, $g(x) = 20 \\cdot x^3$, $h(x) = 5 \\cdot x^4 - 1$",
+          'a1C': "$f(x) = x^5 - x$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = 60 \\cdot x^2$",
+          'a1D': "$f(x) = 20 \\cdot x^3$, $g(x) = 5 \\cdot x^4 - 1$, $h(x) = x^5 - x$",
+        }
+      - {
+          'a1A': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = -4 \\cdot \\cos(2 \\cdot x)$",
+          'a1B': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = 2 \\cdot \\sin(2 \\cdot x)$, $h(x) = 8 \\cdot \\sin(2 \\cdot x)$",
+          'a1C': "$f(x) = \\cos(2 \\cdot x)$, $g(x) = -2 \\cdot \\sin(2 \\cdot x)$, $h(x) = 8 \\cdot \\sin(2 \\cdot x)$",
+          'a1D': "$f(x) = -2 \\cdot \\sin(2 \\cdot x)$, $g(x) = \\cos(2 \\cdot x)$, $h(x) = -4 \\cdot \\cos(2 \\cdot x)$",
+        }
+      - {
+          'a1A': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1B': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $h(x) = 8 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1C': "$f(x) = \\mathrm{e}^{2 \\cdot x}$, $g(x) = \\mathrm{e}^{2 \\cdot x}$, $h(x) = 8 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+          'a1D': "$f(x) = 2 \\cdot \\mathrm{e}^{2 \\cdot x}$, $g(x) = \\mathrm{e}^{2 \\cdot x}$, $h(x) = 4 \\cdot \\mathrm{e}^{2 \\cdot x}$",
+        }
+      - {
+          'a1A': "$f(x) = \\sin(x)$, $g(x) = \\cos(x)$, $h(x) = -\\sin(x)$",
+          'a1B': "$f(x) = \\sin(x)$, $g(x) = -\\cos(x)$, $h(x) = -\\cos(x)$",
+          'a1C': "$f(x) = -\\sin(x)$, $g(x) = \\cos(x)$, $h(x) = \\sin(x)$",
+          'a1D': "$f(x) = \\sin(x)$, $g(x) = \\cos(x)$, $h(x) = -\\cos(x)$",
+        }
+      - {
+          'a1A': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = 12 \\cdot x^2 - 4$",
+          'a1B': "$f(x) = x^4 - 2 \\cdot x^2$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = 24 \\cdot x$",
+          'a1C': "$f(x) = 12 \\cdot x^2 - 4$, $g(x) = 4 \\cdot x^3 - 4 \\cdot x$, $h(x) = x^4 - 2 \\cdot x^2$",
+          'a1D': "$f(x) = 4 \\cdot x^3 - 4 \\cdot x$, $g(x) = x^4 - 2 \\cdot x^2$, $h(x) = 12 \\cdot x^2 - 4$",
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - AN 3.1
+    prompt: |-
+      In jeder der nachstehenden Zeilen sind drei Funktionen $f$, $g$ und $h$ angegeben. In genau einer Zeile ist $g$ die erste Ableitung von $f$ und $h$ die zweite Ableitung von $f$.
+
+      Kreuzen Sie diese Zeile an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Leiten Sie $f$ ab und vergleichen Sie mit $g$; leiten Sie dann $g$ ab und vergleichen Sie mit $h$.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2016, Aufgabe 15 „Graphen von Ableitungsfunktionen“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

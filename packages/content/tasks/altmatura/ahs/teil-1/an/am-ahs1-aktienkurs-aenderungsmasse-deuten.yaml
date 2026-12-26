@@ -1,0 +1,379 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-aktienkurs-aenderungsmasse-deuten
+version: 1
+status: review
+title: 'Aktienkurs'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2016-pt2
+  - typ 1
+  - änderungsmaße
+  - differenzenquotient
+  - deutung
+topics:
+  - Änderungsmaße
+parameters:
+  o:
+    pick:
+      - {
+          'expr': 'A(10) - A(0)',
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 10$ insgesamt um $4$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $4$ Euro pro Tag.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 10$ um genau $4$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 10$ genau $4$ Euro.',
+        }
+      - {
+          'expr': 'A(5) - A(0)',
+          'v': '1{,}5',
+          'a1A': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $1{,}5$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 5$ um genau $1{,}5$ Euro gestiegen.',
+          'a1C': "Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ um $150\\,\\%$ gestiegen.",
+          'a1D': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $1{,}5$ Euro pro Tag gestiegen.',
+        }
+      - {
+          'expr': 'A(30) - A(10)',
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ insgesamt um $4$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 30$ genau $4$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $4$ Euro gestiegen.',
+          'a1D': "Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ um $400\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': "\\frac{A(30) - A(10)}{20}",
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 30$ genau $0{,}5$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $0{,}5$ Euro gestiegen.',
+          'a1D': "Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ um $50\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': "\\frac{A(30) - A(10)}{20}",
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $4$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 30$ genau $4$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $4$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 30$ momentan mit einer Rate von $4$ Euro pro Tag.',
+        }
+      - {
+          'expr': "\\frac{A(12) - A(2)}{10}",
+          'v': '1{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 2$ bis $t = 12$ um durchschnittlich $1{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ insgesamt um $1{,}5$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 12$ genau $1{,}5$ Euro.',
+          'a1D': "Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ um $150\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': "A'(12)",
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 12$ momentan mit einer Rate von $2$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie ist in den Tagen von $t = 2$ bis $t = 12$ um durchschnittlich $2$ Euro pro Tag gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 2$ bis $t = 12$ um genau $2$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ insgesamt um $2$ Euro gestiegen.',
+        }
+      - {
+          'expr': 'A(5) - A(0)',
+          'v': '-1',
+          'a1A': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $1$ Euro gefallen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 5$ genau $1$ Euro.',
+          'a1C': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 5$ momentan mit einer Rate von $-1$ Euro pro Tag.',
+          'a1D': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $1$ Euro pro Tag gefallen.',
+        }
+      - {
+          'expr': "A'(5)",
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 5$ momentan mit einer Rate von $4$ Euro pro Tag.',
+          'a1B': "Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ um $400\\,\\%$ gestiegen.",
+          'a1C': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $4$ Euro pro Tag gestiegen.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 5$ genau $4$ Euro.',
+        }
+      - {
+          'expr': "\\frac{A(10) - A(0)}{10}",
+          'v': '1{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 10$ um durchschnittlich $1{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 10$ um genau $1{,}5$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 10$ genau $1{,}5$ Euro.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $1{,}5$ Euro pro Tag.',
+        }
+      - {
+          'expr': "\\frac{A(20) - A(5)}{15}",
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 5$ bis $t = 20$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 20$ genau $0{,}5$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $0{,}5$ Euro gestiegen.',
+          'a1D': "Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ um $50\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': 'A(30) - A(10)',
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ insgesamt um $2$ Euro gestiegen.',
+          'a1B': "Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ um $200\\,\\%$ gestiegen.",
+          'a1C': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 30$ genau $2$ Euro.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 30$ momentan mit einer Rate von $2$ Euro pro Tag.',
+        }
+      - {
+          'expr': "A'(20)",
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 20$ momentan mit einer Rate von $4$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ insgesamt um $4$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $4$ Euro gestiegen.',
+          'a1D': "Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ um $400\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': "\\frac{A(12) - A(2)}{A(2)}",
+          'v': '0{,}5',
+          'a1A': "Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ um $50\\,\\%$ gestiegen.",
+          'a1B': 'Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 12$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 12$ genau $0{,}5$ Euro.',
+        }
+      - {
+          'expr': "\\frac{A(10) - A(0)}{A(0)}",
+          'v': '-1',
+          'a1A': "Der Kurs der Aktie ist von $t = 0$ bis $t = 10$ um $100\\,\\%$ gefallen.",
+          'a1B': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 10$ insgesamt um $1$ Euro gefallen.',
+          'a1C': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 10$ genau $1$ Euro.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $-1$ Euro pro Tag.',
+        }
+      - {
+          'expr': "\\frac{A(10) - A(0)}{10}",
+          'v': '-1',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 10$ um durchschnittlich $1$ Euro pro Tag gefallen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 10$ genau $1$ Euro.',
+          'a1C': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $-1$ Euro pro Tag.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 10$ um genau $1$ Euro gefallen.',
+        }
+      - {
+          'expr': "\\frac{A(10) - A(0)}{A(0)}",
+          'v': '0{,}5',
+          'a1A': "Der Kurs der Aktie ist von $t = 0$ bis $t = 10$ um $50\\,\\%$ gestiegen.",
+          'a1B': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 10$ um genau $0{,}5$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 10$ genau $0{,}5$ Euro.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+        }
+      - {
+          'expr': "\\frac{A(20) - A(5)}{A(5)}",
+          'v': '-1',
+          'a1A': "Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ um $100\\,\\%$ gefallen.",
+          'a1B': 'Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ insgesamt um $1$ Euro gefallen.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $1$ Euro gefallen.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 20$ genau $1$ Euro.',
+        }
+      - {
+          'expr': 'A(4) - A(0)',
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 4$ insgesamt um $2$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 4$ um genau $2$ Euro gestiegen.',
+          'a1C': "Der Kurs der Aktie ist von $t = 0$ bis $t = 4$ um $200\\,\\%$ gestiegen.",
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 4$ momentan mit einer Rate von $2$ Euro pro Tag.',
+        }
+      - {
+          'expr': "\\frac{A(12) - A(2)}{10}",
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 2$ bis $t = 12$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 12$ genau $0{,}5$ Euro.',
+          'a1D': "Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ um $50\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': "\\frac{A(12) - A(2)}{A(2)}",
+          'v': '-1',
+          'a1A': "Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ um $100\\,\\%$ gefallen.",
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 12$ genau $1$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist in den Tagen von $t = 2$ bis $t = 12$ um durchschnittlich $1$ Euro pro Tag gefallen.',
+          'a1D': 'Der Kurs der Aktie ist von $t = 2$ bis $t = 12$ insgesamt um $1$ Euro gefallen.',
+        }
+      - {
+          'expr': "\\frac{A(5) - A(0)}{5}",
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 5$ um genau $0{,}5$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 5$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+        }
+      - {
+          'expr': 'A(20) - A(5)',
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ insgesamt um $2$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 20$ momentan mit einer Rate von $2$ Euro pro Tag.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $2$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 20$ genau $2$ Euro.',
+        }
+      - {
+          'expr': "A'(12)",
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 12$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 12$ genau $0{,}5$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist in den Tagen von $t = 2$ bis $t = 12$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 2$ bis $t = 12$ um genau $0{,}5$ Euro gestiegen.',
+        }
+      - {
+          'expr': "\\frac{A(5) - A(0)}{A(0)}",
+          'v': '0{,}5',
+          'a1A': "Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ um $50\\,\\%$ gestiegen.",
+          'a1B': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 5$ genau $0{,}5$ Euro.',
+        }
+      - {
+          'expr': "\\frac{A(20) - A(5)}{15}",
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 5$ bis $t = 20$ um durchschnittlich $4$ Euro pro Tag gestiegen.',
+          'a1B': "Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ um $400\\,\\%$ gestiegen.",
+          'a1C': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 20$ momentan mit einer Rate von $4$ Euro pro Tag.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $4$ Euro gestiegen.',
+        }
+      - {
+          'expr': "A'(10)",
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $2$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 10$ insgesamt um $2$ Euro gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 10$ um durchschnittlich $2$ Euro pro Tag gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 10$ um genau $2$ Euro gestiegen.',
+        }
+      - {
+          'expr': "\\frac{A(20) - A(5)}{A(5)}",
+          'v': '0{,}5',
+          'a1A': "Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ um $50\\,\\%$ gestiegen.",
+          'a1B': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 20$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+          'a1C': 'Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $0{,}5$ Euro gestiegen.',
+        }
+      - {
+          'expr': "\\frac{A(10) - A(0)}{10}",
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 10$ um durchschnittlich $4$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 10$ genau $4$ Euro.',
+          'a1C': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 10$ momentan mit einer Rate von $4$ Euro pro Tag.',
+          'a1D': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 10$ insgesamt um $4$ Euro gestiegen.',
+        }
+      - {
+          'expr': "\\frac{A(30) - A(10)}{20}",
+          'v': '1{,}5',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $1{,}5$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ insgesamt um $1{,}5$ Euro gestiegen.',
+          'a1C': "Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ um $150\\,\\%$ gestiegen.",
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $1{,}5$ Euro gestiegen.',
+        }
+      - {
+          'expr': "A'(30)",
+          'v': '-1',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 30$ momentan mit einer Rate von $-1$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 30$ genau $1$ Euro.',
+          'a1C': "Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ um $100\\,\\%$ gefallen.",
+          'a1D': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $1$ Euro pro Tag gefallen.',
+        }
+      - {
+          'expr': 'A(4) - A(0)',
+          'v': '-1',
+          'a1A': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 4$ insgesamt um $1$ Euro gefallen.',
+          'a1B': "Der Kurs der Aktie ist von $t = 0$ bis $t = 4$ um $100\\,\\%$ gefallen.",
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 4$ um genau $1$ Euro gefallen.',
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 4$ momentan mit einer Rate von $-1$ Euro pro Tag.',
+        }
+      - {
+          'expr': "A'(4)",
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 4$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 4$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 4$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1D': "Der Kurs der Aktie ist von $t = 0$ bis $t = 4$ um $50\\,\\%$ gestiegen.",
+        }
+      - {
+          'expr': 'A(30) - A(10)',
+          'v': '0{,}5',
+          'a1A': 'Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ insgesamt um $0{,}5$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 30$ momentan mit einer Rate von $0{,}5$ Euro pro Tag.',
+          'a1C': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $0{,}5$ Euro pro Tag gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $0{,}5$ Euro gestiegen.',
+        }
+      - {
+          'expr': "A'(30)",
+          'v': '1{,}5',
+          'a1A': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 30$ momentan mit einer Rate von $1{,}5$ Euro pro Tag.',
+          'a1B': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $1{,}5$ Euro pro Tag gestiegen.',
+          'a1C': 'Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ insgesamt um $1{,}5$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $1{,}5$ Euro gestiegen.',
+        }
+      - {
+          'expr': "\\frac{A(30) - A(10)}{20}",
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 10$ bis $t = 30$ um durchschnittlich $2$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 30$ genau $2$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 10$ bis $t = 30$ um genau $2$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist von $t = 10$ bis $t = 30$ insgesamt um $2$ Euro gestiegen.',
+        }
+      - {
+          'expr': 'A(5) - A(0)',
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $2$ Euro gestiegen.',
+          'a1B': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $2$ Euro pro Tag gestiegen.',
+          'a1C': "Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ um $200\\,\\%$ gestiegen.",
+          'a1D': 'Der Kurs der Aktie ändert sich zum Zeitpunkt $t = 5$ momentan mit einer Rate von $2$ Euro pro Tag.',
+        }
+      - {
+          'expr': "\\frac{A(5) - A(0)}{5}",
+          'v': '-1',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $1$ Euro pro Tag gefallen.',
+          'a1B': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 5$ um genau $1$ Euro gefallen.',
+          'a1C': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $1$ Euro gefallen.',
+          'a1D': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 5$ genau $1$ Euro.',
+        }
+      - {
+          'expr': "\\frac{A(20) - A(5)}{15}",
+          'v': '2',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 5$ bis $t = 20$ um durchschnittlich $2$ Euro pro Tag gestiegen.',
+          'a1B': 'Der Kurs der Aktie beträgt zum Zeitpunkt $t = 20$ genau $2$ Euro.',
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 5$ bis $t = 20$ um genau $2$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist von $t = 5$ bis $t = 20$ insgesamt um $2$ Euro gestiegen.',
+        }
+      - {
+          'expr': "\\frac{A(5) - A(0)}{5}",
+          'v': '4',
+          'a1A': 'Der Kurs der Aktie ist in den Tagen von $t = 0$ bis $t = 5$ um durchschnittlich $4$ Euro pro Tag gestiegen.',
+          'a1B': "Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ um $400\\,\\%$ gestiegen.",
+          'a1C': 'Der Kurs der Aktie ist an jedem Tag von $t = 0$ bis $t = 5$ um genau $4$ Euro gestiegen.',
+          'a1D': 'Der Kurs der Aktie ist von $t = 0$ bis $t = 5$ insgesamt um $4$ Euro gestiegen.',
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - AN 1.3
+    prompt: |-
+      Ab dem Zeitpunkt $t = 0$ wird der Kurs einer Aktie (in Euro) beobachtet. $A(t)$ beschreibt den Kurs der Aktie nach $t$ Tagen.
+
+      Es wird folgender Wert berechnet: $[[o.expr]] = [[o.v]]$
+
+      Kreuzen Sie die zutreffende Aussage über die Entwicklung des Aktienkurses an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Unterscheiden Sie absolute Änderung, relative Änderung, mittlere Änderungsrate (pro Tag) und momentane Änderungsrate.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2016, Aufgabe 13 „Aktienkurs“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
