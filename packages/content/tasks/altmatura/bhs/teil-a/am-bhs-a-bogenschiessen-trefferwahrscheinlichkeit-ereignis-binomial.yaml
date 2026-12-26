@@ -1,0 +1,683 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-bogenschiessen-trefferwahrscheinlichkeit-ereignis-binomial
+version: 1
+status: review
+title: 'Mit Pfeil und Bogen: Ereignis zu einem Term und Binomialverteilung'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt2
+  - teil a
+  - binomialverteilung
+  - gegenereignis
+  - wahrscheinlichkeit
+topics:
+  - Wahrscheinlichkeit
+  - Binomialverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}1^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}9298$",
+          'b2B': "$\\approx 0{,}7361$",
+          'b2C': "$\\approx 0{,}0702$",
+          'b2D': "$\\approx 0{,}1937$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}25^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}2252$",
+          'b2B': "$\\approx 0{,}0075$",
+          'b2C': "$\\approx 0{,}7748$",
+          'b2D': "$\\approx 0{,}1339$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}2^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6778$",
+          'b2B': "$\\approx 0{,}3222$",
+          'b2C': "$\\approx 0{,}3758$",
+          'b2D': "$\\approx 0{,}1678$",
+        }
+      - {
+          'p': '0{,}85',
+          'q': '0{,}15',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}85^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6477$",
+          'b2B': "$\\approx 0{,}3523$",
+          'b2C': "$\\approx 0{,}2428$",
+          'b2D': "$\\approx 0{,}0631$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 20,
+          'k': 15,
+          'term': '1 - 0{,}3^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}4164$",
+          'b2B': "$\\approx 0{,}2375$",
+          'b2C': "$\\approx 0{,}1789$",
+          'b2D': "$\\approx 0{,}5836$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}25^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}2137$",
+          'b2B': "$\\approx 0{,}1175$",
+          'b2C': "$\\approx 0{,}7863$",
+          'b2D': "$\\approx 0{,}0962$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}9^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}867$",
+          'b2B': "$\\approx 0{,}133$",
+          'b2C': "$\\approx 0{,}1668$",
+          'b2D': "$\\approx 0{,}6769$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}9^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}9298$",
+          'b2B': "$\\approx 0{,}4305$",
+          'b2C': "$\\approx 0{,}0702$",
+          'b2D': "$\\approx 0{,}1937$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 20,
+          'k': 15,
+          'term': '1 - 0{,}75^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6172$",
+          'b2B': "$\\approx 0{,}2023$",
+          'b2C': "$\\approx 0{,}4148$",
+          'b2D': "$\\approx 0{,}0134$",
+        }
+      - {
+          'p': '0{,}85',
+          'q': '0{,}15',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}15^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6821$",
+          'b2B': "$\\approx 0{,}0329$",
+          'b2C': "$\\approx 0{,}3179$",
+          'b2D': "$\\approx 0{,}211$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 20,
+          'k': 15,
+          'term': '1 - 0{,}7^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}4164$",
+          'b2B': "$\\approx 0{,}5836$",
+          'b2C': "$\\approx 0{,}1789$",
+          'b2D': "$\\approx 0{,}0047$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}7^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}2969$",
+          'b2B': "$\\approx 0{,}17$",
+          'b2C': "$\\approx 0{,}1268$",
+          'b2D': "$\\approx 0{,}7031$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}25^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}5256$",
+          'b2B': "$\\approx 0{,}1001$",
+          'b2C': "$\\approx 0{,}244$",
+          'b2D': "$\\approx 0{,}2816$",
+        }
+      - {
+          'p': '0{,}85',
+          'q': '0{,}15',
+          'n': 20,
+          'k': 15,
+          'term': '1 - 0{,}15^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1D': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}9327$",
+          'b2B': "$\\approx 0{,}0673$",
+          'b2C': "$\\approx 0{,}0874$",
+          'b2D': "$\\approx 0{,}8298$",
+        }
+      - {
+          'p': '0{,}85',
+          'q': '0{,}15',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}15^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}8227$",
+          'b2B': "$\\approx 0{,}1422$",
+          'b2C': "$\\approx 0{,}2184$",
+          'b2D': "$\\approx 0{,}6042$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}75^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}2137$",
+          'b2B': "$\\approx 0{,}0024$",
+          'b2C': "$\\approx 0{,}7863$",
+          'b2D': "$\\approx 0{,}1175$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}3^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}1071$",
+          'b2B': "$\\approx 0{,}0716$",
+          'b2C': "$\\approx 0{,}0023$",
+          'b2D': "$\\approx 0{,}8929$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}75^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}5256$",
+          'b2B': "$\\approx 0{,}1001$",
+          'b2C': "$\\approx 0{,}4744$",
+          'b2D': "$\\approx 0{,}244$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}1^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}867$",
+          'b2B': "$\\approx 0{,}6769$",
+          'b2C': "$\\approx 0{,}133$",
+          'b2D': "$\\approx 0{,}1901$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}9^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}902$",
+          'b2B': "$\\approx 0{,}7636$",
+          'b2C': "$\\approx 0{,}1094$",
+          'b2D': "$\\approx 0{,}1384$",
+        }
+      - {
+          'p': '0{,}85',
+          'q': '0{,}15',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}15^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}8202$",
+          'b2B': "$\\approx 0{,}1798$",
+          'b2C': "$\\approx 0{,}5443$",
+          'b2D': "$\\approx 0{,}2759$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}8^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6778$",
+          'b2B': "$\\approx 0{,}1678$",
+          'b2C': "$\\approx 0{,}302$",
+          'b2D': "$\\approx 0{,}3758$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}8^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}4207$",
+          'b2B': "$\\approx 0{,}0092$",
+          'b2C': "$\\approx 0{,}234$",
+          'b2D': "$\\approx 0{,}5793$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}75^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}4613$",
+          'b2B': "$\\approx 0{,}0317$",
+          'b2C': "$\\approx 0{,}2361$",
+          'b2D': "$\\approx 0{,}5387$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}1^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}9444$",
+          'b2B': "$\\approx 0{,}0556$",
+          'b2C': "$\\approx 0{,}1285$",
+          'b2D': "$\\approx 0{,}2824$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}3^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}2969$",
+          'b2B': "$\\approx 0{,}7031$",
+          'b2C': "$\\approx 0{,}0138$",
+          'b2D': "$\\approx 0{,}1268$",
+        }
+      - {
+          'p': '0{,}85',
+          'q': '0{,}15',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}85^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}8227$",
+          'b2B': "$\\approx 0{,}1422$",
+          'b2C': "$\\approx 0{,}1773$",
+          'b2D': "$\\approx 0{,}2184$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}8^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}4114$",
+          'b2B': "$\\approx 0{,}2054$",
+          'b2C': "$\\approx 0{,}2061$",
+          'b2D': "$\\approx 0{,}5886$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}1^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}902$",
+          'b2B': "$\\approx 0{,}1384$",
+          'b2C': "$\\approx 0{,}098$",
+          'b2D': "$\\approx 0{,}7636$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}3^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}0905$",
+          'b2B': "$\\approx 0{,}0006$",
+          'b2C': "$\\approx 0{,}0572$",
+          'b2D': "$\\approx 0{,}0332$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 20,
+          'k': 17,
+          'term': '1 - 0{,}75^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}2252$",
+          'b2B': "$\\approx 0{,}0913$",
+          'b2C': "$\\approx 0{,}0075$",
+          'b2D': "$\\approx 0{,}1339$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 20,
+          'k': 15,
+          'term': '1 - 0{,}2^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}8042$",
+          'b2B': "$\\approx 0{,}0352$",
+          'b2C': "$\\approx 0{,}6296$",
+          'b2D': "$\\approx 0{,}1958$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}8^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6482$",
+          'b2B': "$\\approx 0{,}3518$",
+          'b2C': "$\\approx 0{,}0687$",
+          'b2D': "$\\approx 0{,}398$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}3^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}3828$",
+          'b2B': "$\\approx 0{,}2335$",
+          'b2C': "$\\approx 0{,}6172$",
+          'b2D': "$\\approx 0{,}1493$",
+        }
+      - {
+          'p': '0{,}8',
+          'q': '0{,}2',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}2^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1D': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}6482$",
+          'b2B': "$\\approx 0{,}2501$",
+          'b2C': "$\\approx 0{,}3518$",
+          'b2D': "$\\approx 0{,}398$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 10,
+          'k': 8,
+          'term': '1 - 0{,}7^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1C': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}3828$",
+          'b2B': "$\\approx 0{,}0576$",
+          'b2C': "$\\approx 0{,}6172$",
+          'b2D': "$\\approx 0{,}1493$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}9^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}9444$",
+          'b2B': "$\\approx 0{,}2824$",
+          'b2C': "$\\approx 0{,}1285$",
+          'b2D': "$\\approx 0{,}8159$",
+        }
+      - {
+          'p': '0{,}7',
+          'q': '0{,}3',
+          'n': 25,
+          'k': 21,
+          'term': '1 - 0{,}7^n',
+          'b1A': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1D': 'Er verfehlt genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}0905$",
+          'b2B': "$\\approx 0{,}0006$",
+          'b2C': "$\\approx 0{,}0332$",
+          'b2D': "$\\approx 0{,}0572$",
+        }
+      - {
+          'p': '0{,}75',
+          'q': '0{,}25',
+          'n': 15,
+          'k': 12,
+          'term': '1 - 0{,}25^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft bei jedem Schuss den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}4613$",
+          'b2B': "$\\approx 0{,}2252$",
+          'b2C': "$\\approx 0{,}2361$",
+          'b2D': "$\\approx 0{,}0317$",
+        }
+      - {
+          'p': '0{,}9',
+          'q': '0{,}1',
+          'n': 20,
+          'k': 15,
+          'term': '1 - 0{,}1^n',
+          'b1A': 'Er trifft mindestens einmal den schwarzen Bereich.',
+          'b1B': 'Er trifft kein einziges Mal den schwarzen Bereich.',
+          'b1C': 'Er verfehlt mindestens einmal den schwarzen Bereich.',
+          'b1D': 'Er trifft genau einmal den schwarzen Bereich.',
+          'b2A': "$\\approx 0{,}9887$",
+          'b2B': "$\\approx 0{,}9568$",
+          'b2C': "$\\approx 0{,}0113$",
+          'b2D': "$\\approx 0{,}2059$",
+        }
+context: |-
+  Ein Bogenschütze trifft bei jedem Schuss mit der konstanten Wahrscheinlichkeit $p = [[o.p]]$ den schwarzen Bereich der Zielscheibe. Die Schüsse sind unabhängig voneinander.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A5 5.4
+    prompt: |-
+      Welches Ereignis $E$ bei $n$ Schüssen hat die Wahrscheinlichkeit $P(E) = [[o.term]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$[[o.q]]$ ist die Wahrscheinlichkeit, bei einem Schuss nicht zu treffen.'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - A5 5.4
+    prompt: |-
+      Er schießt [[o.n]]-mal. Mit welcher Wahrscheinlichkeit trifft er mindestens [[o.k]]-mal den schwarzen Bereich?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Binomialverteilung: $P(X \geq [[o.k]])$.'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP, HAK, HTL, HUM), Herbsttermin 2022, Aufgabe 4 „Mit Pfeil und Bogen“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
