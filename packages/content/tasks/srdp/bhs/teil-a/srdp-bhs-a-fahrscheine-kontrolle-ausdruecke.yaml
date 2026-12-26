@@ -1,0 +1,547 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-a-fahrscheine-kontrolle-ausdruecke
+version: 1
+status: review
+title: Fahrscheine
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - srdp-ms_fahrscheine-b
+  - binomialverteilung
+  - binomialkoeffizient
+  - gegenereignis
+topics:
+  - Wahrscheinlichkeit
+  - Binomialverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'n': 300,
+          'pq': '2{,}5',
+          'e1': "$\\binom{300}{3} \\cdot 0{,}975^{297} \\cdot 0{,}025^{3}$",
+          'e2': "$1 - \\binom{300}{2} \\cdot 0{,}975^{298} \\cdot 0{,}025^{2} - \\binom{300}{1} \\cdot 0{,}975^{299} \\cdot 0{,}025^{1} - \\binom{300}{0} \\cdot 0{,}975^{300} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '3',
+          'e1': "$\\binom{300}{3} \\cdot 0{,}97^{297} \\cdot 0{,}03^{3}$",
+          'e2': "$1 - \\binom{300}{2} \\cdot 0{,}97^{298} \\cdot 0{,}03^{2} - \\binom{300}{1} \\cdot 0{,}97^{299} \\cdot 0{,}03^{1} - \\binom{300}{0} \\cdot 0{,}97^{300} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '3',
+          'e1': "$\\binom{300}{2} \\cdot 0{,}97^{298} \\cdot 0{,}03^{2}$",
+          'e2': "$1 - \\binom{300}{1} \\cdot 0{,}97^{299} \\cdot 0{,}03^{1} - \\binom{300}{0} \\cdot 0{,}97^{300} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '2',
+          'e1': "$\\binom{250}{3} \\cdot 0{,}98^{247} \\cdot 0{,}02^{3}$",
+          'e2': "$1 - \\binom{250}{2} \\cdot 0{,}98^{248} \\cdot 0{,}02^{2} - \\binom{250}{1} \\cdot 0{,}98^{249} \\cdot 0{,}02^{1} - \\binom{250}{0} \\cdot 0{,}98^{250} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '5',
+          'e1': "$\\binom{400}{3} \\cdot 0{,}95^{397} \\cdot 0{,}05^{3}$",
+          'e2': "$1 - \\binom{400}{2} \\cdot 0{,}95^{398} \\cdot 0{,}05^{2} - \\binom{400}{1} \\cdot 0{,}95^{399} \\cdot 0{,}05^{1} - \\binom{400}{0} \\cdot 0{,}95^{400} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '2',
+          'e1': "$\\binom{150}{3} \\cdot 0{,}98^{147} \\cdot 0{,}02^{3}$",
+          'e2': "$1 - \\binom{150}{2} \\cdot 0{,}98^{148} \\cdot 0{,}02^{2} - \\binom{150}{1} \\cdot 0{,}98^{149} \\cdot 0{,}02^{1} - \\binom{150}{0} \\cdot 0{,}98^{150} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '3',
+          'e1': "$\\binom{200}{3} \\cdot 0{,}97^{197} \\cdot 0{,}03^{3}$",
+          'e2': "$1 - \\binom{200}{2} \\cdot 0{,}97^{198} \\cdot 0{,}03^{2} - \\binom{200}{1} \\cdot 0{,}97^{199} \\cdot 0{,}03^{1} - \\binom{200}{0} \\cdot 0{,}97^{200} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '2',
+          'e1': "$\\binom{150}{2} \\cdot 0{,}98^{148} \\cdot 0{,}02^{2}$",
+          'e2': "$1 - \\binom{150}{1} \\cdot 0{,}98^{149} \\cdot 0{,}02^{1} - \\binom{150}{0} \\cdot 0{,}98^{150} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '2{,}5',
+          'e1': "$\\binom{150}{2} \\cdot 0{,}975^{148} \\cdot 0{,}025^{2}$",
+          'e2': "$1 - \\binom{150}{1} \\cdot 0{,}975^{149} \\cdot 0{,}025^{1} - \\binom{150}{0} \\cdot 0{,}975^{150} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '2{,}5',
+          'e1': "$\\binom{200}{2} \\cdot 0{,}975^{198} \\cdot 0{,}025^{2}$",
+          'e2': "$1 - \\binom{200}{1} \\cdot 0{,}975^{199} \\cdot 0{,}025^{1} - \\binom{200}{0} \\cdot 0{,}975^{200} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '5',
+          'e1': "$\\binom{250}{3} \\cdot 0{,}95^{247} \\cdot 0{,}05^{3}$",
+          'e2': "$1 - \\binom{250}{2} \\cdot 0{,}95^{248} \\cdot 0{,}05^{2} - \\binom{250}{1} \\cdot 0{,}95^{249} \\cdot 0{,}05^{1} - \\binom{250}{0} \\cdot 0{,}95^{250} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '2',
+          'e1': "$\\binom{400}{3} \\cdot 0{,}98^{397} \\cdot 0{,}02^{3}$",
+          'e2': "$1 - \\binom{400}{2} \\cdot 0{,}98^{398} \\cdot 0{,}02^{2} - \\binom{400}{1} \\cdot 0{,}98^{399} \\cdot 0{,}02^{1} - \\binom{400}{0} \\cdot 0{,}98^{400} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '2',
+          'e1': "$\\binom{300}{2} \\cdot 0{,}98^{298} \\cdot 0{,}02^{2}$",
+          'e2': "$1 - \\binom{300}{1} \\cdot 0{,}98^{299} \\cdot 0{,}02^{1} - \\binom{300}{0} \\cdot 0{,}98^{300} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '3',
+          'e1': "$\\binom{150}{3} \\cdot 0{,}97^{147} \\cdot 0{,}03^{3}$",
+          'e2': "$1 - \\binom{150}{2} \\cdot 0{,}97^{148} \\cdot 0{,}03^{2} - \\binom{150}{1} \\cdot 0{,}97^{149} \\cdot 0{,}03^{1} - \\binom{150}{0} \\cdot 0{,}97^{150} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '2',
+          'e1': "$\\binom{250}{2} \\cdot 0{,}98^{248} \\cdot 0{,}02^{2}$",
+          'e2': "$1 - \\binom{250}{1} \\cdot 0{,}98^{249} \\cdot 0{,}02^{1} - \\binom{250}{0} \\cdot 0{,}98^{250} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '5',
+          'e1': "$\\binom{150}{2} \\cdot 0{,}95^{148} \\cdot 0{,}05^{2}$",
+          'e2': "$1 - \\binom{150}{1} \\cdot 0{,}95^{149} \\cdot 0{,}05^{1} - \\binom{150}{0} \\cdot 0{,}95^{150} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '2{,}5',
+          'e1': "$\\binom{250}{2} \\cdot 0{,}975^{248} \\cdot 0{,}025^{2}$",
+          'e2': "$1 - \\binom{250}{1} \\cdot 0{,}975^{249} \\cdot 0{,}025^{1} - \\binom{250}{0} \\cdot 0{,}975^{250} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '2{,}5',
+          'e1': "$\\binom{400}{3} \\cdot 0{,}975^{397} \\cdot 0{,}025^{3}$",
+          'e2': "$1 - \\binom{400}{2} \\cdot 0{,}975^{398} \\cdot 0{,}025^{2} - \\binom{400}{1} \\cdot 0{,}975^{399} \\cdot 0{,}025^{1} - \\binom{400}{0} \\cdot 0{,}975^{400} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '2{,}5',
+          'e1': "$\\binom{300}{2} \\cdot 0{,}975^{298} \\cdot 0{,}025^{2}$",
+          'e2': "$1 - \\binom{300}{1} \\cdot 0{,}975^{299} \\cdot 0{,}025^{1} - \\binom{300}{0} \\cdot 0{,}975^{300} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '2',
+          'e1': "$\\binom{300}{3} \\cdot 0{,}98^{297} \\cdot 0{,}02^{3}$",
+          'e2': "$1 - \\binom{300}{2} \\cdot 0{,}98^{298} \\cdot 0{,}02^{2} - \\binom{300}{1} \\cdot 0{,}98^{299} \\cdot 0{,}02^{1} - \\binom{300}{0} \\cdot 0{,}98^{300} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '2',
+          'e1': "$\\binom{200}{3} \\cdot 0{,}98^{197} \\cdot 0{,}02^{3}$",
+          'e2': "$1 - \\binom{200}{2} \\cdot 0{,}98^{198} \\cdot 0{,}02^{2} - \\binom{200}{1} \\cdot 0{,}98^{199} \\cdot 0{,}02^{1} - \\binom{200}{0} \\cdot 0{,}98^{200} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '2{,}5',
+          'e1': "$\\binom{250}{3} \\cdot 0{,}975^{247} \\cdot 0{,}025^{3}$",
+          'e2': "$1 - \\binom{250}{2} \\cdot 0{,}975^{248} \\cdot 0{,}025^{2} - \\binom{250}{1} \\cdot 0{,}975^{249} \\cdot 0{,}025^{1} - \\binom{250}{0} \\cdot 0{,}975^{250} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '5',
+          'e1': "$\\binom{200}{3} \\cdot 0{,}95^{197} \\cdot 0{,}05^{3}$",
+          'e2': "$1 - \\binom{200}{2} \\cdot 0{,}95^{198} \\cdot 0{,}05^{2} - \\binom{200}{1} \\cdot 0{,}95^{199} \\cdot 0{,}05^{1} - \\binom{200}{0} \\cdot 0{,}95^{200} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '5',
+          'e1': "$\\binom{300}{3} \\cdot 0{,}95^{297} \\cdot 0{,}05^{3}$",
+          'e2': "$1 - \\binom{300}{2} \\cdot 0{,}95^{298} \\cdot 0{,}05^{2} - \\binom{300}{1} \\cdot 0{,}95^{299} \\cdot 0{,}05^{1} - \\binom{300}{0} \\cdot 0{,}95^{300} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '2',
+          'e1': "$\\binom{400}{2} \\cdot 0{,}98^{398} \\cdot 0{,}02^{2}$",
+          'e2': "$1 - \\binom{400}{1} \\cdot 0{,}98^{399} \\cdot 0{,}02^{1} - \\binom{400}{0} \\cdot 0{,}98^{400} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '3',
+          'e1': "$\\binom{250}{2} \\cdot 0{,}97^{248} \\cdot 0{,}03^{2}$",
+          'e2': "$1 - \\binom{250}{1} \\cdot 0{,}97^{249} \\cdot 0{,}03^{1} - \\binom{250}{0} \\cdot 0{,}97^{250} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '5',
+          'e1': "$\\binom{150}{3} \\cdot 0{,}95^{147} \\cdot 0{,}05^{3}$",
+          'e2': "$1 - \\binom{150}{2} \\cdot 0{,}95^{148} \\cdot 0{,}05^{2} - \\binom{150}{1} \\cdot 0{,}95^{149} \\cdot 0{,}05^{1} - \\binom{150}{0} \\cdot 0{,}95^{150} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '2',
+          'e1': "$\\binom{200}{2} \\cdot 0{,}98^{198} \\cdot 0{,}02^{2}$",
+          'e2': "$1 - \\binom{200}{1} \\cdot 0{,}98^{199} \\cdot 0{,}02^{1} - \\binom{200}{0} \\cdot 0{,}98^{200} \\cdot 0{,}02^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '2{,}5',
+          'e1': "$\\binom{150}{3} \\cdot 0{,}975^{147} \\cdot 0{,}025^{3}$",
+          'e2': "$1 - \\binom{150}{2} \\cdot 0{,}975^{148} \\cdot 0{,}025^{2} - \\binom{150}{1} \\cdot 0{,}975^{149} \\cdot 0{,}025^{1} - \\binom{150}{0} \\cdot 0{,}975^{150} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '3',
+          'e1': "$\\binom{250}{3} \\cdot 0{,}97^{247} \\cdot 0{,}03^{3}$",
+          'e2': "$1 - \\binom{250}{2} \\cdot 0{,}97^{248} \\cdot 0{,}03^{2} - \\binom{250}{1} \\cdot 0{,}97^{249} \\cdot 0{,}03^{1} - \\binom{250}{0} \\cdot 0{,}97^{250} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '2{,}5',
+          'e1': "$\\binom{200}{3} \\cdot 0{,}975^{197} \\cdot 0{,}025^{3}$",
+          'e2': "$1 - \\binom{200}{2} \\cdot 0{,}975^{198} \\cdot 0{,}025^{2} - \\binom{200}{1} \\cdot 0{,}975^{199} \\cdot 0{,}025^{1} - \\binom{200}{0} \\cdot 0{,}975^{200} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '5',
+          'e1': "$\\binom{400}{2} \\cdot 0{,}95^{398} \\cdot 0{,}05^{2}$",
+          'e2': "$1 - \\binom{400}{1} \\cdot 0{,}95^{399} \\cdot 0{,}05^{1} - \\binom{400}{0} \\cdot 0{,}95^{400} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '3',
+          'e1': "$\\binom{400}{3} \\cdot 0{,}97^{397} \\cdot 0{,}03^{3}$",
+          'e2': "$1 - \\binom{400}{2} \\cdot 0{,}97^{398} \\cdot 0{,}03^{2} - \\binom{400}{1} \\cdot 0{,}97^{399} \\cdot 0{,}03^{1} - \\binom{400}{0} \\cdot 0{,}97^{400} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $3$-mal kontrolliert',
+          'g1b': 'genau $3$-mal nicht kontrolliert',
+          'g1c': 'mindestens $3$-mal kontrolliert',
+          'g2a': 'mindestens $3$-mal kontrolliert',
+          'g2b': 'mindestens $3$-mal nicht kontrolliert',
+          'g2c': 'höchstens $2$-mal kontrolliert',
+        }
+      - {
+          'n': 150,
+          'pq': '3',
+          'e1': "$\\binom{150}{2} \\cdot 0{,}97^{148} \\cdot 0{,}03^{2}$",
+          'e2': "$1 - \\binom{150}{1} \\cdot 0{,}97^{149} \\cdot 0{,}03^{1} - \\binom{150}{0} \\cdot 0{,}97^{150} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '5',
+          'e1': "$\\binom{200}{2} \\cdot 0{,}95^{198} \\cdot 0{,}05^{2}$",
+          'e2': "$1 - \\binom{200}{1} \\cdot 0{,}95^{199} \\cdot 0{,}05^{1} - \\binom{200}{0} \\cdot 0{,}95^{200} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '2{,}5',
+          'e1': "$\\binom{400}{2} \\cdot 0{,}975^{398} \\cdot 0{,}025^{2}$",
+          'e2': "$1 - \\binom{400}{1} \\cdot 0{,}975^{399} \\cdot 0{,}025^{1} - \\binom{400}{0} \\cdot 0{,}975^{400} \\cdot 0{,}025^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 300,
+          'pq': '5',
+          'e1': "$\\binom{300}{2} \\cdot 0{,}95^{298} \\cdot 0{,}05^{2}$",
+          'e2': "$1 - \\binom{300}{1} \\cdot 0{,}95^{299} \\cdot 0{,}05^{1} - \\binom{300}{0} \\cdot 0{,}95^{300} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 250,
+          'pq': '5',
+          'e1': "$\\binom{250}{2} \\cdot 0{,}95^{248} \\cdot 0{,}05^{2}$",
+          'e2': "$1 - \\binom{250}{1} \\cdot 0{,}95^{249} \\cdot 0{,}05^{1} - \\binom{250}{0} \\cdot 0{,}95^{250} \\cdot 0{,}05^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 200,
+          'pq': '3',
+          'e1': "$\\binom{200}{2} \\cdot 0{,}97^{198} \\cdot 0{,}03^{2}$",
+          'e2': "$1 - \\binom{200}{1} \\cdot 0{,}97^{199} \\cdot 0{,}03^{1} - \\binom{200}{0} \\cdot 0{,}97^{200} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+      - {
+          'n': 400,
+          'pq': '3',
+          'e1': "$\\binom{400}{2} \\cdot 0{,}97^{398} \\cdot 0{,}03^{2}$",
+          'e2': "$1 - \\binom{400}{1} \\cdot 0{,}97^{399} \\cdot 0{,}03^{1} - \\binom{400}{0} \\cdot 0{,}97^{400} \\cdot 0{,}03^{0}$",
+          'g1a': 'genau $2$-mal kontrolliert',
+          'g1b': 'genau $2$-mal nicht kontrolliert',
+          'g1c': 'mindestens $2$-mal kontrolliert',
+          'g2a': 'mindestens $2$-mal kontrolliert',
+          'g2b': 'mindestens $2$-mal nicht kontrolliert',
+          'g2c': 'höchstens $1$-mal kontrolliert',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A5 5.5
+    prompt: |-
+      Bei einer Fahrt mit einer U-Bahn-Linie wird man mit einer Wahrscheinlichkeit von $[[o.pq]]\,\%$ kontrolliert. Eine Person fährt $[[o.n]]$-mal mit dieser Linie.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      [[o.e1]] ist die Wahrscheinlichkeit, dass die Person **(1)** wird; [[o.e2]] ist die Wahrscheinlichkeit, dass sie **(2)** wird.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - 'Der Exponent der Kontrollwahrscheinlichkeit gibt die Anzahl der Kontrollen an; „$1 - \dots$“ deutet auf ein Gegenereignis hin.'
+    solution: '(1) [[o.g1a]]; (2) [[o.g2a]]'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Fahrscheine“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_fahrscheine-b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []

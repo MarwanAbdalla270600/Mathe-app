@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1094 übernommen · 94 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1116 übernommen · 72 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -29,7 +29,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
-| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         55 |    37 |
+| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         77 |    15 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         49 |    43 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         40 |    14 |
@@ -1136,33 +1136,33 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
 - [x] S. 22: Hotel a) → am-ahs2-hotel
 - [x] S. 22: Bogenschießen c) → am-ahs2-bogenschiessen, srdp-bhs-b-bogenschiessen-drei-ziele
-- [ ] S. 22: Flugreisen c)
+- [x] S. 22: Flugreisen c) → srdp-bhs-a-flug-gebuchte-plaetze-ereignis-deuten
 - [x] S. 23: Fitnessuhren b) → am-ahs2-fitnessuhren
 - [x] S. 24: Krankenstände b) → srdp-typ2-krankenstaende
 - [x] S. 24: Maturaball b) → am-ahs2-maturaball
-- [ ] S. 25: Aufnahmetest a)
-- [ ] S. 25: Deepfakes a)
-- [ ] S. 25: Teesalon c)
-- [ ] S. 26: Tomaten d)
-- [ ] S. 26: Raucherentwöhnung a)
-- [ ] S. 26: Lern-App a)
-- [ ] S. 27: Sonnenblumen c)
-- [ ] S. 27: Mit Pfeil und Bogen b)
-- [ ] S. 28: Erkältung b)
-- [ ] S. 29: Darts d)
-- [ ] S. 29: Sauna d)
-- [ ] S. 29: Sicherheit auf dem Schulweg a)
-- [ ] S. 30: Fahrscheine b)
-- [ ] S. 30: Kontrolle der Geschwindigkeit a)
+- [x] S. 25: Aufnahmetest a) → srdp-bhs-a-aufnahmetest-gruende-binomialverteilung
+- [x] S. 25: Deepfakes a) → srdp-bhs-a-deepfakes-mindestens-haelfte
+- [x] S. 25: Teesalon c) → srdp-bhs-a-teesalon-kuchen-hoechstens
+- [x] S. 26: Tomaten d) → srdp-bhs-a-tomaten-saatgut-keimen-hoechstens
+- [x] S. 26: Raucherentwöhnung a) → srdp-bhs-a-raucherentwoehnung-binomialausdruck
+- [x] S. 26: Lern-App a) → srdp-bhs-a-lern-app-erwartungswert-mindestens-eine
+- [x] S. 27: Sonnenblumen c) → srdp-bhs-a-sonnenblumen-kerne-ausdruecke
+- [x] S. 27: Mit Pfeil und Bogen b) → srdp-bhs-a-bogenschuetze-ereignis-mindestens
+- [x] S. 28: Erkältung b) → srdp-bhs-a-erkaeltung-fieber-mindestens-genau-eine
+- [x] S. 29: Darts d) → srdp-bhs-a-darts-bulls-eye-ausdruecke-deuten
+- [x] S. 29: Sauna d) → srdp-bhs-a-sauna-termine-ereignis-beschreiben
+- [x] S. 29: Sicherheit auf dem Schulweg a) → srdp-bhs-a-schulweg-tempolimit-mehr-als-haelfte
+- [x] S. 30: Fahrscheine b) → srdp-bhs-a-fahrscheine-kontrolle-ausdruecke
+- [x] S. 30: Kontrolle der Geschwindigkeit a) → srdp-bhs-a-geschwindigkeit-formel-genau-a
 - [x] S. 31: Münzen (1) b) → srdp-typ2-muenzen
-- [ ] S. 31: Wahlmöglichkeiten beim Fliegen b)
-- [ ] S. 31: Würfelspiele d)
-- [ ] S. 32: Fußball b)
-- [ ] S. 32: Äpfel d)
-- [ ] S. 33: Vergnügungspark (2) c)
-- [ ] S. 33: Vernetzte Welt c)
+- [x] S. 31: Wahlmöglichkeiten beim Fliegen b) → srdp-bhs-a-fliegen-mindestens-einer-gleichung
+- [x] S. 31: Würfelspiele d) → srdp-bhs-a-pat-cha-wuerfel-mindestens
+- [x] S. 32: Fußball b) → srdp-bhs-a-elfmeter-genau-verwandelt
+- [x] S. 32: Äpfel d) → srdp-bhs-a-aepfel-wurmstichig-hoechstens
+- [x] S. 33: Vergnügungspark (2) c) → srdp-bhs-a-vergnuegungspark-ereignis-zum-ausdruck
+- [x] S. 33: Vernetzte Welt c) → srdp-bhs-a-vernetzte-bauteile-systemausfall
 - [x] S. 33: Blutgruppen b) → am-ahs2-blutgruppen-wahrscheinlichkeiten
-- [ ] S. 34: Teilchenbeschleuniger b)
+- [x] S. 34: Teilchenbeschleuniger b) → srdp-bhs-a-teilchen-kollision-ereignis-erwartungswert
 
 ### ★★
 
