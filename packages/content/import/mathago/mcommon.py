@@ -83,3 +83,46 @@ def ptex(cs, var='x'):
         t = co + ('' if p == 0 else (var if p == 1 else f'{var}^{p}'))
         s += (' - ' if c < 0 else (' + ' if s else '')) + t
     return (s.strip() if not s.startswith(' - ') else '-' + s[3:]) or '0'
+
+
+def tablefig(columns, rows, desc=None):
+    """Tabelle; Zellen dürfen Platzhalter [[o.x]] enthalten."""
+    s = '    figures:\n      - kind: table\n        columns: [' + ', '.join(f"'{yq(c)}'" for c in columns) + ']\n        rows:\n'
+    for row in rows:
+        s += '          - [' + ', '.join(f"'{yq(str(c))}'" for c in row) + ']\n'
+    return s
+
+
+def boxfig(boxes, rng, step, desc, unit=None):
+    """boxes: [(label, prefix)] mit Feldern prefix+mi/q1/md/q3/ma."""
+    s = '    figures:\n      - kind: boxplot\n        boxes:\n'
+    for lab, p in boxes:
+        s += (f"          - {{ label: '{yq(lab)}', min: {{ calc: 'o.{p}mi' }}, q1: {{ calc: 'o.{p}q1' }}, median: {{ calc: 'o.{p}md' }}, "
+              f"q3: {{ calc: 'o.{p}q3' }}, max: {{ calc: 'o.{p}ma' }} }}\n")
+    s += f"        range: [{{ calc: '{rng[0]}' }}, {{ calc: '{rng[1]}' }}]\n        step: {step}\n"
+    if unit:
+        s += f"        unit: '{yq(unit)}'\n"
+    return s + f"        description: '{yq(desc)}'\n"
+
+
+def barsfig(labels, fields, desc):
+    s = '    figures:\n      - kind: bars\n        data:\n'
+    for l, f in zip(labels, fields):
+        s += f"          - {{ label: '{yq(str(l))}', value: {{ calc: 'o.{f}' }} }}\n"
+    return s + f"        description: '{yq(desc)}'\n"
+
+
+def scatterfig(n, xr, yr, desc, pre='p', yl=None):
+    """Punktwolke aus Feldern {pre}{i}x / {pre}{i}y, i = 0..n-1 (Funktionsabbildung ohne Graphen, Achsen unabhängig skaliert)."""
+    s = '    figures:\n      - kind: function\n        functions: []\n        points:\n'
+    for i in range(n):
+        s += f"          - {{ x: {{ calc: 'o.{pre}{i}x' }}, y: {{ calc: 'o.{pre}{i}y' }} }}\n"
+    s += f"        xRange: [{{ calc: '{xr[0]}' }}, {{ calc: '{xr[1]}' }}]\n        yRange: [{{ calc: '{yr[0]}' }}, {{ calc: '{yr[1]}' }}]\n"
+    if yl:
+        s += f"        yLabel: '{yq(yl)}'\n"
+    return s + f"        description: '{yq(desc)}'\n"
+
+
+def th(n):
+    """Tausendertrennzeichen (schmales Leerzeichen) für Zahlen in $…$."""
+    return f'{int(n):,}'.replace(',', '\\,')
