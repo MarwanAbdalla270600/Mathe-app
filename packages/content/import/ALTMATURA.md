@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 479, übernommen 783
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 471, übernommen 791
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 4          | 0        | 0            | 197   |
+| BHS    | A    | 201    | 12         | 0        | 0            | 189   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -611,7 +611,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Internet
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Erfassen der Geschwindigkeit
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bevölkerungsentwicklung
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bevölkerungsentwicklung → `am-bhs-a-bevoelkerungsentwicklung-linear-exponentiell-prognose`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Fußball
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Genfer See
 - [x] Teil B · BAFEP 6 · Fundamentale Wechselwirkungen → `am-bhs-b-wechselwirkungen-abhaengigkeiten-zehnerpotenzen-kraftvektoren`
@@ -633,12 +633,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Herbsttermin 2017
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Wellness
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Wechselkurse
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Äpfel
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Wellness → `am-bhs-a-wellness-sanduhr-fliesen-umsatzsteuer-rabatt`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Wechselkurse → `am-bhs-a-wechselkurse-gebuehr-vergleich-achsenskalierung`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Äpfel → `am-bhs-a-aepfel-ausreisser-normalverteilung-binomial`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Unter Wasser
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Maibaum aufstellen
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Buchsbäume
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Maibaum aufstellen → `am-bhs-a-maibaum-hoehenwinkel-schatten-verdopplung`
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Buchsbäume → `am-bhs-a-buchsbaeume-lineares-wachstum-wendestelle-zunahme`
 - [ ] Teil B · BAFEP 7 · Wohnungen
 - [x] Teil B · HAK 7 · Wohnungen → `am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel`
 - [ ] Teil B · HUM 7 · Wohnungen
@@ -661,8 +661,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Vergnügungspark
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fußballspielen im Park
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Medikamentenabbau
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Rohmilchproduktion
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Medikamentenabbau → `am-bhs-a-medikamentenabbau-tabelle-halbwertszeit-wiederverabreichung`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Rohmilchproduktion → `am-bhs-a-rohmilchproduktion-lineares-modell-prozent-keime`
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee
 - [ ] Teil B · BAFEP 6 · Weinbau
 - [x] Teil B · HAK 6 · Spam → `am-bhs-b-spam-exponentialmodell-vierfeldertafel`
