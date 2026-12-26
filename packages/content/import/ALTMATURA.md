@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 363, übernommen 899
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 359, übernommen 903
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 120        | 0        | 0            | 81    |
+| BHS    | A    | 201    | 124        | 0        | 0            | 77    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -377,10 +377,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2021
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Zirkus
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Bäume
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Sonnenlicht und Vitamin D
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Steig- bzw. Sinkflug von Flugzeugen
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Zirkus → `am-bhs-a-zirkus-ermaessigung-term-dauer-normalverteilung`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Bäume → `am-bhs-a-baeume-sauerstoffproduktion-anzahl-baeume-formel`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Sonnenlicht und Vitamin D → `am-bhs-a-vitamin-d-mindestkonzentration-herbstbeginn`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Steig- bzw. Sinkflug von Flugzeugen → `am-bhs-a-sinkflug-lineare-flughoehe-vergleich`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Darts → `am-bhs-a-darts-kreisflaechen-prozent-sehwinkel`
 - [ ] Teil B · BAFEP 6 · Kinderlieder
 - [ ] Teil B · HAK 6 · Möbel

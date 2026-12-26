@@ -118,6 +118,6 @@ for (mn, q1, md, iqr, sp), (p, n) in grid([(19, 21, 25, 6, 16), (15, 18, 22, 7, 
     o.update(four('b1', f'$q_3 = {q3}$ cm; Maximum {mx} cm', [f'$q_3 = {md + iqr}$ cm; Maximum {mx} cm', f'$q_3 = {q3}$ cm; Maximum {sp} cm', f'$q_3 = {iqr}$ cm; Maximum {mx} cm', f'$q_3 = {q3}$ cm; Maximum {q1 + sp} cm']))
     g = (1 + pd) ** n
     o.update(four('c1', f'$H = H_0 \\cdot {dm(1 + pd)}^{{{n}}}$; rund {de(round(g * 100, 2))} %', [f'$H = H_0 \\cdot (1 + {dm(pd * n)})$; rund {de(round((1 + pd * n) * 100, 2))} %', f'$H = H_0 \\cdot {dm(1 + pd)}^{{{n - 1}}}$; rund {de(round((1 + pd) ** (n - 1) * 100, 2))} %',
-                                                                                                f'$H = H_0 \\cdot {dm(1 + pd)} \\cdot {n}$; rund {de(round((1 + pd) * n * 100, 2))} %', f'$H = H_0 + {dm(1 + pd)}^{{{n}}}$; rund {de(round(g * 100, 2))} %']))
+                                                                                                f'$H = H_0 \\cdot {dm(1 + pd)} \\cdot {n}$; rund {et((1 + pd) * n * 100, 1)} %', f'$H = H_0 + {dm(1 + pd)}^{{{n}}}$; rund {de(round(g * 100, 2))} %']))
     V.append(o)
 T.write(V)
