@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1157 übernommen · 31 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1174 übernommen · 14 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -30,7 +30,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         92 |     0 |
-| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         75 |    17 |
+| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         92 |     0 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         40 |    14 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         68 |     0 |
@@ -1290,37 +1290,37 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [ ] S. 46: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [x] S. 46: Bluthochdruck bei Erwachsenen → srdp-bhs-a-bluthochdruck-wahrscheinlichkeit
 - [x] S. 47: Winterdienst → srdp-bhs-a-winterdienst-ereignisse-zuordnen
-- [ ] S. 48: Thermometer
+- [x] S. 48: Thermometer → srdp-bhs-a-thermometer-sigma-aus-verteilungsfunktion
 - [ ] S. 49: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 49: Kosmetikartikel
-- [ ] S. 50: Sauna
-- [ ] S. 51: Blumentopf
+- [x] S. 49: Kosmetikartikel → srdp-bhs-a-parfum-fuellvolumen-symmetrisches-intervall
+- [x] S. 50: Sauna → srdp-bhs-a-saunagaeste-sigma-aus-wendestellen
+- [x] S. 51: Blumentopf → srdp-bhs-a-kletterstangen-laenge-sigma
 - [ ] S. 52: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 53: Ausstellungshalle
-- [ ] S. 53: Hängematten
+- [x] S. 53: Ausstellungshalle → srdp-bhs-a-dachziegel-breite-zwischen
+- [x] S. 53: Hängematten → srdp-bhs-a-seile-belastbarkeit-neuer-erwartungswert
 - [ ] S. 54: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 54: Qualitätstest bei Objektiven (1)
+- [x] S. 54: Qualitätstest bei Objektiven (1) → srdp-bhs-a-objektive-sigma-und-dichtevergleich
 - [ ] S. 55: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 55: Schokoriegel
+- [x] S. 55: Schokoriegel → srdp-bhs-a-schokoriegel-wendestelle-schwerste
 - [x] S. 56: Pizzalieferdienst → srdp-bhs-a-pizzalieferdienst-flaeche-ergaenzen
 
 ### ★★★
 
-- [ ] S. 58: Grafikkarte
-- [ ] S. 59: Mehl
+- [x] S. 58: Grafikkarte → srdp-bhs-a-grafikkarte-fps-low-quantil
+- [x] S. 59: Mehl → srdp-bhs-a-mehlpackung-erwartungswert-sigma-aenderung
 - [ ] S. 59: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 60: Liegestuhl
+- [x] S. 60: Liegestuhl → srdp-bhs-a-stoffbahn-laenge-erwartungswert
 - [ ] S. 61: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 62: Fahrzeiten (1)
-- [ ] S. 62: Kaffeegetränke
+- [x] S. 62: Fahrzeiten (1) → srdp-bhs-a-fahrzeit-ereignis-integralgrenzen
+- [x] S. 62: Kaffeegetränke → srdp-bhs-a-koffeingehalt-streubereich-sigma
 - [ ] S. 63: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 63: Baumstammwerfen
+- [x] S. 63: Baumstammwerfen → srdp-bhs-a-baumstammwerfen-boxplot-kennzahlen
 - [ ] S. 64: Hinweis: c) 1) gehört zum Themenbereich Statistik ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 64: Zirkus
+- [x] S. 64: Zirkus → srdp-bhs-a-zirkusvorstellung-darstellung-nicht
 - [x] S. 65: Schlafdauer → srdp-bhs-a-schlafdauer-symmetrische-wahrscheinlichkeit, srdp-bhs-a-schlafdauer-verschobene-dichtefunktion
-- [ ] S. 66: Obsthändler
+- [x] S. 66: Obsthändler → srdp-bhs-a-obst-nachfrage-zeitungsjungen-modell
 - [x] S. 68: Kochzeit von Eiern → srdp-bhs-a-kochzeit-eier-nicht-zutreffende-aussage, srdp-bhs-a-kochzeit-eier-symmetrisches-intervall
-- [ ] S. 69: Durchmesser einer Stahlwelle
+- [x] S. 69: Durchmesser einer Stahlwelle → srdp-bhs-a-stahlwelle-durchmesser-erwartungswert
 - [ ] S. 70: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 
 ## Wahrscheinlichkeit&Statistik/Regression
