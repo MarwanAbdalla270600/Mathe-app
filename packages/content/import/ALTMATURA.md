@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 351, übernommen 911
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 347, übernommen 915
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 132        | 0        | 0            | 69    |
+| BHS    | A    | 201    | 136        | 0        | 0            | 65    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -309,11 +309,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2022
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Winterdienst
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Papier
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Stand-up-Paddling
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Winterdienst → `am-bhs-a-winterdienst-salzmenge-exponentialfunktion-zwei-punkte`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Papier → `am-bhs-a-papier-standardbrief-produktionsanteil-differenzenquotient`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Stand-up-Paddling → `am-bhs-a-sup-board-maximale-breite-trainingsstrecke-gleichungssystem`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingartensiedlung → `am-bhs-a-kleingartensiedlung-flaechenhalbierung-pultdach`
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Bluthochdruck bei Erwachsenen
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Bluthochdruck bei Erwachsenen → `am-bhs-a-bluthochdruck-dichtefunktion-binomial-ereignis-anteil`
 - [ ] Teil B · BAFEP 6 · Lärm
 - [=] Teil B · HAK 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
 - [x] Teil B · HUM 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
