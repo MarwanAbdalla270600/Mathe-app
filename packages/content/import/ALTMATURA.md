@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 244, offen 993, übernommen 472
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 251, offen 969, übernommen 489
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 214        | 0        | 218          | 480   |
+| AHS    | 1    | 912    | 231        | 0        | 225          | 456   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1364,30 +1364,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2020
 
-- [ ] Teil 1 · T1 1 · Rechenoperationen
-- [ ] Teil 1 · T1 2 · Wirkstoff
-- [ ] Teil 1 · T1 3 · Bewegung eines Körpers
-- [ ] Teil 1 · T1 4 · Vektoren
-- [ ] Teil 1 · T1 5 · Geraden in ℝ2
-- [ ] Teil 1 · T1 6 · Leiter
-- [ ] Teil 1 · T1 7 · Graph einer Polynomfunktion
-- [ ] Teil 1 · T1 8 · Futterbedarf
-- [ ] Teil 1 · T1 9 · Potenzfunktion
-- [ ] Teil 1 · T1 10 · Druck und Volumen eines idealen Gases
-- [ ] Teil 1 · T1 11 · Halbwertszeit
-- [ ] Teil 1 · T1 12 · Wechselstrom
-- [ ] Teil 1 · T1 13 · Differenzenquotient und Differenzialquotient
-- [ ] Teil 1 · T1 14 · Änderungsraten
-- [ ] Teil 1 · T1 15 · Bakterienkultur
-- [ ] Teil 1 · T1 16 · Stammfunktion
-- [ ] Teil 1 · T1 17 · Polynomfunktion
-- [ ] Teil 1 · T1 18 · Geschwindigkeitsfunktion
-- [ ] Teil 1 · T1 19 · Boxplots von Körpergrößen
-- [ ] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit
-- [ ] Teil 1 · T1 21 · Testaufgaben
-- [ ] Teil 1 · T1 22 · Binomialkoeffizient
-- [ ] Teil 1 · T1 23 · Wurf einer Münze
-- [ ] Teil 1 · T1 24 · Konfidenzintervall
+- [x] Teil 1 · T1 1 · Rechenoperationen → `am-ahs1-rechenoperationen-zahlenmenge-abgeschlossen`
+- [x] Teil 1 · T1 2 · Wirkstoff → `am-ahs1-wirkstoffmenge-prozent-berechnen`
+- [x] Teil 1 · T1 3 · Bewegung eines Körpers → `am-ahs1-lineare-gleichung-loesung-im-kontext-deuten`
+- [s] Teil 1 · T1 4 · Vektoren (srdp-ag-vektoren-linearkombination-zuordnen)
+- [x] Teil 1 · T1 5 · Geraden in ℝ2 → `am-ahs1-geraden-normal-parallel-richtungs-normalvektoren`
+- [x] Teil 1 · T1 6 · Leiter → `am-ahs1-leiter-mindest-hoechstabstand-winkelbereich`
+- [x] Teil 1 · T1 7 · Graph einer Polynomfunktion → `am-ahs1-polynomfunktion-symmetrie-minimum-folgerungen`
+- [s] Teil 1 · T1 8 · Futterbedarf (srdp-fa-futterbedarf-funktionsgleichung)
+- [x] Teil 1 · T1 9 · Potenzfunktion → `am-ahs1-potenzfunktion-negativer-exponent-aussagen`
+- [x] Teil 1 · T1 10 · Druck und Volumen eines idealen Gases → `am-ahs1-indirekte-proportionalitaet-druck-volumen-gleichung`
+- [s] Teil 1 · T1 11 · Halbwertszeit (srdp-fa-masse-nach-halbwertszeiten)
+- [s] Teil 1 · T1 12 · Wechselstrom (srdp-fa-wechselstrom-maximalwert-periodenlaenge)
+- [x] Teil 1 · T1 13 · Differenzenquotient und Differenzialquotient → `am-ahs1-differenzenquotient-gegen-differenzialquotient-kubisch`
+- [x] Teil 1 · T1 14 · Änderungsraten → `am-ahs1-differenzialquotient-gleich-differenzenquotient-tabelle`
+- [x] Teil 1 · T1 15 · Bakterienkultur → `am-ahs1-konstante-prozentuelle-aenderung-gleichungen`
+- [s] Teil 1 · T1 16 · Stammfunktion (srdp-an-weitere-stammfunktionen)
+- [x] Teil 1 · T1 17 · Polynomfunktion → `am-ahs1-polynomfunktion-vierten-grades-lage-x-achse-unbekannt`
+- [x] Teil 1 · T1 18 · Geschwindigkeitsfunktion → `am-ahs1-geschwindigkeit-integral-fragestellung-waehlen`
+- [x] Teil 1 · T1 19 · Boxplots von Körpergrößen → `am-ahs1-zwei-boxplots-kennzahlen-vergleichen`
+- [x] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit → `am-ahs1-schaetzwert-wahrscheinlichkeit-zwei-wurfserien`
+- [x] Teil 1 · T1 21 · Testaufgaben → `am-ahs1-zweistufiges-verwerfen-wahrscheinlichkeit`
+- [s] Teil 1 · T1 22 · Binomialkoeffizient (srdp-ws-binomialkoeffizient-referat)
+- [s] Teil 1 · T1 23 · Wurf einer Münze (srdp-ws-muenzwurf-genau-k-mal-kopf)
+- [x] Teil 1 · T1 24 · Konfidenzintervall → `am-ahs1-konfidenzintervall-stichprobenumfang-breite`
 - [x] Teil 2 · T1 25 · Solarthermie-Anlagen → `am-ahs2-solarthermie-anlagen`
 - [x] Teil 2 · T1 26 · Benzinverbrauch → `am-ahs2-benzinverbrauch`
 - [x] Teil 2 · T1 27 · Bevölkerungswachstum in Afrika → `am-ahs2-bevoelkerungswachstum-afrika`

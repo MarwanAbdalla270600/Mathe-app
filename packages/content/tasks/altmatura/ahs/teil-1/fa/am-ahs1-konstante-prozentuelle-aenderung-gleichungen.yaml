@@ -1,0 +1,459 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-konstante-prozentuelle-aenderung-gleichungen
+version: 1
+status: review
+title: 'Bakterienkultur'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2020-pt2
+  - typ 1
+  - exponentialfunktion
+  - differenzengleichung
+  - prozentuelle-änderung
+topics:
+  - Prozentrechnung
+  - Exponentialfunktionen (Wachstum und Zerfall)
+parameters:
+  o:
+    pick:
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1F1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': '$N(t + 1) = N(t) + k$',
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = k$',
+          'a1F2': '$N(t + 1) = N(t) + k$',
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) = N(t) + k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) = N(t) + k$',
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = k$',
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': '$N(t + 1) = N(t) + k$',
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1F1': '$N(t + 1) - N(t) = k$',
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': '$N(t + 1) - N(t) = k$',
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = k$',
+          'a1F3': '$N(t + 1) = N(t) + k$',
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1F1': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1F1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': '$N(t + 1) = N(t) - k$',
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1F1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = -k$',
+          'a1F3': '$N(t + 1) = N(t) - k$',
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': '$N(t + 1) = N(t) + k$',
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': '$N(t + 1) - N(t) = k$',
+          'a1F2': '$N(t + 1) = N(t) + k$',
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = -k$',
+          'a1F3': "$N(t + 1) = k \\cdot N(t)$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = k$',
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = k$',
+          'a1F3': '$N(t + 1) = N(t) + k$',
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': '$N(t + 1) = N(t) - k$',
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 + k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1F1': '$N(t + 1) = N(t) + k$',
+          'a1F2': "$N(t) = N(0) \\cdot k^t$",
+          'a1F3': "$N(t) = N(0) \\cdot (1 + k \\cdot t)$",
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1R2': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Der Wert eines Autos nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'der Wert des Autos',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 - k)^t$",
+          'a1F1': '$N(t + 1) - N(t) = -k$',
+          'a1F2': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F3': "$N(t) = N(0) \\cdot k^t$",
+        }
+      - {
+          'ctx': 'Es wird die Anzahl der Bakterien in einer Bakterienkultur untersucht. Die Anzahl nimmt jede Minute um den gleichen Prozentsatz zu.',
+          'what': 'die Anzahl der Bakterien',
+          'u': 'Minuten',
+          'a1R1': "$N(t + 1) - N(t) = k \\cdot N(t)$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = k$',
+          'a1F3': '$N(t + 1) = N(t) + k$',
+        }
+      - {
+          'ctx': 'Ein Kapital wird jährlich mit dem gleichen Zinssatz verzinst; die Zinsen werden mitverzinst.',
+          'what': 'das Kapital',
+          'u': 'Jahren',
+          'a1R1': "$\\frac{N(t + 1)}{N(t)} = 1 + k$",
+          'a1R2': "$N(t) = N(0) \\cdot (1 + k)^t$",
+          'a1F1': "$N(t + 1) - N(t) = -k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) - N(t) = k$',
+          'a1F3': '$N(t + 1) = N(t) + k$',
+        }
+      - {
+          'ctx': 'Die Masse eines radioaktiven Stoffes nimmt jedes Jahr um den gleichen Prozentsatz ab.',
+          'what': 'die Masse des Stoffes',
+          'u': 'Jahren',
+          'a1R1': "$N(t + 1) = N(t) \\cdot (1 - k)$",
+          'a1R2': "$\\frac{N(t + 1)}{N(t)} = 1 - k$",
+          'a1F1': "$N(t + 1) = k \\cdot N(t)$",
+          'a1F2': '$N(t + 1) = N(t) - k$',
+          'a1F3': "$N(t) = N(0) \\cdot (1 - k \\cdot t)$",
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - FA 5.4
+    prompt: |-
+      [[o.ctx]] In den unten stehenden Gleichungen ist $N(t)$ [[o.what]] zum Zeitpunkt $t$ (in [[o.u]]) und $k \in (0; 1)$ eine reelle Zahl.
+
+      Kreuzen Sie die beiden zutreffenden Gleichungen an.
+    response:
+      kind: multiple_choice
+      select: 2
+      options:
+        - { id: R1, text: '[[o.a1R1]]' }
+        - { id: R2, text: '[[o.a1R2]]' }
+        - { id: F1, text: '[[o.a1F1]]' }
+        - { id: F2, text: '[[o.a1F2]]' }
+        - { id: F3, text: '[[o.a1F3]]' }
+      correct: [R1, R2]
+    points: 1
+    hints:
+      - 'Eine konstante prozentuelle Änderung bedeutet: Die Änderung pro Zeiteinheit ist proportional zum aktuellen Bestand.'
+    solution: |-
+      [[o.a1R1]] und [[o.a1R2]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn genau die zwei zutreffenden Aussagen angekreuzt sind.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2020, Aufgabe 15 „Bakterienkultur“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
