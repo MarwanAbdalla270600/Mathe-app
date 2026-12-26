@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 378, übernommen 884
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 375, übernommen 887
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 105        | 0        | 0            | 96    |
+| BHS    | A    | 201    | 108        | 0        | 0            | 93    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -515,9 +515,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Haupttermin 2019
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Die Adria-Wien-Pipeline → `am-bhs-a-adria-wien-pipeline-mittelwert-zylindervolumen-barrel`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Vitamin C
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Glücksspiel
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Bahnverkehr in Österreich
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Vitamin C → `am-bhs-a-vitamin-c-apfel-exponentielle-abnahme-maximale-konzentration`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Glücksspiel → `am-bhs-a-gluecksspiel-gefaesse-ausdruck-binomial-gegenereignis`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Bahnverkehr in Österreich → `am-bhs-a-bahnverkehr-reisegeschwindigkeit-tunnel-hoehenunterschied`
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenaufgang
 - [ ] Teil B · BAFEP 6 · Lauftraining
 - [=] Teil B · HAK 6 · Betonrohre → `am-bhs-b-betonrohre-preisfunktion-kostenfunktion`
