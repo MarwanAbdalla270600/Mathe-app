@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 135, grafikgebunden 38, im-srdp-pool 390, offen 119, übernommen 1071
+**Gesamt:** 1753 Einträge – dublette 137, grafikgebunden 38, im-srdp-pool 390, offen 113, übernommen 1075
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 268        | 82       | 15           | 119   |
+| BHS    | B    | 485    | 272        | 84       | 15           | 113   |
 
 ## BHS – Herbsttermin 2026
 
@@ -249,12 +249,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Alpentransit → `am-bhs-a-alpentransit-gueterverkehr-anteil-grundwert`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Tiefgarage → `am-bhs-a-tiefgarage-parkdauer-normalverteilung-intervall`
 - [x] Teil B · BAFEP 6 · Klettern → `am-bhs-b-klettern-dreiecksflaeche-vektoren-kreisdiagramm-energie`
-- [ ] Teil B · HAK 6 · Trinkflaschen
-- [ ] Teil B · HUM 6 · Trinkflaschen
-- [ ] Teil B · HTL 6 · Sitzgelegenheiten
-- [ ] Teil B · BAFEP 7 · Ferienwohnungen
-- [ ] Teil B · HAK 7 · Umbaufinanzierung
-- [ ] Teil B · HUM 7 · Umbaufinanzierung
+- [x] Teil B · HAK 6 · Trinkflaschen → `am-bhs-b-trinkflaschen-edelstahl-kostenkehre-grenzkostenminimum`
+- [=] Teil B · HUM 6 · Trinkflaschen → `am-bhs-b-trinkflaschen-edelstahl-kostenkehre-grenzkostenminimum`
+- [x] Teil B · HTL 6 · Sitzgelegenheiten → `am-bhs-b-sessel-randlinie-koeffizienten-tangente`
+- [x] Teil B · BAFEP 7 · Ferienwohnungen → `am-bhs-b-ferienwohnungen-folgenart-bildungsgesetze-rekursionen-zuordnen`
+- [x] Teil B · HAK 7 · Umbaufinanzierung → `am-bhs-b-umbaufinanzierung-aequivalenzgleichung-tilgungsplan-monat-zinsenrate`
+- [=] Teil B · HUM 7 · Umbaufinanzierung → `am-bhs-b-umbaufinanzierung-aequivalenzgleichung-tilgungsplan-monat-zinsenrate`
 - [ ] Teil B · HTL 7 · Federung von Mountainbikes
 - [ ] Teil B · HTL 7 · Pferdesport
 - [ ] Teil B · BAFEP 8 · Wasserversorgung
