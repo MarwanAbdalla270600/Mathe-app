@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 106, grafikgebunden 39, im-srdp-pool 378, offen 257, übernommen 973
+**Gesamt:** 1753 Einträge – dublette 108, grafikgebunden 39, im-srdp-pool 378, offen 252, übernommen 976
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 170        | 53       | 3            | 257   |
+| BHS    | B    | 485    | 173        | 55       | 3            | 252   |
 
 ## BHS – Herbsttermin 2026
 
@@ -591,10 +591,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wahlmöglichkeiten beim Fliegen → `am-bhs-a-fliegen-baumdiagramm-fensterplatz-mindestens-einer`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Flussläufe und Pegelstände → `am-bhs-a-pegelstand-hochwasser-maximum-wendestelle-deuten`
 - [=] Teil B · BAFEP 7 · Abrissbirnen (gekürzte BAfEP-Fassung von am-bhs-b-abrissbirnen-kugel-rotationsvolumen (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
-- [ ] Teil B · HAK 7 · Smartphones
-- [ ] Teil B · HUM 7 · Smartphones
+- [x] Teil B · HAK 7 · Smartphones → `am-bhs-b-smartphones-ladestand-grenzwert-verkaufszahlen-logistisch-wendestelle`
+- [=] Teil B · HUM 7 · Smartphones → `am-bhs-b-smartphones-ladestand-grenzwert-verkaufszahlen-logistisch-wendestelle`
 - [x] Teil B · HTL 7 · Abrissbirnen → `am-bhs-b-abrissbirnen-kugel-rotationsvolumen`
-- [ ] Teil B · HTL 7 · Wings for Life World Run
+- [x] Teil B · HTL 7 · Wings for Life World Run → `am-bhs-b-wings-for-life-herzfrequenz-mittelwert-schwerpunkt-sinus`
 - [x] Teil B · BAFEP 8 · Höhe der Wolkenuntergrenze → `am-bhs-b-wolkenuntergrenze-tangens-zehnerpotenzen-sinussatz`
 - [=] Teil B · HAK 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
 - [x] Teil B · HUM 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
@@ -605,7 +605,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 9 · Durchmesser einer Stahlwelle → `am-bhs-b-stahlwelle-normalverteilung-streubereich`
 - [ ] Teil B · HTL 9 · Bewegung eines Bootes
 - [ ] Teil B · BAFEP 10 · Wiener Öffis
-- [ ] Teil B · HTL 10 · Smartphones
+- [=] Teil B · HTL 10 · Smartphones → `am-bhs-b-smartphones-ladestand-grenzwert-verkaufszahlen-logistisch-wendestelle`
 
 ## BHS – Wintertermin 2017
 
@@ -629,7 +629,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 9 · Sitzreihen → `am-bhs-b-sitzreihen-arithmetische-folge-rekursiv-interpretation`
 - [=] Teil B · HAK 9 · Verzinsung → `am-bhs-b-verzinsung-effektivzins-verdopplung`
 - [x] Teil B · HUM 9 · Verzinsung → `am-bhs-b-verzinsung-effektivzins-verdopplung`
-- [ ] Teil B · HTL 9 · Elektrische Bauteile
+- [x] Teil B · HTL 9 · Elektrische Bauteile → `am-bhs-b-elektrische-bauteile-kondensator-tangente-mittelwert-kettenregel`
 
 ## BHS – Herbsttermin 2017
 

@@ -1,0 +1,910 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-elektrische-bauteile-kondensator-tangente-mittelwert-kettenregel
+version: 1
+status: review
+title: 'Elektrische Bauteile: Tangente beim Entladen, linearer Mittelwert beim Laden, Kettenregel'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2017-pt3
+  - teil b
+  - exponentialfunktion
+  - tangente
+  - mittelwert
+  - integral
+  - kettenregel
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Beschränktes und logistisches Wachstum
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Integralrechnung
+  - Statistik
+parameters:
+  o:
+    pick:
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 46 - 230 \\cdot t$",
+          'aC': "$y = 230 - 23 \\cdot t$",
+          'aD': "$y = 230 - 230 \\cdot t$",
+          'u1': '1,5',
+          'u2': '9',
+          'c2A': 'rund 6,01 V',
+          'c2B': 'rund 3,75 V',
+          'c2C': 'rund 6 V',
+          'c2D': 'rund 5,25 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 24,
+          'ta': '1{,}2',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 230 - 23 \\cdot t$",
+          'aC': "$y = 230 - 1150 \\cdot t$",
+          'aD': "$y = 230 - 230 \\cdot t$",
+          'u1': '4,8',
+          'u2': '21,6',
+          'c2A': 'rund 15,92 V',
+          'c2B': 'rund 18,59 V',
+          'c2C': 'rund 20,16 V',
+          'c2D': 'rund 12 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{1{,}2}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 230 - 1150 \\cdot t$",
+          'aC': "$y = 230 - 23 \\cdot t$",
+          'aD': "$y = 46 - 230 \\cdot t$",
+          'u1': '5',
+          'u2': '30',
+          'c2A': 'rund 20,04 V',
+          'c2B': 'rund 23 V',
+          'c2C': 'rund 6 V',
+          'c2D': 'rund 17,5 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 9,
+          'tau': '0{,}3',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 9 - 30 \\cdot t$",
+          'aB': "$y = 9 - 15 \\cdot t$",
+          'aC': "$y = 30 - 9 \\cdot t$",
+          'aD': "$y = 9 - 2{,}7 \\cdot t$",
+          'u1': '3,8',
+          'u2': '22,5',
+          'c2A': 'rund 15,05 V',
+          'c2B': 'rund 13,15 V',
+          'c2C': 'rund 15 V',
+          'c2D': 'rund 17,26 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 12,
+          'tau': '0{,}5',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 12 - 24 \\cdot t$",
+          'aB': "$y = 12 - 12 \\cdot t$",
+          'aC': "$y = 24 - 12 \\cdot t$",
+          'aD': "$y = 12 - 6 \\cdot t$",
+          'u1': '3',
+          'u2': '15',
+          'c2A': 'rund 9,58 V',
+          'c2B': 'rund 4,8 V',
+          'c2C': 'rund 10,67 V',
+          'c2D': 'rund 9 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 24,
+          'ta': '1{,}2',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 24 - 48 \\cdot t$",
+          'aC': "$y = 24 - 24 \\cdot t$",
+          'aD': "$y = 24 - 6 \\cdot t$",
+          'u1': '3',
+          'u2': '18',
+          'c2A': 'rund 12,03 V',
+          'c2B': 'rund 13,8 V',
+          'c2C': 'rund 12 V',
+          'c2D': 'rund 18 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{1{,}2}$ fehlt)",
+          'c3B': 'die Produktregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 50 - 40 \\cdot t$",
+          'aC': "$y = 40 - 40 \\cdot t$",
+          'aD': "$y = 40 - 32 \\cdot t$",
+          'u1': '6',
+          'u2': '30',
+          'c2A': 'rund 19,17 V',
+          'c2B': 'rund 48 V',
+          'c2C': 'rund 21,33 V',
+          'c2D': 'rund 30 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 9,
+          'tau': '0{,}3',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 9 - 30 \\cdot t$",
+          'aB': "$y = 9 - 9 \\cdot t$",
+          'aC': "$y = 30 - 9 \\cdot t$",
+          'aD': "$y = 9 - 2{,}7 \\cdot t$",
+          'u1': '5',
+          'u2': '30',
+          'c2A': 'rund 20,04 V',
+          'c2B': 'rund 17,5 V',
+          'c2C': 'rund 20 V',
+          'c2D': 'rund 6 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Potenzregel',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 22{,}5 \\cdot t$",
+          'aC': "$y = 10 - 15 \\cdot t$",
+          'aD': "$y = 15 - 5 \\cdot t$",
+          'u1': '3',
+          'u2': '10',
+          'c2A': 'rund 7,35 V',
+          'c2B': 'rund 8,38 V',
+          'c2C': 'rund 3,5 V',
+          'c2D': 'rund 6 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 12,
+          'tau': '0{,}5',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 12 - 24 \\cdot t$",
+          'aB': "$y = 12 - 6 \\cdot t$",
+          'aC': "$y = 24 - 12 \\cdot t$",
+          'aD': "$y = 12 - 12 \\cdot t$",
+          'u1': '1,5',
+          'u2': '9',
+          'c2A': 'rund 6,01 V',
+          'c2B': 'rund 5,25 V',
+          'c2C': 'rund 3,75 V',
+          'c2D': 'rund 6 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 10 - 15 \\cdot t$",
+          'aC': "$y = 15 - 5 \\cdot t$",
+          'aD': "$y = 15 - 15 \\cdot t$",
+          'u1': '6',
+          'u2': '30',
+          'c2A': 'rund 19,17 V',
+          'c2B': 'rund 48 V',
+          'c2C': 'rund 21,33 V',
+          'c2D': 'rund 18 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 22{,}5 \\cdot t$",
+          'aC': "$y = 15 - 5 \\cdot t$",
+          'aD': "$y = 15 - 15 \\cdot t$",
+          'u1': '8',
+          'u2': '36',
+          'c2A': 'rund 26,53 V',
+          'c2B': 'rund 30,98 V',
+          'c2C': 'rund 22 V',
+          'c2D': 'rund 6,72 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 9,
+          'tau': '0{,}3',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 9 - 30 \\cdot t$",
+          'aB': "$y = 9 - 15 \\cdot t$",
+          'aC': "$y = 30 - 9 \\cdot t$",
+          'aD': "$y = 9 - 2{,}7 \\cdot t$",
+          'u1': '7,5',
+          'u2': '45',
+          'c2A': 'rund 30,07 V',
+          'c2B': 'rund 30 V',
+          'c2C': 'rund 34,49 V',
+          'c2D': 'rund 75 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 24 - 48 \\cdot t$",
+          'aC': "$y = 24 - 6 \\cdot t$",
+          'aD': "$y = 12 - 24 \\cdot t$",
+          'u1': '2,4',
+          'u2': '10,8',
+          'c2A': 'rund 7,96 V',
+          'c2B': 'rund 4,2 V',
+          'c2C': 'rund 6 V',
+          'c2D': 'rund 6,6 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 50 - 40 \\cdot t$",
+          'aC': "$y = 40 - 32 \\cdot t$",
+          'aD': "$y = 40 - 25 \\cdot t$",
+          'u1': '5',
+          'u2': '30',
+          'c2A': 'rund 20,04 V',
+          'c2B': 'rund 20 V',
+          'c2C': 'rund 6 V',
+          'c2D': 'rund 23 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 5 \\cdot t$",
+          'aC': "$y = 10 - 15 \\cdot t$",
+          'aD': "$y = 15 - 15 \\cdot t$",
+          'u1': '12',
+          'u2': '54',
+          'c2A': 'rund 39,8 V',
+          'c2B': 'rund 84 V',
+          'c2C': 'rund 33 V',
+          'c2D': 'rund 46,47 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 24 - 24 \\cdot t$",
+          'aC': "$y = 12 - 24 \\cdot t$",
+          'aD': "$y = 24 - 48 \\cdot t$",
+          'u1': '3',
+          'u2': '15',
+          'c2A': 'rund 9,58 V',
+          'c2B': 'rund 10,67 V',
+          'c2C': 'rund 9 V',
+          'c2D': 'rund 15 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 46 - 230 \\cdot t$",
+          'aC': "$y = 230 - 23 \\cdot t$",
+          'aD': "$y = 230 - 1150 \\cdot t$",
+          'u1': '7,5',
+          'u2': '45',
+          'c2A': 'rund 30,07 V',
+          'c2B': 'rund 75 V',
+          'c2C': 'rund 30 V',
+          'c2D': 'rund 26,25 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 24,
+          'ta': '1{,}2',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 5 \\cdot t$",
+          'aC': "$y = 15 - 15 \\cdot t$",
+          'aD': "$y = 10 - 15 \\cdot t$",
+          'u1': '3',
+          'u2': '18',
+          'c2A': 'rund 12,03 V',
+          'c2B': 'rund 12 V',
+          'c2C': 'rund 10,5 V',
+          'c2D': 'rund 13,8 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{1{,}2}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Potenzregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 230 - 1150 \\cdot t$",
+          'aC': "$y = 230 - 230 \\cdot t$",
+          'aD': "$y = 46 - 230 \\cdot t$",
+          'u1': '6',
+          'u2': '30',
+          'c2A': 'rund 19,17 V',
+          'c2B': 'rund 18 V',
+          'c2C': 'rund 30 V',
+          'c2D': 'rund 48 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Potenzregel',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 230 - 230 \\cdot t$",
+          'aC': "$y = 230 - 1150 \\cdot t$",
+          'aD': "$y = 46 - 230 \\cdot t$",
+          'u1': '10',
+          'u2': '33,3',
+          'c2A': 'rund 24,46 V',
+          'c2B': 'rund 5,59 V',
+          'c2C': 'rund 27,89 V',
+          'c2D': 'rund 21,65 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 12,
+          'tau': '0{,}5',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 12 - 24 \\cdot t$",
+          'aB': "$y = 12 - 6 \\cdot t$",
+          'aC': "$y = 24 - 12 \\cdot t$",
+          'aD': "$y = 12 - 12 \\cdot t$",
+          'u1': '6',
+          'u2': '30',
+          'c2A': 'rund 19,17 V',
+          'c2B': 'rund 18 V',
+          'c2C': 'rund 30 V',
+          'c2D': 'rund 48 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 12 - 24 \\cdot t$",
+          'aC': "$y = 24 - 24 \\cdot t$",
+          'aD': "$y = 24 - 48 \\cdot t$",
+          'u1': '5',
+          'u2': '30',
+          'c2A': 'rund 20,04 V',
+          'c2B': 'rund 6 V',
+          'c2C': 'rund 17,5 V',
+          'c2D': 'rund 20 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 24 - 24 \\cdot t$",
+          'aC': "$y = 12 - 24 \\cdot t$",
+          'aD': "$y = 24 - 48 \\cdot t$",
+          'u1': '4',
+          'u2': '20',
+          'c2A': 'rund 12,78 V',
+          'c2B': 'rund 3,84 V',
+          'c2C': 'rund 12 V',
+          'c2D': 'rund 14,22 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Produktregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 24 - 6 \\cdot t$",
+          'aC': "$y = 12 - 24 \\cdot t$",
+          'aD': "$y = 24 - 24 \\cdot t$",
+          'u1': '3,8',
+          'u2': '22,5',
+          'c2A': 'rund 15,05 V',
+          'c2B': 'rund 13,15 V',
+          'c2C': 'rund 15 V',
+          'c2D': 'rund 7,48 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Potenzregel',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 40 - 25 \\cdot t$",
+          'aC': "$y = 40 - 40 \\cdot t$",
+          'aD': "$y = 40 - 32 \\cdot t$",
+          'u1': '2,4',
+          'u2': '10,8',
+          'c2A': 'rund 7,96 V',
+          'c2B': 'rund 6 V',
+          'c2C': 'rund 9,29 V',
+          'c2D': 'rund 6,6 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 24 - 24 \\cdot t$",
+          'aC': "$y = 24 - 6 \\cdot t$",
+          'aD': "$y = 24 - 48 \\cdot t$",
+          'u1': '8',
+          'u2': '36',
+          'c2A': 'rund 26,53 V',
+          'c2B': 'rund 20 V',
+          'c2C': 'rund 6,72 V',
+          'c2D': 'rund 22 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 24,
+          'ta': '1{,}2',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 15 \\cdot t$",
+          'aC': "$y = 10 - 15 \\cdot t$",
+          'aD': "$y = 15 - 5 \\cdot t$",
+          'u1': '4,8',
+          'u2': '21,6',
+          'c2A': 'rund 15,92 V',
+          'c2B': 'rund 18,59 V',
+          'c2C': 'rund 13,2 V',
+          'c2D': 'rund 12 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{1{,}2}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 22{,}5 \\cdot t$",
+          'aC': "$y = 15 - 15 \\cdot t$",
+          'aD': "$y = 10 - 15 \\cdot t$",
+          'u1': '4',
+          'u2': '20',
+          'c2A': 'rund 12,78 V',
+          'c2B': 'rund 14,22 V',
+          'c2C': 'rund 3,84 V',
+          'c2D': 'rund 12 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Quotientenregel',
+          'c3C': 'die Potenzregel',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 24,
+          'ta': '1{,}2',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 40 - 40 \\cdot t$",
+          'aC': "$y = 40 - 32 \\cdot t$",
+          'aD': "$y = 50 - 40 \\cdot t$",
+          'u1': '3',
+          'u2': '18',
+          'c2A': 'rund 12,03 V',
+          'c2B': 'rund 12 V',
+          'c2C': 'rund 10,5 V',
+          'c2D': 'rund 18 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{1{,}2}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 230,
+          'tau': '5',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 230 - 46 \\cdot t$",
+          'aB': "$y = 230 - 23 \\cdot t$",
+          'aC': "$y = 230 - 230 \\cdot t$",
+          'aD': "$y = 230 - 1150 \\cdot t$",
+          'u1': '6',
+          'u2': '27',
+          'c2A': 'rund 19,9 V',
+          'c2B': 'rund 15 V',
+          'c2C': 'rund 23,24 V',
+          'c2D': 'rund 8,4 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 60,
+          'ta': '2',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 40 - 40 \\cdot t$",
+          'aC': "$y = 40 - 25 \\cdot t$",
+          'aD': "$y = 40 - 32 \\cdot t$",
+          'u1': '15',
+          'u2': '50',
+          'c2A': 'rund 36,73 V',
+          'c2B': 'rund 32,5 V',
+          'c2C': 'rund 30 V',
+          'c2D': 'rund 41,89 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{2}$ fehlt)",
+          'c3B': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 24,
+          'tau': '2',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 24 - 12 \\cdot t$",
+          'aB': "$y = 12 - 24 \\cdot t$",
+          'aC': "$y = 24 - 6 \\cdot t$",
+          'aD': "$y = 24 - 48 \\cdot t$",
+          'u1': '10',
+          'u2': '33,3',
+          'c2A': 'rund 24,46 V',
+          'c2B': 'rund 5,59 V',
+          'c2C': 'rund 21,65 V',
+          'c2D': 'rund 20 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 12,
+          'tau': '0{,}5',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 12 - 24 \\cdot t$",
+          'aB': "$y = 12 - 12 \\cdot t$",
+          'aC': "$y = 24 - 12 \\cdot t$",
+          'aD': "$y = 12 - 6 \\cdot t$",
+          'u1': '6',
+          'u2': '27',
+          'c2A': 'rund 19,9 V',
+          'c2B': 'rund 16,5 V',
+          'c2C': 'rund 8,4 V',
+          'c2D': 'rund 15 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Produktregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Potenzregel',
+        }
+      - {
+          'U0': 15,
+          'tau': '1{,}5',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 15 - 10 \\cdot t$",
+          'aB': "$y = 15 - 22{,}5 \\cdot t$",
+          'aC': "$y = 15 - 15 \\cdot t$",
+          'aD': "$y = 10 - 15 \\cdot t$",
+          'u1': '10',
+          'u2': '33,3',
+          'c2A': 'rund 24,46 V',
+          'c2B': 'rund 21,65 V',
+          'c2C': 'rund 27,89 V',
+          'c2D': 'rund 20 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Produktregel',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 30,
+          'ta': '0{,}4',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 50 - 40 \\cdot t$",
+          'aC': "$y = 40 - 32 \\cdot t$",
+          'aD': "$y = 40 - 40 \\cdot t$",
+          'u1': '3',
+          'u2': '15',
+          'c2A': 'rund 9,58 V',
+          'c2B': 'rund 15 V',
+          'c2C': 'rund 4,8 V',
+          'c2D': 'rund 9 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}4}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 12,
+          'tau': '0{,}5',
+          'U': 40,
+          'ta': '0{,}24',
+          'aA': "$y = 12 - 24 \\cdot t$",
+          'aB': "$y = 24 - 12 \\cdot t$",
+          'aC': "$y = 12 - 6 \\cdot t$",
+          'aD': "$y = 12 - 12 \\cdot t$",
+          'u1': '4',
+          'u2': '20',
+          'c2A': 'rund 12,78 V',
+          'c2B': 'rund 12 V',
+          'c2C': 'rund 14,22 V',
+          'c2D': 'rund 3,84 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}24}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Quotientenregel',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 40 - 25 \\cdot t$",
+          'aC': "$y = 50 - 40 \\cdot t$",
+          'aD': "$y = 40 - 40 \\cdot t$",
+          'u1': '3',
+          'u2': '10',
+          'c2A': 'rund 7,35 V',
+          'c2B': 'rund 6 V',
+          'c2C': 'rund 3,5 V',
+          'c2D': 'rund 6,5 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Produktregel',
+          'c3C': 'die Quotientenregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 40,
+          'tau': '0{,}8',
+          'U': 24,
+          'ta': '1{,}2',
+          'aA': "$y = 40 - 50 \\cdot t$",
+          'aB': "$y = 40 - 32 \\cdot t$",
+          'aC': "$y = 40 - 25 \\cdot t$",
+          'aD': "$y = 50 - 40 \\cdot t$",
+          'u1': '4,8',
+          'u2': '21,6',
+          'c2A': 'rund 15,92 V',
+          'c2B': 'rund 20,16 V',
+          'c2C': 'rund 13,2 V',
+          'c2D': 'rund 12 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{1{,}2}$ fehlt)",
+          'c3B': 'die Produktregel',
+          'c3C': 'die Potenzregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+      - {
+          'U0': 9,
+          'tau': '0{,}3',
+          'U': 12,
+          'ta': '0{,}5',
+          'aA': "$y = 9 - 30 \\cdot t$",
+          'aB': "$y = 9 - 2{,}7 \\cdot t$",
+          'aC': "$y = 30 - 9 \\cdot t$",
+          'aD': "$y = 9 - 9 \\cdot t$",
+          'u1': '3',
+          'u2': '10',
+          'c2A': 'rund 7,35 V',
+          'c2B': 'rund 6 V',
+          'c2C': 'rund 3,5 V',
+          'c2D': 'rund 8,38 V',
+          'c3A': "die Kettenregel (die innere Ableitung $-\\frac{1}{0{,}5}$ fehlt)",
+          'c3B': 'die Potenzregel',
+          'c3C': 'die Produktregel',
+          'c3D': 'die Summenregel (die Konstante wurde nicht abgeleitet)',
+        }
+context: |-
+  Spannungsverläufe an Kondensatoren werden durch Exponentialfunktionen beschrieben ($t$ in s, Spannung in V).
+subtasks:
+  - id: a
+    label: a
+    competences:
+      - B-HTL 4.1
+      - A4 4.4
+    prompt: |-
+      Beim Entladen gilt $u(t) = [[o.U0]] \cdot e^{-t/[[o.tau]]}$. Wie lautet die Gleichung der Tangente an den Graphen von $u$ an der Stelle $t = 0$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.aA]]' }
+        - { id: B, text: '[[o.aB]]' }
+        - { id: C, text: '[[o.aC]]' }
+        - { id: D, text: '[[o.aD]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$u''(t) = -\frac{U_0}{\tau} \cdot e^{-t/\tau}$'
+    solution: |-
+      [[o.aA]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c2
+    label: c2
+    competences:
+      - B-HTL 4.5
+      - A4 4.8
+    prompt: |-
+      Beim Laden gilt $u(t) = [[o.U]] \cdot \left(1 - e^{-t/[[o.ta]]}\right)$. Im Zeitintervall $\lbrack t_1;\ t_2 \rbrack$ steigt die Spannung von $u(t_1) = [[o.u1]]$ V auf $u(t_2) = [[o.u2]]$ V. Wie groß ist der lineare Mittelwert der Spannung in diesem Intervall?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c2A]]' }
+        - { id: B, text: '[[o.c2B]]' }
+        - { id: C, text: '[[o.c2C]]' }
+        - { id: D, text: '[[o.c2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$t_1$, $t_2$ berechnen, dann $\bar{u} = \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} u(t)\,dt$.'
+    solution: |-
+      [[o.c2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c3
+    label: c3
+    competences:
+      - B-HTL 4.4
+      - A4 4.4
+    prompt: |-
+      Jemand berechnet für dieses $u$ die Ableitung als $\frac{du}{dt} = -[[o.U]] \cdot e^{-t/[[o.ta]]}$. Welche Ableitungsregel wurde missachtet?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c3A]]' }
+        - { id: B, text: '[[o.c3B]]' }
+        - { id: C, text: '[[o.c3C]]' }
+        - { id: D, text: '[[o.c3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Der Exponent ist eine Funktion von $t$.'
+    solution: |-
+      [[o.c3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Wintertermin 2017, Aufgabe 9 „Elektrische Bauteile“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
