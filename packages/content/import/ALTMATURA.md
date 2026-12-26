@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 111, grafikgebunden 39, im-srdp-pool 380, offen 222, übernommen 1001
+**Gesamt:** 1753 Einträge – dublette 115, grafikgebunden 39, im-srdp-pool 380, offen 216, übernommen 1003
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 198        | 58       | 5            | 222   |
+| BHS    | B    | 485    | 200        | 62       | 5            | 216   |
 
 ## BHS – Herbsttermin 2026
 
@@ -481,13 +481,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 8 · Regenschirm → `am-bhs-b-regenschirm-schnur-cosinussatz-rechter-winkel`
 - [=] Teil B · HAK 8 · Kredit und Sparbuch → `am-bhs-b-kredit-sparbuch-raten-abhebungen`
 - [x] Teil B · HUM 8 · Kredit und Sparbuch → `am-bhs-b-kredit-sparbuch-raten-abhebungen`
-- [ ] Teil B · HTL 8 · Straßenbahn
-- [ ] Teil B · BAFEP 9 · Straßenbahn
-- [ ] Teil B · HAK 9 · Kfz-Bestand
-- [ ] Teil B · HUM 9 · Kfz-Bestand
+- [x] Teil B · HTL 8 · Straßenbahn → `am-bhs-b-strassenbahn-gleisverbindung-knickfrei-polynom-laenge`
+- [=] Teil B · BAFEP 9 · Straßenbahn → `am-bhs-b-strassenbahn-gleisverbindung-knickfrei-polynom-laenge`
+- [x] Teil B · HAK 9 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
+- [=] Teil B · HUM 9 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
 - [ ] Teil B · HTL 9 · Kunstvolle Becher
-- [ ] Teil B · BAFEP 10 · Kfz-Bestand
-- [ ] Teil B · HTL 10 · Kfz-Bestand
+- [=] Teil B · BAFEP 10 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
+- [=] Teil B · HTL 10 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
 - [x] Teil B · HTL 10 · Wasseräquivalent einer Schneedecke → `am-bhs-b-wasseraequivalent-einheiten-differentialgleichung-absorption`
 
 ## BHS – Herbsttermin 2019
