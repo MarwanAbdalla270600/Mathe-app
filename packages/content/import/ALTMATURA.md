@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 38, im-srdp-pool 404, offen 8, übernommen 1150
+**Gesamt:** 1753 Einträge – dublette 153, grafikgebunden 38, im-srdp-pool 405, offen 1, übernommen 1156
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 347        | 100      | 29           | 8     |
+| BHS    | B    | 485    | 353        | 100      | 30           | 1     |
 
 ## BHS – Herbsttermin 2026
 
@@ -51,13 +51,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 8 · Mikroplastik → `am-bhs-b-mikroplastik-logarithmusmodell-parameter-abweichung-wochenmenge`
 - [x] Teil B · HAK 8 · Pensionskasse → `am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten`
 - [=] Teil B · HUM 8 · Pensionskasse → `am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten`
-- [ ] Teil B · HTL 8 · Teleskoplader
-- [ ] Teil B · HTL 8 · Bewegung von Roboterarmen
-- [ ] Teil B · BAFEP 9 · Unterwegs mit der Eisenbahn
-- [ ] Teil B · HAK 9 · Aktienfonds
-- [ ] Teil B · HUM 9 · Obst und Gemüse
-- [ ] Teil B · HTL 9 · Weizenbier
-- [ ] Teil B · HTL 9 · Sauna
+- [x] Teil B · HTL 8 · Teleskoplader → `am-bhs-b-teleskoplader-vektorkoordinate-aus-laenge-verlaengerung-teleskoparm`
+- [s] Teil B · HTL 8 · Bewegung von Roboterarmen (Koordinate/Gelenkwinkel und Sinus-Geschwindigkeit im SRDP-Pool)
+- [x] Teil B · BAFEP 9 · Unterwegs mit der Eisenbahn → `am-bhs-b-eisenbahn-steigung-promille-winkel-gewichtskraft-kraftzerlegung`
+- [x] Teil B · HAK 9 · Aktienfonds → `am-bhs-b-aktienfonds-mittlere-prozentuelle-aenderung-geometrisches-mittel`
+- [x] Teil B · HUM 9 · Obst und Gemüse → `am-bhs-b-obst-gemuese-ungleichung-deuten-verteilungsfunktion-erloes`
+- [x] Teil B · HTL 9 · Weizenbier → `am-bhs-b-weizenbier-hefe-logistisch-nicht-zutreffend-konfidenzintervall-t`
+- [x] Teil B · HTL 9 · Sauna → `am-bhs-b-sauna-dgl-trennen-der-variablen-normalverteilung-kuebel-rotation-y-achse`
 
 ## BHS – Wintertermin 2025
 
