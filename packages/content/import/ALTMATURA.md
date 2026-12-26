@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 306, übernommen 956
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 39, im-srdp-pool 376, offen 282, übernommen 956
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 177        | 0        | 0            | 24    |
+| BHS    | A    | 201    | 177        | 0        | 23           | 0     |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -38,10 +38,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2026
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Pilze
+- [s] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Pilze (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Deepfakes → `am-bhs-a-deepfakes-fotos-einstufen-binomial-erwartungswert`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Teesalon → `am-bhs-a-teesalon-logo-flaeche-integral-becher-volumen-prozent`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Haunold
+- [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Haunold (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Fußball-WM der Frauen → `am-bhs-a-zuschauerzahlen-standardabweichung-kennzahlen-aussagen`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Autobus → `am-bhs-a-autobus-bremsweg-lineare-geschwindigkeit`
 - [ ] Teil B · BAFEP 7 · Stricktuch
@@ -108,8 +108,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Haupttermin 2025
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrzeiten → `am-bhs-a-fahrzeiten-normalverteilung-integralgrenzen-intervall`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Im Kino
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zugfahrt
+- [s] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Im Kino (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
+- [s] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zugfahrt (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Erderwärmung → `am-bhs-a-erderwaermung-temperaturanomalie-exponentialmodell`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Kunststoff → `am-bhs-a-kunststoff-muellmenge-rueckrechnen-exponentiell-teile-pro-flaeche`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Swimmingpools → `am-bhs-a-swimmingpools-zylindervolumen-liter-formel-prozent`
@@ -153,11 +153,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Herbsttermin 2024
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gitarre
+- [s] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gitarre (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Grundstücke → `am-bhs-a-grundstueck-trapez-seite-flaeche-massstab-hangweg`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pendlersituation in Österreich → `am-bhs-a-pendler-entfernung-quartile-binomial-fernpendler`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Windkraftanlagen → `am-bhs-a-windkraftanlagen-einheiten-gigawatt-kreisflaeche-prozent`
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Blutzuckerwerte
+- [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Blutzuckerwerte (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kunststoffmüll → `am-bhs-a-kunststoffverpackung-verteilungsfunktion-parameter`
 - [ ] Teil B · BAFEP 7 · Strickpullover und -westen
 - [ ] Teil B · HAK 7 · Almhütte
@@ -176,11 +176,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2024
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Karo
+- [s] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Karo (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Windparks → `am-bhs-a-windkraftanlage-rotorblatt-horizontale-entfernung-winkel`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Tomaten → `am-bhs-a-tomaten-ernte-pro-quadratmeter-keimung-binomial`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Judo → `am-bhs-a-judo-spannweite-wettkampfflaeche-term`
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Speiseeis
+- [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Speiseeis (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Wasserstand → `am-bhs-a-wasserstand-aenderungsraten-polynom-eigenschaften`
 - [ ] Teil B · BAFEP 7 · Bärenwald Arbesbach
 - [=] Teil B · HAK 7 · Handcreme → `am-bhs-b-handcreme-preisfunktion-grenzkosten`
@@ -199,10 +199,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Wintertermin 2023
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Straßenrad-WM
+- [s] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Straßenrad-WM (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Käse → `am-bhs-a-kaese-trockenmasse-fett-in-trockenmasse`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bremsvorgänge → `am-bhs-a-bremsvorgang-lkw-anfangsgeschwindigkeit-stillstand`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Ruderboot
+- [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Ruderboot (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Fluggepäck → `am-bhs-a-fluggepaeck-mittelwert-standardabweichung-median-normalverteilung`
 - [ ] Teil B · BAFEP 6 · Avengers
 - [ ] Teil B · HAK 6 · Bauteile
@@ -221,7 +221,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Herbsttermin 2023
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Lern-App → `am-bhs-a-lern-app-multiple-choice-erwartungswert-lernzeit`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · San Francisco
+- [s] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · San Francisco (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pflanzenschutzmittel → `am-bhs-a-pflanzenschutzmittel-haeufigkeitstabelle-mittelwert-integral-rate`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Raucherentwöhnung → `am-bhs-a-raucherentwoehnung-binomial-ausdruck-genau-k`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Burgernomics → `am-bhs-a-burgernomics-big-mac-index-wechselkurs-aenderungsrate`
@@ -243,7 +243,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2023
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Wandern
+- [s] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Wandern (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Flächenverbauung → `am-bhs-a-flaechenverbauung-fussballfelder-quadratkilometer`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Taxi → `am-bhs-a-taxi-fahrgaeste-ereignis-binomialverteilung`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Alpentransit → `am-bhs-a-alpentransit-gueterverkehr-anteil-grundwert`
@@ -268,7 +268,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Kaffeekapseln → `am-bhs-a-kaffeekapseln-aluminium-wuerfel-kantenlaenge`
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Testfahrten → `am-bhs-a-testfahrten-datenliste-mittel-median-wert-hinzufuegen`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Feinstaub → `am-bhs-a-feinstaub-kreisdiagramm-winkel-prozent-groesser`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gartensauna
+- [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Gartensauna (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenblumen → `am-bhs-a-sonnenblumen-gleichungssystem-vervierfachung-binomial-zuordnen`
 - [ ] Teil B · BAFEP 6 · Piratenschiff
 - [ ] Teil B · HAK 6 · Niedrigzinsphase
@@ -359,7 +359,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Leuchtdioden → `am-bhs-a-leuchtdioden-rundumbeleuchtung-anzahl-vorschrift`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kosmetikartikel → `am-bhs-a-kosmetikartikel-normalverteilung-intervall-boxplots`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Holzfeuchte und Holztrocknung → `am-bhs-a-holztrocknung-quader-volumen-prozentuelle-abnahme`
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bordcomputer
+- [s] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bordcomputer (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [ ] Teil B · BAFEP 7 · Grundstücke
 - [x] Teil B · HAK 7 · Puddingmischungen → `am-bhs-b-puddingmischungen-gozinto-bedarf-gesamtbedarfsvektor`
 - [ ] Teil B · HUM 7 · Waldführungen
@@ -403,8 +403,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Sicherheit auf dem Schulweg → `am-bhs-a-schulweg-binomial-grundwert-quartil-exponentialparameter`
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · New Horizons → `am-bhs-a-new-horizons-weg-zehnerpotenz-lineares-modell-sehwinkel`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Niederschlagsmessung → `am-bhs-a-niederschlagsmessung-boxplot-prozent-stueckweise`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Torre de Collserola
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sauna
+- [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Torre de Collserola (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
+- [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sauna (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [ ] Teil B · BAFEP 6 · Streaming
 - [ ] Teil B · HAK 6 · Streaming
 - [ ] Teil B · HUM 6 · Streaming
@@ -427,7 +427,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrscheine → `am-bhs-a-fahrscheine-kontrolle-schwarzfahren-pfadwahrscheinlichkeit`
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Rund um die Heizung → `am-bhs-a-heizung-oeltank-radius-volumen-prozent`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kühe auf der Weide → `am-bhs-a-kuehe-weide-begrenzung-gleichungssystem`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Winterliche Fahrbahnverhältnisse im Straßenverkehr
+- [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Winterliche Fahrbahnverhältnisse im Straßenverkehr (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Pfl anzenwachstum → `am-bhs-a-pflanzenwachstum-boxplot-kennzahlen-exponentielles-wachstum`
 - [ ] Teil B · BAFEP 6 · Schlafdauer
 - [x] Teil B · HAK 6 · Seifenherstellung → `am-bhs-b-seifen-zweistufige-produktion-lager`
@@ -447,7 +447,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Haupttermin 2020
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Eiffelturm → `am-bhs-a-eiffelturm-gleitkomma-quaderhoehe-lineares-modell-hoehenwinkel`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fressverhalten von Furchenwalen
+- [s] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fressverhalten von Furchenwalen (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kochzeit von Eiern → `am-bhs-a-kochzeit-eier-durchmesser-prozent-lagertemperatur`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Standseilbahnen → `am-bhs-a-standseilbahn-steigung-hoehenunterschied-umsatz-vorjahr`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Psi-Tests → `am-bhs-a-psi-tests-binomial-erwartungswert-summenterme`
@@ -470,8 +470,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Flüssigkeitsbehälter → `am-bhs-a-fluessigkeitsbehaelter-zylinder-durchmesser-restflaeche`
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Lieblingsfarbe → `am-bhs-a-lieblingsfarbe-binomial-mindestanzahl-mehrfachnennung`
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Wandern
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Entwicklung von Katzen und Hunden
+- [s] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Wandern (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
+- [g] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Entwicklung von Katzen und Hunden (Alle Teilaufgaben beruhen auf Abbildungen (Ablesen/Zeichnen))
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumhaus → `am-bhs-a-baumhaus-leiter-neigungswinkel`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Kontrolle der Geschwindigkeit → `am-bhs-a-geschwindigkeitskontrolle-binomial-formel-erwartungswert`
 - [ ] Teil B · BAFEP 7 · Roborowski-Zwerghamster
@@ -518,7 +518,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Vitamin C → `am-bhs-a-vitamin-c-apfel-exponentielle-abnahme-maximale-konzentration`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Glücksspiel → `am-bhs-a-gluecksspiel-gefaesse-ausdruck-binomial-gegenereignis`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Bahnverkehr in Österreich → `am-bhs-a-bahnverkehr-reisegeschwindigkeit-tunnel-hoehenunterschied`
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenaufgang
+- [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Sonnenaufgang (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [ ] Teil B · BAFEP 6 · Lauftraining
 - [=] Teil B · HAK 6 · Betonrohre → `am-bhs-b-betonrohre-preisfunktion-kostenfunktion`
 - [x] Teil B · HUM 6 · Betonrohre → `am-bhs-b-betonrohre-preisfunktion-kostenfunktion`
@@ -610,7 +610,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Wintertermin 2017
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Internet → `am-bhs-a-internet-anteil-vom-anteil-mittelwert-standardabweichung`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Erfassen der Geschwindigkeit
+- [s] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Erfassen der Geschwindigkeit (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bevölkerungsentwicklung → `am-bhs-a-bevoelkerungsentwicklung-linear-exponentiell-prognose`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Fußball → `am-bhs-a-fussball-punkteprognose-potenzen-elfmeter-schussweite`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Genfer See → `am-bhs-a-genfer-see-fontaene-maximale-hoehe-prozentabweichung`
@@ -706,7 +706,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Herbsttermin 2016
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Brennofen → `am-bhs-a-brennofen-tangente-achsenabschnitt-differenzenquotient-kettenregel`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Baseball
+- [s] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Baseball (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Riesen-Pizza → `am-bhs-a-riesenpizza-flaeche-skalierung-preisminimum-normalverteilung`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Teilchenbeschleuniger → `am-bhs-a-teilchenbeschleuniger-formel-binomial-massstab`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Marathon → `am-bhs-a-marathon-pace-wartezeit-geschwindigkeit-integral`
@@ -777,7 +777,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [x] Teil A · BAFEP 1/HAK 1/HTL 1 · Farbenfrohe Gummibären → `am-bhs-a-gummibaeren-mittelwert-anteil-aussortieren`
 - [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Ganzkörperhyperthermie → `am-bhs-a-hyperthermie-zeitpunkt-temperatur-wendepunkt-mittelwert`
-- [ ] Teil A · BAFEP 3/HAK 3/HTL 3 · Halbwertszeit des Wissens
+- [s] Teil A · BAFEP 3/HAK 3/HTL 3 · Halbwertszeit des Wissens (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 4/HAK 4/HTL 4 · Gold → `am-bhs-a-gold-wuerfel-kantenlaenge-nuggetwert-prozentsteigerung`
 - [x] Teil A · BAFEP 5/HAK 5/HTL 5 · Stadtturm → `am-bhs-a-stadtturm-doppelter-hoehenwinkel-schatten-glasverkleidung`
 - [x] Teil A · BAFEP 6 · Lernen → `am-bhs-a-lernen-lernzeit-punkte-regressionsgerade`
