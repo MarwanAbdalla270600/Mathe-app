@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1116 übernommen · 72 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1131 übernommen · 57 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -29,7 +29,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Gleichungssysteme](#sonstigegleichungssysteme)                                                                |       37 |         37 |     0 |
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
-| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         77 |    15 |
+| [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         92 |     0 |
 | [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         49 |    43 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         40 |    14 |
@@ -1172,33 +1172,33 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 37: Würfelspiel a) → srdp-typ2-wuerfelspiel
 - [x] S. 37: Hurrikans - tropische Wirbelstürme b) → am-ahs2-hurrikans, srdp-typ2-hurrikans-schadenspotenzial
 - [x] S. 39: Würfelspiel c) → srdp-typ2-wuerfelspiel
-- [ ] S. 39: Schularbeiten b)
-- [ ] S. 40: Aufnahmetest b)–c)
+- [x] S. 39: Schularbeiten b) → srdp-bhs-a-schularbeiten-fehlen-verteilung-term
+- [x] S. 40: Aufnahmetest b)–c) → srdp-bhs-a-aufnahmetest-nicht-bestanden
 - [x] S. 41: Sicherheitskontrolle b) → srdp-typ2-sicherheitskontrolle
 - [x] S. 42: E-Book c) → am-ahs2-e-book
 - [x] S. 43: Speichermedien b) → am-ahs2-speichermedien
 - [x] S. 43: Maturaball c) → am-ahs2-maturaball
 - [x] S. 44: Müsliriegel c) → am-ahs2-muesliriegel
-- [ ] S. 45: Straßenbeleuchtung b)
-- [ ] S. 45: Pendlersituation in Österreich b)
-- [ ] S. 46: Fluggepäck c)
-- [ ] S. 47: Taxi (2) a)
-- [ ] S. 48: Bluthochdruck bei Erwachsenen b)
+- [x] S. 45: Straßenbeleuchtung b) → srdp-bhs-a-led-lampen-ausfall-summen-zuordnen
+- [x] S. 45: Pendlersituation in Österreich b) → srdp-bhs-a-pendler-pkw-ausdruecke-ereignissen
+- [x] S. 46: Fluggepäck c) → srdp-bhs-a-fluggepaeck-beschaedigt-ereignis
+- [x] S. 47: Taxi (2) a) → srdp-bhs-a-taxi-fahrgaeste-ereignis-summe
+- [x] S. 48: Bluthochdruck bei Erwachsenen b) → srdp-bhs-a-bluthochdruck-summe-ereignis
 - [x] S. 48: Navigationsgeräte b) → srdp-bhs-a-radarboxen-folge-binomial
-- [ ] S. 49: Glücksspiel b)–c)
-- [ ] S. 49: Pauschalreisen a)–b)
-- [ ] S. 50: Gummibärchen ziehen b)
-- [ ] S. 50: Batterien a)–b)
+- [x] S. 49: Glücksspiel b)–c) → srdp-bhs-a-gluecksspiel-kugeln-mindestens-eine-gruen
+- [x] S. 49: Pauschalreisen a)–b) → srdp-bhs-a-pauschalreisen-plaetze-nicht-genutzt
+- [x] S. 50: Gummibärchen ziehen b) → srdp-bhs-a-gummibaerchen-keine-binomialverteilung
+- [x] S. 50: Batterien a)–b) → srdp-bhs-a-batterien-defekt-hoechstens
 
 ### ★★★
 
 - [x] S. 51: Mensch ärgere dich nicht b) → srdp-typ2-mensch-aergere-dich-nicht
 - [x] S. 51: Auslastung von Flügen a) → am-ahs2-auslastung-von-fluegen
-- [ ] S. 52: Roulette a)
-- [ ] S. 53: Abstandsmessung b)
+- [x] S. 52: Roulette a) → srdp-bhs-a-roulette-zahl-mindestens
+- [x] S. 53: Abstandsmessung b) → srdp-bhs-a-tiefenabstand-boxplot-binomial
 - [x] S. 54: Slackline a) → am-ahs2-slackline
-- [ ] S. 56: Psi-Tests a)–b)
-- [ ] S. 57: Lieblingsfarbe a)–c)
+- [x] S. 56: Psi-Tests a)–b) → srdp-bhs-a-psi-test-summen-zuordnen
+- [x] S. 57: Lieblingsfarbe a)–c) → srdp-bhs-a-lieblingsfarbe-mindestanzahl-befragte
 
 ## Wahrscheinlichkeit&Statistik/Normalverteilung
 
