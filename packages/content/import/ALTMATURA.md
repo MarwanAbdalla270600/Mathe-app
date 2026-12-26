@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 251, offen 969, übernommen 489
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 4, im-srdp-pool 259, offen 945, übernommen 504
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 231        | 0        | 225          | 456   |
+| AHS    | 1    | 912    | 246        | 0        | 233          | 432   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1395,30 +1395,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2020
 
-- [ ] Teil 1 · T1 1 · Zahlen und Zahlenmengen
-- [ ] Teil 1 · T1 2 · Gewinnaufteilung
-- [ ] Teil 1 · T1 3 · Delegation
-- [ ] Teil 1 · T1 4 · Himmelsrichtungen
-- [ ] Teil 1 · T1 5 · Skalierung der Koordinatenachsen
-- [ ] Teil 1 · T1 6 · Bahntrasse
-- [ ] Teil 1 · T1 7 · Kostenfunktion
-- [ ] Teil 1 · T1 8 · Zug
-- [ ] Teil 1 · T1 9 · Lineare Funktion
-- [ ] Teil 1 · T1 10 · Weinlese
-- [ ] Teil 1 · T1 11 · Anzahl von Tieren
-- [ ] Teil 1 · T1 12 · Bewegung auf einem Kreis
-- [ ] Teil 1 · T1 13 · Absolute und relative Änderung einer Funktion
-- [ ] Teil 1 · T1 14 · Ölpreis
-- [ ] Teil 1 · T1 15 · Population
-- [ ] Teil 1 · T1 16 · Wachstum einer Pflanze
-- [ ] Teil 1 · T1 17 · Kurvenverlauf
-- [ ] Teil 1 · T1 18 · Vergleich bestimmter Integrale
-- [ ] Teil 1 · T1 19 · BIP 2018
-- [ ] Teil 1 · T1 20 · Zahlenliste
-- [ ] Teil 1 · T1 21 · Lieblingsfach
-- [ ] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung
-- [ ] Teil 1 · T1 23 · Zimmerbuchung
-- [ ] Teil 1 · T1 24 · Konditionierungsexperiment
+- [x] Teil 1 · T1 1 · Zahlen und Zahlenmengen → `am-ahs1-zahlen-zahlenmengen-wurzeln-dezimaldarstellung`
+- [x] Teil 1 · T1 2 · Gewinnaufteilung → `am-ahs1-gewinnaufteilung-prozent-gleichung-aufstellen`
+- [x] Teil 1 · T1 3 · Delegation → `am-ahs1-delegation-ungleichungen-vorschriften`
+- [s] Teil 1 · T1 4 · Himmelsrichtungen (srdp-ag-himmelsrichtungen-vektor)
+- [g] Teil 1 · T1 5 · Skalierung der Koordinatenachsen (Ablesen an unterschiedlich skalierten Achsen; ohne Abbildung nicht sinnvoll umsetzbar)
+- [x] Teil 1 · T1 6 · Bahntrasse → `am-ahs1-steigung-promille-prozent-steigungswinkel`
+- [s] Teil 1 · T1 7 · Kostenfunktion (srdp-fa-kostenfunktion-degressiv-progressiv-bedingungen)
+- [x] Teil 1 · T1 8 · Zug → `am-ahs1-lineare-geschwindigkeit-parameter-vorzeichen`
+- [s] Teil 1 · T1 9 · Lineare Funktion (srdp-fa-lineare-funktion-differenzenquotient)
+- [x] Teil 1 · T1 10 · Weinlese → `am-ahs1-indirekte-proportionalitaet-arbeitszeit-personen`
+- [s] Teil 1 · T1 11 · Anzahl von Tieren (srdp-fa-verdopplungszeit-prozent)
+- [s] Teil 1 · T1 12 · Bewegung auf einem Kreis (srdp-fa-bewegung-auf-einem-kreis-radius-umlaufzeit)
+- [x] Teil 1 · T1 13 · Absolute und relative Änderung einer Funktion → `am-ahs1-absolute-relative-aenderung-zusammenhang`
+- [x] Teil 1 · T1 14 · Ölpreis → `am-ahs1-mittlere-aenderungsrate-preis-pro-monat-tabelle`
+- [x] Teil 1 · T1 15 · Population → `am-ahs1-differenzengleichung-bestand-nach-zwei-schritten`
+- [x] Teil 1 · T1 16 · Wachstum einer Pflanze → `am-ahs1-aenderungsrate-hoehe-stammfunktion-anfangswert`
+- [s] Teil 1 · T1 17 · Kurvenverlauf (srdp-an-kurvenverlauf-vorzeichen-ableitungen)
+- [s] Teil 1 · T1 18 · Vergleich bestimmter Integrale (srdp-an-integrale-vergleichen-vorzeichen)
+- [x] Teil 1 · T1 19 · BIP 2018 → `am-ahs1-leistungsbilanzsaldo-prozent-des-bip-berechnen`
+- [x] Teil 1 · T1 20 · Zahlenliste → `am-ahs1-median-unveraendert-zahl-hinzufuegen`
+- [x] Teil 1 · T1 21 · Lieblingsfach → `am-ahs1-vierfeldertafel-wahrscheinlichkeit-aus-teilgruppe`
+- [x] Teil 1 · T1 22 · Wahrscheinlichkeitsverteilung → `am-ahs1-urne-weisse-kugeln-verteilung-aussagen`
+- [s] Teil 1 · T1 23 · Zimmerbuchung (srdp-ws-zimmerbuchung-hoechstens-prozent-storniert)
+- [x] Teil 1 · T1 24 · Konditionierungsexperiment → `am-ahs1-symmetrisches-konfidenzintervall-untere-grenze`
 - [s] Teil 2 · T1 25 · Fallschirmsprung (Fallschirmsprung: alle Teile als SRDP-Aufgaben (Zeitpunkt/Beschleunigung, Fallgesetz, Luftwiderstand))
 - [x] Teil 2 · T1 26 · Wachstumsprozesse → `am-ahs2-wachstumsprozesse`
 - [x] Teil 2 · T1 27 · Quiz mit Spielbrett → `am-ahs2-quiz-mit-spielbrett`
