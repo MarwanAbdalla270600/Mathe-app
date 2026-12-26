@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 84, grafikgebunden 21, im-srdp-pool 337, offen 585, übernommen 726
+**Gesamt:** 1753 Einträge – dublette 92, grafikgebunden 26, im-srdp-pool 343, offen 561, übernommen 731
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 468        | 43       | 311          | 72    |
+| AHS    | 1    | 912    | 473        | 51       | 317          | 48    |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1892,30 +1892,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2014
 
-- [ ] Teil 1 · T1 1 · Zahlen den Zahlenmengen zuordnen
-- [ ] Teil 1 · T1 2 · Praxisgemeinschaft
-- [ ] Teil 1 · T1 3 · Quadratische Gleichung mit genau zwei Lösungen
-- [ ] Teil 1 · T1 4 · Lineares Gleichungssystem
-- [ ] Teil 1 · T1 5 · Normalvektoren
-- [ ] Teil 1 · T1 6 · Geradengleichung
-- [ ] Teil 1 · T1 7 · Schnittpunkt zweier Funktionsgraphen
-- [ ] Teil 1 · T1 8 · Wasserkosten
-- [ ] Teil 1 · T1 9 · Parabeln zuordnen
-- [ ] Teil 1 · T1 10 · Symmetrische Polynomfunktion
-- [ ] Teil 1 · T1 11 · Exponentialfunktion
-- [ ] Teil 1 · T1 12 · Parameter der Schwingungsfunktionen
-- [ ] Teil 1 · T1 13 · Elektrische Spannung
-- [ ] Teil 1 · T1 14 · Freier Fall
-- [ ] Teil 1 · T1 15 · Graph einer Ableitungsfunktion
-- [ ] Teil 1 · T1 16 · Negative erste Ableitung
-- [ ] Teil 1 · T1 17 · Funktionsgleichungen
-- [ ] Teil 1 · T1 18 · Integral
-- [ ] Teil 1 · T1 19 · Temperaturaufzeichnungen von Braunschweig
-- [ ] Teil 1 · T1 20 · Änderung statistischer Kennzahlen
-- [ ] Teil 1 · T1 21 · Grundraum eines Zufallsversuchs
-- [ ] Teil 1 · T1 22 · Baumdiagramm
-- [ ] Teil 1 · T1 23 · Erwartungswert
-- [ ] Teil 1 · T1 24 · Würfeln
+- [=] Teil 1 · T1 1 · Zahlen den Zahlenmengen zuordnen (am-ahs1-konkrete-zahlen-zahlenmengen-zugehoerigkeit)
+- [x] Teil 1 · T1 2 · Praxisgemeinschaft → `am-ahs1-miete-aufteilen-gleichung-fuer-ausscheidende`
+- [=] Teil 1 · T1 3 · Quadratische Gleichung mit genau zwei Lösungen (am-ahs1-quadratische-gleichung-parameter-c-loesungsanzahl)
+- [s] Teil 1 · T1 4 · Lineares Gleichungssystem (srdp-ag-lineares-gleichungssystem-grundmenge-n)
+- [=] Teil 1 · T1 5 · Normalvektoren (am-ahs1-normalvektor-gerade-durch-zwei-punkte)
+- [=] Teil 1 · T1 6 · Geradengleichung (am-ahs1-parallele-gerade-normalvektorform-durch-punkt)
+- [g] Teil 1 · T1 7 · Schnittpunkt zweier Funktionsgraphen (Schnittpunkt mit einem nur grafisch gegebenen Funktionsgraphen)
+- [s] Teil 1 · T1 8 · Wasserkosten (srdp-fa-kostenfunktion-variable-kosten-fixkosten)
+- [s] Teil 1 · T1 9 · Parabeln zuordnen (srdp-fa-parabeln-vorzeichen-zuordnen)
+- [s] Teil 1 · T1 10 · Symmetrische Polynomfunktion (srdp-fa-symmetrische-polynomfunktion-tiefpunkt)
+- [=] Teil 1 · T1 11 · Exponentialfunktion (am-ahs1-exponentialfunktion-aus-zwei-punkten-bestimmen)
+- [=] Teil 1 · T1 12 · Parameter der Schwingungsfunktionen (am-ahs1-sinusfunktionen-amplitude-periode-zuordnen)
+- [=] Teil 1 · T1 13 · Elektrische Spannung (am-ahs1-aktienkurs-aenderungsmasse-deuten)
+- [x] Teil 1 · T1 14 · Freier Fall → `am-ahs1-momentangeschwindigkeit-aus-weg-zeit-funktion`
+- [g] Teil 1 · T1 15 · Graph einer Ableitungsfunktion (Skizze des Ableitungsgraphen zu einem nur grafisch gegebenen Polynom)
+- [g] Teil 1 · T1 16 · Negative erste Ableitung (Monotonieintervall aus einem nur grafisch gegebenen Funktionsgraphen ablesen)
+- [x] Teil 1 · T1 17 · Funktionsgleichungen → `am-ahs1-zwei-stammfunktionen-einer-polynomfunktion-erkennen`
+- [x] Teil 1 · T1 18 · Integral → `am-ahs1-integrale-punktsymmetrischer-funktion-aus-flaeche`
+- [g] Teil 1 · T1 19 · Temperaturaufzeichnungen von Braunschweig (Aussagen über Boxplots realer Temperaturdaten (Braunschweig 2002–2006))
+- [x] Teil 1 · T1 20 · Änderung statistischer Kennzahlen → `am-ahs1-datenliste-aendern-unveraenderte-kennzahl`
+- [=] Teil 1 · T1 21 · Grundraum eines Zufallsversuchs (am-ahs1-grundraum-und-ereignisse-als-mengen-angeben)
+- [g] Teil 1 · T1 22 · Baumdiagramm (Wahrscheinlichkeiten nur im abgebildeten Baumdiagramm angegeben)
+- [s] Teil 1 · T1 23 · Erwartungswert (srdp-ws-wahrscheinlichkeitsverteilung-erwartungswert-aus-graph)
+- [s] Teil 1 · T1 24 · Würfeln (srdp-ws-wuerfeln-wahrscheinlichkeit-zuordnen)
 - [x] Teil 2 · T2 1 · Krippenstein/five fingers → `am-ahs2-seilbahn-steigung-luftdruck`
 - [x] Teil 2 · T2 2 · CO2-Gehalt der Atmosphäre → `am-ahs2-co2-gehalt-atmosphaere`
 - [x] Teil 2 · T2 3 · Verkehrsunfälle → `am-ahs2-verkehrsunfaelle-statistik`
