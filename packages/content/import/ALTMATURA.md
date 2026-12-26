@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 117, grafikgebunden 39, im-srdp-pool 380, offen 208, übernommen 1009
+**Gesamt:** 1753 Einträge – dublette 118, grafikgebunden 39, im-srdp-pool 380, offen 203, übernommen 1013
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 206        | 64       | 5            | 208   |
+| BHS    | B    | 485    | 210        | 65       | 5            | 203   |
 
 ## BHS – Herbsttermin 2026
 
@@ -429,15 +429,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kühe auf der Weide → `am-bhs-a-kuehe-weide-begrenzung-gleichungssystem`
 - [s] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Winterliche Fahrbahnverhältnisse im Straßenverkehr (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Pfl anzenwachstum → `am-bhs-a-pflanzenwachstum-boxplot-kennzahlen-exponentielles-wachstum`
-- [ ] Teil B · BAFEP 6 · Schlafdauer
+- [=] Teil B · BAFEP 6 · Schlafdauer → `am-bhs-b-schlafdauer-mittelwert-normalverteilung-verschiebung`
 - [x] Teil B · HAK 6 · Seifenherstellung → `am-bhs-b-seifen-zweistufige-produktion-lager`
-- [ ] Teil B · HUM 6 · Strandbar
-- [ ] Teil B · HTL 6 · Schlafdauer
-- [ ] Teil B · BAFEP 7 · Münzen
+- [x] Teil B · HUM 6 · Strandbar → `am-bhs-b-strandbar-zulaessigkeit-zielfunktion-gewinnmaximum`
+- [x] Teil B · HTL 6 · Schlafdauer → `am-bhs-b-schlafdauer-mittelwert-normalverteilung-verschiebung`
+- [x] Teil B · BAFEP 7 · Münzen → `am-bhs-b-muenzen-geometrische-folge-gewinnrunde-vieleck-winkel`
 - [=] Teil B · HAK 7 · Obsthändler → `am-bhs-b-obsthaendler-semesterraten-bestandsmenge`
 - [x] Teil B · HUM 7 · Obsthändler → `am-bhs-b-obsthaendler-semesterraten-bestandsmenge`
 - [x] Teil B · HTL 7 · Wagenheber → `am-bhs-b-wagenheber-sinussatz-kraftvektoren`
-- [ ] Teil B · BAFEP 8 · Fitnessgymnastik
+- [x] Teil B · BAFEP 8 · Fitnessgymnastik → `am-bhs-b-fitnessgymnastik-prozentsaetze-fitnessband-cosinussatz-vektor`
 - [ ] Teil B · HAK 8 · Produktion von CD-Rohlingen und DVD-Rohlingen
 - [g] Teil B · HUM 8 · Produktion von CD-Rohlingen und DVD-Rohlingen (Ablesen und Einzeichnen in Kosten-, Gewinn- und Erlösgraphen)
 - [ ] Teil B · HTL 8 · Grundstück am See
