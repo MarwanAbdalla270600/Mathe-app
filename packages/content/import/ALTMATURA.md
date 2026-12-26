@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 126, grafikgebunden 38, im-srdp-pool 383, offen 174, übernommen 1032
+**Gesamt:** 1753 Einträge – dublette 127, grafikgebunden 38, im-srdp-pool 383, offen 168, übernommen 1037
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 229        | 73       | 8            | 174   |
+| BHS    | B    | 485    | 234        | 74       | 8            | 168   |
 
 ## BHS – Herbsttermin 2026
 
@@ -360,20 +360,20 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kosmetikartikel → `am-bhs-a-kosmetikartikel-normalverteilung-intervall-boxplots`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Holzfeuchte und Holztrocknung → `am-bhs-a-holztrocknung-quader-volumen-prozentuelle-abnahme`
 - [s] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bordcomputer (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
-- [ ] Teil B · BAFEP 7 · Grundstücke
+- [x] Teil B · BAFEP 7 · Grundstücke → `am-bhs-b-grundstuecke-groesster-winkel-cosinussatz-flaeche-polynomgrenze`
 - [x] Teil B · HAK 7 · Puddingmischungen → `am-bhs-b-puddingmischungen-gozinto-bedarf-gesamtbedarfsvektor`
 - [s] Teil B · HUM 7 · Waldführungen (b und c im SRDP-Pool; a1 nur ein kurzes Ungleichungssystem)
 - [x] Teil B · HTL 7 · Tunnelvortrieb → `am-bhs-b-tunnelvortrieb-dreieck-kegel-stichprobe`
-- [ ] Teil B · BAFEP 8 · Kino
+- [x] Teil B · BAFEP 8 · Kino → `am-bhs-b-kino-mengen-beschreiben-ticket-gleichungssystem`
 - [=] Teil B · HAK 8 · Scheiben für PKWs → `am-bhs-b-pkw-scheiben-preisuntergrenze-cournot`
 - [x] Teil B · HUM 8 · Scheiben für PKWs → `am-bhs-b-pkw-scheiben-preisuntergrenze-cournot`
 - [x] Teil B · HTL 8 · Carport → `am-bhs-b-carport-wurzelfunktion-kreis-bogen`
 - [x] Teil B · HTL 8 · Attersee → `am-bhs-b-attersee-quadratsumme-ph-wert-prozentuelle-abweichung`
-- [ ] Teil B · BAFEP 9 · Kartenhaus
-- [ ] Teil B · HAK 9 · Zinsentwicklung
-- [ ] Teil B · HUM 9 · Zinsentwicklung
+- [x] Teil B · BAFEP 9 · Kartenhaus → `am-bhs-b-kartenhaus-zusatzkarten-gesamtanzahl-hoechstes-stockwerk`
+- [x] Teil B · HAK 9 · Zinsentwicklung → `am-bhs-b-tilgungsplan-zinssatzaenderung-pruefen-zeile-ergaenzen`
+- [=] Teil B · HUM 9 · Zinsentwicklung → `am-bhs-b-tilgungsplan-zinssatzaenderung-pruefen-zeile-ergaenzen`
 - [x] Teil B · HTL 9 · Martinigläser → `am-bhs-b-martiniglaeser-kegel-fuellhoehe`
-- [ ] Teil B · HTL 9 · Förderband
+- [x] Teil B · HTL 9 · Förderband → `am-bhs-b-foerderband-verschiebung-gesamtlaenge-bogenlaenge`
 
 ## BHS – Haupttermin 2021
 

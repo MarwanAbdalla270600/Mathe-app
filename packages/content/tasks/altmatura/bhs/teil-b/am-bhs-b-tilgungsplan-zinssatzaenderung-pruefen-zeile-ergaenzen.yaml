@@ -1,0 +1,762 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-tilgungsplan-zinssatzaenderung-pruefen-zeile-ergaenzen
+version: 1
+status: review
+title: 'Tilgungsplan: Zinssatzänderung nachweisen und fehlende Werte ergänzen'
+format: BHS_TEIL_B
+schoolTypes:
+  - HAK
+  - HUM
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 10
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt2
+  - teil b
+  - tilgungsplan
+  - zinssatz
+  - annuitaet
+topics:
+  - Finanzmathematik
+parameters:
+  o:
+    pick:
+      - {
+          'A': '7.000,00',
+          'K': '60.000,00',
+          'z1': '2.520,00',
+          'r1': '55.520,00',
+          'z2': '2.331,84',
+          'r2': '50.851,84',
+          'z3': '1.779,81',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 4,2 %, im 3. Jahr $\\frac{1779{,}81}{50851{,}84} \\approx 0{,}035$, also 3,5 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 0,7 %.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 4,2 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 5.220,19, Restschuld € 45.631,65',
+          'b2B': 'Tilgungsanteil € 4.668,16, Restschuld € 46.183,68',
+          'b2C': 'Tilgungsanteil € 5.220,19, Restschuld € 43.851,84',
+          'b2D': 'Tilgungsanteil € 1.779,81, Restschuld € 49.072,03',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '36.000,00',
+          'z1': '1.440,00',
+          'r1': '29.440,00',
+          'z2': '1.177,60',
+          'r2': '22.617,60',
+          'z3': '904,70',
+          'b1A': "Nein: $\\frac{1\\,440}{36\\,000} = \\frac{1177{,}6}{29\\,440} = \\frac{904{,}7}{22617{,}6} \\approx 0{,}04$, der Zinssatz beträgt immer 4 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1D': 'Ja: im 2. Jahr beträgt der Zinssatz 3,27 %.',
+          'b2A': 'Tilgungsanteil € 7.095,30, Restschuld € 15.522,30',
+          'b2B': 'Tilgungsanteil € 6.822,40, Restschuld € 15.795,20',
+          'b2C': 'Tilgungsanteil € 7.095,30, Restschuld € 29.712,90',
+          'b2D': 'Tilgungsanteil € 904,70, Restschuld € 21.712,90',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '40.000,00',
+          'z1': '1.000,00',
+          'r1': '34.000,00',
+          'z2': '850,00',
+          'r2': '27.850,00',
+          'z3': '696,25',
+          'b1A': "Nein: $\\frac{1\\,000}{40\\,000} = \\frac{850}{34\\,000} = \\frac{696{,}25}{27\\,850} \\approx 0{,}025$, der Zinssatz beträgt immer 2,5 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: im 2. Jahr beträgt der Zinssatz 2,12 %.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 2,05 %.',
+          'b2A': 'Tilgungsanteil € 6.303,75, Restschuld € 21.546,25',
+          'b2B': 'Tilgungsanteil € 696,25, Restschuld € 27.153,75',
+          'b2C': 'Tilgungsanteil € 6.303,75, Restschuld € 20.850,00',
+          'b2D': 'Tilgungsanteil € 6.303,75, Restschuld € 34.153,75',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '40.000,00',
+          'z1': '1.440,00',
+          'r1': '33.440,00',
+          'z2': '1.203,84',
+          'r2': '26.643,84',
+          'z3': '746,03',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{746{,}03}{26643{,}84} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 2,23 %.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 3,6 %.',
+          'b2A': 'Tilgungsanteil € 7.253,97, Restschuld € 19.389,87',
+          'b2B': 'Tilgungsanteil € 746,03, Restschuld € 25.897,81',
+          'b2C': 'Tilgungsanteil € 7.253,97, Restschuld € 18.643,84',
+          'b2D': 'Tilgungsanteil € 7.253,97, Restschuld € 33.897,81',
+        }
+      - {
+          'A': '6.000,00',
+          'K': '50.000,00',
+          'z1': '2.100,00',
+          'r1': '46.100,00',
+          'z2': '1.936,20',
+          'r2': '42.036,20',
+          'z3': '1.471,27',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 4,2 %, im 3. Jahr $\\frac{1471{,}27}{42036{,}2} \\approx 0{,}035$, also 3,5 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,19 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,7 %.',
+          'b2A': 'Tilgungsanteil € 4.528,73, Restschuld € 37.507,47',
+          'b2B': 'Tilgungsanteil € 4.063,80, Restschuld € 37.972,40',
+          'b2C': 'Tilgungsanteil € 4.528,73, Restschuld € 46.564,93',
+          'b2D': 'Tilgungsanteil € 4.528,73, Restschuld € 36.036,20',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '36.000,00',
+          'z1': '1.800,00',
+          'r1': '32.300,00',
+          'z2': '1.615,00',
+          'r2': '28.415,00',
+          'z3': '1.278,67',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{1278{,}67}{28\\,415} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 5 %.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 3,96 %.',
+          'b2A': 'Tilgungsanteil € 4.221,33, Restschuld € 24.193,67',
+          'b2B': 'Tilgungsanteil € 3.885,00, Restschuld € 24.530,00',
+          'b2C': 'Tilgungsanteil € 4.221,33, Restschuld € 32.636,33',
+          'b2D': 'Tilgungsanteil € 1.278,67, Restschuld € 27.136,33',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '45.000,00',
+          'z1': '1.125,00',
+          'r1': '40.625,00',
+          'z2': '1.015,62',
+          'r2': '36.140,62',
+          'z3': '903,52',
+          'b1A': "Nein: $\\frac{1\\,125}{45\\,000} = \\frac{1015{,}62}{40\\,625} = \\frac{903{,}52}{36140{,}62} \\approx 0{,}025$, der Zinssatz beträgt immer 2,5 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 2,22 %.',
+          'b1C': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 4.596,48, Restschuld € 31.544,14',
+          'b2B': 'Tilgungsanteil € 4.484,38, Restschuld € 31.656,24',
+          'b2C': 'Tilgungsanteil € 4.596,48, Restschuld € 30.640,62',
+          'b2D': 'Tilgungsanteil € 4.596,48, Restschuld € 40.737,10',
+        }
+      - {
+          'A': '6.000,00',
+          'K': '40.000,00',
+          'z1': '1.440,00',
+          'r1': '35.440,00',
+          'z2': '1.275,84',
+          'r2': '30.715,84',
+          'z3': '860,04',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{860{,}04}{30715{,}84} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 3,6 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b2A': 'Tilgungsanteil € 5.139,96, Restschuld € 25.575,88',
+          'b2B': 'Tilgungsanteil € 4.724,16, Restschuld € 25.991,68',
+          'b2C': 'Tilgungsanteil € 860,04, Restschuld € 29.855,80',
+          'b2D': 'Tilgungsanteil € 5.139,96, Restschuld € 24.715,84',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '50.000,00',
+          'z1': '1.500,00',
+          'r1': '44.500,00',
+          'z2': '1.335,00',
+          'r2': '38.835,00',
+          'z3': '1.553,40',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1553{,}4}{38\\,835} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 1 %.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 5.446,60, Restschuld € 33.388,40',
+          'b2B': 'Tilgungsanteil € 5.446,60, Restschuld € 44.281,60',
+          'b2C': 'Tilgungsanteil € 1.553,40, Restschuld € 37.281,60',
+          'b2D': 'Tilgungsanteil € 5.446,60, Restschuld € 31.835,00',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '45.000,00',
+          'z1': '2.250,00',
+          'r1': '39.250,00',
+          'z2': '1.962,50',
+          'r2': '33.212,50',
+          'z3': '1.494,56',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{1494{,}56}{33212{,}5} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 3,81 %.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 5 %.',
+          'b2A': 'Tilgungsanteil € 6.505,44, Restschuld € 26.707,06',
+          'b2B': 'Tilgungsanteil € 6.505,44, Restschuld € 25.212,50',
+          'b2C': 'Tilgungsanteil € 6.505,44, Restschuld € 39.717,94',
+          'b2D': 'Tilgungsanteil € 6.037,50, Restschuld € 27.175,00',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '50.000,00',
+          'z1': '2.000,00',
+          'r1': '46.500,00',
+          'z2': '1.860,00',
+          'r2': '42.860,00',
+          'z3': '1.714,40',
+          'b1A': "Nein: $\\frac{2\\,000}{50\\,000} = \\frac{1\\,860}{46\\,500} = \\frac{1714{,}4}{42\\,860} \\approx 0{,}04$, der Zinssatz beträgt immer 4 %.",
+          'b1B': 'Ja: im 2. Jahr beträgt der Zinssatz 3,72 %.',
+          'b1C': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 3.785,60, Restschuld € 39.074,40',
+          'b2B': 'Tilgungsanteil € 3.785,60, Restschuld € 46.645,60',
+          'b2C': 'Tilgungsanteil € 1.714,40, Restschuld € 41.145,60',
+          'b2D': 'Tilgungsanteil € 3.640,00, Restschuld € 39.220,00',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '40.000,00',
+          'z1': '2.000,00',
+          'r1': '34.000,00',
+          'z2': '1.700,00',
+          'r2': '27.700,00',
+          'z3': '1.246,50',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{1246{,}5}{27\\,700} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 3,67 %.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 6.753,50, Restschuld € 20.946,50',
+          'b2B': 'Tilgungsanteil € 6.753,50, Restschuld € 34.453,50',
+          'b2C': 'Tilgungsanteil € 6.753,50, Restschuld € 19.700,00',
+          'b2D': 'Tilgungsanteil € 1.246,50, Restschuld € 26.453,50',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '45.000,00',
+          'z1': '1.350,00',
+          'r1': '40.850,00',
+          'z2': '1.225,50',
+          'r2': '36.575,50',
+          'z3': '1.463,02',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1463{,}02}{36575{,}5} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,58 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 4.036,98, Restschuld € 32.538,52',
+          'b2B': 'Tilgungsanteil € 4.036,98, Restschuld € 31.075,50',
+          'b2C': 'Tilgungsanteil € 1.463,02, Restschuld € 35.112,48',
+          'b2D': 'Tilgungsanteil € 4.274,50, Restschuld € 32.301,00',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '50.000,00',
+          'z1': '1.500,00',
+          'r1': '46.000,00',
+          'z2': '1.380,00',
+          'r2': '41.880,00',
+          'z3': '1.675,20',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1675{,}2}{41\\,880} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 1 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,64 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b2A': 'Tilgungsanteil € 3.824,80, Restschuld € 38.055,20',
+          'b2B': 'Tilgungsanteil € 1.675,20, Restschuld € 40.204,80',
+          'b2C': 'Tilgungsanteil € 3.824,80, Restschuld € 45.704,80',
+          'b2D': 'Tilgungsanteil € 4.120,00, Restschuld € 37.760,00',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '45.000,00',
+          'z1': '1.620,00',
+          'r1': '41.120,00',
+          'z2': '1.480,32',
+          'r2': '37.100,32',
+          'z3': '1.038,81',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{1038{,}81}{37100{,}32} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 2,53 %.',
+          'b2A': 'Tilgungsanteil € 4.461,19, Restschuld € 32.639,13',
+          'b2B': 'Tilgungsanteil € 4.461,19, Restschuld € 31.600,32',
+          'b2C': 'Tilgungsanteil € 4.461,19, Restschuld € 41.561,51',
+          'b2D': 'Tilgungsanteil € 4.019,68, Restschuld € 33.080,64',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '40.000,00',
+          'z1': '1.600,00',
+          'r1': '33.600,00',
+          'z2': '1.344,00',
+          'r2': '26.944,00',
+          'z3': '1.077,76',
+          'b1A': "Nein: $\\frac{1\\,600}{40\\,000} = \\frac{1\\,344}{33\\,600} = \\frac{1077{,}76}{26\\,944} \\approx 0{,}04$, der Zinssatz beträgt immer 4 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 3,21 %.',
+          'b2A': 'Tilgungsanteil € 6.922,24, Restschuld € 20.021,76',
+          'b2B': 'Tilgungsanteil € 6.922,24, Restschuld € 18.944,00',
+          'b2C': 'Tilgungsanteil € 1.077,76, Restschuld € 25.866,24',
+          'b2D': 'Tilgungsanteil € 6.922,24, Restschuld € 33.866,24',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '36.000,00',
+          'z1': '1.296,00',
+          'r1': '31.796,00',
+          'z2': '1.144,66',
+          'r2': '27.440,66',
+          'z3': '768,34',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{768{,}34}{27440{,}66} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 2,42 %.',
+          'b1C': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b2A': 'Tilgungsanteil € 4.731,66, Restschuld € 22.709,00',
+          'b2B': 'Tilgungsanteil € 4.355,34, Restschuld € 23.085,32',
+          'b2C': 'Tilgungsanteil € 4.731,66, Restschuld € 32.172,32',
+          'b2D': 'Tilgungsanteil € 768,34, Restschuld € 26.672,32',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '36.000,00',
+          'z1': '1.080,00',
+          'r1': '31.580,00',
+          'z2': '947,40',
+          'r2': '27.027,40',
+          'z3': '1.081,10',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1081{,}1}{27027{,}4} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b1C': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 3,42 %.',
+          'b2A': 'Tilgungsanteil € 4.418,90, Restschuld € 22.608,50',
+          'b2B': 'Tilgungsanteil € 1.081,10, Restschuld € 25.946,30',
+          'b2C': 'Tilgungsanteil € 4.418,90, Restschuld € 31.446,30',
+          'b2D': 'Tilgungsanteil € 4.418,90, Restschuld € 21.527,40',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '45.000,00',
+          'z1': '1.620,00',
+          'r1': '39.620,00',
+          'z2': '1.426,32',
+          'r2': '34.046,32',
+          'z3': '953,30',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{953{,}3}{34046{,}32} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 2,41 %.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 3,6 %.',
+          'b2A': 'Tilgungsanteil € 6.046,70, Restschuld € 27.999,62',
+          'b2B': 'Tilgungsanteil € 6.046,70, Restschuld € 40.093,02',
+          'b2C': 'Tilgungsanteil € 953,30, Restschuld € 33.093,02',
+          'b2D': 'Tilgungsanteil € 6.046,70, Restschuld € 27.046,32',
+        }
+      - {
+          'A': '6.000,00',
+          'K': '36.000,00',
+          'z1': '1.296,00',
+          'r1': '31.296,00',
+          'z2': '1.126,66',
+          'r2': '26.422,66',
+          'z3': '739,83',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{739{,}83}{26422{,}66} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 2,36 %.',
+          'b1C': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b2A': 'Tilgungsanteil € 5.260,17, Restschuld € 21.162,49',
+          'b2B': 'Tilgungsanteil € 5.260,17, Restschuld € 20.422,66',
+          'b2C': 'Tilgungsanteil € 4.873,34, Restschuld € 21.549,32',
+          'b2D': 'Tilgungsanteil € 739,83, Restschuld € 25.682,83',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '45.000,00',
+          'z1': '1.350,00',
+          'r1': '38.350,00',
+          'z2': '1.150,50',
+          'r2': '31.500,50',
+          'z3': '1.260,02',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1260{,}02}{31500{,}5} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 3,29 %.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 1 %.',
+          'b2A': 'Tilgungsanteil € 6.739,98, Restschuld € 24.760,52',
+          'b2B': 'Tilgungsanteil € 6.739,98, Restschuld € 38.240,48',
+          'b2C': 'Tilgungsanteil € 6.739,98, Restschuld € 23.500,50',
+          'b2D': 'Tilgungsanteil € 6.849,50, Restschuld € 24.651,00',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '50.000,00',
+          'z1': '2.000,00',
+          'r1': '44.000,00',
+          'z2': '1.760,00',
+          'r2': '37.760,00',
+          'z3': '1.510,40',
+          'b1A': "Nein: $\\frac{2\\,000}{50\\,000} = \\frac{1\\,760}{44\\,000} = \\frac{1510{,}4}{37\\,760} \\approx 0{,}04$, der Zinssatz beträgt immer 4 %.",
+          'b1B': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1C': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 3,43 %.',
+          'b2A': 'Tilgungsanteil € 6.489,60, Restschuld € 31.270,40',
+          'b2B': 'Tilgungsanteil € 6.489,60, Restschuld € 44.249,60',
+          'b2C': 'Tilgungsanteil € 6.489,60, Restschuld € 29.760,00',
+          'b2D': 'Tilgungsanteil € 6.240,00, Restschuld € 31.520,00',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '40.000,00',
+          'z1': '2.000,00',
+          'r1': '36.500,00',
+          'z2': '1.825,00',
+          'r2': '32.825,00',
+          'z3': '1.477,12',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{1477{,}12}{32\\,825} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 5 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b2A': 'Tilgungsanteil € 4.022,88, Restschuld € 28.802,12',
+          'b2B': 'Tilgungsanteil € 1.477,12, Restschuld € 31.347,88',
+          'b2C': 'Tilgungsanteil € 4.022,88, Restschuld € 36.847,88',
+          'b2D': 'Tilgungsanteil € 4.022,88, Restschuld € 27.325,00',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '40.000,00',
+          'z1': '2.000,00',
+          'r1': '35.000,00',
+          'z2': '1.750,00',
+          'r2': '29.750,00',
+          'z3': '1.338,75',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{1338{,}75}{29\\,750} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,82 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 5 %.',
+          'b2A': 'Tilgungsanteil € 5.661,25, Restschuld € 24.088,75',
+          'b2B': 'Tilgungsanteil € 5.250,00, Restschuld € 24.500,00',
+          'b2C': 'Tilgungsanteil € 5.661,25, Restschuld € 22.750,00',
+          'b2D': 'Tilgungsanteil € 1.338,75, Restschuld € 28.411,25',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '40.000,00',
+          'z1': '1.200,00',
+          'r1': '34.200,00',
+          'z2': '1.026,00',
+          'r2': '28.226,00',
+          'z3': '1.129,04',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1129{,}04}{28\\,226} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Ja: im 3. Jahr beträgt der Zinssatz 3,3 %.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 1 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b2A': 'Tilgungsanteil € 5.870,96, Restschuld € 22.355,04',
+          'b2B': 'Tilgungsanteil € 5.870,96, Restschuld € 34.096,96',
+          'b2C': 'Tilgungsanteil € 1.129,04, Restschuld € 27.096,96',
+          'b2D': 'Tilgungsanteil € 5.974,00, Restschuld € 22.252,00',
+        }
+      - {
+          'A': '6.000,00',
+          'K': '40.000,00',
+          'z1': '1.200,00',
+          'r1': '35.200,00',
+          'z2': '1.056,00',
+          'r2': '30.256,00',
+          'z3': '1.210,24',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1210{,}24}{30\\,256} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,44 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 1 %.',
+          'b2A': 'Tilgungsanteil € 4.789,76, Restschuld € 25.466,24',
+          'b2B': 'Tilgungsanteil € 1.210,24, Restschuld € 29.045,76',
+          'b2C': 'Tilgungsanteil € 4.789,76, Restschuld € 24.256,00',
+          'b2D': 'Tilgungsanteil € 4.789,76, Restschuld € 35.045,76',
+        }
+      - {
+          'A': '6.000,00',
+          'K': '36.000,00',
+          'z1': '1.080,00',
+          'r1': '31.080,00',
+          'z2': '932,40',
+          'r2': '26.012,40',
+          'z3': '1.040,50',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3 %, im 3. Jahr $\\frac{1040{,}5}{26012{,}4} \\approx 0{,}04$, also 4 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 3 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,35 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 4.959,50, Restschuld € 21.052,90',
+          'b2B': 'Tilgungsanteil € 5.067,60, Restschuld € 20.944,80',
+          'b2C': 'Tilgungsanteil € 1.040,50, Restschuld € 24.971,90',
+          'b2D': 'Tilgungsanteil € 4.959,50, Restschuld € 20.012,40',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '50.000,00',
+          'z1': '2.100,00',
+          'r1': '46.600,00',
+          'z2': '1.957,20',
+          'r2': '43.057,20',
+          'z3': '1.507,00',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 4,2 %, im 3. Jahr $\\frac{1\\,507}{43057{,}2} \\approx 0{,}035$, also 3,5 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 3,23 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 4,2 %.',
+          'b2A': 'Tilgungsanteil € 3.993,00, Restschuld € 39.064,20',
+          'b2B': 'Tilgungsanteil € 3.542,80, Restschuld € 39.514,40',
+          'b2C': 'Tilgungsanteil € 3.993,00, Restschuld € 47.050,20',
+          'b2D': 'Tilgungsanteil € 1.507,00, Restschuld € 41.550,20',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '36.000,00',
+          'z1': '1.296,00',
+          'r1': '29.296,00',
+          'z2': '1.054,66',
+          'r2': '22.350,66',
+          'z3': '625,82',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{625{,}82}{22350{,}66} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 2,14 %.',
+          'b2A': 'Tilgungsanteil € 7.374,18, Restschuld € 14.976,48',
+          'b2B': 'Tilgungsanteil € 7.374,18, Restschuld € 14.350,66',
+          'b2C': 'Tilgungsanteil € 7.374,18, Restschuld € 29.724,84',
+          'b2D': 'Tilgungsanteil € 625,82, Restschuld € 21.724,84',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '36.000,00',
+          'z1': '1.512,00',
+          'r1': '30.512,00',
+          'z2': '1.281,50',
+          'r2': '24.793,50',
+          'z3': '867,77',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 4,2 %, im 3. Jahr $\\frac{867{,}77}{24793{,}5} \\approx 0{,}035$, also 3,5 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Nein: der Zinssatz beträgt immer 4,2 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,7 %.',
+          'b2A': 'Tilgungsanteil € 6.132,23, Restschuld € 18.661,27',
+          'b2B': 'Tilgungsanteil € 5.718,50, Restschuld € 19.075,00',
+          'b2C': 'Tilgungsanteil € 867,77, Restschuld € 23.925,73',
+          'b2D': 'Tilgungsanteil € 6.132,23, Restschuld € 17.793,50',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '45.000,00',
+          'z1': '2.250,00',
+          'r1': '41.750,00',
+          'z2': '2.087,50',
+          'r2': '38.337,50',
+          'z3': '1.725,19',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{1725{,}19}{38337{,}5} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b1C': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1D': 'Ja: im 3. Jahr beträgt der Zinssatz 4,13 %.',
+          'b2A': 'Tilgungsanteil € 3.774,81, Restschuld € 34.562,69',
+          'b2B': 'Tilgungsanteil € 3.774,81, Restschuld € 42.112,31',
+          'b2C': 'Tilgungsanteil € 1.725,19, Restschuld € 36.612,31',
+          'b2D': 'Tilgungsanteil € 3.412,50, Restschuld € 34.925,00',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '40.000,00',
+          'z1': '1.680,00',
+          'r1': '33.680,00',
+          'z2': '1.414,56',
+          'r2': '27.094,56',
+          'z3': '948,31',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 4,2 %, im 3. Jahr $\\frac{948{,}31}{27094{,}56} \\approx 0{,}035$, also 3,5 %.",
+          'b1B': 'Ja: der Zinssatz steigt jedes Jahr um 0,7 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 2,82 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 4,2 %.',
+          'b2A': 'Tilgungsanteil € 7.051,69, Restschuld € 20.042,87',
+          'b2B': 'Tilgungsanteil € 6.585,44, Restschuld € 20.509,12',
+          'b2C': 'Tilgungsanteil € 948,31, Restschuld € 26.146,25',
+          'b2D': 'Tilgungsanteil € 7.051,69, Restschuld € 34.146,25',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '50.000,00',
+          'z1': '1.800,00',
+          'r1': '44.800,00',
+          'z2': '1.612,80',
+          'r2': '39.412,80',
+          'z3': '1.103,56',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{1103{,}56}{39412{,}8} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 3,6 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 2,46 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 5.896,44, Restschuld € 33.516,36',
+          'b2B': 'Tilgungsanteil € 5.896,44, Restschuld € 45.309,24',
+          'b2C': 'Tilgungsanteil € 5.387,20, Restschuld € 34.025,60',
+          'b2D': 'Tilgungsanteil € 1.103,56, Restschuld € 38.309,24',
+        }
+      - {
+          'A': '6.000,00',
+          'K': '60.000,00',
+          'z1': '2.160,00',
+          'r1': '56.160,00',
+          'z2': '2.021,76',
+          'r2': '52.181,76',
+          'z3': '1.461,09',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{1461{,}09}{52181{,}76} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 2,6 %.',
+          'b1D': 'Nein: der Zinssatz beträgt immer 3,6 %.',
+          'b2A': 'Tilgungsanteil € 4.538,91, Restschuld € 47.642,85',
+          'b2B': 'Tilgungsanteil € 4.538,91, Restschuld € 46.181,76',
+          'b2C': 'Tilgungsanteil € 3.978,24, Restschuld € 48.203,52',
+          'b2D': 'Tilgungsanteil € 4.538,91, Restschuld € 56.720,67',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '60.000,00',
+          'z1': '1.500,00',
+          'r1': '56.000,00',
+          'z2': '1.400,00',
+          'r2': '51.900,00',
+          'z3': '1.297,50',
+          'b1A': "Nein: $\\frac{1\\,500}{60\\,000} = \\frac{1\\,400}{56\\,000} = \\frac{1297{,}5}{51\\,900} \\approx 0{,}025$, der Zinssatz beträgt immer 2,5 %.",
+          'b1B': 'Ja: im 2. Jahr beträgt der Zinssatz 2,33 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 2,32 %.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 4.202,50, Restschuld € 47.697,50',
+          'b2B': 'Tilgungsanteil € 4.100,00, Restschuld € 47.800,00',
+          'b2C': 'Tilgungsanteil € 1.297,50, Restschuld € 50.602,50',
+          'b2D': 'Tilgungsanteil € 4.202,50, Restschuld € 56.102,50',
+        }
+      - {
+          'A': '8.000,00',
+          'K': '60.000,00',
+          'z1': '3.000,00',
+          'r1': '55.000,00',
+          'z2': '2.750,00',
+          'r2': '49.750,00',
+          'z3': '2.238,75',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 5 %, im 3. Jahr $\\frac{2238{,}75}{49\\,750} \\approx 0{,}045$, also 4,5 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 5 %.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 4,07 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,5 %.',
+          'b2A': 'Tilgungsanteil € 5.761,25, Restschuld € 43.988,75',
+          'b2B': 'Tilgungsanteil € 5.761,25, Restschuld € 55.511,25',
+          'b2C': 'Tilgungsanteil € 5.761,25, Restschuld € 41.750,00',
+          'b2D': 'Tilgungsanteil € 5.250,00, Restschuld € 44.500,00',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '40.000,00',
+          'z1': '1.000,00',
+          'r1': '35.500,00',
+          'z2': '887,50',
+          'r2': '30.887,50',
+          'z3': '772,19',
+          'b1A': "Nein: $\\frac{1\\,000}{40\\,000} = \\frac{887{,}5}{35\\,500} = \\frac{772{,}19}{30887{,}5} \\approx 0{,}025$, der Zinssatz beträgt immer 2,5 %.",
+          'b1B': 'Ja: im 2. Jahr beträgt der Zinssatz 2,22 %.',
+          'b1C': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1D': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b2A': 'Tilgungsanteil € 4.727,81, Restschuld € 26.159,69',
+          'b2B': 'Tilgungsanteil € 4.612,50, Restschuld € 26.275,00',
+          'b2C': 'Tilgungsanteil € 772,19, Restschuld € 30.115,31',
+          'b2D': 'Tilgungsanteil € 4.727,81, Restschuld € 35.615,31',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '40.000,00',
+          'z1': '1.440,00',
+          'r1': '35.940,00',
+          'z2': '1.293,84',
+          'r2': '31.733,84',
+          'z3': '888,55',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{888{,}55}{31733{,}84} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: der Zinssatz beträgt immer 3,6 %.',
+          'b1C': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b2A': 'Tilgungsanteil € 4.611,45, Restschuld € 27.122,39',
+          'b2B': 'Tilgungsanteil € 4.611,45, Restschuld € 36.345,29',
+          'b2C': 'Tilgungsanteil € 4.611,45, Restschuld € 26.233,84',
+          'b2D': 'Tilgungsanteil € 888,55, Restschuld € 30.845,29',
+        }
+      - {
+          'A': '5.500,00',
+          'K': '36.000,00',
+          'z1': '900,00',
+          'r1': '31.400,00',
+          'z2': '785,00',
+          'r2': '26.685,00',
+          'z3': '667,12',
+          'b1A': "Nein: $\\frac{900}{36\\,000} = \\frac{785}{31\\,400} = \\frac{667{,}12}{26\\,685} \\approx 0{,}025$, der Zinssatz beträgt immer 2,5 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: der Zinsanteil sinkt jedes Jahr, also sinkt auch der Zinssatz.',
+          'b1D': 'Ja: im 2. Jahr beträgt der Zinssatz 2,18 %.',
+          'b2A': 'Tilgungsanteil € 4.832,88, Restschuld € 21.852,12',
+          'b2B': 'Tilgungsanteil € 4.832,88, Restschuld € 21.185,00',
+          'b2C': 'Tilgungsanteil € 4.832,88, Restschuld € 31.517,88',
+          'b2D': 'Tilgungsanteil € 4.715,00, Restschuld € 21.970,00',
+        }
+      - {
+          'A': '7.000,00',
+          'K': '36.000,00',
+          'z1': '1.296,00',
+          'r1': '30.296,00',
+          'z2': '1.090,66',
+          'r2': '24.386,66',
+          'z3': '682,83',
+          'b1A': "Ja: in den Jahren 1 und 2 beträgt der Zinssatz 3,6 %, im 3. Jahr $\\frac{682{,}83}{24386{,}66} \\approx 0{,}028$, also 2,8 %.",
+          'b1B': 'Nein: die Annuität bleibt gleich, daher bleibt auch der Zinssatz gleich.',
+          'b1C': 'Ja: im 3. Jahr beträgt der Zinssatz 2,25 %.',
+          'b1D': 'Ja: der Zinssatz steigt jedes Jahr um 0,8 %.',
+          'b2A': 'Tilgungsanteil € 6.317,17, Restschuld € 18.069,49',
+          'b2B': 'Tilgungsanteil € 682,83, Restschuld € 23.703,83',
+          'b2C': 'Tilgungsanteil € 5.909,34, Restschuld € 18.477,32',
+          'b2D': 'Tilgungsanteil € 6.317,17, Restschuld € 17.386,66',
+        }
+context: |-
+  Ausschnitt aus einem Tilgungsplan (Annuität jeweils € [[o.A]]): Restschuld zu Beginn € [[o.K]]; Jahr 1: Zinsanteil € [[o.z1]], Restschuld € [[o.r1]]; Jahr 2: Zinsanteil € [[o.z2]], Restschuld € [[o.r2]]; Jahr 3: Zinsanteil € [[o.z3]].
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HAK 3.4
+      - B-HUM 3.3
+    prompt: |-
+      Hat sich der Zinssatz innerhalb der 3 Jahre verändert?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Zinsanteil durch Restschuld des Vorjahres'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HAK 3.4
+      - B-HUM 3.3
+    prompt: |-
+      Welche Werte fehlen in Jahr 3 (Tilgungsanteil, Restschuld)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Tilgung = Annuität − Zinsen'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HAK), Herbsttermin 2021, Aufgabe 9 „Zinsentwicklung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
