@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 142, grafikgebunden 38, im-srdp-pool 399, offen 67, übernommen 1107
+**Gesamt:** 1753 Einträge – dublette 143, grafikgebunden 38, im-srdp-pool 399, offen 61, übernommen 1112
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 304        | 89       | 24           | 67    |
+| BHS    | B    | 485    | 309        | 90       | 24           | 61    |
 
 ## BHS – Herbsttermin 2026
 
@@ -166,12 +166,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 8 · Lenkdrachen → `am-bhs-b-lenkdrachen-entfernungsdifferenz-vektoren-flugfigur-keine-funktion`
 - [=] Teil B · HAK 8 · Drucker → `am-bhs-b-drucker-preisuntergrenze-cournot`
 - [x] Teil B · HUM 8 · Drucker → `am-bhs-b-drucker-preisuntergrenze-cournot`
-- [ ] Teil B · HTL 8 · Schulklassen
-- [ ] Teil B · HTL 8 · Keilriemen eines Motors
-- [ ] Teil B · BAFEP 9 · Fotoausarbeitung
-- [ ] Teil B · HAK 9 · Schilf
-- [ ] Teil B · HUM 9 · Schilf
-- [ ] Teil B · HTL 9 · Im Holzlabor
+- [x] Teil B · HTL 8 · Schulklassen → `am-bhs-b-schulklassen-koerpergroesse-konfidenzintervall-stichprobenumfang`
+- [x] Teil B · HTL 8 · Keilriemen eines Motors → `am-bhs-b-keilriemen-normalgerade-schnittpunkt-winkel-einheitsvektor`
+- [x] Teil B · BAFEP 9 · Fotoausarbeitung → `am-bhs-b-fotoausarbeitung-wandbilder-explizites-bildungsgesetz-flaecheninhalt`
+- [x] Teil B · HAK 9 · Schilf → `am-bhs-b-schilf-halmdurchmesser-quartil-symmetrie-standardabweichung`
+- [=] Teil B · HUM 9 · Schilf → `am-bhs-b-schilf-halmdurchmesser-quartil-symmetrie-standardabweichung`
+- [x] Teil B · HTL 9 · Im Holzlabor → `am-bhs-b-holzlabor-heizwert-lineare-funktion-bruchkraft-skalierung`
 - [x] Teil B · HTL 9 · Kondensatoren und ihre Spannungen → `am-bhs-b-kondensatoren-stichprobe-dgl-logskala`
 
 ## BHS – Haupttermin 2024
