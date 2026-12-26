@@ -1,0 +1,714 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-lagerbestand-preisvektor-terme-zuordnen
+version: 1
+status: review
+title: 'Verkaufszahlen'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 10
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2018-pt2
+  - typ 1
+  - vektoren
+  - skalarprodukt
+  - zuordnen
+  - modellierung
+topics:
+  - Vektoren
+parameters:
+  o:
+    pick:
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': "$P \\cdot B$",
+          'a1r6': "$P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{6} \\cdot P \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{6} \\cdot (B - C)$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$\\frac{1}{6} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$P \\cdot (B - C)$",
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{6} \\cdot (B - C)$",
+          'a1r5': "$P \\cdot C$",
+          'a1r6': "$6 \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{7} \\cdot P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{7} \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$P \\cdot B$",
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$\\frac{1}{7} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{7} \\cdot (B - C)$",
+          'a1r5': "$7 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$B - C$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': '$B - C$',
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$P \\cdot C$",
+          'a1r5': "$7 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{7} \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{7} \\cdot (B - C)$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': '$B - C$',
+          'a1r5': "$7 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': '$B - C$',
+          'a1r3': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': "$P \\cdot B$",
+          'a1r6': "$P \\cdot C$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{6} \\cdot P \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{6} \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l2': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$P \\cdot B$",
+          'a1r2': "$\\frac{1}{6} \\cdot P \\cdot (B - C)$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{6} \\cdot (B - C)$",
+          'a1r5': "$6 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': '$B - C$',
+          'a1r6': "$5 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{7} \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$\\frac{1}{7} \\cdot (B - C)$",
+          'a1r2': "$P \\cdot B$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': '$B - C$',
+          'a1r5': "$P \\cdot C$",
+          'a1r6': "$\\frac{1}{7} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l2': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': '$B - C$',
+          'a1r5': "$P \\cdot B$",
+          'a1r6': "$P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': '$B - C$',
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': '$C - B$',
+          'a1r6': "$5 \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1r1': "$P \\cdot C$",
+          'a1r2': '$B - C$',
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$P \\cdot B$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': '$B - C$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{6} \\cdot P \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$\\frac{1}{6} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$P \\cdot (B - C)$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$6 \\cdot (B - C)$",
+          'a1r6': "$\\frac{1}{6} \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$",
+          'a1l1': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l2': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l3': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l4': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r3': '$B - C$',
+          'a1r4': "$P \\cdot (B - C)$",
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': "$P \\cdot C$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{7} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{7} \\cdot (B - C)$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$\\frac{1}{7} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$P \\cdot B$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': "$\\frac{1}{7} \\cdot (B - C)$",
+          'a1r5': '$B - C$',
+          'a1r6': "$7 \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$P \\cdot B$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': '$B - C$',
+          'a1r5': "$5 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l2': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$P \\cdot C$",
+          'a1r2': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r3': "$P \\cdot B$",
+          'a1r4': '$B - C$',
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': "$5 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{7} \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l4': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1r1': "$P \\cdot C$",
+          'a1r2': "$\\frac{1}{7} \\cdot (B - C)$",
+          'a1r3': '$B - C$',
+          'a1r4': "$P \\cdot (B - C)$",
+          'a1r5': '$C - B$',
+          'a1r6': "$7 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l4': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r5': "$P \\cdot B$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{7} \\cdot P \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l2': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$P \\cdot C$",
+          'a1r2': "$\\frac{1}{7} \\cdot P \\cdot (B - C)$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$7 \\cdot (B - C)$",
+          'a1r6': "$7 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{6} \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': '$B - C$',
+          'a1r3': "$\\frac{1}{6} \\cdot (B - C)$",
+          'a1r4': "$P \\cdot C$",
+          'a1r5': '$C - B$',
+          'a1r6': "$\\frac{1}{6} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{6} \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{6} \\cdot (B - C)$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': '$B - C$',
+          'a1r5': '$C - B$',
+          'a1r6': "$\\frac{1}{6} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{6} \\cdot (B - C)$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{6} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{6} \\cdot (B - C)$",
+          'a1r3': "$\\frac{1}{6} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot C$",
+          'a1r5': "$6 \\cdot (B - C)$",
+          'a1r6': "$6 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r6': "$5 \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Sonntagabend',
+          'd': 7,
+          'sol': "Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1r1': "$P \\cdot B$",
+          'a1r2': '$B - C$',
+          'a1r3': "$P \\cdot C$",
+          'a1r4': "$P \\cdot (B - C)$",
+          'a1r5': "$7 \\cdot (B - C)$",
+          'a1r6': "$\\frac{1}{7} \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r3': '$B - C$',
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': "$5 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$5 \\cdot P \\cdot (B - C)$",
+          'a1r6': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': "$5 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$P \\cdot C$",
+          'a1r2': '$B - C$',
+          'a1r3': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r6': "$5 \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$P \\cdot C$",
+          'a1r2': '$B - C$',
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': '$C - B$',
+          'a1r6': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Samstagabend',
+          'd': 6,
+          'sol': "Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{6} \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': "$P \\cdot B$",
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{6} \\cdot (B - C)$",
+          'a1r5': "$6 \\cdot (B - C)$",
+          'a1r6': "$6 \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot (B - C)$",
+          'a1r5': "$5 \\cdot P \\cdot (B - C)$",
+          'a1r6': "$\\frac{1}{5} \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r5': '$C - B$',
+          'a1r6': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$",
+          'a1l1': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l4': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r2': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r3': "$P \\cdot (B - C)$",
+          'a1r4': '$B - C$',
+          'a1r5': "$5 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1l2': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l3': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$P \\cdot (B - C)$",
+          'a1r2': '$B - C$',
+          'a1r3': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$5 \\cdot P \\cdot (B - C)$",
+          'a1r6': '$C - B$',
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Gesamteinnahmen durch den Verkauf in dieser Woche ↔ $P \\cdot (B - C)$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l4': 'Gesamteinnahmen durch den Verkauf in dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r3': "$P \\cdot C$",
+          'a1r4': "$P \\cdot (B - C)$",
+          'a1r5': "$P \\cdot B$",
+          'a1r6': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$",
+          'a1l1': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l4': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1r1': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r2': "$P \\cdot C$",
+          'a1r3': '$B - C$',
+          'a1r4': "$P \\cdot B$",
+          'a1r5': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r6': "$P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Montagmorgen',
+          'end': 'Freitagabend',
+          'd': 5,
+          'sol': "Verkaufszahlen (pro Artikel) in dieser Woche ↔ $B - C$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1l1': 'Verkaufszahlen (pro Artikel) in dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l4': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1r1': '$B - C$',
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$P \\cdot B$",
+          'a1r4': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r5': "$5 \\cdot (B - C)$",
+          'a1r6': "$P \\cdot (B - C)$",
+        }
+      - {
+          'start': 'Dienstagmorgen',
+          'end': 'Samstagabend',
+          'd': 5,
+          'sol': "Verkaufswert des Lagerbestands zu Beginn dieser Woche ↔ $P \\cdot B$; Verkaufswert des Lagerbestands am Ende dieser Woche ↔ $P \\cdot C$; durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche ↔ $\\frac{1}{5} \\cdot (B - C)$; durchschnittliche Tageseinnahmen in dieser Woche ↔ $\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1l1': 'Verkaufswert des Lagerbestands zu Beginn dieser Woche',
+          'a1l2': 'Verkaufswert des Lagerbestands am Ende dieser Woche',
+          'a1l3': 'durchschnittliche Verkaufszahlen (pro Artikel) pro Tag in dieser Woche',
+          'a1l4': 'durchschnittliche Tageseinnahmen in dieser Woche',
+          'a1r1': "$P \\cdot B$",
+          'a1r2': "$P \\cdot C$",
+          'a1r3': "$\\frac{1}{5} \\cdot (B - C)$",
+          'a1r4': "$\\frac{1}{5} \\cdot P \\cdot (B - C)$",
+          'a1r5': '$B - C$',
+          'a1r6': "$P \\cdot (B - C)$",
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - AG 3.2
+    prompt: |-
+      Ein Geschäft bietet $n$ verschiedene Artikel an. Die Vektoren $B$, $C$ und $P$ (mit $B, C, P \in \mathbb{R}^n$) haben folgende Bedeutung:
+
+      - $B$: Die Komponente $b_i$ gibt den Lagerbestand des $i$-ten Artikels am [[o.start]] einer bestimmten Woche an.
+      - $C$: Die Komponente $c_i$ gibt den Lagerbestand des $i$-ten Artikels am [[o.end]] dieser Woche an.
+      - $P$: Die Komponente $p_i$ gibt den Stückpreis (in Euro) des $i$-ten Artikels in dieser Woche an.
+
+      Das Geschäft ist in dieser Woche an $[[o.d]]$ Tagen geöffnet; es werden weder Artikel nachgeliefert noch Preise verändert.
+
+      Ordnen Sie den vier gesuchten Größen jeweils den zutreffenden Term zu.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: '[[o.a1l1]]' }
+        - { id: '2', text: '[[o.a1l2]]' }
+        - { id: '3', text: '[[o.a1l3]]' }
+        - { id: '4', text: '[[o.a1l4]]' }
+      right:
+        - { id: A, text: '[[o.a1r1]]' }
+        - { id: B, text: '[[o.a1r2]]' }
+        - { id: C, text: '[[o.a1r3]]' }
+        - { id: D, text: '[[o.a1r4]]' }
+        - { id: E, text: '[[o.a1r5]]' }
+        - { id: F, text: '[[o.a1r6]]' }
+      correct:
+        '1': A
+        '2': B
+        '3': C
+        '4': D
+    points: 1
+    hints:
+      - '$B - C$ ist der Vektor der verkauften Stückzahlen. Ein Skalarprodukt mit $P$ liefert einen Geldbetrag.'
+    solution: |-
+      [[o.sol]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2018, Aufgabe 4 „Verkaufszahlen“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

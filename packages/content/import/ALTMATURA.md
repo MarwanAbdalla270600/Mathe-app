@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 45, grafikgebunden 5, im-srdp-pool 287, offen 849, übernommen 567
+**Gesamt:** 1753 Einträge – dublette 46, grafikgebunden 5, im-srdp-pool 291, offen 825, übernommen 586
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 309        | 4        | 261          | 336   |
+| AHS    | 1    | 912    | 328        | 5        | 265          | 312   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1550,30 +1550,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2018
 
-- [ ] Teil 1 · T1 1 · Zahlenmengen
-- [ ] Teil 1 · T1 2 · Lösungsmenge einer quadratischen Gleichung
-- [ ] Teil 1 · T1 3 · Erdgasanbieter
-- [ ] Teil 1 · T1 4 · Verkaufszahlen
-- [ ] Teil 1 · T1 5 · Zur x-Achse parallele Gerade
-- [ ] Teil 1 · T1 6 · Rechtwinkeliges Dreieck
-- [ ] Teil 1 · T1 7 · Grafisches Lösen einer quadratischen Gleichung
-- [ ] Teil 1 · T1 8 · Volumen eines Drehzylinders
-- [ ] Teil 1 · T1 9 · Lineare Zusammenhänge
-- [ ] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion
-- [ ] Teil 1 · T1 11 · Exponentialfunktion
-- [ ] Teil 1 · T1 12 · Halbwertszeit
-- [ ] Teil 1 · T1 13 · Wasserstand eines Flusses
-- [ ] Teil 1 · T1 14 · Mittlere Änderungsrate
-- [ ] Teil 1 · T1 15 · Eigenschaften von Stammfunktionen
-- [ ] Teil 1 · T1 16 · Zweite Ableitung
-- [ ] Teil 1 · T1 17 · Bestimmtes Integral
-- [ ] Teil 1 · T1 18 · Beschleunigung
-- [ ] Teil 1 · T1 19 · Bruttoinlandsprodukt
-- [ ] Teil 1 · T1 20 · Änderung einer Datenliste
-- [ ] Teil 1 · T1 21 · Rot-Grün-Sehschwäche
-- [ ] Teil 1 · T1 22 · Anzahl an Möglichkeiten
-- [ ] Teil 1 · T1 23 · Binomialverteilung
-- [ ] Teil 1 · T1 24 · Konfidenzintervall verkürzen
+- [x] Teil 1 · T1 1 · Zahlenmengen → `am-ahs1-zahlenmengen-allgemeine-aussagen-z-q-r-c`
+- [x] Teil 1 · T1 2 · Lösungsmenge einer quadratischen Gleichung → `am-ahs1-quadratische-gleichung-ohne-konstante-parameter-aus-loesungsmenge`
+- [x] Teil 1 · T1 3 · Erdgasanbieter → `am-ahs1-anbietervergleich-ungleichung-loesen-interpretieren`
+- [x] Teil 1 · T1 4 · Verkaufszahlen → `am-ahs1-lagerbestand-preisvektor-terme-zuordnen`
+- [x] Teil 1 · T1 5 · Zur x-Achse parallele Gerade → `am-ahs1-gerade-parallel-zu-koordinatenachse-richtungsvektor`
+- [x] Teil 1 · T1 6 · Rechtwinkeliges Dreieck → `am-ahs1-rechtwinkeliges-dreieck-seite-aus-seite-und-winkel-term`
+- [x] Teil 1 · T1 7 · Grafisches Lösen einer quadratischen Gleichung → `am-ahs1-quadratische-gleichung-grafisch-zweite-funktion-waehlen`
+- [x] Teil 1 · T1 8 · Volumen eines Drehzylinders → `am-ahs1-volumen-zylinder-kegel-radius-hoehe-skalieren-faktor`
+- [s] Teil 1 · T1 9 · Lineare Zusammenhänge (srdp-fa-lineare-zusammenhaenge-erkennen)
+- [s] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion (srdp-fa-eigenschaften-polynom-dritten-grades)
+- [x] Teil 1 · T1 11 · Exponentialfunktion → `am-ahs1-exponentialfunktion-lambda-aus-faktor-bei-verschiebung`
+- [x] Teil 1 · T1 12 · Halbwertszeit → `am-ahs1-halbwertszeit-aus-zwei-messwerten-berechnen`
+- [x] Teil 1 · T1 13 · Wasserstand eines Flusses → `am-ahs1-wasserstand-differenzenquotient-grenzwert-deuten`
+- [x] Teil 1 · T1 14 · Mittlere Änderungsrate → `am-ahs1-wertetabelle-mittlere-aenderungsrate-null-intervallgrenze`
+- [x] Teil 1 · T1 15 · Eigenschaften von Stammfunktionen → `am-ahs1-lineare-funktion-stammfunktionen-eigenschaften`
+- [=] Teil 1 · T1 16 · Zweite Ableitung (am-ahs1-polynom-dritten-grades-extremstellen-ableitungsaussagen)
+- [s] Teil 1 · T1 17 · Bestimmtes Integral (srdp-an-integral-abschnittsweise-linear)
+- [x] Teil 1 · T1 18 · Beschleunigung → `am-ahs1-integral-beschleunigung-geschwindigkeit-deuten`
+- [x] Teil 1 · T1 19 · Bruttoinlandsprodukt → `am-ahs1-bip-pro-kopf-relative-aenderung-bevoelkerung`
+- [x] Teil 1 · T1 20 · Änderung einer Datenliste → `am-ahs1-datenliste-ergaenzen-gleiches-arithmetisches-mittel`
+- [x] Teil 1 · T1 21 · Rot-Grün-Sehschwäche → `am-ahs1-sehschwaeche-totale-wahrscheinlichkeit-maenner-frauen`
+- [x] Teil 1 · T1 22 · Anzahl an Möglichkeiten → `am-ahs1-binomialkoeffizienten-gleich-anzahl-bestimmen`
+- [s] Teil 1 · T1 23 · Binomialverteilung (srdp-ws-blutgruppe-terme-zuordnen)
+- [x] Teil 1 · T1 24 · Konfidenzintervall verkürzen → `am-ahs1-konfidenzintervall-breite-stichprobenumfang-vergleichen`
 - [x] Teil 2 · T2 1 · Quadratische Funktion → `am-ahs2-quadratische-funktion-scheitel-auf-x-achse`
 - [x] Teil 2 · T2 2 · Überlagerung von Schwingungen → `am-ahs2-ueberlagerung-von-schwingungen`
 - [x] Teil 2 · T2 3 · Lachsbestand → `am-ahs2-lachsbestand-ricker-modell`
