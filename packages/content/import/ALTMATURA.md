@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 67, grafikgebunden 16, im-srdp-pool 318, offen 657, übernommen 695
+**Gesamt:** 1753 Einträge – dublette 73, grafikgebunden 16, im-srdp-pool 325, offen 633, übernommen 706
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 437        | 26       | 292          | 144   |
+| AHS    | 1    | 912    | 448        | 32       | 299          | 120   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1798,30 +1798,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2015
 
-- [ ] Teil 1 · T1 1 · Aussagen über Zahlen
-- [ ] Teil 1 · T1 2 · Quadratische Gleichung
-- [ ] Teil 1 · T1 3 · Gleichungssystem
-- [ ] Teil 1 · T1 4 · Normalvektoren
-- [ ] Teil 1 · T1 5 · Gleichung einer Geraden
-- [ ] Teil 1 · T1 6 · Standseilbahn Salzburg
-- [ ] Teil 1 · T1 7 · Asymptotisches Verhalten
-- [ ] Teil 1 · T1 8 · Gleichung einer Funktion
-- [ ] Teil 1 · T1 9 · Heizungstage
-- [ ] Teil 1 · T1 10 · Eigenschaften von Polynomfunktionen 3. Grades
-- [ ] Teil 1 · T1 11 · Eigenschaften einer Exponentialfunktion
-- [ ] Teil 1 · T1 12 · Parameter einer Sinusfunktion
-- [ ] Teil 1 · T1 13 · Mittlere Geschwindigkeit
-- [ ] Teil 1 · T1 14 · Reelle Funktion
-- [ ] Teil 1 · T1 15 · Eigenschaften der Ableitungsfunktion einer Polynomfunktion 3. Grades
-- [ ] Teil 1 · T1 16 · Lokale Extremstellen
-- [ ] Teil 1 · T1 17 · Stammfunktion
-- [ ] Teil 1 · T1 18 · Wasserversorgung
-- [ ] Teil 1 · T1 19 · Körpergrößen
-- [ ] Teil 1 · T1 20 · Median und Modus
-- [ ] Teil 1 · T1 21 · Augensumme
-- [ ] Teil 1 · T1 22 · Maturaball-Glücksspiele
-- [ ] Teil 1 · T1 23 · Erwartungswert
-- [ ] Teil 1 · T1 24 · Breite eines Konfidenzintervalls
+- [=] Teil 1 · T1 1 · Aussagen über Zahlen (am-ahs1-zahlenmengen-teilmengen-aussagen)
+- [=] Teil 1 · T1 2 · Quadratische Gleichung (am-ahs1-quadratische-gleichung-parameter-c-loesungsanzahl)
+- [s] Teil 1 · T1 3 · Gleichungssystem (srdp-ag-gleichungssystem-unendlich-viele-loesungen-b-und-c)
+- [=] Teil 1 · T1 4 · Normalvektoren (am-ahs1-normalvektor-fehlende-koordinate)
+- [x] Teil 1 · T1 5 · Gleichung einer Geraden → `am-ahs1-normale-gerade-durch-punkt-aus-zwei-geradenpunkten`
+- [=] Teil 1 · T1 6 · Standseilbahn Salzburg (am-ahs1-neigung-hoehenunterschied-laenge-winkel-formel)
+- [x] Teil 1 · T1 7 · Asymptotisches Verhalten → `am-ahs1-funktionen-mit-waagrechter-asymptote-erkennen`
+- [s] Teil 1 · T1 8 · Gleichung einer Funktion (srdp-fa-parameter-lineare-funktion)
+- [=] Teil 1 · T1 9 · Heizungstage (am-ahs1-indirekte-proportionalitaet-formel)
+- [x] Teil 1 · T1 10 · Eigenschaften von Polynomfunktionen 3. Grades → `am-ahs1-polynomfunktionen-grad-3-und-4-existenzaussagen`
+- [s] Teil 1 · T1 11 · Eigenschaften einer Exponentialfunktion (srdp-fa-eigenschaften-exponentialfunktion)
+- [s] Teil 1 · T1 12 · Parameter einer Sinusfunktion (srdp-fa-parameter-einer-sinusfunktion-vergleich-f-g)
+- [s] Teil 1 · T1 13 · Mittlere Geschwindigkeit (srdp-an-mittlere-geschwindigkeit-graph)
+- [x] Teil 1 · T1 14 · Reelle Funktion → `am-ahs1-ableitung-einer-polynomfunktion-auswaehlen`
+- [x] Teil 1 · T1 15 · Eigenschaften der Ableitungsfunktion einer Polynomfunktion 3. Grades → `am-ahs1-polynom-dritten-grades-eigenschaften-der-ableitungsfunktion`
+- [x] Teil 1 · T1 16 · Lokale Extremstellen → `am-ahs1-lokale-extremstellen-aus-wertetabelle-mit-ableitungen`
+- [x] Teil 1 · T1 17 · Stammfunktion → `am-ahs1-stammfunktion-durch-gegebenen-punkt-auswaehlen`
+- [x] Teil 1 · T1 18 · Wasserversorgung → `am-ahs1-durchflussgeschwindigkeit-integral-ausdruecke-deuten`
+- [s] Teil 1 · T1 19 · Körpergrößen (srdp-ws-koerpergroesse-boxplot-aussagen)
+- [x] Teil 1 · T1 20 · Median und Modus → `am-ahs1-median-und-modus-ungeordnete-liste`
+- [x] Teil 1 · T1 21 · Augensumme → `am-ahs1-augensummen-gleich-wahrscheinlich-beurteilen`
+- [x] Teil 1 · T1 22 · Maturaball-Glücksspiele → `am-ahs1-zwei-unabhaengige-gewinne-anzahl-gewinnlose`
+- [s] Teil 1 · T1 23 · Erwartungswert (srdp-ws-wahrscheinlichkeitsverteilung-erwartungswert-aus-graph)
+- [=] Teil 1 · T1 24 · Breite eines Konfidenzintervalls (am-ahs1-konfidenzintervall-breite-stichprobenumfang-vergleichen)
 - [x] Teil 2 · T2 1 · Quadratische Gleichungen und ihre Lösungen → `am-ahs2-quadratische-gleichungen-loesungen`
 - [x] Teil 2 · T2 2 · Design-Center Linz → `am-ahs2-design-center-linz-parabelbogen`
 - [x] Teil 2 · T2 3 · Schiefer Turm von Pisa → `am-ahs2-freier-fall-pisa`
