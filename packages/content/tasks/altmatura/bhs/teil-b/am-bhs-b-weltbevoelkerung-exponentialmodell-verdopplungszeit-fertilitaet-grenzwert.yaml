@@ -1,0 +1,826 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-weltbevoelkerung-exponentialmodell-verdopplungszeit-fertilitaet-grenzwert
+version: 1
+status: review
+title: 'Weltbevölkerung: Exponentialmodell, Verdopplungszeit und Grenzwert der Fertilitätsrate'
+format: BHS_TEIL_B
+schoolTypes:
+  - HAK
+  - HUM
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 9
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2024-pt3
+  - teil b
+  - exponentialfunktion
+  - verdopplungszeit
+  - asymptote
+  - wachstum
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Beschränktes und logistisches Wachstum
+parameters:
+  o:
+    pick:
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '2,4',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot 0{,}024^t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 2{,}4^t$",
+          'a1D': "$N_1(t) = 3{,}018 + 0{,}0724 \\cdot t$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $41{,}7$ Jahre',
+          'a2C': 'rund $58{,}5$ Jahre',
+          'a2D': 'rund $8{,}3$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,9',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}019^t$",
+          'a1B': "$N_1(t) = 3{,}7 + 0{,}0703 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 1{,}9^t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot e^{1{,}019 t}$",
+          'a2A': 'rund $36{,}8$ Jahre',
+          'a2B': 'rund $10{,}5$ Jahre',
+          'a2C': 'rund $52{,}6$ Jahre',
+          'a2D': 'rund $1{,}1$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,6',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot e^{1{,}016 t}$",
+          'a1C': "$N_1(t) = 2{,}536 + 0{,}0406 \\cdot t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot 0{,}016^t$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $1{,}5$ Jahre',
+          'a2C': 'rund $62{,}5$ Jahre',
+          'a2D': 'rund $12{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '2,1',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}021^t$",
+          'a1B': "$N_1(t) = 3{,}7 \\cdot e^{1{,}021 t}$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 0{,}021^t$",
+          'a1D': "$N_1(t) = 3{,}7 + 0{,}0777 \\cdot t$",
+          'a2A': 'rund $33{,}4$ Jahre',
+          'a2B': 'rund $0{,}9$ Jahre',
+          'a2C': 'rund $47{,}6$ Jahre',
+          'a2D': 'rund $9{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,2',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}012^t$",
+          'a1B': "$N_1(t) = 3{,}7 + 0{,}0444 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 1{,}2^t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot e^{1{,}012 t}$",
+          'a2A': 'rund $58{,}1$ Jahre',
+          'a2B': 'rund $83{,}3$ Jahre',
+          'a2C': 'rund $116{,}2$ Jahre',
+          'a2D': 'rund $16{,}7$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '1,9',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}019^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot e^{1{,}019 t}$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 0{,}019^t$",
+          'a1D': "$N_1(t) = 3{,}018 + 0{,}0573 \\cdot t$",
+          'a2A': 'rund $36{,}8$ Jahre',
+          'a2B': 'rund $10{,}5$ Jahre',
+          'a2C': 'rund $1{,}1$ Jahre',
+          'a2D': 'rund $73{,}7$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,2',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}012^t$",
+          'a1B': "$N_1(t) = 3{,}7 + 0{,}0444 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot e^{1{,}012 t}$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot 1{,}2^t$",
+          'a2A': 'rund $58{,}1$ Jahre',
+          'a2B': 'rund $116{,}2$ Jahre',
+          'a2C': 'rund $3{,}8$ Jahre',
+          'a2D': 'rund $16{,}7$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '1,6',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot 0{,}016^t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 1{,}6^t$",
+          'a1D': "$N_1(t) = 3{,}018 \\cdot e^{1{,}016 t}$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $87{,}3$ Jahre',
+          'a2C': 'rund $62{,}5$ Jahre',
+          'a2D': 'rund $12{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '1,6',
+          'c': '2',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 2{,}773 \\cdot 1{,}6^t$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot 0{,}016^t$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot e^{1{,}016 t}$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $1{,}5$ Jahre',
+          'a2C': 'rund $62{,}5$ Jahre',
+          'a2D': 'rund $12{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '2,1',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}021^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot 2{,}1^t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 0{,}021^t$",
+          'a1D': "$N_1(t) = 3{,}018 + 0{,}0634 \\cdot t$",
+          'a2A': 'rund $33{,}4$ Jahre',
+          'a2B': 'rund $0{,}9$ Jahre',
+          'a2C': 'rund $47{,}6$ Jahre',
+          'a2D': 'rund $66{,}7$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,4',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot e^{1{,}014 t}$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 0{,}014^t$",
+          'a1D': "$N_1(t) = 2{,}536 + 0{,}0355 \\cdot t$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $99{,}7$ Jahre',
+          'a2C': 'rund $71{,}4$ Jahre',
+          'a2D': 'rund $2{,}1$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,6',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 3{,}7 + 0{,}0592 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 1{,}6^t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot e^{1{,}016 t}$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $1{,}5$ Jahre',
+          'a2C': 'rund $87{,}3$ Jahre',
+          'a2D': 'rund $62{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,4',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 3{,}7 + 0{,}0518 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 1{,}4^t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot 0{,}014^t$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $2{,}1$ Jahre',
+          'a2C': 'rund $14{,}3$ Jahre',
+          'a2D': 'rund $71{,}4$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '2,1',
+          'c': '2',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}021^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot e^{1{,}021 t}$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 2{,}1^t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot 0{,}021^t$",
+          'a2A': 'rund $33{,}4$ Jahre',
+          'a2B': 'rund $66{,}7$ Jahre',
+          'a2C': 'rund $0{,}9$ Jahre',
+          'a2D': 'rund $47{,}6$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '2,4',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 2{,}773 \\cdot e^{1{,}024 t}$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot 2{,}4^t$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot 0{,}024^t$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $0{,}8$ Jahre',
+          'a2C': 'rund $41{,}7$ Jahre',
+          'a2D': 'rund $58{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '1,4',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 2{,}773 + 0{,}0388 \\cdot t$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot e^{1{,}014 t}$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot 0{,}014^t$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $14{,}3$ Jahre',
+          'a2C': 'rund $2{,}1$ Jahre',
+          'a2D': 'rund $99{,}7$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '1,4',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot 0{,}014^t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 1{,}4^t$",
+          'a1D': "$N_1(t) = 3{,}018 \\cdot e^{1{,}014 t}$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $14{,}3$ Jahre',
+          'a2C': 'rund $99{,}7$ Jahre',
+          'a2D': 'rund $71{,}4$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '2,1',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}021^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot 0{,}021^t$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 2{,}1^t$",
+          'a1D': "$N_1(t) = 2{,}536 + 0{,}0533 \\cdot t$",
+          'a2A': 'rund $33{,}4$ Jahre',
+          'a2B': 'rund $9{,}5$ Jahre',
+          'a2C': 'rund $66{,}7$ Jahre',
+          'a2D': 'rund $47{,}6$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '2,1',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}021^t$",
+          'a1B': "$N_1(t) = 3{,}018 + 0{,}0634 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 0{,}021^t$",
+          'a1D': "$N_1(t) = 3{,}018 \\cdot e^{1{,}021 t}$",
+          'a2A': 'rund $33{,}4$ Jahre',
+          'a2B': 'rund $47{,}6$ Jahre',
+          'a2C': 'rund $0{,}9$ Jahre',
+          'a2D': 'rund $9{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,2',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}012^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot e^{1{,}012 t}$",
+          'a1C': "$N_1(t) = 2{,}536 + 0{,}0304 \\cdot t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot 1{,}2^t$",
+          'a2A': 'rund $58{,}1$ Jahre',
+          'a2B': 'rund $83{,}3$ Jahre',
+          'a2C': 'rund $16{,}7$ Jahre',
+          'a2D': 'rund $116{,}2$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '2,4',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 3{,}7 + 0{,}0888 \\cdot t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 0{,}024^t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot e^{1{,}024 t}$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $8{,}3$ Jahre',
+          'a2C': 'rund $41{,}7$ Jahre',
+          'a2D': 'rund $0{,}8$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '2,4',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 2{,}536 + 0{,}0609 \\cdot t$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot e^{1{,}024 t}$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot 0{,}024^t$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $41{,}7$ Jahre',
+          'a2C': 'rund $58{,}5$ Jahre',
+          'a2D': 'rund $8{,}3$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,4',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot 1{,}4^t$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 0{,}014^t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot e^{1{,}014 t}$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $99{,}7$ Jahre',
+          'a2C': 'rund $71{,}4$ Jahre',
+          'a2D': 'rund $14{,}3$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1C': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '1,6',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot 0{,}016^t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot 1{,}6^t$",
+          'a1D': "$N_1(t) = 3{,}018 + 0{,}0483 \\cdot t$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $1{,}5$ Jahre',
+          'a2C': 'rund $62{,}5$ Jahre',
+          'a2D': 'rund $12{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '1,4',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot 0{,}014^t$",
+          'a1C': "$N_1(t) = 3{,}018 \\cdot e^{1{,}014 t}$",
+          'a1D': "$N_1(t) = 3{,}018 + 0{,}0423 \\cdot t$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $71{,}4$ Jahre',
+          'a2C': 'rund $99{,}7$ Jahre',
+          'a2D': 'rund $14{,}3$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+        }
+      - {
+          'y0': 1960,
+          'N0': '$3{,}018$',
+          'p': '1,6',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 3{,}018 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 3{,}018 \\cdot e^{1{,}016 t}$",
+          'a1C': "$N_1(t) = 3{,}018 + 0{,}0483 \\cdot t$",
+          'a1D': "$N_1(t) = 3{,}018 \\cdot 0{,}016^t$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $1{,}5$ Jahre',
+          'a2C': 'rund $62{,}5$ Jahre',
+          'a2D': 'rund $12{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '2,4',
+          'c': '2',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 3{,}7 \\cdot 2{,}4^t$",
+          'a1C': "$N_1(t) = 3{,}7 + 0{,}0888 \\cdot t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot 0{,}024^t$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $41{,}7$ Jahre',
+          'a2C': 'rund $8{,}3$ Jahre',
+          'a2D': 'rund $0{,}8$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,6',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 2{,}536 + 0{,}0406 \\cdot t$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 0{,}016^t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot 1{,}6^t$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $12{,}5$ Jahre',
+          'a2C': 'rund $87{,}3$ Jahre',
+          'a2D': 'rund $62{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '1,6',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 2{,}773 + 0{,}0444 \\cdot t$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot 1{,}6^t$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot 0{,}016^t$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $62{,}5$ Jahre',
+          'a2C': 'rund $1{,}5$ Jahre',
+          'a2D': 'rund $87{,}3$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '1,6',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}016^t$",
+          'a1B': "$N_1(t) = 2{,}773 \\cdot 1{,}6^t$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot 0{,}016^t$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot e^{1{,}016 t}$",
+          'a2A': 'rund $43{,}7$ Jahre',
+          'a2B': 'rund $1{,}5$ Jahre',
+          'a2C': 'rund $87{,}3$ Jahre',
+          'a2D': 'rund $12{,}5$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1D': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,9',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}019^t$",
+          'a1B': "$N_1(t) = 3{,}7 \\cdot 0{,}019^t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 1{,}9^t$",
+          'a1D': "$N_1(t) = 3{,}7 + 0{,}0703 \\cdot t$",
+          'a2A': 'rund $36{,}8$ Jahre',
+          'a2B': 'rund $73{,}7$ Jahre',
+          'a2C': 'rund $10{,}5$ Jahre',
+          'a2D': 'rund $52{,}6$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '1,9',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}019^t$",
+          'a1B': "$N_1(t) = 3{,}7 \\cdot 0{,}019^t$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot e^{1{,}019 t}$",
+          'a1D': "$N_1(t) = 3{,}7 + 0{,}0703 \\cdot t$",
+          'a2A': 'rund $36{,}8$ Jahre',
+          'a2B': 'rund $73{,}7$ Jahre',
+          'a2C': 'rund $52{,}6$ Jahre',
+          'a2D': 'rund $1{,}1$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '1,4',
+          'c': '2',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 2{,}773 \\cdot 0{,}014^t$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot e^{1{,}014 t}$",
+          'a1D': "$N_1(t) = 2{,}773 + 0{,}0388 \\cdot t$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $14{,}3$ Jahre',
+          'a2C': 'rund $71{,}4$ Jahre',
+          'a2D': 'rund $2{,}1$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '2,4',
+          'c': '2',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot 0{,}024^t$",
+          'a1C': "$N_1(t) = 2{,}536 + 0{,}0609 \\cdot t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot e^{1{,}024 t}$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $58{,}5$ Jahre',
+          'a2C': 'rund $0{,}8$ Jahre',
+          'a2D': 'rund $8{,}3$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '2,1',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}021^t$",
+          'a1B': "$N_1(t) = 2{,}773 \\cdot 0{,}021^t$",
+          'a1C': "$N_1(t) = 2{,}773 \\cdot 2{,}1^t$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot e^{1{,}021 t}$",
+          'a2A': 'rund $33{,}4$ Jahre',
+          'a2B': 'rund $0{,}9$ Jahre',
+          'a2C': 'rund $9{,}5$ Jahre',
+          'a2D': 'rund $47{,}6$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2{,}1 + b$.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,4',
+          'c': '2',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}014^t$",
+          'a1B': "$N_1(t) = 2{,}536 + 0{,}0355 \\cdot t$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 0{,}014^t$",
+          'a1D': "$N_1(t) = 2{,}536 \\cdot e^{1{,}014 t}$",
+          'a2A': 'rund $49{,}9$ Jahre',
+          'a2B': 'rund $99{,}7$ Jahre',
+          'a2C': 'rund $71{,}4$ Jahre',
+          'a2D': 'rund $2{,}1$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 2 + b$.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1955,
+          'N0': '$2{,}773$',
+          'p': '1,9',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}773 \\cdot 1{,}019^t$",
+          'a1B': "$N_1(t) = 2{,}773 \\cdot 0{,}019^t$",
+          'a1C': "$N_1(t) = 2{,}773 + 0{,}0527 \\cdot t$",
+          'a1D': "$N_1(t) = 2{,}773 \\cdot e^{1{,}019 t}$",
+          'a2A': 'rund $36{,}8$ Jahre',
+          'a2B': 'rund $1{,}1$ Jahre',
+          'a2C': 'rund $10{,}5$ Jahre',
+          'a2D': 'rund $52{,}6$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $1{,}8$ hinaus.",
+          'c1C': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,2',
+          'c': '2',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}012^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot e^{1{,}012 t}$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 1{,}2^t$",
+          'a1D': "$N_1(t) = 2{,}536 + 0{,}0304 \\cdot t$",
+          'a2A': 'rund $58{,}1$ Jahre',
+          'a2B': 'rund $116{,}2$ Jahre',
+          'a2C': 'rund $83{,}3$ Jahre',
+          'a2D': 'rund $16{,}7$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2$.",
+          'c1B': 'Für $t = 0$ gilt $f(0) = 2$, und $f$ ist konstant.',
+          'c1C': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2$ nach endlicher Zeit.",
+          'c1D': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2$ hinaus.",
+        }
+      - {
+          'y0': 1970,
+          'N0': '$3{,}7$',
+          'p': '2,4',
+          'c': '2{,}1',
+          'a1A': "$N_1(t) = 3{,}7 \\cdot 1{,}024^t$",
+          'a1B': "$N_1(t) = 3{,}7 \\cdot e^{1{,}024 t}$",
+          'a1C': "$N_1(t) = 3{,}7 \\cdot 0{,}024^t$",
+          'a1D': "$N_1(t) = 3{,}7 \\cdot 2{,}4^t$",
+          'a2A': 'rund $29{,}2$ Jahre',
+          'a2B': 'rund $8{,}3$ Jahre',
+          'a2C': 'rund $41{,}7$ Jahre',
+          'a2D': 'rund $0{,}8$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 2{,}1$.",
+          'c1B': "Weil $b > 0$ ist, wird $b \\cdot e^{-\\lambda t}$ immer größer, und $f(t)$ wächst über $2{,}1$ hinaus.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 2{,}1$, und $f$ ist konstant.',
+          'c1D': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $2{,}1$ nach endlicher Zeit.",
+        }
+      - {
+          'y0': 1950,
+          'N0': '$2{,}536$',
+          'p': '1,9',
+          'c': '1{,}8',
+          'a1A': "$N_1(t) = 2{,}536 \\cdot 1{,}019^t$",
+          'a1B': "$N_1(t) = 2{,}536 \\cdot 0{,}019^t$",
+          'a1C': "$N_1(t) = 2{,}536 \\cdot 1{,}9^t$",
+          'a1D': "$N_1(t) = 2{,}536 + 0{,}0482 \\cdot t$",
+          'a2A': 'rund $36{,}8$ Jahre',
+          'a2B': 'rund $1{,}1$ Jahre',
+          'a2C': 'rund $73{,}7$ Jahre',
+          'a2D': 'rund $52{,}6$ Jahre',
+          'c1A': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 0$, also $b \\cdot e^{-\\lambda t} \\to 0$ und $f(t) \\to 1{,}8$.",
+          'c1B': "Die Funktion ist linear mit Steigung $-\\lambda$ und erreicht $1{,}8$ nach endlicher Zeit.",
+          'c1C': 'Für $t = 0$ gilt $f(0) = 1{,}8$, und $f$ ist konstant.',
+          'c1D': "Für $t \\to \\infty$ gilt $e^{-\\lambda t} \\to 1$, also $f(t) \\to 1{,}8 + b$.",
+        }
+context: |-
+  Im Jahr [[o.y0]] betrug die Weltbevölkerung [[o.N0]] Milliarden Menschen. In einem Modell wächst sie um jeweils [[o.p]] % pro Jahr im Vergleich zum Vorjahr ($t$ … Zeit in Jahren ab [[o.y0]]).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+    prompt: |-
+      Welche Gleichung beschreibt die Bevölkerung $N_1(t)$ in Milliarden?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Wachstumsfaktor $1 + \frac{p}{100}$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+    prompt: |-
+      Nach welchem Zeitraum verdoppelt sich die Bevölkerung gemäß diesem Modell jeweils?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$a^t = 2 \Rightarrow t = \frac{\ln 2}{\ln a}$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+    prompt: |-
+      Die Fertilitätsrate wird durch $f(t) = [[o.c]] + b \cdot e^{-\lambda t}$ mit $b, \lambda > 0$ beschrieben. Welche Begründung zeigt, dass sie sich für $t \to \infty$ dem Wert $[[o.c]]$ beliebig nähert?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Verhalten von $e^{-\lambda t}$ für große $t$'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HAK), Wintertermin 2024, Aufgabe 8 „Weltbevölkerung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

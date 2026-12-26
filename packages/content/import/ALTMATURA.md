@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 143, grafikgebunden 38, im-srdp-pool 399, offen 61, übernommen 1112
+**Gesamt:** 1753 Einträge – dublette 145, grafikgebunden 38, im-srdp-pool 400, offen 54, übernommen 1116
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 309        | 90       | 24           | 61    |
+| BHS    | B    | 485    | 313        | 92       | 25           | 54    |
 
 ## BHS – Herbsttermin 2026
 
@@ -136,14 +136,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Wiener U-Bahn → `am-bhs-a-u-bahn-fahrstrecke-grundwert-rolltreppe-steigung`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Wasser → `am-bhs-a-wasser-verbrauch-einheiten-siedetemperatur-integral`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Beryllium → `am-bhs-a-beryllium-gehalt-einheiten-vergleich`
-- [ ] Teil B · BAFEP 7 · Märchenbücher
-- [ ] Teil B · HAK 7 · Sonnenbrillen
-- [ ] Teil B · HUM 7 · Sonnenbrillen
+- [x] Teil B · BAFEP 7 · Märchenbücher → `am-bhs-b-maerchenbuecher-mengensymbolik-deutung-explizites-bildungsgesetz`
+- [x] Teil B · HAK 7 · Sonnenbrillen → `am-bhs-b-sonnenbrillen-fixkosten-widerspruch-mindesterloes-quadratisch`
+- [=] Teil B · HUM 7 · Sonnenbrillen → `am-bhs-b-sonnenbrillen-fixkosten-widerspruch-mindesterloes-quadratisch`
 - [x] Teil B · HTL 7 · Auf dem Eislaufplatz → `am-bhs-b-eislaufplatz-vektoren-konfidenzintervall`
-- [ ] Teil B · BAFEP 8 · Pfadfinder/innen
-- [ ] Teil B · HAK 8 · Weltbevölkerung
-- [ ] Teil B · HUM 8 · Weltbevölkerung
-- [ ] Teil B · HTL 8 · Zaha Hadid
+- [s] Teil B · BAFEP 8 · Pfadfinder/innen (Halstuch-Winkel/Fläche und Regression im SRDP-Pool; Rest nur Zeichnen bzw. Einzeiler)
+- [x] Teil B · HAK 8 · Weltbevölkerung → `am-bhs-b-weltbevoelkerung-exponentialmodell-verdopplungszeit-fertilitaet-grenzwert`
+- [=] Teil B · HUM 8 · Weltbevölkerung → `am-bhs-b-weltbevoelkerung-exponentialmodell-verdopplungszeit-fertilitaet-grenzwert`
+- [x] Teil B · HTL 8 · Zaha Hadid → `am-bhs-b-zaha-hadid-skisprungschanze-bogenlaenge-kreisbogen-neigung-hoehenunterschied`
 - [ ] Teil B · HTL 8 · Kran
 - [x] Teil B · BAFEP 9 · Heißer Draht → `am-bhs-b-heisser-draht-vektorkette-laenge-normalvektoren`
 - [x] Teil B · HAK 9 · Strategische Überlegungen → `am-bhs-b-strategie-kapitalwertkurve-spam-bayes`

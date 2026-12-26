@@ -1,0 +1,822 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-maerchenbuecher-mengensymbolik-deutung-explizites-bildungsgesetz
+version: 1
+status: review
+title: 'Märchenbücher: Mengensymbolik, Deutung einer Differenzmenge und explizites Bildungsgesetz'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2024-pt3
+  - teil b
+  - mengen
+  - venn-diagramm
+  - arithmetische folge
+  - bildungsgesetz
+topics:
+  - Folgen und Reihen
+  - Mengen und Venn-Diagramme
+parameters:
+  o:
+    pick:
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$(P \\cup H) \\setminus T$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die von Hexen oder Tieren handeln',
+          'a3C': 'Märchen, die von Hexen und Tieren handeln',
+          'a3D': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1C': "$a_n = 6 \\cdot 5^{n - 1}$",
+          'b1D': '$a_n = a_{n-1} + 5$ mit $a_0 = 6$',
+        }
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$T \\cup P \\cap H$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'a3C': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'a3D': 'Märchen, die nicht von Hexen handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': "$a_n = 2 + 12 \\cdot (n - 1)$",
+          'b1C': "$a_n = 12 + 2 \\cdot n$",
+          'b1D': "$a_n = 12 \\cdot 2^{n - 1}$",
+        }
+      - {
+          'desc': 'von Hexen und von Tieren, aber nicht von Prinzessinnen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$(H \\cap T) \\setminus P$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$P \\cap H$",
+          'a2D': "$(T \\cup P) \\setminus H$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die von Hexen und Tieren handeln',
+          'a3C': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'a3D': 'Märchen, die von Hexen oder Tieren handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 2$ mit $a_0 = 12$',
+          'b1C': "$a_n = 12 + 2 \\cdot n$",
+          'b1D': "$a_n = 2 + 12 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$(T \\cup P) \\setminus H$",
+          'a2D': "$T \\setminus (P \\cup H)$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'a3C': 'Märchen, die nur von Hexen handeln',
+          'a3D': 'Märchen, die von allen drei Themen handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 5$ mit $a_0 = 6$',
+          'b1C': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1D': "$a_n = 6 \\cdot 5^{n - 1}$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$(H \\cap T) \\setminus P$",
+          'a2C': "$(T \\cup P) \\setminus H$",
+          'a2D': "$P \\cap H$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von allen drei Themen handeln',
+          'a3C': 'Märchen, die von Prinzessinnen oder Tieren, aber nicht von Hexen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': "$a_n = 12 + 2 \\cdot n$",
+          'b1C': '$a_n = a_{n-1} + 2$ mit $a_0 = 12$',
+          'b1D': "$a_n = 2 + 12 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$(T \\cup P) \\setminus H$",
+          'a2D': "$T \\setminus (P \\cup H)$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'a3C': 'Märchen, die von allen drei Themen handeln',
+          'a3D': 'Märchen, die nur von Hexen handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 4 + 8 \\cdot (n - 1)$",
+          'b1C': '$a_n = a_{n-1} + 4$ mit $a_0 = 8$',
+          'b1D': "$a_n = 8 \\cdot 4^{n - 1}$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'a3C': 'Märchen, die nicht von Hexen handeln',
+          'a3D': 'Märchen, die von keinem der drei Themen handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 3$ mit $a_0 = 15$',
+          'b1C': "$a_n = 15 \\cdot 3^{n - 1}$",
+          'b1D': "$a_n = 3 + 15 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'nur von Tieren handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$T \\setminus (P \\cup H)$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$P \\cap H$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen oder Tieren, aber nicht von Hexen handeln',
+          'a3C': 'Märchen, die nur von Hexen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 10 + 3 \\cdot n$",
+          'b1C': '$a_n = a_{n-1} + 3$ mit $a_0 = 10$',
+          'b1D': "$a_n = 3 + 10 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(H \\cap T) \\setminus P$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$M \\setminus (P \\cup H \\cup T)$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die nicht von Prinzessinnen und Tieren gleichzeitig handeln',
+          'a3C': 'Märchen, die nur von Hexen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, aber nicht von Tieren handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 8 \\cdot 4^{n - 1}$",
+          'b1C': "$a_n = 4 + 8 \\cdot (n - 1)$",
+          'b1D': '$a_n = a_{n-1} + 4$ mit $a_0 = 8$',
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$T \\setminus (P \\cup H)$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen oder Tieren, aber nicht von Hexen handeln',
+          'a3C': 'Märchen, die von allen drei Themen handeln',
+          'a3D': 'Märchen, die nur von Hexen handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 6 \\cdot 5^{n - 1}$",
+          'b1C': '$a_n = a_{n-1} + 5$ mit $a_0 = 6$',
+          'b1D': "$a_n = 5 + 6 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$T \\setminus (P \\cup H)$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von keinem der drei Themen handeln',
+          'a3C': 'Märchen, die nicht von Hexen handeln',
+          'a3D': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 3 + 10 \\cdot (n - 1)$",
+          'b1C': "$a_n = 10 + 3 \\cdot n$",
+          'b1D': "$a_n = 10 \\cdot 3^{n - 1}$",
+        }
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$M \\setminus (P \\cup H \\cup T)$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von allen drei Themen handeln',
+          'a3C': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'a3D': 'Märchen, die nur von Hexen handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 8 + 4 \\cdot n$",
+          'b1C': '$a_n = a_{n-1} + 4$ mit $a_0 = 8$',
+          'b1D': "$a_n = 8 \\cdot 4^{n - 1}$",
+        }
+      - {
+          'desc': 'von Hexen und von Tieren, aber nicht von Prinzessinnen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$(H \\cap T) \\setminus P$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$(T \\cup P) \\setminus H$",
+          'a2D': "$T \\setminus (P \\cup H)$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von allen drei Themen handeln',
+          'a3C': 'Märchen, die von Prinzessinnen oder Tieren, aber nicht von Hexen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 2$ mit $a_0 = 12$',
+          'b1C': "$a_n = 2 + 12 \\cdot (n - 1)$",
+          'b1D': "$a_n = 12 + 2 \\cdot n$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die nur von Hexen handeln',
+          'a3C': 'Märchen, die von Prinzessinnen und von Tieren handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, aber nicht von Tieren handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1C': "$a_n = 6 + 5 \\cdot n$",
+          'b1D': "$a_n = 6 \\cdot 5^{n - 1}$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$P \\cap H$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die nicht von Prinzessinnen und Tieren gleichzeitig handeln',
+          'a3C': 'Märchen, die von Prinzessinnen und von Tieren handeln',
+          'a3D': 'Märchen, die nur von Hexen handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 8 \\cdot 4^{n - 1}$",
+          'b1C': '$a_n = a_{n-1} + 4$ mit $a_0 = 8$',
+          'b1D': "$a_n = 4 + 8 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von keinem der drei Themen handeln',
+          'a3C': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'a3D': 'Märchen, die nicht von Hexen handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 6 \\cdot 5^{n - 1}$",
+          'b1C': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1D': '$a_n = a_{n-1} + 5$ mit $a_0 = 6$',
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die nur von Prinzessinnen handeln',
+          'a3C': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'a3D': 'Märchen, die von Hexen oder Tieren handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 4 + 8 \\cdot (n - 1)$",
+          'b1C': "$a_n = 8 + 4 \\cdot n$",
+          'b1D': "$a_n = 8 \\cdot 4^{n - 1}$",
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$(T \\cup P) \\setminus H$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'a3C': 'Märchen, die von Hexen oder Tieren handeln',
+          'a3D': 'Märchen, die von Hexen und Tieren handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 15 \\cdot 3^{n - 1}$",
+          'b1C': '$a_n = a_{n-1} + 3$ mit $a_0 = 15$',
+          'b1D': "$a_n = 3 + 15 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$T \\cup P \\cap H$",
+          'a2C': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2D': "$P \\cap H$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von keinem der drei Themen handeln',
+          'a3C': 'Märchen, die nicht von Hexen handeln',
+          'a3D': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 6 \\cdot 5^{n - 1}$",
+          'b1C': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1D': '$a_n = a_{n-1} + 5$ mit $a_0 = 6$',
+        }
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$T \\setminus (P \\cup H)$",
+          'a2C': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'a3C': 'Märchen, die von allen drei Themen handeln',
+          'a3D': 'Märchen, die nur von Hexen handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 3$ mit $a_0 = 15$',
+          'b1C': "$a_n = 15 + 3 \\cdot n$",
+          'b1D': "$a_n = 15 \\cdot 3^{n - 1}$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die von Prinzessinnen, aber nicht von Tieren handeln',
+          'a3C': 'Märchen, die nur von Hexen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen und von Tieren handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 15 + 3 \\cdot n$",
+          'b1C': "$a_n = 15 \\cdot 3^{n - 1}$",
+          'b1D': "$a_n = 3 + 15 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Hexen und von Tieren, aber nicht von Prinzessinnen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$(H \\cap T) \\setminus P$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$P \\cap H$",
+          'a2D': "$M \\setminus (P \\cup H \\cup T)$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die nicht von Hexen handeln',
+          'a3C': 'Märchen, die von keinem der drei Themen handeln',
+          'a3D': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 3 + 10 \\cdot (n - 1)$",
+          'b1C': "$a_n = 10 + 3 \\cdot n$",
+          'b1D': "$a_n = 10 \\cdot 3^{n - 1}$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$P \\cap H$",
+          'a2B': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$T \\setminus (P \\cup H)$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen oder Tieren, aber nicht von Hexen handeln',
+          'a3C': 'Märchen, die von allen drei Themen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 15 + 3 \\cdot n$",
+          'b1C': "$a_n = 3 + 15 \\cdot (n - 1)$",
+          'b1D': '$a_n = a_{n-1} + 3$ mit $a_0 = 15$',
+        }
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$T \\setminus (P \\cup H)$",
+          'a2C': "$(P \\cup H) \\setminus T$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen oder Tieren, aber nicht von Hexen handeln',
+          'a3C': 'Märchen, die von allen drei Themen handeln',
+          'a3D': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 6 \\cdot 5^{n - 1}$",
+          'b1C': "$a_n = 6 + 5 \\cdot n$",
+          'b1D': "$a_n = 5 + 6 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2D': "$T \\setminus (P \\cup H)$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die nur von Prinzessinnen handeln',
+          'a3C': 'Märchen, die von Hexen und Tieren handeln',
+          'a3D': 'Märchen, die von Hexen oder Tieren handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 10 + 3 \\cdot n$",
+          'b1C': "$a_n = 10 \\cdot 3^{n - 1}$",
+          'b1D': "$a_n = 3 + 10 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$M \\setminus (P \\cup H \\cup T)$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von keinem der drei Themen handeln',
+          'a3C': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'a3D': 'Märchen, die nicht von Hexen handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': "$a_n = 2 + 12 \\cdot (n - 1)$",
+          'b1C': "$a_n = 12 \\cdot 2^{n - 1}$",
+          'b1D': "$a_n = 12 + 2 \\cdot n$",
+        }
+      - {
+          'desc': 'nur von Tieren handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$T \\setminus (P \\cup H)$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'a3C': 'Märchen, die von keinem der drei Themen handeln',
+          'a3D': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 15 \\cdot 3^{n - 1}$",
+          'b1C': "$a_n = 3 + 15 \\cdot (n - 1)$",
+          'b1D': "$a_n = 15 + 3 \\cdot n$",
+        }
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$T \\setminus (P \\cup H)$",
+          'a2C': "$(H \\cap T) \\setminus P$",
+          'a2D': "$M \\setminus (P \\cup H \\cup T)$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die nur von Prinzessinnen handeln',
+          'a3C': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'a3D': 'Märchen, die von Hexen oder Tieren handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 10 \\cdot 3^{n - 1}$",
+          'b1C': '$a_n = a_{n-1} + 3$ mit $a_0 = 10$',
+          'b1D': "$a_n = 3 + 10 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "(P \\cap T) \\setminus H",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die von Prinzessinnen und Tieren, aber nicht von Hexen handeln',
+          'a3B': 'Märchen, die von Prinzessinnen, Tieren oder Hexen handeln',
+          'a3C': 'Märchen, die nur von Hexen handeln',
+          'a3D': 'Märchen, die von allen drei Themen handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 10 \\cdot 3^{n - 1}$",
+          'b1C': '$a_n = a_{n-1} + 3$ mit $a_0 = 10$',
+          'b1D': "$a_n = 3 + 10 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen oder Hexen, aber nicht von Tieren handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$(P \\cup H) \\setminus T$",
+          'a2B': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die von Prinzessinnen, aber nicht von Tieren handeln',
+          'a3C': 'Märchen, die von Prinzessinnen und von Tieren handeln',
+          'a3D': 'Märchen, die nicht von Prinzessinnen und Tieren gleichzeitig handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1C': '$a_n = a_{n-1} + 5$ mit $a_0 = 6$',
+          'b1D': "$a_n = 6 + 5 \\cdot n$",
+        }
+      - {
+          'desc': 'nur von Tieren handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 6,
+          'd': 5,
+          'a2A': "$T \\setminus (P \\cup H)$",
+          'a2B': "$(T \\cup P) \\setminus H$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$P \\cap H$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'a3C': 'Märchen, die von Hexen und Tieren handeln',
+          'a3D': 'Märchen, die von Hexen oder Tieren handeln',
+          'b1A': "$a_n = 6 + 5 \\cdot (n - 1)$",
+          'b1B': "$a_n = 6 \\cdot 5^{n - 1}$",
+          'b1C': "$a_n = 5 + 6 \\cdot (n - 1)$",
+          'b1D': "$a_n = 6 + 5 \\cdot n$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(H \\cap T) \\setminus P$",
+          'a2C': "$T \\cup P \\cap H$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die nur von Hexen handeln',
+          'a3C': 'Märchen, die von Prinzessinnen, aber nicht von Tieren handeln',
+          'a3D': 'Märchen, die von Prinzessinnen und von Tieren handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 3 + 10 \\cdot (n - 1)$",
+          'b1C': '$a_n = a_{n-1} + 3$ mit $a_0 = 10$',
+          'b1D': "$a_n = 10 \\cdot 3^{n - 1}$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 15,
+          'd': 3,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$(P \\cup H) \\setminus T$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die nur von Prinzessinnen handeln',
+          'a3C': 'Märchen, die von Hexen oder Tieren handeln',
+          'a3D': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'b1A': "$a_n = 15 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 3 + 15 \\cdot (n - 1)$",
+          'b1C': "$a_n = 15 \\cdot 3^{n - 1}$",
+          'b1D': "$a_n = 15 + 3 \\cdot n$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$P \\cap H$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$(T \\cup P) \\setminus H$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die nicht von Hexen handeln',
+          'a3C': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'a3D': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': "$a_n = 2 + 12 \\cdot (n - 1)$",
+          'b1C': '$a_n = a_{n-1} + 2$ mit $a_0 = 12$',
+          'b1D': "$a_n = 12 + 2 \\cdot n$",
+        }
+      - {
+          'desc': 'von Tieren oder Prinzessinnen, aber nicht von Hexen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$(T \\cup P) \\setminus H$",
+          'a2B': "$(H \\cap T) \\setminus P$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die nur von Prinzessinnen handeln',
+          'a3C': 'Märchen, die von Hexen oder Tieren handeln',
+          'a3D': 'Märchen, die von Hexen und Tieren handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 8 + 4 \\cdot n$",
+          'b1C': "$a_n = 4 + 8 \\cdot (n - 1)$",
+          'b1D': "$a_n = 8 \\cdot 4^{n - 1}$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$P \\cap H$",
+          'a2D': "$T \\cup P \\cap H$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die von Hexen, Prinzessinnen und Tieren handeln',
+          'a3C': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'a3D': 'Märchen, die von keinem der drei Themen handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 3$ mit $a_0 = 10$',
+          'b1C': "$a_n = 3 + 10 \\cdot (n - 1)$",
+          'b1D': "$a_n = 10 \\cdot 3^{n - 1}$",
+        }
+      - {
+          'desc': 'von Hexen und von Tieren, aber nicht von Prinzessinnen handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$(H \\cap T) \\setminus P$",
+          'a2B': "$(P \\cup H) \\setminus T$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(T \\cup P) \\setminus H$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die von Prinzessinnen und von Tieren handeln',
+          'a3C': 'Märchen, die nicht von Prinzessinnen und Tieren gleichzeitig handeln',
+          'a3D': 'Märchen, die nur von Hexen handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 8 + 4 \\cdot n$",
+          'b1C': "$a_n = 8 \\cdot 4^{n - 1}$",
+          'b1D': "$a_n = 4 + 8 \\cdot (n - 1)$",
+        }
+      - {
+          'desc': 'von Prinzessinnen und Hexen handeln',
+          'expr': "M \\setminus (H \\cap T)",
+          'a1': 8,
+          'd': 4,
+          'a2A': "$P \\cap H$",
+          'a2B': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2C': "$(P \\cup H) \\setminus T$",
+          'a2D': "$(H \\cap T) \\setminus P$",
+          'a3A': 'Märchen, die nicht gleichzeitig von Hexen und Tieren handeln',
+          'a3B': 'Märchen, die weder von Hexen noch von Tieren handeln',
+          'a3C': 'Märchen, die nur von Prinzessinnen handeln',
+          'a3D': 'Märchen, die von Hexen und Tieren handeln',
+          'b1A': "$a_n = 8 + 4 \\cdot (n - 1)$",
+          'b1B': "$a_n = 4 + 8 \\cdot (n - 1)$",
+          'b1C': "$a_n = 8 + 4 \\cdot n$",
+          'b1D': '$a_n = a_{n-1} + 4$ mit $a_0 = 8$',
+        }
+      - {
+          'desc': 'nur von Tieren handeln',
+          'expr': "M \\setminus (P \\cup T)",
+          'a1': 10,
+          'd': 3,
+          'a2A': "$T \\setminus (P \\cup H)$",
+          'a2B': "$P \\cap H$",
+          'a2C': "$(H \\cap T) \\setminus P$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die weder von Prinzessinnen noch von Tieren handeln',
+          'a3B': 'Märchen, die nur von Hexen handeln',
+          'a3C': 'Märchen, die von Prinzessinnen, aber nicht von Tieren handeln',
+          'a3D': 'Märchen, die nicht von Prinzessinnen und Tieren gleichzeitig handeln',
+          'b1A': "$a_n = 10 + 3 \\cdot (n - 1)$",
+          'b1B': "$a_n = 3 + 10 \\cdot (n - 1)$",
+          'b1C': "$a_n = 10 + 3 \\cdot n$",
+          'b1D': "$a_n = 10 \\cdot 3^{n - 1}$",
+        }
+      - {
+          'desc': 'von keinem der drei Themen handeln',
+          'expr': "H \\setminus (P \\cup T)",
+          'a1': 12,
+          'd': 2,
+          'a2A': "$M \\setminus (P \\cup H \\cup T)$",
+          'a2B': "$T \\cup P \\cap H$",
+          'a2C': "$T \\setminus (P \\cup H)$",
+          'a2D': "$(P \\cup H) \\setminus T$",
+          'a3A': 'Märchen, die nur von Hexen handeln',
+          'a3B': 'Märchen, die nicht von Hexen handeln',
+          'a3C': 'Märchen, die von Hexen oder Prinzessinnen handeln',
+          'a3D': 'Märchen, die von keinem der drei Themen handeln',
+          'b1A': "$a_n = 12 + 2 \\cdot (n - 1)$",
+          'b1B': '$a_n = a_{n-1} + 2$ mit $a_0 = 12$',
+          'b1C': "$a_n = 2 + 12 \\cdot (n - 1)$",
+          'b1D': "$a_n = 12 \\cdot 2^{n - 1}$",
+        }
+context: |-
+  $M$ … Menge aller Märchen eines Buches, $P$ … Märchen über Prinzessinnen, $H$ … Märchen über Hexen, $T$ … Märchen über Tiere.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - B-BAFEP 1.1
+    prompt: |-
+      Die Menge $S$ enthält alle Märchen, die [[o.desc]]. Wie lautet $S$ in Mengensymbolik?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '„oder“ ↔ $\cup$, „und“ ↔ $\cap$, „aber nicht“ ↔ $\setminus$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a3
+    label: a3
+    competences:
+      - B-BAFEP 1.1
+    prompt: |-
+      Was beschreibt die Menge $[[o.expr]]$ im Sachzusammenhang?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Von innen nach außen lesen'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-BAFEP 3.2
+    prompt: |-
+      In einem Buch für Leseanfänger hat das erste Märchen [[o.a1]] Zeilen, jedes weitere um [[o.d]] Zeilen mehr als das davorstehende. Welches explizite Bildungsgesetz hat die Zeilenanzahl $a_n$ des $n$-ten Märchens?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$a_n = a_1 + (n - 1) \cdot d$'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Wintertermin 2024, Aufgabe 7 „Märchenbücher“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
