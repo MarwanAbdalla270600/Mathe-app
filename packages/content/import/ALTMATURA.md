@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 50, grafikgebunden 7, im-srdp-pool 300, offen 777, übernommen 619
+**Gesamt:** 1753 Einträge – dublette 56, grafikgebunden 10, im-srdp-pool 303, offen 753, übernommen 631
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 361        | 9        | 274          | 264   |
+| AHS    | 1    | 912    | 373        | 15       | 277          | 240   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1643,30 +1643,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2017
 
-- [ ] Teil 1 · T1 1 · Zahlenmengen
-- [ ] Teil 1 · T1 2 · Lösungen einer quadratischen Gleichung
-- [ ] Teil 1 · T1 3 · Projektwoche
-- [ ] Teil 1 · T1 4 · Würstelstand
-- [ ] Teil 1 · T1 5 · Vektoren in der Ebene
-- [ ] Teil 1 · T1 6 · Sinkgeschwindigkeit
-- [ ] Teil 1 · T1 7 · Funktionstypen
-- [ ] Teil 1 · T1 8 · Wert eines Gegenstandes
-- [ ] Teil 1 · T1 9 · Parameter reeller Funktionen
-- [ ] Teil 1 · T1 10 · Exponentialfunktion
-- [ ] Teil 1 · T1 11 · Dicke einer Bleischicht
-- [ ] Teil 1 · T1 12 · Periodizität
-- [ ] Teil 1 · T1 13 · Angestelltengehalt
-- [ ] Teil 1 · T1 14 · Schwimmbad
-- [ ] Teil 1 · T1 15 · Sinusfunktion und Cosinusfunktion
-- [ ] Teil 1 · T1 16 · Differenzieren einer Exponentialfunktion
-- [ ] Teil 1 · T1 17 · Zeit-Weg-Funktion
-- [ ] Teil 1 · T1 18 · Flächeninhaltsberechnung
-- [ ] Teil 1 · T1 19 · Stängel-Blatt-Diagramme
-- [ ] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit
-- [ ] Teil 1 · T1 21 · Mensch ärgere Dich nicht
-- [ ] Teil 1 · T1 22 · Wahrscheinlichkeit bestimmen
-- [ ] Teil 1 · T1 23 · Reifen
-- [ ] Teil 1 · T1 24 · Konfidenzintervall
+- [=] Teil 1 · T1 1 · Zahlenmengen (am-ahs1-zahlenmengen-allgemeine-aussagen-z-q-r-c)
+- [x] Teil 1 · T1 2 · Lösungen einer quadratischen Gleichung → `am-ahs1-quadratische-gleichung-loesungsfall-bedingung-lueckentext`
+- [s] Teil 1 · T1 3 · Projektwoche (srdp-ag-projektwoche-gleichungen-waehlen)
+- [x] Teil 1 · T1 4 · Würstelstand → `am-ahs1-verkaufsvektoren-gewinn-skalarprodukt`
+- [=] Teil 1 · T1 5 · Vektoren in der Ebene (am-ahs1-kraefte-gleichgewicht-vierter-vektor)
+- [=] Teil 1 · T1 6 · Sinkgeschwindigkeit (am-ahs1-neigung-hoehenunterschied-laenge-winkel-formel)
+- [x] Teil 1 · T1 7 · Funktionstypen → `am-ahs1-funktionsgleichungen-grapheneigenschaften-zuordnen`
+- [x] Teil 1 · T1 8 · Wert eines Gegenstandes → `am-ahs1-lineare-wertminderung-parameter-deuten`
+- [g] Teil 1 · T1 9 · Parameter reeller Funktionen (Parametervergleich zweier kubischer Funktionen nur aus der Abbildung ablesbar)
+- [x] Teil 1 · T1 10 · Exponentialfunktion → `am-ahs1-exponentialfunktion-aus-zwei-funktionswerten`
+- [=] Teil 1 · T1 11 · Dicke einer Bleischicht (am-ahs1-bleiplatte-strahlungsintensitaet-dicke-berechnen)
+- [s] Teil 1 · T1 12 · Periodizität (srdp-fa-periodizitaet-periodenlaenge-1-aus-6)
+- [x] Teil 1 · T1 13 · Angestelltengehalt → `am-ahs1-gehalt-durchschnittliche-erhoehung-prozentuelle-aenderung`
+- [=] Teil 1 · T1 14 · Schwimmbad (am-ahs1-wasserstand-differenzenquotient-grenzwert-deuten)
+- [x] Teil 1 · T1 15 · Sinusfunktion und Cosinusfunktion → `am-ahs1-funktion-und-ableitung-beziehung-mit-parameter`
+- [g] Teil 1 · T1 16 · Differenzieren einer Exponentialfunktion (Parameter λ nur aus den abgebildeten Graphen von f und f′ ablesbar)
+- [x] Teil 1 · T1 17 · Zeit-Weg-Funktion → `am-ahs1-monotonie-kruemmung-im-kontext-ableitungsaussagen`
+- [x] Teil 1 · T1 18 · Flächeninhaltsberechnung → `am-ahs1-flaeche-zwischen-zwei-graphen-integralausdruecke`
+- [x] Teil 1 · T1 19 · Stängel-Blatt-Diagramme → `am-ahs1-zwei-staengel-blatt-diagramme-vergleichen`
+- [x] Teil 1 · T1 20 · Schätzwert für eine Wahrscheinlichkeit → `am-ahs1-stichproben-zusammenfassen-schaetzwert-wahrscheinlichkeit`
+- [x] Teil 1 · T1 21 · Mensch ärgere Dich nicht → `am-ahs1-hoechstens-n-versuche-mindestens-ein-erfolg`
+- [g] Teil 1 · T1 22 · Wahrscheinlichkeit bestimmen (Wahrscheinlichkeiten müssen aus einem Säulendiagramm abgelesen werden)
+- [s] Teil 1 · T1 23 · Reifen (srdp-ws-reifen-mindestens-einer-defekt)
+- [=] Teil 1 · T1 24 · Konfidenzintervall (am-ahs1-telefonumfrage-symmetrisches-konfidenzintervall-bestimmen)
 - [x] Teil 2 · T2 1 · Aktivität und Altersbestimmung → `am-ahs2-aktivitaet-und-altersbestimmung`
 - [x] Teil 2 · T2 2 · Schwimmzonen → `am-ahs2-schwimmzonen-extremwert`
 - [x] Teil 2 · T2 3 · Brasilien → `am-ahs2-einwohnerzahl-brasilien`
