@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 122, grafikgebunden 38, im-srdp-pool 380, offen 196, übernommen 1017
+**Gesamt:** 1753 Einträge – dublette 124, grafikgebunden 38, im-srdp-pool 381, offen 189, übernommen 1021
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 214        | 69       | 5            | 196   |
+| BHS    | B    | 485    | 218        | 71       | 6            | 189   |
 
 ## BHS – Herbsttermin 2026
 
@@ -410,17 +410,17 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HUM 6 · Streaming → `am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch`
 - [=] Teil B · HTL 6 · Streaming → `am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch`
 - [x] Teil B · BAFEP 7 · Handball → `am-bhs-b-handball-renovierungskosten-torraum-flaeche`
-- [ ] Teil B · HAK 7 · Wohnanlage
-- [ ] Teil B · HUM 7 · Wohnanlage
+- [x] Teil B · HAK 7 · Wohnanlage → `am-bhs-b-wohnanlage-kostenaufteilung-tilgungsplan-zinssatz`
+- [=] Teil B · HUM 7 · Wohnanlage → `am-bhs-b-wohnanlage-kostenaufteilung-tilgungsplan-zinssatz`
 - [x] Teil B · HTL 7 · Zirbenkugel-Wassergefäße → `am-bhs-b-zirbenkugel-gefaess-volumen`
-- [ ] Teil B · HTL 7 · Kondensator
+- [x] Teil B · HTL 7 · Kondensator → `am-bhs-b-kondensator-dgl-trennen-der-variablen-mittlere-spannung`
 - [x] Teil B · BAFEP 8 · Würfelspaß → `am-bhs-b-wuerfelspass-laplace-binomial-erwartungswert-mengen`
 - [=] Teil B · HAK 8 · Scharniere → `am-bhs-b-scharniere-grenzkosten-gewinn`
 - [x] Teil B · HUM 8 · Scharniere → `am-bhs-b-scharniere-grenzkosten-gewinn`
-- [ ] Teil B · HTL 8 · Grünbrücken
-- [ ] Teil B · HTL 8 · BMX-Bahn
-- [ ] Teil B · BAFEP 9 · Asymmetrisches Satteldach
-- [ ] Teil B · HTL 9 · Asymmetrisches Satteldach
+- [x] Teil B · HTL 8 · Grünbrücken → `am-bhs-b-gruenbruecke-gelaender-parabel-bogenlaenge`
+- [s] Teil B · HTL 8 · BMX-Bahn (a und c im SRDP-Pool; b nur mit Profilgrafik (Punkt S, Periode) lösbar)
+- [x] Teil B · BAFEP 9 · Asymmetrisches Satteldach → `am-bhs-b-satteldach-spitzer-winkel-hausvolumen-querschnitt-integral`
+- [=] Teil B · HTL 9 · Asymmetrisches Satteldach → `am-bhs-b-satteldach-spitzer-winkel-hausvolumen-querschnitt-integral`
 
 ## BHS – Herbsttermin 2020
 

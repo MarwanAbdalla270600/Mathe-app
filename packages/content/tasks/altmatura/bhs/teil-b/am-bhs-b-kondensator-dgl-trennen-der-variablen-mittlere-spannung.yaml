@@ -1,0 +1,785 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-kondensator-dgl-trennen-der-variablen-mittlere-spannung
+version: 1
+status: review
+title: 'Kondensator: Differenzialgleichung durch Trennen der Variablen lösen und mittlere Spannung deuten'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 2
+estimatedMinutes: 15
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2020-pt3
+  - teil b
+  - differenzialgleichung
+  - trennen-der-variablen
+  - mittelwert
+  - integral
+topics:
+  - Integralrechnung
+  - Differentialgleichungen
+  - Statistik
+parameters:
+  o:
+    pick:
+      - {
+          'U': 5,
+          'tau': '3',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = 5 \\cdot e^{-\\frac{t}{3}}$",
+          'a2C': "$u(t) = -5 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2D': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{0{,}333}})$",
+          'd2A': "$a \\approx 1{,}84$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 5{,}52$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2C': "$a \\approx 1{,}84$ V; Kondensatorspannung zum Zeitpunkt 3 s",
+          'd2D': "$a \\approx 3{,}16$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+      - {
+          'U': 24,
+          'tau': '4',
+          't1': 2,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'a2C': "$u(t) = 24 - e^{-\\frac{t}{4}}$",
+          'a2D': "$u(t) = 24 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 5{,}11$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2B': "$a \\approx 9{,}44$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2C': "$a \\approx 5{,}11$ V; Kondensatorspannung zum Zeitpunkt 2 s",
+          'd2D': "$a \\approx 10{,}23$ V; mittlere Änderungsrate der Spannung von 0 bis 2 s",
+        }
+      - {
+          'U': 5,
+          'tau': '4',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = -5 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2C': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'a2D': "$u(t) = 5 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 1{,}48$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 2{,}64$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2C': "$a \\approx 1{,}48$ V; Kondensatorspannung zum Zeitpunkt 3 s",
+          'd2D': "$a \\approx 2{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+      - {
+          'U': 9,
+          'tau': '2',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2C': "$u(t) = 9 - e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 6{,}15$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 8{,}55$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2C': "$a \\approx 4{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2D': "$a \\approx 6{,}15$ V; Kondensatorspannung zum Zeitpunkt 6 s",
+        }
+      - {
+          'U': 12,
+          'tau': '4',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'a2C': "$u(t) = -12 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2D': "$u(t) = 12 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 3{,}56$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 6$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2C': "$a \\approx 10{,}67$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2D': "$a \\approx 3{,}56$ V; Kondensatorspannung zum Zeitpunkt 3 s",
+        }
+      - {
+          'U': 15,
+          'tau': '3',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = 15 - e^{-\\frac{t}{3}}$",
+          'a2C': "$u(t) = 15 \\cdot e^{-\\frac{t}{3}}$",
+          'a2D': "$u(t) = -15 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'd2A': "$a \\approx 7{,}7$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 7{,}7$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+          'd2C': "$a \\approx 7{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2D': "$a \\approx 38{,}5$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+        }
+      - {
+          'U': 12,
+          'tau': '1{,}5',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2B': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{0{,}667}})$",
+          'a2C': "$u(t) = 12 \\cdot e^{-\\frac{t}{1{,}5}}$",
+          'a2D': "$u(t) = -12 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'd2A': "$a \\approx 6{,}81$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 20{,}44$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2C': "$a \\approx 6$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2D': "$a \\approx 10{,}38$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+      - {
+          'U': 5,
+          'tau': '4',
+          't1': 2,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = -5 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2C': "$u(t) = 5 - e^{-\\frac{t}{4}}$",
+          'a2D': "$u(t) = 5 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 1{,}07$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2B': "$a \\approx 2{,}13$ V; mittlere Änderungsrate der Spannung von 0 bis 2 s",
+          'd2C': "$a \\approx 2{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2D': "$a \\approx 1{,}97$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+        }
+      - {
+          'U': 9,
+          'tau': '4',
+          't1': 2,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 9 - e^{-\\frac{t}{4}}$",
+          'a2C': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2D': "$u(t) = 9 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 1{,}92$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2B': "$a \\approx 1{,}92$ V; Kondensatorspannung zum Zeitpunkt 2 s",
+          'd2C': "$a \\approx 4{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2D': "$a \\approx 3{,}54$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+        }
+      - {
+          'U': 12,
+          'tau': '4',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 12 - e^{-\\frac{t}{4}}$",
+          'a2C': "$u(t) = -12 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2D': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'd2A': "$a \\approx 5{,}79$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 9{,}32$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2C': "$a \\approx 34{,}71$ V; mittlere Änderungsrate der Spannung von 0 bis 6 s",
+          'd2D': "$a \\approx 5{,}79$ V; Kondensatorspannung zum Zeitpunkt 6 s",
+        }
+      - {
+          'U': 20,
+          'tau': '2',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2C': "$u(t) = 20 - e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = 20 \\cdot e^{-\\frac{t}{2}}$",
+          'd2A': "$a \\approx 12{,}66$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 18{,}36$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2C': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2D': "$a \\approx 63{,}28$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+        }
+      - {
+          'U': 20,
+          'tau': '3',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = 20 - e^{-\\frac{t}{3}}$",
+          'a2C': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2D': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{0{,}333}})$",
+          'd2A': "$a \\approx 11{,}35$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2C': "$a \\approx 68{,}12$ V; mittlere Änderungsrate der Spannung von 0 bis 6 s",
+          'd2D': "$a \\approx 17{,}29$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+        }
+      - {
+          'U': 20,
+          'tau': '4',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2C': "$u(t) = 20 - e^{-\\frac{t}{4}}$",
+          'a2D': "$u(t) = 20 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 8{,}58$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 8{,}58$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+          'd2C': "$a \\approx 42{,}92$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2D': "$a \\approx 14{,}27$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+        }
+      - {
+          'U': 20,
+          'tau': '1{,}5',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2B': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2C': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{0{,}667}})$",
+          'a2D': "$u(t) = 20 - e^{-\\frac{t}{1{,}5}}$",
+          'd2A': "$a \\approx 14{,}21$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2C': "$a \\approx 71{,}07$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2D': "$a \\approx 14{,}21$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+        }
+      - {
+          'U': 5,
+          'tau': '3',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = -5 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2C': "$u(t) = 5 \\cdot e^{-\\frac{t}{3}}$",
+          'a2D': "$u(t) = 5 - e^{-\\frac{t}{3}}$",
+          'd2A': "$a \\approx 2{,}57$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 12{,}83$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2C': "$a \\approx 4{,}06$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2D': "$a \\approx 2{,}57$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+        }
+      - {
+          'U': 20,
+          'tau': '1{,}5',
+          't1': 2,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2B': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2C': "$u(t) = 20 \\cdot e^{-\\frac{t}{1{,}5}}$",
+          'a2D': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{0{,}667}})$",
+          'd2A': "$a \\approx 8{,}95$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2B': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2C': "$a \\approx 17{,}91$ V; mittlere Änderungsrate der Spannung von 0 bis 2 s",
+          'd2D': "$a \\approx 14{,}73$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+        }
+      - {
+          'U': 15,
+          'tau': '3',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = 15 - e^{-\\frac{t}{3}}$",
+          'a2C': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{0{,}333}})$",
+          'a2D': "$u(t) = -15 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'd2A': "$a \\approx 8{,}52$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 51{,}09$ V; mittlere Änderungsrate der Spannung von 0 bis 6 s",
+          'd2C': "$a \\approx 7{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2D': "$a \\approx 8{,}52$ V; Kondensatorspannung zum Zeitpunkt 6 s",
+        }
+      - {
+          'U': 15,
+          'tau': '4',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = -15 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2C': "$u(t) = 15 \\cdot e^{-\\frac{t}{4}}$",
+          'a2D': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'd2A': "$a \\approx 6{,}44$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 10{,}7$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2C': "$a \\approx 32{,}19$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2D': "$a \\approx 6{,}44$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+        }
+      - {
+          'U': 24,
+          'tau': '2',
+          't1': 1,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 24 - e^{-\\frac{t}{2}}$",
+          'a2C': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2D': "$u(t) = 24 \\cdot e^{-\\frac{t}{2}}$",
+          'd2A': "$a \\approx 5{,}11$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2B': "$a \\approx 12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2C': "$a \\approx 5{,}11$ V; Kondensatorspannung zum Zeitpunkt 1 s",
+          'd2D': "$a \\approx 9{,}44$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+        }
+      - {
+          'U': 15,
+          'tau': '0{,}5',
+          't1': 1,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2B': "$u(t) = 15 \\cdot e^{-\\frac{t}{0{,}5}}$",
+          'a2C': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2D': "$u(t) = 15 - e^{-\\frac{t}{0{,}5}}$",
+          'd2A': "$a \\approx 8{,}52$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2B': "$a \\approx 8{,}52$ V; mittlere Änderungsrate der Spannung von 0 bis 1 s",
+          'd2C': "$a \\approx 12{,}97$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2D': "$a \\approx 7{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+        }
+      - {
+          'U': 24,
+          'tau': '2',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = -24 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2C': "$u(t) = 24 - e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'd2A': "$a \\approx 11{,}57$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2C': "$a \\approx 34{,}71$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2D': "$a \\approx 11{,}57$ V; Kondensatorspannung zum Zeitpunkt 3 s",
+        }
+      - {
+          'U': 9,
+          'tau': '3',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2C': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{0{,}333}})$",
+          'a2D': "$u(t) = 9 - e^{-\\frac{t}{3}}$",
+          'd2A': "$a \\approx 5{,}11$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 7{,}78$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2C': "$a \\approx 5{,}11$ V; Kondensatorspannung zum Zeitpunkt 6 s",
+          'd2D': "$a \\approx 4{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+        }
+      - {
+          'U': 5,
+          'tau': '2',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2C': "$u(t) = 5 \\cdot e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = -5 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 2{,}41$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 2{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2C': "$a \\approx 2{,}41$ V; Kondensatorspannung zum Zeitpunkt 3 s",
+          'd2D': "$a \\approx 3{,}88$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+      - {
+          'U': 9,
+          'tau': '4',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'a2C': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2D': "$u(t) = 9 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 3{,}86$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 19{,}31$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2C': "$a \\approx 3{,}86$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+          'd2D': "$a \\approx 6{,}42$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+        }
+      - {
+          'U': 24,
+          'tau': '2',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 24 - e^{-\\frac{t}{2}}$",
+          'a2C': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2D': "$u(t) = -24 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 16{,}4$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 16{,}4$ V; Kondensatorspannung zum Zeitpunkt 6 s",
+          'd2C': "$a \\approx 12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2D': "$a \\approx 22{,}81$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+        }
+      - {
+          'U': 5,
+          'tau': '1{,}5',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 5 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2B': "$u(t) = 5 - e^{-\\frac{t}{1{,}5}}$",
+          'a2C': "$u(t) = 5 \\cdot e^{-\\frac{t}{1{,}5}}$",
+          'a2D': "$u(t) = -5 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'd2A': "$a \\approx 2{,}84$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 2{,}84$ V; Kondensatorspannung zum Zeitpunkt 3 s",
+          'd2C': "$a \\approx 4{,}32$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2D': "$a \\approx 8{,}52$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+        }
+      - {
+          'U': 12,
+          'tau': '4',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 \\cdot t + C$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 12 - e^{-\\frac{t}{4}}$",
+          'a2C': "$u(t) = 12 \\cdot e^{-\\frac{t}{4}}$",
+          'a2D': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'd2A': "$a \\approx 5{,}15$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 25{,}75$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2C': "$a \\approx 5{,}15$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+          'd2D': "$a \\approx 8{,}56$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+        }
+      - {
+          'U': 15,
+          'tau': '1{,}5',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2B': "$u(t) = -15 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2C': "$u(t) = 15 \\cdot (1 - e^{-\\frac{t}{0{,}667}})$",
+          'a2D': "$u(t) = 15 - e^{-\\frac{t}{1{,}5}}$",
+          'd2A': "$a \\approx 8{,}52$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 12{,}97$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2C': "$a \\approx 25{,}55$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2D': "$a \\approx 7{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+      - {
+          'U': 20,
+          'tau': '2',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 20 - e^{-\\frac{t}{2}}$",
+          'a2C': "$u(t) = 20 \\cdot e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 13{,}67$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 19$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2C': "$a \\approx 13{,}67$ V; Kondensatorspannung zum Zeitpunkt 6 s",
+          'd2D': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+        }
+      - {
+          'U': 20,
+          'tau': '2',
+          't1': 2,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2C': "$u(t) = 20 - e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = 20 \\cdot e^{-\\frac{t}{2}}$",
+          'd2A': "$a \\approx 7{,}36$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2B': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2C': "$a \\approx 14{,}72$ V; mittlere Änderungsrate der Spannung von 0 bis 2 s",
+          'd2D': "$a \\approx 7{,}36$ V; Kondensatorspannung zum Zeitpunkt 2 s",
+        }
+      - {
+          'U': 9,
+          'tau': '3',
+          't1': 2,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = 9 \\cdot e^{-\\frac{t}{3}}$",
+          'a2C': "$u(t) = 9 - e^{-\\frac{t}{3}}$",
+          'a2D': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'd2A': "$a \\approx 2{,}43$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2B': "$a \\approx 4{,}38$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2C': "$a \\approx 4{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 2 s",
+          'd2D': "$a \\approx 2{,}43$ V; Kondensatorspannung zum Zeitpunkt 2 s",
+        }
+      - {
+          'U': 24,
+          'tau': '0{,}5',
+          't1': 1,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2B': "$u(t) = -24 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2C': "$u(t) = 24 \\cdot e^{-\\frac{t}{0{,}5}}$",
+          'a2D': "$u(t) = 24 - e^{-\\frac{t}{0{,}5}}$",
+          'd2A': "$a \\approx 13{,}62$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2B': "$a \\approx 13{,}62$ V; mittlere Änderungsrate der Spannung von 0 bis 1 s",
+          'd2C': "$a \\approx 13{,}62$ V; Kondensatorspannung zum Zeitpunkt 1 s",
+          'd2D': "$a \\approx 20{,}75$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+        }
+      - {
+          'U': 9,
+          'tau': '1{,}5',
+          't1': 1,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 \\cdot t + C$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2B': "$u(t) = 9 \\cdot e^{-\\frac{t}{1{,}5}}$",
+          'a2C': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{1{,}5}})$",
+          'a2D': "$u(t) = 9 - e^{-\\frac{t}{1{,}5}}$",
+          'd2A': "$a \\approx 2{,}43$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2B': "$a \\approx 2{,}43$ V; mittlere Änderungsrate der Spannung von 0 bis 1 s",
+          'd2C': "$a \\approx 4{,}5$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2D': "$a \\approx 4{,}38$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+        }
+      - {
+          'U': 20,
+          'tau': '3',
+          't1': 1,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{0{,}333}})$",
+          'a2C': "$u(t) = 20 \\cdot e^{-\\frac{t}{3}}$",
+          'a2D': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'd2A': "$a \\approx 2{,}99$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2B': "$a \\approx 2{,}99$ V; mittlere Änderungsrate der Spannung von 0 bis 1 s",
+          'd2C': "$a \\approx 5{,}67$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2D': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+        }
+      - {
+          'U': 24,
+          'tau': '4',
+          't1': 5,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'a2C': "$u(t) = -24 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2D': "$u(t) = 24 - e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 10{,}3$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2B': "$a \\approx 12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 5 s",
+          'd2C': "$a \\approx 51{,}5$ V; mittlere Änderungsrate der Spannung von 0 bis 5 s",
+          'd2D': "$a \\approx 10{,}3$ V; Kondensatorspannung zum Zeitpunkt 5 s",
+        }
+      - {
+          'U': 24,
+          'tau': '3',
+          't1': 6,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2B': "$u(t) = -24 \\cdot (1 - e^{-\\frac{t}{3}})$",
+          'a2C': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}333}})$",
+          'a2D': "$u(t) = 24 - e^{-\\frac{t}{3}}$",
+          'd2A': "$a \\approx 13{,}62$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2B': "$a \\approx 81{,}74$ V; mittlere Änderungsrate der Spannung von 0 bis 6 s",
+          'd2C': "$a \\approx 20{,}75$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+          'd2D': "$a \\approx 12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 6 s",
+        }
+      - {
+          'U': 9,
+          'tau': '2',
+          't1': 1,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 9 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 9 \\cdot e^{-\\frac{t}{2}}$",
+          'a2C': "$u(t) = 9 - e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = -9 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 1{,}92$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2B': "$a \\approx 3{,}54$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 1 s",
+          'd2C': "$a \\approx 1{,}92$ V; Kondensatorspannung zum Zeitpunkt 1 s",
+          'd2D': "$a \\approx 1{,}92$ V; mittlere Änderungsrate der Spannung von 0 bis 1 s",
+        }
+      - {
+          'U': 20,
+          'tau': '2',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1C': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 20 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2C': "$u(t) = 20 \\cdot e^{-\\frac{t}{2}}$",
+          'a2D': "$u(t) = -20 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 9{,}64$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 28{,}93$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2C': "$a \\approx 10$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2D': "$a \\approx 15{,}54$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+      - {
+          'U': 12,
+          'tau': '2',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = U_0 - C \\cdot e^{-\\tau t}$",
+          'a2A': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'a2B': "$u(t) = 12 - e^{-\\frac{t}{2}}$",
+          'a2C': "$u(t) = 12 \\cdot (1 - e^{-\\frac{t}{0{,}5}})$",
+          'a2D': "$u(t) = -12 \\cdot (1 - e^{-\\frac{t}{2}})$",
+          'd2A': "$a \\approx 5{,}79$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 9{,}32$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2C': "$a \\approx 6$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2D': "$a \\approx 17{,}36$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+        }
+      - {
+          'U': 24,
+          'tau': '4',
+          't1': 3,
+          'a1A': "$u(t) = U_0 - C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1B': "$u(t) = U_0 \\cdot t + C$",
+          'a1C': "$u(t) = C \\cdot e^{-\\frac{t}{\\tau}}$",
+          'a1D': "$u(t) = C \\cdot e^{\\frac{t}{\\tau}} - U_0$",
+          'a2A': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2B': "$u(t) = -24 \\cdot (1 - e^{-\\frac{t}{4}})$",
+          'a2C': "$u(t) = 24 \\cdot (1 - e^{-\\frac{t}{0{,}25}})$",
+          'a2D': "$u(t) = 24 \\cdot e^{-\\frac{t}{4}}$",
+          'd2A': "$a \\approx 7{,}12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2B': "$a \\approx 21{,}35$ V; mittlere Änderungsrate der Spannung von 0 bis 3 s",
+          'd2C': "$a \\approx 12$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+          'd2D': "$a \\approx 12{,}66$ V; mittlere Kondensatorspannung im Zeitintervall von 0 bis 3 s",
+        }
+context: |-
+  Beim Aufladen eines anfangs ungeladenen Kondensators gilt für die Kondensatorspannung $u$ (in V) die Differenzialgleichung $\tau \cdot \frac{du}{dt} + u = U_0$ ($t$ in s, $U_0$ … Batteriespannung, $\tau$ … Zeitkonstante).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 4.6
+      - A4 4.8
+    prompt: |-
+      Welche Funktion ist die allgemeine Lösung dieser Differenzialgleichung (mit $C \in \mathbb{R}$)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\int \frac{du}{U_0 - u} = \int \frac{dt}{\tau}$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.6
+    prompt: |-
+      Für $U_0 = [[o.U]]$ V und $\tau = [[o.tau]]$ s: Welche spezielle Lösung erfüllt die Anfangsbedingung $u(0) = 0$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Anfangsbedingung einsetzen'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: d2
+    label: d2
+    competences:
+      - B-HTL 4.5
+      - A4 4.7
+    prompt: |-
+      Die Fläche unter dem Graphen von $u$ im Intervall $\lbrack 0;\ [[o.t1]] \rbrack$ ist gleich groß wie ein Rechteck mit den Seiten $[[o.t1]]$ und $a$. Wie groß ist $a$, und was bedeutet $a$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.d2A]]' }
+        - { id: B, text: '[[o.d2B]]' }
+        - { id: C, text: '[[o.d2C]]' }
+        - { id: D, text: '[[o.d2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$a = \frac{1}{[[o.t1]]} \int_0^{[[o.t1]]} u(t)\,dt$'
+    solution: |-
+      [[o.d2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Wintertermin 2020, Aufgabe 7 „Kondensator“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
