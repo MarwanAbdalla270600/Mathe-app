@@ -43,8 +43,11 @@ export type ResponseSpec =
   | { readonly kind: 'open'; readonly sampleAnswer: string }
   | {
       readonly kind: 'construction';
+      /** points: Punkte setzen · line: Gerade durch zwei Punkte · interval: Bereich auf der x-Achse */
+      readonly mode?: 'points' | 'line' | 'interval' | undefined;
       readonly target: readonly Point[];
       readonly tolerance: number;
+      readonly snap?: number | undefined;
     };
 
 export type AnswerInput =

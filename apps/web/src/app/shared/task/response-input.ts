@@ -84,22 +84,75 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
       @case ('construction') {
         @if (canvas(); as fig) {
           <p class="mb-2 text-sm text-fg-muted">
-            {{ 'response.placePoints' | t: { count: r.points } }}
+            @switch (r.mode) {
+              @case ('line') {
+                {{ 'response.placeLine' | t }}
+              }
+              @case ('interval') {
+                {{ 'response.placeInterval' | t }}
+              }
+              @default {
+                {{ 'response.placePoints' | t: { count: r.points } }}
+              }
+            }
+            {{ 'response.dragHint' | t }}
           </p>
           <mmp-figure-view
             [figure]="fig"
             [interactive]="!disabled()"
-            [extraPoints]="placedPoints()"
+            [handles]="placedPoints()"
+            [mode]="r.mode"
+            [snap]="r.snap ?? 0.1"
+            [solution]="solution()"
             (pointPicked)="place($event, r.points)"
+            (handleMoved)="move($event.index, $event.point)"
           />
-          <p class="mt-2 text-sm" aria-live="polite">
-            {{ 'response.placed' | t }}
-            @for (p of placedPoints(); track $index) {
-              <span class="font-mono">({{ fmt(p.x) }} | {{ fmt(p.y) }})</span>
-            } @empty {
-              {{ 'response.noPoint' | t }}
+          <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <span aria-live="polite">
+              @switch (r.mode) {
+                @case ('interval') {
+                  @if (intervalText(); as iv) {
+                    {{ 'response.markedInterval' | t }}
+                    <span class="font-mono">{{ iv }}</span>
+                  } @else {
+                    {{ 'response.placed' | t }} {{ 'response.noPoint' | t }}
+                  }
+                }
+                @default {
+                  {{ 'response.placed' | t }}
+                  @for (p of placedPoints(); track $index) {
+                    <span class="font-mono">({{ fmt(p.x) }} | {{ fmt(p.y) }})</span>
+                  } @empty {
+                    {{ 'response.noPoint' | t }}
+                  }
+                }
+              }
+            </span>
+            @if (!disabled() && placedPoints().length > 0) {
+              <span class="ms-auto flex gap-2">
+                <button
+                  type="button"
+                  class="rounded-md border border-border-strong px-2.5 py-1 hover:bg-surface-muted"
+                  (click)="undo()"
+                >
+                  {{ 'response.undo' | t }}
+                </button>
+                <button
+                  type="button"
+                  class="rounded-md border border-border-strong px-2.5 py-1 hover:bg-surface-muted"
+                  (click)="clear()"
+                >
+                  {{ 'response.clear' | t }}
+                </button>
+              </span>
             }
-          </p>
+          </div>
+          @if (solution()) {
+            <p class="mt-1 flex items-center gap-2 text-sm text-fg-muted">
+              <span class="inline-block h-0.5 w-5 bg-success"></span>
+              {{ 'response.solutionShown' | t }}
+            </p>
+          }
         }
       }
     }
@@ -115,6 +168,9 @@ export class ResponseInput {
   readonly feedback = input<Feedback>(null);
   readonly value = model<AnswerInputDto | null>(null);
   readonly submitted = output<void>();
+  /** Konstruktion: richtige Lösung nach der Abgabe einzeichnen */
+  readonly reveal = input<{ readonly target: readonly PlotPoint[] } | null>(null);
+  protected readonly solution = computed(() => this.reveal()?.target ?? null);
 
   protected readonly canvas = computed(
     () => this.figures().find((f) => f.kind === 'function') ?? null,
@@ -143,14 +199,37 @@ export class ResponseInput {
   });
   protected readonly placedPoints = computed<PlotPoint[]>(() => {
     const v = this.v();
-    return v?.kind === 'construction' ? v.points.map((p) => ({ ...p, label: 'P' })) : [];
+    return v?.kind === 'construction' ? v.points.map(({ x, y }) => ({ x, y })) : [];
   });
 
   protected place(point: PlotPoint, max: number): void {
-    const current = this.placedPoints().map(({ x, y }) => ({ x, y }));
+    const current = this.placedPoints();
     const next = [...current, { x: point.x, y: point.y }].slice(-max);
     this.value.set({ kind: 'construction', points: next });
   }
+
+  protected move(index: number, point: PlotPoint): void {
+    const next = this.placedPoints().map((p, i) => (i === index ? { x: point.x, y: point.y } : p));
+    this.value.set({ kind: 'construction', points: next });
+  }
+
+  protected undo(): void {
+    const next = this.placedPoints().slice(0, -1);
+    this.value.set(next.length ? { kind: 'construction', points: next } : null);
+  }
+
+  protected clear(): void {
+    this.value.set(null);
+  }
+
+  protected readonly intervalText = computed(() => {
+    const pts = this.placedPoints();
+    if (pts.length === 0) return null;
+    const xs = pts.map((p) => p.x).sort((a, b) => a - b);
+    return xs.length === 1
+      ? `a = ${this.fmt(xs[0]!)}`
+      : `[${this.fmt(xs[0]!)}; ${this.fmt(xs[1]!)}]`;
+  });
 
   protected fmt(n: number): string {
     return this.i18n.number(n, { maximumFractionDigits: 2 });

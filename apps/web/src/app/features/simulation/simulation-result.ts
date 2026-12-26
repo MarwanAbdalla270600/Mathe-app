@@ -14,6 +14,7 @@ import {
 } from '@mmp/ui';
 import { ResponseInput } from '../../shared/task/response-input';
 import type { SelfAssessment } from '../../core/api/assessment-api';
+import { constructionText } from '../../shared/task/figure-view';
 
 const STATUS: Record<
   SimulationItemResult['status'],
@@ -158,6 +159,11 @@ const STATUS: Record<
                   {{ 'subtask.correctAnswer' | t }} <mmp-math [tex]="item.correctAnswer" />
                 </p>
               }
+              @if (constructionText(item.correctConstruction); as cons) {
+                <div class="text-sm">
+                  {{ 'subtask.correctAnswer' | t }} <mmp-markdown class="inline" [content]="cons" />
+                </div>
+              }
               @if (item.sampleAnswer) {
                 <div class="rounded-md bg-surface-muted p-3 text-sm">
                   <p class="font-semibold">{{ 'simResult.sample' | t }}</p>
@@ -200,6 +206,7 @@ const STATUS: Record<
   `,
 })
 export class SimulationResult {
+  protected readonly constructionText = constructionText;
   protected readonly i18n = inject(I18n);
   readonly simulation = input.required<SimulationDto>();
   readonly selfAssess = output<{ key: string; value: SelfAssessment }>();

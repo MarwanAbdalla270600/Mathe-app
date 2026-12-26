@@ -44,7 +44,12 @@ export const toPublicResponse = (r: TaskResponse): PublicResponse => {
     case 'open':
       return { kind: r.kind };
     case 'construction':
-      return { kind: r.kind, points: r.target.length };
+      return {
+        kind: r.kind,
+        points: r.target.length,
+        mode: r.mode,
+        ...(r.snap === undefined ? {} : { snap: r.snap }),
+      };
   }
 };
 
@@ -142,6 +147,10 @@ export const revealSolution = (s: Subtask) => {
             ? Object.entries(r.correct).map(([l, rr]) => `${l}:${rr}`)
             : null,
     sampleAnswer: r.kind === 'open' ? r.sampleAnswer : null,
+    correctConstruction:
+      r.kind === 'construction'
+        ? { mode: r.mode, target: r.target.map(({ x, y }) => ({ x, y })) }
+        : null,
   };
 };
 

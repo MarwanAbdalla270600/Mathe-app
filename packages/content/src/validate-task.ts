@@ -62,6 +62,27 @@ export const checkInstance = (instance: Task): ValidationIssue[] => {
         path: '(Abbildung)',
         message: 'Achsenbereich: Anfang muss kleiner als Ende sein',
       });
+  for (const s of instance.subtasks) {
+    const r = s.response;
+    const canvas = s.figures.find((f) => f.kind === 'function');
+    if (r.kind !== 'construction' || canvas?.kind !== 'function') continue;
+    const [xa, xb] = canvas.xRange;
+    const [ya, yb] = canvas.yRange;
+    for (const p of r.target)
+      if (p.x < xa || p.x > xb || p.y < ya || p.y > yb)
+        issues.push({
+          path: `subtasks.${s.id}.response.target`,
+          message: `Zielpunkt (${p.x} | ${p.y}) liegt außerhalb der Zeichenfläche`,
+        });
+    if (r.mode !== 'points' && r.target.length === 2) {
+      const [p, q] = r.target as [{ x: number; y: number }, { x: number; y: number }];
+      if (Math.hypot(p.x - q.x, p.y - q.y) < 4 * r.tolerance)
+        issues.push({
+          path: `subtasks.${s.id}.response.target`,
+          message: 'Zielpunkte liegen zu nah beieinander (mindestens 4 × Toleranz Abstand)',
+        });
+    }
+  }
   return issues;
 };
 
@@ -128,6 +149,16 @@ export const validateTask = (raw: unknown): TaskValidation => {
         }
       });
     }
+    if (r.kind === 'construction' && r.mode !== 'points' && r.target.length !== 2)
+      issues.push({
+        path: `${at}.response.target`,
+        message: `Modus „${r.mode}“ braucht genau zwei Zielpunkte`,
+      });
+    if (r.kind === 'construction' && !subtask.figures.some((f) => f.kind === 'function'))
+      issues.push({
+        path: `${at}.figures`,
+        message: 'Konstruktionsaufgaben brauchen eine Funktionsabbildung als Zeichenfläche',
+      });
     if (r.kind === 'matching') {
       const left = new Set(r.left.map((o) => o.id));
       const right = new Set(r.right.map((o) => o.id));

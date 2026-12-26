@@ -21,7 +21,7 @@ import {
   TranslatePipe,
 } from '@mmp/ui';
 import { AssessmentApi, type SelfAssessment } from '../../core/api/assessment-api';
-import { FigureView } from '../../shared/task/figure-view';
+import { FigureView, figureLayout } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
 import { areaOf } from '../practice/area';
 import { SimulationResult } from './simulation-result';
@@ -116,11 +116,13 @@ const AUTOSAVE_MS = 3000;
                       <p class="mb-2 font-semibold">{{ st.label }})</p>
                     }
                     <mmp-markdown [content]="st.prompt" />
-                    @for (f of st.figures; track $index) {
-                      @if (st.response.kind !== 'construction' || f.kind !== 'function') {
-                        <mmp-figure-view class="mt-3" [figure]="f" />
+                    <div class="mt-3" [class]="figureLayout(st.figures)">
+                      @for (f of st.figures; track $index) {
+                        @if (st.response.kind !== 'construction' || f.kind !== 'function') {
+                          <mmp-figure-view [figure]="f" />
+                        }
                       }
-                    }
+                    </div>
                     <mmp-response-input
                       class="mt-3"
                       [response]="st.response"
@@ -176,6 +178,7 @@ const AUTOSAVE_MS = 3000;
   `,
 })
 export class SimulationPage {
+  protected readonly figureLayout = figureLayout;
   readonly id = input.required<string>();
 
   private readonly api = inject(AssessmentApi);

@@ -138,4 +138,64 @@ describe('evaluateAnswer', () => {
         .status,
     ).toBe('incorrect');
   });
+
+  it('Gerade: beide Zielpunkte müssen nahe an der gezogenen Geraden liegen', () => {
+    const spec = {
+      kind: 'construction',
+      mode: 'line',
+      target: [
+        { x: 0, y: 1 },
+        { x: 4, y: 3 },
+      ],
+      tolerance: 0.25,
+    } as const;
+    const ev = (points: { x: number; y: number }[]) =>
+      evaluateAnswer(spec, { kind: 'construction', points }, 1, [], checker).status;
+    // andere Punkte auf derselben Geraden y = 0,5x + 1
+    expect(
+      ev([
+        { x: -2, y: 0 },
+        { x: 2, y: 2 },
+      ]),
+    ).toBe('correct');
+    expect(
+      ev([
+        { x: 0, y: 1 },
+        { x: 4, y: 4 },
+      ]),
+    ).toBe('incorrect');
+    expect(ev([{ x: 0, y: 1 }])).toBe('invalid');
+    expect(
+      ev([
+        { x: 1, y: 1 },
+        { x: 1, y: 1 },
+      ]),
+    ).toBe('incorrect');
+  });
+
+  it('Intervall: Reihenfolge der Grenzen egal, Toleranz je Grenze', () => {
+    const spec = {
+      kind: 'construction',
+      mode: 'interval',
+      target: [
+        { x: -1, y: 0 },
+        { x: 2, y: 0 },
+      ],
+      tolerance: 0.2,
+    } as const;
+    const ev = (points: { x: number; y: number }[]) =>
+      evaluateAnswer(spec, { kind: 'construction', points }, 1, [], checker).status;
+    expect(
+      ev([
+        { x: 2.1, y: 5 },
+        { x: -0.9, y: -3 },
+      ]),
+    ).toBe('correct');
+    expect(
+      ev([
+        { x: -1, y: 0 },
+        { x: 2.5, y: 0 },
+      ]),
+    ).toBe('incorrect');
+  });
 });

@@ -241,7 +241,22 @@ export const toPrintableSubtask = (s: Subtask): PrintableSubtask => {
         layout: 'free',
         items: [],
         answerLines: 2,
-        answer: r.target.map((p, i) => ({ label: `P${i + 1}`, text: `$(${p.x} \\mid ${p.y})$` })),
+        answer:
+          r.mode === 'line'
+            ? [
+                {
+                  label: '',
+                  text: `Gerade durch ${r.target.map((p) => `$(${p.x} \\mid ${p.y})$`).join(' und ')}`,
+                },
+              ]
+            : r.mode === 'interval'
+              ? [
+                  {
+                    label: '',
+                    text: `Bereich von $x = ${Math.min(...r.target.map((p) => p.x))}$ bis $x = ${Math.max(...r.target.map((p) => p.x))}$`,
+                  },
+                ]
+              : r.target.map((p, i) => ({ label: `P${i + 1}`, text: `$(${p.x} \\mid ${p.y})$` })),
       };
   }
 };

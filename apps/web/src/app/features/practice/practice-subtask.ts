@@ -22,7 +22,7 @@ import { PracticeApi } from '../../core/api/practice-api';
 import { problemMessage } from '../../core/api/problem';
 import { TutorBox } from './tutor-box';
 import { AnswerQueueService } from '../../core/offline/answer-queue.service';
-import { FigureView } from '../../shared/task/figure-view';
+import { FigureView, figureLayout } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
 
 type Subtask = LearnerTaskDto['subtasks'][number];
@@ -60,15 +60,18 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
     <section class="space-y-4" [attr.aria-labelledby]="'st-' + s.id">
       <h2 [id]="'st-' + s.id" class="sr-only">{{ 'subtask.label' | t: { label: s.label } }}</h2>
       <mmp-markdown [content]="s.prompt" />
-      @for (f of s.figures; track $index) {
-        @if (s.response.kind !== 'construction' || f.kind !== 'function') {
-          <mmp-figure-view [figure]="f" />
+      <div [class]="figureLayout(s.figures)">
+        @for (f of s.figures; track $index) {
+          @if (s.response.kind !== 'construction' || f.kind !== 'function') {
+            <mmp-figure-view [figure]="f" />
+          }
         }
-      }
+      </div>
 
       <mmp-response-input
         [response]="s.response"
         [figures]="s.figures"
+        [reveal]="final()?.correctConstruction ?? null"
         [disabled]="locked()"
         [feedback]="result()?.optionFeedback ?? null"
         [(value)]="value"
@@ -152,6 +155,7 @@ const STATUS_TEXT: Record<string, { text: string; tone: string }> = {
   host: { class: 'block' },
 })
 export class PracticeSubtask {
+  protected readonly figureLayout = figureLayout;
   readonly task = input.required<LearnerTaskDto>();
   readonly subtask = input.required<Subtask>();
   readonly sessionId = input<string | null>(null);

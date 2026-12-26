@@ -173,7 +173,12 @@ export const PublicResponseSchema = z
     }),
     z.object({ kind: z.literal('math_input'), unit: z.string().optional() }),
     z.object({ kind: z.literal('open') }),
-    z.object({ kind: z.literal('construction'), points: z.number().int() }),
+    z.object({
+      kind: z.literal('construction'),
+      points: z.number().int(),
+      mode: z.enum(['points', 'line', 'interval']).default('points'),
+      snap: z.number().optional(),
+    }),
   ])
   .meta({ id: 'PublicResponse' });
 
@@ -234,6 +239,11 @@ export const TaskListQuerySchema = z.object({
 /* ---------- Antworten ---------- */
 
 const PointSchema = z.object({ x: z.number(), y: z.number() });
+
+/** Richtige Lösung einer Konstruktionsaufgabe – wird nach der Abgabe eingezeichnet. */
+export const ConstructionRevealSchema = z
+  .object({ mode: z.enum(['points', 'line', 'interval']), target: z.array(PointSchema) })
+  .nullable();
 
 export const AnswerInputSchema = z
   .discriminatedUnion('kind', [
@@ -296,6 +306,7 @@ export const AnswerResultDtoSchema = z
     correctAnswer: z.string().nullable(),
     correctOptions: z.array(z.string()).nullable(),
     sampleAnswer: z.string().nullable(),
+    correctConstruction: ConstructionRevealSchema.default(null),
   })
   .meta({ id: 'AnswerResult' });
 

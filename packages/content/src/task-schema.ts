@@ -116,9 +116,19 @@ const responseSchema = <N extends NumSchema>(num: N) =>
     }),
     z.object({
       kind: z.literal('construction'),
-      /** Zu setzende Punkte im Koordinatensystem; Prüfung über Toleranzradius */
+      /**
+       * Was markiert wird:
+       * - `points`: Punkte setzen (Prüfung über Toleranzradius je Zielpunkt)
+       * - `line`: Gerade durch zwei Punkte ziehen (`target` = zwei Punkte der richtigen Geraden;
+       *   Prüfung: Abstand beider Zielpunkte zur gezogenen Geraden ≤ `tolerance`)
+       * - `interval`: Bereich auf der x-Achse markieren (`target` = linke und rechte Grenze, y = 0;
+       *   Prüfung: beide Grenzen bis auf `tolerance`)
+       */
+      mode: z.enum(['points', 'line', 'interval']).default('points'),
       target: z.array(z.object({ x: num, y: num })).min(1),
       tolerance: num,
+      /** Raster, auf das gesetzte Punkte einrasten (z. B. 0.5); ohne Angabe 0.1 */
+      snap: num.optional(),
     }),
   ]);
 

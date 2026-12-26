@@ -182,6 +182,9 @@ export const variantFingerprint = (task: Task): string =>
           ? s.response.gaps.map((g) => g.options.map((o) => o.text).sort())
           : s.response.kind === 'matching'
             ? [s.response.left.map((o) => o.text), s.response.right.map((o) => o.text).sort()]
-            : null,
+            : s.response.kind === 'construction'
+              ? s.response.target
+              : null,
+      s.figures,
     ]),
   ]);

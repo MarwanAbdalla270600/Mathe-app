@@ -24,6 +24,11 @@ export interface PlotPoint {
   readonly label?: string;
 }
 
+/** Was die gesetzten Punkte bedeuten: einzelne Punkte, Gerade durch zwei Punkte, Bereich auf der x-Achse. */
+export type PlotMode = 'points' | 'line' | 'interval';
+
+let plotIds = 0;
+
 const W = 480;
 const H = 320;
 const PAD = 28;
@@ -48,14 +53,29 @@ const niceStep = (range: number): number => {
     <figure>
       <svg
         [attr.viewBox]="-extraLeft() + ' 0 ' + (width + extraLeft()) + ' ' + height"
-        class="w-full max-w-xl touch-none select-none rounded-md border border-border bg-surface"
+        class="w-full max-w-xl select-none rounded-md border border-border bg-surface"
+        [class.touch-none]="interactive()"
         role="img"
         [attr.aria-label]="description()"
         [attr.tabindex]="interactive() ? 0 : null"
-        (click)="onClick($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="dragging.set(null)"
         (keydown)="onKey($event)"
-        [class.cursor-crosshair]="interactive()"
+        [class.cursor-crosshair]="interactive() && dragging() === null"
+        [class.cursor-grabbing]="dragging() !== null"
       >
+        <defs>
+          <clipPath [attr.id]="clipId">
+            <rect
+              [attr.x]="pad"
+              [attr.y]="pad"
+              [attr.width]="width - 2 * pad"
+              [attr.height]="height - 2 * pad"
+            />
+          </clipPath>
+        </defs>
         @for (t of xTicks(); track t) {
           <line
             [attr.x1]="sx(t)"
@@ -131,6 +151,35 @@ const niceStep = (range: number): number => {
             [attr.stroke-dasharray]="p.dashed ? '6 4' : null"
           />
         }
+        <g [attr.clip-path]="'url(#' + clipId + ')'">
+          @for (o of overlays(); track $index) {
+            @for (b of o.bands; track $index) {
+              <path [attr.d]="b.d" [attr.fill]="o.color" fill-opacity="0.2" stroke="none" />
+              @for (x of b.edges; track $index) {
+                <line
+                  [attr.x1]="sx(x)"
+                  [attr.x2]="sx(x)"
+                  [attr.y1]="pad"
+                  [attr.y2]="height - pad"
+                  [attr.stroke]="o.color"
+                  stroke-width="1.6"
+                  stroke-dasharray="5 3"
+                />
+              }
+            }
+            @for (l of o.lines; track $index) {
+              <line
+                [attr.x1]="l.x1"
+                [attr.y1]="l.y1"
+                [attr.x2]="l.x2"
+                [attr.y2]="l.y2"
+                [attr.stroke]="o.color"
+                stroke-width="2.4"
+                [attr.stroke-dasharray]="o.dashed ? '7 4' : null"
+              />
+            }
+          }
+        </g>
         @for (pt of points(); track $index) {
           <circle
             [attr.cx]="sx(pt.x)"
@@ -145,6 +194,34 @@ const niceStep = (range: number): number => {
               {{ pt.label }}
             </text>
           }
+        }
+        @for (pt of solutionPoints(); track $index) {
+          <circle
+            [attr.cx]="sx(pt.x)"
+            [attr.cy]="sy(pt.y)"
+            r="7"
+            fill="none"
+            stroke="var(--color-success)"
+            stroke-width="2.5"
+          />
+        }
+        @for (h of handleView(); track $index) {
+          <circle
+            [attr.cx]="sx(h.x)"
+            [attr.cy]="sy(h.y)"
+            r="7"
+            fill="var(--color-primary)"
+            fill-opacity="0.9"
+            stroke="var(--color-surface)"
+            stroke-width="2"
+          />
+          <text
+            [attr.x]="sx(h.x) + 9"
+            [attr.y]="sy(h.y) - 9"
+            class="fill-fg text-[11px] font-semibold"
+          >
+            {{ h.label }}
+          </text>
         }
         @if (interactive()) {
           <circle
@@ -189,6 +266,19 @@ export class FunctionPlot {
   readonly yLabel = input('f(x)');
   readonly interactive = input(false);
   readonly pointPicked = output<PlotPoint>();
+  /** Von Lernenden gesetzte Punkte – lassen sich mit Maus/Finger verschieben */
+  readonly handles = input<readonly PlotPoint[]>([]);
+  readonly handleMoved = output<{ index: number; point: PlotPoint }>();
+  /** Deutung der Punkte (Gerade, Intervall) für Griffe und Lösung */
+  readonly mode = input<PlotMode>('points');
+  /** Richtige Lösung nach der Abgabe (grün eingezeichnet) */
+  readonly solution = input<readonly PlotPoint[] | null>(null);
+  /** Raster, auf das Punkte einrasten */
+  readonly snap = input(0.1);
+
+  protected readonly clipId = `mmp-plot-clip-${++plotIds}`;
+  protected readonly dragging = signal<number | null>(null);
+  private downAt: { x: number; y: number } | null = null;
 
   protected readonly width = W;
   protected readonly height = H;
@@ -287,7 +377,7 @@ export class FunctionPlot {
   protected readonly cursor = signal<PlotPoint>({ x: 0, y: 0 });
   protected onKey(event: KeyboardEvent): void {
     if (!this.interactive()) return;
-    const step = this.step();
+    const step = Math.max(this.step(), this.snap());
     const { x, y } = this.cursor();
     const moves: Record<string, [number, number]> = {
       ArrowLeft: [-step, 0],
@@ -301,13 +391,13 @@ export class FunctionPlot {
       this.cursor.set({ x: Number((x + move[0]).toFixed(6)), y: Number((y + move[1]).toFixed(6)) });
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      this.pointPicked.emit(this.cursor());
+      this.pointPicked.emit(this.snapPoint(this.cursor()));
     }
   }
   readonly step = input(0.5);
 
-  protected onClick(event: MouseEvent): void {
-    if (!this.interactive()) return;
+  /** Bildschirmposition → Koordinaten (ungerundet) */
+  private toWorld(event: PointerEvent): PlotPoint {
     const svg = event.currentTarget as SVGSVGElement;
     const rect = svg.getBoundingClientRect();
     const extra = this.extraLeft();
@@ -315,8 +405,150 @@ export class FunctionPlot {
     const py = ((event.clientY - rect.top) / rect.height) * H;
     const [xa, xb] = this.xRange();
     const [ya, yb] = this.yRange();
-    const x = xa + ((px - PAD) / (W - 2 * PAD)) * (xb - xa);
-    const y = ya + ((H - PAD - py) / (H - 2 * PAD)) * (yb - ya);
-    this.pointPicked.emit({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 });
+    return {
+      x: xa + ((px - PAD) / (W - 2 * PAD)) * (xb - xa),
+      y: ya + ((H - PAD - py) / (H - 2 * PAD)) * (yb - ya),
+    };
+  }
+
+  /** Auf das Raster einrasten und in den sichtbaren Bereich legen; Intervalle liegen auf der x-Achse */
+  private snapPoint(p: PlotPoint): PlotPoint {
+    const step = this.snap() > 0 ? this.snap() : 0.1;
+    const round = (v: number) => Number((Math.round(v / step) * step).toFixed(6));
+    const clamp = (v: number, [a, b]: readonly [number, number]) => Math.min(Math.max(v, a), b);
+    const x = clamp(round(p.x), this.xRange());
+    const y = this.mode() === 'interval' ? this.baseline() : clamp(round(p.y), this.yRange());
+    return { x, y };
+  }
+
+  /** Höhe, auf der Intervallgrenzen liegen (x-Achse, falls sichtbar) */
+  private baseline(): number {
+    const [a, b] = this.yRange();
+    return Math.min(Math.max(0, a), b);
+  }
+
+  private hitHandle(event: PointerEvent): number | null {
+    const svg = event.currentTarget as SVGSVGElement;
+    const rect = svg.getBoundingClientRect();
+    const scale = (W + this.extraLeft()) / rect.width;
+    // Fingerbreite: ~22 CSS-Pixel um den Griff
+    const radius = 22 * scale;
+    const p = this.toWorld(event);
+    let best: number | null = null;
+    let bestD = Infinity;
+    this.handles().forEach((h, i) => {
+      const d = Math.hypot(this.sx(h.x) - this.sx(p.x), this.sy(h.y) - this.sy(p.y));
+      if (d < radius && d < bestD) {
+        best = i;
+        bestD = d;
+      }
+    });
+    return best;
+  }
+
+  protected onPointerDown(event: PointerEvent): void {
+    if (!this.interactive()) return;
+    const hit = this.hitHandle(event);
+    this.downAt = { x: event.clientX, y: event.clientY };
+    if (hit !== null) {
+      this.dragging.set(hit);
+      (event.currentTarget as SVGSVGElement).setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    }
+  }
+
+  protected onPointerMove(event: PointerEvent): void {
+    const index = this.dragging();
+    if (index === null) return;
+    const point = this.snapPoint(this.toWorld(event));
+    const current = this.handles()[index];
+    if (current && current.x === point.x && current.y === point.y) return;
+    this.handleMoved.emit({ index, point });
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    if (!this.interactive()) return;
+    const wasDragging = this.dragging() !== null;
+    this.dragging.set(null);
+    const start = this.downAt;
+    this.downAt = null;
+    if (wasDragging || !start) return;
+    // Nur kurzes Tippen setzt einen neuen Punkt (kein Wischen)
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12) return;
+    const point = this.snapPoint(this.toWorld(event));
+    this.cursor.set(point);
+    this.pointPicked.emit(point);
+  }
+
+  /** Griffe mit Beschriftung je nach Modus */
+  protected readonly handleView = computed(() => {
+    const mode = this.mode();
+    const names = mode === 'line' ? ['P', 'Q'] : mode === 'interval' ? ['a', 'b'] : [];
+    return this.handles().map((h, i) => ({
+      ...h,
+      label: h.label ?? names[i] ?? (this.handles().length > 1 ? `P${i + 1}` : 'P'),
+    }));
+  });
+
+  protected readonly solutionPoints = computed(() =>
+    this.mode() === 'points' ? (this.solution() ?? []) : [],
+  );
+
+  /** Gerade bzw. Bereich zu den Griffen (Lernende) und zur Lösung (grün) */
+  protected readonly overlays = computed(() => {
+    const out: {
+      color: string;
+      dashed: boolean;
+      lines: { x1: number; y1: number; x2: number; y2: number }[];
+      bands: { d: string; edges: number[] }[];
+    }[] = [];
+    const build = (pts: readonly PlotPoint[], color: string, dashed: boolean) => {
+      const mode = this.mode();
+      if (pts.length < 2 || mode === 'points') return;
+      const [p, q] = pts.slice(-2) as [PlotPoint, PlotPoint];
+      if (mode === 'line') {
+        const line = this.extend(p, q);
+        out.push({ color, dashed, lines: line ? [line] : [], bands: [] });
+      } else {
+        out.push({ color, dashed, lines: [], bands: [this.band(p.x, q.x)] });
+      }
+    };
+    build(this.handles(), 'var(--color-primary)', false);
+    const sol = this.solution();
+    if (sol) build(sol, 'var(--color-success)', true);
+    return out;
+  });
+
+  /** Gerade durch p und q bis an den Rand der Zeichenfläche verlängern (in SVG-Koordinaten) */
+  private extend(p: PlotPoint, q: PlotPoint) {
+    const [x1, y1, x2, y2] = [this.sx(p.x), this.sy(p.y), this.sx(q.x), this.sy(q.y)];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 1e-6) return null;
+    const k = ((W + H) * 2) / len;
+    return { x1: x1 - dx * k, y1: y1 - dy * k, x2: x2 + dx * k, y2: y2 + dy * k };
+  }
+
+  /** Bereich zwischen zwei x-Werten: unter dem ersten Graphen schraffiert, sonst als Streifen */
+  private band(u: number, v: number) {
+    const [a, b] = u <= v ? [u, v] : [v, u];
+    const f = this.functions()[0];
+    const [ymin, ymax] = this.yRange();
+    if (!f || !(b > a)) {
+      const d = `M${this.sx(a)},${PAD}L${this.sx(b)},${PAD}L${this.sx(b)},${H - PAD}L${this.sx(a)},${H - PAD}Z`;
+      return { d, edges: [a, b] };
+    }
+    const clamp = (y: number) => Math.min(Math.max(y, ymin), ymax);
+    const base = this.sy(clamp(0));
+    const n = 120;
+    let d = `M${this.sx(a).toFixed(2)},${base.toFixed(2)}`;
+    for (let k = 0; k <= n; k++) {
+      const x = a + ((b - a) * k) / n;
+      const y = f.fn(x);
+      d += `L${this.sx(x).toFixed(2)},${this.sy(Number.isFinite(y) ? clamp(y) : 0).toFixed(2)}`;
+    }
+    d += `L${this.sx(b).toFixed(2)},${base.toFixed(2)}Z`;
+    return { d, edges: [a, b] };
   }
 }

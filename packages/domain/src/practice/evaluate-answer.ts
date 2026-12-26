@@ -152,16 +152,56 @@ export const evaluateAnswer = (
       const placed = (answer as Extract<AnswerInput, { kind: 'construction' }>).points;
       if (placed.length < spec.target.length)
         return result('invalid', points, {
-          message: `Bitte setze ${spec.target.length} Punkt(e).`,
+          message:
+            spec.mode === 'line'
+              ? 'Bitte setze zwei Punkte, durch die die Gerade verläuft.'
+              : spec.mode === 'interval'
+                ? 'Bitte markiere beide Grenzen des Bereichs.'
+                : `Bitte setze ${spec.target.length} Punkt(e).`,
         });
-      const remaining = [...placed];
-      const allHit = spec.target.every((t) => {
-        const idx = remaining.findIndex((p) => Math.hypot(p.x - t.x, p.y - t.y) <= spec.tolerance);
-        if (idx < 0) return false;
-        remaining.splice(idx, 1);
-        return true;
-      });
-      return result(allHit ? 'correct' : 'incorrect', points);
+      return result(constructionHit(spec, placed) ? 'correct' : 'incorrect', points);
     }
   }
+};
+
+interface Pt {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Abstand eines Punkts zur Geraden durch a und b (a ≠ b). */
+export const distanceToLine = (p: Pt, a: Pt, b: Pt): number => {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) return Math.hypot(p.x - a.x, p.y - a.y);
+  return Math.abs(dy * (p.x - a.x) - dx * (p.y - a.y)) / len;
+};
+
+/** Prüft gesetzte Punkte gegen das Ziel einer Konstruktionsaufgabe. */
+export const constructionHit = (
+  spec: Extract<ResponseSpec, { kind: 'construction' }>,
+  placed: readonly Pt[],
+): boolean => {
+  const tol = spec.tolerance + 1e-9;
+  if (spec.mode === 'line') {
+    const [a, b] = placed.slice(-2) as [Pt, Pt];
+    if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) < 1e-9) return false;
+    return spec.target.every((t) => distanceToLine(t, a, b) <= tol);
+  }
+  if (spec.mode === 'interval') {
+    const got = placed
+      .slice(-2)
+      .map((p) => p.x)
+      .sort((u, v) => u - v);
+    const want = spec.target.map((p) => p.x).sort((u, v) => u - v);
+    return got.length === want.length && want.every((w, i) => Math.abs(w - got[i]!) <= tol);
+  }
+  const remaining = [...placed];
+  return spec.target.every((t) => {
+    const idx = remaining.findIndex((p) => Math.hypot(p.x - t.x, p.y - t.y) <= tol);
+    if (idx < 0) return false;
+    remaining.splice(idx, 1);
+    return true;
+  });
 };

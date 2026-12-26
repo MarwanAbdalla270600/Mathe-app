@@ -8,6 +8,7 @@ import {
   Diagram,
   FunctionPlot,
   type PlotFunction,
+  type PlotMode,
   type PlotPoint,
   TreeDiagram,
 } from '@mmp/ui';
@@ -26,6 +27,33 @@ export const interpolate =
     if (a === null || a === undefined || b === null || b === undefined) return Number.NaN;
     return a + (b - a) * (t - i);
   };
+
+/** Mehrere Funktionsgraphen (z. B. „Welcher Graph passt?“) nebeneinander statt untereinander. */
+export const figureLayout = (figures: readonly FigureDto[]): string =>
+  figures.filter((f) => f.kind === 'function').length >= 2
+    ? 'grid gap-3 sm:grid-cols-2'
+    : 'block space-y-4';
+
+/** Lösung einer Konstruktionsaufgabe in Worten (LaTeX in $…$), z. B. für Ergebnislisten. */
+export const constructionText = (
+  reveal:
+    | {
+        readonly mode: 'points' | 'line' | 'interval';
+        readonly target: readonly { x: number; y: number }[];
+      }
+    | null
+    | undefined,
+): string | null => {
+  if (!reveal?.target.length) return null;
+  const n = (v: number) => String(Math.round(v * 1000) / 1000).replace('.', '{,}');
+  const pt = (p: { x: number; y: number }) => `(${n(p.x)} \\mid ${n(p.y)})`;
+  if (reveal.mode === 'interval') {
+    const [a, b] = reveal.target.map((p) => p.x).sort((u, v) => u - v);
+    return `Bereich von $x = ${n(a!)}$ bis $x = ${n(b!)}$`;
+  }
+  if (reveal.mode === 'line') return `Gerade durch $${reveal.target.map(pt).join('$ und $')}$`;
+  return reveal.target.map((p) => `$${pt(p)}$`).join(', ');
+};
 
 const COLORS = [
   'var(--color-primary)',
@@ -52,7 +80,12 @@ const COLORS = [
           [description]="f.description"
           [caption]="f.caption"
           [interactive]="interactive()"
+          [handles]="handles()"
+          [mode]="mode()"
+          [snap]="snap()"
+          [solution]="solution()"
           (pointPicked)="pointPicked.emit($event)"
+          (handleMoved)="handleMoved.emit($event)"
         />
       }
       @case ('table') {
@@ -106,6 +139,12 @@ export class FigureView {
   readonly interactive = input(false);
   readonly extraPoints = input<readonly PlotPoint[]>([]);
   readonly pointPicked = output<PlotPoint>();
+  /** Konstruktion: verschiebbare Punkte, Deutung, Raster und Lösung nach der Abgabe */
+  readonly handles = input<readonly PlotPoint[]>([]);
+  readonly mode = input<PlotMode>('points');
+  readonly snap = input(0.1);
+  readonly solution = input<readonly PlotPoint[] | null>(null);
+  readonly handleMoved = output<{ index: number; point: PlotPoint }>();
 
   protected readonly plotFunctions = computed<PlotFunction[]>(() => {
     const f = this.figure();

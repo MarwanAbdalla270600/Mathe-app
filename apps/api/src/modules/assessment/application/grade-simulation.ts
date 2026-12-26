@@ -50,6 +50,7 @@ export const gradeSimulation = (
         correctAnswer: reveal.correctAnswer,
         correctOptions: reveal.correctOptions,
         sampleAnswer: reveal.sampleAnswer,
+        correctConstruction: reveal.correctConstruction,
         selfAssessment: selfAssessments[key] ?? null,
       };
       if (!answer) {

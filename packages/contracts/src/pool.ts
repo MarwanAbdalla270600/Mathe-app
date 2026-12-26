@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AnswerInputSchema, FigureDtoSchema } from './practice.js';
+import { AnswerInputSchema, ConstructionRevealSchema, FigureDtoSchema } from './practice.js';
 
 /* ---------- Aufgabenpool ---------- */
 
@@ -48,6 +48,7 @@ export const TaskSolutionDtoSchema = z
         correctAnswer: z.string().nullable(),
         correctOptions: z.array(z.string()).nullable(),
         sampleAnswer: z.string().nullable(),
+        correctConstruction: ConstructionRevealSchema.default(null),
       }),
     ),
   })

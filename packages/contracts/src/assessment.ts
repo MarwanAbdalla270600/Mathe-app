@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AnswerInputSchema, LearnerTaskDtoSchema } from './practice.js';
+import { AnswerInputSchema, ConstructionRevealSchema, LearnerTaskDtoSchema } from './practice.js';
 
 export const BlueprintDtoSchema = z
   .object({
@@ -49,6 +49,7 @@ export const SimulationItemResultSchema = z.object({
   correctAnswer: z.string().nullable(),
   correctOptions: z.array(z.string()).nullable(),
   sampleAnswer: z.string().nullable(),
+  correctConstruction: ConstructionRevealSchema.default(null),
   selfAssessment: SelfAssessment.nullable(),
 });
 

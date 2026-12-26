@@ -8,7 +8,7 @@ import type {
 import { Button, HintBox, MarkdownMath, SolutionSteps, ToastService, TranslatePipe } from '@mmp/ui';
 import { PoolApi } from '../../core/api/pool-api';
 import { problemMessage } from '../../core/api/problem';
-import { FigureView } from '../../shared/task/figure-view';
+import { constructionText, FigureView, figureLayout } from '../../shared/task/figure-view';
 import { ResponseInput } from '../../shared/task/response-input';
 
 type Subtask = LearnerTaskDto['subtasks'][number];
@@ -37,15 +37,18 @@ const STATUS: Record<string, { text: string; tone: string }> = {
     <section class="space-y-4" [attr.aria-labelledby]="'pst-' + s.id">
       <h2 [id]="'pst-' + s.id" class="sr-only">{{ 'subtask.label' | t: { label: s.label } }}</h2>
       <mmp-markdown [content]="s.prompt" />
-      @for (f of s.figures; track $index) {
-        @if (s.response.kind !== 'construction' || f.kind !== 'function') {
-          <mmp-figure-view [figure]="f" />
+      <div [class]="figureLayout(s.figures)">
+        @for (f of s.figures; track $index) {
+          @if (s.response.kind !== 'construction' || f.kind !== 'function') {
+            <mmp-figure-view [figure]="f" />
+          }
         }
-      }
+      </div>
 
       <mmp-response-input
         [response]="s.response"
         [figures]="s.figures"
+        [reveal]="solution()?.correctConstruction ?? null"
         [disabled]="busy()"
         [feedback]="feedback()"
         [(value)]="value"
@@ -111,6 +114,7 @@ const STATUS: Record<string, { text: string; tone: string }> = {
   host: { class: 'block' },
 })
 export class PoolSubtask {
+  protected readonly figureLayout = figureLayout;
   readonly task = input.required<LearnerTaskDto>();
   readonly subtask = input.required<Subtask>();
   /** Lösung, wenn eingeblendet */
@@ -144,6 +148,8 @@ export class PoolSubtask {
     const r = this.subtask().response;
     if (sol.correctAnswer) return [`$${sol.correctAnswer}$`];
     if (sol.sampleAnswer) return [sol.sampleAnswer];
+    const cons = constructionText(sol.correctConstruction);
+    if (cons) return [cons];
     const pairs = (sol.correctOptions ?? []).map((k) => k.split(':') as [string, string]);
     switch (r.kind) {
       case 'multiple_choice':
