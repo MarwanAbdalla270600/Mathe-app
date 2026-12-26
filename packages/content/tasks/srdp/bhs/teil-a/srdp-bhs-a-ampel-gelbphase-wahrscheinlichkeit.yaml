@@ -1,0 +1,507 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-a-ampel-gelbphase-wahrscheinlichkeit
+version: 1
+status: review
+title: Ampelschaltung
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 2
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_329
+  - laplace
+  - gegenwahrscheinlichkeit
+topics:
+  - Wahrscheinlichkeit
+parameters:
+  o:
+    pick:
+      - {
+          'rt': 25,
+          'T': 52,
+          'ph': 'Rot $25$ s, Gelb $2$ s, Grün $20$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{2}{52} \\approx 0{,}0385$",
+          'g1b': "$\\frac{2}{45} \\approx 0{,}0444$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 74,
+          'ph': 'Rot $40$ s, Gelb $4$ s, Grün $25$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{4}{74} \\approx 0{,}0541$",
+          'g1b': "$\\frac{4}{65} \\approx 0{,}0615$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 68,
+          'ph': 'Rot $35$ s, Gelb $3$ s, Grün $30$ s',
+          'g1a': "$\\frac{3}{68} \\approx 0{,}0441$",
+          'g1b': "$\\frac{3}{65} \\approx 0{,}0462$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 72,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $25$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{3}{72} \\approx 0{,}0417$",
+          'g1b': "$\\frac{3}{65} \\approx 0{,}0462$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 62,
+          'ph': 'Rot $25$ s, Gelb $2$ s, Grün $30$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{2}{62} \\approx 0{,}0323$",
+          'g1b': "$\\frac{2}{55} \\approx 0{,}0364$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 69,
+          'ph': 'Rot $35$ s, Gelb $4$ s, Grün $25$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{4}{69} \\approx 0{,}058$",
+          'g1b': "$\\frac{4}{60} \\approx 0{,}0667$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 61,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $15$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{3}{61} \\approx 0{,}0492$",
+          'g1b': "$\\frac{3}{55} \\approx 0{,}0545$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 51,
+          'ph': 'Rot $30$ s, Gelb $3$ s, Grün $15$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{3}{51} \\approx 0{,}0588$",
+          'g1b': "$\\frac{3}{45} \\approx 0{,}0667$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 67,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $20$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{3}{67} \\approx 0{,}0448$",
+          'g1b': "$\\frac{3}{60} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 74,
+          'ph': 'Rot $35$ s, Gelb $4$ s, Grün $30$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{4}{74} \\approx 0{,}0541$",
+          'g1b': "$\\frac{4}{65} \\approx 0{,}0615$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 68,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $20$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{3}{68} \\approx 0{,}0441$",
+          'g1b': "$\\frac{3}{60} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 58,
+          'ph': 'Rot $30$ s, Gelb $4$ s, Grün $20$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{4}{58} \\approx 0{,}069$",
+          'g1b': "$\\frac{4}{50} \\approx 0{,}08$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 63,
+          'ph': 'Rot $35$ s, Gelb $4$ s, Grün $20$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{4}{63} \\approx 0{,}0635$",
+          'g1b': "$\\frac{4}{55} \\approx 0{,}0727$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 48,
+          'ph': 'Rot $25$ s, Gelb $3$ s, Grün $20$ s',
+          'g1a': "$\\frac{3}{48} \\approx 0{,}0625$",
+          'g1b': "$\\frac{3}{45} \\approx 0{,}0667$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 72,
+          'ph': 'Rot $35$ s, Gelb $4$ s, Grün $30$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{4}{72} \\approx 0{,}0556$",
+          'g1b': "$\\frac{4}{65} \\approx 0{,}0615$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 62,
+          'ph': 'Rot $30$ s, Gelb $3$ s, Grün $25$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{3}{62} \\approx 0{,}0484$",
+          'g1b': "$\\frac{3}{55} \\approx 0{,}0545$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 56,
+          'ph': 'Rot $35$ s, Gelb $2$ s, Grün $15$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{2}{56} \\approx 0{,}0357$",
+          'g1b': "$\\frac{2}{50} \\approx 0{,}04$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 69,
+          'ph': 'Rot $40$ s, Gelb $4$ s, Grün $20$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{4}{69} \\approx 0{,}058$",
+          'g1b': "$\\frac{4}{60} \\approx 0{,}0667$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 47,
+          'ph': 'Rot $25$ s, Gelb $4$ s, Grün $15$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{4}{47} \\approx 0{,}0851$",
+          'g1b': "$\\frac{4}{40} \\approx 0{,}1$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 57,
+          'ph': 'Rot $25$ s, Gelb $2$ s, Grün $25$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{2}{57} \\approx 0{,}0351$",
+          'g1b': "$\\frac{2}{50} \\approx 0{,}04$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 62,
+          'ph': 'Rot $40$ s, Gelb $4$ s, Grün $15$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{4}{62} \\approx 0{,}0645$",
+          'g1b': "$\\frac{4}{55} \\approx 0{,}0727$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 63,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $20$ s',
+          'g1a': "$\\frac{3}{63} \\approx 0{,}0476$",
+          'g1b': "$\\frac{3}{60} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 68,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $25$ s',
+          'g1a': "$\\frac{3}{68} \\approx 0{,}0441$",
+          'g1b': "$\\frac{3}{65} \\approx 0{,}0462$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 53,
+          'ph': 'Rot $25$ s, Gelb $3$ s, Grün $20$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{3}{53} \\approx 0{,}0566$",
+          'g1b': "$\\frac{3}{45} \\approx 0{,}0667$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 66,
+          'ph': 'Rot $30$ s, Gelb $3$ s, Grün $30$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{3}{66} \\approx 0{,}0455$",
+          'g1b': "$\\frac{3}{60} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 60,
+          'ph': 'Rot $40$ s, Gelb $2$ s, Grün $15$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{2}{60} \\approx 0{,}0333$",
+          'g1b': "$\\frac{2}{55} \\approx 0{,}0364$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 48,
+          'ph': 'Rot $25$ s, Gelb $4$ s, Grün $15$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{4}{48} \\approx 0{,}0833$",
+          'g1b': "$\\frac{4}{40} \\approx 0{,}1$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 59,
+          'ph': 'Rot $35$ s, Gelb $4$ s, Grün $15$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{4}{59} \\approx 0{,}0678$",
+          'g1b': "$\\frac{4}{50} \\approx 0{,}08$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 47,
+          'ph': 'Rot $25$ s, Gelb $2$ s, Grün $15$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{2}{47} \\approx 0{,}0426$",
+          'g1b': "$\\frac{2}{40} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 35,
+          'T': 62,
+          'ph': 'Rot $35$ s, Gelb $3$ s, Grün $20$ s, Grün blinkend $4$ s',
+          'g1a': "$\\frac{3}{62} \\approx 0{,}0484$",
+          'g1b': "$\\frac{3}{55} \\approx 0{,}0545$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 61,
+          'ph': 'Rot $25$ s, Gelb $3$ s, Grün $30$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{3}{61} \\approx 0{,}0492$",
+          'g1b': "$\\frac{3}{55} \\approx 0{,}0545$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 67,
+          'ph': 'Rot $30$ s, Gelb $2$ s, Grün $30$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{2}{67} \\approx 0{,}0299$",
+          'g1b': "$\\frac{2}{60} \\approx 0{,}0333$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 65,
+          'ph': 'Rot $30$ s, Gelb $2$ s, Grün $30$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{2}{65} \\approx 0{,}0308$",
+          'g1b': "$\\frac{2}{60} \\approx 0{,}0333$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 63,
+          'ph': 'Rot $30$ s, Gelb $3$ s, Grün $30$ s',
+          'g1a': "$\\frac{3}{63} \\approx 0{,}0476$",
+          'g1b': "$\\frac{3}{60} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 62,
+          'ph': 'Rot $30$ s, Gelb $4$ s, Grün $25$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{4}{62} \\approx 0{,}0645$",
+          'g1b': "$\\frac{4}{55} \\approx 0{,}0727$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 68,
+          'ph': 'Rot $30$ s, Gelb $3$ s, Grün $30$ s, Grün blinkend $5$ s',
+          'g1a': "$\\frac{3}{68} \\approx 0{,}0441$",
+          'g1b': "$\\frac{3}{60} \\approx 0{,}05$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 40,
+          'T': 71,
+          'ph': 'Rot $40$ s, Gelb $3$ s, Grün $25$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{3}{71} \\approx 0{,}0423$",
+          'g1b': "$\\frac{3}{65} \\approx 0{,}0462$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 30,
+          'T': 50,
+          'ph': 'Rot $30$ s, Gelb $2$ s, Grün $15$ s, Grün blinkend $3$ s',
+          'g1a': "$\\frac{2}{50} \\approx 0{,}04$",
+          'g1b': "$\\frac{2}{45} \\approx 0{,}0444$",
+          'g1c': "$\\frac{1}{4}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 44,
+          'ph': 'Rot $25$ s, Gelb $4$ s, Grün $15$ s',
+          'g1a': "$\\frac{4}{44} \\approx 0{,}0909$",
+          'g1b': "$\\frac{4}{40} \\approx 0{,}1$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+      - {
+          'rt': 25,
+          'T': 53,
+          'ph': 'Rot $25$ s, Gelb $3$ s, Grün $25$ s',
+          'g1a': "$\\frac{3}{53} \\approx 0{,}0566$",
+          'g1b': "$\\frac{3}{50} \\approx 0{,}06$",
+          'g1c': "$\\frac{1}{3}$",
+          'g2a': 'die Ampel bei $n$ Ankünften kein einziges Mal Rot zeigt',
+          'g2b': 'die Ampel bei $n$ Ankünften genau einmal Rot zeigt',
+          'g2c': 'die Ampel bei $n$ Ankünften jedes Mal Rot zeigt',
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A5 5.3
+      - A5 5.4
+    prompt: |-
+      Eine Ampel hat folgendes Anzeigeprogramm (in einem Zyklus): [[o.ph]]. Man kommt zu einem zufälligen Zeitpunkt zur Ampel.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Die Wahrscheinlichkeit, die Ampel bei einer Gelbphase anzutreffen, beträgt **(1)**; der Ausdruck $\left(1 - \frac{[[o.rt]]}{[[o.T]]}\right)^n$ beschreibt die Wahrscheinlichkeit, dass **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - 'Wahrscheinlichkeit $=$ Dauer der Phase $:$ Dauer des ganzen Zyklus.'
+    solution: '(1) [[o.g1a]]; (2) [[o.g2a]]'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_329 „Ampelschaltung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
