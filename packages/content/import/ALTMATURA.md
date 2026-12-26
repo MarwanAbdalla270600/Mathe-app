@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 145, grafikgebunden 38, im-srdp-pool 400, offen 54, übernommen 1116
+**Gesamt:** 1753 Einträge – dublette 145, grafikgebunden 38, im-srdp-pool 400, offen 50, übernommen 1120
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 313        | 92       | 25           | 54    |
+| BHS    | B    | 485    | 317        | 92       | 25           | 50    |
 
 ## BHS – Herbsttermin 2026
 
@@ -144,12 +144,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HAK 8 · Weltbevölkerung → `am-bhs-b-weltbevoelkerung-exponentialmodell-verdopplungszeit-fertilitaet-grenzwert`
 - [=] Teil B · HUM 8 · Weltbevölkerung → `am-bhs-b-weltbevoelkerung-exponentialmodell-verdopplungszeit-fertilitaet-grenzwert`
 - [x] Teil B · HTL 8 · Zaha Hadid → `am-bhs-b-zaha-hadid-skisprungschanze-bogenlaenge-kreisbogen-neigung-hoehenunterschied`
-- [ ] Teil B · HTL 8 · Kran
+- [x] Teil B · HTL 8 · Kran → `am-bhs-b-kran-parameterintervall-beschleunigung-geschwindigkeitszunahme`
 - [x] Teil B · BAFEP 9 · Heißer Draht → `am-bhs-b-heisser-draht-vektorkette-laenge-normalvektoren`
 - [x] Teil B · HAK 9 · Strategische Überlegungen → `am-bhs-b-strategie-kapitalwertkurve-spam-bayes`
-- [ ] Teil B · HUM 9 · Lebensmittelautomaten
-- [ ] Teil B · HTL 9 · Trinkflasche
-- [ ] Teil B · HTL 9 · Forstwirtschaft
+- [x] Teil B · HUM 9 · Lebensmittelautomaten → `am-bhs-b-lebensmittelautomat-hoechste-produktanzahl-kombination-doppelt-so-viele`
+- [x] Teil B · HTL 9 · Trinkflasche → `am-bhs-b-trinkflasche-gesamtvolumen-formel-zylinder-hoehe-gleich-durchmesser`
+- [x] Teil B · HTL 9 · Forstwirtschaft → `am-bhs-b-forstwirtschaft-baumhoehe-dgl-aenderungsmasse-baumstamm-volumen`
 
 ## BHS – Herbsttermin 2024
 

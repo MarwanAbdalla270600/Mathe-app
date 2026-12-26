@@ -1,0 +1,771 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-kran-parameterintervall-beschleunigung-geschwindigkeitszunahme
+version: 1
+status: review
+title: 'Kran: Parameterintervall einer Strecke, Beschleunigungsfunktion und Geschwindigkeitszunahme'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 9
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2024-pt3
+  - teil b
+  - vektoren
+  - parameterform
+  - beschleunigung
+  - integral
+  - mittelwert
+topics:
+  - Vektoren
+  - Differentialrechnung
+  - Integralrechnung
+  - Bewegungsaufgaben
+  - Statistik
+parameters:
+  o:
+    pick:
+      - {
+          't1': 4,
+          't2': 6,
+          'T': 8,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': '$[0; 1]$',
+          'b1D': "$[0; \\infty[$",
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1C': "$a(t) = -b \\cdot t + 8 b$",
+          'd1D': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd2A': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+          'd2B': 'Zunahme $0{,}625 b$ m/s; Durchschnitt $5 b$ m/s²',
+          'd2C': 'Zunahme $2 b$ m/s; Durchschnitt $0{,}25 b$ m/s²',
+          'd2D': 'Zunahme $5 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 5,
+          'T': 8,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[0; 0{,}5]$',
+          'b1C': '$[-1; 1]$',
+          'b1D': '$[0; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{8 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd1C': "$a(t) = -b \\cdot t + 8 b$",
+          'd1D': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{5 b}{3}$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2C': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 7,
+          'T': 10,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': '$[0; 2]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': '$[0; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{10 b}{3}$",
+          'd1B': "$a(t) = -b \\cdot t + 10 b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{7 b}{3}$",
+          'd1D': "$a(t) = -\\frac{b}{10} \\cdot t + b$",
+          'd2A': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $7 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2C': 'Zunahme $10 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $7{,}5 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 7,
+          'T': 10,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': '$[0; 0{,}5]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': "$]-\\infty; 0]$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{10 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{7 b}{3}$",
+          'd1D': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{7 b}{3}$",
+          'd2A': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $7 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2C': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 3,
+          't2': 6,
+          'T': 9,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': '$[0; 1]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': '$[0; 2]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -b \\cdot t + 9 b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - 2 b$",
+          'd1D': "$a(t) = -\\frac{b}{9} \\cdot t + b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}6666666667 b$ m/s²',
+          'd2B': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $0{,}6666666667 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 4,
+          'T': 6,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': "$[0; \\infty[$",
+          'b1C': '$[-1; 1]$',
+          'b1D': '$[-1; 0]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -\\frac{b}{2} \\cdot t + 2 b$",
+          'd1C': "$a(t) = -\\frac{b}{6} \\cdot t + b$",
+          'd1D': "$a(t) = -\\frac{b}{2} \\cdot t + b$",
+          'd2A': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $4{,}5 b$ m/s²',
+          'd2D': 'Zunahme $3 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 4,
+          'T': 6,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': '$[0; 0{,}5]$',
+          'b1D': '$[-1; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1B': "$a(t) = \\frac{b}{2} \\cdot t - 2 b$",
+          'd1C': "$a(t) = -\\frac{b}{2} \\cdot t + b$",
+          'd1D': "$a(t) = -\\frac{b}{6} \\cdot t + b$",
+          'd2A': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $3 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 7,
+          'T': 10,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[0; 1]$',
+          'b1C': "$[0; \\infty[$",
+          'b1D': '$[0; 0{,}5]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{10 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{7 b}{3}$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{7 b}{3}$",
+          'd1D': "$a(t) = -b \\cdot t + 10 b$",
+          'd2A': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $7 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2C': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2D': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 4,
+          'T': 6,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': '$[-1; 0]$',
+          'b1C': "$]-\\infty; 0]$",
+          'b1D': '$[0; 0{,}5]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -\\frac{b}{6} \\cdot t + b$",
+          'd1C': "$a(t) = -b \\cdot t + 6 b$",
+          'd1D': "$a(t) = \\frac{b}{2} \\cdot t - 2 b$",
+          'd2A': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $4{,}5 b$ m/s²',
+          'd2C': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 4,
+          't2': 6,
+          'T': 8,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': '$[-1; 0]$',
+          'b1C': "$]-\\infty; 0]$",
+          'b1D': '$[-1; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -b \\cdot t + 8 b$",
+          'd1C': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1D': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd2A': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+          'd2B': 'Zunahme $2 b$ m/s; Durchschnitt $0{,}25 b$ m/s²',
+          'd2C': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $5 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 6,
+          'T': 8,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': "$[0; \\infty[$",
+          'b1C': '$[-1; 1]$',
+          'b1D': '$[0; 0{,}5]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -\\frac{b}{2} \\cdot t + b$",
+          'd1C': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1D': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 6,
+          'T': 8,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$[0; \\infty[$",
+          'b1C': '$[0; 2]$',
+          'b1D': '$[0; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1C': "$a(t) = -\\frac{b}{2} \\cdot t + b$",
+          'd1D': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2D': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 8,
+          'T': 12,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[-1; 1]$',
+          'b1C': "$]-\\infty; 0]$",
+          'b1D': '$[0; 2]$',
+          'd1A': "$a(t) = -\\frac{b}{4} \\cdot t + 3 b$",
+          'd1B': "$a(t) = \\frac{b}{4} \\cdot t - 2 b$",
+          'd1C': "$a(t) = -\\frac{b}{12} \\cdot t + b$",
+          'd1D': "$a(t) = -\\frac{b}{4} \\cdot t + b$",
+          'd2A': 'Zunahme $9 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2C': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $12 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 5,
+          'T': 8,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': '$[0; 1]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': "$[0; \\infty[$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{8 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{5 b}{3}$",
+          'd1D': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{5 b}{3}$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2D': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 7,
+          'T': 10,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[0; 1]$',
+          'b1C': '$[0; 0{,}5]$',
+          'b1D': "$[0; \\infty[$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{10 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + b$",
+          'd1C': "$a(t) = -\\frac{b}{10} \\cdot t + b$",
+          'd1D': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{7 b}{3}$",
+          'd2A': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $7 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2C': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $7{,}5 b$ m/s²',
+        }
+      - {
+          't1': 4,
+          't2': 6,
+          'T': 8,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': '$[-1; 0]$',
+          'b1D': '$[0; 0{,}5]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1C': "$a(t) = -b \\cdot t + 8 b$",
+          'd1D': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd2A': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+          'd2C': 'Zunahme $0{,}625 b$ m/s; Durchschnitt $5 b$ m/s²',
+          'd2D': 'Zunahme $5 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 7,
+          'T': 10,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': '$[-1; 1]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': "$]-\\infty; 0]$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{10 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{7 b}{3}$",
+          'd1C': "$a(t) = -b \\cdot t + 10 b$",
+          'd1D': "$a(t) = -\\frac{b}{3} \\cdot t + b$",
+          'd2A': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $7{,}5 b$ m/s²',
+          'd2C': 'Zunahme $7 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $7{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 8,
+          'T': 12,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': '$[-1; 1]$',
+          'b1C': "$]-\\infty; 0]$",
+          'b1D': '$[0; 2]$',
+          'd1A': "$a(t) = -\\frac{b}{4} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -b \\cdot t + 12 b$",
+          'd1C': "$a(t) = -\\frac{b}{4} \\cdot t + b$",
+          'd1D': "$a(t) = -\\frac{b}{4} \\cdot t + 2 b$",
+          'd2A': 'Zunahme $9 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2C': 'Zunahme $12 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $9 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 6,
+          'T': 8,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': '$[0; 0{,}5]$',
+          'b1D': '$[0; 2]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1C': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd1D': "$a(t) = -b \\cdot t + 8 b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2C': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 3,
+          't2': 6,
+          'T': 9,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[0; 1]$',
+          'b1C': '$[0; 0{,}5]$',
+          'b1D': "$[0; \\infty[$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -\\frac{b}{9} \\cdot t + b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - 2 b$",
+          'd1D': "$a(t) = -\\frac{b}{3} \\cdot t + b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}6666666667 b$ m/s²',
+          'd2B': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $3 b$ m/s; Durchschnitt $0{,}3333333333 b$ m/s²',
+        }
+      - {
+          't1': 3,
+          't2': 6,
+          'T': 9,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': '$[0; 0{,}5]$',
+          'b1C': '$[0; 1]$',
+          'b1D': "$]-\\infty; 0]$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -\\frac{b}{9} \\cdot t + b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - 2 b$",
+          'd1D': "$a(t) = -\\frac{b}{3} \\cdot t + 2 b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}6666666667 b$ m/s²',
+          'd2B': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $0{,}6666666667 b$ m/s; Durchschnitt $6 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 8,
+          'T': 12,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': '$[-1; 0]$',
+          'b1C': "$[0; \\infty[$",
+          'b1D': '$[0; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{4} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -\\frac{b}{4} \\cdot t + 2 b$",
+          'd1C': "$a(t) = -\\frac{b}{12} \\cdot t + b$",
+          'd1D': "$a(t) = \\frac{b}{4} \\cdot t - 2 b$",
+          'd2A': 'Zunahme $9 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $8 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2C': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2D': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 4,
+          'T': 6,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$[0; \\infty[$",
+          'b1C': '$[0; 2]$',
+          'b1D': '$[0; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -b \\cdot t + 6 b$",
+          'd1C': "$a(t) = -\\frac{b}{2} \\cdot t + 2 b$",
+          'd1D': "$a(t) = \\frac{b}{2} \\cdot t - 2 b$",
+          'd2A': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $4{,}5 b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 5,
+          'T': 8,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': '$[0; 2]$',
+          'b1C': '$[-1; 1]$',
+          'b1D': "$]-\\infty; 0]$",
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{8 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{5 b}{3}$",
+          'd1D': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{5 b}{3}$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2C': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 6,
+          'T': 8,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': '$[0; 1]$',
+          'b1C': "$[0; \\infty[$",
+          'b1D': '$[-1; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1C': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1D': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2C': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 4,
+          't2': 6,
+          'T': 8,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': '$[0; 2]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': "$]-\\infty; 0]$",
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1C': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1D': "$a(t) = -\\frac{b}{2} \\cdot t + b$",
+          'd2A': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+          'd2B': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $2 b$ m/s; Durchschnitt $0{,}25 b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+        }
+      - {
+          't1': 3,
+          't2': 6,
+          'T': 9,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': '$[0; 0{,}5]$',
+          'b1D': '$[-1; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + 3 b$",
+          'd1B': "$a(t) = \\frac{b}{3} \\cdot t - 2 b$",
+          'd1C': "$a(t) = -\\frac{b}{9} \\cdot t + b$",
+          'd1D': "$a(t) = -b \\cdot t + 9 b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}6666666667 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $0{,}6666666667 b$ m/s; Durchschnitt $6 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 8,
+          'T': 12,
+          'st': 'P',
+          'mv': 'von $P$ zum Mittelpunkt der Strecke $PQ$',
+          'b1A': '$[0; 0{,}5]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': "$[0; \\infty[$",
+          'b1D': '$[-1; 0]$',
+          'd1A': "$a(t) = -\\frac{b}{4} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -b \\cdot t + 12 b$",
+          'd1C': "$a(t) = -\\frac{b}{4} \\cdot t + 2 b$",
+          'd1D': "$a(t) = \\frac{b}{4} \\cdot t - 2 b$",
+          'd2A': 'Zunahme $9 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2C': 'Zunahme $8 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $12 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 5,
+          'T': 8,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[0; 1]$',
+          'b1C': '$[-1; 1]$',
+          'b1D': '$[0; 2]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{8 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{5 b}{3}$",
+          'd1C': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd1D': "$a(t) = -b \\cdot t + 8 b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 5,
+          'T': 8,
+          'st': 'P',
+          'mv': "von $P$ zum Punkt $R$ mit $\\overrightarrow{PR} = 2 \\cdot \\overrightarrow{PQ}$",
+          'b1A': '$[0; 2]$',
+          'b1B': '$[0; 0{,}5]$',
+          'b1C': '$[0; 1]$',
+          'b1D': '$[-1; 0]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + \\frac{8 b}{3}$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + b$",
+          'd1C': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd1D': "$a(t) = \\frac{b}{3} \\cdot t - \\frac{5 b}{3}$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $0{,}75 b$ m/s; Durchschnitt $6 b$ m/s²',
+          'd2C': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 1,
+          't2': 4,
+          'T': 6,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': '$[-1; 1]$',
+          'b1C': '$[-1; 0]$',
+          'b1D': "$[0; \\infty[$",
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -b \\cdot t + 6 b$",
+          'd1C': "$a(t) = \\frac{b}{2} \\cdot t - 2 b$",
+          'd1D': "$a(t) = -\\frac{b}{2} \\cdot t + 2 b$",
+          'd2A': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $4{,}5 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2D': 'Zunahme $3 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 8,
+          'T': 12,
+          'st': 'Q',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[-1; 0]$',
+          'b1B': "$[0; \\infty[$",
+          'b1C': '$[0; 2]$',
+          'b1D': '$[-1; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{4} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -b \\cdot t + 12 b$",
+          'd1C': "$a(t) = \\frac{b}{4} \\cdot t - 2 b$",
+          'd1D': "$a(t) = -\\frac{b}{4} \\cdot t + 2 b$",
+          'd2A': 'Zunahme $9 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $8 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2C': 'Zunahme $12 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2D': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+        }
+      - {
+          't1': 2,
+          't2': 6,
+          'T': 8,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': '$[-1; 1]$',
+          'b1C': '$[0; 2]$',
+          'b1D': "$[0; \\infty[$",
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1C': "$a(t) = -\\frac{b}{2} \\cdot t + b$",
+          'd1D': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}75 b$ m/s²',
+          'd2B': 'Zunahme $6 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $4 b$ m/s; Durchschnitt $0{,}5 b$ m/s²',
+          'd2D': 'Zunahme $8 b$ m/s; Durchschnitt $b$ m/s²',
+        }
+      - {
+          't1': 4,
+          't2': 6,
+          'T': 8,
+          'st': 'Q',
+          'mv': 'von $Q$ nach $P$',
+          'b1A': '$[-1; 0]$',
+          'b1B': '$[0; 1]$',
+          'b1C': "$]-\\infty; 0]$",
+          'b1D': '$[0; 2]$',
+          'd1A': "$a(t) = -\\frac{b}{2} \\cdot t + 4 b$",
+          'd1B': "$a(t) = -\\frac{b}{8} \\cdot t + b$",
+          'd1C': "$a(t) = \\frac{b}{2} \\cdot t - 3 b$",
+          'd1D': "$a(t) = -\\frac{b}{2} \\cdot t + 3 b$",
+          'd2A': 'Zunahme $5 b$ m/s; Durchschnitt $0{,}625 b$ m/s²',
+          'd2B': 'Zunahme $5 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $2 b$ m/s; Durchschnitt $0{,}25 b$ m/s²',
+          'd2D': 'Zunahme $0{,}625 b$ m/s; Durchschnitt $5 b$ m/s²',
+        }
+      - {
+          't1': 3,
+          't2': 6,
+          'T': 9,
+          'st': 'P',
+          'mv': 'von $P$ nach $Q$',
+          'b1A': '$[0; 1]$',
+          'b1B': "$]-\\infty; 0]$",
+          'b1C': "$[0; \\infty[$",
+          'b1D': '$[-1; 1]$',
+          'd1A': "$a(t) = -\\frac{b}{3} \\cdot t + 3 b$",
+          'd1B': "$a(t) = -\\frac{b}{3} \\cdot t + 2 b$",
+          'd1C': "$a(t) = \\frac{b}{3} \\cdot t - 2 b$",
+          'd1D': "$a(t) = -\\frac{b}{9} \\cdot t + b$",
+          'd2A': 'Zunahme $6 b$ m/s; Durchschnitt $0{,}6666666667 b$ m/s²',
+          'd2B': 'Zunahme $9 b$ m/s; Durchschnitt $b$ m/s²',
+          'd2C': 'Zunahme $3 b$ m/s; Durchschnitt $0{,}3333333333 b$ m/s²',
+          'd2D': 'Zunahme $0{,}6666666667 b$ m/s; Durchschnitt $6 b$ m/s²',
+        }
+context: |-
+  Ein Kran bewegt eine Last. Ihre Beschleunigung $a(t)$ (in m/s², $t$ in s) steigt von $0$ bei $t = 0$ linear auf $b$ bei $t = [[o.t1]]$, bleibt bis $t = [[o.t2]]$ konstant gleich $b$ und fällt dann linear auf $0$ bei $t = [[o.T]]$.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 2.3
+    prompt: |-
+      Eine Last wird geradlinig bewegt, die Gerade ist $g\colon X = [[o.st]] + t \cdot \overrightarrow{PQ}$. Welches Parameterintervall entspricht der Bewegung [[o.mv]]?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Für welche $t$ erhält man Anfangs- und Endpunkt?'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: d1
+    label: d1
+    competences:
+      - B-HTL 4.4
+    prompt: |-
+      Wie lautet $a(t)$ im Intervall $\lbrack [[o.t2]]; [[o.T]] \rbrack$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.d1A]]' }
+        - { id: B, text: '[[o.d1B]]' }
+        - { id: C, text: '[[o.d1C]]' }
+        - { id: D, text: '[[o.d1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gerade durch $([[o.t2]] \mid b)$ und $([[o.T]] \mid 0)$'
+    solution: |-
+      [[o.d1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: d2
+    label: d2
+    competences:
+      - B-HTL 4.5
+    prompt: |-
+      Wie groß sind die Zunahme der Geschwindigkeit und die durchschnittliche Beschleunigung im Intervall $[0; [[o.T]]]$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.d2A]]' }
+        - { id: B, text: '[[o.d2B]]' }
+        - { id: C, text: '[[o.d2C]]' }
+        - { id: D, text: '[[o.d2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Zunahme $= \int_0^{[[o.T]]} a(t)\,dt$ (Trapezfläche); Durchschnitt $=$ Zunahme $: [[o.T]]$'
+    solution: |-
+      [[o.d2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Wintertermin 2024, Aufgabe 8 „Kran“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

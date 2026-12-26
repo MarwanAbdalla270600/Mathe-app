@@ -1,0 +1,499 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-lebensmittelautomat-hoechste-produktanzahl-kombination-doppelt-so-viele
+version: 1
+status: review
+title: 'Lebensmittelautomaten: Höchste Produktanzahl und zulässige Kombination im Lösungsbereich'
+format: BHS_TEIL_B
+schoolTypes:
+  - HUM
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2024-pt3
+  - teil b
+  - lineare optimierung
+  - ungleichungen
+  - loesungsbereich
+topics:
+  - Lineare Optimierung
+parameters:
+  o:
+    pick:
+      - {
+          'X': 180,
+          'Y': 60,
+          'S': 260,
+          'm': 2,
+          'M': 90,
+          'b1A': '$240$ Produkte',
+          'b1B': '$90$ Produkte',
+          'b1C': '$500$ Produkte',
+          'b1D': '$180$ Produkte',
+          'b2A': '76 Getränke und 38 Snacks',
+          'b2B': '38 Getränke und 19 Snacks',
+          'b2C': '76 Getränke und 58 Snacks',
+          'b2D': '38 Getränke und 76 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 90,
+          'S': 180,
+          'm': 2,
+          'M': 90,
+          'b1A': '$180$ Produkte',
+          'b1B': '$390$ Produkte',
+          'b1C': '$120$ Produkte',
+          'b1D': '$170$ Produkte',
+          'b2A': '76 Getränke und 38 Snacks',
+          'b2B': '38 Getränke und 76 Snacks',
+          'b2C': '124 Getränke und 62 Snacks',
+          'b2D': '77 Getränke und 38 Snacks',
+        }
+      - {
+          'X': 150,
+          'Y': 100,
+          'S': 200,
+          'm': 4,
+          'M': 160,
+          'b1A': '$200$ Produkte',
+          'b1B': '$250$ Produkte',
+          'b1C': '$190$ Produkte',
+          'b1D': '$160$ Produkte',
+          'b2A': '86 Getränke und 43 Snacks',
+          'b2B': '86 Getränke und 63 Snacks',
+          'b2C': '87 Getränke und 43 Snacks',
+          'b2D': '43 Getränke und 86 Snacks',
+        }
+      - {
+          'X': 180,
+          'Y': 60,
+          'S': 260,
+          'm': 3,
+          'M': 150,
+          'b1A': '$240$ Produkte',
+          'b1B': '$260$ Produkte',
+          'b1C': '$180$ Produkte',
+          'b1D': '$500$ Produkte',
+          'b2A': '84 Getränke und 42 Snacks',
+          'b2B': '54 Getränke und 27 Snacks',
+          'b2C': '84 Getränke und 62 Snacks',
+          'b2D': '85 Getränke und 42 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 50,
+          'S': 200,
+          'm': 3,
+          'M': 150,
+          'b1A': '$170$ Produkte',
+          'b1B': '$370$ Produkte',
+          'b1C': '$160$ Produkte',
+          'b1D': '$150$ Produkte',
+          'b2A': '76 Getränke und 38 Snacks',
+          'b2B': '77 Getränke und 38 Snacks',
+          'b2C': '104 Getränke und 52 Snacks',
+          'b2D': '76 Getränke und 58 Snacks',
+        }
+      - {
+          'X': 160,
+          'Y': 80,
+          'S': 210,
+          'm': 2,
+          'M': 120,
+          'b1A': '$210$ Produkte',
+          'b1B': '$120$ Produkte',
+          'b1C': '$200$ Produkte',
+          'b1D': '$450$ Produkte',
+          'b2A': '92 Getränke und 46 Snacks',
+          'b2B': '54 Getränke und 27 Snacks',
+          'b2C': '93 Getränke und 46 Snacks',
+          'b2D': '46 Getränke und 92 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 50,
+          'S': 200,
+          'm': 2,
+          'M': 90,
+          'b1A': '$170$ Produkte',
+          'b1B': '$200$ Produkte',
+          'b1C': '$370$ Produkte',
+          'b1D': '$90$ Produkte',
+          'b2A': '68 Getränke und 34 Snacks',
+          'b2B': '68 Getränke und 54 Snacks',
+          'b2C': '38 Getränke und 19 Snacks',
+          'b2D': '34 Getränke und 68 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 90,
+          'S': 180,
+          'm': 2,
+          'M': 120,
+          'b1A': '$180$ Produkte',
+          'b1B': '$170$ Produkte',
+          'b1C': '$120$ Produkte',
+          'b1D': '$210$ Produkte',
+          'b2A': '84 Getränke und 42 Snacks',
+          'b2B': '42 Getränke und 84 Snacks',
+          'b2C': '124 Getränke und 62 Snacks',
+          'b2D': '85 Getränke und 42 Snacks',
+        }
+      - {
+          'X': 150,
+          'Y': 100,
+          'S': 200,
+          'm': 3,
+          'M': 150,
+          'b1A': '$200$ Produkte',
+          'b1B': '$190$ Produkte',
+          'b1C': '$150$ Produkte',
+          'b1D': '$450$ Produkte',
+          'b2A': '88 Getränke und 44 Snacks',
+          'b2B': '88 Getränke und 64 Snacks',
+          'b2C': '89 Getränke und 44 Snacks',
+          'b2D': '44 Getränke und 88 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 90,
+          'S': 180,
+          'm': 4,
+          'M': 160,
+          'b1A': '$180$ Produkte',
+          'b1B': '$390$ Produkte',
+          'b1C': '$210$ Produkte',
+          'b1D': '$160$ Produkte',
+          'b2A': '80 Getränke und 40 Snacks',
+          'b2B': '46 Getränke und 23 Snacks',
+          'b2C': '80 Getränke und 60 Snacks',
+          'b2D': '81 Getränke und 40 Snacks',
+        }
+      - {
+          'X': 100,
+          'Y': 70,
+          'S': 190,
+          'm': 2,
+          'M': 90,
+          'b1A': '$170$ Produkte',
+          'b1B': '$190$ Produkte',
+          'b1C': '$360$ Produkte',
+          'b1D': '$90$ Produkte',
+          'b2A': '68 Getränke und 34 Snacks',
+          'b2B': '69 Getränke und 34 Snacks',
+          'b2C': '38 Getränke und 19 Snacks',
+          'b2D': '68 Getränke und 54 Snacks',
+        }
+      - {
+          'X': 100,
+          'Y': 70,
+          'S': 190,
+          'm': 4,
+          'M': 160,
+          'b1A': '$170$ Produkte',
+          'b1B': '$100$ Produkte',
+          'b1C': '$190$ Produkte',
+          'b1D': '$360$ Produkte',
+          'b2A': '72 Getränke und 36 Snacks',
+          'b2B': '72 Getränke und 56 Snacks',
+          'b2C': '104 Getränke und 52 Snacks',
+          'b2D': '46 Getränke und 23 Snacks',
+        }
+      - {
+          'X': 150,
+          'Y': 100,
+          'S': 200,
+          'm': 2,
+          'M': 120,
+          'b1A': '$200$ Produkte',
+          'b1B': '$250$ Produkte',
+          'b1C': '$450$ Produkte',
+          'b1D': '$120$ Produkte',
+          'b2A': '88 Getränke und 44 Snacks',
+          'b2B': '88 Getränke und 64 Snacks',
+          'b2C': '44 Getränke und 88 Snacks',
+          'b2D': '136 Getränke und 68 Snacks',
+        }
+      - {
+          'X': 160,
+          'Y': 80,
+          'S': 210,
+          'm': 3,
+          'M': 150,
+          'b1A': '$210$ Produkte',
+          'b1B': '$450$ Produkte',
+          'b1C': '$240$ Produkte',
+          'b1D': '$160$ Produkte',
+          'b2A': '92 Getränke und 46 Snacks',
+          'b2B': '92 Getränke und 66 Snacks',
+          'b2C': '54 Getränke und 27 Snacks',
+          'b2D': '46 Getränke und 92 Snacks',
+        }
+      - {
+          'X': 160,
+          'Y': 80,
+          'S': 210,
+          'm': 2,
+          'M': 90,
+          'b1A': '$210$ Produkte',
+          'b1B': '$90$ Produkte',
+          'b1C': '$200$ Produkte',
+          'b1D': '$160$ Produkte',
+          'b2A': '84 Getränke und 42 Snacks',
+          'b2B': '38 Getränke und 19 Snacks',
+          'b2C': '42 Getränke und 84 Snacks',
+          'b2D': '84 Getränke und 62 Snacks',
+        }
+      - {
+          'X': 100,
+          'Y': 70,
+          'S': 190,
+          'm': 3,
+          'M': 150,
+          'b1A': '$170$ Produkte',
+          'b1B': '$190$ Produkte',
+          'b1C': '$160$ Produkte',
+          'b1D': '$150$ Produkte',
+          'b2A': '76 Getränke und 38 Snacks',
+          'b2B': '76 Getränke und 58 Snacks',
+          'b2C': '77 Getränke und 38 Snacks',
+          'b2D': '104 Getränke und 52 Snacks',
+        }
+      - {
+          'X': 150,
+          'Y': 100,
+          'S': 200,
+          'm': 2,
+          'M': 90,
+          'b1A': '$200$ Produkte',
+          'b1B': '$190$ Produkte',
+          'b1C': '$250$ Produkte',
+          'b1D': '$90$ Produkte',
+          'b2A': '80 Getränke und 40 Snacks',
+          'b2B': '40 Getränke und 80 Snacks',
+          'b2C': '38 Getränke und 19 Snacks',
+          'b2D': '136 Getränke und 68 Snacks',
+        }
+      - {
+          'X': 100,
+          'Y': 70,
+          'S': 190,
+          'm': 2,
+          'M': 120,
+          'b1A': '$170$ Produkte',
+          'b1B': '$100$ Produkte',
+          'b1C': '$160$ Produkte',
+          'b1D': '$120$ Produkte',
+          'b2A': '76 Getränke und 38 Snacks',
+          'b2B': '76 Getränke und 58 Snacks',
+          'b2C': '38 Getränke und 76 Snacks',
+          'b2D': '77 Getränke und 38 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 50,
+          'S': 200,
+          'm': 2,
+          'M': 120,
+          'b1A': '$170$ Produkte',
+          'b1B': '$370$ Produkte',
+          'b1C': '$200$ Produkte',
+          'b1D': '$160$ Produkte',
+          'b2A': '76 Getränke und 38 Snacks',
+          'b2B': '104 Getränke und 52 Snacks',
+          'b2C': '38 Getränke und 76 Snacks',
+          'b2D': '54 Getränke und 27 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 90,
+          'S': 180,
+          'm': 3,
+          'M': 150,
+          'b1A': '$180$ Produkte',
+          'b1B': '$210$ Produkte',
+          'b1C': '$390$ Produkte',
+          'b1D': '$150$ Produkte',
+          'b2A': '84 Getränke und 42 Snacks',
+          'b2B': '42 Getränke und 84 Snacks',
+          'b2C': '84 Getränke und 62 Snacks',
+          'b2D': '85 Getränke und 42 Snacks',
+        }
+      - {
+          'X': 160,
+          'Y': 80,
+          'S': 210,
+          'm': 4,
+          'M': 160,
+          'b1A': '$210$ Produkte',
+          'b1B': '$200$ Produkte',
+          'b1C': '$240$ Produkte',
+          'b1D': '$160$ Produkte',
+          'b2A': '88 Getränke und 44 Snacks',
+          'b2B': '144 Getränke und 72 Snacks',
+          'b2C': '88 Getränke und 64 Snacks',
+          'b2D': '89 Getränke und 44 Snacks',
+        }
+      - {
+          'X': 140,
+          'Y': 110,
+          'S': 220,
+          'm': 3,
+          'M': 150,
+          'b1A': '$220$ Produkte',
+          'b1B': '$250$ Produkte',
+          'b1C': '$210$ Produkte',
+          'b1D': '$150$ Produkte',
+          'b2A': '92 Getränke und 46 Snacks',
+          'b2B': '54 Getränke und 27 Snacks',
+          'b2C': '92 Getränke und 66 Snacks',
+          'b2D': '144 Getränke und 72 Snacks',
+        }
+      - {
+          'X': 140,
+          'Y': 110,
+          'S': 220,
+          'm': 2,
+          'M': 90,
+          'b1A': '$220$ Produkte',
+          'b1B': '$470$ Produkte',
+          'b1C': '$90$ Produkte',
+          'b1D': '$250$ Produkte',
+          'b2A': '84 Getränke und 42 Snacks',
+          'b2B': '85 Getränke und 42 Snacks',
+          'b2C': '144 Getränke und 72 Snacks',
+          'b2D': '84 Getränke und 62 Snacks',
+        }
+      - {
+          'X': 180,
+          'Y': 60,
+          'S': 260,
+          'm': 2,
+          'M': 120,
+          'b1A': '$240$ Produkte',
+          'b1B': '$180$ Produkte',
+          'b1C': '$260$ Produkte',
+          'b1D': '$500$ Produkte',
+          'b2A': '84 Getränke und 42 Snacks',
+          'b2B': '124 Getränke und 62 Snacks',
+          'b2C': '42 Getränke und 84 Snacks',
+          'b2D': '85 Getränke und 42 Snacks',
+        }
+      - {
+          'X': 140,
+          'Y': 110,
+          'S': 220,
+          'm': 2,
+          'M': 120,
+          'b1A': '$220$ Produkte',
+          'b1B': '$120$ Produkte',
+          'b1C': '$250$ Produkte',
+          'b1D': '$210$ Produkte',
+          'b2A': '92 Getränke und 46 Snacks',
+          'b2B': '93 Getränke und 46 Snacks',
+          'b2C': '54 Getränke und 27 Snacks',
+          'b2D': '46 Getränke und 92 Snacks',
+        }
+      - {
+          'X': 140,
+          'Y': 110,
+          'S': 220,
+          'm': 4,
+          'M': 160,
+          'b1A': '$220$ Produkte',
+          'b1B': '$140$ Produkte',
+          'b1C': '$250$ Produkte',
+          'b1D': '$210$ Produkte',
+          'b2A': '88 Getränke und 44 Snacks',
+          'b2B': '89 Getränke und 44 Snacks',
+          'b2C': '44 Getränke und 88 Snacks',
+          'b2D': '88 Getränke und 64 Snacks',
+        }
+      - {
+          'X': 180,
+          'Y': 60,
+          'S': 260,
+          'm': 4,
+          'M': 160,
+          'b1A': '$240$ Produkte',
+          'b1B': '$160$ Produkte',
+          'b1C': '$500$ Produkte',
+          'b1D': '$260$ Produkte',
+          'b2A': '80 Getränke und 40 Snacks',
+          'b2B': '81 Getränke und 40 Snacks',
+          'b2C': '80 Getränke und 60 Snacks',
+          'b2D': '46 Getränke und 23 Snacks',
+        }
+      - {
+          'X': 120,
+          'Y': 50,
+          'S': 200,
+          'm': 4,
+          'M': 160,
+          'b1A': '$170$ Produkte',
+          'b1B': '$370$ Produkte',
+          'b1C': '$200$ Produkte',
+          'b1D': '$120$ Produkte',
+          'b2A': '72 Getränke und 36 Snacks',
+          'b2B': '46 Getränke und 23 Snacks',
+          'b2C': '72 Getränke und 56 Snacks',
+          'b2D': '36 Getränke und 72 Snacks',
+        }
+context: |-
+  Ein Automat wird mit $x$ Getränken und $y$ Snacks befüllt. Es gilt: $x \leq [[o.X]]$, $y \leq [[o.Y]]$, $x + y \leq [[o.S]]$, $x + [[o.m]] \cdot y \geq [[o.M]]$, $x, y \geq 0$.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HUM 2.2
+    prompt: |-
+      Mit wie vielen Produkten kann der Automat höchstens befüllt werden?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Zielfunktion $x + y$ maximieren; Eckpunkte prüfen'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HUM 2.1
+    prompt: |-
+      Der Automat soll mit genau doppelt so vielen Getränken wie Snacks befüllt werden. Welche Kombination liegt im Lösungsbereich und erfüllt diese Bedingung?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$x = 2y$ und alle Ungleichungen prüfen'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HUM), Wintertermin 2024, Aufgabe 9 „Lebensmittelautomaten“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
