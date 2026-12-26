@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 140, grafikgebunden 38, im-srdp-pool 397, offen 81, übernommen 1097
+**Gesamt:** 1753 Einträge – dublette 141, grafikgebunden 38, im-srdp-pool 397, offen 76, übernommen 1101
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 294        | 87       | 22           | 81    |
+| BHS    | B    | 485    | 298        | 88       | 22           | 76    |
 
 ## BHS – Herbsttermin 2026
 
@@ -182,13 +182,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Judo → `am-bhs-a-judo-spannweite-wettkampfflaeche-term`
 - [s] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Speiseeis (Rechnerische Teile im SRDP-Pool; Rest nur Zeichnen/Ablesen aus Abbildungen)
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Wasserstand → `am-bhs-a-wasserstand-aenderungsraten-polynom-eigenschaften`
-- [ ] Teil B · BAFEP 7 · Bärenwald Arbesbach
+- [x] Teil B · BAFEP 7 · Bärenwald Arbesbach → `am-bhs-b-streunerkatzen-folge-nicht-geometrisch-modell-abweichung`
 - [=] Teil B · HAK 7 · Handcreme → `am-bhs-b-handcreme-preisfunktion-grenzkosten`
 - [x] Teil B · HUM 7 · Handcreme → `am-bhs-b-handcreme-preisfunktion-grenzkosten`
-- [ ] Teil B · HTL 7 · Nussbaum und Nüsse
-- [ ] Teil B · BAFEP 8 · Wohnungen
-- [ ] Teil B · HAK 8 · Neuwagen
-- [ ] Teil B · HUM 8 · Neuwagen
+- [x] Teil B · HTL 7 · Nussbaum und Nüsse → `am-bhs-b-nuesse-packungsmasse-normalverteilung-symmetrie-stichprobenumfang`
+- [x] Teil B · BAFEP 8 · Wohnungen → `am-bhs-b-wohnungswert-quadratische-regression-prognose`
+- [x] Teil B · HAK 8 · Neuwagen → `am-bhs-b-neuwagen-zinssaetze-laufzeit-quartalsraten-hochzahlen-zahlungsplan-monatszins`
+- [=] Teil B · HUM 8 · Neuwagen → `am-bhs-b-neuwagen-zinssaetze-laufzeit-quartalsraten-hochzahlen-zahlungsplan-monatszins`
 - [ ] Teil B · HTL 8 · Spargel
 - [x] Teil B · HTL 8 · Backofen → `am-bhs-b-backofen-kerntemperatur-abkuehlung-dgl`
 - [ ] Teil B · BAFEP 9 · Vektorrennen
