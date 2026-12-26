@@ -1,0 +1,789 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-rasenmaehroboter-bewegungsphasen-weg-kosten-grenzkosten
+version: 1
+status: review
+title: 'Rasenmähroboter: Bewegungsphasen, zurückgelegter Weg und Eigenschaften von Kosten- und Grenzkostenfunktion'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt1
+  - teil b
+  - bewegung
+  - beschleunigung
+  - integral
+  - kostenfunktion
+  - grenzkosten
+topics:
+  - Kosten- und Preistheorie
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Integralrechnung
+  - Bewegungsaufgaben
+parameters:
+  o:
+    pick:
+      - {
+          'a': '0{,}25',
+          't1': '3',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}75$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}75$ (konstant)",
+          'b1D': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $27{,}75$ m',
+          'b2B': 'rund $9{,}25$ m',
+          'b2C': 'rund $1{,}12$ m',
+          'b2D': 'rund $28{,}88$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '2',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}6$ (konstant)",
+          'b1C': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $13{,}8$ m',
+          'b2B': 'rund $14{,}4$ m',
+          'b2C': 'rund $6{,}9$ m',
+          'b2D': 'rund $0{,}6$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}25',
+          't1': '4',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 1$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 1$ (konstant)",
+          'b1D': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $41$ m',
+          'b2B': 'rund $10{,}25$ m',
+          'b2C': 'rund $45$ m',
+          'b2D': 'rund $43$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '4',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 1{,}2$ (konstant, $\\neq 0$)",
+          'b1B': 'Phase 1: $v(t) = 0{,}3$ (konstant); Phase 2: $v(t) = 0$',
+          'b1C': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 1{,}2$ (konstant)",
+          'b2A': 'rund $49{,}2$ m',
+          'b2B': 'rund $54$ m',
+          'b2C': 'rund $51{,}6$ m',
+          'b2D': 'rund $2{,}4$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '2',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}3$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $18{,}6$ m',
+          'b2B': 'rund $19{,}2$ m',
+          'b2C': 'rund $19{,}8$ m',
+          'b2D': 'rund $0{,}6$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '2',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}4$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}4$ (konstant)",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $17{,}2$ m',
+          'b2B': 'rund $18$ m',
+          'b2C': 'rund $8{,}6$ m',
+          'b2D': 'rund $17{,}6$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}25',
+          't1': '2',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}5$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}25$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $21{,}5$ m',
+          'b2B': 'rund $10{,}75$ m',
+          'b2C': 'rund $0{,}5$ m',
+          'b2D': 'rund $22$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '3',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}6$ (konstant)",
+          'b2A': 'rund $13{,}2$ m',
+          'b2B': 'rund $0{,}9$ m',
+          'b2C': 'rund $15$ m',
+          'b2D': 'rund $14{,}1$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '2',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}4$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}4$ (konstant)",
+          'b1C': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $15{,}2$ m',
+          'b2B': 'rund $7{,}6$ m',
+          'b2C': 'rund $15{,}6$ m',
+          'b2D': 'rund $0{,}4$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '3',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}3$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}3$ (konstant)",
+          'b1D': 'Phase 1: $v(t) = 0{,}1$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $9$ m',
+          'b2B': 'rund $9{,}45$ m',
+          'b2C': 'rund $3$ m',
+          'b2D': 'rund $9{,}9$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}25',
+          't1': '2',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}5$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}25$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $19$ m',
+          'b2B': 'rund $0{,}5$ m',
+          'b2C': 'rund $19{,}5$ m',
+          'b2D': 'rund $20$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}15',
+          't1': '3',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}45$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}075 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}075 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}45$ (konstant)",
+          'b1D': 'Phase 1: $v(t) = 0{,}15$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $16{,}65$ m',
+          'b2B': 'rund $0{,}67$ m',
+          'b2C': 'rund $17{,}32$ m',
+          'b2D': 'rund $5{,}55$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '1{,}5',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}3$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $11{,}55$ m',
+          'b2B': 'rund $7{,}7$ m',
+          'b2C': 'rund $11{,}78$ m',
+          'b2D': 'rund $12$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}25',
+          't1': '1{,}5',
+          't2': 30,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}375$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}25$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $10{,}69$ m',
+          'b2B': 'rund $11{,}25$ m',
+          'b2C': 'rund $7{,}12$ m',
+          'b2D': 'rund $0{,}28$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '3',
+          't2': 30,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}6$ (konstant)",
+          'b2A': 'rund $16{,}2$ m',
+          'b2B': 'rund $18$ m',
+          'b2C': 'rund $17{,}1$ m',
+          'b2D': 'rund $5{,}4$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '4',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}8$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $32{,}8$ m',
+          'b2B': 'rund $34{,}4$ m',
+          'b2C': 'rund $8{,}2$ m',
+          'b2D': 'rund $36$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '2',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}4$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}4$ (konstant)",
+          'b1D': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $12{,}4$ m',
+          'b2B': 'rund $12{,}8$ m',
+          'b2C': 'rund $13{,}2$ m',
+          'b2D': 'rund $0{,}4$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '3',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}9$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}3$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $27$ m',
+          'b2B': 'rund $28{,}35$ m',
+          'b2C': 'rund $9$ m',
+          'b2D': 'rund $29{,}7$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '3',
+          't2': 30,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}3$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}3$ (konstant)",
+          'b1C': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $8{,}1$ m',
+          'b2B': 'rund $0{,}45$ m',
+          'b2C': 'rund $9$ m',
+          'b2D': 'rund $8{,}55$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '3',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}6$ (konstant)",
+          'b1D': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $25{,}2$ m',
+          'b2B': 'rund $8{,}4$ m',
+          'b2C': 'rund $27$ m',
+          'b2D': 'rund $26{,}1$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '2',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}4$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $9{,}2$ m',
+          'b2B': 'rund $4{,}6$ m',
+          'b2C': 'rund $10$ m',
+          'b2D': 'rund $0{,}4$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}15',
+          't1': '3',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}45$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}075 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}15$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $18{,}9$ m',
+          'b2B': 'rund $19{,}57$ m',
+          'b2C': 'rund $6{,}3$ m',
+          'b2D': 'rund $0{,}67$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '4',
+          't2': 30,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}4$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}4$ (konstant)",
+          'b1C': 'Phase 1: $v(t) = 0{,}1$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $10{,}4$ m',
+          'b2B': 'rund $12$ m',
+          'b2C': 'rund $11{,}2$ m',
+          'b2D': 'rund $0{,}8$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '4',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}8$ (konstant, $\\neq 0$)",
+          'b1B': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}8$ (konstant)",
+          'b1D': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $16{,}8$ m',
+          'b2B': 'rund $1{,}6$ m',
+          'b2C': 'rund $4{,}2$ m',
+          'b2D': 'rund $20$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}25',
+          't1': '4',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 1$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}25$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $21$ m',
+          'b2B': 'rund $5{,}25$ m',
+          'b2C': 'rund $25$ m',
+          'b2D': 'rund $2$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '1{,}5',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}45$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}3$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $17{,}32$ m',
+          'b2B': 'rund $0{,}34$ m',
+          'b2C': 'rund $18$ m',
+          'b2D': 'rund $17{,}66$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '1{,}5',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}45$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}45$ (konstant)",
+          'b1D': 'Phase 1: $v(t) = 0{,}3$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $14{,}17$ m',
+          'b2B': 'rund $14{,}85$ m',
+          'b2C': 'rund $9{,}45$ m',
+          'b2D': 'rund $14{,}51$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '3',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}6$ (konstant)",
+          'b2A': 'rund $18$ m',
+          'b2B': 'rund $6$ m',
+          'b2C': 'rund $0{,}9$ m',
+          'b2D': 'rund $18{,}9$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}25',
+          't1': '1{,}5',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}375$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}125 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}25 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}25$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $11{,}81$ m',
+          'b2B': 'rund $12{,}38$ m',
+          'b2C': 'rund $7{,}88$ m',
+          'b2D': 'rund $0{,}28$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '1{,}5',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}3$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $7{,}05$ m',
+          'b2B': 'rund $4{,}7$ m',
+          'b2C': 'rund $7{,}28$ m',
+          'b2D': 'rund $0{,}23$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '1{,}5',
+          't2': 40,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}15$ (konstant, $\\neq 0$)",
+          'b1B': 'Phase 1: $v(t) = 0{,}1$ (konstant); Phase 2: $v(t) = 0$',
+          'b1C': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}15$ (konstant)",
+          'b1D': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $5{,}78$ m',
+          'b2B': 'rund $5{,}89$ m',
+          'b2C': 'rund $0{,}11$ m',
+          'b2D': 'rund $3{,}85$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1C': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '1{,}5',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}3$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}3$ (konstant)",
+          'b1D': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $13{,}05$ m',
+          'b2B': 'rund $8{,}7$ m',
+          'b2C': 'rund $0{,}23$ m',
+          'b2D': 'rund $13{,}28$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+        }
+      - {
+          'a': '0{,}2',
+          't1': '4',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}8$ (konstant, $\\neq 0$)",
+          'b1B': 'Phase 1: $v(t) = 0{,}2$ (konstant); Phase 2: $v(t) = 0$',
+          'b1C': "Phase 1: $v(t) = 0{,}2 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}8$ (konstant)",
+          'b2A': 'rund $23{,}2$ m',
+          'b2B': 'rund $26{,}4$ m',
+          'b2C': 'rund $1{,}6$ m',
+          'b2D': 'rund $5{,}8$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '3',
+          't2': 30,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}9$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}9$ (konstant)",
+          'b2A': 'rund $24{,}3$ m',
+          'b2B': 'rund $8{,}1$ m',
+          'b2C': 'rund $27$ m',
+          'b2D': 'rund $1{,}35$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '4',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}4$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': 'Phase 1: $v(t) = 0{,}1$ (konstant); Phase 2: $v(t) = 0$',
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $8{,}4$ m',
+          'b2B': 'rund $9{,}2$ m',
+          'b2C': 'rund $10$ m',
+          'b2D': 'rund $2{,}1$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}15',
+          't1': '4',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}6$ (konstant, $\\neq 0$)",
+          'b1B': 'Phase 1: $v(t) = 0{,}15$ (konstant); Phase 2: $v(t) = 0$',
+          'b1C': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}075 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $12{,}6$ m',
+          'b2B': 'rund $1{,}2$ m',
+          'b2C': 'rund $3{,}15$ m',
+          'b2D': 'rund $13{,}8$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K$ verläuft durch den Ursprung; der Graph von $K'$ ist eine nach oben offene Parabel.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '1{,}5',
+          't2': 45,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}15$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}15$ (konstant)",
+          'b2A': 'rund $6{,}53$ m',
+          'b2B': 'rund $6{,}75$ m',
+          'b2C': 'rund $0{,}11$ m',
+          'b2D': 'rund $6{,}64$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+        }
+      - {
+          'a': '0{,}1',
+          't1': '2',
+          't2': 25,
+          'b1A': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}2$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}05 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0{,}2$ (konstant)",
+          'b1D': "Phase 1: $v(t) = 0{,}1 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $4{,}6$ m',
+          'b2B': 'rund $2{,}3$ m',
+          'b2C': 'rund $5$ m',
+          'b2D': 'rund $4{,}8$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+      - {
+          'a': '0{,}3',
+          't1': '4',
+          't2': 33,
+          'b1A': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 1{,}2$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 1{,}2$ (konstant)",
+          'b1C': "Phase 1: $v(t) = 0{,}3 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1D': "Phase 1: $v(t) = 0{,}15 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b2A': 'rund $34{,}8$ m',
+          'b2B': 'rund $8{,}7$ m',
+          'b2C': 'rund $39{,}6$ m',
+          'b2D': 'rund $2{,}4$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+          'c1D': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+        }
+      - {
+          'a': '0{,}15',
+          't1': '2',
+          't2': 30,
+          'b1A': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0{,}3$ (konstant, $\\neq 0$)",
+          'b1B': "Phase 1: $v(t) = 0{,}15 \\cdot t$ (linear); Phase 2: $v(t) = 0$",
+          'b1C': "Phase 1: $v(t) = 0{,}075 \\cdot t^2$ (quadratisch); Phase 2: $v(t) = 0$",
+          'b1D': 'Phase 1: $v(t) = 0{,}15$ (konstant); Phase 2: $v(t) = 0$',
+          'b2A': 'rund $8{,}4$ m',
+          'b2B': 'rund $9$ m',
+          'b2C': 'rund $0{,}3$ m',
+          'b2D': 'rund $4{,}2$ m',
+          'c1A': "Der Graph von $K$ schneidet die senkrechte Achse im positiven Bereich; der Graph von $K'$ ist eine nach oben offene Parabel, die im betrachteten Bereich nicht unterhalb der $x$-Achse verläuft.",
+          'c1B': "Der Graph von $K'$ ist eine nach unten offene Parabel, weil $K$ streng monoton steigt.",
+          'c1C': "Der Graph von $K'$ schneidet die $x$-Achse zweimal, weil $K$ eine Wendestelle hat.",
+          'c1D': "Der Graph von $K'$ ist eine steigende Gerade, weil $K$ eine Polynomfunktion 3. Grades ist.",
+        }
+context: |-
+  Für die ersten zwei Bewegungsphasen eines Rasenmähroboters gilt: Phase 1 ($0 \leq t < [[o.t1]]$): Beschleunigung $[[o.a]]$ m/s²; Phase 2 ($[[o.t1]] \leq t < [[o.t2]]$): Beschleunigung $0$ ($t$ in s). Zur Zeit $t = 0$ beträgt die Geschwindigkeit $0$ m/s.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 4.5
+      - A4 4.7
+    prompt: |-
+      Durch welche Funktionen wird die Geschwindigkeit in den beiden Phasen beschrieben?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Geschwindigkeit = Stammfunktion der Beschleunigung'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HTL 4.5
+      - A4 4.7
+    prompt: |-
+      Wie lang ist der Weg, den der Roboter in Phase 2 zurücklegt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Konstante Geschwindigkeit $v([[o.t1]])$ mal Dauer'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 4.4
+      - A4 4.4
+    prompt: |-
+      Die Kostenfunktion $K(x) = a x^3 + b x^2 + c x + d$ mit $a > 0$, $d > 0$ ist streng monoton steigend. Welche Aussage über $K$ und die Grenzkostenfunktion $K'$ trifft zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - "$K'$ ist eine quadratische Funktion"
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2022, Aufgabe 8 „Rasenmähroboter“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

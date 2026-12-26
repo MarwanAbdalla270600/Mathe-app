@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 131, grafikgebunden 38, im-srdp-pool 386, offen 147, übernommen 1051
+**Gesamt:** 1753 Einträge – dublette 131, grafikgebunden 38, im-srdp-pool 387, offen 144, übernommen 1053
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 248        | 78       | 11           | 147   |
+| BHS    | B    | 485    | 250        | 78       | 12           | 144   |
 
 ## BHS – Herbsttermin 2026
 
@@ -325,9 +325,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 7 · Sedimente → `am-bhs-b-sedimente-sinkgeschwindigkeit-dgl-gleichgewicht-loesung`
 - [s] Teil B · BAFEP 8 · Kinderrätsel (a und b im SRDP-Pool; c nur ein kurzes Gleichungssystem)
 - [x] Teil B · HAK 8 · Seminarprüfungen → `am-bhs-b-seminarpruefungen-gozinto-bedarfsvektor-vorbereitungszeit-matrixformate`
-- [ ] Teil B · HUM 8 · Sonnencreme
-- [ ] Teil B · HTL 8 · Rasenmähroboter
-- [ ] Teil B · HTL 8 · Landung eines Flugzeugs
+- [s] Teil B · HUM 8 · Sonnencreme (a im SRDP-Pool; b nur mit Abbildungen der Lösungsbereiche lösbar)
+- [x] Teil B · HTL 8 · Rasenmähroboter → `am-bhs-b-rasenmaehroboter-bewegungsphasen-weg-kosten-grenzkosten`
+- [x] Teil B · HTL 8 · Landung eines Flugzeugs → `am-bhs-b-rollwiderstand-prozentuelle-zunahme-residuum`
 
 ## BHS – Wintertermin 2021
 
