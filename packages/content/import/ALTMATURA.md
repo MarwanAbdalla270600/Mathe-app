@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 102, grafikgebunden 39, im-srdp-pool 377, offen 266, übernommen 969
+**Gesamt:** 1753 Einträge – dublette 102, grafikgebunden 39, im-srdp-pool 378, offen 263, übernommen 971
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 166        | 49       | 2            | 266   |
+| BHS    | B    | 485    | 168        | 49       | 3            | 263   |
 
 ## BHS – Herbsttermin 2026
 
@@ -642,7 +642,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · BAFEP 7 · Wohnungen
 - [x] Teil B · HAK 7 · Wohnungen → `am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel`
 - [ ] Teil B · HUM 7 · Wohnungen
-- [ ] Teil B · HTL 7 · Servomotor
+- [s] Teil B · HTL 7 · Servomotor (a im SRDP-Pool (srdp-bhs-a-servomotor-gedaempfte-schwingung); b nur am v-t-Diagramm lösbar (grafikgebunden))
 - [=] Teil B · BAFEP 8 · Rolltreppen → `am-bhs-b-rolltreppen-parabel-knickfrei`
 - [=] Teil B · HAK 8 · Grenzkosten und Grenzerlös → `am-bhs-b-grenzkosten-grenzerloes-flaeche`
 - [x] Teil B · HUM 8 · Grenzkosten und Grenzerlös → `am-bhs-b-grenzkosten-grenzerloes-flaeche`
@@ -652,10 +652,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 9 · Pensionsvorsorge → `am-bhs-b-pensionsvorsorge-rente-zinssatz`
 - [=] Teil B · HUM 9 · Buntes Spielzeug → `am-bhs-b-buntes-spielzeug-unabhaengige-ereignisse-median-mittelwert`
 - [x] Teil B · HTL 9 · Sport und Gesundheit → `am-bhs-b-sport-gesundheit-golf-slackline`
-- [ ] Teil B · BAFEP 10 · Deiche an der Nordseeküste
+- [x] Teil B · BAFEP 10 · Deiche an der Nordseeküste → `am-bhs-b-deiche-trapez-querschnitt-boeschungswinkel-mengen`
 - [x] Teil B · HUM 10 · Pensionsvorsorge → `am-bhs-b-pensionsvorsorge-rente-zinssatz`
 - [x] Teil B · HTL 10 · Rolltreppen → `am-bhs-b-rolltreppen-parabel-knickfrei`
-- [ ] Teil B · HTL 10 · Ebbe und Flut
+- [x] Teil B · HTL 10 · Ebbe und Flut → `am-bhs-b-ebbe-flut-hafenbecken-cosinus-interpretation-ableitung`
 
 ## BHS – Haupttermin 2017
 
