@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 94, grafikgebunden 31, im-srdp-pool 349, offen 537, übernommen 742
+**Gesamt:** 1753 Einträge – dublette 94, grafikgebunden 38, im-srdp-pool 353, offen 513, übernommen 755
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 484        | 53       | 323          | 24    |
+| AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1955,30 +1955,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2014
 
-- [ ] Teil 1 · T1 1 · Positive rationale Zahlen
-- [ ] Teil 1 · T1 2 · Punktladungen
-- [ ] Teil 1 · T1 3 · Quadratische Gleichung
-- [ ] Teil 1 · T1 4 · Vektorkonstruktion
-- [ ] Teil 1 · T1 5 · Parallele Geraden
-- [ ] Teil 1 · T1 6 · Defi nition der Winkelfunktionen
-- [ ] Teil 1 · T1 7 · Zerfallsprozess
-- [ ] Teil 1 · T1 8 · Steigung einer linearen Funktion
-- [ ] Teil 1 · T1 9 · Gleichung einer quadratischen Funktion
-- [ ] Teil 1 · T1 10 · Wachstum
-- [ ] Teil 1 · T1 11 · Exponentialfunktion
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · Prozente
-- [ ] Teil 1 · T1 14 · Ableitungswerte ordnen
-- [ ] Teil 1 · T1 15 · Nikotin
-- [ ] Teil 1 · T1 16 · Eigenschaften einer Funktion
-- [ ] Teil 1 · T1 17 · Schnitt zweier Funktionen
-- [ ] Teil 1 · T1 18 · Pflanzenwachstum
-- [ ] Teil 1 · T1 19 · Schulstatistik
-- [ ] Teil 1 · T1 20 · Boxplot-Analyse
-- [ ] Teil 1 · T1 21 · Arithmetisches Mittel
-- [ ] Teil 1 · T1 22 · Hausübungskontrolle
-- [ ] Teil 1 · T1 23 · Diskrete Zufallsvariable
-- [ ] Teil 1 · T1 24 · Multiple-Choice-Antwort
+- [x] Teil 1 · T1 1 · Positive rationale Zahlen → `am-ahs1-elemente-einer-zahlenmenge-q-plus-z-r-erkennen`
+- [x] Teil 1 · T1 2 · Punktladungen → `am-ahs1-formel-faktor-bei-veraenderung-mehrerer-groessen`
+- [x] Teil 1 · T1 3 · Quadratische Gleichung → `am-ahs1-diskriminante-loesungsanzahl-lueckentext`
+- [g] Teil 1 · T1 4 · Vektorkonstruktion (Pfeil für a − b in eine Abbildung mit nur grafisch gegebenen Vektoren zeichnen)
+- [x] Teil 1 · T1 5 · Parallele Geraden → `am-ahs1-parallelitaet-gerade-funktion-und-parameterform-begruenden`
+- [x] Teil 1 · T1 6 · Defi nition der Winkelfunktionen → `am-ahs1-winkelfunktionen-im-rechtwinkeligen-dreieck-mit-beschriftung`
+- [x] Teil 1 · T1 7 · Zerfallsprozess → `am-ahs1-halbwertszeit-aus-zwei-messwerten-aussagen`
+- [s] Teil 1 · T1 8 · Steigung einer linearen Funktion (srdp-fa-steigung-einer-linearen-funktion-darstellungen)
+- [s] Teil 1 · T1 9 · Gleichung einer quadratischen Funktion (srdp-fa-parameter-aus-graph)
+- [x] Teil 1 · T1 10 · Wachstum → `am-ahs1-exponentielles-wachstum-werte-aus-tabelle-fortsetzen`
+- [x] Teil 1 · T1 11 · Exponentialfunktion → `am-ahs1-exponentialfunktion-funktionalgleichungen-pruefen`
+- [g] Teil 1 · T1 12 · Sinusfunktion (Parameteränderung aus zwei nur grafisch gegebenen Sinusgraphen ablesen)
+- [x] Teil 1 · T1 13 · Prozente → `am-ahs1-prozentaussagen-relative-aenderung-beurteilen`
+- [g] Teil 1 · T1 14 · Ableitungswerte ordnen (Ableitungswerte aus einem nur grafisch gegebenen Polynomgraphen ordnen)
+- [x] Teil 1 · T1 15 · Nikotin → `am-ahs1-differenzengleichung-zufuhr-und-abbau-deuten`
+- [x] Teil 1 · T1 16 · Eigenschaften einer Funktion → `am-ahs1-eigenschaften-von-f-aus-linearer-ableitung`
+- [x] Teil 1 · T1 17 · Schnitt zweier Funktionen → `am-ahs1-differenz-zweier-integrale-flaeche-beschreiben`
+- [g] Teil 1 · T1 18 · Pflanzenwachstum (Gesamtwachstum als Fläche unter einem nur grafisch gegebenen Geschwindigkeitsgraphen)
+- [g] Teil 1 · T1 19 · Schulstatistik (Aussagen über ein reales Balkendiagramm der Schulstatistik 2009/10)
+- [g] Teil 1 · T1 20 · Boxplot-Analyse (Aussagen über zwei nur grafisch gegebene Boxplots (Schulweg))
+- [s] Teil 1 · T1 21 · Arithmetisches Mittel (srdp-ws-arithmetisches-mittel-erweiterte-liste)
+- [x] Teil 1 · T1 22 · Hausübungskontrolle → `am-ahs1-zufallsauswahl-ohne-zuruecklegen-zwei-gruppen`
+- [g] Teil 1 · T1 23 · Diskrete Zufallsvariable (Schraffierte Fläche nur in der Abbildung einer diskreten Verteilung gegeben)
+- [s] Teil 1 · T1 24 · Multiple-Choice-Antwort (srdp-ws-multiple-choice-mindestens-k-richtig)
 - [x] Teil 2 · T2 1 · Hallenbad → `am-ahs2-hallenbad-besucherstatistik`
 - [x] Teil 2 · T2 2 · Zustandsgleichung idealer Gase → `am-ahs2-zustandsgleichung-ideales-gas`
 - [x] Teil 2 · T2 3 · Chemische Reaktionsgeschwindigkeit → `am-ahs2-chemische-reaktionsgeschwindigkeit`
