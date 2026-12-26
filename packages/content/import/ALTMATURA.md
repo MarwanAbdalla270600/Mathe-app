@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 47, grafikgebunden 7, im-srdp-pool 295, offen 801, übernommen 603
+**Gesamt:** 1753 Einträge – dublette 50, grafikgebunden 7, im-srdp-pool 300, offen 777, übernommen 619
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 345        | 6        | 269          | 288   |
+| AHS    | 1    | 912    | 361        | 9        | 274          | 264   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1612,30 +1612,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2017
 
-- [ ] Teil 1 · T1 1 · Anzahl der Personen in einem Autobus
-- [ ] Teil 1 · T1 2 · Fahrzeit von Zügen
-- [ ] Teil 1 · T1 3 · Lösungen einer quadratischen Gleichung
-- [ ] Teil 1 · T1 4 · Orthogonale Vektoren
-- [ ] Teil 1 · T1 5 · Gefälle einer Regenrinne
-- [ ] Teil 1 · T1 6 · Winkel im Einheitskreis
-- [ ] Teil 1 · T1 7 · Stefan-Boltzmann-Gesetz
-- [ ] Teil 1 · T1 8 · Schnittpunkte
-- [ ] Teil 1 · T1 9 · Steigung einer linearen Funktion
-- [ ] Teil 1 · T1 10 · Änderungsprozess
-- [ ] Teil 1 · T1 11 · Halbwertszeiten
-- [ ] Teil 1 · T1 12 · Parameter einer Sinusfunktion
-- [ ] Teil 1 · T1 13 · Radioaktiver Zerfall
-- [ ] Teil 1 · T1 14 · Ableitung
-- [ ] Teil 1 · T1 15 · Flächeninhalt
-- [ ] Teil 1 · T1 16 · Wendestelle
-- [ ] Teil 1 · T1 17 · Bestimmtes Integral
-- [ ] Teil 1 · T1 18 · Schadstoffausstoß
-- [ ] Teil 1 · T1 19 · Statistische Darstellungen
-- [ ] Teil 1 · T1 20 · Arithmetisches Mittel
-- [ ] Teil 1 · T1 21 · Prüfung
-- [ ] Teil 1 · T1 22 · Wahrscheinlichkeit
-- [ ] Teil 1 · T1 23 · Rosenstöcke
-- [ ] Teil 1 · T1 24 · Sicherheit eines Konfidenzintervalls
+- [x] Teil 1 · T1 1 · Anzahl der Personen in einem Autobus → `am-ahs1-autobus-passagiere-lenker-gleichung-aufstellen`
+- [x] Teil 1 · T1 2 · Fahrzeit von Zügen → `am-ahs1-zwei-zuege-begegnung-fahrzeit-gleichung`
+- [=] Teil 1 · T1 3 · Lösungen einer quadratischen Gleichung (am-ahs1-quadratische-gleichung-loesungsanzahl-aus-vorzeichen)
+- [x] Teil 1 · T1 4 · Orthogonale Vektoren → `am-ahs1-differenzvektor-normal-parameter-berechnen`
+- [x] Teil 1 · T1 5 · Gefälle einer Regenrinne → `am-ahs1-neigung-hoehenunterschied-laenge-winkel-formel`
+- [=] Teil 1 · T1 6 · Winkel im Einheitskreis (am-ahs1-einheitskreis-winkel-aus-sinus-cosinus-beziehung)
+- [x] Teil 1 · T1 7 · Stefan-Boltzmann-Gesetz → `am-ahs1-formel-funktion-einer-groesse-funktionstyp-erkennen`
+- [s] Teil 1 · T1 8 · Schnittpunkte (srdp-ag-schnittpunkte-quadratische-gleichung)
+- [x] Teil 1 · T1 9 · Steigung einer linearen Funktion → `am-ahs1-steigung-aus-zwei-allgemeinen-punkten`
+- [x] Teil 1 · T1 10 · Änderungsprozess → `am-ahs1-exponentialgleichung-aenderungsprozess-zuordnen`
+- [x] Teil 1 · T1 11 · Halbwertszeiten → `am-ahs1-zerfallsdaten-halbwertszeit-zuordnen`
+- [s] Teil 1 · T1 12 · Parameter einer Sinusfunktion (srdp-fa-sinusfunktion-parameter-aus-nullstellen)
+- [x] Teil 1 · T1 13 · Radioaktiver Zerfall → `am-ahs1-ausdruck-fuer-aenderungsmass-auswaehlen-menge`
+- [x] Teil 1 · T1 14 · Ableitung → `am-ahs1-funktion-mit-ableitungsbeziehung-auswaehlen`
+- [x] Teil 1 · T1 15 · Flächeninhalt → `am-ahs1-flaecheninhalt-aus-stammfunktionswerten-vorzeichen`
+- [x] Teil 1 · T1 16 · Wendestelle → `am-ahs1-wendestelle-aus-ableitungsfunktion-pruefen`
+- [s] Teil 1 · T1 17 · Bestimmtes Integral (srdp-an-vorzeichen-bestimmter-integrale)
+- [x] Teil 1 · T1 18 · Schadstoffausstoß → `am-ahs1-integral-momentanrate-gesamtmenge-deuten`
+- [x] Teil 1 · T1 19 · Statistische Darstellungen → `am-ahs1-staengel-blatt-diagramm-boxplot-kennzahlen`
+- [s] Teil 1 · T1 20 · Arithmetisches Mittel (srdp-ws-arithmetisches-mittel-werte-entfernen)
+- [x] Teil 1 · T1 21 · Prüfung → `am-ahs1-baumdiagramm-summenterm-deuten-pruefung`
+- [x] Teil 1 · T1 22 · Wahrscheinlichkeit → `am-ahs1-gegenwahrscheinlichkeit-aus-einzelwahrscheinlichkeiten`
+- [s] Teil 1 · T1 23 · Rosenstöcke (srdp-ws-rosenstoecke-wahrscheinlichkeiten-vergleichen)
+- [=] Teil 1 · T1 24 · Sicherheit eines Konfidenzintervalls (am-ahs1-konfidenzniveau-aus-intervall-ermitteln)
 - [x] Teil 2 · T2 1 · Funktion → `am-ahs2-quadratische-funktion-tangente-nullstelle`
 - [x] Teil 2 · T2 2 · Ansteigende Straße → `am-ahs2-ansteigende-strasse`
 - [x] Teil 2 · T2 3 · Human Development Index → `am-ahs2-human-development-index`
