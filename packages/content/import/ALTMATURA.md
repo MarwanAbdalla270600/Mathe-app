@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 129, grafikgebunden 38, im-srdp-pool 383, offen 161, übernommen 1042
+**Gesamt:** 1753 Einträge – dublette 130, grafikgebunden 38, im-srdp-pool 385, offen 155, übernommen 1045
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 239        | 76       | 8            | 161   |
+| BHS    | B    | 485    | 242        | 77       | 10           | 155   |
 
 ## BHS – Herbsttermin 2026
 
@@ -345,12 +345,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 7 · Farben und Lacke → `am-bhs-b-farben-lacke-kosten-gewinngrenze-preisfunktion`
 - [x] Teil B · HTL 7 · Seifenkisten → `am-bhs-b-seifenkiste-raddrehzahl-logarithmusfunktion-steigungswinkel`
 - [x] Teil B · HTL 7 · Sinkgeschwindigkeit von Fässern → `am-bhs-b-faesser-sinkgeschwindigkeit-dgl-aufstellen-inhomogen-loesen`
-- [ ] Teil B · BAFEP 8 · Zebraschnecken
-- [ ] Teil B · HAK 8 · Thermometer
-- [ ] Teil B · HUM 8 · Thermometer
-- [ ] Teil B · HTL 8 · Zebraschnecken
-- [ ] Teil B · HTL 8 · Grundstücke und Gebäude
-- [ ] Teil B · BAFEP 9 · Gesundheitsberichte
+- [s] Teil B · BAFEP 8 · Zebraschnecken (a im SRDP-Pool; b nur mit Skizze (Zuordnung der Seitenlängen) lösbar)
+- [x] Teil B · HAK 8 · Thermometer → `am-bhs-b-thermometer-beschraenktes-modell-deuten-piepton-aenderungsrate`
+- [=] Teil B · HUM 8 · Thermometer → `am-bhs-b-thermometer-beschraenktes-modell-deuten-piepton-aenderungsrate`
+- [s] Teil B · HTL 8 · Zebraschnecken (a im SRDP-Pool; b nur mit Skizze (Zuordnung der Seitenlängen) lösbar)
+- [x] Teil B · HTL 8 · Grundstücke und Gebäude → `am-bhs-b-windmuehle-hoehe-fluegelspitze-sinusfunktion-parameter`
+- [x] Teil B · BAFEP 9 · Gesundheitsberichte → `am-bhs-b-gesundheitsberichte-kreisdiagramm-anteile-anzahl`
 
 ## BHS – Herbsttermin 2021
 

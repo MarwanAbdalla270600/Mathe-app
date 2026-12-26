@@ -1,0 +1,649 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-thermometer-beschraenktes-modell-deuten-piepton-aenderungsrate
+version: 1
+status: review
+title: 'Thermometer: Grenzwert deuten und Zeitpunkt aus der Änderungsrate bestimmen'
+format: BHS_TEIL_B
+schoolTypes:
+  - HAK
+  - HUM
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 10
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt3
+  - teil b
+  - beschraenktes-wachstum
+  - exponentialfunktion
+  - ableitung
+  - logarithmus
+topics:
+  - Potenzen und Logarithmen
+  - Potenzfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Beschränktes und logistisches Wachstum
+  - Differentialrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'c': '36{,}5',
+          'd': '5',
+          'q': '0{,}758',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a1C': 'Das Thermometer zeigt zu Beginn 36,5 °C an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $17{,}8$ s',
+          'a2B': 'nach rund $16{,}6$ s',
+          'a2C': 'nach rund $21{,}4$ s',
+          'a2D': 'nach rund $22{,}4$ s',
+        }
+      - {
+          'c': '37',
+          'd': '4{,}5',
+          'q': '0{,}758',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $14{,}9$ s',
+          'a2B': 'nach rund $18{,}5$ s',
+          'a2C': 'nach rund $19{,}5$ s',
+          'a2D': 'nach rund $26{,}7$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '8',
+          'q': '0{,}7',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 36,5 °C an.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $13{,}9$ s',
+          'a2B': 'nach rund $20{,}4$ s',
+          'a2C': 'nach rund $16{,}8$ s',
+          'a2D': 'nach rund $11$ s',
+        }
+      - {
+          'c': '37',
+          'd': '6',
+          'q': '0{,}82',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 37 °C an.',
+          'a1C': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a2A': 'nach rund $16$ s',
+          'a2B': 'nach rund $24{,}1$ s',
+          'a2C': 'nach rund $21$ s',
+          'a2D': 'nach rund $32{,}4$ s',
+        }
+      - {
+          'c': '37',
+          'd': '5',
+          'q': '0{,}758',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a1C': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $15{,}3$ s',
+          'a2B': 'nach rund $26{,}6$ s',
+          'a2C': 'nach rund $14{,}1$ s',
+          'a2D': 'nach rund $19{,}9$ s',
+        }
+      - {
+          'c': '39',
+          'd': '8',
+          'q': '0{,}82',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 39 °C unter der Wassertemperatur.',
+          'a1D': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $22$ s',
+          'a2B': 'nach rund $27{,}1$ s',
+          'a2C': 'nach rund $19{,}7$ s',
+          'a2D': 'nach rund $37$ s',
+        }
+      - {
+          'c': '38',
+          'd': '6',
+          'q': '0{,}82',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a1C': 'Nach 38 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 38 °C an.',
+          'a2A': 'nach rund $20{,}6$ s',
+          'a2B': 'nach rund $37{,}2$ s',
+          'a2C': 'nach rund $19{,}7$ s',
+          'a2D': 'nach rund $25{,}6$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '6',
+          'q': '0{,}7',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a1C': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $10{,}5$ s',
+          'a2B': 'nach rund $13{,}4$ s',
+          'a2C': 'nach rund $8{,}4$ s',
+          'a2D': 'nach rund $18$ s',
+        }
+      - {
+          'c': '39',
+          'd': '6',
+          'q': '0{,}758',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a1C': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a2A': 'nach rund $16$ s',
+          'a2B': 'nach rund $14{,}1$ s',
+          'a2C': 'nach rund $19{,}6$ s',
+          'a2D': 'nach rund $26{,}7$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '5',
+          'q': '0{,}75',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a1D': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $17{,}3$ s',
+          'a2B': 'nach rund $20{,}7$ s',
+          'a2C': 'nach rund $16$ s',
+          'a2D': 'nach rund $28$ s',
+        }
+      - {
+          'c': '38',
+          'd': '6',
+          'q': '0{,}758',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 38 °C unter der Wassertemperatur.',
+          'a1C': 'Nach 38 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a2A': 'nach rund $18{,}5$ s',
+          'a2B': 'nach rund $16{,}6$ s',
+          'a2C': 'nach rund $22{,}1$ s',
+          'a2D': 'nach rund $29{,}1$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '5',
+          'q': '0{,}82',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a1C': 'Das Thermometer zeigt zu Beginn 36,5 °C an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $15{,}1$ s',
+          'a2B': 'nach rund $32{,}5$ s',
+          'a2C': 'nach rund $20{,}1$ s',
+          'a2D': 'nach rund $23{,}2$ s',
+        }
+      - {
+          'c': '39',
+          'd': '5',
+          'q': '0{,}7',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a1C': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a2A': 'nach rund $14{,}5$ s',
+          'a2B': 'nach rund $17{,}4$ s',
+          'a2C': 'nach rund $22{,}8$ s',
+          'a2D': 'nach rund $17{,}3$ s',
+        }
+      - {
+          'c': '37',
+          'd': '4{,}5',
+          'q': '0{,}758',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1C': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a2A': 'nach rund $17{,}4$ s',
+          'a2B': 'nach rund $29{,}2$ s',
+          'a2C': 'nach rund $21$ s',
+          'a2D': 'nach rund $22$ s',
+        }
+      - {
+          'c': '38',
+          'd': '4{,}5',
+          'q': '0{,}75',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 38 °C unter der Wassertemperatur.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 38 °C an.',
+          'a2A': 'nach rund $11{,}3$ s',
+          'a2B': 'nach rund $15{,}6$ s',
+          'a2C': 'nach rund $14{,}8$ s',
+          'a2D': 'nach rund $10{,}4$ s',
+        }
+      - {
+          'c': '37',
+          'd': '8',
+          'q': '0{,}7',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 37 °C an.',
+          'a2A': 'nach rund $15{,}9$ s',
+          'a2B': 'nach rund $12{,}9$ s',
+          'a2C': 'nach rund $22{,}4$ s',
+          'a2D': 'nach rund $18{,}7$ s',
+        }
+      - {
+          'c': '39',
+          'd': '6',
+          'q': '0{,}8',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 39 °C unter der Wassertemperatur.',
+          'a1C': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a1D': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $18{,}8$ s',
+          'a2B': 'nach rund $25{,}6$ s',
+          'a2C': 'nach rund $17{,}5$ s',
+          'a2D': 'nach rund $23{,}3$ s',
+        }
+      - {
+          'c': '39',
+          'd': '8',
+          'q': '0{,}8',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a1C': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a2A': 'nach rund $20{,}1$ s',
+          'a2B': 'nach rund $24{,}6$ s',
+          'a2C': 'nach rund $17{,}5$ s',
+          'a2D': 'nach rund $26{,}9$ s',
+        }
+      - {
+          'c': '39',
+          'd': '4{,}5',
+          'q': '0{,}7',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a1C': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a1D': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $14{,}2$ s',
+          'a2B': 'nach rund $17{,}1$ s',
+          'a2C': 'nach rund $12{,}9$ s',
+          'a2D': 'nach rund $22{,}8$ s',
+        }
+      - {
+          'c': '38',
+          'd': '5',
+          'q': '0{,}82',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 38 °C unter der Wassertemperatur.',
+          'a1C': 'Das Thermometer zeigt zu Beginn 38 °C an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a2A': 'nach rund $23{,}2$ s',
+          'a2B': 'nach rund $31{,}3$ s',
+          'a2C': 'nach rund $28{,}2$ s',
+          'a2D': 'nach rund $40{,}8$ s',
+        }
+      - {
+          'c': '38',
+          'd': '5',
+          'q': '0{,}8',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 38 °C an.',
+          'a1C': 'Nach 38 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a2A': 'nach rund $21{,}1$ s',
+          'a2B': 'nach rund $25{,}6$ s',
+          'a2C': 'nach rund $27{,}9$ s',
+          'a2D': 'nach rund $20{,}6$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '8',
+          'q': '0{,}8',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a2A': 'nach rund $23{,}2$ s',
+          'a2B': 'nach rund $27{,}7$ s',
+          'a2C': 'nach rund $20{,}6$ s',
+          'a2D': 'nach rund $35{,}7$ s',
+        }
+      - {
+          'c': '37',
+          'd': '8',
+          'q': '0{,}82',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a2A': 'nach rund $17{,}4$ s',
+          'a2B': 'nach rund $15{,}1$ s',
+          'a2C': 'nach rund $32{,}1$ s',
+          'a2D': 'nach rund $22{,}5$ s',
+        }
+      - {
+          'c': '37',
+          'd': '5',
+          'q': '0{,}758',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a1C': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 37 °C an.',
+          'a2A': 'nach rund $12$ s',
+          'a2B': 'nach rund $16{,}6$ s',
+          'a2C': 'nach rund $23{,}3$ s',
+          'a2D': 'nach rund $15{,}6$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '8',
+          'q': '0{,}8',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 36,5 °C an.',
+          'a1C': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a2A': 'nach rund $16$ s',
+          'a2B': 'nach rund $13{,}4$ s',
+          'a2C': 'nach rund $28{,}4$ s',
+          'a2D': 'nach rund $20{,}5$ s',
+        }
+      - {
+          'c': '37',
+          'd': '6',
+          'q': '0{,}7',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 37 °C an.',
+          'a2A': 'nach rund $13{,}1$ s',
+          'a2B': 'nach rund $15{,}9$ s',
+          'a2C': 'nach rund $11$ s',
+          'a2D': 'nach rund $20{,}6$ s',
+        }
+      - {
+          'c': '37',
+          'd': '4{,}5',
+          'q': '0{,}8',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1C': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 37 °C an.',
+          'a2A': 'nach rund $13{,}4$ s',
+          'a2B': 'nach rund $29$ s',
+          'a2C': 'nach rund $20{,}2$ s',
+          'a2D': 'nach rund $17{,}9$ s',
+        }
+      - {
+          'c': '37',
+          'd': '6',
+          'q': '0{,}8',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 37 °C an.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a1D': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $14{,}7$ s',
+          'a2B': 'nach rund $28{,}8$ s',
+          'a2C': 'nach rund $21{,}5$ s',
+          'a2D': 'nach rund $13{,}4$ s',
+        }
+      - {
+          'c': '39',
+          'd': '6',
+          'q': '0{,}8',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a1C': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a2A': 'nach rund $21{,}9$ s',
+          'a2B': 'nach rund $26{,}4$ s',
+          'a2C': 'nach rund $36{,}3$ s',
+          'a2D': 'nach rund $28{,}7$ s',
+        }
+      - {
+          'c': '37',
+          'd': '5',
+          'q': '0{,}75',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1D': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $17{,}3$ s',
+          'a2B': 'nach rund $21{,}6$ s',
+          'a2C': 'nach rund $28{,}1$ s',
+          'a2D': 'nach rund $20{,}7$ s',
+        }
+      - {
+          'c': '39',
+          'd': '8',
+          'q': '0{,}82',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a1C': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 39 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $17{,}4$ s',
+          'a2B': 'nach rund $15{,}1$ s',
+          'a2C': 'nach rund $25{,}6$ s',
+          'a2D': 'nach rund $32{,}4$ s',
+        }
+      - {
+          'c': '38',
+          'd': '6',
+          'q': '0{,}7',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 38 °C an.',
+          'a1C': 'Nach 38 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a2A': 'nach rund $15$ s',
+          'a2B': 'nach rund $17{,}8$ s',
+          'a2C': 'nach rund $22{,}6$ s',
+          'a2D': 'nach rund $17{,}9$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '4{,}5',
+          'q': '0{,}8',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a1C': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a2A': 'nach rund $13{,}4$ s',
+          'a2B': 'nach rund $29$ s',
+          'a2C': 'nach rund $17{,}9$ s',
+          'a2D': 'nach rund $20{,}2$ s',
+        }
+      - {
+          'c': '38',
+          'd': '4{,}5',
+          'q': '0{,}82',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 38 °C unter der Wassertemperatur.',
+          'a1D': 'Nach 38 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $14{,}5$ s',
+          'a2B': 'nach rund $32{,}8$ s',
+          'a2C': 'nach rund $19{,}6$ s',
+          'a2D': 'nach rund $15{,}1$ s',
+        }
+      - {
+          'c': '37',
+          'd': '5',
+          'q': '0{,}82',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 37 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 37 °C.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 37 °C unter der Wassertemperatur.',
+          'a1D': 'Nach 37 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $19{,}7$ s',
+          'a2B': 'nach rund $37{,}2$ s',
+          'a2C': 'nach rund $24{,}7$ s',
+          'a2D': 'nach rund $27{,}8$ s',
+        }
+      - {
+          'c': '38',
+          'd': '6',
+          'q': '0{,}75',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 38 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 38 °C an.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 38 °C.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 38 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $12{,}3$ s',
+          'a2B': 'nach rund $22{,}5$ s',
+          'a2C': 'nach rund $15{,}8$ s',
+          'a2D': 'nach rund $10{,}4$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '6',
+          'q': '0{,}8',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Das Thermometer zeigt zu Beginn 36,5 °C an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 36,5 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $14{,}7$ s',
+          'a2B': 'nach rund $28{,}7$ s',
+          'a2C': 'nach rund $13{,}4$ s',
+          'a2D': 'nach rund $21{,}5$ s',
+        }
+      - {
+          'c': '39',
+          'd': '6',
+          'q': '0{,}75',
+          'g': '0{,}02',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Die angezeigte Temperatur steigt pro Sekunde um 39 °C.',
+          'a1C': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1D': 'Die Anfangstemperatur des Thermometers liegt 39 °C unter der Wassertemperatur.',
+          'a2A': 'nach rund $15{,}5$ s',
+          'a2B': 'nach rund $13{,}6$ s',
+          'a2C': 'nach rund $19{,}8$ s',
+          'a2D': 'nach rund $19$ s',
+        }
+      - {
+          'c': '39',
+          'd': '4{,}5',
+          'q': '0{,}82',
+          'g': '0{,}05',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 39 °C (Grenzwert der Anzeige).',
+          'a1B': 'Nach 39 s zeigt das Thermometer die Wassertemperatur an.',
+          'a1C': 'Die Anfangstemperatur des Thermometers liegt 39 °C unter der Wassertemperatur.',
+          'a1D': 'Das Thermometer zeigt zu Beginn 39 °C an.',
+          'a2A': 'nach rund $14{,}5$ s',
+          'a2B': 'nach rund $22{,}7$ s',
+          'a2C': 'nach rund $32{,}9$ s',
+          'a2D': 'nach rund $15{,}1$ s',
+        }
+      - {
+          'c': '36{,}5',
+          'd': '4{,}5',
+          'q': '0{,}8',
+          'g': '0{,}01',
+          'a1A': 'Die tatsächliche Wassertemperatur beträgt 36,5 °C (Grenzwert der Anzeige).',
+          'a1B': 'Das Thermometer zeigt zu Beginn 36,5 °C an.',
+          'a1C': 'Die angezeigte Temperatur steigt pro Sekunde um 36,5 °C.',
+          'a1D': 'Nach 36,5 s zeigt das Thermometer die Wassertemperatur an.',
+          'a2A': 'nach rund $20{,}7$ s',
+          'a2B': 'nach rund $27{,}4$ s',
+          'a2C': 'nach rund $25{,}1$ s',
+          'a2D': 'nach rund $20{,}6$ s',
+        }
+context: |-
+  Die von einem digitalen Thermometer angezeigte Temperatur nähert sich der tatsächlichen Wassertemperatur an: $f(t) = [[o.c]] - [[o.d]] \cdot [[o.q]]^t$ ($t$ … Zeit nach Beginn der Messung in s, $f(t)$ in °C).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+      - A3 3.3
+    prompt: |-
+      Wie lässt sich die Zahl $[[o.c]]$ im Sachzusammenhang deuten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$[[o.q]]^t \to 0$ für $t \to \infty$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HAK 3.5
+      - B-HUM 3.5
+      - A4 4.3
+    prompt: |-
+      Sobald die momentane Änderungsrate der angezeigten Temperatur unter $[[o.g]]$ °C/s sinkt, ertönt ein Piepton. Nach wie vielen Sekunden ertönt er?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$f''(t) = -[[o.d]] \cdot \ln([[o.q]]) \cdot [[o.q]]^t$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HAK), Wintertermin 2021, Aufgabe 8 „Thermometer“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
