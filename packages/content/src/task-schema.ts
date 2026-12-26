@@ -129,6 +129,8 @@ const responseSchema = <N extends NumSchema>(num: N) =>
       tolerance: num,
       /** Raster, auf das gesetzte Punkte einrasten (z. B. 0.5); ohne Angabe 0.1 */
       snap: num.optional(),
+      /** Weitere richtige Lösungen (z. B. beide möglichen Normalvektoren); `target` wird als Lösung gezeigt */
+      alternatives: z.array(z.array(z.object({ x: num, y: num })).min(1)).optional(),
       /** Nur `points`: Pfeil von diesem Punkt zum gesetzten Punkt zeichnen (Vektor einzeichnen) */
       from: z.object({ x: num, y: num }).optional(),
     }),

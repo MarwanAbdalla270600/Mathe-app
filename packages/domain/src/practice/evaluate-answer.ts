@@ -159,7 +159,10 @@ export const evaluateAnswer = (
                 ? 'Bitte markiere beide Grenzen des Bereichs.'
                 : `Bitte setze ${spec.target.length} Punkt(e).`,
         });
-      return result(constructionHit(spec, placed) ? 'correct' : 'incorrect', points);
+      const hit = [spec.target, ...(spec.alternatives ?? [])].some((target) =>
+        constructionHit({ ...spec, target }, placed),
+      );
+      return result(hit ? 'correct' : 'incorrect', points);
     }
   }
 };

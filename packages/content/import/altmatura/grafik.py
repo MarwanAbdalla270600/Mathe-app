@@ -105,7 +105,7 @@ class GAlt(Alt):
         super().__init__(*a, **k)
         self.edit = 'gerenderte Abbildungen, Zeichen- bzw. Graphauswahl und wechselnde Zahlen'
 
-    def construct(self, sid, comp, prompt, hint, sol, figs, mode='points', n=1, tol=0.3, snap=0.5, frm=None, mist=None):
+    def construct(self, sid, comp, prompt, hint, sol, figs, mode='points', n=1, tol=0.3, snap=0.5, frm=None, mist=None, alt=False):
         """Zeichenaufgabe: Zielpunkte aus den Feldern {sid}x1/{sid}y1 …; frm = Startpunkt eines Pfeils (Felder oder Zahlen)."""
         cnt = 2 if mode in ('line', 'interval') else n
         r = f'    response:\n      kind: construction\n      mode: {mode}\n      target:\n'
@@ -113,6 +113,9 @@ class GAlt(Alt):
         r += f'      tolerance: {val(tol)}\n      snap: {val(snap)}\n'
         if frm:
             r += f'      from: {{ x: {val(frm[0])}, y: {val(frm[1])} }}\n'
+        if alt:  # eine weitere richtige Lösung aus {sid}ax1/{sid}ay1 …
+            r += '      alternatives:\n        - ' + ''.join(
+                f"{'' if i == 1 else '          '}- {{ x: {val(f'o.{sid}ax{i}')}, y: {val(f'o.{sid}ay{i}')} }}\n" for i in range(1, cnt + 1))
         self._sub(sid, comp, prompt, r, hint, sol, SCC['vector' if frm else mode], mist, figs)
 
     def graphmc(self, sid, comp, prompt, hint, sol, base_figs, xr, yr, desc, ylabel=None, mist=None, label='f'):

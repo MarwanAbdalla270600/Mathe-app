@@ -130,7 +130,7 @@ class Alt:
         quelle = (f"Reifeprüfung {'AHS Mathematik' if e['matura'] == 'AHS' else 'BHS Angewandte Mathematik'}{heft}, "
                   f"{e['terminName']}, Aufgabe {nr} „{e['titel']}“")
         head = (f'# yaml-language-server: $schema={depth}schema/task.schema.json\n'
-                f"id: {sid}\nversion: 1\nstatus: review\ntitle: '{yq(self.title)}'\nformat: {fmt}\nschoolTypes:\n"
+                f"id: {sid}\nversion: {getattr(self, 'version', 1)}\nstatus: review\ntitle: '{yq(self.title)}'\nformat: {fmt}\nschoolTypes:\n"
                 + ''.join(f'  - {s}\n' for s in st)
                 + f'schoolGrade: {self.grade}\ndifficulty: {self.diff}\nestimatedMinutes: {mins}\naids:\n  - FORMELSAMMLUNG\n'
                 + ('  - TASCHENRECHNER\n' if calc else '') + f"technology: {'allowed' if calc else 'none'}\ntags:\n"
@@ -146,8 +146,10 @@ class Alt:
                '  url: https://www.matura.gv.at/srdp/ueberblick\nauthors:\n  - redaktion\nreviewers: []\n')
         out = BASE / d / f'{sid}.yaml'
         out.parent.mkdir(parents=True, exist_ok=True)
-        if out.exists() and '# grafik:' in out.read_text():
-            return sid  # zu einer Zeichenaufgabe umgebaut (srdpgen/b80+)
+        if out.exists() and '# grafik:' in out.read_text() and not getattr(self, 'lock', None):
+            return sid  # zu einer Zeichenaufgabe umgebaut (altmatura/g03) – nicht zurückbauen
+        if getattr(self, 'lock', None):
+            head = head.replace('\nid: ', f'\n# grafik: {self.lock} (alte Generatoren überschreiben diese Datei nicht)\nid: ', 1)
         out.write_text(head + fix_plain(body.rstrip('\n')) + '\n' + lic)
         self.mark(sid)
         return sid

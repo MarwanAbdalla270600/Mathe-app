@@ -199,3 +199,20 @@ describe('evaluateAnswer', () => {
     ).toBe('incorrect');
   });
 });
+
+describe('Konstruktion mit Alternativen', () => {
+  const checker = { check: () => 'invalid' as const };
+  it('akzeptiert jede der angegebenen Lösungen', () => {
+    const spec = {
+      kind: 'construction',
+      target: [{ x: 1, y: 2 }],
+      alternatives: [[{ x: -1, y: -2 }]],
+      tolerance: 0.3,
+    } as const;
+    const ev = (x: number, y: number) =>
+      evaluateAnswer(spec, { kind: 'construction', points: [{ x, y }] }, 1, [], checker).status;
+    expect(ev(1, 2)).toBe('correct');
+    expect(ev(-1, -2)).toBe('correct');
+    expect(ev(2, 1)).toBe('incorrect');
+  });
+});

@@ -49,6 +49,7 @@ export type ResponseSpec =
       readonly tolerance: number;
       readonly snap?: number | undefined;
       readonly from?: Point | undefined;
+      readonly alternatives?: readonly (readonly Point[])[] | undefined;
     };
 
 export type AnswerInput =

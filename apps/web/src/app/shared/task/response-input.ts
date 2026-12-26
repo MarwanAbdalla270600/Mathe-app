@@ -114,7 +114,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
                 @case ('interval') {
                   @if (intervalText(); as iv) {
                     {{ 'response.markedInterval' | t }}
-                    <span class="tabular-nums whitespace-nowrap">{{ iv }}</span>
+                    <span class="me-2 tabular-nums whitespace-nowrap">{{ iv }}</span>
                   } @else {
                     {{ 'response.placed' | t }} {{ 'response.noPoint' | t }}
                   }
@@ -122,7 +122,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
                 @default {
                   {{ 'response.placed' | t }}
                   @for (p of placedPoints(); track $index) {
-                    <span class="tabular-nums whitespace-nowrap"
+                    <span class="me-2 tabular-nums whitespace-nowrap"
                       >({{ fmt(p.x) }} | {{ fmt(p.y) }})</span
                     >
                   } @empty {
