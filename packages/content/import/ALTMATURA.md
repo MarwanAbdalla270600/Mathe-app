@@ -4,23 +4,23 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 445, übernommen 817
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 439, übernommen 823
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 38         | 0        | 0            | 163   |
+| BHS    | A    | 201    | 44         | 0        | 0            | 157   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gartenzäune
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gartenzäune → `am-bhs-a-gartenzaeune-scheitelpunkt-gleichungssystem-flaechenformel`
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Bremsen
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · ChatGPT
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · ChatGPT → `am-bhs-a-chatgpt-gleitkomma-prozent-exponentialfunktion-eigenschaften`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Neugeborene
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Spielfiguren
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bologna
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bologna → `am-bhs-a-bologna-tuerme-summenzeichen-mittelwert-spannweite`
 - [x] Teil B · BAFEP 7 · Billard → `am-bhs-b-billard-vektoren-winkel-reflexion`
 - [=] Teil B · HAK 7 · Sparbücher → `am-bhs-b-sparbuecher-rente-zinssatz-zeitachse`
 - [x] Teil B · HUM 7 · Sparbücher → `am-bhs-b-sparbuecher-rente-zinssatz-zeitachse`
@@ -61,12 +61,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Wintertermin 2025
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Hitzeindex
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Hitzeindex → `am-bhs-a-hitzeindex-lineare-parameter-quadratische-gleichung-median`
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Türen
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Teesalon
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingarten
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingarten → `am-bhs-a-kleingarten-flaeche-trapez-minus-integral`
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Grafikkarte
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Island
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Island → `am-bhs-a-island-kraftsteine-arbeit-kugelradius-lineares-wachstum`
 - [ ] Teil B · BAFEP 7 · Musikschule
 - [ ] Teil B · HAK 7 · Videoplattform
 - [ ] Teil B · HUM 7 · Videoplattform
