@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 383, übernommen 879
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 378, übernommen 884
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 100        | 0        | 0            | 101   |
+| BHS    | A    | 201    | 105        | 0        | 0            | 96    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -541,9 +541,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Treppenlift → `am-bhs-a-treppenlift-schienenlaenge-steigung-kostenvergleich`
 - [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kurvenfahrt → `am-bhs-a-kurvenfahrt-fliehkraft-formel-abhaengigkeit-prozent`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Münzen → `am-bhs-a-muenzen-ziehen-gesamtwert-binomial-mindestanzahl`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Scheunentor
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Scheunentor → `am-bhs-a-scheunentor-bogen-koeffizienten-masse`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Medikamentenabbau → `am-bhs-a-medikamentenabbau-zwei-einnahmen-wirkdauer`
-- [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Statistische Verteilung der Körpermassen von 12-Jährigen
+- [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Statistische Verteilung der Körpermassen von 12-Jährigen → `am-bhs-a-koerpermassen-mittelwert-median-normalverteilung-ueber`
 - [ ] Teil B · BAFEP 7 · Bastelarbeit im Kindergarten
 - [=] Teil B · HAK 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
 - [=] Teil B · HUM 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
@@ -563,10 +563,10 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 ## BHS – Herbsttermin 2018
 
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Pauschalreisen → `am-bhs-a-pauschalreisen-binomial-ueberbuchung-gewinnformel`
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kugelstoßen
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Kugelstoßen → `am-bhs-a-kugelstossen-weltrekord-faustregel-kugeldurchmesser-dichte`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Impfen und Auffrischen → `am-bhs-a-impfen-antikoerper-exponentielle-abnahme-halbwertszeit`
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Eisenbahn
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Stausee
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Eisenbahn → `am-bhs-a-eisenbahn-sanierung-fahrzeit-quadratische-gleichung`
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Stausee → `am-bhs-a-stausee-wasserstand-sperre-dauer-polynom`
 - [=] Teil B · BAFEP 6 · Qualitätstest bei Objektiven (gekürzte BAfEP-Fassung von am-bhs-b-objektive-cosinussatz-normalverteilung (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [=] Teil B · HAK 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
 - [x] Teil B · HUM 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
