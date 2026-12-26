@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 126, grafikgebunden 38, im-srdp-pool 381, offen 183, übernommen 1025
+**Gesamt:** 1753 Einträge – dublette 126, grafikgebunden 38, im-srdp-pool 382, offen 178, übernommen 1029
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 222        | 73       | 6            | 183   |
+| BHS    | B    | 485    | 226        | 73       | 7            | 178   |
 
 ## BHS – Herbsttermin 2026
 
@@ -388,11 +388,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 6 · Gewächshäuser → `am-bhs-b-gewaechshaus-parabeln-bogenlaenge`
 - [x] Teil B · HTL 6 · Olympische Sommerspiele 2008 in Peking → `am-bhs-b-kugelstoss-geschwindigkeitsvektor-abwurfwinkel-flugbahn`
 - [x] Teil B · BAFEP 7 · Schlosspark → `am-bhs-b-schlosspark-blumenbeet-cosinussatz-kosten-polynom-4-punkte`
-- [ ] Teil B · HAK 7 · Reisebus
-- [ ] Teil B · HUM 7 · Porzellan
-- [ ] Teil B · HTL 7 · Flughafen
-- [ ] Teil B · BAFEP 8 · Ressourcen
-- [ ] Teil B · HAK 8 · Handyproduktion
+- [x] Teil B · HAK 7 · Reisebus → `am-bhs-b-reisebus-kapitalwert-annuitaet-restbetrag`
+- [s] Teil B · HUM 7 · Porzellan (a im SRDP-Pool; b nur mit Grafik des Lösungsbereichs lösbar)
+- [x] Teil B · HTL 7 · Flughafen → `am-bhs-b-kerosinverbrauch-symmetrisches-intervall-konfidenzintervall`
+- [x] Teil B · BAFEP 8 · Ressourcen → `am-bhs-b-rohstoffverbrauch-pro-kopf-zehnerpotenz-kruemmung`
+- [x] Teil B · HAK 8 · Handyproduktion → `am-bhs-b-handyproduktion-matrizen-bedarf-gozinto-gesamtbedarf`
 - [ ] Teil B · HUM 8 · Öffentlicher Verkehr in Wien
 - [=] Teil B · HTL 8 · Schlosspark → `am-bhs-b-schlosspark-blumenbeet-cosinussatz-kosten-polynom-4-punkte`
 - [ ] Teil B · HTL 8 · Meerwasser und mehr Wasser
