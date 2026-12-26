@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 78, grafikgebunden 18, im-srdp-pool 330, offen 609, übernommen 718
+**Gesamt:** 1753 Einträge – dublette 84, grafikgebunden 21, im-srdp-pool 337, offen 585, übernommen 726
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 460        | 37       | 304          | 96    |
+| AHS    | 1    | 912    | 468        | 43       | 311          | 72    |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1861,30 +1861,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2015
 
-- [ ] Teil 1 · T1 1 · Taschengeld
-- [ ] Teil 1 · T1 2 · Fahrenheit und Celsius
-- [ ] Teil 1 · T1 3 · Gehälter
-- [ ] Teil 1 · T1 4 · Parameterdarstellung einer Geraden
-- [ ] Teil 1 · T1 5 · Vektoren
-- [ ] Teil 1 · T1 6 · Sehwinkel
-- [ ] Teil 1 · T1 7 · Volumen eines Drehkegels
-- [ ] Teil 1 · T1 8 · Lorenz-Kurve
-- [ ] Teil 1 · T1 9 · Den Graphen einer Polynomfunktion skizzieren
-- [ ] Teil 1 · T1 10 · Produktionskosten
-- [ ] Teil 1 · T1 11 · Technetium
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · Preisänderungen
-- [ ] Teil 1 · T1 14 · Mittlere Änderungsrate der Temperatur
-- [ ] Teil 1 · T1 15 · Kredit
-- [ ] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion
-- [ ] Teil 1 · T1 17 · Graph einer Ableitungsfunktion
-- [ ] Teil 1 · T1 18 · Integral einer Funktion f
-- [ ] Teil 1 · T1 19 · Internetplattform
-- [ ] Teil 1 · T1 20 · Nettojahreseinkommen
-- [ ] Teil 1 · T1 21 · Mehrere Wahrscheinlichkeiten
-- [ ] Teil 1 · T1 22 · Elfmeterschießen
-- [ ] Teil 1 · T1 23 · Erwartungswert des Gewinns
-- [ ] Teil 1 · T1 24 · Tennisspiel
+- [x] Teil 1 · T1 1 · Taschengeld → `am-ahs1-terme-gewichteter-durchschnitt-deuten`
+- [x] Teil 1 · T1 2 · Fahrenheit und Celsius → `am-ahs1-fahrenheit-celsius-linearer-zusammenhang`
+- [x] Teil 1 · T1 3 · Gehälter → `am-ahs1-skalarprodukt-mit-einsvektor-im-kontext-deuten`
+- [x] Teil 1 · T1 4 · Parameterdarstellung einer Geraden → `am-ahs1-parameterdarstellung-gerade-durch-zwei-punkte-r3`
+- [=] Teil 1 · T1 5 · Vektoren (am-ahs1-normalvektor-fehlende-koordinate)
+- [x] Teil 1 · T1 6 · Sehwinkel → `am-ahs1-sehwinkel-reale-ausdehnung-formel`
+- [=] Teil 1 · T1 7 · Volumen eines Drehkegels (am-ahs1-formel-funktion-einer-groesse-funktionstyp-erkennen)
+- [g] Teil 1 · T1 8 · Lorenz-Kurve (Aussagen über eine nur grafisch gegebene Lorenz-Kurve)
+- [g] Teil 1 · T1 9 · Den Graphen einer Polynomfunktion skizzieren (Skizze eines Polynomgraphen aus Monotonie- und Extremwerteigenschaften)
+- [s] Teil 1 · T1 10 · Produktionskosten (srdp-fa-kostenfunktion-variable-kosten-fixkosten)
+- [s] Teil 1 · T1 11 · Technetium (srdp-fa-masse-nach-halbwertszeiten)
+- [s] Teil 1 · T1 12 · Sinusfunktion (srdp-fa-sinusfunktion-parameter-aus-nullstellen)
+- [x] Teil 1 · T1 13 · Preisänderungen → `am-ahs1-absolute-und-relative-aenderung-terme-zuordnen`
+- [s] Teil 1 · T1 14 · Mittlere Änderungsrate der Temperatur (srdp-an-experiment-temperatur-mittlere-aenderungsrate)
+- [=] Teil 1 · T1 15 · Kredit (am-ahs1-rekursive-kapitalentwicklung-aussagen)
+- [g] Teil 1 · T1 16 · Zusammenhang zwischen Funktion und Ableitungsfunktion (Vorzeichen der Ableitung aus einem nur grafisch gegebenen Polynomgraphen)
+- [s] Teil 1 · T1 17 · Graph einer Ableitungsfunktion (srdp-an-graph-einer-ableitungsfunktion-aussagen-ueber-f)
+- [x] Teil 1 · T1 18 · Integral einer Funktion f → `am-ahs1-flaecheninhalt-zwischen-graph-und-achse-integralausdruck`
+- [=] Teil 1 · T1 19 · Internetplattform (am-ahs1-zwei-boxplots-kennzahlen-vergleichen)
+- [=] Teil 1 · T1 20 · Nettojahreseinkommen (am-ahs1-gewichtetes-arithmetisches-mittel-aus-gruppenmitteln)
+- [x] Teil 1 · T1 21 · Mehrere Wahrscheinlichkeiten → `am-ahs1-auswahl-ohne-zuruecklegen-wahrscheinlichkeitsterme`
+- [s] Teil 1 · T1 22 · Elfmeterschießen (srdp-ws-binomialkoeffizient-referat)
+- [=] Teil 1 · T1 23 · Erwartungswert des Gewinns (am-ahs1-gluecksspiel-einsatz-aus-erwartungswert)
+- [s] Teil 1 · T1 24 · Tennisspiel (srdp-ws-tennisspiel-wert-deuten)
 - [x] Teil 2 · T2 1 · 200-m-Lauf → `am-ahs2-lauf-weg-zeit-polynom`
 - [x] Teil 2 · T2 2 · Altersbestimmung → `am-ahs2-radiokohlenstoff-altersbestimmung`
 - [x] Teil 2 · T2 3 · Blutgruppen → `am-ahs2-blutgruppen-wahrscheinlichkeiten`
