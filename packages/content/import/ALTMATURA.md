@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 73, grafikgebunden 16, im-srdp-pool 325, offen 633, übernommen 706
+**Gesamt:** 1753 Einträge – dublette 78, grafikgebunden 18, im-srdp-pool 330, offen 609, übernommen 718
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 448        | 32       | 299          | 120   |
+| AHS    | 1    | 912    | 460        | 37       | 304          | 96    |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1830,30 +1830,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2015
 
-- [ ] Teil 1 · T1 1 · Gleichungen
-- [ ] Teil 1 · T1 2 · Gleichungssystem
-- [ ] Teil 1 · T1 3 · Vektoren
-- [ ] Teil 1 · T1 4 · Schnittpunkt einer Geraden mit der x-Achse
-- [ ] Teil 1 · T1 5 · Normalvektor
-- [ ] Teil 1 · T1 6 · Sonnenhöhe
-- [ ] Teil 1 · T1 7 · Bewegung
-- [ ] Teil 1 · T1 8 · Modellierung
-- [ ] Teil 1 · T1 9 · Potenzfunktion
-- [ ] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion
-- [ ] Teil 1 · T1 11 · Exponentialfunktion
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · Differenzen- und Differenzialquotient
-- [ ] Teil 1 · T1 14 · Ableitung einer Winkelfunktion
-- [ ] Teil 1 · T1 15 · Stammfunktion einer konstanten Funktion
-- [ ] Teil 1 · T1 16 · Graph einer Ableitungsfunktion
-- [ ] Teil 1 · T1 17 · Integrationsregeln
-- [ ] Teil 1 · T1 18 · Durchflussrate
-- [ ] Teil 1 · T1 19 · Entwicklung der Landwirtschaft in Österreich
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Rote und blaue Kugeln
-- [ ] Teil 1 · T1 22 · Augensumme beim Würfeln
-- [ ] Teil 1 · T1 23 · Gewinn beim Glücksrad
-- [ ] Teil 1 · T1 24 · Sammelwahrscheinlichkeit bei Überraschungseiern
+- [x] Teil 1 · T1 1 · Gleichungen → `am-ahs1-gleichungen-mit-und-ohne-reelle-loesung`
+- [s] Teil 1 · T1 2 · Gleichungssystem (srdp-ag-gleichungssystem-gerade-aus-abbildung-loesungsfall)
+- [x] Teil 1 · T1 3 · Vektoren → `am-ahs1-linearkombination-dreier-vektoren-berechnen`
+- [x] Teil 1 · T1 4 · Schnittpunkt einer Geraden mit der x-Achse → `am-ahs1-gerade-parameterform-schnittpunkt-mit-achse`
+- [=] Teil 1 · T1 5 · Normalvektor (am-ahs1-normalvektor-gerade-durch-zwei-punkte)
+- [x] Teil 1 · T1 6 · Sonnenhöhe → `am-ahs1-sonnenhoehe-schattenlaenge-tangens`
+- [g] Teil 1 · T1 7 · Bewegung (Zeit-Weg-Funktion zu beschriebenem Bewegungsablauf skizzieren)
+- [x] Teil 1 · T1 8 · Modellierung → `am-ahs1-sachverhalte-mit-linearer-funktion-modellierbar`
+- [x] Teil 1 · T1 9 · Potenzfunktion → `am-ahs1-potenzfunktion-ganzzahliger-exponent-aus-punkten`
+- [=] Teil 1 · T1 10 · Eigenschaften einer Polynomfunktion (am-ahs1-polynomfunktionen-grad-3-und-4-existenzaussagen)
+- [x] Teil 1 · T1 11 · Exponentialfunktion → `am-ahs1-exponentialfunktion-aus-zwei-punkten-bestimmen`
+- [x] Teil 1 · T1 12 · Sinusfunktion → `am-ahs1-sinusfunktionen-amplitude-periode-zuordnen`
+- [x] Teil 1 · T1 13 · Differenzen- und Differenzialquotient → `am-ahs1-quadratische-funktion-sekante-tangente-aussagen`
+- [x] Teil 1 · T1 14 · Ableitung einer Winkelfunktion → `am-ahs1-ableitung-summe-sinus-cosinus-kettenregel`
+- [x] Teil 1 · T1 15 · Stammfunktion einer konstanten Funktion → `am-ahs1-stammfunktion-konstante-funktion-durch-punkt`
+- [s] Teil 1 · T1 16 · Graph einer Ableitungsfunktion (srdp-an-graph-einer-ableitungsfunktion-aussagen-ueber-f)
+- [s] Teil 1 · T1 17 · Integrationsregeln (srdp-an-integrationsregeln-gleichungen)
+- [=] Teil 1 · T1 18 · Durchflussrate (am-ahs1-durchflussgeschwindigkeit-integral-ausdruecke-deuten)
+- [g] Teil 1 · T1 19 · Entwicklung der Landwirtschaft in Österreich (Aussagen über eine reale Datentabelle der Statistik Austria (Agrarstruktur))
+- [s] Teil 1 · T1 20 · Statistische Kennzahlen (srdp-ws-datenliste-verschiebung-kennzahlen)
+- [=] Teil 1 · T1 21 · Rote und blaue Kugeln (am-ahs1-grundraum-und-ereignisse-als-mengen-angeben)
+- [x] Teil 1 · T1 22 · Augensumme beim Würfeln → `am-ahs1-zwei-wuerfel-ereigniswahrscheinlichkeit-berechnen`
+- [=] Teil 1 · T1 23 · Gewinn beim Glücksrad (am-ahs1-gluecksspiel-einsatz-aus-erwartungswert)
+- [s] Teil 1 · T1 24 · Sammelwahrscheinlichkeit bei Überraschungseiern (srdp-ws-ueberraschungseier-mindestens-eine-figur)
 - [x] Teil 2 · T2 1 · Die Bedeutung der Parameter in der Funktionsgleichung einer Polynomfun → `am-ahs2-parameter-quadratische-funktion`
 - [x] Teil 2 · T2 2 · Mehrkampf → `am-ahs2-mehrkampf-punkteformel`
 - [x] Teil 2 · T2 3 · Lorenz-Kurve → `am-ahs2-lorenz-kurve-gini-polynom`
