@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 151, grafikgebunden 38, im-srdp-pool 400, offen 20, übernommen 1144
+**Gesamt:** 1753 Einträge – dublette 151, grafikgebunden 38, im-srdp-pool 404, offen 14, übernommen 1146
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 341        | 98       | 25           | 20    |
+| BHS    | B    | 485    | 343        | 98       | 29           | 14    |
 
 ## BHS – Herbsttermin 2026
 
@@ -75,12 +75,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HAK 8 · Restaurant-Eröffnung → `am-bhs-b-restaurant-eroeffnung-gleiche-betraege-ratenpause-tilgungsplan-zinssatz-kredithoehe`
 - [=] Teil B · HUM 8 · Restaurant-Eröffnung → `am-bhs-b-restaurant-eroeffnung-gleiche-betraege-ratenpause-tilgungsplan-zinssatz-kredithoehe`
 - [x] Teil B · HTL 8 · Punschstand → `am-bhs-b-punschstand-stueckkostenfunktion-eigenschaften`
-- [ ] Teil B · HTL 8 · Im Vergnügungspark
-- [ ] Teil B · BAFEP 9 · Schafbergbahn
-- [ ] Teil B · HAK 9 · Malbedarf
-- [ ] Teil B · HUM 9 · Malbedarf
-- [ ] Teil B · HTL 9 · Mondrakete Saturn V
-- [ ] Teil B · HTL 9 · Photovoltaikanlagen
+- [s] Teil B · HTL 8 · Im Vergnügungspark (Freifallturm und Lasertag (a, b) im SRDP-Pool)
+- [s] Teil B · BAFEP 9 · Schafbergbahn (Winkel zwischen den Seen im SRDP-Pool; Kraftzerlegung nur grafisch)
+- [s] Teil B · HAK 9 · Malbedarf (Grenzkosten-Graph und Farbstifte im SRDP-Pool; c grafikgebunden)
+- [s] Teil B · HUM 9 · Malbedarf (Grenzkosten-Graph und Farbstifte im SRDP-Pool; c grafikgebunden)
+- [x] Teil B · HTL 9 · Mondrakete Saturn V → `am-bhs-b-mondrakete-schubduese-wurzelfunktion-gleichungssystem-volumen-raketenmasse`
+- [x] Teil B · HTL 9 · Photovoltaikanlagen → `am-bhs-b-photovoltaik-exponentialmodell-verdopplungszeit-ertragsverhaeltnis`
 
 ## BHS – Herbsttermin 2025
 
