@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 149, grafikgebunden 38, im-srdp-pool 400, offen 27, übernommen 1139
+**Gesamt:** 1753 Einträge – dublette 151, grafikgebunden 38, im-srdp-pool 400, offen 20, übernommen 1144
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 336        | 96       | 25           | 27    |
+| BHS    | B    | 485    | 341        | 98       | 25           | 20    |
 
 ## BHS – Herbsttermin 2026
 
@@ -67,14 +67,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingarten → `am-bhs-a-kleingarten-flaeche-trapez-minus-integral`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Grafikkarte → `am-bhs-a-grafikkarte-bildfrequenz-quantil-low`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Island → `am-bhs-a-island-kraftsteine-arbeit-kugelradius-lineares-wachstum`
-- [ ] Teil B · BAFEP 7 · Musikschule
-- [ ] Teil B · HAK 7 · Videoplattform
-- [ ] Teil B · HUM 7 · Videoplattform
+- [x] Teil B · BAFEP 7 · Musikschule → `am-bhs-b-musikschule-uebungszeit-folgen-erste-woche-venn-instrumente`
+- [x] Teil B · HAK 7 · Videoplattform → `am-bhs-b-videoplattform-logistisch-abweichung-wendestelle-kruemmung`
+- [=] Teil B · HUM 7 · Videoplattform → `am-bhs-b-videoplattform-logistisch-abweichung-wendestelle-kruemmung`
 - [x] Teil B · HTL 7 · Standseilbahn Schwyz–Stoos → `am-bhs-b-standseilbahn-steigung-kraefte-konfidenz`
-- [ ] Teil B · BAFEP 8 · Kinderspielhaus
-- [ ] Teil B · HAK 8 · Restaurant-Eröffnung
-- [ ] Teil B · HUM 8 · Restaurant-Eröffnung
-- [ ] Teil B · HTL 8 · Punschstand
+- [x] Teil B · BAFEP 8 · Kinderspielhaus → `am-bhs-b-kinderspielhaus-fuenfeck-winkel-rutsche-gleichungssystem-dreiecksflaeche`
+- [x] Teil B · HAK 8 · Restaurant-Eröffnung → `am-bhs-b-restaurant-eroeffnung-gleiche-betraege-ratenpause-tilgungsplan-zinssatz-kredithoehe`
+- [=] Teil B · HUM 8 · Restaurant-Eröffnung → `am-bhs-b-restaurant-eroeffnung-gleiche-betraege-ratenpause-tilgungsplan-zinssatz-kredithoehe`
+- [x] Teil B · HTL 8 · Punschstand → `am-bhs-b-punschstand-stueckkostenfunktion-eigenschaften`
 - [ ] Teil B · HTL 8 · Im Vergnügungspark
 - [ ] Teil B · BAFEP 9 · Schafbergbahn
 - [ ] Teil B · HAK 9 · Malbedarf
