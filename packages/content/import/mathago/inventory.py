@@ -38,7 +38,7 @@ def toc(pdf):
         ref = re.search(r'\(([^()]*_[^()]*)\)', name) or re.search(r'-\s*(\d_\d+)\s*,', name)
         gk = re.search(r'\b([A-Z]{2}) ?(\d+\.\d+)\b', name)
         title = re.split(r'\*|\s\(|\s-\s', name)[0].strip()
-        out.append(dict(sammlung=pdf.stem, stufe=level, seite=page, titel=title, ref=ref.group(1) if ref else None,
+        out.append(dict(sammlung=pdf.stem, stufe=level, seite=page, titel=title, ref=ref.group(1).strip() if ref else None,
                         gk=f'{gk.group(1)} {gk.group(2)}' if gk else None, stern='*' in name))
     return out
 
