@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 115, grafikgebunden 39, im-srdp-pool 380, offen 214, übernommen 1005
+**Gesamt:** 1753 Einträge – dublette 117, grafikgebunden 39, im-srdp-pool 380, offen 208, übernommen 1009
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 202        | 62       | 5            | 214   |
+| BHS    | B    | 485    | 206        | 64       | 5            | 208   |
 
 ## BHS – Herbsttermin 2026
 
@@ -452,19 +452,19 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Standseilbahnen → `am-bhs-a-standseilbahn-steigung-hoehenunterschied-umsatz-vorjahr`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Psi-Tests → `am-bhs-a-psi-tests-binomial-erwartungswert-summenterme`
 - [x] Teil B · BAFEP 6 · Weihnachtsmarkt → `am-bhs-b-weihnachtsmarkt-sternflaeche-lebkuchenherzen-erwartungswert`
-- [ ] Teil B · HAK 6 · Sozialausgaben
-- [ ] Teil B · HUM 6 · Sozialausgaben
+- [x] Teil B · HAK 6 · Sozialausgaben → `am-bhs-b-sozialausgaben-steigung-deuten-exponentielles-modell-kreisdiagramm`
+- [=] Teil B · HUM 6 · Sozialausgaben → `am-bhs-b-sozialausgaben-steigung-deuten-exponentielles-modell-kreisdiagramm`
 - [x] Teil B · HTL 6 · Blumentopf → `am-bhs-b-blumentopf-rotationsvolumen-normalverteilung`
-- [ ] Teil B · BAFEP 7 · Stand­up­Paddling
+- [x] Teil B · BAFEP 7 · Stand­up­Paddling → `am-bhs-b-stand-up-paddling-board-polynom-druckeinheiten-einnahmen-vektoren`
 - [=] Teil B · HAK 7 · Fruchtsaftproduktion → `am-bhs-b-fruchtsaft-kostenkehre-grenzgewinn`
 - [x] Teil B · HUM 7 · Fruchtsaftproduktion → `am-bhs-b-fruchtsaft-kostenkehre-grenzgewinn`
-- [ ] Teil B · HTL 7 · W-LAN
+- [x] Teil B · HTL 7 · W-LAN → `am-bhs-b-wlan-regression-korrelation-vektorpunkt-downloadmenge`
 - [x] Teil B · HTL 7 · Bitterfelder Bogen → `am-bhs-b-bitterfelder-bogen-kreis-exponential`
-- [ ] Teil B · BAFEP 8 · Sozialausgaben
+- [=] Teil B · BAFEP 8 · Sozialausgaben → `am-bhs-b-sozialausgaben-steigung-deuten-exponentielles-modell-kreisdiagramm`
 - [x] Teil B · HAK 8 · Parkgarage → `am-bhs-b-parkgarage-barwert-wartung-auslastung`
 - [x] Teil B · HUM 8 · Lagerhalle → `am-bhs-b-lagerhalle-ruecklagen-quartalsraten`
 - [x] Teil B · HTL 8 · Hochstuhl für Kleinkinder → `am-bhs-b-hochstuhl-polynom-flaeche`
-- [ ] Teil B · HTL 8 · Limnologie
+- [x] Teil B · HTL 8 · Limnologie → `am-bhs-b-limnologie-funktionseigenschaften-dichte-scheitel-tangente-fehler`
 
 ## BHS – Wintertermin 2019
 
