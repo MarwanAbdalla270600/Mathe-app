@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 405, übernommen 857
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 399, übernommen 863
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 78         | 0        | 0            | 123   |
+| BHS    | A    | 201    | 84         | 0        | 0            | 117   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -729,11 +729,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2016
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gondelbahn auf den Untersberg
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Klimawandel und Ozon
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Section-Control
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Blutkreislauf
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Batterien
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Gondelbahn auf den Untersberg → `am-bhs-a-gondelbahn-steigungswinkel-seil-parabel-gleichungssystem`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Klimawandel und Ozon → `am-bhs-a-ozon-prozentuelle-abnahme-halbwertszeit-deuten`
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Section-Control → `am-bhs-a-section-control-lineare-abnahme-anfangsgeschwindigkeit`
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Blutkreislauf → `am-bhs-a-blutkreislauf-blutzellen-pro-mm3-pumpleistung-linear`
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Batterien → `am-bhs-a-batterien-stichprobe-binomial-erwartungswert-deuten`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Am Fluss → `am-bhs-a-am-fluss-querschnitt-wendestelle-ballon-hoehenwinkel`
 - [ ] Teil B · BAFEP 7 · Größe von Mädchen
 - [=] Teil B · HAK 7 · Sportartikel → `am-bhs-b-sportartikel-kosten-gewinn`
@@ -755,7 +755,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Herbsttermin 2015
 
-- [ ] Teil A · BAFEP 1/HAK 1/HTL 1 · Vergnügungspark
+- [x] Teil A · BAFEP 1/HAK 1/HTL 1 · Vergnügungspark → `am-bhs-a-vergnuegungspark-torbogen-festwagen-polynomgrad-kinoleinwand`
 - [x] Teil A · BAFEP 2/HAK 2/HTL 2 · Luftdruck – Höhenformel → `am-bhs-a-luftdruck-hoehenformel-halbwertshoehe-lineare-modelle`
 - [x] Teil A · BAFEP 3/HAK 3/HTL 3 · Produktion von Rucksäcken → `am-bhs-a-rucksaecke-unabhaengige-fehler-gegenereignis-binomial`
 - [x] Teil A · BAFEP 4/HAK 4/HTL 4 · Tennis → `am-bhs-a-tennis-boxplot-quartile-aufschlag-netzhoehe`
