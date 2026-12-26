@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 486, übernommen 776
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 483, übernommen 779
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 150        | 47       | 1            | 285   |
+| BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
 
@@ -488,7 +488,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HTL 9 · Kunstvolle Becher
 - [ ] Teil B · BAFEP 10 · Kfz-Bestand
 - [ ] Teil B · HTL 10 · Kfz-Bestand
-- [ ] Teil B · HTL 10 · Wasseräquivalent einer Schneedecke
+- [x] Teil B · HTL 10 · Wasseräquivalent einer Schneedecke → `am-bhs-b-wasseraequivalent-einheiten-differentialgleichung-absorption`
 
 ## BHS – Herbsttermin 2019
 
@@ -672,7 +672,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HAK 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-grenzkosten-elastizitaet-gewinn`
 - [x] Teil B · HUM 7 · Lampenproduktion → `am-bhs-b-lampenproduktion-kosten-gewinn`
 - [ ] Teil B · HTL 7 · Weinbau
-- [ ] Teil B · HTL 7 · Dreieckspannung
+- [x] Teil B · HTL 7 · Dreieckspannung → `am-bhs-b-dreieckspannung-effektivwert-fourier-gleichanteil`
 - [ ] Teil B · BAFEP 8 · Lego
 - [=] Teil B · HAK 8 · Seegrundstück → `am-bhs-b-seegrundstueck-kredit-tilgung`
 - [x] Teil B · HUM 8 · Seegrundstück → `am-bhs-b-seegrundstueck-kredit-tilgung`
@@ -700,7 +700,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 8 · Kunst und Kaffee → `am-bhs-b-kunst-und-kaffee-erloes-gewinn`
 - [x] Teil B · HUM 8 · Kunst und Kaffee → `am-bhs-b-kunst-und-kaffee-erloes-gewinn`
 - [x] Teil B · HTL 8 · Snowboard → `am-bhs-b-snowboard-polynom-gewinn`
-- [ ] Teil B · HTL 8 · Kalt – warm
+- [x] Teil B · HTL 8 · Kalt – warm → `am-bhs-b-kalt-warm-saettigung-tangente-differentialgleichung`
 - [ ] Teil B · BAFEP 9 · Bienenwaben
 
 ## BHS – Herbsttermin 2016
