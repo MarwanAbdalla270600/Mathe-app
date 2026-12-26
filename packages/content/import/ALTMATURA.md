@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 43, grafikgebunden 4, im-srdp-pool 277, offen 897, übernommen 532
+**Gesamt:** 1753 Einträge – dublette 43, grafikgebunden 4, im-srdp-pool 283, offen 873, übernommen 550
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 274        | 2        | 251          | 384   |
+| AHS    | 1    | 912    | 292        | 2        | 257          | 360   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1488,30 +1488,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2019
 
-- [ ] Teil 1 · T1 1 · Rechenoperationen
-- [ ] Teil 1 · T1 2 · Anhalteweg
-- [ ] Teil 1 · T1 3 · Ungleichungen lösen
-- [ ] Teil 1 · T1 4 · Eckpunkte eines Quaders
-- [ ] Teil 1 · T1 5 · Parameterdarstellung einer Geraden
-- [ ] Teil 1 · T1 6 · Dreieck
-- [ ] Teil 1 · T1 7 · Funktionen zuordnen
-- [ ] Teil 1 · T1 8 · Arbeitslosenrate
-- [ ] Teil 1 · T1 9 · Wasserbehälter
-- [ ] Teil 1 · T1 10 · Verlauf einer Polynomfunktion vierten Grades
-- [ ] Teil 1 · T1 11 · Wirkstoff
-- [ ] Teil 1 · T1 12 · Graphen zweier Winkelfunktionen
-- [ ] Teil 1 · T1 13 · Kriminalstatistik 2010–2011
-- [ ] Teil 1 · T1 14 · Kapitalwachstum
-- [ ] Teil 1 · T1 15 · Werte einer Ableitungsfunktion
-- [ ] Teil 1 · T1 16 · Stammfunktion
-- [ ] Teil 1 · T1 17 · Polynomfunktion
-- [ ] Teil 1 · T1 18 · Flächeninhalte
-- [ ] Teil 1 · T1 19 · Freizeitverhalten von Jugendlichen
-- [ ] Teil 1 · T1 20 · Lawinengefahr
-- [ ] Teil 1 · T1 21 · Spielwürfel
-- [ ] Teil 1 · T1 22 · Häufigkeit von Nebenwirkungen
-- [ ] Teil 1 · T1 23 · Trefferwahrscheinlichkeit
-- [ ] Teil 1 · T1 24 · Konfidenzintervall
+- [x] Teil 1 · T1 1 · Rechenoperationen → `am-ahs1-negative-ganze-zahlen-vielfaches-natuerliches-ergebnis`
+- [x] Teil 1 · T1 2 · Anhalteweg → `am-ahs1-anhalteweg-maximale-geschwindigkeit-sichtweite`
+- [x] Teil 1 · T1 3 · Ungleichungen lösen → `am-ahs1-zwei-lineare-ungleichungen-loesungsintervall`
+- [x] Teil 1 · T1 4 · Eckpunkte eines Quaders → `am-ahs1-quader-eckpunkte-vektorsumme-bestimmen`
+- [x] Teil 1 · T1 5 · Parameterdarstellung einer Geraden → `am-ahs1-parameterdarstellung-gerade-fehlende-koordinaten`
+- [s] Teil 1 · T1 6 · Dreieck (srdp-ag-dreieck-winkelfunktionen-seitenverhaeltnisse)
+- [x] Teil 1 · T1 7 · Funktionen zuordnen → `am-ahs1-formel-variable-lineare-funktion-erkennen`
+- [x] Teil 1 · T1 8 · Arbeitslosenrate → `am-ahs1-politikeraussagen-monotonie-kruemmung-ableitungen`
+- [x] Teil 1 · T1 9 · Wasserbehälter → `am-ahs1-abfluss-lineare-funktion-k-und-d`
+- [s] Teil 1 · T1 10 · Verlauf einer Polynomfunktion vierten Grades (srdp-fa-vierten-grades-drei-nullstellen)
+- [x] Teil 1 · T1 11 · Wirkstoff → `am-ahs1-wirkstoffabbau-exponentiell-restanteil-nach-stunden`
+- [s] Teil 1 · T1 12 · Graphen zweier Winkelfunktionen (srdp-fa-graphen-zweier-winkelfunktionen-parametervergleich)
+- [x] Teil 1 · T1 13 · Kriminalstatistik 2010–2011 → `am-ahs1-kriminalstatistik-relative-absolute-aenderung`
+- [x] Teil 1 · T1 14 · Kapitalwachstum → `am-ahs1-kapital-differenzengleichung-aus-tabelle`
+- [x] Teil 1 · T1 15 · Werte einer Ableitungsfunktion → `am-ahs1-exponentialfunktion-ableitung-aussagen`
+- [s] Teil 1 · T1 16 · Stammfunktion (srdp-an-stammfunktion-koeffizient)
+- [x] Teil 1 · T1 17 · Polynomfunktion → `am-ahs1-polynom-dritten-grades-extremstellen-ableitungsaussagen`
+- [x] Teil 1 · T1 18 · Flächeninhalte → `am-ahs1-bestimmtes-integral-aus-flaecheninhalten-vorzeichen`
+- [x] Teil 1 · T1 19 · Freizeitverhalten von Jugendlichen → `am-ahs1-vierfeldertafel-weder-noch-relative-haeufigkeit`
+- [x] Teil 1 · T1 20 · Lawinengefahr → `am-ahs1-kreisdiagramm-zentriwinkel-median-gefahrenstufe`
+- [s] Teil 1 · T1 21 · Spielwürfel (srdp-ws-spielwuerfel)
+- [x] Teil 1 · T1 22 · Häufigkeit von Nebenwirkungen → `am-ahs1-nebenwirkungen-haeufigkeitsangabe-erwartungswert`
+- [s] Teil 1 · T1 23 · Trefferwahrscheinlichkeit (srdp-ws-trefferwahrscheinlichkeit-terme-zuordnen)
+- [x] Teil 1 · T1 24 · Konfidenzintervall → `am-ahs1-konfidenzintervalle-erwartete-anzahl-ueberdeckung`
 - [x] Teil 2 · T1 25 · Zuverlässigkeit eines Systems → `am-ahs2-zuverlaessigkeit-eines-systems`
 - [x] Teil 2 · T1 26 · Algenteppich → `am-ahs2-algenteppich`
 - [x] Teil 2 · T1 27 · Vornamen in Österreich → `am-ahs2-vornamen-in-oesterreich`

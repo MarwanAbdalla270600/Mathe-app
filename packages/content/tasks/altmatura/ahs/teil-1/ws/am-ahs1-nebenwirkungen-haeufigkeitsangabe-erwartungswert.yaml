@@ -1,0 +1,546 @@
+# yaml-language-server: $schema=../../../../../schema/task.schema.json
+id: am-ahs1-nebenwirkungen-haeufigkeitsangabe-erwartungswert
+version: 1
+status: review
+title: 'Häufigkeit von Nebenwirkungen'
+format: AHS_TYP_1
+schoolTypes:
+  - AHS
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 5
+aids:
+  - FORMELSAMMLUNG
+technology: none
+tags:
+  - altmatura-2019-pt1
+  - typ 1
+  - erwartungswert
+  - wahrscheinlichkeit
+  - binomialverteilung
+topics:
+  - Zufallsvariablen
+  - Binomialverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'cat': 'häufig',
+          'N': "20\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}01',
+          'E': '200',
+          'a1A': '$200$',
+          'a1B': "$2\\,000$",
+          'a1C': '$20$',
+          'a1D': "$20\\,000$",
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "200\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '200',
+          'a1A': '$200$',
+          'a1B': "$2\\,000$",
+          'a1C': '$20$',
+          'a1D': "$20\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "400\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "40\\,000",
+          'a1A': "$40\\,000$",
+          'a1B': "$4\\,000$",
+          'a1C': "$400\\,000$",
+          'a1D': '$400$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "30\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '3',
+          'a1A': '$3$',
+          'a1B': '$30$',
+          'a1C': '$300$',
+          'a1D': '$6$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "200\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '20',
+          'a1A': '$20$',
+          'a1B': '$200$',
+          'a1C': '$2$',
+          'a1D': "$2\\,000$",
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "400\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '400',
+          'a1A': '$400$',
+          'a1B': "$4\\,000$",
+          'a1C': '$40$',
+          'a1D': "$40\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "200\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}01',
+          'E': "2\\,000",
+          'a1A': "$2\\,000$",
+          'a1B': "$20\\,000$",
+          'a1C': '$200$',
+          'a1D': "$200\\,000$",
+        }
+      - {
+          'cat': 'selten',
+          'N': "50\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '5',
+          'a1A': '$5$',
+          'a1B': '$50$',
+          'a1C': '$500$',
+          'a1D': '$10$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "50\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '50',
+          'a1A': '$50$',
+          'a1B': '$500$',
+          'a1C': '$5$',
+          'a1D': "$5\\,000$",
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "120\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': "1\\,200",
+          'a1A': "$1\\,200$",
+          'a1B': '$120$',
+          'a1C': "$12\\,000$",
+          'a1D': '$12$',
+        }
+      - {
+          'cat': 'häufig',
+          'N': "50\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}01',
+          'E': '500',
+          'a1A': '$500$',
+          'a1B': "$5\\,000$",
+          'a1C': '$50$',
+          'a1D': "$50\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "200\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "20\\,000",
+          'a1A': "$20\\,000$",
+          'a1B': "$2\\,000$",
+          'a1C': "$200\\,000$",
+          'a1D': '$200$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "400\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': "4\\,000",
+          'a1A': "$4\\,000$",
+          'a1B': '$400$',
+          'a1C': "$40\\,000$",
+          'a1D': '$40$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "30\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': '300',
+          'a1A': '$300$',
+          'a1B': '$30$',
+          'a1C': "$3\\,000$",
+          'a1D': '$3$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "80\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': '800',
+          'a1A': '$800$',
+          'a1B': '$80$',
+          'a1C': "$8\\,000$",
+          'a1D': '$8$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "30\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '30',
+          'a1A': '$30$',
+          'a1B': '$300$',
+          'a1C': '$3$',
+          'a1D': "$3\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "80\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "8\\,000",
+          'a1A': "$8\\,000$",
+          'a1B': '$800$',
+          'a1C': "$80\\,000$",
+          'a1D': '$80$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "20\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '2',
+          'a1A': '$2$',
+          'a1B': '$20$',
+          'a1C': '$200$',
+          'a1D': '$4$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "200\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}001',
+          'E': '200',
+          'a1A': '$200$',
+          'a1B': '$20$',
+          'a1C': "$2\\,000$",
+          'a1D': '$2$',
+        }
+      - {
+          'cat': 'häufig',
+          'N': "30\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}01',
+          'E': '300',
+          'a1A': '$300$',
+          'a1B': "$3\\,000$",
+          'a1C': '$30$',
+          'a1D': "$30\\,000$",
+        }
+      - {
+          'cat': 'selten',
+          'N': "50\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}001',
+          'E': '50',
+          'a1A': '$50$',
+          'a1B': '$5$',
+          'a1C': '$500$',
+          'a1D': '$100$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "120\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '12',
+          'a1A': '$12$',
+          'a1B': '$120$',
+          'a1C': '$1$',
+          'a1D': "$1\\,200$",
+        }
+      - {
+          'cat': 'selten',
+          'N': "30\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}001',
+          'E': '30',
+          'a1A': '$30$',
+          'a1B': '$3$',
+          'a1C': '$300$',
+          'a1D': '$60$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "400\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '40',
+          'a1A': '$40$',
+          'a1B': '$400$',
+          'a1C': '$4$',
+          'a1D': "$4\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "80\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}01',
+          'E': '800',
+          'a1A': '$800$',
+          'a1B': "$8\\,000$",
+          'a1C': '$80$',
+          'a1D': "$80\\,000$",
+        }
+      - {
+          'cat': 'selten',
+          'N': "120\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}001',
+          'E': '120',
+          'a1A': '$120$',
+          'a1B': '$12$',
+          'a1C': "$1\\,200$",
+          'a1D': '$1$',
+        }
+      - {
+          'cat': 'häufig',
+          'N': "30\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "3\\,000",
+          'a1A': "$3\\,000$",
+          'a1B': '$300$',
+          'a1C': "$30\\,000$",
+          'a1D': '$30$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "120\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '120',
+          'a1A': '$120$',
+          'a1B': "$1\\,200$",
+          'a1C': '$12$',
+          'a1D': "$12\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "50\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "5\\,000",
+          'a1A': "$5\\,000$",
+          'a1B': '$500$',
+          'a1C': "$50\\,000$",
+          'a1D': '$50$',
+        }
+      - {
+          'cat': 'häufig',
+          'N': "20\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "2\\,000",
+          'a1A': "$2\\,000$",
+          'a1B': '$200$',
+          'a1C': "$20\\,000$",
+          'a1D': '$20$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "50\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': '500',
+          'a1A': '$500$',
+          'a1B': '$50$',
+          'a1C': "$5\\,000$",
+          'a1D': '$5$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "80\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '80',
+          'a1A': '$80$',
+          'a1B': '$800$',
+          'a1C': '$8$',
+          'a1D': "$8\\,000$",
+        }
+      - {
+          'cat': 'selten',
+          'N': "20\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}001',
+          'E': '20',
+          'a1A': '$20$',
+          'a1B': '$2$',
+          'a1C': '$200$',
+          'a1D': '$40$',
+        }
+      - {
+          'cat': 'häufig',
+          'N': "120\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}01',
+          'E': "1\\,200",
+          'a1A': "$1\\,200$",
+          'a1B': "$12\\,000$",
+          'a1C': '$120$',
+          'a1D': "$120\\,000$",
+        }
+      - {
+          'cat': 'selten',
+          'N': "400\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}001',
+          'E': '400',
+          'a1A': '$400$',
+          'a1B': '$40$',
+          'a1C': "$4\\,000$",
+          'a1D': '$4$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "200\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': "2\\,000",
+          'a1A': "$2\\,000$",
+          'a1B': '$200$',
+          'a1C': "$20\\,000$",
+          'a1D': '$20$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "20\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}001',
+          'E': '20',
+          'a1A': '$20$',
+          'a1B': '$200$',
+          'a1C': '$2$',
+          'a1D': "$2\\,000$",
+        }
+      - {
+          'cat': 'häufig',
+          'N': "120\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}1',
+          'E': "12\\,000",
+          'a1A': "$12\\,000$",
+          'a1B': "$1\\,200$",
+          'a1C': "$120\\,000$",
+          'a1D': '$120$',
+        }
+      - {
+          'cat': 'selten',
+          'N': "80\\,000",
+          'mm': 'mindestens',
+          'gr': 'kleinste',
+          'p': '0{,}0001',
+          'E': '8',
+          'a1A': '$8$',
+          'a1B': '$80$',
+          'a1C': '$800$',
+          'a1D': '$16$',
+        }
+      - {
+          'cat': 'gelegentlich',
+          'N': "20\\,000",
+          'mm': 'höchstens',
+          'gr': 'größte',
+          'p': '0{,}01',
+          'E': '200',
+          'a1A': '$200$',
+          'a1B': '$20$',
+          'a1C': "$2\\,000$",
+          'a1D': '$2$',
+        }
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - WS 3.1
+    prompt: |-
+      Im Beipackzettel eines Medikaments werden Nebenwirkungen nach folgenden Kategorien angegeben:
+
+      | Häufigkeitsangabe | Auftreten |
+      |---|---|
+      | häufig | bei $1$ bis $10$ Behandelten von $100$ |
+      | gelegentlich | bei $1$ bis $10$ Behandelten von $1000$ |
+      | selten | bei $1$ bis $10$ Behandelten von $10000$ |
+
+      Eine bestimmte Nebenwirkung ist mit der Häufigkeitsangabe „[[o.cat]]“ kategorisiert. Es werden $[[o.N]]$ Personen unabhängig voneinander mit diesem Medikament behandelt.
+
+      Verwenden Sie die Häufigkeitsangaben als Wahrscheinlichkeiten. Kreuzen Sie an, wie groß die erwartete Anzahl an betroffenen Personen [[o.mm]] ist.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Der Erwartungswert ist $n \cdot p$. Verwenden Sie die [[o.gr]] Wahrscheinlichkeit der Kategorie.'
+    solution: |-
+      $[[o.N]] \cdot [[o.p]] = [[o.E]]$, also [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Haupttermin 2019, Aufgabe 22 „Häufigkeit von Nebenwirkungen“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
