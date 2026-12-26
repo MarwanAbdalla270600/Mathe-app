@@ -1,0 +1,703 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-psi-tests-binomial-erwartungswert-summenterme
+version: 1
+status: review
+title: 'Psi-Tests: Erwartungswert, Wahrscheinlichkeiten und Summenterme der Binomialverteilung'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 30
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2020-pt1
+  - teil a
+  - binomialverteilung
+  - erwartungswert
+  - summenzeichen
+topics:
+  - Binomialverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'b': 10,
+          'n': 13,
+          'k': 7,
+          'km': 6,
+          'N': 60,
+          'ev': 'Die Person erzielt mindestens 45 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}0001$",
+          'a1B': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}9999$",
+          'a1C': "$E(X) \\approx 6{,}5$; $P \\approx 0{,}0001$",
+          'a1D': "$E(X) \\approx 1{,}3$; $P \\approx 0$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}9$ und $P(X \\geq 1) \\approx 0{,}1$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 45}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 46}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 6,
+          'n': 10,
+          'k': 5,
+          'km': 4,
+          'N': 60,
+          'ev': 'Die Person erzielt mindestens 45 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0155$",
+          'a1B': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}9845$",
+          'a1C': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0024$",
+          'a1D': "$E(X) \\approx 5$; $P \\approx 0{,}0155$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2B': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'b1A': "$\\sum_{k = 45}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 46}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 12,
+          'n': 14,
+          'k': 6,
+          'km': 5,
+          'N': 50,
+          'ev': 'Die Person erzielt mindestens 40 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0006$",
+          'a1B': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}9994$",
+          'a1C': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0001$",
+          'a1D': "$E(X) \\approx 1{,}68$; $P \\approx 0{,}0006$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}9167$ und $P(X \\geq 1) \\approx 0{,}0833$.",
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 40}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 0}^{39} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$\\sum_{k = 41}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 8,
+          'n': 12,
+          'k': 6,
+          'km': 5,
+          'N': 50,
+          'ev': 'Die Person erzielt höchstens 20 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0018$",
+          'a1B': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0002$",
+          'a1C': "$E(X) \\approx 6$; $P \\approx 0{,}0018$",
+          'a1D': "$E(X) \\approx 0{,}96$; $P \\approx 0{,}0018$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}875$ und $P(X \\geq 1) \\approx 0{,}125$.",
+          'a2C': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'b1A': "$\\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 20}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$\\sum_{k = 21}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 5,
+          'n': 15,
+          'k': 8,
+          'km': 7,
+          'N': 40,
+          'ev': 'Die Person erzielt höchstens 15 Treffer.',
+          'a1A': "$E(X) \\approx 3$; $P \\approx 0{,}0042$",
+          'a1B': "$E(X) \\approx 3$; $P \\approx 0{,}9958$",
+          'a1C': "$E(X) \\approx 0{,}75$; $P \\approx 0{,}0042$",
+          'a1D': "$E(X) \\approx 3$; $P \\approx 0{,}0008$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'b1A': "$\\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 15}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 16}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 0}^{14} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 5,
+          'n': 15,
+          'k': 8,
+          'km': 7,
+          'N': 60,
+          'ev': 'Die Person erzielt höchstens 25 Treffer.',
+          'a1A': "$E(X) \\approx 3$; $P \\approx 0{,}0042$",
+          'a1B': "$E(X) \\approx 0{,}75$; $P \\approx 0{,}0042$",
+          'a1C': "$E(X) \\approx 3$; $P \\approx 0{,}9958$",
+          'a1D': "$E(X) \\approx 3$; $P \\approx 0{,}0008$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}8$ und $P(X \\geq 1) \\approx 0{,}2$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 25}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 0}^{24} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 6,
+          'n': 10,
+          'k': 5,
+          'km': 4,
+          'N': 40,
+          'ev': 'Die Person erzielt mindestens 30 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0155$",
+          'a1B': "$E(X) \\approx 0{,}6$; $P \\approx 0{,}0155$",
+          'a1C': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0024$",
+          'a1D': "$E(X) \\approx 5$; $P \\approx 0{,}0155$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}8333$ und $P(X \\geq 1) \\approx 0{,}1667$.",
+          'b1A': "$\\sum_{k = 30}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 31}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 6,
+          'n': 10,
+          'k': 5,
+          'km': 4,
+          'N': 50,
+          'ev': 'Die Person erzielt mindestens 40 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0155$",
+          'a1B': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}9845$",
+          'a1C': "$E(X) \\approx 5$; $P \\approx 0{,}0155$",
+          'a1D': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0024$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 40}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 41}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 6,
+          'n': 10,
+          'k': 5,
+          'km': 4,
+          'N': 60,
+          'ev': 'Die Person erzielt höchstens 25 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0155$",
+          'a1B': "$E(X) \\approx 5$; $P \\approx 0{,}0155$",
+          'a1C': "$E(X) \\approx 0{,}6$; $P \\approx 0{,}0155$",
+          'a1D': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}9845$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2B': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2D': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'b1A': "$\\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 26}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 25}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 10,
+          'n': 13,
+          'k': 7,
+          'km': 6,
+          'N': 40,
+          'ev': 'Die Person erzielt höchstens 15 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}0001$",
+          'a1B': "$E(X) \\approx 6{,}5$; $P \\approx 0{,}0001$",
+          'a1C': "$E(X) \\approx 1{,}3$; $P \\approx 0$",
+          'a1D': "$E(X) \\approx 2{,}3$; $P \\approx 0{,}0001$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}9$ und $P(X \\geq 1) \\approx 0{,}1$.",
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 0}^{14} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 15}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 12,
+          'n': 14,
+          'k': 6,
+          'km': 5,
+          'N': 50,
+          'ev': 'Die Person erzielt höchstens 20 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0006$",
+          'a1B': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0001$",
+          'a1C': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}9994$",
+          'a1D': "$E(X) \\approx 1{,}68$; $P \\approx 0{,}0006$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2B': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}9167$ und $P(X \\geq 1) \\approx 0{,}0833$.",
+          'a2D': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'b1A': "$\\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 20}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$\\sum_{k = 0}^{19} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 5,
+          'n': 15,
+          'k': 8,
+          'km': 7,
+          'N': 50,
+          'ev': 'Die Person erzielt höchstens 20 Treffer.',
+          'a1A': "$E(X) \\approx 3$; $P \\approx 0{,}0042$",
+          'a1B': "$E(X) \\approx 7{,}5$; $P \\approx 0{,}0042$",
+          'a1C': "$E(X) \\approx 3$; $P \\approx 0{,}9958$",
+          'a1D': "$E(X) \\approx 0{,}75$; $P \\approx 0{,}0042$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2B': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}8$ und $P(X \\geq 1) \\approx 0{,}2$.",
+          'b1A': "$\\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 21}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 20}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 6,
+          'n': 10,
+          'k': 5,
+          'km': 4,
+          'N': 50,
+          'ev': 'Die Person erzielt höchstens 20 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0155$",
+          'a1B': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0024$",
+          'a1C': "$E(X) \\approx 0{,}6$; $P \\approx 0{,}0155$",
+          'a1D': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}9845$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}8333$ und $P(X \\geq 1) \\approx 0{,}1667$.",
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'b1A': "$\\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 21}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$\\sum_{k = 0}^{19} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 8,
+          'n': 12,
+          'k': 6,
+          'km': 5,
+          'N': 40,
+          'ev': 'Die Person erzielt höchstens 15 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0018$",
+          'a1B': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}9982$",
+          'a1C': "$E(X) \\approx 6$; $P \\approx 0{,}0018$",
+          'a1D': "$E(X) \\approx 0{,}96$; $P \\approx 0{,}0018$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}875$ und $P(X \\geq 1) \\approx 0{,}125$.",
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2D': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'b1A': "$\\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 0}^{14} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 16}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 10,
+          'n': 13,
+          'k': 7,
+          'km': 6,
+          'N': 50,
+          'ev': 'Die Person erzielt mindestens 40 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}0001$",
+          'a1B': "$E(X) \\approx 6{,}5$; $P \\approx 0{,}0001$",
+          'a1C': "$E(X) \\approx 2{,}3$; $P \\approx 0{,}0001$",
+          'a1D': "$E(X) \\approx 1{,}3$; $P \\approx 0$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}9$ und $P(X \\geq 1) \\approx 0{,}1$.",
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 40}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 0}^{39} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$\\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 5,
+          'n': 15,
+          'k': 8,
+          'km': 7,
+          'N': 50,
+          'ev': 'Die Person erzielt mindestens 40 Treffer.',
+          'a1A': "$E(X) \\approx 3$; $P \\approx 0{,}0042$",
+          'a1B': "$E(X) \\approx 7{,}5$; $P \\approx 0{,}0042$",
+          'a1C': "$E(X) \\approx 0{,}75$; $P \\approx 0{,}0042$",
+          'a1D': "$E(X) \\approx 3$; $P \\approx 0{,}9958$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}8$ und $P(X \\geq 1) \\approx 0{,}2$.",
+          'a2D': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'b1A': "$\\sum_{k = 40}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 0}^{39} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 41}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 12,
+          'n': 14,
+          'k': 6,
+          'km': 5,
+          'N': 40,
+          'ev': 'Die Person erzielt mindestens 30 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0006$",
+          'a1B': "$E(X) \\approx 7$; $P \\approx 0{,}0006$",
+          'a1C': "$E(X) \\approx 1{,}68$; $P \\approx 0{,}0006$",
+          'a1D': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0001$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}9167$ und $P(X \\geq 1) \\approx 0{,}0833$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 30}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 31}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 12,
+          'n': 14,
+          'k': 6,
+          'km': 5,
+          'N': 40,
+          'ev': 'Die Person erzielt höchstens 15 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0006$",
+          'a1B': "$E(X) \\approx 7$; $P \\approx 0{,}0006$",
+          'a1C': "$E(X) \\approx 1{,}68$; $P \\approx 0{,}0006$",
+          'a1D': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0001$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}9167$ und $P(X \\geq 1) \\approx 0{,}0833$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 15}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 16}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 0}^{14} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 10,
+          'n': 13,
+          'k': 7,
+          'km': 6,
+          'N': 40,
+          'ev': 'Die Person erzielt mindestens 30 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}0001$",
+          'a1B': "$E(X) \\approx 2{,}3$; $P \\approx 0{,}0001$",
+          'a1C': "$E(X) \\approx 1{,}3$; $P \\approx 0$",
+          'a1D': "$E(X) \\approx 6{,}5$; $P \\approx 0{,}0001$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}9$ und $P(X \\geq 1) \\approx 0{,}1$.",
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'b1A': "$\\sum_{k = 30}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 31}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 12,
+          'n': 14,
+          'k': 6,
+          'km': 5,
+          'N': 60,
+          'ev': 'Die Person erzielt höchstens 25 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0006$",
+          'a1B': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}9994$",
+          'a1C': "$E(X) \\approx 7$; $P \\approx 0{,}0006$",
+          'a1D': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0001$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}9167$ und $P(X \\geq 1) \\approx 0{,}0833$.",
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2D': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'b1A': "$\\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 25}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 26}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 0}^{24} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 5,
+          'n': 15,
+          'k': 8,
+          'km': 7,
+          'N': 40,
+          'ev': 'Die Person erzielt mindestens 30 Treffer.',
+          'a1A': "$E(X) \\approx 3$; $P \\approx 0{,}0042$",
+          'a1B': "$E(X) \\approx 0{,}75$; $P \\approx 0{,}0042$",
+          'a1C': "$E(X) \\approx 7{,}5$; $P \\approx 0{,}0042$",
+          'a1D': "$E(X) \\approx 3$; $P \\approx 0{,}9958$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}8$ und $P(X \\geq 1) \\approx 0{,}2$.",
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'b1A': "$\\sum_{k = 30}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 0}^{29} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 31}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 10,
+          'n': 13,
+          'k': 7,
+          'km': 6,
+          'N': 50,
+          'ev': 'Die Person erzielt höchstens 20 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}0001$",
+          'a1B': "$E(X) \\approx 2{,}3$; $P \\approx 0{,}0001$",
+          'a1C': "$E(X) \\approx 6{,}5$; $P \\approx 0{,}0001$",
+          'a1D': "$E(X) \\approx 1{,}3$; $P \\approx 0$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'a2B': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'b1A': "$\\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 21}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 0}^{19} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{20} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 8,
+          'n': 12,
+          'k': 6,
+          'km': 5,
+          'N': 50,
+          'ev': 'Die Person erzielt mindestens 40 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0018$",
+          'a1B': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}9982$",
+          'a1C': "$E(X) \\approx 0{,}96$; $P \\approx 0{,}0018$",
+          'a1D': "$E(X) \\approx 6$; $P \\approx 0{,}0018$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}875$ und $P(X \\geq 1) \\approx 0{,}125$.",
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'b1A': "$\\sum_{k = 40}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1B': "$\\sum_{k = 41}^{50} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1C': "$\\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{40} \\binom{50}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{50 - k}$",
+        }
+      - {
+          'b': 6,
+          'n': 10,
+          'k': 5,
+          'km': 4,
+          'N': 40,
+          'ev': 'Die Person erzielt höchstens 15 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0155$",
+          'a1B': "$E(X) \\approx 0{,}6$; $P \\approx 0{,}0155$",
+          'a1C': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}0024$",
+          'a1D': "$E(X) \\approx 1{,}67$; $P \\approx 0{,}9845$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2B': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}1615$ und $P(X \\geq 1) \\approx 0{,}8385$.",
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}8333$ und $P(X \\geq 1) \\approx 0{,}1667$.",
+          'b1A': "$\\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$1 - \\sum_{k = 0}^{15} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$\\sum_{k = 16}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 0}^{14} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 12,
+          'n': 14,
+          'k': 6,
+          'km': 5,
+          'N': 60,
+          'ev': 'Die Person erzielt mindestens 45 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0006$",
+          'a1B': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}9994$",
+          'a1C': "$E(X) \\approx 7$; $P \\approx 0{,}0006$",
+          'a1D': "$E(X) \\approx 1{,}17$; $P \\approx 0{,}0001$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2958$ und $P(X \\geq 1) \\approx 0{,}7042$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}9167$ und $P(X \\geq 1) \\approx 0{,}0833$.",
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 45}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 46}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 8,
+          'n': 12,
+          'k': 6,
+          'km': 5,
+          'N': 40,
+          'ev': 'Die Person erzielt mindestens 30 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0018$",
+          'a1B': "$E(X) \\approx 6$; $P \\approx 0{,}0018$",
+          'a1C': "$E(X) \\approx 0{,}96$; $P \\approx 0{,}0018$",
+          'a1D': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}9982$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}875$ und $P(X \\geq 1) \\approx 0{,}125$.",
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 30}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1B': "$\\sum_{k = 0}^{29} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1C': "$1 - \\sum_{k = 0}^{30} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+          'b1D': "$\\sum_{k = 31}^{40} \\binom{40}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{40 - k}$",
+        }
+      - {
+          'b': 8,
+          'n': 12,
+          'k': 6,
+          'km': 5,
+          'N': 60,
+          'ev': 'Die Person erzielt mindestens 45 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0018$",
+          'a1B': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0002$",
+          'a1C': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}9982$",
+          'a1D': "$E(X) \\approx 0{,}96$; $P \\approx 0{,}0018$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2C': "Nein: $P(X = 0) \\approx 0{,}875$ und $P(X \\geq 1) \\approx 0{,}125$.",
+          'a2D': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'b1A': "$\\sum_{k = 45}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 46}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 0}^{44} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 5,
+          'n': 15,
+          'k': 8,
+          'km': 7,
+          'N': 60,
+          'ev': 'Die Person erzielt mindestens 45 Treffer.',
+          'a1A': "$E(X) \\approx 3$; $P \\approx 0{,}0042$",
+          'a1B': "$E(X) \\approx 3$; $P \\approx 0{,}9958$",
+          'a1C': "$E(X) \\approx 7{,}5$; $P \\approx 0{,}0042$",
+          'a1D': "$E(X) \\approx 3$; $P \\approx 0{,}0008$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}0352$ und $P(X \\geq 1) \\approx 0{,}9648$.",
+          'a2C': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}8$ und $P(X \\geq 1) \\approx 0{,}2$.",
+          'b1A': "$\\sum_{k = 45}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 46}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{45} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 8,
+          'n': 12,
+          'k': 6,
+          'km': 5,
+          'N': 60,
+          'ev': 'Die Person erzielt höchstens 25 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0018$",
+          'a1B': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}0002$",
+          'a1C': "$E(X) \\approx 6$; $P \\approx 0{,}0018$",
+          'a1D': "$E(X) \\approx 1{,}5$; $P \\approx 0{,}9982$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2B': "Nein: $P(X = 0) \\approx 0{,}2014$ und $P(X \\geq 1) \\approx 0{,}7986$.",
+          'a2C': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2D': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'b1A': "$\\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 26}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 0}^{24} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$\\sum_{k = 25}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+      - {
+          'b': 10,
+          'n': 13,
+          'k': 7,
+          'km': 6,
+          'N': 60,
+          'ev': 'Die Person erzielt höchstens 25 Treffer.',
+          'a1A': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}0001$",
+          'a1B': "$E(X) \\approx 1{,}3$; $P \\approx 0{,}9999$",
+          'a1C': "$E(X) \\approx 6{,}5$; $P \\approx 0{,}0001$",
+          'a1D': "$E(X) \\approx 1{,}3$; $P \\approx 0$",
+          'a2A': "Ja: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'a2B': 'Das lässt sich ohne Kenntnis der Fähigkeiten nicht entscheiden.',
+          'a2C': 'Nein: Beide Ereignisse sind gleich wahrscheinlich.',
+          'a2D': "Nein: $P(X = 0) \\approx 0{,}2542$ und $P(X \\geq 1) \\approx 0{,}7458$.",
+          'b1A': "$\\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1B': "$\\sum_{k = 25}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1C': "$\\sum_{k = 26}^{60} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+          'b1D': "$1 - \\sum_{k = 0}^{25} \\binom{60}{k} \\cdot 0{,}5^k \\cdot 0{,}5^{60 - k}$",
+        }
+context: |-
+  Eine Organisation prüft behauptete paranormale Fähigkeiten mit Tests. Es wird angenommen, dass die Versuchspersonen keine solchen Fähigkeiten haben und nur raten.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - A5 5.5
+    prompt: |-
+      Eine Person soll angeben, unter welcher von [[o.b]] Schachteln ein Glas Wasser versteckt ist. Der Versuch wird [[o.n]]-mal durchgeführt (Trefferwahrscheinlichkeit jeweils $\frac{1}{[[o.b]]}$). Die Testphase ist bestanden bei mindestens [[o.k]] Treffern. Wie groß sind der Erwartungswert der Trefferanzahl und die Wahrscheinlichkeit, die Testphase zu bestehen?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$E(X) = n \cdot p$; $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - A5 5.5
+    prompt: |-
+      Ist es (Situation wie oben) wahrscheinlicher, mindestens 1 Treffer zu erzielen als gar keinen?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$P(X = 0) = (1 - p)^n$ und $P(X \geq 1) = 1 - P(X = 0)$ vergleichen.'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - A5 5.5
+    prompt: |-
+      Bei einem anderen Test (Strom im Kabel ja/nein) wird [[o.N]]-mal geraten, Trefferwahrscheinlichkeit 0,5. Welcher Term gibt die Wahrscheinlichkeit des Ereignisses „[[o.ev]]“ an?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Summengrenzen aus „mindestens“ bzw. „höchstens“ ablesen.'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP, HAK, HTL, HUM), Haupttermin 2020, Aufgabe 5 „Psi-Tests“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
