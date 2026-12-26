@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 149, grafikgebunden 38, im-srdp-pool 400, offen 32, übernommen 1134
+**Gesamt:** 1753 Einträge – dublette 149, grafikgebunden 38, im-srdp-pool 400, offen 27, übernommen 1139
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 331        | 96       | 25           | 32    |
+| BHS    | B    | 485    | 336        | 96       | 25           | 27    |
 
 ## BHS – Herbsttermin 2026
 
@@ -98,12 +98,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 8 · Wölfe → `am-bhs-b-woelfe-kreisdiagramm-winkel-promille-schafe`
 - [x] Teil B · HAK 8 · Eigenheim → `am-bhs-b-eigenheim-teilzahlungen-barwertgleichung-restschuld-monatsraten`
 - [=] Teil B · HUM 8 · Eigenheim → `am-bhs-b-eigenheim-teilzahlungen-barwertgleichung-restschuld-monatsraten`
-- [ ] Teil B · HTL 8 · Liegestuhl
-- [ ] Teil B · HTL 8 · Federelemente
-- [ ] Teil B · BAFEP 9 · Städtebausimulation
+- [x] Teil B · HTL 8 · Liegestuhl → `am-bhs-b-liegestuhl-stoffbahn-bogenlaenge`
+- [x] Teil B · HTL 8 · Federelemente → `am-bhs-b-federelemente-charakteristische-gleichung-diskriminante-komplexe-loesungen`
+- [x] Teil B · BAFEP 9 · Städtebausimulation → `am-bhs-b-staedtebausimulation-winkelformel-einheitsvektor-winkel-zwischen-vektoren`
 - [x] Teil B · HAK 9 · Mehl → `am-bhs-b-mehl-verflechtungsmatrix-backsets`
-- [ ] Teil B · HUM 9 · Elektroautos
-- [ ] Teil B · HTL 9 · Die Brücke von Millau
+- [x] Teil B · HUM 9 · Elektroautos → `am-bhs-b-elektroautos-reichweite-standardabweichung-dichtefunktionen-vergleich`
+- [x] Teil B · HTL 9 · Die Brücke von Millau → `am-bhs-b-bruecke-millau-seilgerade-schnittpunkt-fahrbahn-vektoren-schweissnaht`
 
 ## BHS – Haupttermin 2025
 
