@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 46, grafikgebunden 5, im-srdp-pool 291, offen 825, übernommen 586
+**Gesamt:** 1753 Einträge – dublette 47, grafikgebunden 7, im-srdp-pool 295, offen 801, übernommen 603
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 328        | 5        | 265          | 312   |
+| AHS    | 1    | 912    | 345        | 6        | 269          | 288   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1581,30 +1581,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2018
 
-- [ ] Teil 1 · T1 1 · Zusammenhang zweier Variablen
-- [ ] Teil 1 · T1 2 · Solaranlagen
-- [ ] Teil 1 · T1 3 · Lösungsfälle quadratischer Gleichungen
-- [ ] Teil 1 · T1 4 · Kräfte
-- [ ] Teil 1 · T1 5 · Rechter Winkel
-- [ ] Teil 1 · T1 6 · Sinus und Cosinus
-- [ ] Teil 1 · T1 7 · Quadratische Pyramide
-- [ ] Teil 1 · T1 8 · Radfahrer
-- [ ] Teil 1 · T1 9 · Graphen quadratischer Funktionen
-- [ ] Teil 1 · T1 10 · Polynomfunktion
-- [ ] Teil 1 · T1 11 · Zellkulturen
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · Wertschöpfung
-- [ ] Teil 1 · T1 14 · Abkühlungsprozess
-- [ ] Teil 1 · T1 15 · Kredittilgung
-- [ ] Teil 1 · T1 16 · Beziehungen zwischen Funktion, Ableitungs- und Stammfunktion
-- [ ] Teil 1 · T1 17 · Funktionsgraph
-- [ ] Teil 1 · T1 18 · Wert eines bestimmten Integrals
-- [ ] Teil 1 · T1 19 · Hausübungen und Schularbeit
-- [ ] Teil 1 · T1 20 · Spenden
-- [ ] Teil 1 · T1 21 · Gummibären
-- [ ] Teil 1 · T1 22 · Vergleich zweier Wahrscheinlichkeitsverteilungen
-- [ ] Teil 1 · T1 23 · Massenproduktion
-- [ ] Teil 1 · T1 24 · Intervallbreite von Konfidenzintervallen
+- [x] Teil 1 · T1 1 · Zusammenhang zweier Variablen → `am-ahs1-produkt-zweier-variablen-konstant-aussagen`
+- [x] Teil 1 · T1 2 · Solaranlagen → `am-ahs1-foerderung-term-interpretieren-haushalte-prozent`
+- [x] Teil 1 · T1 3 · Lösungsfälle quadratischer Gleichungen → `am-ahs1-quadratische-gleichung-loesungsanzahl-aus-vorzeichen`
+- [x] Teil 1 · T1 4 · Kräfte → `am-ahs1-kraefte-gleichgewicht-vierter-vektor`
+- [x] Teil 1 · T1 5 · Rechter Winkel → `am-ahs1-normalvektor-zu-strecke-zwischen-punkten`
+- [x] Teil 1 · T1 6 · Sinus und Cosinus → `am-ahs1-einheitskreis-winkel-aus-sinus-cosinus-beziehung`
+- [x] Teil 1 · T1 7 · Quadratische Pyramide → `am-ahs1-pyramidenoberflaeche-funktion-zweier-variablen-aussagen`
+- [x] Teil 1 · T1 8 · Radfahrer → `am-ahs1-zwei-radfahrer-weg-zeit-geraden-aussagen`
+- [s] Teil 1 · T1 9 · Graphen quadratischer Funktionen (srdp-fa-parameter-ordnen-graphen)
+- [x] Teil 1 · T1 10 · Polynomfunktion → `am-ahs1-polynomfunktion-grad-ausschliessen-begruendung`
+- [x] Teil 1 · T1 11 · Zellkulturen → `am-ahs1-exponentielle-veraenderung-wachstumsfaktor-zuordnen`
+- [x] Teil 1 · T1 12 · Sinusfunktion → `am-ahs1-sinusfunktion-a-b-aus-periode-und-wertebereich`
+- [g] Teil 1 · T1 13 · Wertschöpfung (Werte müssen aus einem Liniendiagramm (AK-Wertschöpfungsbarometer, reale Daten) abgelesen werden)
+- [=] Teil 1 · T1 14 · Abkühlungsprozess (am-ahs1-abkuehlung-momentane-und-mittlere-aenderungsrate)
+- [x] Teil 1 · T1 15 · Kredittilgung → `am-ahs1-kredit-schuldenstand-differenzengleichung`
+- [s] Teil 1 · T1 16 · Beziehungen zwischen Funktion, Ableitungs- und Stammfunktion (srdp-an-zweite-ableitung-stammfunktion)
+- [x] Teil 1 · T1 17 · Funktionsgraph → `am-ahs1-sattelpunkt-monoton-fallend-funktionsterm-waehlen`
+- [s] Teil 1 · T1 18 · Wert eines bestimmten Integrals (srdp-an-integral-aus-wertetabelle)
+- [g] Teil 1 · T1 19 · Hausübungen und Schularbeit (Aussagen über ein Punktwolkendiagramm mit 20 Datenpunkten – ohne Diagramm nicht sinnvoll umsetzbar)
+- [x] Teil 1 · T1 20 · Spenden → `am-ahs1-statistische-kennzahl-zu-frage-zuordnen-spenden`
+- [x] Teil 1 · T1 21 · Gummibären → `am-ahs1-ziehen-ohne-zuruecklegen-mindestens-eins-gegenereignis`
+- [x] Teil 1 · T1 22 · Vergleich zweier Wahrscheinlichkeitsverteilungen → `am-ahs1-zwei-verteilungen-tabellen-erwartungswert-streuung-aussagen`
+- [s] Teil 1 · T1 23 · Massenproduktion (srdp-ws-massenproduktion-mangelhafte-stuecke)
+- [x] Teil 1 · T1 24 · Intervallbreite von Konfidenzintervallen → `am-ahs1-vier-konfidenzintervalle-breite-vergleichen`
 - [x] Teil 2 · T2 1 · Eigenschaften einer Polynomfunktion dritten Grades → `am-ahs2-eigenschaften-polynomfunktion-dritten-grades`
 - [x] Teil 2 · T2 2 · Hopfen → `am-ahs2-hopfen`
 - [g] Teil 2 · T2 3 · Abstandsmessung (Abstandsmessung: alle Teile benötigen das Kastenschaubild bzw. eine Zeichnung)
