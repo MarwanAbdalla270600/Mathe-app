@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 108, grafikgebunden 39, im-srdp-pool 378, offen 246, übernommen 982
+**Gesamt:** 1753 Einträge – dublette 109, grafikgebunden 39, im-srdp-pool 378, offen 242, übernommen 985
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 179        | 55       | 3            | 246   |
+| BHS    | B    | 485    | 182        | 56       | 3            | 242   |
 
 ## BHS – Herbsttermin 2026
 
@@ -544,7 +544,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Scheunentor → `am-bhs-a-scheunentor-bogen-koeffizienten-masse`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Medikamentenabbau → `am-bhs-a-medikamentenabbau-zwei-einnahmen-wirkdauer`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Statistische Verteilung der Körpermassen von 12-Jährigen → `am-bhs-a-koerpermassen-mittelwert-median-normalverteilung-ueber`
-- [ ] Teil B · BAFEP 7 · Bastelarbeit im Kindergarten
+- [x] Teil B · BAFEP 7 · Bastelarbeit im Kindergarten → `am-bhs-b-bastelarbeit-katzenkopf-modelliermasse-packungen-schachtel`
 - [=] Teil B · HAK 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
 - [=] Teil B · HUM 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
 - [x] Teil B · HTL 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
@@ -556,9 +556,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 9 · Verkehrsbetriebe → `am-bhs-b-verkehrsbetriebe-erloes-preisfunktion`
 - [x] Teil B · HUM 9 · Verkehrsbetriebe → `am-bhs-b-verkehrsbetriebe-erloes-preisfunktion`
 - [x] Teil B · HTL 9 · Tauchgang → `am-bhs-b-tauchgang-brechung-sinussatz`
-- [ ] Teil B · HTL 9 · Sinusfunktionen
-- [ ] Teil B · BAFEP 10 · Staudamm
-- [ ] Teil B · HTL 10 · Staudamm
+- [x] Teil B · HTL 9 · Sinusfunktionen → `am-bhs-b-sinusfunktionen-gedaempfte-schwingung-daempfungskurven-beruehrstellen`
+- [x] Teil B · BAFEP 10 · Staudamm → `am-bhs-b-staudamm-ln-parameter-gleichungssystem-breite-umkehrfunktion`
+- [=] Teil B · HTL 10 · Staudamm → `am-bhs-b-staudamm-ln-parameter-gleichungssystem-breite-umkehrfunktion`
 
 ## BHS – Herbsttermin 2018
 
