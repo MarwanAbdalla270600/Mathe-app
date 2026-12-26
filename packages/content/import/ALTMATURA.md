@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 102, grafikgebunden 39, im-srdp-pool 378, offen 263, übernommen 971
+**Gesamt:** 1753 Einträge – dublette 102, grafikgebunden 39, im-srdp-pool 378, offen 261, übernommen 973
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 168        | 49       | 3            | 263   |
+| BHS    | B    | 485    | 170        | 49       | 3            | 261   |
 
 ## BHS – Herbsttermin 2026
 
@@ -621,12 +621,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 7 · Baumkronenpfad → `am-bhs-b-baumkronenpfad-gefaelle-einhuellende-polynom-4-grades`
 - [x] Teil B · HAK 7 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
 - [ ] Teil B · HUM 7 · Epidemie
-- [ ] Teil B · HTL 7 · Federpendel
+- [x] Teil B · HTL 7 · Federpendel → `am-bhs-b-federpendel-integral-periode-maximale-steigung-gedaempft`
 - [=] Teil B · BAFEP 8 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
 - [x] Teil B · HAK 8 · Liftgesellschaft → `am-bhs-b-liftgesellschaft-kapitalwert-ruecklage`
 - [x] Teil B · HUM 8 · Liftgesellschaft → `am-bhs-b-liftgesellschaft-kredit-ruecklage`
 - [x] Teil B · HTL 8 · Ausbreitung von Licht → `am-bhs-b-licht-spalt-paraboloid-brennpunkt`
-- [ ] Teil B · BAFEP 9 · Sitzreihen
+- [x] Teil B · BAFEP 9 · Sitzreihen → `am-bhs-b-sitzreihen-arithmetische-folge-rekursiv-interpretation`
 - [=] Teil B · HAK 9 · Verzinsung → `am-bhs-b-verzinsung-effektivzins-verdopplung`
 - [x] Teil B · HUM 9 · Verzinsung → `am-bhs-b-verzinsung-effektivzins-verdopplung`
 - [ ] Teil B · HTL 9 · Elektrische Bauteile
