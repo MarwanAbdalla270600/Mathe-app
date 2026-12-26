@@ -1,0 +1,582 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-spargel-feldumfang-bogenlaenge-spargeldamm-trapez
+version: 1
+status: review
+title: 'Spargel: Umfang eines Feldes mit Bogenlänge und Querschnitt eines Spargeldamms'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 10
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2024-pt1
+  - teil b
+  - bogenlaenge
+  - umfang
+  - cosinussatz
+  - trapez
+  - flaecheninhalt-dreieck
+topics:
+  - Funktionen allgemein
+  - Winkelfunktionen
+  - Allgemeines Dreieck
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'u': 0,
+          'v': 40,
+          'a': 75,
+          'b': 30,
+          'al': 58,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'den Flächeninhalt des Feldes',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 64{,}35$ cm",
+          'b1B': "$w \\approx 52{,}05$ cm",
+          'b1C': "$w \\approx 94{,}39$ cm",
+          'b1D': "$w \\approx 80{,}78$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 10,
+          'v': 50,
+          'a': 60,
+          'b': 25,
+          'al': 65,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den Flächeninhalt des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'die Länge des oberen Randes des Feldes',
+          'b1A': "$w \\approx 54{,}38$ cm",
+          'b1B': "$w \\approx 38{,}81$ cm",
+          'b1C': "$w \\approx 65$ cm",
+          'b1D': "$w \\approx 49{,}43$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'die Höhe des Spargeldamms',
+        }
+      - {
+          'u': 0,
+          'v': 40,
+          'a': 90,
+          'b': 40,
+          'al': 50,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'den Flächeninhalt des Feldes',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 71{,}22$ cm",
+          'b1B': "$w \\approx 64{,}69$ cm",
+          'b1C': "$w \\approx 64{,}29$ cm",
+          'b1D': "$w \\approx 119{,}7$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'den Umfang des Querschnitts',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 10,
+          'v': 50,
+          'a': 90,
+          'b': 40,
+          'al': 50,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'b1A': "$w \\approx 71{,}22$ cm",
+          'b1B': "$w \\approx 64{,}69$ cm",
+          'b1C': "$w \\approx 64{,}29$ cm",
+          'b1D': "$w \\approx 98{,}49$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 10,
+          'v': 50,
+          'a': 70,
+          'b': 30,
+          'al': 60,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'den Flächeninhalt des Feldes',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 60{,}83$ cm",
+          'b1B': "$w \\approx 76{,}16$ cm",
+          'b1C': "$w \\approx 88{,}88$ cm",
+          'b1D': "$w \\approx 55$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3C': 'den Umfang des Querschnitts',
+          'b3D': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+        }
+      - {
+          'u': 0,
+          'v': 40,
+          'a': 80,
+          'b': 35,
+          'al': 55,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 66{,}43$ cm",
+          'b1B': "$w \\approx 59{,}92$ cm",
+          'b1C': "$w \\approx 104{,}1$ cm",
+          'b1D': "$w \\approx 55{,}12$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'die Höhe des Spargeldamms',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 10,
+          'v': 50,
+          'a': 80,
+          'b': 35,
+          'al': 55,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den Flächeninhalt des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 66{,}43$ cm",
+          'b1B': "$w \\approx 104{,}1$ cm",
+          'b1C': "$w \\approx 55{,}12$ cm",
+          'b1D': "$w \\approx 87{,}32$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'die Höhe des Spargeldamms',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 0,
+          'v': 40,
+          'a': 70,
+          'b': 30,
+          'al': 60,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'den Flächeninhalt des Feldes',
+          'a2D': 'die Länge des oberen Randes des Feldes',
+          'b1A': "$w \\approx 60{,}83$ cm",
+          'b1B': "$w \\approx 76{,}16$ cm",
+          'b1C': "$w \\approx 46{,}5$ cm",
+          'b1D': "$w \\approx 88{,}88$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'den Umfang des Querschnitts',
+        }
+      - {
+          'u': 20,
+          'v': 70,
+          'a': 90,
+          'b': 40,
+          'al': 50,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'die Länge des oberen Randes des Feldes',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 71{,}22$ cm",
+          'b1B': "$w \\approx 119{,}7$ cm",
+          'b1C': "$w \\approx 64{,}29$ cm",
+          'b1D': "$w \\approx 98{,}49$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'die Höhe des Spargeldamms',
+        }
+      - {
+          'u': 0,
+          'v': 80,
+          'a': 75,
+          'b': 30,
+          'al': 58,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 64{,}35$ cm",
+          'b1B': "$w \\approx 59{,}1$ cm",
+          'b1C': "$w \\approx 80{,}78$ cm",
+          'b1D': "$w \\approx 52{,}05$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 0,
+          'v': 80,
+          'a': 80,
+          'b': 35,
+          'al': 55,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 66{,}43$ cm",
+          'b1B': "$w \\approx 87{,}32$ cm",
+          'b1C': "$w \\approx 59{,}92$ cm",
+          'b1D': "$w \\approx 104{,}1$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'den Umfang des Querschnitts',
+          'b3D': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+        }
+      - {
+          'u': 0,
+          'v': 80,
+          'a': 70,
+          'b': 30,
+          'al': 60,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'b1A': "$w \\approx 60{,}83$ cm",
+          'b1B': "$w \\approx 88{,}88$ cm",
+          'b1C': "$w \\approx 76{,}16$ cm",
+          'b1D': "$w \\approx 46{,}5$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'den Umfang des Querschnitts',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 0,
+          'v': 60,
+          'a': 70,
+          'b': 30,
+          'al': 60,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'den Flächeninhalt des Feldes',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 60{,}83$ cm",
+          'b1B': "$w \\approx 46{,}5$ cm",
+          'b1C': "$w \\approx 55$ cm",
+          'b1D': "$w \\approx 88{,}88$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'die Höhe des Spargeldamms',
+        }
+      - {
+          'u': 0,
+          'v': 60,
+          'a': 60,
+          'b': 25,
+          'al': 65,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 54{,}38$ cm",
+          'b1B': "$w \\approx 49{,}43$ cm",
+          'b1C': "$w \\approx 65$ cm",
+          'b1D': "$w \\approx 38{,}81$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'die Höhe des Spargeldamms',
+        }
+      - {
+          'u': 20,
+          'v': 70,
+          'a': 80,
+          'b': 35,
+          'al': 55,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge der geraden Randstücke des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 66{,}43$ cm",
+          'b1B': "$w \\approx 87{,}32$ cm",
+          'b1C': "$w \\approx 104{,}1$ cm",
+          'b1D': "$w \\approx 59{,}92$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'den Umfang des Querschnitts',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 0,
+          'v': 60,
+          'a': 75,
+          'b': 30,
+          'al': 58,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 64{,}35$ cm",
+          'b1B': "$w \\approx 94{,}39$ cm",
+          'b1C': "$w \\approx 59{,}1$ cm",
+          'b1D': "$w \\approx 52{,}05$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'die Höhe des Spargeldamms',
+          'b3D': 'den Umfang des Querschnitts',
+        }
+      - {
+          'u': 20,
+          'v': 70,
+          'a': 70,
+          'b': 30,
+          'al': 60,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge der geraden Randstücke des Feldes',
+          'a2C': 'den Flächeninhalt des Feldes',
+          'a2D': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'b1A': "$w \\approx 60{,}83$ cm",
+          'b1B': "$w \\approx 76{,}16$ cm",
+          'b1C': "$w \\approx 88{,}88$ cm",
+          'b1D': "$w \\approx 55$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 10,
+          'v': 50,
+          'a': 75,
+          'b': 30,
+          'al': 58,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge des oberen Randes des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 64{,}35$ cm",
+          'b1B': "$w \\approx 94{,}39$ cm",
+          'b1C': "$w \\approx 59{,}1$ cm",
+          'b1D': "$w \\approx 52{,}05$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'die Höhe des Spargeldamms',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 0,
+          'v': 40,
+          'a': 60,
+          'b': 25,
+          'al': 65,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den Flächeninhalt des Feldes',
+          'a2C': 'die Länge des oberen Randes des Feldes',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 54{,}38$ cm",
+          'b1B': "$w \\approx 74{,}11$ cm",
+          'b1C': "$w \\approx 38{,}81$ cm",
+          'b1D': "$w \\approx 65$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'die Höhe des Spargeldamms',
+          'b3D': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+        }
+      - {
+          'u': 0,
+          'v': 60,
+          'a': 80,
+          'b': 35,
+          'al': 55,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge der geraden Randstücke des Feldes',
+          'a2C': 'die Länge des oberen Randes des Feldes',
+          'a2D': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'b1A': "$w \\approx 66{,}43$ cm",
+          'b1B': "$w \\approx 87{,}32$ cm",
+          'b1C': "$w \\approx 59{,}92$ cm",
+          'b1D': "$w \\approx 55{,}12$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'den Umfang des Querschnitts',
+          'b3C': 'die Höhe des Spargeldamms',
+          'b3D': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+        }
+      - {
+          'u': 0,
+          'v': 80,
+          'a': 60,
+          'b': 25,
+          'al': 65,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'die Länge des oberen Randes des Feldes',
+          'a2D': 'die Länge der geraden Randstücke des Feldes',
+          'b1A': "$w \\approx 54{,}38$ cm",
+          'b1B': "$w \\approx 74{,}11$ cm",
+          'b1C': "$w \\approx 38{,}81$ cm",
+          'b1D': "$w \\approx 49{,}43$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3D': 'den Umfang des Querschnitts',
+        }
+      - {
+          'u': 20,
+          'v': 70,
+          'a': 75,
+          'b': 30,
+          'al': 58,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'die Länge der geraden Randstücke des Feldes',
+          'a2C': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 64{,}35$ cm",
+          'b1B': "$w \\approx 80{,}78$ cm",
+          'b1C': "$w \\approx 94{,}39$ cm",
+          'b1D': "$w \\approx 52{,}05$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'den Umfang des Querschnitts',
+        }
+      - {
+          'u': 0,
+          'v': 60,
+          'a': 90,
+          'b': 40,
+          'al': 50,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'a2C': 'die Länge des oberen Randes des Feldes',
+          'a2D': 'den Flächeninhalt des Feldes',
+          'b1A': "$w \\approx 71{,}22$ cm",
+          'b1B': "$w \\approx 98{,}49$ cm",
+          'b1C': "$w \\approx 64{,}29$ cm",
+          'b1D': "$w \\approx 64{,}69$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'die Höhe des Spargeldamms',
+        }
+      - {
+          'u': 20,
+          'v': 70,
+          'a': 60,
+          'b': 25,
+          'al': 65,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den Flächeninhalt des Feldes',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'die Länge des oberen Randes des Feldes',
+          'b1A': "$w \\approx 54{,}38$ cm",
+          'b1B': "$w \\approx 38{,}81$ cm",
+          'b1C': "$w \\approx 49{,}43$ cm",
+          'b1D': "$w \\approx 74{,}11$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'die Höhe des Spargeldamms',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'den Umfang des Querschnitts',
+        }
+      - {
+          'u': 0,
+          'v': 80,
+          'a': 90,
+          'b': 40,
+          'al': 50,
+          'a2A': 'den Umfang des Feldes',
+          'a2B': 'den Flächeninhalt des Feldes',
+          'a2C': 'die Länge der geraden Randstücke des Feldes',
+          'a2D': 'den mittleren Abstand des oberen Randes von der $x$-Achse',
+          'b1A': "$w \\approx 71{,}22$ cm",
+          'b1B': "$w \\approx 119{,}7$ cm",
+          'b1C': "$w \\approx 64{,}69$ cm",
+          'b1D': "$w \\approx 98{,}49$ cm",
+          'b3A': 'den Flächeninhalt des Querschnitts des Spargeldamms',
+          'b3B': 'das Volumen des Spargeldamms pro Meter Länge in cm³',
+          'b3C': 'den Flächeninhalt eines der beiden Dreiecke an den Schenkeln',
+          'b3D': 'den Umfang des Querschnitts',
+        }
+context: |-
+  Ein Bauer baut Spargel an.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.5
+    prompt: |-
+      Ein Feld wird vom Graphen von $f$ (oben, von $x = [[o.u]]$ bis $x = [[o.v]]$), der $x$-Achse und den senkrechten Strecken bei $x = [[o.u]]$ und $x = [[o.v]]$ begrenzt. Was berechnet $f([[o.u]]) + \int_{[[o.u]]}^{[[o.v]]} \sqrt{1 + f'(x)^2}\,dx + f([[o.v]]) + ([[o.v]] - [[o.u]])$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Bogenlänge plus gerade Randstücke'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-HTL 2.1
+      - A2 2.11
+    prompt: |-
+      Ein Spargeldamm hat im Querschnitt die Form eines gleichschenkeligen Trapezes mit der langen Grundseite $a = [[o.a]]$ cm, den Schenkeln $b = [[o.b]]$ cm und dem Basiswinkel $\alpha = [[o.al]]°$. Wie lang ist die Diagonale $w$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Cosinussatz im Dreieck aus $a$, $b$ und $w$'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b3
+    label: b3
+    competences:
+      - B-HTL 2.1
+      - A2 2.11
+    prompt: |-
+      Die kurze Grundseite ist $c$. Was berechnet $\frac{1}{2} \cdot (a + c) \cdot b \cdot \sin(\alpha)$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b3A]]' }
+        - { id: B, text: '[[o.b3B]]' }
+        - { id: C, text: '[[o.b3C]]' }
+        - { id: D, text: '[[o.b3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Höhe des Trapezes: $b \cdot \sin(\alpha)$'
+    solution: |-
+      [[o.b3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Haupttermin 2024, Aufgabe 8 „Spargel“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

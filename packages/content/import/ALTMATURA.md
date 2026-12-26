@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 141, grafikgebunden 38, im-srdp-pool 397, offen 76, übernommen 1101
+**Gesamt:** 1753 Einträge – dublette 141, grafikgebunden 38, im-srdp-pool 399, offen 72, übernommen 1103
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 298        | 88       | 22           | 76    |
+| BHS    | B    | 485    | 300        | 88       | 24           | 72    |
 
 ## BHS – Herbsttermin 2026
 
@@ -189,12 +189,12 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 8 · Wohnungen → `am-bhs-b-wohnungswert-quadratische-regression-prognose`
 - [x] Teil B · HAK 8 · Neuwagen → `am-bhs-b-neuwagen-zinssaetze-laufzeit-quartalsraten-hochzahlen-zahlungsplan-monatszins`
 - [=] Teil B · HUM 8 · Neuwagen → `am-bhs-b-neuwagen-zinssaetze-laufzeit-quartalsraten-hochzahlen-zahlungsplan-monatszins`
-- [ ] Teil B · HTL 8 · Spargel
+- [x] Teil B · HTL 8 · Spargel → `am-bhs-b-spargel-feldumfang-bogenlaenge-spargeldamm-trapez`
 - [x] Teil B · HTL 8 · Backofen → `am-bhs-b-backofen-kerntemperatur-abkuehlung-dgl`
-- [ ] Teil B · BAFEP 9 · Vektorrennen
+- [s] Teil B · BAFEP 9 · Vektorrennen (a und b im SRDP-Pool; restliche Teile nur Zeichnen)
 - [x] Teil B · HAK 9 · Beton → `am-bhs-b-beton-rohstoffbedarf-kapitalwert`
-- [ ] Teil B · HUM 9 · IT-Ausstattung
-- [ ] Teil B · HTL 9 · Elektrofahrrad
+- [s] Teil B · HUM 9 · IT-Ausstattung (a und b3 im SRDP-Pool; übrige Teile grafikgebunden)
+- [x] Teil B · HTL 9 · Elektrofahrrad → `am-bhs-b-elektrofahrrad-motorleistung-asymptote-parameter-maximum-relativgeschwindigkeit`
 - [x] Teil B · HTL 9 · Dreibein → `am-bhs-b-dreibein-vektoren-rotation-abkuehlung`
 
 ## BHS – Wintertermin 2023
