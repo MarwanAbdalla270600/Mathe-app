@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 395, übernommen 867
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 392, übernommen 870
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 88         | 0        | 0            | 113   |
+| BHS    | A    | 201    | 91         | 0        | 0            | 110   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -659,11 +659,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## BHS – Haupttermin 2017
 
-- [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Vergnügungspark
-- [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fußballspielen im Park
+- [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Vergnügungspark → `am-bhs-a-vergnuegungspark-baumdiagramm-anreise-binomialterm`
+- [x] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Fußballspielen im Park → `am-bhs-a-fussball-park-flugbahn-fanghoehe-zwei-stellen`
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Medikamentenabbau → `am-bhs-a-medikamentenabbau-tabelle-halbwertszeit-wiederverabreichung`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Rohmilchproduktion → `am-bhs-a-rohmilchproduktion-lineares-modell-prozent-keime`
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Bodensee → `am-bhs-a-bodensee-erdkruemmung-sichthoehe-radfahrer-einholen`
 - [ ] Teil B · BAFEP 6 · Weinbau
 - [x] Teil B · HAK 6 · Spam → `am-bhs-b-spam-exponentialmodell-vierfeldertafel`
 - [x] Teil B · HUM 6 · Catering → `am-bhs-b-catering-lineare-optimierung`
