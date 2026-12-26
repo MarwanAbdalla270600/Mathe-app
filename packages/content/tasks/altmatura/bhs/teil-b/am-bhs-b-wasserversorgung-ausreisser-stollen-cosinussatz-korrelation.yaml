@@ -1,0 +1,949 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-wasserversorgung-ausreisser-stollen-cosinussatz-korrelation
+version: 1
+status: review
+title: 'Wasserversorgung: Ausreißer-Prüfung, neuer Stollen mit Cosinussatz und Korrelationskoeffizienten zuordnen'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 14
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2023-pt1
+  - teil b
+  - standardabweichung
+  - ausreisser
+  - cosinussatz
+  - sinussatz
+  - korrelation
+topics:
+  - Funktionen allgemein
+  - Winkelfunktionen
+  - Allgemeines Dreieck
+  - Statistik
+  - Regression und Korrelation
+  - Wahrscheinlichkeit
+parameters:
+  o:
+    pick:
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'b1C': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1D': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'b1C': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1D': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = -0{,}72$; $K$: $r = -0{,}93$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 808{,}9$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1C': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'b1D': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1C': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1D': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 808{,}9$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 61, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1C': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'b1C': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1D': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'b1C': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'b1D': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1C': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'b1D': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'b1C': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1D': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1C': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = -0{,}93$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'b1C': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1D': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'b1C': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'b1D': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'b1C': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1D': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1C': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1D': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1C': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'b1D': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1C': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'b1D': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1C': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 505{,}33$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1C': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1D': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 505{,}33$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1C': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 505{,}33$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1C': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'b1D': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1C': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1D': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1B': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 505{,}33$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1C': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'b1C': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1D': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1C': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1D': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1C': '$W$: $r = -0{,}93$; $K$: $r = 0$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1C': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = -0{,}93$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 61, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 808{,}9$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1C': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 61, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1C': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1C': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1D': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1C': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'b1D': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 61, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1C': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1D': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'b1C': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'b1D': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = -0{,}93$; $K$: $r = 0$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1C': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1D': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}93$; $K$: $r = -0{,}72$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '6{,}4',
+          'b': '5',
+          'al': '17{,}2',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 808{,}9$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}27$ km; Winkel rund $7{,}54°$",
+          'b1B': "$x \\approx 11{,}4$ km; Winkel rund $8{,}6°$",
+          'b1C': "$x \\approx 11{,}27$ km; Winkel rund $9{,}66°$",
+          'b1D': "$x \\approx 2{,}2$ km; Winkel rund $42{,}32°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+        }
+      - {
+          'L': '16, 61, 91, 17, 25, 18, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 808{,}9$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 37{,}29$ km, $s \\approx 28{,}44$ km; 61, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1C': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1D': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 16, 72, 70 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1C': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1D': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+        }
+      - {
+          'L': '16, 72, 70, 28, 25, 29, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 39$ km, $s \\approx 22{,}48$ km; 72 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 29$ km, $s \\approx 22{,}48$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 39$ km, $s \\approx 505{,}33$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1C': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'b1D': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Steigt die Wasserversorgung, so steigt die Lebenserwartung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = 0{,}93$',
+        }
+      - {
+          'L': '16, 68, 91, 24, 25, 25, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 28{,}03$ km; 16, 68, 91 km sind Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 40{,}29$ km, $s \\approx 785{,}9$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}03$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'b1C': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1D': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1B': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1D': '$W$: $r = -0{,}93$; $K$: $r = -0{,}72$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '7{,}5',
+          'b': '4{,}2',
+          'al': '14{,}5',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'b1A': "$x \\approx 11{,}61$ km; Winkel rund $5{,}2°$",
+          'b1B': "$x \\approx 3{,}59$ km; Winkel rund $17{,}03°$",
+          'b1C': "$x \\approx 11{,}7$ km; Winkel rund $7{,}25°$",
+          'b1D': "$x \\approx 11{,}61$ km; Winkel rund $9{,}3°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1B': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'b1C': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1D': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0$',
+          'c1C': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1D': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '8',
+          'b': '3{,}6',
+          'al': '11{,}9',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 795{,}62$ km; es gibt keinen Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'b1A': "$x \\approx 11{,}55$ km; Winkel rund $3{,}69°$",
+          'b1B': "$x \\approx 4{,}54$ km; Winkel rund $9{,}41°$",
+          'b1C': "$x \\approx 11{,}55$ km; Winkel rund $8{,}21°$",
+          'b1D': "$x \\approx 11{,}6$ km; Winkel rund $5{,}95°$",
+          'W': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'K': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'cmp': 'schwächer',
+          'c1A': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+          'c1B': '$W$: $r = -0{,}93$; $K$: $r = 0{,}72$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0$',
+        }
+      - {
+          'L': '16, 64, 91, 20, 25, 21, 33',
+          'a': '9',
+          'b': '3',
+          'al': '9{,}8',
+          'a2A': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2B': "$\\bar{x} \\approx 25$ km, $s \\approx 28{,}21$ km; 91 km ist ein Ausreißer.",
+          'a2C': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; es gibt keinen Ausreißer.",
+          'a2D': "$\\bar{x} \\approx 38{,}57$ km, $s \\approx 28{,}21$ km; 16, 64, 91 km sind Ausreißer.",
+          'b1A': "$x \\approx 11{,}97$ km; Winkel rund $2{,}45°$",
+          'b1B': "$x \\approx 11{,}97$ km; Winkel rund $7{,}35°$",
+          'b1C': "$x \\approx 6{,}07$ km; Winkel rund $4{,}83°$",
+          'b1D': "$x \\approx 12$ km; Winkel rund $4{,}9°$",
+          'W': 'Steigt der Wohlstand in einer Region, so verbessert sich die Wasserversorgung.',
+          'K': 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.',
+          'cmp': 'stärker',
+          'c1A': '$W$: $r = 0{,}93$; $K$: $r = -0{,}72$',
+          'c1B': '$W$: $r = 0{,}72$; $K$: $r = -0{,}93$',
+          'c1C': '$W$: $r = 0{,}93$; $K$: $r = 0$',
+          'c1D': '$W$: $r = -0{,}72$; $K$: $r = 0{,}93$',
+        }
+context: |-
+  Es geht um die Wasserversorgung im antiken Rom und heute.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - A5 5.2
+    prompt: |-
+      Die Längen der wichtigsten Aquädukte (in km): [[o.L]]. Ein Wert gilt als Ausreißer, wenn er um mehr als das 1,5-Fache der Standardabweichung vom arithmetischen Mittel abweicht. Was ergibt die Prüfung (Standardabweichung $s_{n-1}$)?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Grenzen $\bar{x} \pm 1{,}5 \cdot s$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-BAFEP 2.2
+      - A2 2.11
+    prompt: |-
+      Zwei aneinander anschließende Stollen mit den Längen $a = [[o.a]]$ km und $b = [[o.b]]$ km (Richtungsänderung um $\alpha = [[o.al]]°$ an der Verbindungsstelle) sollen durch einen geraden Stollen der Länge $x$ ersetzt werden. Wie lang ist $x$, und welchen Winkel schließt er mit dem Stollen $a$ ein?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Im Dreieck liegt $x$ der Winkel $180° - \alpha$ gegenüber.'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-BAFEP 5.1
+      - A5 5.4
+    prompt: |-
+      Zusammenhang $W$: [[o.W]] Zusammenhang $K$: [[o.K]] Die Korrelation für $W$ ist [[o.cmp]] als jene für $K$. Welche Zuordnung der Korrelationskoeffizienten ist richtig?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Vorzeichen: gleichsinnig oder gegensinnig; Stärke: Betrag von $r$'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Haupttermin 2023, Aufgabe 8 „Wasserversorgung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 137, grafikgebunden 38, im-srdp-pool 390, offen 113, übernommen 1075
+**Gesamt:** 1753 Einträge – dublette 137, grafikgebunden 38, im-srdp-pool 393, offen 108, übernommen 1077
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 272        | 84       | 15           | 113   |
+| BHS    | B    | 485    | 274        | 84       | 18           | 108   |
 
 ## BHS – Herbsttermin 2026
 
@@ -255,11 +255,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 7 · Ferienwohnungen → `am-bhs-b-ferienwohnungen-folgenart-bildungsgesetze-rekursionen-zuordnen`
 - [x] Teil B · HAK 7 · Umbaufinanzierung → `am-bhs-b-umbaufinanzierung-aequivalenzgleichung-tilgungsplan-monat-zinsenrate`
 - [=] Teil B · HUM 7 · Umbaufinanzierung → `am-bhs-b-umbaufinanzierung-aequivalenzgleichung-tilgungsplan-monat-zinsenrate`
-- [ ] Teil B · HTL 7 · Federung von Mountainbikes
-- [ ] Teil B · HTL 7 · Pferdesport
-- [ ] Teil B · BAFEP 8 · Wasserversorgung
-- [ ] Teil B · HAK 8 · Tennissocken
-- [ ] Teil B · HUM 8 · Vogelhäuschen
+- [x] Teil B · HTL 7 · Federung von Mountainbikes → `am-bhs-b-federkonstante-zufallsstreubereich-stichprobenmittel-pruefen`
+- [s] Teil B · HTL 7 · Pferdesport (a und b3 im SRDP-Pool; b1, b2 und c grafikgebunden)
+- [x] Teil B · BAFEP 8 · Wasserversorgung → `am-bhs-b-wasserversorgung-ausreisser-stollen-cosinussatz-korrelation`
+- [s] Teil B · HAK 8 · Tennissocken (c im SRDP-Pool; a und b nur mit Gozinto-Graph)
+- [s] Teil B · HUM 8 · Vogelhäuschen (a im SRDP-Pool; b und c grafikgebunden)
 - [ ] Teil B · HTL 8 · Kaffeegetränke
 - [ ] Teil B · HTL 8 · Heizungstechnik
 
