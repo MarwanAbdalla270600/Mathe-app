@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 115, grafikgebunden 39, im-srdp-pool 380, offen 216, übernommen 1003
+**Gesamt:** 1753 Einträge – dublette 115, grafikgebunden 39, im-srdp-pool 380, offen 214, übernommen 1005
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 200        | 62       | 5            | 216   |
+| BHS    | B    | 485    | 202        | 62       | 5            | 214   |
 
 ## BHS – Herbsttermin 2026
 
@@ -451,7 +451,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Kochzeit von Eiern → `am-bhs-a-kochzeit-eier-durchmesser-prozent-lagertemperatur`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Standseilbahnen → `am-bhs-a-standseilbahn-steigung-hoehenunterschied-umsatz-vorjahr`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Psi-Tests → `am-bhs-a-psi-tests-binomial-erwartungswert-summenterme`
-- [ ] Teil B · BAFEP 6 · Weihnachtsmarkt
+- [x] Teil B · BAFEP 6 · Weihnachtsmarkt → `am-bhs-b-weihnachtsmarkt-sternflaeche-lebkuchenherzen-erwartungswert`
 - [ ] Teil B · HAK 6 · Sozialausgaben
 - [ ] Teil B · HUM 6 · Sozialausgaben
 - [x] Teil B · HTL 6 · Blumentopf → `am-bhs-b-blumentopf-rotationsvolumen-normalverteilung`
@@ -485,7 +485,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · BAFEP 9 · Straßenbahn → `am-bhs-b-strassenbahn-gleisverbindung-knickfrei-polynom-laenge`
 - [x] Teil B · HAK 9 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
 - [=] Teil B · HUM 9 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
-- [ ] Teil B · HTL 9 · Kunstvolle Becher
+- [x] Teil B · HTL 9 · Kunstvolle Becher → `am-bhs-b-kunstvolle-becher-verschiebung-kegelstumpf-rotationsvolumen-einheiten`
 - [=] Teil B · BAFEP 10 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
 - [=] Teil B · HTL 10 · Kfz-Bestand → `am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch`
 - [x] Teil B · HTL 10 · Wasseräquivalent einer Schneedecke → `am-bhs-b-wasseraequivalent-einheiten-differentialgleichung-absorption`
