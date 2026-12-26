@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 108, grafikgebunden 39, im-srdp-pool 378, offen 249, übernommen 979
+**Gesamt:** 1753 Einträge – dublette 108, grafikgebunden 39, im-srdp-pool 378, offen 246, übernommen 982
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 176        | 55       | 3            | 249   |
+| BHS    | B    | 485    | 179        | 55       | 3            | 246   |
 
 ## BHS – Herbsttermin 2026
 
@@ -571,11 +571,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
 - [x] Teil B · HUM 6 · Erbschaft → `am-bhs-b-erbschaft-auszahlungen-monatsrate`
 - [x] Teil B · HTL 6 · Qualitätstest bei Objektiven → `am-bhs-b-objektive-cosinussatz-normalverteilung`
-- [ ] Teil B · BAFEP 7 · Schokoriegel
+- [x] Teil B · BAFEP 7 · Schokoriegel → `am-bhs-b-schokoriegel-packungspreis-prozent-normalverteilung-masse`
 - [x] Teil B · HAK 7 · Kaffeeautomat → `am-bhs-b-kaffeeautomat-leasing-kapitalwert-bayes`
 - [x] Teil B · HUM 7 · Marmelade → `am-bhs-b-marmelade-ungleichungssystem`
-- [ ] Teil B · HTL 7 · Motorbootrennen
-- [ ] Teil B · HTL 7 · Energieverbrauch
+- [x] Teil B · HTL 7 · Motorbootrennen → `am-bhs-b-motorbootrennen-tangente-anfangsbeschleunigung-wegformel`
+- [x] Teil B · HTL 7 · Energieverbrauch → `am-bhs-b-energieverbrauch-trend-sinus-minimum-schwelle-trapez`
 - [=] Teil B · BAFEP 8 · Papierflieger → `am-bhs-b-papierflieger-formel-din-format`
 - [=] Teil B · HAK 8 · Mixer → `am-bhs-b-mixer-erloes-gewinn-betriebsoptimum`
 - [x] Teil B · HUM 8 · Mixer → `am-bhs-b-mixer-erloes-gewinn-betriebsoptimum`

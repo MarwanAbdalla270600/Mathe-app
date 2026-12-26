@@ -1,0 +1,948 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-energieverbrauch-trend-sinus-minimum-schwelle-trapez
+version: 1
+status: review
+title: 'Energieverbrauch: Trend mit Jahresschwankung, Minimumstelle und Trapezformel'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 3
+estimatedMinutes: 20
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2018-pt2
+  - teil b
+  - winkelfunktion
+  - extremstellen
+  - integral
+  - trapezregel
+topics:
+  - Lineare Funktionen
+  - Winkelfunktionen
+  - Differentialrechnung
+  - Kurvendiskussion
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,15',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 1675 Tagen',
+          'a1B': 'nach rund 1250 Tagen',
+          'a1C': 'nach rund 837 Tagen',
+          'a1D': 'nach rund 1857 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 631{,}7$",
+          'a2D': "$t \\approx 905{,}7$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1515',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,65',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 621 Tagen',
+          'a1B': 'nach rund 803 Tagen',
+          'a1C': 'nach rund 310 Tagen',
+          'a1D': 'nach rund 500 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 904$",
+          'a2D': "$t \\approx 630$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1515',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,05',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 976 Tagen',
+          'a1B': 'nach rund 488 Tagen',
+          'a1C': 'nach rund 750 Tagen',
+          'a1D': 'nach rund 1158 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 631{,}7$",
+          'a2C': "$t \\approx 358{,}2$",
+          'a2D': "$t \\approx 905{,}7$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bC': 'der Energieverbrauch am Tag 1515',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1500 bis zum Tag 1530',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,4',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 971 Tagen',
+          'a1B': 'nach rund 485 Tagen',
+          'a1C': 'nach rund 1153 Tagen',
+          'a1D': 'nach rund 606 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 901{,}9$",
+          'a2C': "$t \\approx 627{,}9$",
+          'a2D': "$t \\approx 354{,}4$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 850',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,35',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 918 Tagen',
+          'a1B': 'nach rund 1100 Tagen',
+          'a1C': 'nach rund 600 Tagen',
+          'a1D': 'nach rund 553 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 901{,}9$",
+          'a2D': "$t \\approx 627{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'der mittlere Energieverbrauch pro Tag vom Tag 800 bis zum Tag 900',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,75',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 982 Tagen',
+          'a1B': 'nach rund 617 Tagen',
+          'a1C': 'nach rund 1164 Tagen',
+          'a1D': 'nach rund 491 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 630$",
+          'a2C': "$t \\approx 904$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bC': 'der Energieverbrauch am Tag 1450',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,1',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 1327 Tagen',
+          'a1B': 'nach rund 664 Tagen',
+          'a1C': 'nach rund 962 Tagen',
+          'a1D': 'nach rund 1000 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 631{,}7$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 905{,}7$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bD': 'der Energieverbrauch am Tag 850',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8,05',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 945 Tagen',
+          'a1B': 'nach rund 580 Tagen',
+          'a1C': 'nach rund 472 Tagen',
+          'a1D': 'nach rund 625 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 903{,}5$",
+          'a2C': "$t \\approx 356$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1500 bis zum Tag 1530',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '7,95',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 601 Tagen',
+          'a1B': 'nach rund 236 Tagen',
+          'a1C': 'nach rund 301 Tagen',
+          'a1D': 'nach rund 783 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 356$",
+          'a2C': "$t \\approx 629{,}5$",
+          'a2D': "$t \\approx 903{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bD': 'der Energieverbrauch am Tag 1300',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,75',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 982 Tagen',
+          'a1B': 'nach rund 617 Tagen',
+          'a1C': 'nach rund 1164 Tagen',
+          'a1D': 'nach rund 833 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 356{,}5$",
+          'a2D': "$t \\approx 630$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bD': 'der Energieverbrauch am Tag 1300',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,4',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 971 Tagen',
+          'a1B': 'nach rund 606 Tagen',
+          'a1C': 'nach rund 800 Tagen',
+          'a1D': 'nach rund 485 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 627{,}9$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bD': 'der Energieverbrauch am Tag 1515',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '7,95',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 601 Tagen',
+          'a1B': 'nach rund 783 Tagen',
+          'a1C': 'nach rund 301 Tagen',
+          'a1D': 'nach rund 236 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 356$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 629{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'der mittlere Energieverbrauch pro Tag vom Tag 800 bis zum Tag 900',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bD': 'der Energieverbrauch am Tag 850',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,05',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 976 Tagen',
+          'a1B': 'nach rund 611 Tagen',
+          'a1C': 'nach rund 488 Tagen',
+          'a1D': 'nach rund 1158 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 358{,}2$",
+          'a2D': "$t \\approx 905{,}7$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bC': 'der Energieverbrauch am Tag 850',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 800 bis zum Tag 900',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '7,95',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 601 Tagen',
+          'a1B': 'nach rund 301 Tagen',
+          'a1C': 'nach rund 375 Tagen',
+          'a1D': 'nach rund 783 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 629{,}5$",
+          'a2C': "$t \\approx 356$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1500 bis zum Tag 1530',
+          'bD': 'der Energieverbrauch am Tag 1515',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,7',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 957 Tagen',
+          'a1B': 'nach rund 1139 Tagen',
+          'a1C': 'nach rund 478 Tagen',
+          'a1D': 'nach rund 667 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 904$",
+          'a2D': "$t \\approx 630$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1000 bis zum Tag 1050',
+          'bD': 'der Energieverbrauch am Tag 1025',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,4',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 971 Tagen',
+          'a1B': 'nach rund 1153 Tagen',
+          'a1C': 'nach rund 800 Tagen',
+          'a1D': 'nach rund 606 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 627{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1300',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,4',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 971 Tagen',
+          'a1B': 'nach rund 1153 Tagen',
+          'a1C': 'nach rund 606 Tagen',
+          'a1D': 'nach rund 800 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 354{,}4$",
+          'a2D': "$t \\approx 901{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bC': 'der Energieverbrauch am Tag 1025',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '7,95',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 601 Tagen',
+          'a1B': 'nach rund 783 Tagen',
+          'a1C': 'nach rund 301 Tagen',
+          'a1D': 'nach rund 375 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 356$",
+          'a2D': "$t \\approx 903{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bD': 'der Energieverbrauch am Tag 1025',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,7',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 957 Tagen',
+          'a1B': 'nach rund 667 Tagen',
+          'a1C': 'nach rund 478 Tagen',
+          'a1D': 'nach rund 1139 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 904$",
+          'a2D': "$t \\approx 630$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1300',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1200 bis zum Tag 1400',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,05',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 976 Tagen',
+          'a1B': 'nach rund 611 Tagen',
+          'a1C': 'nach rund 750 Tagen',
+          'a1D': 'nach rund 488 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 631{,}7$",
+          'a2C': "$t \\approx 358{,}2$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1450',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1400 bis zum Tag 1500',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,4',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 971 Tagen',
+          'a1B': 'nach rund 485 Tagen',
+          'a1C': 'nach rund 606 Tagen',
+          'a1D': 'nach rund 1153 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 627{,}9$",
+          'a2D': "$t \\approx 901{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,45',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 1299 Tagen',
+          'a1B': 'nach rund 1000 Tagen',
+          'a1C': 'nach rund 934 Tagen',
+          'a1D': 'nach rund 1481 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 901{,}9$",
+          'a2D': "$t \\approx 627{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1300',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1200 bis zum Tag 1400',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,75',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 982 Tagen',
+          'a1B': 'nach rund 491 Tagen',
+          'a1C': 'nach rund 617 Tagen',
+          'a1D': 'nach rund 1164 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 356{,}5$",
+          'a2C': "$t \\approx 630$",
+          'a2D': "$t \\approx 904$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'der mittlere Energieverbrauch pro Tag vom Tag 800 bis zum Tag 900',
+          'bC': 'der Energieverbrauch am Tag 850',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8,05',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 945 Tagen',
+          'a1B': 'nach rund 580 Tagen',
+          'a1C': 'nach rund 472 Tagen',
+          'a1D': 'nach rund 625 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 903{,}5$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 629{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1450',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,15',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 1675 Tagen',
+          'a1B': 'nach rund 1310 Tagen',
+          'a1C': 'nach rund 1857 Tagen',
+          'a1D': 'nach rund 1250 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 631{,}7$",
+          'a2C': "$t \\approx 905{,}7$",
+          'a2D': "$t \\approx 358{,}2$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1200 bis zum Tag 1400',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8,05',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 945 Tagen',
+          'a1B': 'nach rund 580 Tagen',
+          'a1C': 'nach rund 1127 Tagen',
+          'a1D': 'nach rund 625 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 903{,}5$",
+          'a2C': "$t \\approx 356$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'der mittlere Energieverbrauch pro Tag vom Tag 800 bis zum Tag 900',
+          'bC': 'der Energieverbrauch am Tag 850',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '7,95',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 601 Tagen',
+          'a1B': 'nach rund 301 Tagen',
+          'a1C': 'nach rund 783 Tagen',
+          'a1D': 'nach rund 236 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 356$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 629{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1450',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8,05',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 945 Tagen',
+          'a1B': 'nach rund 1127 Tagen',
+          'a1C': 'nach rund 580 Tagen',
+          'a1D': 'nach rund 472 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 629{,}5$",
+          'a2C': "$t \\approx 903{,}5$",
+          'a2D': "$t \\approx 356$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bD': 'der Energieverbrauch am Tag 1025',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,05',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 976 Tagen',
+          'a1B': 'nach rund 750 Tagen',
+          'a1C': 'nach rund 488 Tagen',
+          'a1D': 'nach rund 611 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 631{,}7$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 358{,}2$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1200 bis zum Tag 1400',
+          'bD': 'der Energieverbrauch am Tag 1300',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 620 Tagen',
+          'a1B': 'nach rund 255 Tagen',
+          'a1C': 'nach rund 310 Tagen',
+          'a1D': 'nach rund 500 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 356$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 629{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bC': 'der Energieverbrauch am Tag 1300',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,45',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 1299 Tagen',
+          'a1B': 'nach rund 934 Tagen',
+          'a1C': 'nach rund 1000 Tagen',
+          'a1D': 'nach rund 1481 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 627{,}9$",
+          'a2D': "$t \\approx 354{,}4$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1000 bis zum Tag 1050',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8,05',
+          't1': 1200,
+          't2': 1400,
+          'dt': 200,
+          'a1A': 'nach rund 945 Tagen',
+          'a1B': 'nach rund 1127 Tagen',
+          'a1C': 'nach rund 625 Tagen',
+          'a1D': 'nach rund 472 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 356$",
+          'a2C': "$t \\approx 629{,}5$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1200 bis zum Tag 1400 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1300',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1200 bis zum Tag 1400',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,45',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 1299 Tagen',
+          'a1B': 'nach rund 934 Tagen',
+          'a1C': 'nach rund 1000 Tagen',
+          'a1D': 'nach rund 1481 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 354{,}4$",
+          'a2D': "$t \\approx 901{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1515',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+        }
+      - {
+          'c': '8{,}5',
+          'm': '0{,}0003',
+          'A': '0{,}12',
+          'S': '8,7',
+          't1': 800,
+          't2': 900,
+          'dt': 100,
+          'a1A': 'nach rund 957 Tagen',
+          'a1B': 'nach rund 592 Tagen',
+          'a1C': 'nach rund 478 Tagen',
+          'a1D': 'nach rund 667 Tagen',
+          'a2A': "$t \\approx 539$",
+          'a2B': "$t \\approx 904$",
+          'a2C': "$t \\approx 630$",
+          'a2D': "$t \\approx 356{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 800 bis zum Tag 900 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 800 bis zum Tag 900',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 800 bis zum Tag 900',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,45',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 1299 Tagen',
+          'a1B': 'nach rund 649 Tagen',
+          'a1C': 'nach rund 1000 Tagen',
+          'a1D': 'nach rund 1481 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 627{,}9$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bC': 'der mittlere Energieverbrauch pro Tag vom Tag 1400 bis zum Tag 1500',
+          'bD': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,15',
+          't1': 1400,
+          't2': 1500,
+          'dt': 100,
+          'a1A': 'nach rund 1675 Tagen',
+          'a1B': 'nach rund 1310 Tagen',
+          'a1C': 'nach rund 1857 Tagen',
+          'a1D': 'nach rund 1250 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 358{,}2$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 631{,}7$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1400 bis zum Tag 1500 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+          'bC': 'der Energieverbrauch am Tag 1450',
+          'bD': 'die Änderung des Energieverbrauchs vom Tag 1400 bis zum Tag 1500',
+        }
+      - {
+          'c': '7{,}8',
+          'm': '0{,}0004',
+          'A': '0{,}15',
+          'S': '8',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 620 Tagen',
+          'a1B': 'nach rund 255 Tagen',
+          'a1C': 'nach rund 500 Tagen',
+          'a1D': 'nach rund 310 Tagen',
+          'a2A': "$t \\approx 538{,}5$",
+          'a2B': "$t \\approx 547{,}5$",
+          'a2C': "$t \\approx 356$",
+          'a2D': "$t \\approx 903{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'die Änderung des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1500 bis zum Tag 1530',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,35',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 918 Tagen',
+          'a1B': 'nach rund 459 Tagen',
+          'a1C': 'nach rund 1100 Tagen',
+          'a1D': 'nach rund 600 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 627{,}9$",
+          'a2C': "$t \\approx 901{,}9$",
+          'a2D': "$t \\approx 547{,}5$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1025',
+          'bC': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1000 bis zum Tag 1050',
+        }
+      - {
+          'c': '8{,}9',
+          'm': '0{,}0002',
+          'A': '0{,}1',
+          'S': '9,05',
+          't1': 1000,
+          't2': 1050,
+          'dt': 50,
+          'a1A': 'nach rund 976 Tagen',
+          'a1B': 'nach rund 1158 Tagen',
+          'a1C': 'nach rund 611 Tagen',
+          'a1D': 'nach rund 488 Tagen',
+          'a2A': "$t \\approx 540{,}7$",
+          'a2B': "$t \\approx 358{,}2$",
+          'a2C': "$t \\approx 631{,}7$",
+          'a2D': "$t \\approx 905{,}7$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1000 bis zum Tag 1050 (Trapez unter dem Graphen)',
+          'bB': 'der Energieverbrauch am Tag 1025',
+          'bC': 'die Änderung des Energieverbrauchs vom Tag 1000 bis zum Tag 1050',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1000 bis zum Tag 1050',
+        }
+      - {
+          'c': '9{,}2',
+          'm': '0{,}00025',
+          'A': '0{,}08',
+          'S': '9,35',
+          't1': 1500,
+          't2': 1530,
+          'dt': 30,
+          'a1A': 'nach rund 918 Tagen',
+          'a1B': 'nach rund 459 Tagen',
+          'a1C': 'nach rund 553 Tagen',
+          'a1D': 'nach rund 600 Tagen',
+          'a2A': "$t \\approx 536{,}9$",
+          'a2B': "$t \\approx 354{,}4$",
+          'a2C': "$t \\approx 547{,}5$",
+          'a2D': "$t \\approx 901{,}9$",
+          'bA': 'der Energieverbrauch (in GWh) vom Tag 1500 bis zum Tag 1530 (Trapez unter dem Graphen)',
+          'bB': 'die mittlere Änderungsrate des Energieverbrauchs vom Tag 1500 bis zum Tag 1530',
+          'bC': 'der Energieverbrauch am Tag 1515',
+          'bD': 'der mittlere Energieverbrauch pro Tag vom Tag 1500 bis zum Tag 1530',
+        }
+context: |-
+  Der voraussichtliche Energieverbrauch einer Großstadt pro Tag wird für die nächsten 5 Jahre durch $E(t) = [[o.c]] + [[o.m]] \cdot t + [[o.A]] \cdot \sin\left(\frac{2 \pi t}{365} + \frac{\pi}{2}\right)$ mit $t \geq 0$ modelliert ($t$ in Tagen, $E(t)$ in GWh/Tag).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-HTL 3.3
+      - A3 3.2
+    prompt: |-
+      Nach wie vielen Tagen liegt der Energieverbrauch ab dann ständig über [[o.S]] GWh pro Tag?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Ab dem Minimum, das erstmals über dem Schwellenwert liegt: letzte Schnittstelle mit $y = [[o.S]]$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.4
+      - A4 4.3
+    prompt: |-
+      Wo liegt die Minimumstelle von $E$ im Intervall $\lbrack 400;\ 700 \rbrack$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - "$E'(t) = 0$ mit Technologie lösen."
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b
+    label: b
+    competences:
+      - B-HTL 4.5
+      - A4 4.8
+    prompt: |-
+      Was wird mit $\frac{E([[o.t1]]) + E([[o.t2]])}{2} \cdot [[o.dt]]$ näherungsweise berechnet?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.bA]]' }
+        - { id: B, text: '[[o.bB]]' }
+        - { id: C, text: '[[o.bC]]' }
+        - { id: D, text: '[[o.bD]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Trapez unter dem Graphen von $E$'
+    solution: |-
+      [[o.bA]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Herbsttermin 2018, Aufgabe 7 „Energieverbrauch“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
