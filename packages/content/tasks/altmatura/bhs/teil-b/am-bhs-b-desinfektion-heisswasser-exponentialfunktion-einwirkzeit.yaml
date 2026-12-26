@@ -1,0 +1,763 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-desinfektion-heisswasser-exponentialfunktion-einwirkzeit
+version: 1
+status: review
+title: 'Desinfektion: Einwirkzeit bei heißem Wasser als Exponentialfunktion'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2021-pt3
+  - teil b
+  - exponentialfunktion
+  - logarithmus
+  - modell-pruefen
+topics:
+  - Potenzen und Logarithmen
+  - Potenzfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+parameters:
+  o:
+    pick:
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 333',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}9167^x$",
+          'a1C': "$f(x) = 4 \\cdot 10^{4} \\cdot 0{,}78^x$",
+          'a1D': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 1{,}2821^x$",
+          'a2A': "stimmt nicht überein ($f(95) \\approx 278$); rund 89,1 °C",
+          'a2B': "stimmt nicht überein ($f(95) \\approx 278$); rund 105,6 °C",
+          'a2C': 'stimmt überein; rund 89,1 °C',
+          'a2D': "stimmt nicht überein ($f(95) \\approx 278$); rund 99,1 °C",
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 300',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}9^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a2A': 'stimmt überein; rund 90 °C',
+          'a2B': 'stimmt überein; rund 50 °C',
+          'a2C': 'stimmt überein; rund 107,8 °C',
+          'a2D': 'stimmt überein; rund 100 °C',
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 600',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}9^x$",
+          'a2A': "stimmt nicht überein ($f(80) \\approx 500$); rund 82,2 °C",
+          'a2B': 'stimmt überein; rund 82,2 °C',
+          'a2C': "stimmt nicht überein ($f(80) \\approx 500$); rund 37,8 °C",
+          'a2D': "stimmt nicht überein ($f(80) \\approx 500$); rund 100 °C",
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 300',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{11} \\cdot 0{,}8123^x$",
+          'a1C': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a1D': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a2A': "stimmt nicht überein ($f(85) \\approx 375$); rund 90,5 °C",
+          'a2B': 'stimmt überein; rund 90,5 °C',
+          'a2C': "stimmt nicht überein ($f(85) \\approx 375$); rund 110,2 °C",
+          'a2D': "stimmt nicht überein ($f(85) \\approx 375$); rund 39,5 °C",
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 600',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a1C': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a1D': "$f(x) = 5{,}039 \\cdot 10^{10} \\cdot 0{,}836^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 500$); rund 98 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 500$); rund 108 °C",
+          'a2C': "stimmt nicht überein ($f(90) \\approx 500$); rund 120,8 °C",
+          'a2D': "stimmt nicht überein ($f(90) \\approx 500$); rund 42 °C",
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 300',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 10,
+          'sec': 600,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}9^x$",
+          'a2A': 'stimmt überein; rund 87 °C',
+          'a2B': 'stimmt überein; rund 104,8 °C',
+          'a2C': "stimmt nicht überein ($f(90) \\approx 390$); rund 87 °C",
+          'a2D': 'stimmt überein; rund 53 °C',
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 300',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a2A': 'stimmt überein; rund 84 °C',
+          'a2B': 'stimmt überein; rund 56 °C',
+          'a2C': "stimmt nicht überein ($f(90) \\approx 390$); rund 84 °C",
+          'a2D': 'stimmt überein; rund 94 °C',
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 375',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 10,
+          'sec': 600,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a1C': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a1D': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 1{,}2311^x$",
+          'a2A': 'stimmt überein; rund 82,7 °C',
+          'a2B': 'stimmt überein; rund 47,3 °C',
+          'a2C': 'stimmt überein; rund 92,7 °C',
+          'a2D': "stimmt nicht überein ($f(85) \\approx 487$); rund 82,7 °C",
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 360',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}9^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 300$); rund 85,2 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 300$); rund 54,8 °C",
+          'a2C': 'stimmt überein; rund 85,2 °C',
+          'a2D': "stimmt nicht überein ($f(90) \\approx 300$); rund 103 °C",
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 400',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a1C': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}8333^x$",
+          'a1D': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 500$); rund 98 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 500$); rund 108 °C",
+          'a2C': "stimmt nicht überein ($f(90) \\approx 500$); rund 120,8 °C",
+          'a2D': 'stimmt überein; rund 98 °C',
+        }
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 222',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}9167^x$",
+          'a1C': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 1{,}2821^x$",
+          'a1D': "$f(x) = 4 \\cdot 10^{4} \\cdot 0{,}78^x$",
+          'a2A': "stimmt nicht überein ($f(95) \\approx 278$); rund 89,1 °C",
+          'a2B': 'stimmt überein; rund 89,1 °C',
+          'a2C': "stimmt nicht überein ($f(95) \\approx 278$); rund 105,6 °C",
+          'a2D': "stimmt nicht überein ($f(95) \\approx 278$); rund 60,9 °C",
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 400',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 10,
+          'sec': 600,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a1C': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}8333^x$",
+          'a1D': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 500$); rund 89 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 500$); rund 99 °C",
+          'a2C': "stimmt nicht überein ($f(90) \\approx 500$); rund 51 °C",
+          'a2D': 'stimmt überein; rund 89 °C',
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 400',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a1C': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a1D': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}8333^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 500$); rund 85,1 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 500$); rund 95,1 °C",
+          'a2C': 'stimmt überein; rund 85,1 °C',
+          'a2D': "stimmt nicht überein ($f(90) \\approx 500$); rund 108 °C",
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 500',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a1C': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a1D': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}8333^x$",
+          'a2A': 'stimmt überein; rund 86,7 °C',
+          'a2B': 'stimmt überein; rund 109,6 °C',
+          'a2C': "stimmt nicht überein ($f(90) \\approx 650$); rund 86,7 °C",
+          'a2D': 'stimmt überein; rund 96,7 °C',
+        }
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 333',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 1{,}2821^x$",
+          'a1C': "$f(x) = 4 \\cdot 10^{4} \\cdot 0{,}78^x$",
+          'a1D': "$f(x) = 4{,}965 \\cdot 10^{13} \\cdot 0{,}78^x$",
+          'a2A': "stimmt nicht überein ($f(95) \\approx 278$); rund 90,3 °C",
+          'a2B': 'stimmt überein; rund 90,3 °C',
+          'a2C': "stimmt nicht überein ($f(95) \\approx 278$); rund 59,7 °C",
+          'a2D': "stimmt nicht überein ($f(95) \\approx 278$); rund 106,7 °C",
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 500',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}9^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a2A': 'stimmt überein; rund 86,2 °C',
+          'a2B': 'stimmt überein; rund 96,2 °C',
+          'a2C': "stimmt nicht überein ($f(80) \\approx 650$); rund 86,2 °C",
+          'a2D': 'stimmt überein; rund 104 °C',
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 450',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{11} \\cdot 0{,}8123^x$",
+          'a1C': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 1{,}2311^x$",
+          'a1D': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a2A': "stimmt nicht überein ($f(85) \\approx 375$); rund 90,5 °C",
+          'a2B': "stimmt nicht überein ($f(85) \\approx 375$); rund 100,5 °C",
+          'a2C': 'stimmt überein; rund 90,5 °C',
+          'a2D': "stimmt nicht überein ($f(85) \\approx 375$); rund 110,2 °C",
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 375',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a1C': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a1D': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 1{,}2311^x$",
+          'a2A': 'stimmt überein; rund 90,5 °C',
+          'a2B': "stimmt nicht überein ($f(85) \\approx 487$); rund 90,5 °C",
+          'a2C': 'stimmt überein; rund 39,5 °C',
+          'a2D': 'stimmt überein; rund 100,5 °C',
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 600',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a2A': "stimmt nicht überein ($f(80) \\approx 500$); rund 76,2 °C",
+          'a2B': 'stimmt überein; rund 76,2 °C',
+          'a2C': "stimmt nicht überein ($f(80) \\approx 500$); rund 43,8 °C",
+          'a2D': "stimmt nicht überein ($f(80) \\approx 500$); rund 94 °C",
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 600',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}9^x$",
+          'a2A': "stimmt nicht überein ($f(80) \\approx 500$); rund 77,4 °C",
+          'a2B': "stimmt nicht überein ($f(80) \\approx 500$); rund 95,2 °C",
+          'a2C': "stimmt nicht überein ($f(80) \\approx 500$); rund 42,6 °C",
+          'a2D': "stimmt nicht überein ($f(80) \\approx 500$); rund 87,4 °C",
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 240',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 300$); rund 84 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 300$); rund 101,8 °C",
+          'a2C': 'stimmt überein; rund 84 °C',
+          'a2D': "stimmt nicht überein ($f(90) \\approx 300$); rund 94 °C",
+        }
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 333',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}9167^x$",
+          'a1C': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 1{,}2821^x$",
+          'a1D': "$f(x) = 4{,}965 \\cdot 10^{13} \\cdot 0{,}78^x$",
+          'a2A': "stimmt nicht überein ($f(95) \\approx 278$); rund 94,7 °C",
+          'a2B': "stimmt nicht überein ($f(95) \\approx 278$); rund 104,7 °C",
+          'a2C': "stimmt nicht überein ($f(95) \\approx 278$); rund 111,2 °C",
+          'a2D': "stimmt nicht überein ($f(95) \\approx 278$); rund 55,3 °C",
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 400',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 10,
+          'sec': 600,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a2A': "stimmt nicht überein ($f(80) \\approx 500$); rund 79,2 °C",
+          'a2B': "stimmt nicht überein ($f(80) \\approx 500$); rund 89,2 °C",
+          'a2C': "stimmt nicht überein ($f(80) \\approx 500$); rund 97 °C",
+          'a2D': 'stimmt überein; rund 79,2 °C',
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 300',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 10,
+          'sec': 600,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a1C': "$f(x) = 1{,}779 \\cdot 10^{11} \\cdot 0{,}8123^x$",
+          'a1D': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a2A': "stimmt nicht überein ($f(85) \\approx 375$); rund 82,7 °C",
+          'a2B': "stimmt nicht überein ($f(85) \\approx 375$); rund 47,3 °C",
+          'a2C': "stimmt nicht überein ($f(85) \\approx 375$); rund 92,7 °C",
+          'a2D': 'stimmt überein; rund 82,7 °C',
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 400',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}8333^x$",
+          'a1C': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a1D': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 500$); rund 92,9 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 500$); rund 102,9 °C",
+          'a2C': "stimmt nicht überein ($f(90) \\approx 500$); rund 47,1 °C",
+          'a2D': "stimmt nicht überein ($f(90) \\approx 500$); rund 115,7 °C",
+        }
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 278',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 1{,}2821^x$",
+          'a1C': "$f(x) = 4{,}965 \\cdot 10^{13} \\cdot 0{,}78^x$",
+          'a1D': "$f(x) = 4 \\cdot 10^{4} \\cdot 0{,}78^x$",
+          'a2A': 'stimmt überein; rund 94,7 °C',
+          'a2B': "stimmt nicht überein ($f(95) \\approx 361$); rund 94,7 °C",
+          'a2C': 'stimmt überein; rund 55,3 °C',
+          'a2D': 'stimmt überein; rund 111,2 °C',
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 400',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a2A': "stimmt nicht überein ($f(80) \\approx 500$); rund 76,2 °C",
+          'a2B': 'stimmt überein; rund 76,2 °C',
+          'a2C': "stimmt nicht überein ($f(80) \\approx 500$); rund 94 °C",
+          'a2D': "stimmt nicht überein ($f(80) \\approx 500$); rund 86,2 °C",
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 500',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}9^x$",
+          'a2A': 'stimmt überein; rund 82,2 °C',
+          'a2B': 'stimmt überein; rund 37,8 °C',
+          'a2C': "stimmt nicht überein ($f(80) \\approx 650$); rund 82,2 °C",
+          'a2D': 'stimmt überein; rund 100 °C',
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 240',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}9^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 300$); rund 90 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 300$); rund 50 °C",
+          'a2C': "stimmt nicht überein ($f(90) \\approx 300$); rund 100 °C",
+          'a2D': "stimmt nicht überein ($f(90) \\approx 300$); rund 107,8 °C",
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 400',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}9^x$",
+          'a2A': "stimmt nicht überein ($f(80) \\approx 500$); rund 82,2 °C",
+          'a2B': "stimmt nicht überein ($f(80) \\approx 500$); rund 100 °C",
+          'a2C': "stimmt nicht überein ($f(80) \\approx 500$); rund 37,8 °C",
+          'a2D': "stimmt nicht überein ($f(80) \\approx 500$); rund 92,2 °C",
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 300',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}9^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a2A': 'stimmt überein; rund 85,2 °C',
+          'a2B': 'stimmt überein; rund 95,2 °C',
+          'a2C': 'stimmt überein; rund 103 °C',
+          'a2D': 'stimmt überein; rund 54,8 °C',
+        }
+      - {
+          'tab': '60 °C: 50.000; 70 °C: 5.000; 80 °C: 500',
+          'x1': 60,
+          'x2': 70,
+          'x3': 80,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 5 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 5 \\cdot 10^{10} \\cdot 0{,}9^x$",
+          'a1D': "$f(x) = 5 \\cdot 10^{10} \\cdot 1{,}2589^x$",
+          'a2A': 'stimmt überein; rund 77,4 °C',
+          'a2B': "stimmt nicht überein ($f(80) \\approx 650$); rund 77,4 °C",
+          'a2C': 'stimmt überein; rund 95,2 °C',
+          'a2D': 'stimmt überein; rund 42,6 °C',
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 450',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 20,
+          'sec': 1200,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 1{,}2311^x$",
+          'a1C': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a1D': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a2A': "stimmt nicht überein ($f(85) \\approx 375$); rund 79,4 °C",
+          'a2B': 'stimmt überein; rund 79,4 °C',
+          'a2C': "stimmt nicht überein ($f(85) \\approx 375$); rund 89,4 °C",
+          'a2D': "stimmt nicht überein ($f(85) \\approx 375$); rund 50,6 °C",
+        }
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 222',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 1{,}2821^x$",
+          'a1C': "$f(x) = 4 \\cdot 10^{4} \\cdot 0{,}78^x$",
+          'a1D': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}9167^x$",
+          'a2A': "stimmt nicht überein ($f(95) \\approx 278$); rund 98,4 °C",
+          'a2B': 'stimmt überein; rund 98,4 °C',
+          'a2C': "stimmt nicht überein ($f(95) \\approx 278$); rund 51,6 °C",
+          'a2D': "stimmt nicht überein ($f(95) \\approx 278$); rund 108,4 °C",
+        }
+      - {
+          'tab': '70 °C: 18.000; 80 °C: 3.000; 90 °C: 500',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 0{,}836^x$",
+          'a1B': "$f(x) = 5{,}039 \\cdot 10^{10} \\cdot 0{,}836^x$",
+          'a1C': "$f(x) = 1{,}8 \\cdot 10^{4} \\cdot 0{,}836^x$",
+          'a1D': "$f(x) = 5{,}039 \\cdot 10^{9} \\cdot 1{,}1962^x$",
+          'a2A': 'stimmt überein; rund 98 °C',
+          'a2B': 'stimmt überein; rund 120,8 °C',
+          'a2C': "stimmt nicht überein ($f(90) \\approx 650$); rund 98 °C",
+          'a2D': 'stimmt überein; rund 42 °C',
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 240',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 2,
+          'sec': 120,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}9^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 300$); rund 94 °C",
+          'a2B': "stimmt nicht überein ($f(90) \\approx 300$); rund 46 °C",
+          'a2C': "stimmt nicht überein ($f(90) \\approx 300$); rund 104 °C",
+          'a2D': 'stimmt überein; rund 94 °C',
+        }
+      - {
+          'tab': '70 °C: 30.000; 80 °C: 3.000; 90 °C: 360',
+          'x1': 70,
+          'x2': 80,
+          'x3': 90,
+          'dx': 10,
+          'mn': 5,
+          'sec': 300,
+          'a1A': "$f(x) = 3 \\cdot 10^{11} \\cdot 0{,}7943^x$",
+          'a1B': "$f(x) = 3 \\cdot 10^{12} \\cdot 0{,}7943^x$",
+          'a1C': "$f(x) = 3 \\cdot 10^{11} \\cdot 1{,}2589^x$",
+          'a1D': "$f(x) = 3 \\cdot 10^{4} \\cdot 0{,}7943^x$",
+          'a2A': "stimmt nicht überein ($f(90) \\approx 300$); rund 90 °C",
+          'a2B': 'stimmt überein; rund 90 °C',
+          'a2C': "stimmt nicht überein ($f(90) \\approx 300$); rund 50 °C",
+          'a2D': "stimmt nicht überein ($f(90) \\approx 300$); rund 107,8 °C",
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 375',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 1{,}2311^x$",
+          'a1C': "$f(x) = 1{,}779 \\cdot 10^{11} \\cdot 0{,}8123^x$",
+          'a1D': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a2A': 'stimmt überein; rund 80,8 °C',
+          'a2B': 'stimmt überein; rund 90,8 °C',
+          'a2C': 'stimmt überein; rund 49,2 °C',
+          'a2D': "stimmt nicht überein ($f(85) \\approx 487$); rund 80,8 °C",
+        }
+      - {
+          'tab': '65 °C: 24.000; 75 °C: 3.000; 85 °C: 450',
+          'x1': 65,
+          'x2': 75,
+          'x3': 85,
+          'dx': 10,
+          'mn': 10,
+          'sec': 600,
+          'a1A': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}8123^x$",
+          'a1B': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 1{,}2311^x$",
+          'a1C': "$f(x) = 2{,}4 \\cdot 10^{4} \\cdot 0{,}8123^x$",
+          'a1D': "$f(x) = 1{,}779 \\cdot 10^{10} \\cdot 0{,}875^x$",
+          'a2A': "stimmt nicht überein ($f(85) \\approx 375$); rund 82,7 °C",
+          'a2B': "stimmt nicht überein ($f(85) \\approx 375$); rund 92,7 °C",
+          'a2C': "stimmt nicht überein ($f(85) \\approx 375$); rund 102,4 °C",
+          'a2D': "stimmt nicht überein ($f(85) \\approx 375$); rund 47,3 °C",
+        }
+      - {
+          'tab': '75 °C: 40.000; 85 °C: 3.333; 95 °C: 278',
+          'x1': 75,
+          'x2': 85,
+          'x3': 95,
+          'dx': 10,
+          'mn': 15,
+          'sec': 900,
+          'a1A': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}78^x$",
+          'a1B': "$f(x) = 4{,}965 \\cdot 10^{12} \\cdot 0{,}9167^x$",
+          'a1C': "$f(x) = 4{,}965 \\cdot 10^{13} \\cdot 0{,}78^x$",
+          'a1D': "$f(x) = 4 \\cdot 10^{4} \\cdot 0{,}78^x$",
+          'a2A': 'stimmt überein; rund 90,3 °C',
+          'a2B': "stimmt nicht überein ($f(95) \\approx 361$); rund 90,3 °C",
+          'a2C': 'stimmt überein; rund 59,7 °C',
+          'a2D': 'stimmt überein; rund 106,7 °C',
+        }
+context: |-
+  Die benötigte Einwirkzeit (in s) zur Abtötung bestimmter Krankheitserreger hängt von der Wassertemperatur ab: [[o.tab]]. Sie wird durch $f(x) = c \cdot a^x$ ($x$ in °C) beschrieben; $f$ soll bei [[o.x1]] °C und [[o.x2]] °C die Tabellenwerte annehmen.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-BAFEP 3.3
+      - A3 3.3
+    prompt: |-
+      Welche Gleichung hat $f$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$a^{[[o.dx]]} = \frac{f([[o.x2]])}{f([[o.x1]])}$'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-BAFEP 3.3
+      - A3 3.3
+    prompt: |-
+      Stimmt der Funktionswert bei [[o.x3]] °C mit dem Tabellenwert überein, und bei welcher Temperatur beträgt die Einwirkzeit [[o.mn]] Minuten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$f(x) = [[o.sec]]$ mit Logarithmus lösen'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Wintertermin 2021, Aufgabe 7 „Desinfektion“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

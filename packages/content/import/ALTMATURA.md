@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 127, grafikgebunden 38, im-srdp-pool 383, offen 168, übernommen 1037
+**Gesamt:** 1753 Einträge – dublette 129, grafikgebunden 38, im-srdp-pool 383, offen 161, übernommen 1042
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 234        | 74       | 8            | 168   |
+| BHS    | B    | 485    | 239        | 76       | 8            | 161   |
 
 ## BHS – Herbsttermin 2026
 
@@ -336,15 +336,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Trinkwasser → `am-bhs-a-trinkwasser-durchfluss-pro-sekunde-ph-logarithmus`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Infusion → `am-bhs-a-infusion-dosierung-verduennung-schlauchvolumen`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Schiffsfähre → `am-bhs-a-schiffsfaehre-flussbreite-entfernung-tarif-gleichungen`
-- [ ] Teil B · BAFEP 6 · Körpermaße
-- [ ] Teil B · HAK 6 · Abfindung
-- [ ] Teil B · HUM 6 · Abfindung
-- [ ] Teil B · HTL 6 · Körpermaße
-- [ ] Teil B · BAFEP 7 · Desinfektion
+- [=] Teil B · BAFEP 6 · Körpermaße → `am-bhs-b-koerpermasse-stichprobe-vertrauensbereich-polynom-diskriminante`
+- [x] Teil B · HAK 6 · Abfindung → `am-bhs-b-abfindung-quartalsraten-restzahlung-letzte-tilgungszeile`
+- [=] Teil B · HUM 6 · Abfindung → `am-bhs-b-abfindung-quartalsraten-restzahlung-letzte-tilgungszeile`
+- [x] Teil B · HTL 6 · Körpermaße → `am-bhs-b-koerpermasse-stichprobe-vertrauensbereich-polynom-diskriminante`
+- [x] Teil B · BAFEP 7 · Desinfektion → `am-bhs-b-desinfektion-heisswasser-exponentialfunktion-einwirkzeit`
 - [=] Teil B · HAK 7 · Farben und Lacke → `am-bhs-b-farben-lacke-kosten-gewinngrenze-preisfunktion`
 - [x] Teil B · HUM 7 · Farben und Lacke → `am-bhs-b-farben-lacke-kosten-gewinngrenze-preisfunktion`
-- [ ] Teil B · HTL 7 · Seifenkisten
-- [ ] Teil B · HTL 7 · Sinkgeschwindigkeit von Fässern
+- [x] Teil B · HTL 7 · Seifenkisten → `am-bhs-b-seifenkiste-raddrehzahl-logarithmusfunktion-steigungswinkel`
+- [x] Teil B · HTL 7 · Sinkgeschwindigkeit von Fässern → `am-bhs-b-faesser-sinkgeschwindigkeit-dgl-aufstellen-inhomogen-loesen`
 - [ ] Teil B · BAFEP 8 · Zebraschnecken
 - [ ] Teil B · HAK 8 · Thermometer
 - [ ] Teil B · HUM 8 · Thermometer
