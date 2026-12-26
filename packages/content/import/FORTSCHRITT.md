@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1079 übernommen · 109 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1094 übernommen · 94 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -13,7 +13,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Analysis/Differentialrechnung](#analysisdifferentialrechnung)                                                          |       68 |         67 |     0 |
 | [Analysis/Differentialrechnung_Umkehraufgaben](#analysisdifferentialrechnungumkehraufgaben)                             |       14 |         14 |     0 |
 | [Analysis/Integralrechnung](#analysisintegralrechnung)                                                                  |       66 |         66 |     0 |
-| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         33 |    15 |
+| [Analysis/Kosten-und-Preistheorie](#analysiskosten-und-preistheorie)                                                    |       48 |         48 |     0 |
 | [Analysis/Lineare-Optimierung](#analysislineare-optimierung)                                                            |       15 |         15 |     0 |
 | [Funktionen/Beschraenkte-und-logistische-Funktionen](#funktionenbeschraenkte-und-logistische-funktionen)                |       41 |         41 |     0 |
 | [Funktionen/Exponentialfunktion](#funktionenexponentialfunktion)                                                        |       59 |         59 |     0 |
@@ -424,29 +424,29 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 30: Kaffeegetränke → srdp-bhs-a-heissgetraenk-kostenkehre-gewinnbereich
 - [x] S. 31: Müsliriegel → srdp-bhs-a-muesliriegel-gozinto-rohstoffbedarf
 - [x] S. 32: Werkzeugproduktion → srdp-bhs-a-werkzeug-erloesfunktion-gewinngrenzen
-- [ ] S. 34: Getränke
-- [ ] S. 34: Küchengerät
-- [ ] S. 35: Farben und Lacke
-- [ ] S. 37: Martinigläser
-- [ ] S. 38: Scharniere
+- [x] S. 34: Getränke → srdp-bhs-a-dosengetraenk-nachfrage-maximaler-erloes
+- [x] S. 34: Küchengerät → srdp-bhs-a-kuechengeraet-exponentielle-regression
+- [x] S. 35: Farben und Lacke → srdp-bhs-a-kunstharzlack-preis-absatz-saettigung
+- [x] S. 37: Martinigläser → srdp-bhs-a-martiniglaeser-lineare-nachfrage
+- [x] S. 38: Scharniere → srdp-bhs-a-scharniere-grenzkosten-kostenfunktion
 - [x] S. 39: Gewinnfunktion (2_009) → srdp-fa-gewinnfunktion-aus-kosten-und-erloes
 - [x] S. 40: Taschenlampen – Teilaufgabe c) (2_139) → srdp-typ2-taschenlampen
 
 ### ★★★
 
-- [ ] S. 41: Drucker
-- [ ] S. 42: Handcreme
-- [ ] S. 44: Bauteile
+- [x] S. 41: Drucker → srdp-bhs-a-drucker-langfristige-preisuntergrenze
+- [x] S. 42: Handcreme → srdp-bhs-a-handcreme-nachfrage-saettigungsmenge
+- [x] S. 44: Bauteile → srdp-bhs-a-bauteile-betriebsminimum-gleichung
 - [x] S. 47: Fahrradhelme → srdp-bhs-b-marktpreis-hoechstpreis-saettigungsmenge
-- [ ] S. 50: Parfumherstellung
-- [ ] S. 51: Süßwarenproduktion
-- [ ] S. 54: Scheiben für PKWs
-- [ ] S. 57: Möbel
+- [x] S. 50: Parfumherstellung → srdp-bhs-a-parfum-progressiver-kostenverlauf
+- [x] S. 51: Süßwarenproduktion → srdp-bhs-a-schokoriegel-zwei-werke-grenzkosten
+- [x] S. 54: Scheiben für PKWs → srdp-bhs-a-heckscheiben-preisuntergrenze-cournot
+- [x] S. 57: Möbel → srdp-bhs-a-kommoden-kostenparameter-betriebsoptimum
 - [x] S. 59: Erlös und Gewinn (2_011) → srdp-fa-erloes-und-gewinn-preis-fixkosten
 - [x] S. 60: Kostenfunktion (2_012) → am-ahs2-kostenfunktion
-- [ ] S. 61: Kostenfunktion (2_052)
-- [ ] S. 63: Produktionskosten (2_016)
-- [ ] S. 64: Angebot und Nachfrage (2_056)
+- [x] S. 61: Kostenfunktion (2_052) → srdp-an-kostenfunktion-kostenanstieg-grenzkosten-steigen
+- [x] S. 63: Produktionskosten (2_016) → srdp-an-produktionskosten-kostenkehre-aussagen
+- [x] S. 64: Angebot und Nachfrage (2_056) → srdp-an-nachfrage-quadratisch-aenderungsrate-erloesmax
 
 ## Analysis/Lineare-Optimierung
 
