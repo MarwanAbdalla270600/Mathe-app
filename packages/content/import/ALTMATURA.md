@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 56, grafikgebunden 10, im-srdp-pool 303, offen 753, übernommen 631
+**Gesamt:** 1753 Einträge – dublette 59, grafikgebunden 14, im-srdp-pool 306, offen 729, übernommen 645
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 373        | 15       | 277          | 240   |
+| AHS    | 1    | 912    | 387        | 18       | 280          | 216   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1674,30 +1674,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Haupttermin 2017
 
-- [ ] Teil 1 · T1 1 · Ganze Zahlen
-- [ ] Teil 1 · T1 2 · Kapital
-- [ ] Teil 1 · T1 3 · Futtermittel
-- [ ] Teil 1 · T1 4 · Quader mit quadratischer Grundfl äche
-- [ ] Teil 1 · T1 5 · Parallelität von Geraden
-- [ ] Teil 1 · T1 6 · Koordinaten eines Punktes
-- [ ] Teil 1 · T1 7 · Zylindervolumen
-- [ ] Teil 1 · T1 8 · Krümmungsverhalten einer Polynomfunktion
-- [ ] Teil 1 · T1 9 · Räuber-Beute-Modell
-- [ ] Teil 1 · T1 10 · Lineare Funktionen
-- [ ] Teil 1 · T1 11 · Negative Funktionswerte
-- [ ] Teil 1 · T1 12 · Halbwertszeit von Cobalt-60
-- [ ] Teil 1 · T1 13 · Leistungsverbesserung
-- [ ] Teil 1 · T1 14 · Finanzschulden
-- [ ] Teil 1 · T1 15 · Differenzengleichung
-- [ ] Teil 1 · T1 16 · Tiefe eines Gerinnes
-- [ ] Teil 1 · T1 17 · Grafisch differenzieren
-- [ ] Teil 1 · T1 18 · Wassermenge in einem Behälter
-- [ ] Teil 1 · T1 19 · Wanderungsbilanz für Österreich
-- [ ] Teil 1 · T1 20 · Alarmanlagen
-- [ ] Teil 1 · T1 21 · Jugendgruppe
-- [ ] Teil 1 · T1 22 · Aussagen zu einer Zufallsvariablen
-- [ ] Teil 1 · T1 23 · Grafische Deutung
-- [ ] Teil 1 · T1 24 · Wahlprognose
+- [x] Teil 1 · T1 1 · Ganze Zahlen → `am-ahs1-ausdruecke-mit-ganzer-zahl-stets-ganzzahlig`
+- [x] Teil 1 · T1 2 · Kapital → `am-ahs1-zinseszins-term-deuten`
+- [s] Teil 1 · T1 3 · Futtermittel (srdp-ag-futtermittel-mischung-gleichungen)
+- [s] Teil 1 · T1 4 · Quader mit quadratischer Grundfl äche (srdp-ag-quader-vektor-zwischen-eckpunkten)
+- [x] Teil 1 · T1 5 · Parallelität von Geraden → `am-ahs1-parallele-geraden-richtungsvektor-ergaenzen-r3`
+- [x] Teil 1 · T1 6 · Koordinaten eines Punktes → `am-ahs1-punkt-polarwinkel-berechnen`
+- [=] Teil 1 · T1 7 · Zylindervolumen (am-ahs1-volumen-zylinder-kegel-radius-hoehe-skalieren-faktor)
+- [x] Teil 1 · T1 8 · Krümmungsverhalten einer Polynomfunktion → `am-ahs1-polynom-dritten-grades-kruemmungsintervall-aus-extrempunkten`
+- [g] Teil 1 · T1 9 · Räuber-Beute-Modell (Zeitintervalle müssen aus den abgebildeten Graphen R und B abgelesen werden)
+- [s] Teil 1 · T1 10 · Lineare Funktionen (srdp-fa-lineare-funktionen-parameter-vorzeichen)
+- [x] Teil 1 · T1 11 · Negative Funktionswerte → `am-ahs1-quadratische-ungleichung-negative-funktionswerte`
+- [x] Teil 1 · T1 12 · Halbwertszeit von Cobalt-60 → `am-ahs1-halbwertszeit-aus-zerfallskonstante`
+- [x] Teil 1 · T1 13 · Leistungsverbesserung → `am-ahs1-absolute-relative-aenderung-personen-vergleichen`
+- [x] Teil 1 · T1 14 · Finanzschulden → `am-ahs1-differenzenquotient-zehn-jahre-deuten`
+- [x] Teil 1 · T1 15 · Differenzengleichung → `am-ahs1-differenzengleichung-parameter-aus-tabelle`
+- [x] Teil 1 · T1 16 · Tiefe eines Gerinnes → `am-ahs1-momentane-aenderungsrate-polynom-ableiten-kontext`
+- [g] Teil 1 · T1 17 · Grafisch differenzieren (Skizze des Ableitungsgraphen zu einem nur grafisch gegebenen Polynom)
+- [=] Teil 1 · T1 18 · Wassermenge in einem Behälter (am-ahs1-aenderungsrate-volumen-tabelle-aussagen)
+- [g] Teil 1 · T1 19 · Wanderungsbilanz für Österreich (Aussagen über ein Diagramm mit realen Daten (Wanderungsbilanz 1961–2012))
+- [=] Teil 1 · T1 20 · Alarmanlagen (am-ahs1-hoechstens-n-versuche-mindestens-ein-erfolg)
+- [x] Teil 1 · T1 21 · Jugendgruppe → `am-ahs1-binomialkoeffizient-bedeutung-und-wert`
+- [x] Teil 1 · T1 22 · Aussagen zu einer Zufallsvariablen → `am-ahs1-symmetrische-verteilung-drei-werte-aussagen`
+- [g] Teil 1 · T1 23 · Grafische Deutung (Fläche unter der Dichtefunktion nur aus der Abbildung erkennbar)
+- [x] Teil 1 · T1 24 · Wahlprognose → `am-ahs1-konfidenzintervall-wahlprognose-aussagen`
 - [x] Teil 2 · T2 1 · Quadratische Funktion → `am-ahs2-quadratische-funktion-koeffizienten-flaeche`
 - [x] Teil 2 · T2 2 · Muskelkraft → `am-ahs2-muskelkraft-hill-gleichung`
 - [x] Teil 2 · T2 3 · Zerstörung des Tropenwaldes → `am-ahs2-zerstoerung-des-tropenwaldes`
