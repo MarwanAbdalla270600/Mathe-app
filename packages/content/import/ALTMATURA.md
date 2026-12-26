@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 140, grafikgebunden 38, im-srdp-pool 396, offen 84, übernommen 1095
+**Gesamt:** 1753 Einträge – dublette 140, grafikgebunden 38, im-srdp-pool 397, offen 81, übernommen 1097
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 292        | 87       | 21           | 84    |
+| BHS    | B    | 485    | 294        | 87       | 22           | 81    |
 
 ## BHS – Herbsttermin 2026
 
@@ -214,9 +214,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 7 · Stuttgarter Fernsehturm → `am-bhs-b-fernsehturm-hoehe-zwei-hoehenwinkel-beton-druckfestigkeit-parameter`
 - [x] Teil B · BAFEP 8 · Erde → `am-bhs-b-erde-gegenvektor-sinussatz-triangulation-kugelvolumen-skalierung`
 - [x] Teil B · HAK 8 · Kraftfahrzeug-Bestand → `am-bhs-b-kfz-bestand-prozentzunahme-steigung-logistischer-grenzwert-mittlere-aenderung`
-- [ ] Teil B · HUM 8 · Wandfarben
-- [ ] Teil B · HTL 8 · Schwimmbad
-- [ ] Teil B · HTL 8 · Pilzkultur
+- [s] Teil B · HUM 8 · Wandfarben (b und c1–c2 im SRDP-Pool; a grafikgebunden, c3 nur eine Ableitungsgleichung)
+- [x] Teil B · HTL 8 · Schwimmbad → `am-bhs-b-schwimmbad-chlorkonzentration-foerderstrom-formel`
+- [x] Teil B · HTL 8 · Pilzkultur → `am-bhs-b-pilzkultur-dgl-homogen-loesung-pruefen-anfangswert-mittelwert`
 
 ## BHS – Herbsttermin 2023
 
