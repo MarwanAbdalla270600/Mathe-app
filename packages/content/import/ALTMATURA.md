@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 92, grafikgebunden 26, im-srdp-pool 343, offen 561, übernommen 731
+**Gesamt:** 1753 Einträge – dublette 94, grafikgebunden 31, im-srdp-pool 349, offen 537, übernommen 742
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 473        | 51       | 317          | 48    |
+| AHS    | 1    | 912    | 484        | 53       | 323          | 24    |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1923,30 +1923,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Herbsttermin 2014
 
-- [ ] Teil 1 · T1 1 · Aussagen über Zahlenmengen
-- [ ] Teil 1 · T1 2 · Definitionsmengen
-- [ ] Teil 1 · T1 3 · Quadratische Gleichung
-- [ ] Teil 1 · T1 4 · Vektoraddition
-- [ ] Teil 1 · T1 5 · Parameterdarstellung von Geraden
-- [ ] Teil 1 · T1 6 · Steigungswinkel
-- [ ] Teil 1 · T1 7 · Quadratische Funktion
-- [ ] Teil 1 · T1 8 · Eigenschaften von Funktionen zuordnen
-- [ ] Teil 1 · T1 9 · Steigung des Graphen einer linearen Funktion
-- [ ] Teil 1 · T1 10 · Vergleich dreier Geraden
-- [ ] Teil 1 · T1 11 · Eigenschaften einer linearen Funktion
-- [ ] Teil 1 · T1 12 · Graph einer quadratischen Funktion
-- [ ] Teil 1 · T1 13 · Differenzenquotient – Differenzialquotient
-- [ ] Teil 1 · T1 14 · Beschleunigungsfunktion bestimmen
-- [ ] Teil 1 · T1 15 · Ableitung einer Polynomfunktion
-- [ ] Teil 1 · T1 16 · Ableitung
-- [ ] Teil 1 · T1 17 · Extremstelle
-- [ ] Teil 1 · T1 18 · Geschwindigkeitsfunktion
-- [ ] Teil 1 · T1 19 · Computer- und Videospiele
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Adventkalender
-- [ ] Teil 1 · T1 22 · Binomialkoeffizient
-- [ ] Teil 1 · T1 23 · Binomialverteilung
-- [ ] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable
+- [=] Teil 1 · T1 1 · Aussagen über Zahlenmengen (am-ahs1-zahlenmengen-allgemeine-aussagen-z-q-r-c)
+- [x] Teil 1 · T1 2 · Definitionsmengen → `am-ahs1-groesstmoegliche-definitionsmengen-ln-wurzel-bruch`
+- [x] Teil 1 · T1 3 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-scheitelform-parameter-loesungsanzahl`
+- [g] Teil 1 · T1 4 · Vektoraddition (Vektoren a und b nur als Pfeile im Koordinatensystem gegeben; Pfeil zeichnen (vgl. srdp-ag-grafische-darstellung-vektoraddition))
+- [x] Teil 1 · T1 5 · Parameterdarstellung von Geraden → `am-ahs1-parallele-geraden-in-parameterdarstellung-erkennen`
+- [=] Teil 1 · T1 6 · Steigungswinkel (am-ahs1-steigung-promille-prozent-steigungswinkel)
+- [s] Teil 1 · T1 7 · Quadratische Funktion (srdp-fa-aussagen-ax2-plus-b)
+- [x] Teil 1 · T1 8 · Eigenschaften von Funktionen zuordnen → `am-ahs1-funktionstypen-exklusive-eigenschaften-zuordnen`
+- [x] Teil 1 · T1 9 · Steigung des Graphen einer linearen Funktion → `am-ahs1-steigung-aus-allgemeiner-geradengleichung`
+- [s] Teil 1 · T1 10 · Vergleich dreier Geraden (srdp-fa-vergleich-dreier-geraden-parameter)
+- [s] Teil 1 · T1 11 · Eigenschaften einer linearen Funktion (srdp-fa-eigenschaften-einer-linearen-funktion-aussagen)
+- [g] Teil 1 · T1 12 · Graph einer quadratischen Funktion (Parameter a und b aus einem nur grafisch gegebenen Parabelgraphen ablesen)
+- [g] Teil 1 · T1 13 · Differenzenquotient – Differenzialquotient (Differenzen- und Differenzialquotienten aus einem nur grafisch gegebenen Polynomgraphen)
+- [x] Teil 1 · T1 14 · Beschleunigungsfunktion bestimmen → `am-ahs1-beschleunigung-aus-weg-zeit-polynom`
+- [x] Teil 1 · T1 15 · Ableitung einer Polynomfunktion → `am-ahs1-polynom-und-ableitung-lueckentext`
+- [g] Teil 1 · T1 16 · Ableitung (Extremstellen aus einem nur grafisch gegebenen Graphen von f′ bestimmen)
+- [x] Teil 1 · T1 17 · Extremstelle → `am-ahs1-lokale-extremstellen-stets-zutreffende-aussagen`
+- [x] Teil 1 · T1 18 · Geschwindigkeitsfunktion → `am-ahs1-vergleich-zweier-integrale-einer-aenderungsrate-deuten`
+- [g] Teil 1 · T1 19 · Computer- und Videospiele (Aussagen über ein reales Balkendiagramm zur Alterseinstufung von Computerspielen)
+- [x] Teil 1 · T1 20 · Statistische Kennzahlen → `am-ahs1-streuungsmasse-und-lagemasse-erkennen`
+- [x] Teil 1 · T1 21 · Adventkalender → `am-ahs1-erstes-leeres-fenster-ohne-zuruecklegen`
+- [s] Teil 1 · T1 22 · Binomialkoeffizient (srdp-ws-binomialkoeffizient-anzahlen)
+- [s] Teil 1 · T1 23 · Binomialverteilung (srdp-ws-saeulendiagramm-groesser-als-mu)
+- [s] Teil 1 · T1 24 · Binomialverteilte Zufallsvariable (srdp-ws-urne-binomialverteilt-erkennen)
 - [x] Teil 2 · T2 1 · Länderporträt Gambia → `am-ahs2-gambia-bevoelkerungsentwicklung`
 - [x] Teil 2 · T2 2 · Kosten und Erlös → `am-ahs2-kosten-erloes-gewinnschwellen`
 - [x] Teil 2 · T2 3 · Bakterienkultur → `am-ahs2-bakterienkultur-petrischale`
