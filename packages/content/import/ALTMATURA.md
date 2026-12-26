@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 39, im-srdp-pool 376, offen 276, übernommen 962
+**Gesamt:** 1753 Einträge – dublette 101, grafikgebunden 39, im-srdp-pool 377, offen 272, übernommen 964
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 159        | 47       | 1            | 276   |
+| BHS    | B    | 485    | 161        | 48       | 2            | 272   |
 
 ## BHS – Herbsttermin 2026
 
@@ -710,15 +710,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Riesen-Pizza → `am-bhs-a-riesenpizza-flaeche-skalierung-preisminimum-normalverteilung`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Teilchenbeschleuniger → `am-bhs-a-teilchenbeschleuniger-formel-binomial-massstab`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Marathon → `am-bhs-a-marathon-pace-wartezeit-geschwindigkeit-integral`
-- [ ] Teil B · BAFEP 6 · Lieblingsspielformen
+- [s] Teil B · BAFEP 6 · Lieblingsspielformen (Rechnerische Teile im SRDP-Pool (srdp-bhs-b-lieblingsspielformen-kindergarten); Rest Diagramme zeichnen)
 - [=] Teil B · HAK 6 · Ansparpläne → `am-bhs-b-ansparplaene-zinseszins-rate`
 - [x] Teil B · HUM 6 · Ansparpläne → `am-bhs-b-ansparplaene-zinseszins-rate`
-- [ ] Teil B · HTL 6 · Waschmittel
+- [x] Teil B · HTL 6 · Waschmittel → `am-bhs-b-waschmittel-saettigung-lambda-kostenfunktion-gewinn-quadratisch`
 - [x] Teil B · HTL 6 · Lichtwellenleiter → `am-bhs-b-lichtwellenleiter-daempfung-dgl`
-- [ ] Teil B · BAFEP 7 · Angry Birds
+- [=] Teil B · BAFEP 7 · Angry Birds → `am-bhs-b-angry-birds-tangente-polynom-bedingungen-abstand-flaeche`
 - [=] Teil B · HAK 7 · Kreativ-Workshop → `am-bhs-b-kreativ-workshop-preis-gewinn`
 - [x] Teil B · HUM 7 · Kreativ-Workshop → `am-bhs-b-kreativ-workshop-preis-gewinn`
-- [ ] Teil B · HTL 7 · Angry Birds
+- [x] Teil B · HTL 7 · Angry Birds → `am-bhs-b-angry-birds-tangente-polynom-bedingungen-abstand-flaeche`
 - [=] Teil B · BAFEP 8 · Statuen und Skulpturen (gekürzte BAfEP-Fassung von am-bhs-b-statuen-hoehenwinkel-rotationskoerper (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [x] Teil B · HAK 8 · Taxi → `am-bhs-b-taxi-kapitalwert-foerderung`
 - [x] Teil B · HUM 8 · Blutgruppen → `am-bhs-b-blutgruppen-kreisdiagramm-binomial`
