@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 193, offen 1089, übernommen 427
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 208, offen 1065, übernommen 436
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 169        | 0        | 167          | 576   |
+| AHS    | 1    | 912    | 178        | 0        | 182          | 552   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1240,30 +1240,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2021
 
-- [ ] Teil 1 · T1 1 · Zahlendarstellungen
-- [ ] Teil 1 · T1 2 · Bremsvorgang
-- [ ] Teil 1 · T1 3 · Parameter einer quadratischen Gleichung
-- [ ] Teil 1 · T1 4 · Gleichungssystem
-- [ ] Teil 1 · T1 5 · Punkt auf einer Geraden
-- [ ] Teil 1 · T1 6 · Treppe
-- [ ] Teil 1 · T1 7 · Wertepaare
-- [ ] Teil 1 · T1 8 · Schnittpunkte einer Geraden mit der x-Achse
-- [ ] Teil 1 · T1 9 · Flächeninhalt von Rechtecken
-- [ ] Teil 1 · T1 10 · Grad einer Polynomfunktion
-- [ ] Teil 1 · T1 11 · Körperliche Leistungsfähigkeit
-- [ ] Teil 1 · T1 12 · Bevölkerungszahl
-- [ ] Teil 1 · T1 13 · Intervallgrenze
-- [ ] Teil 1 · T1 14 · Traubensaft
-- [ ] Teil 1 · T1 15 · Zeit-Geschwindigkeit-Funktion
-- [ ] Teil 1 · T1 16 · Monotonie- und Krümmungsverhalten
-- [ ] Teil 1 · T1 17 · Bestimmtes Integral
-- [ ] Teil 1 · T1 18 · Zufluss und Abfluss
-- [ ] Teil 1 · T1 19 · Vokabeltest
-- [ ] Teil 1 · T1 20 · Ergänzung von Werten
-- [ ] Teil 1 · T1 21 · Feuerwehreinsatz
-- [ ] Teil 1 · T1 22 · Sektoren eines Glücksrads
-- [ ] Teil 1 · T1 23 · Gewinnspiel
-- [ ] Teil 1 · T1 24 · Approximation durch die Normalverteilung
+- [x] Teil 1 · T1 1 · Zahlendarstellungen → `am-ahs1-zahlendarstellungen-bruch-dezimalzahl`
+- [x] Teil 1 · T1 2 · Bremsvorgang → `am-ahs1-bremsvorgang-gleichung-zeit-verzoegerung`
+- [x] Teil 1 · T1 3 · Parameter einer quadratischen Gleichung → `am-ahs1-quadratische-gleichung-parameter-genau-eine-loesung`
+- [s] Teil 1 · T1 4 · Gleichungssystem (srdp-ag-gleichungssystem-leere-loesungsmenge-gleichung-waehlen)
+- [s] Teil 1 · T1 5 · Punkt auf einer Geraden (srdp-ag-punkt-auf-einer-geraden-parameter)
+- [s] Teil 1 · T1 6 · Treppe (srdp-ag-treppe-steigungswinkel-grenzen)
+- [s] Teil 1 · T1 7 · Wertepaare (srdp-fa-wertepaare-intervalle)
+- [x] Teil 1 · T1 8 · Schnittpunkte einer Geraden mit der x-Achse → `am-ahs1-gerade-parameterbedingungen-lage-zur-x-achse`
+- [x] Teil 1 · T1 9 · Flächeninhalt von Rechtecken → `am-ahs1-rechteck-laenge-aus-breite-indirekt-proportional`
+- [x] Teil 1 · T1 10 · Grad einer Polynomfunktion → `am-ahs1-polynomgrad-mindestens-aus-eigenschaften`
+- [s] Teil 1 · T1 11 · Körperliche Leistungsfähigkeit (srdp-fa-leistungsfaehigkeit-exponentielles-modell)
+- [s] Teil 1 · T1 12 · Bevölkerungszahl (srdp-fa-situationen-exponentiell)
+- [s] Teil 1 · T1 13 · Intervallgrenze (srdp-an-intervallgrenze-aenderungsrate-null)
+- [s] Teil 1 · T1 14 · Traubensaft (srdp-an-traubensaft-monotonie-kruemmung)
+- [x] Teil 1 · T1 15 · Zeit-Geschwindigkeit-Funktion → `am-ahs1-geschwindigkeitsfunktion-aussagen-weg-beschleunigung`
+- [s] Teil 1 · T1 16 · Monotonie- und Krümmungsverhalten (srdp-an-monotonie-und-kruemmungsverhalten-vorzeichenwechsel)
+- [s] Teil 1 · T1 17 · Bestimmtes Integral (srdp-an-bestimmtes-integral-ausdruck)
+- [s] Teil 1 · T1 18 · Zufluss und Abfluss (srdp-an-zufluss-und-abfluss-aussagen)
+- [s] Teil 1 · T1 19 · Vokabeltest (srdp-ws-vokabeltest-boxplot-zuordnen)
+- [s] Teil 1 · T1 20 · Ergänzung von Werten (srdp-ws-ergaenzung-von-werten-median-mittel)
+- [s] Teil 1 · T1 21 · Feuerwehreinsatz (srdp-ws-feuerwehreinsatz-relative-haeufigkeit)
+- [s] Teil 1 · T1 22 · Sektoren eines Glücksrads (srdp-ws-sektoren-eines-gluecksrads)
+- [x] Teil 1 · T1 23 · Gewinnspiel → `am-ahs1-gewinnspiel-erwartungswert-gewinn`
+- [x] Teil 1 · T1 24 · Approximation durch die Normalverteilung → `am-ahs1-normalverteilung-sigma-bereiche-mindestens`
 - [s] Teil 2 · T1 25 · Krankenstände (als Typ-2-Aufgabe aus dem SRDP-Pool vorhanden)
 - [x] Teil 2 · T1 26 · Hurrikans – tropische Wirbelstürme → `am-ahs2-hurrikans`
 - [x] Teil 2 · T1 27 · Auslastung von Flügen → `am-ahs2-auslastung-von-fluegen`
