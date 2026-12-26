@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 319, übernommen 943
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 317, übernommen 945
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 164        | 0        | 0            | 37    |
+| BHS    | A    | 201    | 166        | 0        | 0            | 35    |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -110,8 +110,8 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Fahrzeiten → `am-bhs-a-fahrzeiten-normalverteilung-integralgrenzen-intervall`
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Im Kino
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zugfahrt
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Erderwärmung
-- [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Kunststoff
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Erderwärmung → `am-bhs-a-erderwaermung-temperaturanomalie-exponentialmodell`
+- [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Kunststoff → `am-bhs-a-kunststoff-muellmenge-rueckrechnen-exponentiell-teile-pro-flaeche`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Swimmingpools → `am-bhs-a-swimmingpools-zylindervolumen-liter-formel-prozent`
 - [ ] Teil B · BAFEP 7 · James Bond
 - [ ] Teil B · HAK 7 · Kleiderständer

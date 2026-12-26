@@ -1,0 +1,788 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-a-erderwaermung-temperaturanomalie-exponentialmodell
+version: 1
+status: review
+title: 'Erderwärmung: Eigenschaften eines Exponentialmodells, Wachstumsfaktor deuten und Zeitpunkt berechnen'
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 30
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2025-pt1
+  - teil a
+  - exponentialfunktion
+  - wachstumsfaktor
+  - logarithmus
+  - kruemmung
+topics:
+  - Potenzen und Logarithmen
+  - Lineare Funktionen
+  - Potenzfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Kurvendiskussion
+parameters:
+  o:
+    pick:
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}035',
+          'Z': '3',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,035 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,5 % zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,035 °C.',
+          'c2A': 'nach rund 74,7 Jahren',
+          'c2B': 'nach rund 344,1 Jahren',
+          'c2C': 'nach rund 31,9 Jahren',
+          'c2D': 'nach rund 2,5 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}037',
+          'Z': '2{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,7 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,037 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,037 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,037 °C zu.',
+          'c2A': 'nach rund 63,4 Jahren',
+          'c2B': 'nach rund 22,3 Jahren',
+          'c2C': 'nach rund 25,2 Jahren',
+          'c2D': 'nach rund 243,2 Jahren',
+        }
+      - {
+          'E0': '0{,}21',
+          'a': '1{,}042',
+          'Z': '2',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,042 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,2 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c2A': 'nach rund 54,8 Jahren',
+          'c2B': 'nach rund 202,9 Jahren',
+          'c2C': 'nach rund 16,8 Jahren',
+          'c2D': 'nach rund 14,2 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}03',
+          'Z': '2',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c2A': 'nach rund 70,3 Jahren',
+          'c2B': 'nach rund 23,4 Jahren',
+          'c2C': 'nach rund 18,9 Jahren',
+          'c2D': 'nach rund 2 Jahren',
+        }
+      - {
+          'E0': '0{,}21',
+          'a': '1{,}045',
+          'Z': '2',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c2A': 'nach rund 51,2 Jahren',
+          'c2B': 'nach rund 15,7 Jahren',
+          'c2C': 'nach rund 189,4 Jahren',
+          'c2D': 'nach rund 2,2 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}045',
+          'Z': '2{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c2A': 'nach rund 59,8 Jahren',
+          'c2B': 'nach rund 20,8 Jahren',
+          'c2C': 'nach rund 286,4 Jahren',
+          'c2D': 'nach rund 2,5 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}045',
+          'Z': '2',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,045 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c2A': 'nach rund 54,7 Jahren',
+          'c2B': 'nach rund 15,7 Jahren',
+          'c2C': 'nach rund 2,3 Jahren',
+          'c2D': 'nach rund 224,7 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}03',
+          'Z': '3',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1D': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c2A': 'nach rund 95,2 Jahren',
+          'c2B': 'nach rund 522,2 Jahren',
+          'c2C': 'nach rund 37,2 Jahren',
+          'c2D': 'nach rund 2,7 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}03',
+          'Z': '3',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c2A': 'nach rund 91,6 Jahren',
+          'c2B': 'nach rund 34,8 Jahren',
+          'c2C': 'nach rund 2,6 Jahren',
+          'c2D': 'nach rund 466,7 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}035',
+          'Z': '2',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,5 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,035 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,035 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,5 % zu.',
+          'c2A': 'nach rund 66,9 Jahren',
+          'c2B': 'nach rund 20,1 Jahren',
+          'c2C': 'nach rund 17,1 Jahren',
+          'c2D': 'nach rund 257,1 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}03',
+          'Z': '1{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c2A': 'nach rund 71,7 Jahren',
+          'c2B': 'nach rund 244,4 Jahren',
+          'c2C': 'nach rund 9,4 Jahren',
+          'c2D': 'nach rund 2,1 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}035',
+          'Z': '1{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,035 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,035 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,5 % zu.',
+          'c2A': 'nach rund 54,5 Jahren',
+          'c2B': 'nach rund 11,8 Jahren',
+          'c2C': 'nach rund 1,8 Jahren',
+          'c2D': 'nach rund 157,8 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}035',
+          'Z': '3',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,035 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,035 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,035 °C zu.',
+          'c2A': 'nach rund 74,7 Jahren',
+          'c2B': 'nach rund 29,6 Jahren',
+          'c2C': 'nach rund 2,5 Jahren',
+          'c2D': 'nach rund 31,9 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}03',
+          'Z': '3',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c2A': 'nach rund 95,2 Jahren',
+          'c2B': 'nach rund 37,2 Jahren',
+          'c2C': 'nach rund 522,2 Jahren',
+          'c2D': 'nach rund 35,1 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}045',
+          'Z': '1{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c2A': 'nach rund 40,7 Jahren',
+          'c2B': 'nach rund 111,1 Jahren',
+          'c2C': 'nach rund 1,7 Jahren',
+          'c2D': 'nach rund 5,1 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}045',
+          'Z': '3',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,045 °C zu.',
+          'c2A': 'nach rund 56,5 Jahren',
+          'c2B': 'nach rund 244,4 Jahren',
+          'c2C': 'nach rund 2,4 Jahren',
+          'c2D': 'nach rund 25 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}037',
+          'Z': '2',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,7 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,7 % zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,037 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,037 °C zu.',
+          'c2A': 'nach rund 59,5 Jahren',
+          'c2B': 'nach rund 2,1 Jahren',
+          'c2C': 'nach rund 208 Jahren',
+          'c2D': 'nach rund 19,1 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}037',
+          'Z': '2{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,7 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,037 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,037 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,037 °C zu.',
+          'c2A': 'nach rund 72,4 Jahren',
+          'c2B': 'nach rund 2,5 Jahren',
+          'c2C': 'nach rund 23,2 Jahren',
+          'c2D': 'nach rund 25,2 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}045',
+          'Z': '1{,}5',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,045 °C zu.',
+          'c2A': 'nach rund 48,2 Jahren',
+          'c2B': 'nach rund 6,3 Jahren',
+          'c2C': 'nach rund 2 Jahren',
+          'c2D': 'nach rund 163 Jahren',
+        }
+      - {
+          'E0': '0{,}21',
+          'a': '1{,}042',
+          'Z': '2{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,042 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,042 °C zu.',
+          'c2A': 'nach rund 60,2 Jahren',
+          'c2B': 'nach rund 2,4 Jahren',
+          'c2C': 'nach rund 259,6 Jahren',
+          'c2D': 'nach rund 22,3 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}03',
+          'Z': '3',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c2A': 'nach rund 86,9 Jahren',
+          'c2B': 'nach rund 2,5 Jahren',
+          'c2C': 'nach rund 401,4 Jahren',
+          'c2D': 'nach rund 34,5 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}037',
+          'Z': '2',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,7 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,037 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,037 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,7 % zu.',
+          'c2A': 'nach rund 63,4 Jahren',
+          'c2B': 'nach rund 16,2 Jahren',
+          'c2C': 'nach rund 19,1 Jahren',
+          'c2D': 'nach rund 2,2 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}035',
+          'Z': '2{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,035 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,035 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,5 % zu.',
+          'c2A': 'nach rund 73,4 Jahren',
+          'c2B': 'nach rund 26,6 Jahren',
+          'c2C': 'nach rund 24,2 Jahren',
+          'c2D': 'nach rund 2,4 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}042',
+          'Z': '1{,}5',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,042 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,2 % zu.',
+          'c2A': 'nach rund 49 Jahren',
+          'c2B': 'nach rund 6,4 Jahren',
+          'c2C': 'nach rund 1,9 Jahren',
+          'c2D': 'nach rund 9,9 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}042',
+          'Z': '1{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,042 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,2 % zu.',
+          'c2A': 'nach rund 51,5 Jahren',
+          'c2B': 'nach rund 9,9 Jahren',
+          'c2C': 'nach rund 6,7 Jahren',
+          'c2D': 'nach rund 174,6 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}035',
+          'Z': '2{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,035 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,035 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,5 % zu.',
+          'c2A': 'nach rund 66,9 Jahren',
+          'c2B': 'nach rund 257,1 Jahren',
+          'c2C': 'nach rund 23,6 Jahren',
+          'c2D': 'nach rund 2,2 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}042',
+          'Z': '1{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,2 % zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,042 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c2A': 'nach rund 45,6 Jahren',
+          'c2B': 'nach rund 1,8 Jahren',
+          'c2C': 'nach rund 9,9 Jahren',
+          'c2D': 'nach rund 5,8 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}03',
+          'Z': '2{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c2A': 'nach rund 85,4 Jahren',
+          'c2B': 'nach rund 383,3 Jahren',
+          'c2C': 'nach rund 28,2 Jahren',
+          'c2D': 'nach rund 2,5 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}03',
+          'Z': '1{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c2A': 'nach rund 63,4 Jahren',
+          'c2B': 'nach rund 13,7 Jahren',
+          'c2C': 'nach rund 8,1 Jahren',
+          'c2D': 'nach rund 1,8 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}03',
+          'Z': '3',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c2A': 'nach rund 91,6 Jahren',
+          'c2B': 'nach rund 2,6 Jahren',
+          'c2C': 'nach rund 34,8 Jahren',
+          'c2D': 'nach rund 37,2 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}037',
+          'Z': '2',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,7 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,037 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,037 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103,7 % zu.',
+          'c2A': 'nach rund 59,5 Jahren',
+          'c2B': 'nach rund 15,7 Jahren',
+          'c2C': 'nach rund 208 Jahren',
+          'c2D': 'nach rund 19,1 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}045',
+          'Z': '2',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1D': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,045 °C zu.',
+          'c2A': 'nach rund 47,2 Jahren',
+          'c2B': 'nach rund 155,6 Jahren',
+          'c2C': 'nach rund 15,7 Jahren',
+          'c2D': 'nach rund 2 Jahren',
+        }
+      - {
+          'E0': '0{,}21',
+          'a': '1{,}042',
+          'Z': '3',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,042 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,2 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c2A': 'nach rund 64,6 Jahren',
+          'c2B': 'nach rund 26,7 Jahren',
+          'c2C': 'nach rund 24,9 Jahren',
+          'c2D': 'nach rund 2,6 Jahren',
+        }
+      - {
+          'E0': '0{,}2',
+          'a': '1{,}03',
+          'Z': '2{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,03 °C zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c2A': 'nach rund 85,4 Jahren',
+          'c2B': 'nach rund 2,5 Jahren',
+          'c2C': 'nach rund 31 Jahren',
+          'c2D': 'nach rund 28,2 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}03',
+          'Z': '2{,}5',
+          'b1A': 'Die Funktion $E$ ist streng monoton fallend.',
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c2A': 'nach rund 77,9 Jahren',
+          'c2B': 'nach rund 300 Jahren',
+          'c2C': 'nach rund 27,4 Jahren',
+          'c2D': 'nach rund 31 Jahren',
+        }
+      - {
+          'E0': '0{,}18',
+          'a': '1{,}03',
+          'Z': '1{,}5',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 103 % zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,03 °C zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,03 °C.',
+          'c2A': 'nach rund 71,7 Jahren',
+          'c2B': 'nach rund 13,7 Jahren',
+          'c2C': 'nach rund 2,1 Jahren',
+          'c2D': 'nach rund 9,4 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}037',
+          'Z': '2',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1C': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1D': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 3,7 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,037 °C zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,037 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,037 °C zu.',
+          'c2A': 'nach rund 57,2 Jahren',
+          'c2B': 'nach rund 189,2 Jahren',
+          'c2C': 'nach rund 19,1 Jahren',
+          'c2D': 'nach rund 2 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}045',
+          'Z': '3',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1C': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c2A': 'nach rund 58,3 Jahren',
+          'c2B': 'nach rund 2,5 Jahren',
+          'c2C': 'nach rund 267,6 Jahren',
+          'c2D': 'nach rund 25 Jahren',
+        }
+      - {
+          'E0': '0{,}25',
+          'a': '1{,}042',
+          'Z': '1{,}5',
+          'b1A': "Die 1. Ableitungsfunktion $E'$ ist eine lineare Funktion.",
+          'b1B': 'Die Funktion $E$ ist streng monoton steigend.',
+          'b1C': "Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.",
+          'b1D': "Die 2. Ableitungsfunktion $Q''$ ist eine konstante Funktion.",
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,2 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 0,042 °C zu.',
+          'c1C': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,042 °C zu.',
+          'c1D': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,042 °C.',
+          'c2A': 'nach rund 43,6 Jahren',
+          'c2B': 'nach rund 5,4 Jahren',
+          'c2C': 'nach rund 9,9 Jahren',
+          'c2D': 'nach rund 1,7 Jahren',
+        }
+      - {
+          'E0': '0{,}23',
+          'a': '1{,}045',
+          'Z': '2{,}5',
+          'b1A': 'Der Graph der Funktion $E$ ist negativ gekrümmt.',
+          'b1B': 'Der Graph der Funktion $E$ ist positiv gekrümmt.',
+          'b1C': "Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.",
+          'b1D': 'Die Funktion $E$ ist streng monoton steigend.',
+          'c1A': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 4,5 % zu.',
+          'c1B': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 104,5 % zu.',
+          'c1C': 'Die Temperaturanomalie beträgt im Jahr 1980 rund 1,045 °C.',
+          'c1D': 'Die Temperaturanomalie nimmt gemäß diesem Modell pro Jahr um 1,045 °C zu.',
+          'c2A': 'nach rund 54,2 Jahren',
+          'c2B': 'nach rund 2,3 Jahren',
+          'c2C': 'nach rund 219,3 Jahren',
+          'c2D': 'nach rund 20,8 Jahren',
+        }
+context: |-
+  Die Temperaturanomalie (Abweichung der weltweiten Durchschnittstemperatur eines Jahres vom Durchschnitt des 20. Jahrhunderts) wird modellhaft durch $E(t) = [[o.E0]] \cdot [[o.a]]^t$ beschrieben ($t$ … Zeit in Jahren mit $t = 0$ für 1980, $E(t)$ in °C). Ein zweites Modell ist die quadratische Funktion $Q$.
+subtasks:
+  - id: b1
+    label: b1
+    competences:
+      - A3 3.2
+    prompt: |-
+      Welche Aussage trifft **nicht** zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Exponentialfunktion mit Basis größer als 1: Wie verlaufen Monotonie und Krümmung, welche Art von Funktion sind die Ableitungen?'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - A3 3.3
+    prompt: |-
+      Wie ist die Zahl $[[o.a]]$ im Sachzusammenhang zu deuten?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Der Wachstumsfaktor gibt die Veränderung pro Jahr an.'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c2
+    label: c2
+    competences:
+      - A3 3.3
+    prompt: |-
+      Nach welcher Zeit beträgt die Temperaturanomalie gemäß diesem Modell $[[o.Z]]$ °C?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c2A]]' }
+        - { id: B, text: '[[o.c2B]]' }
+        - { id: C, text: '[[o.c2C]]' }
+        - { id: D, text: '[[o.c2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$[[o.E0]] \cdot [[o.a]]^t = [[o.Z]]$ mit dem Logarithmus lösen.'
+    solution: |-
+      [[o.c2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP, HAK, HTL, HUM), Haupttermin 2025, Aufgabe 4 „Erderwärmung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
