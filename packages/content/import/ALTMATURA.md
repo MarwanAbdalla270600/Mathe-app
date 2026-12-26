@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 235, offen 1017, übernommen 457
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 3, im-srdp-pool 244, offen 993, übernommen 472
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 199        | 0        | 209          | 504   |
+| AHS    | 1    | 912    | 214        | 0        | 218          | 480   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1333,30 +1333,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2020
 
-- [ ] Teil 1 · T1 1 · Dreieck verschieben
-- [ ] Teil 1 · T1 2 · Lösung einer Gleichung
-- [ ] Teil 1 · T1 3 · Radfahrer
-- [ ] Teil 1 · T1 4 · Quadratische Gleichung
-- [ ] Teil 1 · T1 5 · Parameterdarstellung
-- [ ] Teil 1 · T1 6 · Leiter
-- [ ] Teil 1 · T1 7 · Geografi sche Breite
-- [ ] Teil 1 · T1 8 · Eigenschaften von Funktionen
-- [ ] Teil 1 · T1 9 · Verlauf des Graphen einer linearen Funktion
-- [ ] Teil 1 · T1 10 · Polynomfunktion
-- [ ] Teil 1 · T1 11 · Halbwertszeit
-- [ ] Teil 1 · T1 12 · Winkelfunktion
-- [ ] Teil 1 · T1 13 · Messung der Geschwindigkeit
-- [ ] Teil 1 · T1 14 · Experiment
-- [ ] Teil 1 · T1 15 · Wachstum einer Sonnenblume
-- [ ] Teil 1 · T1 16 · Stammfunktionen
-- [ ] Teil 1 · T1 17 · Fläche zwischen Graph und x-Achse
-- [ ] Teil 1 · T1 18 · Arbeit bei der Dehnung einer Schraubenfeder
-- [ ] Teil 1 · T1 19 · Boxplot und statistische Kennzahlen
-- [ ] Teil 1 · T1 20 · Schätzwert
-- [ ] Teil 1 · T1 21 · Wahrscheinlichkeiten
-- [ ] Teil 1 · T1 22 · Defekte Geräte
-- [ ] Teil 1 · T1 23 · Schokoladefiguren
-- [ ] Teil 1 · T1 24 · Wahlprognose
+- [s] Teil 1 · T1 1 · Dreieck verschieben (srdp-ag-dreieck-verschieben-bildpunkt)
+- [x] Teil 1 · T1 2 · Lösung einer Gleichung → `am-ahs1-lineare-gleichung-parameter-loesungsintervall`
+- [x] Teil 1 · T1 3 · Radfahrer → `am-ahs1-begegnung-gleichung-deuten-radfahrer`
+- [x] Teil 1 · T1 4 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-klammer-quadrat-parameter`
+- [x] Teil 1 · T1 5 · Parameterdarstellung → `am-ahs1-parameterdarstellung-gerade-parameterwert-punkt`
+- [x] Teil 1 · T1 6 · Leiter → `am-ahs1-leiter-laenge-winkelfunktion-berechnen`
+- [x] Teil 1 · T1 7 · Geografi sche Breite → `am-ahs1-breitenkreis-radius-cosinus-wertebereich`
+- [x] Teil 1 · T1 8 · Eigenschaften von Funktionen → `am-ahs1-funktionsgleichungen-eigenschaftslisten-zuordnen`
+- [s] Teil 1 · T1 9 · Verlauf des Graphen einer linearen Funktion (srdp-fa-verlauf-graph-quadranten)
+- [s] Teil 1 · T1 10 · Polynomfunktion (srdp-fa-jede-polynomfunktion-luecken)
+- [s] Teil 1 · T1 11 · Halbwertszeit (srdp-fa-halbwertszeit-prozent-ausgangsmenge)
+- [s] Teil 1 · T1 12 · Winkelfunktion (srdp-fa-winkelfunktion-cos-als-sin-darstellen)
+- [x] Teil 1 · T1 13 · Messung der Geschwindigkeit → `am-ahs1-differenzialquotient-grenzwert-kontext-deuten`
+- [s] Teil 1 · T1 14 · Experiment (srdp-an-experiment-temperatur-mittlere-aenderungsrate)
+- [x] Teil 1 · T1 15 · Wachstum einer Sonnenblume → `am-ahs1-wachstumstabelle-differenzengleichung-modell-waehlen`
+- [s] Teil 1 · T1 16 · Stammfunktionen (srdp-an-weitere-stammfunktionen)
+- [x] Teil 1 · T1 17 · Fläche zwischen Graph und x-Achse → `am-ahs1-untersumme-bessere-naeherung-flaecheninhalt`
+- [x] Teil 1 · T1 18 · Arbeit bei der Dehnung einer Schraubenfeder → `am-ahs1-federarbeit-integral-berechnen`
+- [x] Teil 1 · T1 19 · Boxplot und statistische Kennzahlen → `am-ahs1-boxplot-ablesbare-kennzahlen`
+- [s] Teil 1 · T1 20 · Schätzwert (srdp-ws-wuerfel-schaetzwert)
+- [x] Teil 1 · T1 21 · Wahrscheinlichkeiten → `am-ahs1-zufallsvariable-teilwahrscheinlichkeiten-aussagen`
+- [s] Teil 1 · T1 22 · Defekte Geräte (srdp-ws-defekte-geraete-stichprobenumfang)
+- [x] Teil 1 · T1 23 · Schokoladefiguren → `am-ahs1-binomialverteilung-hoechstens-k-fehlerhaft`
+- [x] Teil 1 · T1 24 · Wahlprognose → `am-ahs1-konfidenzniveau-aus-intervall-ermitteln`
 - [x] Teil 2 · T1 25 · Tee → `am-ahs2-tee`
 - [x] Teil 2 · T1 26 · Erderwärmung → `am-ahs2-erderwaermung`
 - [x] Teil 2 · T1 27 · Elektromobilität → `am-ahs2-elektromobilitaet`
