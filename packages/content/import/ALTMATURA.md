@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 147, grafikgebunden 38, im-srdp-pool 400, offen 39, übernommen 1129
+**Gesamt:** 1753 Einträge – dublette 149, grafikgebunden 38, im-srdp-pool 400, offen 32, übernommen 1134
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 326        | 94       | 25           | 39    |
+| BHS    | B    | 485    | 331        | 96       | 25           | 32    |
 
 ## BHS – Herbsttermin 2026
 
@@ -90,14 +90,14 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Minigolf → `am-bhs-a-minigolf-flugbahn-gleichungssystem-stahlplatte-dichte`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Nachhaltige Entwicklungsziele → `am-bhs-a-nachhaltige-entwicklungsziele-armut-linear-zehnerpotenz-exponentiell`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Forellen → `am-bhs-a-forellen-koerpermasse-parallele-tangente-gleichung-loesen`
-- [ ] Teil B · BAFEP 7 · Spiele
-- [ ] Teil B · HAK 7 · Socken
-- [ ] Teil B · HUM 7 · Socken
-- [ ] Teil B · HTL 7 · Freier Fall
+- [x] Teil B · BAFEP 7 · Spiele → `am-bhs-b-spiele-spielfiguren-stapel-arithmetisch-geometrisch-verlorene-teile-erwartungswert`
+- [x] Teil B · HAK 7 · Socken → `am-bhs-b-socken-grenzkosten-variable-stueckkosten-kostenkehre-kruemmung`
+- [=] Teil B · HUM 7 · Socken → `am-bhs-b-socken-grenzkosten-variable-stueckkosten-kostenkehre-kruemmung`
+- [x] Teil B · HTL 7 · Freier Fall → `am-bhs-b-freier-fall-wurzelmodell-konstante-grenzwert-luftwiderstand`
 - [x] Teil B · HTL 7 · Reha-Zentrum → `am-bhs-b-reha-infusion-dgl-stichprobe`
-- [ ] Teil B · BAFEP 8 · Wölfe
-- [ ] Teil B · HAK 8 · Eigenheim
-- [ ] Teil B · HUM 8 · Eigenheim
+- [x] Teil B · BAFEP 8 · Wölfe → `am-bhs-b-woelfe-kreisdiagramm-winkel-promille-schafe`
+- [x] Teil B · HAK 8 · Eigenheim → `am-bhs-b-eigenheim-teilzahlungen-barwertgleichung-restschuld-monatsraten`
+- [=] Teil B · HUM 8 · Eigenheim → `am-bhs-b-eigenheim-teilzahlungen-barwertgleichung-restschuld-monatsraten`
 - [ ] Teil B · HTL 8 · Liegestuhl
 - [ ] Teil B · HTL 8 · Federelemente
 - [ ] Teil B · BAFEP 9 · Städtebausimulation
