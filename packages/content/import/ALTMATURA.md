@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 101, grafikgebunden 39, im-srdp-pool 377, offen 272, übernommen 964
+**Gesamt:** 1753 Einträge – dublette 101, grafikgebunden 39, im-srdp-pool 377, offen 270, übernommen 966
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 161        | 48       | 2            | 272   |
+| BHS    | B    | 485    | 163        | 48       | 2            | 270   |
 
 ## BHS – Herbsttermin 2026
 
@@ -690,7 +690,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · BAFEP 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
 - [=] Teil B · HAK 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
 - [x] Teil B · HUM 6 · Fairtrade → `am-bhs-b-fairtrade-umsatz-regression`
-- [ ] Teil B · HTL 6 · Flugbahnen
+- [x] Teil B · HTL 6 · Flugbahnen → `am-bhs-b-flugbahnen-gewehr-parabel-parameter-maximale-schussweite`
 - [=] Teil B · BAFEP 7 · Snowboard (gekürzte BAfEP-Fassung von am-bhs-b-snowboard-polynom-gewinn (HTL-Fassung enthält zusätzliche Teilaufgaben, daher keine Schultyp-Erweiterung))
 - [x] Teil B · HAK 7 · Druckmaschine → `am-bhs-b-druckmaschine-rueckfluesse-kapitalwert-mirr`
 - [x] Teil B · HUM 7 · Fruchtsäfte → `am-bhs-b-fruchtsaefte-lineare-optimierung`
@@ -701,7 +701,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HUM 8 · Kunst und Kaffee → `am-bhs-b-kunst-und-kaffee-erloes-gewinn`
 - [x] Teil B · HTL 8 · Snowboard → `am-bhs-b-snowboard-polynom-gewinn`
 - [x] Teil B · HTL 8 · Kalt – warm → `am-bhs-b-kalt-warm-saettigung-tangente-differentialgleichung`
-- [ ] Teil B · BAFEP 9 · Bienenwaben
+- [x] Teil B · BAFEP 9 · Bienenwaben → `am-bhs-b-bienenwaben-bildungsgesetz-honigmasse-saeulendiagramm`
 
 ## BHS – Herbsttermin 2016
 
