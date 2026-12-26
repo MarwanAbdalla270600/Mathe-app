@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 137, grafikgebunden 38, im-srdp-pool 393, offen 106, übernommen 1079
+**Gesamt:** 1753 Einträge – dublette 138, grafikgebunden 38, im-srdp-pool 394, offen 101, übernommen 1082
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 276        | 84       | 18           | 106   |
+| BHS    | B    | 485    | 279        | 85       | 19           | 101   |
 
 ## BHS – Herbsttermin 2026
 
@@ -225,11 +225,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pflanzenschutzmittel → `am-bhs-a-pflanzenschutzmittel-haeufigkeitstabelle-mittelwert-integral-rate`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Raucherentwöhnung → `am-bhs-a-raucherentwoehnung-binomial-ausdruck-genau-k`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Burgernomics → `am-bhs-a-burgernomics-big-mac-index-wechselkurs-aenderungsrate`
-- [ ] Teil B · BAFEP 6 · Smoothies
-- [ ] Teil B · HAK 6 · Tischlerei
-- [ ] Teil B · HUM 6 · Tischlerei
-- [ ] Teil B · HTL 6 · Bremsvorgänge
-- [ ] Teil B · BAFEP 7 · Flugzeuge
+- [s] Teil B · BAFEP 6 · Smoothies (a und b im SRDP-Pool; c nur Interpretation und Zeichnung)
+- [x] Teil B · HAK 6 · Tischlerei → `am-bhs-b-tischlerei-aequivalente-gleichungen-tilgungsplan-restzahlung-monatszins`
+- [=] Teil B · HUM 6 · Tischlerei → `am-bhs-b-tischlerei-aequivalente-gleichungen-tilgungsplan-restzahlung-monatszins`
+- [x] Teil B · HTL 6 · Bremsvorgänge → `am-bhs-b-bremsweg-formel-veraenderung-geschwindigkeit-verzoegerung`
+- [x] Teil B · BAFEP 7 · Flugzeuge → `am-bhs-b-flugzeuge-steigflug-formeln-kurs-vektoren-landeanflug-polynom-temperatur`
 - [=] Teil B · HAK 7 · Fahrradhelme → `am-bhs-b-fahrradhelme-fixkosten-preis-gewinnfunktion`
 - [x] Teil B · HUM 7 · Fahrradhelme → `am-bhs-b-fahrradhelme-fixkosten-preis-gewinnfunktion`
 - [ ] Teil B · HTL 7 · Schreibtischlampen
