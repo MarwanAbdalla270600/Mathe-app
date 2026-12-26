@@ -1,0 +1,641 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-spielesammlung-skalarprodukt-gegenvektor-gleiche-laenge
+version: 1
+status: review
+title: 'Spielesammlung: Skalarprodukt null, Gegenvektor und Vektoren gleicher Länge'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 10
+difficulty: 1
+estimatedMinutes: 8
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2025-pt1
+  - teil b
+  - vektoren
+  - skalarprodukt
+  - betrag
+  - gegenvektor
+topics:
+  - Vektoren
+parameters:
+  o:
+    pick:
+      - {
+          'a': "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b = -\\vec c$",
+          'a2C': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 5{,}66$ LE.",
+          'b1B': 'Beide haben die Länge $36$ LE.',
+          'b1C': "$|\\vec v|$ ist um $0{,}34$ LE länger als $|\\vec u|$.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $2$ LE.',
+          'b1B': 'Beide haben die Länge $4$ LE.',
+          'b1C': "Sie sind verschieden lang: $|\\vec u| = 2$ LE, $|\\vec v| \\approx 3{,}3$ LE.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2C': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2D': "$|\\vec b| = |\\vec c|$",
+          'b1A': 'Beide haben die Länge $2$ LE.',
+          'b1B': 'Beide haben die Länge $4$ LE.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\cdot \\sqrt{3} \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': 'Beide haben die Länge $6$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': 'Beide haben die Länge $36$ LE.',
+          'b1D': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 7{,}3$ LE.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\cdot \\sqrt{3} \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $6$ LE.',
+          'b1B': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 7{,}3$ LE.",
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Beide haben die Länge $36$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 2 \\cdot \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2C': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $4$ LE.',
+          'b1B': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 5{,}3$ LE.",
+          'b1C': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1D': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b = -\\vec c$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'b1A': 'Beide haben die Länge $2$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': "Sie sind verschieden lang: $|\\vec u| = 2$ LE, $|\\vec v| \\approx 3{,}3$ LE.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -3 \\\\ 3 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\cdot \\sqrt{3} \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': 'Beide haben die Länge $6$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Beide haben die Länge $36$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -3 \\\\ 3 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b = -\\vec c$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 3{,}61$ LE.",
+          'b1B': 'Beide haben die Länge $16$ LE.',
+          'b1C': "$|\\vec v|$ ist um $0{,}39$ LE länger als $|\\vec u|$.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'b1A': 'Beide haben die Länge $2$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "Sie sind verschieden lang: $|\\vec u| = 2$ LE, $|\\vec v| \\approx 3{,}3$ LE.",
+          'b1D': 'Beide haben die Länge $4$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\cdot \\sqrt{3} \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$|\\vec b| = |\\vec c|$",
+          'b1A': 'Beide haben die Länge $6$ LE.',
+          'b1B': 'Beide haben die Länge $36$ LE.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 7{,}3$ LE.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b = -\\vec c$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$|\\vec b| = |\\vec c|$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 5{,}66$ LE.",
+          'b1B': "$|\\vec v|$ ist um $0{,}34$ LE länger als $|\\vec u|$.",
+          'b1C': 'Beide haben die Länge $36$ LE.',
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 2 \\cdot \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $4$ LE.',
+          'b1B': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1C': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 5{,}3$ LE.",
+          'b1D': 'Beide haben die Länge $16$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b = -\\vec c$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 3{,}61$ LE.",
+          'b1B': 'Beide haben die Länge $4$ LE.',
+          'b1C': 'Beide haben die Länge $16$ LE.',
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 5 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $5$ LE.',
+          'b1B': 'Beide haben die Länge $25$ LE.',
+          'b1C': "Sie sind verschieden lang: $|\\vec u| = 5$ LE, $|\\vec v| \\approx 6{,}3$ LE.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 2 \\cdot \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $4$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 5{,}3$ LE.",
+          'b1D': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -3 \\\\ 3 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 5{,}66$ LE.",
+          'b1B': "$|\\vec v|$ ist um $0{,}34$ LE länger als $|\\vec u|$.",
+          'b1C': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1D': 'Beide haben die Länge $6$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 3{,}61$ LE.",
+          'b1B': 'Beide haben die Länge $4$ LE.',
+          'b1C': 'Beide haben die Länge $16$ LE.',
+          'b1D': "$|\\vec v|$ ist um $0{,}39$ LE länger als $|\\vec u|$.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$|\\vec b| = |\\vec c|$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 5{,}66$ LE.",
+          'b1B': "$|\\vec v|$ ist um $0{,}34$ LE länger als $|\\vec u|$.",
+          'b1C': 'Beide haben die Länge $36$ LE.',
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 2 \\cdot \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $4$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Beide haben die Länge $16$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 5 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'b1A': 'Beide haben die Länge $5$ LE.',
+          'b1B': "Sie sind verschieden lang: $|\\vec u| = 5$ LE, $|\\vec v| \\approx 6{,}3$ LE.",
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 5 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'b1A': 'Beide haben die Länge $5$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': "Sie sind verschieden lang: $|\\vec u| = 5$ LE, $|\\vec v| \\approx 6{,}3$ LE.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b = -\\vec c$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 3{,}61$ LE.",
+          'b1B': 'Beide haben die Länge $4$ LE.',
+          'b1C': 'Beide haben die Länge $16$ LE.',
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\cdot \\sqrt{3} \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $6$ LE.',
+          'b1B': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1C': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 7{,}3$ LE.",
+          'b1D': 'Beide haben die Länge $36$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$|\\vec b| = |\\vec c|$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 6$ LE, $|\\vec v| \\approx 5{,}66$ LE.",
+          'b1B': "$|\\vec v|$ ist um $0{,}34$ LE länger als $|\\vec u|$.",
+          'b1C': 'Beide haben die Länge $36$ LE.',
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -3 \\\\ 3 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 5 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $5$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Beide haben die Länge $25$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -3 \\\\ 3 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 2 \\cdot \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$|\\vec b| = |\\vec c|$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': 'Beide haben die Länge $4$ LE.',
+          'b1B': 'Beide haben die Länge $16$ LE.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 5{,}3$ LE.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 5 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$\\vec b = -\\vec c$",
+          'a2D': "$|\\vec b| = |\\vec c|$",
+          'b1A': 'Beide haben die Länge $5$ LE.',
+          'b1B': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1C': 'Beide haben die Länge $25$ LE.',
+          'b1D': "Sie sind verschieden lang: $|\\vec u| = 5$ LE, $|\\vec v| \\approx 6{,}3$ LE.",
+        }
+      - {
+          'a': "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1C': "$\\vec a$ oder $\\vec b$ ist der Nullvektor.",
+          'a1D': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$|\\vec b| = |\\vec c|$",
+          'a2D': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'b1A': "Sie sind verschieden lang: $|\\vec u| = 4$ LE, $|\\vec v| \\approx 3{,}61$ LE.",
+          'b1B': "$|\\vec v|$ ist um $0{,}39$ LE länger als $|\\vec u|$.",
+          'b1C': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+          'b1D': 'Beide haben die Länge $4$ LE.',
+        }
+      - {
+          'a': "\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}",
+          'b': "\\begin{pmatrix} -3 \\\\ 3 \\end{pmatrix}",
+          'u': "\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}",
+          'v': "\\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}",
+          'a1A': "$\\vec a$ und $\\vec b$ stehen normal aufeinander.",
+          'a1B': "$\\vec a$ und $\\vec b$ heben einander auf, der Stein bleibt am Ausgangspunkt.",
+          'a1C': "$\\vec a$ und $\\vec b$ sind parallel.",
+          'a1D': "$\\vec a$ und $\\vec b$ sind gleich lang.",
+          'a2A': "$\\vec c = \\frac{1}{|\\vec b|} \\cdot \\vec b$",
+          'a2B': "$\\vec b \\cdot \\vec c = -|\\vec b|^2$",
+          'a2C': "$\\vec b + \\vec c = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          'a2D': "$\\vec b = -\\vec c$",
+          'b1A': 'Beide haben die Länge $2$ LE.',
+          'b1B': 'Beide haben die Länge $4$ LE.',
+          'b1C': "$|\\vec v|$ ist um $2$ LE länger als $|\\vec u|$.",
+          'b1D': 'Man kann die Längen nicht vergleichen, weil die Vektoren in verschiedene Richtungen zeigen.',
+        }
+context: |-
+  Spielzüge auf einem Spielbrett werden durch Vektoren beschrieben ($x$, $y$ in Längeneinheiten).
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-BAFEP 2.1
+    prompt: |-
+      Für zwei Spielzug-Vektoren gilt $\vec a = [[o.a]]$, $\vec b = [[o.b]]$ und $\vec a \cdot \vec b = 0$. Was bedeutet das geometrisch?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Skalarprodukt null'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-BAFEP 2.1
+    prompt: |-
+      Der Vektor $\vec c$ ist der Gegenvektor von $\vec b$. Welche Aussage trifft **nicht** zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Gegenvektor: gleiche Länge, entgegengesetzte Richtung'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b1
+    label: b1
+    competences:
+      - B-BAFEP 2.1
+    prompt: |-
+      Zwei Spielzüge sind $\vec u = [[o.u]]$ und $\vec v = [[o.v]]$. Welche Aussage über ihre Längen trifft zu?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b1A]]' }
+        - { id: B, text: '[[o.b1B]]' }
+        - { id: C, text: '[[o.b1C]]' }
+        - { id: D, text: '[[o.b1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$|\vec w| = \sqrt{w_x^2 + w_y^2}$'
+    solution: |-
+      [[o.b1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Haupttermin 2025, Aufgabe 8 „Spielesammlung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

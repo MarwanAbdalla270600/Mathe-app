@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 145, grafikgebunden 38, im-srdp-pool 400, offen 50, übernommen 1120
+**Gesamt:** 1753 Einträge – dublette 147, grafikgebunden 38, im-srdp-pool 400, offen 44, übernommen 1124
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 317        | 92       | 25           | 50    |
+| BHS    | B    | 485    | 321        | 94       | 25           | 44    |
 
 ## BHS – Herbsttermin 2026
 
@@ -113,13 +113,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Erderwärmung → `am-bhs-a-erderwaermung-temperaturanomalie-exponentialmodell`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Kunststoff → `am-bhs-a-kunststoff-muellmenge-rueckrechnen-exponentiell-teile-pro-flaeche`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Swimmingpools → `am-bhs-a-swimmingpools-zylindervolumen-liter-formel-prozent`
-- [ ] Teil B · BAFEP 7 · James Bond
-- [ ] Teil B · HAK 7 · Kleiderständer
-- [ ] Teil B · HUM 7 · Kleiderständer
+- [x] Teil B · BAFEP 7 · James Bond → `am-bhs-b-james-bond-venn-bereich-hypergeometrisch-erwartungswert-autos`
+- [x] Teil B · HAK 7 · Kleiderständer → `am-bhs-b-kleiderstaender-durchschnittskosten-preisuntergrenzen-lueckentext`
+- [=] Teil B · HUM 7 · Kleiderständer → `am-bhs-b-kleiderstaender-durchschnittskosten-preisuntergrenzen-lueckentext`
 - [x] Teil B · HTL 7 · Bürohilfsmittel → `am-bhs-b-buerohilfsmittel-wurzelfunktion-parabel-konfidenz`
-- [ ] Teil B · BAFEP 8 · Spielesammlung
-- [ ] Teil B · HAK 8 · Konsumkredite
-- [ ] Teil B · HUM 8 · Konsumkredite
+- [x] Teil B · BAFEP 8 · Spielesammlung → `am-bhs-b-spielesammlung-skalarprodukt-gegenvektor-gleiche-laenge`
+- [x] Teil B · HAK 8 · Konsumkredite → `am-bhs-b-konsumkredite-ueberziehung-gleichung-barwert-zeitachse-tilgungsplan-letzte-zeile`
+- [=] Teil B · HUM 8 · Konsumkredite → `am-bhs-b-konsumkredite-ueberziehung-gleichung-barwert-zeitachse-tilgungsplan-letzte-zeile`
 - [ ] Teil B · HTL 8 · Kaffee
 - [x] Teil B · HTL 8 · Regelung der Temperatur → `am-bhs-b-temperaturregelung-dgl-gedaempfte-schwingung`
 - [ ] Teil B · BAFEP 9 · Windräder
