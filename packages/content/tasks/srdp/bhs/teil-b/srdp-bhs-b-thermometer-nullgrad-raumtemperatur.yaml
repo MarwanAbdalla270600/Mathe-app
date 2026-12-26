@@ -1,0 +1,893 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-b-thermometer-nullgrad-raumtemperatur
+version: 1
+status: review
+title: Newton’sches Abkühlungsgesetz
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 13
+difficulty: 2
+estimatedMinutes: 6
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-B_077
+  - differentialgleichung
+  - abkuehlung
+  - exponentialgleichung
+  - trennen-der-variablen
+topics:
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Differentialrechnung
+  - Differentialgleichungen
+parameters:
+  o:
+    pick:
+      - {
+          'A': '40',
+          'q': '0{,}45',
+          'c': '0{,}2',
+          'g1a': "$\\approx 2{,}02$ min",
+          'g1b': "$\\approx 0{,}5$ min",
+          'g1c': "$\\approx 0{,}36$ min",
+          'g2a': "$\\approx 32$ °C",
+          'g2b': '$40$ °C',
+          'g2c': "$\\approx -8$ °C",
+        }
+      - {
+          'A': '36',
+          'q': '0{,}4317',
+          'c': '0{,}2',
+          'g1a': "$\\approx 1{,}92$ min",
+          'g1b': "$\\approx 0{,}52$ min",
+          'g1c': "$\\approx 0{,}35$ min",
+          'g2a': "$\\approx 28{,}8$ °C",
+          'g2b': '$36$ °C',
+          'g2c': "$\\approx -7{,}2$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}38',
+          'c': '0{,}15',
+          'g1a': "$\\approx 1{,}96$ min",
+          'g1b': "$\\approx 0{,}51$ min",
+          'g1c': "$\\approx 0{,}24$ min",
+          'g2a': "$\\approx 38{,}2$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -6{,}8$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}4317',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}48$ min",
+          'g1b': "$\\approx 0{,}4$ min",
+          'g1c': "$\\approx 0{,}22$ min",
+          'g2a': "$\\approx 37{,}6$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -5{,}4$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}38',
+          'c': '0{,}2',
+          'g1a': "$\\approx 1{,}66$ min",
+          'g1b': "$\\approx 0{,}6$ min",
+          'g1c': "$\\approx 0{,}32$ min",
+          'g2a': "$\\approx 34{,}4$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -8{,}6$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}5',
+          'c': '0{,}15',
+          'g1a': "$\\approx 2{,}74$ min",
+          'g1b': "$\\approx 0{,}37$ min",
+          'g1c': "$\\approx 0{,}3$ min",
+          'g2a': "$\\approx 36{,}5$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -6{,}5$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}4317',
+          'c': '0{,}2',
+          'g1a': "$\\approx 1{,}92$ min",
+          'g1b': "$\\approx 0{,}52$ min",
+          'g1c': "$\\approx 0{,}35$ min",
+          'g2a': "$\\approx 36$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -9$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}45',
+          'c': '0{,}1163',
+          'g1a': "$\\approx 2{,}69$ min",
+          'g1b': "$\\approx 0{,}37$ min",
+          'g1c': "$\\approx 0{,}21$ min",
+          'g2a': "$\\approx 38$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -5$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}55',
+          'c': '0{,}1163',
+          'g1a': "$\\approx 3{,}6$ min",
+          'g1b': "$\\approx 0{,}28$ min",
+          'g1c': "$\\approx 0{,}26$ min",
+          'g2a': "$\\approx 39{,}8$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -5{,}2$ °C",
+        }
+      - {
+          'A': '40',
+          'q': '0{,}55',
+          'c': '0{,}1',
+          'g1a': "$\\approx 3{,}85$ min",
+          'g1b': "$\\approx 0{,}26$ min",
+          'g1c': "$\\approx 0{,}22$ min",
+          'g2a': "$\\approx 36$ °C",
+          'g2b': '$40$ °C',
+          'g2c': "$\\approx -4$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}45',
+          'c': '0{,}1',
+          'g1a': "$\\approx 2{,}88$ min",
+          'g1b': "$\\approx 0{,}35$ min",
+          'g1c': "$\\approx 0{,}18$ min",
+          'g2a': "$\\approx 40{,}5$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -4{,}5$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}5',
+          'c': '0{,}15',
+          'g1a': "$\\approx 2{,}74$ min",
+          'g1b': "$\\approx 0{,}37$ min",
+          'g1c': "$\\approx 0{,}3$ min",
+          'g2a': "$\\approx 38{,}2$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -6{,}8$ °C",
+        }
+      - {
+          'A': '50',
+          'q': '0{,}55',
+          'c': '0{,}1',
+          'g1a': "$\\approx 3{,}85$ min",
+          'g1b': "$\\approx 0{,}26$ min",
+          'g1c': "$\\approx 0{,}22$ min",
+          'g2a': "$\\approx 45$ °C",
+          'g2b': '$50$ °C',
+          'g2c': "$\\approx -5$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}45',
+          'c': '0{,}15',
+          'g1a': "$\\approx 2{,}38$ min",
+          'g1b': "$\\approx 0{,}42$ min",
+          'g1c': "$\\approx 0{,}27$ min",
+          'g2a': "$\\approx 36{,}5$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -6{,}5$ °C",
+        }
+      - {
+          'A': '40',
+          'q': '0{,}4317',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}48$ min",
+          'g1b': "$\\approx 0{,}4$ min",
+          'g1c': "$\\approx 0{,}22$ min",
+          'g2a': "$\\approx 35$ °C",
+          'g2b': '$40$ °C',
+          'g2c': "$\\approx -5$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}4317',
+          'c': '0{,}1163',
+          'g1a': "$\\approx 2{,}56$ min",
+          'g1b': "$\\approx 0{,}39$ min",
+          'g1c': "$\\approx 0{,}2$ min",
+          'g2a': "$\\approx 38$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -5$ °C",
+        }
+      - {
+          'A': '40',
+          'q': '0{,}38',
+          'c': '0{,}1',
+          'g1a': "$\\approx 2{,}38$ min",
+          'g1b': "$\\approx 0{,}42$ min",
+          'g1c': "$\\approx 0{,}16$ min",
+          'g2a': "$\\approx 36$ °C",
+          'g2b': '$40$ °C',
+          'g2c': "$\\approx -4$ °C",
+        }
+      - {
+          'A': '36',
+          'q': '0{,}45',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}6$ min",
+          'g1b': "$\\approx 0{,}38$ min",
+          'g1c': "$\\approx 0{,}23$ min",
+          'g2a': "$\\approx 31{,}5$ °C",
+          'g2b': '$36$ °C',
+          'g2c': "$\\approx -4{,}5$ °C",
+        }
+      - {
+          'A': '36',
+          'q': '0{,}4317',
+          'c': '0{,}1',
+          'g1a': "$\\approx 2{,}74$ min",
+          'g1b': "$\\approx 0{,}36$ min",
+          'g1c': "$\\approx 0{,}18$ min",
+          'g2a': "$\\approx 32{,}4$ °C",
+          'g2b': '$36$ °C',
+          'g2c': "$\\approx -3{,}6$ °C",
+        }
+      - {
+          'A': '50',
+          'q': '0{,}55',
+          'c': '0{,}1163',
+          'g1a': "$\\approx 3{,}6$ min",
+          'g1b': "$\\approx 0{,}28$ min",
+          'g1c': "$\\approx 0{,}26$ min",
+          'g2a': "$\\approx 44{,}2$ °C",
+          'g2b': '$50$ °C',
+          'g2c': "$\\approx -5{,}8$ °C",
+        }
+      - {
+          'A': '40',
+          'q': '0{,}38',
+          'c': '0{,}1163',
+          'g1a': "$\\approx 2{,}22$ min",
+          'g1b': "$\\approx 0{,}45$ min",
+          'g1c': "$\\approx 0{,}19$ min",
+          'g2a': "$\\approx 35{,}3$ °C",
+          'g2b': '$40$ °C',
+          'g2c': "$\\approx -4{,}7$ °C",
+        }
+      - {
+          'A': '36',
+          'q': '0{,}4317',
+          'c': '0{,}15',
+          'g1a': "$\\approx 2{,}26$ min",
+          'g1b': "$\\approx 0{,}44$ min",
+          'g1c': "$\\approx 0{,}26$ min",
+          'g2a': "$\\approx 30{,}6$ °C",
+          'g2b': '$36$ °C',
+          'g2c': "$\\approx -5{,}4$ °C",
+        }
+      - {
+          'A': '50',
+          'q': '0{,}38',
+          'c': '0{,}2',
+          'g1a': "$\\approx 1{,}66$ min",
+          'g1b': "$\\approx 0{,}6$ min",
+          'g1c': "$\\approx 0{,}32$ min",
+          'g2a': "$\\approx 40$ °C",
+          'g2b': '$50$ °C',
+          'g2c': "$\\approx -10$ °C",
+        }
+      - {
+          'A': '36',
+          'q': '0{,}5',
+          'c': '0{,}2',
+          'g1a': "$\\approx 2{,}32$ min",
+          'g1b': "$\\approx 0{,}43$ min",
+          'g1c': "$\\approx 0{,}4$ min",
+          'g2a': "$\\approx 28{,}8$ °C",
+          'g2b': '$36$ °C',
+          'g2c': "$\\approx -7{,}2$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}4317',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}48$ min",
+          'g1b': "$\\approx 0{,}4$ min",
+          'g1c': "$\\approx 0{,}22$ min",
+          'g2a': "$\\approx 39{,}4$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -5{,}6$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}55',
+          'c': '0{,}1',
+          'g1a': "$\\approx 3{,}85$ min",
+          'g1b': "$\\approx 0{,}26$ min",
+          'g1c': "$\\approx 0{,}22$ min",
+          'g2a': "$\\approx 40{,}5$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -4{,}5$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}45',
+          'c': '0{,}1',
+          'g1a': "$\\approx 2{,}88$ min",
+          'g1b': "$\\approx 0{,}35$ min",
+          'g1c': "$\\approx 0{,}18$ min",
+          'g2a': "$\\approx 38{,}7$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -4{,}3$ °C",
+        }
+      - {
+          'A': '50',
+          'q': '0{,}38',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}15$ min",
+          'g1b': "$\\approx 0{,}47$ min",
+          'g1c': "$\\approx 0{,}2$ min",
+          'g2a': "$\\approx 43{,}8$ °C",
+          'g2b': '$50$ °C',
+          'g2c': "$\\approx -6{,}2$ °C",
+        }
+      - {
+          'A': '36',
+          'q': '0{,}5',
+          'c': '0{,}1',
+          'g1a': "$\\approx 3{,}32$ min",
+          'g1b': "$\\approx 0{,}3$ min",
+          'g1c': "$\\approx 0{,}2$ min",
+          'g2a': "$\\approx 32{,}4$ °C",
+          'g2b': '$36$ °C',
+          'g2c': "$\\approx -3{,}6$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}45',
+          'c': '0{,}15',
+          'g1a': "$\\approx 2{,}38$ min",
+          'g1b': "$\\approx 0{,}42$ min",
+          'g1c': "$\\approx 0{,}27$ min",
+          'g2a': "$\\approx 38{,}2$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -6{,}8$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}38',
+          'c': '0{,}1',
+          'g1a': "$\\approx 2{,}38$ min",
+          'g1b': "$\\approx 0{,}42$ min",
+          'g1c': "$\\approx 0{,}16$ min",
+          'g2a': "$\\approx 38{,}7$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -4{,}3$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}38',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}15$ min",
+          'g1b': "$\\approx 0{,}47$ min",
+          'g1c': "$\\approx 0{,}2$ min",
+          'g2a': "$\\approx 37{,}6$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -5{,}4$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}5',
+          'c': '0{,}1',
+          'g1a': "$\\approx 3{,}32$ min",
+          'g1b': "$\\approx 0{,}3$ min",
+          'g1c': "$\\approx 0{,}2$ min",
+          'g2a': "$\\approx 40{,}5$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -4{,}5$ °C",
+        }
+      - {
+          'A': '50',
+          'q': '0{,}55',
+          'c': '0{,}125',
+          'g1a': "$\\approx 3{,}48$ min",
+          'g1b': "$\\approx 0{,}29$ min",
+          'g1c': "$\\approx 0{,}28$ min",
+          'g2a': "$\\approx 43{,}8$ °C",
+          'g2b': '$50$ °C',
+          'g2c': "$\\approx -6{,}2$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}5',
+          'c': '0{,}2',
+          'g1a': "$\\approx 2{,}32$ min",
+          'g1b': "$\\approx 0{,}43$ min",
+          'g1c': "$\\approx 0{,}4$ min",
+          'g2a': "$\\approx 36$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -9$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}55',
+          'c': '0{,}15',
+          'g1a': "$\\approx 3{,}17$ min",
+          'g1b': "$\\approx 0{,}32$ min",
+          'g1c': "$\\approx 0{,}33$ min",
+          'g2a': "$\\approx 38{,}2$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -6{,}8$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}55',
+          'c': '0{,}125',
+          'g1a': "$\\approx 3{,}48$ min",
+          'g1b': "$\\approx 0{,}29$ min",
+          'g1c': "$\\approx 0{,}28$ min",
+          'g2a': "$\\approx 37{,}6$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -5{,}4$ °C",
+        }
+      - {
+          'A': '45',
+          'q': '0{,}45',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}6$ min",
+          'g1b': "$\\approx 0{,}38$ min",
+          'g1c': "$\\approx 0{,}23$ min",
+          'g2a': "$\\approx 39{,}4$ °C",
+          'g2b': '$45$ °C',
+          'g2c': "$\\approx -5{,}6$ °C",
+        }
+      - {
+          'A': '43',
+          'q': '0{,}45',
+          'c': '0{,}125',
+          'g1a': "$\\approx 2{,}6$ min",
+          'g1b': "$\\approx 0{,}38$ min",
+          'g1c': "$\\approx 0{,}23$ min",
+          'g2a': "$\\approx 37{,}6$ °C",
+          'g2b': '$43$ °C',
+          'g2c': "$\\approx -5{,}4$ °C",
+        }
+      - {
+          'A': '40',
+          'q': '0{,}38',
+          'c': '0{,}2',
+          'g1a': "$\\approx 1{,}66$ min",
+          'g1b': "$\\approx 0{,}6$ min",
+          'g1c': "$\\approx 0{,}32$ min",
+          'g2a': "$\\approx 32$ °C",
+          'g2b': '$40$ °C',
+          'g2c': "$\\approx -8$ °C",
+        }
+  o1:
+    pick:
+      - {
+          'T0': 60,
+          'T1': 30,
+          't1': 30,
+          'A': "$k \\approx 0{,}0231$ min⁻¹",
+          'B': "$k \\approx 0{,}0167$ min⁻¹",
+          'C': "$k \\approx -0{,}0231$ min⁻¹",
+          'D': "$k \\approx 20{,}79$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 36,
+          't1': 40,
+          'A': "$k \\approx 0{,}0128$ min⁻¹",
+          'B': "$k \\approx 0{,}01$ min⁻¹",
+          'C': "$k \\approx -0{,}0128$ min⁻¹",
+          'D': "$k \\approx 20{,}43$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 40,
+          't1': 20,
+          'A': "$k \\approx 0{,}028$ min⁻¹",
+          'B': "$k \\approx 0{,}0214$ min⁻¹",
+          'C': "$k \\approx -0{,}028$ min⁻¹",
+          'D': "$k \\approx 11{,}19$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 48,
+          't1': 20,
+          'A': "$k \\approx 0{,}0189$ min⁻¹",
+          'B': "$k \\approx 0{,}0157$ min⁻¹",
+          'C': "$k \\approx -0{,}0189$ min⁻¹",
+          'D': "$k \\approx 7{,}55$ min⁻¹",
+        }
+      - {
+          'T0': 45,
+          'T1': 36,
+          't1': 30,
+          'A': "$k \\approx 0{,}0074$ min⁻¹",
+          'B': "$k \\approx 0{,}0067$ min⁻¹",
+          'C': "$k \\approx -0{,}0074$ min⁻¹",
+          'D': "$k \\approx 6{,}69$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 48,
+          't1': 30,
+          'A': "$k \\approx 0{,}0074$ min⁻¹",
+          'B': "$k \\approx 0{,}0067$ min⁻¹",
+          'C': "$k \\approx -0{,}0074$ min⁻¹",
+          'D': "$k \\approx 6{,}69$ min⁻¹",
+        }
+      - {
+          'T0': 45,
+          'T1': 40,
+          't1': 40,
+          'A': "$k \\approx 0{,}0029$ min⁻¹",
+          'B': "$k \\approx 0{,}0028$ min⁻¹",
+          'C': "$k \\approx -0{,}0029$ min⁻¹",
+          'D': "$k \\approx 4{,}71$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 36,
+          't1': 30,
+          'A': "$k \\approx 0{,}011$ min⁻¹",
+          'B': "$k \\approx 0{,}0093$ min⁻¹",
+          'C': "$k \\approx -0{,}011$ min⁻¹",
+          'D': "$k \\approx 9{,}86$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 30,
+          't1': 40,
+          'A': "$k \\approx 0{,}0245$ min⁻¹",
+          'B': "$k \\approx 0{,}0156$ min⁻¹",
+          'C': "$k \\approx -0{,}0245$ min⁻¹",
+          'D': "$k \\approx 39{,}23$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 40,
+          't1': 30,
+          'A': "$k \\approx 0{,}0187$ min⁻¹",
+          'B': "$k \\approx 0{,}0143$ min⁻¹",
+          'C': "$k \\approx -0{,}0187$ min⁻¹",
+          'D': "$k \\approx 16{,}79$ min⁻¹",
+        }
+      - {
+          'T0': 45,
+          'T1': 40,
+          't1': 20,
+          'A': "$k \\approx 0{,}0059$ min⁻¹",
+          'B': "$k \\approx 0{,}0056$ min⁻¹",
+          'C': "$k \\approx -0{,}0059$ min⁻¹",
+          'D': "$k \\approx 2{,}36$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 30,
+          't1': 40,
+          'A': "$k \\approx 0{,}0128$ min⁻¹",
+          'B': "$k \\approx 0{,}01$ min⁻¹",
+          'C': "$k \\approx -0{,}0128$ min⁻¹",
+          'D': "$k \\approx 20{,}43$ min⁻¹",
+        }
+      - {
+          'T0': 45,
+          'T1': 30,
+          't1': 25,
+          'A': "$k \\approx 0{,}0162$ min⁻¹",
+          'B': "$k \\approx 0{,}0133$ min⁻¹",
+          'C': "$k \\approx -0{,}0162$ min⁻¹",
+          'D': "$k \\approx 10{,}14$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 40,
+          't1': 20,
+          'A': "$k \\approx 0{,}0347$ min⁻¹",
+          'B': "$k \\approx 0{,}025$ min⁻¹",
+          'C': "$k \\approx -0{,}0347$ min⁻¹",
+          'D': "$k \\approx 13{,}86$ min⁻¹",
+        }
+      - {
+          'T0': 45,
+          'T1': 30,
+          't1': 40,
+          'A': "$k \\approx 0{,}0101$ min⁻¹",
+          'B': "$k \\approx 0{,}0083$ min⁻¹",
+          'C': "$k \\approx -0{,}0101$ min⁻¹",
+          'D': "$k \\approx 16{,}22$ min⁻¹",
+        }
+      - {
+          'T0': 45,
+          'T1': 36,
+          't1': 25,
+          'A': "$k \\approx 0{,}0089$ min⁻¹",
+          'B': "$k \\approx 0{,}008$ min⁻¹",
+          'C': "$k \\approx -0{,}0089$ min⁻¹",
+          'D': "$k \\approx 5{,}58$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 30,
+          't1': 20,
+          'A': "$k \\approx 0{,}0255$ min⁻¹",
+          'B': "$k \\approx 0{,}02$ min⁻¹",
+          'C': "$k \\approx -0{,}0255$ min⁻¹",
+          'D': "$k \\approx 10{,}22$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 55,
+          't1': 30,
+          'A': "$k \\approx 0{,}008$ min⁻¹",
+          'B': "$k \\approx 0{,}0071$ min⁻¹",
+          'C': "$k \\approx -0{,}008$ min⁻¹",
+          'D': "$k \\approx 7{,}23$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 36,
+          't1': 20,
+          'A': "$k \\approx 0{,}0255$ min⁻¹",
+          'B': "$k \\approx 0{,}02$ min⁻¹",
+          'C': "$k \\approx -0{,}0255$ min⁻¹",
+          'D': "$k \\approx 10{,}22$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 40,
+          't1': 40,
+          'A': "$k \\approx 0{,}0056$ min⁻¹",
+          'B': "$k \\approx 0{,}005$ min⁻¹",
+          'C': "$k \\approx -0{,}0056$ min⁻¹",
+          'D': "$k \\approx 8{,}93$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 40,
+          't1': 20,
+          'A': "$k \\approx 0{,}0203$ min⁻¹",
+          'B': "$k \\approx 0{,}0167$ min⁻¹",
+          'C': "$k \\approx -0{,}0203$ min⁻¹",
+          'D': "$k \\approx 8{,}11$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 30,
+          't1': 40,
+          'A': "$k \\approx 0{,}0212$ min⁻¹",
+          'B': "$k \\approx 0{,}0143$ min⁻¹",
+          'C': "$k \\approx -0{,}0212$ min⁻¹",
+          'D': "$k \\approx 33{,}89$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 36,
+          't1': 25,
+          'A': "$k \\approx 0{,}0319$ min⁻¹",
+          'B': "$k \\approx 0{,}022$ min⁻¹",
+          'C': "$k \\approx -0{,}0319$ min⁻¹",
+          'D': "$k \\approx 19{,}96$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 48,
+          't1': 20,
+          'A': "$k \\approx 0{,}0112$ min⁻¹",
+          'B': "$k \\approx 0{,}01$ min⁻¹",
+          'C': "$k \\approx -0{,}0112$ min⁻¹",
+          'D': "$k \\approx 4{,}46$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 55,
+          't1': 20,
+          'A': "$k \\approx 0{,}0187$ min⁻¹",
+          'B': "$k \\approx 0{,}0156$ min⁻¹",
+          'C': "$k \\approx -0{,}0187$ min⁻¹",
+          'D': "$k \\approx 7{,}49$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 48,
+          't1': 40,
+          'A': "$k \\approx 0{,}0128$ min⁻¹",
+          'B': "$k \\approx 0{,}01$ min⁻¹",
+          'C': "$k \\approx -0{,}0128$ min⁻¹",
+          'D': "$k \\approx 20{,}43$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 36,
+          't1': 25,
+          'A': "$k \\approx 0{,}0266$ min⁻¹",
+          'B': "$k \\approx 0{,}0194$ min⁻¹",
+          'C': "$k \\approx -0{,}0266$ min⁻¹",
+          'D': "$k \\approx 16{,}62$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 40,
+          't1': 25,
+          'A': "$k \\approx 0{,}0162$ min⁻¹",
+          'B': "$k \\approx 0{,}0133$ min⁻¹",
+          'C': "$k \\approx -0{,}0162$ min⁻¹",
+          'D': "$k \\approx 10{,}14$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 55,
+          't1': 25,
+          'A': "$k \\approx 0{,}0096$ min⁻¹",
+          'B': "$k \\approx 0{,}0086$ min⁻¹",
+          'C': "$k \\approx -0{,}0096$ min⁻¹",
+          'D': "$k \\approx 6{,}03$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 40,
+          't1': 25,
+          'A': "$k \\approx 0{,}0224$ min⁻¹",
+          'B': "$k \\approx 0{,}0171$ min⁻¹",
+          'C': "$k \\approx -0{,}0224$ min⁻¹",
+          'D': "$k \\approx 13{,}99$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 36,
+          't1': 20,
+          'A': "$k \\approx 0{,}0164$ min⁻¹",
+          'B': "$k \\approx 0{,}014$ min⁻¹",
+          'C': "$k \\approx -0{,}0164$ min⁻¹",
+          'D': "$k \\approx 6{,}57$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 36,
+          't1': 25,
+          'A': "$k \\approx 0{,}0131$ min⁻¹",
+          'B': "$k \\approx 0{,}0112$ min⁻¹",
+          'C': "$k \\approx -0{,}0131$ min⁻¹",
+          'D': "$k \\approx 8{,}21$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 48,
+          't1': 30,
+          'A': "$k \\approx 0{,}0126$ min⁻¹",
+          'B': "$k \\approx 0{,}0105$ min⁻¹",
+          'C': "$k \\approx -0{,}0126$ min⁻¹",
+          'D': "$k \\approx 11{,}32$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 30,
+          't1': 30,
+          'A': "$k \\approx 0{,}017$ min⁻¹",
+          'B': "$k \\approx 0{,}0133$ min⁻¹",
+          'C': "$k \\approx -0{,}017$ min⁻¹",
+          'D': "$k \\approx 15{,}32$ min⁻¹",
+        }
+      - {
+          'T0': 70,
+          'T1': 30,
+          't1': 30,
+          'A': "$k \\approx 0{,}0282$ min⁻¹",
+          'B': "$k \\approx 0{,}019$ min⁻¹",
+          'C': "$k \\approx -0{,}0282$ min⁻¹",
+          'D': "$k \\approx 25{,}42$ min⁻¹",
+        }
+      - {
+          'T0': 50,
+          'T1': 40,
+          't1': 20,
+          'A': "$k \\approx 0{,}0112$ min⁻¹",
+          'B': "$k \\approx 0{,}01$ min⁻¹",
+          'C': "$k \\approx -0{,}0112$ min⁻¹",
+          'D': "$k \\approx 4{,}46$ min⁻¹",
+        }
+      - {
+          'T0': 60,
+          'T1': 55,
+          't1': 25,
+          'A': "$k \\approx 0{,}0035$ min⁻¹",
+          'B': "$k \\approx 0{,}0033$ min⁻¹",
+          'C': "$k \\approx -0{,}0035$ min⁻¹",
+          'D': "$k \\approx 2{,}18$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 55,
+          't1': 25,
+          'A': "$k \\approx 0{,}015$ min⁻¹",
+          'B': "$k \\approx 0{,}0125$ min⁻¹",
+          'C': "$k \\approx -0{,}015$ min⁻¹",
+          'D': "$k \\approx 9{,}37$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 40,
+          't1': 25,
+          'A': "$k \\approx 0{,}0277$ min⁻¹",
+          'B': "$k \\approx 0{,}02$ min⁻¹",
+          'C': "$k \\approx -0{,}0277$ min⁻¹",
+          'D': "$k \\approx 17{,}33$ min⁻¹",
+        }
+      - {
+          'T0': 80,
+          'T1': 36,
+          't1': 40,
+          'A': "$k \\approx 0{,}02$ min⁻¹",
+          'B': "$k \\approx 0{,}0138$ min⁻¹",
+          'C': "$k \\approx -0{,}02$ min⁻¹",
+          'D': "$k \\approx 31{,}94$ min⁻¹",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - B-HTL 4.7
+    prompt: |-
+      Für eine spezielle Lösung des Newton'schen Abkühlungsgesetzes $\frac{dT}{dt} = k \cdot (T_U - T)$ gilt
+      $$T(t) = [[o.A]] \cdot ([[o.q]]^t - [[o.c]])$$
+      ($t$ in min, $T(t)$ in °C). Das Thermometer wird zur Zeit $t = 0$ aus einem Raum ins Freie gebracht.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Auswahl der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht.
+
+      Das Thermometer zeigt nach **(1)** genau $0$ °C an; im Raum herrscht eine Temperatur von **(2)**.
+    response:
+      kind: gap_fill
+      gaps:
+        - id: '1'
+          options:
+            - { id: a, text: '[[o.g1a]]' }
+            - { id: b, text: '[[o.g1b]]' }
+            - { id: c, text: '[[o.g1c]]' }
+          correct: a
+        - id: '2'
+          options:
+            - { id: a, text: '[[o.g2a]]' }
+            - { id: b, text: '[[o.g2b]]' }
+            - { id: c, text: '[[o.g2c]]' }
+          correct: a
+    points: 1
+    hints:
+      - '$T(t) = 0 \Leftrightarrow [[o.q]]^t = [[o.c]]$. Raumtemperatur $= T(0)$.'
+    solution: '(1) $t = \frac{\ln([[o.c]])}{\ln([[o.q]])}$ [[o.g1a]]; (2) $T(0) = [[o.A]] \cdot (1 - [[o.c]])$: [[o.g2a]]'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn für jede Lücke ausschließlich der laut Lösungserwartung richtige Satzteil angekreuzt ist.'
+  - id: b
+    label: a2
+    competences:
+      - B-HTL 4.7
+    prompt: |-
+      Ein Topf mit warmem Wasser wird ins Freie bei einer Temperatur von $0$ °C gestellt. Es gilt $\frac{dT}{dt} = k \cdot (T_U - T)$ mit $k > 0$. Zu Beginn hat das Wasser eine Temperatur von $[[o1.T0]]$ °C, nach $[[o1.t1]]$ Minuten beträgt sie $[[o1.T1]]$ °C.
+
+      Kreuzen Sie den Proportionalitätsfaktor $k$ an.
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o1.A]]' }
+        - { id: B, text: '[[o1.B]]' }
+        - { id: C, text: '[[o1.C]]' }
+        - { id: D, text: '[[o1.D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Mit $T_U = 0$ liefert Trennen der Variablen $T(t) = T(0) \cdot e^{-k t}$.'
+    solution: '$[[o1.T1]] = [[o1.T0]] \cdot e^{-k \cdot [[o1.t1]]}$ liefert [[o1.A]].'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe B_077 „Newton’sches Abkühlungsgesetz“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
