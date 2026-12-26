@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 455, übernommen 807
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 452, übernommen 810
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 28         | 0        | 0            | 173   |
+| BHS    | A    | 201    | 31         | 0        | 0            | 170   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -222,7 +222,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Lern-App
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · San Francisco
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pflanzenschutzmittel
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Pflanzenschutzmittel → `am-bhs-a-pflanzenschutzmittel-haeufigkeitstabelle-mittelwert-integral-rate`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Raucherentwöhnung
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Burgernomics
 - [ ] Teil B · BAFEP 6 · Smoothies
@@ -290,7 +290,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Obst
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Stau
-- [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zehnfingersystem
+- [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Zehnfingersystem → `am-bhs-a-zehnfingersystem-lineare-funktion-prozent-integral`
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Mit Pfeil und Bogen
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Baumstammwerfen
 - [ ] Teil B · BAFEP 6 · Erneuerbare Energie in Österreich
@@ -312,7 +312,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 1/HAK 1/HUM 1/HTL 1 · Winterdienst
 - [ ] Teil A · BAFEP 2/HAK 2/HUM 2/HTL 2 · Papier
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Stand-up-Paddling
-- [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingartensiedlung
+- [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingartensiedlung → `am-bhs-a-kleingartensiedlung-flaechenhalbierung-pultdach`
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Bluthochdruck bei Erwachsenen
 - [ ] Teil B · BAFEP 6 · Lärm
 - [=] Teil B · HAK 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
