@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 59, grafikgebunden 14, im-srdp-pool 306, offen 729, übernommen 645
+**Gesamt:** 1753 Einträge – dublette 59, grafikgebunden 14, im-srdp-pool 310, offen 705, übernommen 665
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 387        | 18       | 280          | 216   |
+| AHS    | 1    | 912    | 407        | 18       | 284          | 192   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1705,30 +1705,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2016
 
-- [ ] Teil 1 · T1 1 · Mehrwertsteuer für Hörbücher
-- [ ] Teil 1 · T1 2 · Quadratische Gleichung
-- [ ] Teil 1 · T1 3 · Teilungspunkt
-- [ ] Teil 1 · T1 4 · Trapez
-- [ ] Teil 1 · T1 5 · Parallele Gerade
-- [ ] Teil 1 · T1 6 · Rhombus (Raute)
-- [ ] Teil 1 · T1 7 · Schnittpunkt
-- [ ] Teil 1 · T1 8 · Steigende Funktion
-- [ ] Teil 1 · T1 9 · Elektrischer Widerstand
-- [ ] Teil 1 · T1 10 · Funktion
-- [ ] Teil 1 · T1 11 · Wachstum einer Population
-- [ ] Teil 1 · T1 12 · Winkelfunktionen
-- [ ] Teil 1 · T1 13 · Fertilität
-- [ ] Teil 1 · T1 14 · Änderungsraten einer Polynomfunktion
-- [ ] Teil 1 · T1 15 · Ableitungs- und Stammfunktion
-- [ ] Teil 1 · T1 16 · Eigenschaften der zweiten Ableitung
-- [ ] Teil 1 · T1 17 · Flächeninhalt
-- [ ] Teil 1 · T1 18 · Tachograph
-- [ ] Teil 1 · T1 19 · Mittlere Fehlstundenanzahl
-- [ ] Teil 1 · T1 20 · Münzwurf
-- [ ] Teil 1 · T1 21 · Online-Glücksspiel
-- [ ] Teil 1 · T1 22 · Weiche und harte Eier
-- [ ] Teil 1 · T1 23 · Zufallsexperiment
-- [ ] Teil 1 · T1 24 · Blutgruppe
+- [x] Teil 1 · T1 1 · Mehrwertsteuer für Hörbücher → `am-ahs1-mehrwertsteuersatz-aendern-preisformel`
+- [x] Teil 1 · T1 2 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-parameter-a-genau-eine-loesung`
+- [x] Teil 1 · T1 3 · Teilungspunkt → `am-ahs1-teilungspunkt-strecke-verhaeltnis-formel`
+- [x] Teil 1 · T1 4 · Trapez → `am-ahs1-trapez-parallele-seiten-fehlende-koordinate`
+- [x] Teil 1 · T1 5 · Parallele Gerade → `am-ahs1-parallele-gerade-normalvektorform-durch-punkt`
+- [x] Teil 1 · T1 6 · Rhombus (Raute) → `am-ahs1-rhombus-diagonale-aus-seite-und-winkel`
+- [s] Teil 1 · T1 7 · Schnittpunkt (srdp-fa-kosten-und-erloes-schnittpunkt-deuten)
+- [x] Teil 1 · T1 8 · Steigende Funktion → `am-ahs1-funktionstypen-parameterbedingungen-monotonie`
+- [x] Teil 1 · T1 9 · Elektrischer Widerstand → `am-ahs1-formel-zusammenhaenge-lineare-funktion-erkennen`
+- [x] Teil 1 · T1 10 · Funktion → `am-ahs1-wurzelfunktion-parameter-aus-zwei-punkten`
+- [x] Teil 1 · T1 11 · Wachstum einer Population → `am-ahs1-exponentialfunktion-basis-e-prozentuelles-wachstum`
+- [s] Teil 1 · T1 12 · Winkelfunktionen (srdp-fa-winkelfunktionen-verschiebung-b-bestimmen)
+- [x] Teil 1 · T1 13 · Fertilität → `am-ahs1-prozentuelle-zunahme-bis-zielwert`
+- [x] Teil 1 · T1 14 · Änderungsraten einer Polynomfunktion → `am-ahs1-polynomfunktion-differenzen-und-differenzialquotienten-aussagen`
+- [s] Teil 1 · T1 15 · Ableitungs- und Stammfunktion (srdp-an-ableitungs-und-stammfunktion-aussagen)
+- [x] Teil 1 · T1 16 · Eigenschaften der zweiten Ableitung → `am-ahs1-zweite-ableitung-vorzeichen-im-intervall-funktionsterme`
+- [s] Teil 1 · T1 17 · Flächeninhalt (srdp-an-flaeche-ungerade-funktion)
+- [x] Teil 1 · T1 18 · Tachograph → `am-ahs1-geschwindigkeit-integral-und-terme-deuten`
+- [x] Teil 1 · T1 19 · Mittlere Fehlstundenanzahl → `am-ahs1-gewichtetes-arithmetisches-mittel-aus-gruppenmitteln`
+- [x] Teil 1 · T1 20 · Münzwurf → `am-ahs1-grundraum-und-ereignisse-als-mengen-angeben`
+- [x] Teil 1 · T1 21 · Online-Glücksspiel → `am-ahs1-wahrscheinlichkeit-aus-relativer-haeufigkeit-schaetzen`
+- [x] Teil 1 · T1 22 · Weiche und harte Eier → `am-ahs1-wahrscheinlichkeit-nach-unbekannter-entnahme`
+- [x] Teil 1 · T1 23 · Zufallsexperiment → `am-ahs1-binomialverteilung-erwartungswert-folgerungen`
+- [x] Teil 1 · T1 24 · Blutgruppe → `am-ahs1-normalapproximation-stichprobenumfang-aus-mu-oder-sigma`
 - [x] Teil 2 · T2 1 · Graphen von Polynomfunktionen dritten Grades → `am-ahs2-polynomfunktion-dritten-grades-eigenschaften`
 - [x] Teil 2 · T2 2 · Ebola → `am-ahs2-epidemie-lineares-exponentielles-modell`
 - [x] Teil 2 · T2 3 · Nettomonatseinkommen → `am-ahs2-nettomonatseinkommen-statistik`
