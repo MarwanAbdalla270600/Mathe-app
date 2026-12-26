@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 102, grafikgebunden 39, im-srdp-pool 378, offen 261, übernommen 973
+**Gesamt:** 1753 Einträge – dublette 106, grafikgebunden 39, im-srdp-pool 378, offen 257, übernommen 973
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 170        | 49       | 3            | 261   |
+| BHS    | B    | 485    | 170        | 53       | 3            | 257   |
 
 ## BHS – Herbsttermin 2026
 
@@ -505,7 +505,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HAK 7 · Zweistufi ge Produktionsprozesse → `am-bhs-b-zweistufige-produktion-matrizen-gesamtbedarf`
 - [ ] Teil B · HUM 7 · Fahrräder
 - [ ] Teil B · HTL 7 · Ausstellungshalle
-- [ ] Teil B · BAFEP 8 · Brücken zwischen Gebäuden
+- [=] Teil B · BAFEP 8 · Brücken zwischen Gebäuden → `am-bhs-b-bruecken-stuetzen-parabelbogen` (Text ist Teilmenge der HAK-/BAfEP-Fassung (gleiche Teilaufgaben))
 - [=] Teil B · HAK 8 · Zeitschriften → `am-bhs-b-zeitschriften-kostenfunktion-kruemmung` (HAK-Fassung der HUM-Aufgabe Zeitschriften (gleiche Teilaufgaben a und b))
 - [x] Teil B · HUM 8 · Zeitschriften → `am-bhs-b-zeitschriften-kostenfunktion-kruemmung`
 - [x] Teil B · HTL 8 · Brücken zwischen Gebäuden → `am-bhs-b-bruecken-stuetzen-parabelbogen`
@@ -620,7 +620,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · HTL 6 · Widerstandstemperatursensoren → `am-bhs-b-widerstandssensoren-fehler-streubereich`
 - [x] Teil B · BAFEP 7 · Baumkronenpfad → `am-bhs-b-baumkronenpfad-gefaelle-einhuellende-polynom-4-grades`
 - [x] Teil B · HAK 7 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
-- [ ] Teil B · HUM 7 · Epidemie
+- [=] Teil B · HUM 7 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch` (Text ist Teilmenge der HAK-/BAfEP-Fassung (gleiche Teilaufgaben))
 - [x] Teil B · HTL 7 · Federpendel → `am-bhs-b-federpendel-integral-periode-maximale-steigung-gedaempft`
 - [=] Teil B · BAFEP 8 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
 - [x] Teil B · HAK 8 · Liftgesellschaft → `am-bhs-b-liftgesellschaft-kapitalwert-ruecklage`
@@ -639,9 +639,9 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Unter Wasser → `am-bhs-a-unter-wasser-druck-schallgeschwindigkeit-prozent-verkleinerung`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Maibaum aufstellen → `am-bhs-a-maibaum-hoehenwinkel-schatten-verdopplung`
 - [x] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Buchsbäume → `am-bhs-a-buchsbaeume-lineares-wachstum-wendestelle-zunahme`
-- [ ] Teil B · BAFEP 7 · Wohnungen
+- [=] Teil B · BAFEP 7 · Wohnungen → `am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel` (Text ist Teilmenge der HAK-/BAfEP-Fassung (gleiche Teilaufgaben))
 - [x] Teil B · HAK 7 · Wohnungen → `am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel`
-- [ ] Teil B · HUM 7 · Wohnungen
+- [=] Teil B · HUM 7 · Wohnungen → `am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel` (Text ist Teilmenge der HAK-/BAfEP-Fassung (gleiche Teilaufgaben))
 - [s] Teil B · HTL 7 · Servomotor (a im SRDP-Pool (srdp-bhs-a-servomotor-gedaempfte-schwingung); b nur am v-t-Diagramm lösbar (grafikgebunden))
 - [=] Teil B · BAFEP 8 · Rolltreppen → `am-bhs-b-rolltreppen-parabel-knickfrei`
 - [=] Teil B · HAK 8 · Grenzkosten und Grenzerlös → `am-bhs-b-grenzkosten-grenzerloes-flaeche`
