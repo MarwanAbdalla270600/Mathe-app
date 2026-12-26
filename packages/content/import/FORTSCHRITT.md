@@ -4,7 +4,7 @@ Automatisch erzeugt von `sync-tracker.py` aus `srdp-inventory.json` – nicht vo
 Ein Eintrag ist eine Aufgabe (bzw. die angegebenen Teilaufgaben) auf einer Seite einer Sammlung;
 dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 
-**Gesamt: 1216 Einträge · 1131 übernommen · 57 offen · 28 zurückgestellt**
+**Gesamt: 1216 Einträge · 1157 übernommen · 31 offen · 28 zurückgestellt**
 
 | Sammlung                                                                                                                | Einträge | übernommen | offen |
 | ----------------------------------------------------------------------------------------------------------------------- | -------: | ---------: | ----: |
@@ -30,7 +30,7 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 | [Sonstige/Mengen-und-Venn-Diagramme](#sonstigemengen-und-venn-diagramme)                                                |       39 |         39 |     0 |
 | [Wahrscheinlichkeit&Statistik/BedingteWahrscheinlichkeit](#wahrscheinlichkeitstatistikbedingtewahrscheinlichkeit)       |        5 |          5 |     0 |
 | [Wahrscheinlichkeit&Statistik/Binomialverteilung](#wahrscheinlichkeitstatistikbinomialverteilung)                       |       92 |         92 |     0 |
-| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         49 |    43 |
+| [Wahrscheinlichkeit&Statistik/Normalverteilung](#wahrscheinlichkeitstatistiknormalverteilung)                           |      109 |         75 |    17 |
 | [Wahrscheinlichkeit&Statistik/Regression](#wahrscheinlichkeitstatistikregression)                                       |       62 |         62 |     0 |
 | [Wahrscheinlichkeit&Statistik/Statistik](#wahrscheinlichkeitstatistikstatistik)                                         |       54 |         40 |    14 |
 | [Wahrscheinlichkeit&Statistik/Wahrscheinlichkeitsrechnung](#wahrscheinlichkeitstatistikwahrscheinlichkeitsrechnung)     |       69 |         68 |     0 |
@@ -1240,53 +1240,53 @@ dieselbe SRDP-Aufgabe kann in mehreren Sammlungen mit anderen Teilen vorkommen.
 - [x] S. 23: CD → srdp-bhs-a-cd-durchmesser-ausserhalb
 - [x] S. 24: Bluthochdruck bei Erwachsenen → srdp-bhs-a-bluthochdruck-wahrscheinlichkeit
 - [x] S. 24: Batterien → srdp-bhs-a-batterien-lebensdauer-90-intervall
-- [ ] S. 24: Nähmaschine
+- [x] S. 24: Nähmaschine → srdp-bhs-a-naehnadel-lebensdauer-sigma-regeln
 
 ### ★
 
-- [ ] S. 26: Stricktuch
-- [ ] S. 26: Waschmaschinen
+- [x] S. 26: Stricktuch → srdp-bhs-a-wollknaeuel-symmetrisches-intervall
+- [x] S. 26: Waschmaschinen → srdp-bhs-a-waschmaschine-wasserverbrauch-sigma
 - [ ] S. 26: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 26: Sauna (1)
-- [ ] S. 27: Fruchtgetränke und Fruchtmus
+- [x] S. 26: Sauna (1) → srdp-bhs-a-sauna-aufenthalt-nicht-zutreffend
+- [x] S. 27: Fruchtgetränke und Fruchtmus → srdp-bhs-a-fruchtgetraenk-fuellmenge-sigma-promille
 - [ ] S. 27: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 27: Marmelade (1)
-- [ ] S. 27: Schilf
+- [x] S. 27: Marmelade (1) → srdp-bhs-a-marmelade-hoechstens-nennfuellmenge
+- [x] S. 27: Schilf → srdp-bhs-a-schilfhalme-durchmesser-symmetrie-sigma
 - [ ] S. 28: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [x] S. 28: Fluggepäck → srdp-bhs-a-fluggepaeck-abweichung-veranschaulichen
 - [x] S. 28: Trinkflaschen → srdp-bhs-a-thermosflasche-anfangstemperatur-sigma
 - [ ] S. 29: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [x] S. 29: Tiefgarage → srdp-bhs-a-tiefgarage-keine-dichtefunktion
-- [ ] S. 29: Werkzeugproduktion
-- [ ] S. 30: Werkzeuge
-- [ ] S. 30: Körpermaße (1)
+- [x] S. 29: Werkzeugproduktion → srdp-bhs-a-rohstoffpackung-masse-sigma-abweichung
+- [x] S. 30: Werkzeuge → srdp-bhs-a-lebensdauer-verteilungsfunktion-deuten
+- [x] S. 30: Körpermaße (1) → srdp-bhs-a-oberarmlaenge-mindestens
 - [x] S. 31: Kontrolle der Geschwindigkeit → srdp-bhs-a-geschwindigkeitskontrolle-ueberschreitung
-- [ ] S. 31: Entwicklung von Katzen und Hunden
-- [ ] S. 31: Betonrohre
+- [x] S. 31: Entwicklung von Katzen und Hunden → srdp-bhs-a-katzen-uebergewicht-quantil
+- [x] S. 31: Betonrohre → srdp-bhs-a-betonrohre-sigma-gleichung
 - [ ] S. 32: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [x] S. 32: Vitamin C → srdp-typ2-vitamin-c
 - [x] S. 32: Statistische Verteilung der Körpermassen von 12-Jährigen → srdp-bhs-a-koerpermassen-symmetrisches-90-intervall
 
 ### ★★
 
-- [ ] S. 33: Obst und Gemüse
-- [ ] S. 33: Elektroschrott
-- [ ] S. 34: Elektroautos
+- [x] S. 33: Obst und Gemüse → srdp-bhs-a-markt-erloes-verteilungsfunktion-symmetrie
+- [x] S. 33: Elektroschrott → srdp-bhs-a-elektroschrott-verteilungsfunktion-tabelle
+- [x] S. 34: Elektroautos → srdp-bhs-a-elektroauto-reichweite-sigma-dichte-vergleich
 - [ ] S. 35: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 35: Kaffee
-- [ ] S. 36: Im Holzlabor
-- [ ] S. 37: Kunststoffmüll
-- [ ] S. 38: Nussbaum und Nüsse
-- [ ] S. 39: Tomaten
+- [x] S. 35: Kaffee → srdp-bhs-a-kaffeepackung-sigma-aus-verteilungsfunktion
+- [x] S. 36: Im Holzlabor → srdp-bhs-a-holzprobe-wahrscheinlichkeit-flaeche
+- [x] S. 37: Kunststoffmüll → srdp-bhs-a-verpackung-parameter-aus-verteilungsfunktion
+- [x] S. 38: Nussbaum und Nüsse → srdp-bhs-a-nusspackung-symmetrie-gleiche-wahrscheinlichkeit
+- [x] S. 39: Tomaten → srdp-bhs-a-tomate-masse-verteilungsfunktion-quantil
 - [x] S. 39: Windparks → srdp-bhs-a-windparks-dichtefunktion-vergleichen
-- [ ] S. 40: Schwimmbad (2)
-- [ ] S. 41: Nähmaschine
-- [ ] S. 42: Lern-App
-- [ ] S. 43: Spielshow
-- [ ] S. 44: Fischzucht
+- [x] S. 40: Schwimmbad (2) → srdp-bhs-a-saunabereich-dichte-aus-verteilungsfunktion
+- [x] S. 41: Nähmaschine → srdp-bhs-a-naehnadel-wahrscheinlichkeit-ohne-technologie
+- [x] S. 42: Lern-App → srdp-bhs-a-lernzeit-mindestens
+- [x] S. 43: Spielshow → srdp-bhs-a-holzstueck-zu-lang
+- [x] S. 44: Fischzucht → srdp-bhs-a-forellen-stichprobenmittel-wendepunkte
 - [x] S. 44: Smartphone-Akkus → srdp-bhs-a-smartphone-akkus-kruemmung
 - [ ] S. 45: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
-- [ ] S. 45: Küchengerät
+- [x] S. 45: Küchengerät → srdp-bhs-a-kuechengeraet-lebensdauer-flaeche-sigma
 - [ ] S. 46: Hinweis: Erwartungswert-/Sigma-Berechnung nur für HTL, HAK, HUM ⏸ zurückgestellt: Hinweiszeile der Sammlung (Themenzuordnung), keine eigene Aufgabe
 - [x] S. 46: Bluthochdruck bei Erwachsenen → srdp-bhs-a-bluthochdruck-wahrscheinlichkeit
 - [x] S. 47: Winterdienst → srdp-bhs-a-winterdienst-ereignisse-zuordnen

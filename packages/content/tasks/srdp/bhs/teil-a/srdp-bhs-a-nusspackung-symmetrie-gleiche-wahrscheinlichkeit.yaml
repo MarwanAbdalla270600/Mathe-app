@@ -1,0 +1,384 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: srdp-bhs-a-nusspackung-symmetrie-gleiche-wahrscheinlichkeit
+version: 1
+status: review
+title: Nussbaum und Nüsse
+format: BHS_TEIL_A
+schoolTypes:
+  - HTL
+  - HAK
+  - HUM
+  - BAFEP
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 3
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - srdp-ms_nussbaum-und-nuesse-b
+  - normalverteilung
+  - symmetrie
+  - gegenereignis
+topics:
+  - Wahrscheinlichkeit
+  - Normalverteilung
+parameters:
+  o:
+    pick:
+      - {
+          'l1': "$P(X < \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(X > \\mu + 1{,}5\\sigma)$",
+          'r1': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+          'r2': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(X \\ge \\mu - 1{,}5\\sigma)$",
+          'r1': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r2': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r4': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\ge \\mu - \\sigma)$",
+          'l2': "$P(X \\le \\mu - \\sigma)$",
+          'r1': "$P(X \\le \\mu + \\sigma)$",
+          'r2': "$P(X \\ge \\mu + \\sigma)$",
+          'r3': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(X < \\mu + 3\\sigma)$",
+          'l2': "$P(|X - \\mu| > 3\\sigma)$",
+          'r1': "$P(X \\le \\mu + 3\\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r3': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\ge \\mu - 2\\sigma)$",
+          'l2': "$P(X > \\mu + 2\\sigma)$",
+          'r1': "$P(X \\le \\mu + 2\\sigma)$",
+          'r2': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r3': "$2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+        }
+      - {
+          'l1': "$P(|X - \\mu| > 3\\sigma)$",
+          'l2': "$P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma)$",
+          'r1': "$2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r3': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r4': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + \\sigma)$",
+          'l2': "$P(|X - \\mu| > \\sigma)$",
+          'r1': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r3': "$1 - P(X \\le \\mu - \\sigma)$",
+          'r4': "$P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 2\\sigma)$",
+          'l2': "$P(X \\ge \\mu - 2\\sigma)$",
+          'r1': "$P(X \\le \\mu + 2\\sigma) - 0{,}5$",
+          'r2': "$1 - P(X \\le \\mu - 2\\sigma)$",
+          'r3': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + \\sigma)$",
+          'l2': "$P(X \\le \\mu - \\sigma)$",
+          'r1': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r2': "$P(X \\ge \\mu + \\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r4': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(|X - \\mu| > 1{,}5\\sigma)$",
+          'l2': "$P(\\mu \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'r1': "$2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r2': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r4': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(|X - \\mu| > 2\\sigma)$",
+          'l2': "$P(X \\le \\mu - 2\\sigma)$",
+          'r1': "$2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r2': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r4': "$P(X \\le \\mu + 2\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 3\\sigma)$",
+          'l2': "$P(X \\ge \\mu - 3\\sigma)$",
+          'r1': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+          'r2': "$P(X \\le \\mu + 3\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r4': "$P(X \\ge \\mu + 3\\sigma)$",
+        }
+      - {
+          'l1': "$P(|X - \\mu| > \\sigma)$",
+          'l2': "$P(X < \\mu + \\sigma)$",
+          'r1': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r2': "$P(X \\le \\mu + \\sigma)$",
+          'r3': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r4': "$P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\ge \\mu - 1{,}5\\sigma)$",
+          'l2': "$P(\\mu - 1{,}5\\sigma \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'r1': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r4': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\ge \\mu - 3\\sigma)$",
+          'l2': "$P(\\mu \\le X \\le \\mu + 3\\sigma)$",
+          'r1': "$1 - P(X \\le \\mu - 3\\sigma)$",
+          'r2': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+          'r3': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\ge \\mu - \\sigma)$",
+          'l2': "$P(|X - \\mu| > \\sigma)$",
+          'r1': "$1 - P(X \\le \\mu - \\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r4': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(X \\ge \\mu - 2\\sigma)$",
+          'l2': "$P(X \\le \\mu - 2\\sigma)$",
+          'r1': "$1 - P(X \\le \\mu - 2\\sigma)$",
+          'r2': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r4': "$2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 3\\sigma)$",
+          'l2': "$P(X > \\mu + 3\\sigma)$",
+          'r1': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+          'r2': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r4': "$1 - P(X \\le \\mu - 3\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(\\mu - 1{,}5\\sigma \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'r1': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$1 - P(X \\le \\mu - 1{,}5\\sigma)$",
+          'r4': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + \\sigma)$",
+          'l2': "$P(X \\ge \\mu - \\sigma)$",
+          'r1': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r2': "$P(X \\le \\mu + \\sigma)$",
+          'r3': "$P(X \\ge \\mu + \\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(X < \\mu + \\sigma)$",
+          'l2': "$P(X > \\mu + \\sigma)$",
+          'r1': "$1 - P(X \\le \\mu - \\sigma)$",
+          'r2': "$P(X \\ge \\mu + \\sigma)$",
+          'r3': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma)$",
+          'l2': "$P(|X - \\mu| > 2\\sigma)$",
+          'r1': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r3': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r4': "$1 - P(X \\le \\mu - 2\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu - \\sigma \\le X \\le \\mu + \\sigma)$",
+          'l2': "$P(\\mu \\le X \\le \\mu + \\sigma)$",
+          'r1': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r2': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r3': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r4': "$1 - P(X \\le \\mu - \\sigma)$",
+        }
+      - {
+          'l1': "$P(X < \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(\\mu - 1{,}5\\sigma \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'r1': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r4': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\le \\mu - 2\\sigma)$",
+          'l2': "$P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma)$",
+          'r1': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r3': "$P(X \\le \\mu + 2\\sigma)$",
+          'r4': "$P(X \\le \\mu + 2\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(X > \\mu + \\sigma)$",
+          'l2': "$P(|X - \\mu| > \\sigma)$",
+          'r1': "$P(X \\ge \\mu + \\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r3': "$1 - P(X \\le \\mu - \\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(X \\le \\mu - 1{,}5\\sigma)$",
+          'r1': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r2': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r4': "$1 - P(X \\le \\mu - 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu - 1{,}5\\sigma \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(|X - \\mu| > 1{,}5\\sigma)$",
+          'r1': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r4': "$1 - P(X \\le \\mu - 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(X > \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(\\mu \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'r1': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r2': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r3': "$2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\le \\mu - 3\\sigma)$",
+          'l2': "$P(X \\ge \\mu - 3\\sigma)$",
+          'r1': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r2': "$P(X \\le \\mu + 3\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r4': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(X > \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(|X - \\mu| > 1{,}5\\sigma)$",
+          'r1': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r3': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+          'r4': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(X \\le \\mu - \\sigma)$",
+          'l2': "$P(\\mu - \\sigma \\le X \\le \\mu + \\sigma)$",
+          'r1': "$P(X \\ge \\mu + \\sigma)$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+          'r3': "$1 - P(X \\le \\mu - \\sigma)$",
+          'r4': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma)$",
+          'l2': "$P(X \\le \\mu - 3\\sigma)$",
+          'r1': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r2': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r3': "$1 - P(X \\le \\mu - 3\\sigma)$",
+          'r4': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(X \\le \\mu - 1{,}5\\sigma)$",
+          'l2': "$P(X < \\mu + 1{,}5\\sigma)$",
+          'r1': "$P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r2': "$P(X \\le \\mu + 1{,}5\\sigma)$",
+          'r3': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+        }
+      - {
+          'l1': "$P(\\mu - 1{,}5\\sigma \\le X \\le \\mu + 1{,}5\\sigma)$",
+          'l2': "$P(X < \\mu + 1{,}5\\sigma)$",
+          'r1': "$1 - 2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r2': "$1 - P(X \\le \\mu - 1{,}5\\sigma)$",
+          'r3': "$2 \\cdot P(X \\ge \\mu + 1{,}5\\sigma)$",
+          'r4': "$P(X \\le \\mu + 1{,}5\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(X \\le \\mu - 3\\sigma)$",
+          'l2': "$P(|X - \\mu| > 3\\sigma)$",
+          'r1': "$P(X \\ge \\mu + 3\\sigma)$",
+          'r2': "$2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r3': "$1 - P(X \\le \\mu - 3\\sigma)$",
+          'r4': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+        }
+      - {
+          'l1': "$P(\\mu \\le X \\le \\mu + 3\\sigma)$",
+          'l2': "$P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma)$",
+          'r1': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+          'r2': "$1 - 2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r3': "$P(X \\le \\mu + 3\\sigma)$",
+          'r4': "$P(X \\ge \\mu + 3\\sigma)$",
+        }
+      - {
+          'l1': "$P(X < \\mu + 2\\sigma)$",
+          'l2': "$P(X \\le \\mu - 2\\sigma)$",
+          'r1': "$P(X \\le \\mu + 2\\sigma)$",
+          'r2': "$P(X \\ge \\mu + 2\\sigma)$",
+          'r3': "$1 - 2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+          'r4': "$2 \\cdot P(X \\ge \\mu + 2\\sigma)$",
+        }
+      - {
+          'l1': "$P(X \\le \\mu - \\sigma)$",
+          'l2': "$P(\\mu \\le X \\le \\mu + \\sigma)$",
+          'r1': "$P(X \\ge \\mu + \\sigma)$",
+          'r2': "$P(X \\le \\mu + \\sigma) - 0{,}5$",
+          'r3': "$P(X \\le \\mu + \\sigma)$",
+          'r4': "$1 - 2 \\cdot P(X \\ge \\mu + \\sigma)$",
+        }
+      - {
+          'l1': "$P(|X - \\mu| > 3\\sigma)$",
+          'l2': "$P(\\mu \\le X \\le \\mu + 3\\sigma)$",
+          'r1': "$2 \\cdot P(X \\ge \\mu + 3\\sigma)$",
+          'r2': "$P(X \\le \\mu + 3\\sigma) - 0{,}5$",
+          'r3': "$P(X \\le \\mu + 3\\sigma)$",
+          'r4': "$P(X \\ge \\mu + 3\\sigma)$",
+        }
+subtasks:
+  - id: a
+    label: a1
+    competences:
+      - A5 5.6
+    prompt: |-
+      Die Masse einer Packung Nüsse in g wird durch die normalverteilte Zufallsvariable $X$ mit dem Erwartungswert $\mu$ und der Standardabweichung $\sigma$ modelliert.
+
+      Ordnen Sie den beiden Wahrscheinlichkeiten jeweils die gleich große Wahrscheinlichkeit zu.
+    response:
+      kind: matching
+      left:
+        - { id: '1', text: '[[o.l1]]' }
+        - { id: '2', text: '[[o.l2]]' }
+      right:
+        - { id: A, text: '[[o.r1]]' }
+        - { id: B, text: '[[o.r2]]' }
+        - { id: C, text: '[[o.r3]]' }
+        - { id: D, text: '[[o.r4]]' }
+      correct:
+        '1': A
+        '2': B
+    points: 1
+    hints:
+      - 'Die Dichte ist symmetrisch um $\mu$: $P(X \le \mu - c) = P(X \ge \mu + c)$. Außerdem $P(\mu \le X) = 0{,}5$ und Gegenwahrscheinlichkeit $1 - P(\dots)$.'
+    solution: 'Richtig: [[o.l1]] = [[o.r1]]; [[o.l2]] = [[o.r2]]'
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+license:
+  source: srdp
+  license: CC-BY-4.0
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Nussbaum und Nüsse“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_nussbaum-und-nuesse-b); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://aufgabenpool.at/srdp/startseite/
+authors:
+  - redaktion
+reviewers: []
