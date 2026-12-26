@@ -1,0 +1,860 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-lauftraining-geometrische-arithmetische-folge-rekursiv
+version: 1
+status: review
+title: 'Lauftraining: geometrische und arithmetische Folge nachweisen und rekursiv darstellen'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 1
+estimatedMinutes: 10
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2019-pt1
+  - teil b
+  - geometrische-folge
+  - arithmetische-folge
+  - rekursiv
+topics:
+  - Folgen und Reihen
+parameters:
+  o:
+    pick:
+      - {
+          'a1': '2{,}5',
+          'a2': '3{,}25',
+          'a3': '4{,}225',
+          'b2': '2{,}8',
+          'b3': '3{,}1',
+          'a1A': '$3{,}25 : 2{,}5 = 4{,}225 : 3{,}25 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$0{,}75$ und $0{,}975$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1C': "$4{,}225 - 2{,}5 = 2 \\cdot (3{,}25 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$2{,}5 + 3{,}25 = 5{,}75$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 2{,}5$",
+          'a2B': "$a_{n+1} = 2{,}5 \\cdot 1{,}3^n$ mit $a_1 = 2{,}5$",
+          'a2C': '$a_{n+1} = a_n + 0{,}75$ mit $a_1 = 2{,}5$',
+          'a2D': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 2{,}5$',
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 2{,}5$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}12$ mit $b_1 = 2{,}5$",
+          'a3C': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3D': '$b_{n+1} = b_n + 2{,}5$ mit $b_1 = 0{,}3$',
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}9',
+          'a3': '5{,}07',
+          'b2': '3{,}5',
+          'b3': '4',
+          'a1A': '$3{,}9 : 3 = 5{,}07 : 3{,}9 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$3 + 3{,}9 = 6{,}9$ – die Summe ist konstant.',
+          'a1C': "$5{,}07 - 3 = 2 \\cdot (3{,}9 - 3)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 3$",
+          'a2B': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 3$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 3$",
+          'a2D': "$a_{n+1} = 3 \\cdot 1{,}3^n$ mit $a_1 = 3$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 3$',
+          'a3B': "$b_{n+1} = 3 + 0{,}5 \\cdot n$ mit $b_1 = 3$",
+          'a3C': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}5$',
+          'a3D': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 3$",
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}6',
+          'a3': '4{,}32',
+          'b2': '3{,}25',
+          'b3': '3{,}5',
+          'a1A': '$3{,}6 : 3 = 4{,}32 : 3{,}6 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$4{,}32 - 3 = 2 \\cdot (3{,}6 - 3)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$0{,}6$ und $0{,}72$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 3$",
+          'a2B': "$a_{n+1} = 3 \\cdot 1{,}2^n$ mit $a_1 = 3$",
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 3$",
+          'a2D': '$a_{n+1} = a_n + 0{,}6$ mit $a_1 = 3$',
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 3$',
+          'a3B': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 3$",
+          'a3C': "$b_{n+1} = 3 + 0{,}25 \\cdot n$ mit $b_1 = 3$",
+          'a3D': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}25$',
+        }
+      - {
+          'a1': '1{,}5',
+          'a2': '1{,}95',
+          'a3': '2{,}535',
+          'b2': '1{,}9',
+          'b3': '2{,}3',
+          'a1A': '$1{,}95 : 1{,}5 = 2{,}535 : 1{,}95 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$0{,}45$ und $0{,}585$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': '$1{,}5 + 1{,}95 = 3{,}45$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 1{,}5$",
+          'a2B': "$a_{n+1} = 1{,}5 \\cdot 1{,}3^n$ mit $a_1 = 1{,}5$",
+          'a2C': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 1{,}5$',
+          'a2D': '$a_{n+1} = a_n + 0{,}45$ mit $a_1 = 1{,}5$',
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 1{,}5$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}2667$ mit $b_1 = 1{,}5$",
+          'a3C': "$b_{n+1} = b_n + 0{,}4 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3D': "$b_{n+1} = 1{,}5 + 0{,}4 \\cdot n$ mit $b_1 = 1{,}5$",
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}56',
+          'a3': '2{,}028',
+          'b2': '1{,}7',
+          'b3': '2{,}2',
+          'a1A': '$1{,}56 : 1{,}2 = 2{,}028 : 1{,}56 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$2{,}028 - 1{,}2 = 2 \\cdot (1{,}56 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$0{,}36$ und $0{,}468$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 1{,}2$",
+          'a2B': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 1{,}2$",
+          'a2C': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 1{,}2$',
+          'a2D': "$a_{n+1} = 1{,}2 \\cdot 1{,}3^n$ mit $a_1 = 1{,}2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}2$',
+          'a3B': "$b_{n+1} = 1{,}2 + 0{,}5 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3C': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}5$',
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}4167$ mit $b_1 = 1{,}2$",
+        }
+      - {
+          'a1': '2',
+          'a2': '2{,}8',
+          'a3': '3{,}92',
+          'b2': '2{,}25',
+          'b3': '2{,}5',
+          'a1A': '$2{,}8 : 2 = 3{,}92 : 2{,}8 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$0{,}8$ und $1{,}12$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1C': "$3{,}92 - 2 = 2 \\cdot (2{,}8 - 2)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 2$",
+          'a2B': '$a_{n+1} = a_n + 0{,}8$ mit $a_1 = 2$',
+          'a2C': '$a_{n+1} = a_n + 1{,}4$ mit $a_1 = 2$',
+          'a2D': "$a_{n+1} = 2 \\cdot 1{,}4^n$ mit $a_1 = 2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 2$',
+          'a3B': '$b_{n+1} = b_n + 2$ mit $b_1 = 0{,}25$',
+          'a3C': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 2$",
+          'a3D': "$b_{n+1} = 2 + 0{,}25 \\cdot n$ mit $b_1 = 2$",
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}32',
+          'a3': '1{,}452',
+          'b2': '1{,}45',
+          'b3': '1{,}7',
+          'a1A': '$1{,}32 : 1{,}2 = 1{,}452 : 1{,}32 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$1{,}452 - 1{,}2 = 2 \\cdot (1{,}32 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1D': '$1{,}2 + 1{,}32 = 2{,}52$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 1{,}2$",
+          'a2B': '$a_{n+1} = a_n + 0{,}12$ mit $a_1 = 1{,}2$',
+          'a2C': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 1{,}2$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 1{,}2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 1{,}2$',
+          'a3B': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3C': "$b_{n+1} = 1{,}2 + 0{,}25 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}2083$ mit $b_1 = 1{,}2$",
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '1{,}98',
+          'a3': '2{,}178',
+          'b2': '2{,}3',
+          'b3': '2{,}8',
+          'a1A': '$1{,}98 : 1{,}8 = 2{,}178 : 1{,}98 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$1{,}8 + 1{,}98 = 3{,}78$ – die Summe ist konstant.',
+          'a1C': '$0{,}18$ und $0{,}198$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': "$2{,}178 - 1{,}8 = 2 \\cdot (1{,}98 - 1{,}8)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 1{,}8$",
+          'a2B': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 1{,}8$',
+          'a2C': '$a_{n+1} = a_n + 0{,}18$ mit $a_1 = 1{,}8$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 1{,}8$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}8$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}2778$ mit $b_1 = 1{,}8$",
+          'a3C': "$b_{n+1} = 1{,}8 + 0{,}5 \\cdot n$ mit $b_1 = 1{,}8$",
+          'a3D': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}9',
+          'a3': '5{,}07',
+          'b2': '3{,}3',
+          'b3': '3{,}6',
+          'a1A': '$3{,}9 : 3 = 5{,}07 : 3{,}9 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$3 + 3{,}9 = 6{,}9$ – die Summe ist konstant.',
+          'a1C': "$5{,}07 - 3 = 2 \\cdot (3{,}9 - 3)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$0{,}9$ und $1{,}17$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 3$",
+          'a2B': "$a_{n+1} = 3 \\cdot 1{,}3^n$ mit $a_1 = 3$",
+          'a2C': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 3$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 3$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 3$',
+          'a3B': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}3$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}1$ mit $b_1 = 3$",
+          'a3D': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 3$",
+        }
+      - {
+          'a1': '2',
+          'a2': '2{,}4',
+          'a3': '2{,}88',
+          'b2': '2{,}25',
+          'b3': '2{,}5',
+          'a1A': '$2{,}4 : 2 = 2{,}88 : 2{,}4 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$2 + 2{,}4 = 4{,}4$ – die Summe ist konstant.',
+          'a1C': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1D': '$0{,}4$ und $0{,}48$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 2$",
+          'a2B': '$a_{n+1} = a_n + 1{,}2$ mit $a_1 = 2$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 2$",
+          'a2D': '$a_{n+1} = a_n + 0{,}4$ mit $a_1 = 2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 2$',
+          'a3B': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 2$",
+          'a3C': '$b_{n+1} = b_n + 2$ mit $b_1 = 0{,}25$',
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}125$ mit $b_1 = 2$",
+        }
+      - {
+          'a1': '1{,}5',
+          'a2': '1{,}95',
+          'a3': '2{,}535',
+          'b2': '2',
+          'b3': '2{,}5',
+          'a1A': '$1{,}95 : 1{,}5 = 2{,}535 : 1{,}95 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$2{,}535 - 1{,}5 = 2 \\cdot (1{,}95 - 1{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1D': '$1{,}5 + 1{,}95 = 3{,}45$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 1{,}5$",
+          'a2B': '$a_{n+1} = a_n + 0{,}45$ mit $a_1 = 1{,}5$',
+          'a2C': "$a_{n+1} = 1{,}5 \\cdot 1{,}3^n$ mit $a_1 = 1{,}5$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 1{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}5$',
+          'a3B': "$b_{n+1} = 1{,}5 + 0{,}5 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3C': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}3333$ mit $b_1 = 1{,}5$",
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '2{,}16',
+          'a3': '2{,}592',
+          'b2': '2{,}05',
+          'b3': '2{,}3',
+          'a1A': '$2{,}16 : 1{,}8 = 2{,}592 : 2{,}16 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$2{,}592 - 1{,}8 = 2 \\cdot (2{,}16 - 1{,}8)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1D': '$0{,}36$ und $0{,}432$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}8$",
+          'a2B': '$a_{n+1} = a_n + 0{,}36$ mit $a_1 = 1{,}8$',
+          'a2C': "$a_{n+1} = 1{,}8 \\cdot 1{,}2^n$ mit $a_1 = 1{,}8$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 1{,}8$",
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 1{,}8$',
+          'a3B': '$b_{n+1} = b_n + 1{,}8$ mit $b_1 = 0{,}25$',
+          'a3C': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 1{,}8$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}1389$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}32',
+          'a3': '1{,}452',
+          'b2': '1{,}5',
+          'b3': '1{,}8',
+          'a1A': '$1{,}32 : 1{,}2 = 1{,}452 : 1{,}32 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$1{,}452 - 1{,}2 = 2 \\cdot (1{,}32 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$1{,}2 + 1{,}32 = 2{,}52$ – die Summe ist konstant.',
+          'a1D': '$0{,}12$ und $0{,}132$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 1{,}2$",
+          'a2B': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 1{,}2$',
+          'a2C': '$a_{n+1} = a_n + 0{,}12$ mit $a_1 = 1{,}2$',
+          'a2D': "$a_{n+1} = 1{,}2 \\cdot 1{,}1^n$ mit $a_1 = 1{,}2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 1{,}2$',
+          'a3B': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}3$',
+          'a3C': "$b_{n+1} = 1{,}2 + 0{,}3 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}25$ mit $b_1 = 1{,}2$",
+        }
+      - {
+          'a1': '2{,}5',
+          'a2': '3{,}5',
+          'a3': '4{,}9',
+          'b2': '2{,}8',
+          'b3': '3{,}1',
+          'a1A': '$3{,}5 : 2{,}5 = 4{,}9 : 3{,}5 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$4{,}9 - 2{,}5 = 2 \\cdot (3{,}5 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$2{,}5 + 3{,}5 = 6$ – die Summe ist konstant.',
+          'a1D': '$1$ und $1{,}4$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 2{,}5$",
+          'a2B': "$a_{n+1} = a_n \\cdot 0{,}4$ mit $a_1 = 2{,}5$",
+          'a2C': '$a_{n+1} = a_n + 1$ mit $a_1 = 2{,}5$',
+          'a2D': "$a_{n+1} = 2{,}5 \\cdot 1{,}4^n$ mit $a_1 = 2{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 2{,}5$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}12$ mit $b_1 = 2{,}5$",
+          'a3C': "$b_{n+1} = 2{,}5 + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3D': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '2{,}16',
+          'a3': '2{,}592',
+          'b2': '2{,}3',
+          'b3': '2{,}8',
+          'a1A': '$2{,}16 : 1{,}8 = 2{,}592 : 2{,}16 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$0{,}36$ und $0{,}432$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1C': '$1{,}8 + 2{,}16 = 3{,}96$ – die Summe ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}8$",
+          'a2B': '$a_{n+1} = a_n + 0{,}36$ mit $a_1 = 1{,}8$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 1{,}8$",
+          'a2D': "$a_{n+1} = 1{,}8 \\cdot 1{,}2^n$ mit $a_1 = 1{,}8$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}8$',
+          'a3B': "$b_{n+1} = 1{,}8 + 0{,}5 \\cdot n$ mit $b_1 = 1{,}8$",
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}2778$ mit $b_1 = 1{,}8$",
+          'a3D': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '1{,}5',
+          'a2': '1{,}8',
+          'a3': '2{,}16',
+          'b2': '2',
+          'b3': '2{,}5',
+          'a1A': '$1{,}8 : 1{,}5 = 2{,}16 : 1{,}8 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': "$2{,}16 - 1{,}5 = 2 \\cdot (1{,}8 - 1{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$0{,}3$ und $0{,}36$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}5$",
+          'a2B': '$a_{n+1} = a_n + 1{,}2$ mit $a_1 = 1{,}5$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 1{,}5$",
+          'a2D': "$a_{n+1} = 1{,}5 \\cdot 1{,}2^n$ mit $a_1 = 1{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}5$',
+          'a3B': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3C': "$b_{n+1} = 1{,}5 + 0{,}5 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}3333$ mit $b_1 = 1{,}5$",
+        }
+      - {
+          'a1': '2',
+          'a2': '2{,}2',
+          'a3': '2{,}42',
+          'b2': '2{,}3',
+          'b3': '2{,}6',
+          'a1A': '$2{,}2 : 2 = 2{,}42 : 2{,}2 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$2{,}42 - 2 = 2 \\cdot (2{,}2 - 2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$2 + 2{,}2 = 4{,}2$ – die Summe ist konstant.',
+          'a1D': '$0{,}2$ und $0{,}22$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 2$",
+          'a2B': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 2$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 2$",
+          'a2D': '$a_{n+1} = a_n + 0{,}2$ mit $a_1 = 2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 2$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}15$ mit $b_1 = 2$",
+          'a3C': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 2$",
+          'a3D': '$b_{n+1} = b_n + 2$ mit $b_1 = 0{,}3$',
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}6',
+          'a3': '4{,}32',
+          'b2': '3{,}3',
+          'b3': '3{,}6',
+          'a1A': '$3{,}6 : 3 = 4{,}32 : 3{,}6 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$0{,}6$ und $0{,}72$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': "$4{,}32 - 3 = 2 \\cdot (3{,}6 - 3)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 3$",
+          'a2B': '$a_{n+1} = a_n + 0{,}6$ mit $a_1 = 3$',
+          'a2C': "$a_{n+1} = 3 \\cdot 1{,}2^n$ mit $a_1 = 3$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 3$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 3$',
+          'a3B': "$b_{n+1} = 3 + 0{,}3 \\cdot n$ mit $b_1 = 3$",
+          'a3C': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}3$',
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}1$ mit $b_1 = 3$",
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}44',
+          'a3': '1{,}728',
+          'b2': '1{,}6',
+          'b3': '2',
+          'a1A': '$1{,}44 : 1{,}2 = 1{,}728 : 1{,}44 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$1{,}728 - 1{,}2 = 2 \\cdot (1{,}44 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1D': '$1{,}2 + 1{,}44 = 2{,}64$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}2$",
+          'a2B': '$a_{n+1} = a_n + 1{,}2$ mit $a_1 = 1{,}2$',
+          'a2C': "$a_{n+1} = 1{,}2 \\cdot 1{,}2^n$ mit $a_1 = 1{,}2$",
+          'a2D': '$a_{n+1} = a_n + 0{,}24$ mit $a_1 = 1{,}2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 1{,}2$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}3333$ mit $b_1 = 1{,}2$",
+          'a3C': "$b_{n+1} = b_n + 0{,}4 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3D': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}4$',
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}68',
+          'a3': '2{,}352',
+          'b2': '1{,}6',
+          'b3': '2',
+          'a1A': '$1{,}68 : 1{,}2 = 2{,}352 : 1{,}68 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$2{,}352 - 1{,}2 = 2 \\cdot (1{,}68 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$0{,}48$ und $0{,}672$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 1{,}2$",
+          'a2B': "$a_{n+1} = a_n \\cdot 0{,}4$ mit $a_1 = 1{,}2$",
+          'a2C': "$a_{n+1} = 1{,}2 \\cdot 1{,}4^n$ mit $a_1 = 1{,}2$",
+          'a2D': '$a_{n+1} = a_n + 0{,}48$ mit $a_1 = 1{,}2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 1{,}2$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}3333$ mit $b_1 = 1{,}2$",
+          'a3C': "$b_{n+1} = b_n + 0{,}4 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3D': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}4$',
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}3',
+          'a3': '3{,}63',
+          'b2': '3{,}4',
+          'b3': '3{,}8',
+          'a1A': '$3{,}3 : 3 = 3{,}63 : 3{,}3 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': "$3{,}63 - 3 = 2 \\cdot (3{,}3 - 3)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$3 + 3{,}3 = 6{,}3$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 3$",
+          'a2B': '$a_{n+1} = a_n + 0{,}3$ mit $a_1 = 3$',
+          'a2C': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 3$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 3$",
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 3$',
+          'a3B': "$b_{n+1} = 3 + 0{,}4 \\cdot n$ mit $b_1 = 3$",
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}1333$ mit $b_1 = 3$",
+          'a3D': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}4$',
+        }
+      - {
+          'a1': '2{,}5',
+          'a2': '3{,}25',
+          'a3': '4{,}225',
+          'b2': '3',
+          'b3': '3{,}5',
+          'a1A': '$3{,}25 : 2{,}5 = 4{,}225 : 3{,}25 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$4{,}225 - 2{,}5 = 2 \\cdot (3{,}25 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$0{,}75$ und $0{,}975$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 2{,}5$",
+          'a2B': '$a_{n+1} = a_n + 0{,}75$ mit $a_1 = 2{,}5$',
+          'a2C': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 2{,}5$',
+          'a2D': "$a_{n+1} = 2{,}5 \\cdot 1{,}3^n$ mit $a_1 = 2{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 2{,}5$',
+          'a3B': "$b_{n+1} = 2{,}5 + 0{,}5 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}2$ mit $b_1 = 2{,}5$",
+          'a3D': '$b_{n+1} = b_n + 2{,}5$ mit $b_1 = 0{,}5$',
+        }
+      - {
+          'a1': '2{,}5',
+          'a2': '2{,}75',
+          'a3': '3{,}025',
+          'b2': '2{,}8',
+          'b3': '3{,}1',
+          'a1A': '$2{,}75 : 2{,}5 = 3{,}025 : 2{,}75 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$2{,}5 + 2{,}75 = 5{,}25$ – die Summe ist konstant.',
+          'a1C': "$3{,}025 - 2{,}5 = 2 \\cdot (2{,}75 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 2{,}5$",
+          'a2B': "$a_{n+1} = 2{,}5 \\cdot 1{,}1^n$ mit $a_1 = 2{,}5$",
+          'a2C': '$a_{n+1} = a_n + 0{,}25$ mit $a_1 = 2{,}5$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 2{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 2{,}5$',
+          'a3B': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3C': "$b_{n+1} = 2{,}5 + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}12$ mit $b_1 = 2{,}5$",
+        }
+      - {
+          'a1': '2{,}5',
+          'a2': '2{,}75',
+          'a3': '3{,}025',
+          'b2': '2{,}9',
+          'b3': '3{,}3',
+          'a1A': '$2{,}75 : 2{,}5 = 3{,}025 : 2{,}75 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$0{,}25$ und $0{,}275$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': "$3{,}025 - 2{,}5 = 2 \\cdot (2{,}75 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 2{,}5$",
+          'a2B': '$a_{n+1} = a_n + 0{,}25$ mit $a_1 = 2{,}5$',
+          'a2C': "$a_{n+1} = 2{,}5 \\cdot 1{,}1^n$ mit $a_1 = 2{,}5$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 2{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 2{,}5$',
+          'a3B': '$b_{n+1} = b_n + 2{,}5$ mit $b_1 = 0{,}4$',
+          'a3C': "$b_{n+1} = 2{,}5 + 0{,}4 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3D': "$b_{n+1} = b_n + 0{,}4 \\cdot n$ mit $b_1 = 2{,}5$",
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '1{,}98',
+          'a3': '2{,}178',
+          'b2': '2{,}05',
+          'b3': '2{,}3',
+          'a1A': '$1{,}98 : 1{,}8 = 2{,}178 : 1{,}98 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': "$2{,}178 - 1{,}8 = 2 \\cdot (1{,}98 - 1{,}8)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$1{,}8 + 1{,}98 = 3{,}78$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 1{,}8$",
+          'a2B': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 1{,}8$",
+          'a2C': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 1{,}8$',
+          'a2D': '$a_{n+1} = a_n + 0{,}18$ mit $a_1 = 1{,}8$',
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 1{,}8$',
+          'a3B': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 1{,}8$",
+          'a3C': '$b_{n+1} = b_n + 1{,}8$ mit $b_1 = 0{,}25$',
+          'a3D': "$b_{n+1} = 1{,}8 + 0{,}25 \\cdot n$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}9',
+          'a3': '5{,}07',
+          'b2': '3{,}4',
+          'b3': '3{,}8',
+          'a1A': '$3{,}9 : 3 = 5{,}07 : 3{,}9 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$3 + 3{,}9 = 6{,}9$ – die Summe ist konstant.',
+          'a1C': '$0{,}9$ und $1{,}17$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': "$5{,}07 - 3 = 2 \\cdot (3{,}9 - 3)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 3$",
+          'a2B': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 3$',
+          'a2C': "$a_{n+1} = 3 \\cdot 1{,}3^n$ mit $a_1 = 3$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 3$",
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 3$',
+          'a3B': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}4$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}1333$ mit $b_1 = 3$",
+          'a3D': "$b_{n+1} = b_n + 0{,}4 \\cdot n$ mit $b_1 = 3$",
+        }
+      - {
+          'a1': '3',
+          'a2': '3{,}3',
+          'a3': '3{,}63',
+          'b2': '3{,}5',
+          'b3': '4',
+          'a1A': '$3{,}3 : 3 = 3{,}63 : 3{,}3 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$3 + 3{,}3 = 6{,}3$ – die Summe ist konstant.',
+          'a1D': '$0{,}3$ und $0{,}33$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 3$",
+          'a2B': "$a_{n+1} = 3 \\cdot 1{,}1^n$ mit $a_1 = 3$",
+          'a2C': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 3$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 3$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 3$',
+          'a3B': '$b_{n+1} = b_n + 3$ mit $b_1 = 0{,}5$',
+          'a3C': "$b_{n+1} = 3 + 0{,}5 \\cdot n$ mit $b_1 = 3$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}1667$ mit $b_1 = 3$",
+        }
+      - {
+          'a1': '2{,}5',
+          'a2': '3',
+          'a3': '3{,}6',
+          'b2': '2{,}8',
+          'b3': '3{,}1',
+          'a1A': '$3 : 2{,}5 = 3{,}6 : 3 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$3{,}6 - 2{,}5 = 2 \\cdot (3 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$2{,}5 + 3 = 5{,}5$ – die Summe ist konstant.',
+          'a1D': '$0{,}5$ und $0{,}6$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 2{,}5$",
+          'a2B': '$a_{n+1} = a_n + 1{,}2$ mit $a_1 = 2{,}5$',
+          'a2C': "$a_{n+1} = 2{,}5 \\cdot 1{,}2^n$ mit $a_1 = 2{,}5$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 2{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 2{,}5$',
+          'a3B': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3C': "$b_{n+1} = 2{,}5 + 0{,}3 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3D': '$b_{n+1} = b_n + 2{,}5$ mit $b_1 = 0{,}3$',
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '2{,}52',
+          'a3': '3{,}528',
+          'b2': '2{,}2',
+          'b3': '2{,}6',
+          'a1A': '$2{,}52 : 1{,}8 = 3{,}528 : 2{,}52 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$0{,}72$ und $1{,}008$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': '$1{,}8 + 2{,}52 = 4{,}32$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 1{,}8$",
+          'a2B': '$a_{n+1} = a_n + 1{,}4$ mit $a_1 = 1{,}8$',
+          'a2C': '$a_{n+1} = a_n + 0{,}72$ mit $a_1 = 1{,}8$',
+          'a2D': "$a_{n+1} = 1{,}8 \\cdot 1{,}4^n$ mit $a_1 = 1{,}8$",
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 1{,}8$',
+          'a3B': '$b_{n+1} = b_n + 1{,}8$ mit $b_1 = 0{,}4$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}2222$ mit $b_1 = 1{,}8$",
+          'a3D': "$b_{n+1} = b_n + 0{,}4 \\cdot n$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '1{,}5',
+          'a2': '1{,}65',
+          'a3': '1{,}815',
+          'b2': '1{,}75',
+          'b3': '2',
+          'a1A': '$1{,}65 : 1{,}5 = 1{,}815 : 1{,}65 = 1{,}1$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$1{,}5 + 1{,}65 = 3{,}15$ – die Summe ist konstant.',
+          'a1C': "$1{,}815 - 1{,}5 = 2 \\cdot (1{,}65 - 1{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$0{,}15$ und $0{,}165$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}1$ mit $a_1 = 1{,}5$",
+          'a2B': '$a_{n+1} = a_n + 0{,}15$ mit $a_1 = 1{,}5$',
+          'a2C': '$a_{n+1} = a_n + 1{,}1$ mit $a_1 = 1{,}5$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}1$ mit $a_1 = 1{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 1{,}5$',
+          'a3B': "$b_{n+1} = 1{,}5 + 0{,}25 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}1667$ mit $b_1 = 1{,}5$",
+          'a3D': '$b_{n+1} = b_n + 1{,}5$ mit $b_1 = 0{,}25$',
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}56',
+          'a3': '2{,}028',
+          'b2': '1{,}45',
+          'b3': '1{,}7',
+          'a1A': '$1{,}56 : 1{,}2 = 2{,}028 : 1{,}56 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$1{,}2 + 1{,}56 = 2{,}76$ – die Summe ist konstant.',
+          'a1D': "$2{,}028 - 1{,}2 = 2 \\cdot (1{,}56 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 1{,}2$",
+          'a2B': '$a_{n+1} = a_n + 0{,}36$ mit $a_1 = 1{,}2$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 1{,}2$",
+          'a2D': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 1{,}2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 1{,}2$',
+          'a3B': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}25$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}2083$ mit $b_1 = 1{,}2$",
+          'a3D': "$b_{n+1} = 1{,}2 + 0{,}25 \\cdot n$ mit $b_1 = 1{,}2$",
+        }
+      - {
+          'a1': '2{,}5',
+          'a2': '3{,}25',
+          'a3': '4{,}225',
+          'b2': '2{,}9',
+          'b3': '3{,}3',
+          'a1A': '$3{,}25 : 2{,}5 = 4{,}225 : 3{,}25 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$4{,}225 - 2{,}5 = 2 \\cdot (3{,}25 - 2{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$0{,}75$ und $0{,}975$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': '$2{,}5 + 3{,}25 = 5{,}75$ – die Summe ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 2{,}5$",
+          'a2B': '$a_{n+1} = a_n + 0{,}75$ mit $a_1 = 2{,}5$',
+          'a2C': "$a_{n+1} = 2{,}5 \\cdot 1{,}3^n$ mit $a_1 = 2{,}5$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 2{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}4$ mit $b_1 = 2{,}5$',
+          'a3B': "$b_{n+1} = b_n \\cdot 1{,}16$ mit $b_1 = 2{,}5$",
+          'a3C': "$b_{n+1} = 2{,}5 + 0{,}4 \\cdot n$ mit $b_1 = 2{,}5$",
+          'a3D': '$b_{n+1} = b_n + 2{,}5$ mit $b_1 = 0{,}4$',
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}44',
+          'a3': '1{,}728',
+          'b2': '1{,}7',
+          'b3': '2{,}2',
+          'a1A': '$1{,}44 : 1{,}2 = 1{,}728 : 1{,}44 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': '$0{,}24$ und $0{,}288$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': "$1{,}728 - 1{,}2 = 2 \\cdot (1{,}44 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}2$",
+          'a2B': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 1{,}2$",
+          'a2C': '$a_{n+1} = a_n + 0{,}24$ mit $a_1 = 1{,}2$',
+          'a2D': "$a_{n+1} = 1{,}2 \\cdot 1{,}2^n$ mit $a_1 = 1{,}2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}2$',
+          'a3B': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}5$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}4167$ mit $b_1 = 1{,}2$",
+          'a3D': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 1{,}2$",
+        }
+      - {
+          'a1': '2',
+          'a2': '2{,}4',
+          'a3': '2{,}88',
+          'b2': '2{,}3',
+          'b3': '2{,}6',
+          'a1A': '$2{,}4 : 2 = 2{,}88 : 2{,}4 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$0{,}4$ und $0{,}48$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1C': '$2 + 2{,}4 = 4{,}4$ – die Summe ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 2$",
+          'a2B': "$a_{n+1} = 2 \\cdot 1{,}2^n$ mit $a_1 = 2$",
+          'a2C': '$a_{n+1} = a_n + 1{,}2$ mit $a_1 = 2$',
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 2$',
+          'a3B': "$b_{n+1} = 2 + 0{,}3 \\cdot n$ mit $b_1 = 2$",
+          'a3C': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 2$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}15$ mit $b_1 = 2$",
+        }
+      - {
+          'a1': '2',
+          'a2': '2{,}6',
+          'a3': '3{,}38',
+          'b2': '2{,}25',
+          'b3': '2{,}5',
+          'a1A': '$2{,}6 : 2 = 3{,}38 : 2{,}6 = 1{,}3$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$2 + 2{,}6 = 4{,}6$ – die Summe ist konstant.',
+          'a1C': '$0{,}6$ und $0{,}78$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': "$3{,}38 - 2 = 2 \\cdot (2{,}6 - 2)$ – die Glieder wachsen gleichmäßig.",
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}3$ mit $a_1 = 2$",
+          'a2B': '$a_{n+1} = a_n + 1{,}3$ mit $a_1 = 2$',
+          'a2C': "$a_{n+1} = 2 \\cdot 1{,}3^n$ mit $a_1 = 2$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}3$ mit $a_1 = 2$",
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 2$',
+          'a3B': "$b_{n+1} = 2 + 0{,}25 \\cdot n$ mit $b_1 = 2$",
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}125$ mit $b_1 = 2$",
+          'a3D': '$b_{n+1} = b_n + 2$ mit $b_1 = 0{,}25$',
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '2{,}16',
+          'a3': '2{,}592',
+          'b2': '2{,}1',
+          'b3': '2{,}4',
+          'a1A': '$2{,}16 : 1{,}8 = 2{,}592 : 2{,}16 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': '$1{,}8 + 2{,}16 = 3{,}96$ – die Summe ist konstant.',
+          'a1C': "$2{,}592 - 1{,}8 = 2 \\cdot (2{,}16 - 1{,}8)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}8$",
+          'a2B': '$a_{n+1} = a_n + 1{,}2$ mit $a_1 = 1{,}8$',
+          'a2C': "$a_{n+1} = 1{,}8 \\cdot 1{,}2^n$ mit $a_1 = 1{,}8$",
+          'a2D': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 1{,}8$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 1{,}8$',
+          'a3B': '$b_{n+1} = b_n + 1{,}8$ mit $b_1 = 0{,}3$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}1667$ mit $b_1 = 1{,}8$",
+          'a3D': "$b_{n+1} = 1{,}8 + 0{,}3 \\cdot n$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '1{,}8',
+          'a2': '2{,}52',
+          'a3': '3{,}528',
+          'b2': '2{,}3',
+          'b3': '2{,}8',
+          'a1A': '$2{,}52 : 1{,}8 = 3{,}528 : 2{,}52 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$3{,}528 - 1{,}8 = 2 \\cdot (2{,}52 - 1{,}8)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$1{,}8 + 2{,}52 = 4{,}32$ – die Summe ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 1{,}8$",
+          'a2B': "$a_{n+1} = a_n \\cdot 0{,}4$ mit $a_1 = 1{,}8$",
+          'a2C': '$a_{n+1} = a_n + 0{,}72$ mit $a_1 = 1{,}8$',
+          'a2D': "$a_{n+1} = 1{,}8 \\cdot 1{,}4^n$ mit $a_1 = 1{,}8$",
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 1{,}8$',
+          'a3B': "$b_{n+1} = 1{,}8 + 0{,}5 \\cdot n$ mit $b_1 = 1{,}8$",
+          'a3C': "$b_{n+1} = b_n + 0{,}5 \\cdot n$ mit $b_1 = 1{,}8$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}2778$ mit $b_1 = 1{,}8$",
+        }
+      - {
+          'a1': '1{,}2',
+          'a2': '1{,}44',
+          'a3': '1{,}728',
+          'b2': '1{,}45',
+          'b3': '1{,}7',
+          'a1A': '$1{,}44 : 1{,}2 = 1{,}728 : 1{,}44 = 1{,}2$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a1C': "$1{,}728 - 1{,}2 = 2 \\cdot (1{,}44 - 1{,}2)$ – die Glieder wachsen gleichmäßig.",
+          'a1D': '$0{,}24$ und $0{,}288$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}2$ mit $a_1 = 1{,}2$",
+          'a2B': "$a_{n+1} = 1{,}2 \\cdot 1{,}2^n$ mit $a_1 = 1{,}2$",
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}2$ mit $a_1 = 1{,}2$",
+          'a2D': '$a_{n+1} = a_n + 0{,}24$ mit $a_1 = 1{,}2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}25$ mit $b_1 = 1{,}2$',
+          'a3B': "$b_{n+1} = b_n + 0{,}25 \\cdot n$ mit $b_1 = 1{,}2$",
+          'a3C': '$b_{n+1} = b_n + 1{,}2$ mit $b_1 = 0{,}25$',
+          'a3D': "$b_{n+1} = 1{,}2 + 0{,}25 \\cdot n$ mit $b_1 = 1{,}2$",
+        }
+      - {
+          'a1': '2',
+          'a2': '2{,}8',
+          'a3': '3{,}92',
+          'b2': '2{,}5',
+          'b3': '3',
+          'a1A': '$2{,}8 : 2 = 3{,}92 : 2{,}8 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$3{,}92 - 2 = 2 \\cdot (2{,}8 - 2)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$0{,}8$ und $1{,}12$ – die Differenz aufeinanderfolgender Glieder ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 2$",
+          'a2B': "$a_{n+1} = 2 \\cdot 1{,}4^n$ mit $a_1 = 2$",
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}4$ mit $a_1 = 2$",
+          'a2D': '$a_{n+1} = a_n + 0{,}8$ mit $a_1 = 2$',
+          'a3A': '$b_{n+1} = b_n + 0{,}5$ mit $b_1 = 2$',
+          'a3B': '$b_{n+1} = b_n + 2$ mit $b_1 = 0{,}5$',
+          'a3C': "$b_{n+1} = b_n \\cdot 1{,}25$ mit $b_1 = 2$",
+          'a3D': "$b_{n+1} = 2 + 0{,}5 \\cdot n$ mit $b_1 = 2$",
+        }
+      - {
+          'a1': '1{,}5',
+          'a2': '2{,}1',
+          'a3': '2{,}94',
+          'b2': '1{,}8',
+          'b3': '2{,}1',
+          'a1A': '$2{,}1 : 1{,}5 = 2{,}94 : 2{,}1 = 1{,}4$ – der Quotient aufeinanderfolgender Glieder ist konstant.',
+          'a1B': "$2{,}94 - 1{,}5 = 2 \\cdot (2{,}1 - 1{,}5)$ – die Glieder wachsen gleichmäßig.",
+          'a1C': '$1{,}5 + 2{,}1 = 3{,}6$ – die Summe ist konstant.',
+          'a1D': 'Die Streckenlängen nehmen von Tag zu Tag zu.',
+          'a2A': "$a_{n+1} = a_n \\cdot 1{,}4$ mit $a_1 = 1{,}5$",
+          'a2B': '$a_{n+1} = a_n + 0{,}6$ mit $a_1 = 1{,}5$',
+          'a2C': "$a_{n+1} = a_n \\cdot 0{,}4$ mit $a_1 = 1{,}5$",
+          'a2D': "$a_{n+1} = 1{,}5 \\cdot 1{,}4^n$ mit $a_1 = 1{,}5$",
+          'a3A': '$b_{n+1} = b_n + 0{,}3$ mit $b_1 = 1{,}5$',
+          'a3B': "$b_{n+1} = 1{,}5 + 0{,}3 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3C': "$b_{n+1} = b_n + 0{,}3 \\cdot n$ mit $b_1 = 1{,}5$",
+          'a3D': "$b_{n+1} = b_n \\cdot 1{,}2$ mit $b_1 = 1{,}5$",
+        }
+context: |-
+  Anna und Beate bereiten sich auf einen Laufwettbewerb vor. Die Längen ihrer Trainingsstrecken an den ersten 3 Tagen (in km): Anna $[[o.a1]]$; $[[o.a2]]$; $[[o.a3]]$ – Beate $[[o.a1]]$; $[[o.b2]]$; $[[o.b3]]$.
+subtasks:
+  - id: a1
+    label: a1
+    competences:
+      - B-BAFEP 3.2
+    prompt: |-
+      Wie zeigt man, dass Annas Streckenlängen eine geometrische Folge bilden?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a1A]]' }
+        - { id: B, text: '[[o.a1B]]' }
+        - { id: C, text: '[[o.a1C]]' }
+        - { id: D, text: '[[o.a1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Quotienten aufeinanderfolgender Glieder berechnen.'
+    solution: |-
+      [[o.a1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a2
+    label: a2
+    competences:
+      - B-BAFEP 3.2
+    prompt: |-
+      Welches rekursive Bildungsgesetz beschreibt Annas Streckenlängen $a_n$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Geometrisch: mit dem konstanten Quotienten multiplizieren.'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a3
+    label: a3
+    competences:
+      - B-BAFEP 3.2
+    prompt: |-
+      Welches rekursive Bildungsgesetz beschreibt Beates Streckenlängen $b_n$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Arithmetisch: die konstante Differenz addieren.'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Haupttermin 2019, Aufgabe 6 „Lauftraining“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
