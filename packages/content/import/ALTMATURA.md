@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 130, grafikgebunden 38, im-srdp-pool 385, offen 155, übernommen 1045
+**Gesamt:** 1753 Einträge – dublette 131, grafikgebunden 38, im-srdp-pool 385, offen 151, übernommen 1048
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 242        | 77       | 10           | 155   |
+| BHS    | B    | 485    | 245        | 78       | 10           | 151   |
 
 ## BHS – Herbsttermin 2026
 
@@ -314,13 +314,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Stand-up-Paddling → `am-bhs-a-sup-board-maximale-breite-trainingsstrecke-gleichungssystem`
 - [x] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Kleingartensiedlung → `am-bhs-a-kleingartensiedlung-flaechenhalbierung-pultdach`
 - [x] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Bluthochdruck bei Erwachsenen → `am-bhs-a-bluthochdruck-dichtefunktion-binomial-ereignis-anteil`
-- [ ] Teil B · BAFEP 6 · Lärm
+- [x] Teil B · BAFEP 6 · Lärm → `am-bhs-b-laerm-schallpegel-logarithmus-entfernung-umformfehler`
 - [=] Teil B · HAK 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
 - [x] Teil B · HUM 6 · Süßwarenproduktion → `am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum`
 - [x] Teil B · HTL 6 · Werkzeuge → `am-bhs-b-werkzeuge-folge-saegeblatt-vertrauensbereich`
-- [ ] Teil B · BAFEP 7 · Wasser
-- [ ] Teil B · HAK 7 · Autokauf
-- [ ] Teil B · HUM 7 · Autokauf
+- [x] Teil B · BAFEP 7 · Wasser → `am-bhs-b-wasser-verbrauchskategorien-overshoot-regression-wassermolekuel`
+- [x] Teil B · HAK 7 · Autokauf → `am-bhs-b-autokauf-monatszinssatz-tilgungsplan-spareinlagen-wertverlust`
+- [=] Teil B · HUM 7 · Autokauf → `am-bhs-b-autokauf-monatszinssatz-tilgungsplan-spareinlagen-wertverlust`
 - [ ] Teil B · HTL 7 · Fässer
 - [ ] Teil B · HTL 7 · Sedimente
 - [ ] Teil B · BAFEP 8 · Kinderrätsel

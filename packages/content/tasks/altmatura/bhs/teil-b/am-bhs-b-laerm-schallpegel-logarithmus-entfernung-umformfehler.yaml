@@ -1,0 +1,826 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-laerm-schallpegel-logarithmus-entfernung-umformfehler
+version: 1
+status: review
+title: 'Lärm: Schallpegel mit dem Zehnerlogarithmus, Entfernung berechnen und Behauptungen prüfen'
+format: BHS_TEIL_B
+schoolTypes:
+  - BAFEP
+schoolGrade: 11
+difficulty: 2
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt1
+  - teil b
+  - logarithmus
+  - logarithmusfunktion
+  - gleichung-loesen
+  - argumentieren
+topics:
+  - Zahlen und Zahlenmengen
+  - Potenzen und Logarithmen
+  - Potenzfunktionen
+parameters:
+  o:
+    pick:
+      - {
+          'L0': 95,
+          'Lz': 70,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $17{,}8$ m',
+          'b2B': 'rund $3{,}5$ m',
+          'b2C': 'rund $1{,}2$ m',
+          'b2D': 'rund $4{,}2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 75$ dB, $L(20) \\approx 69$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(20) = 2 \\cdot \\lg(10)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 110,
+          'Lz': 75,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $5623{,}4$ m',
+          'b2C': 'rund $1{,}8$ m',
+          'b2D': 'rund $7{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 96$ dB, $L(10) \\approx 90$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $96$ dB auf $48$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 95,
+          'Lz': 70,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $17{,}8$ m',
+          'b2B': 'rund $3162{,}3$ m',
+          'b2C': 'rund $4{,}2$ m',
+          'b2D': 'rund $3{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 83$ dB, $L(8) \\approx 76{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $83$ dB auf $41{,}5$ dB.',
+          'b3C': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 110,
+          'Lz': 60,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $316{,}2$ m',
+          'b2B': 'rund $17{,}8$ m',
+          'b2C': 'rund $1000$ m',
+          'b2D': 'rund $12{,}2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 98$ dB, $L(8) \\approx 91{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 100,
+          'Lz': 70,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $31{,}6$ m',
+          'b2B': 'rund $1{,}5$ m',
+          'b2C': 'rund $3162{,}3$ m',
+          'b2D': 'rund $5{,}6$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 88$ dB, $L(8) \\approx 81{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': 'Die Behauptung ist richtig: Der Pegel sinkt von $88$ dB auf $44$ dB.',
+          'b3D': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(100)$ multiplizieren müssen.",
+          'b4D': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+        }
+      - {
+          'L0': 105,
+          'Lz': 70,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $5{,}8$ m',
+          'b2C': 'rund $3162{,}3$ m',
+          'b2D': 'rund $1{,}8$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 85$ dB, $L(20) \\approx 79$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(20) = 2 \\cdot \\lg(10)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 105}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 60,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $1000$ m',
+          'b2B': 'rund $3$ m',
+          'b2C': 'rund $31{,}6$ m',
+          'b2D': 'rund $20{,}1$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 101{,}9$ dB, $L(16) \\approx 95{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3C': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $101{,}9$ dB auf $51$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 95,
+          'Lz': 60,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $1000$ m',
+          'b2C': 'rund $1{,}8$ m',
+          'b2D': 'rund $7{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 75$ dB, $L(20) \\approx 69$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(20) = 2 \\cdot \\lg(10)$ gilt.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 80,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $31{,}6$ m',
+          'b2B': 'rund $10000$ m',
+          'b2C': 'rund $1{,}5$ m',
+          'b2D': 'rund $4{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 91{,}9$ dB, $L(16) \\approx 85{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $91{,}9$ dB auf $46$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 95,
+          'Lz': 75,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $10$ m',
+          'b2B': 'rund $1$ m',
+          'b2C': 'rund $2{,}7$ m',
+          'b2D': 'rund $5623{,}4$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 81$ dB, $L(10) \\approx 75$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 80,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $10$ m',
+          'b2C': 'rund $10000$ m',
+          'b2D': 'rund $2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 108$ dB, $L(8) \\approx 101{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $108$ dB auf $54$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 100,
+          'Lz': 65,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $1778{,}3$ m',
+          'b2C': 'rund $5{,}8$ m',
+          'b2D': 'rund $7{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 86$ dB, $L(10) \\approx 80$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 65,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $177{,}8$ m',
+          'b2B': 'rund $1778{,}3$ m',
+          'b2C': 'rund $13{,}3$ m',
+          'b2D': 'rund $9{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 96$ dB, $L(10) \\approx 90$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $96$ dB auf $48$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 80,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $31{,}6$ m',
+          'b2B': 'rund $1{,}5$ m',
+          'b2C': 'rund $5{,}6$ m',
+          'b2D': 'rund $10000$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 96$ dB, $L(10) \\approx 90$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 95,
+          'Lz': 60,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $5{,}8$ m',
+          'b2C': 'rund $7{,}5$ m',
+          'b2D': 'rund $1000$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 81$ dB, $L(10) \\approx 75$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $81$ dB auf $40{,}5$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 105,
+          'Lz': 65,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $2$ m',
+          'b2C': 'rund $7{,}4$ m',
+          'b2D': 'rund $1778{,}3$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 85$ dB, $L(20) \\approx 79$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(20) = 2 \\cdot \\lg(10)$ gilt.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 105}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+        }
+      - {
+          'L0': 100,
+          'Lz': 75,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $17{,}8$ m',
+          'b2B': 'rund $3{,}5$ m',
+          'b2C': 'rund $4{,}2$ m',
+          'b2D': 'rund $1{,}2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 88$ dB, $L(8) \\approx 81{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(100)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 100,
+          'Lz': 60,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $10$ m',
+          'b2C': 'rund $2$ m',
+          'b2D': 'rund $1000$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 81{,}9$ dB, $L(16) \\approx 75{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $81{,}9$ dB auf $41$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(100)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 110,
+          'Lz': 75,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $7{,}5$ m',
+          'b2C': 'rund $5{,}8$ m',
+          'b2D': 'rund $5623{,}4$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 90$ dB, $L(20) \\approx 84$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(20) = 2 \\cdot \\lg(10)$ gilt.",
+          'b3C': 'Die Behauptung ist richtig: Der Pegel sinkt von $90$ dB auf $45$ dB.',
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 100,
+          'Lz': 65,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $1{,}8$ m',
+          'b2C': 'rund $7{,}5$ m',
+          'b2D': 'rund $1778{,}3$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 88$ dB, $L(8) \\approx 81{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $88$ dB auf $44$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(100)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 120,
+          'Lz': 75,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $177{,}8$ m',
+          'b2B': 'rund $13{,}3$ m',
+          'b2C': 'rund $9{,}5$ m',
+          'b2D': 'rund $5623{,}4$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 100$ dB, $L(20) \\approx 94$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(20) = 2 \\cdot \\lg(10)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $100$ dB auf $50$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+          'b4C': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 95,
+          'Lz': 80,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $5{,}6$ m',
+          'b2B': 'rund $0{,}8$ m',
+          'b2C': 'rund $2{,}4$ m',
+          'b2D': 'rund $2{,}1$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 83$ dB, $L(8) \\approx 76{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 60,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $1000$ m',
+          'b2B': 'rund $3$ m',
+          'b2C': 'rund $31{,}6$ m',
+          'b2D': 'rund $20{,}1$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 106$ dB, $L(10) \\approx 100$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $106$ dB auf $53$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 70,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $7{,}4$ m',
+          'b2C': 'rund $3162{,}3$ m',
+          'b2D': 'rund $10$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 91{,}9$ dB, $L(16) \\approx 85{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 80,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $31{,}6$ m',
+          'b2B': 'rund $4{,}5$ m',
+          'b2C': 'rund $1{,}5$ m',
+          'b2D': 'rund $10000$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 98$ dB, $L(8) \\approx 91{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b3C': 'Die Behauptung ist richtig: Der Pegel sinkt von $98$ dB auf $49$ dB.',
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 105,
+          'Lz': 60,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $177{,}8$ m',
+          'b2B': 'rund $9{,}5$ m',
+          'b2C': 'rund $13{,}3$ m',
+          'b2D': 'rund $1000$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 86{,}9$ dB, $L(16) \\approx 80{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $86{,}9$ dB auf $43{,}5$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 105}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(105)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 75,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $56{,}2$ m',
+          'b2B': 'rund $5623{,}4$ m',
+          'b2C': 'rund $7{,}5$ m',
+          'b2D': 'rund $5{,}8$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 98$ dB, $L(8) \\approx 91{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $98$ dB auf $49$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 80,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $2$ m',
+          'b2C': 'rund $10000$ m',
+          'b2D': 'rund $7{,}4$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 106$ dB, $L(10) \\approx 100$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $106$ dB auf $53$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 95,
+          'Lz': 75,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $10$ m',
+          'b2B': 'rund $5623{,}4$ m',
+          'b2C': 'rund $1$ m',
+          'b2D': 'rund $2{,}7$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 76{,}9$ dB, $L(16) \\approx 70{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $76{,}9$ dB auf $38{,}5$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 75,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $177{,}8$ m',
+          'b2B': 'rund $13{,}3$ m',
+          'b2C': 'rund $2{,}2$ m',
+          'b2D': 'rund $9{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 101{,}9$ dB, $L(16) \\approx 95{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': 'Die Behauptung ist richtig: Der Pegel sinkt von $101{,}9$ dB auf $51$ dB.',
+          'b3D': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 80,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $7{,}4$ m',
+          'b2C': 'rund $10$ m',
+          'b2D': 'rund $10000$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 101{,}9$ dB, $L(16) \\approx 95{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $101{,}9$ dB auf $51$ dB.',
+          'b3C': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+        }
+      - {
+          'L0': 110,
+          'Lz': 60,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $316{,}2$ m',
+          'b2B': 'rund $2{,}5$ m',
+          'b2C': 'rund $17{,}8$ m',
+          'b2D': 'rund $12{,}2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 96$ dB, $L(10) \\approx 90$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $96$ dB auf $48$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 100,
+          'Lz': 70,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $31{,}6$ m',
+          'b2B': 'rund $5{,}6$ m',
+          'b2C': 'rund $4{,}5$ m',
+          'b2D': 'rund $1{,}5$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 86$ dB, $L(10) \\approx 80$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $86$ dB auf $43$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(100)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 120,
+          'Lz': 65,
+          'r1': 8,
+          'r2': 16,
+          'b2A': 'rund $562{,}3$ m',
+          'b2B': 'rund $23{,}7$ m',
+          'b2C': 'rund $1778{,}3$ m',
+          'b2D': 'rund $2{,}8$ m',
+          'b3A': "Die Behauptung ist falsch: $L(8) \\approx 101{,}9$ dB, $L(16) \\approx 95{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(16) = 2 \\cdot \\lg(8)$ gilt.",
+          'b3D': 'Die Behauptung ist richtig: Der Pegel sinkt von $101{,}9$ dB auf $51$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 100,
+          'Lz': 75,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $17{,}8$ m',
+          'b2B': 'rund $4{,}2$ m',
+          'b2C': 'rund $5623{,}4$ m',
+          'b2D': 'rund $1{,}2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 86$ dB, $L(10) \\approx 80$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(100)$ multiplizieren müssen.",
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+      - {
+          'L0': 95,
+          'Lz': 80,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $5{,}6$ m',
+          'b2B': 'rund $0{,}8$ m',
+          'b2C': 'rund $2{,}1$ m',
+          'b2D': 'rund $2{,}4$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 81$ dB, $L(10) \\approx 75$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 95}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(95)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 110,
+          'Lz': 70,
+          'r1': 5,
+          'r2': 10,
+          'b2A': 'rund $100$ m',
+          'b2B': 'rund $7{,}4$ m',
+          'b2C': 'rund $10$ m',
+          'b2D': 'rund $2$ m',
+          'b3A': "Die Behauptung ist falsch: $L(5) \\approx 96$ dB, $L(10) \\approx 90$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': "Die Behauptung ist richtig, weil $\\lg(10) = 2 \\cdot \\lg(5)$ gilt.",
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 110}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': "Statt zu potenzieren hätte man mit $\\lg(110)$ multiplizieren müssen.",
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 65,
+          'r1': 4,
+          'r2': 8,
+          'b2A': 'rund $562{,}3$ m',
+          'b2B': 'rund $2{,}8$ m',
+          'b2C': 'rund $1778{,}3$ m',
+          'b2D': 'rund $15{,}6$ m',
+          'b3A': "Die Behauptung ist falsch: $L(4) \\approx 108$ dB, $L(8) \\approx 101{,}9$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist richtig: Der Pegel sinkt von $108$ dB auf $54$ dB.',
+          'b3C': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3D': "Die Behauptung ist richtig, weil $\\lg(8) = 2 \\cdot \\lg(4)$ gilt.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': "Statt zu potenzieren hätte man mit $\\lg(120)$ multiplizieren müssen.",
+        }
+      - {
+          'L0': 100,
+          'Lz': 70,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $31{,}6$ m',
+          'b2B': 'rund $5{,}6$ m',
+          'b2C': 'rund $4{,}5$ m',
+          'b2D': 'rund $3162{,}3$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 80$ dB, $L(20) \\approx 74$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b3C': 'Die Behauptung ist richtig: Der Pegel sinkt von $80$ dB auf $40$ dB.',
+          'b3D': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 100}{-20}}$.",
+          'b4B': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+          'b4C': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4D': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+        }
+      - {
+          'L0': 120,
+          'Lz': 60,
+          'r1': 10,
+          'r2': 20,
+          'b2A': 'rund $1000$ m',
+          'b2B': 'rund $20{,}1$ m',
+          'b2C': 'rund $3$ m',
+          'b2D': 'rund $31{,}6$ m',
+          'b3A': "Die Behauptung ist falsch: $L(10) \\approx 100$ dB, $L(20) \\approx 94$ dB; der Pegel sinkt nur um rund $6$ dB.",
+          'b3B': 'Die Behauptung ist falsch: Der Pegel sinkt um $20$ dB.',
+          'b3C': 'Die Behauptung ist richtig: Der Pegel sinkt von $100$ dB auf $50$ dB.',
+          'b3D': "Die Behauptung ist falsch: Der Pegel steigt, weil $\\lg$ eine steigende Funktion ist.",
+          'b4A': "Statt mit der Basis $e$ hätte mit der Basis $10$ potenziert werden müssen: $r = 10^{\\frac{L - 120}{-20}}$.",
+          'b4B': 'Man hätte zuerst $20$ von $L$ subtrahieren müssen.',
+          'b4C': 'Die Umformung ist richtig; $e$ und $10$ führen zum selben Ergebnis.',
+          'b4D': 'Beim Dividieren durch $-20$ hätte sich das Vorzeichen von $L$ nicht ändern dürfen.',
+        }
+context: |-
+  Der Schallpegel eines Lautsprechers in Abhängigkeit von der Entfernung $r$ (in m) wird durch $L(r) = [[o.L0]] - 20 \cdot \lg(r)$ mit $r \geq 1$ beschrieben ($L(r)$ in dB).
+subtasks:
+  - id: b2
+    label: b2
+    competences:
+      - B-BAFEP 3.3
+      - A3 3.3
+    prompt: |-
+      In welcher Entfernung beträgt der Schallpegel [[o.Lz]] dB?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\lg(r) = \frac{[[o.L0]] - [[o.Lz]]}{20}$'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b3
+    label: b3
+    competences:
+      - B-BAFEP 3.3
+      - A3 3.3
+    prompt: |-
+      Jemand behauptet: „Wenn ich meine Entfernung von [[o.r1]] m auf [[o.r2]] m vergrößere, sinkt der Schallpegel auf die Hälfte.“ Was stimmt?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b3A]]' }
+        - { id: B, text: '[[o.b3B]]' }
+        - { id: C, text: '[[o.b3C]]' }
+        - { id: D, text: '[[o.b3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$L([[o.r1]])$ und $L([[o.r2]])$ vergleichen'
+    solution: |-
+      [[o.b3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b4
+    label: b4
+    competences:
+      - B-BAFEP 3.3
+      - A1 1.2
+    prompt: |-
+      Beim Umformen nach $r$ schreibt jemand: $\frac{L - [[o.L0]]}{-20} = \lg(r) \Rightarrow e^{\frac{L - [[o.L0]]}{-20}} = r$. Welcher Fehler wurde gemacht?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b4A]]' }
+        - { id: B, text: '[[o.b4B]]' }
+        - { id: C, text: '[[o.b4C]]' }
+        - { id: D, text: '[[o.b4D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\lg$ ist der Logarithmus zur Basis 10'
+    solution: |-
+      [[o.b4A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (BAFEP), Haupttermin 2022, Aufgabe 6 „Lärm“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
