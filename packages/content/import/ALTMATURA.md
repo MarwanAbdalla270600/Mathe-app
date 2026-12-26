@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 135, grafikgebunden 38, im-srdp-pool 390, offen 123, übernommen 1067
+**Gesamt:** 1753 Einträge – dublette 135, grafikgebunden 38, im-srdp-pool 390, offen 119, übernommen 1071
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 264        | 82       | 15           | 123   |
+| BHS    | B    | 485    | 268        | 82       | 15           | 119   |
 
 ## BHS – Herbsttermin 2026
 
@@ -273,18 +273,18 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 6 · Piratenschiff → `am-bhs-b-piratenschiff-matte-ln-parameter-langbaenke-reckstange-winkel`
 - [x] Teil B · HAK 6 · Niedrigzinsphase → `am-bhs-b-niedrigzinsphase-tilgungsplanzeile-zinssatz-kredithoehe-zinssenkung`
 - [=] Teil B · HUM 6 · Niedrigzinsphase → `am-bhs-b-niedrigzinsphase-tilgungsplanzeile-zinssatz-kredithoehe-zinssenkung`
-- [ ] Teil B · HTL 6 · Flugzeuge
+- [x] Teil B · HTL 6 · Flugzeuge → `am-bhs-b-flugzeuge-tankfuellungen-treibstoffvorrat-seitenwind-resultierende`
 - [x] Teil B · BAFEP 7 · Biologieunterricht → `am-bhs-b-biologie-sprungweite-koerperlaenge-funktion-quadratische-regression`
 - [x] Teil B · HAK 7 · Werkzeugproduktion → `am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma`
 - [=] Teil B · HUM 7 · Werkzeugproduktion → `am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma`
-- [ ] Teil B · HTL 7 · Smartphone-Akkus
+- [x] Teil B · HTL 7 · Smartphone-Akkus → `am-bhs-b-smartphone-akku-ladedauer-dichte-kruemmung-sigma`
 - [x] Teil B · HTL 7 · Fischzucht → `am-bhs-b-fischzucht-stichprobe-logskala-dgl`
 - [s] Teil B · BAFEP 8 · Spielshow (a und c im SRDP-Pool; b nur grafisch veranschaulichen)
 - [x] Teil B · HAK 8 · Müsliriegel → `am-bhs-b-muesliriegel-bedarfsmatrix-packungen-element-deuten-rohstoffvorrat`
 - [x] Teil B · HUM 8 · Müsli → `am-bhs-b-muesli-ungleichungssystem-aufstellen-verhaeltnis-ungleichungen`
 - [x] Teil B · HTL 8 · Wasserpark → `am-bhs-b-wasserpark-steigungswinkel-parabel-viereck-flaeche-winkel`
-- [ ] Teil B · HTL 8 · Fahrzeugtests
-- [ ] Teil B · HTL 9 · Getränke
+- [x] Teil B · HTL 8 · Fahrzeugtests → `am-bhs-b-fahrzeugtests-markierungslinie-bogenlaenge-phase-elektroauto-weg`
+- [x] Teil B · HTL 9 · Getränke → `am-bhs-b-getraenke-lineare-nachfrage-maximaler-erloes-kostenverlauf-flasche-fuellhoehe`
 
 ## BHS – Herbsttermin 2022
 

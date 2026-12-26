@@ -1,0 +1,908 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-fahrzeugtests-markierungslinie-bogenlaenge-phase-elektroauto-weg
+version: 1
+status: review
+title: 'Fahrzeugtests: Markierungslinie (Bogenlänge, Phasenverschiebung) und Weg eines Elektroautos'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 14
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt3
+  - teil b
+  - winkelfunktionen
+  - bogenlaenge
+  - integral
+  - exponentialfunktion
+  - weg-geschwindigkeit
+topics:
+  - Polynomfunktionen
+  - Exponentialfunktionen (Wachstum und Zerfall)
+  - Winkelfunktionen
+  - Kurvendiskussion
+  - Integralrechnung
+  - Bewegungsaufgaben
+parameters:
+  o:
+    pick:
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 16,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 16$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 16$ in m',
+          'a2C': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 16$ in m²',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 16$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\frac{\\pi}{16}$",
+          'b2A': 'rund $136{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $136{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+          'b2C': 'rund $29{,}6$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $136{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 8,
+          'x2': 24,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 8$ und $x = 24$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 8$ und $x = 24$ in m',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 8$ und $x = 24$ in m³',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 8$ und $x = 24$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = -\\frac{\\pi}{16}$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $202{,}3$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $550$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $202{,}3$ m/s²; die Beschleunigung nach 10 Sekunden',
+          'b2D': 'rund $202{,}3$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 8,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 8$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 8$ in m',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 8$ in m³',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 8$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $198{,}2$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $32{,}7$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $198{,}2$ m/s²; die Beschleunigung nach 10 Sekunden',
+          'b2D': 'rund $198{,}2$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 8,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 8$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 8$ in m³',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 8$',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 8$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{16}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $136{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $29{,}6$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $136{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+          'b2D': 'rund $136{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+        }
+      - {
+          'p': 10,
+          'x1': 0,
+          'x2': 10,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 10$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 10$ in m',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 10$',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 10$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $137{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $137{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+          'b2C': 'rund $30{,}3$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $440$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 12,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 12$ in m³',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 12$',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = -\\frac{\\pi}{24}$",
+          'b2A': 'rund $198{,}2$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $198{,}2$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2C': 'rund $450$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $198{,}2$ m/s²; die Beschleunigung nach 10 Sekunden',
+        }
+      - {
+          'p': 10,
+          'x1': 10,
+          'x2': 30,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 10$ und $x = 30$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 10$ und $x = 30$ in m³',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 10$ und $x = 30$',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 10$ und $x = 30$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $275{,}7$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $275{,}7$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2C': 'rund $660$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $38{,}4$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 6,
+          'x1': 0,
+          'x2': 12,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 12$ in m²',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 12$ in m³',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = -\\frac{\\pi}{12}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $137{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $137{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2C': 'rund $440$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $137{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+        }
+      - {
+          'p': 10,
+          'x1': 10,
+          'x2': 30,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 10$ und $x = 30$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 10$ und $x = 30$ in m²',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 10$ und $x = 30$',
+          'a2D': 'das Volumen des Drehkörpers zwischen $x = 10$ und $x = 30$ in m³',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $136{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $29{,}6$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $400$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $136{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+        }
+      - {
+          'p': 6,
+          'x1': 6,
+          'x2': 18,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 6$ und $x = 18$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 6$ und $x = 18$ in m³',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 6$ und $x = 18$ in m',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 6$ und $x = 18$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = -\\frac{\\pi}{12}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $202{,}3$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $202{,}3$ m/s²; die Beschleunigung nach 10 Sekunden',
+          'b2C': 'rund $202{,}3$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2D': 'rund $550$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 6,
+          'x1': 6,
+          'x2': 18,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 6$ und $x = 18$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 6$ und $x = 18$ in m³',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 6$ und $x = 18$ in m',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 6$ und $x = 18$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $198{,}2$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $198{,}2$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2C': 'rund $32{,}7$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $198{,}2$ m/s²; die Beschleunigung nach 10 Sekunden',
+        }
+      - {
+          'p': 10,
+          'x1': 0,
+          'x2': 20,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 20$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 20$',
+          'a2C': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 20$ in m²',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 20$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $136{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $400$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $136{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2D': 'rund $29{,}6$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 8,
+          'x1': 8,
+          'x2': 24,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 8$ und $x = 24$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 8$ und $x = 24$',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 8$ und $x = 24$ in m',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 8$ und $x = 24$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = -\\frac{\\pi}{16}$",
+          'b2A': 'rund $136{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $29{,}6$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $136{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+          'b2D': 'rund $400$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 10,
+          'x1': 10,
+          'x2': 30,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 10$ und $x = 30$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 10$ und $x = 30$ in m²',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 10$ und $x = 30$ in m³',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 10$ und $x = 30$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = -\\frac{\\pi}{20}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $199{,}6$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $199{,}6$ m/s²; die Beschleunigung nach 10 Sekunden',
+          'b2C': 'rund $199{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2D': 'rund $500$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 8,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 8$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 8$ in m³',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 8$ in m',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 8$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{16}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $270{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $37$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $600$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $270{,}5$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+        }
+      - {
+          'p': 6,
+          'x1': 0,
+          'x2': 6,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 6$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 6$',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 6$ in m³',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 6$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{12}$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $202{,}3$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $550$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $34{,}8$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $202{,}3$ m/s²; die Beschleunigung nach 10 Sekunden',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 12,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 12$ in m²',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a2D': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 12$ in m³',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = -\\frac{\\pi}{24}$",
+          'b2A': 'rund $266{,}6$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $266{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2C': 'rund $266{,}6$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2D': 'rund $35{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 24,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 24$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 24$ in m',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 24$ in m³',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 24$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{24}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $202{,}3$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $34{,}8$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $202{,}3$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2D': 'rund $202{,}3$ m/s²; die Beschleunigung nach 10 Sekunden',
+        }
+      - {
+          'p': 6,
+          'x1': 0,
+          'x2': 12,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 12$',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 12$ in m³',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $266{,}6$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $266{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2C': 'rund $540$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $35{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 24,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 24$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 24$ in m³',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 24$ in m',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 24$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\pi$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $270{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $37$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $600$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $270{,}5$ m/s²; die Beschleunigung nach 12 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 8,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 8$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 8$ in m³',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 8$',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 8$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = -\\frac{\\pi}{16}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $202{,}3$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $202{,}3$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2C': 'rund $550$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $34{,}8$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 12,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a2C': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 12$ in m²',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 12$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = -\\frac{\\pi}{24}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $270{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $270{,}5$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2C': 'rund $270{,}5$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2D': 'rund $37$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 6,
+          'x1': 6,
+          'x2': 18,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 6$ und $x = 18$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 6$ und $x = 18$ in m³',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 6$ und $x = 18$',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 6$ und $x = 18$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $137{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $137{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2C': 'rund $137{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+          'b2D': 'rund $440$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 6,
+          'x1': 6,
+          'x2': 18,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 6$ und $x = 18$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 6$ und $x = 18$ in m',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 6$ und $x = 18$ in m³',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 6$ und $x = 18$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{12}$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $275{,}7$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $38{,}4$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $275{,}7$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2D': 'rund $275{,}7$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 12,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 12$ in m³',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 12$',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 12$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = -\\frac{\\pi}{24}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $137{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $440$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $137{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2D': 'rund $137{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 16,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 16$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 16$ in m²',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 16$ in m',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 16$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\frac{\\pi}{16}$",
+          'b2A': 'rund $199{,}6$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $199{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2C': 'rund $33{,}7$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $199{,}6$ m/s²; die Beschleunigung nach 10 Sekunden',
+        }
+      - {
+          'p': 12,
+          'x1': 12,
+          'x2': 36,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 12$ und $x = 36$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 12$ und $x = 36$ in m',
+          'a2C': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 12$ und $x = 36$ in m²',
+          'a2D': 'das Volumen des Drehkörpers zwischen $x = 12$ und $x = 36$ in m³',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $275{,}7$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $275{,}7$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2C': 'rund $660$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $275{,}7$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 16,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 16$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 16$ in m',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 16$',
+          'a2D': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 16$ in m³',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\pi$",
+          'a3C': "$c = -\\frac{\\pi}{16}$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $266{,}6$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $35{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $540$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $266{,}6$ m/s²; die Beschleunigung nach 12 Sekunden',
+        }
+      - {
+          'p': 12,
+          'x1': 12,
+          'x2': 36,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 12$ und $x = 36$ in m',
+          'a2B': 'das Volumen des Drehkörpers zwischen $x = 12$ und $x = 36$ in m³',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 12$ und $x = 36$ in m',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 12$ und $x = 36$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{24}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $137{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $137{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2C': 'rund $440$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $30{,}3$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 10,
+          'x1': 10,
+          'x2': 30,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 10$ und $x = 30$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 10$ und $x = 30$ in m²',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 10$ und $x = 30$ in m³',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 10$ und $x = 30$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $270{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $270{,}5$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2C': 'rund $600$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $37$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 6,
+          'x1': 0,
+          'x2': 6,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 6$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 6$ in m²',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 6$ in m',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 6$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $137{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $30{,}3$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $137{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2D': 'rund $137{,}1$ m/s²; die Beschleunigung nach 8 Sekunden',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 12,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 12$',
+          'a2C': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 12$ in m²',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\pi$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $275{,}7$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $275{,}7$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2C': 'rund $275{,}7$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2D': 'rund $660$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 10,
+          'x1': 0,
+          'x2': 10,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 10$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 10$',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 10$ in m',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 10$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = \\frac{\\pi}{2}$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $199{,}6$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $33{,}7$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $500$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $199{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+        }
+      - {
+          'p': 6,
+          'x1': 0,
+          'x2': 6,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 6$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 6$ in m²',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 6$ in m',
+          'a2D': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 6$',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{12}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $199{,}6$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $199{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2C': 'rund $33{,}7$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $199{,}6$ m/s²; die Beschleunigung nach 10 Sekunden',
+        }
+      - {
+          'p': 10,
+          'x1': 10,
+          'x2': 30,
+          'vm': 45,
+          'k': '0{,}13',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 10$ und $x = 30$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 10$ und $x = 30$ in m',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 10$ und $x = 30$ in m³',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 10$ und $x = 30$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\frac{\\pi}{2}$",
+          'a3C': "$c = -\\frac{\\pi}{20}$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $266{,}6$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $266{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2C': 'rund $35{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $266{,}6$ m/s²; die Beschleunigung nach 12 Sekunden',
+        }
+      - {
+          'p': 6,
+          'x1': 0,
+          'x2': 12,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 12$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 12$ in m',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 12$',
+          'a2D': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 12$ in m³',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{12}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $270{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $600$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $37$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2D': 'rund $270{,}5$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+        }
+      - {
+          'p': 8,
+          'x1': 0,
+          'x2': 16,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 12,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 16$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 16$',
+          'a2C': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 16$ in m²',
+          'a2D': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 16$ in m',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{16}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $270{,}5$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $270{,}5$ m/s; die mittlere Geschwindigkeit in den ersten 12 Sekunden',
+          'b2C': 'rund $270{,}5$ m/s²; die Beschleunigung nach 12 Sekunden',
+          'b2D': 'rund $600$ m; der in den ersten 12 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 12,
+          'x1': 0,
+          'x2': 24,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 24$ in m',
+          'a2B': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 24$ in m²',
+          'a2C': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 24$ in m',
+          'a2D': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 24$ in m³',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = \\pi$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\frac{\\pi}{2}$",
+          'b2A': 'rund $199{,}6$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $199{,}6$ m/s²; die Beschleunigung nach 10 Sekunden',
+          'b2C': 'rund $199{,}6$ m/s; die mittlere Geschwindigkeit in den ersten 10 Sekunden',
+          'b2D': 'rund $33{,}7$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 10,
+          'x1': 0,
+          'x2': 10,
+          'vm': 55,
+          'k': '0{,}1',
+          'T': 10,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 10$ in m',
+          'a2B': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 10$',
+          'a2C': 'das Volumen des Drehkörpers zwischen $x = 0$ und $x = 10$ in m³',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 10$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = -\\pi$",
+          'a3D': "$c = \\pi$",
+          'b2A': 'rund $202{,}3$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $34{,}8$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $202{,}3$ m/s²; die Beschleunigung nach 10 Sekunden',
+          'b2D': 'rund $550$ m; der in den ersten 10 Sekunden zurückgelegte Weg',
+        }
+      - {
+          'p': 10,
+          'x1': 0,
+          'x2': 10,
+          'vm': 50,
+          'k': '0{,}1123',
+          'T': 8,
+          'a2A': 'die Länge der Markierungslinie zwischen $x = 0$ und $x = 10$ in m',
+          'a2B': 'den horizontalen Abstand der Punkte bei $x = 0$ und $x = 10$ in m',
+          'a2C': 'die mittlere Steigung der Markierungslinie zwischen $x = 0$ und $x = 10$',
+          'a2D': 'den Inhalt der Fläche unter der Markierungslinie zwischen $x = 0$ und $x = 10$ in m²',
+          'a3A': "$c = -\\frac{\\pi}{2}$",
+          'a3B': "$c = -\\frac{\\pi}{20}$",
+          'a3C': "$c = \\pi$",
+          'a3D': "$c = -\\pi$",
+          'b2A': 'rund $136{,}1$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2B': 'rund $400$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+          'b2C': 'rund $136{,}1$ m/s; die mittlere Geschwindigkeit in den ersten 8 Sekunden',
+          'b2D': 'rund $29{,}6$ m; der in den ersten 8 Sekunden zurückgelegte Weg',
+        }
+context: |-
+  Auf einer Teststrecke werden Fahrzeuge getestet.
+subtasks:
+  - id: a2
+    label: a2
+    competences:
+      - B-HTL 4.5
+    prompt: |-
+      Eine Markierungslinie wird durch $f(x) = -\cos\left(\frac{\pi}{[[o.p]]} \cdot x\right)$ beschrieben ($x$, $f(x)$ in m). Was wird mit $\int_{[[o.x1]]}^{[[o.x2]]} \sqrt{1 + \left(\frac{\pi}{[[o.p]]} \cdot \sin\left(\frac{\pi}{[[o.p]]} \cdot x\right)\right)^2}\,dx$ berechnet?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a2A]]' }
+        - { id: B, text: '[[o.a2B]]' }
+        - { id: C, text: '[[o.a2C]]' }
+        - { id: D, text: '[[o.a2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Formel für die Bogenlänge: $\int \sqrt{1 + f''(x)^2}\,dx$'
+    solution: |-
+      [[o.a2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: a3
+    label: a3
+    competences:
+      - A3 3.4
+    prompt: |-
+      Die Funktion $f(x) = -\cos\left(\frac{\pi}{[[o.p]]} \cdot x\right)$ kann auch als $f(x) = \sin\left(\frac{\pi}{[[o.p]]} \cdot x + c\right)$ geschrieben werden. Welcher Wert von $c$ ist richtig?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - '$\sin(u - \frac{\pi}{2}) = -\cos(u)$'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: b2
+    label: b2
+    competences:
+      - B-HTL 4.5
+      - A4 4.6
+    prompt: |-
+      Die Geschwindigkeit eines Elektroautos beim Beschleunigungstest ist $v(t) = [[o.vm]] \cdot (1 - e^{-[[o.k]] \cdot t})$ ($t$ in s, $v(t)$ in m/s). Wie groß ist der Inhalt der Fläche zwischen dem Graphen von $v$ und der Zeitachse im Intervall $[0;\ [[o.T]]]$, und was bedeutet er?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.b2A]]' }
+        - { id: B, text: '[[o.b2B]]' }
+        - { id: C, text: '[[o.b2C]]' }
+        - { id: D, text: '[[o.b2D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Integral der Geschwindigkeit'
+    solution: |-
+      [[o.b2A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Wintertermin 2022, Aufgabe 8 „Fahrzeugtests“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []

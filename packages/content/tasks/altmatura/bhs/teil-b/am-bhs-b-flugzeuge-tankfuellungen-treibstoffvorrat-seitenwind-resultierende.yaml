@@ -1,0 +1,647 @@
+# yaml-language-server: $schema=../../../../schema/task.schema.json
+id: am-bhs-b-flugzeuge-tankfuellungen-treibstoffvorrat-seitenwind-resultierende
+version: 1
+status: review
+title: 'Flugzeuge: Anzahl der Tankfüllungen aus einem Treibstoffvorrat und resultierende Geschwindigkeit bei Seitenwind'
+format: BHS_TEIL_B
+schoolTypes:
+  - HTL
+schoolGrade: 12
+difficulty: 2
+estimatedMinutes: 12
+aids:
+  - FORMELSAMMLUNG
+  - TASCHENRECHNER
+technology: allowed
+tags:
+  - altmatura-2022-pt3
+  - teil b
+  - integral
+  - flaeche-zwischen-kurven
+  - volumen
+  - vektoren
+  - cosinussatz
+topics:
+  - Funktionen allgemein
+  - Winkelfunktionen
+  - Allgemeines Dreieck
+  - Vektoren
+  - Integralrechnung
+parameters:
+  o:
+    pick:
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '4',
+          'Vv': '210.000',
+          'a3A': '355-mal (ein Tank fasst rund 295 L)',
+          'a3B': '356-mal (ein Tank fasst rund 295 L)',
+          'a3C': '551-mal (ein Tank fasst rund 190 L)',
+          'a3D': '177-mal (ein Tank fasst rund 591 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '5',
+          'Vv': '180.000',
+          'a3A': '287-mal (ein Tank fasst rund 313 L)',
+          'a3B': '450-mal (ein Tank fasst rund 200 L)',
+          'a3C': '575-mal (ein Tank fasst rund 313 L)',
+          'a3D': '288-mal (ein Tank fasst rund 313 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '4{,}5',
+          'Vv': '180.000',
+          'a3A': '319-mal (ein Tank fasst rund 282 L)',
+          'a3B': '639-mal (ein Tank fasst rund 282 L)',
+          'a3C': '500-mal (ein Tank fasst rund 180 L)',
+          'a3D': '159-mal (ein Tank fasst rund 563 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '4',
+          'Vv': '150.000',
+          'a3A': '253-mal (ein Tank fasst rund 295 L)',
+          'a3B': '126-mal (ein Tank fasst rund 591 L)',
+          'a3C': '507-mal (ein Tank fasst rund 295 L)',
+          'a3D': '394-mal (ein Tank fasst rund 190 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '5',
+          'Vv': '150.000',
+          'a3A': '203-mal (ein Tank fasst rund 369 L)',
+          'a3B': '204-mal (ein Tank fasst rund 369 L)',
+          'a3C': '406-mal (ein Tank fasst rund 369 L)',
+          'a3D': '101-mal (ein Tank fasst rund 739 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '4',
+          'Vv': '210.000',
+          'a3A': '448-mal (ein Tank fasst rund 234 L)',
+          'a3B': '224-mal (ein Tank fasst rund 468 L)',
+          'a3C': '896-mal (ein Tank fasst rund 234 L)',
+          'a3D': '715-mal (ein Tank fasst rund 147 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '4',
+          'Vv': '210.000',
+          'a3A': '398-mal (ein Tank fasst rund 263 L)',
+          'a3B': '797-mal (ein Tank fasst rund 263 L)',
+          'a3C': '611-mal (ein Tank fasst rund 172 L)',
+          'a3D': '199-mal (ein Tank fasst rund 527 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '5',
+          'Vv': '180.000',
+          'a3A': '273-mal (ein Tank fasst rund 329 L)',
+          'a3B': '136-mal (ein Tank fasst rund 658 L)',
+          'a3C': '546-mal (ein Tank fasst rund 329 L)',
+          'a3D': '419-mal (ein Tank fasst rund 215 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '4',
+          'Vv': '150.000',
+          'a3A': '284-mal (ein Tank fasst rund 263 L)',
+          'a3B': '569-mal (ein Tank fasst rund 263 L)',
+          'a3C': '285-mal (ein Tank fasst rund 263 L)',
+          'a3D': '142-mal (ein Tank fasst rund 527 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '4{,}5',
+          'Vv': '150.000',
+          'a3A': '225-mal (ein Tank fasst rund 332 L)',
+          'a3B': '350-mal (ein Tank fasst rund 214 L)',
+          'a3C': '226-mal (ein Tank fasst rund 332 L)',
+          'a3D': '451-mal (ein Tank fasst rund 332 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '4{,}5',
+          'Vv': '150.000',
+          'a3A': '231-mal (ein Tank fasst rund 324 L)',
+          'a3B': '115-mal (ein Tank fasst rund 648 L)',
+          'a3C': '462-mal (ein Tank fasst rund 324 L)',
+          'a3D': '232-mal (ein Tank fasst rund 324 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '4{,}5',
+          'Vv': '210.000',
+          'a3A': '354-mal (ein Tank fasst rund 296 L)',
+          'a3B': '543-mal (ein Tank fasst rund 193 L)',
+          'a3C': '177-mal (ein Tank fasst rund 592 L)',
+          'a3D': '709-mal (ein Tank fasst rund 296 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '4{,}5',
+          'Vv': '180.000',
+          'a3A': '303-mal (ein Tank fasst rund 296 L)',
+          'a3B': '304-mal (ein Tank fasst rund 296 L)',
+          'a3C': '151-mal (ein Tank fasst rund 592 L)',
+          'a3D': '466-mal (ein Tank fasst rund 193 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '4',
+          'Vv': '180.000',
+          'a3A': '359-mal (ein Tank fasst rund 250 L)',
+          'a3B': '360-mal (ein Tank fasst rund 250 L)',
+          'a3C': '179-mal (ein Tank fasst rund 501 L)',
+          'a3D': '719-mal (ein Tank fasst rund 250 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '4{,}5',
+          'Vv': '180.000',
+          'a3A': '277-mal (ein Tank fasst rund 324 L)',
+          'a3B': '278-mal (ein Tank fasst rund 324 L)',
+          'a3C': '555-mal (ein Tank fasst rund 324 L)',
+          'a3D': '138-mal (ein Tank fasst rund 648 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '4',
+          'Vv': '150.000',
+          'a3A': '299-mal (ein Tank fasst rund 250 L)',
+          'a3B': '469-mal (ein Tank fasst rund 160 L)',
+          'a3C': '149-mal (ein Tank fasst rund 501 L)',
+          'a3D': '300-mal (ein Tank fasst rund 250 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '4',
+          'Vv': '180.000',
+          'a3A': '312-mal (ein Tank fasst rund 288 L)',
+          'a3B': '624-mal (ein Tank fasst rund 288 L)',
+          'a3C': '313-mal (ein Tank fasst rund 288 L)',
+          'a3D': '156-mal (ein Tank fasst rund 576 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '4',
+          'Vv': '210.000',
+          'a3A': '419-mal (ein Tank fasst rund 250 L)',
+          'a3B': '420-mal (ein Tank fasst rund 250 L)',
+          'a3C': '209-mal (ein Tank fasst rund 501 L)',
+          'a3D': '656-mal (ein Tank fasst rund 160 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '5',
+          'Vv': '210.000',
+          'a3A': '358-mal (ein Tank fasst rund 293 L)',
+          'a3B': '572-mal (ein Tank fasst rund 183 L)',
+          'a3C': '359-mal (ein Tank fasst rund 293 L)',
+          'a3D': '179-mal (ein Tank fasst rund 586 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '5',
+          'Vv': '150.000',
+          'a3A': '208-mal (ein Tank fasst rund 360 L)',
+          'a3B': '209-mal (ein Tank fasst rund 360 L)',
+          'a3C': '316-mal (ein Tank fasst rund 237 L)',
+          'a3D': '104-mal (ein Tank fasst rund 720 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '5',
+          'Vv': '180.000',
+          'a3A': '243-mal (ein Tank fasst rund 369 L)',
+          'a3B': '378-mal (ein Tank fasst rund 238 L)',
+          'a3C': '244-mal (ein Tank fasst rund 369 L)',
+          'a3D': '487-mal (ein Tank fasst rund 369 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '4{,}5',
+          'Vv': '210.000',
+          'a3A': '398-mal (ein Tank fasst rund 263 L)',
+          'a3B': '636-mal (ein Tank fasst rund 165 L)',
+          'a3C': '399-mal (ein Tank fasst rund 263 L)',
+          'a3D': '199-mal (ein Tank fasst rund 527 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '5',
+          'Vv': '180.000',
+          'a3A': '307-mal (ein Tank fasst rund 293 L)',
+          'a3B': '153-mal (ein Tank fasst rund 586 L)',
+          'a3C': '490-mal (ein Tank fasst rund 183 L)',
+          'a3D': '308-mal (ein Tank fasst rund 293 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '4{,}5',
+          'Vv': '150.000',
+          'a3A': '266-mal (ein Tank fasst rund 282 L)',
+          'a3B': '416-mal (ein Tank fasst rund 180 L)',
+          'a3C': '532-mal (ein Tank fasst rund 282 L)',
+          'a3D': '267-mal (ein Tank fasst rund 282 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '4',
+          'Vv': '180.000',
+          'a3A': '304-mal (ein Tank fasst rund 295 L)',
+          'a3B': '609-mal (ein Tank fasst rund 295 L)',
+          'a3C': '305-mal (ein Tank fasst rund 295 L)',
+          'a3D': '152-mal (ein Tank fasst rund 591 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '5',
+          'Vv': '150.000',
+          'a3A': '227-mal (ein Tank fasst rund 329 L)',
+          'a3B': '113-mal (ein Tank fasst rund 658 L)',
+          'a3C': '349-mal (ein Tank fasst rund 215 L)',
+          'a3D': '228-mal (ein Tank fasst rund 329 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '5',
+          'Vv': '210.000',
+          'a3A': '291-mal (ein Tank fasst rund 360 L)',
+          'a3B': '292-mal (ein Tank fasst rund 360 L)',
+          'a3C': '443-mal (ein Tank fasst rund 237 L)',
+          'a3D': '145-mal (ein Tank fasst rund 720 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '4{,}5',
+          'Vv': '210.000',
+          'a3A': '315-mal (ein Tank fasst rund 332 L)',
+          'a3B': '157-mal (ein Tank fasst rund 665 L)',
+          'a3C': '631-mal (ein Tank fasst rund 332 L)',
+          'a3D': '490-mal (ein Tank fasst rund 214 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '5',
+          'Vv': '210.000',
+          'a3A': '284-mal (ein Tank fasst rund 369 L)',
+          'a3B': '285-mal (ein Tank fasst rund 369 L)',
+          'a3C': '441-mal (ein Tank fasst rund 238 L)',
+          'a3D': '142-mal (ein Tank fasst rund 739 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '4{,}5',
+          'Vv': '210.000',
+          'a3A': '372-mal (ein Tank fasst rund 282 L)',
+          'a3B': '186-mal (ein Tank fasst rund 563 L)',
+          'a3C': '373-mal (ein Tank fasst rund 282 L)',
+          'a3D': '583-mal (ein Tank fasst rund 180 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}6',
+          'L': '4{,}5',
+          'Vv': '150.000',
+          'a3A': '253-mal (ein Tank fasst rund 296 L)',
+          'a3B': '126-mal (ein Tank fasst rund 592 L)',
+          'a3C': '506-mal (ein Tank fasst rund 296 L)',
+          'a3D': '254-mal (ein Tank fasst rund 296 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}1',
+          'x2': '0{,}7',
+          'L': '4{,}5',
+          'Vv': '180.000',
+          'a3A': '270-mal (ein Tank fasst rund 332 L)',
+          'a3B': '420-mal (ein Tank fasst rund 214 L)',
+          'a3C': '271-mal (ein Tank fasst rund 332 L)',
+          'a3D': '135-mal (ein Tank fasst rund 665 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '5',
+          'Vv': '180.000',
+          'a3A': '249-mal (ein Tank fasst rund 360 L)',
+          'a3B': '250-mal (ein Tank fasst rund 360 L)',
+          'a3C': '124-mal (ein Tank fasst rund 720 L)',
+          'a3D': '379-mal (ein Tank fasst rund 237 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}15',
+          'x2': '0{,}65',
+          'L': '5',
+          'Vv': '150.000',
+          'a3A': '239-mal (ein Tank fasst rund 313 L)',
+          'a3B': '375-mal (ein Tank fasst rund 200 L)',
+          'a3C': '119-mal (ein Tank fasst rund 626 L)',
+          'a3D': '479-mal (ein Tank fasst rund 313 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '4{,}5',
+          'Vv': '150.000',
+          'a3A': '284-mal (ein Tank fasst rund 263 L)',
+          'a3B': '142-mal (ein Tank fasst rund 527 L)',
+          'a3C': '454-mal (ein Tank fasst rund 165 L)',
+          'a3D': '569-mal (ein Tank fasst rund 263 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '4',
+          'Vv': '150.000',
+          'a3A': '260-mal (ein Tank fasst rund 288 L)',
+          'a3B': '520-mal (ein Tank fasst rund 288 L)',
+          'a3C': '130-mal (ein Tank fasst rund 576 L)',
+          'a3D': '395-mal (ein Tank fasst rund 190 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '4',
+          'Vv': '180.000',
+          'a3A': '384-mal (ein Tank fasst rund 234 L)',
+          'a3B': '768-mal (ein Tank fasst rund 234 L)',
+          'a3C': '385-mal (ein Tank fasst rund 234 L)',
+          'a3D': '192-mal (ein Tank fasst rund 468 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '4{,}5',
+          'Vv': '180.000',
+          'a3A': '341-mal (ein Tank fasst rund 263 L)',
+          'a3B': '545-mal (ein Tank fasst rund 165 L)',
+          'a3C': '683-mal (ein Tank fasst rund 263 L)',
+          'a3D': '170-mal (ein Tank fasst rund 527 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}05',
+          'x2': '0{,}6',
+          'L': '4',
+          'Vv': '210.000',
+          'a3A': '364-mal (ein Tank fasst rund 288 L)',
+          'a3B': '553-mal (ein Tank fasst rund 190 L)',
+          'a3C': '182-mal (ein Tank fasst rund 576 L)',
+          'a3D': '728-mal (ein Tank fasst rund 288 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 }$",
+          'c1C': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1D': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+        }
+      - {
+          'x1': '0{,}2',
+          'x2': '0{,}7',
+          'L': '4',
+          'Vv': '150.000',
+          'a3A': '320-mal (ein Tank fasst rund 234 L)',
+          'a3B': '321-mal (ein Tank fasst rund 234 L)',
+          'a3C': '640-mal (ein Tank fasst rund 234 L)',
+          'a3D': '160-mal (ein Tank fasst rund 468 L)',
+          'c1A': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+          'c1B': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 + 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\sin(\\alpha)}$",
+          'c1C': "$v_{\\text{Res}} = v_E + v_{\\text{Wind}} \\cdot \\cos(\\alpha)$",
+          'c1D': "$v_{\\text{Res}} = \\sqrt{v_E^2 + v_{\\text{Wind}}^2 - 2 \\cdot v_E \\cdot v_{\\text{Wind}} \\cdot \\cos(\\alpha)}$",
+        }
+context: |-
+  Ein Kleinflugzeug hat in jedem der beiden Flügel einen gleich großen Tank.
+subtasks:
+  - id: a3
+    label: a3
+    competences:
+      - B-HTL 4.5
+      - A4 4.6
+    prompt: |-
+      Der Querschnitt eines Flügels wird oben durch $f_1(x) = \frac{50}{3} x^3 - 10 x^2 + \frac{28}{15} x$ ($0 \leq x \leq 0{,}2$) und $f_2(x) = \frac{2}{15}(1 - x)$ ($0{,}2 \leq x \leq 1$), unten durch $g(x) = 0{,}051 x^4 - 0{,}142 x^3 + 0{,}176 x^2 + 0{,}063 x - 0{,}148 \sqrt{x}$ begrenzt (in m). Der Tank reicht von $x_1 = [[o.x1]]$ bis $x_2 = [[o.x2]]$ und hat die Länge $L = [[o.L]]$ m. Wie oft könnte man mit [[o.Vv]] L Treibstoff beide Tanks vollständig befüllen?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.a3A]]' }
+        - { id: B, text: '[[o.a3B]]' }
+        - { id: C, text: '[[o.a3C]]' }
+        - { id: D, text: '[[o.a3D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Tankvolumen = Querschnittsfläche mal $L$; $1$ m³ = $1000$ L'
+    solution: |-
+      [[o.a3A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+  - id: c1
+    label: c1
+    competences:
+      - B-HTL 2.1
+      - A2 2.11
+    prompt: |-
+      Die Eigengeschwindigkeit $\vec{v}_E$ und die Windgeschwindigkeit $\vec{v}_{\text{Wind}}$ schließen den Winkel $\alpha$ ein; $\vec{v}_{\text{Res}} = \vec{v}_E + \vec{v}_{\text{Wind}}$ ist die Diagonale des Parallelogramms. Welche Formel gilt für $v_{\text{Res}} = |\vec{v}_{\text{Res}}|$?
+    response:
+      kind: multiple_choice
+      select: 1
+      options:
+        - { id: A, text: '[[o.c1A]]' }
+        - { id: B, text: '[[o.c1B]]' }
+        - { id: C, text: '[[o.c1C]]' }
+        - { id: D, text: '[[o.c1D]]' }
+      correct: [A]
+    points: 1
+    hints:
+      - 'Im Dreieck liegt $v_{\text{Res}}$ der Winkel $180° - \alpha$ gegenüber.'
+    solution: |-
+      [[o.c1A]]
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+license:
+  source: altmatura
+  license: Amtliches Werk (§ 7 UrhG)
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung BHS Angewandte Mathematik (HTL), Wintertermin 2022, Aufgabe 6 „Flugzeuge“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  url: https://www.matura.gv.at/srdp/ueberblick
+authors:
+  - redaktion
+reviewers: []
