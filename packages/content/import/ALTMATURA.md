@@ -4,13 +4,13 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 435, übernommen 827
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 431, übernommen 831
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
-| BHS    | A    | 201    | 48         | 0        | 0            | 153   |
+| BHS    | A    | 201    | 52         | 0        | 0            | 149   |
 | BHS    | B    | 485    | 153        | 47       | 1            | 282   |
 
 ## BHS – Herbsttermin 2026
@@ -784,13 +784,13 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · HAK 6 · Kredit für einen Wohnungskauf
 - [x] Teil A · HTL 6 · Schadstoffausbreitung → `am-bhs-a-schadstoffausbreitung-mittelwert-median-streubereich`
 - [ ] Teil A · BAFEP 7 · Brettspiele
-- [ ] Teil A · HAK 7 · E-Reader
+- [x] Teil A · HAK 7 · E-Reader → `am-bhs-a-e-reader-exponentielle-darstellungen-verdopplung-logistisch`
 - [x] Teil A · HTL 7 · Kransteuerung → `am-bhs-a-kransteuerung-polynom-bedingungen-bremsweg-bremsverzoegerung`
 - [ ] Teil A · HTL 7 · Bakterienkultur
-- [ ] Teil A · BAFEP 8 · Füllstandmessung
-- [ ] Teil A · HAK 8 · Papierproduzent
+- [x] Teil A · BAFEP 8 · Füllstandmessung → `am-bhs-a-fuellstandmessung-zylinder-radius-fuellgraph`
+- [x] Teil A · HAK 8 · Papierproduzent → `am-bhs-a-papierproduzent-bogenelastizitaet-punktelastizitaet-gewinnmaximum`
 - [x] Teil A · HTL 8 · Rohrleitungen → `am-bhs-a-rohrleitungen-sinussatz-stumpfer-winkel-lineare-interpolation`
-- [ ] Teil A · HTL 8 · Thermistor
+- [x] Teil A · HTL 8 · Thermistor → `am-bhs-a-thermistor-monotonie-tangente-relativer-fehler`
 - [ ] Teil A · BAFEP 9 · Flächeninhalt eines Parallelogramms
 
 ## BHS – Haupttermin 2014
