@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 39, im-srdp-pool 376, offen 282, übernommen 956
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 39, im-srdp-pool 376, offen 279, übernommen 959
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 177        | 0        | 23           | 0     |
-| BHS    | B    | 485    | 153        | 47       | 1            | 282   |
+| BHS    | B    | 485    | 156        | 47       | 1            | 279   |
 
 ## BHS – Herbsttermin 2026
 
@@ -763,15 +763,15 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [x] Teil B · BAFEP 6 · Segeln → `am-bhs-b-segeln-cosinussatz-skalarprodukt-vortriebskraft`
 - [x] Teil B · HAK 6 · Leihwagen → `am-bhs-b-leihwagen-vierfeldertafel-normalverteilung`
 - [x] Teil B · HTL 6 · Stromversorgung einer Baustelle → `am-bhs-b-stromleitung-parabel-seilkraft`
-- [ ] Teil B · HTL 6 · Riesenräder
+- [x] Teil B · HTL 6 · Riesenräder → `am-bhs-b-riesenrad-hoehe-zeitdauer-gondelgeschwindigkeit-phase`
 - [x] Teil B · BAFEP 7 · Schwangerschaft → `am-bhs-b-schwangerschaft-regression-logistisches-wachstum`
 - [x] Teil B · HAK 7 · Kosten → `am-bhs-b-kosten-kubisch-betriebsoptimum-kostenkehre`
 - [x] Teil B · HTL 7 · Länge eines Werkstücks → `am-bhs-b-werkstueck-laenge-ausschuss`
-- [ ] Teil B · BAFEP 8 · Minigolf
+- [x] Teil B · BAFEP 8 · Minigolf → `am-bhs-b-minigolf-bahn-polynom-dritten-grades-weg-normalverteilung`
 - [x] Teil B · HAK 8 · Produktionserweiterung → `am-bhs-b-produktionserweiterung-tilgungsplan-nachfrage`
 - [x] Teil B · HTL 8 · Wassergefäße → `am-bhs-b-wassergefaesse-potenzfunktion`
 - [g] Teil B · HTL 8 · Periodische Spannungen (Gleichanteil und Fourier-Koeffizienten am Graphen, Lösungsanteile kennzeichnen)
-- [ ] Teil B · HTL 9 · Förderband
+- [x] Teil B · HTL 9 · Förderband → `am-bhs-b-foerderband-sinussatz-stumpfer-winkel-schuettkegel`
 
 ## BHS – Haupttermin 2015
 
