@@ -4,11 +4,11 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 4, im-srdp-pool 259, offen 945, übernommen 504
+**Gesamt:** 1753 Einträge – dublette 41, grafikgebunden 4, im-srdp-pool 266, offen 921, übernommen 521
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
-| AHS    | 1    | 912    | 246        | 0        | 233          | 432   |
+| AHS    | 1    | 912    | 263        | 0        | 240          | 408   |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
 | BHS    | B    | 485    | 129        | 41       | 1            | 312   |
@@ -1426,30 +1426,30 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 
 ## AHS – Wintertermin 2019
 
-- [ ] Teil 1 · T1 1 · Äquivalente Gleichungen
-- [ ] Teil 1 · T1 2 · Verkehrsunfallstatistik
-- [ ] Teil 1 · T1 3 · Löwenrudel
-- [ ] Teil 1 · T1 4 · Quadratische Gleichung
-- [ ] Teil 1 · T1 5 · Parallele Gerade durch einen Punkt
-- [ ] Teil 1 · T1 6 · Räumliches Sehen
-- [ ] Teil 1 · T1 7 · Gewinnfunktion
-- [ ] Teil 1 · T1 8 · Funktionale Zusammenhänge
-- [ ] Teil 1 · T1 9 · Graph zeichnen
-- [ ] Teil 1 · T1 10 · Bruttogehalt und Nettogehalt
-- [ ] Teil 1 · T1 11 · Verzinsung
-- [ ] Teil 1 · T1 12 · Sinusfunktion
-- [ ] Teil 1 · T1 13 · Differenzenquotient und Differenzialquotient
-- [ ] Teil 1 · T1 14 · Bewegung
-- [ ] Teil 1 · T1 15 · Konzentration eines Arzneistoffs
-- [ ] Teil 1 · T1 16 · Graphen von Ableitungsfunktionen
-- [ ] Teil 1 · T1 17 · Eigenschaften einer Polynomfunktion
-- [ ] Teil 1 · T1 18 · Bestimmte Integrale
-- [ ] Teil 1 · T1 19 · Histogramm
-- [ ] Teil 1 · T1 20 · Statistische Kennzahlen
-- [ ] Teil 1 · T1 21 · Grippe in Österreich
-- [ ] Teil 1 · T1 22 · Basketball
-- [ ] Teil 1 · T1 23 · Drei Würfe mit einem Kegel
-- [ ] Teil 1 · T1 24 · Frühstück
+- [x] Teil 1 · T1 1 · Äquivalente Gleichungen → `am-ahs1-aequivalente-gleichungen-umformungen`
+- [x] Teil 1 · T1 2 · Verkehrsunfallstatistik → `am-ahs1-gesamtanzahl-aus-prozentanteilen-term`
+- [x] Teil 1 · T1 3 · Löwenrudel → `am-ahs1-gleichungssystem-rudel-aussagen-deuten`
+- [x] Teil 1 · T1 4 · Quadratische Gleichung → `am-ahs1-quadratische-gleichung-loesungsfaelle-parameter-zuordnen`
+- [x] Teil 1 · T1 5 · Parallele Gerade durch einen Punkt → `am-ahs1-parallele-gerade-parameterdarstellung-punkt`
+- [x] Teil 1 · T1 6 · Räumliches Sehen → `am-ahs1-gleichschenkeliges-dreieck-schenkel-aus-basis-winkel`
+- [s] Teil 1 · T1 7 · Gewinnfunktion (srdp-fa-gewinnfunktion-aus-kosten-und-erloes)
+- [x] Teil 1 · T1 8 · Funktionale Zusammenhänge → `am-ahs1-formel-mehrere-variablen-funktionstyp`
+- [x] Teil 1 · T1 9 · Graph zeichnen → `am-ahs1-lineare-funktion-aus-steigung-und-punkt`
+- [x] Teil 1 · T1 10 · Bruttogehalt und Nettogehalt → `am-ahs1-tabelle-kein-linearer-zusammenhang-begruenden`
+- [s] Teil 1 · T1 11 · Verzinsung (srdp-fa-verdopplungszeit-prozent)
+- [s] Teil 1 · T1 12 · Sinusfunktion (srdp-fa-sinusfunktion-parameter-aus-nullstellen)
+- [x] Teil 1 · T1 13 · Differenzenquotient und Differenzialquotient → `am-ahs1-quadratische-funktion-differenzenquotient-vergleich`
+- [x] Teil 1 · T1 14 · Bewegung → `am-ahs1-ableitung-geschwindigkeit-weg-deuten-einheit`
+- [x] Teil 1 · T1 15 · Konzentration eines Arzneistoffs → `am-ahs1-differenzengleichung-parameter-im-kontext-deuten`
+- [s] Teil 1 · T1 16 · Graphen von Ableitungsfunktionen (srdp-an-ableitungsfunktionen-zuordnen-potenz-ln-exp)
+- [s] Teil 1 · T1 17 · Eigenschaften einer Polynomfunktion (srdp-an-polynomfunktion-bedingung-und-folgerung)
+- [s] Teil 1 · T1 18 · Bestimmte Integrale (srdp-an-bestimmte-integrale-flaechen)
+- [x] Teil 1 · T1 19 · Histogramm → `am-ahs1-histogramm-saeulenhoehe-flaeche-relativer-anteil`
+- [x] Teil 1 · T1 20 · Statistische Kennzahlen → `am-ahs1-kennzahlen-neuer-extremwert-veraenderung`
+- [x] Teil 1 · T1 21 · Grippe in Österreich → `am-ahs1-relative-haeufigkeit-restgruppe-wahrscheinlichkeit`
+- [x] Teil 1 · T1 22 · Basketball → `am-ahs1-zwei-unabhaengige-wuerfe-genau-einer`
+- [s] Teil 1 · T1 23 · Drei Würfe mit einem Kegel (srdp-ws-kegel-wahrscheinlichkeitsverteilung-ergaenzen)
+- [x] Teil 1 · T1 24 · Frühstück → `am-ahs1-konfidenzintervall-95-prozent-aus-stichprobe`
 - [x] Teil 2 · T1 25 · Einsatz von Antibiotika → `am-ahs2-einsatz-von-antibiotika`
 - [x] Teil 2 · T1 26 · Tennis → `am-ahs2-tennis`
 - [s] Teil 2 · T1 27 · Aufzugsfahrt (Aufzugsfahrt: a, b nur mit Abbildung; c in srdp-bhs-a-aufzug-beschleunigung-ruck-flaechen)
