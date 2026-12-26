@@ -4,14 +4,14 @@ Erzeugt mit `python3 import/altmatura/track.py` aus `import/altmatura/inventory.
 Status: übernommen (eigene Aufgabe), dublette (Inhalt schon durch eine andere Aufgabe abgedeckt –
 Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorhanden), offen.
 
-**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 497, übernommen 765
+**Gesamt:** 1753 Einträge – dublette 100, grafikgebunden 38, im-srdp-pool 353, offen 491, übernommen 771
 
 | Matura | Teil | gesamt | übernommen | dublette | im SRDP-Pool | offen |
 | ------ | ---- | ------ | ---------- | -------- | ------------ | ----- |
 | AHS    | 1    | 912    | 497        | 53       | 327          | 0     |
 | AHS    | 2    | 155    | 129        | 0        | 25           | 0     |
 | BHS    | A    | 201    | 0          | 0        | 0            | 201   |
-| BHS    | B    | 485    | 139        | 47       | 1            | 296   |
+| BHS    | B    | 485    | 145        | 47       | 1            | 290   |
 
 ## BHS – Herbsttermin 2026
 
@@ -361,7 +361,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Holzfeuchte und Holztrocknung
 - [ ] Teil A · BAFEP 6/HAK 6/HUM 6/HTL 6 · Bordcomputer
 - [ ] Teil B · BAFEP 7 · Grundstücke
-- [ ] Teil B · HAK 7 · Puddingmischungen
+- [x] Teil B · HAK 7 · Puddingmischungen → `am-bhs-b-puddingmischungen-gozinto-bedarf-gesamtbedarfsvektor`
 - [ ] Teil B · HUM 7 · Waldführungen
 - [x] Teil B · HTL 7 · Tunnelvortrieb → `am-bhs-b-tunnelvortrieb-dreieck-kegel-stichprobe`
 - [ ] Teil B · BAFEP 8 · Kino
@@ -414,7 +414,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 7 · Wohnanlage
 - [x] Teil B · HTL 7 · Zirbenkugel-Wassergefäße → `am-bhs-b-zirbenkugel-gefaess-volumen`
 - [ ] Teil B · HTL 7 · Kondensator
-- [ ] Teil B · BAFEP 8 · Würfelspaß
+- [x] Teil B · BAFEP 8 · Würfelspaß → `am-bhs-b-wuerfelspass-laplace-binomial-erwartungswert-mengen`
 - [=] Teil B · HAK 8 · Scharniere → `am-bhs-b-scharniere-grenzkosten-gewinn`
 - [x] Teil B · HUM 8 · Scharniere → `am-bhs-b-scharniere-grenzkosten-gewinn`
 - [ ] Teil B · HTL 8 · Grünbrücken
@@ -548,7 +548,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [=] Teil B · HAK 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
 - [=] Teil B · HUM 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
 - [x] Teil B · HTL 7 · Werbung → `am-bhs-b-werbung-geruecht-logistisch`
-- [ ] Teil B · BAFEP 8 · Puppenrutsche
+- [x] Teil B · BAFEP 8 · Puppenrutsche → `am-bhs-b-puppenrutsche-polynom-3-grades-wendestelle`
 - [=] Teil B · HAK 8 · Ansparplan → `am-bhs-b-ansparplan-stufenzins-rente`
 - [x] Teil B · HUM 8 · Ansparplan → `am-bhs-b-ansparplan-stufenzins-rente`
 - [x] Teil B · HTL 8 · Flugbahn und Bewegungsgleichung → `am-bhs-b-flugbahn-abschusswinkel-ausrollen`
@@ -595,7 +595,7 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil B · HUM 7 · Smartphones
 - [x] Teil B · HTL 7 · Abrissbirnen → `am-bhs-b-abrissbirnen-kugel-rotationsvolumen`
 - [ ] Teil B · HTL 7 · Wings for Life World Run
-- [ ] Teil B · BAFEP 8 · Höhe der Wolkenuntergrenze
+- [x] Teil B · BAFEP 8 · Höhe der Wolkenuntergrenze → `am-bhs-b-wolkenuntergrenze-tangens-zehnerpotenzen-sinussatz`
 - [=] Teil B · HAK 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
 - [x] Teil B · HUM 8 · Rohrproduktion → `am-bhs-b-rohrproduktion-kosten-erloes-preis`
 - [x] Teil B · HTL 8 · Sternbild Großer Wagen → `am-bhs-b-sternbild-koordinaten-vektoren`
@@ -614,11 +614,11 @@ Rerollen ersetzt Fast-Duplikate), im-srdp-pool (schon über den SRDP-Import vorh
 - [ ] Teil A · BAFEP 3/HAK 3/HUM 3/HTL 3 · Bevölkerungsentwicklung
 - [ ] Teil A · BAFEP 4/HAK 4/HUM 4/HTL 4 · Fußball
 - [ ] Teil A · BAFEP 5/HAK 5/HUM 5/HTL 5 · Der Genfer See
-- [ ] Teil B · BAFEP 6 · Fundamentale Wechselwirkungen
+- [x] Teil B · BAFEP 6 · Fundamentale Wechselwirkungen → `am-bhs-b-wechselwirkungen-abhaengigkeiten-zehnerpotenzen-kraftvektoren`
 - [=] Teil B · HAK 6 · Lackproduktion → `am-bhs-b-lackproduktion-kostenkehre-regression`
 - [x] Teil B · HUM 6 · Lackproduktion → `am-bhs-b-lackproduktion-kostenkehre-regression`
 - [x] Teil B · HTL 6 · Widerstandstemperatursensoren → `am-bhs-b-widerstandssensoren-fehler-streubereich`
-- [ ] Teil B · BAFEP 7 · Baumkronenpfad
+- [x] Teil B · BAFEP 7 · Baumkronenpfad → `am-bhs-b-baumkronenpfad-gefaelle-einhuellende-polynom-4-grades`
 - [x] Teil B · HAK 7 · Epidemie → `am-bhs-b-epidemie-verdopplung-logistisch`
 - [ ] Teil B · HUM 7 · Epidemie
 - [ ] Teil B · HTL 7 · Federpendel
