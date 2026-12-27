@@ -1,0 +1,54 @@
+id: am-bhs-a-riesenpizza-flaeche-skalierung-preisminimum-normalverteilung
+subtasks:
+  b1:
+    hints:
+      - |-
+        $A = \frac{\pi}{4} d^2$.
+      - |-
+        Wird $d$ mit dem Faktor $k$ multipliziert, so wird $d^2$ mit $k^2$ multipliziert.
+      - |-
+        Der Durchmesser wird [[o.ktxt]] – welcher Faktor $k$ ist das?
+    solution: |-
+      **Begründung:** $A(k \cdot d) = \frac{\pi}{4} (k d)^2 = k^2 \cdot \frac{\pi}{4} d^2 = k^2 \cdot A(d)$. Der Durchmesser wird [[o.ktxt]], also wird der Flächeninhalt mit dem Quadrat dieses Faktors multipliziert.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Annehmen, dass sich die Fläche im gleichen Verhältnis wie der Durchmesser ändert.
+  c1:
+    hints:
+      - |-
+        $P$ ist eine nach oben offene Parabel – das Minimum liegt im Scheitel.
+      - |-
+        $P'(d) = 2 \cdot [[o.p]] \cdot d - [[o.q]] = 0$.
+      - |-
+        Gesamtpreis = Preis pro Fläche · Fläche $= P(d) \cdot \frac{\pi}{4} d^2$.
+    solution: |-
+      **1. Minimum:** $P'(d) = 0$ ⇒ $d = \frac{[[o.q]]}{2 \cdot [[o.p]]} = [[num(min(30, max(8, val(o.q) / (2 * val(o.p)))), 1)]]$ Inch.
+
+      **2. Preis pro Fläche:** $P([[num(min(30, max(8, val(o.q) / (2 * val(o.p)))), 1)]]) \approx [[num(val(o.p) * min(30, max(8, val(o.q) / (2 * val(o.p))))^2 - val(o.q) * min(30, max(8, val(o.q) / (2 * val(o.p)))) + val(o.r), 4)]]$ Dollar/Inch².
+
+      **3. Pizzapreis:** $P(d) \cdot \frac{\pi}{4} d^2 \approx [[num((val(o.p) * min(30, max(8, val(o.q) / (2 * val(o.p))))^2 - val(o.q) * min(30, max(8, val(o.q) / (2 * val(o.p)))) + val(o.r)) * pi / 4 * min(30, max(8, val(o.q) / (2 * val(o.p))))^2, 2)]]$ Dollar.
+
+      **Mit GeoGebra:** `P(d) = Wenn(8 <= d <= 30, [[dot(val(o.p))]] d^2 - [[dot(val(o.q))]] d + [[dot(val(o.r))]])`, `Extremum(P)`, dann `P(x(A)) * π/4 * x(A)^2`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Preis pro Quadrat-Inch als Pizzapreis angeben.
+  d1:
+    hints:
+      - |-
+        $X \sim N([[o.mu]]; [[o.sg]])$.
+      - |-
+        „Mindestens“: $P(X \geq x) = 1 - P(X \leq x)$.
+      - |-
+        $z = \frac{x - \mu}{\sigma}$.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[num(val(o.x), 1)]] - [[o.mu]]}{[[o.sg]]} = [[num((val(o.x) - o.mu) / val(o.sg), 2)]]$.
+
+      **2. Wahrscheinlichkeit:** $P(X \geq [[num(val(o.x), 1)]]) = 1 - \Phi([[num((val(o.x) - o.mu) / val(o.sg), 2)]])$.
+
+      **Mit GeoGebra:** `1 - Normal([[o.mu]], [[dot(val(o.sg))]], [[dot(val(o.x))]], true)` bzw. im Wahrscheinlichkeitsrechner „Normal“ mit $P(X \geq [[dot(val(o.x))]])$.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $P(X \leq x)$ statt $P(X \geq x)$ angeben.

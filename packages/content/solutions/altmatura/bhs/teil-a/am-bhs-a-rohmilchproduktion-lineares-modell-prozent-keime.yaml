@@ -1,0 +1,48 @@
+id: am-bhs-a-rohmilchproduktion-lineares-modell-prozent-keime
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstante absolute Zunahme ⇒ lineare Funktion $f(t) = k t + d$.
+      - |-
+        $d = f(0)$ = Produktion im Jahr [[o.y0]]; $k = \frac{\text{Zunahme}}{[[o.y1 - o.y0]] \text{ Jahre}}$.
+      - |-
+        Für [[o.Y]] ist $t = [[o.Y - o.y0]]$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.m1), 3)]] - [[num(val(o.m0), 3)]]}{[[o.y1 - o.y0]]} \approx [[num((val(o.m1) - val(o.m0)) / (o.y1 - o.y0), 4)]]$ Mio. t pro Jahr.
+
+      **2. Funktion:** $f(t) = [[num((val(o.m1) - val(o.m0)) / (o.y1 - o.y0), 4)]] \cdot t + [[num(val(o.m0), 3)]]$.
+
+      **3. Prognose:** $f([[o.Y - o.y0]]) \approx [[num((val(o.m1) - val(o.m0)) / (o.y1 - o.y0) * (o.Y - o.y0) + val(o.m0), 3)]]$ Mio. t.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Gesamtzunahme statt der jährlichen Zunahme als Steigung verwenden oder $t$ als Jahreszahl einsetzen.
+  b1:
+    hints:
+      - |-
+        Bezugswert („höher als …“) ist der Wert von [[o.c2]].
+      - |-
+        $\frac{A - B}{B}$.
+      - |-
+        Ergebnis mal 100 %.
+    solution: |-
+      **Rechnung:** $\frac{[[num(val(o.A), 0)]] - [[num(val(o.B), 0)]]}{[[num(val(o.B), 0)]]} \approx [[num((val(o.A) - val(o.B)) / val(o.B), 4)]]$, also um rund $[[num(100 * (val(o.A) - val(o.B)) / val(o.B), 1)]]\,\%$ höher.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch den größeren Wert dividieren (das ergibt, um wie viel Prozent der kleinere Wert niedriger ist).
+  c1:
+    hints:
+      - |-
+        Welche Art von Wachstum beschreibt $N(t) = [[o.Km]] + [[o.c]] t$?
+      - |-
+        Verdopplung in gleichen Zeitabständen bedeutet einen konstanten **Faktor**.
+      - |-
+        Linear: konstante **Zunahme** pro Minute.
+    solution: |-
+      **Begründung:** $N$ wächst linear (pro Minute um [[o.c]] Keime). Das Verdopplungsmodell ist exponentiell: $N(t) = [[o.Km]] \cdot 2^{t / [[o.d]]}$. Beim linearen Modell würde die Zeit bis zur nächsten Verdopplung immer länger.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Nur prüfen, ob sich die Anzahl nach [[o.d]] Minuten einmal verdoppelt hat – entscheidend ist die gleichbleibende Verdopplungszeit.

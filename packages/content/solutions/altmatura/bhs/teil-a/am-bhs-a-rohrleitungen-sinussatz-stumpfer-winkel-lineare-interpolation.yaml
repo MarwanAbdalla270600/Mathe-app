@@ -1,0 +1,38 @@
+id: am-bhs-a-rohrleitungen-sinussatz-stumpfer-winkel-lineare-interpolation
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gegeben sind zwei Seiten und ein Winkel, der nicht eingeschlossen ist: Sinussatz.
+      - |-
+        $\sin(\beta) = \frac{[[o.b]] \cdot \sin([[o.g]]°)}{[[o.c]]}$; $\beta$ stumpf ⇒ $\beta = 180° - \arcsin(\dots)$.
+      - |-
+        $\alpha = 180° - \beta - \gamma$, danach $\overline{BC}$ wieder mit dem Sinussatz.
+    solution: |-
+      **1. Winkel β:** $\sin(\beta) = \frac{[[o.b]] \sin([[o.g]]°)}{[[o.c]]} \approx [[num(o.b * sind(o.g) / o.c, 4)]]$ ⇒ spitze Lösung $\approx [[num(asind(o.b * sind(o.g) / o.c), 2)]]°$, stumpf: $\beta \approx [[num(180 - asind(o.b * sind(o.g) / o.c), 2)]]°$.
+
+      **2. Winkel α:** $\alpha = 180° - \beta - [[o.g]]° \approx [[num(asind(o.b * sind(o.g) / o.c) - o.g, 2)]]°$.
+
+      **3. Seite:** $\overline{BC} = \frac{[[o.c]] \cdot \sin(\alpha)}{\sin([[o.g]]°)} \approx [[num(o.c * sind(asind(o.b * sind(o.g) / o.c) - o.g) / sind(o.g), 2)]]$ m.
+
+      **Mit GeoGebra:** `180 - asind([[o.b]] sind([[o.g]]) / [[o.c]])` liefert $\beta$ (in Grad).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die spitze Lösung des Arcussinus verwenden, obwohl $\beta$ stumpf ist.
+  c1:
+    hints:
+      - |-
+        Gerade durch $([[o.x1]] \mid p_1)$ und $([[o.x2]] \mid p_2)$.
+      - |-
+        $k = \frac{p_2 - p_1}{[[o.x2]] - [[o.x1]]}$ in bar/m.
+      - |-
+        $p([[o.x]]) = p_1 + k \cdot ([[o.x]] - [[o.x1]])$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.p2), 2)]] - [[num(val(o.p1), 2)]]}{[[o.x2 - o.x1]]} \approx [[num((val(o.p2) - val(o.p1)) / (o.x2 - o.x1), 4)]]$ bar/m – Druckänderung pro Meter Rohrlänge.
+
+      **2. Interpolation:** $p([[o.x]]) \approx [[num(val(o.p1), 2)]] + [[num((val(o.p2) - val(o.p1)) / (o.x2 - o.x1), 4)]] \cdot [[o.x - o.x1]] \approx [[num(val(o.p1) + (val(o.p2) - val(o.p1)) / (o.x2 - o.x1) * (o.x - o.x1), 3)]]$ bar.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Steigung als Druck am Rohranfang deuten oder $x$ statt $x - [[o.x1]]$ einsetzen.

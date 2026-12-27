@@ -1,0 +1,50 @@
+id: am-bhs-a-rollstuhlrampe-steigung-prozent-winkel-binomial
+subtasks:
+  a1:
+    hints:
+      - |-
+        Steigung in Prozent = $\tan(\alpha) \cdot 100\,\%$.
+      - |-
+        $\alpha = \arctan([[num(val(o.p) / 100, 3)]])$.
+      - |-
+        Zurückgelegt wird die schräge Strecke: $s = \frac{h}{\sin(\alpha)}$ mit $h$ in m.
+    solution: |-
+      **1. Winkel:** $\alpha = \arctan([[num(val(o.p) / 100, 3)]]) \approx [[num(atand(val(o.p) / 100), 2)]]°$.
+
+      **2. Strecke:** $s = \frac{[[num(o.h / 100, 2)]]}{\sin(\alpha)} \approx [[num(o.h / 100 / sind(atand(val(o.p) / 100)), 2)]]$ m.
+
+      **Mit GeoGebra:** `atand([[dot(val(o.p) / 100)]])` und `[[dot(o.h / 100)]] / sind(atand([[dot(val(o.p) / 100)]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die horizontale Länge $\frac{h}{\tan(\alpha)}$ statt der schrägen Strecke berechnen oder cm nicht in m umrechnen.
+  b1:
+    hints:
+      - |-
+        Welche Winkelfunktion verbindet vertikalen und horizontalen Abstand?
+      - |-
+        $\tan(\alpha) = \frac{\text{vertikal}}{\text{horizontal}}$.
+      - |-
+        Was passiert mit dem Quotienten, wenn Zähler und Nenner [[o.ftxt]] werden?
+    solution: |-
+      **Begründung:** $\tan(\alpha) = \frac{v}{h}$. Werden $v$ und $h$ beide [[o.ftxt]], kürzt sich der Faktor – der Quotient und damit $\alpha$ bleiben gleich (ähnliche Dreiecke).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Annehmen, der Winkel ändere sich mit den Längen mit.
+  c1:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; [[num(val(o.q) / 100, 3)]])$.
+      - |-
+        „Mehr als [[o.k]]“ heißt $X \geq [[o.k + 1]]$.
+      - |-
+        $P(X > [[o.k]]) = 1 - P(X \leq [[o.k]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[num(val(o.q) / 100, 3)]])$, $P(X > [[o.k]]) = 1 - P(X \leq [[o.k]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(val(o.q) / 100)]], [[o.k]], true)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k - 1]])$ rechnen – das wäre „mindestens [[o.k]]“.
