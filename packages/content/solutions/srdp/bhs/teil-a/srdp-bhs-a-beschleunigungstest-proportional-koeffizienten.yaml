@@ -1,0 +1,20 @@
+id: srdp-bhs-a-beschleunigungstest-proportional-koeffizienten
+subtasks:
+  a:
+    hints:
+      - |-
+        Direkt proportional: $v_1(t) = k t$ mit $k = \frac{[[o.vp]]}{[[o.tp]]}$.
+      - |-
+        Für $a$: $0{,}0003 \cdot [[o.v1]]^2 + [[o.v1]] b + c = [[o.a1]]$ und $0{,}0003 \cdot [[o.v2]]^2 + [[o.v2]] b + c = [[o.a2]]$.
+      - |-
+        Gleichungen subtrahieren ⇒ $b$, dann $c$.
+    solution: |-
+      **1. Proportionalität:** $k = \frac{[[o.vp]]}{[[o.tp]]} = [[num(o.vp / val(o.tp), 2)]]$ ⇒ $v_1(t) = [[num(o.vp / val(o.tp), 2)]] t$.
+
+      **2. Gleichungssystem:** $[[o.v1]] b + c = [[num(val(o.a1) - 0.0003 * o.v1^2, 2)]]$, $[[o.v2]] b + c = [[num(val(o.a2) - 0.0003 * o.v2^2, 2)]]$ ⇒ $b \approx [[num((val(o.a2) - val(o.a1) - 0.0003 * (o.v2^2 - o.v1^2)) / (o.v2 - o.v1), 4)]]$, $c \approx [[num(val(o.a1) - 0.0003 * o.v1^2 - o.v1 * (val(o.a2) - val(o.a1) - 0.0003 * (o.v2^2 - o.v1^2)) / (o.v2 - o.v1), 2)]]$.
+
+      **Mit GeoGebra:** CAS: `Löse({0.0003*[[o.v1]]^2 + [[o.v1]] b + c = [[dot(val(o.a1))]], 0.0003*[[o.v2]]^2 + [[o.v2]] b + c = [[dot(val(o.a2))]]}, {b, c})`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Kehrwert $\frac{[[o.tp]]}{[[o.vp]]}$ als Proportionalitätsfaktor nehmen oder km/h in m/s umrechnen (nicht nötig).

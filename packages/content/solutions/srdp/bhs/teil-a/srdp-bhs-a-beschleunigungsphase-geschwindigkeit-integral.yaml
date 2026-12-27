@@ -1,0 +1,20 @@
+id: srdp-bhs-a-beschleunigungsphase-geschwindigkeit-integral
+subtasks:
+  a:
+    hints:
+      - |-
+        $v$ ist eine Stammfunktion von $a$.
+      - |-
+        $v([[o.T]]) = v(0) + \int_0^{[[o.T]]} a(t)\,\mathrm{d}t$.
+      - |-
+        Stammfunktion von $-[[o.c]] t^2$: $-\frac{[[o.c]]}{3} t^3$.
+    solution: |-
+      **1. Integral:** $\int_0^{[[o.T]]} a(t)\,\mathrm{d}t = -\frac{[[o.c]]}{3} \cdot [[o.T]]^3 + \frac{[[o.d == "" ? "1" : o.d == "0{,}5 \cdot " ? "0{,}5" : "1{,}5"]]}{2} \cdot [[o.T]]^2 = [[num(-val(o.c) * o.T^3 / 3 + (o.d == "" ? 1 : (o.d == "0{,}5 \cdot " ? 0.5 : 1.5)) * o.T^2 / 2, 2)]]$ m/s.
+
+      **2. Geschwindigkeit:** $v([[o.T]]) = [[o.v0]] + [[num(-val(o.c) * o.T^3 / 3 + (o.d == "" ? 1 : (o.d == "0{,}5 \cdot " ? 0.5 : 1.5)) * o.T^2 / 2, 2)]] = [[num(o.v0 - val(o.c) * o.T^3 / 3 + (o.d == "" ? 1 : (o.d == "0{,}5 \cdot " ? 0.5 : 1.5)) * o.T^2 / 2, 1)]]$ m/s.
+
+      **Mit GeoGebra:** `[[o.v0]] + Integral(-[[dot(val(o.c))]] t^2 + [[o.d == "" ? "1" : (o.d == "0{,}5 \cdot " ? "0.5" : "1.5")]] t, 0, [[o.T]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Anfangsgeschwindigkeit $[[o.v0]]$ m/s vergessen oder $a([[o.T]])$ statt des Integrals berechnen.
