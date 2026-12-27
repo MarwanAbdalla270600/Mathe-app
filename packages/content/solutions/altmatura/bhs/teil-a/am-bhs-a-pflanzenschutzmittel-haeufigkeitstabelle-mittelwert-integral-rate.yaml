@@ -1,0 +1,32 @@
+id: am-bhs-a-pflanzenschutzmittel-haeufigkeitstabelle-mittelwert-integral-rate
+subtasks:
+  b1:
+    hints:
+      - |-
+        Jede Anzahl $x_i$ kommt $h_i$-mal vor.
+      - |-
+        $\bar{x} = \frac{\sum x_i \cdot h_i}{[[o.N]]}$.
+      - |-
+        Produkte aus Anzahl der Mittel und Anzahl der Proben ([[o.tab]]) summieren.
+    solution: |-
+      **Rechnung:** $\bar{x} = \frac{1 \cdot h_1 + 2 \cdot h_2 + \dots + 6 \cdot h_6}{[[o.N]]}$ mit den Häufigkeiten aus [[o.tab]].
+
+      **Mit GeoGebra:** `Mittelwert({1, 2, 3, 4, 5, 6}, {h1, h2, h3, h4, h5, h6})` mit den Probenanzahlen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Probenanzahlen mitteln (durch 6 dividieren) statt gewichtet zu rechnen.
+  c1:
+    hints:
+      - |-
+        Was liefert das Integral einer Änderungsrate?
+      - |-
+        $\int_{[[o.t1]]}^{[[o.t2]]} C'(t)\,\mathrm{d}t = C([[o.t2]]) - C([[o.t1]])$.
+      - |-
+        Negatives Vorzeichen ⇒ Abnahme; Einheit mg/L (keine Prozent, keine Rate pro Tag).
+    solution: |-
+      **Deutung:** $C([[o.t2]]) - C([[o.t1]]) = [[o.I]]$ mg/L: Die Konzentration hat im Zeitraum von $t = [[o.t1]]$ bis $t = [[o.t2]]$ insgesamt um $[[num(-val(o.I), 2)]]$ mg/L abgenommen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das Integral als Konzentration zum Zeitpunkt $t = [[o.t2]]$ oder als mittlere Änderungsrate pro Tag deuten.

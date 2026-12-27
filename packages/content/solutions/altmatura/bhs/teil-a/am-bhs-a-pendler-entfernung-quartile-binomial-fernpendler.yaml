@@ -1,0 +1,66 @@
+id: am-bhs-a-pendler-entfernung-quartile-binomial-fernpendler
+subtasks:
+  a1:
+    hints:
+      - |-
+        Kumulierte Häufigkeiten der Klassen bilden.
+      - |-
+        Positionen: $\frac{[[o.N]]}{4} = [[o.N / 4]]$, $\frac{[[o.N]]}{2} = [[o.N / 2]]$, $\frac{3 \cdot [[o.N]]}{4} = [[3 * o.N / 4]]$.
+      - |-
+        Gesucht ist jeweils die erste Klasse, deren kumulierte Häufigkeit die Position erreicht.
+    solution: |-
+      **1. Kumulieren:** Häufigkeiten ([[o.tab]]) der Reihe nach aufsummieren.
+
+      **2. Positionen:** $q_1$ bei Position [[o.N / 4]], Median bei [[o.N / 2]], $q_3$ bei [[3 * o.N / 4]].
+
+      **3. Klassen ablesen:** Die Klasse, in der die kumulierte Summe die jeweilige Position erstmals erreicht oder überschreitet.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Klasse mit der größten Häufigkeit (Modus) als Median nehmen.
+  b1:
+    hints:
+      - |-
+        $X$ = Anzahl der PKW-Fahrer unter [[o.n]] Personen, $p = [[o.pd]]$.
+      - |-
+        Der Exponent von $[[o.pd]]$ gibt die Anzahl der PKW-Fahrer an.
+      - |-
+        Ausdruck 1: $k = [[o.n]]$ und $k = [[o.n1]]$; Ausdruck 2: $k = 0$ und $k = 1$.
+    solution: |-
+      **Ausdruck 1:** $P(X = [[o.n]]) + P(X = [[o.n1]]) = P(X \geq [[o.n1]])$ – mindestens [[o.n1]] fahren mit dem PKW.
+
+      **Ausdruck 2:** $P(X = 0) + P(X = 1) = P(X \leq 1)$ – höchstens 1 fährt mit dem PKW.
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:** Den Exponenten von $[[o.rd]]$ als Anzahl der PKW-Fahrer lesen.
+  b2:
+    hints:
+      - |-
+        $X \sim B([[o.m]]; [[o.q / 100]])$.
+      - |-
+        „Mindestens [[o.k]]“: Gegenereignis verwenden.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k1]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.m]]; [[num(o.q / 100, 2)]])$, $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k1]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.m]], [[dot(o.q / 100)]], [[o.k1]], true)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k]])$ rechnen – damit fehlt der Fall $X = [[o.k]]$.
+  c2:
+    hints:
+      - |-
+        Baumdiagramm: erste Stufe PKW / nicht PKW, zweite Stufe Fernpendler / kein Fernpendler.
+      - |-
+        Totale Wahrscheinlichkeit: Summe der Pfade zu „Fernpendler“.
+      - |-
+        $[[o.pd]] \cdot [[o.fd]] + [[o.rd]] \cdot x = [[o.gd]]$ nach $x$ lösen.
+    solution: |-
+      **Gleichung:** $[[o.pd]] \cdot [[o.fd]] + [[o.rd]] \cdot x = [[o.gd]]$ ⇒ $x = \frac{[[o.gd]] - [[o.pd]] \cdot [[o.fd]]}{[[o.rd]]} \approx [[num((val(o.gd) - val(o.pd) * val(o.fd)) / val(o.rd), 4)]]$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeiten addieren statt die Pfade zu multiplizieren, oder durch $[[o.pd]]$ statt $[[o.rd]]$ dividieren.

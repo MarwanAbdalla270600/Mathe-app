@@ -1,0 +1,34 @@
+id: am-bhs-a-pelletsheizung-online-rechner-linearitaet-pruefen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Linear heißt: konstante Steigung zwischen allen Wertepaaren.
+      - |-
+        Steigung $k = \frac{\Delta K}{\Delta x}$ für Paar 1–2 und Paar 2–3 berechnen.
+      - |-
+        Werte: [[o.tab]].
+    solution: |-
+      **Vorgehen:** Für die Wertepaare ([[o.tab]]) die Differenzenquotienten $\frac{K_2 - K_1}{x_2 - x_1}$ und $\frac{K_3 - K_2}{x_3 - x_2}$ berechnen. Sind sie gleich, rechnet der Rechner linear, sonst nicht.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Quotienten $\frac{K}{x}$ (Durchschnittspreis) statt des Differenzenquotienten vergleichen – wegen der Grundgebühr ist dieser nie konstant.
+  a2:
+    hints:
+      - |-
+        Modell $K(x) = k \cdot x + d$.
+      - |-
+        $k$ = Steigung aus den ersten beiden Wertepaaren.
+      - |-
+        $d = K_1 - k \cdot x_1$.
+    solution: |-
+      **1. Preis pro Tonne:** $k = \frac{K_2 - K_1}{x_2 - x_1}$ aus den ersten beiden Wertepaaren ([[o.tab]]).
+
+      **2. Grundgebühr:** $d = K_1 - k \cdot x_1$.
+
+      **Mit GeoGebra:** `Gerade((x1, K1), (x2, K2))` mit den ersten beiden Wertepaaren liefert $y = kx + d$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Preis pro Tonne und Grundgebühr vertauschen oder $\frac{K_1}{x_1}$ als Preis pro Tonne nehmen.

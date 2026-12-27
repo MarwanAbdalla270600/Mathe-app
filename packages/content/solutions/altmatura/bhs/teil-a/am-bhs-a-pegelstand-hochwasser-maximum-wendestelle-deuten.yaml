@@ -1,0 +1,40 @@
+id: am-bhs-a-pegelstand-hochwasser-maximum-wendestelle-deuten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Höchster Pegelstand = Maximum von $p$ im Intervall $[0; 168]$.
+      - |-
+        $p'(t) = -3 \cdot [[o.a]] \cdot 10^{-6} \cdot t^2 + 2 \cdot [[o.b]] \cdot 10^{-4} \cdot t - [[o.c]] = 0$ lösen.
+      - |-
+        Die größere Nullstelle von $p'$ ist das Maximum; $p(t_{max})$ minus üblichem Pegel ([[o.u]] m) ergibt die Antwort. Randwert $p(0) = [[o.d]]$ vergleichen.
+    solution: |-
+      **1. Ableitung:** $p'(t) = -3 \cdot [[o.a]] \cdot 10^{-6} t^2 + 2 \cdot [[o.b]] \cdot 10^{-4} t - [[o.c]]$.
+
+      **2. Extremstelle:** $p'(t) = 0$ ⇒ Maximum bei $t_{max} \approx [[num((2 * val(o.b) * 10^(-4) + sqrt((2 * val(o.b) * 10^(-4))^2 - 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6)), 1)]]$ h (dort wechselt $p'$ von $+$ nach $-$).
+
+      **3. Pegel:** $p(t_{max}) \approx [[num(-val(o.a) * 10^(-6) * ((2 * val(o.b) * 10^(-4) + sqrt((2 * val(o.b) * 10^(-4))^2 - 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6)))^3 + val(o.b) * 10^(-4) * ((2 * val(o.b) * 10^(-4) + sqrt((2 * val(o.b) * 10^(-4))^2 - 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6)))^2 - val(o.c) * ((2 * val(o.b) * 10^(-4) + sqrt((2 * val(o.b) * 10^(-4))^2 - 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6))) + val(o.d), 2)]]$ m (größer als $p(0) = [[o.d]]$ m); davon den üblichen Pegel von [[o.u]] m abziehen.
+
+      **Mit GeoGebra:** `p(t) = Wenn(0 <= t <= 168, -[[dot(val(o.a))]]*10^(-6) t^3 + [[dot(val(o.b))]]*10^(-4) t^2 - [[dot(val(o.c))]] t + [[dot(val(o.d))]])`, dann `Extremum(p, 0, 168)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Pegel $p(t_{max})$ selbst angeben statt der Differenz zum üblichen Pegel, oder den Randwert $p(0)$ verwenden.
+  a2:
+    hints:
+      - |-
+        $p''(t_1) = 0$: Wendestelle von $p$.
+      - |-
+        Dort ist $p'$ extremal – die Änderungsrate ist am größten oder kleinsten.
+      - |-
+        $p''(t) = -6 \cdot [[o.a]] \cdot 10^{-6} t + 2 \cdot [[o.b]] \cdot 10^{-4}$.
+    solution: |-
+      **1. Wendestelle:** $p''(t) = 0$ ⇒ $t_1 = \frac{2 \cdot [[o.b]] \cdot 10^{-4}}{6 \cdot [[o.a]] \cdot 10^{-6}} \approx [[num(val(o.b) * 100 / (3 * val(o.a)), 1)]]$ h.
+
+      **2. Deutung:** $p'''(t) < 0$, also hat $p'$ bei $t_1$ ein Maximum: Der Pegel steigt dort am stärksten.
+
+      **Mit GeoGebra:** `Wendepunkt(p)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Wendestelle mit der Extremstelle (höchster Pegelstand) verwechseln.
