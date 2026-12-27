@@ -1,0 +1,26 @@
+id: srdp-ws-zufallsversuch
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ nimmt nur ganze Zahlen an. $X < [[k]]$ ist daher dasselbe wie $X \leq [[k - 1]]$.
+      - |-
+        Analog: $X \geq [[k]]$ ist $X > [[k - 1]]$; $X > [[k]]$ ist $X \geq [[k + 1]]$.
+      - |-
+        Gegenereignis: $P(X \leq [[k]]) = 1 - P(X > [[k]])$.
+    solution: |-
+      **1. Ganzzahligkeit nutzen:**
+
+      - $P(X < [[k]]) = P(X \leq [[k - 1]])$
+      - $P(X \geq [[k]]) = P(X > [[k - 1]])$
+      - $P(X > [[k]]) = P(X \geq [[k + 1]]) = P(X = [[k + 1]]) + P(X \geq [[k + 2]])$
+
+      **2. Gegenereignis:**
+
+      - $P(X \leq [[k]]) = 1 - P(X > [[k]])$
+
+      **3. Nicht passend:** $1 - P(X \leq [[k + 1]]) = P(X > [[k + 1]])$, und $P(X = [[k]]) + P(X > [[k + 1]])$, weil dort $X = [[k + 1]]$ fehlt.
+
+      **Ergebnis:** Jeder Wahrscheinlichkeit wird der oben angegebene gleichwertige Ausdruck zugeordnet.
+
+      **Typische Fehler:** $<$ und $\leq$ verwechseln; beim Gegenereignis die Grenze verschieben.

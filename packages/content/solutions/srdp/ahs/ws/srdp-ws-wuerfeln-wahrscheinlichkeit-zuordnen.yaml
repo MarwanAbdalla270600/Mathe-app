@@ -1,0 +1,25 @@
+id: srdp-ws-wuerfeln-wahrscheinlichkeit-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die eckige Klammer enthält zwei Binomialterme. Welche Anzahlen von [[o.L]]n beschreiben sie?
+      - |-
+        Der Ausdruck ist „$1 -$ Klammer“, also die Wahrscheinlichkeit des Gegenereignisses.
+      - |-
+        Formulieren Sie das Gegenereignis auf zwei Arten (z. B. mit „höchstens“ und mit „weniger als“ bzw. „mindestens“ und „mehr als“).
+    solution: |-
+      **1. Klammer deuten:** $[[o.expr]]$
+
+      In der Klammer stehen die Wahrscheinlichkeiten für [[o.side == "top" ? o.n - 1 : 0]] und [[o.side == "top" ? o.n : 1]] [[o.L]].
+
+      **2. Gegenereignis:** $1 -$ Klammer umfasst alle anderen Anzahlen, also [[o.side == "top" ? "höchstens " + o.m : "mindestens " + o.m]] [[o.L]].
+
+      **3. Gleichwertige Formulierungen:** „höchstens $m$“ = „weniger als $m + 1$“, „mindestens $m$“ = „mehr als $m - 1$“.
+
+      **Ergebnis:** Zwei zutreffende Wahrscheinlichkeiten sind z. B.
+
+      - [[o.R1]]
+      - [[o.R2]]
+
+      **Typische Fehler:** Die Klammer selbst statt des Gegenereignisses deuten; Grenzen um eins verschieben.

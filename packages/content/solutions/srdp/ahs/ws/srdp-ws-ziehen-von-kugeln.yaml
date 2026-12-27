@@ -1,0 +1,22 @@
+id: srdp-ws-ziehen-von-kugeln
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie viele [[name]]e Kugeln sind am Anfang in der Urne? (Weiß sind alle außer den $[[r]]$ [[farbe]]en.)
+      - |-
+        Erster Zug: $[[t1]]$ passende von $n$. Nach dem Ziehen ohne Zurücklegen fehlt eine passende Kugel und insgesamt eine Kugel.
+      - |-
+        Zweiter Zug: $[[t2]]$ passende von $n - 1$. Entlang des Pfades multiplizieren.
+    solution: |-
+      **1. Erster Zug:** $[[t1]]$ [[name]]e von $n$ Kugeln ⇒ $\frac{[[t1]]}{n}$.
+
+      **2. Zweiter Zug:** Ohne Zurücklegen sind noch $[[t2]]$ [[name]]e von $n - 1$ Kugeln übrig ⇒ $\frac{[[t2]]}{n - 1}$.
+
+      **3. Pfadregel:**
+
+      $$p = \frac{[[t1]]}{n} \cdot \frac{[[t2]]}{n - 1}$$
+
+      **Ergebnis:** $p = \frac{[[t1]]}{n} \cdot \frac{[[t2]]}{n - 1}$
+
+      **Typische Fehler:** Mit Zurücklegen rechnen (Quadrat); den Nenner beim zweiten Zug nicht verringern; addieren statt multiplizieren.

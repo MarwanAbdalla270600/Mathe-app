@@ -1,0 +1,22 @@
+id: srdp-ws-weihnachtsgeschenke
+subtasks:
+  a:
+    hints:
+      - |-
+        Die $[[r]]\,\%$ beziehen sich nur auf eine Teilgruppe, nicht auf die ganze Bevölkerung.
+      - |-
+        „$[[r]]\,\%$ von $[[q]]\,\%$“ – Anteile vom Anteil werden multipliziert.
+      - |-
+        $p = [[num(q / 100, 2)]] \cdot [[num(r / 100, 2)]]$.
+    solution: |-
+      **1. Struktur:** Bevölkerung → $[[q]]\,\%$ (Teilgruppe) → davon $[[r]]\,\%$ [[ctx.gruppe]].
+
+      **2. Anteil vom Anteil:**
+
+      $$p = [[num(q / 100, 2)]] \cdot [[num(r / 100, 2)]] = [[num(q * r / 10000, 4)]] = [[num(q * r / 100, 2)]]\,\%$$
+
+      **Plausibilität:** $p$ muss kleiner als $[[r]]\,\%$ sein, weil die Teilgruppe nur einen Teil der Bevölkerung ausmacht.
+
+      **Ergebnis:** $p = [[num(q * r / 100, 2)]]\,\%$
+
+      **Typische Fehler:** $[[r]]\,\%$ direkt übernehmen; die Prozentsätze subtrahieren oder dividieren.

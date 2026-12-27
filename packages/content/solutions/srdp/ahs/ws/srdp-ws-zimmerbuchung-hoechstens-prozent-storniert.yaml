@@ -1,0 +1,24 @@
+id: srdp-ws-zimmerbuchung-hoechstens-prozent-storniert
+subtasks:
+  a:
+    hints:
+      - |-
+        Rechnen Sie „höchstens $[[o.pc]]\,\%$ der $[[o.n]]$ Buchungen“ in eine Anzahl um.
+      - |-
+        $[[o.pc]]\,\%$ von $[[o.n]]$ sind $[[o.k]]$ Buchungen. $X$ = Anzahl der Stornierungen, $X \sim B([[o.n]]; p)$ mit $p$ = [[o.p]].
+      - |-
+        Gesucht ist $P(X \leq [[o.k]])$ – mit Technologie berechnen.
+    solution: |-
+      **1. Prozent in Anzahl:** $\frac{[[o.pc]]}{100} \cdot [[o.n]] = [[o.k]]$.
+
+      **2. Modell:** $X \sim B([[o.n]]; p)$, $p$ = [[o.p]].
+
+      **3. Wahrscheinlichkeit:**
+
+      $$P(X \leq [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} p^{i} (1 - p)^{[[o.n]] - i} \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], p, [[o.k]], true)` mit dem Anteil [[o.p]] als Dezimalzahl für $p$. Den Schritt „$[[o.pc]]\,\%$ von $[[o.n]]$ = $[[o.k]]$“ müssen Sie vorher selbst machen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $[[o.pc]]$ als Anzahl verwenden; $P(X = [[o.k]])$ statt $P(X \leq [[o.k]])$.

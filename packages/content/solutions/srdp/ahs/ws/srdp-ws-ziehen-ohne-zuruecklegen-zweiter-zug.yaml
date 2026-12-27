@@ -1,0 +1,25 @@
+id: srdp-ws-ziehen-ohne-zuruecklegen-zweiter-zug
+subtasks:
+  a:
+    hints:
+      - |-
+        Der erste Zug ist unbekannt. Zeichnen Sie ein Baumdiagramm: erster Zug [[o.c1]] oder [[o.c2]], dann zweiter Zug [[o.c1]].
+      - |-
+        Zwei Pfade führen zu „[[o.c1]] im zweiten Zug“: [[o.c1]]–[[o.c1]] und [[o.c2]]–[[o.c1]]. Addieren Sie ihre Wahrscheinlichkeiten.
+      - |-
+        Abkürzung: Aus Symmetriegründen ist jede Kugel mit gleicher Wahrscheinlichkeit die zweite gezogene – also $p = \frac{[[o.k]]}{[[o.n]]}$.
+    solution: |-
+      **1. Pfade:**
+
+      - [[o.c1]]–[[o.c1]]: $\frac{[[o.k]]}{[[o.n]]} \cdot \frac{[[o.k - 1]]}{[[o.n - 1]]}$
+      - [[o.c2]]–[[o.c1]]: $\frac{[[o.m]]}{[[o.n]]} \cdot \frac{[[o.k]]}{[[o.n - 1]]}$
+
+      **2. Addieren:**
+
+      $$p = \frac{[[o.k]] \cdot [[o.k - 1]] + [[o.m]] \cdot [[o.k]]}{[[o.n]] \cdot [[o.n - 1]]} = \frac{[[o.k]] \cdot [[o.n - 1]]}{[[o.n]] \cdot [[o.n - 1]]} = [[o.p]]$$
+
+      **3. Deutung:** Ohne Kenntnis des ersten Zuges ist die Wahrscheinlichkeit für den zweiten Zug dieselbe wie für den ersten.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur den Pfad [[o.c1]]–[[o.c1]] berechnen; annehmen, beim ersten Zug sei sicher eine [[o.c1]]e bzw. [[o.c2]]e Kugel gezogen worden.

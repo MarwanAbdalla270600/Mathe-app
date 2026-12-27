@@ -1,0 +1,26 @@
+id: srdp-ws-wuerfel-zweimal-verteilung-anzahl
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie groß ist die Wahrscheinlichkeit $p$, bei einem Wurf [[o.txt]] zu erhalten? Zählen Sie die passenden Augenzahlen.
+      - |-
+        $X \sim B([[o.n]]; p)$. Die Wahrscheinlichkeiten müssen zusammen $1$ ergeben – das schließt schon einige Optionen aus.
+      - |-
+        $P(X = k) = \binom{[[o.n]]}{k} \cdot p^{k} \cdot (1 - p)^{[[o.n]] - k}$; berechnen Sie z. B. $P(X = 0) = (1-p)^{[[o.n]]}$ und vergleichen Sie.
+    solution: |-
+      **1. Einzelwahrscheinlichkeit:** $p$ = Anzahl der passenden Augenzahlen durch $6$.
+
+      **2. Binomialverteilung:** $X \sim B([[o.n]]; p)$:
+
+      $$P(X = k) = \binom{[[o.n]]}{k} \cdot p^{k} \cdot (1 - p)^{[[o.n]] - k}$$
+
+      **3. Schnelltest:**
+
+      - Summe muss $1$ sein.
+      - Ist $p > \frac{1}{2}$, sind große $k$ wahrscheinlicher; ist $p < \frac{1}{2}$, kleine $k$.
+      - $P(X = 0) = (1 - p)^{[[o.n]]}$, $P(X = [[o.n]]) = p^{[[o.n]]}$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Erfolg und Misserfolg vertauschen (Verteilung spiegelverkehrt); alle Werte gleich wahrscheinlich annehmen.

@@ -1,0 +1,24 @@
+id: srdp-ws-wuerfel-schaetzwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Schätzwert ist die relative Häufigkeit $p = \frac{n}{[[w]]}$.
+      - |-
+        Setzen Sie in die Bedingung ein: $[[num(g.lo)]] \leq \frac{n}{[[w]]} \leq [[num(g.hi)]]$.
+      - |-
+        Multiplizieren Sie die gesamte Ungleichung mit $[[w]]$.
+    solution: |-
+      **1. Schätzwert:** $p = \frac{n}{[[w]]}$.
+
+      **2. Bedingung umformen:**
+
+      $$[[num(g.lo)]] \leq \frac{n}{[[w]]} \leq [[num(g.hi)]] \quad \big| \cdot [[w]]$$
+
+      $$[[nmin]] \leq n \leq [[nmax]]$$
+
+      **3. Ränder:** Wegen „$\leq$“ gehören beide Grenzen dazu.
+
+      **Ergebnis:** kleinstmöglich $[[nmin]]$, größtmöglich $[[nmax]]$
+
+      **Typische Fehler:** Die Grenzen ausschließen; mit $100$ statt mit $[[w]]$ multiplizieren.

@@ -1,0 +1,25 @@
+id: srdp-ws-zufallsvariable-bereich-ausdruck
+subtasks:
+  a:
+    hints:
+      - |-
+        Die schraffierte Fläche entspricht $P(X = [[o.a]]) + \ldots + P(X = [[o.b]])$ – beide Ränder eingeschlossen.
+      - |-
+        Prüfen Sie jeden Ausdruck: Welche $k$-Werte erfasst er genau?
+      - |-
+        $P(X \leq [[o.b]]) - P(X \leq [[o.a]])$ entfernt auch $k = [[o.a]]$; $P([[o.a]] < X < [[o.b]])$ schließt beide Ränder aus.
+    solution: |-
+      **1. Gesuchter Bereich:** $k = [[o.a]], \ldots, [[o.b]]$ (einschließlich).
+
+      **2. Passender Ausdruck:** $P([[o.a]] \leq X \leq [[o.b]])$.
+
+      **3. Andere Ausdrücke prüfen:**
+
+      - $P(X \leq [[o.b]]) - P(X \leq [[o.a]])$: umfasst nur $[[o.a + 1]]$ bis $[[o.b]]$.
+      - $P(X \geq [[o.a]]) + P(X \leq [[o.b]])$: zählt den Bereich doppelt und kann größer als $1$ sein.
+      - $1 - P(X \leq [[o.a - 1]])$: umfasst alle $k \geq [[o.a]]$, auch über $[[o.b]]$ hinaus.
+      - $P([[o.a]] < X < [[o.b]])$: ohne die beiden Ränder.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Bei Differenzen kumulierter Wahrscheinlichkeiten die untere Grenze falsch wählen (richtig wäre $P(X \leq [[o.b]]) - P(X \leq [[o.a - 1]])$).
