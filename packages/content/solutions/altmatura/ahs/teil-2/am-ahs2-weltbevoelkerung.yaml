@@ -1,0 +1,52 @@
+id: am-ahs2-weltbevoelkerung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstanter Prozentsatz ⇒ $P_1 = P_0 \cdot q^n$.
+      - |-
+        $n = [[o.n]]$ Jahre, $P_0 = [[o.P0]]$, $P_1 = [[o.P1]]$.
+      - |-
+        $q = \left(\frac{[[o.P1]]}{[[o.P0]]}\right)^{\frac{1}{[[o.n]]}}$, dann $(q - 1) \cdot 100 \%$.
+    solution: |-
+      **1. Faktor:** $q = \left(\frac{[[o.P1]]}{[[o.P0]]}\right)^{\frac{1}{[[o.n]]}} \approx [[o.q]]$.
+
+      **2. Prozentsatz:** $(q - 1) \cdot 100 \%$.
+
+      **Mit GeoGebra:** `([[dot(val(o.P1))]] / [[dot(val(o.P0))]])^(1 / [[o.n]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Gesamtzunahme durch $[[o.n]]$ dividieren (lineares Denken).
+  b1:
+    hints:
+      - |-
+        $f(0)$ ist der Wert für [[o.yb]]: $[[o.Qb]]$.
+      - |-
+        Zwischen [[o.yb]] und [[o.y2]] liegen $[[o.m2]]$ Jahre.
+      - |-
+        $k = \frac{[[o.Q2]] - [[o.Qb]]}{[[o.m2]]}$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.Q2]] - [[o.Qb]]}{[[o.m2]]} \approx [[o.kv]]$.
+
+      **2. Funktion:** $f(t) = [[o.kv]] \cdot t + [[o.Qb]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Endwert $[[o.Q2]]$ als $f(0)$ nehmen.
+  b2:
+    hints:
+      - |-
+        [[o.y3]] entspricht $t = [[o.m3]]$.
+      - |-
+        $f([[o.m3]]) \approx [[o.f3]]$.
+      - |-
+        Relative Abweichung: $\frac{f([[o.m3]]) - [[o.Q3]]}{[[o.Q3]]}$.
+    solution: |-
+      **1. Modellwert:** $f([[o.m3]]) \approx [[o.f3]]$.
+
+      **2. Abweichung:** $\frac{[[o.f3]] - [[o.Q3]]}{[[o.Q3]]} \approx [[o.dev]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Durch den Modellwert statt durch den Tabellenwert dividieren.

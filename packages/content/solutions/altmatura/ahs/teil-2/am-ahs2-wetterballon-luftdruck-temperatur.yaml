@@ -1,0 +1,76 @@
+id: am-ahs2-wetterballon-luftdruck-temperatur
+subtasks:
+  a1:
+    hints:
+      - |-
+        Relative Änderung = (neuer Wert − alter Wert) : alter Wert.
+      - |-
+        $p_1 = [[o.p1]]$ hPa, $p_2 = [[o.p2]]$ hPa.
+      - |-
+        $\frac{[[o.p2]] - [[o.p1]]}{[[o.p1]]}$.
+    solution: |-
+      **Rechnung:** $\frac{[[o.p2]] - [[o.p1]]}{[[o.p1]]} \approx [[o.rc]]$ – das negative Vorzeichen bedeutet eine Abnahme; mal 100 ergibt den Prozentsatz.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch den neuen Wert $[[o.p2]]$ dividieren.
+  a2:
+    hints:
+      - |-
+        Exponentiell: In gleichen Schritten ändert sich der Wert um denselben Faktor.
+      - |-
+        Berechnen Sie $\frac{800}{906}$, $\frac{704}{800}$, $\frac{618}{704}$, …
+      - |-
+        Sind die Quotienten ungefähr gleich?
+    solution: |-
+      **Begründung:** Die Quotienten aufeinanderfolgender Werte liegen alle bei etwa $0{,}88$ ⇒ pro 1000 m annähernd gleiche prozentuelle Abnahme (rund 12 %).
+
+      **Mit GeoGebra:** Tabellenwerte als Punkte eingeben und `TrendExp(Liste)` – die Punkte liegen gut auf der Kurve.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Auf konstante Differenzen achten (das wäre linear).
+  b1:
+    hints:
+      - |-
+        Zwischen 5000 m und 8000 m nimmt die Temperatur gleichmäßig ab.
+      - |-
+        $k = \frac{-48{,}3 - (-21{,}9)}{3000} = -0{,}0088$; $d$ aus $T(5000) = -21{,}9$.
+      - |-
+        $T(h) = -0{,}0088 h + 22{,}1$; $h = [[o.hx]]$ einsetzen.
+    solution: |-
+      **1. Modell:** $k = -0{,}0088$, $d = -21{,}9 + 0{,}0088 \cdot 5000 = 22{,}1$.
+
+      **2. Einsetzen:** $T([[o.hx]]) = -0{,}0088 \cdot [[o.hx]] + 22{,}1 = [[o.Tx]]$ °C.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Pro Meter statt pro 1000 m rechnen ($k = -8{,}8$).
+  c1:
+    hints:
+      - |-
+        Indirekt proportional: $V = \frac{c}{p}$.
+      - |-
+        In [[o.ha]] m: $p = [[o.pa]]$ hPa, $V = [[o.Va]]$ m³.
+      - |-
+        $c = V \cdot p$.
+    solution: |-
+      **Konstante:** $c = [[o.Va]] \cdot [[o.pa]] = [[o.c]]$ ⇒ $V(p) = \frac{[[o.c]]}{p}$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $V = c \cdot p$ (direkt proportional).
+  c2:
+    hints:
+      - |-
+        In [[o.hb]] m ist $p = [[o.pb]]$ hPa.
+      - |-
+        $V([[o.pb]]) = \frac{[[o.c]]}{[[o.pb]]}$.
+      - |-
+        Differenz zu $[[o.Va]]$ m³.
+    solution: |-
+      **Rechnung:** $\frac{[[o.c]]}{[[o.pb]]} - [[o.Va]] \approx [[o.dV]]$ m³ – das Volumen nimmt zu, weil der Druck sinkt.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Eine relative statt der absoluten Änderung angeben.
