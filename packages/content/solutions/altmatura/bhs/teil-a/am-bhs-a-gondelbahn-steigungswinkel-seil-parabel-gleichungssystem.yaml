@@ -1,0 +1,39 @@
+id: am-bhs-a-gondelbahn-steigungswinkel-seil-parabel-gleichungssystem
+subtasks:
+  b1:
+    hints:
+      - |-
+        Steigungsdreieck zwischen den beiden Stützen.
+      - |-
+        $\Delta x = [[num(val(o.x2) - val(o.x1), 0)]]$ m, $\Delta y = [[num(val(o.y2) - val(o.y1), 0)]]$ m.
+      - |-
+        $\varphi = \arctan\left(\frac{\Delta y}{\Delta x}\right)$, dann mit [[o.w]]° vergleichen.
+    solution: |-
+      **1. Steigung:** $\frac{\Delta y}{\Delta x} = \frac{[[num(val(o.y2) - val(o.y1), 0)]]}{[[num(val(o.x2) - val(o.x1), 0)]]} \approx [[num((val(o.y2) - val(o.y1)) / (val(o.x2) - val(o.x1)), 4)]]$.
+
+      **2. Winkel:** $\varphi = \arctan([[num((val(o.y2) - val(o.y1)) / (val(o.x2) - val(o.x1)), 4)]]) \approx [[num(atand((val(o.y2) - val(o.y1)) / (val(o.x2) - val(o.x1))), 1)]]°$.
+
+      **Mit GeoGebra:** `atand([[num(val(o.y2) - val(o.y1), 0)]] / [[num(val(o.x2) - val(o.x1), 0)]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\frac{\Delta x}{\Delta y}$ verwenden oder den Winkel im Bogenmaß angeben.
+  c1:
+    hints:
+      - |-
+        Drei Punkte liefern drei Gleichungen.
+      - |-
+        Talstation $(0 \mid [[o.y0]])$ ⇒ $c = [[o.y0]]$.
+      - |-
+        Die anderen Punkte $([[o.xm]] \mid [[o.ym]])$ und $([[o.x1]] \mid [[o.y1]])$ einsetzen und lösen.
+    solution: |-
+      **Gleichungssystem:**
+      - $c = [[o.y0]]$
+      - $a \cdot [[o.xm]]^2 + b \cdot [[o.xm]] + c = [[o.ym]]$
+      - $a \cdot [[o.x1]]^2 + b \cdot [[o.x1]] + c = [[o.y1]]$
+
+      **Mit GeoGebra:** `Polynom((0, [[o.y0]]), ([[o.xm]], [[o.ym]]), ([[num(val(o.x1), 0)]], [[num(val(o.y1), 0)]]))` liefert die Parabel direkt – oder `TrendPoly({(0, [[o.y0]]), ([[o.xm]], [[o.ym]]), ([[num(val(o.x1), 0)]], [[num(val(o.y1), 0)]])}, 2)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $c$ mit dem $y$-Wert eines anderen Punktes verwechseln.

@@ -1,0 +1,48 @@
+id: am-bhs-a-gold-wuerfel-kantenlaenge-nuggetwert-prozentsteigerung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Dichte [[o.rho]] g/cm³ $= [[num(val(o.rho) * 1000, 0)]]$ kg/m³.
+      - |-
+        $V = \frac{m}{\varrho}$ in m³.
+      - |-
+        Würfel: $V = a^3$ ⇒ $a = \sqrt[3]{V}$.
+    solution: |-
+      **1. Dichte umrechnen:** [[o.rho]] g/cm³ $= [[num(val(o.rho) * 1000, 0)]]$ kg/m³ (1 g/cm³ = 1000 kg/m³).
+
+      **2. Volumen:** $V = \frac{[[o.M]]}{[[num(val(o.rho) * 1000, 0)]]}$ m³.
+
+      **3. Kante:** $a = \sqrt[3]{V}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Dichte nicht umrechnen (Fehler um den Faktor 10 in der Kante) oder die Quadratwurzel statt der Kubikwurzel ziehen.
+  b1:
+    hints:
+      - |-
+        Wie viele Feinunzen hat ein Nugget mit $m$ g?
+      - |-
+        Anzahl der Feinunzen $= \frac{m}{[[num(val(o.oz), 4)]]}$.
+      - |-
+        Mit dem Preis $p$ pro Feinunze multiplizieren.
+    solution: |-
+      **Rechnung:** $W = \frac{m}{[[num(val(o.oz), 4)]]} \cdot p$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Mit [[o.oz]] multiplizieren statt zu dividieren.
+  d1:
+    hints:
+      - |-
+        Prozentsätze aufeinanderfolgender Änderungen beziehen sich auf verschiedene Grundwerte.
+      - |-
+        Wachstumsfaktoren multiplizieren: $[[num(1 + o.p1 / 100, 2)]] \cdot [[num(1 + o.p2 / 100, 2)]]$.
+      - |-
+        Gesamtfaktor minus 1 ergibt die Steigerung.
+    solution: |-
+      **Rechnung:** $[[num(1 + o.p1 / 100, 2)]] \cdot [[num(1 + o.p2 / 100, 2)]] = [[num((1 + o.p1 / 100) * (1 + o.p2 / 100), 4)]]$ ⇒ Steigerung um $[[num(((1 + o.p1 / 100) * (1 + o.p2 / 100) - 1) * 100, 2)]] \%$ (nicht [[o.s]] %).
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Prozentsätze einfach addieren.

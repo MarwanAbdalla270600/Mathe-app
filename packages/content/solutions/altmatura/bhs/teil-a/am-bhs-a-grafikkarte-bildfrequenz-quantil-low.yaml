@@ -1,0 +1,18 @@
+id: am-bhs-a-grafikkarte-bildfrequenz-quantil-low
+subtasks:
+  a2:
+    hints:
+      - |-
+        Gesucht ist ein Quantil: der Wert $a$ mit $P(X < a) = [[o.pd]]$.
+      - |-
+        Standardisiert: $a = \mu + z \cdot \sigma$ mit $\Phi(z) = [[o.pd]]$ ($z < 0$).
+      - |-
+        Mit Technologie: inverse Normalverteilung.
+    solution: |-
+      **Ansatz:** $P(X < a) = [[o.pd]]$ ⇒ $a = [[o.mu]] + z \cdot [[o.sg]]$ mit $z = \Phi^{-1}([[o.pd]])$ (negativ, weil $a$ unter $\mu$ liegt).
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.sg]], [[dot(val(o.pd))]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Zahl [[o.pt]] direkt als Wahrscheinlichkeit verwenden statt [[o.pt]] % $= [[o.pd]]$ oder das obere Quantil berechnen.

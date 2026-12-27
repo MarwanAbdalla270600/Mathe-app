@@ -1,0 +1,48 @@
+id: am-bhs-a-gluecksspiel-gefaesse-ausdruck-binomial-gegenereignis
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wahrscheinlichkeit = günstige : mögliche Fälle.
+      - |-
+        Wie viele der $a$ Kugeln sind weiß?
+      - |-
+        Weiß: $a - [[o.r]]$ Kugeln.
+    solution: |-
+      **Rechnung:** $P(\text{weiß}) = \frac{a - [[o.r]]}{a}$ (= $1 - \frac{[[o.r]]}{a}$).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\frac{[[o.r]]}{a}$ (rot) angeben oder durch die Anzahl der roten Kugeln dividieren.
+  b1:
+    hints:
+      - |-
+        Mit Zurücklegen ⇒ jede Ziehung hat dieselbe Wahrscheinlichkeit, Binomialverteilung.
+      - |-
+        $p = \frac{[[o.s]]}{[[o.s + o.bl]]}$, $n = [[o.n]]$.
+      - |-
+        $P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} p^{[[o.k]]} (1-p)^{[[o.n - o.k]]}$.
+    solution: |-
+      **Modell:** $X \sim B\left([[o.n]]; \frac{[[o.s]]}{[[o.s + o.bl]]}\right)$.
+
+      **Rechnung:** $P(X = [[o.k]]) = [[binom(o.n, o.k)]] \cdot \left(\frac{[[o.s]]}{[[o.s + o.bl]]}\right)^{[[o.k]]} \cdot \left(\frac{[[o.bl]]}{[[o.s + o.bl]]}\right)^{[[o.n - o.k]]} \approx [[num(binom(o.n, o.k) * (o.s / (o.s + o.bl))^o.k * (o.bl / (o.s + o.bl))^(o.n - o.k), 4)]]$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[o.s]]/[[o.s + o.bl]], [[o.k]], false)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten vergessen oder $p = \frac{[[o.s]]}{[[o.bl]]}$ nehmen.
+  c1:
+    hints:
+      - |-
+        $[[o.q]] = \frac{[[o.N - o.g]]}{[[o.N]]}$ ist die Wahrscheinlichkeit für „gelb“ bei einer Ziehung.
+      - |-
+        $\left([[o.q]]\right)^{[[o.m]]}$: bei allen [[o.m]] Ziehungen gelb, also keine grüne.
+      - |-
+        $1 - \ldots$ ist das Gegenereignis davon.
+    solution: |-
+      **Deutung:** $\left([[o.q]]\right)^{[[o.m]]} = P(\text{keine grüne Kugel})$, daher $1 - \left([[o.q]]\right)^{[[o.m]]} = P(\text{mindestens eine grüne Kugel})$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** „genau eine grüne“ wählen – dafür bräuchte man den Binomialkoeffizienten.
