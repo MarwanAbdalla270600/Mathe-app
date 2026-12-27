@@ -1,0 +1,108 @@
+id: am-ahs2-hopfen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wachstum laut Modell: $h([[o.T]]) - h(0)$.
+      - |-
+        Gemessenes Wachstum: Tabellenwert bei $t = [[o.T]]$ minus Wert bei $t = 0$.
+      - |-
+        Prozentuelle Abweichung: $\frac{\text{Modell} - \text{Messung}}{\text{Messung}}$.
+    solution: |-
+      **1. Modell:** $h([[o.T]]) - h(0) \approx [[o.gm]]$ m.
+
+      **2. Messung:** $[[o.gw]]$ m.
+
+      **3. Abweichung:** $\frac{[[o.gm]] - [[o.gw]]}{[[o.gw]]}$ (Betrag in %).
+
+      **Mit GeoGebra:** `h(t) = [[dot(val(o.a))]] / (1 + [[o.b]] exp([[dot(val(o.k))]] t))`, dann `h([[o.T]]) - h(0)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur $h([[o.T]])$ (Höhe statt Wachstum) verwenden.
+  b1:
+    hints:
+      - |-
+        Am schnellsten wächst die Pflanze, wo $h'$ maximal ist ⇒ $h''(t) = 0$.
+      - |-
+        Beim logistischen Modell liegt die Wendestelle bei halber Sättigung: $h(t) = \frac{[[o.a]]}{2}$.
+      - |-
+        $[[o.b]] e^{[[o.k]] t} = 1$ ⇒ logarithmieren.
+    solution: |-
+      **1. Wendestelle:** $h(t) = \frac{[[o.a]]}{2}$ ⇔ $1 + [[o.b]] e^{[[o.k]] t} = 2$ ⇔ $[[o.b]] e^{[[o.k]] t} = 1$.
+
+      **2. Lösen:**
+
+      $$t = \frac{\ln [[o.b]]}{[[o.kk]]} \approx [[o.tw]] \text{ Wochen}$$
+
+      **Mit GeoGebra:** `Wendepunkt(h)` oder `Extremum(h')`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $h'(t) = 0$ lösen (keine Lösung, $h$ ist monoton).
+  b2:
+    hints:
+      - |-
+        Gesucht ist $h'$ an der Wendestelle $t \approx [[o.tw]]$.
+      - |-
+        Für logistische Funktionen gilt an der Wendestelle $h' = \frac{a \cdot |k|}{4}$.
+      - |-
+        Alternativ: $h'([[o.tw]])$ mit Technologie.
+    solution: |-
+      **Maximale Wachstumsgeschwindigkeit:**
+
+      $$h'([[o.tw]]) = \frac{[[o.a]] \cdot [[o.kk]]}{4} \approx [[o.gv]] \text{ m pro Woche}$$
+
+      **Mit GeoGebra:** `h'([[dot(val(o.tw))]])`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Höhe $h([[o.tw]])$ statt der Geschwindigkeit angeben.
+  c1:
+    hints:
+      - |-
+        Gerade durch $(0 \mid h_0)$ und $(12 \mid h_{12})$ mit den Tabellenwerten.
+      - |-
+        Steigung $= \frac{h_{12} - h_0}{12}$.
+      - |-
+        Die Steigung ist eine mittlere Wachstumsgeschwindigkeit.
+    solution: |-
+      **1. Steigung:** Höhenzunahme von Woche 0 bis 12 geteilt durch 12 Wochen.
+
+      **2. Bedeutung:** mittlere Wachstumsgeschwindigkeit (m pro Woche) in den ersten 12 Wochen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Steigung als Höhe deuten.
+  d1:
+    hints:
+      - |-
+        $k < 0$ ⇒ $e^{k t} \to 0$ für $t \to \infty$.
+      - |-
+        Der Nenner geht gegen 1.
+      - |-
+        Hängt der Grenzwert von $k$ ab?
+    solution: |-
+      **Grenzwert:** $e^{[[o.k]] t} \to 0$ ⇒ $h(t) \to \frac{[[o.a]]}{1 + 0} = [[o.a]]$ m.
+
+      $k$ bestimmt nur, wie schnell die Grenze erreicht wird, nicht ihren Wert.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $h_{max} = [[o.a]] / (1 + [[o.b]])$ (das ist $h(0)$).
+  d2:
+    hints:
+      - |-
+        $h_{max} = a$.
+      - |-
+        Schneller: Die $e$-Funktion muss schneller gegen 0 gehen.
+      - |-
+        $|k|$ größer ⇔ $k$ kleiner (negativer).
+    solution: |-
+      **1. Größeres $h_{max}$:** $a$ vergrößern.
+
+      **2. Schnelleres Wachstum:** $|k|$ vergrößern, also $k$ verkleinern (z. B. von $[[o.k]]$ auf einen negativeren Wert).
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:** $k$ vergrößern (Richtung 0) – das verlangsamt das Wachstum.

@@ -1,0 +1,106 @@
+id: am-ahs2-human-development-index
+subtasks:
+  a1:
+    hints:
+      - |-
+        Berechnen Sie zuerst $\text{LEI} = \frac{[[o.LE]] - 20}{65}$.
+      - |-
+        $\text{EI} = \frac{\ln([[o.B]]) - \ln(100)}{\ln(75\,000) - \ln(100)}$.
+      - |-
+        $\text{HDI} = \sqrt[3]{\text{LEI} \cdot [[o.BI]] \cdot \text{EI}}$.
+    solution: |-
+      **1. LEI:** $\frac{[[o.LE]] - 20}{85 - 20} \approx [[o.LEI]]$.
+
+      **2. EI:** $\frac{\ln([[o.B]]) - \ln(100)}{\ln(75\,000) - \ln(100)} \approx [[o.EI]]$.
+
+      **3. HDI:** $\sqrt[3]{[[o.LEI]] \cdot [[o.BI]] \cdot [[o.EI]]} \approx [[o.HDI]]$.
+
+      **Mit GeoGebra:** `LEI = ([[dot(val(o.LE))]] - 20)/65`, `EI = (ln(B) - ln(100))/(ln(75000) - ln(100))` (für $B$ die Zahl ohne Tausendertrennzeichen einsetzen) und `(LEI * [[dot(val(o.BI))]] * EI)^(1/3)` – so bleiben alle Zwischenergebnisse ungerundet.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Zu früh runden (die Antwortoptionen unterscheiden sich in der 4. Nachkommastelle); arithmetisches statt geometrisches Mittel.
+  a2:
+    hints:
+      - |-
+        „Um $[[o.pz]]\,\%$ größer“ ⇒ $\text{HDI}_{\text{neu}} = [[o.fz]] \cdot \text{HDI}_{\text{alt}}$.
+      - |-
+        Nach $\text{HDI}_{\text{alt}}$ auflösen.
+      - |-
+        Nicht $[[o.pz]]\,\%$ abziehen!
+    solution: |-
+      **Rückrechnen:**
+
+      $$\text{HDI}_{\text{alt}} = \frac{[[o.HDI]]}{[[o.fz]]} \approx [[o.old]]$$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $[[o.HDI]] \cdot (1 - 0{,}025)$ rechnen – Prozentsätze beziehen sich auf den alten Wert.
+  b1:
+    hints:
+      - |-
+        $d = H(0)$ = HDI 1980.
+      - |-
+        2010 entspricht $t = 30$.
+      - |-
+        $k = \frac{H_{2010} - H_{1980}}{30}$.
+    solution: |-
+      **1. Achsenabschnitt:** $d = [[o.ar0]]$.
+
+      **2. Steigung:** $k = \frac{[[o.ar1]] - [[o.ar0]]}{30} \approx [[o.k]]$ pro Jahr.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t = 2010$ verwenden; den Wert von 2010 als $d$ nehmen.
+  b2:
+    hints:
+      - |-
+        Mittlere jährliche Zunahme = (HDI 2010 − HDI 1980) : 30.
+      - |-
+        Weil der Nenner überall 30 ist, genügt der Vergleich der Differenzen.
+      - |-
+        Arabische Staaten: $[[o.ar1]] - [[o.ar0]]$.
+    solution: |-
+      **Differenzen 1980–2010:**
+      - arabische Staaten: $[[o.ar1]] - [[o.ar0]]$
+      - Südasien: $[[o.sa1]] - [[o.sa0]]$
+      - Subsahara-Afrika: $[[o.ss1]] - [[o.ss0]]$
+      - Lateinamerika und Karibik: $[[o.la1]] - [[o.la0]]$
+
+      Die Region mit der ähnlichsten Differenz hat die ähnlichste mittlere Zunahme.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Relative statt absolute Zunahme vergleichen.
+  c1:
+    hints:
+      - |-
+        Linear: $H(t) = [[o.la0]] + \frac{[[o.la1]] - [[o.la0]]}{30} t$.
+      - |-
+        Kategorie E2 ab $H = 0{,}7$.
+      - |-
+        $H(t) = 0{,}7$ lösen, $t$ zu 1980 addieren.
+    solution: |-
+      **1. Modell:** $H(t) = [[o.la0]] + \frac{[[o.la1]] - [[o.la0]]}{30} t$.
+
+      **2. Gleichung:** $H(t) = 0{,}7$ ⇒ $t = \frac{0{,}7 - [[o.la0]]}{([[o.la1]] - [[o.la0]]) / 30}$.
+
+      **3. Jahr:** $1980 + t$ (auf das passende Jahr runden).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Grenze $0{,}8$ (Kategorie E1) verwenden.
+  c2:
+    hints:
+      - |-
+        Der HDI der Region ist das arithmetische Mittel der Länder.
+      - |-
+        Kann ein Mittelwert über $0{,}7$ liegen, wenn die meisten Länder darunter liegen?
+      - |-
+        Denken Sie an Ausreißer nach oben.
+    solution: |-
+      **Begründung:** Das arithmetische Mittel ist empfindlich gegenüber Ausreißern. Wenige Länder mit sehr hohem HDI können den Mittelwert über $0{,}7$ heben, obwohl viele Länder darunter liegen. Aussagen über Anteile („die Hälfte“) liefert der Median, nicht das Mittel.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mittelwert und Median verwechseln.
