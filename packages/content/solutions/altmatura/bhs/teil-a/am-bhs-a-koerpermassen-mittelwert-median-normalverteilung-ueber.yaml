@@ -1,0 +1,40 @@
+id: am-bhs-a-koerpermassen-mittelwert-median-normalverteilung-ueber
+subtasks:
+  b1:
+    hints:
+      - |-
+        Mittelwert: Summe durch 10.
+      - |-
+        Median: Werte der Größe nach ordnen.
+      - |-
+        Bei 10 Werten: Mittel aus 5. und 6. Wert.
+    solution: |-
+      **Daten:** [[o.xs]].
+
+      **1. Mittelwert:** Summe aller Werte durch 10.
+
+      **2. Median:** ordnen, dann $\frac{x_{(5)} + x_{(6)}}{2}$ – der Ausreißer beeinflusst den Median kaum, den Mittelwert aber schon.
+
+      **Mit GeoGebra:** `l = {[[o.xs]]}`, dann `Mittelwert(l)` und `Median(l)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Median aus der ungeordneten Liste ablesen.
+  c1:
+    hints:
+      - |-
+        $X \sim N([[o.mu]]; [[o.sg]])$, gesucht $P(X > [[o.g]])$.
+      - |-
+        $z = \frac{[[o.g]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P(X > [[o.g]]) = 1 - \Phi(z)$.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.g]] - [[o.mu]]}{[[o.sg]]} \approx [[num((o.g - val(o.mu)) / val(o.sg), 3)]]$.
+
+      **2. Wahrscheinlichkeit:** $1 - \Phi(z)$.
+
+      **Mit GeoGebra:** `1 - Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[o.g]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\Phi(z)$ statt $1 - \Phi(z)$ angeben.

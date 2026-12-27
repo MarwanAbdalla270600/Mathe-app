@@ -1,0 +1,40 @@
+id: am-bhs-a-kosmetikartikel-normalverteilung-intervall-boxplots
+subtasks:
+  a1:
+    hints:
+      - |-
+        Symmetrisches Intervall: je $\frac{100 - [[o.P]]}{2}$ % liegen links und rechts außerhalb.
+      - |-
+        Grenzen = $[[num((100 - o.P) / 200, 2)]]$- und $[[num((100 + o.P) / 200, 2)]]$-Quantil.
+      - |-
+        $P(X \leq [[o.g]])$ mit der Verteilungsfunktion.
+    solution: |-
+      **1. Intervall:** $[[o.mu]] \pm z \cdot [[num(val(o.sg), 1)]]$ mit $\Phi(z) = [[num((100 + o.P) / 200, 2)]]$.
+
+      **2. Wahrscheinlichkeit:** $P(X \leq [[o.g]]) = \Phi\left(\frac{[[o.g]] - [[o.mu]]}{[[num(val(o.sg), 1)]]}\right)$.
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[dot(val(o.sg))]], [[dot((100 - o.P) / 200)]])`, `InversNormal([[o.mu]], [[dot(val(o.sg))]], [[dot((100 + o.P) / 200)]])` und `Normal([[o.mu]], [[dot(val(o.sg))]], [[o.g]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das $[[num(o.P / 100, 2)]]$-Quantil als obere Grenze verwenden.
+  b1:
+    hints:
+      - |-
+        Vergleichen Sie die fünf Kennzahlen Punkt für Punkt.
+      - |-
+        Spannweite: weiblich $[[o.w4 - o.w0]]$, männlich $[[o.m4 - o.m0]]$.
+      - |-
+        Medianvergleich: weiblich [[o.w2]], männlich [[o.m2]]; „mehr als die Hälfte älter als $x$“ heißt Median $> x$.
+    solution: |-
+      **Kennzahlen:**
+      - Minimum: weiblich [[o.w0]], männlich [[o.m0]]
+      - $q_1$: [[o.w1]] / [[o.m1]]
+      - Median: [[o.w2]] / [[o.m2]]
+      - $q_3$: [[o.w3]] / [[o.m3]]
+      - Maximum: [[o.w4]] / [[o.m4]]
+      - Spannweite: $[[o.w4 - o.w0]]$ / $[[o.m4 - o.m0]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Aus dem Boxplot Aussagen über einzelne Personen oder Anzahlen ableiten, die nur über Anteile möglich sind.

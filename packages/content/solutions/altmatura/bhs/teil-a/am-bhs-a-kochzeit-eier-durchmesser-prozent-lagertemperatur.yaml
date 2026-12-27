@@ -1,0 +1,34 @@
+id: am-bhs-a-kochzeit-eier-durchmesser-prozent-lagertemperatur
+subtasks:
+  a1:
+    hints:
+      - |-
+        Durchmesser von Ei B: $[[num(1 + o.p / 100, 2)]] \cdot d$.
+      - |-
+        $W$ hängt quadratisch von $d$ ab: $W([[num(1 + o.p / 100, 2)]] d) = [[num(1 + o.p / 100, 2)]]^2 \cdot a d^2$.
+      - |-
+        $[[num(1 + o.p / 100, 2)]]^2 = [[o.fq]]$.
+    solution: |-
+      **Rechnung:** $W_B = a \cdot ([[num(1 + o.p / 100, 2)]] d)^2 = [[o.fq]] \cdot a d^2 = [[o.fq]] \cdot W_A$ ⇒ um $[[num(((1 + o.p / 100)^2 - 1) * 100, 2)]] \%$ länger.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Annehmen, die Kochzeit steige ebenfalls um [[o.p]] %, oder den Faktor $[[o.fq]]$ als $[[num((1 + o.p / 100)^2 * 100, 2)]] \%$ Zunahme deuten.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie die Kochzeit für beide Temperaturen.
+      - |-
+        $Z([[o.x1]])$ und $Z([[o.x2]])$ einsetzen.
+      - |-
+        Differenz $Z([[o.x1]]) - Z([[o.x2]])$.
+    solution: |-
+      **1. Werte:** $Z([[o.x1]]) = [[num(-val(o.a) * o.x1^2 - val(o.b) * o.x1 + o.c, 2)]]$ s, $Z([[o.x2]]) = [[num(-val(o.a) * o.x2^2 - val(o.b) * o.x2 + o.c, 2)]]$ s.
+
+      **2. Differenz:** $[[num((-val(o.a) * o.x1^2 - val(o.b) * o.x1) - (-val(o.a) * o.x2^2 - val(o.b) * o.x2), 2)]]$ s.
+
+      **Mit GeoGebra:** `Z(x) = -[[dot(val(o.a))]] x^2 - [[dot(val(o.b))]] x + [[o.c]]`, dann `Z([[o.x1]]) - Z([[o.x2]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur einen der beiden Werte angeben oder die Vorzeichen im Term übersehen.

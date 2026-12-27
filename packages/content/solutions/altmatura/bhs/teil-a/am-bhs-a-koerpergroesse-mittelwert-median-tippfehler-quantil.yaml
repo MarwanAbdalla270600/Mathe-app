@@ -1,0 +1,52 @@
+id: am-bhs-a-koerpergroesse-mittelwert-median-tippfehler-quantil
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittelwert: Summe der 10 Werte durch 10.
+      - |-
+        Standardabweichung mit Nenner $n = 10$: $s = \sqrt{\frac{1}{10} \sum (x_i - \bar{x})^2}$.
+      - |-
+        Technologie verwenden.
+    solution: |-
+      **Daten:** [[o.xs]].
+
+      **Mit GeoGebra:** `l = {[[o.xs]]}`, dann `Mittelwert(l)` und `SD(l)` (Nenner $n$).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Varianz statt der Standardabweichung angeben oder den Nenner $n - 1$ verwenden.
+  a2:
+    hints:
+      - |-
+        Bei 10 geordneten Werten ist der Median das Mittel aus dem 5. und 6. Wert.
+      - |-
+        Ein Wert über 1000 cm rückt ganz nach hinten – alle Werte dahinter rutschen eine Stelle nach vorne.
+      - |-
+        Ersetzt man einen Wert der unteren Hälfte, wird der neue Median das Mittel aus dem bisherigen 6. und 7. Wert.
+    solution: |-
+      **1. Ursprünglich:** Median [[o.m0]] cm = Mittel aus 5. und 6. Wert.
+
+      **2. Fehler in der unteren Hälfte** (einer der ersten 5 Werte): Danach sind die bisherigen 6. und 7. Werte in der Mitte ⇒ neuer Median [[o.m1]] cm.
+
+      **3. Fehler in der oberen Hälfte:** Der Median bliebe unverändert.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Annehmen, nur der größte Wert könne betroffen sein.
+  b1:
+    hints:
+      - |-
+        „Mit [[o.P]] % überschritten“ ⇒ nur [[100 - o.P]] % liegen darunter.
+      - |-
+        Gesucht ist das $[[num(1 - val(o.Pd), 2)]]$-Quantil.
+      - |-
+        $x = \mu + z \sigma$ mit $\Phi(z) = [[num(1 - val(o.Pd), 2)]]$.
+    solution: |-
+      **Ansatz:** $P(X > x) = [[o.Pd]]$ ⇒ $P(X \leq x) = [[num(1 - val(o.Pd), 2)]]$.
+
+      **Mit GeoGebra:** `InversNormal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(1 - val(o.Pd))]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das $[[o.Pd]]$-Quantil berechnen (das wird nur mit [[100 - o.P]] % überschritten).
