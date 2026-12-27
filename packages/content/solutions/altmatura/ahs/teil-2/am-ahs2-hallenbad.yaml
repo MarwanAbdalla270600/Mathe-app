@@ -1,0 +1,44 @@
+id: am-ahs2-hallenbad
+subtasks:
+  a1:
+    hints:
+      - |-
+        Abendkarte Erwachsene: [[o.r]] % weniger ⇒ $p \cdot (1 - [[o.r / 100]])$.
+      - |-
+        Kinderkarten: [[o.s]] % der jeweiligen Erwachsenenkarte ⇒ Faktor $[[o.s / 100]]$.
+      - |-
+        Kinder-Abendkarte: beide Faktoren multiplizieren.
+    solution: |-
+      **Preise:**
+      - Tageskarte Erwachsene: $p$
+      - Abendkarte Erwachsene: $[[(100 - o.r) / 100]] p$
+      - Tageskarte Kinder: $[[o.s / 100]] p$
+      - Abendkarte Kinder: $[[o.s / 100]] \cdot [[(100 - o.r) / 100]] p$
+
+      **Einnahmen:** Anzahl mal Preis, summieren, $p$ herausheben.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Bei der Kinder-Abendkarte die Abendermäßigung vergessen; $0{,}25$ statt $0{,}75$ (Ermäßigung statt verbleibender Anteil).
+  c1:
+    hints:
+      - |-
+        $f(x) = -[[o.k]](x - 1)e^{-x}$ hat bei $x = 1$ eine Nullstelle – dort wechselt das Vorzeichen.
+      - |-
+        Für $0 < x < 1$ ist $f > 0$, für $x > 1$ ist $f < 0$. Flächen getrennt berechnen, den negativen Teil mit Betrag.
+      - |-
+        $A = \left(F(1) - F(0)\right) - \left(F([[o.u]]) - F(1)\right)$ mit $F(x) = [[o.k]] x e^{-x}$.
+    solution: |-
+      **1. Vorzeichenwechsel** bei $x = 1$.
+
+      **2. Flächen:**
+
+      $$A = \int_0^1 f(x)\,\mathrm{d}x - \int_1^{[[o.u]]} f(x)\,\mathrm{d}x = 2F(1) - F(0) - F([[o.u]])$$
+
+      **3. Einsetzen:** $F(1) = [[o.k]] e^{-1}$, $F(0) = 0$, $F([[o.u]]) = [[o.k * o.u]] e^{-[[o.u]]}$ ⇒ $A \approx [[o.Av]]$ m².
+
+      **Mit GeoGebra:** `Integral(abs(f), 0, [[o.u]])` mit `f(x) = -[[o.k]] (x - 1) exp(-x)` – der Betrag sorgt dafür, dass der Teil unter der $x$-Achse positiv zählt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Einfach $\int_0^{[[o.u]]} f$ berechnen – die Flächen heben sich teilweise auf.
