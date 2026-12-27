@@ -1,0 +1,27 @@
+id: srdp-bhs-a-tierpopulation-wachstumsrate-quadratisch
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie die drei Angaben in Gleichungen. Was bedeutet „Maximum nach $[[o.tm]]$ Wochen" für $f'$?
+      - |-
+        $f(0) = [[o.c0]]$, $f'([[o.tm]]) = 2a \cdot [[o.tm]] + b = 0$, $f([[o.T]]) = 0$. Für (2): $f$ ist bereits eine Änderungsrate der Population.
+      - |-
+        Zunahme der Population in $[t_1;\ t_2]$ $= \int_{t_1}^{t_2} f(t)\,\mathrm{d}t$; durch die Intervalllänge dividieren.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$c = [[o.c0]], \qquad 2a \cdot [[o.tm]] + b = 0, \qquad a \cdot [[o.T * o.T]] + b \cdot [[o.T]] + [[o.c0]] = 0$$
+
+      **2. Lösen:** $b = -[[2 * o.tm]] a$ einsetzen: $a \cdot ([[o.T * o.T]] - [[2 * o.tm * o.T]]) = -[[o.c0]]$
+      $$a = -\frac{[[o.c0]]}{[[o.T * o.T - 2 * o.tm * o.T]]} \approx [[num(-o.c0 / (o.T * o.T - 2 * o.tm * o.T), 4)]], \qquad b \approx [[num(2 * o.tm * o.c0 / (o.T * o.T - 2 * o.tm * o.T), 4)]]$$
+
+      **3. Mittlere Änderungsrate der Populationsgröße:** Die Populationsgröße $N$ hat $N' = f$. Ihre mittlere Änderungsrate ist
+      $$\frac{N(t_2) - N(t_1)}{t_2 - t_1} = \frac{\int_{t_1}^{t_2} f(t)\,\mathrm{d}t}{t_2 - t_1}$$
+
+      **Mit GeoGebra:** `Löse({c = [[o.c0]], 2a [[o.tm]] + b = 0, a [[o.T]]^2 + b [[o.T]] + c = 0}, {a, b, c})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Differenzenquotienten von $f$ nehmen – das wäre die mittlere Änderung der **Wachstumsgeschwindigkeit**.
+      - Das Vorzeichen von $a$ falsch wählen (beim Maximum ist $a < 0$).

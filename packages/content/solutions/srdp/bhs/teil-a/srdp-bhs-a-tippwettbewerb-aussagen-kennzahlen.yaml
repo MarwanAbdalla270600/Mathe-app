@@ -1,0 +1,23 @@
+id: srdp-bhs-a-tippwettbewerb-aussagen-kennzahlen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Werte sind nach Platzierung absteigend sortiert. Welche Werte bestimmen Median und Spannweite?
+      - |-
+        Median bei $24$ Werten: Mittel aus dem $12.$ und $13.$ Wert. Spannweite: größter minus kleinster Wert.
+      - |-
+        Prüfen Sie: Ändert eine Verbesserung der/des Erstplatzierten den Median? Ändert das Entfernen eines Werts den Median?
+    solution: |-
+      **1. Spannweite:** $[[o.z0]] - [[o.z23]] = [[o.z0 - o.z23]]$ Anschläge pro Minute
+
+      **2. Median:** $12.$ Wert $[[o.z11]]$, $13.$ Wert $[[o.z12]]$:
+      $$\tilde{x} = \frac{[[o.z11]] + [[o.z12]]}{2} = [[num((o.z11 + o.z12) / 2, 1)]]$$
+
+      **3. Robustheit:** Wird der größte Wert erhöht, bleiben die mittleren Werte gleich – der Median ändert sich **nicht**, die Spannweite schon. Wird ein Wert entfernt, ist bei $23$ Werten der $12.$ Wert der Median – er kann sich also ändern.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den $12.$ Wert allein als Median nehmen.
+      - Annehmen, dass ein Extremwert den Median beeinflusst.

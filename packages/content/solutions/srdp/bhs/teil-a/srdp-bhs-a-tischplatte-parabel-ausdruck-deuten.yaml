@@ -1,0 +1,26 @@
+id: srdp-bhs-a-tischplatte-parabel-ausdruck-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche geometrische Figur hat den Inhalt $\frac{c}{2} \cdot p\left(\frac{c}{2}\right)$? Wo liegt der Scheitel der Parabel?
+      - |-
+        Der Scheitel liegt bei $x = \frac{c}{2} = [[o.c / 2]]$. $\frac{c}{2} \cdot p\left(\frac{c}{2}\right)$ ist das Rechteck von $x = 0$ bis $[[o.c / 2]]$ mit der Scheitelhöhe; das Integral ist die Fläche unter $p$.
+      - |-
+        Rechteck minus Fläche unter $p$ $=$ Fläche **über** dem Graphen bis zur waagrechten Geraden $y = p\left(\frac{c}{2}\right)$.
+    solution: |-
+      **1. Deutung:** Rechteck $[0;\ [[o.c / 2]]] \times [0;\ p([[o.c / 2]])]$ minus Fläche unter dem Graphen von $p$ $=$ Fläche zwischen Graph, waagrechter Gerade durch den Scheitel und senkrechter Achse.
+
+      **2. Rechteck:** $p([[o.c / 2]]) = [[o.k]] \cdot [[o.c / 2]] \cdot [[o.c / 2]] = [[num(val(o.k) * o.c * o.c / 4, 2)]]$, also $[[o.c / 2]] \cdot [[num(val(o.k) * o.c * o.c / 4, 2)]] = [[num(val(o.k) * o.c^3 / 8, 1)]]$ cm²
+
+      **3. Integral:** $\int_0^{[[o.c / 2]]} [[o.k]] \, x ([[o.c]] - x)\,\mathrm{d}x = [[o.k]] \left[ [[o.c]] \frac{x^2}{2} - \frac{x^3}{3} \right]_0^{[[o.c / 2]]} \approx [[num(val(o.k) * o.c^3 / 12, 1)]]$ cm²
+
+      **4. Differenz:** $[[num(val(o.k) * o.c^3 / 8, 1)]] - [[num(val(o.k) * o.c^3 / 12, 1)]] \approx [[num(val(o.k) * o.c^3 / 24, 0)]]$ cm² (allgemein $\frac{k c^3}{24}$)
+
+      **Mit GeoGebra:** `p(x) = [[dot(val(o.k))]] x ([[o.c]] - x)`, dann `[[o.c / 2]] p([[o.c / 2]]) - Integral(p, 0, [[o.c / 2]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Ausdruck als Fläche unter der Parabel deuten (das ist nur das Integral).
+      - Die Fläche des ganzen Rechtecks angeben.

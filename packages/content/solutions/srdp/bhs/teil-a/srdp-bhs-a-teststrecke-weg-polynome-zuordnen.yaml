@@ -1,0 +1,27 @@
+id: srdp-bhs-a-teststrecke-weg-polynome-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $s_1$: Was folgt aus „bei $t = 0$ beim Stoppschild"? Für $s_2$: Welche Ableitung ist die Geschwindigkeit, welche die Beschleunigung?
+      - |-
+        $s_1(0) = 0 \Rightarrow c = 0$. Dann $a \cdot [[o.t1]]^2 + b \cdot [[o.t1]] = [[o.s1]]$ und $a \cdot [[o.t2]]^2 + b \cdot [[o.t2]] = [[o.s2]]$.
+      - |-
+        $s_2'(0) = [[o.wv]]$ (Anfangsgeschwindigkeit); $s_2''(t) = -6 \cdot [[o.pv]] \cdot t + 2 \cdot [[o.q]] = 0$ liefert $t_0$.
+    solution: |-
+      **1. Koeffizienten von $s_1$** ($c = 0$):
+      $$[[num(val(o.t1)^2, 4)]] a + [[o.t1]] b = [[o.s1]], \qquad [[num(val(o.t2)^2, 4)]] a + [[o.t2]] b = [[o.s2]]$$
+      $$\Rightarrow a \approx [[num((val(o.s1) * val(o.t2) - val(o.s2) * val(o.t1)) / (val(o.t1) * val(o.t2) * (val(o.t1) - val(o.t2))), 4)]], \qquad b \approx [[num((val(o.s1) - (val(o.s1) * val(o.t2) - val(o.s2) * val(o.t1)) / (val(o.t1) * val(o.t2) * (val(o.t1) - val(o.t2))) * val(o.t1)^2) / val(o.t1), 4)]]$$
+
+      **2. Anfangsgeschwindigkeit des zweiten Autos:** $s_2'(t) = -3 \cdot [[o.pv]] \cdot t^2 + 2 \cdot [[o.q]] \cdot t + [[o.wv]]$, also $s_2'(0) = [[o.wv]]$ km/min.
+
+      **3. Beschleunigung null:**
+      $$s_2''(t) = -6 \cdot [[o.pv]] \cdot t + 2 \cdot [[o.q]] = 0 \Rightarrow t_0 = \frac{[[o.q]]}{3 \cdot [[o.pv]]} \approx [[num(val(o.q) / (3 * val(o.pv)), 4)]] \text{ min}$$
+
+      **Mit GeoGebra:** `Löse({a [[dot(val(o.t1))]]^2 + b [[dot(val(o.t1))]] = [[dot(val(o.s1))]], a [[dot(val(o.t2))]]^2 + b [[dot(val(o.t2))]] = [[dot(val(o.s2))]]}, {a, b})`; `s2(t) = -[[dot(val(o.pv))]] t^3 + [[dot(val(o.q))]] t^2 + [[dot(val(o.wv))]] t`, dann `s2'(0)` und `Wendepunkt(s2)`.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Die Beschleunigung null mit der Geschwindigkeit null verwechseln ($s_2' = 0$ statt $s_2'' = 0$).
+      - Die Bedingung $c = 0$ übersehen.

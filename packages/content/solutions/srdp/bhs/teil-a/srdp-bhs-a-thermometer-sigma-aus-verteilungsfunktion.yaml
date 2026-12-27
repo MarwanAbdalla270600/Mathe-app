@@ -1,0 +1,25 @@
+id: srdp-bhs-a-thermometer-sigma-aus-verteilungsfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        An welcher Stelle hat die Verteilungsfunktion einer Normalverteilung den Wert $0{,}5$?
+      - |-
+        $F(\mu) = 0{,}5 \Rightarrow \mu = [[o.mu]]$. Zu $F([[o.x]]) = [[o.F]]$ gehört das $z$-Quantil $-[[o.z]]$.
+      - |-
+        $\frac{[[o.x]] - [[o.mu]]}{\sigma} = -[[o.z]]$ nach $\sigma$ auflösen.
+    solution: |-
+      **1. Erwartungswert:** $F([[o.mu]]) = 0{,}5 \Rightarrow \mu = [[o.mu]]$ °C
+
+      **2. Quantil:** $\Phi(z) = [[o.F]] \Rightarrow z \approx -[[o.z]]$
+
+      **3. Standardabweichung:**
+      $$\frac{[[o.x]] - [[o.mu]]}{\sigma} = -[[o.z]] \Rightarrow \sigma = \frac{[[o.mu]] - [[o.x]]}{[[o.z]]} = \frac{[[num(val(o.mu) - val(o.x), 2)]]}{[[o.z]]} \approx [[num((val(o.mu) - val(o.x)) / val(o.z), 3)]] \text{ °C}$$
+
+      **Mit GeoGebra:** `([[dot(val(o.mu))]] - [[dot(val(o.x))]]) / InversNormal(0, 1, [[dot(1 - val(o.F))]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Abstand $[[num(val(o.mu) - val(o.x), 2)]]$ direkt als $\sigma$ nehmen.
+      - Mit $z \cdot (\mu - x)$ statt $\frac{\mu - x}{z}$ rechnen.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-tiefgarage-rampe-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Zeichnen Sie das rechtwinkelige Dreieck aus Radmittelpunkt, Punkt $T$ und dem Lotfußpunkt auf der Rampe. Welche Seite ist die Hypotenuse?
+      - |-
+        Hypotenuse $b$, Gegenkathete von $\frac{\alpha}{2}$ ist $a$: $\sin\left(\frac{\alpha}{2}\right) = \frac{a}{b}$.
+      - |-
+        $\alpha = 2 \arcsin\left(\frac{[[o.a]]}{[[o.b]]}\right)$; Steigung in Prozent $= \tan(\alpha) \cdot 100$.
+    solution: |-
+      **1. Winkelbeziehung:** Im rechtwinkeligen Dreieck (rechter Winkel am Lotfußpunkt auf der Rampe) gilt
+      $$\sin\left(\frac{\alpha}{2}\right) = \frac{a}{b} \Rightarrow \alpha = 2 \cdot \arcsin\left(\frac{a}{b}\right)$$
+
+      **2. Einsetzen:** $\alpha = 2 \cdot \arcsin\left(\frac{[[o.a]]}{[[o.b]]}\right) \approx [[num(2 * asind(o.a / o.b), 2)]]°$
+
+      **3. Steigung:** $\tan([[num(2 * asind(o.a / o.b), 2)]]°) \approx [[num(tand(2 * asind(o.a / o.b)), 4)]]$, also rund $[[num(100 * tand(2 * asind(o.a / o.b)), 1)]]\,\%$.
+
+      **Mit GeoGebra:** `tan(2 asin([[o.a]] / [[o.b]])) * 100`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Faktor $2$ vergessen (das liefert nur $\frac{\alpha}{2}$).
+      - $\tan$ statt $\sin$ verwenden – $b$ ist die Hypotenuse.
+      - Den Winkel in Grad direkt als Prozent angeben.

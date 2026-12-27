@@ -1,0 +1,23 @@
+id: srdp-bhs-a-tiefenabstand-boxplot-binomial
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Anteile kann man aus einem Boxplot sicher ablesen? Zwischen welchen Kennzahlen liegt $[[o.t]]$ s?
+      - |-
+        Mindestens $75\,\%$ liegen ab $Q_1$, $50\,\%$ ab dem Median, $25\,\%$ ab $Q_3$. Wählen Sie die kleinste Kennzahl, die $\ge [[o.t]]$ ist.
+      - |-
+        Dann $X \sim B([[o.n]];\ p)$ und $P(X \ge [[o.k]]) = 1 - P(X \le [[o.k - 1]])$.
+    solution: |-
+      **1. Anteil aus dem Boxplot:** Kennzahlen $[[o.mn]]$ | $[[o.q1]]$ | $[[o.me]]$ | $[[o.q3]]$ | $[[o.mx]]$. Der Wert $[[o.t]]$ ist höchstens so groß wie [[val(o.t) <= val(o.q1) ? '$Q_1 = ' : val(o.t) <= val(o.me) ? 'dem Median $' : '$Q_3 = ']][[val(o.t) <= val(o.q1) ? o.q1 : val(o.t) <= val(o.me) ? o.me : o.q3]]$; mindestens [[val(o.t) <= val(o.q1) ? '$75' : val(o.t) <= val(o.me) ? '$50' : '$25']]\,\%$ der Werte liegen darüber, also $p = [[num((val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25), 2)]]$.
+
+      **2. Binomialverteilung:** $X \sim B([[o.n]];\ [[num((val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25), 2)]])$
+      $$P(X \ge [[o.k]]) = \sum_{i=[[o.k]]}^{[[o.n]]} \binom{[[o.n]]}{i} [[num((val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25), 2)]]^i \cdot [[num(1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25), 2)]]^{[[o.n]] - i} \approx [[num(100 * ((4 >= o.k ? (4 <= o.n ? binom(o.n, 4) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^4 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 4) : 0) : 0) + (5 >= o.k ? (5 <= o.n ? binom(o.n, 5) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^5 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 5) : 0) : 0) + (6 >= o.k ? (6 <= o.n ? binom(o.n, 6) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^6 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 6) : 0) : 0) + (7 >= o.k ? (7 <= o.n ? binom(o.n, 7) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^7 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 7) : 0) : 0) + (8 >= o.k ? (8 <= o.n ? binom(o.n, 8) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^8 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 8) : 0) : 0) + (9 >= o.k ? (9 <= o.n ? binom(o.n, 9) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^9 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 9) : 0) : 0) + (10 >= o.k ? (10 <= o.n ? binom(o.n, 10) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^10 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 10) : 0) : 0) + (11 >= o.k ? (11 <= o.n ? binom(o.n, 11) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^11 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 11) : 0) : 0) + (12 >= o.k ? (12 <= o.n ? binom(o.n, 12) * (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25)^12 * (1 - (val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))^(o.n - 12) : 0) : 0)), 2)]]\,\%$$
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot((val(o.t) <= val(o.q1) ? 0.75 : val(o.t) <= val(o.me) ? 0.5 : 0.25))]], [[o.k - 1]], true)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Anteil des nächstkleineren Bereichs wählen – dieser ist nicht „mit Sicherheit" gesichert.
+      - $1 - P(X \le [[o.k]])$ rechnen (das ist „mehr als $[[o.k]]$").
