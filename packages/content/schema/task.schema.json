@@ -236,6 +236,50 @@
                   },
                   "required": ["from", "to"]
                 }
+              },
+              "segments": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "to": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "dashed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["from", "to"]
+                }
+              },
+              "xLabel": {
+                "type": "string"
               }
             },
             "required": ["kind", "xRange", "yRange", "description"]
@@ -489,6 +533,50 @@
                         },
                         "required": ["from", "to"]
                       }
+                    },
+                    "segments": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          "to": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          "dashed": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": ["from", "to"]
+                      }
+                    },
+                    "xLabel": {
+                      "type": "string"
                     }
                   },
                   "required": ["kind", "xRange", "yRange", "description"]
@@ -795,6 +883,12 @@
                       }
                     },
                     "required": ["x", "y"]
+                  },
+                  "toleranceY": {
+                    "type": "number"
+                  },
+                  "snapY": {
+                    "type": "number"
                   }
                 },
                 "required": ["kind", "target", "tolerance"]

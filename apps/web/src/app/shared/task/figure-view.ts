@@ -77,15 +77,18 @@ const COLORS = [
           [functions]="plotFunctions()"
           [points]="allPoints()"
           [arrows]="f.arrows ?? []"
+          [segments]="f.segments ?? []"
           [xRange]="f.xRange"
           [yRange]="f.yRange"
           [yLabel]="f.yLabel ?? 'y'"
+          [xLabel]="f.xLabel ?? 'x'"
           [description]="f.description"
           [caption]="f.caption"
           [interactive]="interactive()"
           [handles]="handles()"
           [mode]="mode()"
           [snap]="snap()"
+          [snapY]="snapY()"
           [solution]="solution()"
           [anchor]="anchor()"
           (pointPicked)="pointPicked.emit($event)"
@@ -147,6 +150,7 @@ export class FigureView {
   readonly handles = input<readonly PlotPoint[]>([]);
   readonly mode = input<PlotMode>('points');
   readonly snap = input(0.1);
+  readonly snapY = input<number | undefined>(undefined);
   readonly solution = input<readonly PlotPoint[] | null>(null);
   readonly anchor = input<PlotPoint | null>(null);
   readonly handleMoved = output<{ index: number; point: PlotPoint }>();
@@ -156,12 +160,14 @@ export class FigureView {
     if (f.kind !== 'function') return [];
     // Abschnittsweise Funktionen (gleiche Beschriftung) in derselben Farbe
     const labels = [...new Set(f.functions.map((fn) => fn.label))];
+    // Im Zeichenfeld gehört Blau den eigenen Eintragungen – gegebene Graphen in anderen Farben
+    const palette = this.interactive() ? COLORS.slice(1) : COLORS;
     return f.functions.map((fn) => ({
       fn: interpolate(fn.samples ?? [], f.xRange),
       label: fn.label,
       dashed: fn.dashed ?? false,
       fill: fn.fill,
-      color: COLORS[labels.indexOf(fn.label) % COLORS.length]!,
+      color: palette[labels.indexOf(fn.label) % palette.length]!,
     }));
   });
 

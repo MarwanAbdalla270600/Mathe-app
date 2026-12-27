@@ -48,6 +48,9 @@ export type ResponseSpec =
       readonly target: readonly Point[];
       readonly tolerance: number;
       readonly snap?: number | undefined;
+      /** Eigene Toleranz bzw. eigenes Raster für y, wenn die Achsen verschieden skaliert sind */
+      readonly toleranceY?: number | undefined;
+      readonly snapY?: number | undefined;
       readonly from?: Point | undefined;
       readonly alternatives?: readonly (readonly Point[])[] | undefined;
     };

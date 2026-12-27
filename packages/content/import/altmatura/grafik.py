@@ -46,7 +46,7 @@ def fn(expr, label, domain=None, fill=None, dashed=False):
     return dict(expr=expr, label=label, domain=domain, fill=fill, dashed=dashed)
 
 
-def ffig(fns, xr, yr, desc, points=(), arrows=(), caption=None, ylabel=None, n=6):
+def ffig(fns, xr, yr, desc, points=(), arrows=(), caption=None, ylabel=None, n=6, xlabel=None, segments=()):
     """Eine Funktionsabbildung (YAML-Listeneintrag, Einrückung n)."""
     p = ' ' * n
     s = f'{p}- kind: function\n{p}  functions:\n'
@@ -68,7 +68,12 @@ def ffig(fns, xr, yr, desc, points=(), arrows=(), caption=None, ylabel=None, n=6
         s += f'{p}  arrows:\n' + ''.join(
             f"{p}    - {{ from: [{val(a[0])}, {val(a[1])}], to: [{val(a[2])}, {val(a[3])}]"
             + (f", label: '{yq(a[4])}'" if len(a) > 4 and a[4] else '') + ' }\n' for a in arrows)
+    if segments:
+        s += f'{p}  segments:\n' + ''.join(
+            f"{p}    - {{ from: [{val(a[0])}, {val(a[1])}], to: [{val(a[2])}, {val(a[3])}] }}\n" for a in segments)
     s += f'{p}  xRange: [{val(xr[0])}, {val(xr[1])}]\n{p}  yRange: [{val(yr[0])}, {val(yr[1])}]\n'
+    if xlabel:
+        s += f"{p}  xLabel: '{yq(xlabel)}'\n"
     if ylabel:
         s += f"{p}  yLabel: '{yq(ylabel)}'\n"
     s += f"{p}  description: '{yq(desc)}'\n"
@@ -105,12 +110,16 @@ class GAlt(Alt):
         super().__init__(*a, **k)
         self.edit = 'gerenderte Abbildungen, Zeichen- bzw. Graphauswahl und wechselnde Zahlen'
 
-    def construct(self, sid, comp, prompt, hint, sol, figs, mode='points', n=1, tol=0.3, snap=0.5, frm=None, mist=None, alt=False):
+    def construct(self, sid, comp, prompt, hint, sol, figs, mode='points', n=1, tol=0.3, snap=0.5, frm=None, mist=None, alt=False, toly=None, snapy=None):
         """Zeichenaufgabe: Zielpunkte aus den Feldern {sid}x1/{sid}y1 …; frm = Startpunkt eines Pfeils (Felder oder Zahlen)."""
         cnt = 2 if mode in ('line', 'interval') else n
         r = f'    response:\n      kind: construction\n      mode: {mode}\n      target:\n'
         r += ''.join(f"        - {{ x: {val(f'o.{sid}x{i}')}, y: {val(f'o.{sid}y{i}')} }}\n" for i in range(1, cnt + 1))
         r += f'      tolerance: {val(tol)}\n      snap: {val(snap)}\n'
+        if toly is not None:
+            r += f'      toleranceY: {val(toly)}\n'
+        if snapy is not None:
+            r += f'      snapY: {val(snapy)}\n'
         if frm:
             r += f'      from: {{ x: {val(frm[0])}, y: {val(frm[1])} }}\n'
         if alt:  # eine weitere richtige Lösung aus {sid}ax1/{sid}ay1 …

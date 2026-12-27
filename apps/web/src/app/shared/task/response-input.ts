@@ -103,6 +103,7 @@ type Feedback = Readonly<Record<string, Exclude<OptionFeedback, null>>> | null;
             [handles]="placedPoints()"
             [mode]="r.mode"
             [snap]="r.snap ?? 0.1"
+            [snapY]="r.snapY"
             [solution]="solution()"
             [anchor]="r.from ?? null"
             (pointPicked)="place($event, r.points)"

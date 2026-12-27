@@ -215,4 +215,42 @@ describe('Konstruktion mit Alternativen', () => {
     expect(ev(-1, -2)).toBe('correct');
     expect(ev(2, 1)).toBe('incorrect');
   });
+
+  it('Konstruktion: eigene y-Toleranz bei verschieden skalierten Achsen', () => {
+    const spec = {
+      kind: 'construction',
+      target: [{ x: 3.5, y: 17 }],
+      tolerance: 0.2,
+      toleranceY: 1,
+    } as const;
+    const ev = (x: number, y: number) =>
+      evaluateAnswer(spec, { kind: 'construction', points: [{ x, y }] }, 1, [], checker).status;
+    expect(ev(3.5, 17.8)).toBe('correct');
+    expect(ev(3.5, 18.5)).toBe('incorrect');
+    expect(ev(4, 17)).toBe('incorrect');
+    const line = {
+      kind: 'construction',
+      mode: 'line',
+      target: [
+        { x: 0, y: 20 },
+        { x: 5, y: 35 },
+      ],
+      tolerance: 0.2,
+      toleranceY: 1,
+    } as const;
+    const evl = (pts: { x: number; y: number }[]) =>
+      evaluateAnswer(line, { kind: 'construction', points: pts }, 1, [], checker).status;
+    expect(
+      evl([
+        { x: 0, y: 20.5 },
+        { x: 5, y: 35 },
+      ]),
+    ).toBe('correct');
+    expect(
+      evl([
+        { x: 0, y: 25 },
+        { x: 5, y: 35 },
+      ]),
+    ).toBe('incorrect');
+  });
 });

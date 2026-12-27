@@ -90,6 +90,15 @@ export const FigureDtoSchema = z
         }),
       ),
       points: z.array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() })),
+      segments: z
+        .array(
+          z.object({
+            from: z.tuple([z.number(), z.number()]),
+            to: z.tuple([z.number(), z.number()]),
+            dashed: z.boolean().optional(),
+          }),
+        )
+        .default([]),
       arrows: z
         .array(
           z.object({
@@ -101,6 +110,7 @@ export const FigureDtoSchema = z
         .default([]),
       xRange: z.tuple([z.number(), z.number()]),
       yRange: z.tuple([z.number(), z.number()]),
+      xLabel: z.string().optional(),
       yLabel: z.string().optional(),
       description: z.string(),
       caption: z.string().optional(),
@@ -188,6 +198,7 @@ export const PublicResponseSchema = z
       points: z.number().int(),
       mode: z.enum(['points', 'line', 'interval']).default('points'),
       snap: z.number().optional(),
+      snapY: z.number().optional(),
       from: z.object({ x: z.number(), y: z.number() }).optional(),
     }),
   ])

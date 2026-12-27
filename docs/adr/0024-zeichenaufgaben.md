@@ -36,3 +36,17 @@ Zielpunkte in der Zeichenfläche liegen und bei Gerade/Intervall weit genug ause
 - Eingabe bleibt kurz: höchstens zwei Tipps plus Feinjustieren.
 - Abbildungen werden aus den Variantenzahlen gerendert; der Varianten-Fingerprint zählt
   Abbildungen und Zielpunkte mit.
+
+## Nachtrag: verschieden skalierte Achsen, Strecken, Umbau bestehender Aufgaben
+
+- `toleranceY`/`snapY`: eigene Toleranz und eigenes Raster für y, wenn die Achsen verschieden
+  skaliert sind (z. B. t in s von 0 bis 5, v in m/s von 0 bis 40). Bewertet wird in einem
+  Koordinatensystem, in dem y so gestreckt ist, dass beide Toleranzen gleich groß sind.
+- Funktionsabbildungen können `segments` (Strecken, z. B. Dreiecke, schräge Unterlagen) und
+  ein `xLabel` (z. B. „t in s“) tragen – damit taugen sie als Zeichenfeld für geometrische
+  Aufgaben, die vorher als `diagram` gerendert wurden.
+- Bestehende Auswahlaufgaben, deren Original eine Zeichenaufgabe war („Zeichnen Sie … ein“,
+  „Markieren Sie …“), werden zurück ins Koordinatensystem geholt: Altmatura über die
+  Generatoren `altmatura/g0N.py`, SRDP-Dateien über `import/umbau/uNN.mjs` (baut die
+  gespeicherte Ursprungsfassung in `import/umbau/orig/` idempotent um). Beide markieren die
+  Datei mit `# grafik:`, damit die ursprünglichen Generatoren sie nicht zurückbauen.

@@ -34,6 +34,12 @@ export interface PlotArrow {
   readonly label?: string | undefined;
 }
 
+export interface PlotSegment {
+  readonly from: readonly [number, number];
+  readonly to: readonly [number, number];
+  readonly dashed?: boolean | undefined;
+}
+
 let plotIds = 0;
 
 const W = 480;
@@ -141,9 +147,24 @@ const niceStep = (range: number): number => {
           stroke="var(--color-fg-muted)"
           stroke-width="1.2"
         />
-        <text [attr.x]="width - pad + 4" [attr.y]="axisY() + 4" class="fill-fg text-[11px] italic">
-          x
-        </text>
+        @if (xLabel().length > 1) {
+          <text
+            [attr.x]="width - pad"
+            [attr.y]="axisY() - 6"
+            text-anchor="end"
+            class="fill-fg text-[11px] italic"
+          >
+            {{ xLabel() }}
+          </text>
+        } @else {
+          <text
+            [attr.x]="width - pad + 4"
+            [attr.y]="axisY() + 4"
+            class="fill-fg text-[11px] italic"
+          >
+            {{ xLabel() }}
+          </text>
+        }
         <text [attr.x]="axisX() + 4" [attr.y]="pad - 6" class="fill-fg text-[11px] italic">
           {{ yLabel() }}
         </text>
@@ -199,6 +220,18 @@ const niceStep = (range: number): number => {
             }
           }
         </g>
+        @for (g of segments(); track $index) {
+          <line
+            [attr.x1]="sx(g.from[0])"
+            [attr.y1]="sy(g.from[1])"
+            [attr.x2]="sx(g.to[0])"
+            [attr.y2]="sy(g.to[1])"
+            stroke="var(--color-fg)"
+            stroke-width="2"
+            stroke-linecap="round"
+            [attr.stroke-dasharray]="g.dashed ? '6 4' : null"
+          />
+        }
         @for (a of arrowView(); track $index) {
           <line
             [attr.x1]="a.x1"
@@ -302,6 +335,8 @@ export class FunctionPlot {
   readonly functions = input<readonly PlotFunction[]>([]);
   readonly points = input<readonly PlotPoint[]>([]);
   readonly arrows = input<readonly PlotArrow[]>([]);
+  /** Strecken (Dreiecke, Polygonzüge) */
+  readonly segments = input<readonly PlotSegment[]>([]);
   /** Vektor einzeichnen: Pfeile von diesem Punkt zu den Griffen bzw. zur Lösung */
   readonly anchor = input<PlotPoint | null>(null);
   readonly xRange = input<readonly [number, number]>([-5, 5]);
@@ -309,6 +344,7 @@ export class FunctionPlot {
   readonly description = input.required<string>();
   readonly caption = input<string>();
   readonly yLabel = input('f(x)');
+  readonly xLabel = input('x');
   readonly interactive = input(false);
   readonly pointPicked = output<PlotPoint>();
   /** Von Lernenden gesetzte Punkte – lassen sich mit Maus/Finger verschieben */
@@ -320,6 +356,8 @@ export class FunctionPlot {
   readonly solution = input<readonly PlotPoint[] | null>(null);
   /** Raster, auf das Punkte einrasten */
   readonly snap = input(0.1);
+  /** Eigenes Raster für y (verschieden skalierte Achsen) */
+  readonly snapY = input<number | undefined>(undefined);
 
   protected readonly clipId = `mmp-plot-clip-${++plotIds}`;
   protected readonly dragging = signal<number | null>(null);
@@ -435,8 +473,8 @@ export class FunctionPlot {
     const moves: Record<string, [number, number]> = {
       ArrowLeft: [-step, 0],
       ArrowRight: [step, 0],
-      ArrowUp: [0, step],
-      ArrowDown: [0, -step],
+      ArrowUp: [0, Math.max(step, this.snapY() ?? 0)],
+      ArrowDown: [0, -Math.max(step, this.snapY() ?? 0)],
     };
     const move = moves[event.key];
     if (move) {
@@ -467,10 +505,12 @@ export class FunctionPlot {
   /** Auf das Raster einrasten und in den sichtbaren Bereich legen; Intervalle liegen auf der x-Achse */
   private snapPoint(p: PlotPoint): PlotPoint {
     const step = this.snap() > 0 ? this.snap() : 0.1;
-    const round = (v: number) => Number((Math.round(v / step) * step).toFixed(6));
+    const stepY = this.snapY() ?? step;
+    const round = (v: number, s: number) => Number((Math.round(v / s) * s).toFixed(6));
     const clamp = (v: number, [a, b]: readonly [number, number]) => Math.min(Math.max(v, a), b);
-    const x = clamp(round(p.x), this.xRange());
-    const y = this.mode() === 'interval' ? this.baseline() : clamp(round(p.y), this.yRange());
+    const x = clamp(round(p.x, step), this.xRange());
+    const y =
+      this.mode() === 'interval' ? this.baseline() : clamp(round(p.y, stepY), this.yRange());
     return { x, y };
   }
 

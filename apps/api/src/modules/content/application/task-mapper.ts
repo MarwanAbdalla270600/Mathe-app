@@ -49,6 +49,7 @@ export const toPublicResponse = (r: TaskResponse): PublicResponse => {
         points: r.target.length,
         mode: r.mode,
         ...(r.snap === undefined ? {} : { snap: r.snap }),
+        ...(r.snapY === undefined ? {} : { snapY: r.snapY }),
         ...(r.from === undefined ? {} : { from: { x: r.from.x, y: r.from.y } }),
       };
   }

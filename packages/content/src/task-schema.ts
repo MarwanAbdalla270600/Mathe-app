@@ -129,6 +129,9 @@ const responseSchema = <N extends NumSchema>(num: N) =>
       tolerance: num,
       /** Raster, auf das gesetzte Punkte einrasten (z. B. 0.5); ohne Angabe 0.1 */
       snap: num.optional(),
+      /** Verschieden skalierte Achsen (z. B. t in s, v in m/s): eigene Toleranz und eigenes Raster für y */
+      toleranceY: num.optional(),
+      snapY: num.optional(),
       /** Weitere richtige Lösungen (z. B. beide möglichen Normalvektoren); `target` wird als Lösung gezeigt */
       alternatives: z.array(z.array(z.object({ x: num, y: num })).min(1)).optional(),
       /** Nur `points`: Pfeil von diesem Punkt zum gesetzten Punkt zeichnen (Vektor einzeichnen) */
@@ -237,6 +240,16 @@ const figureSchema = <N extends NumSchema>(num: N) =>
         )
         .default([]),
       points: z.array(z.object({ x: num, y: num, label: z.string().optional() })).default([]),
+      /** Strecken ohne Pfeilspitze, z. B. Dreiecke oder Polygonzüge */
+      segments: z
+        .array(
+          z.object({
+            from: z.tuple([num, num]),
+            to: z.tuple([num, num]),
+            dashed: z.boolean().optional(),
+          }),
+        )
+        .default([]),
       /** Pfeile (Vektoren) im Koordinatensystem */
       arrows: z
         .array(
@@ -249,6 +262,7 @@ const figureSchema = <N extends NumSchema>(num: N) =>
         .default([]),
       xRange: z.tuple([num, num]),
       yRange: z.tuple([num, num]),
+      xLabel: z.string().optional(),
       yLabel: z.string().optional(),
       /** Pflicht-Textalternative mit der mathematisch relevanten Information */
       description: z.string().min(10),

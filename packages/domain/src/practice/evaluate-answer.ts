@@ -187,6 +187,20 @@ export const constructionHit = (
   placed: readonly Pt[],
 ): boolean => {
   const tol = spec.tolerance + 1e-9;
+  // Verschieden skalierte Achsen: y so strecken, dass die y-Toleranz der x-Toleranz entspricht
+  if (spec.toleranceY !== undefined && spec.toleranceY > 0 && spec.toleranceY !== spec.tolerance) {
+    const k = spec.tolerance / spec.toleranceY;
+    const scale = (p: Pt): Pt => ({ x: p.x, y: p.y * k });
+    return constructionHit(
+      {
+        ...spec,
+        toleranceY: undefined,
+        target: spec.target.map(scale),
+        ...(spec.alternatives ? { alternatives: spec.alternatives.map((a) => a.map(scale)) } : {}),
+      },
+      placed.map(scale),
+    );
+  }
   if (spec.mode === 'line') {
     const [a, b] = placed.slice(-2) as [Pt, Pt];
     if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) < 1e-9) return false;
