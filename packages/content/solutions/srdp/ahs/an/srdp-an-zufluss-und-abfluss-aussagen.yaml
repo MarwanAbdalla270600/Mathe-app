@@ -1,0 +1,23 @@
+id: srdp-an-zufluss-und-abfluss-aussagen
+subtasks:
+  a:
+    hints:
+      - |-
+        $r$ ist die Änderungsrate der Flüssigkeitsmenge. Solange $r > 0$, nimmt die Menge zu; solange $r < 0$, nimmt sie ab.
+      - |-
+        $\int_0^2 r = [[num(p)]]$ ist die Zunahme bis $t = 2$, $\int_2^6 r = -[[num(q)]]$ die Abnahme danach. Die Menge selbst (z. B. zum Zeitpunkt $0$) ist nicht bekannt.
+      - |-
+        Gesamtänderung von $t = 0$ bis $t = 6$: $[[num(p)]] - [[num(q)]]$. Die Menge kann nie negativ werden – das begrenzt den möglichen Anfangswert nach unten.
+    solution: |-
+      **1. Verlauf der Menge:** Bis $t = 2$ nimmt sie um [[txt(p)]] L zu, danach bis $t = 6$ um [[txt(q)]] L ab. Das Maximum liegt bei $t = 2$.
+
+      **2. Gesamtänderung:** $[[num(p)]] - [[num(q)]] = -[[num(q - p)]]$: Zum Zeitpunkt $t = 6$ sind um [[txt(q - p)]] L weniger im Gefäß als zu Beginn.
+
+      **3. Anfangsmenge:** Damit die Menge bei $t = 6$ nicht negativ ist, müssen zu Beginn mindestens [[txt(q - p)]] L vorhanden sein – z. B. [[v0]] L sind möglich. Absolute Mengen wie „genau [[txt(p)]] L bei $t = 2$“ lassen sich nicht folgern.
+
+      **Ergebnis:** Zwei zutreffende Aussagen sind z. B.:
+
+      - Zum Zeitpunkt $t = 2$ ist die Flüssigkeitsmenge im Gefäß am größten.
+      - Zum Zeitpunkt $t = 6$ befinden sich um [[txt(q - p)]] L weniger Flüssigkeit im Gefäß als zum Zeitpunkt $t = 0$.
+
+      **Typische Fehler:** Änderungen als Bestände lesen; das Maximum der Menge mit dem Maximum der Rate verwechseln.

@@ -1,0 +1,19 @@
+id: srdp-an-wasserzufluss-linear
+subtasks:
+  a:
+    hints:
+      - |-
+        Die zugeflossene Menge ist das Integral der Zuflussrate – der Flächeninhalt unter dem Graphen von $Z$.
+      - |-
+        Der Graph ist eine fallende Strecke von $(0 \mid [[z0]])$ nach $([[T]] \mid [[z1]])$; die Fläche darunter ist ein Trapez.
+      - |-
+        Trapez: $\frac{\text{Seite}_1 + \text{Seite}_2}{2} \cdot \text{Höhe} = \frac{[[z0]] + [[z1]]}{2} \cdot [[T]]$.
+    solution: |-
+      **1. Ansatz:** Menge $= \int_0^{[[T]]} Z(t)\,\mathrm{d}t$.
+
+      **2. Trapezfläche:**
+      $$\int_0^{[[T]]} Z(t)\,\mathrm{d}t = \frac{[[z0]] + [[z1]]}{2} \cdot [[T]] = [[num(T * (z0 + z1) / 2)]]$$
+
+      **Ergebnis:** [[txt(T * (z0 + z1) / 2)]] Liter
+
+      **Typische Fehler:** Nur mit dem Anfangs- oder Endwert rechnen (Rechteck); die Differenz statt der Summe der Randwerte verwenden.

@@ -1,0 +1,25 @@
+id: srdp-an-vorzeichen-bestimmter-integrale
+subtasks:
+  a:
+    hints:
+      - |-
+        Flächen oberhalb der $x$-Achse ($A_1$, $A_3$) zählen positiv, unterhalb ($A_2$, $A_4$) negativ.
+      - |-
+        Schreiben Sie jedes Integral als Summe der Teilflächen mit Vorzeichen, z. B. $\int_a^c f = A_1 - A_2$.
+      - |-
+        Es gilt $A_1 > A_2 > A_3 > A_4$ – setzen Sie die Zahlen ein und prüfen Sie das Vorzeichen.
+    solution: |-
+      **1. Teilintegrale:** $\int_a^b f = [[num(A1)]]$, $\int_b^c f = -[[num(A2)]]$, $\int_c^d f = [[num(A3)]]$, $\int_d^e f = -[[num(A4)]]$.
+
+      **2. Positiv:**
+
+      - $\int_a^b f = [[num(A1)]]$
+      - $\int_a^c f = [[num(A1 - A2)]]$
+      - $\int_c^e f = [[num(A3 - A4)]]$
+      - $\int_a^e f = [[num(A1 - A2 + A3 - A4)]]$
+
+      **3. Negativ:** $\int_b^c f = -[[num(A2)]]$, $\int_b^d f = [[num(A3 - A2)]]$, $\int_d^e f = -[[num(A4)]]$, $\int_b^e f = [[num(A3 - A2 - A4)]]$.
+
+      **Ergebnis:** Zwei zutreffende Integrale sind z. B. $\int_a^b f(x)\,\mathrm{d}x$ und $\int_a^c f(x)\,\mathrm{d}x$.
+
+      **Typische Fehler:** Flächeninhalte ohne Vorzeichen addieren.

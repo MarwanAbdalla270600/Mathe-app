@@ -1,0 +1,20 @@
+id: srdp-an-wassertank-relative-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Ausdruck $\frac{w([[t2]]) - w([[t1]])}{w([[t1]])}$ ist die relative Änderung, bezogen auf den Wasserstand um [[t1]] Uhr.
+      - |-
+        (1): Dezimalzahl in Prozent umrechnen (mal $100$). (2): absolute Änderung $= w([[t2]]) - w([[t1]])$.
+      - |-
+        Aus der Gleichung: $w([[t2]]) - w([[t1]]) = [[num(r, 2)]] \cdot w([[t1]]) = [[num(r, 2)]] \cdot [[w0]]$.
+    solution: |-
+      **1. Lücke (1) – relative Änderung in Prozent:**
+      $$[[num(r, 2)]] = [[num(100 * r, 0)]]\,\%$$
+
+      **2. Lücke (2) – absolute Änderung:** Gleichung mit $w([[t1]]) = [[w0]]$ multiplizieren:
+      $$w([[t2]]) - w([[t1]]) = [[num(r, 2)]] \cdot [[w0]] = [[num(r * w0, 2)]]\,\text{dm}$$
+
+      **Ergebnis:** (1) $[[num(100 * r, 0)]]\,\%$; (2) $[[num(r * w0, 2)]]$ dm
+
+      **Typische Fehler:** Den neuen Wasserstand $[[num(r * w0 + w0, 2)]]$ dm als Änderung angeben; $[[num(r, 2)]]$ direkt als Prozentwert lesen.
