@@ -1,0 +1,25 @@
+id: am-ahs1-zweistufiges-verwerfen-wahrscheinlichkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm mit zwei Stufen. Das zweite Verfahren erreicht nur, wer das erste besteht.
+      - |-
+        Erste Stufe: [[o.v]] mit $[[o.p1]]\,\%$. Zweite Stufe (nur für die übrigen $[[100 - o.p1]]\,\%$): [[o.v]] mit $[[o.p2]]\,\%$.
+      - |-
+        $P = \frac{[[o.p1]]}{100} + \frac{[[100 - o.p1]]}{100} \cdot \frac{[[o.p2]]}{100}$
+    solution: |-
+      **1. Baumdiagramm:**
+
+      - Stufe 1: [[o.v]] mit $\frac{[[o.p1]]}{100}$, weiter mit $\frac{[[100 - o.p1]]}{100}$
+      - Stufe 2 (nur für die weitergeleiteten): [[o.v]] mit $\frac{[[o.p2]]}{100}$
+
+      **2. Pfade addieren:** [[o.v]] wird man entweder schon in Stufe 1 oder erst in Stufe 2:
+
+      $$P = [[o.calc]]$$
+
+      **3. In Prozent umrechnen.**
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Prozentsätze einfach addieren ($[[o.p1]]\,\% + [[o.p2]]\,\%$) – der zweite Prozentsatz bezieht sich nur auf die übrigen $[[100 - o.p1]]\,\%$.

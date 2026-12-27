@@ -1,0 +1,22 @@
+id: am-ahs1-zwei-wuerfel-ereigniswahrscheinlichkeit-berechnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei unterscheidbare Würfel liefern $6 \cdot 6 = 36$ gleich wahrscheinliche Paare $(a \mid b)$.
+      - |-
+        Legen Sie eine $6 \times 6$-Tabelle der Augensummen an und markieren Sie alle Felder, für die das Ereignis eintritt.
+      - |-
+        $P(E) = \frac{\text{Anzahl markierter Felder}}{36}$, danach kürzen.
+    solution: |-
+      **1. Grundraum:** $36$ gleich wahrscheinliche geordnete Paare $(a \mid b)$ mit $a, b \in \{1, \ldots, 6\}$.
+
+      **2. Günstige Paare zählen** für „[[o.ev]]“ (z. B. mit einer Tabelle der Augensummen): Es sind [[o.cnt]] Paare.
+
+      **3. Laplace-Wahrscheinlichkeit:**
+
+      $$P(E) = \frac{[[o.cnt]]}{36}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $(1 \mid 2)$ und $(2 \mid 1)$ nur einmal zählen – die Würfel sind unterscheidbar; mit $11$ möglichen Augensummen als gleich wahrscheinlich rechnen.
