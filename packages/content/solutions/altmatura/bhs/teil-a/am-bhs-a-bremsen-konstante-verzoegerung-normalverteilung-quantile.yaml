@@ -1,0 +1,58 @@
+id: am-bhs-a-bremsen-konstante-verzoegerung-normalverteilung-quantile
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstante Verzögerung: die Geschwindigkeit nimmt pro Sekunde um [[o.a]] m/s ab.
+      - |-
+        Bremsdauer: $\frac{[[o.v0]]}{[[o.a]]}$ s ab $t = [[o.t0]]$ s.
+      - |-
+        Bremsweg = Fläche des Dreiecks unter dem $v$-$t$-Graphen: $\frac{1}{2} \cdot \text{Dauer} \cdot [[o.v0]]$.
+    solution: |-
+      **1. Bremsdauer:** $\frac{[[o.v0]]}{[[o.a]]} = [[num(o.v0 / o.a, 2)]]$ s ⇒ Stillstand bei $t = [[o.t0]] + [[num(o.v0 / o.a, 2)]] = [[num(o.t0 + o.v0 / o.a, 2)]]$ s.
+
+      **2. Bremsweg:** $\frac{1}{2} \cdot [[num(o.v0 / o.a, 2)]] \cdot [[o.v0]] = [[num(o.v0^2 / (2 * o.a), 2)]]$ m.
+
+      **Mit GeoGebra:** `Integral([[o.v0]] - [[o.a]] (t - [[o.t0]]), [[o.t0]], [[dot(o.t0 + o.v0 / o.a)]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Bremsdauer als Zeitpunkt angeben (Startzeit $[[o.t0]]$ s vergessen) oder den Faktor $\frac{1}{2}$ beim Dreieck weglassen.
+  b1:
+    hints:
+      - |-
+        Gleich viele Prozent unter [[o.lo]] km und über [[o.hi]] km – die Glockenkurve ist symmetrisch.
+      - |-
+        $\mu$ liegt in der Mitte der beiden Grenzen.
+      - |-
+        $\mu + z \cdot \sigma$ = [[o.hi]] mit $z$ = Quantil der Standardnormalverteilung zu $1 - \frac{[[o.q]]}{100}$.
+    solution: |-
+      **1. Erwartungswert:** $\mu = \frac{[[num(val(o.lo), 0)]] + [[num(val(o.hi), 0)]]}{2} = [[num((val(o.lo) + val(o.hi)) / 2, 0)]]$ km.
+
+      **2. Quantil:** $z = \Phi^{-1}([[num(1 - o.q / 100, 2)]])$.
+
+      **3. Standardabweichung:** $\sigma = \frac{[[num(val(o.hi), 0)]] - \mu}{z}$.
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(1 - o.q / 100)]])` für $z$; oder `Löse(InversNormal([[dot((val(o.lo) + val(o.hi)) / 2)]], s, [[dot(1 - o.q / 100)]]) = [[dot(val(o.hi))]], s)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\sigma$ als halbe Intervallbreite annehmen (dann lägen nicht [[o.q]] %, sondern rund 16 % außerhalb jeder Seite).
+  b2:
+    hints:
+      - |-
+        $Y$ = Lebensdauer, $Y \sim N(\mu; \sigma)$.
+      - |-
+        Gesucht ist $P(Y \leq [[num(val(o.g), 0)]])$.
+      - |-
+        Standardisieren: $z = \frac{g - \mu}{\sigma}$.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[num(val(o.g), 0)]] - [[o.mu]]}{[[o.sg]]} \approx [[num((val(o.g) - val(o.mu)) / val(o.sg), 4)]]$.
+
+      **2. Wahrscheinlichkeit:** $\Phi(z)$.
+
+      **Mit GeoGebra:** `Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.g))]])`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $P(Y \geq g)$ berechnen.

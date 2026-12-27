@@ -1,0 +1,52 @@
+id: am-bhs-a-brennofen-tangente-achsenabschnitt-differenzenquotient-kettenregel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Tangente in $t_0$: $y = T'(t_0)(t - t_0) + T(t_0)$.
+      - |-
+        Achsenabschnitt: $t = 0$ einsetzen ⇒ $T(t_0) - t_0 \cdot T'(t_0)$.
+      - |-
+        Gleichung $T(t_0) - t_0 \cdot T'(t_0) = [[o.d]]$ mit Technologie lösen.
+    solution: |-
+      **1. Ableitung:** $T'(t) = -[[o.k]] \cdot [[o.A]] \cdot e^{-[[o.k]] t}$.
+
+      **2. Bedingung:** $T(t_0) - t_0 \cdot T'(t_0) = [[o.d]]$.
+
+      **Mit GeoGebra:** `T(t) = [[o.U]] + [[o.A]] exp(-[[dot(val(o.k))]] t)`, dann `NLöse(T(x) - x T'(x) = [[o.d]], x)` (bei mehreren Lösungen die im Kontext passende wählen); zur Kontrolle `Tangente(x_0, T)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $T(t_0) = [[o.d]]$ setzen – das ist der Funktionswert, nicht der Achsenabschnitt der Tangente.
+  b2:
+    hints:
+      - |-
+        Zähler: Temperaturänderung, Nenner: Zeitspanne.
+      - |-
+        $\frac{\Delta T}{\Delta t}$ ist ein Differenzenquotient.
+      - |-
+        Einheit: °C pro h.
+    solution: |-
+      **Deutung:** Der Zähler ist die Temperaturänderung von $t = [[o.t1]]$ h bis $t = [[o.t2]]$ h, der Nenner $[[o.dt]]$ h die Dauer – der Quotient ist die mittlere Änderungsrate in °C/h.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Den Differenzenquotienten mit der momentanen Änderung (Ableitung) oder der Gesamtänderung verwechseln.
+  c1:
+    hints:
+      - |-
+        Die Konstante [[o.U]] fällt beim Ableiten weg.
+      - |-
+        $e^{-[[o.k]] t}$ ist verkettet: äußere Funktion $e^u$, innere $u = -[[o.k]] t$.
+      - |-
+        Mit der inneren Ableitung $-[[o.k]]$ multiplizieren.
+    solution: |-
+      **Kettenregel:** $\left(e^{-[[o.k]] t}\right)' = -[[o.k]] \cdot e^{-[[o.k]] t}$.
+
+      **Richtig:** $T'(t) = [[o.A]] \cdot (-[[o.k]]) \cdot e^{-[[o.k]] t} = -[[num(o.A * val(o.k), 2)]] \cdot e^{-[[o.k]] t}$ – negativ, weil der Krug abkühlt.
+
+      **Mit GeoGebra:** `Ableitung([[o.U]] + [[o.A]] exp(-[[dot(val(o.k))]] t))` zur Kontrolle.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die innere Ableitung vergessen oder die Konstante [[o.U]] stehen lassen.

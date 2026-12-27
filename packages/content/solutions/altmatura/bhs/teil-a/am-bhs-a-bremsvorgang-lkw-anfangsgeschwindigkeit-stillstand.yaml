@@ -1,0 +1,38 @@
+id: am-bhs-a-bremsvorgang-lkw-anfangsgeschwindigkeit-stillstand
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Geschwindigkeit ist die Ableitung des Weges.
+      - |-
+        $v(t) = s'(t)$, gesucht ist $v(0)$.
+      - |-
+        Umrechnung: m/s · 3,6 = km/h.
+    solution: |-
+      **1. Ableiten:** $v(t) = s'(t) = [[o.v0]] - 2 \cdot [[o.c]] t$.
+
+      **2. Anfang:** $v(0) = [[o.v0]]$ m/s.
+
+      **3. Umrechnen:** $[[o.v0]] \cdot 3{,}6 = [[num(val(o.v0) * 3.6, 1)]]$ km/h.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch 3,6 dividieren statt zu multiplizieren.
+  a2:
+    hints:
+      - |-
+        Stillstand heißt $v(t) = 0$.
+      - |-
+        $v(t) = [[o.v0]] - 2 \cdot [[o.c]] t = 0$ nach $t$ lösen.
+      - |-
+        Bremsweg = $s$ zu diesem Zeitpunkt.
+    solution: |-
+      **1. Stillstand:** $[[o.v0]] - 2 \cdot [[o.c]] t = 0$ ⇒ $t_s = \frac{[[o.v0]]}{2 \cdot [[o.c]] 1}$ s.
+
+      **2. Bremsweg:** $s(t_s) = [[o.v0]] \cdot t_s - [[o.c]] t_s^2$ m.
+
+      **Mit GeoGebra:** $s(t)$ eingeben, `Nullstelle(s')` liefert $t_s$, dann `s(t_s)` – oder `Extremum(s)`, denn der Hochpunkt von $s$ ist der Stillstand.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $s(t) = 0$ statt $v(t) = 0$ lösen (das liefert die Zeit, in der der Weg wieder 0 wäre – doppelt so lang).
