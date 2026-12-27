@@ -1,0 +1,18 @@
+id: am-bhs-a-stau-arbeitsweg-zusatzzeit-prozent
+subtasks:
+  c1:
+    hints:
+      - |-
+        Gesucht ist nur die **zusätzliche** Zeit.
+      - |-
+        Pro Tag: $[[o.m]] \cdot [[o.pd]]$ min.
+      - |-
+        Mal [[o.d]] Tage, dann durch 60 für Stunden.
+    solution: |-
+      **1. Pro Tag:** $[[o.m]] \cdot [[o.pd]] = [[num(o.m * val(o.pd), 1)]]$ min.
+
+      **2. Pro Jahr:** $[[num(o.m * val(o.pd), 1)]] \cdot [[o.d]] = [[num(o.m * val(o.pd) * o.d, 0)]]$ min $= [[num(o.m * val(o.pd) * o.d / 60, 1)]]$ h.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die gesamte Fahrzeit statt der Zusatzzeit berechnen oder Minuten nicht in Stunden umrechnen.

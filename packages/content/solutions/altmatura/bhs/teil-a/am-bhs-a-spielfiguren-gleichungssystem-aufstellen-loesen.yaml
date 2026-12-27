@@ -1,0 +1,36 @@
+id: am-bhs-a-spielfiguren-gleichungssystem-aufstellen-loesen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Drei Aussagen ⇒ drei Gleichungen.
+      - |-
+        „[[o.n2]] hat [[o.rel1]] wie [[o.n1]]“: $[[o.v2]]$ ist ein Vielfaches von $[[o.v1]]$.
+      - |-
+        „[[o.rel2]]“: zu $[[o.v1]]$ wird etwas addiert bzw. abgezogen; „zusammen“ ist eine Summe.
+    solution: |-
+      **I:** $[[o.v2]] = [[o.rel1 == "dreimal so viele Steine" ? 3 : 2]] \cdot [[o.v1]]$
+
+      **II:** $[[o.v3]] = [[o.v1]] [[o.rel2 == "um 1 Stein weniger" ? "- 1" : (o.rel2 == "um 2 Steine mehr" ? "+ 2" : "+ 1")]]$
+
+      **III:** $[[o.v1]] + [[o.v2]] + [[o.v3]] = [[o.S]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Faktor auf die falsche Seite schreiben ($[[o.v1]] = [[o.rel1 == "dreimal so viele Steine" ? 3 : 2]] \cdot [[o.v2]]$) oder die Summe als Produkt ansetzen.
+  b2:
+    hints:
+      - |-
+        I und II drücken $[[o.v2]]$ und $[[o.v3]]$ durch $[[o.v1]]$ aus.
+      - |-
+        In III einsetzen: nur noch eine Unbekannte.
+      - |-
+        $[[o.v1]] + [[o.rel1 == "dreimal so viele Steine" ? 3 : 2]] [[o.v1]] + [[o.v1]] [[o.rel2 == "um 1 Stein weniger" ? "- 1" : (o.rel2 == "um 2 Steine mehr" ? "+ 2" : "+ 1")]] = [[o.S]]$.
+    solution: |-
+      **Einsetzen:** $[[o.v1]] + [[o.rel1 == "dreimal so viele Steine" ? 3 : 2]] [[o.v1]] + [[o.v1]] [[o.rel2 == "um 1 Stein weniger" ? "- 1" : (o.rel2 == "um 2 Steine mehr" ? "+ 2" : "+ 1")]] = [[o.S]]$ ⇒ $[[o.rel1 == "dreimal so viele Steine" ? 5 : 4]] [[o.v1]] = [[o.S - (o.rel2 == "um 1 Stein weniger" ? -1 : (o.rel2 == "um 2 Steine mehr" ? 2 : 1))]]$ ⇒ $[[o.v1]] = [[(o.S - (o.rel2 == "um 1 Stein weniger" ? -1 : (o.rel2 == "um 2 Steine mehr" ? 2 : 1))) / (o.rel1 == "dreimal so viele Steine" ? 5 : 4)]]$.
+
+      **Mit GeoGebra:** CAS: `Löse({[[o.v2]] = [[o.rel1 == "dreimal so viele Steine" ? 3 : 2]] [[o.v1]], [[o.v3]] = [[o.v1]] [[o.rel2 == "um 1 Stein weniger" ? "- 1" : (o.rel2 == "um 2 Steine mehr" ? "+ 2" : "+ 1")]], [[o.v1]] + [[o.v2]] + [[o.v3]] = [[o.S]]}, {[[o.v1]], [[o.v2]], [[o.v3]]})`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Anzahl von [[o.n2]] oder [[o.n3]] statt der von [[o.n1]] angeben.

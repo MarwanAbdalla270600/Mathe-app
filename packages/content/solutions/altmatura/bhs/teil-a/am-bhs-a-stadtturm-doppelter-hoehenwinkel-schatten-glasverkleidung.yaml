@@ -1,0 +1,52 @@
+id: am-bhs-a-stadtturm-doppelter-hoehenwinkel-schatten-glasverkleidung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei rechtwinkelige Dreiecke mit gemeinsamer Gegenkathete $H = [[o.H]]$ m.
+      - |-
+        Horizontale Entfernung: $e = \frac{H}{\tan(\text{Höhenwinkel})}$.
+      - |-
+        $\frac{[[o.H]]}{\tan([[o.al]]°)} - \frac{[[o.H]]}{\tan(2 \cdot [[o.al]]°)}$.
+    solution: |-
+      **1. Erste Entfernung:** $e_1 = \frac{[[o.H]]}{\tan([[o.al]]°)} \approx [[num(o.H / tand(val(o.al)), 2)]]$ m.
+
+      **2. Zweite Entfernung:** $e_2 = \frac{[[o.H]]}{\tan([[num(2 * val(o.al), 1)]]°)} \approx [[num(o.H / tand(2 * val(o.al)), 2)]]$ m.
+
+      **3. Differenz:** $e_1 - e_2 \approx [[num(o.H / tand(val(o.al)) - o.H / tand(2 * val(o.al)), 2)]]$ m.
+
+      **Mit GeoGebra:** `[[o.H]] / tand([[dot(val(o.al))]]) - [[o.H]] / tand(2*[[dot(val(o.al))]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die halbe Entfernung annehmen (der Abstand halbiert sich bei doppeltem Winkel nicht).
+  b1:
+    hints:
+      - |-
+        Turm und Schatten bilden die Katheten eines rechtwinkeligen Dreiecks.
+      - |-
+        Gegenkathete von $\varphi$: Turmhöhe $h$; Ankathete: Schatten $b$.
+      - |-
+        $\tan(\varphi) = \frac{h}{b}$.
+    solution: |-
+      **Formel:** $\varphi = \arctan\left(\frac{h}{b}\right) = \arctan\left(\frac{[[o.H]]}{[[o.b]]}\right) \approx [[num(atand(o.H / o.b), 2)]]°$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\frac{b}{h}$ verwenden (das liefert den Komplementärwinkel).
+  c1:
+    hints:
+      - |-
+        Eine Seitenwand ist ein Rechteck: Seitenlänge · Höhe.
+      - |-
+        Zwei Wände: $2 \cdot [[num(val(o.s), 1)]] \cdot [[o.H]]$ m².
+      - |-
+        Masse = Fläche · [[o.kg]] kg/m², dann in t umrechnen.
+    solution: |-
+      **1. Fläche:** $2 \cdot [[num(val(o.s), 1)]] \cdot [[o.H]] = [[num(2 * val(o.s) * o.H, 1)]]$ m².
+
+      **2. Masse:** $[[num(2 * val(o.s) * o.H, 1)]] \cdot [[o.kg]] = [[num(2 * val(o.s) * o.H * o.kg, 0)]]$ kg $\approx [[num(2 * val(o.s) * o.H * o.kg / 1000, 2)]]$ t.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Nur eine Wand rechnen oder kg nicht in t umrechnen.

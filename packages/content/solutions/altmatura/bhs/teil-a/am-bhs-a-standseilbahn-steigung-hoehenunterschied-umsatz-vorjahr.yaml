@@ -1,0 +1,34 @@
+id: am-bhs-a-standseilbahn-steigung-hoehenunterschied-umsatz-vorjahr
+subtasks:
+  a1:
+    hints:
+      - |-
+        Steigung [[o.s]] % $= \tan(\alpha) = [[o.sd]]$.
+      - |-
+        Die Fahrstrecke ist die schräge Strecke (Hypotenuse).
+      - |-
+        $h = [[o.L]] \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Winkel:** $\alpha = \arctan([[o.sd]]) \approx [[num(atand(val(o.sd)), 2)]]°$.
+
+      **2. Höhenunterschied:** $h = [[o.L]] \cdot \sin(\alpha) \approx [[num(o.L * sind(atand(val(o.sd))), 1)]]$ m.
+
+      **Mit GeoGebra:** `[[o.L]] sind(atand([[dot(val(o.sd))]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[o.L]] \cdot [[o.sd]]$ rechnen – das gilt nur für die horizontale Strecke.
+  c1:
+    hints:
+      - |-
+        Der Prozentsatz bezieht sich auf das Vorjahr (Grundwert gesucht).
+      - |-
+        $U_{\text{Vorjahr}} \cdot (1 + [[o.pd]]) = [[o.U]]$.
+      - |-
+        Durch $[[num(1 + val(o.pd), 3)]]$ dividieren.
+    solution: |-
+      **Rechnung:** $U_{\text{Vorjahr}} = \frac{[[o.U]]}{[[num(1 + val(o.pd), 3)]]} \approx [[num(o.U / (1 + val(o.pd)), 1)]]$ Mio. €.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** [[o.p]] % vom aktuellen Umsatz abziehen (bezieht sich auf den falschen Grundwert).
