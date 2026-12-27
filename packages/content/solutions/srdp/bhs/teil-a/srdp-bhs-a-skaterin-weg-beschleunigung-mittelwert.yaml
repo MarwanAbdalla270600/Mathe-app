@@ -1,0 +1,28 @@
+id: srdp-bhs-a-skaterin-weg-beschleunigung-mittelwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben ist die **Geschwindigkeit** $v$. Was bedeuten dann die Fläche unter dem Graphen, die Ableitung $v'$ und die Differenz $v(t_2) - v(t_1)$?
+      - |-
+        Fläche unter $v$ $=$ zurückgelegter Weg; $v'(t)$ $=$ momentane Beschleunigung; $v(t_2) - v(t_1)$ $=$ Änderung der Geschwindigkeit (kein Weg!).
+      - |-
+        Mittlere Geschwindigkeit in $[t_1;\ t_2]$ $= \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} v(t)\,\mathrm{d}t$ – nicht der Mittelwert $\frac{v(t_1) + v(t_2)}{2}$.
+    solution: |-
+      **1. Bedeutungen bei einer Geschwindigkeitsfunktion:**
+      - $\int_{t_1}^{t_2} v(t)\,\mathrm{d}t$ … in diesem Zeitintervall zurückgelegter Weg in m (Fläche unter dem Graphen, da $v \ge 0$)
+      - $v'(t)$ … momentane Beschleunigung in m/s²
+      - $\bar v = \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} v(t)\,\mathrm{d}t$ … mittlere Geschwindigkeit (Weg durch Zeit)
+
+      **2. Aussagen prüfen:**
+      - Aussagen, die den Weg als $v(t_2) - v(t_1)$ berechnen, sind falsch – das ist die Geschwindigkeitsänderung.
+      - Aussagen, die $v'$ als Geschwindigkeit oder $v$ als Weg deuten, verwechseln die Ebenen.
+      - Zahlenwerte für Wege bzw. mittlere Geschwindigkeiten mit dem Integral nachrechnen.
+
+      **Mit GeoGebra:** Parabel mit den Nullstellen $0$ und $[[o.T]]$ durch einen ablesbaren Punkt festlegen, z. B. `v(t) = c t (t - [[dot(val(o.T))]])` mit passendem $c$; dann `Integral(v, t1, t2)` bzw. `Integral(v, t1, t2) / (t2 - t1)`.
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die Weg als Fläche unter $v$, Beschleunigung als $v'$ bzw. mittlere Geschwindigkeit als Weg durch Zeit korrekt beschreiben.
+
+      **Typische Fehler:**
+      - Geschwindigkeitsänderung $v(t_2) - v(t_1)$ für den Weg halten.
+      - Die mittlere Geschwindigkeit als arithmetisches Mittel zweier Funktionswerte berechnen.

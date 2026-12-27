@@ -1,0 +1,22 @@
+id: srdp-bhs-a-skulptur-deckflaeche-symmetrisch-formel
+subtasks:
+  a:
+    hints:
+      - |-
+        Wegen der Symmetrie genügt es, die rechte Hälfte zu berechnen und zu verdoppeln. Wie berechnet man eine Fläche zwischen einer oberen und einer unteren Begrenzung?
+      - |-
+        Rechte Hälfte $=$ (Fläche unter der oberen Begrenzung) $-$ (Fläche unter der unteren Begrenzung). Oben wechselt die Funktion bei $x = [[o.xa]]$.
+      - |-
+        Obere Fläche: $\int_0^{[[o.xa]]} f\,\mathrm{d}x + \int_{[[o.xa]]}^{[[o.xb]]} h\,\mathrm{d}x$; untere: $\int_0^{[[o.xb]]} g\,\mathrm{d}x$. Die **ganze Differenz** verdoppeln.
+    solution: |-
+      **1. Rechte Hälfte** ($0 \le x \le [[o.xb]]$):
+      $$A_{\text{rechts}} = \int_0^{[[o.xa]]} f(x)\,\mathrm{d}x + \int_{[[o.xa]]}^{[[o.xb]]} h(x)\,\mathrm{d}x - \int_0^{[[o.xb]]} g(x)\,\mathrm{d}x$$
+      (Die Fläche unter $g$ gehört nicht zur Deckfläche, weil $g$ die untere Begrenzung ist.)
+
+      **2. Symmetrie:** Die linke Hälfte ist gleich groß, also $A = 2 \cdot A_{\text{rechts}}$ – die Klammer muss alle drei Integrale umfassen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Integral über $g$ addieren statt abziehen.
+      - Nur die obere Fläche verdoppeln, die untere aber nur einmal abziehen (Klammer falsch gesetzt).

@@ -1,0 +1,23 @@
+id: srdp-bhs-a-sonnenblume-basis-berechnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Setzen Sie den bekannten Punkt $([[o.t]] \mid [[o.h1]])$ in die Funktionsgleichung ein.
+      - |-
+        $[[o.h0]] \cdot a^{[[o.t]]} = [[o.h1]] \Rightarrow a^{[[o.t]]} = \frac{[[o.h1]]}{[[o.h0]]}$
+      - |-
+        Die $[[o.t]]$-te Wurzel ziehen: $a = \left(\frac{[[o.h1]]}{[[o.h0]]}\right)^{1/[[o.t]]}$.
+    solution: |-
+      **1. Einsetzen:** $h([[o.t]]) = [[o.h0]] \cdot a^{[[o.t]]} = [[o.h1]]$
+
+      **2. Umformen:**
+      $$a^{[[o.t]]} = \frac{[[o.h1]]}{[[o.h0]]} \approx [[num(val(o.h1) / val(o.h0), 4)]] \ \Rightarrow\ a = \sqrt[ [[o.t]] ]{[[num(val(o.h1) / val(o.h0), 4)]]} \approx [[num((val(o.h1) / val(o.h0))^(1 / o.t), 4)]]$$
+
+      **Mit GeoGebra:** `([[dot(val(o.h1))]] / [[dot(val(o.h0))]])^(1 / [[o.t]])` oder `NLöse([[dot(val(o.h0))]] a^[[o.t]] = [[dot(val(o.h1))]], a)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Durch $[[o.t]]$ dividieren statt die $[[o.t]]$-te Wurzel zu ziehen.
+      - Den Quotienten umdrehen ($\frac{[[o.h0]]}{[[o.h1]]}$ liefert ein $a < 1$, also Abnahme).

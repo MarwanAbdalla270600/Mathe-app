@@ -1,0 +1,24 @@
+id: srdp-bhs-a-smoothie-orangen-mangos
+subtasks:
+  a:
+    hints:
+      - |-
+        Je eine Gleichung für Vitamin C und für den Nährwert. Wie viel Vitamin C liefern $o$ Gramm Orangen?
+      - |-
+        Vitamin C: $[[o.co]] \cdot o + [[o.cm]] \cdot m = [[o.vc]]$; Nährwert: $[[o.no]] \cdot o + [[o.nm]] \cdot m = [[o.kc]]$.
+      - |-
+        Lösen Sie das lineare Gleichungssystem (Einsetzen, Additionsverfahren oder Technologie).
+    solution: |-
+      **1. Gleichungssystem** (Spalte $=$ Frucht, Zeile $=$ Inhaltsstoff):
+      $$[[o.co]] \cdot o + [[o.cm]] \cdot m = [[o.vc]], \qquad [[o.no]] \cdot o + [[o.nm]] \cdot m = [[o.kc]]$$
+
+      **2. Lösen** (z. B. mit der Cramer'schen Regel, Determinante $D = [[o.co]] \cdot [[o.nm]] - [[o.cm]] \cdot [[o.no]] \approx [[num(val(o.co) * val(o.nm) - val(o.cm) * val(o.no), 4)]]$):
+      $$o = \frac{[[o.vc]] \cdot [[o.nm]] - [[o.kc]] \cdot [[o.cm]]}{D} \approx [[num((o.vc * val(o.nm) - o.kc * val(o.cm)) / (val(o.co) * val(o.nm) - val(o.cm) * val(o.no)), 1)]] \text{ g}, \qquad m = \frac{[[o.co]] \cdot [[o.kc]] - [[o.no]] \cdot [[o.vc]]}{D} \approx [[num((val(o.co) * o.kc - val(o.no) * o.vc) / (val(o.co) * val(o.nm) - val(o.cm) * val(o.no)), 1)]] \text{ g}$$
+
+      **Mit GeoGebra:** `Löse({[[dot(val(o.co))]] o + [[dot(val(o.cm))]] m = [[o.vc]], [[dot(val(o.no))]] o + [[dot(val(o.nm))]] m = [[o.kc]]}, {o, m})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Tabelle zeilenweise statt spaltenweise lesen (Koeffizienten einer Frucht in eine Gleichung).
+      - Vitamin-C-Ziel und Nährwert-Ziel vertauschen.

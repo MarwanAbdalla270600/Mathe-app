@@ -1,0 +1,23 @@
+id: srdp-bhs-a-skylab-federpendel-masse-frequenz
+subtasks:
+  a:
+    hints:
+      - |-
+        Beide Formeln enthalten $T$. Setzen Sie sie gleich, um $T$ zu eliminieren.
+      - |-
+        $\frac{1}{f} = 2\pi \sqrt{\frac{m}{k}}$ quadrieren: $\frac{1}{f^2} = 4\pi^2 \cdot \frac{m}{k}$, also $m = \frac{k}{4\pi^2 f^2}$.
+      - |-
+        Für (2): $f = \frac{1}{2\pi} \sqrt{\frac{k}{m}}$. Ein Faktor bei $k$ wirkt unter der Wurzel – die Frequenz ändert sich um die **Wurzel** dieses Faktors.
+    solution: |-
+      **1. Masse:**
+      $$\frac{1}{f} = 2\pi \sqrt{\frac{m}{k}} \ \Rightarrow\ m = \frac{k}{4\pi^2 f^2} = \frac{[[o.kk]]}{4\pi^2 \cdot [[o.f]]^2} \approx [[num(o.kk / (4 * pi * pi * val(o.f)^2), 2)]] \text{ kg}$$
+
+      **2. Frequenz bei geänderter Federkonstante:** $f = \frac{1}{2\pi} \sqrt{\frac{k}{m}}$ ist proportional zu $\sqrt{k}$. Wird $k$ [[o.qt]], so wird $f$ mit der Wurzel des Faktors multipliziert.
+
+      **Mit GeoGebra:** `NLöse(1 / [[dot(val(o.f))]] = 2 pi sqrt(m / [[o.kk]]), m)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Beim Quadrieren das $\pi$ oder das $f$ nicht mitquadrieren.
+      - Den Faktor direkt (ohne Wurzel) auf $f$ übertragen.

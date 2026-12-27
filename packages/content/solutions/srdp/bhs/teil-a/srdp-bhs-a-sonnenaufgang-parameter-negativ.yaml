@@ -1,0 +1,26 @@
+id: srdp-bhs-a-sonnenaufgang-parameter-negativ
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Bedingungen sind bekannt: der Wert am Tag $0$ und der Wert am Tag $40$. Was liefert $f(0)$ direkt?
+      - |-
+        $f(0) = c = [[o.c]]$. Dann $f(40) = a \cdot 1600 + [[o.c]] = [[o.y40]]$.
+      - |-
+        $a = \frac{[[o.y40]] - [[o.c]]}{1600}$. Für (2): Wie sieht eine Parabel mit $a < 0$ aus?
+    solution: |-
+      **1. Parameter $c$:** $f(0) = c = [[o.c]]$
+
+      **2. Parameter $a$:**
+      $$1600 a + [[o.c]] = [[o.y40]] \ \Rightarrow\ a = \frac{[[o.y40]] - [[o.c]]}{1600} = \frac{[[num(val(o.y40) - val(o.c), 2)]]}{1600} \approx [[num((val(o.y40) - val(o.c)) / 1600 * 10000, 4)]] \cdot 10^{-4}$$
+
+      **3. Begründung des Vorzeichens:** $a < 0$ bedeutet eine nach unten geöffnete Parabel mit Scheitel bei $t = 0$. Für $t > 0$ ist sie fallend und negativ gekrümmt – die Abnahme pro Tag wird immer größer, genau wie beschrieben.
+
+      **Mit GeoGebra:** `Löse(a * 40^2 + [[dot(val(o.c))]] = [[dot(val(o.y40))]], a)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $40$ statt $40^2 = 1600$ dividieren.
+      - Das Vorzeichen verlieren (die Uhrzeit wird früher, also ist $f(40) - f(0) < 0$).
+      - „Fallend" allein als Begründung nehmen – auch eine positiv gekrümmte Funktion kann fallen.

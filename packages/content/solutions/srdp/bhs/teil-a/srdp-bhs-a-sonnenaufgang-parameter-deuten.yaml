@@ -1,0 +1,22 @@
+id: srdp-bhs-a-sonnenaufgang-parameter-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Was ist $E(0)$? Und welche Bedeutung hat die Basis $a$ einer Exponentialfunktion, wenn $t$ in Minuten gemessen wird?
+      - |-
+        $E(0) = [[o.E0]]$ ist die Beleuchtungsstärke bei Sonnenaufgang. $a$ ist der Wachstumsfaktor pro Minute: $a^{[[o.T]]} = 2 \Rightarrow a = 2^{1/[[o.T]]}$.
+      - |-
+        $E(-[[o.m]])$: Ein negatives $t$ bedeutet einen Zeitpunkt **vor** Sonnenaufgang.
+    solution: |-
+      **1. Die Zahl $[[o.E0]]$:** $E(0) = [[o.E0]] \cdot a^0 = [[o.E0]]$ – Beleuchtungsstärke zum Zeitpunkt des Sonnenaufgangs in Lux.
+
+      **2. Der Parameter $a$:** Verdopplung alle $[[o.T]]$ min: $a^{[[o.T]]} = 2 \Rightarrow a = 2^{1/[[o.T]]} \approx [[num(2^(1 / o.T), 4)]]$ – pro Minute wird die Beleuchtungsstärke mit diesem Faktor multipliziert.
+
+      **3. Der Wert $E(-[[o.m]])$:** $E(-[[o.m]]) = [[o.E0]] \cdot [[num(2^(1 / o.T), 4)]]^{-[[o.m]]} \approx [[num(o.E0 * 2^(-o.m / o.T), 2)]]$ – Beleuchtungsstärke $[[o.m]]$ min **vor** Sonnenaufgang.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]
+
+      **Typische Fehler:**
+      - $a$ mit der Verdopplungszeit $[[o.T]]$ verwechseln.
+      - $E(-[[o.m]])$ als Zunahme oder als Zeitpunkt nach Sonnenaufgang deuten.
