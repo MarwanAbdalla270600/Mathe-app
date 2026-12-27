@@ -1,0 +1,22 @@
+id: srdp-bhs-a-krankenstaende-lineares-modell-relative-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Die lineare Funktion beginnt bei $t = 0$ mit dem Wert von $[[o.y1]]$. Wie viele Jahre liegen zwischen den beiden Messungen?
+      - |-
+        Steigung: $k = \frac{[[o.k2]] - [[o.k1]]}{[[o.y2]] - [[o.y1]]} = \frac{[[num(val(o.k2) - val(o.k1), 1)]]}{[[o.y2 - o.y1]]}$. Der Bruch $\frac{[[o.k2]] - [[o.k1]]}{[[o.k1]]}$ ist eine relative Änderung.
+      - |-
+        Eine relative Änderung von $[[o.rv]]$ bedeutet eine Abnahme um $[[num(-val(o.rv) * 100, 1)]]\,\%$ – bezogen auf den Gesamtzeitraum, nicht pro Jahr.
+    solution: |-
+      **1. Lineares Modell:**
+      $$k = \frac{[[o.k2]] - [[o.k1]]}{[[o.y2 - o.y1]]} \approx [[num((val(o.k2) - val(o.k1)) / (o.y2 - o.y1), 3)]], \qquad K(t) = [[o.k1]] [[num((val(o.k2) - val(o.k1)) / (o.y2 - o.y1), 3)]] \cdot t$$
+
+      **2. Relative Änderung:** $\frac{[[o.k2]] - [[o.k1]]}{[[o.k1]]} \approx [[o.rv]]$ bedeutet: Die durchschnittliche Dauer ist von $[[o.y1]]$ bis $[[o.y2]]$ insgesamt um rund $[[num(-val(o.rv) * 100, 1)]]\,\%$ gesunken.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Gesamtänderung $[[num(val(o.k2) - val(o.k1), 1)]]$ als Steigung verwenden, ohne durch die Anzahl der Jahre zu dividieren.
+      - Den Endwert $[[o.k2]]$ als Anfangswert nehmen.
+      - Die relative Änderung als jährliche Änderung oder als Änderung in Tagen deuten.

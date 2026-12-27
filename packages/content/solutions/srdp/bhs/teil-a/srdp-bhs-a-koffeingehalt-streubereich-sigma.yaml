@@ -1,0 +1,26 @@
+id: srdp-bhs-a-koffeingehalt-streubereich-sigma
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Streubereich ist symmetrisch um $\mu$. Wo liegt dann $\mu$? Und welcher Anteil liegt rechts von der oberen Grenze?
+      - |-
+        $\mu$ ist die Mitte: $\frac{[[o.a]] + [[o.b]]}{2}$. Rechts von $[[o.b]]$ liegen $\frac{100 - [[o.cp]]}{2}\,\% = [[num((100 - val(o.cp)) / 2, 1)]]\,\%$, also ist $[[o.b]]$ das $[[num(100 - (100 - val(o.cp)) / 2, 1)]]\,\%$-Quantil.
+      - |-
+        Halbe Breite $= z \cdot \sigma$ mit $z \approx [[num(val(o.cp) == 60 ? 0.84162 : (val(o.cp) == 70 ? 1.03643 : (val(o.cp) == 80 ? 1.28155 : 1.64485)), 4)]]$. Also $\sigma = \frac{[[o.b]] - [[(o.a + o.b) / 2]]}{z}$.
+    solution: |-
+      **1. Erwartungswert:**
+      $$\mu = \frac{[[o.a]] + [[o.b]]}{2} = [[(o.a + o.b) / 2]] \text{ mg/L}$$
+
+      **2. Quantil:** Rechts vom Streubereich liegen $[[num((100 - val(o.cp)) / 2, 1)]]\,\%$, daher $\Phi(z) = [[num(1 - (100 - val(o.cp)) / 200, 3)]]$ und $z \approx [[num(val(o.cp) == 60 ? 0.84162 : (val(o.cp) == 70 ? 1.03643 : (val(o.cp) == 80 ? 1.28155 : 1.64485)), 4)]]$.
+
+      **3. Standardabweichung:**
+      $$\sigma = \frac{[[o.b]] - [[(o.a + o.b) / 2]]}{[[num(val(o.cp) == 60 ? 0.84162 : (val(o.cp) == 70 ? 1.03643 : (val(o.cp) == 80 ? 1.28155 : 1.64485)), 4)]]} \approx [[num((o.b - o.a) / 2 / (val(o.cp) == 60 ? 0.84162 : (val(o.cp) == 70 ? 1.03643 : (val(o.cp) == 80 ? 1.28155 : 1.64485))), 2)]] \text{ mg/L}$$
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(1 - (100 - val(o.cp)) / 200)]])` liefert $z$; alternativ `NLöse(Normal([[dot((o.a + o.b) / 2)]], s, [[o.b]]) - Normal([[dot((o.a + o.b) / 2)]], s, [[o.a]]) = [[dot(val(o.cp) / 100)]], s = 30)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das einseitige $[[o.cp]]\,\%$-Quantil statt des $[[num(100 - (100 - val(o.cp)) / 2, 1)]]\,\%$-Quantils verwenden.
+      - Die ganze Breite $[[o.b - o.a]]$ statt der halben durch $z$ dividieren.

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-kuechengeraet-exponentielle-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Regression wird mit Technologie durchgeführt. Welche Werte sind $x$ (unabhängig) und welche $p(x)$?
+      - |-
+        $x$ ist die abgesetzte Menge, $p$ der Preis. Datenpunkte: $(210 \mid [[o.p1]])$, $(420 \mid [[o.p2]])$, $(1430 \mid [[o.p3]])$, $(1760 \mid [[o.p4]])$.
+      - |-
+        Führen Sie eine exponentielle Regression über **alle vier** Punkte durch. Kontrolle: $p(210)$ sollte ungefähr $[[o.p1]]$ ergeben, der Exponent muss negativ sein.
+    solution: |-
+      **1. Daten:** $(210 \mid [[o.p1]])$, $(420 \mid [[o.p2]])$, $(1430 \mid [[o.p3]])$, $(1760 \mid [[o.p4]])$ – Menge auf der $x$-Achse, Preis auf der $y$-Achse.
+
+      **2. Regression:** Das Modell $p(x) = a \cdot e^{-\lambda x}$ wird über alle Datenpunkte angepasst (intern: lineare Regression von $\ln(p)$ in Abhängigkeit von $x$).
+
+      **3. Plausibilität:** $a$ muss etwas größer als $[[o.p1]]$ sein (Preis bei Menge $0$), und $\lambda$ muss so klein sein, dass bei $x = 1760$ etwa $[[o.p4]]$ € herauskommen.
+
+      **Mit GeoGebra:** In der Tabellenansicht die Punkte eingeben bzw. `L = {(210, [[o.p1]]), (420, [[o.p2]]), (1430, [[o.p3]]), (1760, [[o.p4]])}` und `TrendExp(L)` ausführen. GeoGebra gibt die Form $a \cdot e^{b x}$ aus; dabei ist $b = -\lambda$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $x$ und $p$ vertauschen.
+      - Nur zwei Punkte (z. B. den ersten und letzten) verwenden statt einer Regression über alle Punkte.
+      - Den Exponenten um eine Zehnerpotenz falsch ablesen.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-kuechengeraet-lebensdauer-flaeche-sigma
+subtasks:
+  a:
+    hints:
+      - |-
+        „Maximal $[[o.a]]$ Jahre“: Welcher Teil der Fläche unter der Glockenkurve gehört dazu?
+      - |-
+        $P(X \le [[o.a]])$ ist die Fläche links von $[[o.a]]$. Weil $[[o.a]] < [[o.mu]]$ ist, gehört dazu ein negatives Quantil: $\Phi(z) = [[num(val(o.pp) / 100, 2)]]$.
+      - |-
+        $z \approx -[[num(val(o.pp) == 20 ? 0.84162 : (val(o.pp) == 15 ? 1.03643 : (val(o.pp) == 10 ? 1.28155 : (val(o.pp) == 8 ? 1.40507 : 1.17499))), 4)]]$, also $\sigma = \frac{[[o.mu]] - [[o.a]]}{[[num(val(o.pp) == 20 ? 0.84162 : (val(o.pp) == 15 ? 1.03643 : (val(o.pp) == 10 ? 1.28155 : (val(o.pp) == 8 ? 1.40507 : 1.17499))), 4)]]}$.
+    solution: |-
+      **1. Fläche:** $P(X \le [[o.a]]) = [[num(val(o.pp) / 100, 2)]]$ ist die Fläche unter der Dichtefunktion links von $[[o.a]]$.
+
+      **2. Standardisieren:**
+      $$\Phi\left(\frac{[[o.a]] - [[o.mu]]}{\sigma}\right) = [[num(val(o.pp) / 100, 2)]] \ \Rightarrow\ \frac{[[o.a]] - [[o.mu]]}{\sigma} \approx -[[num(val(o.pp) == 20 ? 0.84162 : (val(o.pp) == 15 ? 1.03643 : (val(o.pp) == 10 ? 1.28155 : (val(o.pp) == 8 ? 1.40507 : 1.17499))), 4)]]$$
+
+      **3. Nach $\sigma$ auflösen:**
+      $$\sigma = \frac{[[num(val(o.mu) - val(o.a), 2)]]}{[[num(val(o.pp) == 20 ? 0.84162 : (val(o.pp) == 15 ? 1.03643 : (val(o.pp) == 10 ? 1.28155 : (val(o.pp) == 8 ? 1.40507 : 1.17499))), 4)]]} \approx [[num((val(o.mu) - val(o.a)) / (val(o.pp) == 20 ? 0.84162 : (val(o.pp) == 15 ? 1.03643 : (val(o.pp) == 10 ? 1.28155 : (val(o.pp) == 8 ? 1.40507 : 1.17499)))), 2)]] \text{ Jahre}$$
+
+      **Mit GeoGebra:** `NLöse(Normal([[dot(val(o.mu))]], s, [[dot(val(o.a))]]) = [[dot(val(o.pp) / 100)]], s = 2)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Fläche rechts von $[[o.a]]$ nehmen („maximal“ heißt „höchstens“).
+      - Das Vorzeichen des Quantils ignorieren und $\sigma$ negativ erhalten.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-kommoden-kostenparameter-betriebsoptimum
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $a$ setzen Sie den bekannten Punkt $([[o.x1]] \mid [[o.K1]])$ in die Kostenfunktion ein. Das Betriebsoptimum ist die Menge mit den geringsten Stückkosten.
+      - |-
+        $[[o.a3]] \cdot [[o.x1]]^3 - [[o.a2]] \cdot [[o.x1]]^2 + a \cdot [[o.x1]] + [[o.F]] = [[o.K1]]$ nach $a$ lösen. Stückkosten: $\bar K(x) = \frac{K(x)}{x}$.
+      - |-
+        $\bar K(x) = [[o.a3]] x^2 - [[o.a2]] x + a + \frac{[[o.F]]}{x}$. Lösen Sie $\bar K'(x) = 2 \cdot [[o.a3]] x - [[o.a2]] - \frac{[[o.F]]}{x^2} = 0$ mit Technologie.
+    solution: |-
+      **1. Parameter $a$:**
+      $$[[num(val(o.a3) * o.x1 ^ 3, 2)]] - [[num(val(o.a2) * o.x1 ^ 2, 2)]] + [[o.x1]] a + [[o.F]] = [[o.K1]] \ \Rightarrow\ a = \frac{[[o.K1]] - [[num(val(o.a3) * o.x1 ^ 3, 2)]] + [[num(val(o.a2) * o.x1 ^ 2, 2)]] - [[o.F]]}{[[o.x1]]} \approx [[num((val(o.K1) - val(o.a3) * o.x1 ^ 3 + val(o.a2) * o.x1 ^ 2 - val(o.F)) / o.x1, 2)]]$$
+
+      **2. Stückkostenfunktion:**
+      $$\bar K(x) = \frac{K(x)}{x} = [[o.a3]] x^2 - [[o.a2]] x + a + \frac{[[o.F]]}{x}$$
+
+      **3. Betriebsoptimum:** $\bar K'(x) = 2 \cdot [[o.a3]] \cdot x - [[o.a2]] - \frac{[[o.F]]}{x^2} = 0$. Diese Gleichung ist kubisch und wird mit Technologie gelöst. Der Parameter $a$ fällt beim Ableiten weg – das Betriebsoptimum hängt nicht von $a$ ab.
+
+      **Mit GeoGebra:** `NLöse(2*[[dot(val(o.a3))]] x - [[dot(val(o.a2))]] - [[dot(val(o.F))]]/x^2 = 0, x = 200)` oder die Stückkostenfunktion zeichnen und `Extremum(Kq, 50, 400)` ausführen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Betriebsoptimum mit dem Minimum der Grenzkosten ($K''(x) = 0$, Kostenkehre) verwechseln.
+      - Die Fixkosten beim Einsetzen vergessen.

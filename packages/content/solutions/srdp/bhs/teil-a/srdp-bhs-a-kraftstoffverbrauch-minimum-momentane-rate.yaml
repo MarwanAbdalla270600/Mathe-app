@@ -1,0 +1,27 @@
+id: srdp-bhs-a-kraftstoffverbrauch-minimum-momentane-rate
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Graph von $K$ ist eine nach oben geöffnete Parabel. Wo liegt ihr Minimum, und wie erhält man die momentane Änderungsrate?
+      - |-
+        Minimum: $K'(v) = 0$. Momentane Änderungsrate bei $[[o.v0]]$ km/h: $K'([[o.v0]])$.
+      - |-
+        $K'(v) = [[num(2 * val(o.a), 3)]] \cdot v - [[o.b]]$
+    solution: |-
+      **1. Ableitung:** $K'(v) = 2 \cdot [[o.a]] \cdot v - [[o.b]] = [[num(2 * val(o.a), 3)]] v - [[o.b]]$
+
+      **2. Minimum:**
+      $$[[num(2 * val(o.a), 3)]] v - [[o.b]] = 0 \ \Rightarrow\ v = \frac{[[o.b]]}{[[num(2 * val(o.a), 3)]]} = [[num(val(o.b) / (2 * val(o.a)), 1)]] \text{ km/h}$$
+      Wegen $K'' = [[num(2 * val(o.a), 3)]] > 0$ ist es ein Minimum, und die Stelle liegt im Intervall $[30; 75]$.
+
+      **3. Momentane Änderungsrate:**
+      $$K'([[o.v0]]) = [[num(2 * val(o.a), 3)]] \cdot [[o.v0]] - [[o.b]] \approx [[num(2 * val(o.a) * o.v0 - val(o.b), 2)]] \ \frac{\text{L/100 km}}{\text{km/h}}$$
+
+      **Mit GeoGebra:** `K(v) = [[dot(val(o.a))]] v^2 - [[dot(val(o.b))]] v + [[dot(val(o.c))]]` eingeben, `Extremum(K)` und `K'([[o.v0]])` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Funktionswert $K([[o.v0]])$ statt der Ableitung angeben.
+      - Beim Ableiten den Faktor $2$ vergessen.

@@ -1,0 +1,23 @@
+id: srdp-bhs-a-kopfteil-gerade-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Was passiert mit $x^4$ und $x^2$, wenn man $-x$ statt $x$ einsetzt?
+      - |-
+        $(-x)^4 = x^4$ und $(-x)^2 = x^2$. Kommen nur gerade Hochzahlen vor (die Konstante zählt als $x^0$), ist $g(-x) = g(x)$.
+      - |-
+        Daher $g(-[[o.k]]) = g([[o.k]]) = [[o.a]] \cdot [[o.k]]^4 + [[o.b]] \cdot [[o.k]]^2 + [[o.c]]$.
+    solution: |-
+      **1. Symmetrie:** Setzt man $-x$ ein, gilt $(-x)^4 = x^4$ und $(-x)^2 = x^2$; die Konstante bleibt gleich. Weil in $g(x)$ nur gerade Hochzahlen vorkommen, ist $g(-x) = g(x)$ – der Graph ist symmetrisch zur senkrechten Achse.
+
+      **2. Funktionswert:**
+      $$g(-[[o.k]]) = [[o.a]] \cdot [[num(val(o.k) ^ 4, 4)]] + [[o.b]] \cdot [[num(val(o.k) ^ 2, 2)]] + [[o.c]] \approx [[num(val(o.a) * val(o.k) ^ 4 + val(o.b) * val(o.k) ^ 2 + val(o.c), 4)]]$$
+
+      **Mit GeoGebra:** `g(x) = [[dot(val(o.a))]] x^4 + [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]]` eingeben und `g(-[[dot(val(o.k))]])` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $(-[[o.k]])^4$ negativ rechnen – gerade Potenzen sind immer positiv.
+      - Die Symmetrie mit „Graph durch den Ursprung“ begründen; das ist bei $g(0) = [[o.c]]$ nicht der Fall.
