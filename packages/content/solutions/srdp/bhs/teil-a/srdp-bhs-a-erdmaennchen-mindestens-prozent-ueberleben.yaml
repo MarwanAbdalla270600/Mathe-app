@@ -1,0 +1,38 @@
+id: srdp-bhs-a-erdmaennchen-mindestens-prozent-ueberleben
+subtasks:
+  a:
+    hints:
+      - |-
+        Rechnen Sie zuerst „$[[o.pct]]\,\%$ von $[[o.n]]$ Jungtieren“ in eine Anzahl um.
+      - |-
+        $[[o.pct]]\,\%$ von $[[o.n]]$ ergibt $[[num(o.pct * o.n / 100, 2)]]$ – also mindestens $[[o.k]]$ Jungtiere. $X \sim B([[o.n]];\ [[num(o.p / 100, 2)]])$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+    solution: |-
+      **1. Anzahl:** $[[num(o.pct / 100, 2)]] \cdot [[o.n]] = [[num(o.pct * o.n / 100, 2)]]$ ⇒ mindestens $[[o.k]]$ Jungtiere (nur ganze Tiere, daher ggf. aufrunden).
+
+      **2. Modell:** $X$ … Anzahl der überlebenden Jungtiere, $X \sim B(n = [[o.n]];\ p = [[num(o.p / 100, 2)]])$.
+
+      **3. Gegenereignis:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner „Binomial“ mit $n = [[o.n]]$, $p = [[dot(o.p / 100)]]$, rechtsseitig $P([[o.k]] \leq X)$ – oder `1 - Binomial([[o.n]], [[dot(o.p / 100)]], [[o.k - 1]], true)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X > [[o.k]])$ berechnen (Fall $X = [[o.k]]$ fehlt); die Prozentangabe $[[o.pct]]\,\%$ mit der Überlebenswahrscheinlichkeit $[[o.p]]\,\%$ verwechseln.
+  b:
+    hints:
+      - |-
+        $p = [[num(o1.p / 100, 2)]]$ ist die Überlebenswahrscheinlichkeit, $1 - p = [[num(1 - o1.p / 100, 2)]]$ die für „überlebt nicht“.
+      - |-
+        Ein Produkt wie $p^{[[o1.m]]}$ beschreibt „alle“ (überleben bzw. überleben nicht), $1 - \dots$ das Gegenereignis.
+      - |-
+        Gegenereignis von „alle überleben“ ist „mindestens $1$ überlebt nicht“; Gegenereignis von „keines überlebt“ ist „mindestens $1$ überlebt“.
+    solution: |-
+      **1. Basen deuten:** $[[num(o1.p / 100, 2)]]^{[[o1.m]]}$: alle $[[o1.m]]$ Jungtiere überleben. $[[num(1 - o1.p / 100, 2)]]^{[[o1.m]]}$: keines überlebt.
+
+      **2. Zuordnen:** [[o1.l1]] ⇒ [[o1.r1]]; [[o1.l2]] ⇒ [[o1.r2]] (Gegenereignis).
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:** $p$ und $1 - p$ verwechseln; beim Gegenereignis „keines“ statt „mindestens $1$“ (bzw. umgekehrt) wählen.

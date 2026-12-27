@@ -1,0 +1,18 @@
+id: srdp-bhs-a-erkaeltung-fieber-mindestens-genau-eine
+subtasks:
+  a:
+    hints:
+      - |-
+        $p = [[num(val(o.pq) / 100, 2)]]$ (Fieber), $1 - p = [[num(1 - val(o.pq) / 100, 2)]]$ (kein Fieber), $n = [[o.n]]$.
+      - |-
+        „Mindestens $1$“ über das Gegenereignis „niemand hat Fieber“: $1 - (1 - p)^{[[o.n]]}$.
+      - |-
+        „Genau $1$“: Die eine Person mit Fieber kann an $\binom{[[o.n]]}{1} = [[o.n]]$ Stellen stehen.
+    solution: |-
+      **1. Mindestens 1:** $P(X \geq 1) = 1 - P(X = 0) = 1 - [[num(1 - val(o.pq) / 100, 2)]]^{[[o.n]]}$.
+
+      **2. Genau 1:** $P(X = 1) = \binom{[[o.n]]}{1} \cdot [[num(val(o.pq) / 100, 2)]]^1 \cdot [[num(1 - val(o.pq) / 100, 2)]]^{[[o.n - 1]]} = [[o.n]] \cdot [[num(val(o.pq) / 100, 2)]] \cdot [[num(1 - val(o.pq) / 100, 2)]]^{[[o.n - 1]]}$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Bei „mindestens 1“ die Basis $p$ statt $1 - p$ verwenden; bei „genau 1“ den Faktor $[[o.n]]$ (Anzahl der Reihenfolgen) vergessen.

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-erdgas-preis-funktionsgleichung
+subtasks:
+  a:
+    hints:
+      - |-
+        Lineare Funktion $f(t) = k \cdot t + d$: $d$ ist der Startwert bei $t = 0$, $k$ die Änderung pro Monat.
+      - |-
+        Von September ($t = 0$) bis April ($t = 7$) vergehen $7$ Monate: $k = \frac{[[o.p1]] - [[o.p0]]}{7}$.
+      - |-
+        $k \approx [[num((val(o.p1) - val(o.p0)) / 7, 4)]]$, $d = [[o.p0]]$. Dann $f([[o.t]])$ berechnen.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.p1]] - [[o.p0]]}{7 - 0} = \frac{[[num(val(o.p1) - val(o.p0), 2)]]}{7} \approx [[num((val(o.p1) - val(o.p0)) / 7, 4)]]$ € pro Monat.
+
+      **2. Achsenabschnitt:** $d = f(0) = [[o.p0]]$, also $f(t) = [[num((val(o.p1) - val(o.p0)) / 7, 4)]] \cdot t + [[o.p0]]$.
+
+      **3. Wert bei $t = [[o.t]]$:** $f([[o.t]]) = [[num((val(o.p1) - val(o.p0)) / 7, 4)]] \cdot [[o.t]] + [[o.p0]] \approx [[num((val(o.p1) - val(o.p0)) / 7 * o.t + val(o.p0), 3)]]$ €.
+
+      **Mit GeoGebra:** `f = Gerade((0, [[dot(val(o.p0))]]), (7, [[dot(val(o.p1))]]))` bzw. `f(t) = ([[dot(val(o.p1))]] - [[dot(val(o.p0))]]) / 7 t + [[dot(val(o.p0))]]` und `f([[o.t]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Durch $8$ statt durch $7$ Monate dividieren; den Endpreis $[[o.p1]]$ als Achsenabschnitt nehmen.

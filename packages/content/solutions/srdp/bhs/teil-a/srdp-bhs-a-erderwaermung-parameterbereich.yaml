@@ -1,0 +1,24 @@
+id: srdp-bhs-a-erderwaermung-parameterbereich
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Jahr 2100 entspricht $t = 200$. Die Bedingung der Studien ist eine doppelte Ungleichung für $T(200)$.
+      - |-
+        $14{,}31 + [[o.lo]] \leq T(200) \leq 14{,}31 + [[o.hi]]$ mit $T(200) = a \cdot e^{[[o.k]] \cdot 200} - [[o.m]] \cdot 200 + [[o.d]]$.
+      - |-
+        Nach $a$ umformen: $a = \frac{T(200) + [[o.m]] \cdot 200 - [[o.d]]}{e^{[[o.k]] \cdot 200}}$, einmal mit der unteren, einmal mit der oberen Grenze.
+    solution: |-
+      **1. Zeitpunkt:** 2100 ⇒ $t = 200$; $e^{[[o.k]] \cdot 200} \approx [[num(exp(200 * val(o.k)), 4)]]$, $[[o.m]] \cdot 200 = [[num(200 * val(o.m), 2)]]$.
+
+      **2. Untere Grenze:** $T(200) = 14{,}31 + [[o.lo]] = [[num(14.31 + val(o.lo), 2)]]$ ⇒ $a_{\min} = \frac{[[num(14.31 + val(o.lo), 2)]] + [[num(200 * val(o.m), 2)]] - [[o.d]]}{[[num(exp(200 * val(o.k)), 4)]]} \approx [[num((14.31 + val(o.lo) + 200 * val(o.m) - val(o.d)) / exp(200 * val(o.k)), 3)]]$.
+
+      **3. Obere Grenze:** $T(200) = 14{,}31 + [[o.hi]] = [[num(14.31 + val(o.hi), 2)]]$ ⇒ $a_{\max} \approx [[num((14.31 + val(o.hi) + 200 * val(o.m) - val(o.d)) / exp(200 * val(o.k)), 3)]]$.
+
+      **4. Prüfen von $a = [[o.a0]]$:** $T(200) = [[o.a0]] \cdot [[num(exp(200 * val(o.k)), 4)]] - [[num(200 * val(o.m), 2)]] + [[o.d]] \approx [[num(val(o.a0) * exp(200 * val(o.k)) - 200 * val(o.m) + val(o.d), 2)]]$ °C – liegt der Wert zwischen $[[num(14.31 + val(o.lo), 2)]]$ und $[[num(14.31 + val(o.hi), 2)]]$, wird die Annahme bestätigt.
+
+      **Mit GeoGebra:** `T(t) = a exp([[dot(val(o.k))]] t) - [[dot(val(o.m))]] t + [[dot(val(o.d))]]` mit Schieberegler $a$, oder direkt `Löse(a exp([[dot(200 * val(o.k))]]) - [[dot(200 * val(o.m))]] + [[dot(val(o.d))]] = [[dot(14.31 + val(o.lo))]], a)` und analog für die obere Grenze.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Werten übereinstimmen.
+
+      **Typische Fehler:** Die Erhöhung ($[[o.lo]]$ bzw. $[[o.hi]]$ °C) direkt als $T(200)$ einsetzen, ohne $14{,}31$ dazuzuzählen; $t = 100$ statt $t = 200$ verwenden (Zeit ab 1900).

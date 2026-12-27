@@ -1,0 +1,22 @@
+id: srdp-bhs-a-faesser-koeffizienten
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Fass ist oben und unten gleich – wie liegt der Graph von $f_A$ bezüglich der senkrechten Achse?
+      - |-
+        Symmetrie zur senkrechten Achse ⇒ $b = 0$. Bedingungen: $f_A(0) = R = [[o.R]]$ und $f_A\left(\frac{[[o.h]]}{2}\right) = r = [[o.rr]]$.
+      - |-
+        $c = [[o.R]]$ und $a \cdot [[o.h / 2]]^2 + [[o.R]] = [[o.rr]]$ ⇒ $a = \frac{[[o.rr]] - [[o.R]]}{[[(o.h / 2) ^ 2]]}$.
+    solution: |-
+      **1. Symmetrie:** Boden und Deckel haben den gleichen Radius, die Mitte liegt bei $x = 0$ ⇒ der Graph ist symmetrisch zur senkrechten Achse, der Scheitel liegt auf ihr ⇒ $b = 0$.
+
+      **2. Mitte:** $f_A(0) = c = [[o.R]]$.
+
+      **3. Rand:** $f_A\left([[o.h / 2]]\right) = a \cdot [[(o.h / 2) ^ 2]] + [[o.R]] = [[o.rr]]$ ⇒ $a = \frac{[[o.rr]] - [[o.R]]}{[[(o.h / 2) ^ 2]]} \approx [[num((val(o.rr) - val(o.R)) / (o.h / 2) ^ 2, 4)]]$.
+
+      **Mit GeoGebra:** `Löse({a * [[dot(o.h / 2)]]^2 + c = [[dot(val(o.rr))]], c = [[dot(val(o.R))]]}, {a, c})` oder `TrendPoly({(-[[dot(o.h / 2)]], [[dot(val(o.rr))]]), (0, [[dot(val(o.R))]]), ([[dot(o.h / 2)]], [[dot(val(o.rr))]])}, 2)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $x = h$ statt $x = \frac{h}{2}$ einsetzen (ergibt ein viermal zu kleines $a$); $c = r$ statt $c = R$ setzen.
