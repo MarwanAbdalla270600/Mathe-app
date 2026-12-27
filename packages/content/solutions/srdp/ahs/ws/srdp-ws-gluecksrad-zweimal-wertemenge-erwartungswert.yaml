@@ -1,0 +1,28 @@
+id: srdp-ws-gluecksrad-zweimal-wertemenge-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Pro Drehung gibt es zwei Ergebnisse: $+[[o.gw]]$ € (weiß) oder $-[[o.l]]$ € (grau). Bei zwei Drehungen kommt es nur darauf an, wie oft grau kommt.
+      - |-
+        Mögliche Gesamtgewinne: weiß-weiß, weiß-grau (Reihenfolge egal), grau-grau – also drei Werte.
+      - |-
+        Erwartungswert einer Drehung: $\frac{[[o.nw]]}{6} \cdot [[o.gw]] - \frac{[[o.ng]]}{6} \cdot [[o.l]]$; bei zwei Drehungen das Doppelte.
+    solution: |-
+      **1. Wertemenge:**
+
+      - zweimal weiß: $2 \cdot [[o.gw]] = [[2 * o.gw]]$
+      - einmal weiß, einmal grau: $[[o.gw]] - [[o.l]] = [[o.gw - o.l]]$
+      - zweimal grau: $-2 \cdot [[o.l]] = [[-2 * o.l]]$
+
+      Also ist die Wertemenge [[o.g1a]].
+
+      **2. Erwartungswert:** Für eine Drehung
+
+      $$E_1 = \frac{[[o.nw]]}{6} \cdot [[o.gw]] - \frac{[[o.ng]]}{6} \cdot [[o.l]]$$
+
+      Zwei unabhängige Drehungen: $E(X) = 2 \cdot E_1 = [[o.E]]$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Einzelgewinne $[[o.gw]]$ oder $-[[o.l]]$ in die Wertemenge aufnehmen – $X$ ist der Gesamtgewinn aus **zwei** Drehungen.

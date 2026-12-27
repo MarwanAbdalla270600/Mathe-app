@@ -1,0 +1,26 @@
+id: srdp-ws-gespiegelte-binomialverteilungen
+subtasks:
+  a:
+    hints:
+      - |-
+        $P(X = k) = P(Y = [[o.n]] - k)$: Die Verteilung von $Y$ ist das Spiegelbild der Verteilung von $X$. Welche Erfolgswahrscheinlichkeit hat $Y$?
+      - |-
+        $Y$ zählt sozusagen die Misserfolge von $X$: $Y \sim B([[o.n]]; [[o.q]])$.
+      - |-
+        $E = n \cdot p$ bzw. $n \cdot (1 - p)$; $\sigma = \sqrt{n \cdot p \cdot (1-p)}$ ist bei $p$ und $1 - p$ gleich.
+    solution: |-
+      **1. Parameter von $Y$:** Die Spiegelung $k \mapsto [[o.n]] - k$ vertauscht Erfolg und Misserfolg. Also $Y \sim B([[o.n]]; [[o.q]])$.
+
+      **2. Erwartungswerte:**
+
+      $$E(X) = [[o.n]] \cdot [[o.p]] = [[o.EX]], \qquad E(Y) = [[o.n]] \cdot [[o.q]] = [[o.EY]]$$
+
+      **3. Standardabweichungen:**
+
+      $$\sigma(X) = \sqrt{[[o.n]] \cdot [[o.p]] \cdot [[o.q]]} = \sigma(Y)$$
+
+      Das Produkt $p \cdot (1-p)$ ändert sich nicht, wenn man $p$ und $1 - p$ vertauscht. Anschaulich: Ein Spiegelbild ist gleich breit.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Glauben, die Verteilung mit größerem Erwartungswert streue stärker.

@@ -1,0 +1,30 @@
+id: srdp-ws-gluecksspiel
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Runden sind unabhängig. Wie berechnet man die Wahrscheinlichkeit, dass mehrere unabhängige Ereignisse alle eintreten?
+      - |-
+        $p_1 = p \cdot p \cdots p$ ($[[m]]$ Faktoren). Wie kann man das noch schreiben?
+      - |-
+        Weil $0 \leq p \leq 1$ ist, wird $p^{k}$ mit wachsendem $k$ nicht größer.
+    solution: |-
+      **1. Produktregel für unabhängige Ereignisse:**
+
+      $$p_1 = \underbrace{p \cdot p \cdots p}_{[[m]]\text{-mal}} = p^{[[m]]} = p^{[[m - 1]]} \cdot p$$
+
+      **2. Abschätzungen:** Wegen $0 \leq p \leq 1$ gilt
+
+      $$p^{[[m]]} \leq p^{[[m - 1]]} \leq \ldots \leq p$$
+
+      also $p_1 \leq p$ und $p_1 \leq p^{[[m - 1]]}$.
+
+      **3. Abgrenzung:**
+
+      - $(1-p)^{[[m]]}$: $[[m]]$-mal **verlieren**
+      - $1 - p^{[[m]]}$: **nicht** alle Runden gewinnen
+      - $[[m]] \cdot p$: kann größer als $1$ werden – keine Wahrscheinlichkeit
+
+      **Ergebnis:** Zwei zutreffende Aussagen sind z. B. $p_1 = p^{[[m]]}$ und $p_1 \leq p$.
+
+      **Typische Fehler:** Wahrscheinlichkeiten addieren statt multiplizieren.
