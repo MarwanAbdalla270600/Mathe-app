@@ -1,0 +1,22 @@
+id: srdp-bhs-a-e-bikes-umsatz-verdopplung
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein jährlicher prozentueller Anstieg bedeutet exponentielles Wachstum mit konstantem Wachstumsfaktor.
+      - |-
+        Wachstumsfaktor $a = 1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$, also $u(t) = [[o.U0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$.
+      - |-
+        Verdopplung: $[[num(1 + val(o.p) / 100, 3)]]^t = 2$ ⇒ $t = \frac{\ln(2)}{\ln([[num(1 + val(o.p) / 100, 3)]])}$.
+    solution: |-
+      **1. Modell:** $u(t) = [[o.U0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$.
+
+      **2. Verdopplung:** $[[o.U0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t = 2 \cdot [[o.U0]]$ ⇒ $[[num(1 + val(o.p) / 100, 3)]]^t = 2$ (der Startwert kürzt sich).
+
+      **3. Logarithmieren:** $t = \frac{\ln(2)}{\ln([[num(1 + val(o.p) / 100, 3)]])} \approx [[num(ln(2) / ln(1 + val(o.p) / 100), 2)]]$ Jahre.
+
+      **Mit GeoGebra:** `Löse([[dot(1 + val(o.p) / 100)]]^t = 2, t)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $[[o.p]]$ statt $1 + \frac{[[o.p]]}{100}$ als Basis nehmen; lineares Wachstum ansetzen (jährlich gleicher Betrag).

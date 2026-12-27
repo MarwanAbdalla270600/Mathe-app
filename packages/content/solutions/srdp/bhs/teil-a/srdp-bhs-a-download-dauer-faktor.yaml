@@ -1,0 +1,20 @@
+id: srdp-bhs-a-download-dauer-faktor
+subtasks:
+  a:
+    hints:
+      - |-
+        Rechnen Sie die Dateigröße zuerst in MBit um – die Übertragungsrate ist in MBit/s angegeben.
+      - |-
+        $[[o.MB]]$ MByte $= [[o.MB]] \cdot 8$ MBit; Zeit $= \frac{\text{Datenmenge}}{\text{Rate}}$.
+      - |-
+        Zeit und Rate sind indirekt proportional: Sinkt die Rate auf $[[100 - o.dr]]\,\%$, wird die Zeit mit $\frac{1}{[[num(1 - o.dr / 100, 2)]]}$ multipliziert.
+    solution: |-
+      **1. Datenmenge:** $[[o.MB]]$ MByte $\cdot\ 8 = [[o.MB * 8]]$ MBit.
+
+      **2. Dauer:** $t = \frac{[[o.MB * 8]]}{[[o.rate]]} = [[num(o.MB * 8 / o.rate, 1)]]$ s $\approx [[num(o.MB * 8 / o.rate / 60, 3)]]$ min (Nachkommaanteil mal $60$ ergibt die Sekunden).
+
+      **3. Faktor:** Neue Rate $= [[num(1 - o.dr / 100, 2)]] \cdot [[o.rate]]$ MBit/s. Da $t = \frac{\text{Datenmenge}}{\text{Rate}}$, gilt $t_{\text{neu}} = \frac{1}{[[num(1 - o.dr / 100, 2)]]} \cdot t \approx [[num(1 / (1 - o.dr / 100), 3)]] \cdot t$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Byte und Bit nicht umrechnen (Faktor $8$); beim Faktor $1 + \frac{[[o.dr]]}{100}$ statt $\frac{1}{1 - [[o.dr]] / 100}$ nehmen – bei indirekter Proportionalität ist das falsch.

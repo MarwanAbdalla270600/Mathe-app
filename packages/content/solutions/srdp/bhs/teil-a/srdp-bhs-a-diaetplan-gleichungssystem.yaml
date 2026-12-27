@@ -1,0 +1,25 @@
+id: srdp-bhs-a-diaetplan-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        Jedes bekannte Wertepaar $(t \mid m(t))$ liefert eine lineare Gleichung für $a$, $b$, $c$.
+      - |-
+        $m(0) = c = [[o.m0]]$, $m(6) = 36a + 6b + c = [[o.m6]]$, $m(10) = 100a + 10b + c = [[o.m10]]$.
+      - |-
+        Setzen Sie $c = [[o.m0]]$ ein: $36a + 6b = [[num(val(o.m6) - val(o.m0), 1)]]$ und $100a + 10b = [[num(val(o.m10) - val(o.m0), 1)]]$ – dann z. B. mit dem Eliminationsverfahren lösen.
+    solution: |-
+      **1. Gleichungen:**
+      - $m(0) = c = [[o.m0]]$
+      - $m(6) = 36a + 6b + c = [[o.m6]]$
+      - $m(10) = 100a + 10b + c = [[o.m10]]$
+
+      **2. $c$ einsetzen:** $36a + 6b = [[num(val(o.m6) - val(o.m0), 1)]]$ (I) und $100a + 10b = [[num(val(o.m10) - val(o.m0), 1)]]$ (II).
+
+      **3. Eliminieren:** (II) $- \frac{10}{6} \cdot$ (I): $40a = [[num(val(o.m10) - val(o.m0) - 5 / 3 * (val(o.m6) - val(o.m0)), 3)]]$ ⇒ $a \approx [[num((val(o.m10) - val(o.m0) - 5 / 3 * (val(o.m6) - val(o.m0))) / 40, 4)]]$. Aus (I): $b = \frac{[[num(val(o.m6) - val(o.m0), 1)]] - 36a}{6} \approx [[num((val(o.m6) - val(o.m0) - 36 * (val(o.m10) - val(o.m0) - 5 / 3 * (val(o.m6) - val(o.m0))) / 40) / 6, 4)]]$.
+
+      **Mit GeoGebra:** `Löse({c = [[dot(val(o.m0))]], 36a + 6b + c = [[dot(val(o.m6))]], 100a + 10b + c = [[dot(val(o.m10))]]}, {a, b, c})` – oder `TrendPoly({(0, [[dot(val(o.m0))]]), (6, [[dot(val(o.m6))]]), (10, [[dot(val(o.m10))]])}, 2)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $t$ und $t^2$ vertauschen ($6a + 36b$); das $c$ in der Gleichung vergessen; Vorzeichen von $a$ falsch übernehmen.

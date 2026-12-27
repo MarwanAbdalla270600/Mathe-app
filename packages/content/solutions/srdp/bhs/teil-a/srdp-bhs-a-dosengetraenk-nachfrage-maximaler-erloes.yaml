@@ -1,0 +1,24 @@
+id: srdp-bhs-a-dosengetraenk-nachfrage-maximaler-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Preisfunktion ist linear: Bestimmen Sie Steigung und einen Punkt.
+      - |-
+        Steigung $k = -\frac{[[o.dp]]}{[[o.dq]]}$, Gerade durch $([[o.x0]] \mid [[o.p0]])$. Erlös $E(x) = x \cdot p_N(x)$.
+      - |-
+        $p_N(x) = -[[num(val(o.dp) / o.dq, 5)]] \cdot x + [[num(val(o.p0) + val(o.dp) / o.dq * val(o.x0), 2)]]$. Der maximale Erlös liegt am Scheitel der Parabel $E$, also bei $E'(x) = 0$.
+    solution: |-
+      **1. Steigung:** $k = \frac{-[[o.dp]]}{[[o.dq]]} = -[[num(val(o.dp) / o.dq, 5)]]$.
+
+      **2. Achsenabschnitt:** $[[o.p0]] = -[[num(val(o.dp) / o.dq, 5)]] \cdot [[o.x0]] + d$ ⇒ $d = [[num(val(o.p0) + val(o.dp) / o.dq * val(o.x0), 2)]]$, also $p_N(x) = -[[num(val(o.dp) / o.dq, 5)]] \cdot x + [[num(val(o.p0) + val(o.dp) / o.dq * val(o.x0), 2)]]$.
+
+      **3. Erlösfunktion:** $E(x) = x \cdot p_N(x) = -[[num(val(o.dp) / o.dq, 5)]] \cdot x^2 + [[num(val(o.p0) + val(o.dp) / o.dq * val(o.x0), 2)]] \cdot x$.
+
+      **4. Maximum:** $E'(x) = -2 \cdot [[num(val(o.dp) / o.dq, 5)]] \cdot x + [[num(val(o.p0) + val(o.dp) / o.dq * val(o.x0), 2)]] = 0$ ⇒ $x \approx [[num((val(o.p0) + val(o.dp) / o.dq * val(o.x0)) / (2 * val(o.dp) / o.dq), 0)]]$ Stück, $E_{\max} \approx [[num((val(o.p0) + val(o.dp) / o.dq * val(o.x0)) ^ 2 / (4 * val(o.dp) / o.dq), 0)]]$ €.
+
+      **Mit GeoGebra:** `p(x) = -[[dot(val(o.dp) / o.dq)]] x + [[dot(val(o.p0) + val(o.dp) / o.dq * val(o.x0))]]`, `E(x) = x p(x)` und `Extremum(E)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Steigung mit positivem Vorzeichen ansetzen (Preis sinkt, Menge steigt); den Preis $[[o.p0]]$ als Achsenabschnitt nehmen; den Erlös bei der ursprünglichen Menge statt im Maximum angeben.

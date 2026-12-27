@@ -1,0 +1,20 @@
+id: srdp-bhs-a-dichtefunktion-flaechen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Gesamtfläche unter der Dichtefunktion ist $1$, und die Glockenkurve ist symmetrisch zu $\mu = [[mu]]$.
+      - |-
+        Fläche 1 ist das Gegenereignis der äußeren Fläche auf der anderen Seite: [[s.w == "links" ? "links von $" + num(mu + d) + "$ ist alles außer rechts von $" + num(mu + d) + "$" : "rechts von $" + num(mu - d) + "$ ist alles außer links von $" + num(mu - d) + "$"]].
+      - |-
+        Für Fläche 2 ziehen Sie von $1$ die beiden gleich großen äußeren Flächen (links von $[[num(mu - d)]]$ und rechts von $[[num(mu + d)]]$) ab.
+    solution: |-
+      **1. Fläche 1:** Die Fläche [[s.w]] von $[[s.w == "links" ? num(mu + d) : num(mu - d)]]$ ist $1$ minus die Fläche auf der anderen Seite dieser Stelle: $[[s.b]] [[s.w == "links" ? num(mu + d) : num(mu - d)]])$.
+
+      **2. Fläche 2:** $P([[num(mu - d)]] \leq X \leq [[num(mu + d)]]) = 1 - P(X \leq [[num(mu - d)]]) - P(X \geq [[num(mu + d)]])$. Wegen der Symmetrie sind die beiden äußeren Flächen gleich groß, also $1 - 2 \cdot [[s.a]] [[s.w == "links" ? num(mu + d) : num(mu - d)]])$.
+
+      **3. Ausschluss:** $P(X \leq [[num(mu - d)]]) - P(X \leq [[num(mu + d)]])$ ist negativ und damit keine Wahrscheinlichkeit.
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:** Bei Fläche 1 die Fläche auf derselben Seite statt das Gegenereignis nehmen; bei Fläche 2 nur eine äußere Fläche abziehen.
