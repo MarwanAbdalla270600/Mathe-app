@@ -1,0 +1,40 @@
+id: srdp-typ2-mensch-aergere-dich-nicht
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im Säckchen sind $[[f]]$ rote von insgesamt $[[ff]]$ Figuren.
+      - |-
+        Ohne Zurücklegen: Nach jedem roten Zug sinken Zähler und Nenner um 1.
+      - |-
+        Multiplizieren Sie die $[[d]]$ Brüche $\frac{[[f]]}{[[ff]]} \cdot \frac{[[f - 1]]}{[[ff - 1]]} \cdots$
+    solution: |-
+      **1. Pfadregel (ohne Zurücklegen):**
+
+      $$P = [[d == 3 ? '\frac{' + f + '}{' + ff + '} \cdot \frac{' + (f - 1) + '}{' + (ff - 1) + '} \cdot \frac{' + (f - 2) + '}{' + (ff - 2) + '}' : '\frac{' + f + '}{' + ff + '} \cdot \frac{' + (f - 1) + '}{' + (ff - 1) + '} \cdot \frac{' + (f - 2) + '}{' + (ff - 2) + '} \cdot \frac{' + (f - 3) + '}{' + (ff - 3) + '}']]$$
+
+      **2. Alternativ (Laplace):** $\frac{\binom{[[f]]}{[[d]]}}{\binom{[[ff]]}{[[d]]}} = [[frac(binom(f, d), binom(ff, d))]]$.
+
+      **Mit GeoGebra:** `BinomialKoeffizient([[f]], [[d]]) / BinomialKoeffizient([[ff]], [[d]])`.
+
+      **Ergebnis:** $[[frac(binom(f, d), binom(ff, d))]]$
+
+      **Typische Fehler:** Mit Zurücklegen rechnen: $\left(\frac{[[f]]}{[[ff]]}\right)^{[[d]]}$.
+  a2:
+    hints:
+      - |-
+        Alle $\binom{[[2 * m]]}{[[m]]}$ möglichen Positionen der gelben Figuren in der Zugreihenfolge sind gleich wahrscheinlich.
+      - |-
+        $X = [[k]]$: Der $[[k]]$. Zug ist die letzte gelbe Figur.
+      - |-
+        Die übrigen $[[m - 1]]$ gelben liegen unter den ersten $[[k - 1]]$ Zügen: $\binom{[[k - 1]]}{[[m - 1]]}$ Möglichkeiten.
+    solution: |-
+      **1. Möglich:** $\binom{[[2 * m]]}{[[m]]} = [[binom(2 * m, m)]]$ Anordnungen der gelben Figuren.
+
+      **2. Günstig:** Der $[[k]]$. Zug ist gelb, $[[m - 1]]$ gelbe unter den ersten $[[k - 1]]$ Zügen: $\binom{[[k - 1]]}{[[m - 1]]} = [[binom(k - 1, m - 1)]]$.
+
+      **3. Laplace:** $P(X = [[k]]) = \frac{[[binom(k - 1, m - 1)]]}{[[binom(2 * m, m)]]} = [[frac(binom(k - 1, m - 1), binom(2 * m, m))]]$.
+
+      **Ergebnis:** $[[frac(binom(k - 1, m - 1), binom(2 * m, m))]]$
+
+      **Typische Fehler:** $\binom{[[k]]}{[[m]]}$ zählen – dann wäre nicht garantiert, dass der $[[k]]$. Zug die letzte gelbe Figur ist.

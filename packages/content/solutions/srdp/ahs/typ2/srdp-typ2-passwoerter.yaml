@@ -1,0 +1,32 @@
+id: srdp-typ2-passwoerter
+subtasks:
+  b1:
+    hints:
+      - |-
+        Wahrscheinlichkeit für einen Buchstaben an einer Stelle: $\frac{[[l]]}{[[nn]]}$.
+      - |-
+        Alle $[[k]]$ Stellen unabhängig.
+      - |-
+        $\left(\frac{[[l]]}{[[nn]]}\right)^{[[k]]}$.
+    solution: |-
+      **Rechnung:** $P = \left(\frac{[[l]]}{[[nn]]}\right)^{[[k]]} \approx [[fix(p1, 4)]]$.
+
+      **Ergebnis:** $\approx [[fix(p1, 4)]]$
+
+      **Typische Fehler:** Nur $\frac{[[l]]}{[[nn]]}$ angeben (eine Stelle).
+  b2:
+    hints:
+      - |-
+        $X$ = Anzahl der Nicht-Buchstaben, $X \sim B\left([[k]];\, \frac{[[d]]}{[[nn]]}\right)$.
+      - |-
+        $P(X \leq 1) = P(X = 0) + P(X = 1)$.
+      - |-
+        $P(X = 1) = [[k]] \cdot \frac{[[d]]}{[[nn]]} \cdot \left(\frac{[[l]]}{[[nn]]}\right)^{[[k - 1]]}$.
+    solution: |-
+      **Binomial:** $P(X \leq 1) = \left(\frac{[[l]]}{[[nn]]}\right)^{[[k]]} + [[k]] \cdot \frac{[[d]]}{[[nn]]} \cdot \left(\frac{[[l]]}{[[nn]]}\right)^{[[k - 1]]} \approx [[fix(p2, 4)]]$.
+
+      **Mit GeoGebra:** `Binomial([[k]], [[d]]/[[nn]], 1, true)`.
+
+      **Ergebnis:** $\approx [[fix(p2, 4)]]$
+
+      **Typische Fehler:** Den Faktor $[[k]]$ (Position des Nicht-Buchstabens) vergessen.
