@@ -1,0 +1,20 @@
+id: srdp-bhs-a-belastungstest-laktat-halber-maximalwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Maximum über $c_2'(t) = 0$: $t_{max} = \frac{\ln([[o.k2]] / [[o.k1]])}{[[o.k2]] - [[o.k1]]}$.
+      - |-
+        $c_{max} = c_2(t_{max})$.
+      - |-
+        $c_2(t) = \frac{c_{max}}{2}$ hat zwei Lösungen – gesucht ist die spätere.
+    solution: |-
+      **1. Maximum:** $t_{max} \approx [[num(ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1)), 2)]]$ min, $c_{max} \approx [[num(val(o.amp) * (exp(-val(o.k1) * ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1))) - exp(-val(o.k2) * ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1)))) + val(o.c0), 2)]]$ mmol/L.
+
+      **2. Halber Wert:** $c_2(t) = [[num((val(o.amp) * (exp(-val(o.k1) * ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1))) - exp(-val(o.k2) * ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1)))) + val(o.c0)) / 2, 2)]]$ mit Technologie lösen und die Lösung nach $t_{max}$ wählen.
+
+      **Mit GeoGebra:** `c(t) = [[dot(val(o.amp))]] (exp(-[[dot(val(o.k1))]] t) - exp(-[[dot(val(o.k2))]] t)) + [[dot(val(o.c0))]]`, `M = Extremum(c, 0, 30)`, dann `Schneide(c, y = y(M) / 2, 0, 30)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die frühere Lösung (vor dem Maximum) nehmen oder $c_2(t) = \frac{[[o.amp]]}{2}$ ansetzen.

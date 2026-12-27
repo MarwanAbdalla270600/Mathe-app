@@ -1,0 +1,22 @@
+id: srdp-bhs-a-baumumfang-exponentialmodell
+subtasks:
+  a:
+    hints:
+      - |-
+        $\frac{f(50)}{f(25)} = b^{25} = \frac{[[o.u50]]}{[[o.u25]]}$.
+      - |-
+        $a = \frac{[[o.u25]]}{b^{25}}$.
+      - |-
+        $f(75)$ berechnen und mit $[[o.u75]]$ vergleichen.
+    solution: |-
+      **1. Basis:** $b = \left(\frac{[[o.u50]]}{[[o.u25]]}\right)^{1/25} \approx [[num((val(o.u50) / val(o.u25))^(1 / 25), 4)]]$.
+
+      **2. Anfangswert:** $a = \frac{[[o.u25]]}{b^{25}} = \frac{[[o.u25]]^2}{[[o.u50]]} \approx [[num(val(o.u25)^2 / val(o.u50), 4)]]$.
+
+      **3. Prüfung:** $f(75) = a \cdot b^{75} = \frac{[[o.u50]]^2}{[[o.u25]]} \approx [[num(val(o.u50)^2 / val(o.u25), 2)]]$ m – deutlich mehr als $[[o.u75]]$ m, das Modell passt dort nicht.
+
+      **Mit GeoGebra:** `Löse({a b^25 = [[dot(val(o.u25))]], a b^50 = [[dot(val(o.u50))]]}, {a, b})`.
+
+      **Ergebnis:** Zutreffend sind die Aussagen mit $b \approx [[num((val(o.u50) / val(o.u25))^(1 / 25), 4)]]$, $a \approx [[num(val(o.u25)^2 / val(o.u50), 4)]]$ bzw. „für $t = 75$ nicht angemessen“.
+
+      **Typische Fehler:** $a = [[o.u25]]$ setzen (der Wert gehört zu $t = 25$, nicht zu $t = 0$) oder den Quotienten nicht hoch $\frac{1}{25}$ nehmen.

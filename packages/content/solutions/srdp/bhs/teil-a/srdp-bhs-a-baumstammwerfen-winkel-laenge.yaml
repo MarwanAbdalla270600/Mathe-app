@@ -1,0 +1,18 @@
+id: srdp-bhs-a-baumstammwerfen-winkel-laenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Stamm, das Stück $[[o.k]]$ m auf der Linie und die Normale bilden ein rechtwinkeliges Dreieck mit Hypotenuse $a$.
+      - |-
+        Normale $= \sqrt{a^2 - [[o.k]]^2}$ – sie ist im Dreieck mit $\alpha$ die Gegenkathete zu $\ell$.
+      - |-
+        Im Dreieck mit $\beta$: $\sin(\beta) = \frac{[[o.k]]}{a}$.
+    solution: |-
+      **1. Winkel α:** $\tan(\alpha) = \frac{\sqrt{a^2 - [[num(val(o.k)^2, 0)]]}}{\ell}$.
+
+      **2. Länge:** $a = \frac{[[o.k]]}{\sin([[o.be]]°)} \approx [[num(val(o.k) / sind(o.be), 2)]]$ m.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Gegen- und Ankathete vertauschen ($\frac{\ell}{\sqrt{\dots}}$) oder $\cos$ statt $\sin$ verwenden.
