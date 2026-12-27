@@ -1,0 +1,20 @@
+id: srdp-an-co2-emissionen-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Unterscheiden Sie: Die absolute Änderung hat die Einheit der Größe (Millionen Tonnen), die relative Änderung ist ein Anteil (Prozent).
+      - |-
+        Absolute Änderung = Wert 2018 − Wert 2017. Das Vorzeichen zeigt Zu- oder Abnahme.
+      - |-
+        Relative Änderung von 1990 auf 2005 = $\frac{\text{Wert 2005} - \text{Wert 1990}}{\text{Wert 1990}}$.
+    solution: |-
+      **1. Absolute Änderung 2017 → 2018:**
+      $$[[num(e4)]] - [[num(e3)]] = [[num(-dd)]] \text{ Millionen Tonnen}$$
+
+      **2. Relative Änderung 1990 → 2005:**
+      $$\frac{[[num(e2)]] - [[num(e1)]]}{[[num(e1)]]} \approx [[fix((e2 - e1) / e1, 3)]] = [[fix(100 * (e2 - e1) / e1, 1)]]\,\%$$
+
+      **Ergebnis:** (1) $[[num(-dd)]]$ Millionen Tonnen; (2) $\approx [[fix(100 * (e2 - e1) / e1, 1)]]\,\%$
+
+      **Typische Fehler:** Vorzeichen bei einer Abnahme weglassen; durch den neuen statt durch den alten Wert dividieren; den Quotienten $\frac{\text{neu}}{\text{alt}}$ als relative Änderung angeben.

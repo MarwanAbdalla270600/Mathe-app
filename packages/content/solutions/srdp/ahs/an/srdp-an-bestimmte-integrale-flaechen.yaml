@@ -1,0 +1,30 @@
+id: srdp-an-bestimmte-integrale-flaechen
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein bestimmtes Integral zählt Flächen oberhalb der $x$-Achse positiv und Flächen unterhalb negativ.
+      - |-
+        Zwischen $-1$ und $0$ und zwischen $2$ und $4$ liegt der Graph oberhalb, zwischen $0$ und $2$ unterhalb der $x$-Achse.
+      - |-
+        Zerlegen Sie jedes Integral an den Nullstellen: z. B. $\int_{-1}^2 f = A_1 - A_2$.
+    solution: |-
+      **1. Vorzeichen der Teilflächen:**
+
+      - $\int_{-1}^0 f(x)\,\mathrm{d}x = A_1$
+      - $\int_0^2 f(x)\,\mathrm{d}x = -A_2$
+      - $\int_2^4 f(x)\,\mathrm{d}x = A_3$
+
+      **2. Zusammensetzen:**
+
+      - $\int_{-1}^2 f = A_1 - A_2 = [[num(A1 - A2)]]$
+      - $\int_0^4 f = -A_2 + A_3 = [[num(A3 - A2)]]$
+      - $\int_{-1}^4 f = A_1 - A_2 + A_3 = [[num(A1 - A2 + A3)]]$
+      - $\int_2^4 f = A_3 = [[num(A3)]]$
+
+      **Ergebnis:** Zutreffend sind die Gleichungen, die genau diesen Werten entsprechen, z. B.:
+
+      - $\int_0^4 f(x)\,\mathrm{d}x = [[num(A3 - A2)]]$
+      - $\int_2^4 f(x)\,\mathrm{d}x = [[num(A3)]]$
+
+      **Typische Fehler:** Die Fläche $A_2$ unter der $x$-Achse positiv addieren (Integral ≠ Flächeninhalt).

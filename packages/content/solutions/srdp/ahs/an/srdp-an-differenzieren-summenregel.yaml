@@ -1,0 +1,20 @@
+id: srdp-an-differenzieren-summenregel
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Ableitungsregeln brauchen Sie für $h = f + c \cdot g$?
+      - |-
+        Summen- und Faktorregel: $h'(x) = f'(x) + c \cdot g'(x)$. Die Funktionswerte $f([[x0]])$ und $g([[x0]])$ werden nicht gebraucht.
+      - |-
+        Setzen Sie $f'([[x0]]) = [[fd]]$ und $g'([[x0]]) = [[gd]]$ ein.
+    solution: |-
+      **1. Ableitungsregeln:** Summenregel und Faktorregel:
+      $$h'(x) = f'(x) + ([[num(c, 1)]]) \cdot g'(x)$$
+
+      **2. Einsetzen:**
+      $$h'([[x0]]) = [[fd]] + ([[num(c, 1)]]) \cdot ([[gd]]) = [[num(hd, 1)]]$$
+
+      **Ergebnis:** $h'([[x0]]) = [[num(hd, 1)]]$
+
+      **Typische Fehler:** Den Faktor $[[num(c, 1)]]$ auf beide Summanden anwenden; die Funktionswerte statt der Ableitungswerte verwenden.
