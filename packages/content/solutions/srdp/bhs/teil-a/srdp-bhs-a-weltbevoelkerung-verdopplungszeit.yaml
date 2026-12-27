@@ -1,0 +1,23 @@
+id: srdp-bhs-a-weltbevoelkerung-verdopplungszeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Wachstum um $[[o.p]]\,\%$ pro Jahr: Mit welchem Faktor wird jedes Jahr multipliziert?
+      - |-
+        Faktor $1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$, also $N_1(t) = [[o.P0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$.
+      - |-
+        Verdopplung: $[[num(1 + val(o.p) / 100, 3)]]^T = 2 \Rightarrow T = \frac{\ln 2}{\ln [[num(1 + val(o.p) / 100, 3)]]}$ (unabhängig vom Startwert).
+    solution: |-
+      **1. Modell:** $N_1(t) = [[o.P0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$
+
+      **2. Verdopplungszeit:**
+      $$[[o.P0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^T = 2 \cdot [[o.P0]] \Rightarrow T = \frac{\ln 2}{\ln [[num(1 + val(o.p) / 100, 3)]]} \approx [[num(ln(2) / ln(1 + val(o.p) / 100), 1)]] \text{ Jahre}$$
+
+      **Mit GeoGebra:** `Löse([[dot(1 + val(o.p) / 100)]]^T = 2, T)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.p]]$ direkt als Basis nehmen ($[[o.p]]^t$).
+      - Lineares Wachstum ansetzen: $\frac{100}{[[o.p]]}$ Jahre.

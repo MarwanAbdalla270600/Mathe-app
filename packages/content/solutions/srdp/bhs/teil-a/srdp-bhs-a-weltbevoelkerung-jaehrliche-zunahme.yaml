@@ -1,0 +1,25 @@
+id: srdp-bhs-a-weltbevoelkerung-jaehrliche-zunahme
+subtasks:
+  a:
+    hints:
+      - |-
+        Exponentielles Modell: Jedes Jahr wird mit demselben Faktor $a$ multipliziert. Wie viele Jahre liegen zwischen den Werten?
+      - |-
+        $n = [[o.y1]] - [[o.y0]] = [[o.y1 - o.y0]]$ Jahre; $[[o.P0]] \cdot a^{[[o.y1 - o.y0]]} = [[o.P1]]$.
+      - |-
+        $a = \left(\frac{[[o.P1]]}{[[o.P0]]}\right)^{1/[[o.y1 - o.y0]]}$; Zunahme $= (a - 1) \cdot 100\,\%$.
+    solution: |-
+      **1. Gleichung:** $[[o.P0]] \cdot a^{[[o.y1 - o.y0]]} = [[o.P1]]$
+
+      **2. Jährlicher Faktor:**
+      $$a = \left(\frac{[[o.P1]]}{[[o.P0]]}\right)^{\frac{1}{[[o.y1 - o.y0]]}} \approx [[num((val(o.P1) / val(o.P0))^(1 / (o.y1 - o.y0)), 5)]]$$
+
+      **3. Prozentuelle Zunahme:** $(a - 1) \cdot 100\,\% \approx [[num(100 * ((val(o.P1) / val(o.P0))^(1 / (o.y1 - o.y0)) - 1), 2)]]\,\%$ pro Jahr
+
+      **Mit GeoGebra:** `([[dot(val(o.P1))]] / [[dot(val(o.P0))]])^(1 / [[o.y1 - o.y0]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Faktor $a$ selbst als Prozentsatz angeben (z. B. $101{,}2\,\%$).
+      - Linear rechnen: Gesamtzunahme durch Anzahl der Jahre.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-werkzeug-erloesfunktion-gewinngrenzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei einem fixen Preis ist die Erlösfunktion linear durch den Ursprung. Welcher Datenpunkt ist verlässlich?
+      - |-
+        $p = \frac{E(50)}{50} = \frac{[[o.E50]]}{50} = [[num(val(o.E50) / 50, 2)]]$, also $E(x) = [[num(val(o.E50) / 50, 2)]] x$.
+      - |-
+        Gewinngrenzen: $E(x) = K(x)$ – eine quadratische Gleichung, beide positiven Lösungen sind gesucht.
+    solution: |-
+      **1. Erlösfunktion:** fixer Preis $p = \frac{[[o.E50]]}{50} = [[num(val(o.E50) / 50, 2)]]$ GE/ME → $E(x) = [[num(val(o.E50) / 50, 2)]] \cdot x$. (Der zweite Wert $[[o.E110]]$ GE für $110$ ME passt nicht dazu, er wäre $[[num(val(o.E110) / 110, 2)]]$ GE/ME.)
+
+      **2. Gewinngrenzen:**
+      $$[[num(val(o.E50) / 50, 2)]] x = [[o.K]] \ \Leftrightarrow\ 0 = [[o.K]] - [[num(val(o.E50) / 50, 2)]] x$$
+      Die quadratische Gleichung hat zwei positive Lösungen – dazwischen ist der Gewinn positiv.
+
+      **Mit GeoGebra:** `K(x) = [[o.Kx]]`, `E(x) = [[dot(val(o.E50) / 50)]] x`, dann `Schneide(E, K)` oder `Löse(E(x) = K(x), x)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den falschen Erlöswert für $110$ ME verwenden.
+      - $x = 0$ als Gewinngrenze angeben (wegen der Fixkosten ist dort der Gewinn negativ).

@@ -1,0 +1,23 @@
+id: srdp-bhs-a-werbedruck-nanoliter-ersparnis
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie viel Liter sind $1$ Nanoliter?
+      - |-
+        $1$ nL $= 10^{-9}$ L. Schreiben Sie $[[o.ya]]$ als Vielfaches von $10^{-9}$.
+      - |-
+        Ersparnis in Prozent $=$ Differenz bezogen auf den **größeren** Verbrauch.
+    solution: |-
+      **1. Umrechnen:**
+      - $A$: $[[o.x]] \cdot 10^{-9}$ L $= [[o.x]]$ nL
+      - $B$: $[[o.ya]]$ L $= [[num(val(o.ya) * 1000000000, 1)]] \cdot 10^{-9}$ L $= [[num(val(o.ya) * 1000000000, 1)]]$ nL
+
+      **2. Ersparnis:** Sparsamer ist $A$. Bezogen auf den Verbrauch von $B$:
+      $$\frac{[[num(val(o.ya) * 1000000000, 1)]] - [[o.x]]}{[[num(val(o.ya) * 1000000000, 1)]]} \approx [[num(100 * (val(o.ya) * 1000000000 - o.x) / (val(o.ya) * 1000000000), 1)]]\,\%$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Beim Umrechnen eine Zehnerpotenz verlieren (z. B. $0{,}1$ nL statt $1$ nL).
+      - Die Differenz auf den kleineren Verbrauch beziehen (das ergibt mehr als $100\,\%$).

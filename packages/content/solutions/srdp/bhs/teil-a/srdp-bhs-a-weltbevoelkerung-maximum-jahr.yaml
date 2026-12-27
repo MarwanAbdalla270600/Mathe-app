@@ -1,0 +1,24 @@
+id: srdp-bhs-a-weltbevoelkerung-maximum-jahr
+subtasks:
+  a:
+    hints:
+      - |-
+        Wo hat $g$ ein Maximum? Da $e^{(\ldots)}$ streng monoton wächst, genügt es, den Exponenten zu untersuchen.
+      - |-
+        $g'(t) = g(t) \cdot (-2 \cdot [[o.b]] \cdot t + [[o.c]])$; $g(t) > 0$, also $g'(t) = 0 \Leftrightarrow -2 \cdot [[o.b]] \cdot t + [[o.c]] = 0$.
+      - |-
+        $t = \frac{[[o.c]]}{2 \cdot [[o.b]]}$; Jahr $= 1970 + t$; dann $g(t)$ berechnen.
+    solution: |-
+      **1. Maximalstelle:**
+      $$-2 \cdot [[o.b]] \cdot t + [[o.c]] = 0 \Rightarrow t = \frac{[[o.c]]}{[[num(2 * val(o.b), 5)]]} = [[num(val(o.c) / (2 * val(o.b)), 1)]] \Rightarrow \text{Jahr } [[num(1970 + val(o.c) / (2 * val(o.b)), 0)]]$$
+
+      **2. Maximum:**
+      $$g\left([[num(val(o.c) / (2 * val(o.b)), 1)]]\right) = [[o.a]] \cdot e^{[[num(val(o.c)^2 / (4 * val(o.b)), 4)]]} \approx [[num(val(o.a) * exp(val(o.c)^2 / (4 * val(o.b))), 1)]] \text{ Milliarden}$$
+
+      **Mit GeoGebra:** `g(t) = [[dot(val(o.a))]] exp(-[[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t)`, dann `Extremum(g)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Jahr mit $t$ verwechseln (zu $1970$ addieren!).
+      - Den Startwert $[[o.a]]$ als Maximum angeben.

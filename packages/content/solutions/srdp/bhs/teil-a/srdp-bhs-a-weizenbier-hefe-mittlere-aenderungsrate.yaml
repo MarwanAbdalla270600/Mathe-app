@@ -1,0 +1,24 @@
+id: srdp-bhs-a-weizenbier-hefe-mittlere-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Änderungsrate $=$ Differenzenquotient über das Intervall.
+      - |-
+        $\frac{f([[o.t2]]) - f([[o.t1]])}{[[o.t2]] - [[o.t1]]}$
+      - |-
+        $f([[o.t1]]) = \frac{[[o.K]]}{1 + [[o.Bk]] \cdot e^{-[[num(val(o.k) * o.t1, 3)]]}} \approx [[num(o.K / (1 + o.Bk * exp(-val(o.k) * o.t1)), 1)]]$ mg; $f([[o.t2]])$ analog.
+    solution: |-
+      **1. Funktionswerte:**
+      $$f([[o.t1]]) \approx [[num(o.K / (1 + o.Bk * exp(-val(o.k) * o.t1)), 1)]] \text{ mg}, \qquad f([[o.t2]]) \approx [[num(o.K / (1 + o.Bk * exp(-val(o.k) * o.t2)), 1)]] \text{ mg}$$
+
+      **2. Differenzenquotient:**
+      $$\frac{[[num(o.K / (1 + o.Bk * exp(-val(o.k) * o.t2)), 1)]] - [[num(o.K / (1 + o.Bk * exp(-val(o.k) * o.t1)), 1)]]}{[[o.t2 - o.t1]]} \approx [[num((o.K / (1 + o.Bk * exp(-val(o.k) * o.t2)) - o.K / (1 + o.Bk * exp(-val(o.k) * o.t1))) / (o.t2 - o.t1), 1)]] \text{ mg/h}$$
+
+      **Mit GeoGebra:** `f(t) = [[o.K]] / (1 + [[o.Bk]] exp(-[[dot(val(o.k))]] t))`, dann `(f([[o.t2]]) - f([[o.t1]])) / [[o.t2 - o.t1]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die momentane Änderungsrate $f'([[o.tmid]])$ in der Intervallmitte nehmen.
+      - Nur die Zunahme (ohne Division durch $[[o.t2 - o.t1]]$ h) angeben.
