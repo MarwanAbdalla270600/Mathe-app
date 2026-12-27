@@ -1,0 +1,40 @@
+id: am-bhs-a-kransteuerung-polynom-bedingungen-bremsweg-bremsverzoegerung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Beschleunigung ist die Ableitung $v'(t)$.
+      - |-
+        Beginn bei $t = [[o.t0]]$: Geschwindigkeit [[o.v0p]] m/s, Beschleunigung 0.
+      - |-
+        Ende bei $t = [[o.t1]]$: Geschwindigkeit 0, Beschleunigung 0.
+    solution: |-
+      **Bedingungen:**
+      - $v([[o.t0]]) = [[o.v0]]$
+      - $v'([[o.t0]]) = 0$
+      - $v([[o.t1]]) = 0$
+      - $v'([[o.t1]]) = 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Bremsbeginn bei $t = 0$ ansetzen oder $v''$ (Ruck) mit der Beschleunigung verwechseln.
+  b1:
+    hints:
+      - |-
+        Bremsweg = Fläche unter dem $v$-$t$-Graphen.
+      - |-
+        $s = \int_0^{[[o.T]]} v(t)\,\mathrm{d}t$.
+      - |-
+        Bremsverzögerung = $-v'(t)$; ihr Maximum liegt bei $v''(t) = 0$.
+    solution: |-
+      **1. Bremsweg:** $\int_0^{[[o.T]]} v(t)\,\mathrm{d}t = \frac{[[o.A]]}{4} [[o.T]]^4 - \frac{[[o.B]]}{3} [[o.T]]^3 + [[o.C]] \cdot [[o.T]] \approx [[num(val(o.A) / 4 * o.T^4 - val(o.B) / 3 * o.T^3 + val(o.C) * o.T, 2)]]$ m.
+
+      **2. Beschleunigung:** $v'(t) = 3 \cdot [[o.A]] t^2 - 2 \cdot [[o.B]] t$, $v''(t) = 6 \cdot [[o.A]] t - 2 \cdot [[o.B]] = 0$ ⇒ $t = [[num(val(o.B) / (3 * val(o.A)), 2)]]$ s.
+
+      **3. Maximale Verzögerung:** $|v'([[num(val(o.B) / (3 * val(o.A)), 2)]])| \approx [[num(abs(3 * val(o.A) * (val(o.B) / (3 * val(o.A)))^2 - 2 * val(o.B) * val(o.B) / (3 * val(o.A))), 2)]]$ m/s².
+
+      **Mit GeoGebra:** `v(t) = [[dot(val(o.A))]] t^3 - [[dot(val(o.B))]] t^2 + [[dot(val(o.C))]]`, dann `Integral(v, 0, [[o.T]])` und `Extremum(v', 0, [[o.T]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Verzögerung an den Intervallrändern ablesen oder $v$ statt $v'$ untersuchen.

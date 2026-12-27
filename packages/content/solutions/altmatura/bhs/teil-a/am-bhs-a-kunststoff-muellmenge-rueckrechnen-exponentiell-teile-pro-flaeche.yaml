@@ -1,0 +1,62 @@
+id: am-bhs-a-kunststoff-muellmenge-rueckrechnen-exponentiell-teile-pro-flaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jährlich + [[o.p]] % ⇒ Faktor $[[o.qd]]$ pro Jahr.
+      - |-
+        Von [[o.y0]] bis [[o.y1]] sind es [[o.n]] Jahre: $M_{[[o.y1]]} = M_{[[o.y0]]} \cdot [[o.qd]]^{[[o.n]]}$.
+      - |-
+        Zurückrechnen: durch $[[o.qd]]^{[[o.n]]}$ dividieren.
+    solution: |-
+      **Rechnung:** $M_{[[o.y0]]} = \frac{[[num(val(o.M), 0)]]}{[[o.qd]]^{[[o.n]]}} \approx [[num(val(o.M) / val(o.qd)^o.n, 0)]]$ t.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** [[o.n]] · [[o.p]] % linear abziehen oder mit $(1 - [[num(val(o.p) / 100, 3)]])^{[[o.n]]}$ multiplizieren.
+  b1:
+    hints:
+      - |-
+        Linear heißt: gleiche Änderung pro Jahr (gleiche Differenzenquotienten).
+      - |-
+        $\frac{[[o.m1]] - [[o.m0]]}{[[o.j1 - o.j0]]}$ und $\frac{[[o.m2]] - [[o.m1]]}{[[o.j2 - o.j1]]}$ vergleichen.
+      - |-
+        Exponentiell heißt: gleiche Quotienten bei gleichen Zeitabständen.
+    solution: |-
+      **1. Differenzenquotienten:** $\frac{[[num(val(o.m1) - o.m0, 1)]]}{[[o.j1 - o.j0]]} \approx [[num((val(o.m1) - o.m0) / (o.j1 - o.j0), 2)]]$ und $\frac{[[num(val(o.m2) - val(o.m1), 1)]]}{[[o.j2 - o.j1]]} \approx [[num((val(o.m2) - val(o.m1)) / (o.j2 - o.j1), 2)]]$ – verschieden ⇒ nicht linear.
+
+      **2. Quotienten:** $\frac{[[o.m1]]}{[[o.m0]]} = [[num(val(o.m1) / o.m0, 3)]]$, $\frac{[[o.m2]]}{[[o.m1]]} = [[num(val(o.m2) / val(o.m1), 3)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Aus „nimmt zu“ auf ein lineares Modell schließen.
+  b2:
+    hints:
+      - |-
+        $f([[o.d]]) = [[o.m1]]$.
+      - |-
+        $[[o.m0]] \cdot a^{[[o.d]]} = [[o.m1]]$ ⇒ $a^{[[o.d]]} = [[o.fac]]$.
+      - |-
+        $a = \sqrt[\,[[o.d]]\,]{[[o.fac]]}$.
+    solution: |-
+      **Rechnung:** $a = [[o.fac]]^{\frac{1}{[[o.d]]}} \approx [[num(val(o.fac)^(1 / o.d), 4)]]$.
+
+      **Mit GeoGebra:** `Löse([[o.m0]] a^[[o.d]] = [[dot(val(o.m1))]], a)` – positive Lösung.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $\frac{[[o.fac]]}{[[o.d]]}$ rechnen.
+  c1:
+    hints:
+      - |-
+        Fläche in m² umrechnen.
+      - |-
+        [[o.F]] Millionen km² $= [[num(val(o.F), 1)]] \cdot 10^6 \cdot 10^6$ m² $= [[num(val(o.F), 1)]] \cdot 10^{12}$ m².
+      - |-
+        Teile pro m² = Anzahl : Fläche.
+    solution: |-
+      **Rechnung:** $\frac{[[o.N]]}{[[num(val(o.F), 1)]] \cdot 10^{12}}$ Teile pro m² (Zehnerpotenzen kürzen sich).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** 1 km² = $10^3$ m² annehmen oder „Millionen“ vergessen.
