@@ -1,0 +1,26 @@
+id: srdp-bhs-a-kochzeit-eier-symmetrisches-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        In einem symmetrischen Intervall um $\mu$ mit Wahrscheinlichkeit [[o.g]] % bleiben links und rechts jeweils gleich große Reste übrig. Wie groß ist jeder Rest?
+      - |-
+        Jeder Rand hat $\frac{100 - [[o.g]]}{2}\,\% = [[num((100 - val(o.g)) / 2, 1)]]\,\%$. Die rechte Grenze ist daher das $[[num(100 - (100 - val(o.g)) / 2, 1)]]\,\%$-Quantil: $z \approx [[o.z]]$.
+      - |-
+        Intervall: $\mu \pm z \cdot \sigma = [[o.mum]] \pm [[o.z]] \cdot [[o.sgm]]$.
+    solution: |-
+      **1. Randwahrscheinlichkeiten:** Außerhalb des Intervalls liegen $100\,\% - [[o.g]]\,\%$, je Seite $[[num((100 - val(o.g)) / 2, 1)]]\,\%$.
+
+      **2. Quantil:** $\Phi(z) = [[num(1 - (100 - val(o.g)) / 200, 3)]] \Rightarrow z \approx [[o.z]]$
+
+      **3. Intervallgrenzen:**
+      $$[[o.mum]] \pm [[o.z]] \cdot [[o.sgm]] = [[o.mum]] \pm [[num(val(o.z) * o.sg, 3)]]$$
+      also $\left\lbrack [[num(o.mu - val(o.z) * o.sg, 2)]];\ [[num(o.mu + val(o.z) * o.sg, 2)]] \right\rbrack$.
+
+      **Mit GeoGebra:** `InversNormal([[dot(o.mu)]], [[dot(o.sg)]], [[dot((100 - val(o.g)) / 200)]])` und `InversNormal([[dot(o.mu)]], [[dot(o.sg)]], [[dot(1 - (100 - val(o.g)) / 200)]])` liefern die beiden Grenzen. Alternativ im Wahrscheinlichkeitsrechner das Intervall so lange anpassen, bis [[o.g]] % angezeigt werden.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das einseitige [[o.g]] %-Quantil verwenden (dann enthält das Intervall weniger als [[o.g]] %).
+      - $\mu \pm \sigma$ oder $\mu \pm 2\sigma$ verwenden, ohne die Wahrscheinlichkeit zu prüfen.

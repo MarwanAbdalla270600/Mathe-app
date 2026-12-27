@@ -1,0 +1,24 @@
+id: srdp-bhs-a-koerpergroesse-sigma-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie den Abstand der Intervallgrenzen vom Erwartungswert und vergleichen Sie ihn mit $\sigma$.
+      - |-
+        Abstand: $[[num(val(o.hi), 1)]] - [[num(o.mu, 2)]] = [[num(val(o.hi) - o.mu, 1)]]$ cm. Teilen Sie durch $\sigma$.
+      - |-
+        Faustregeln: $\mu \pm \sigma$: etwa $68{,}3\,\%$, $\mu \pm 2\sigma$: etwa $95{,}4\,\%$, $\mu \pm 3\sigma$: etwa $99{,}7\,\%$.
+    solution: |-
+      **1. Abstand:** $[[num(val(o.hi), 1)]] - [[num(o.mu, 2)]] = [[num(val(o.hi) - o.mu, 1)]]$ cm und $[[num(o.mu, 2)]] - [[num(val(o.lo), 1)]] = [[num(o.mu - val(o.lo), 1)]]$ cm.
+
+      **2. In Standardabweichungen:** $\frac{[[num(val(o.hi) - o.mu, 1)]]}{[[num(o.sg, 2)]]} = [[o.k]]$. Das Intervall ist also $\mu \pm [[o.k]]\sigma$.
+
+      **3. Wahrscheinlichkeit:** Nach der Faustregel liegen im Bereich $\mu \pm [[o.k]]\sigma$ [[o.g2a]] der Werte.
+
+      **Mit GeoGebra:** `Normal([[dot(o.mu)]], [[dot(o.sg)]], [[dot(val(o.hi))]]) - Normal([[dot(o.mu)]], [[dot(o.sg)]], [[dot(val(o.lo))]])` zur Kontrolle.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die ganze Intervallbreite statt des halben Abstands durch $\sigma$ teilen.
+      - Die Faustregeln für $1\sigma$, $2\sigma$ und $3\sigma$ verwechseln.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kochzeit-eier-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $a$ setzen Sie das gegebene Wertepaar in die Funktionsgleichung ein. Für den Vergleich der Eier: Was passiert mit $d^2$, wenn $d$ um einen Prozentsatz wächst?
+      - |-
+        $[[o.W0]] = a \cdot [[o.d0]]^2$. Ei $B$: $d_B = [[num(1 + o.p / 100, 2)]] \cdot d_A$, also $W(d_B) = a \cdot [[num(1 + o.p / 100, 2)]]^2 \cdot d_A^2$.
+      - |-
+        $a = \frac{[[o.W0]]}{[[o.d0 ^ 2]]}$, Faktor der Kochzeit: $[[num(1 + o.p / 100, 2)]]^2 = [[num((1 + o.p / 100) ^ 2, 4)]]$.
+    solution: |-
+      **1. Parameter:**
+      $$a = \frac{[[o.W0]]}{[[o.d0]]^2} = \frac{[[o.W0]]}{[[o.d0 ^ 2]]} \approx [[num(val(o.W0) / o.d0 ^ 2 * 1000, 3)]] \cdot 10^{-3}$$
+
+      **2. Vergleich der Kochzeiten:**
+      $$\frac{W(d_B)}{W(d_A)} = \frac{a \cdot ([[num(1 + o.p / 100, 2)]] d_A)^2}{a \cdot d_A^2} = [[num(1 + o.p / 100, 2)]]^2 = [[num((1 + o.p / 100) ^ 2, 4)]]$$
+      Die Kochzeit von Ei $B$ ist also um $[[num(((1 + o.p / 100) ^ 2 - 1) * 100, 2)]]\,\%$ länger – unabhängig von $a$ und von $d_A$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Annehmen, die Kochzeit wachse ebenfalls nur um $[[o.p]]\,\%$.
+      - Den Prozentsatz verdoppeln ($[[2 * o.p]]\,\%$) statt den Faktor zu quadrieren.
+      - Bei $a$ durch $[[o.d0]]$ statt durch $[[o.d0]]^2$ dividieren.

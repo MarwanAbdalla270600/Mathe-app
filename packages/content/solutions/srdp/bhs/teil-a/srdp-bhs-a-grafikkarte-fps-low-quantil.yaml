@@ -15,7 +15,7 @@ subtasks:
       **2. Quantil:** Gesucht ist $x$ mit $P(X < x) = [[num(val(o.pp) / 100, 3)]]$ für $X \sim N([[o.mu]];\ [[o.mu - o.w]])$. Mit dem Quantil $z \approx -[[num(val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263), 4)]]$ der Standardnormalverteilung gilt
       $$x = [[o.mu]] - [[num(val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263), 4)]] \cdot [[o.mu - o.w]] \approx [[num(o.mu - (val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263)) * (o.mu - o.w), 1)]] \text{ FPS}$$
 
-      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.mu - o.w]], [[dot(val(o.pp) / 100)]])` liefert direkt das Quantil. Achten Sie darauf, die Prozentangabe als Wahrscheinlichkeit einzugeben.
+      **Mit GeoGebra:** `InversNormal([[dot(o.mu)]], [[o.mu - o.w]], [[dot(val(o.pp) / 100)]])` liefert direkt das Quantil. Achten Sie darauf, die Prozentangabe als Wahrscheinlichkeit einzugeben.
 
       **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
 

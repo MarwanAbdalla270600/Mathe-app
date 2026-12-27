@@ -1,0 +1,26 @@
+id: srdp-bhs-a-koffein-loeslichkeit-faktor-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei einer Exponentialfunktion hängt der Änderungsfaktor nur von der Länge des Intervalls ab, nicht vom Startwert. Und was bedeutet die Gleichung $2 \cdot [[o.c0]] = [[o.c0]] \cdot e^{[[o.k]] T}$?
+      - |-
+        Faktor bei Anstieg um $[[o.dT]]$ °C: $e^{[[o.k]] \cdot [[o.dT]]}$. Die Gleichung fragt nach der Temperatur, bei der die Löslichkeit doppelt so groß wie bei $0$ °C ist.
+      - |-
+        $e^{[[num(val(o.k) * o.dT, 3)]]} \approx [[num(exp(val(o.k) * o.dT), 2)]]$; $T = \frac{\ln 2}{[[o.k]]} \approx [[num(ln(2) / val(o.k), 1)]]$ °C.
+    solution: |-
+      **1. Faktor für $+[[o.dT]]$ °C:**
+      $$\frac{f(T + [[o.dT]])}{f(T)} = e^{[[o.k]] \cdot [[o.dT]]} \approx [[num(exp(val(o.k) * o.dT), 2)]]$$
+      Die Löslichkeit steigt also auf das $[[num(exp(val(o.k) * o.dT), 2)]]$-Fache.
+
+      **2. Gleichung deuten und lösen:**
+      $$2 = e^{[[o.k]] T} \ \Rightarrow\ T = \frac{\ln 2}{[[o.k]]} \approx [[num(ln(2) / val(o.k), 1)]] \text{ °C}$$
+      Bei rund $[[num(ln(2) / val(o.k), 1)]]$ °C ist die Löslichkeit doppelt so hoch wie bei $0$ °C – sie beträgt dort $2 \cdot [[o.c0]]$ g/L, nicht $2$ g/L.
+
+      **Mit GeoGebra:** `exp([[dot(val(o.k))]] * [[o.dT]])` und `NLöse(2 = exp([[dot(val(o.k))]] T), T)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Linear rechnen ($1 + [[o.k]] \cdot [[o.dT]]$).
+      - Die Lösung der Gleichung als Temperatur mit Löslichkeit „$2$ g/L“ deuten.

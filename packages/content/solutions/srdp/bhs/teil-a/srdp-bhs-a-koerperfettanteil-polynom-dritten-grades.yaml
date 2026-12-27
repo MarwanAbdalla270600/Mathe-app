@@ -1,0 +1,30 @@
+id: srdp-bhs-a-koerperfettanteil-polynom-dritten-grades
+subtasks:
+  a:
+    hints:
+      - |-
+        Jede Spalte der Tabelle liefert einen Punkt $(t \mid f(t))$, durch den der Graph verlaufen soll – also eine Gleichung.
+      - |-
+        Für das Alter $12$: $f(12) = [[o.v2]]$, also $a \cdot 12^3 + b \cdot 12^2 + c \cdot 12 + d = [[o.v2]]$.
+      - |-
+        $12^3 = 1728$, $12^2 = 144$. Die vier Gleichungen (für $t = 10, 12, 14, 16$) bilden ein lineares Gleichungssystem, das Sie mit Technologie lösen.
+    solution: |-
+      **1. Gleichung für $t = 12$:**
+      $$1728 a + 144 b + 12 c + d = [[o.v2]]$$
+
+      **2. Gleichungssystem:**
+      - $f(10) = [[o.v1]]$: $1000 a + 100 b + 10 c + d = [[o.v1]]$
+      - $f(12) = [[o.v2]]$: $1728 a + 144 b + 12 c + d = [[o.v2]]$
+      - $f(14) = [[o.v3]]$: $2744 a + 196 b + 14 c + d = [[o.v3]]$
+      - $f(16) = [[o.v4]]$: $4096 a + 256 b + 16 c + d = [[o.v4]]$
+
+      **3. Lösen:** Das Gleichungssystem liefert [[o.g2a]].
+
+      **Mit GeoGebra:** `Polynom({(10, [[dot(val(o.v1))]]), (12, [[dot(val(o.v2))]]), (14, [[dot(val(o.v3))]]), (16, [[dot(val(o.v4))]])})` gibt die Funktion durch die vier Punkte aus; der Koeffizient vor $x^3$ ist $a$. Alternativ im CAS mit `Löse` das Gleichungssystem lösen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $d$ vergessen (die Gleichung ohne $+ d$ aufschreiben).
+      - Eine Ableitungsbedingung ($f'(12)$) aufstellen, obwohl nur Funktionswerte gegeben sind.
+      - Das Vorzeichen von $a$ falsch ablesen.

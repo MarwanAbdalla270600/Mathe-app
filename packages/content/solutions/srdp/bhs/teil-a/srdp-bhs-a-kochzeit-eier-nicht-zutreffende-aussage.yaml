@@ -1,0 +1,26 @@
+id: srdp-bhs-a-kochzeit-eier-nicht-zutreffende-aussage
+subtasks:
+  a:
+    hints:
+      - |-
+        Prüfen Sie jede Aussage mit zwei Werkzeugen: der Symmetrie der Glockenkurve um $\mu = [[num(o.mu, 2)]]$ und den Faustregeln für $\mu \pm \sigma$, $\mu \pm 2\sigma$, $\mu \pm 3\sigma$.
+      - |-
+        $\mu \pm \sigma = [[num(o.mu - o.sg, 2)]]$ bis $[[num(o.mu + o.sg, 2)]]$: rund $68\,\%$; $\mu \pm 2\sigma = [[num(o.mu - 2 * o.sg, 2)]]$ bis $[[num(o.mu + 2 * o.sg, 2)]]$: rund $95\,\%$. Werte gleich weit links und rechts von $\mu$ haben gleich große Randflächen.
+      - |-
+        Achten Sie auf Aussagen, in denen eine Wahrscheinlichkeit für den falschen Bereich angegeben wird, in denen links und rechts von verschiedenen Stellen verglichen werden oder bei denen nur eine statt beider Randflächen abgezogen wird.
+    solution: |-
+      **1. Werkzeuge:**
+      - Symmetrie: $P(X \le \mu - c) = P(X \ge \mu + c)$ und $P(X \ge \mu) = 0{,}5$.
+      - $P(\mu - \sigma \le X \le \mu + \sigma) \approx 0{,}68$, $P(\mu - 2\sigma \le X \le \mu + 2\sigma) \approx 0{,}95$, $P(\mu - 3\sigma \le X \le \mu + 3\sigma) \approx 0{,}997$.
+      - Ein symmetrisches Intervall: $P(\mu - c \le X \le \mu + c) = 1 - 2 \cdot P(X \ge \mu + c)$.
+
+      **2. Typische falsche Aussagen:**
+      - Bereich $[[num(o.mu - o.sg, 2)]]$ bis $[[num(o.mu + o.sg, 2)]]$ (also $\mu \pm \sigma$) mit $95\,\%$ statt $68\,\%$.
+      - $P(X \ge c) = P(X \le c)$ für ein $c \ne \mu$ – das gilt nur für $c = \mu$.
+      - $1 - P(X \ge \mu + c)$ für das Intervall $\mu \pm c$ – dabei fehlt die linke Randfläche.
+
+      **Ergebnis:** Nicht zutreffend ist die Aussage, die einer dieser Regeln widerspricht.
+
+      **Typische Fehler:**
+      - Die Faustregeln für $\sigma$ und $2\sigma$ vertauschen.
+      - Bei symmetrischen Intervallen nur eine Randfläche abziehen.

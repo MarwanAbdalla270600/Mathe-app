@@ -1,0 +1,25 @@
+id: srdp-bhs-a-koerpermassen-symmetrisches-90-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein symmetrisches Intervall mit [[o.g]] % lässt links und rechts gleich große Reste übrig. Wie groß ist jeder davon?
+      - |-
+        Je Seite $[[num((100 - val(o.g)) / 2, 1)]]\,\%$. Die rechte Grenze ist das $[[num(100 - (100 - val(o.g)) / 2, 1)]]\,\%$-Quantil, also $z \approx [[o.z]]$.
+      - |-
+        Intervall: $[[o.mum]] \pm [[o.z]] \cdot [[o.sgm]]$
+    solution: |-
+      **1. Ränder:** Außerhalb liegen $[[num(100 - val(o.g), 0)]]\,\%$, je Seite $[[num((100 - val(o.g)) / 2, 1)]]\,\%$.
+
+      **2. Quantil:** $\Phi(z) = [[num(1 - (100 - val(o.g)) / 200, 3)]] \Rightarrow z \approx [[o.z]]$
+
+      **3. Grenzen:**
+      $$[[o.mum]] \pm [[o.z]] \cdot [[o.sgm]] = [[o.mum]] \pm [[num(val(o.z) * o.sg, 2)]] \ \Rightarrow\ \left\lbrack [[num(o.mu - val(o.z) * o.sg, 1)]];\ [[num(o.mu + val(o.z) * o.sg, 1)]] \right\rbrack$$
+
+      **Mit GeoGebra:** `InversNormal([[dot(o.mu)]], [[dot(o.sg)]], [[dot((100 - val(o.g)) / 200)]])` liefert die untere, `InversNormal([[dot(o.mu)]], [[dot(o.sg)]], [[dot(1 - (100 - val(o.g)) / 200)]])` die obere Grenze.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das einseitige Quantil zu [[o.g]] % verwenden.
+      - Nur eine Grenze berechnen und die andere falsch spiegeln.
