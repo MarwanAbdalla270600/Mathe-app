@@ -1,0 +1,20 @@
+id: am-bhs-a-kleingarten-flaeche-trapez-minus-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: oben die Strecke $SR$, unten der Graph von $f$ von $P$ nach $Q$.
+      - |-
+        Fläche unter $SR$ (bis zur $x$-Achse) ist ein Trapez: $\frac{[[o.yS]] + [[o.yR]]}{2} \cdot ([[o.x1]] - [[o.x0]])$.
+      - |-
+        Davon die Fläche unter $f$ abziehen: $\int_{[[o.x0]]}^{[[o.x1]]} f(x)\,\mathrm{d}x$.
+    solution: |-
+      **1. Trapez unter $SR$:** $\frac{[[o.yS]] + [[o.yR]]}{2} \cdot [[o.x1 - o.x0]] = [[num((o.yS + o.yR) / 2, 1)]] \cdot [[o.x1 - o.x0]]$.
+
+      **2. Fläche unter $f$:** $\int_{[[o.x0]]}^{[[o.x1]]} f(x)\,\mathrm{d}x$.
+
+      **3. Grundstück:** $A = [[num((o.yS + o.yR) / 2, 1)]] \cdot [[o.x1 - o.x0]] - \int_{[[o.x0]]}^{[[o.x1]]} f(x)\,\mathrm{d}x$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur eine der beiden Höhen [[o.yS]] oder [[o.yR]] als Rechteckhöhe nehmen.

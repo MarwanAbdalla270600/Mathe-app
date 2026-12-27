@@ -1,0 +1,50 @@
+id: am-bhs-a-kleingartensiedlung-flaechenhalbierung-pultdach
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gesamtfläche: $\int_0^{[[o.L]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Gesucht ist $a$ mit $\int_0^a f(x)\,\mathrm{d}x = \frac{1}{2} \int_0^{[[o.L]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Stammfunktion: $F(x) = \frac{[[o.a]]}{3} x^3 + \frac{[[o.b]]}{2} x^2 + [[o.c]] x$ – Gleichung 3. Grades mit Technologie lösen.
+    solution: |-
+      **1. Gesamtfläche:** $F([[o.L]]) \approx [[num(val(o.a) / 3 * o.L^3 + val(o.b) / 2 * o.L^2 + o.c * o.L, 2)]]$ m², Hälfte $\approx [[num((val(o.a) / 3 * o.L^3 + val(o.b) / 2 * o.L^2 + o.c * o.L) / 2, 2)]]$ m².
+
+      **2. Gleichung:** $F(a) = [[num((val(o.a) / 3 * o.L^3 + val(o.b) / 2 * o.L^2 + o.c * o.L) / 2, 2)]]$, Lösung in $[0; [[o.L]]]$.
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x + [[o.c]]`, dann `NLöse(Integral(f, 0, a) = Integral(f, 0, [[o.L]]) / 2, a)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $a = \frac{[[o.L]]}{2}$ annehmen – das gilt nur bei konstanter Breite.
+  b1:
+    hints:
+      - |-
+        Rechtwinkeliges Dreieck: Ankathete $a$, Gegenkathete $H - h$.
+      - |-
+        $\tan(\alpha) = \frac{H - h}{a}$.
+      - |-
+        $H = h + a \tan(\alpha)$.
+    solution: |-
+      **1. Formel:** $H = h + a \cdot \tan(\alpha)$.
+
+      **2. Einsetzen:** $H = [[o.h]] + [[o.aa]] \cdot \tan([[o.al]]°) \approx [[num(o.h + o.aa * tand(o.al), 1)]]$ cm.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\sin$ statt $\tan$ verwenden ($a$ ist die waagrechte Ankathete, nicht die Dachlänge).
+  b2:
+    hints:
+      - |-
+        Dachlänge in Neigungsrichtung: Hypotenuse $\sqrt{(H - h)^2 + a^2}$.
+      - |-
+        An jeder Seite 30 cm Überstand ⇒ pro Richtung $2 \cdot 30 = 60$ cm mehr.
+      - |-
+        Dachfläche = Länge · Breite.
+    solution: |-
+      **Dachmaße:** $\left(\sqrt{(H - h)^2 + a^2} + 60\right)$ cm mal $(b + 60)$ cm.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Nur 30 cm statt 60 cm pro Richtung addieren oder $a$ statt der schrägen Dachlänge verwenden.

@@ -1,0 +1,57 @@
+id: am-bhs-a-kernkraftwerk-dosisleistung-gleichungssystem-gesamtdosis
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jeder Messwert liefert eine Gleichung $f(t) = $ Messwert.
+      - |-
+        $t = 0$: $f(0) = c$.
+      - |-
+        $t = [[o.t1]]$: $a \cdot [[o.t1]]^2 + b \cdot [[o.t1]] + c = [[o.y1]]$ – analog für $t = [[o.t2]]$.
+    solution: |-
+      **Gleichungen:**
+      - I: $f(0) = c$ = [[o.y0]]
+      - II: $[[o.t1 * o.t1]] a + [[o.t1]] b + c = [[o.y1]]$
+      - III: $[[o.t2 * o.t2]] a + [[o.t2]] b + c = [[o.y2]]$
+
+      **Mit GeoGebra:** `Polynom((0, [[dot(val(o.y0))]]), ([[o.t1]], [[o.y1]]), ([[o.t2]], [[o.y2]]))` liefert $f$ direkt.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $t$ statt $t^2$ beim Koeffizienten $a$ einsetzen oder die Ableitung verwenden.
+  b1:
+    hints:
+      - |-
+        Gesamtdosis = $\int_0^{[[o.T]]} g(t)\,\mathrm{d}t$ (Einheit mSv/h · h = mSv).
+      - |-
+        Stammfunktion: $G(t) = \frac{[[o.ga]]}{3} t^3 + \frac{[[o.gb]]}{2} t^2 + [[o.gc]] t$.
+      - |-
+        1 Sv = 1000 mSv.
+    solution: |-
+      **1. Integral:** $\int_0^{[[o.T]]} g(t)\,\mathrm{d}t = G([[o.T]]) - G(0) \approx [[num(val(o.ga) / 3 * o.T^3 + val(o.gb) / 2 * o.T^2 + val(o.gc) * o.T, 0)]]$ mSv.
+
+      **2. Umrechnen:** $\approx [[num((val(o.ga) / 3 * o.T^3 + val(o.gb) / 2 * o.T^2 + val(o.gc) * o.T) / 1000, 1)]]$ Sv.
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.ga))]] t^2 + [[dot(val(o.gb))]] t + [[dot(val(o.gc))]], 0, [[o.T]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $g([[o.T]])$ (Dosisleistung) statt des Integrals berechnen oder falsch in Sv umrechnen.
+  c1:
+    hints:
+      - |-
+        Beide Werte in dieselbe Einheit bringen.
+      - |-
+        1 mSv $= 10^6$ nSv ⇒ [[o.jp]] mSv/h $= [[o.jp]] \cdot 10^6$ nSv/h.
+      - |-
+        Verhältnis $\frac{[[o.jp]] \cdot 10^6}{[[o.at]]}$ mit [[o.claim]] vergleichen.
+    solution: |-
+      **1. Umrechnen:** [[o.jp]] mSv/h $= [[num(val(o.jp) * 1000000, 0)]]$ nSv/h.
+
+      **2. Verhältnis:** $\frac{[[num(val(o.jp) * 1000000, 0)]]}{[[o.at]]} = [[num(val(o.jp) * 1000000 / o.at, 0)]]$.
+
+      **3. Vergleich** mit der Behauptung „[[o.claim]]-mal“.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** 1 mSv = $10^3$ nSv annehmen (Milli → Nano sind 6 Zehnerpotenzen).
