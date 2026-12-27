@@ -1,0 +1,46 @@
+id: am-bhs-a-rucksaecke-unabhaengige-fehler-gegenereignis-binomial
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die drei Faktoren gehören zu den drei Fehlerarten.
+      - |-
+        Ein Faktor $p$ bedeutet „Fehler tritt auf“, ein Faktor $1 - p$ bedeutet „Fehler tritt nicht auf“.
+      - |-
+        Nahtfehler [[o.a]] %, Reißverschluss [[o.b]] %, Farbfehler [[o.c]] % – welcher Fehler steht mit $p$ im Produkt?
+    solution: |-
+      **Deutung:** In $[[o.expr]]$ kommt genau eine Fehlerwahrscheinlichkeit direkt vor, die beiden anderen als Gegenwahrscheinlichkeit $1 - p$. Also tritt genau dieser eine Fehler auf und die beiden anderen nicht (Multiplikation wegen Unabhängigkeit).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „nur dieser Fehler“ mit „mindestens dieser Fehler“ verwechseln – dafür bräuchte es nur den einen Faktor.
+  b1:
+    hints:
+      - |-
+        „Mindestens 1 Fehler“ ist kompliziert – Gegenereignis?
+      - |-
+        Gegenereignis: kein Fehler.
+      - |-
+        $P = 1 - (1 - p_1)(1 - p_2)(1 - p_3)$.
+    solution: |-
+      **Rechnung:** $P(\text{mind. 1 Fehler}) = 1 - [[num(1 - val(o.a) / 100, 3)]] \cdot [[num(1 - val(o.b) / 100, 3)]] \cdot [[num(1 - val(o.c) / 100, 3)]] \approx [[num(1 - (1 - val(o.a) / 100) * (1 - val(o.b) / 100) * (1 - val(o.c) / 100), 4)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die drei Fehlerwahrscheinlichkeiten einfach addieren (das zählt Rucksäcke mit mehreren Fehlern doppelt).
+  c1:
+    hints:
+      - |-
+        $X$ = Anzahl der Rucksäcke mit [[o.ft]] unter [[o.n]].
+      - |-
+        $p$ ist die Wahrscheinlichkeit für [[o.ft]] aus der Angabe.
+      - |-
+        „Weniger als [[o.k]]“ heißt $X \leq [[o.km]]$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; p)$ mit $p = [[num(val(o.ft == "Nahtfehler" ? o.a : (o.ft == "Farbfehler" ? o.c : o.b)) / 100, 3)]]$; gesucht $P(X \leq [[o.km]])$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.ft == "Nahtfehler" ? o.a : (o.ft == "Farbfehler" ? o.c : o.b)) / 100)]], [[o.km]], true)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $P(X \leq [[o.k]])$ berechnen – „weniger als“ schließt [[o.k]] aus.

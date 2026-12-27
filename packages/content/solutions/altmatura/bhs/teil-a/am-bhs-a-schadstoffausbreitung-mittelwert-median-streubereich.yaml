@@ -1,0 +1,42 @@
+id: am-bhs-a-schadstoffausbreitung-mittelwert-median-streubereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittelwert: Summe durch Anzahl ([[o.n]]).
+      - |-
+        Median: Werte ordnen; bei [[o.n]] Werten das Mittel des 5. und 6. Werts.
+      - |-
+        Ein Ausreißer verändert die Summe, aber kaum die Position in der Mitte.
+    solution: |-
+      **1. Mittelwert:** $\bar{x} = \frac{\sum x_i}{[[o.n]]}$ mit den Messwerten [[o.data]].
+
+      **2. Median:** Werte der Größe nach ordnen, Mittel der beiden mittleren Werte.
+
+      **3. Robustheit:** Der Mittelwert geht mit jedem Wert in die Summe ein und reagiert daher stärker auf Ausreißer; der Median hängt nur von der Reihenfolge ab.
+
+      **Mit GeoGebra:** Messwerte als Liste `l = {…}` (durch Kommas getrennt) eingeben, dann `Mittelwert(l)` und `Median(l)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Median ohne vorheriges Ordnen ablesen.
+  c1:
+    hints:
+      - |-
+        Symmetrischer Bereich: $[\mu - z\sigma; \mu + z\sigma]$.
+      - |-
+        $\Phi(z) = \frac{1 + [[num(o.P1 / 100, 2)]]}{2}$.
+      - |-
+        Für [[o.P2]] % ist $z$ kleiner – was bedeutet das für die Breite?
+    solution: |-
+      **1. z-Wert:** $\Phi(z) = [[num((1 + o.P1 / 100) / 2, 3)]]$ ⇒ $z \approx [[o.P1 == 99 ? "2{,}576" : (o.P1 == 95 ? "1{,}96" : "1{,}645")]]$.
+
+      **2. Bereich:** $[[o.mu]] \pm [[o.P1 == 99 ? "2{,}576" : (o.P1 == 95 ? "1{,}96" : "1{,}645")]] \cdot [[o.sg]]$ ⇒ $\lbrack [[num(o.mu - (o.P1 == 99 ? 2.576 : (o.P1 == 95 ? 1.96 : 1.645)) * o.sg, 1)]]; [[num(o.mu + (o.P1 == 99 ? 2.576 : (o.P1 == 95 ? 1.96 : 1.645)) * o.sg, 1)]] \rbrack$ mg/m³.
+
+      **3. Breite:** Für [[o.P2]] % ist $z$ kleiner, der Bereich wird schmäler.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner „Normal“ mit $\mu = [[o.mu]]$, $\sigma = [[o.sg]]$, symmetrisches Intervall; oder `InversNormal([[o.mu]], [[o.sg]], [[dot((1 + o.P1 / 100) / 2)]])` für die obere Grenze.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\Phi(z) = [[num(o.P1 / 100, 2)]]$ statt $\frac{1 + [[num(o.P1 / 100, 2)]]}{2}$ verwenden.
