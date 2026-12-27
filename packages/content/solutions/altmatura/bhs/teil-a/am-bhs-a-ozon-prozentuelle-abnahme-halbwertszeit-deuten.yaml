@@ -1,0 +1,34 @@
+id: am-bhs-a-ozon-prozentuelle-abnahme-halbwertszeit-deuten
+subtasks:
+  b1:
+    hints:
+      - |-
+        $[[o.q]]$ ist der jährliche Faktor.
+      - |-
+        Abnahme pro Jahr: $1 - [[o.q]]$.
+      - |-
+        In Prozent umrechnen.
+    solution: |-
+      **Rechnung:** $1 - [[o.q]] = [[num(1 - val(o.q), 4)]]$ ⇒ um $[[num((1 - val(o.q)) * 100, 2)]] \%$ pro Jahr.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $[[num(val(o.q) * 100, 2)]] \%$ als Abnahme angeben.
+  b2:
+    hints:
+      - |-
+        $\frac{N(t)}{N_0} = [[o.q]]^t$.
+      - |-
+        $[[o.f]] = [[o.q]]^t$: noch $[[num(val(o.f) * 100, 0)]] \%$ des Anfangswerts vorhanden.
+      - |-
+        $t = \frac{\ln([[o.f]])}{\ln([[o.q]])}$.
+    solution: |-
+      **1. Deutung:** Die Lösung ist die Zeit, nach der die Ozonmenge auf $[[num(val(o.f) * 100, 0)]] \%$ des Anfangswerts gesunken ist.
+
+      **2. Rechnung:** $t = \frac{\ln([[o.f]])}{\ln([[o.q]])} \approx [[num(ln(val(o.f)) / ln(val(o.q)), 1)]]$ Jahre.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.f))]] = [[dot(val(o.q))]]^t, t)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** „auf [[num(val(o.f) * 100, 0)]] %“ mit „um [[num(val(o.f) * 100, 0)]] %“ verwechseln.

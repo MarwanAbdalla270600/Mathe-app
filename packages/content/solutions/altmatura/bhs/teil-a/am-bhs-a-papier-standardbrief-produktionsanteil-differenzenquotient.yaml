@@ -1,0 +1,60 @@
+id: am-bhs-a-papier-standardbrief-produktionsanteil-differenzenquotient
+subtasks:
+  a1:
+    hints:
+      - |-
+        Fläche eines A4-Blatts: $0{,}21 \cdot 0{,}297$ m².
+      - |-
+        Masse eines Blatts: Fläche · [[o.g]] g/m².
+      - |-
+        Gesamt: [[o.n]] Blätter + [[o.u]] g Umschlag, mit 20 g vergleichen.
+    solution: |-
+      **1. Blatt:** $0{,}21 \cdot 0{,}297 = 0{,}06237$ m² ⇒ $0{,}06237 \cdot [[o.g]] \approx [[num(0.06237 * o.g, 2)]]$ g.
+
+      **2. Brief:** $[[o.n]] \cdot [[num(0.06237 * o.g, 2)]] + [[o.u]] \approx [[num(o.n * 0.06237 * o.g + o.u, 1)]]$ g.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** mm² statt m² verwenden oder den Umschlag vergessen.
+  b1:
+    hints:
+      - |-
+        Summe der vier Produktionsmengen.
+      - |-
+        $[[o.s1]] + [[o.s2]] + [[o.s3]] + [[o.s4]] = [[o.s1 + o.s2 + o.s3 + o.s4]]$.
+      - |-
+        Anteil an [[o.W]] Millionen Tonnen.
+    solution: |-
+      **Rechnung:** $\frac{[[o.s1 + o.s2 + o.s3 + o.s4]]}{[[o.W]]} \approx [[num((o.s1 + o.s2 + o.s3 + o.s4) / o.W * 100, 1)]] \%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur den größten Produzenten berücksichtigen.
+  b2:
+    hints:
+      - |-
+        [[o.s4]] Millionen t $= [[o.s4]] \cdot 10^9$ kg.
+      - |-
+        Energie: kg · [[o.e]] kWh.
+      - |-
+        1 GWh $= 10^6$ kWh.
+    solution: |-
+      **Rechnung:** $[[o.s4]] \cdot 10^9 \cdot [[num(val(o.e), 1)]] = [[num(o.s4 * val(o.e), 1)]] \cdot 10^9$ kWh $= [[num(o.s4 * val(o.e) * 1000, 0)]]$ GWh.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Umrechnung t → kg vergessen (Faktor 1 000).
+  c1:
+    hints:
+      - |-
+        Linear ⇔ gleicher Differenzenquotient in jedem Zeitintervall.
+      - |-
+        $\frac{[[num(val(o.p1), 2)]] - [[num(val(o.p0), 2)]]}{[[o.j1 - o.j0]]}$ und $\frac{[[num(val(o.p2), 2)]] - [[num(val(o.p1), 2)]]}{[[o.j2 - o.j1]]}$ berechnen (Werte in Mio. t).
+      - |-
+        Sind sie verschieden, passt kein lineares Modell.
+    solution: |-
+      **Differenzenquotienten:** $\frac{[[num(val(o.p1) - val(o.p0), 2)]]}{[[o.j1 - o.j0]]} \approx [[num((val(o.p1) - val(o.p0)) / (o.j1 - o.j0), 3)]]$ und $\frac{[[num(val(o.p2) - val(o.p1), 2)]]}{[[o.j2 - o.j1]]} \approx [[num((val(o.p2) - val(o.p1)) / (o.j2 - o.j1), 3)]]$ – verschieden.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Absolute Zunahmen bei verschiedenen Zeitabständen vergleichen.

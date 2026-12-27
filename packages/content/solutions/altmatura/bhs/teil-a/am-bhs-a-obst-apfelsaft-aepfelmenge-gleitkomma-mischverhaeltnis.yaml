@@ -1,0 +1,34 @@
+id: am-bhs-a-obst-apfelsaft-aepfelmenge-gleitkomma-mischverhaeltnis
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gesamtverbrauch: [[o.v]] L · [[o.M]] Millionen Personen.
+      - |-
+        Äpfel: pro Liter Saft $\frac{100}{[[o.L]]}$ kg.
+      - |-
+        Zum Schluss kg in t umrechnen (: 1000) und in Gleitkommadarstellung schreiben.
+    solution: |-
+      **1. Saft:** $[[num(val(o.v), 1)]] \cdot [[o.M]] \cdot 10^6 = [[num(val(o.v) * o.M, 1)]] \cdot 10^6$ L.
+
+      **2. Äpfel:** $[[num(val(o.v) * o.M, 1)]] \cdot 10^6 \cdot \frac{100}{[[o.L]]} \approx [[num(val(o.v) * o.M * 100 / o.L, 1)]] \cdot 10^6$ kg.
+
+      **3. Tonnen:** $\approx [[num(val(o.v) * o.M * 100 / o.L / 1000, 3)]] \cdot 10^6$ t.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das Verhältnis 100 kg : [[o.L]] L umdrehen oder „Millionen“ vergessen.
+  b1:
+    hints:
+      - |-
+        [[o.ftxt]] Menge Wasser: auf 1 Teil Saft kommen [[o.f]] Teile Wasser.
+      - |-
+        Verhältnis Saft : Wasser $= 1 : [[o.f]]$.
+      - |-
+        Gesamt $[[o.f + 1]]$ Teile ⇒ Anteile $\frac{1}{[[o.f + 1]]}$ Saft und $\frac{[[o.f]]}{[[o.f + 1]]}$ Wasser.
+    solution: |-
+      **Verhältnis und Anteile:** Saft : Wasser $= 1 : [[o.f]]$; Saftanteil $\frac{1}{[[o.f + 1]]}$, Wasseranteil $\frac{[[o.f]]}{[[o.f + 1]]}$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Verhältnis und Anteil verwechseln ($1 : [[o.f]]$ heißt nicht $\frac{1}{[[o.f]]}$ Saft).
