@@ -225,7 +225,7 @@ for p in [1, -1, 2, -2, 3, -3, 4, -4, 5]:
             elif mode == 'x2p':
                 f, fc, gc = poly([1, p, 0]), [1, p, 0], [0, -q]
             else:
-                f, fc, gc = poly([1, q]), [1, 0, q], [-p, 0]
+                f, fc, gc = poly([1, 0, q]), [1, 0, q], [-p, 0]
             gx = lambda x: gc[0] * x + gc[1]
             pts = [x for x in range(-5, 6) if -7 <= gx(x) <= 10]
             if len(pts) < 2:
