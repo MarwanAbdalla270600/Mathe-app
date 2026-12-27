@@ -1,0 +1,50 @@
+id: am-bhs-a-sonnenblumen-gleichungssystem-vervierfachung-binomial-zuordnen
+subtasks:
+  a2:
+    hints:
+      - |-
+        Drei Unbekannte ⇒ drei Bedingungen.
+      - |-
+        $g([[o.t1]]) = [[o.y1]]$ und $g([[o.t2]]) = [[o.y2]]$.
+      - |-
+        Gleiche Steigung: $g'([[o.t1]]) = f'([[o.t1]]) = 2 \cdot [[o.fa]] \cdot [[o.t1]] + [[o.fb]]$.
+    solution: |-
+      **1. Punkte:** $[[o.t1 * o.t1]] a + [[o.t1]] b + c = [[o.y1]]$ und $[[o.t2 * o.t2]] a + [[o.t2]] b + c = [[o.y2]]$.
+
+      **2. Steigung:** $f'([[o.t1]]) = 2 \cdot [[o.fa]] \cdot [[o.t1]] + [[o.fb]] \approx [[num(2 * val(o.fa) * o.t1 + val(o.fb), 3)]]$, also $2 \cdot [[o.t1]] a + b = [[num(2 * val(o.fa) * o.t1 + val(o.fb), 3)]]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Bei $g'$ den Faktor 2 vergessen oder $t$ statt $t^2$ einsetzen.
+  b2:
+    hints:
+      - |-
+        Zuerst $a$ aus $[[o.h0]] \cdot a^{[[o.tb]]} = [[num(val(o.hb), 1)]]$.
+      - |-
+        $a = \sqrt[\,[[o.tb]]\,]{\frac{[[num(val(o.hb), 1)]]}{[[o.h0]]}}$.
+      - |-
+        Vervierfachung: $a^T = 4$ ⇒ $T = \frac{\ln 4}{\ln a}$.
+    solution: |-
+      **1. Basis:** $a = \left(\frac{[[num(val(o.hb), 1)]]}{[[o.h0]]}\right)^{1/[[o.tb]]} \approx [[num((val(o.hb) / val(o.h0))^(1 / o.tb), 5)]]$.
+
+      **2. Vervierfachungszeit:** $T = \frac{\ln 4}{\ln a} \approx [[num(ln(4) / ln((val(o.hb) / val(o.h0))^(1 / o.tb)), 1)]]$ Tage.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.h0))]] a^[[o.tb]] = [[dot(val(o.hb))]], a)`, dann `Löse(a^T = 4, T)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Vervierfachungszeit mit $[[o.h0]] \cdot a^T = 4$ statt $a^T = 4$ berechnen.
+  c1:
+    hints:
+      - |-
+        $X$ = Anzahl gekeimter Kerne, $X \sim B([[o.n]]; p)$.
+      - |-
+        Übersetzen Sie jedes Ereignis in Werte von $k$.
+      - |-
+        Gegenereignisse: „mindestens 2“ $= 1 - P(X = 0) - P(X = 1)$.
+    solution: |-
+      **Zuordnung:** Zum ersten Ereignis gehören die Werte [[o.e1]], zum zweiten [[o.e2]]. Der passende Ausdruck summiert genau diese Binomialwahrscheinlichkeiten bzw. nutzt das Gegenereignis.
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:** $p$ und $1 - p$ vertauschen oder bei „mindestens“ den Grenzwert falsch ein- bzw. ausschließen.

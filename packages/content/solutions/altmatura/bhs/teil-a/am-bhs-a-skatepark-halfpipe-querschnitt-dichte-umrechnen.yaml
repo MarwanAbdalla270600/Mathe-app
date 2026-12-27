@@ -1,0 +1,36 @@
+id: am-bhs-a-skatepark-halfpipe-querschnitt-dichte-umrechnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Großes Rechteck minus die ausgesparte Mulde.
+      - |-
+        Mulde: mittleres Rechteck $b \cdot r$ und zwei Viertelkreise mit Radius $r$.
+      - |-
+        Zwei Viertelkreise ergeben einen Halbkreis: $\frac{r^2 \pi}{2}$.
+    solution: |-
+      **1. Formel:** $A = (2a + b) \cdot h - b \cdot r - \frac{r^2 \pi}{2}$.
+
+      **2. Einsetzen:** $A = [[num(2 * val(o.a) + val(o.b), 1)]] \cdot [[o.h]] - [[o.b]] \cdot [[o.r]] - \frac{[[o.r]]^2 \pi}{2} \approx [[num((2 * val(o.a) + val(o.b)) * val(o.h) - val(o.b) * val(o.r) - val(o.r)^2 * pi / 2, 2)]]$ m².
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Viertelkreise als ganze Kreise oder als Viertel eines einzigen Kreises abziehen, oder das mittlere Rechteck vergessen.
+  a2:
+    hints:
+      - |-
+        $1\,\frac{\text{t}}{\text{m}^3} = \frac{10^6\,\text{g}}{10^6\,\text{cm}^3}$.
+      - |-
+        Volumen = Querschnittsfläche · Länge.
+      - |-
+        Masse = Volumen · Dichte (in t/m³).
+    solution: |-
+      **1. Dichte:** $1$ t/m³ $= 1$ g/cm³, also $[[num(val(o.rho), 2)]]$ g/cm³.
+
+      **2. Volumen:** $V = A \cdot L \approx [[num((2 * val(o.a) + val(o.b)) * val(o.h) - val(o.b) * val(o.r) - val(o.r)^2 * pi / 2, 2)]] \cdot [[num(val(o.L), 1)]] \approx [[num(((2 * val(o.a) + val(o.b)) * val(o.h) - val(o.b) * val(o.r) - val(o.r)^2 * pi / 2) * val(o.L), 2)]]$ m³.
+
+      **3. Masse:** $m = V \cdot [[num(val(o.rho), 2)]] \approx [[num(((2 * val(o.a) + val(o.b)) * val(o.h) - val(o.b) * val(o.r) - val(o.r)^2 * pi / 2) * val(o.L) * val(o.rho), 1)]]$ t.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Bei der Umrechnung nur die Masse oder nur das Volumen umrechnen (Faktor $10^3$ oder $10^6$ daneben).

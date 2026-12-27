@@ -1,0 +1,50 @@
+id: am-bhs-a-solaranlage-polynom-maximum-parameter-energie-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        [[o.uhr]] Uhr entspricht $t = [[o.tm]]$.
+      - |-
+        Im Maximum gilt $P'([[o.tm]]) = 0$.
+      - |-
+        $P'(t) = 4 \cdot [[o.c4]] t^3 - 3 \cdot [[o.c3]] t^2 + 2 a t$.
+    solution: |-
+      **1. Ableitung:** $P'(t) = 4 \cdot [[o.c4]] \cdot t^3 - 3 \cdot [[o.c3]] \cdot t^2 + 2 a t$.
+
+      **2. Bedingung:** $P'([[o.tm]]) = 0$ ⇒ $2 \cdot [[o.tm]] \cdot a = 3 \cdot [[o.c3]] \cdot [[o.tm]]^2 - 4 \cdot [[o.c4]] \cdot [[o.tm]]^3$ ⇒ $a \approx [[num((3 * val(o.c3) * o.tm - 4 * val(o.c4) * o.tm^2) / 2, 4)]]$.
+
+      **Mit GeoGebra:** $P(t)$ mit den gegebenen Brüchen (als `z/n` eingeben) und einem Schieberegler `a` definieren, dann `Löse(P'([[o.tm]]) = 0, a)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $t = [[o.uhr]]$ statt $t = [[o.tm]]$ einsetzen oder $P([[o.tm]]) = 0$ ansetzen.
+  b1:
+    hints:
+      - |-
+        Energie = Leistung mal Zeit – bei veränderlicher Leistung ein Integral.
+      - |-
+        7 Uhr bis 19 Uhr: $t$ von 0 bis 12.
+      - |-
+        $E = \int_0^{12} P(t)\,\mathrm{d}t$ in kWh.
+    solution: |-
+      **Stammfunktion:** $\int_0^{12} P(t)\,\mathrm{d}t = \left[\frac{[[o.d4]]}{5} t^5 - \frac{[[o.d3]]}{4} t^4 + \frac{[[o.d2]]}{3} t^3 + [[o.d0]] t\right]_0^{12} \approx [[num(val(o.d4) * 12^5 / 5 - val(o.d3) * 12^4 / 4 + val(o.d2) * 12^3 / 3 + val(o.d0) * 12, 1)]]$ kWh.
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.d4))]] t^4 - [[dot(val(o.d3))]] t^3 + [[dot(val(o.d2))]] t^2 + [[dot(val(o.d0))]], 0, 12)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die maximale Leistung oder $P(12)$ statt des Integrals angeben.
+  c1:
+    hints:
+      - |-
+        Wendestellen: Nullstellen von $f''$ mit Vorzeichenwechsel.
+      - |-
+        Grad 3 ⇒ $f''$ hat Grad 1.
+      - |-
+        Eine lineare Funktion mit Steigung $\neq 0$ hat genau eine Nullstelle.
+    solution: |-
+      **Begründung:** $f(x) = a x^3 + \dots$ mit $a \neq 0$ ⇒ $f''(x) = 6 a x + 2b$ ist linear mit Steigung $6a \neq 0$, hat also genau eine Nullstelle mit Vorzeichenwechsel – genau eine Wendestelle.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Mit den Nullstellen von $f'$ (Extremstellen) argumentieren.
