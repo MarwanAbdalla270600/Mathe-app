@@ -1,0 +1,22 @@
+id: srdp-ws-massenproduktion-mangelhafte-stuecke
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ = Anzahl mangelhafter Stücke in einer Packung, $X \sim B([[o.N]]; p)$ mit $p$ = [[o.p]].
+      - |-
+        Übersetzen Sie „[[o.w]]“: „höchstens $k$“ ist $X \leq k$, „mindestens $k$“ ist $X \geq k = 1 - P(X \leq k - 1)$.
+      - |-
+        Berechnen Sie die kumulierte Wahrscheinlichkeit mit Technologie.
+    solution: |-
+      **1. Modell:** $n = [[o.N]]$ unabhängige Stücke, jedes mit Wahrscheinlichkeit [[o.p]] mangelhaft ⇒ Binomialverteilung.
+
+      **2. Ereignis übersetzen:** „[[o.w]] mangelhafte Stücke“.
+
+      **3. Berechnung:** [[o.sol]]
+
+      **Mit GeoGebra:** `Binomial([[o.N]], p, k, true)` liefert $P(X \leq k)$ (für $p$ den Anteil [[o.p]] als Dezimalzahl eingeben). Für „mindestens $k$“ rechnet man `1 - Binomial([[o.N]], p, k - 1, true)`. Alternativ im Wahrscheinlichkeitsrechner „Binomial“ das passende links- oder rechtsseitige Intervall wählen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Bei „mindestens $k$“ $1 - P(X \leq k)$ rechnen (dann fehlt $P(X = k)$).

@@ -1,0 +1,22 @@
+id: srdp-ws-lieblingslied
+subtasks:
+  a:
+    hints:
+      - |-
+        „Erstmals als $[[k]]$. Lied“ heißt: Die ersten $[[k - 1]]$ Lieder sind **nicht** das Lieblingslied, das $[[k]]$. Lied **ist** es.
+      - |-
+        Bei jeder Auswahl ist ein Lied mit Wahrscheinlichkeit $\frac{[[m - 1]]}{[[m]]}$ nicht das Lieblingslied und mit $\frac{1}{[[m]]}$ das Lieblingslied.
+      - |-
+        Die Auswahlen sind unabhängig: $[[k - 1]]$-mal $\frac{[[m - 1]]}{[[m]]}$ und einmal $\frac{1}{[[m]]}$ multiplizieren.
+    solution: |-
+      **1. Ereignis zerlegen:** Lied 1 bis $[[k - 1]]$: nicht das Lieblingslied; Lied $[[k]]$: das Lieblingslied.
+
+      **2. Einzelwahrscheinlichkeiten:** $P(\text{nicht}) = \frac{[[m - 1]]}{[[m]]}$, $P(\text{Lieblingslied}) = \frac{1}{[[m]]}$.
+
+      **3. Produktregel** (unabhängige Auswahlen):
+
+      $$P = \left(\frac{[[m - 1]]}{[[m]]}\right)^{[[k - 1]]} \cdot \frac{1}{[[m]]} \approx [[num(((m - 1) / m)^(k - 1) / m, 4)]]$$
+
+      **Ergebnis:** $\left(\frac{[[m - 1]]}{[[m]]}\right)^{[[k - 1]]} \cdot \frac{1}{[[m]]}$
+
+      **Typische Fehler:** Exponent $[[k]]$ statt $[[k - 1]]$; den Faktor $\frac{1}{[[m]]}$ für das $[[k]]$. Lied vergessen.

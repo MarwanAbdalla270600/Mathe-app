@@ -1,0 +1,22 @@
+id: srdp-ws-median-nach-entfernen-zweier-werte
+subtasks:
+  a:
+    hints:
+      - |-
+        Schreiben Sie die neue Liste mit $[[o.nn]]$ Werten auf (ohne $[[o.L]]_{[[o.r1]]}$ und $[[o.L]]_{[[o.r2]]}$).
+      - |-
+        Bei $[[o.nn]]$ Werten ist der Median das Mittel der beiden mittleren Werte. Welche ursprünglichen Werte stehen nun in der Mitte?
+      - |-
+        Der Median ist $\frac{[[o.L]]_{[[o.m1]]} + [[o.L]]_{[[o.m2]]}}{2}$. Wann ist das gleich $[[o.L]]_{[[o.ref]]}$?
+    solution: |-
+      **1. Neue Liste:** Von $[[o.chain]]$ werden $[[o.L]]_{[[o.r1]]}$ und $[[o.L]]_{[[o.r2]]}$ entfernt. Es bleiben $[[o.nn]]$ geordnete Werte.
+
+      **2. Mittlere Werte:** In der neuen Liste stehen $[[o.L]]_{[[o.m1]]}$ und $[[o.L]]_{[[o.m2]]}$ in der Mitte:
+
+      $$\tilde{x}_{\text{neu}} = \frac{[[o.L]]_{[[o.m1]]} + [[o.L]]_{[[o.m2]]}}{2}$$
+
+      **3. Bedingung:** $\tilde{x}_{\text{neu}} = [[o.L]]_{[[o.ref]]}$. Weil $[[o.L]]_{[[o.m1]]} \leq [[o.L]]_{[[o.m2]]}$ und einer der beiden Werte selbst $[[o.L]]_{[[o.ref]]}$ ist, geht das nur, wenn beide gleich sind: $[[o.L]]_{[[o.m1]]} = [[o.L]]_{[[o.m2]]}$.
+
+      **Ergebnis:** [[o.o0]]
+
+      **Typische Fehler:** Mit den Positionen der ursprünglichen Liste rechnen, ohne die entfernten Werte zu berücksichtigen.

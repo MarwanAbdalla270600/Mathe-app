@@ -1,0 +1,26 @@
+id: srdp-ws-lose-erwartungswert-gewinn
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie zuerst die Summe aller Auszahlungen.
+      - |-
+        Erwartete Auszahlung pro Los $= \frac{\text{Summe aller Auszahlungen}}{[[o.N]]}$.
+      - |-
+        Gewinn $=$ Auszahlung $-$ Lospreis, also $E(\text{Gewinn}) = E(\text{Auszahlung}) - [[o.price]]$.
+    solution: |-
+      **1. Summe aller Auszahlungen:** [[o.desc]] – Anzahl mal Betrag, alles addieren.
+
+      **2. Erwartete Auszahlung pro Los:**
+
+      $$E(\text{Auszahlung}) = \frac{\text{Summe}}{[[o.N]]} = [[o.pay]]\text{ €}$$
+
+      **3. Erwarteter Gewinn:**
+
+      $$E(G) = [[o.pay]] - [[o.price]] = [[o.g]]\text{ €}$$
+
+      Ein negativer Wert bedeutet: Auf lange Sicht verliert man pro Los durchschnittlich diesen Betrag.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Lospreis nicht abziehen (dann erhält man die erwartete Auszahlung); das Vorzeichen falsch setzen.

@@ -1,0 +1,26 @@
+id: srdp-ws-kugeln-mit-zuruecklegen-ausdruck-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie die Wahrscheinlichkeit für eine schwarze Kugel ($\frac{[[o.s]]}{[[o.r + o.s]]}$) und für eine rote Kugel ($\frac{[[o.r]]}{[[o.r + o.s]]}$) bei einem Zug.
+      - |-
+        Der Ausdruck $[[o.expr]]$ hat die Form $\binom{3}{k} \cdot p^{k} \cdot (1-p)^{3-k}$. Welche Zahl gehört zu welcher Farbe, und wie oft kommt sie vor?
+      - |-
+        Der Faktor $3$ zählt die Reihenfolgen; die Zahl mit Exponent $1$ gehört zu der Farbe, die genau einmal gezogen wird.
+    solution: |-
+      **1. Einzelwahrscheinlichkeiten** (mit Zurücklegen, bei jedem Zug gleich):
+
+      $$P(\text{schwarz}) = \frac{[[o.s]]}{[[o.r + o.s]]}, \qquad P(\text{rot}) = \frac{[[o.r]]}{[[o.r + o.s]]}$$
+
+      **2. Ausdruck zerlegen:** $[[o.expr]]$
+
+      - Faktor $3 = \binom{3}{1}$: Anzahl der Positionen für die eine besondere Kugel
+      - Faktor mit Exponent $1$: die Farbe, die genau einmal vorkommt
+      - Faktor mit Exponent $2$: die andere Farbe, zweimal
+
+      **3. Zuordnen:** Die Zahl mit Exponent $1$ ist $P(\text{schwarz})$. Es wird also genau eine schwarze Kugel gezogen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Farben vertauschen; den Ausdruck als „höchstens“ oder „mindestens“ lesen – ein einzelner Binomialterm ist immer „genau“.
