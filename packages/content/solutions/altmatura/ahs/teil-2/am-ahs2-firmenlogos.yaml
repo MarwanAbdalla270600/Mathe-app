@@ -1,0 +1,72 @@
+id: am-ahs2-firmenlogos
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gleiche Steigung heißt: $f'([[o.x0]]) = g'([[o.x0]])$.
+      - |-
+        $f'(x) = \frac{2x}{[[o.q]]}$, $g'(x) = a \cdot (3x^2 - [[o.x02]])$.
+      - |-
+        Einsetzen und nach $a$ auflösen.
+    solution: |-
+      **1. Ableitungen:** $f'(x) = \frac{2x}{[[o.q]]}$, $g'(x) = a(3x^2 - [[o.x02]])$.
+
+      **2. An der Stelle $[[o.x0]]$:** $f'([[o.x0]]) = \frac{[[2 * o.x0]]}{[[o.q]]} \approx [[o.fs]]$, $g'([[o.x0]]) = a(3 \cdot [[o.x02]] - [[o.x02]]) = [[o.c2]] a$.
+
+      **3. Gleichsetzen:** $[[o.c2]] a = \frac{[[2 * o.x0]]}{[[o.q]]}$ ⇒ $a = [[o.av]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Funktionswerte statt Ableitungen gleichsetzen; $g'$ ohne Faktor $a$.
+  a2:
+    hints:
+      - |-
+        Wendestellen sind Nullstellen von $g''$ mit Vorzeichenwechsel.
+      - |-
+        $g''(x) = 6 a x$.
+      - |-
+        Wie viele Nullstellen hat eine lineare Funktion mit Steigung $\neq 0$?
+    solution: |-
+      **1. Ableitungen:** $g'(x) = a(3x^2 - [[o.x02]])$, $g''(x) = 6 a x$.
+
+      **2. Folgerung:** $g''$ ist linear mit $a \neq 0$ ⇒ genau eine Nullstelle $x = 0$ ⇒ nur ein Wendepunkt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit Symmetrie argumentieren – das allein schließt weitere Wendepunkte nicht aus.
+  b1:
+    hints:
+      - |-
+        Zerlegen Sie das regelmäßige [[o.nname]] in [[o.n]] gleichschenkelige Dreiecke mit Schenkel $r = [[o.r0]]$ cm.
+      - |-
+        Der Winkel an der Spitze ist $\frac{360°}{[[o.n]]}$; die Höhe halbiert ihn: $[[o.hw]]°$.
+      - |-
+        Seitenlänge $s = 2 r \sin([[o.hw]]°)$, Umfang $u = [[o.n]] s$.
+    solution: |-
+      **1. Halber Mittelpunktswinkel:** $\frac{360°}{2 \cdot [[o.n]]} = [[o.hw]]°$.
+
+      **2. Seitenlänge:** $s = 2 \cdot [[o.r0]] \cdot \sin([[o.hw]]°) \approx [[o.sv]]$ cm.
+
+      **3. Umfang:** $u = [[o.n]] \cdot s \approx [[o.uv]]$ cm.
+
+      **Mit GeoGebra:** `[[o.n]] * 2 * [[dot(val(o.r0))]] * sin([[dot(val(o.hw))]]°)` – das Gradzeichen ist wichtig.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $r$ als Seitenlänge verwenden; den ganzen statt den halben Winkel in den Sinus setzen.
+  c1:
+    hints:
+      - |-
+        Ein Punkt $(x \mid y)$ wird an der waagrechten Geraden $y = b$ gespiegelt.
+      - |-
+        Der Abstand zu $b$ bleibt gleich, die Richtung kehrt sich um: $g(x) - b = b - f(x)$.
+      - |-
+        Nach $g(x)$ auflösen.
+    solution: |-
+      **Spiegelung an $y = b$:**
+
+      $$g(x) - b = b - f(x) \quad\Rightarrow\quad g(x) = 2b - a x^2$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $g(x) = -a x^2 + b$ (Spiegelung an der $x$-Achse plus Verschiebung um $b$ statt $2b$).

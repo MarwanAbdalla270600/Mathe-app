@@ -1,0 +1,70 @@
+id: am-ahs2-fitnessuhren
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Weg ([[o.LT]] km) ist die Hypotenuse eines rechtwinkeligen Dreiecks, der Höhenunterschied eine Kathete.
+      - |-
+        Waagrechte Entfernung mit Pythagoras: $\sqrt{[[o.L]]^2 - [[o.dh]]^2}$.
+      - |-
+        Steigung in % = Höhenunterschied : waagrechte Entfernung · 100.
+    solution: |-
+      **1. Höhenunterschied:** [[o.h2T]] m − [[o.h1T]] m = [[o.dhT]] m.
+
+      **2. Waagrechte Entfernung:**
+
+      $$x = \sqrt{[[o.L]]^2 - [[o.dh]]^2} \approx [[o.x]] \text{ m}$$
+
+      **3. Steigung:** $\frac{[[o.dh]]}{[[o.x]]} \cdot 100 \approx [[o.av]]\,\%$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch die Weglänge (Hypotenuse) statt durch die waagrechte Entfernung teilen; km und m mischen.
+  b1:
+    hints:
+      - |-
+        „Niemand“: alle [[o.n]] Personen besitzen keine Uhr – Wahrscheinlichkeit je $1 - p$.
+      - |-
+        „Mindestens 2“: Gegenereignis „0 oder 1“.
+      - |-
+        $P(X = 1) = \binom{[[o.n]]}{1} p (1-p)^{[[o.n - 1]]}$.
+    solution: |-
+      **1. Niemand:** $P(X = 0) = (1-p)^{[[o.n]]}$.
+
+      **2. Mindestens 2:**
+
+      $$P(X \geq 2) = 1 - \left[P(X = 0) + P(X = 1)\right] = 1 - \left[\binom{[[o.n]]}{0}(1-p)^{[[o.n]]} + \binom{[[o.n]]}{1} p (1-p)^{[[o.n - 1]]}\right]$$
+
+      **Ergebnis:** (1) [[o.b1g1a]], (2) [[o.b1g2a]]
+
+      **Typische Fehler:** $p^{[[o.n]]}$ für „niemand“; beim Gegenereignis $P(X = 1)$ vergessen.
+  c1:
+    hints:
+      - |-
+        Im Histogramm ist die **Fläche** die relative Häufigkeit: Höhe = relative Häufigkeit : Klassenbreite.
+      - |-
+        Klassenbreiten: 20, 10, 20.
+      - |-
+        Relative Häufigkeit $= \frac{\text{absolute Häufigkeit}}{[[o.N]]}$.
+    solution: |-
+      **Höhen:**
+
+      $$h_1 = \frac{[[o.f1]]}{[[o.N]] \cdot 20}, \qquad h_2 = \frac{[[o.f2]]}{[[o.N]] \cdot 10}, \qquad h_3 = \frac{[[o.f3]]}{[[o.N]] \cdot 20}$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die relativen Häufigkeiten direkt als Höhen verwenden (ignoriert die verschiedenen Klassenbreiten).
+  c2:
+    hints:
+      - |-
+        Der Median ist der Wert in der Mitte der geordneten Liste (Position $\frac{[[o.N]]}{2}$).
+      - |-
+        Wie viele Werte liegen unter 20, wie viele unter 30?
+      - |-
+        $[[o.f1]] < \frac{[[o.N]]}{2}$, aber $[[o.f1]] + [[o.f2]] > \frac{[[o.N]]}{2}$.
+    solution: |-
+      **Begründung:** In $[0; 20)$ liegen nur [[o.f1]] Werte – weniger als die Hälfte. In $[0; 30)$ liegen $[[o.f1 + o.f2]]$ Werte – mehr als die Hälfte. Die Mitte der geordneten Liste fällt daher in $[20; 30)$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit der höchsten Säule (Modalklasse) argumentieren.

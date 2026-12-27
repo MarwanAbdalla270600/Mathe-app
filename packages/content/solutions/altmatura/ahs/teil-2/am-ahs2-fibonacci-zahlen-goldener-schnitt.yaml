@@ -1,0 +1,56 @@
+id: am-ahs2-fibonacci-zahlen-goldener-schnitt
+subtasks:
+  a2:
+    hints:
+      - |-
+        Schreiben Sie die ersten Fibonacci-Zahlen auf: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …
+      - |-
+        Setzen Sie $n = [[o.n]]$ und $k = [[o.k]]$ ein: links $f([[o.n + o.k]])$, rechts $f([[o.n - 1]]) \cdot f([[o.k]]) + f([[o.n]]) \cdot f([[o.k + 1]])$.
+      - |-
+        Lesen Sie die Werte aus der Liste ab (Zählung beginnt bei $f(1) = 1$).
+    solution: |-
+      **1. Einsetzen:** $f([[o.n + o.k]]) = f([[o.n - 1]]) \cdot f([[o.k]]) + f([[o.n]]) \cdot f([[o.k + 1]])$.
+
+      **2. Werte aus der Folge** 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144 ablesen und beide Seiten berechnen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Indizes um eins verschieben (z. B. $f(0) = 1$ annehmen).
+  b1:
+    hints:
+      - |-
+        Gleichung: $\frac{1}{\sqrt 5} \cdot \varphi^n = [[o.F]]$.
+      - |-
+        Mit $\sqrt 5$ multiplizieren und logarithmieren.
+      - |-
+        $n = \frac{\ln([[o.F]] \cdot \sqrt 5)}{\ln(\varphi)}$, auf eine ganze Zahl runden.
+    solution: |-
+      **1. Umformen:** $\varphi^n = [[o.F]] \cdot \sqrt 5$.
+
+      **2. Logarithmieren:**
+
+      $$n = \frac{\ln([[o.F]] \cdot \sqrt 5)}{\ln\left(\frac{1 + \sqrt 5}{2}\right)} \approx [[o.nx]]$$
+
+      **3. Runden:** $n = [[o.nn]]$ (die Näherung $g$ ist sehr genau).
+
+      **Mit GeoGebra:** `Löse(1/sqrt(5) ((1 + sqrt(5))/2)^n = [[o.F]], n)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\sqrt 5$ dividieren statt multiplizieren.
+  b2:
+    hints:
+      - |-
+        Für $x^2 + a x - 1 = 0$ gilt nach Vieta: $x_1 + x_2 = -a$ und $x_1 \cdot x_2 = -1$.
+      - |-
+        $x_2 = -\frac{1}{x_1} = -\frac{1}{\varphi}$.
+      - |-
+        $-\frac{1}{\varphi} = \frac{1 - \sqrt 5}{2}$; dann $a = -(x_1 + x_2)$.
+    solution: |-
+      **1. Produkt:** $x_1 \cdot x_2 = -1$ ⇒ $x_2 = -\frac{1}{\varphi} = -\frac{2}{1 + \sqrt 5} = \frac{1 - \sqrt 5}{2} \approx -0{,}618$.
+
+      **2. Summe:** $x_1 + x_2 = \frac{1 + \sqrt 5}{2} + \frac{1 - \sqrt 5}{2} = 1 = -a$ ⇒ $a = -1$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Vorzeichen bei Vieta: die Summe ist $-a$, nicht $a$.
