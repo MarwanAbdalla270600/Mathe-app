@@ -1,0 +1,28 @@
+id: srdp-ag-quadrat-eckpunkte-aus-mittelpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Quadrat halbieren die Diagonalen einander, sind gleich lang und stehen normal aufeinander. Fertigen Sie eine Skizze an.
+      - |-
+        $A$ liegt $C$ gegenüber: $A = M - \overrightarrow{MC}$. $\overrightarrow{MB}$ ist gleich lang wie $\overrightarrow{MC}$ und steht normal darauf.
+      - |-
+        $\overrightarrow{MC} = [[o.mcv]]$. Da $A, B, C, D$ gegen den Uhrzeigersinn liegen, erhält man $\overrightarrow{MB}$ durch Drehung von $\overrightarrow{MC}$ um $90°$ **im** Uhrzeigersinn: $\begin{pmatrix} x \\ y \end{pmatrix} \mapsto \begin{pmatrix} y \\ -x \end{pmatrix}$.
+    solution: |-
+      **1. Vektor von $M$ nach $C$:**
+
+      $$\overrightarrow{MC} = C - M = [[o.mcv]]$$
+
+      **2. Eckpunkt $A$:** $A$ ist der Punkt gegenüber von $C$:
+
+      $$A = M - \overrightarrow{MC}$$
+
+      **3. Eckpunkt $B$:** Gegen den Uhrzeigersinn kommt $B$ direkt vor $C$. Deshalb dreht man $\overrightarrow{MC}$ um $90°$ im Uhrzeigersinn:
+
+      $$\overrightarrow{MB} = [[o.mbv]], \qquad B = M + \overrightarrow{MB}$$
+
+      **4. Kontrolle:** $\overrightarrow{MB} \cdot \overrightarrow{MC} = 0$ und beide sind gleich lang.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** In die falsche Richtung drehen (dann erhält man $D$ statt $B$) oder $A$ und $B$ vertauschen.
