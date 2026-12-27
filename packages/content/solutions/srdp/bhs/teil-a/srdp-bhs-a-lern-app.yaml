@@ -1,0 +1,24 @@
+id: srdp-bhs-a-lern-app
+subtasks:
+  c1:
+    hints:
+      - |-
+        „Verschiedene Übungen“ bedeutet Ziehen ohne Zurücklegen. Wie viele Übungen ohne Lückentext gibt es, und wie ändert sich das nach jeder Auswahl?
+      - |-
+        Ohne Lückentext: $[[nn - g]]$ von $[[nn]]$. Bei jeder weiteren Auswahl werden Zähler und Nenner um $1$ kleiner.
+      - |-
+        $P = \frac{[[nn - g]]}{[[nn]]} \cdot \frac{[[nn - g - 1]]}{[[nn - 1]]} \cdot \ldots$ mit $[[m]]$ Faktoren.
+    solution: |-
+      **1. Pfad:** Alle $[[m]]$ ausgewählten Übungen sind ohne Lückentext. Ohne Zurücklegen:
+      $$P = \frac{[[nn - g]]}{[[nn]]} \cdot \frac{[[nn - g - 1]]}{[[nn - 1]]} \cdot \ldots \cdot \frac{[[nn - g - m + 1]]}{[[nn - m + 1]]}$$
+
+      **2. Kurzform:**
+      $$P = \frac{\binom{[[nn - g]]}{[[m]]}}{\binom{[[nn]]}{[[m]]}} \approx [[fix(pc, 3)]]$$
+
+      **Mit GeoGebra:** `BinomialKoeffizient([[nn - g]], [[m]]) / BinomialKoeffizient([[nn]], [[m]])` oder `HyperGeometrisch([[nn]], [[g]], [[m]], 0, false)`.
+
+      **Ergebnis:** $\approx [[fix(pc, 3)]]$
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen ($\left(\frac{[[nn - g]]}{[[nn]]}\right)^{[[m]]}$).
+      - Die Gegenwahrscheinlichkeit ankreuzen.

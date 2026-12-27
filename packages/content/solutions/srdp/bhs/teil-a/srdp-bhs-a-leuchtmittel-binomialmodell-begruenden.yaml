@@ -1,0 +1,64 @@
+id: srdp-bhs-a-leuchtmittel-binomialmodell-begruenden
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Voraussetzungen muss eine Situation erfüllen, damit die Binomialverteilung verwendet werden darf?
+      - |-
+        Feste Anzahl $n$ von Versuchen, jeweils genau zwei Ausgänge, gleichbleibende Wahrscheinlichkeit $p$, Unabhängigkeit der Versuche.
+      - |-
+        Prüfen Sie jede Aussage: Entspricht sie einer dieser Voraussetzungen? Aussagen über „genau $[[o.p]]\,\%$ in jeder Stichprobe“ oder steigende Wahrscheinlichkeiten widersprechen dem Modell.
+    solution: |-
+      **1. Voraussetzungen der Binomialverteilung:**
+      - feste Anzahl von Versuchen ($n = [[o.n]]$)
+      - genau zwei Ausgänge (fehlerhaft / einwandfrei)
+      - gleichbleibende Wahrscheinlichkeit $p = [[o.p]]\,\%$ für jedes Leuchtmittel
+      - Unabhängigkeit der einzelnen Leuchtmittel
+
+      **2. Aussagen prüfen:** Richtig sind Aussagen, die eine dieser Voraussetzungen beschreiben. Falsch sind z. B. „mehr als zwei Ausgänge“, „Prüfen bis zum ersten Fehler“ (keine feste Anzahl), „in jeder Stichprobe genau $[[o.p]]\,\%$“ (das ist der Erwartungswert, kein fester Wert) oder eine sich ändernde Wahrscheinlichkeit.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die eine Voraussetzung der Binomialverteilung (zwei Ausgänge, gleiches $p$ bzw. Unabhängigkeit) beschreiben.
+
+      **Typische Fehler:**
+      - Den Erwartungswert als sicheres Ergebnis jeder Stichprobe ansehen.
+      - Verschiedene Eigenschaften (z. B. Helligkeit) als weitere Ausgänge zählen.
+  b:
+    hints:
+      - |-
+        „$[[o1.k]]$ oder $[[o1.k1]]$ fehlerhafte“ sind zwei Ereignisse, die nicht gleichzeitig eintreten können. Wie verknüpft man ihre Wahrscheinlichkeiten?
+      - |-
+        $X \sim B([[o1.n]];\ [[num(o1.p / 100, 2)]])$. Gesucht: $P(X = [[o1.k]]) + P(X = [[o1.k1]])$.
+      - |-
+        $P(X = k) = \binom{[[o1.n]]}{k} \cdot [[num(o1.p / 100, 2)]]^k \cdot [[num(1 - o1.p / 100, 2)]]^{[[o1.n]] - k}$ für $k = [[o1.k]]$ und $k = [[o1.k1]]$.
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der fehlerhaften Leuchtmittel, $X \sim B([[o1.n]];\ [[num(o1.p / 100, 2)]])$.
+
+      **2. Summe zweier unvereinbarer Ereignisse:**
+      $$P(X = [[o1.k]]) + P(X = [[o1.k1]]) = \binom{[[o1.n]]}{[[o1.k]]} \cdot [[num(o1.p / 100, 2)]]^{[[o1.k]]} \cdot [[num(1 - o1.p / 100, 2)]]^{[[o1.n - o1.k]]} + \binom{[[o1.n]]}{[[o1.k1]]} \cdot [[num(o1.p / 100, 2)]]^{[[o1.k1]]} \cdot [[num(1 - o1.p / 100, 2)]]^{[[o1.n - o1.k1]]}$$
+      $$\approx [[num((binom(o1.n, o1.k) * (o1.p / 100) ^ o1.k * (1 - o1.p / 100) ^ (o1.n - o1.k) + binom(o1.n, o1.k1) * (o1.p / 100) ^ o1.k1 * (1 - o1.p / 100) ^ (o1.n - o1.k1)) * 100, 2)]]\,\%$$
+
+      **Mit GeoGebra:** `Binomial([[o1.n]], [[dot(o1.p / 100)]], [[o1.k]], false) + Binomial([[o1.n]], [[dot(o1.p / 100)]], [[o1.k1]], false)`
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Wahrscheinlichkeiten multiplizieren statt addieren.
+      - $P(X \le [[o1.k1]])$ berechnen.
+  c:
+    hints:
+      - |-
+        Der Ausdruck hat die Form $\binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$. Welche Größe ist $p$, und was zählt $k$?
+      - |-
+        $p = [[num(o2.p / 100, 2)]]$ ist die Wahrscheinlichkeit für „fehlerhaft“. Der Exponent bei dieser Basis gibt an, wie viele fehlerhaft sind.
+      - |-
+        Ein einzelner Summand dieser Form ist „genau $k$“ – nicht „höchstens“ oder „mindestens“.
+    solution: |-
+      **1. Struktur:** $[[o2.ex]]$ ist $P(X = k)$ einer Binomialverteilung mit $n = [[o2.n]]$ und $p = [[num(o2.p / 100, 2)]]$.
+
+      **2. Deutung:** Die Basis $[[num(o2.p / 100, 2)]]$ gehört zu „fehlerhaft“; ihr Exponent ist die Anzahl der fehlerhaften Leuchtmittel. Es gibt nur einen Summanden, also ist es die Wahrscheinlichkeit für **genau** diese Anzahl.
+
+      **Ergebnis:** [[o2.A]]
+
+      **Typische Fehler:**
+      - Fehlerhafte und einwandfreie Leuchtmittel verwechseln.
+      - Einen einzelnen Summanden als „höchstens“ oder „mindestens“ deuten.

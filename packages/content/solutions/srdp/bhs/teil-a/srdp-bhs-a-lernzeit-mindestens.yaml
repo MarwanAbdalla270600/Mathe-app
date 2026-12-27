@@ -1,0 +1,25 @@
+id: srdp-bhs-a-lernzeit-mindestens
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens $[[o.a]]$ min“ entspricht welcher Fläche unter der Glockenkurve?
+      - |-
+        $P(X \ge [[o.a]]) = 1 - P(X < [[o.a]])$. Standardisieren: $z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} = [[num((val(o.a) - val(o.mu)) / val(o.s), 4)]]$.
+      - |-
+        $P(X \ge [[o.a]]) = 1 - \Phi([[num((val(o.a) - val(o.mu)) / val(o.s), 4)]])$ – mit Technologie oder Tabelle.
+    solution: |-
+      **1. Ereignis:** $X \ge [[o.a]]$ mit $X \sim N([[o.mu]];\ [[o.s]])$ – die Fläche rechts von $[[o.a]]$.
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 4)]]$$
+
+      **3. Wahrscheinlichkeit:** $P(X \ge [[o.a]]) = 1 - \Phi([[num((val(o.a) - val(o.mu)) / val(o.s), 4)]])$. Da $[[o.a]]$ [[val(o.a) > val(o.mu) ? "über" : "unter"]] dem Erwartungswert liegt, ist das Ergebnis [[val(o.a) > val(o.mu) ? "kleiner" : "größer"]] als $50\,\%$.
+
+      **Mit GeoGebra:** `1 - Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(val(o.a))]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \le [[o.a]])$ statt $P(X \ge [[o.a]])$ berechnen.
+      - Beim Standardisieren durch $\sigma^2$ statt durch $\sigma$ teilen.

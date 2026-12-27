@@ -1,0 +1,23 @@
+id: srdp-bhs-a-lern-app-erwartungswert-mindestens-eine
+subtasks:
+  a:
+    hints:
+      - |-
+        Gefragt ist nach Übungen **ohne** Multiple-Choice-Aufgaben. Mit welcher Wahrscheinlichkeit hat eine Übung keine?
+      - |-
+        $P(\text{ohne MC}) = 1 - [[num(val(o.pp) / 100, 2)]] = [[num(1 - val(o.pp) / 100, 2)]]$. Erwartungswert einer Binomialverteilung: $E = n \cdot p$.
+      - |-
+        „Mindestens eine mit MC“ ist das Gegenereignis zu „alle $[[o.m]]$ ohne MC“: $1 - [[num(1 - val(o.pp) / 100, 2)]]^{[[o.m]]}$.
+    solution: |-
+      **1. Erwartungswert:** $X$ … Anzahl der Übungen ohne MC unter $[[o.n]]$, binomialverteilt mit $p = [[num(1 - val(o.pp) / 100, 2)]]$:
+      $$E(X) = [[o.n]] \cdot [[num(1 - val(o.pp) / 100, 2)]] = [[num(o.n * (1 - val(o.pp) / 100), 2)]]$$
+
+      **2. Mindestens eine mit MC:** Gegenereignis „keine der $[[o.m]]$ Übungen enthält MC“:
+      $$P = 1 - [[num(1 - val(o.pp) / 100, 2)]]^{[[o.m]]}$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Erwartungswert für Übungen **mit** MC berechnen ($[[o.n]] \cdot [[num(val(o.pp) / 100, 2)]]$).
+      - $1 - [[num(val(o.pp) / 100, 2)]]^{[[o.m]]}$ rechnen – das wäre „nicht alle mit MC“.
+      - Das „$1 -$“ vergessen.

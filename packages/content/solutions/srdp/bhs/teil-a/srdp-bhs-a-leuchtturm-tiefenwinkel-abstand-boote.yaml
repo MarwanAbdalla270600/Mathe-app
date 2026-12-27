@@ -1,0 +1,25 @@
+id: srdp-bhs-a-leuchtturm-tiefenwinkel-abstand-boote
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Tiefenwinkel liegt zwischen der Waagrechten und der Sichtlinie zum Boot. In welchem rechtwinkligen Dreieck kommt er vor?
+      - |-
+        Für jedes Boot: $\tan(\text{Tiefenwinkel}) = \frac{h}{d}$, also $d = \frac{[[o.h]]}{\tan(\alpha)}$ (horizontaler Abstand vom Fußpunkt).
+      - |-
+        Osten und Norden stehen normal aufeinander: Entfernung der Boote $= \sqrt{d_1^2 + d_2^2}$.
+    solution: |-
+      **1. Horizontale Abstände:**
+      $$d_1 = \frac{[[o.h]]}{\tan([[o.a1]]^\circ)} \approx [[num(o.h / tand(val(o.a1)), 1)]] \text{ m}, \qquad d_2 = \frac{[[o.h]]}{\tan([[o.a2]]^\circ)} \approx [[num(o.h / tand(val(o.a2)), 1)]] \text{ m}$$
+
+      **2. Rechter Winkel am Fußpunkt (Osten – Norden):**
+      $$e = \sqrt{d_1^2 + d_2^2} \approx [[num(sqrt((o.h / tand(val(o.a1))) ^ 2 + (o.h / tand(val(o.a2))) ^ 2), 1)]] \text{ m}$$
+
+      **Mit GeoGebra:** `sqrt(([[o.h]]/tan([[dot(val(o.a1))]]°))^2 + ([[o.h]]/tan([[dot(val(o.a2))]]°))^2)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\sin$ oder $\cos$ statt $\tan$ verwenden.
+      - Die beiden Abstände subtrahieren statt den Satz des Pythagoras anzuwenden.
+      - Im Bogenmaß rechnen.
