@@ -1,0 +1,64 @@
+id: am-bhs-a-bluthochdruck-dichtefunktion-binomial-ereignis-anteil
+subtasks:
+  a2:
+    hints:
+      - |-
+        Der Hochpunkt der Glockenkurve liegt beim Erwartungswert.
+      - |-
+        Vergleichen Sie [[o.mu2]] mit [[o.mu]]: liegt der neue Erwartungswert links oder rechts?
+      - |-
+        Die Fläche unter der Kurve bleibt 1: kleinere Standardabweichung ⇒ schmaler und höher, größere ⇒ breiter und niedriger.
+    solution: |-
+      **1. Lage:** Die Stelle des Hochpunkts ist der Erwartungswert: [[o.mu2]] statt [[o.mu]] mmHg.
+
+      **2. Höhe:** Die Höhe ist $\frac{1}{\sigma\sqrt{2\pi}}$ – bei einer [[o.st]] Standardabweichung ändert sie sich entgegengesetzt zu $\sigma$.
+
+      **Mit GeoGebra:** Beide Dichten zeichnen, z. B. `Normal([[o.mu]], [[dot(val(o.sg))]], x, false)` und daneben die Idealkurve mit $\mu = [[o.mu2]]$.
+
+      **Ergebnis:** (1) [[o.a2g1a]], (2) [[o.a2g2a]]
+
+      **Typische Fehler:** Glauben, eine kleinere Standardabweichung mache die Kurve niedriger.
+  b1:
+    hints:
+      - |-
+        Jeder Summand $\binom{[[o.n]]}{k} p^k (1-p)^{[[o.n]]-k}$ ist $P(X = k)$, $X$ = Anzahl der Personen mit Bluthochdruck.
+      - |-
+        Welche Werte von $k$ werden addiert – bzw. bei „$1 - \ldots$“ abgezogen?
+      - |-
+        $1 - P(X \leq m) = P(X \geq m+1)$.
+    solution: |-
+      **1. Bedeutung:** $p$ gehört zu „Bluthochdruck“ ⇒ $k$ zählt Personen **mit** Bluthochdruck.
+
+      **2. Summationsbereich ablesen** und gegebenenfalls über das Gegenereignis umformen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** „Höchstens“ und „weniger als“ verwechseln oder $p$ und $1-p$ vertauschen.
+  b2:
+    hints:
+      - |-
+        Erwartungswert der Binomialverteilung.
+      - |-
+        $E(X) = n \cdot p$.
+      - |-
+        $p = \frac{[[o.EW]]}{[[o.N]]}$.
+    solution: |-
+      **Rechnung:** $[[o.N]] \cdot p = [[o.EW]]$ ⇒ $p = \frac{[[o.EW]]}{[[o.N]]} = [[num(o.EW / o.N, 4)]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $\frac{[[o.N]]}{[[o.EW]]}$ rechnen.
+  c1:
+    hints:
+      - |-
+        Ein Prozentsatz ist ein Anteil vom Grundwert.
+      - |-
+        Anzahl = Prozentsatz · Gesamtzahl der Männer.
+      - |-
+        Ist die Gesamtzahl der Männer in beiden Jahren gleich?
+    solution: |-
+      **Überlegung:** Anzahl der Männer mit Bluthochdruck = Anteil · Gesamtzahl der Männer. Die Gesamtzahl kann sich von [[o.y0]] bis [[o.y1]] geändert haben – ein kleinerer Anteil kann daher trotzdem eine größere Anzahl bedeuten.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Prozentsätze mit verschiedenen Grundwerten direkt als Anzahlen vergleichen.

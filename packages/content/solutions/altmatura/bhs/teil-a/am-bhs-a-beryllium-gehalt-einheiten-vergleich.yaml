@@ -1,0 +1,18 @@
+id: am-bhs-a-beryllium-gehalt-einheiten-vergleich
+subtasks:
+  b1:
+    hints:
+      - |-
+        Vergleichen Sie nur Werte in derselben Einheit.
+      - |-
+        1 mg = 1 000 µg: [[o.a]] mg/kg in µg/kg umrechnen.
+      - |-
+        Gesucht ist der Quotient Gehalt [[o.s1]] : Gehalt [[o.s2]].
+    solution: |-
+      **1. Einheit angleichen:** [[o.a]] mg/kg $= [[num(val(o.a) * 1000, 0)]]$ µg/kg.
+
+      **2. Quotient:** $\frac{[[num(val(o.a) * 1000, 0)]]}{[[num(val(o.b), 0)]]} \approx [[num(val(o.a) * 1000 / val(o.b), 2)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Ohne Umrechnung dividieren (Faktor 1 000 falsch) oder den Kehrwert bilden.

@@ -1,0 +1,40 @@
+id: am-bhs-a-bevoelkerungsentwicklung-linear-exponentiell-prognose
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lineares Modell: $N_1(t) = k \cdot t + d$, $d$ ist der Wert bei $t = 0$.
+      - |-
+        $k = \frac{N_1(t_1) - N_1(0)}{t_1}$ mit $t_1 = [[o.y1]] - [[o.y0]] = [[o.y1 - o.y0]]$.
+      - |-
+        Die Steigung ist eine absolute Änderung (Personen pro Jahr), kein Prozentsatz.
+    solution: |-
+      **1. Startwert:** $d = N_1(0)$ = [[o.N0]] (Jahr [[o.y0]]).
+
+      **2. Steigung:** $k = \frac{[[num(val(o.N1), 0)]] - [[num(val(o.N0), 0)]]}{[[o.y1 - o.y0]]} \approx [[num((val(o.N1) - val(o.N0)) / (o.y1 - o.y0), 1)]]$.
+
+      **3. Deutung:** Die Bevölkerungszahl ändert sich pro Jahr um $k$ Personen.
+
+      **Mit GeoGebra:** `Gerade((0, [[dot(val(o.N0))]]), ([[o.y1 - o.y0]], [[dot(val(o.N1))]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Wert von [[o.y1]] als $d$ nehmen oder die Gesamtänderung als Steigung verwenden.
+  c1:
+    hints:
+      - |-
+        Exponentialmodell: $N_3(t) = N_3(0) \cdot a^t$.
+      - |-
+        $a^{[[o.Y1 - o.Y0]]} = \frac{[[num(val(o.B), 0)]]}{[[num(val(o.A), 0)]]}$ ⇒ $a = \left(\frac{[[num(val(o.B), 0)]]}{[[num(val(o.A), 0)]]}\right)^{1/[[o.Y1 - o.Y0]]}$.
+      - |-
+        Dann $t = [[o.Yp]] - [[o.Y0]] = [[o.Yp - o.Y0]]$ einsetzen.
+    solution: |-
+      **1. Wachstumsfaktor:** $a = \left(\frac{[[num(val(o.B), 0)]]}{[[num(val(o.A), 0)]]}\right)^{1/[[o.Y1 - o.Y0]]} \approx [[num((val(o.B) / val(o.A))^(1 / (o.Y1 - o.Y0)), 4)]]$.
+
+      **2. Prognose:** $N_3([[o.Yp - o.Y0]]) = [[num(val(o.A), 0)]] \cdot a^{[[o.Yp - o.Y0]]}$.
+
+      **Mit GeoGebra:** `TrendExp2({(0, [[dot(val(o.A))]]), ([[o.Y1 - o.Y0]], [[dot(val(o.B))]])})` liefert $N_3$, dann `N_3([[o.Yp - o.Y0]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $t = [[o.Yp]]$ statt $t = [[o.Yp - o.Y0]]$ einsetzen oder ein lineares Modell verwenden.

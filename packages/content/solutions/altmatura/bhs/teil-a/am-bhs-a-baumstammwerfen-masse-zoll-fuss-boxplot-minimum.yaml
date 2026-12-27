@@ -1,0 +1,38 @@
+id: am-bhs-a-baumstammwerfen-masse-zoll-fuss-boxplot-minimum
+subtasks:
+  a1:
+    hints:
+      - |-
+        Rechnen Sie zuerst alles in Zoll und dann in Meter um (1 Fuß = 12 Zoll, 1 Zoll = 0,0254 m).
+      - |-
+        Länge: $[[o.ft]] \cdot 12 + [[o.zo]]$ Zoll; Radius: $\frac{[[o.dz]]}{2}$ Zoll.
+      - |-
+        $V = r^2 \pi h$ in m³, dann $m = \varrho \cdot V$ mit $\varrho = [[o.rho]]$ kg/m³.
+    solution: |-
+      **1. Länge:** $h = ([[o.ft]] \cdot 12 + [[o.zo]]) \cdot 0{,}0254 = [[num((o.ft * 12 + o.zo) * 0.0254, 4)]]$ m.
+
+      **2. Radius:** $r = \frac{[[o.dz]]}{2} \cdot 0{,}0254 = [[num(o.dz / 2 * 0.0254, 4)]]$ m.
+
+      **3. Volumen:** $V = r^2 \pi h \approx [[num((o.dz / 2 * 0.0254)^2 * pi * (o.ft * 12 + o.zo) * 0.0254, 4)]]$ m³.
+
+      **4. Masse:** $m = [[o.rho]] \cdot V$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durchmesser statt Radius verwenden (Faktor 4) oder Fuß und Zoll als Dezimalzahl zusammenschreiben.
+  c1:
+    hints:
+      - |-
+        Spannweite = Maximum − Minimum.
+      - |-
+        Minimum $= [[o.mx]] - [[o.sp]]$.
+      - |-
+        Der Median teilt die geordneten Werte in zwei Hälften: Was gilt für mindestens 50 % der Werte?
+    solution: |-
+      **1. Minimum:** $[[o.mx]] - [[o.sp]] = [[o.mx - o.sp]]$.
+
+      **2. Median:** Mindestens die Hälfte der Werte ist $\leq [[o.md]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Median als Mitte zwischen Minimum und Maximum ansehen oder „genau ein Viertel“ aus dem Median ablesen (das wäre ein Quartil).
