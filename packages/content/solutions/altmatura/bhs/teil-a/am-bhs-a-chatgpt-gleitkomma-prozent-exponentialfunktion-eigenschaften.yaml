@@ -1,0 +1,35 @@
+id: am-bhs-a-chatgpt-gleitkomma-prozent-exponentialfunktion-eigenschaften
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gleitkommadarstellung: $a \cdot 10^k$ mit $1 \leq a < 10$.
+      - |-
+        1 Tausend $= 10^3$, 1 Million $= 10^6$.
+      - |-
+        Zunahme: $\frac{[[o.n3]] - [[o.n2]]}{[[o.n2]]}$.
+    solution: |-
+      **1. Gleitkomma:** [[o.n1]] [[o.u1]] als Zahl schreiben und das Komma so verschieben, dass genau eine Ziffer ungleich 0 davor steht.
+
+      **2. Zunahme:** $\frac{[[o.n3]] - [[o.n2]]}{[[o.n2]]} \approx [[num((o.n3 - o.n2) / o.n2 * 100, 1)]] \%$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\frac{[[o.n3]]}{[[o.n2]]}$ als Zunahme angeben (das wäre $[[num(o.n3 / o.n2 * 100, 1)]] \%$ – der neue Wert in Prozent des alten) oder die Zehnerpotenz falsch zählen.
+  b1:
+    hints:
+      - |-
+        $C_0 > 0$ und $a > 1$: wachsende Exponentialfunktion.
+      - |-
+        $C'(t) = C_0 \ln(a) a^t$, $C''(t) = C_0 \ln(a)^2 a^t$ – Vorzeichen?
+      - |-
+        $C(0) = C_0 > 0$.
+    solution: |-
+      **Eigenschaften:**
+      - $C(0) = C_0 > 0$,
+      - $C'(t) = C_0 \ln(a) a^t > 0$ (da $\ln(a) > 0$): streng monoton steigend,
+      - $C''(t) = C_0 \ln(a)^2 a^t > 0$: positiv gekrümmt (linksgekrümmt).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $C(0) = 0$ annehmen – eine Exponentialfunktion $C_0 a^t$ hat keine Nullstelle.

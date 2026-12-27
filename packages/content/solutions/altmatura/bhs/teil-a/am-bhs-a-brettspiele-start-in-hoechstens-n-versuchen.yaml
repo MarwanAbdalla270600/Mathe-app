@@ -1,0 +1,36 @@
+id: am-bhs-a-brettspiele-start-in-hoechstens-n-versuchen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bestimmen Sie zuerst die Erfolgswahrscheinlichkeit $p$ für [[o.ev]] bei einem Wurf (günstige : 6 mögliche Augenzahlen).
+      - |-
+        Einfacher über das Gegenereignis: In allen [[o.n]] Versuchen klappt es nicht.
+      - |-
+        $P = 1 - (1 - p)^{[[o.n]]}$.
+    solution: |-
+      **1. Einzelwahrscheinlichkeit:** $p = \frac{\text{Anzahl günstiger Augenzahlen}}{6}$ für [[o.ev]], Misserfolg mit $1 - p$.
+
+      **2. Gegenereignis:** $P(\text{kein Erfolg in } [[o.n]] \text{ Versuchen}) = (1-p)^{[[o.n]]}$.
+
+      **3. Start:** $P = 1 - (1-p)^{[[o.n]]}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Wahrscheinlichkeiten addieren ($[[o.n]] \cdot p$) – das zählt Pfade mit mehreren Erfolgen doppelt.
+  a2:
+    hints:
+      - |-
+        Baumdiagramm: Welcher Pfad führt zu „Erfolg genau beim [[o.k]]. Versuch“?
+      - |-
+        Zuerst [[o.km]]-mal kein Erfolg, dann Erfolg.
+      - |-
+        $P = (1-p)^{[[o.km]]} \cdot p$.
+    solution: |-
+      **Pfad:** [[o.km]] Misserfolge, dann ein Erfolg (danach wird nicht mehr gewürfelt).
+
+      **Rechnung:** $P = (1-p)^{[[o.km]]} \cdot p$ mit $p$ wie in a1.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Nur $p$ angeben oder die Misserfolge davor nicht berücksichtigen.

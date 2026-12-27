@@ -1,0 +1,48 @@
+id: am-bhs-a-burgernomics-big-mac-index-wechselkurs-aenderungsrate
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vergleichen kann man nur in derselben Währung.
+      - |-
+        Preis in US-Dollar: $\frac{[[num(val(o.lp), 2)]]}{[[num(val(o.wk), 2)]]}$.
+      - |-
+        Relative Abweichung vom US-Preis [[o.us]] Dollar: $1 - \frac{\text{Preis in Dollar}}{[[num(val(o.us), 2)]]}$.
+    solution: |-
+      **1. Umrechnen:** $\frac{[[num(val(o.lp), 2)]]}{[[num(val(o.wk), 2)]]} \approx [[num(val(o.lp) / val(o.wk), 2)]]$ US-Dollar.
+
+      **2. Vergleich:** $\frac{[[num(val(o.lp) / val(o.wk), 2)]]}{[[num(val(o.us), 2)]]} \approx [[num(val(o.lp) / val(o.wk) / val(o.us), 4)]]$ ⇒ um $1 - [[num(val(o.lp) / val(o.wk) / val(o.us), 4)]] \approx [[num((1 - val(o.lp) / val(o.wk) / val(o.us)) * 100, 1)]] \%$ billiger.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Anteil statt der Abweichung angeben oder auf den Preis in [[o.land]] statt auf den US-Preis beziehen.
+  a2:
+    hints:
+      - |-
+        Zuerst den Preis in US-Dollar bestimmen.
+      - |-
+        [[o.ch]] % teurer: $[[num(val(o.us), 2)]] \cdot \left(1 + \frac{[[num(val(o.ch), 1)]]}{100}\right)$ Dollar.
+      - |-
+        Dann mit [[o.chf]] multiplizieren (1 Dollar = [[o.chf]] Franken).
+    solution: |-
+      **1. Preis in Dollar:** $[[num(val(o.us), 2)]] \cdot [[num(1 + val(o.ch) / 100, 3)]] \approx [[num(val(o.us) * (1 + val(o.ch) / 100), 3)]]$ US-Dollar.
+
+      **2. In Franken:** $[[num(val(o.us) * (1 + val(o.ch) / 100), 3)]] \cdot [[num(val(o.chf), 2)]] \approx [[num(val(o.us) * (1 + val(o.ch) / 100) * val(o.chf), 2)]]$ Franken.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Durch den Wechselkurs dividieren statt zu multiplizieren.
+  b3:
+    hints:
+      - |-
+        Mittlere Änderungsrate = Änderung : Zeitspanne.
+      - |-
+        Änderung im Intervall $[0; n]$: $p(n) - p(0)$.
+      - |-
+        Zeitspanne: $n - 0 = n$.
+    solution: |-
+      **Differenzenquotient:** $\frac{p(n) - p(0)}{n - 0}$ in Dollar pro Jahr.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:** Durch $p(0)$ dividieren – das ist die relative Änderung, nicht die mittlere Änderungsrate.

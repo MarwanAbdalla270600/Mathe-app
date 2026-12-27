@@ -1,0 +1,52 @@
+id: am-bhs-a-buchsbaeume-lineares-wachstum-wendestelle-zunahme
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lineare Funktion $f(t) = k \cdot t + d$ mit $k = [[o.c]]$.
+      - |-
+        $f([[o.T]]) = [[o.hT]]$ ⇒ $d = [[o.hT]] - [[o.c]] \cdot [[o.T]]$.
+      - |-
+        $f(10) = d + 10 \cdot [[o.c]]$.
+    solution: |-
+      **1. Startwert:** $f(0) = [[o.hT]] - [[o.c]] \cdot [[o.T]] = [[o.hT - o.c * o.T]]$.
+
+      **2. Nach 10 Jahren:** $f(10) = [[o.hT - o.c * o.T]] + 10 \cdot [[o.c]] = [[o.hT - o.c * o.T + 10 * o.c]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Höhe nach [[o.T]] Jahren als $f(0)$ nehmen.
+  b1:
+    hints:
+      - |-
+        „Höhenwachstum“ ist die Änderungsrate $g'$; gesucht ist deren Maximum.
+      - |-
+        Maximum von $g'$ ⇒ $g''(t) = 0$ (Wendestelle von $g$).
+      - |-
+        $g''(t) = -6 \cdot [[o.a]] t + 2 \cdot [[o.b]]$.
+    solution: |-
+      **1. Ableitungen:** $g'(t) = -3 \cdot [[o.a]] t^2 + 2 \cdot [[o.b]] t + [[o.cc]]$, $g''(t) = -6 \cdot [[o.a]] t + 2 \cdot [[o.b]]$.
+
+      **2. Wendestelle:** $g''(t) = 0$ ⇒ $t = \frac{2 \cdot [[o.b]]}{6 \cdot [[o.a]]} \approx [[num(val(o.b) / (3 * val(o.a)), 2)]]$ Jahre.
+
+      **3. Maximum:** $g'''(t) = -6 \cdot [[o.a]] < 0$ ⇒ dort ist $g'$ maximal.
+
+      **Mit GeoGebra:** `Wendepunkt(g)` nach Eingabe von $g$ – die $x$-Koordinate ist der gesuchte Zeitpunkt.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Hochpunkt von $g$ (größte Höhe) statt des Wendepunkts (stärkstes Wachstum) suchen.
+  b2:
+    hints:
+      - |-
+        $g(t)$ ist eine Höhe.
+      - |-
+        Die Differenz zweier Höhen ist eine Höhenänderung.
+      - |-
+        Wird durch eine Zeitspanne dividiert?
+    solution: |-
+      **Deutung:** $g([[o.m]]) - g(0)$ ist die Höhe nach [[o.m]] Jahren minus die Höhe bei der Auspflanzung, also die Höhenzunahme im Zeitraum $[0; [[o.m]]]$ (in cm). Ohne Division durch [[o.m]] ist es keine mittlere Änderungsrate.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Den Ausdruck als mittlere jährliche Zunahme oder als Zunahme nur im [[o.m]]. Jahr deuten.
