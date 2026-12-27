@@ -1,0 +1,36 @@
+id: am-ahs2-fahrradtour
+subtasks:
+  b1:
+    hints:
+      - |-
+        $p$ ist streng monoton fallend: Hoher Druck gehört zu schmalen Reifen.
+      - |-
+        Lösen Sie $p(x) = 9$ und $p(x) = 2$.
+      - |-
+        $x = \frac{\ln([[o.A]] / p)}{[[o.k]]}$.
+    solution: |-
+      **1. Untere Grenze ($p = 9$):**
+
+      $$[[o.A]] \cdot e^{-[[o.k]] x} = 9 \quad\Rightarrow\quad x_1 = \frac{\ln\left(\frac{[[o.A]]}{9}\right)}{[[o.k]]} \approx [[o.x1]]$$
+
+      **2. Obere Grenze ($p = 2$):** $x_2 = \frac{\ln\left(\frac{[[o.A]]}{2}\right)}{[[o.k]]} \approx [[o.x2]]$.
+
+      **Mit GeoGebra:** `p(x) = [[dot(val(o.A))]] exp(-[[dot(val(o.k))]] x)`, dann `Schneide(p, y = 9)` und `Schneide(p, y = 2)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Grenzen vertauschen; $p(2)$ und $p(9)$ berechnen (Druck und Breite verwechselt).
+  b2:
+    hints:
+      - |-
+        $p([[o.u2]]) - p([[o.u1]])$ ist eine Differenz zweier Druckwerte.
+      - |-
+        Einheit: bar (nicht Prozent).
+      - |-
+        Negatives Vorzeichen: der Druck sinkt.
+    solution: |-
+      **Deutung:** Die Differenz $[[o.dp]]$ bar ist die absolute Änderung des empfohlenen Drucks, wenn die Reifenbreite von [[o.u1]] mm auf [[o.u2]] mm steigt. Sie beträgt $[[o.dp]]$ bar, der Druck sinkt also.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Als relative Änderung (Prozent) oder als Änderung pro mm deuten.

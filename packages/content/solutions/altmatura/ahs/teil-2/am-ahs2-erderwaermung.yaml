@@ -1,0 +1,38 @@
+id: am-ahs2-erderwaermung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Extremstelle: $T'(t) = 0$.
+      - |-
+        $T'(t) = [[o.a]] \cdot [[o.r]] \cdot e^{[[o.r]] t} - [[o.c]] = [[o.ar]] \cdot e^{[[o.r]] t} - [[o.c]]$.
+      - |-
+        $e^{[[o.r]] t} = \frac{[[o.c]]}{[[o.ar]]}$, dann logarithmieren.
+    solution: |-
+      **1. Ableitung:** $T'(t) = [[o.ar]] \cdot e^{[[o.r]] t} - [[o.c]]$.
+
+      **2. Nullsetzen:**
+
+      $$e^{[[o.r]] t} = \frac{[[o.c]]}{[[o.ar]]} \quad\Rightarrow\quad t_0 = \frac{\ln\left(\frac{[[o.c]]}{[[o.ar]]}\right)}{[[o.r]]} \approx [[o.t0]]$$
+
+      **Mit GeoGebra:** `T(t) = [[dot(val(o.a))]] exp([[dot(val(o.r))]] t) - [[dot(val(o.c))]] t + 11.1` und `Extremum(T, 0, 300)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die innere Ableitung $[[o.r]]$ vergessen ($\Rightarrow$ falscher Zähler im Logarithmus).
+  a2:
+    hints:
+      - |-
+        „Immer schneller steigen“ bedeutet: $T' > 0$ und $T'$ wächst.
+      - |-
+        $T''(t) = [[o.ar2]] \cdot e^{[[o.r]] t}$ – welches Vorzeichen?
+      - |-
+        $T'(t_0) = 0$ und $T'$ steigt ⇒ für $t > t_0$ ist $T' > 0$.
+    solution: |-
+      **1. Zweite Ableitung:** $T''(t) = [[o.ar2]] \cdot e^{[[o.r]] t} > 0$ für alle $t$ ⇒ $T'$ ist streng monoton steigend.
+
+      **2. Folgerung:** Wegen $T'(t_0) = 0$ ist $T'(t) > 0$ für $t > t_0$, und $T'$ wird immer größer ⇒ $T$ steigt immer schneller ($t_0$ ist ein Minimum).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $t_0$ als Maximum deuten; behaupten, $T$ sei überall steigend.

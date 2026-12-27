@@ -1,0 +1,76 @@
+id: am-ahs2-epidemie-lineares-exponentielles-modell
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Differenz „neu − alt“ ist eine absolute Änderung.
+      - |-
+        Wird diese Differenz durch den Ausgangswert geteilt, entsteht eine relative Änderung.
+      - |-
+        Beide Werte beziehen sich auf den Zeitraum Tag 0 bis Tag 7.
+    solution: |-
+      **1. $[[o.N1]] - [[o.N0]]$:** absolute Zunahme der Erkrankten in der ersten Woche.
+
+      **2. $\frac{[[o.N1]] - [[o.N0]]}{[[o.N0]]}$:** relative Zunahme in der ersten Woche (Anteil bezogen auf Tag 0).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Reihenfolge absolut/relativ vertauschen; die Werte auf einen Tag statt auf eine Woche beziehen.
+  a2:
+    hints:
+      - |-
+        Linear: In der zweiten Woche kommt gleich viel dazu wie in der ersten.
+      - |-
+        Exponentiell: In der zweiten Woche wird mit demselben Faktor $\frac{[[o.N1]]}{[[o.N0]]}$ multipliziert.
+      - |-
+        Vergleichen Sie beide Vorhersagen mit dem tatsächlichen Wert [[o.N2]].
+    solution: |-
+      **1. Lineares Modell:** $[[o.N1]] + ([[o.N1]] - [[o.N0]]) = [[o.lin]]$.
+
+      **2. Exponentielles Modell:** $[[o.N1]] \cdot \frac{[[o.N1]]}{[[o.N0]]} \approx [[o.exp]]$.
+
+      **3. Vergleich:** tatsächlicher Wert [[o.N2]] – die exponentielle Vorhersage liegt näher.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Für das exponentielle Modell die relative Zunahme addieren statt mit dem Faktor zu multiplizieren.
+  b1:
+    hints:
+      - |-
+        $a = f(0) = [[o.N0]]$.
+      - |-
+        $f(14) = [[o.N2]]$: $[[o.N0]] \cdot b^{14} = [[o.N2]]$.
+      - |-
+        $b = \left(\frac{[[o.N2]]}{[[o.N0]]}\right)^{\frac{1}{14}}$.
+    solution: |-
+      **1. Anfangswert:** $a = [[o.N0]]$.
+
+      **2. Wachstumsfaktor:**
+
+      $$b^{14} = \frac{[[o.N2]]}{[[o.N0]]} \quad\Rightarrow\quad b = \sqrt[14]{\frac{[[o.N2]]}{[[o.N0]]}} \approx [[o.b]]$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch 14 teilen statt die 14. Wurzel zu ziehen; $t = 2$ (Wochen) statt 14 (Tage) verwenden.
+  b2:
+    hints:
+      - |-
+        Gesucht: $[[o.N0]] \cdot [[o.b]]^t = [[o.Xm]]$.
+      - |-
+        Durch $[[o.N0]]$ dividieren und logarithmieren.
+      - |-
+        „Überschreitet“: das Ergebnis auf den nächsten ganzen Tag aufrunden.
+    solution: |-
+      **1. Gleichung:** $[[o.N0]] \cdot [[o.b]]^t = [[o.Xm]]$.
+
+      **2. Logarithmieren:**
+
+      $$t = \frac{\ln\left(\frac{[[o.Xm]]}{[[o.N0]]}\right)}{\ln([[o.b]])} \approx [[o.t]]$$
+
+      **3. Aufrunden:** Am [[o.td]]. Tag wird [[o.X]] überschritten.
+
+      **Mit GeoGebra:** `Löse([[o.N0]] * [[dot(val(o.b))]]^t = [[o.Xm]], t)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Abrunden; $\ln$ von Zähler und Nenner falsch zuordnen.
