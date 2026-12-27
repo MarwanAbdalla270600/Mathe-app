@@ -1,0 +1,54 @@
+id: am-ahs2-garten
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f(0) = a \cdot 0 + b = b$.
+      - |-
+        $f(3) = 9a + b = [[o.y1]]$.
+      - |-
+        $a = \frac{[[o.y1]] - [[o.y0]]}{9}$ – Vorzeichen und Größe prüfen.
+    solution: |-
+      **1. $b$:** $b = f(0) = [[o.y0]] > 0$.
+
+      **2. $a$:** $9a + [[o.y0]] = [[o.y1]]$ ⇒ $a = \frac{[[o.y1]] - [[o.y0]]}{9} \approx [[o.av]]$.
+
+      **Ergebnis:** (1) [[o.a1g1a]], (2) [[o.a1g2a]]
+
+      **Typische Fehler:** Durch 3 statt durch $3^2 = 9$ teilen.
+  a2:
+    hints:
+      - |-
+        Flächeninhalt des Beets: $\int_{-3}^{3} f(x)\,\mathrm{d}x$.
+      - |-
+        Flächeninhalt des Rechtecks: $6 \cdot c$.
+      - |-
+        Gleichsetzen und nach $c$ auflösen.
+    solution: |-
+      **Flächengleichheit:**
+
+      $$6c = \int_{-3}^{3} f(x)\,\mathrm{d}x \quad\Rightarrow\quad c = \frac{1}{6} \int_{-3}^{3} f(x)\,\mathrm{d}x$$
+
+      $c$ ist also der Mittelwert von $f$ auf $[-3; 3]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Nur von 0 bis 3 integrieren (halbe Fläche).
+  b1:
+    hints:
+      - |-
+        Was passiert mit $e^{-[[o.k]] t}$ für $t \to \infty$?
+      - |-
+        Der Nenner geht gegen $1 + 7 \cdot 0 = 1$.
+      - |-
+        $G = [[o.S]] - [[o.d]]$.
+    solution: |-
+      **Grenzwert:** $e^{-[[o.k]] t} \to 0$ ⇒
+
+      $$G = \frac{[[o.S]]}{1 + 0} - [[o.d]] = [[o.G]] \text{ m}$$
+
+      **Mit GeoGebra:** `Grenzwert([[o.S]] / (1 + 7 exp(-[[dot(val(o.k))]] t)) - [[o.d]], t, ∞)` oder den Graphen für große $t$ betrachten.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Verschiebung $-[[o.d]]$ vergessen ($G = [[o.S]]$).

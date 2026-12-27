@@ -1,0 +1,86 @@
+id: am-ahs2-fuellen-eines-gefaesses
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lineare Funktion $a(h) = k h + d$ mit zwei bekannten Punkten.
+      - |-
+        $a(0) = [[o.L0]]$ (Boden), $a([[o.H]]) = [[o.L1]]$ (Rand).
+      - |-
+        $k = \frac{[[o.L1]] - [[o.L0]]}{[[o.H]]}$.
+    solution: |-
+      **1. Achsenabschnitt:** $d = a(0) = [[o.L0]]$.
+
+      **2. Steigung:** $k = \frac{[[o.L1]] - [[o.L0]]}{[[o.H]]} = [[o.k]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Randwert $[[o.L1]]$ als Achsenabschnitt nehmen.
+  a2:
+    hints:
+      - |-
+        $[[o.W]] \cdot a(h)$ ist die Querschnittsfläche in der Höhe $h$.
+      - |-
+        Integriert man eine Querschnittsfläche über die Höhe, erhält man ein Volumen.
+      - |-
+        Die Grenzen $0$ bis $[[o.x]]$ geben an, bis wohin gefüllt ist.
+    solution: |-
+      **Deutung:** $[[o.W]] \cdot a(h)$ ist die Querschnittsfläche (cm²); $\int_0^{[[o.x]]}$ summiert diese Scheiben von Boden bis $[[o.x]]$ cm ⇒ Volumen (cm³ = ml) bei Füllhöhe $[[o.x]]$ cm.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Als Querschnittsfläche in der Höhe $[[o.x]]$ deuten.
+  b1:
+    hints:
+      - |-
+        Gesamtvolumen: $V = [[o.W]] \cdot \int_0^{[[o.H]]} a(h)\,\mathrm{d}h$.
+      - |-
+        Konstante Zuflussrate $[[o.r]]$ ml/s.
+      - |-
+        Zeit = Volumen : Rate.
+    solution: |-
+      **1. Volumen:**
+
+      $$V = [[o.W]] \cdot \int_0^{[[o.H]]} ([[o.k]] h + [[o.L0]])\,\mathrm{d}h = [[o.Vt]] \text{ ml}$$
+
+      **2. Füllzeit:** $\frac{[[o.Vt]]}{[[o.r]]} \approx [[o.tf]]$ s.
+
+      **Mit GeoGebra:** `[[o.W]] * Integral([[dot(val(o.k))]] h + [[o.L0]], 0, [[o.H]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Volumen mit der mittleren Länge falsch berechnen; mit der Rate multiplizieren statt dividieren.
+  c1:
+    hints:
+      - |-
+        Volumen bis zur Höhe $x$: $\int_0^x A(h)\,\mathrm{d}h$.
+      - |-
+        $\int_0^x ([[o.A1]] h + [[o.A0]])\,\mathrm{d}h = [[o.A12]] x^2 + [[o.A0]] x$.
+      - |-
+        Quadratische Gleichung $= [[o.Vq]]$ lösen, positive Lösung.
+    solution: |-
+      **1. Gleichung:**
+
+      $$[[o.A12]] x^2 + [[o.A0]] x = [[o.Vq]]$$
+
+      **2. Lösen** (Lösungsformel): positive Lösung $x \approx [[o.xh]]$ cm.
+
+      **Mit GeoGebra:** `Löse(Integral([[o.A1]] h + [[o.A0]], h, 0, x) = [[o.Vq]], x)` im CAS.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $A(x) = [[o.Vq]]$ lösen (Fläche statt Volumen).
+  c2:
+    hints:
+      - |-
+        $A(h) = [[o.A1]] h + [[o.A0]]$ ist linear.
+      - |-
+        Die Steigung gibt die Änderung von $A$ pro Einheit von $h$ an.
+      - |-
+        Einheiten: cm² pro cm.
+    solution: |-
+      **Deutung:** $[[o.A1]]$ ist die Steigung: Pro Zentimeter Höhe nimmt die Querschnittsfläche um $[[o.A1]]$ cm² zu.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Als Querschnittsfläche am Boden deuten (das ist $[[o.A0]]$).

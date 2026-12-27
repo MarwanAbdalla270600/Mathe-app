@@ -1,0 +1,70 @@
+id: am-ahs2-gambia-bevoelkerungsentwicklung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wachstumsrate [[o.r]] % ⇒ Faktor $[[o.q]]$ pro Jahr.
+      - |-
+        $[[o.Pm]] \cdot [[o.q]]^t = [[o.Zm]]$.
+      - |-
+        Durch $[[o.Pm]]$ dividieren, logarithmieren.
+    solution: |-
+      **1. Ansatz:** $[[o.Pm]] \cdot [[o.q]]^t = [[o.Zm]]$.
+
+      **2. Logarithmieren:**
+
+      $$t = \frac{\ln\left(\frac{[[o.Zm]]}{[[o.Pm]]}\right)}{\ln([[o.q]])} \approx [[o.t]]$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.Pm))]] * [[dot(val(o.q))]]^t = [[dot(val(o.Zm))]], t)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Linear rechnen (jedes Jahr denselben Zuwachs von [[o.r]] % der Bevölkerung 2010 addieren).
+  a2:
+    hints:
+      - |-
+        Eine Exponentialfunktion hat einen konstanten Wachstumsfaktor.
+      - |-
+        Konstanter Faktor ⇔ konstante prozentuelle Wachstumsrate.
+      - |-
+        Suchen Sie Jahre, in denen die Rate (in %) kaum schwankt.
+    solution: |-
+      **Begründung:** Exponentielles Wachstum bedeutet gleiche relative Zunahme pro Jahr. Eine Exponentialfunktion passt daher am besten dort, wo die jährliche Wachstumsrate annähernd konstant ist.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Einen Zeitraum mit konstanter Bevölkerungszahl wählen (das wäre Wachstumsrate 0).
+  b1:
+    hints:
+      - |-
+        Bevölkerungsdichte = Einwohner/innen : Fläche.
+      - |-
+        Gambia: $\frac{[[o.Pm]] \cdot 10^6}{11\,000}$ EW/km².
+      - |-
+        Relativer Vergleich mit 100 EW/km².
+    solution: |-
+      **1. Dichte Gambia:** $\frac{[[o.Pm]] \cdot 10^6}{11\,000} \approx [[o.d]]$ EW/km².
+
+      **2. Vergleich:** $\frac{[[o.d]] - 100}{100} \approx [[o.pc]]\,\%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch die Dichte Gambias statt durch die Österreichs dividieren.
+  b2:
+    hints:
+      - |-
+        [[o.Y]] entspricht $t = [[o.tY]]$.
+      - |-
+        $N([[o.tY]]) = [[o.n0]] \cdot e^{[[o.k]] \cdot [[o.tY]]}$ Mio.
+      - |-
+        Dichte: $N \cdot 10^6 : 11\,000$.
+    solution: |-
+      **1. Bevölkerung [[o.Y]]:** $N([[o.tY]]) = [[o.n0]] \cdot e^{[[o.k]] \cdot [[o.tY]]}$ Mio.
+
+      **2. Dichte:**
+
+      $$\frac{N([[o.tY]]) \cdot 10^6}{11\,000} \approx [[o.dY]] \text{ EW/km}^2$$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $t = [[o.Y]]$ einsetzen; Millionen nicht umrechnen.
