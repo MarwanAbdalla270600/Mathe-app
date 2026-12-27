@@ -616,11 +616,17 @@ export class FunctionPlot {
   /** Griffe mit Beschriftung je nach Modus */
   protected readonly handleView = computed(() => {
     const mode = this.mode();
-    const names = mode === 'line' ? ['P', 'Q'] : mode === 'interval' ? ['a', 'b'] : [];
+    // Buchstaben, die schon gegebene Punkte tragen (z. B. P im Einheitskreis), nicht doppelt vergeben
+    const taken = new Set(this.points().map((p) => p.label));
+    const free = [...'PQRSTUVW'].filter((c) => !taken.has(c));
+    const names = mode === 'line' ? free.slice(0, 2) : mode === 'interval' ? ['a', 'b'] : [];
+    const single = free[0] ?? 'P';
     return this.handles().map((h, i) => ({
       ...h,
       label:
-        h.label ?? names[i] ?? (this.anchor() ? '' : this.handles().length > 1 ? `P${i + 1}` : 'P'),
+        h.label ??
+        names[i] ??
+        (this.anchor() ? '' : this.handles().length > 1 ? `${single}${i + 1}` : single),
     }));
   });
 

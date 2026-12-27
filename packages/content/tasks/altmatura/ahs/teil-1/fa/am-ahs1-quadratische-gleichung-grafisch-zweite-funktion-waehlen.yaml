@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../../../schema/task.schema.json
+# grafik: altmatura/g05.py (alte Generatoren überschreiben diese Datei nicht)
 id: am-ahs1-quadratische-gleichung-grafisch-zweite-funktion-waehlen
-version: 1
+version: 2
 status: review
 title: 'Grafisches Lösen einer quadratischen Gleichung'
 format: AHS_TYP_1
@@ -18,370 +19,490 @@ tags:
   - quadratische gleichung
   - grafisches lösen
   - funktionen
-topics:
-  - Funktionen allgemein
+  - zeichnen
+  - grafik
 parameters:
   o:
     pick:
       - {
-          'eq': "x^2 + 5 \\cdot x - 3",
-          'f': 'x^2',
-          'g': "-5 \\cdot x + 3",
-          'a1A': "$g(x) = -5 \\cdot x + 3$",
-          'a1B': "$g(x) = 3 \\cdot x - 5$",
-          'a1C': "$g(x) = -5 \\cdot x - 3$",
-          'a1D': "$g(x) = 5 \\cdot x + 3$",
-        }
-      - {
-          'eq': "x^2 + 4 \\cdot x + 2",
-          'f': 'x^2',
-          'g': "-4 \\cdot x - 2",
-          'a1A': "$g(x) = -4 \\cdot x - 2$",
-          'a1B': "$g(x) = 4 \\cdot x + 2$",
-          'a1C': "$g(x) = -2 \\cdot x - 4$",
-          'a1D': "$g(x) = -4 \\cdot x + 2$",
-        }
-      - {
-          'eq': 'x^2 - x + 4',
-          'f': 'x^2 - x',
-          'g': '-4',
-          'a1A': '$g(x) = -4$',
-          'a1B': '$g(x) = -x + 4$',
-          'a1C': '$g(x) = x - 4$',
-          'a1D': '$g(x) = 4$',
-        }
-      - {
-          'eq': 'x^2 + x + 4',
-          'f': 'x^2 + x',
-          'g': '-4',
-          'a1A': '$g(x) = -4$',
-          'a1B': '$g(x) = -x - 4$',
-          'a1C': '$g(x) = 4$',
-          'a1D': '$g(x) = x + 4$',
-        }
-      - {
-          'eq': "x^2 + 5 \\cdot x - 2",
-          'f': 'x^2',
-          'g': "-5 \\cdot x + 2",
-          'a1A': "$g(x) = -5 \\cdot x + 2$",
-          'a1B': "$g(x) = -5 \\cdot x - 2$",
-          'a1C': "$g(x) = 2 \\cdot x - 5$",
-          'a1D': "$g(x) = 5 \\cdot x + 2$",
-        }
-      - {
-          'eq': "x^2 - 2 \\cdot x - 8",
-          'f': "x^2 - 2 \\cdot x",
-          'g': '8',
-          'a1A': '$g(x) = 8$',
-          'a1B': '$g(x) = -8$',
-          'a1C': "$g(x) = -2 \\cdot x - 8$",
-          'a1D': "$g(x) = 2 \\cdot x + 8$",
-        }
-      - {
-          'eq': "x^2 - 4 \\cdot x - 5",
+          'eq': 'x^2 + 5x - 5',
           'f': 'x - 5',
-          'g': "4 \\cdot x",
-          'a1A': "$g(x) = 4 \\cdot x$",
-          'a1B': "$g(x) = 5 \\cdot x$",
-          'a1C': "$g(x) = -4 \\cdot x - 5$",
-          'a1D': "$g(x) = -4 \\cdot x$",
+          'fd': 'x - 5',
+          'fe': "1 \\cdot x^2 + (-5)",
+          'g': '-5x',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 10,
+          'a1x2': 1,
+          'a1y2': -5,
         }
       - {
-          'eq': "x^2 + 2 \\cdot x - 6",
-          'f': "x^2 + 2 \\cdot x",
+          'eq': 'x^2 + 5x + 1',
+          'f': 'x + 1',
+          'fd': 'x + 1',
+          'fe': "1 \\cdot x^2 + 1",
+          'g': '-5x',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 10,
+          'a1x2': 1,
+          'a1y2': -5,
+        }
+      - {
+          'eq': 'x^2 + 2x - 6',
+          'f': 'x^2 + 2x',
+          'fd': 'x² + 2x',
+          'fe': "1 \\cdot x^2 + 2 \\cdot x",
           'g': '6',
-          'a1A': '$g(x) = 6$',
-          'a1B': '$g(x) = x + 6$',
-          'a1C': "$g(x) = 2 \\cdot x - 6$",
-          'a1D': "$g(x) = -2 \\cdot x + 6$",
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 6,
+          'a1x2': 5,
+          'a1y2': 6,
         }
       - {
-          'eq': "x^2 + 4 \\cdot x + 2",
-          'f': "x^2 + 4 \\cdot x",
+          'eq': 'x^2 + 3x + 2',
+          'f': 'x^2 + 3x',
+          'fd': 'x² + 3x',
+          'fe': "1 \\cdot x^2 + 3 \\cdot x",
           'g': '-2',
-          'a1A': '$g(x) = -2$',
-          'a1B': '$g(x) = x - 2$',
-          'a1C': "$g(x) = -4 \\cdot x - 2$",
-          'a1D': "$g(x) = 4 \\cdot x + 2$",
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -2,
+          'a1x2': 5,
+          'a1y2': -2,
         }
       - {
-          'eq': "x^2 - 2 \\cdot x - 2",
-          'f': 'x - 2',
-          'g': "2 \\cdot x",
-          'a1A': "$g(x) = 2 \\cdot x$",
-          'a1B': "$g(x) = 2 \\cdot x + 2$",
-          'a1C': "$g(x) = -2 \\cdot x - 2$",
-          'a1D': "$g(x) = -2 \\cdot x$",
-        }
-      - {
-          'eq': "x^2 - 3 \\cdot x + 2",
+          'eq': 'x^2 - x - 2',
           'f': 'x^2',
-          'g': "3 \\cdot x - 2",
-          'a1A': "$g(x) = 3 \\cdot x - 2$",
-          'a1B': "$g(x) = -3 \\cdot x - 2$",
-          'a1C': "$g(x) = 3 \\cdot x + 2$",
-          'a1D': "$g(x) = -3 \\cdot x + 2$",
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': 'x + 2',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -3,
+          'a1x2': 5,
+          'a1y2': 7,
         }
       - {
-          'eq': "x^2 + 2 \\cdot x - 2",
-          'f': "x^2 + 2 \\cdot x",
-          'g': '2',
-          'a1A': '$g(x) = 2$',
-          'a1B': '$g(x) = -2$',
-          'a1C': "$g(x) = -2 \\cdot x + 2$",
-          'a1D': '$g(x) = x + 2$',
-        }
-      - {
-          'eq': "x^2 - 2 \\cdot x + 2",
-          'f': "x^2 - 2 \\cdot x",
-          'g': '-2',
-          'a1A': '$g(x) = -2$',
-          'a1B': "$g(x) = 2 \\cdot x - 2$",
-          'a1C': '$g(x) = 2$',
-          'a1D': '$g(x) = x - 2$',
-        }
-      - {
-          'eq': "x^2 + 3 \\cdot x - 5",
-          'f': 'x - 5',
-          'g': "-3 \\cdot x",
-          'a1A': "$g(x) = -3 \\cdot x$",
-          'a1B': "$g(x) = -3 \\cdot x + 5$",
-          'a1C': "$g(x) = 3 \\cdot x$",
-          'a1D': "$g(x) = 5 \\cdot x$",
-        }
-      - {
-          'eq': 'x^2 + x - 5',
-          'f': 'x^2',
-          'g': '-x + 5',
-          'a1A': '$g(x) = -x + 5$',
-          'a1B': '$g(x) = x + 5$',
-          'a1C': '$g(x) = x - 5$',
-          'a1D': '$g(x) = -x - 5$',
-        }
-      - {
-          'eq': "x^2 + 5 \\cdot x + 2",
-          'f': 'x + 2',
-          'g': "-5 \\cdot x",
-          'a1A': "$g(x) = -5 \\cdot x$",
-          'a1B': "$g(x) = -5 \\cdot x - 2$",
-          'a1C': "$g(x) = 5 \\cdot x + 2$",
-          'a1D': "$g(x) = -2 \\cdot x$",
-        }
-      - {
-          'eq': "x^2 + 3 \\cdot x - 8",
-          'f': "x^2 + 3 \\cdot x",
-          'g': '8',
-          'a1A': '$g(x) = 8$',
-          'a1B': "$g(x) = -3 \\cdot x + 8$",
-          'a1C': "$g(x) = 3 \\cdot x - 8$",
-          'a1D': '$g(x) = x + 8$',
-        }
-      - {
-          'eq': "x^2 + 3 \\cdot x - 3",
-          'f': 'x - 3',
-          'g': "-3 \\cdot x",
-          'a1A': "$g(x) = -3 \\cdot x$",
-          'a1B': "$g(x) = 3 \\cdot x$",
-          'a1C': "$g(x) = -3 \\cdot x + 3$",
-          'a1D': "$g(x) = 3 \\cdot x - 3$",
-        }
-      - {
-          'eq': "x^2 + 4 \\cdot x + 1",
-          'f': 'x^2',
-          'g': "-4 \\cdot x - 1",
-          'a1A': "$g(x) = -4 \\cdot x - 1$",
-          'a1B': "$g(x) = 4 \\cdot x + 1$",
-          'a1C': '$g(x) = -x - 4$',
-          'a1D': "$g(x) = -4 \\cdot x + 1$",
-        }
-      - {
-          'eq': 'x^2 + x + 1',
-          'f': 'x^2 + x',
-          'g': '-1',
-          'a1A': '$g(x) = -1$',
-          'a1B': '$g(x) = -x - 1$',
-          'a1C': '$g(x) = x - 1$',
-          'a1D': '$g(x) = 1$',
-        }
-      - {
-          'eq': "x^2 + 2 \\cdot x - 2",
-          'f': 'x^2',
-          'g': "-2 \\cdot x + 2",
-          'a1A': "$g(x) = -2 \\cdot x + 2$",
-          'a1B': "$g(x) = -2 \\cdot x - 2$",
-          'a1C': "$g(x) = 2 \\cdot x - 2$",
-          'a1D': "$g(x) = 2 \\cdot x + 2$",
-        }
-      - {
-          'eq': "x^2 + 3 \\cdot x + 4",
-          'f': "x^2 + 3 \\cdot x",
-          'g': '-4',
-          'a1A': '$g(x) = -4$',
-          'a1B': "$g(x) = -3 \\cdot x - 4$",
-          'a1C': '$g(x) = 4$',
-          'a1D': "$g(x) = 3 \\cdot x + 4$",
-        }
-      - {
-          'eq': "x^2 + 3 \\cdot x + 2",
-          'f': 'x + 2',
-          'g': "-3 \\cdot x",
-          'a1A': "$g(x) = -3 \\cdot x$",
-          'a1B': "$g(x) = -3 \\cdot x - 2$",
-          'a1C': "$g(x) = 3 \\cdot x + 2$",
-          'a1D': "$g(x) = 3 \\cdot x$",
-        }
-      - {
-          'eq': "x^2 + 5 \\cdot x - 6",
+          'eq': 'x^2 + 4x - 6',
           'f': 'x - 6',
-          'g': "-5 \\cdot x",
-          'a1A': "$g(x) = -5 \\cdot x$",
-          'a1B': "$g(x) = 5 \\cdot x - 6$",
-          'a1C': "$g(x) = 6 \\cdot x$",
-          'a1D': "$g(x) = -5 \\cdot x + 6$",
+          'fd': 'x - 6',
+          'fe': "1 \\cdot x^2 + (-6)",
+          'g': '-4x',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 8,
+          'a1x2': 1,
+          'a1y2': -4,
         }
       - {
-          'eq': "x^2 - 3 \\cdot x - 6",
+          'eq': 'x^2 - 3x + 2',
           'f': 'x^2',
-          'g': "3 \\cdot x + 6",
-          'a1A': "$g(x) = 3 \\cdot x + 6$",
-          'a1B': "$g(x) = -3 \\cdot x - 6$",
-          'a1C': "$g(x) = 6 \\cdot x + 3$",
-          'a1D': "$g(x) = 3 \\cdot x - 6$",
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '3x - 2',
+          'ym': 12,
+          'a1x1': -1,
+          'a1y1': -5,
+          'a1x2': 4,
+          'a1y2': 10,
         }
       - {
-          'eq': "x^2 + 4 \\cdot x - 2",
-          'f': "x^2 + 4 \\cdot x",
-          'g': '2',
-          'a1A': '$g(x) = 2$',
-          'a1B': "$g(x) = -4 \\cdot x + 2$",
-          'a1C': '$g(x) = x + 2$',
-          'a1D': "$g(x) = 4 \\cdot x - 2$",
-        }
-      - {
-          'eq': 'x^2 - x - 6',
-          'f': 'x^2',
-          'g': 'x + 6',
-          'a1A': '$g(x) = x + 6$',
-          'a1B': '$g(x) = -x - 6$',
-          'a1C': "$g(x) = 6 \\cdot x + 1$",
-          'a1D': '$g(x) = x - 6$',
-        }
-      - {
-          'eq': "x^2 + 3 \\cdot x - 8",
+          'eq': 'x^2 - 3x - 8',
           'f': 'x - 8',
-          'g': "-3 \\cdot x",
-          'a1A': "$g(x) = -3 \\cdot x$",
-          'a1B': "$g(x) = 8 \\cdot x$",
-          'a1C': "$g(x) = 3 \\cdot x$",
-          'a1D': "$g(x) = -3 \\cdot x + 8$",
-        }
-      - {
-          'eq': "x^2 + 2 \\cdot x - 6",
-          'f': 'x - 6',
-          'g': "-2 \\cdot x",
-          'a1A': "$g(x) = -2 \\cdot x$",
-          'a1B': "$g(x) = 2 \\cdot x$",
-          'a1C': "$g(x) = 6 \\cdot x$",
-          'a1D': "$g(x) = 2 \\cdot x - 6$",
-        }
-      - {
-          'eq': "x^2 + 2 \\cdot x - 8",
-          'f': 'x^2',
-          'g': "-2 \\cdot x + 8",
-          'a1A': "$g(x) = -2 \\cdot x + 8$",
-          'a1B': "$g(x) = 2 \\cdot x + 8$",
-          'a1C': "$g(x) = 8 \\cdot x - 2$",
-          'a1D': "$g(x) = -2 \\cdot x - 8$",
-        }
-      - {
-          'eq': 'x^2 + x - 2',
-          'f': 'x^2',
-          'g': '-x + 2',
-          'a1A': '$g(x) = -x + 2$',
-          'a1B': '$g(x) = -x - 2$',
-          'a1C': '$g(x) = x + 2$',
-          'a1D': "$g(x) = 2 \\cdot x - 1$",
-        }
-      - {
-          'eq': "x^2 + 5 \\cdot x + 1",
-          'f': "x^2 + 5 \\cdot x",
-          'g': '-1',
-          'a1A': '$g(x) = -1$',
-          'a1B': "$g(x) = -5 \\cdot x - 1$",
-          'a1C': "$g(x) = 5 \\cdot x + 1$",
-          'a1D': '$g(x) = x - 1$',
+          'fd': 'x - 8',
+          'fe': "1 \\cdot x^2 + (-8)",
+          'g': '3x',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': -6,
+          'a1x2': 3,
+          'a1y2': 9,
         }
       - {
           'eq': 'x^2 - x - 2',
           'f': 'x - 2',
+          'fd': 'x - 2',
+          'fe': "1 \\cdot x^2 + (-2)",
           'g': 'x',
-          'a1A': '$g(x) = x$',
-          'a1B': '$g(x) = -x$',
-          'a1C': '$g(x) = x + 2$',
-          'a1D': '$g(x) = -x - 2$',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -5,
+          'a1x2': 5,
+          'a1y2': 5,
         }
       - {
-          'eq': "x^2 - 2 \\cdot x - 3",
-          'f': "x^2 - 2 \\cdot x",
-          'g': '3',
-          'a1A': '$g(x) = 3$',
-          'a1B': "$g(x) = 2 \\cdot x + 3$",
-          'a1C': "$g(x) = -2 \\cdot x - 3$",
-          'a1D': '$g(x) = -3$',
-        }
-      - {
-          'eq': "x^2 + 4 \\cdot x - 5",
-          'f': 'x - 5',
-          'g': "-4 \\cdot x",
-          'a1A': "$g(x) = -4 \\cdot x$",
-          'a1B': "$g(x) = 4 \\cdot x - 5$",
-          'a1C': "$g(x) = 5 \\cdot x$",
-          'a1D': "$g(x) = 4 \\cdot x$",
-        }
-      - {
-          'eq': "x^2 + 4 \\cdot x - 6",
+          'eq': 'x^2 + 4x - 5',
           'f': 'x^2',
-          'g': "-4 \\cdot x + 6",
-          'a1A': "$g(x) = -4 \\cdot x + 6$",
-          'a1B': "$g(x) = 4 \\cdot x - 6$",
-          'a1C': "$g(x) = -4 \\cdot x - 6$",
-          'a1D': "$g(x) = 6 \\cdot x - 4$",
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '-4x + 5',
+          'ym': 12,
+          'a1x1': -1,
+          'a1y1': 9,
+          'a1x2': 3,
+          'a1y2': -7,
         }
       - {
-          'eq': "x^2 + 5 \\cdot x - 8",
-          'f': "x^2 + 5 \\cdot x",
-          'g': '8',
-          'a1A': '$g(x) = 8$',
-          'a1B': '$g(x) = -8$',
-          'a1C': "$g(x) = -5 \\cdot x + 8$",
-          'a1D': '$g(x) = x + 8$',
+          'eq': 'x^2 + 4x - 8',
+          'f': 'x - 8',
+          'fd': 'x - 8',
+          'fe': "1 \\cdot x^2 + (-8)",
+          'g': '-4x',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 8,
+          'a1x2': 1,
+          'a1y2': -4,
         }
       - {
-          'eq': 'x^2 - x + 1',
+          'eq': 'x^2 + 3x + 4',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '-3x - 4',
+          'ym': 12,
+          'a1x1': -4,
+          'a1y1': 8,
+          'a1x2': 1,
+          'a1y2': -7,
+        }
+      - {
+          'eq': 'x^2 - x - 6',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': 'x + 6',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 1,
+          'a1x2': 4,
+          'a1y2': 10,
+        }
+      - {
+          'eq': 'x^2 + 4x + 1',
           'f': 'x + 1',
+          'fd': 'x + 1',
+          'fe': "1 \\cdot x^2 + 1",
+          'g': '-4x',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 8,
+          'a1x2': 1,
+          'a1y2': -4,
+        }
+      - {
+          'eq': 'x^2 - 3x - 6',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '3x + 6',
+          'ym': 12,
+          'a1x1': -4,
+          'a1y1': -6,
+          'a1x2': 1,
+          'a1y2': 9,
+        }
+      - {
+          'eq': 'x^2 - 2x + 1',
+          'f': 'x + 1',
+          'fd': 'x + 1',
+          'fe': "1 \\cdot x^2 + 1",
+          'g': '2x',
+          'ym': 12,
+          'a1x1': -3,
+          'a1y1': -6,
+          'a1x2': 5,
+          'a1y2': 10,
+        }
+      - {
+          'eq': 'x^2 + 3x - 3',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '-3x + 3',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 9,
+          'a1x2': 3,
+          'a1y2': -6,
+        }
+      - {
+          'eq': 'x^2 - x - 8',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': 'x + 8',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 3,
+          'a1x2': 2,
+          'a1y2': 10,
+        }
+      - {
+          'eq': 'x^2 - 3x + 1',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '3x - 1',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': -7,
+          'a1x2': 3,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 - 3x - 8',
+          'f': 'x^2 - 3x',
+          'fd': 'x² - 3x',
+          'fe': "1 \\cdot x^2 + (-3) \\cdot x",
+          'g': '8',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 8,
+          'a1x2': 5,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 + x - 6',
+          'f': 'x^2 + x',
+          'fd': 'x² + x',
+          'fe': "1 \\cdot x^2 + 1 \\cdot x",
+          'g': '6',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 6,
+          'a1x2': 5,
+          'a1y2': 6,
+        }
+      - {
+          'eq': 'x^2 + 3x - 2',
+          'f': 'x - 2',
+          'fd': 'x - 2',
+          'fe': "1 \\cdot x^2 + (-2)",
+          'g': '-3x',
+          'ym': 12,
+          'a1x1': -3,
+          'a1y1': 9,
+          'a1x2': 2,
+          'a1y2': -6,
+        }
+      - {
+          'eq': 'x^2 - 4x - 6',
+          'f': 'x^2 - 4x',
+          'fd': 'x² - 4x',
+          'fe': "1 \\cdot x^2 + (-4) \\cdot x",
+          'g': '6',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 6,
+          'a1x2': 5,
+          'a1y2': 6,
+        }
+      - {
+          'eq': 'x^2 - 2x - 3',
+          'f': 'x^2 - 2x',
+          'fd': 'x² - 2x',
+          'fe': "1 \\cdot x^2 + (-2) \\cdot x",
+          'g': '3',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 3,
+          'a1x2': 5,
+          'a1y2': 3,
+        }
+      - {
+          'eq': 'x^2 + 2x - 2',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '-2x + 2',
+          'ym': 12,
+          'a1x1': -4,
+          'a1y1': 10,
+          'a1x2': 4,
+          'a1y2': -6,
+        }
+      - {
+          'eq': 'x^2 - 2x - 8',
+          'f': 'x - 8',
+          'fd': 'x - 8',
+          'fe': "1 \\cdot x^2 + (-8)",
+          'g': '2x',
+          'ym': 12,
+          'a1x1': -3,
+          'a1y1': -6,
+          'a1x2': 5,
+          'a1y2': 10,
+        }
+      - {
+          'eq': 'x^2 - 2x - 8',
+          'f': 'x^2 - 2x',
+          'fd': 'x² - 2x',
+          'fe': "1 \\cdot x^2 + (-2) \\cdot x",
+          'g': '8',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 8,
+          'a1x2': 5,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 - 4x - 5',
+          'f': 'x - 5',
+          'fd': 'x - 5',
+          'fe': "1 \\cdot x^2 + (-5)",
+          'g': '4x',
+          'ym': 12,
+          'a1x1': -1,
+          'a1y1': -4,
+          'a1x2': 2,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 + 5x + 4',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '-5x - 4',
+          'ym': 12,
+          'a1x1': -2,
+          'a1y1': 6,
+          'a1x2': 0,
+          'a1y2': -4,
+        }
+      - {
+          'eq': 'x^2 - x + 2',
+          'f': 'x + 2',
+          'fd': 'x + 2',
+          'fe': "1 \\cdot x^2 + 2",
           'g': 'x',
-          'a1A': '$g(x) = x$',
-          'a1B': '$g(x) = x - 1$',
-          'a1C': '$g(x) = -x + 1$',
-          'a1D': '$g(x) = -x$',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -5,
+          'a1x2': 5,
+          'a1y2': 5,
         }
       - {
-          'eq': "x^2 - 3 \\cdot x - 2",
-          'f': "x^2 - 3 \\cdot x",
-          'g': '2',
-          'a1A': '$g(x) = 2$',
-          'a1B': '$g(x) = -2$',
-          'a1C': "$g(x) = 3 \\cdot x + 2$",
-          'a1D': '$g(x) = x + 2$',
+          'eq': 'x^2 + 2x - 8',
+          'f': 'x - 8',
+          'fd': 'x - 8',
+          'fe': "1 \\cdot x^2 + (-8)",
+          'g': '-2x',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 10,
+          'a1x2': 3,
+          'a1y2': -6,
         }
       - {
-          'eq': "x^2 + 5 \\cdot x - 5",
-          'f': "x^2 + 5 \\cdot x",
-          'g': '5',
-          'a1A': '$g(x) = 5$',
-          'a1B': "$g(x) = 5 \\cdot x - 5$",
-          'a1C': '$g(x) = x + 5$',
-          'a1D': '$g(x) = -5$',
+          'eq': 'x^2 + 5x - 6',
+          'f': 'x^2 + 5x',
+          'fd': 'x² + 5x',
+          'fe': "1 \\cdot x^2 + 5 \\cdot x",
+          'g': '6',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 6,
+          'a1x2': 5,
+          'a1y2': 6,
+        }
+      - {
+          'eq': 'x^2 - 4x + 1',
+          'f': 'x^2 - 4x',
+          'fd': 'x² - 4x',
+          'fe': "1 \\cdot x^2 + (-4) \\cdot x",
+          'g': '-1',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -1,
+          'a1x2': 5,
+          'a1y2': -1,
+        }
+      - {
+          'eq': 'x^2 - 4x - 3',
+          'f': 'x^2 - 4x',
+          'fd': 'x² - 4x',
+          'fe': "1 \\cdot x^2 + (-4) \\cdot x",
+          'g': '3',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': 3,
+          'a1x2': 5,
+          'a1y2': 3,
+        }
+      - {
+          'eq': 'x^2 - 3x - 8',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '3x + 8',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -7,
+          'a1x2': 0,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 - 4x - 6',
+          'f': 'x - 6',
+          'fd': 'x - 6',
+          'fe': "1 \\cdot x^2 + (-6)",
+          'g': '4x',
+          'ym': 12,
+          'a1x1': -1,
+          'a1y1': -4,
+          'a1x2': 2,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 + 3x - 8',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '-3x + 8',
+          'ym': 12,
+          'a1x1': 0,
+          'a1y1': 8,
+          'a1x2': 5,
+          'a1y2': -7,
+        }
+      - {
+          'eq': 'x^2 - 2x + 2',
+          'f': 'x + 2',
+          'fd': 'x + 2',
+          'fe': "1 \\cdot x^2 + 2",
+          'g': '2x',
+          'ym': 12,
+          'a1x1': -3,
+          'a1y1': -6,
+          'a1x2': 5,
+          'a1y2': 10,
+        }
+      - {
+          'eq': 'x^2 - 3x + 4',
+          'f': 'x^2',
+          'fd': 'x²',
+          'fe': "1 \\cdot x^2",
+          'g': '3x - 4',
+          'ym': 12,
+          'a1x1': -1,
+          'a1y1': -7,
+          'a1x2': 4,
+          'a1y2': 8,
+        }
+      - {
+          'eq': 'x^2 + 2x + 2',
+          'f': 'x^2 + 2x',
+          'fd': 'x² + 2x',
+          'fe': "1 \\cdot x^2 + 2 \\cdot x",
+          'g': '-2',
+          'ym': 12,
+          'a1x1': -5,
+          'a1y1': -2,
+          'a1x2': 5,
+          'a1y2': -2,
         }
 subtasks:
   - id: a1
@@ -391,28 +512,34 @@ subtasks:
     prompt: |-
       Gegeben ist die quadratische Gleichung $[[o.eq]] = 0$.
 
-      Man kann diese Gleichung grafisch lösen, indem man die Gleichung $f(x) = g(x)$ betrachtet und die Schnittstellen der Graphen von $f$ und $g$ bestimmt. Dabei ist $f(x) = [[o.f]]$.
+      Man kann diese Gleichung grafisch lösen, indem man die Gleichung $f(x) = g(x)$ betrachtet und die Schnittstellen der Graphen von $f$ und $g$ bestimmt. Im nachstehenden Koordinatensystem ist der Graph der Funktion $f$ mit $f(x) = [[o.f]]$ dargestellt.
 
-      Kreuzen Sie den Funktionsterm $g(x)$ an, mit dem dies möglich ist.
+      Zeichnen Sie den Graphen der linearen Funktion $g$ ein, mit der dies möglich ist. Setzen Sie dazu zwei Punkte, durch die der Graph verläuft.
+    figures:
+      - kind: function
+        functions:
+          - { expr: '[[o.fe]]', label: 'f' }
+        xRange: [-6, 6]
+        yRange: [-8, { calc: 'o.ym' }]
+        description: 'Graph der Funktion f mit f(x) = [[o.fd]].'
     response:
-      kind: multiple_choice
-      select: 1
-      options:
-        - { id: A, text: '[[o.a1A]]' }
-        - { id: B, text: '[[o.a1B]]' }
-        - { id: C, text: '[[o.a1C]]' }
-        - { id: D, text: '[[o.a1D]]' }
-      correct: [A]
+      kind: construction
+      mode: line
+      target:
+        - { x: { calc: 'o.a1x1' }, y: { calc: 'o.a1y1' } }
+        - { x: { calc: 'o.a1x2' }, y: { calc: 'o.a1y2' } }
+      tolerance: 0.3
+      snap: 0.5
     points: 1
     hints:
       - 'Formen Sie die Gleichung so um, dass auf der linken Seite $[[o.f]]$ steht.'
     solution: |-
-      $[[o.eq]] = 0 \iff [[o.f]] = [[o.g]]$, also [[o.a1A]]
-    scoring: 'Ein Punkt ist nur dann zu geben, wenn ausschließlich die zutreffende Antwortmöglichkeit angekreuzt ist.'
+      $[[o.eq]] = 0 \iff [[o.f]] = [[o.g]]$, also $g(x) = [[o.g]]$: die Gerade durch $([[o.a1x1]] \mid [[o.a1y1]])$ und $([[o.a1x2]] \mid [[o.a1y2]])$. Die Schnittstellen der beiden Graphen sind die Lösungen der Gleichung.
+    scoring: 'Ein Punkt ist nur dann zu geben, wenn die Gerade im Rahmen der Zeichengenauigkeit richtig eingezeichnet ist.'
 license:
   source: altmatura
   license: Amtliches Werk (§ 7 UrhG)
-  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2018, Aufgabe 7 „Grafisches Lösen einer quadratischen Gleichung“; bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  attribution: 'Datenquelle: Bundesministerium für Bildung (Reifeprüfung AHS Mathematik, Herbsttermin 2018, Aufgabe 7 „Grafisches Lösen einer quadratischen Gleichung“; bearbeitet: gerenderte Abbildungen, Zeichen- bzw. Graphauswahl und wechselnde Zahlen)'
   url: https://www.matura.gv.at/srdp/ueberblick
 authors:
   - redaktion
