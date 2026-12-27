@@ -1,0 +1,24 @@
+id: am-ahs1-zufallsauswahl-ohne-zuruecklegen-schmuggler
+subtasks:
+  a1:
+    hints:
+      - |-
+        Es werden $[[o.k]]$ von $[[o.N]]$ Personen ohne Zurücklegen ausgewählt; die Reihenfolge spielt keine Rolle.
+      - |-
+        Mögliche Auswahlen: $\binom{[[o.N]]}{[[o.k]]}$. Für die günstigen Auswahlen: Wie viele Schmuggler (von $[[o.s]]$) und wie viele Unverdächtige (von $[[o.N - o.s]]$) müssen dabei sein?
+      - |-
+        Günstige Auswahlen $= \binom{[[o.s]]}{\text{Schmuggler}} \cdot \binom{[[o.N - o.s]]}{\text{andere}}$; dann durch $\binom{[[o.N]]}{[[o.k]]}$ teilen.
+    solution: |-
+      **1. Modell:** Ziehen ohne Zurücklegen, ohne Reihenfolge – hypergeometrisches Modell. $[[o.s]]$ Schmuggler, $[[o.N - o.s]]$ andere, $[[o.k]]$ werden kontrolliert.
+
+      **2. Mögliche Fälle:** $\binom{[[o.N]]}{[[o.k]]}$.
+
+      **3. Günstige Fälle** für „[[o.ev]]“: Anzahl der Schmuggler und der anderen Personen in der Auswahl festlegen und die Binomialkoeffizienten multiplizieren.
+
+      **4. Rechnung:**
+
+      [[o.calc]]
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit Binomialverteilung (mit Zurücklegen) rechnen; die übrigen, nicht schmuggelnden Personen in der Auswahl vergessen.

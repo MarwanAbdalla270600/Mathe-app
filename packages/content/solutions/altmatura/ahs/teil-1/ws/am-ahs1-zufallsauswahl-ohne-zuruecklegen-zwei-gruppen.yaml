@@ -1,0 +1,24 @@
+id: am-ahs1-zufallsauswahl-ohne-zuruecklegen-zwei-gruppen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten von Zug zu Zug.
+      - |-
+        Variante A (Baumdiagramm): Wahrscheinlichkeit eines passenden Pfads berechnen und mit der Anzahl der passenden Reihenfolgen multiplizieren.
+      - |-
+        Variante B (Abzählen): $\frac{\binom{\text{Gruppe 1}}{\text{gewünscht}} \cdot \binom{\text{Gruppe 2}}{\text{gewünscht}}}{\binom{\text{gesamt}}{\text{gezogen}}}$.
+    solution: |-
+      **1. Situation:** [[o.ctx]] Gesucht: [[o.ask]].
+
+      **2. Abzählen mit Binomialkoeffizienten:**
+
+      $$P = \frac{\binom{\text{Anzahl Gruppe 1}}{\text{gewünschte aus Gruppe 1}} \cdot \binom{\text{Anzahl Gruppe 2}}{\text{gewünschte aus Gruppe 2}}}{\binom{\text{Gesamtanzahl}}{\text{Anzahl gezogen}}}$$
+
+      **3. Alternativ mit Baumdiagramm:** Einen passenden Pfad berechnen (Zähler und Nenner sinken bei jedem Zug) und mit der Anzahl der möglichen Reihenfolgen multiplizieren (bei „2 von der einen, 1 von der anderen Sorte“ gibt es $3$ Reihenfolgen).
+
+      **4. In Prozent umrechnen** und runden.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur einen Pfad berechnen und die anderen Reihenfolgen vergessen; mit Zurücklegen rechnen.
