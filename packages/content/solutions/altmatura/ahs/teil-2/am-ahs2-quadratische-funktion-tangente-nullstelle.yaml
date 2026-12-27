@@ -1,0 +1,86 @@
+id: am-ahs2-quadratische-funktion-tangente-nullstelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Tangentensteigung ist $f'(x) = 2ax + b$.
+      - |-
+        $2ax + b = b$ ⇒ $x = 0$.
+      - |-
+        $f(0) = c$; Tangente durch $(0 \mid c)$ mit Steigung $b$.
+    solution: |-
+      **1. Stelle:** $2ax + b = b$ ⇔ $x = 0$ (wegen $a \neq 0$) ⇒ $P = (0 \mid c)$.
+
+      **2. Tangente:** $t(x) = b \cdot x + c$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Scheitel $-\frac{b}{2a}$ verwenden (dort ist die Steigung $0$).
+  a2:
+    hints:
+      - |-
+        Nach Teil a1 ist die Tangente in $P$: $t(x) = b x + c$.
+      - |-
+        Vergleich mit $t(x) = [[o.b]] x [[o.cS]]$.
+      - |-
+        $f([[o.xA]]) = [[o.yA]]$ liefert $a$.
+    solution: |-
+      **1. Ablesen:** $b = [[o.b]]$, $c = [[o.c]]$.
+
+      **2. Punkt $A$:** $a \cdot ([[o.xA]])^2 + [[o.b]] \cdot ([[o.xA]]) + [[o.c]] = [[o.yA]]$ ⇒ $a = [[o.a]]$.
+
+      **Mit GeoGebra:** `Löse(a*([[o.xA]])^2 + [[o.b]]*([[o.xA]]) + [[o.c]] = [[o.yA]], a)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $b$ und $c$ vertauschen.
+  b1:
+    hints:
+      - |-
+        Genau eine Nullstelle ⇔ Diskriminante $= 0$.
+      - |-
+        $b^2 - 4ac = 0$ ⇒ $a = \frac{b^2}{4c}$.
+      - |-
+        Die doppelte Nullstelle liegt beim Scheitel $-\frac{b}{2a}$.
+    solution: |-
+      **1. Diskriminante:** $[[o.bb]]^2 - 4 \cdot a \cdot [[o.cb]] = 0$ ⇒ $a = \frac{[[o.bb]]^2}{4 \cdot [[o.cb]]} = [[o.ab]]$.
+
+      **2. Nullstelle:** $x = -\frac{[[o.bb]]}{2 \cdot [[o.ab]]} = [[o.xb]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nach $c$ statt nach $a$ auflösen.
+  c1:
+    hints:
+      - |-
+        $f'(x) = [[o.a2c]] x + b = 0$.
+      - |-
+        $x_E = -\frac{b}{[[o.a2c]]}$.
+      - |-
+        In $f(x) = [[o.ac]] x^2 + b x + [[o.cc]]$ einsetzen.
+    solution: |-
+      **1. Extremstelle:** $[[o.a2c]] x + b = 0$ ⇒ $x_E = -\frac{b}{[[o.a2c]]}$.
+
+      **2. Funktionswert:** $f(x_E) = [[o.ac]] \cdot \frac{b^2}{[[o.a2c2]]} - \frac{b^2}{[[o.a2c]]} + [[o.cc]] = [[o.cc]] - \frac{b^2}{[[o.a4c]]}$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Beim Quadrieren von $-\frac{b}{[[o.a2c]]}$ das Vorzeichen falsch behandeln.
+  c2:
+    hints:
+      - |-
+        Gesucht ist eine Funktion $g$ mit $g(x_E) = f(x_E)$ für alle $b$.
+      - |-
+        Drücken Sie $b$ durch $x_E$ aus: $b = -[[o.a2c]] x_E$.
+      - |-
+        In $f(x_E) = [[o.cc]] - \frac{b^2}{[[o.a4c]]}$ einsetzen.
+    solution: |-
+      **1. Elimination:** $b = -[[o.a2c]] x_E$ ⇒ $f(x_E) = [[o.cc]] - \frac{[[o.a2c2]] x_E^2}{[[o.a4c]]} = [[o.cc]] - [[o.ac]] x_E^2$.
+
+      **2. Ortskurve:** Alle Extrempunkte liegen auf $g(x) = [[o.cc]] - [[o.ac]] x^2$.
+
+      **Mit GeoGebra:** Schieberegler für $b$, Punkt `Extremum(f)` mit Spur anzeigen – die Spur zeichnet die Ortskurve nach.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $f$ selbst als Ortskurve angeben.

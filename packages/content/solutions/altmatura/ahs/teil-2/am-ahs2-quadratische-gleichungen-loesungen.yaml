@@ -1,0 +1,96 @@
+id: am-ahs2-quadratische-gleichungen-loesungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Multiplizieren Sie $(x - z)\left(x - \frac{1}{z}\right)$ aus.
+      - |-
+        Satz von Vieta: $p = -(x_1 + x_2)$, $q = x_1 \cdot x_2$.
+      - |-
+        $z = [[o.z]]$ und $\frac{1}{z}$ einsetzen.
+    solution: |-
+      **1. Ausmultiplizieren:** $x^2 - \left(z + \frac{1}{z}\right) x + 1 = 0$.
+
+      **2. Vergleich:** $p = -\left(z + \frac{1}{z}\right) = [[o.p]]$, $q = z \cdot \frac{1}{z} = 1$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das Minuszeichen bei $p$ vergessen.
+  a2:
+    hints:
+      - |-
+        Genau eine Lösung: Beide Faktoren liefern dieselbe Lösung.
+      - |-
+        $z = \frac{1}{z}$ ⇔ $z^2 = 1$.
+      - |-
+        Eine doppelte Nullstelle ist gleichzeitig die Minimumstelle der Parabel.
+    solution: |-
+      **1. Bedingung:** $z = \frac{1}{z}$ ⇒ $z = \pm 1$.
+
+      **2. Minimum:** Für $z = 1$ ist $f(x) = (x - 1)^2$ mit Minimumstelle $1$; für $z = -1$ ist $f(x) = (x + 1)^2$ mit Minimumstelle $-1$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $z = 0$ (dann ist $\frac{1}{z}$ nicht definiert).
+  b1:
+    hints:
+      - |-
+        Kleine Lösungsformel: $x_{1,2} = -\frac{p}{2} \pm \sqrt{\frac{p^2}{4} - q}$.
+      - |-
+        $-\frac{p}{2} = [[o.mp2]]$, $\frac{p^2}{4} = [[o.p24]]$, $q = -1$.
+      - |-
+        $\sqrt{[[o.p24]] + 1}$ berechnen.
+    solution: |-
+      **Lösungsformel:** $x_{1,2} = [[o.mp2]] \pm \sqrt{[[o.p24]] + 1}$.
+
+      **Mit GeoGebra:** `Löse(x^2 [[o.pb]] x - 1 = 0)` bzw. `NLöse` für Dezimalwerte.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $-q$ als $-1$ statt $+1$ unter der Wurzel.
+  b2:
+    hints:
+      - |-
+        Wie sieht die Parabel aus (Öffnung)?
+      - |-
+        Berechnen Sie $f(0)$.
+      - |-
+        Eine nach oben offene Parabel mit einem Punkt unter der $x$-Achse …
+    solution: |-
+      **Begründung:** $f$ ist nach oben offen und $f(0) = -1 < 0$ ⇒ der Graph muss die $x$-Achse links und rechts von $0$ je einmal schneiden. (Alternativ: $x_1 \cdot x_2 = q = -1 < 0$ ⇒ verschiedene Vorzeichen.)
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Mit der Diskriminante nur „zwei Lösungen“ begründen, ohne auf die Vorzeichen einzugehen.
+  c1:
+    hints:
+      - |-
+        $\int_{-1}^1 x^2\,\mathrm{d}x = \frac{2}{3}$, $\int_{-1}^1 x\,\mathrm{d}x = 0$, $\int_{-1}^1 q\,\mathrm{d}x = 2q$.
+      - |-
+        $\frac{2}{3} + 2q = [[o.T]]$ mit $q = p [[o.cS]]$.
+      - |-
+        Nach $p$ auflösen.
+    solution: |-
+      **1. Integral:** $\int_{-1}^{1} (x^2 + p x + q)\,\mathrm{d}x = \frac{2}{3} + 0 + 2q$.
+
+      **2. Gleichung:** $\frac{2}{3} + 2\left(p [[o.cS]]\right) = [[o.T]]$ ⇒ $p = [[o.pc]]$.
+
+      **Mit GeoGebra:** Im CAS $f$ mit $q = p [[o.cS]]$ definieren und `Löse(Integral(f, -1, 1) = [[o.T]], p)` eingeben – $p$ bleibt dabei als Variable stehen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Summanden $p x$ mitintegrieren, obwohl er über $\lbrack -1; 1 \rbrack$ $0$ ergibt.
+  c2:
+    hints:
+      - |-
+        Die beiden Teilintegrale sind gleich, wenn der Graph zur senkrechten Achse symmetrisch ist.
+      - |-
+        $x^2 + p x + q$ ist genau dann achsensymmetrisch, wenn $p = 0$.
+      - |-
+        Ist $p = [[o.pc]]$ gleich $0$?
+    solution: |-
+      **Begründung:** $\int_0^1 f - \int_{-1}^0 f = \int_0^1 2 p x\,\mathrm{d}x = p$ ⇒ die Teilintegrale sind nur für $p = 0$ gleich; hier ist $p = [[o.pc]]$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Aus dem symmetrischen Intervall auf gleiche Teilflächen schließen.
