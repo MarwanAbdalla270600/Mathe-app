@@ -1,0 +1,80 @@
+id: am-ahs2-bevoelkerungsentwicklung-usa
+subtasks:
+  a1:
+    hints:
+      - |-
+        $t = 0$ entspricht 1900, also ist $a = f(0) = 76$.
+      - |-
+        [[o.y2]] entspricht $t = [[o.d2]]$: $76 \cdot b^{[[o.d2]]} = [[o.v2]]$.
+      - |-
+        $b = \left(\frac{[[o.v2]]}{76}\right)^{\frac{1}{[[o.d2]]}}$.
+    solution: |-
+      **1. Anfangswert:** $f(0) = a = 76$.
+
+      **2. Wachstumsfaktor:**
+
+      $$76 \cdot b^{[[o.d2]]} = [[o.v2]] \quad\Rightarrow\quad b = \sqrt[\,[[o.d2]]\,]{\frac{[[o.v2]]}{76}} \approx [[o.bv]]$$
+
+      **Mit GeoGebra:** `Löse(76 b^[[o.d2]] = [[o.v2]], b)` im CAS (die positive Lösung wählen). Zur Kontrolle muss $f([[o.d2]])$ wieder [[o.v2]] ergeben.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[o.v2]]$ als Anfangswert nehmen; durch $[[o.d2]]$ teilen statt die $[[o.d2]]$-te Wurzel ziehen.
+  a2:
+    hints:
+      - |-
+        Berechnen Sie den Modellwert $f([[o.d3]])$ für das Jahr [[o.y3]].
+      - |-
+        Relative Abweichung $= \frac{\text{Modellwert} - \text{Tabellenwert}}{\text{Tabellenwert}}$.
+      - |-
+        Tabellenwert für [[o.y3]]: $[[o.v3]]$ Mio.
+    solution: |-
+      **1. Modellwert:** $f([[o.d3]]) = 76 \cdot [[o.bv]]^{[[o.d3]]} \approx [[o.f3]]$.
+
+      **2. Relative Abweichung:**
+
+      $$\frac{[[o.f3]] - [[o.v3]]}{[[o.v3]]} \approx [[o.dev]]$$
+
+      Das Modell liefert also einen zu hohen Wert.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Durch den Modellwert statt den Tabellenwert dividieren; $t = [[o.y3]]$ statt $t = [[o.d3]]$ einsetzen.
+  b1:
+    hints:
+      - |-
+        Die momentane Änderungsrate ist $B'$. Ihr Maximum liegt dort, wo $B'' = 0$ ist – an der Wendestelle von $B$.
+      - |-
+        Bei logistischem Wachstum liegt die Wendestelle dort, wo der Nenner-Term $0{,}98023 \cdot e^{-0{,}03134 t}$ gleich $0{,}01977$ ist.
+      - |-
+        $t = \frac{\ln(0{,}01977 / 0{,}98023)}{-0{,}03134}$ – oder mit Technologie $B''(t) = 0$ lösen.
+    solution: |-
+      **1. Ansatz:** Maximale Änderungsrate ⇔ Maximum von $B'$ ⇔ $B''(t) = 0$ (Wendestelle von $B$).
+
+      **2. Logistisches Modell:** Die Wendestelle liegt bei halber Sättigung, also dort, wo beide Nennerterme gleich sind:
+
+      $$0{,}98023 \cdot e^{-0{,}03134 t} = 0{,}01977 \quad\Rightarrow\quad t = \frac{\ln\frac{0{,}01977}{0{,}98023}}{-0{,}03134} \approx 124{,}6$$
+
+      **Mit GeoGebra:** `B(t) = 3.9 / (0.01977 + 0.98023 exp(-0.03134 t))`, dann `Wendepunkt(B)` oder `Extremum(B')`. Der Graph von $B'$ zeigt anschaulich, wo das Wachstum am stärksten ist.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $B'(t) = 0$ lösen (das liefert keine Lösung); das Maximum von $B$ statt von $B'$ suchen.
+  b2:
+    hints:
+      - |-
+        Das Jahr [[o.yc]] entspricht $t = [[o.tc]]$. Berechnen Sie $B'([[o.tc]])$.
+      - |-
+        Gesucht: $B'(t) = \frac{1}{2} B'([[o.tc]])$.
+      - |-
+        Die Gleichung hat zwei Lösungen (vor und nach dem Maximum von $B'$) – „erstmals“ heißt: die kleinere.
+    solution: |-
+      **1. Referenzwert:** $B'([[o.tc]]) \approx [[o.bc]]$ Mio./Jahr, die Hälfte ist $[[o.bh]]$.
+
+      **2. Gleichung:** $B'(t) = [[o.bh]]$ – kleinste Lösung: $t \approx [[o.th]]$.
+
+      **Mit GeoGebra:** `B'(t)` zeichnen, `Schneide(B', y = B'([[o.tc]]) / 2)` und den linken Schnittpunkt nehmen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $B(t) = \frac{1}{2} B([[o.tc]])$ lösen (Bestand statt Änderungsrate); die zweite, größere Lösung wählen.

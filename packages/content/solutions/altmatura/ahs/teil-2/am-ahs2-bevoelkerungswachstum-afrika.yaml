@@ -1,0 +1,40 @@
+id: am-ahs2-bevoelkerungswachstum-afrika
+subtasks:
+  d1:
+    hints:
+      - |-
+        Mittlere Zunahme pro Jahr = Differenzenquotient.
+      - |-
+        Lesen Sie die Werte für [[o.y0]] und [[o.y1]] aus der Tabelle ab.
+      - |-
+        $k = \frac{[[o.L1]] - [[o.L0]]}{[[o.n]]}$.
+    solution: |-
+      **1. Tabellenwerte:** [[o.y0]]: $[[o.L0]]$ Jahre, [[o.y1]]: $[[o.L1]]$ Jahre.
+
+      **2. Differenzenquotient:**
+
+      $$k = \frac{[[o.L1]] - [[o.L0]]}{[[o.y1]] - [[o.y0]]} = \frac{[[o.L1]] - [[o.L0]]}{[[o.n]]} \approx [[o.kv]] \text{ Jahre pro Jahr}$$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Nur die absolute Zunahme angeben, ohne durch die Anzahl der Jahre zu teilen; den Quotienten $\frac{[[o.L1]]}{[[o.L0]]}$ bilden.
+  d2:
+    hints:
+      - |-
+        Lineares Modell: $L(n) = [[o.L1]] + [[o.kv]] \cdot n$, $n$ … Jahre nach [[o.y1]].
+      - |-
+        Ungleichung $L(n) \geq [[o.E]]$ nach $n$ lösen.
+      - |-
+        $n$ auf die nächste ganze Zahl **aufrunden** und zu [[o.y1]] addieren.
+    solution: |-
+      **1. Modell:** $L(n) = [[o.L1]] + [[o.kv]] \cdot n$.
+
+      **2. Ungleichung:**
+
+      $$[[o.L1]] + [[o.kv]] \cdot n \geq [[o.E]] \quad\Rightarrow\quad n \geq \frac{[[o.E]] - [[o.L1]]}{[[o.kv]]} \approx [[o.nx]]$$
+
+      **3. Aufrunden:** Erst nach dem nächsten vollen Jahr ist der Wert erreicht ⇒ Jahr [[o.yy]].
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:** Abrunden statt aufrunden (ein Jahr zu früh); von [[o.y0]] statt von [[o.y1]] aus zählen.

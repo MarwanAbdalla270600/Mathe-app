@@ -1,0 +1,92 @@
+id: am-ahs2-bevoelkerungswachstum-usa
+subtasks:
+  a1:
+    hints:
+      - |-
+        $B_0 = B(0)$ ist der Wert von 1790: $3{,}9$ Mio.
+      - |-
+        [[o.ye]] entspricht $t = [[o.te]]$: $3{,}9 \cdot a^{[[o.te]]} = [[o.Be]]$.
+      - |-
+        $a = \left(\frac{[[o.Be]]}{3{,}9}\right)^{\frac{1}{[[o.te]]}}$.
+    solution: |-
+      **1. Anfangswert:** $B_0 = 3{,}9$.
+
+      **2. Wachstumsfaktor:**
+
+      $$3{,}9 \cdot a^{[[o.te]]} = [[o.Be]] \quad\Rightarrow\quad a = \sqrt[\,[[o.te]]\,]{\frac{[[o.Be]]}{3{,}9}} \approx [[o.a]]$$
+
+      **Mit GeoGebra:** `Löse(3.9 a^[[o.te]] = [[dot(val(o.Be))]], a)` im CAS, positive Lösung wählen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Ein lineares Modell aufstellen; $t = [[o.ye]]$ statt $t = [[o.te]]$ verwenden.
+  a2:
+    hints:
+      - |-
+        Hauptsatz: $\int_a^b B'(t)\,\mathrm{d}t = B(b) - B(a)$.
+      - |-
+        Das Integral der Änderungsrate ist eine **Änderung** des Bestands, kein Bestand.
+      - |-
+        $t = [[o.ti]]$ entspricht [[o.yi]] – lesen Sie $B([[o.ti]])$ und $B(0)$ aus der Tabelle ab.
+    solution: |-
+      **1. Hauptsatz:** $\int_0^{[[o.ti]]} B'(t)\,\mathrm{d}t = B([[o.ti]]) - B(0)$.
+
+      **2. Bedeutung:** Zunahme der Einwohnerzahl von 1790 bis [[o.yi]].
+
+      **3. Wert laut Tabelle:** $[[o.Bi]] - 3{,}9 = [[o.dB]]$ Millionen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Integral als Einwohnerzahl im Jahr [[o.yi]] deuten; als „Summe aller Einwohnerzahlen“ lesen.
+  b1:
+    hints:
+      - |-
+        $B'(t) = B_0 \cdot \ln(a) \cdot a^t$.
+      - |-
+        Gleichsetzen: $B_0 \ln(a) \cdot a^{t^*} = B_0 \ln(a)$ ⇒ $a^{t^*} = 1$.
+      - |-
+        Welche Hochzahl liefert $1$? Was bedeutet $t = 0$ im Kontext?
+    solution: |-
+      **1. Ableitung:** $B'(t) = B_0 \cdot \ln(a) \cdot a^t$.
+
+      **2. Gleichung:** $B_0 \ln(a) \cdot a^{t^*} = B_0 \ln(a)$ ⇒ $a^{t^*} = 1$ ⇒ $t^* = 0$.
+
+      **3. Bedeutung:** $B'(0)$ ist die momentane Änderungsrate der Einwohnerzahl im Jahr 1790 (Mio. pro Jahr).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t^* = 1$ wählen; $B'(t)$ als Einwohnerzahl deuten.
+  c1:
+    hints:
+      - |-
+        Berechnen Sie einige jährliche Zunahmen aus der Tabelle 2003–2013.
+      - |-
+        Lineares Wachstum bedeutet: gleiche **absolute** Zunahme pro Jahr.
+      - |-
+        Die Steigung $k$ einer linearen Funktion ist die Änderung pro Zeiteinheit.
+    solution: |-
+      **1. Jährliche Zunahmen:** z. B. $293{,}39 - 290{,}73 = 2{,}66$, $296{,}12 - 293{,}39 = 2{,}73$, $298{,}93 - 296{,}12 = 2{,}81$ … – alle ungefähr gleich groß.
+
+      **2. Folgerung:** Annähernd konstante absolute Zunahme ⇒ lineares Modell passend.
+
+      **3. Bedeutung von $k$:** durchschnittliche Zunahme der Einwohnerzahl pro Jahr (in Millionen).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Konstante **prozentuelle** Zunahme als Begründung nennen (das wäre exponentiell).
+  c2:
+    hints:
+      - |-
+        $k$ ist die Steigung der Geraden durch zwei Tabellenpunkte.
+      - |-
+        Werte für [[o.y1]] und [[o.y2]]: $[[o.N1]]$ und $[[o.N2]]$.
+      - |-
+        $k = \frac{[[o.N2]] - [[o.N1]]}{[[o.dy]]}$.
+    solution: |-
+      **Differenzenquotient:**
+
+      $$k = \frac{[[o.N2]] - [[o.N1]]}{[[o.y2]] - [[o.y1]]} = \frac{[[o.N2]] - [[o.N1]]}{[[o.dy]]} \approx [[o.k]] \text{ Mio. pro Jahr}$$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Durch die Jahreszahl statt durch die Differenz der Jahre teilen.
