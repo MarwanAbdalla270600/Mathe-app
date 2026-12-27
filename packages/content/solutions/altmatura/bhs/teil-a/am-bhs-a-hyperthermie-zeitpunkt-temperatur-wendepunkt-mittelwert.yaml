@@ -1,0 +1,54 @@
+id: am-bhs-a-hyperthermie-zeitpunkt-temperatur-wendepunkt-mittelwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gesucht ist $t$ mit $f(t) = [[num(val(o.T1), 1)]]$.
+      - |-
+        Gleichung 3. Grades – mit Technologie lösen.
+      - |-
+        Nur Lösungen in $[0; 5]$ zählen; die Temperatur steigt zu Beginn.
+    solution: |-
+      **Gleichung:** $-[[o.a]] t^3 + [[o.b]] t^2 + [[o.c]] t + [[o.d]] = [[num(val(o.T1), 1)]]$.
+
+      **Mit GeoGebra:** `f(t) = -[[dot(val(o.a))]] t^3 + [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t + [[dot(val(o.d))]]`, dann `NLöse(f(t) = [[dot(val(o.T1))]], t)` oder `Schneide(f, y = [[dot(val(o.T1))]], 0, 5)`; die Lösung in $[0; 5]$ wählen (bei zwei Lösungen die gesuchte im Kontext).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Lösungen außerhalb des Intervalls angeben.
+  c1:
+    hints:
+      - |-
+        „Am stärksten zunehmen“ = $f'$ maximal.
+      - |-
+        $f''(t) = 0$: $f''(t) = -6 \cdot [[o.a]] t + 2 \cdot [[o.b]]$.
+      - |-
+        $t = \frac{2 \cdot [[o.b]]}{6 \cdot [[o.a]]}$.
+    solution: |-
+      **1. Ableitungen:** $f'(t) = -3 \cdot [[o.a]] t^2 + 2 \cdot [[o.b]] t + [[o.c]]$, $f''(t) = -6 \cdot [[o.a]] t + 2 \cdot [[o.b]]$.
+
+      **2. Wendestelle:** $t = \frac{[[o.b]]}{3 \cdot [[o.a]]} \approx [[num(val(o.b) / (3 * val(o.a)), 2)]]$ h; $f''' < 0$ ⇒ Maximum von $f'$.
+
+      **Mit GeoGebra:** `Wendepunkt(f)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das Maximum von $f$ (höchste Temperatur) statt des Wendepunkts suchen.
+  d1:
+    hints:
+      - |-
+        Mittelwert einer Funktion: $\frac{1}{5} \int_0^5 f(t)\,\mathrm{d}t$.
+      - |-
+        Stammfunktion: $F(t) = -\frac{[[o.a]]}{4} t^4 + \frac{[[o.b]]}{3} t^3 + \frac{[[o.c]]}{2} t^2 + [[o.d]] t$.
+      - |-
+        $\bar f = \frac{F(5) - F(0)}{5}$.
+    solution: |-
+      **1. Integral:** $\int_0^5 f(t)\,\mathrm{d}t = F(5) - F(0) \approx [[num(-val(o.a) * 625 / 4 + val(o.b) * 125 / 3 + val(o.c) * 25 / 2 + val(o.d) * 5, 2)]]$.
+
+      **2. Mittelwert:** $\bar f \approx \frac{[[num(-val(o.a) * 625 / 4 + val(o.b) * 125 / 3 + val(o.c) * 25 / 2 + val(o.d) * 5, 2)]]}{5} \approx [[num((-val(o.a) * 625 / 4 + val(o.b) * 125 / 3 + val(o.c) * 25 / 2 + val(o.d) * 5) / 5, 2)]]$ °C.
+
+      **Mit GeoGebra:** `Integral(f, 0, 5) / 5`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Den Faktor $\frac{1}{5}$ vergessen oder den Mittelwert aus $f(0)$ und $f(5)$ bilden.

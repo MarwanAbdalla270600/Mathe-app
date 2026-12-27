@@ -1,0 +1,38 @@
+id: am-bhs-a-impfen-antikoerper-exponentielle-abnahme-halbwertszeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Abnahme um [[o.r]] % pro Jahr bezogen auf das Vorjahr ⇒ exponentiell.
+      - |-
+        $A(t) = [[o.A0]] \cdot [[num(1 - o.r / 100, 2)]]^t$.
+      - |-
+        $A(t) = [[o.L]]$ mit dem Logarithmus lösen.
+    solution: |-
+      **1. Funktion:** $A(t) = [[o.A0]] \cdot [[num(1 - o.r / 100, 2)]]^t$.
+
+      **2. Ende des Impfschutzes:** $[[num(1 - o.r / 100, 2)]]^t = \frac{[[o.L]]}{[[o.A0]]}$ ⇒ $t = \frac{\ln([[o.L]] / [[o.A0]])}{\ln([[num(1 - o.r / 100, 2)]])} \approx [[num(ln(o.L / o.A0) / ln(1 - o.r / 100), 1)]]$ Jahre.
+
+      **Mit GeoGebra:** `Löse([[o.A0]] * [[dot(1 - o.r / 100)]]^t = [[o.L]], t)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Linear abziehen oder den Faktor $[[num(1 + o.r / 100, 2)]]$ (Zunahme) verwenden.
+  b1:
+    hints:
+      - |-
+        $\frac{[[o.B1]]}{[[o.B0]]} = \left(\frac{1}{2}\right)^{[[o.tb]] / T_{1/2}}$.
+      - |-
+        Wie oft muss man [[o.B0]] halbieren, um [[o.B1]] zu erhalten?
+      - |-
+        $C([[o.tc]]) = [[o.C0]] \cdot \left(\frac{1}{2}\right)^{[[o.tc]] / T_{1/2}}$.
+    solution: |-
+      **1. Halbwertszeit:** $\frac{[[o.B1]]}{[[o.B0]]} = [[num(o.B1 / o.B0, 4)]]$ ⇒ Anzahl der Halbierungen $= \log_2\left(\frac{[[o.B0]]}{[[o.B1]]}\right) = [[num(ln(o.B0 / o.B1) / ln(2), 3)]]$ ⇒ $T_{1/2} = \frac{[[o.tb]]}{[[num(ln(o.B0 / o.B1) / ln(2), 3)]]} \approx [[num(o.tb * ln(2) / ln(o.B0 / o.B1), 2)]]$ Jahre.
+
+      **2. Wert bei [[o.who3]]:** $C([[o.tc]]) = [[o.C0]] \cdot 0{,}5^{[[o.tc]] / [[num(o.tb * ln(2) / ln(o.B0 / o.B1), 2)]]} \approx [[num(o.C0 * 0.5^(o.tc * ln(o.B0 / o.B1) / (o.tb * ln(2))), 1)]]$ IE/L.
+
+      **Mit GeoGebra:** `Löse([[o.B0]] * 0.5^([[o.tb]] / T) = [[o.B1]], T)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Linear rechnen (gleiche Abnahme pro Jahr) oder mit dem Startwert von [[o.who2]] statt [[o.who3]] weiterrechnen.

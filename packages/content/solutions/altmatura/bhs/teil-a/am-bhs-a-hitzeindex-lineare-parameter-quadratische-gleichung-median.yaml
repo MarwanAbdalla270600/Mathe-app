@@ -1,0 +1,52 @@
+id: am-bhs-a-hitzeindex-lineare-parameter-quadratische-gleichung-median
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Punkte: $([[o.x1]] \mid [[o.h1]])$ und $([[o.x2]] \mid [[o.h2]])$.
+      - |-
+        $k = \frac{[[o.h2]] - [[o.h1]]}{[[o.x2]] - [[o.x1]]}$.
+      - |-
+        $d = [[o.h1]] - k \cdot [[o.x1]]$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.h2 - o.h1]]}{[[o.x2 - o.x1]]} = [[num((o.h2 - o.h1) / (o.x2 - o.x1), 4)]]$ °C pro %.
+
+      **2. Achsenabschnitt:** $d = [[o.h1]] - [[num((o.h2 - o.h1) / (o.x2 - o.x1), 4)]] \cdot [[o.x1]] = [[num(o.h1 - (o.h2 - o.h1) / (o.x2 - o.x1) * o.x1, 2)]]$ °C.
+
+      **Mit GeoGebra:** `Gerade(([[o.x1]], [[o.h1]]), ([[o.x2]], [[o.h2]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\frac{\Delta x}{\Delta H}$ rechnen oder $d = [[o.h1]]$ setzen.
+  b1:
+    hints:
+      - |-
+        Gleichung: $[[o.a]] x^2 - [[o.b]] x + [[o.c]] = [[o.H]]$.
+      - |-
+        Quadratische Gleichung lösen; nur $40 \leq x \leq 100$ ist zulässig.
+      - |-
+        $H_2'(x) = 2 \cdot [[o.a]] x - [[o.b]]$, $H_2''(x) = 2 \cdot [[o.a]]$ – Vorzeichen für $x \geq 40$ prüfen.
+    solution: |-
+      **1. Lösen:** $[[o.a]] x^2 - [[o.b]] x + [[num(val(o.c) - o.H, 0)]] = 0$ ⇒ $x \approx [[num((val(o.b) + sqrt(val(o.b)^2 - 4 * val(o.a) * (val(o.c) - o.H))) / (2 * val(o.a)), 1)]]$ (die negative Lösung liegt außerhalb).
+
+      **2. Vorzeichen:** $H_2'(40) = [[num(80 * val(o.a) - val(o.b), 3)]] > 0$ und $H_2'$ steigt ⇒ $H_2' > 0$; $H_2'' = [[num(2 * val(o.a), 4)]] > 0$.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.a))]] x^2 - [[dot(val(o.b))]] x + [[dot(val(o.c))]] = [[o.H]], x)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die negative Lösung angeben oder $H_2''$ für negativ halten, weil im Term ein Minus vorkommt.
+  c1:
+    hints:
+      - |-
+        Ordnen Sie die 7 Werte der Größe nach.
+      - |-
+        $a$ steht ganz vorne, $b$ ganz hinten.
+      - |-
+        Der Median ist der 4. Wert.
+    solution: |-
+      **Vorgehen:** Werte: [[o.vals]]. Ordnen: $a$ als kleinster Wert vorne, $b$ als größter hinten, dazwischen die fünf bekannten Werte aufsteigend. Der 4. Wert (Mitte von 7) ist der Median – $a$ und $b$ selbst muss man dafür nicht kennen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Mittelwert berechnen oder den mittleren Wert der ungeordneten Liste nehmen.

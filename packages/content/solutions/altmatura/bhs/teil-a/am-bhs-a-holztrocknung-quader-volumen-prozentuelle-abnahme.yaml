@@ -1,0 +1,34 @@
+id: am-bhs-a-holztrocknung-quader-volumen-prozentuelle-abnahme
+subtasks:
+  a1:
+    hints:
+      - |-
+        Verkürzung um $p$ % ⇒ Faktor $1 - \frac{p}{100}$.
+      - |-
+        $a \to [[num(1 - val(o.pa) / 100, 2)]] a$ usw.
+      - |-
+        $V = a' \cdot b' \cdot c'$.
+    solution: |-
+      **Faktoren:** $[[num(1 - val(o.pa) / 100, 2)]]$, $[[num(1 - val(o.pb) / 100, 2)]]$, $[[num(1 - val(o.pc) / 100, 2)]]$.
+
+      **Volumen:** $V = [[num(1 - val(o.pa) / 100, 2)]] a \cdot [[num(1 - val(o.pb) / 100, 2)]] b \cdot [[num(1 - val(o.pc) / 100, 2)]] c$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Prozente als absolute Längen abziehen ($a - [[num(val(o.pa), 1)]]$).
+  a2:
+    hints:
+      - |-
+        Volumenfaktor = Produkt der drei Faktoren.
+      - |-
+        $[[num(1 - val(o.pa) / 100, 2)]] \cdot [[num(1 - val(o.pb) / 100, 2)]] \cdot [[num(1 - val(o.pc) / 100, 2)]]$.
+      - |-
+        Abnahme in % = $(1 - \text{Faktor}) \cdot 100$.
+    solution: |-
+      **1. Faktor:** $[[num((1 - val(o.pa) / 100) * (1 - val(o.pb) / 100) * (1 - val(o.pc) / 100), 4)]]$.
+
+      **2. Abnahme:** $1 - [[num((1 - val(o.pa) / 100) * (1 - val(o.pb) / 100) * (1 - val(o.pc) / 100), 4)]] \approx [[num((1 - (1 - val(o.pa) / 100) * (1 - val(o.pb) / 100) * (1 - val(o.pc) / 100)) * 100, 2)]] \%$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Prozentsätze addieren ($[[num(val(o.pa) + val(o.pb) + val(o.pc), 1)]] \%$) oder den Restanteil als Abnahme angeben.
