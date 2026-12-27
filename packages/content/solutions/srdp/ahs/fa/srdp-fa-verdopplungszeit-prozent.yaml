@@ -1,0 +1,24 @@
+id: srdp-fa-verdopplungszeit-prozent
+subtasks:
+  a:
+    hints:
+      - |-
+        Welcher jährliche Faktor gehört zu einer Zunahme um $[[num(p)]]\,\%$?
+      - |-
+        Faktor $1 + \frac{[[num(p)]]}{100} = [[fix(1 + p / 100, 3)]]$. Verdopplung heißt: $[[fix(1 + p / 100, 3)]]^t = 2$.
+      - |-
+        Logarithmieren: $t = \frac{\ln 2}{\ln [[fix(1 + p / 100, 3)]]}$.
+    solution: |-
+      **1. Modell:** $N(t) = N_0 \cdot [[fix(1 + p / 100, 3)]]^t$.
+
+      **2. Verdopplung:** $N(t) = 2 N_0$:
+
+      $$[[fix(1 + p / 100, 3)]]^t = 2 \quad\Rightarrow\quad t = \frac{\ln 2}{\ln [[fix(1 + p / 100, 3)]]} \approx [[fix(ln(2) / ln(1 + p / 100), 1)]] \text{ Jahre}$$
+
+      (Der Anfangsbestand kürzt sich weg – die Verdopplungszeit hängt nur vom Prozentsatz ab.)
+
+      **Mit GeoGebra:** `Löse([[dot(1 + p / 100)]]^t = 2, t)` bzw. `NLöse(...)`.
+
+      **Ergebnis:** ca. $[[fix(ln(2) / ln(1 + p / 100), 1)]]$ Jahre
+
+      Typische Fehler: $\frac{100}{[[num(p)]]}$ Jahre (lineares Denken: so lange dauert es, bis $100\,\%$ **addiert** wurden) oder Faktor $1 + \frac{p}{10}$.

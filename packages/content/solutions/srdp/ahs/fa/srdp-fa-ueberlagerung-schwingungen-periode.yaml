@@ -1,0 +1,24 @@
+id: srdp-fa-ueberlagerung-schwingungen-periode
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie zuerst die Periodenlänge jeder einzelnen Schwingung $\sin(c \cdot \pi \cdot t)$.
+      - |-
+        $T_i = \frac{2\pi}{c \cdot \pi} = \frac{2}{c}$ ms. Der Klang wiederholt sich erst, wenn **alle** drei Schwingungen gleichzeitig eine volle Anzahl von Perioden durchlaufen haben.
+      - |-
+        $T$ ist das kleinste gemeinsame Vielfache von $\frac{2}{[[o.c1]]}$, $\frac{2}{[[o.c2]]}$ und $\frac{2}{[[o.c3]]}$ ms. Für die Frequenz $T$ in Sekunden umrechnen: $1$ ms $= 0{,}001$ s.
+    solution: |-
+      **1. Einzelperioden:** $\sin(c \cdot \pi \cdot t)$ hat die Periode $\frac{2\pi}{c\pi} = \frac{2}{c}$:
+
+      $$T_1 = \frac{2}{[[o.c1]]} \text{ ms}, \quad T_2 = \frac{2}{[[o.c2]]} \text{ ms}, \quad T_3 = \frac{2}{[[o.c3]]} \text{ ms}$$
+
+      **2. Periode des Klangs:** $h$ wiederholt sich nach der kleinsten Zeit $T$, die ein ganzzahliges Vielfaches **aller** drei Einzelperioden ist (kleinstes gemeinsames Vielfaches). Prüfen: $\frac{T}{T_i}$ muss jeweils eine ganze Zahl sein.
+
+      **3. Frequenz:** $f = \frac{1}{T}$ mit $T$ in Sekunden (ms durch $1000$ teilen), Ergebnis in Hz.
+
+      **Mit GeoGebra:** `h(t) = sin([[dot(val(o.c1))]]*pi*t) + sin([[dot(val(o.c2))]]*pi*t) + sin([[dot(val(o.c3))]]*pi*t)` zeichnen und ablesen, nach welcher Zeit sich das Muster wiederholt. Das bestätigt das kgV – die Rechnung ist aber genauer.
+
+      **Ergebnis:** [[o.A]]
+
+      Typische Fehler: Einzelperioden addieren oder mitteln, oder $T$ in ms direkt in $f = \frac{1}{T}$ einsetzen (ergibt $1000$-fach zu kleine Werte).
