@@ -1,0 +1,33 @@
+id: srdp-typ2-sicherheitskontrolle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm mit bis zu drei Stufen.
+      - |-
+        Wer in die nächste Stufe kommt, hat die vorigen schon durchlaufen – die Zeiten addieren sich.
+      - |-
+        Kontrolle: Die drei Wahrscheinlichkeiten ergeben zusammen 1.
+    solution: |-
+      **Verteilung:**
+      - Eindeutig nach Stufe 1: $d = [[t]]$ s, $P = [[num(p1, 2)]]$.
+      - Eindeutig nach Stufe 2: $d = [[2 * t]]$ s, $P = [[num(1 - p1, 2)]] \cdot [[num(p2, 2)]] = [[num(q2, 4)]]$.
+      - Stufe 3 nötig: $d = [[2 * t + t3]]$ s, $P = [[num(1 - p1, 2)]] \cdot [[num(1 - p2, 2)]] = [[num(q3, 4)]]$.
+
+      **Ergebnis:** $P(X = [[t]]) = [[num(p1, 2)]]$, $P(X = [[2 * t]]) = [[num(q2, 4)]]$, $P(X = [[2 * t + t3]]) = [[num(q3, 4)]]$
+
+      **Typische Fehler:** Für Stufe 3 nur $[[t3]]$ s ansetzen oder $P(\text{Stufe 2}) = [[num(p2, 2)]]$ ohne den Faktor $[[num(1 - p1, 2)]]$.
+  a2:
+    hints:
+      - |-
+        $E(X) = \sum d_i \cdot P(X = d_i)$.
+      - |-
+        Verwenden Sie die Verteilung aus a1.
+      - |-
+        $[[t]] \cdot [[num(p1, 2)]] + [[2 * t]] \cdot [[num(q2, 4)]] + [[2 * t + t3]] \cdot [[num(q3, 4)]]$.
+    solution: |-
+      **Erwartungswert:** $E(X) = [[t]] \cdot [[num(p1, 2)]] + [[2 * t]] \cdot [[num(q2, 4)]] + [[2 * t + t3]] \cdot [[num(q3, 4)]] \approx [[fix(ew, 2)]]$ s.
+
+      **Ergebnis:** $E(X) \approx [[fix(ew, 2)]]$ s
+
+      **Typische Fehler:** Das arithmetische Mittel der drei Zeiten berechnen – die Zeiten sind nicht gleich wahrscheinlich.

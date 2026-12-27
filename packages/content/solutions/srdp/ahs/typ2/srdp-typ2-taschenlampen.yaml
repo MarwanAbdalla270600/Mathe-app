@@ -1,0 +1,20 @@
+id: srdp-typ2-taschenlampen
+subtasks:
+  b:
+    hints:
+      - |-
+        Unabhängige Fehler ⇒ Wahrscheinlichkeiten multiplizieren; „kein Fehler $F_i$“ hat die Gegenwahrscheinlichkeit.
+      - |-
+        „Mindestens 1 Fehler“ ist das Gegenereignis zu „kein einziger Fehler“.
+      - |-
+        Kein Fehler: $(1 - p_1) \cdot [[num(1 - q2, 2)]] \cdot [[num(1 - q3, 2)]]$.
+    solution: |-
+      **Zuordnung:**
+      - (1) defekt **und** $F_2$: $p_1 \cdot [[num(q2, 2)]]$ → C
+      - (2) kein Fehler $F_2$: $1 - [[num(q2, 2)]] = [[num(1 - q2, 2)]]$ → A
+      - (3) nicht defekt, kein $F_2$, aber $F_3$: $(1 - p_1) \cdot [[num(1 - q2, 2)]] \cdot [[num(q3, 2)]]$ → F
+      - (4) mindestens ein Fehler: $1 - (1 - p_1) \cdot [[num(1 - q2, 2)]] \cdot [[num(1 - q3, 2)]]$ → B
+
+      **Ergebnis:** 1 – C, 2 – A, 3 – F, 4 – B
+
+      **Typische Fehler:** „Mindestens ein Fehler“ als $1 - p_1 \cdot [[num(q2, 2)]] \cdot [[num(q3, 2)]]$ (Gegenereignis zu „alle drei Fehler“) berechnen.
