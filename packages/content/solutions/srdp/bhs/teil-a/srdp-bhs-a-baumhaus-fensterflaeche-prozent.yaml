@@ -1,0 +1,20 @@
+id: srdp-bhs-a-baumhaus-fensterflaeche-prozent
+subtasks:
+  a:
+    hints:
+      - |-
+        Fensterfläche $A = \int_0^{[[o.L]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Quadrat: $[[o.L]]^2 = [[o.L^2]]$ cm².
+      - |-
+        Prozentuelle Abweichung bezogen auf das Quadrat: $1 - \frac{A}{[[o.L^2]]}$.
+    solution: |-
+      **1. Fensterfläche:** $A = \left[-\frac{[[o.a]]}{4} x^4 + \frac{[[o.b]]}{3} x^3 - \frac{[[o.c]]}{2} x^2 + [[o.L]] x\right]_0^{[[o.L]]} \approx [[num(-val(o.a) * o.L^4 / 4 + val(o.b) * o.L^3 / 3 - val(o.c) * o.L^2 / 2 + o.L^2, 1)]]$ cm².
+
+      **2. Vergleich:** $1 - \frac{[[num(-val(o.a) * o.L^4 / 4 + val(o.b) * o.L^3 / 3 - val(o.c) * o.L^2 / 2 + o.L^2, 1)]]}{[[o.L^2]]} \approx [[num(100 * (1 - (-val(o.a) * o.L^4 / 4 + val(o.b) * o.L^3 / 3 - val(o.c) * o.L^2 / 2 + o.L^2) / o.L^2), 1)]]\,\%$.
+
+      **Mit GeoGebra:** `f(x) = [[o.fx]]`, `A = Integral(f, 0, [[o.L]])`, dann `(1 - A / [[o.L^2]]) * 100`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Anteil $\frac{A}{[[o.L^2]]}$ selbst als Prozentsatz angeben.

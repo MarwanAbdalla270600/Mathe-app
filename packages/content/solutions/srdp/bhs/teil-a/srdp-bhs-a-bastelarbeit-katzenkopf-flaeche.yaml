@@ -1,0 +1,20 @@
+id: srdp-bhs-a-bastelarbeit-katzenkopf-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Schnittstellen aus $f(x) = g(x)$.
+      - |-
+        Mit $u = x^2$: $[[o.a]] u^2 + ([[o.p]] - [[o.b]]) u + ([[o.q]] - [[o.c]]) = 0$, nur $u > 0$ ist brauchbar.
+      - |-
+        $A = \int_{-x_0}^{x_0} (f(x) - g(x))\,\mathrm{d}x = 2 \int_0^{x_0} (f(x) - g(x))\,\mathrm{d}x$.
+    solution: |-
+      **1. Schnittstellen:** $u = x^2 \approx [[num((val(o.b) - val(o.p) + sqrt((val(o.b) - val(o.p))^2 + 4 * val(o.a) * (val(o.c) - val(o.q)))) / (2 * val(o.a)), 3)]]$ ⇒ $x_0 \approx \pm [[num(sqrt((val(o.b) - val(o.p) + sqrt((val(o.b) - val(o.p))^2 + 4 * val(o.a) * (val(o.c) - val(o.q)))) / (2 * val(o.a))), 3)]]$.
+
+      **2. Fläche:** $A = 2 \int_0^{x_0} \left(-[[o.a]] x^4 + [[num(val(o.b) - val(o.p), 2)]] x^2 + [[num(val(o.c) - val(o.q), 2)]]\right) \mathrm{d}x \approx [[num(2 * (-val(o.a) * sqrt((val(o.b) - val(o.p) + sqrt((val(o.b) - val(o.p))^2 + 4 * val(o.a) * (val(o.c) - val(o.q)))) / (2 * val(o.a)))^5 / 5 + (val(o.b) - val(o.p)) * sqrt((val(o.b) - val(o.p) + sqrt((val(o.b) - val(o.p))^2 + 4 * val(o.a) * (val(o.c) - val(o.q)))) / (2 * val(o.a)))^3 / 3 + (val(o.c) - val(o.q)) * sqrt((val(o.b) - val(o.p) + sqrt((val(o.b) - val(o.p))^2 + 4 * val(o.a) * (val(o.c) - val(o.q)))) / (2 * val(o.a)))), 2)]]$ cm².
+
+      **Mit GeoGebra:** `f(x) = [[o.fx]]`, `g(x) = [[o.gx]]`, `S = Schneide(f, g)`, dann `IntegralZwischen(f, g, x(S_1), x(S_2))`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur von 0 bis $x_0$ integrieren (halbe Fläche) oder $g - f$ integrieren.

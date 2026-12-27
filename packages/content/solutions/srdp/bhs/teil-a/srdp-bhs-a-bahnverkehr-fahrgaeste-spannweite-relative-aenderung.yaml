@@ -1,0 +1,18 @@
+id: srdp-bhs-a-bahnverkehr-fahrgaeste-spannweite-relative-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Spannweite = größter minus kleinster Wert (nicht letzter minus erster!).
+      - |-
+        Werte: $[[num(o.b0, 1)]]$, $[[num(o.b1, 1)]]$, $[[num(o.b2, 1)]]$, $[[num(o.b3, 1)]]$, $[[num(o.b4, 1)]]$.
+      - |-
+        $\frac{\text{neu} - \text{alt}}{\text{alt}}$ ist eine relative Änderung über den ganzen Zeitraum.
+    solution: |-
+      **1. Spannweite:** $[[num(max(max(max(o.b0, o.b1), max(o.b2, o.b3)), o.b4), 1)]] - [[num(min(min(min(o.b0, o.b1), min(o.b2, o.b3)), o.b4), 1)]] = [[num(max(max(max(o.b0, o.b1), max(o.b2, o.b3)), o.b4) - min(min(min(o.b0, o.b1), min(o.b2, o.b3)), o.b4), 1)]]$ Millionen.
+
+      **2. Deutung:** $[[o.rv]]$ ist die relative Änderung von [[o.y0]] bis [[o.y4]], also rund $[[num(100 * val(o.rv), 0)]]\,\%$ Zunahme insgesamt (nicht pro Jahr).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Spannweite als Differenz von letztem und erstem Wert berechnen oder $[[o.rv]]$ als Millionen deuten.

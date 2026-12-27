@@ -1,0 +1,20 @@
+id: srdp-bhs-a-batterien-lebensdauer-90-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Symmetrisches Intervall $[\mu - z\sigma; \mu + z\sigma]$.
+      - |-
+        Außerhalb liegen links und rechts je $\frac{100 - [[o.g]]}{2}\,\%$.
+      - |-
+        $\Phi(z) = \frac{1 + [[num(val(o.g) / 100, 2)]]}{2}$ ⇒ $z \approx [[o.z]]$.
+    solution: |-
+      **1. z-Wert:** $\Phi(z) = [[num((1 + val(o.g) / 100) / 2, 3)]]$ ⇒ $z \approx [[o.z]]$.
+
+      **2. Intervall:** $[[o.mum]] \pm [[o.z]] \cdot [[o.sgm]]$ ⇒ $\lbrack [[num(o.mu - val(o.z) * o.sg, 0)]]; [[num(o.mu + val(o.z) * o.sg, 0)]] \rbrack$.
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.sg]], [[dot((1 - val(o.g) / 100) / 2)]])` und `InversNormal([[o.mu]], [[o.sg]], [[dot((1 + val(o.g) / 100) / 2)]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $\Phi(z) = [[num(val(o.g) / 100, 2)]]$ verwenden (dann wäre das Intervall einseitig).

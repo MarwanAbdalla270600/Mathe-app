@@ -1,0 +1,18 @@
+id: srdp-bhs-a-batterien-defekt-hoechstens
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ = Anzahl defekter Batterien in der Stichprobe.
+      - |-
+        $X \sim B([[o.n]]; [[num(val(o.pp) / 100, 3)]])$.
+      - |-
+        „Höchstens [[o.k]]“: $P(X \leq [[o.k]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[num(val(o.pp) / 100, 3)]])$, gesucht $P(X \leq [[o.k]])$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k]], true)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X < [[o.k]])$ oder die Gegenwahrscheinlichkeit angeben.
