@@ -1,0 +1,32 @@
+id: am-bhs-a-taxi-fahrgaeste-ereignis-binomialverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $[[o.d1]]$ gehört zu „genau [[o.k]]“, $[[o.d2]]$ zu „[[o.k1]] oder mehr“.
+      - |-
+        Die beiden Ereignisse schließen einander aus – die Wahrscheinlichkeiten werden addiert.
+      - |-
+        Zusammen: $[[o.k]], [[o.k1]], [[o.k1 + 1]], \dots$ Fahrgäste.
+    solution: |-
+      **Deutung:** $P(X = [[o.k]]) + P(X \geq [[o.k1]]) = P(X \geq [[o.k]])$: Es werden mindestens [[o.k]] Fahrgäste befördert.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur einen der beiden Summanden beschreiben („mindestens [[o.k1]]“).
+  a2:
+    hints:
+      - |-
+        $X$ = Anzahl der Fahrten mit genau 1 Fahrgast, $X \sim B([[o.n]]; [[o.qd]])$.
+      - |-
+        „Mindestens [[o.m]]“: Gegenereignis.
+      - |-
+        $P(X \geq [[o.m]]) = 1 - P(X \leq [[o.m - 1]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[o.qd]])$, $P(X \geq [[o.m]]) = 1 - P(X \leq [[o.m - 1]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(val(o.qd))]], [[o.m - 1]], true)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.m]])$ rechnen.
