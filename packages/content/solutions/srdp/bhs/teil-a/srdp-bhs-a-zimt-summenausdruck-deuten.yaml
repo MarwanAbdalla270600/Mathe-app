@@ -1,0 +1,22 @@
+id: srdp-bhs-a-zimt-summenausdruck-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der nicht korrekt verschlossenen Säckchen, binomialverteilt mit $n = [[o.n]]$ und $p = [[num(o.p / 100, 2)]]$. Welche Werte von $X$ beschreiben die beiden Summanden?
+      - |-
+        $P(X = k) = \binom{[[o.n]]}{k} \cdot [[num(o.p / 100, 2)]]^k \cdot [[num(1 - o.p / 100, 2)]]^{[[o.n]] - k}$. Setzen Sie $k = 0$ und $k = 1$ ein.
+      - |-
+        $P(X = 0) + P(X = 1) = P(X \leq 1)$.
+    solution: |-
+      **1. Erster Summand:** $[[num(1 - o.p / 100, 2)]]^{[[o.n]]}$ – kein Säckchen ist fehlerhaft: $P(X = 0)$.
+
+      **2. Zweiter Summand:** $[[o.n]] \cdot [[num(o.p / 100, 2)]] \cdot [[num(1 - o.p / 100, 2)]]^{[[o.n - 1]]} = \binom{[[o.n]]}{1} \cdot [[num(o.p / 100, 2)]]^1 \cdot [[num(1 - o.p / 100, 2)]]^{[[o.n - 1]]}$ – genau eines ist fehlerhaft: $P(X = 1)$.
+
+      **3. Summe:** $P(X = 0) + P(X = 1) = P(X \leq 1)$ – höchstens eines.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur den zweiten Summanden deuten („genau 1“).
+      - „Höchstens“ mit „mindestens“ verwechseln.

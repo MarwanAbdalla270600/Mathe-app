@@ -1,0 +1,23 @@
+id: srdp-bhs-a-zugeinfahrt-anfangsgeschwindigkeit-gerade
+subtasks:
+  a:
+    hints:
+      - |-
+        Skizzieren Sie den $v$-$t$-Graphen: zuerst waagrecht, dann eine fallende Gerade bis $0$. Der Weg ist die Fläche darunter.
+      - |-
+        Fläche $=$ Rechteck $v_0 \cdot [[o.T1]]$ $+$ Dreieck $\frac{v_0 \cdot [[o.T2 - o.T1]]}{2}$ $= [[o.S]]$.
+      - |-
+        Die Gerade geht durch $([[o.T1]] \mid v_0)$ und $([[o.T2]] \mid 0)$; Steigung $-\frac{v_0}{[[o.T2 - o.T1]]}$.
+    solution: |-
+      **1. Anfangsgeschwindigkeit:**
+      $$v_0 \cdot [[o.T1]] + \frac{v_0 \cdot [[o.T2 - o.T1]]}{2} = [[o.S]] \Rightarrow v_0 \cdot [[num(o.T1 + (o.T2 - o.T1) / 2, 1)]] = [[o.S]] \Rightarrow v_0 \approx [[num(2 * o.S / (o.T1 + o.T2), 2)]] \text{ m/s}$$
+
+      **2. Gerade:** Steigung
+      $$k = \frac{0 - [[num(2 * o.S / (o.T1 + o.T2), 2)]]}{[[o.T2]] - [[o.T1]]} \approx [[num(-2 * o.S / (o.T1 + o.T2) / (o.T2 - o.T1), 4)]]$$
+      Punkt-Steigungs-Form durch $([[o.T1]] \mid v_0)$: $v(t) = k \cdot (t - [[o.T1]]) + v_0$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur das Dreieck (oder nur das Rechteck) als Weg nehmen.
+      - $v(t) = k \cdot t + v_0$ schreiben – diese Gerade hätte bei $t = 0$ (nicht bei $t = [[o.T1]]$) den Wert $v_0$.

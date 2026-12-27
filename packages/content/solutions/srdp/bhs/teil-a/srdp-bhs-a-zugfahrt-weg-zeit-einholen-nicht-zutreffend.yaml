@@ -1,0 +1,28 @@
+id: srdp-bhs-a-zugfahrt-weg-zeit-einholen-nicht-zutreffend
+subtasks:
+  a:
+    hints:
+      - |-
+        Lesen Sie aus den Weg-Zeit-Graphen ab: Steigung $=$ Geschwindigkeit, Wert bei $t = 0$ $=$ Entfernung zu Beginn.
+      - |-
+        $s_G(t) = [[o.vG]] \cdot t + [[o.dH]]$. Der Schnellzug startet bei $t = [[num(o.s0x, 3)]]$ h (8:[[o.mn]] Uhr) und erreicht $[[o.s1y]]$ km bei $t \approx [[num(o.s1x, 3)]]$ h.
+      - |-
+        Einholen: $s_G(t) = s_S(t)$ lösen; die Zeit nach Abfahrt ist $t - [[num(o.s0x, 3)]]$ h.
+    solution: |-
+      **1. Güterzug:** $s_G(t) = [[o.vG]] \cdot t + [[o.dH]]$
+
+      **2. Schnellzug:** $v_S = \frac{[[o.s1y]]}{[[num(o.s1x, 3)]] - [[num(o.s0x, 3)]]} \approx [[num(o.s1y / (o.s1x - o.s0x), 0)]]$ km/h, $s_S(t) = [[num(o.s1y / (o.s1x - o.s0x), 0)]] \cdot (t - [[num(o.s0x, 3)]])$
+
+      **3. Einholen:**
+      $$[[o.vG]] t + [[o.dH]] = [[num(o.s1y / (o.s1x - o.s0x), 0)]] \cdot (t - [[num(o.s0x, 3)]]) \Rightarrow t \approx [[num((o.dH + o.s1y / (o.s1x - o.s0x) * o.s0x) / (o.s1y / (o.s1x - o.s0x) - o.vG), 3)]] \text{ h}$$
+      Das sind rund $[[num(60 * ((o.dH + o.s1y / (o.s1x - o.s0x) * o.s0x) / (o.s1y / (o.s1x - o.s0x) - o.vG) - o.s0x), 0)]]$ min nach der Abfahrt des Schnellzugs, bei rund $[[num(o.dH + o.vG * (o.dH + o.s1y / (o.s1x - o.s0x) * o.s0x) / (o.s1y / (o.s1x - o.s0x) - o.vG), 1)]]$ km.
+
+      **4. Vergleich:** Jede Aussage mit diesen Werten abgleichen; die nicht passende ist gesucht.
+
+      **Mit GeoGebra:** Beide Geraden eingeben und `Schneide(sG, sS)` verwenden.
+
+      **Ergebnis:** Nicht zutreffend ist die Aussage: [[o.A]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen ($s_G(t) = [[o.dH]] t + [[o.vG]]$).
+      - Die Einholzeit ab 8:00 Uhr statt ab der Abfahrt des Schnellzugs angeben.

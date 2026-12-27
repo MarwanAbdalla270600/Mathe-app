@@ -1,0 +1,24 @@
+id: srdp-bhs-a-zug-hoechstgeschwindigkeit-flaeche-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist $s'$. Wo hat eine Funktion ihr Maximum? Achten Sie auf die Einheit km/min.
+      - |-
+        $s'(t) = -3 \cdot [[o.a]] \cdot t^2 + 2 \cdot [[o.b]] \cdot t$, $s''(t) = -6 \cdot [[o.a]] \cdot t + 2 \cdot [[o.b]] = 0$.
+      - |-
+        Fläche unter einem $v$-$t$-Graphen: Einheit m/s $\cdot$ s $=$ m.
+    solution: |-
+      **1. Maximum der Geschwindigkeit:**
+      $$s''(t) = 0 \Rightarrow t = \frac{2 \cdot [[o.b]]}{6 \cdot [[o.a]]} = [[num(val(o.b) / (3 * val(o.a)), 2)]] \text{ min}$$
+      $$s'([[num(val(o.b) / (3 * val(o.a)), 2)]]) = [[num(val(o.b)^2 / (3 * val(o.a)), 4)]] \text{ km/min} \cdot 60 \approx [[num(60 * val(o.b)^2 / (3 * val(o.a)), 1)]] \text{ km/h}$$
+
+      **2. Markierte Fläche:** $\int_{[[o.c1]]}^{[[o.c2]]} v(t)\,\mathrm{d}t$ hat die Einheit $\frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}$: der zurückgelegte Weg.
+
+      **Mit GeoGebra:** `s(t) = -[[dot(val(o.a))]] t^3 + [[dot(val(o.b))]] t^2`, dann `Extremum(s', 0, [[o.T]])` und den $y$-Wert mal $60$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Wert in km/min nicht in km/h umrechnen.
+      - Die Fläche als mittlere Geschwindigkeit deuten (dafür müsste man noch durch die Zeit dividieren).

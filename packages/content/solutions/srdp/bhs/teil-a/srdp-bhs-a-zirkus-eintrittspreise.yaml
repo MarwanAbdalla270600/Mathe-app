@@ -1,0 +1,27 @@
+id: srdp-bhs-a-zirkus-eintrittspreise
+subtasks:
+  a:
+    hints:
+      - |-
+        Für jede Vorstellung gilt: Einnahmen der Erwachsenen plus Einnahmen der Kinder ergeben die Gesamteinnahmen.
+      - |-
+        $[[o.a1]] x + [[o.k1]] y = [[o.e1]]$ und $[[o.a2]] x + [[o.k2]] y = [[o.e2]]$.
+      - |-
+        Lösen Sie z. B. mit dem Eliminationsverfahren: erste Gleichung mal $[[o.k2]]$, zweite mal $[[o.k1]]$, dann subtrahieren.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$\text{I: } [[o.a1]] x + [[o.k1]] y = [[o.e1]], \qquad \text{II: } [[o.a2]] x + [[o.k2]] y = [[o.e2]]$$
+
+      **2. Elimination von $y$:** $[[o.k2]] \cdot \text{I} - [[o.k1]] \cdot \text{II}$:
+      $$([[o.a1 * o.k2]] - [[o.a2 * o.k1]]) \, x = [[num(val(o.e1) * o.k2)]] - [[num(val(o.e2) * o.k1)]] \Rightarrow x = \frac{[[num(val(o.e1) * o.k2 - val(o.e2) * o.k1)]]}{[[o.a1 * o.k2 - o.a2 * o.k1]]} = [[num((val(o.e1) * o.k2 - val(o.e2) * o.k1) / (o.a1 * o.k2 - o.a2 * o.k1), 2)]]$$
+
+      **3. Einsetzen in I:**
+      $$y = \frac{[[o.e1]] - [[o.a1]] \cdot [[num((val(o.e1) * o.k2 - val(o.e2) * o.k1) / (o.a1 * o.k2 - o.a2 * o.k1), 2)]]}{[[o.k1]]} = [[num((o.a1 * val(o.e2) - o.a2 * val(o.e1)) / (o.a1 * o.k2 - o.a2 * o.k1), 2)]]$$
+
+      **Mit GeoGebra:** `Löse({[[o.a1]]x + [[o.k1]]y = [[dot(val(o.e1))]], [[o.a2]]x + [[o.k2]]y = [[dot(val(o.e2))]]}, {x, y})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Anzahlen spaltenweise statt zeilenweise kombinieren (Erwachsene beider Vorstellungen in einer Gleichung).
+      - $x$ und $y$ vertauschen.
