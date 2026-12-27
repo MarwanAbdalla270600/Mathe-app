@@ -1,0 +1,25 @@
+id: srdp-bhs-a-wasserstand-fluss-maximum
+subtasks:
+  a:
+    hints:
+      - |-
+        Lokale Extremstellen sind Nullstellen der ersten Ableitung. Welche der beiden ist das Maximum?
+      - |-
+        $f'(t) = [[num(3 * val(o.a), 4)]] t^2 - [[num(2 * val(o.b), 2)]] t + [[o.c]] = 0$. Bei positivem Leitkoeffizienten ist die **kleinere** Lösung das lokale Maximum.
+      - |-
+        Lösungsformel anwenden, dann $f(t_{\max})$ berechnen.
+    solution: |-
+      **1. Extremstellen:**
+      $$[[num(3 * val(o.a), 4)]] t^2 - [[num(2 * val(o.b), 2)]] t + [[o.c]] = 0 \Rightarrow t = \frac{[[num(2 * val(o.b), 2)]] \mp \sqrt{[[num(2 * val(o.b), 2)]]^2 - 4 \cdot [[num(3 * val(o.a), 4)]] \cdot [[o.c]]}}{2 \cdot [[num(3 * val(o.a), 4)]]}$$
+      $$t_1 \approx [[num((2 * val(o.b) - sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]] \text{ h}, \qquad t_2 \approx [[num((2 * val(o.b) + sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]] \text{ h}$$
+      $f'$ wechselt bei $t_1$ von $+$ nach $-$ → lokales Maximum.
+
+      **2. Wasserstand:** $f(t_1) \approx [[num(val(o.a) * ((2 * val(o.b) - sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^3 - val(o.b) * ((2 * val(o.b) - sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^2 + val(o.c) * ((2 * val(o.b) - sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a))) + o.d, 1)]]$ cm
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.a))]] t^3 - [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t + [[o.d]]`, dann `Extremum(f)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die größere Nullstelle von $f'$ (lokales Minimum) wählen.
+      - Den Anfangswert $f(0) = [[o.d]]$ als Maximum angeben.

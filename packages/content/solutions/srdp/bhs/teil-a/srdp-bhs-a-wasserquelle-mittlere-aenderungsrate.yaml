@@ -1,0 +1,45 @@
+id: srdp-bhs-a-wasserquelle-mittlere-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Änderungsrate $=$ Differenzenquotient. Welche Funktionswerte braucht man?
+      - |-
+        $\frac{g([[o.T]]) - g(0)}{[[o.T]] - 0}$ mit $g(0) = [[o.g0]]$.
+      - |-
+        $g([[o.T]]) = [[o.g0]] \cdot e^{-[[o.k]] \cdot [[o.T]]}$ berechnen; das Ergebnis ist negativ (der Volumenstrom nimmt ab).
+    solution: |-
+      **1. Funktionswerte:**
+      $$g(0) = [[o.g0]], \qquad g([[o.T]]) = [[o.g0]] \cdot e^{-[[num(val(o.k) * o.T, 3)]]} \approx [[num(o.g0 * exp(-val(o.k) * o.T), 1)]] \text{ L/h}$$
+
+      **2. Differenzenquotient:**
+      $$\frac{[[num(o.g0 * exp(-val(o.k) * o.T), 1)]] - [[o.g0]]}{[[o.T]]} \approx [[num((o.g0 * exp(-val(o.k) * o.T) - o.g0) / o.T, 1)]] \text{ L/h pro Stunde}$$
+
+      **Mit GeoGebra:** `g(t) = [[o.g0]] exp(-[[dot(val(o.k))]] t)`, dann `(g([[o.T]]) - g(0)) / [[o.T]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die absolute Änderung $g([[o.T]]) - g(0)$ ohne Division angeben.
+      - Die Ableitung $g'(0) = -[[o.g0]] \cdot [[o.k]]$ (momentane Rate) nehmen.
+      - Das negative Vorzeichen weglassen.
+  b:
+    hints:
+      - |-
+        Was gibt die Ableitung einer Funktion allgemein an?
+      - |-
+        $g'(t)$ ist die **momentane** Änderungsrate von $g$ – Einheit: (L/h) pro h.
+      - |-
+        Unterscheiden Sie: Funktionswert (Volumenstrom), Integral (Wassermenge), Differenzenquotient (mittlere Änderung), Ableitung (momentane Änderung).
+    solution: |-
+      **1. Bedeutung der Ableitung:** $g'([[o1.t0]])$ ist die momentane Änderungsrate des Volumenstroms zum Zeitpunkt $t = [[o1.t0]]$ h – also um wie viel L/h pro Stunde sich der Volumenstrom in diesem Moment ändert.
+
+      **2. Abgrenzung:**
+      - $g([[o1.t0]])$: Volumenstrom zu diesem Zeitpunkt (L/h)
+      - $\int_0^{[[o1.t0]]} g(t)\,\mathrm{d}t$: insgesamt geflossene Wassermenge (L)
+      - $\frac{g([[o1.t0]]) - g(0)}{[[o1.t0]]}$: mittlere Änderung pro Stunde
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Ableitung mit dem Funktionswert oder mit der mittleren Änderungsrate verwechseln.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-weinbau-symmetrisches-95-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Symmetrisch um $\mu$ mit $[[o.g]]\,\%$ innen – wie viel Prozent liegen dann links und rechts außerhalb?
+      - |-
+        Je $\frac{100 - [[o.g]]}{2}\,\%$ außerhalb. Gesucht ist $z$ mit $\Phi(z) = [[num(1 - (100 - val(o.g)) / 200, 3)]]$, also $z \approx [[o.z]]$.
+      - |-
+        Intervall $[\mu - z\sigma;\ \mu + z\sigma]$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[num(1 - (100 - val(o.g)) / 200, 3)]] \Rightarrow z \approx [[o.z]]$
+
+      **2. Intervall:**
+      $$\mu \pm z \cdot \sigma = [[o.mum]] \pm [[o.z]] \cdot [[o.sgm]] = [[o.mum]] \pm [[num(val(o.z) * o.sg, 2)]]$$
+      $$\Rightarrow \lbrack [[num(o.mu - val(o.z) * o.sg, 1)]];\ [[num(o.mu + val(o.z) * o.sg, 1)]] \rbrack$$
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[dot(o.sg)]], [[dot((100 - val(o.g)) / 200)]])` und `InversNormal([[o.mu]], [[dot(o.sg)]], [[dot(1 - (100 - val(o.g)) / 200)]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das $z$-Quantil zu $[[num(val(o.g) / 100, 2)]]$ statt zu $[[num(1 - (100 - val(o.g)) / 200, 3)]]$ verwenden.
+      - $\mu \pm \sigma$ oder $\mu \pm 2\sigma$ ohne genaues Quantil nehmen.

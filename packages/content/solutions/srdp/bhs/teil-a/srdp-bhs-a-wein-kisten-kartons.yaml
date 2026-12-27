@@ -1,0 +1,24 @@
+id: srdp-bhs-a-wein-kisten-kartons
+subtasks:
+  a:
+    hints:
+      - |-
+        Rechnen Sie Kisten und Kartons in Flaschen um. Wie viele Flaschen Zweigelt stecken in $[[o.kz]]$ Kiste(n)?
+      - |-
+        $[[o.kz]]$ Kiste(n) $= [[12 * o.kz]]$ Flaschen, $1$ Karton $= 6$ Flaschen. Also $[[12 * o.kz]] z + 6 g = [[o.e1]]$ und $6 z + [[12 * o.kg]] g = [[o.e2]]$.
+      - |-
+        Lösen Sie das Gleichungssystem, z. B. mit dem Additionsverfahren oder mit Technologie.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$[[12 * o.kz]] z + 6 g = [[o.e1]], \qquad 6 z + [[12 * o.kg]] g = [[o.e2]]$$
+
+      **2. Lösen** (Determinante $D = [[12 * o.kz]] \cdot [[12 * o.kg]] - 36 = [[144 * o.kz * o.kg - 36]]$):
+      $$z = \frac{[[o.e1]] \cdot [[12 * o.kg]] - 6 \cdot [[o.e2]]}{[[144 * o.kz * o.kg - 36]]} \approx [[num((val(o.e1) * 12 * o.kg - 6 * val(o.e2)) / (144 * o.kz * o.kg - 36), 2)]], \qquad g = \frac{[[12 * o.kz]] \cdot [[o.e2]] - 6 \cdot [[o.e1]]}{[[144 * o.kz * o.kg - 36]]} \approx [[num((12 * o.kz * val(o.e2) - 6 * val(o.e1)) / (144 * o.kz * o.kg - 36), 2)]]$$
+
+      **Mit GeoGebra:** `Löse({[[12 * o.kz]] z + 6 g = [[dot(val(o.e1))]], 6 z + [[12 * o.kg]] g = [[dot(val(o.e2))]]}, {z, g})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Kisten und Kartons als einzelne Flaschen zählen.
+      - Die Sorten in den Gleichungen vertauschen.

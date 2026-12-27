@@ -1,0 +1,26 @@
+id: srdp-bhs-a-wasserstand-zeitpunkt-und-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        „Um $10\,\%$ niedriger als zu Beginn" – welcher Wasserstand ist das?
+      - |-
+        $f(0) = [[o.d]]$, also gesucht: $f(t) = 0{,}9 \cdot [[o.d]] = [[num(0.9 * o.d, 1)]]$ (erste Lösung). Für (2): momentane Änderung $= f'(10)$.
+      - |-
+        $f'(t) = 3 \cdot [[o.a]] t^2 - 2 \cdot [[o.b]] t + [[o.c]]$; bei $t = 10$ einsetzen.
+    solution: |-
+      **1. Zeitpunkt:**
+      $$[[o.a]] t^3 - [[o.b]] t^2 + [[o.c]] t + [[o.d]] = [[num(0.9 * o.d, 1)]]$$
+      Diese Gleichung 3. Grades wird mit Technologie gelöst; die kleinste positive Lösung ist der gesuchte Zeitpunkt.
+
+      **2. Momentane Änderung am Tag 10:**
+      $$f'(10) = 3 \cdot [[o.a]] \cdot 100 - 2 \cdot [[o.b]] \cdot 10 + [[o.c]] \approx [[num(300 * val(o.a) - 20 * val(o.b) + val(o.c), 2)]] \text{ cm pro Tag}$$
+      Negativ → der Wasserstand sinkt momentan um rund $[[num(abs(300 * val(o.a) - 20 * val(o.b) + val(o.c)), 2)]]$ cm pro Tag.
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.a))]] t^3 - [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t + [[o.d]]`, dann `NLöse(f(t) = [[dot(0.9 * o.d)]], t)` und `f'(10)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $f(t) = [[o.d]] - 10$ lösen (um $10$ cm statt um $10\,\%$).
+      - Bei (2) den Funktionswert oder die Änderung in cm (ohne „pro Tag") angeben.
