@@ -1,0 +1,22 @@
+id: am-ahs1-integrationsregeln-gleichung-erkennen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Grundregel: $\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$. Prüfen Sie jede Gleichung, indem Sie eine Stammfunktion des Integranden bilden.
+      - |-
+        Erlaubt: konstante Faktoren vorziehen ($\int k f = k \int f$), Summen getrennt integrieren. Stammfunktion von $x$ ist $\frac{x^2}{2}$, von einer Konstanten $k$ ist $k \cdot x$ – also wird $k$ an den Grenzen zu $k \cdot (b - a)$.
+      - |-
+        Nicht erlaubt: Produkte gliedweise integrieren ($\int x f(x)\,dx \neq b F(b) - a F(a)$) oder das Argument einfach in $F$ einsetzen ($\int f(kx)\,dx \neq F(kb) - F(ka)$). Vertauschte Grenzen ändern das Vorzeichen.
+    solution: |-
+      **1. Gültige Regeln:**
+
+      - $\int_a^b k \cdot f(x)\,\mathrm{d}x = k \cdot \big(F(b) - F(a)\big)$
+      - $\int_a^b \big(f(x) + g(x)\big)\,\mathrm{d}x = \int_a^b f\,dx + \int_a^b g\,dx$
+      - $\int_a^b x\,\mathrm{d}x = \frac{b^2}{2} - \frac{a^2}{2}$, $\int_a^b k\,\mathrm{d}x = k \cdot (b - a)$
+
+      **2. Typische falsche Umformungen:** $+5$ statt $+5(b - a)$; $F(kb) - F(ka)$ für $\int f(kx)\,dx$ (es fehlt der Faktor $\frac{1}{k}$); $b F(b) - a F(a)$ für $\int x f(x)\,dx$; $\int_b^a f = F(b) - F(a)$ (Vorzeichen falsch).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Konstanten Summanden ohne Faktor $(b - a)$ addieren oder Integrale von Produkten wie Produkte von Integralen behandeln.
