@@ -1,0 +1,25 @@
+id: srdp-bhs-a-moebelhaus-liege-profilflaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Zerlegen Sie die Profilfläche an der Stelle $x = [[o.a]]$ in zwei Teile. Welche Kurven begrenzen jeweils oben und unten?
+      - |-
+        Links von $[[o.a]]$ liegt die Fläche zwischen $f$ (oben) und $g$ (unten). Rechts davon ist die obere Begrenzung die waagrechte Strecke in der Höhe $[[o.c]]$ m.
+      - |-
+        Rechter Teil: Rechteck mit Breite $[[o.b]] - [[o.a]]$ und Höhe $[[o.c]]$, minus die Fläche unter $g$ zwischen $[[o.a]]$ und $[[o.b]]$.
+    solution: |-
+      **1. Linker Teil ($0 \le x \le [[o.a]]$):** oben $f$, unten $g$:
+      $$A_1 = \int_0^{[[o.a]]} (f(x) - g(x))\,\mathrm{d}x$$
+
+      **2. Rechter Teil ($[[o.a]] \le x \le [[o.b]]$):** oben die waagrechte Strecke $y = [[o.c]]$, unten $g$:
+      $$A_2 = \int_{[[o.a]]}^{[[o.b]]} ([[o.c]] - g(x))\,\mathrm{d}x = ([[o.b]] - [[o.a]]) \cdot [[o.c]] - \int_{[[o.a]]}^{[[o.b]]} g(x)\,\mathrm{d}x$$
+
+      **3. Gesamt:** $A = A_1 + A_2$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Fläche unter $g$ im rechten Teil addieren statt abziehen.
+      - $\int_0^{[[o.b]]} (f - g)\,\mathrm{d}x$ verwenden – rechts von $[[o.a]]$ ist $f$ aber nicht mehr die obere Begrenzung.
+      - Ein Rechteck mit der vollen Breite $[[o.b]]$ ansetzen.

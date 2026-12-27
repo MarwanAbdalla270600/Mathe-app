@@ -1,0 +1,30 @@
+id: srdp-bhs-a-muesliriegel-verkaufspreis-sofortgewinne
+subtasks:
+  a:
+    hints:
+      - |-
+        Beginnen Sie mit der Summe aller Sofortgewinne. Danach: Welcher Erlös ist nötig, damit nach Abzug aller Ausgaben noch € $[[o.P]]$ übrig bleiben?
+      - |-
+        Sofortgewinne: $[[o.n1]] \cdot [[o.a1]] + [[o.n2]] \cdot [[o.a2]] + [[o.n3]] \cdot [[o.a3]]$. Bedingung: $[[o.N]] \cdot p - [[o.N]] \cdot [[o.cst]] - \text{Sofortgewinne} \ge [[o.P]]$.
+      - |-
+        Ohne Gewinnspiel fallen die Sofortgewinne weg. Die prozentuelle Senkung ist $\frac{p_{\text{mit}} - p_{\text{ohne}}}{p_{\text{mit}}}$ – bezogen auf den ursprünglichen Preis.
+    solution: |-
+      **1. Summe der Sofortgewinne:**
+      $$[[o.n1]] \cdot [[o.a1]] + [[o.n2]] \cdot [[o.a2]] + [[o.n3]] \cdot [[o.a3]] = [[num(val(o.n1) * o.a1 + val(o.n2) * o.a2 + val(o.n3) * o.a3, 0)]] \text{ €}$$
+
+      **2. Preis mit Gewinnspiel:**
+      $$p \ge \frac{[[o.P]] + [[o.N]] \cdot [[o.cst]] + [[num(val(o.n1) * o.a1 + val(o.n2) * o.a2 + val(o.n3) * o.a3, 0)]]}{[[o.N]]} = [[num((val(o.P) + val(o.N) * val(o.cst) + val(o.n1) * o.a1 + val(o.n2) * o.a2 + val(o.n3) * o.a3) / val(o.N), 4)]]$$
+      auf ganze Cent (nach oben) gerundet: [[o.r1]]
+
+      **3. Preis ohne Gewinnspiel:**
+      $$p \ge \frac{[[o.P]] + [[o.N]] \cdot [[o.cst]]}{[[o.N]]} = [[num((val(o.P) + val(o.N) * val(o.cst)) / val(o.N), 4)]]$$
+      also [[o.r2]]
+
+      **4. Mögliche Preissenkung:** $\frac{p_{\text{mit}} - p_{\text{ohne}}}{p_{\text{mit}}} \cdot 100\,\%$ ergibt [[o.r3]].
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]].
+
+      **Typische Fehler:**
+      - Die prozentuelle Senkung auf den neuen (kleineren) Preis beziehen – das ergibt [[o.r6]].
+      - Nur die Sofortgewinne pro Riegel ([[o.r5]]) für den Preis halten und die Produktionskosten vergessen.
+      - Abrunden statt aufrunden – dann wird der Mindestgewinn knapp verfehlt.

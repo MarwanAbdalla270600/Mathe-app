@@ -1,0 +1,26 @@
+id: srdp-bhs-a-mopedfahrt-weg-integral
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist die Ableitung des Weges. Wie erhält man daher aus $v$ den zurückgelegten Weg?
+      - |-
+        $s = \int_0^{[[o.T]]} ([[o.a]] t + [[o.b]])\,\mathrm{d}t$; Stammfunktion: $\frac{[[o.a]]}{2} t^2 + [[o.b]] t$.
+      - |-
+        Alternativ geometrisch: Die Fläche unter der Geraden ist ein Trapez mit den Seiten $v(0) = [[o.b]]$ und $v([[o.T]])$.
+    solution: |-
+      **1. Ansatz:** $s = \int_0^{[[o.T]]} v(t)\,\mathrm{d}t$
+
+      **2. Integrieren:**
+      $$\int_0^{[[o.T]]} ([[o.a]] t + [[o.b]])\,\mathrm{d}t = \left\lbrack \frac{[[o.a]]}{2} t^2 + [[o.b]] t \right\rbrack_0^{[[o.T]]} = [[num(val(o.a) / 2 * o.T^2, 2)]] + [[num(val(o.b) * o.T, 2)]] = [[num(val(o.a) / 2 * o.T^2 + val(o.b) * o.T, 2)]] \text{ m}$$
+
+      **3. Kontrolle (Trapez):** $\frac{[[o.b]] + [[num(val(o.a) * o.T + val(o.b), 2)]]}{2} \cdot [[o.T]] = [[num(val(o.a) / 2 * o.T^2 + val(o.b) * o.T, 2)]]$ m
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.a))]] t + [[dot(val(o.b))]], 0, [[o.T]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Geschwindigkeit $v([[o.T]])$ mal der Zeit rechnen (Rechteck statt Trapez).
+      - Den Faktor $\frac{1}{2}$ bei der Stammfunktion von $t$ vergessen.
+      - $v([[o.T]])$ selbst als Weg angeben.

@@ -1,0 +1,29 @@
+id: srdp-bhs-a-moebelhaus-liege-tiefpunkt-gleiche-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Tiefpunkt hat eine waagrechte Tangente: $f'(x) = 0$. Welche der Lösungen ist das Minimum?
+      - |-
+        $f'(x) = [[num(3 * val(o.a), 2)]] x^2 - [[num(2 * val(o.b), 2)]] x + [[o.c]] = 0$; bei positivem Leitkoeffizienten ist die größere Nullstelle die Tiefstelle.
+      - |-
+        Vergleichen Sie $f$ und $g$: $f(x) = g(x) + [[o.d]]$. Was passiert mit der Konstanten beim Ableiten?
+    solution: |-
+      **1. Ableitung:** $f'(x) = [[num(3 * val(o.a), 2)]] x^2 - [[num(2 * val(o.b), 2)]] x + [[o.c]]$
+
+      **2. Nullstellen von $f'$:**
+      $$x = \frac{[[num(2 * val(o.b), 2)]] \pm \sqrt{[[num(2 * val(o.b), 2)]]^2 - 4 \cdot [[num(3 * val(o.a), 2)]] \cdot [[o.c]]}}{2 \cdot [[num(3 * val(o.a), 2)]]}$$
+      ergibt $x \approx [[num((2 * val(o.b) - sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]]$ (Hochstelle) und $x \approx [[num((2 * val(o.b) + sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]]$ (Tiefstelle, da $f''$ dort positiv ist).
+
+      **3. Funktionswert:** $f([[num((2 * val(o.b) + sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]]) \approx [[num(val(o.a) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^3 - val(o.b) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^2 + val(o.c) * (2 * val(o.b) + sqrt(4 * val(o.b)^2 - 12 * val(o.a) * val(o.c))) / (6 * val(o.a)) + val(o.d), 3)]]$
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]] x + [[dot(val(o.d))]]`, dann `Extremum(f, 0.5, 2)` – der Punkt mit dem kleineren $y$-Wert ist der Tiefpunkt.
+
+      **4. Gleiche Steigung:** $f(x) = g(x) + [[o.d]]$. Die additive Konstante fällt beim Ableiten weg, daher $f'(x) = g'(x)$ für alle $x$ – der Graph von $f$ ist der um $[[o.d]]$ m nach oben verschobene Graph von $g$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die kleinere Nullstelle von $f'$ (Hochstelle) nehmen.
+      - Den $y$-Wert mit $g$ statt mit $f$ berechnen (um $[[o.d]]$ zu klein).
+      - „Gleiche Steigung" mit „gleichem Tiefpunkt" verwechseln – nur die $x$-Koordinate ist gleich.

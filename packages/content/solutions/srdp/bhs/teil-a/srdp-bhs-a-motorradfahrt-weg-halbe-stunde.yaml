@@ -1,0 +1,27 @@
+id: srdp-bhs-a-motorradfahrt-weg-halbe-stunde
+subtasks:
+  a:
+    hints:
+      - |-
+        Aus der Geschwindigkeit erhält man den Weg durch Integrieren über das Zeitintervall.
+      - |-
+        $s = \int_0^{0{,}5} v(t)\,\mathrm{d}t$ mit der Stammfunktion $V(t) = -\frac{[[o.a]]}{4} t^4 + \frac{[[o.b]]}{3} t^3 - \frac{[[o.c]]}{2} t^2 + [[o.d]] t$.
+      - |-
+        Setzen Sie $t = 0{,}5$ ein; $V(0) = 0$.
+    solution: |-
+      **1. Ansatz:** $s = \int_0^{0{,}5} v(t)\,\mathrm{d}t$ (Zeit in h, Geschwindigkeit in km/h, also Weg in km).
+
+      **2. Stammfunktion:**
+      $$V(t) = -\frac{[[o.a]]}{4} t^4 + \frac{[[o.b]]}{3} t^3 - \frac{[[o.c]]}{2} t^2 + [[o.d]] t$$
+
+      **3. Einsetzen:**
+      $$s = V(0{,}5) - V(0) = -[[num(o.a / 64, 4)]] + [[num(o.b / 24, 4)]] - [[num(o.c / 8, 4)]] + [[num(o.d / 2, 4)]] \approx [[num(-o.a / 64 + o.b / 24 - o.c / 8 + o.d / 2, 3)]] \text{ km}$$
+
+      **Mit GeoGebra:** `Integral(-[[o.a]] t^3 + [[o.b]] t^2 - [[o.c]] t + [[o.d]], 0, 0.5)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $v(0{,}5)$ oder $v(0{,}5) \cdot 0{,}5$ statt des Integrals berechnen.
+      - Beim Integrieren die Nenner $4$, $3$, $2$ vergessen oder Vorzeichen verlieren.
+      - Die Zeit in Minuten ($30$) statt in Stunden einsetzen.

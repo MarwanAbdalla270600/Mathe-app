@@ -1,0 +1,29 @@
+id: srdp-bhs-a-motorboot-ueberholzeitpunkt-verschiebung
+subtasks:
+  a:
+    hints:
+      - |-
+        Der zurückgelegte Weg ist das Integral der Geschwindigkeit. Gesucht ist die obere Grenze $n$, für die der Weg $[[o.D]]$ m beträgt.
+      - |-
+        $\int_0^n [[o.V0]] (1 - e^{-[[o.lam]] t})\,\mathrm{d}t = [[o.V0]] n + \frac{[[o.V0]]}{[[o.lam]]}(e^{-[[o.lam]] n} - 1) = [[o.D]]$ – diese Gleichung ist nur numerisch (Technologie) lösbar.
+      - |-
+        Ein um $[[o.dl]]$ s späterer Start verschiebt den Graphen um $[[o.dl]]$ nach rechts: $t$ wird durch $t - [[o.dl]]$ ersetzt.
+    solution: |-
+      **1. Weg als Integral:**
+      $$s(n) = \int_0^n [[o.V0]] \cdot (1 - e^{-[[o.lam]] t})\,\mathrm{d}t = [[o.V0]] n + \frac{[[o.V0]]}{[[o.lam]]} \cdot (e^{-[[o.lam]] n} - 1)$$
+
+      **2. Gleichung lösen:** $s(n) = [[o.D]]$ hat keine algebraische Lösung, also mit Technologie.
+
+      **Mit GeoGebra:** `NLöse(Integral([[o.V0]] (1 - exp(-[[dot(val(o.lam))]] t)), t, 0, n) = [[o.D]], n)` – oder kürzer `NLöse([[o.V0]] n + [[o.V0]] / [[dot(val(o.lam))]] (exp(-[[dot(val(o.lam))]] n) - 1) = [[o.D]], n)`.
+
+      Kontrolle: Ohne Anfahrphase wäre $n = \frac{[[o.D]]}{[[o.V0]]} = [[num(o.D / o.V0, 1)]]$ s; durch das Beschleunigen dauert es etwas länger.
+
+      **3. Späterer Start:** Der Verlauf ist derselbe, beginnt aber $[[o.dl]]$ s später – Verschiebung des Graphen nach rechts, also $t \mapsto t - [[o.dl]]$:
+      $$v_{B_{neu}}(t) = v_B(t - [[o.dl]])$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $v_B(n) = [[o.D]]$ statt des Integrals lösen (Geschwindigkeit mit Weg verwechselt).
+      - $t + [[o.dl]]$ einsetzen – das verschiebt den Graphen nach *links*.
+      - Vom Funktionswert $[[o.dl]]$ abziehen – das verschiebt den Graphen nach unten.

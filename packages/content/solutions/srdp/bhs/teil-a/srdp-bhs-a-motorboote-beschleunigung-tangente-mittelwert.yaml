@@ -1,0 +1,27 @@
+id: srdp-bhs-a-motorboote-beschleunigung-tangente-mittelwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Prüfen Sie drei Dinge: wie die Beschleunigung $v_B'$ abnimmt, wie man eine mittlere Geschwindigkeit berechnet und was die Steigung der Tangente $h_A$ bedeutet.
+      - |-
+        $v_B'(t) = [[o.V0]] \cdot [[o.lam]] \cdot e^{-[[o.lam]] t}$ ist eine Exponentialfunktion mit dem Faktor $e^{-[[o.lam]]}$ pro Sekunde. Mittlere Geschwindigkeit: $\frac{1}{[[o.T]]} \int_0^{[[o.T]]} v_B(t)\,\mathrm{d}t$.
+      - |-
+        Die Tangentensteigung bei $t = 0$ ist $v_A'(0) = [[o.VA]] \cdot [[o.mu]]$ – eine Beschleunigung in m/s².
+    solution: |-
+      **1. Beschleunigung von $B$:** $v_B'(t) = [[o.V0]] \cdot [[o.lam]] \cdot e^{-[[o.lam]] t} = [[num(o.V0 * val(o.lam), 2)]] \cdot e^{-[[o.lam]] t}$. Pro Sekunde wird sie mit $e^{-[[o.lam]]} \approx [[num(exp(-val(o.lam)), 4)]]$ multipliziert, nimmt also um $1 - e^{-[[o.lam]]} \approx [[num(100 * (1 - exp(-val(o.lam))), 2)]]\,\%$ ab (nicht um $[[num(100 * val(o.lam), 0)]]\,\%$). Sie beginnt bei $[[num(o.V0 * val(o.lam), 2)]]$ m/s².
+
+      **2. Mittlere Geschwindigkeit von $B$ in $[0; [[o.T]]]$:**
+      $$\bar v = \frac{1}{[[o.T]]} \int_0^{[[o.T]]} v_B(t)\,\mathrm{d}t = [[o.V0]] + \frac{[[o.V0]]}{[[o.lam]] \cdot [[o.T]]} \cdot (e^{-[[o.lam]] \cdot [[o.T]]} - 1) \approx [[num(o.V0 + o.V0 / (val(o.lam) * o.T) * (exp(-val(o.lam) * o.T) - 1), 2)]] \text{ m/s}$$
+      Der Mittelwert $\frac{v_B(0) + v_B([[o.T]])}{2} \approx [[num(o.V0 * (1 - exp(-val(o.lam) * o.T)) / 2, 2)]]$ m/s wäre falsch, weil $v_B$ nicht linear ist.
+
+      **Mit GeoGebra:** `Integral([[o.V0]] (1 - exp(-[[dot(val(o.lam))]] t)), 0, [[o.T]]) / [[o.T]]`
+
+      **3. Tangente $h_A$:** Ihre Steigung ist $v_A'(0) = [[o.VA]] \cdot [[o.mu]] \approx [[num(o.VA * val(o.mu), 2)]]$ m/s² – die Beschleunigung von Boot $A$ beim Start. ($[[o.VA]]$ m/s ist dagegen die Grenzgeschwindigkeit.)
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Rechnungen übereinstimmen (prozentuelle Abnahme $[[num(100 * (1 - exp(-val(o.lam))), 2)]]\,\%$, mittlere Geschwindigkeit $\approx [[num(o.V0 + o.V0 / (val(o.lam) * o.T) * (exp(-val(o.lam) * o.T) - 1), 2)]]$ m/s, Tangentensteigung $\approx [[num(o.VA * val(o.mu), 2)]]$ m/s²).
+
+      **Typische Fehler:**
+      - Den Parameter $[[o.lam]]$ direkt als prozentuelle Abnahme lesen.
+      - Die mittlere Geschwindigkeit als arithmetisches Mittel der Randwerte berechnen.
+      - Die Tangentensteigung mit der Grenzgeschwindigkeit verwechseln.

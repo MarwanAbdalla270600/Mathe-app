@@ -1,0 +1,28 @@
+id: srdp-bhs-a-mondrakete-weg-flaeche-schaetzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Geschwindigkeit-Zeit-Diagramm entspricht der zurückgelegte Weg der Fläche unter dem Graphen.
+      - |-
+        Lesen Sie $v([[o.t1]])$ und $v([[o.t2]])$ ab und ersetzen Sie die Fläche zwischen $t = [[o.t1]]$ und $t = [[o.t2]]$ durch ein Trapez.
+      - |-
+        $s \approx \frac{v([[o.t1]]) + v([[o.t2]])}{2} \cdot ([[o.t2]] - [[o.t1]])$
+    solution: |-
+      **1. Ansatz:** Weg $= \int_{[[o.t1]]}^{[[o.t2]]} v(t)\,\mathrm{d}t$ = Fläche unter dem Graphen.
+
+      **2. Ablesen:** Lesen Sie im Diagramm die Geschwindigkeiten $v([[o.t1]])$ und $v([[o.t2]])$ möglichst genau ab.
+
+      **3. Trapez:** Die Fläche zwischen $t = [[o.t1]]$ und $t = [[o.t2]]$ wird durch ein Trapez der Breite $[[o.t2 - o.t1]]$ s angenähert:
+      $$s \approx \frac{v([[o.t1]]) + v([[o.t2]])}{2} \cdot [[o.t2 - o.t1]]$$
+
+      Alternativ: Kästchen unter dem Graphen zählen und mit dem Flächeninhalt eines Kästchens (m/s $\cdot$ s $=$ m) multiplizieren. Da der Graph nur leicht gekrümmt ist, liefert das Trapez eine sehr gute Näherung (geringfügig zu groß).
+
+      **4. Plausibilität:** Die Antwort muss zwischen $v([[o.t1]]) \cdot [[o.t2 - o.t1]]$ (Rechteck unten) und $v([[o.t2]]) \cdot [[o.t2 - o.t1]]$ (Rechteck oben) liegen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur ein Rechteck mit $v([[o.t2]])$ oder $v([[o.t1]])$ verwenden.
+      - Die Fläche ab $t = 0$ statt ab $t = [[o.t1]]$ berechnen.
+      - $v([[o.t2]]) - v([[o.t1]])$ (Geschwindigkeitsänderung) für den Weg halten.
