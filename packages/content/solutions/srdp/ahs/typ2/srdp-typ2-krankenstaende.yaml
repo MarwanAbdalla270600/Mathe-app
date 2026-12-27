@@ -1,0 +1,36 @@
+id: srdp-typ2-krankenstaende
+subtasks:
+  b1:
+    hints:
+      - |-
+        $[[num(1 - pa, 2)]]$ und $[[num(1 - pb, 2)]]$ sind die Wahrscheinlichkeiten, gesund zu bleiben.
+      - |-
+        Ihr Produkt: Beide bleiben gesund.
+      - |-
+        „$1 -$“ bildet das Gegenereignis.
+    solution: |-
+      **1. Produkt:** $[[num(1 - pa, 2)]] \cdot [[num(1 - pb, 2)]]$ = Wahrscheinlichkeit, dass weder $A$ noch $B$ erkrankt.
+
+      **2. Gegenereignis:** Mindestens eine der beiden Personen erkrankt.
+
+      **Ergebnis:** Im Winter erkrankt mindestens eine der beiden Personen $A$ und $B$.
+
+      **Typische Fehler:** „Beide erkranken“ – das wäre $[[num(pa, 2)]] \cdot [[num(pb, 2)]]$.
+  b2:
+    hints:
+      - |-
+        $X$ = Anzahl der Winter mit Erkrankung, $X \sim B([[n]];\, [[num(pa, 2)]])$.
+      - |-
+        „Höchstens 1“ ⇒ $P(X = 0) + P(X = 1)$.
+      - |-
+        $P(X = 1) = [[n]] \cdot [[num(pa, 2)]] \cdot [[num(1 - pa, 2)]]^{[[n - 1]]}$ (Binomialkoeffizient $\binom{[[n]]}{1} = [[n]]$).
+    solution: |-
+      **1. Modell:** $X \sim B([[n]];\, [[num(pa, 2)]])$.
+
+      **2. Summe:** $P(X \leq 1) = [[num(1 - pa, 2)]]^{[[n]]} + [[n]] \cdot [[num(pa, 2)]] \cdot [[num(1 - pa, 2)]]^{[[n - 1]]} \approx [[fix(pr, 4)]]$.
+
+      **Mit GeoGebra:** `Binomial([[n]], [[dot(pa)]], 1, true)`.
+
+      **Ergebnis:** $\approx [[fix(pr, 4)]]$
+
+      **Typische Fehler:** Den Faktor $[[n]]$ bei $P(X = 1)$ vergessen oder nur $P(X = 1)$ berechnen.
