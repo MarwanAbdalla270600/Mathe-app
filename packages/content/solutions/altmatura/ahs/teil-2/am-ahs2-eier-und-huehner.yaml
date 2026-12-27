@@ -1,0 +1,76 @@
+id: am-ahs2-eier-und-huehner
+subtasks:
+  a1:
+    hints:
+      - |-
+        Betrachten Sie $T$ als fest: Dann ist $0{,}0016 \cdot \ln\left(\frac{192}{100 - T}\right)$ eine Konstante.
+      - |-
+        $t = k \cdot d^2$ – zu welcher Größe ist $t$ direkt proportional?
+      - |-
+        $d$ wird mit $1 + [[o.gq]]$ multipliziert ⇒ $t$ mit $(1 + [[o.gq]])^2$.
+    solution: |-
+      **1. Proportionalität:** Bei festem $T$ ist $t = k \cdot d^2$ ⇒ direkt proportional zu $d^2$.
+
+      **2. Vergrößerung um [[o.g]] %:** $d \to (1 + [[o.gq]]) \cdot d$ ⇒ $t \to (1 + [[o.gq]])^2 \cdot t = [[o.fq]] \cdot t$.
+
+      **Ergebnis:** (1) [[o.a1g1a]], (2) [[o.a1g2a]]
+
+      **Typische Fehler:** Proportional zu $d$ annehmen (dann nur [[o.g]] % länger); den Faktor quadrieren, aber $1$ vergessen.
+  a2:
+    hints:
+      - |-
+        Setzen Sie $t = [[o.t]]$ und $T = [[o.T]]$ ein und lösen Sie nach $d$.
+      - |-
+        $d^2 = \frac{t}{0{,}0016 \cdot \ln\left(\frac{192}{100 - T}\right)}$.
+      - |-
+        Wurzel ziehen (nur positive Lösung).
+    solution: |-
+      **1. Umformen:**
+
+      $$d^2 = \frac{[[o.t]]}{0{,}0016 \cdot \ln\left(\frac{192}{100 - [[o.T]]}\right)}$$
+
+      **2. Wurzel:**
+
+      $$d = \sqrt{\frac{[[o.t]]}{0{,}0016 \cdot \ln\left(\frac{192}{[[100 - o.T]]}\right)}}$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.t))]] = 0.0016 d^2 ln(192 / (100 - [[o.T]])), d)` – die positive Lösung ist der Durchmesser.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Wurzel vergessen (liefert einen unrealistisch großen Wert in mm); $\ln$ falsch klammern.
+  b1:
+    hints:
+      - |-
+        Die Höhe teilt das gleichschenkelige Dreieck in zwei kongruente rechtwinkelige Dreiecke mit Hypotenuse $x$.
+      - |-
+        $h$ liegt dem Basiswinkel gegenüber, die halbe Basis liegt an.
+      - |-
+        $h = x \sin(\alpha)$, $\frac{c}{2} = x \cos(\alpha)$.
+    solution: |-
+      **1. Höhe:** $h = x \cdot \sin(\alpha) = [[o.x]] \cdot \sin([[o.al]]°) \approx [[o.hv]]$ m.
+
+      **2. Basis:** $\frac{c}{2} = x \cdot \cos(\alpha)$ ⇒ $c = 2 \cdot [[o.x]] \cdot \cos([[o.al]]°) \approx [[o.cv]]$ m.
+
+      **Mit GeoGebra:** `[[dot(val(o.x))]] sin([[o.al]]°)` und `2 * [[dot(val(o.x))]] cos([[o.al]]°)` – Gradzeichen nicht vergessen.
+
+      **Ergebnis:** (1) [[o.b1g1a]], (2) [[o.b1g2a]]
+
+      **Typische Fehler:** Sinus und Kosinus vertauschen; den Faktor 2 bei der Basis vergessen.
+  c1:
+    hints:
+      - |-
+        „Nimmt um [[o.rT]] g/Tag zu“ ist die momentane Änderungsrate: $f'(t_1) = [[o.r]]$.
+      - |-
+        $f'(t) = 2 \cdot [[o.a]] \cdot t - [[o.b]] = [[o.a2x]] t - [[o.b]]$.
+      - |-
+        Lineare Gleichung nach $t$ lösen.
+    solution: |-
+      **1. Ableitung:** $f'(t) = [[o.a2x]] t - [[o.b]]$.
+
+      **2. Gleichung:**
+
+      $$[[o.a2x]] t - [[o.b]] = [[o.r]] \quad\Rightarrow\quad t_1 = \frac{[[o.r]] + [[o.b]]}{[[o.a2x]]} = [[o.t1]]$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $f(t) = [[o.r]]$ lösen (Masse statt Zunahme).

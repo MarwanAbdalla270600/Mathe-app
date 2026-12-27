@@ -1,0 +1,110 @@
+id: am-ahs2-einkommensteuer-2015-2016
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die ersten € 11.000 sind steuerfrei.
+      - |-
+        Nur der Teil über € 11.000 wird mit $36{,}5\,\%$ besteuert.
+      - |-
+        Netto = Einkommen − Steuer.
+    solution: |-
+      **1. Steuerpflichtiger Teil:** $[[o.E1m]] - 11\,000$.
+
+      **2. Steuer:** $([[o.E1m]] - 11\,000) \cdot 0{,}365$.
+
+      **3. Netto:**
+
+      $$[[o.E1m]] - ([[o.E1m]] - 11\,000) \cdot 0{,}365 = [[o.N1]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das ganze Einkommen mit $36{,}5\,\%$ besteuern; nur die Steuer statt des Nettos angeben.
+  a2:
+    hints:
+      - |-
+        Verallgemeinern Sie die Rechnung aus a1 mit $E$ statt einer Zahl.
+      - |-
+        Steuer: $(E - 11\,000) \cdot 0{,}365$.
+      - |-
+        $N = E - \text{Steuer}$.
+    solution: |-
+      **Formel:** $N = E - (E - 11\,000) \cdot 0{,}365$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $N = E \cdot 0{,}635$ (würde auch den steuerfreien Teil besteuern).
+  b1:
+    hints:
+      - |-
+        Stufenweise: bis 11.000 steuerfrei, 11.000–25.000 mit $36{,}5\,\%$, darüber mit $\frac{15\,125}{35\,000} \approx 43{,}2\,\%$.
+      - |-
+        Steuer der 2. Stufe: $14\,000 \cdot 0{,}365 = 5110$.
+      - |-
+        Durchschnittssteuersatz = Gesamtsteuer : Einkommen.
+    solution: |-
+      **1. Stufe 2:** $14\,000 \cdot 0{,}365 = 5110$.
+
+      **2. Stufe 3:** $([[o.E2m]] - 25\,000) \cdot \frac{15\,125}{35\,000}$.
+
+      **3. Durchschnittssteuersatz:**
+
+      $$\frac{5110 + ([[o.E2m]] - 25\,000) \cdot \frac{15\,125}{35\,000}}{[[o.E2m]]} \approx [[o.ds]]$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Grenzsteuersatz ($43{,}2\,\%$) als Durchschnittssteuersatz angeben.
+  c1:
+    hints:
+      - |-
+        Alter Satz $36{,}5\,\%$, neuer Satz 25 %.
+      - |-
+        Die Differenz $11{,}5$ ist in **Prozentpunkten**.
+      - |-
+        Relative Änderung: $\frac{11{,}5}{36{,}5}$.
+    solution: |-
+      **1. Absolute Änderung:** $36{,}5\,\% - 25\,\% = 11{,}5$ Prozentpunkte.
+
+      **2. Relative Änderung:** $\frac{11{,}5}{36{,}5} \approx 31{,}5\,\%$.
+
+      Die Aussage „um $11{,}5$ Prozent“ ist daher falsch.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Prozentpunkte und Prozent verwechseln.
+  d1:
+    hints:
+      - |-
+        $(E - 25\,000)$ ist der Einkommensteil in der dritten Stufe.
+      - |-
+        Womit wird dieser Teil multipliziert? Das ist der Steuersatz.
+      - |-
+        Wie viel Steuer fällt auf die ersten € 25.000 an?
+    solution: |-
+      **1. Faktor:** $\frac{15\,125}{35\,000} \approx 0{,}432$ ist der Steuersatz ($43{,}2\,\%$) für den Teil über € 25.000.
+
+      **2. Konstante:** $5110 = 14\,000 \cdot 0{,}365$ ist die Steuer auf die ersten € 25.000.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** 5110 als Freibetrag deuten.
+  d2:
+    hints:
+      - |-
+        Stufen ab 2016: 0 % bis 11.000, 25 % bis 18.000, 35 % bis 31.000, 42 % bis 60.000.
+      - |-
+        Steuer bis 31.000: $7000 \cdot 0{,}25 + 13\,000 \cdot 0{,}35 = 6300$.
+      - |-
+        Den Rest über 31.000 mit 42 % besteuern.
+    solution: |-
+      **1. Bis € 31.000:** $7000 \cdot 0{,}25 + 13\,000 \cdot 0{,}35 = 1750 + 4550 = 6300$.
+
+      **2. Rest:** $([[o.E3m]] - 31\,000) \cdot 0{,}42$.
+
+      **3. Summe:**
+
+      $$\text{ESt} = ([[o.E3m]] - 31\,000) \cdot 0{,}42 + 6300 = [[o.St3]]$$
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:** Das ganze Einkommen mit 42 % besteuern.

@@ -1,0 +1,86 @@
+id: am-ahs2-eigenschaften-polynomfunktion-dritten-grades
+subtasks:
+  a1:
+    hints:
+      - |-
+        Heben Sie $x$ heraus: $f(x) = x \cdot (a x^2 + b)$.
+      - |-
+        Produkt null ⇒ $x = 0$ oder $a x^2 + b = 0$.
+      - |-
+        $x^2 = -\frac{b}{a}$: Wann ist die rechte Seite positiv?
+    solution: |-
+      **1. Faktorisieren:** $f(x) = x \cdot (a x^2 + b)$.
+
+      **2. Nullstellen:** $x = 0$ oder $x^2 = -\frac{b}{a}$.
+
+      **3. Vorzeichen:** Bei verschiedenen Vorzeichen von $a$ und $b$ ist $-\frac{b}{a} > 0$ ⇒ zwei Lösungen $\pm\sqrt{-\frac{b}{a}} \neq 0$. Zusammen mit $x = 0$ genau drei verschiedene Nullstellen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Behaupten, jede Polynomfunktion dritten Grades habe drei reelle Nullstellen (sie hat mindestens eine).
+  a2:
+    hints:
+      - |-
+        $x$ herausheben.
+      - |-
+        $[[o.fa]] x^2 [[o.fbs]] = 0$ lösen.
+      - |-
+        Nicht die Lösung $x = 0$ vergessen.
+    solution: |-
+      **1. Faktorisieren:** $f(x) = x \cdot ([[o.fa]] x^2 [[o.fbs]])$.
+
+      **2. Lösen:** $x = 0$ oder $[[o.fa]] x^2 [[o.fbs]] = 0$ ⇒ $x^2 = \dots$ ⇒ zwei symmetrische Lösungen.
+
+      **Mit GeoGebra:** `Nullstelle([[dot(val(o.fa))]] x^3 [[o.fbs]] x)` liefert alle drei Nullstellen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Durch $x$ dividieren und dabei $x = 0$ verlieren.
+  a3:
+    hints:
+      - |-
+        Die Steigung der Tangente an der Stelle $x_0$ ist $f'(x_0)$.
+      - |-
+        $f'(x) = 3 a x^2 + b$.
+      - |-
+        Setzen Sie $x = 0$ ein.
+    solution: |-
+      **Ableitung:** $f'(x) = 3 a x^2 + b$ ⇒ $f'(0) = 3a \cdot 0 + b = b$.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** $f(0) = 0$ als Steigung deuten.
+  b1:
+    hints:
+      - |-
+        Stammfunktion: $F(x) = \frac{a}{4} x^4 + \frac{b}{2} x^2$.
+      - |-
+        $\int_0^{[[o.c]]} f(x)\,\mathrm{d}x = F([[o.c]]) - F(0)$.
+      - |-
+        $\frac{a}{4} \cdot [[o.c4]] + \frac{b}{2} \cdot [[o.c2]] = 0$ nach $a$ auflösen.
+    solution: |-
+      **1. Integral:**
+
+      $$\int_0^{[[o.c]]} (a x^3 + b x)\,\mathrm{d}x = \frac{a}{4} \cdot [[o.c4]] + \frac{b}{2} \cdot [[o.c2]]$$
+
+      **2. Null setzen und auflösen** nach $a$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Exponenten beim Integrieren nicht erhöhen; $F(0)$ falsch ($F(0) = 0$).
+  b2:
+    hints:
+      - |-
+        Das Integral ist die orientierte Fläche: oberhalb positiv, unterhalb negativ.
+      - |-
+        Wann kann die Summe 0 sein, wenn $f$ nicht überall null ist?
+      - |-
+        $f$ ist stetig – ein Vorzeichenwechsel bedeutet eine Nullstelle.
+    solution: |-
+      **1. Orientierte Fläche:** $\int_0^{[[o.c]]} f = 0$ heißt, Flächen oberhalb und unterhalb der $x$-Achse heben sich auf.
+
+      **2. Folgerung:** $f$ ist nicht die Nullfunktion, also muss $f$ in $(0; [[o.c]])$ sowohl positive als auch negative Werte haben. Wegen der Stetigkeit hat $f$ dort eine Nullstelle.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das Integral als (unorientierten) Flächeninhalt deuten.
