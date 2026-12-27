@@ -1,0 +1,22 @@
+id: srdp-bhs-a-gewitter-stammfunktion-temperaturaenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        $T'$ ist die Ableitung jeder Stammfunktion $T$. Das Vorzeichen von $T'$ entscheidet, ob $T$ steigt oder fällt.
+      - |-
+        $T'$ ist streng monoton steigend und hat bei $t_0 = [[o.t0]]$ eine Nullstelle ⇒ Vorzeichenwechsel von $-$ nach $+$.
+      - |-
+        Temperaturänderung $= \int_{[[o.t1]]}^{[[o.t2]]} T'(t)\,\mathrm{d}t$; Stammfunktion: $\frac{[[o.a]]}{4} (t - [[o.t0]])^4 + \frac{[[o.b]]}{2} (t - [[o.t0]])^2$.
+    solution: |-
+      **1. Art der Stelle:** Vor $t_0$ ist $T' < 0$ (Temperatur fällt), danach $T' > 0$ (Temperatur steigt) ⇒ jede Stammfunktion hat bei $t_0$ eine Minimumstelle.
+
+      **2. Stammfunktion:** $T(t) = \frac{[[o.a]]}{4} (t - [[o.t0]])^4 + \frac{[[o.b]]}{2} (t - [[o.t0]])^2 + C$.
+
+      **3. Temperaturänderung:** $T([[o.t2]]) - T([[o.t1]]) \approx [[num(o.a / 4 * ((val(o.t2) - val(o.t0)) ^ 4 - (val(o.t1) - val(o.t0)) ^ 4) + val(o.b) / 2 * ((val(o.t2) - val(o.t0)) ^ 2 - (val(o.t1) - val(o.t0)) ^ 2), 2)]]$ °C.
+
+      **Mit GeoGebra:** `T1(t) = [[o.a]] (t - [[dot(val(o.t0))]])^3 + [[dot(val(o.b))]] (t - [[dot(val(o.t0))]])` und `Integral(T1, [[dot(val(o.t1))]], [[dot(val(o.t2))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Maximumstelle wählen (Vorzeichenwechsel falsch gedeutet); Wendestelle wählen, weil $T'$ dort die Achse schneidet; die Differenz $T'([[o.t2]]) - T'([[o.t1]])$ statt des Integrals berechnen.

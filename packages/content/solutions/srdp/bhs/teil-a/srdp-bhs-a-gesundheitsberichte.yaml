@@ -1,0 +1,41 @@
+id: srdp-bhs-a-gesundheitsberichte
+subtasks:
+  b1:
+    hints:
+      - |-
+        $X$ … Anzahl der stark verzerrten Berichte unter $[[n]]$, binomialverteilt mit $p = [[num(p, 3)]]$.
+      - |-
+        „Mindestens $[[k]]$“ von $[[n]]$: $X = [[k]]$, $X = [[k + 1]]$ oder $X = [[n]]$.
+      - |-
+        $P(X \geq [[k]]) = P(X = [[k]]) + P(X = [[k + 1]]) + P(X = [[n]])$ – oder $1 - P(X \leq [[k - 1]])$ mit Technologie.
+    solution: |-
+      **1. Modell:** $X \sim B([[n]];\ [[num(p, 3)]])$.
+
+      **2. Summanden:**
+      - $P(X = [[k]]) = \binom{[[n]]}{[[k]]} \cdot [[num(p, 3)]]^{[[k]]} \cdot [[num(1 - p, 3)]]^2 \approx [[fix(binom(n, n - 2) * p^(n - 2) * (1 - p)^2, 4)]]$
+      - $P(X = [[k + 1]]) = [[n]] \cdot [[num(p, 3)]]^{[[k + 1]]} \cdot [[num(1 - p, 3)]] \approx [[fix(n * p^(n - 1) * (1 - p), 4)]]$
+      - $P(X = [[n]]) = [[num(p, 3)]]^{[[n]]} \approx [[fix(p^n, 4)]]$
+
+      **3. Summe:** $P(X \geq [[k]]) \approx [[fix(pr, 4)]]$.
+
+      **Mit GeoGebra:** `1 - Binomial([[n]], [[dot(p)]], [[k - 1]], true)` oder im Wahrscheinlichkeitsrechner $P([[k]] \leq X)$.
+
+      **Ergebnis:** $\approx [[fix(pr, 4)]]$
+
+      **Typische Fehler:** Nur $P(X = [[k]])$ berechnen; $1 - P(X \geq [[k]])$ angeben (Gegenwahrscheinlichkeit).
+  b2:
+    hints:
+      - |-
+        Der Ausdruck ist ein einzelner Summand der Binomialverteilung.
+      - |-
+        Der Exponent von $[[num(p, 3)]]$ (Wahrscheinlichkeit für „stark verzerrt“) gibt die Anzahl der stark verzerrten Berichte an.
+      - |-
+        Es gibt nur einen Summanden – also „genau“, nicht „mindestens“.
+    solution: |-
+      **1. Deutung:** $\binom{[[n]]}{[[j]]} \cdot [[num(p, 3)]]^{[[j]]} \cdot [[num(1 - p, 3)]]^{[[n - j]]} = P(X = [[j]])$ mit $X$ … Anzahl der stark verzerrten Berichte.
+
+      **2. In Worten:** Unter $[[n]]$ Berichten geben genau $[[j]]$ den Wissensstand stark verzerrt wieder.
+
+      **Ergebnis:** A
+
+      **Typische Fehler:** „Mindestens $[[j]]$“ wählen (das wäre eine Summe); $p$ und $1 - p$ verwechseln (das wäre „genau $[[j]]$ nicht stark verzerrt“).

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-geschwindigkeitskontrolle-ueberschreitung
+subtasks:
+  a:
+    hints:
+      - |-
+        „Schneller als [[o.c]] km/h“ ist die Fläche rechts von [[o.c]] unter der Glockenkurve.
+      - |-
+        $P(X > [[o.cm]]) = 1 - P(X \leq [[o.cm]])$ für $X \sim N([[o.mum]];\ [[o.sgm]])$.
+      - |-
+        $z = \frac{[[o.cm]] - [[o.mum]]}{[[o.sgm]]} \approx [[num((o.cn - o.mu) / o.sg, 3)]]$.
+    solution: |-
+      **1. Modell:** $X$ … Geschwindigkeit in km/h, $X \sim N([[o.mum]];\ [[o.sgm]])$.
+
+      **2. Gegenwahrscheinlichkeit:** $P(X > [[o.cm]]) = 1 - P(X \leq [[o.cm]])$.
+
+      **3. Standardisieren (Kontrolle):** $z \approx [[num((o.cn - o.mu) / o.sg, 3)]]$ ⇒ $P = 1 - \Phi([[num((o.cn - o.mu) / o.sg, 3)]]) \approx [[o.a_]]$.
+
+      **Mit GeoGebra:** `1 - Normal([[o.mu]], [[dot(o.sg)]], [[o.cn]])` oder im Wahrscheinlichkeitsrechner rechtsseitig $P([[o.cm]] < X)$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X \leq [[o.cm]])$ angeben; die erlaubte Höchstgeschwindigkeit $50$ km/h statt $[[o.cm]]$ km/h als Grenze verwenden.

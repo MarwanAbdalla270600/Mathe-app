@@ -1,0 +1,22 @@
+id: srdp-bhs-a-geschwindigkeit-teststrecke-koeffizienten
+subtasks:
+  a:
+    hints:
+      - |-
+        Jede Messung $(t \mid s_1(t))$ liefert eine Gleichung für $a$, $b$, $c$.
+      - |-
+        $s_1(0) = c = 0$. Dann $s_1(1) = a + b = [[o.s1]]$ und $s_1([[o.t2]]) = [[num(val(o.t2) ^ 2, 2)]] a + [[o.t2]] b = [[o.s2]]$.
+      - |-
+        Aus der ersten Gleichung $b = [[o.s1]] - a$ in die zweite einsetzen.
+    solution: |-
+      **1. Gleichungen:** $c = 0$; $a + b = [[o.s1]]$; $[[num(val(o.t2) ^ 2, 2)]] \cdot a + [[o.t2]] \cdot b = [[o.s2]]$.
+
+      **2. Einsetzen:** $b = [[o.s1]] - a$ ⇒ $[[num(val(o.t2) ^ 2, 2)]] a + [[o.t2]] ([[o.s1]] - a) = [[o.s2]]$ ⇒ $[[num(val(o.t2) ^ 2 - val(o.t2), 2)]] \cdot a = [[num(val(o.s2) - val(o.t2) * val(o.s1), 2)]]$.
+
+      **3. Lösung:** $a \approx [[num((val(o.s2) - val(o.t2) * val(o.s1)) / (val(o.t2) ^ 2 - val(o.t2)), 3)]]$, $b \approx [[num(val(o.s1) - (val(o.s2) - val(o.t2) * val(o.s1)) / (val(o.t2) ^ 2 - val(o.t2)), 3)]]$, $c = 0$.
+
+      **Mit GeoGebra:** `Löse({a + b = [[dot(val(o.s1))]], [[dot(val(o.t2) ^ 2)]] a + [[dot(val(o.t2))]] b = [[dot(val(o.s2))]]}, {a, b})` oder `TrendPoly({(0, 0), (1, [[dot(val(o.s1))]]), ([[dot(val(o.t2))]], [[dot(val(o.s2))]])}, 2)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $t$ und $t^2$ vertauschen ($[[o.t2]] a + [[num(val(o.t2) ^ 2, 2)]] b$); $c$ gleich dem ersten Messwert setzen.

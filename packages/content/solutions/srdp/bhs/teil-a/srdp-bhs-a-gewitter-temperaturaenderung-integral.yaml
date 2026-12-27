@@ -1,0 +1,22 @@
+id: srdp-bhs-a-gewitter-temperaturaenderung-integral
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Temperaturänderung ist das Integral der momentanen Änderungsrate über das Zeitintervall.
+      - |-
+        Mit der Substitution $u = t - [[o.t0]]$: Stammfunktion $\frac{[[o.a]]}{4} u^4 + \frac{[[o.b]]}{2} u^2$.
+      - |-
+        Grenzen: $u_1 = [[num(val(o.t1) - val(o.t0), 2)]]$, $u_2 = [[num(val(o.t2) - val(o.t0), 2)]]$.
+    solution: |-
+      **1. Stammfunktion:** $T(t) = \frac{[[o.a]]}{4} (t - [[o.t0]])^4 + \frac{[[o.b]]}{2} (t - [[o.t0]])^2$.
+
+      **2. Einsetzen:** $\int_{[[o.t1]]}^{[[o.t2]]} T'(t)\,\mathrm{d}t = T([[o.t2]]) - T([[o.t1]]) \approx [[num(o.a / 4 * (val(o.t2) - val(o.t0)) ^ 4 + val(o.b) / 2 * (val(o.t2) - val(o.t0)) ^ 2, 4)]] - [[num(o.a / 4 * (val(o.t1) - val(o.t0)) ^ 4 + val(o.b) / 2 * (val(o.t1) - val(o.t0)) ^ 2, 4)]] \approx [[num(o.a / 4 * ((val(o.t2) - val(o.t0)) ^ 4 - (val(o.t1) - val(o.t0)) ^ 4) + val(o.b) / 2 * ((val(o.t2) - val(o.t0)) ^ 2 - (val(o.t1) - val(o.t0)) ^ 2), 2)]]$ °C.
+
+      **3. Deutung:** Positiv ⇒ die Temperatur steigt in diesem Intervall.
+
+      **Mit GeoGebra:** `T1(t) = [[o.a]] (t - [[dot(val(o.t0))]])^3 + [[dot(val(o.b))]] (t - [[dot(val(o.t0))]])` und `Integral(T1, [[dot(val(o.t1))]], [[dot(val(o.t2))]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $T'([[o.t2]]) - T'([[o.t1]])$ berechnen (Differenz der Raten); das Vorzeichen falsch deuten.
