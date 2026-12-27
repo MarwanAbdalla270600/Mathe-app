@@ -1,0 +1,100 @@
+id: am-ahs2-elektromobilitaet
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Unbekannte, zwei Gleichungen: $B_1 = a B_0 + b$ und $B_2 = a B_1 + b$.
+      - |-
+        Subtrahieren: $B_2 - B_1 = a (B_1 - B_0)$.
+      - |-
+        $b = B_1 - a B_0$.
+    solution: |-
+      **1. Gleichungen:** $[[o.B1T]] = a \cdot [[o.B0T]] + b$ und $[[o.B2T]] = a \cdot [[o.B1T]] + b$.
+
+      **2. Subtrahieren:** $a = \frac{B_2 - B_1}{B_1 - B_0} \approx [[o.av]]$.
+
+      **3. Einsetzen:** $b = B_1 - a B_0 \approx [[o.bv]]$.
+
+      **Mit GeoGebra:** Im CAS das Gleichungssystem mit `Löse({…, …}, {a, b})` lösen (Zahlen ohne Tausenderpunkt eingeben).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur einen Quotienten $\frac{B_1}{B_0}$ als $a$ nehmen und $b = 0$ setzen.
+  a2:
+    hints:
+      - |-
+        Berechnen Sie $B_3 = a \cdot B_2 + b$ mit den Werten aus a1.
+      - |-
+        $B_3$ ist der Bestand Ende 2018 laut Modell.
+      - |-
+        Differenz zum Augustwert [[o.B3T]] bilden.
+    solution: |-
+      **1. Modellwert Ende 2018:** $B_3 = [[o.av]] \cdot B_2 + [[o.bv]] \approx [[o.B3m]]$.
+
+      **2. Differenz:** $[[o.B3m]] - $ Bestand Ende August ([[o.B3T]]).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Den Modellwert selbst als Antwort geben.
+  b1:
+    hints:
+      - |-
+        Kapazität = Leistung · Zeit.
+      - |-
+        Nach der Zeit umformen: Zeit = Kapazität : Leistung.
+      - |-
+        Die Kapazität ist [[o.E]] kWh.
+    solution: |-
+      **Umformen:** $[[o.E]] = P \cdot f(P)$ ⇒ $f(P) = \frac{[[o.E]]}{P}$ (indirekte Proportionalität).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Kapazität mal Leistung rechnen.
+  b2:
+    hints:
+      - |-
+        $f(P) = \frac{[[o.E]]}{P}$ ist streng monoton fallend.
+      - |-
+        Die größte Leistung liefert die kürzeste Ladezeit.
+      - |-
+        $f([[o.P2]])$ und $f([[o.P1]])$ berechnen.
+    solution: |-
+      **1. Monotonie:** $f$ fällt ⇒ Intervallgrenzen vertauschen sich.
+
+      **2. Werte:** $f([[o.P2]]) = \frac{[[o.E]]}{[[o.P2]]} \approx [[o.z1]]$ h, $f([[o.P1]]) = \frac{[[o.E]]}{[[o.P1]]} \approx [[o.z2]]$ h.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Grenzen nicht vertauschen.
+  c1:
+    hints:
+      - |-
+        Lineares Modell: $E(v) = k v + d$.
+      - |-
+        $k = \frac{E_2 - E_1}{v_2 - v_1}$.
+      - |-
+        $d$ durch Einsetzen eines Wertepaars bestimmen.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.E2]] - [[o.E1]]}{[[o.dv]]} = [[o.k]]$.
+
+      **2. Achsenabschnitt:** $d = [[o.E1]] - k \cdot [[o.v1]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Durch die Geschwindigkeit statt durch die Differenz teilen.
+  c2:
+    hints:
+      - |-
+        Verbrauchte Energie = 41 kWh − Restenergie.
+      - |-
+        $E(v) = 41 - [[o.rest]]$.
+      - |-
+        Lineare Gleichung nach $v$ lösen.
+    solution: |-
+      **1. Verbrauch:** $41 - [[o.rest]] = [[o.used]]$ kWh.
+
+      **2. Gleichung:** $E(v) = [[o.used]]$ ⇒ $v \approx [[o.vv]]$ km/h.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $E(v) = [[o.rest]]$ setzen (Rest statt Verbrauch).

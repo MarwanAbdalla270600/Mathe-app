@@ -1,0 +1,108 @@
+id: am-ahs2-einsatz-von-antibiotika
+subtasks:
+  a1:
+    hints:
+      - |-
+        Extremstelle: $B'(t) = 0$. Leiten Sie mit der Kettenregel ab.
+      - |-
+        $B'(t) = b \cdot e^{k t - \frac{c}{2} t^2} \cdot (k - c t) = B(t) \cdot (k - c t)$.
+      - |-
+        $B(t) > 0$ immer – also muss $k - c t = 0$ sein.
+    solution: |-
+      **1. Ableitung (Kettenregel):**
+
+      $$B'(t) = b \cdot e^{k t - \frac{c}{2} t^2} \cdot (k - c t)$$
+
+      **2. Nullsetzen:** Die $e$-Funktion ist nie null ⇒ $k - c t = 0$ ⇒ $t_1 = \frac{k}{c}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die innere Ableitung von $-\frac{c}{2} t^2$ falsch bilden (richtig: $-c t$).
+  a2:
+    hints:
+      - |-
+        Verwenden Sie $t_1 = \frac{k}{c}$.
+      - |-
+        Was passiert mit einem Bruch, wenn der Nenner größer wird?
+      - |-
+        Im Kontext: stärkere Giftwirkung …
+    solution: |-
+      **Abhängigkeit:** $t_1 = \frac{k}{c}$ – größeres $c$ (bei gleichem $k$) ⇒ kleineres $t_1$. Bei stärkerer Giftwirkung erreicht die Bakterienzahl ihr Maximum früher.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Aus der Formel für $t_1$ auf die Höhe des Maximums schließen.
+  b1:
+    hints:
+      - |-
+        Ursprüngliche Anzahl: $B_1(0) = [[o.b]]$.
+      - |-
+        $B_1(t) = [[o.b]]$ ⇔ $e^{[[o.k]] t - [[o.ch]] t^2} = 1$ ⇔ Exponent $= 0$.
+      - |-
+        $t \cdot ([[o.k]] - [[o.ch]] t) = 0$, Lösung $t \neq 0$.
+    solution: |-
+      **1. Bedingung:** $[[o.b]] \cdot e^{[[o.k]] t - [[o.ch]] t^2} = [[o.b]]$ ⇒ $[[o.k]] t - [[o.ch]] t^2 = 0$.
+
+      **2. Faktorisieren:** $t \cdot ([[o.k]] - [[o.ch]] t) = 0$ ⇒ $t_2 = \frac{[[o.k]]}{[[o.ch]]} \approx [[o.t2]]$ h.
+
+      **Mit GeoGebra:** `Löse([[o.b]] exp([[dot(val(o.k))]] t - [[dot(val(o.ch))]] t^2) = [[o.b]], t)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Extremstelle statt des Zeitpunkts gleicher Anzahl angeben.
+  b2:
+    hints:
+      - |-
+        $B_1'(t) = B_1(t) \cdot ([[o.k]] - [[o.c]] t)$ und $B_1(t_2) = [[o.b]]$.
+      - |-
+        Setzen Sie $t_2 = \frac{[[o.k]]}{[[o.ch]]}$ ein: $[[o.c]] \cdot t_2 = 2 \cdot [[o.k]]$.
+      - |-
+        Eine negative Ableitung bedeutet eine momentane Abnahme.
+    solution: |-
+      **1. Einsetzen:** $B_1'(t_2) = [[o.b]] \cdot ([[o.k]] - [[o.c]] \cdot t_2) = [[o.b]] \cdot ([[o.k]] - 2 \cdot [[o.k]]) = -[[o.d]]$.
+
+      **2. Deutung:** Zum Zeitpunkt $t_2$ nimmt die Population momentan um [[o.dT]] Millionen Bakterien pro Stunde ab.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $B_1'(t_2)$ als Anzahl deuten; das Vorzeichen ignorieren.
+  c1:
+    hints:
+      - |-
+        Stärkste Abnahme = kleinster (negativster) Wert von $B_2'$ ⇒ $B_2'' = 0$.
+      - |-
+        $B_2'(t) = B_2(t) \cdot ([[o.k2]] - t)$; nochmals ableiten (Produktregel).
+      - |-
+        $B_2''(t) = B_2(t) \cdot \left(([[o.k2]] - t)^2 - 1\right)$; die Lösung nach dem Maximum wählen.
+    solution: |-
+      **1. Erste Ableitung:** $B_2'(t) = B_2(t) \cdot ([[o.k2]] - t)$.
+
+      **2. Zweite Ableitung:**
+
+      $$B_2''(t) = B_2(t)([[o.k2]] - t)^2 - B_2(t) = B_2(t)\left(([[o.k2]] - t)^2 - 1\right)$$
+
+      **3. Nullstellen:** $[[o.k2]] - t = \pm 1$ ⇒ $t = [[o.k2 - 1]]$ oder $t = [[o.t3]]$. Die Abnahme findet nach dem Maximum statt ⇒ $t_3 = [[o.t3]]$ h.
+
+      **Mit GeoGebra:** `B_2(t) = [[o.b2]] exp([[o.k2]] t - t^2/2)`, dann `Extremum(B_2', [[o.k2]], 20)` – der Tiefpunkt von $B_2'$ ist die Stelle der stärksten Abnahme.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Wendestelle vor dem Maximum wählen (dort ist die Zunahme am stärksten).
+  c2:
+    hints:
+      - |-
+        Gesucht ist $\frac{B_2([[o.t3]])}{B_2([[o.k2]])}$.
+      - |-
+        Der Faktor $[[o.b2]]$ kürzt sich; es bleibt $e^{\text{Differenz der Exponenten}}$.
+      - |-
+        Exponent bei $t = [[o.k2]] + 1$ minus Exponent bei $t = [[o.k2]]$.
+    solution: |-
+      **1. Quotient:**
+
+      $$\frac{B_2([[o.t3]])}{B_2([[o.k2]])} = e^{\left([[o.k2]] \cdot [[o.t3]] - \frac{[[o.t3]]^2}{2}\right) - \left([[o.k2]]^2 - \frac{[[o.k2]]^2}{2}\right)} = e^{-\frac{1}{2}} \approx 0{,}6065$$
+
+      **2. Prozent:** rund $60{,}65\,\%$ des Maximums.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $B_2([[o.t3]])$ selbst angeben statt des Anteils.

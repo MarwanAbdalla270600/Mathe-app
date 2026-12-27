@@ -1,0 +1,88 @@
+id: am-ahs2-einwohnerzahl-brasilien
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\frac{[[o.P2]]}{[[o.P1]]}$ ist der Gesamtwachstumsfaktor über [[o.dt]] Jahre.
+      - |-
+        Die $[[o.dt]]$-te Wurzel liefert den Faktor, der $[[o.dt]]$-mal angewendet denselben Zuwachs ergibt.
+      - |-
+        Ein Faktor $[[o.r]]$ entspricht welcher prozentuellen Zunahme?
+    solution: |-
+      **1. Gesamtfaktor:** $\frac{[[o.P2]]}{[[o.P1]]}$ von [[o.y1]] bis [[o.y2]].
+
+      **2. Mittlerer jährlicher Faktor:** $\left(\frac{[[o.P2]]}{[[o.P1]]}\right)^{\frac{1}{[[o.dt]]}} \approx [[o.r]]$.
+
+      **3. Deutung:** Die Einwohnerzahl wuchs im Mittel um rund $[[o.rp]]\,\%$ pro Jahr.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Wert als Gesamtzunahme oder als absolute Zunahme pro Jahr deuten.
+  a2:
+    hints:
+      - |-
+        Bei exponentiellem Wachstum ist der jährliche Wachstumsfaktor konstant.
+      - |-
+        Vergleichen Sie $1{,}02515$ und $1{,}01607$.
+      - |-
+        Ändert sich der Faktor deutlich, passt ein Exponentialmodell nicht über den ganzen Zeitraum.
+    solution: |-
+      **1. Vergleich:** $2{,}5\,\%$ pro Jahr (1970–1980) gegenüber $1{,}6\,\%$ pro Jahr (1991–2000).
+
+      **2. Folgerung:** Die relative Zunahme nimmt deutlich ab ⇒ ein Exponentialmodell mit konstantem Faktor ist für 1970–2010 nicht angemessen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Folgern, dass die Bevölkerung abnimmt – sie wächst nur langsamer.
+  b1:
+    hints:
+      - |-
+        Lineares Modell: $f(t) = f(0) + k t$ mit $f(0) = $ Wert von [[o.ya]].
+      - |-
+        $k = \frac{\text{Wert } [[o.yb]] - \text{Wert } [[o.ya]]}{[[o.yb - o.ya]]}$.
+      - |-
+        2014 entspricht $t = [[o.t14]]$; relative Abweichung zu $202{,}74$ Mio. berechnen.
+    solution: |-
+      **1. Modell:** $f(t) = [[o.Pa]] + [[o.k]] \cdot t$.
+
+      **2. Vorhersage 2014:** $f([[o.t14]]) \approx [[o.f14]]$.
+
+      **3. Abweichung:** $\frac{f([[o.t14]]) - 202\,740\,000}{202\,740\,000}$, Betrag rund $[[o.dev]]\,\%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t = 2014$ einsetzen; durch den Modellwert statt durch den tatsächlichen Wert teilen.
+  c1:
+    hints:
+      - |-
+        $b$ und $d$ sind Geburten bzw. Todesfälle pro 1000 Einwohner.
+      - |-
+        $x_n \cdot \frac{b}{1000}$ ist die Zahl der Geburten im Jahr $n$.
+      - |-
+        $x_n \cdot \frac{b - d}{1000}$ = Geburten minus Todesfälle.
+    solution: |-
+      **Deutung:** $x_n \cdot \frac{b - d}{1000}$ ist der Geburtenüberschuss (Geburten − Todesfälle) im Jahr $n$, also die Änderung der Einwohnerzahl ohne Wanderung.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Term mit der Wanderungsbilanz verwechseln.
+  c2:
+    hints:
+      - |-
+        Bedingung: $x_{2015} \le [[o.gf]] \cdot x_{2014}$.
+      - |-
+        $x_{2015} = x_{2014}\left(1 + \frac{[[o.b]] - [[o.d]]}{1000}\right) + m$.
+      - |-
+        Nach $m$ auflösen: $m \le \left([[o.gq]] - \frac{[[o.b]] - [[o.d]]}{1000}\right) \cdot x_{2014}$.
+    solution: |-
+      **1. Ungleichung:**
+
+      $$202\,740\,000 \cdot \left(1 + \frac{[[o.b]] - [[o.d]]}{1000}\right) + m \le [[o.gf]] \cdot 202\,740\,000$$
+
+      **2. Auflösen:**
+
+      $$m \le \left([[o.gq]] - \frac{[[o.b]] - [[o.d]]}{1000}\right) \cdot 202\,740\,000 = [[o.M]]$$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $b - d$ nicht durch 1000 teilen; Prozentsatz als $[[o.g]]$ statt $[[o.gq]]$ einsetzen.
