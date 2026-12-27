@@ -1,0 +1,29 @@
+id: srdp-bhs-a-kunststoffmuell-gleichung-vervielfachung
+subtasks:
+  a:
+    hints:
+      - |-
+        Jährliche Zunahme um einen festen Prozentsatz bedeutet exponentielles Wachstum. Welcher Faktor gehört zu $[[o.p]]\,\%$?
+      - |-
+        $f(t) = [[o.M0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$. Die Zeit für eine Vervielfachung um den Faktor $c$ ist $\frac{\ln(c)}{\ln([[num(1 + val(o.p) / 100, 3)]])}$ – unabhängig vom Startwert.
+      - |-
+        Verdopplungszeit $\approx [[num(ln(2) / ln(1 + val(o.p) / 100), 1)]]$ Jahre, [[o.k]]-fache Zeit $\approx [[num(ln(o.k) / ln(1 + val(o.p) / 100), 1)]]$ Jahre. Für 1960 setzen Sie $t = 10$ ein.
+    solution: |-
+      **1. Funktionsgleichung:** $f(t) = [[o.M0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$
+
+      **2. Verdopplungszeit:**
+      $$[[num(1 + val(o.p) / 100, 3)]]^T = 2 \ \Rightarrow\ T = \frac{\ln 2}{\ln([[num(1 + val(o.p) / 100, 3)]])} \approx [[num(ln(2) / ln(1 + val(o.p) / 100), 1)]] \text{ Jahre}$$
+
+      **3. Vervielfachung um den Faktor $[[o.k]]$:**
+      $$T_{[[o.k]]} = \frac{\ln [[o.k]]}{\ln([[num(1 + val(o.p) / 100, 3)]])} \approx [[num(ln(o.k) / ln(1 + val(o.p) / 100), 1)]] \text{ Jahre}$$
+
+      **4. Masse 1960:** $f(10) = [[o.M0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^{10} \approx [[num(val(o.M0) * (1 + val(o.p) / 100) ^ 10, 1)]]$ Millionen Tonnen.
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.M0))]] * [[dot(1 + val(o.p) / 100)]]^t`, dann `NLöse(f(t) = 2 f(0), t)` und `f(10)`.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit $f(t) = [[o.M0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$, der Verdopplungszeit von rund $[[num(ln(2) / ln(1 + val(o.p) / 100), 1)]]$ Jahren bzw. der Zeit von rund $[[num(ln(o.k) / ln(1 + val(o.p) / 100), 1)]]$ Jahren für die [[o.k]]-fache Masse übereinstimmen.
+
+      **Typische Fehler:**
+      - $[[o.p]]$ statt $[[num(1 + val(o.p) / 100, 3)]]$ als Basis verwenden.
+      - Linear rechnen.
+      - Die Verdopplungszeit einfach mit $\frac{100}{[[o.p]]}$ abschätzen.

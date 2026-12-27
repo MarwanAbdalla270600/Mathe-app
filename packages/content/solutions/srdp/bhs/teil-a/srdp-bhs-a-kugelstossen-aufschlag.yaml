@@ -1,0 +1,25 @@
+id: srdp-bhs-a-kugelstossen-aufschlag
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Abstoßstelle hat die horizontale Entfernung $x = 0$. Beim Aufschlag ist die Höhe $0$.
+      - |-
+        Abstoßhöhe: $h(0)$. Aufschlag: $h(x) = 0$ lösen und die positive Lösung wählen.
+      - |-
+        $-[[o.a]] x^2 + [[o.b]] x + [[o.c]] = 0$ mit der Lösungsformel: $x = \frac{-[[o.b]] \pm \sqrt{[[o.b]]^2 + 4 \cdot [[o.a]] \cdot [[o.c]]}}{-2 \cdot [[o.a]]}$.
+    solution: |-
+      **1. Abstoßhöhe:** $h(0) = [[o.c]]$, die Kugel wird also in $[[o.c]]$ m Höhe abgestoßen.
+
+      **2. Aufschlag:**
+      $$-[[o.a]] x^2 + [[o.b]] x + [[o.c]] = 0 \ \Rightarrow\ x = \frac{[[o.b]] \pm \sqrt{[[o.b]]^2 + 4 \cdot [[o.a]] \cdot [[o.c]]}}{2 \cdot [[o.a]]}$$
+      Die positive Lösung ist $x \approx [[num((val(o.b) + sqrt(val(o.b) ^ 2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a)), 2)]]$ m (die andere Lösung ist negativ und liegt hinter der Abstoßstelle).
+
+      **Mit GeoGebra:** `h(x) = -[[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x + [[dot(val(o.c))]]` eingeben und `Nullstelle(h)` ausführen; die positive Nullstelle ist die Stoßweite.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Stelle des Hochpunkts ($x = \frac{[[o.b]]}{2 \cdot [[o.a]]}$) für die Aufschlagstelle halten.
+      - Die negative Lösung übernehmen.
+      - Die maximale Höhe mit der Abstoßhöhe verwechseln.

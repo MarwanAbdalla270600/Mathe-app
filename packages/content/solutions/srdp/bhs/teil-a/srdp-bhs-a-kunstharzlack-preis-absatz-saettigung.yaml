@@ -1,0 +1,27 @@
+id: srdp-bhs-a-kunstharzlack-preis-absatz-saettigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Höchstpreis ist der Preis bei der Absatzmenge $0$. Damit kennen Sie zwei Punkte der Geraden.
+      - |-
+        Punkte $(0 \mid [[o.pH]])$ und $([[o.x1]] \mid [[o.p1]])$. Steigung: $k = \frac{[[o.p1]] - [[o.pH]]}{[[o.x1]]}$. Sättigungsmenge: $p(x) = 0$.
+      - |-
+        $k = \frac{[[o.p1 - o.pH]]}{[[o.x1]]} \approx [[num((o.p1 - o.pH) / o.x1, 3)]]$ € pro L je zusätzlichem Liter. Nullstelle von $p(x) = [[o.pH]] [[num((o.p1 - o.pH) / o.x1, 4)]] \cdot x$.
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{[[o.p1]] - [[o.pH]]}{[[o.x1]] - 0} \approx [[num((o.p1 - o.pH) / o.x1, 3)]]$$
+      Der Preis sinkt also um rund € $[[num((o.pH - o.p1) / o.x1, 3)]]$ pro Liter, wenn um $1$ L mehr abgesetzt wird.
+
+      **2. Preis-Absatz-Funktion:** $p(x) = [[o.pH]] [[num((o.p1 - o.pH) / o.x1, 4)]] \cdot x$
+
+      **3. Sättigungsmenge:**
+      $$p(x) = 0 \ \Rightarrow\ x = \frac{[[o.pH]]}{[[num((o.pH - o.p1) / o.x1, 4)]]} = \frac{[[o.pH]] \cdot [[o.x1]]}{[[o.pH - o.p1]]} \approx [[num(o.pH * o.x1 / (o.pH - o.p1), 1)]] \text{ L}$$
+
+      **Mit GeoGebra:** `p = Gerade((0, [[o.pH]]), ([[o.x1]], [[o.p1]]))` und `Schneide(p, xAchse)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Kehrwert der Steigung verwenden.
+      - Höchstpreis und Sättigungsmenge verwechseln.

@@ -1,0 +1,28 @@
+id: srdp-bhs-a-labrador-masse-linear-und-beschraenkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Linear heißt: pro Monat dieselbe Zunahme. Wie groß ist sie, und welche Masse ergibt sich damit für 2 Monate?
+      - |-
+        Zunahme pro Monat: $[[o.m4]] - [[o.m3]] = [[o.s]]$ kg. Masse mit 2 Monaten: $[[o.m3]] - [[o.s]] = [[num(o.m3 - val(o.s), 1)]]$ kg. Prozentuelle Zunahme: $\frac{[[o.s]]}{[[num(o.m3 - val(o.s), 1)]]}$.
+      - |-
+        Für (2): $[[o.A]] - [[o.B]] \cdot e^{-7k} = [[o.m7]]$ nach $k$ lösen, dann $m(12)$ berechnen und mit $[[o.m12]]$ kg vergleichen.
+    solution: |-
+      **1. Lineare Phase:** Pro Monat nimmt die Masse um $[[o.s]]$ kg zu, mit 2 Monaten beträgt sie also $[[o.m3]] - [[o.s]] = [[num(o.m3 - val(o.s), 1)]]$ kg. Relative Zunahme von 2 auf 3 Monate:
+      $$\frac{[[o.s]]}{[[num(o.m3 - val(o.s), 1)]]} \approx [[num(val(o.s) / (o.m3 - val(o.s)) * 100, 1)]]\,\%$$
+
+      **2. Parameter $k$:**
+      $$[[o.A]] - [[o.B]] \cdot e^{-7k} = [[o.m7]] \ \Rightarrow\ e^{-7k} = \frac{[[o.A - o.m7]]}{[[o.B]]} \ \Rightarrow\ k = -\frac{1}{7} \ln\left(\frac{[[o.A - o.m7]]}{[[o.B]]}\right) \approx [[num(-ln((o.A - o.m7) / val(o.B)) / 7, 4)]]$$
+
+      **3. Vergleich bei 12 Monaten:**
+      $$m(12) = [[o.A]] - [[o.B]] \cdot e^{-12k} \approx [[num(o.A - val(o.B) * ((o.A - o.m7) / val(o.B)) ^ (12 / 7), 2)]] \text{ kg}$$
+      Abweichung vom Tabellenwert: $|[[num(o.A - val(o.B) * ((o.A - o.m7) / val(o.B)) ^ (12 / 7), 2)]] - [[o.m12]]| \approx [[num(abs(o.A - val(o.B) * ((o.A - o.m7) / val(o.B)) ^ (12 / 7) - val(o.m12)), 2)]]$ kg.
+
+      **Mit GeoGebra:** `NLöse([[o.A]] - [[dot(val(o.B))]] exp(-7k) = [[o.m7]], k)`, danach `[[o.A]] - [[dot(val(o.B))]] exp(-12k)` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die relative Zunahme auf die Masse mit 3 Monaten beziehen ($\frac{[[o.s]]}{[[o.m3]]}$).
+      - Den Faktor statt der Zunahme angeben ($[[num((o.m3) / (o.m3 - val(o.s)) * 100, 1)]]\,\%$).

@@ -1,0 +1,29 @@
+id: srdp-bhs-a-kunstvolle-becher-schnittpunkt-schnittwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Schnittpunkt haben beide Funktionen denselben Funktionswert. Der Schnittwinkel ist der Winkel zwischen den beiden Tangenten in $B$.
+      - |-
+        $f(x) = g(x)$ führt auf $[[num(val(o.a1) - val(o.a2), 4)]] x^2 + [[num(val(o.b2) - val(o.b1), 2)]] x - [[num(val(o.c2) - val(o.c1), 2)]] = 0$. Die positive Lösung ist $x_B$.
+      - |-
+        Steigungswinkel: $\arctan(f'(x_B))$ und $\arctan(g'(x_B))$ mit $f'(x) = [[num(2 * val(o.a1), 4)]] x - [[o.b1]]$, $g'(x) = [[num(2 * val(o.a2), 4)]] x - [[o.b2]]$. Der Schnittwinkel ist der Betrag der Differenz.
+    solution: |-
+      **1. Schnittstelle:**
+      $$f(x) - g(x) = [[num(val(o.a1) - val(o.a2), 4)]] x^2 + [[num(val(o.b2) - val(o.b1), 2)]] x - [[num(val(o.c2) - val(o.c1), 2)]] = 0$$
+      Die positive Lösung ist $x_B \approx [[num((-(val(o.b2) - val(o.b1)) + sqrt((val(o.b2) - val(o.b1)) ^ 2 + 4 * (val(o.a1) - val(o.a2)) * (val(o.c2) - val(o.c1)))) / (2 * (val(o.a1) - val(o.a2))), 2)]]$, und $y_B = f(x_B)$.
+
+      **2. Steigungen in $B$:** $f'(x) = [[num(2 * val(o.a1), 4)]] x - [[o.b1]]$, $g'(x) = [[num(2 * val(o.a2), 4)]] x - [[o.b2]]$ an der Stelle $x_B$ auswerten.
+
+      **3. Schnittwinkel:**
+      $$\varphi = \left|\arctan(f'(x_B)) - \arctan(g'(x_B))\right|$$
+      (Ist das Ergebnis größer als $90^\circ$, nimmt man $180^\circ - \varphi$.)
+
+      **Mit GeoGebra:** $f$ und $g$ eingeben, `B = Schneide(f, g)` (den Punkt mit positiver $x$-Koordinate wählen), dann `abs(atand(f'(x(B))) - atand(g'(x(B))))` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $x$- und $y$-Koordinate von $B$ vertauschen.
+      - $y_B$ in $f - g$ statt in $f$ einsetzen.
+      - Die Steigungen direkt subtrahieren statt die Winkel.
