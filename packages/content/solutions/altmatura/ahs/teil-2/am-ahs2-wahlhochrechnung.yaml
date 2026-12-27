@@ -1,0 +1,94 @@
+id: am-ahs2-wahlhochrechnung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $h$ = Stimmen für A : Wahlberechtigte in den Bezirken 1–4.
+      - |-
+        $h = \frac{[[o.sA]]}{[[o.sN]]}$.
+      - |-
+        Erwartung im 5. Bezirk: $[[o.N5]] \cdot h$.
+    solution: |-
+      **1. Anteil:** $h = \frac{[[o.sA]]}{[[o.sN]]} \approx [[o.h]]$.
+
+      **2. Schätzung:** $[[o.N5]] \cdot h \approx [[o.e5]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch die Stimmen von A und B in den ersten vier Bezirken statt durch die Wahlberechtigten dividieren – hier ist beides gleich, aber nur weil alle wählen.
+  a2:
+    hints:
+      - |-
+        Anteil für A in jedem Bezirk: Stimmen für A : Wahlberechtigte.
+      - |-
+        Mit $h \approx [[o.h]]$ vergleichen.
+      - |-
+        Der [[o.imx]]. Bezirk hat die größte Abweichung; Differenz mal 100.
+    solution: |-
+      **1. Bezirksanteil:** Stimmen für A im [[o.imx]]. Bezirk durch die Wahlberechtigten dort.
+
+      **2. Abweichung:** (Bezirksanteil − $h$) · 100 in Prozentpunkten.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Eine relative Abweichung in Prozent statt einer Differenz in Prozentpunkten angeben.
+  b1:
+    hints:
+      - |-
+        Die Regressionsgerade ordnet $x$ (Vergleichswahl) ein $y$ zu.
+      - |-
+        Im 5. Bezirk ist $x = [[o.x5]]$.
+      - |-
+        Einsetzen: $y = [[o.k]] \cdot [[o.x5]] [[o.dS]]$.
+    solution: |-
+      **Einsetzen:** $y = [[o.k]] \cdot [[o.x5]] [[o.dS]] \approx [[o.y5]]$.
+
+      **Mit GeoGebra:** Die vier Punktepaare (Vergleichswahl | Bürgermeisterwahl) als Liste eingeben, `TrendLinear(Liste)` zur Kontrolle und den Funktionswert an der Stelle [[o.x5]] berechnen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $x$ und $y$ vertauschen.
+  b2:
+    hints:
+      - |-
+        Steigung = Änderung von $y$ pro Einheit von $x$.
+      - |-
+        $x$ zählt Stimmen bei der Vergleichswahl, $y$ bei der Bürgermeisterwahl.
+      - |-
+        Formulieren Sie „pro zusätzlicher Stimme …“.
+    solution: |-
+      **Deutung:** Pro zusätzlicher Stimme für A bei der Vergleichswahl erhält A bei der Bürgermeisterwahl im Mittel rund [[o.kT]] Stimmen mehr.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Steigung als Anteil oder Prozentsatz deuten.
+  c1:
+    hints:
+      - |-
+        $h \approx [[o.h]]$, $n = [[o.sN]]$.
+      - |-
+        95 % ⇒ $z = 1{,}96$.
+      - |-
+        $h \pm 1{,}96 \sqrt{\frac{h(1-h)}{n}}$.
+    solution: |-
+      **Intervall:** $[[o.h]] \pm 1{,}96 \cdot \sqrt{\frac{[[o.h]] \cdot (1 - [[o.h]])}{[[o.sN]]}}$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Anteils“, Erfolge [[o.sA]], $N$ = [[o.sN]], Niveau 0.95.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $1{,}645$ statt $1{,}96$.
+  c2:
+    hints:
+      - |-
+        Wie verändert sich $z$ von 95 % auf 90 %?
+      - |-
+        Kleineres $z$ ⇒ schmäleres Intervall um dieselbe Mitte.
+      - |-
+        Liegt ein Wert außerhalb des breiteren Intervalls, dann auch außerhalb des schmäleren.
+    solution: |-
+      **Begründung:** Das 90-%-Intervall ($z = 1{,}645$) ist schmäler und liegt innerhalb des 95-%-Intervalls ⇒ [[o.w]] % liegt auch dort außerhalb.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Glauben, ein kleineres Konfidenzniveau ergebe ein breiteres Intervall.

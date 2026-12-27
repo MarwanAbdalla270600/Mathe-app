@@ -1,0 +1,102 @@
+id: am-ahs2-wachstumsprozesse
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wer kann noch erkranken? $[[o.P]] - N_t$ Passagiere.
+      - |-
+        Neu erkrankt pro Tag: $[[o.p]] \cdot ([[o.P]] - N_t)$.
+      - |-
+        $N_{t+1} = N_t + $ Neuerkrankte.
+    solution: |-
+      **Modell:** $N_{t+1} = N_t + [[o.p]] \cdot ([[o.P]] - N_t)$ mit $N_0 = 0$ (beschränktes Wachstum, $S = [[o.P]]$, $r = [[o.p]]$).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[o.p]] \cdot N_t$ (exponentielles statt beschränktes Wachstum).
+  a2:
+    hints:
+      - |-
+        Die Gesunden nehmen täglich auf $[[o.q]]$ ab: $[[o.P]] - N_t = [[o.P]] \cdot [[o.q]]^t$.
+      - |-
+        Mehr als [[o.g]] % krank ⇔ $[[o.q]]^t < [[o.rest]]$.
+      - |-
+        Logarithmieren und auf ganze Tage aufrunden.
+    solution: |-
+      **1. Explizit:** $N_t = [[o.P]] \cdot (1 - [[o.q]]^t)$.
+
+      **2. Ungleichung:** $[[o.q]]^t < [[o.rest]]$ ⇔ $t > \frac{\ln([[o.rest]])}{\ln([[o.q]])} \approx [[o.tx]]$ ⇒ nach [[o.td]] Tagen.
+
+      **Mit GeoGebra:** `IterationsListe(N + [[dot(val(o.p))]] ([[o.P]] - N), N, {0}, 15)` und den ersten Wert über der Grenze suchen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Beim Logarithmieren das Ungleichheitszeichen nicht umdrehen ($\ln([[o.q]]) < 0$) oder abrunden.
+  b1:
+    hints:
+      - |-
+        Multiplizieren Sie $r \cdot (S - N_t)$ aus.
+      - |-
+        $N_{t+1} = (1 - r) N_t + r S$.
+      - |-
+        Koeffizientenvergleich mit $a N_t + b$.
+    solution: |-
+      **1. Umformen:** $N_{t+1} = (1 - r) N_t + r S$.
+
+      **2. Vergleich:** $a = 1 - r$, $b = r S$ ⇒ $r = 1 - a$, $S = \frac{b}{1 - a}$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $S = b$ setzen.
+  b2:
+    hints:
+      - |-
+        Zwei Unbekannte, zwei Gleichungen.
+      - |-
+        $[[o.N1]] = [[o.N0]] a + b$, $[[o.N2]] = [[o.N1]] a + b$.
+      - |-
+        Subtrahieren eliminiert $b$.
+    solution: |-
+      **1. System:** $[[o.N1]] = [[o.N0]] a + b$, $[[o.N2]] = [[o.N1]] a + b$.
+
+      **2. Lösen:** Subtraktion ⇒ $a \approx [[o.av]]$, dann $b \approx [[o.bv]]$.
+
+      **Mit GeoGebra:** `Löse({[[dot(val(o.N1))]] = [[dot(val(o.N0))]] a + b, [[dot(val(o.N2))]] = [[dot(val(o.N1))]] a + b}, {a, b})`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $N_1$ und $N_2$ in der zweiten Gleichung vertauschen.
+  c1:
+    hints:
+      - |-
+        $f(1)$ = Käufer/innen nach einer Woche = [[o.K1T]].
+      - |-
+        $[[o.MM]] (1 - e^{-k}) = [[o.K1]]$.
+      - |-
+        $e^{-k} = 1 - \frac{[[o.K1]]}{[[o.MM]]}$ ⇒ logarithmieren.
+    solution: |-
+      **1. Umformen:** $e^{-k} = 1 - \frac{[[o.K1]]}{[[o.MM]]}$.
+
+      **2. Logarithmieren:** $k = -\ln\left(1 - \frac{[[o.K1]]}{[[o.MM]]}\right) \approx [[o.kv]]$.
+
+      **Mit GeoGebra:** `NLöse([[o.MM]] (1 - exp(-k)) = [[o.K1]], k)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $k = \frac{[[o.K1]]}{[[o.MM]]}$ (lineare Näherung).
+  c2:
+    hints:
+      - |-
+        $f(t_0) = [[o.H]]$.
+      - |-
+        $1 - e^{-k t_0} = [[o.hq]]$.
+      - |-
+        $t_0 = -\frac{\ln(1 - [[o.hq]])}{k}$.
+    solution: |-
+      **Rechnung:** $t_0 = -\frac{\ln(1 - [[o.hq]])}{[[o.kv]]} \approx [[o.t0]]$ Wochen.
+
+      **Mit GeoGebra:** `NLöse([[o.MM]] (1 - exp(-[[dot(val(o.kv))]] t)) = [[o.H]], t)` – mit dem ungerundeten $k$ aus c1 rechnen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit dem stark gerundeten $k$ weiterrechnen.

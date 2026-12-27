@@ -1,0 +1,66 @@
+id: am-ahs2-wasserfloehe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Nach [[o.T]] Tagen verdoppelt: Der Startwert ist die Hälfte von [[o.N]].
+      - |-
+        $A(0) = [[o.N0]]$.
+      - |-
+        Verdopplung alle [[o.T]] Tage: $2^{\frac{t}{[[o.T]]}}$.
+    solution: |-
+      **Modell:** $A(t) = [[o.N0]] \cdot 2^{\frac{t}{[[o.T]]}}$; Kontrolle: $A([[o.T]]) = [[o.N0]] \cdot 2 = [[o.N]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** [[o.N]] als Startwert nehmen.
+  a2:
+    hints:
+      - |-
+        $[[o.N0]] \cdot 2^{t / [[o.T]]} = [[o.K]]$.
+      - |-
+        $2^{t / [[o.T]]} = \frac{[[o.K]]}{[[o.N0]]} \approx [[o.fac]]$.
+      - |-
+        Logarithmieren: $t = [[o.T]] \cdot \frac{\ln([[o.fac]])}{\ln 2}$.
+    solution: |-
+      **1. Umformen:** $2^{t / [[o.T]]} = [[o.fac]]$.
+
+      **2. Logarithmieren:** $t = [[o.T]] \cdot \log_2([[o.fac]]) \approx [[o.ta]]$ Tage.
+
+      **Mit GeoGebra:** `Löse([[o.N0]] * 2^(t / [[o.T]]) = [[o.K]], t)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Den Faktor $[[o.T]]$ vergessen.
+  b1:
+    hints:
+      - |-
+        $\int_{t_1}^{t_2} v(t)\,\mathrm{d}t$ ist die Gesamtänderung der Anzahl.
+      - |-
+        Division durch die Zeitspanne ergibt einen Mittelwert.
+      - |-
+        Einheit: Wasserflöhe pro Tag.
+    solution: |-
+      **Deutung:** Gesamtänderung : Zeitspanne = mittlere Änderungsrate ⇒ im Zeitraum nimmt die Anzahl durchschnittlich um [[o.mw]] Wasserflöhe pro Tag zu.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** [[o.mw]] als Gesamtzunahme deuten.
+  b2:
+    hints:
+      - |-
+        Anzahl zur Zeit $t$: $[[o.S]] + \int_0^t v(s)\,\mathrm{d}s$.
+      - |-
+        Kandidaten für das Maximum: Stellen, an denen $v$ von $+$ auf $-$ wechselt, und die Randstellen.
+      - |-
+        $v$ wechselt bei $t \approx [[o.tm]]$ das Vorzeichen.
+    solution: |-
+      **1. Maximumstelle:** $v(t) = 0$ mit Vorzeichenwechsel von $+$ nach $-$ bei $t \approx [[o.tm]]$ (Randwerte sind kleiner).
+
+      **2. Anzahl:** $[[o.S]] + \int_0^{[[o.tm]]} v(t)\,\mathrm{d}t \approx [[o.nm]]$.
+
+      **Mit GeoGebra:** `v(t) = -1.12t^3 + 45t^2 - 490t + 1450`, `Nullstelle(v, 20, 30)`, dann `[[o.S]] + Integral(v, 0, x(A))` mit dem gefundenen Punkt $A$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das Maximum von $v$ suchen (größte Zunahme) statt des Maximums der Anzahl.
