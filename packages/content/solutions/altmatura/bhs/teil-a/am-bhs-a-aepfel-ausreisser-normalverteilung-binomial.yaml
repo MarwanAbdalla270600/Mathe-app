@@ -1,0 +1,52 @@
+id: am-bhs-a-aepfel-ausreisser-normalverteilung-binomial
+subtasks:
+  a1:
+    hints:
+      - |-
+        Interquartilsabstand $= q_3 - q_1$.
+      - |-
+        $[[o.q3]] - [[o.q1]] = [[o.q3 - o.q1]]$ g.
+      - |-
+        Grenze $= q_3 + 1{,}5 \cdot (q_3 - q_1)$.
+    solution: |-
+      **1. Interquartilsabstand:** $[[o.q3]] - [[o.q1]] = [[o.q3 - o.q1]]$ g.
+
+      **2. Grenze:** $[[o.q3]] + 1{,}5 \cdot [[o.q3 - o.q1]]$ g.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Vom Median statt vom 3. Quartil aus rechnen.
+  b1:
+    hints:
+      - |-
+        Symmetrisches Intervall: $\lbrack \mu - z\sigma; \mu + z\sigma \rbrack$.
+      - |-
+        $\Phi(z) = \frac{1 + [[o.P / 100]]}{2}$.
+      - |-
+        $z$ mit Technologie bestimmen, dann einsetzen.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = \frac{1 + [[o.P / 100]]}{2}$ ⇒ $z$ aus der inversen Normalverteilung.
+
+      **2. Intervall:** $\lbrack [[o.mu]] - z \cdot [[o.sg]]; [[o.mu]] + z \cdot [[o.sg]] \rbrack$.
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.sg]], (1 - [[dot(o.P / 100)]]) / 2)` und `InversNormal([[o.mu]], [[o.sg]], (1 + [[dot(o.P / 100)]]) / 2)` – oder im Wahrscheinlichkeitsrechner das Intervall so einstellen, dass [[o.P]] % herauskommen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\Phi(z) = [[o.P / 100]]$ setzen (das ergibt ein einseitiges Intervall).
+  d1:
+    hints:
+      - |-
+        $X$ = Anzahl wurmstichiger Äpfel, $X \sim B([[o.n]]; \frac{1}{[[o.q]]})$.
+      - |-
+        „Höchstens [[o.k]]“: $P(X \leq [[o.k]])$, kumuliert.
+      - |-
+        Mit Technologie berechnen.
+    solution: |-
+      **Modell:** $X \sim B\left([[o.n]]; \frac{1}{[[o.q]]}\right)$, gesucht $P(X \leq [[o.k]])$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], 1/[[o.q]], [[o.k]], true)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $P(X = [[o.k]])$ oder $P(X < [[o.k]])$ berechnen.

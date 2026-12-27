@@ -1,0 +1,56 @@
+id: am-bhs-a-adria-wien-pipeline-mittelwert-zylindervolumen-barrel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Arithmetisches Mittel: Summe der Werte durch $n = [[o.n]]$.
+      - |-
+        Stichprobenstandardabweichung: $s = \sqrt{\frac{1}{n - 1} \sum (x_i - \bar x)^2}$.
+      - |-
+        Mit Technologie: Werte als Liste eingeben und beide Kennzahlen ablesen.
+    solution: |-
+      **1. Mittelwert:** $\bar x = \frac{1}{[[o.n]]} \sum x_i$.
+
+      **2. Standardabweichung:** $s = \sqrt{\frac{1}{[[o.n - 1]]} \sum (x_i - \bar x)^2}$ (Nenner $n - 1$).
+
+      **Mit GeoGebra:** Werte als Liste `l = {…}` mit Dezimalpunkt eingeben, dann `Mittelwert(l)` und `stdev(l)` (Stichprobenstandardabweichung; `stdevp` wäre die mit Nenner $n$).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit Nenner $n$ statt $n - 1$ rechnen oder die Varianz statt der Standardabweichung angeben.
+  b1:
+    hints:
+      - |-
+        Einheiten angleichen: Durchmesser in m, Länge in m.
+      - |-
+        Zylindervolumen $V = \frac{d^2 \pi}{4} \cdot l$.
+      - |-
+        Volumen in m³ durch $0{,}159$ dividieren.
+    solution: |-
+      **1. Einheiten:** $d$ = [[o.d]] mm → in m (durch 1000), $l = [[o.l]]$ km $= [[o.l * 1000]]$ m.
+
+      **2. Volumen:** $V = \frac{d^2 \pi}{4} \cdot l$ in m³.
+
+      **3. Barrel:** $\frac{V}{0{,}159}$.
+
+      **Mit GeoGebra:** `(d/1000)^2 * pi / 4 * [[o.l * 1000]] / 0.159` mit dem Durchmesser in mm eingesetzt.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** mm oder km nicht in m umrechnen (Faktor $10^3$ bzw. $10^6$ daneben) oder mit dem Radius statt dem Durchmesser in $\frac{d^2 \pi}{4}$ rechnen.
+  c1:
+    hints:
+      - |-
+        $D$ ist die Ableitung von $R$.
+      - |-
+        $R$ ist linear durch den Ursprung: $R(t) = k \cdot t$.
+      - |-
+        $k = \frac{R([[o.t1]])}{[[o.t1]]}$.
+    solution: |-
+      **1. Steigung:** $k$ = [[o.R1]] m³ : [[o.t1]] h.
+
+      **2. Ableitung:** $D(t) = R'(t) = k$ – konstant.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $D$ mit $R$ verwechseln oder $R([[o.t1]])$ selbst als Durchflussrate angeben.
