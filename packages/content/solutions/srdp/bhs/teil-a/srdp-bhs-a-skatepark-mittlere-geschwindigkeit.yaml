@@ -1,0 +1,24 @@
+id: srdp-bhs-a-skatepark-mittlere-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Geschwindigkeit $=$ Weg im Intervall durch Zeitdauer – die Steigung der Sekante.
+      - |-
+        $\bar v = \frac{s([[o.t2]]) - s([[o.t1]])}{[[o.t2]] - [[o.t1]]}$
+      - |-
+        $s([[o.t1]]) \approx [[num((val(o.amp) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)), 3)]]$ m. Berechnen Sie noch $s([[o.t2]])$.
+    solution: |-
+      **1. Funktionswerte:**
+      $$s([[o.t1]]) \approx [[num((val(o.amp) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)), 3)]] \text{ m}, \qquad s([[o.t2]]) \approx [[num((val(o.amp) * (3 * (val(o.t2) / val(o.T))^2 - 2 * (val(o.t2) / val(o.T))^3)), 3)]] \text{ m}$$
+
+      **2. Differenzenquotient:**
+      $$\bar v = \frac{[[num((val(o.amp) * (3 * (val(o.t2) / val(o.T))^2 - 2 * (val(o.t2) / val(o.T))^3)), 3)]] - [[num((val(o.amp) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)), 3)]]}{[[num(val(o.t2) - val(o.t1), 1)]]} \approx [[num(((val(o.amp) * (3 * (val(o.t2) / val(o.T))^2 - 2 * (val(o.t2) / val(o.T))^3)) - (val(o.amp) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3))) / (val(o.t2) - val(o.t1)), 2)]] \text{ m/s}$$
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.amp))]] (3 (t / [[dot(val(o.T))]])^2 - 2 (t / [[dot(val(o.T))]])^3)`, dann `(s([[dot(val(o.t2))]]) - s([[dot(val(o.t1))]])) / [[dot(val(o.t2) - val(o.t1))]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Momentangeschwindigkeit $s'$ in der Intervallmitte verwenden.
+      - Nur $s([[o.t2]])$ durch $[[o.t2]]$ dividieren.

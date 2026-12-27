@@ -1,0 +1,23 @@
+id: srdp-bhs-a-section-control-prozentuelle-fahrzeitverkuerzung
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie die Fahrzeit für beide Geschwindigkeiten. Ist die Fahrzeit direkt oder indirekt proportional zur Geschwindigkeit?
+      - |-
+        $t = \frac{s}{v}$: bei $[[o.v]]$ km/h und bei $[[o.v1]]$ km/h ($[[o.p]]\,\%$ mehr). Indirekt proportional!
+      - |-
+        Neue Zeit $= \frac{1}{1 + [[num(o.p / 100, 2)]]}$ der alten. Prozentuelle Abnahme $= 1 - \frac{1}{[[num(1 + o.p / 100, 2)]]}$.
+    solution: |-
+      **1. Fahrzeiten:**
+      $$t_0 = \frac{[[o.L]] \text{ km}}{[[o.v]] \text{ km/h}} = [[num(o.L / o.v * 60, 2)]] \text{ min}, \qquad t_1 = \frac{[[o.L]]}{[[o.v1]]} \text{ h} \approx [[num(o.L / val(o.v1) * 60, 2)]] \text{ min}$$
+
+      **2. Prozentuelle Verkürzung:**
+      $$\frac{t_0 - t_1}{t_0} = 1 - \frac{1}{[[num(1 + o.p / 100, 2)]]} \approx [[num(100 * (1 - 1 / (1 + o.p / 100)), 2)]]\,\%$$
+      Das ist weniger als $[[o.p]]\,\%$ – die Behauptung stimmt nicht.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Zeit und Geschwindigkeit als direkt proportional behandeln („$[[o.p]]\,\%$ schneller $=$ $[[o.p]]\,\%$ weniger Zeit").
+      - Die Zeitdifferenz auf die **neue** Fahrzeit beziehen (liefert $[[o.p]]\,\%$) statt auf die ursprüngliche.

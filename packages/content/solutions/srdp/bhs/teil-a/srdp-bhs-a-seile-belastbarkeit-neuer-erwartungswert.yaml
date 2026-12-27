@@ -1,0 +1,23 @@
+id: srdp-bhs-a-seile-belastbarkeit-neuer-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Nur $[[o.pm]]$ ‰ der Seile sollen unter $[[o.L]]$ N liegen: $[[o.L]]$ N ist also ein sehr kleines Quantil der Verteilung.
+      - |-
+        $P(X < [[o.L]]) = [[num(val(o.pm) / 1000, 3)]]$. Das zugehörige $z$-Quantil ist $-[[o.z]]$.
+      - |-
+        $\frac{[[o.L]] - \mu_{\text{neu}}}{[[o.s]]} = -[[o.z]]$ nach $\mu_{\text{neu}}$ umformen.
+    solution: |-
+      **1. Bedingung:** $P(X < [[o.L]]) = [[num(val(o.pm) / 1000, 3)]]$ mit $X \sim N(\mu_{\text{neu}};\ [[o.s]])$
+
+      **2. Standardisieren:** $\Phi(z) = [[num(val(o.pm) / 1000, 3)]] \Rightarrow z \approx -[[o.z]]$
+      $$\frac{[[o.L]] - \mu_{\text{neu}}}{[[o.s]]} = -[[o.z]] \ \Rightarrow\ \mu_{\text{neu}} = [[o.L]] + [[o.z]] \cdot [[o.s]] \approx [[num(val(o.L) + val(o.z) * o.s, 1)]] \text{ N}$$
+
+      **Mit GeoGebra:** `[[dot(val(o.L))]] - InversNormal(0, [[o.s]], [[dot(val(o.pm) / 1000)]])` oder `NLöse(Normal(m, [[o.s]], [[dot(val(o.L))]], true) = [[dot(val(o.pm) / 1000)]], m = [[dot(val(o.L) + 200)]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $z$ falsch wählen – dann liegt $\mu$ **unter** $[[o.L]]$ N.
+      - Promille als Prozent lesen ($[[o.pm]]\,\%$ statt $[[o.pm]]$ ‰).

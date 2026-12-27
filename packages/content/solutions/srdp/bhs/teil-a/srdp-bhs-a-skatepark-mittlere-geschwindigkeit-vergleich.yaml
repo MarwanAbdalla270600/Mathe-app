@@ -1,0 +1,26 @@
+id: srdp-bhs-a-skatepark-mittlere-geschwindigkeit-vergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Geschwindigkeit $=$ zurückgelegter Weg durch benötigte Zeit – also die Steigung der Sekante im Weg-Zeit-Diagramm.
+      - |-
+        $\bar v = \frac{s([[o.t2]]) - s([[o.t1]])}{[[o.t2]] - [[o.t1]]}$. Setzen Sie die Zeitpunkte in $s$ ein.
+      - |-
+        Zum Vergleich: $\bar v_{[0;\,[[o.t1]]]} = \frac{s([[o.t1]]) - s(0)}{[[o.t1]]}$ mit $s(0) = 0$.
+    solution: |-
+      **1. Funktionswerte:**
+      $$s([[o.t1]]) \approx [[num((val(o.A) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)), 3)]] \text{ m}, \qquad s([[o.t2]]) \approx [[num((val(o.A) * (3 * (val(o.t2) / val(o.T))^2 - 2 * (val(o.t2) / val(o.T))^3)), 3)]] \text{ m}$$
+
+      **2. Mittlere Geschwindigkeit in $\lbrack [[o.t1]];\ [[o.t2]] \rbrack$:**
+      $$\bar v = \frac{[[num((val(o.A) * (3 * (val(o.t2) / val(o.T))^2 - 2 * (val(o.t2) / val(o.T))^3)), 3)]] - [[num((val(o.A) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)), 3)]]}{[[num(val(o.t2) - val(o.t1), 1)]]} \approx [[num(((val(o.A) * (3 * (val(o.t2) / val(o.T))^2 - 2 * (val(o.t2) / val(o.T))^3)) - (val(o.A) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3))) / (val(o.t2) - val(o.t1)), 2)]] \text{ m/s}$$
+
+      **3. Vergleich mit $[0;\ [[o.t1]]]$:** $\bar v_0 = \frac{[[num((val(o.A) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)), 3)]]}{[[o.t1]]} \approx [[num((val(o.A) * (3 * (val(o.t1) / val(o.T))^2 - 2 * (val(o.t1) / val(o.T))^3)) / val(o.t1), 2)]]$ m/s – kleiner, weil der Skater am Anfang erst beschleunigt.
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.A))]] (3 (t / [[dot(val(o.T))]])^2 - 2 (t / [[dot(val(o.T))]])^3)`, dann `(s([[dot(val(o.t2))]]) - s([[dot(val(o.t1))]])) / [[dot(val(o.t2) - val(o.t1))]]`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Momentangeschwindigkeit $s'(t)$ an einem Zeitpunkt statt der mittleren Geschwindigkeit berechnen.
+      - Nur $\frac{s([[o.t2]])}{[[o.t2]]}$ rechnen – dann wird das Intervall ab $0$ betrachtet.

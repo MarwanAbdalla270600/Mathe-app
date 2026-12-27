@@ -1,0 +1,25 @@
+id: srdp-bhs-a-schwimmbecken-rutsche-steilste-stelle
+subtasks:
+  a:
+    hints:
+      - |-
+        „Am steilsten" heißt: Die Steigung $f'$ ist dort extremal. Wo hat eine Funktion ihr Extremum – und welche Funktion ist hier zu untersuchen?
+      - |-
+        Gesucht ist die Extremstelle von $f'$, also die Nullstelle von $f''$ (Wendestelle von $f$).
+      - |-
+        $f''(x) = 6 \cdot [[o.a]] \cdot x - 2 \cdot [[o.b]]$. Null setzen und nach $x$ lösen.
+    solution: |-
+      **1. Ableitungen:**
+      $$f'(x) = 3 \cdot [[o.a]] \cdot x^2 - 2 \cdot [[o.b]] \cdot x, \qquad f''(x) = 6 \cdot [[o.a]] \cdot x - 2 \cdot [[o.b]]$$
+
+      **2. Wendestelle:** $f''(x_1) = 0 \Rightarrow x_1 = \frac{2 \cdot [[o.b]]}{6 \cdot [[o.a]]} = [[num(val(o.b) / (3 * val(o.a)), 2)]]$ m
+
+      **3. Kontrolle:** $f'''(x) = 6 \cdot [[o.a]] > 0$, also hat $f'$ bei $x_1$ ein **Minimum** – dort ist das Gefälle am größten ($f'(x_1) \approx [[num(3 * val(o.a) * (val(o.b) / (3 * val(o.a)))^2 - 2 * val(o.b) * val(o.b) / (3 * val(o.a)), 3)]]$).
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[dot(val(o.h))]]`, dann `Wendepunkt(f)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $f'(x) = 0$ lösen – das liefert die Extremstellen von $f$ (hier $x = 0$ und $x = [[o.L]]$), nicht die steilste Stelle.
+      - Die Ableitung von $x^3$ bzw. $x^2$ falsch bilden.

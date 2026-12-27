@@ -1,0 +1,29 @@
+id: srdp-bhs-a-sessel-randlinie-gleiche-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Unbekannte ($a$, $b$) brauchen zwei Gleichungen. Was bedeutet „gleiche Steigung" mathematisch?
+      - |-
+        Gleiche Steigung: gleiche erste Ableitung an der Stelle $[[o.x0]]$, also $f'([[o.x0]]) = p'([[o.x0]])$.
+      - |-
+        $f'(x) = 4a x^3 + 3b x^2 - 296 x + 275$ und $p'(x) = 3 \cdot ([[o.p3]]) x^2 + 2 \cdot [[o.p2]] x - [[o.p1]]$. Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Bedingungen an der Stelle $x = [[o.x0]]$:**
+      - gleicher Funktionswert: $f([[o.x0]]) = p([[o.x0]])$
+      - gleiche Steigung: $f'([[o.x0]]) = p'([[o.x0]])$
+
+      **2. Werte von $p$:**
+      $$p([[o.x0]]) \approx [[num(val(o.p3) * val(o.x0)^3 + val(o.p2) * val(o.x0)^2 - val(o.p1) * val(o.x0) + val(o.p0), 3)]], \qquad p'([[o.x0]]) \approx [[num(3 * val(o.p3) * val(o.x0)^2 + 2 * val(o.p2) * val(o.x0) - val(o.p1), 3)]]$$
+
+      **3. Gleichungssystem** (linear in $a$ und $b$):
+      $$a \cdot [[o.x0]]^4 + b \cdot [[o.x0]]^3 - 148 \cdot [[o.x0]]^2 + 275 \cdot [[o.x0]] - 183 = p([[o.x0]])$$
+      $$4a \cdot [[o.x0]]^3 + 3b \cdot [[o.x0]]^2 - 296 \cdot [[o.x0]] + 275 = p'([[o.x0]])$$
+
+      **Mit GeoGebra:** `p(x) = [[dot(val(o.p3))]] x^3 + [[dot(val(o.p2))]] x^2 - [[dot(val(o.p1))]] x + [[dot(val(o.p0))]]`, `f(x) = a x^4 + b x^3 - 148 x^2 + 275 x - 183`, dann `Löse({f([[dot(val(o.x0))]]) = p([[dot(val(o.x0))]]), f'([[dot(val(o.x0))]]) = p'([[dot(val(o.x0))]])}, {a, b})` (im CAS).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $f'([[o.x0]]) = 0$ setzen – die Steigung muss nicht null sein, nur gleich wie bei $p$.
+      - $f'$ mit $p$ (statt $p'$) gleichsetzen.
