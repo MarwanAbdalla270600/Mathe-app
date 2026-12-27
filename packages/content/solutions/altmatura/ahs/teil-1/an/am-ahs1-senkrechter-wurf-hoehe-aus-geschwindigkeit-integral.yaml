@@ -1,0 +1,22 @@
+id: am-ahs1-senkrechter-wurf-hoehe-aus-geschwindigkeit-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Höhenänderung zwischen $0$ und $[[o.t]]$ s ist das Integral der Geschwindigkeit: $\int_0^{[[o.t]]} v(t)\,\mathrm{d}t$.
+      - |-
+        Stammfunktion von $v(t) = [[o.v0]] - 10t$: $[[o.v0]] t - 5 t^2$.
+      - |-
+        Höhe = Abwurfhöhe + Höhenänderung: $h([[o.t]]) = [[o.h0]] + [[o.v0]] \cdot [[o.t]] - 5 \cdot [[o.t]]^2$.
+    solution: |-
+      **1. Höhenänderung:**
+
+      $$\int_0^{[[o.t]]} \left([[o.v0]] - 10t\right)\mathrm{d}t = \Big\lbrack [[o.v0]] t - 5t^2 \Big\rbrack_0^{[[o.t]]} = [[o.v0]] \cdot [[o.t]] - 5 \cdot [[o.t]]^2$$
+
+      **2. Abwurfhöhe addieren:**
+
+      $$h([[o.t]]) = [[o.h0]] + [[o.v0]] \cdot [[o.t]] - 5 \cdot [[o.t]]^2 = [[o.H]]\,\text{m}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Abwurfhöhe vergessen, $v([[o.t]])$ (eine Geschwindigkeit) als Höhe angeben oder beim Integrieren $10t$ statt $5t^2$ schreiben.
