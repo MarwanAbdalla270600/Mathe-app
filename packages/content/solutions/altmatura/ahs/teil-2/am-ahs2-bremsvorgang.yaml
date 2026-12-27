@@ -1,0 +1,110 @@
+id: am-ahs2-bremsvorgang
+subtasks:
+  a1:
+    hints:
+      - |-
+        Formen Sie $s_B = \frac{v_0^2}{2b}$ nach $v_0$ um.
+      - |-
+        Mit $2b$ multiplizieren: $v_0^2 = 2 b s_B$.
+      - |-
+        Wurzel ziehen ($v_0 > 0$).
+    solution: |-
+      **Umformen:**
+
+      $$s_B = \frac{v_0^2}{2b} \;\Rightarrow\; v_0^2 = 2 b s_B \;\Rightarrow\; v_0 = \sqrt{2 b s_B}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch $2b$ dividieren statt multiplizieren; die Wurzel vergessen.
+  a2:
+    hints:
+      - |-
+        Direkt proportional: $y = k \cdot x$. Indirekt proportional: $y = \frac{k}{x}$.
+      - |-
+        Betrachten Sie jede Formel als Funktion der genannten Variablen, alle anderen Größen bleiben fest.
+      - |-
+        $s_B$ hängt von $v_0^2$ ab – das ist nicht direkt proportional zu $v_0$. $s_A = v_0 t_R + \frac{v_0^2}{2b}$ ist weder direkt noch indirekt proportional.
+    solution: |-
+      **1. Reaktionsweg:** $s_R = t_R \cdot v_0$ – Form $k \cdot x$ ⇒ direkt proportional zu $v_0$.
+
+      **2. Bremsweg und $b$:** $s_B = \frac{v_0^2}{2} \cdot \frac{1}{b}$ – Form $\frac{k}{x}$ ⇒ indirekt proportional zu $b$.
+
+      **3. Falsch:** $s_B$ wächst quadratisch mit $v_0$; der Anhalteweg ist eine Summe aus linearem und quadratischem Term.
+
+      **Ergebnis:** Zutreffend sind:
+      - [[o.a2R1]]
+      - [[o.a2R2]]
+
+      **Typische Fehler:** „Wächst mit“ mit „direkt proportional“ gleichsetzen.
+  b2:
+    hints:
+      - |-
+        Umrechnung: $v$ (km/h) $= 3{,}6 \cdot v_0$ (m/s).
+      - |-
+        Einsetzen: $s_B = \left(\frac{3{,}6 v_0}{10}\right)^2 = 0{,}1296\, v_0^2$.
+      - |-
+        Vergleichen Sie mit $\frac{v_0^2}{2b}$: $\frac{1}{2b} = 0{,}1296$.
+    solution: |-
+      **1. Umrechnen:** $v = 3{,}6 \cdot v_0$.
+
+      **2. Fahrschulformel:** $s_B = \left(\frac{3{,}6 v_0}{10}\right)^2 = 0{,}1296 \cdot v_0^2$.
+
+      **3. Koeffizientenvergleich:**
+
+      $$\frac{1}{2b} = 0{,}1296 \;\Rightarrow\; b = \frac{1}{0{,}2592} \approx 3{,}86 \text{ m/s}^2$$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Durch $3{,}6$ dividieren statt multiplizieren (Umrechnungsrichtung).
+  c1:
+    hints:
+      - |-
+        Bei gleichem $v_0$ ist $s_B$ indirekt proportional zu $b$.
+      - |-
+        $\frac{s_{nass}}{s_{trocken}} = \frac{[[o.b1]]}{[[o.b2]]}$.
+      - |-
+        „Um wie viel länger“: Verhältnis minus 1.
+    solution: |-
+      **1. Verhältnis:**
+
+      $$\frac{s_{nass}}{s_{trocken}} = \frac{v_0^2 / (2 \cdot [[o.b2]])}{v_0^2 / (2 \cdot [[o.b1]])} = \frac{[[o.b1]]}{[[o.b2]]}$$
+
+      **2. Verlängerung:** $\frac{[[o.b1]]}{[[o.b2]]} - 1 = \frac{[[o.b1 - o.b2]]}{[[o.b2]]}$ des trockenen Bremswegs.
+
+      **Ergebnis:** um [[o.c1A]] länger
+
+      **Typische Fehler:** Das Verhältnis $\frac{[[o.b2]]}{[[o.b1]]}$ bilden; das Verhältnis selbst statt der Verlängerung angeben.
+  c2:
+    hints:
+      - |-
+        Der Reaktionsweg $v_0 \cdot t_R$ ist bei beiden Fahrbahnen gleich und fällt bei der Differenz weg.
+      - |-
+        „Höchstens $[[o.b3]]$ m/s²“ Verzögerung bedeutet „mindestens“ diesen Bremsweg.
+      - |-
+        Differenz der Bremswege: $\frac{[[o.v0]]^2}{2 \cdot [[o.b3]]} - \frac{[[o.v0]]^2}{2 \cdot [[o.b1]]}$.
+    solution: |-
+      **1. Reaktionsweg** ist gleich ⇒ nur Bremswege vergleichen.
+
+      **2. Bremswege:**
+
+      $$s_{Schnee} = \frac{[[o.v0]]^2}{2 \cdot [[o.b3]]}, \qquad s_{trocken} = \frac{[[o.v0]]^2}{2 \cdot [[o.b1]]} = [[num(o.v0 * o.v0 / (2 * o.b1), 2)]] \text{ m}$$
+
+      **3. Differenz:** $\approx [[o.dv]]$ m.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Den Reaktionsweg nur einmal addieren; mit km/h statt m/s rechnen.
+  d1:
+    hints:
+      - |-
+        Was ist das Integral einer Geschwindigkeit über die Zeit?
+      - |-
+        Geschwindigkeit · Zeit = Weg.
+      - |-
+        Das Intervall $[0; 3]$ sind die ersten drei Sekunden ab Bremsbeginn.
+    solution: |-
+      **Deutung:** $\int_0^3 v(t)\,\mathrm{d}t$ ist die Fläche unter dem $v$-$t$-Graphen = in den ersten 3 Sekunden des Bremsvorgangs zurückgelegter Weg (in m).
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Als Geschwindigkeitsabnahme oder Beschleunigung deuten.

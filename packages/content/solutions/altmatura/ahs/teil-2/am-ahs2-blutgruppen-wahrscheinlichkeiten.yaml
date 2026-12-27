@@ -1,0 +1,149 @@
+id: am-ahs2-blutgruppen-wahrscheinlichkeiten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vergleichen Sie jede Blutgruppe einzeln: Österreich, Deutschland und weltweit.
+      - |-
+        Die Blutgruppe muss in **beiden** Ländern über dem Weltwert liegen.
+      - |-
+        A: 41 % und 43 % gegenüber 40 %; AB: 7 % und 5 % gegenüber 4 %.
+    solution: |-
+      **Vergleich mit dem weltweiten Wert:**
+
+      | Blutgruppe | Österreich | Deutschland | weltweit | beide höher? |
+      |---|---|---|---|---|
+      | A | 41 % | 43 % | 40 % | ja |
+      | 0 | 37 % | 41 % | 45 % | nein |
+      | B | 15 % | 11 % | 11 % | nein (Deutschland gleich) |
+      | AB | 7 % | 5 % | 4 % | ja |
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** B mitzählen – in Deutschland ist B genau gleich häufig wie weltweit, nicht häufiger.
+  a2:
+    hints:
+      - |-
+        Ein gemeinsamer Anteil ergibt sich aus der Gesamtzahl der Personen mit Blutgruppe B geteilt durch die Gesamtbevölkerung.
+      - |-
+        Haben beide Länder gleich viele Einwohner/innen?
+      - |-
+        Das einfache Mittel ist nur bei gleich großen Gruppen richtig – sonst braucht man ein gewichtetes Mittel.
+    solution: |-
+      **1. Gewichtetes Mittel:** Der gemeinsame Anteil ist $\frac{0{,}15 \cdot N_{AT} + 0{,}11 \cdot N_{DE}}{N_{AT} + N_{DE}}$.
+
+      **2. Ungleich große Länder:** Deutschland hat viel mehr Einwohner/innen als Österreich ⇒ der gemeinsame Anteil liegt deutlich näher bei 11 % als bei 15 %, also unter 13 %.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Prozentsätze verschieden großer Gruppen einfach mitteln.
+  b1:
+    hints:
+      - |-
+        Bestimmen Sie aus der Verträglichkeitsliste, an welche Blutgruppen [[o.G]] spenden kann.
+      - |-
+        X ist geeignet, wenn Y eine dieser Empfängergruppen hat.
+      - |-
+        Addieren Sie die österreichischen Anteile dieser Gruppen (Additionsregel für unvereinbare Ereignisse).
+    solution: |-
+      **1. Empfänger von [[o.G]]** laut Verträglichkeitsliste bestimmen.
+
+      **2. Anteile addieren** (die Blutgruppen schließen einander aus):
+
+      [[o.recv]] = [[o.pr]] %
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Spender- und Empfängerrichtung verwechseln; eine Empfängergruppe vergessen.
+  b2:
+    hints:
+      - |-
+        Als Spender/in für X kommen die Gruppen [[o.dons]] infrage. Deren Anteil ist $p = [[o.pd]]$.
+      - |-
+        Die Anzahl der geeigneten Spender/innen unter [[o.n]] Personen ist binomialverteilt: $\mu = n \cdot p$, $\sigma = \sqrt{n p (1-p)}$.
+      - |-
+        Symmetrisches 90-%-Intervall: $\mu \pm 1{,}645 \cdot \sigma$, Grenzen sinnvoll runden.
+    solution: |-
+      **1. Parameter:** $p = [[o.pd]]$, $n = [[o.n]]$.
+
+      **2. Kennzahlen:**
+
+      $$\mu = [[o.n]] \cdot [[o.pd]] = [[o.mu]], \qquad \sigma = \sqrt{[[o.n]] \cdot [[o.pd]] \cdot (1 - [[o.pd]])} \approx [[o.sg]]$$
+
+      **3. Intervall:** $\mu \pm 1{,}645 \cdot \sigma$ ⇒ $\lbrack [[o.lo]]; [[o.hi]] \rbrack$.
+
+      **Mit GeoGebra:** Im Wahrscheinlichkeitsrechner die Binomialverteilung mit $n = [[o.n]]$, $p = [[dot(val(o.pd))]]$ einstellen und den symmetrischen Bereich $[[o.lo]]$ bis $[[o.hi]]$ markieren – die Wahrscheinlichkeit sollte etwa 90 % betragen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $z = 1{,}96$ (95 %) verwenden; Empfänger- statt Spendergruppen nehmen.
+  c1:
+    hints:
+      - |-
+        Relativer Anteil: $h = \frac{[[o.xc]]}{[[o.nc]]}$.
+      - |-
+        95-%-Intervall: $h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        Erst die Standardabweichung $\sqrt{\frac{h(1-h)}{[[o.nc]]}}$ berechnen, dann mal $1{,}96$.
+    solution: |-
+      **1. Punktschätzer:** $h = \frac{[[o.xc]]}{[[o.nc]]} \approx [[o.hc]]$.
+
+      **2. Intervall:**
+
+      $$h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{[[o.nc]]}}$$
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Anteils“ mit Erfolgen $[[o.xc]]$, $n = [[o.nc]]$, Niveau $0.95$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Wurzel vergessen; falsches $z$.
+  c2:
+    hints:
+      - |-
+        Die halbe Breite ist $z \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        Welche Größen können Sie verändern, wenn $h$ gleich bleibt?
+      - |-
+        Kleineres $z$ (geringeres Niveau) oder größeres $n$ verkleinert die Breite.
+    solution: |-
+      **1. Breite:** $2 \cdot z \cdot \sqrt{\frac{h(1-h)}{n}}$.
+
+      **2. Schmäler wird das Intervall,** wenn $z$ kleiner wird (niedrigeres Konfidenzniveau) oder $n$ größer wird (größere Stichprobe).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Ein höheres Konfidenzniveau wählen – das macht das Intervall breiter.
+  d1:
+    hints:
+      - |-
+        „Dieselbe Blutgruppe“ heißt: beide A oder beide B oder beide AB … – unvereinbare Fälle.
+      - |-
+        Die Kinder sind unabhängig: $P(\text{beide } G) = p_G^2$.
+      - |-
+        Summe der Quadrate aller Einzelwahrscheinlichkeiten.
+    solution: |-
+      **1. Verteilung für ein Kind:** [[o.dist]].
+
+      **2. Beide gleich:** Für jede Blutgruppe Produktregel $p^2$, dann Additionsregel:
+
+      [[o.sq]] $= [[o.ps]]$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Nur eine Blutgruppe berücksichtigen; Wahrscheinlichkeiten addieren statt multiplizieren.
+  d2:
+    hints:
+      - |-
+        Ein Kind mit Blutgruppe 0 muss von jedem Elternteil ein 0-Allel erben.
+      - |-
+        Welche Blutgruppe besitzt sicher kein 0-Allel?
+      - |-
+        AB hat die Allele A und B.
+    solution: |-
+      **1. Vererbung:** Blutgruppe 0 bedeutet Genotyp 00 – ein 0-Allel von jedem Elternteil.
+
+      **2. Blutgruppe AB** hat die Allele A und B, also kein 0-Allel ⇒ kann kein Kind mit Blutgruppe 0 haben.
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:** Blutgruppe A oder B ausschließen – diese können den Genotyp A0 bzw. B0 haben.
