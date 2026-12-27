@@ -1,0 +1,22 @@
+id: am-ahs1-gartenprodukte-prozentstreifen-saeule
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Säule für Gartenpflanzen ($[[o.p1]]\,\%$) ist $[[o.v1]]$ Mio. € hoch. Wie viel sind dann $100\,\%$?
+      - |-
+        Gesamtbetrag $= \frac{[[o.v1]]}{[[o.p1]]\,\%}$.
+      - |-
+        Davon $[[o.p3]]\,\%$ für sonstige Gartenprodukte.
+    solution: |-
+      **1. Gesamtbetrag:**
+      $$\frac{[[o.v1]]}{[[num(o.p1 / 100, 2)]]} = [[o.tot]] \text{ Mio. €}$$
+
+      **2. Sonstige Gartenprodukte:**
+      $$[[num(o.p3 / 100, 2)]] \cdot [[o.tot]] = [[o.v3]] \text{ Mio. €}$$
+
+      (Alternativ mit Schlussrechnung: $[[o.v1]] \cdot \frac{[[o.p3]]}{[[o.p1]]}$.)
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[o.p3]]\,\%$ von $[[o.v1]]$ statt vom Gesamtbetrag rechnen; den Gesamtbetrag mit $[[o.v1]]$ verwechseln.
