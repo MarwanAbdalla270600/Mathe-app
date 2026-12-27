@@ -1,0 +1,66 @@
+id: am-ahs2-grenzkosten-stueckkosten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Stückkosten = Gesamtkosten : Stückzahl.
+      - |-
+        $\overline{K}(x) = \frac{K(x)}{x}$ – jeden Summanden durch $x$ teilen.
+      - |-
+        Die Fixkosten $[[o.d]]$ werden zu $\frac{[[o.d]]}{x}$.
+    solution: |-
+      **Termweise dividieren:**
+
+      $$\overline{K}(x) = \frac{[[o.a]] x^3 - [[o.b]] x^2 + [[o.c]] x + [[o.d]]}{x} = [[o.a]] x^2 - [[o.b]] x + [[o.c]] + \frac{[[o.d]]}{x}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Fixkosten nicht durch $x$ teilen; $K'$ statt $\frac{K}{x}$ bilden.
+  a2:
+    hints:
+      - |-
+        Setzen Sie $x = [[o.x0]]$ in $\overline{K}$ ein.
+      - |-
+        Alternativ: $\frac{K([[o.x0]])}{[[o.x0]]}$.
+      - |-
+        Achten Sie auf den Bruch $\frac{[[o.d]]}{[[o.x0]]}$.
+    solution: |-
+      **Einsetzen:**
+
+      $$\overline{K}([[o.x0]]) = [[o.a]] \cdot [[o.x0]]^2 - [[o.b]] \cdot [[o.x0]] + [[o.c]] + \frac{[[o.d]]}{[[o.x0]]} \approx [[o.kb]] \text{ €}$$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $K([[o.x0]])$ (Gesamtkosten) angeben.
+  b1:
+    hints:
+      - |-
+        „Kostenzuwachs für ein zusätzliches Stück“ ist eine **absolute** Änderung von $x = [[o.x0]]$ auf $x = [[o.x1]]$.
+      - |-
+        $K([[o.x1]]) - K([[o.x0]])$.
+      - |-
+        $K'([[o.x0]])$ ist nur eine Näherung dafür (Tangente statt Sekante).
+    solution: |-
+      **1. Exakter Zuwachs:** $K([[o.x1]]) - K([[o.x0]]) \approx [[o.dk]]$ €.
+
+      **2. Vergleich:** $K'([[o.x0]]) = [[o.kp]]$ – die Grenzkosten nähern diesen Wert nur an.
+
+      **Mit GeoGebra:** `K([[o.x1]]) - K([[o.x0]])` und `K'([[o.x0]])` gegenüberstellen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $K'([[o.x0]])$ als exakten Wert angeben.
+  b2:
+    hints:
+      - |-
+        $K([[o.x1]]) - K([[o.x0]])$ ist die Steigung der Sekante über einem Intervall der Länge 1.
+      - |-
+        $K'(x)$ ist die Steigung der Tangente.
+      - |-
+        Bei welchen Funktionen stimmen Sekanten- und Tangentensteigung überall überein?
+    solution: |-
+      **Begründung:** Sekanten- und Tangentensteigung sind nur dann für alle Intervalle gleich, wenn die Steigung konstant ist – also bei linearen Kostenfunktionen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Quadratische Funktionen nennen (dort stimmt es nur in der Intervallmitte).

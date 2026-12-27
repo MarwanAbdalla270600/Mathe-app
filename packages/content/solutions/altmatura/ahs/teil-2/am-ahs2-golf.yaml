@@ -1,0 +1,68 @@
+id: am-ahs2-golf
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Graph von $h_1$ ist eine nach unten offene Parabel mit Scheitel bei $x = [[o.X]]$.
+      - |-
+        Links vom Scheitel steigt der Graph ($h_1' > 0$), rechts davon fällt er ($h_1' < 0$).
+      - |-
+        Im Hochpunkt ist die Tangente waagrecht.
+    solution: |-
+      **1. Stelle $x = [[o.s]]$:** Sie liegt auf der Seite, wo der Graph [[o.mono]] ist ⇒ [[o.a1g1a]].
+
+      **2. Stelle $x = [[o.X]]$:** Hochpunkt ⇒ waagrechte Tangente ⇒ $h_1'([[o.X]]) = 0$.
+
+      **Ergebnis:** (1) [[o.a1g1a]], (2) [[o.a1g2a]]
+
+      **Typische Fehler:** Im Hochpunkt $h_1([[o.X]]) = 0$ setzen (dort ist die Höhe maximal, nicht null).
+  a2:
+    hints:
+      - |-
+        Aufprall: $h_2(x) = 0$ mit $x > 0$.
+      - |-
+        $x$ herausheben: $x \left(-\frac{x^2}{[[o.A]]} + [[o.B]]\right) = 0$.
+      - |-
+        $x^2 = [[o.A]] \cdot [[o.B]]$, positive Wurzel.
+    solution: |-
+      **1. Faktorisieren:** $h_2(x) = x \cdot \left(-\frac{x^2}{[[o.A]]} + [[o.B]]\right)$.
+
+      **2. Nullstellen:** $x = 0$ (Abschlag) oder $x^2 = [[o.A]] \cdot [[o.B]]$.
+
+      **3. Positive Lösung:** $x = \sqrt{[[o.A]] \cdot [[o.B]]}$.
+
+      **Mit GeoGebra:** `Nullstelle(-x^3/[[o.A]] + [[dot(val(o.B))]] x)` – die positive Nullstelle ist die Aufprallstelle.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Wurzel vergessen; die Hochstelle statt der Nullstelle angeben.
+  b1:
+    hints:
+      - |-
+        Direkt proportional: $b(v) = k \cdot v$.
+      - |-
+        Wertepaar einsetzen: $[[o.Bv]] = k \cdot [[o.S]]$.
+      - |-
+        $k = \frac{[[o.Bv]]}{[[o.S]]}$.
+    solution: |-
+      **Proportionalitätsfaktor:** $k = \frac{[[o.Bv]]}{[[o.S]]}$ ⇒ $b(v) = \frac{[[o.Bv]]}{[[o.S]]} \cdot v$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Kehrwert $\frac{[[o.S]]}{[[o.Bv]]}$ nehmen; eine Konstante addieren.
+  c1:
+    hints:
+      - |-
+        Summe der ersten [[o.n]] Schlagweiten: $[[o.n]] \cdot \bar L$.
+      - |-
+        Neue Summe: $[[o.n]] \bar L + \bar L + d$, geteilt durch [[o.n1]].
+      - |-
+        Vereinfachen: $\frac{[[o.n1]] \bar L + d}{[[o.n1]]}$.
+    solution: |-
+      **Neues Mittel:**
+
+      $$\bar L_{\text{neu}} = \frac{[[o.n]] \bar L + (\bar L + d)}{[[o.n1]]} = \frac{[[o.n1]] \bar L + d}{[[o.n1]]} = \bar L + \frac{1}{[[o.n1]]} \cdot d$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Durch [[o.n]] statt durch [[o.n1]] teilen.

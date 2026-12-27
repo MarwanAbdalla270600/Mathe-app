@@ -1,0 +1,70 @@
+id: am-ahs2-gitarre
+subtasks:
+  a1:
+    hints:
+      - |-
+        Für $x = 12$ ist $L = \frac{\ell_0}{2}$.
+      - |-
+        $\ell_0 \cdot a^{12} = \frac{\ell_0}{2}$ ⇒ $a^{12} = 0{,}5$.
+      - |-
+        $a = 0{,}5^{\frac{1}{12}}$.
+    solution: |-
+      **1. Bedingung:** $\ell_0 \cdot a^{12} = 0{,}5 \cdot \ell_0$ ⇒ $a^{12} = 0{,}5$.
+
+      **2. Wurzel ziehen:** $a = \sqrt[12]{0{,}5} \approx 0{,}9439$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $a = \frac{0{,}5}{12}$ rechnen; den Kehrwert $1{,}0595$ angeben (das wäre Verlängerung).
+  a2:
+    hints:
+      - |-
+        $L = \ell_0 \cdot a^{[[o.m]]}$ – welcher Anteil von $\ell_0$ bleibt?
+      - |-
+        $a^{[[o.m]]} \approx [[o.q]]$.
+      - |-
+        Verkürzung in Prozent: $(1 - a^{[[o.m]]}) \cdot 100\,\%$.
+    solution: |-
+      **1. Anteil:** $a^{[[o.m]]} = 0{,}9439^{[[o.m]]} \approx [[o.q]]$.
+
+      **2. Verkürzung:** $1 - [[o.q]]$, also rund [[o.a2A]].
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Den verbleibenden Anteil ($[[o.q]]$) als Verkürzung angeben.
+  b1:
+    hints:
+      - |-
+        Die Anzahl fehlerhafter Saiten ist binomialverteilt mit $p = [[o.p]]\,\%$.
+      - |-
+        $P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$.
+      - |-
+        Setzen Sie $k = [[o.k]]$ ein.
+    solution: |-
+      **Binomialverteilung** mit Trefferwahrscheinlichkeit $p = [[o.p]]\,\%$:
+
+      $$P(X = [[o.k]]) = \binom{n}{[[o.k]]} \cdot p^{[[o.k]]} \cdot (1-p)^{n - [[o.k]]}$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten weglassen; Exponenten von $p$ und $1-p$ vertauschen.
+  c1:
+    hints:
+      - |-
+        Fläche zwischen zwei Graphen: $\int_0^a (g(x) - h(x))\,\mathrm{d}x$ (oberer minus unterer).
+      - |-
+        Mit $h = -g$ ist $g - h = 2g$.
+      - |-
+        Das Schallloch (Kreis, $\pi r^2$) abziehen.
+    solution: |-
+      **1. Fläche zwischen den Graphen:** $\int_0^a (g(x) - h(x))\,\mathrm{d}x$.
+
+      **2. Symmetrie:** $h = -g$ ⇒ $g - h = 2g$ ⇒ $2\int_0^a g(x)\,\mathrm{d}x$.
+
+      **3. Schallloch abziehen:** $- \pi r^2$.
+
+      **Ergebnis:** Zutreffend sind:
+      - [[o.c1R1]]
+      - [[o.c1R2]]
+
+      **Typische Fehler:** $\int (g + h)$ (ergibt 0); das Schallloch addieren.
