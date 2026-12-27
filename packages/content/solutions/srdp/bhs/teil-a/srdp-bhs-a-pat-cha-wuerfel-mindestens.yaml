@@ -1,0 +1,25 @@
+id: srdp-bhs-a-pat-cha-wuerfel-mindestens
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Würfel zeigt unabhängig mit Wahrscheinlichkeit $\frac{1}{6}$ einen Sechser. Welche Verteilung hat die Anzahl der Sechser?
+      - |-
+        $X \sim B\left([[o.n]];\ \frac{1}{6}\right)$, gesucht $P(X \ge [[o.k]])$.
+      - |-
+        Gegenwahrscheinlichkeit: $P(X \ge [[o.k]]) = 1 - P(X \le [[o.k - 1]])$.
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der Würfel mit Augenzahl $6$, $X \sim B([[o.n]];\ \frac{1}{6})$ ($[[o.n]]$ unabhängige Würfel, Trefferwahrscheinlichkeit $\frac{1}{6}$).
+
+      **2. Gegenwahrscheinlichkeit:**
+      $$P(X \ge [[o.k]]) = 1 - P(X \le [[o.k - 1]]) = 1 - \sum_{i=0}^{[[o.k - 1]]} \binom{[[o.n]]}{i} \left(\frac{1}{6}\right)^i \left(\frac{5}{6}\right)^{[[o.n]] - i}$$
+
+      **3. Berechnen:** $P(X \le [[o.k - 1]]) \approx [[num((5 / 6)^o.n + binom(o.n, 1) * (1 / 6) * (5 / 6)^(o.n - 1) + (o.k > 2 ? binom(o.n, 2) * (1 / 6)^2 * (5 / 6)^(o.n - 2) : 0) + (o.k > 3 ? binom(o.n, 3) * (1 / 6)^3 * (5 / 6)^(o.n - 3) : 0) + (o.k > 4 ? binom(o.n, 4) * (1 / 6)^4 * (5 / 6)^(o.n - 4) : 0), 4)]]$, also $P(X \ge [[o.k]]) \approx [[num(100 * (1 - ((5 / 6)^o.n + binom(o.n, 1) * (1 / 6) * (5 / 6)^(o.n - 1) + (o.k > 2 ? binom(o.n, 2) * (1 / 6)^2 * (5 / 6)^(o.n - 2) : 0) + (o.k > 3 ? binom(o.n, 3) * (1 / 6)^3 * (5 / 6)^(o.n - 3) : 0) + (o.k > 4 ? binom(o.n, 4) * (1 / 6)^4 * (5 / 6)^(o.n - 4) : 0))), 2)]]\,\%$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 1/6, [[o.k - 1]], true)` (Wahrscheinlichkeitsrechner: Binomialverteilung, $P(X \ge [[o.k]])$).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X = [[o.k]])$ statt $P(X \ge [[o.k]])$ berechnen.
+      - Bei der Gegenwahrscheinlichkeit $1 - P(X \le [[o.k]])$ nehmen (dann fehlt $P(X = [[o.k]])$).

@@ -1,0 +1,27 @@
+id: srdp-bhs-a-obstanbauflaeche-e-funktion-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Was ist $A(0)$? Und welchen Zeitraum beschreibt der Quotient $\frac{[[o.A1]]}{[[o.A0]]}$ – ein Jahr oder den ganzen Zeitraum?
+      - |-
+        $A(0) = A_0 = [[o.A0]]$. Für $k$: $[[o.A0]] \cdot e^{-k \cdot [[o.y - 1960]]} = [[o.A1]]$ nach $k$ lösen.
+      - |-
+        $1 - \frac{[[o.A1]]}{[[o.A0]]}$ ist der relative Rückgang von 1960 bis $[[o.y]]$ (insgesamt, nicht pro Jahr). Da die Fläche abnimmt, ist $k$ in $e^{-kt}$ positiv.
+    solution: |-
+      **1. Anfangswert:** $t = 0$ entspricht 1960, also $A_0 = A(0) = [[o.A0]]$.
+
+      **2. Parameter $k$:** $[[o.y]]$ entspricht $t = [[o.y - 1960]]$:
+      $$[[o.A0]] \cdot e^{-k \cdot [[o.y - 1960]]} = [[o.A1]] \ \Rightarrow\ k = \frac{\ln\left(\frac{[[o.A0]]}{[[o.A1]]}\right)}{[[o.y - 1960]]} \approx [[num(ln(o.A0 / o.A1) / (o.y - 1960), 5)]]$$
+      ($k > 0$, weil das Minus bereits im Exponenten $-k \cdot t$ steht.)
+
+      **Mit GeoGebra:** `NLöse([[o.A0]] exp(-k * [[o.y - 1960]]) = [[o.A1]], k)`
+
+      **3. Deutung des Quotienten:** $\frac{[[o.A1]]}{[[o.A0]]} \approx [[num(o.A1 / o.A0, 2)]]$: Im Jahr $[[o.y]]$ war die Fläche rund $[[num(100 * o.A1 / o.A0, 0)]]\,\%$ jener von 1960. Also $1 - \frac{[[o.A1]]}{[[o.A0]]} \approx [[o.qq]]$: Rückgang um rund $[[num(100 * val(o.qq), 0)]]\,\%$ über den **gesamten** Zeitraum.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die $A_0 = [[o.A0]]$, $k \approx [[num(ln(o.A0 / o.A1) / (o.y - 1960), 5)]]$ bzw. den Gesamtrückgang um rund $[[num(100 * val(o.qq), 0)]]\,\%$ beschreiben.
+
+      **Typische Fehler:**
+      - Den Rückgang als *jährlichen* Rückgang deuten.
+      - $k$ negativ angeben, obwohl das Vorzeichen schon im Modell $e^{-kt}$ steckt.
+      - $[[o.qq]]$ als verbleibenden Anteil deuten (das wäre $\frac{[[o.A1]]}{[[o.A0]]}$).

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-parfum-progressiver-kostenverlauf
+subtasks:
+  a:
+    hints:
+      - |-
+        Progressiv heißt: Die Kosten steigen immer stärker, der Graph von $K$ ist positiv gekrümmt. Welche Ableitung ist dafür zuständig?
+      - |-
+        $K''(x) = 2 \cdot [[o.a]] \cdot x - [[o.b]] > 0$. Die Grenzkosten $K'$ sind an der Kostenkehre $x = \frac{[[o.b]]}{2 \cdot [[o.a]]}$ minimal.
+      - |-
+        $K'$ ist überall positiv, wenn der kleinste Wert $K'\left(\frac{[[o.b]]}{2 \cdot [[o.a]]}\right)$ positiv ist – das ergibt eine Bedingung für $c$.
+    solution: |-
+      **1. Progressiver Bereich:** $K''(x) = [[num(2 * val(o.a), 2)]] x - [[o.b]] > 0 \ \Rightarrow\ x > \frac{[[o.b]]}{[[num(2 * val(o.a), 2)]]} = [[num(val(o.b) / (2 * val(o.a)), 2)]]$
+
+      **2. Minimum der Grenzkosten:** an der Kostenkehre $x_K = [[num(val(o.b) / (2 * val(o.a)), 2)]]$:
+      $$K'(x_K) = [[o.a]] \cdot [[num(val(o.b) / (2 * val(o.a)), 2)]]^2 - [[o.b]] \cdot [[num(val(o.b) / (2 * val(o.a)), 2)]] + c = c - [[num(val(o.b)^2 / (4 * val(o.a)), 2)]]$$
+
+      **3. Bedingung:** $c - [[num(val(o.b)^2 / (4 * val(o.a)), 2)]] > 0 \ \Rightarrow\ c > [[num(val(o.b)^2 / (4 * val(o.a)), 2)]]$
+
+      **Mit GeoGebra:** `Löse([[dot(2 * val(o.a))]] x - [[dot(val(o.b))]] > 0, x)`; für (2) `Extremum([[dot(val(o.a))]] x^2 - [[dot(val(o.b))]] x)` und den $y$-Wert mit $-1$ multiplizieren.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Progressiv mit $K'' < 0$ verwechseln (das wäre degressiv).
+      - Für (2) die Nullstelle von $K'$ suchen statt das Minimum von $K'$.

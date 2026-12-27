@@ -1,0 +1,26 @@
+id: srdp-bhs-a-online-shopping-anteil-ableitungen-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        „Momentan zunehmen" bedeutet: Gesucht ist die momentane Änderungsrate, also $A'(t_0)$.
+      - |-
+        Fassen Sie zusammen: $A(t) = [[o.M]] - [[o.M - o.A0]] \cdot e^{-[[o.k]] t}$, also $A'(t) = [[o.k]] \cdot [[o.M - o.A0]] \cdot e^{-[[o.k]] t}$.
+      - |-
+        Der Graph steigt, wird aber immer flacher (er nähert sich $y = [[o.M]]$). Was bedeutet das für das Vorzeichen von $A''$?
+    solution: |-
+      **1. Vereinfachen:** $A(t) = [[o.M]] - ([[o.M]] - [[o.A0]]) \cdot e^{-[[o.k]] t} = [[o.M]] - [[o.M - o.A0]] \cdot e^{-[[o.k]] t}$
+
+      **2. Ableitung:**
+      $$A'(t) = [[o.k]] \cdot [[o.M - o.A0]] \cdot e^{-[[o.k]] t} \ \Rightarrow\ A'([[o.t0]]) = [[num(val(o.k) * (o.M - o.A0), 2)]] \cdot e^{-[[num(val(o.k) * o.t0, 2)]]} \approx [[num(val(o.k) * (o.M - o.A0) * exp(-val(o.k) * o.t0), 2)]]$$
+      Der Anteil nimmt zum Zeitpunkt $t_0$ also momentan um rund $[[num(val(o.k) * (o.M - o.A0) * exp(-val(o.k) * o.t0), 1)]]$ Prozentpunkte pro Jahr zu.
+
+      **Mit GeoGebra:** `A(t) = [[o.M]] - [[o.M - o.A0]] exp(-[[dot(val(o.k))]] t)`, dann `A'([[o.t0]])`
+
+      **3. Krümmung:** $A''(t) = -[[o.k]]^2 \cdot [[o.M - o.A0]] \cdot e^{-[[o.k]] t} < 0$ für alle $t$ – der Graph ist negativ gekrümmt (steigt immer langsamer).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Funktionswert $A([[o.t0]]) \approx [[num(o.M - (o.M - o.A0) * exp(-val(o.k) * o.t0), 1)]]$ als Zunahme angeben.
+      - Die mittlere Änderungsrate $\frac{A([[o.t0]]) - A(0)}{[[o.t0]]}$ statt der momentanen berechnen.

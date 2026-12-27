@@ -1,0 +1,24 @@
+id: srdp-bhs-a-pasch-wuerfe-in-folge
+subtasks:
+  a:
+    hints:
+      - |-
+        Der erste Würfel darf eine beliebige Zahl zeigen. Mit welcher Wahrscheinlichkeit trifft der zweite Würfel genau diese Zahl?
+      - |-
+        $P(\text{Pasch}) = \frac{[[o.n]]}{[[o.n]]^2} = \frac{1}{[[o.n]]}$ (günstige durch mögliche Ausgänge).
+      - |-
+        Die Würfe sind unabhängig: Multiplikationsregel für $[[o.k]]$ Paschs in Folge.
+    solution: |-
+      **1. Pasch bei einem Wurf:** Es gibt $[[o.n]]^2 = [[o.n * o.n]]$ gleich wahrscheinliche Ausgänge, davon $[[o.n]]$ Paschs:
+      $$P(\text{Pasch}) = \frac{[[o.n]]}{[[o.n * o.n]]} = \frac{1}{[[o.n]]}$$
+
+      **2. $[[o.k]]$ Paschs in Folge** (unabhängige Würfe, Multiplikationsregel):
+      $$P = \left(\frac{1}{[[o.n]]}\right)^{[[o.k]]} \approx [[num((1 / o.n)^o.k, 6)]]$$
+
+      **Mit GeoGebra:** `(1/[[o.n]])^[[o.k]]`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\frac{1}{[[o.n * o.n]]}$ – das ist die Wahrscheinlichkeit für einen *bestimmten* Pasch (z. B. zwei Einser).
+      - Die Wahrscheinlichkeiten addieren statt multiplizieren.
