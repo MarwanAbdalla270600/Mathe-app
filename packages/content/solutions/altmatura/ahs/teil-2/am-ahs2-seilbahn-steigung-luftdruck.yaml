@@ -1,0 +1,66 @@
+id: am-ahs2-seilbahn-steigung-luftdruck
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie das Steigungsdreieck zwischen $K$ und $S$.
+      - |-
+        Höhenunterschied $[[o.dh]]$ m, Horizontalabstand $[[o.dx]]$ m.
+      - |-
+        $\tan(\alpha) = \frac{[[o.dh]]}{[[o.dx]]}$.
+    solution: |-
+      **1. Katheten:** $\Delta h = [[o.h1]] - [[o.h2]] = [[o.dh]]$ m, $\Delta x = [[o.dx]]$ m.
+
+      **2. Winkel:** $\tan(\alpha) = \frac{[[o.dh]]}{[[o.dx]]}$ ⇒ $\alpha \approx [[o.al]]°$.
+
+      **Mit GeoGebra:** `Winkel` zwischen der Strecke $KS$ und einer Waagrechten, oder `atand(Höhenunterschied / Horizontalabstand)` mit den Zahlen ohne Tausendertrennzeichen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\sin(\alpha) = \frac{\Delta h}{\Delta x}$ – $\Delta x$ ist eine Kathete, nicht die Seillänge.
+  a2:
+    hints:
+      - |-
+        $100 \%$ Steigung bedeutet $\tan(\alpha) = 1$.
+      - |-
+        Höhenunterschied = Horizontalabstand.
+      - |-
+        Die Höhe von $S'$ bleibt $[[o.h2]]$ m.
+    solution: |-
+      **Begründung:** Für $100 \%$ muss der Horizontalabstand $[[o.dh]]$ m betragen; die Seehöhe bleibt $[[o.h2]]$ m ⇒ $S' = ([[o.dh]] \mid [[o.h2]])$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $100 \%$ mit $90°$ verwechseln – $100 \%$ entsprechen $45°$.
+  b1:
+    hints:
+      - |-
+        Relative Abnahme: $\frac{p([[o.h2]]) - p([[o.h1]])}{p([[o.h2]])}$.
+      - |-
+        Der Faktor $1013{,}25$ kürzt sich weg.
+      - |-
+        $1 - e^{-0{,}000118 \cdot [[o.dh]]}$.
+    solution: |-
+      **1. Quotient:** $\frac{p([[o.h1]])}{p([[o.h2]])} = e^{-0{,}000118 \cdot [[o.dh]]}$.
+
+      **2. Abnahme:** $1 - e^{-0{,}000118 \cdot [[o.dh]]} \approx [[o.pc]] \%$.
+
+      **Mit GeoGebra:** `p(h) = 1013.25 exp(-0.000118 h)` und dann `1 - p(Höhe K) / p(Höhe S)` mit den beiden Seehöhen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Auf $p([[o.h1]])$ statt auf den Ausgangswert $p([[o.h2]])$ beziehen.
+  b2:
+    hints:
+      - |-
+        $p$ ist eine Exponentialfunktion mit negativem Exponenten.
+      - |-
+        Wie verhält sich $p(h)$ für sehr große $h$?
+      - |-
+        In gleichen Höhenabständen nimmt $p$ um denselben Prozentsatz ab.
+    solution: |-
+      **Eigenschaften:** $p$ ist streng monoton fallend, positiv, nähert sich für $h \to \infty$ der waagrechten Achse und nimmt pro Meter um denselben Prozentsatz ab.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Eine konstante absolute Abnahme pro Meter annehmen (das wäre linear).
