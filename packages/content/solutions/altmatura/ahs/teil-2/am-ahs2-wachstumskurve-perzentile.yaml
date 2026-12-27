@@ -1,0 +1,78 @@
+id: am-ahs2-wachstumskurve-perzentile
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Stichprobenanteil liegt in der Mitte des Intervalls.
+      - |-
+        $h = \frac{[[o.L]] + [[o.U]]}{2}$.
+      - |-
+        Mit $94 \%$ vergleichen.
+    solution: |-
+      **1. Mitte:** $h = \frac{[[o.L]] + [[o.U]]}{2} = [[o.h]]$.
+
+      **2. Abweichung:** $|[[o.h]] - 0{,}94| \cdot 100 = [[o.pp]]$ Prozentpunkte.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die halbe Intervallbreite als Abweichung angeben.
+  a2:
+    hints:
+      - |-
+        Halbe Breite $e = \frac{[[o.U]] - [[o.L]]}{2} = [[o.e]]$.
+      - |-
+        $e = 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        $n = \frac{1{,}96^2 \cdot h(1-h)}{e^2}$.
+    solution: |-
+      **1. Halbe Breite:** $e = [[o.e]]$.
+
+      **2. Nach $n$ auflösen:** $n = \frac{1{,}96^2 \cdot [[o.h]] \cdot [[o.h1]]}{[[o.e]]^2} \approx [[o.n]]$.
+
+      **Mit GeoGebra:** `NLöse(1.96 sqrt([[dot(val(o.h))]] * [[dot(val(o.h1))]] / n) = [[dot(val(o.e))]], n)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die volle Intervallbreite für $e$ verwenden.
+  b1:
+    hints:
+      - |-
+        Durchschnittliche Wachstumsgeschwindigkeit = mittlere Änderungsrate.
+      - |-
+        Zeitraum: 3 Jahre.
+      - |-
+        $\frac{[[o.g9]] - [[o.g6]]}{3}$.
+    solution: |-
+      **Differenzenquotient:** $\frac{[[o.g9]] - [[o.g6]]}{9 - 6} \approx [[o.v]]$ cm pro Jahr.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nicht durch die Anzahl der Jahre dividieren.
+  c1:
+    hints:
+      - |-
+        50 % der Werte liegen darunter, 50 % darüber.
+      - |-
+        Welche Kennzahl teilt die geordnete Liste in zwei Hälften?
+      - |-
+        Nicht das arithmetische Mittel!
+    solution: |-
+      **Begründung:** Das 50. Perzentil teilt die Daten in zwei gleich große Hälften ⇒ Median.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Median mit arithmetischem Mittel verwechseln.
+  c2:
+    hints:
+      - |-
+        Ein Boxplot braucht Minimum, $q_1$, Median, $q_3$, Maximum.
+      - |-
+        $q_1$, Median, $q_3$ entsprechen dem 25., 50., 75. Perzentil.
+      - |-
+        Gibt es ein 0. und ein 100. Perzentil im Diagramm?
+    solution: |-
+      **Begründung:** Quartile und Median lassen sich ablesen, Minimum und Maximum aber nicht (die Kurven reichen nur vom 3. bis zum 97. Perzentil).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Das 3. und 97. Perzentil als Minimum und Maximum verwenden.

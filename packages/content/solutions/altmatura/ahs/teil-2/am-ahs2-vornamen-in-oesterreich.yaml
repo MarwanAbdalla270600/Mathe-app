@@ -1,0 +1,100 @@
+id: am-ahs2-vornamen-in-oesterreich
+subtasks:
+  a1:
+    hints:
+      - |-
+        $p = \frac{2144}{40777}$ für Anna.
+      - |-
+        „Mindestens eines“ ⇒ Gegenereignis „keines“.
+      - |-
+        $1 - (1 - p)^{[[o.n]]}$.
+    solution: |-
+      **Gegenereignis:** $1 - \left(1 - \frac{2144}{40777}\right)^{[[o.n]]} \approx [[o.PA]]$.
+
+      **Mit GeoGebra:** `1 - (1 - 2144/40777)^[[o.n]]`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[o.n]] \cdot p$ rechnen (das ist der Erwartungswert, keine Wahrscheinlichkeit).
+  a2:
+    hints:
+      - |-
+        Mädchen und Buben werden unabhängig voneinander ausgewählt.
+      - |-
+        $P(\text{Lukas}) = 1 - \left(1 - \frac{1511}{43604}\right)^{[[o.n]]}$.
+      - |-
+        Beide Wahrscheinlichkeiten multiplizieren.
+    solution: |-
+      **1. Lukas:** $1 - \left(1 - \frac{1511}{43604}\right)^{[[o.n]]}$.
+
+      **2. Beide:** $[[o.PA]] \cdot \left(1 - \left(1 - \frac{1511}{43604}\right)^{[[o.n]]}\right) \approx [[o.PAL]]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeiten addieren („oder“ statt „und“).
+  b1:
+    hints:
+      - |-
+        $t = 0$ (1995), $t = 10$ (2005), $t = 20$ (2015).
+      - |-
+        $c = 0{,}3707$; $100a + 10b + c = 0{,}2428$; $400a + 20b + c = 0{,}2091$.
+      - |-
+        Lineares Gleichungssystem für $a$ und $b$ lösen.
+    solution: |-
+      **1. Gleichungen:** $100a + 10b = -0{,}1279$, $400a + 20b = -0{,}1616$.
+
+      **2. Lösen:** $a = 0{,}000471$, $b = -0{,}0175$.
+
+      **Mit GeoGebra:** `TrendPoly({(0, 0.3707), (10, 0.2428), (20, 0.2091)}, 2)` liefert die Parabel direkt.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Prozentwerte statt Anteile einsetzen.
+  b2:
+    hints:
+      - |-
+        $f(t) = [[o.g]]$ lösen.
+      - |-
+        Es gibt zwei Lösungen – die kleinere ist der erste Zeitpunkt.
+      - |-
+        $t$ in ein Kalenderjahr umrechnen (ab 1995).
+    solution: |-
+      **1. Gleichung:** $0{,}000471 t^2 - 0{,}0175 t + 0{,}3707 = [[o.g]]$ ⇒ $t \approx [[o.tx]]$.
+
+      **2. Jahr:** 1995 + $[[o.tx]]$ ⇒ im Jahr [[o.yy]].
+
+      **Mit GeoGebra:** `Löse(0.000471 t^2 - 0.0175 t + 0.3707 = [[dot(val(o.g))]], t)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die größere Lösung nehmen (dort steigt das Modell wieder).
+  c1:
+    hints:
+      - |-
+        Binomialverteilung mit $n$ = [[o.NT]] und $p = [[o.p]]$.
+      - |-
+        $\mu = n p$.
+      - |-
+        $\sigma = \sqrt{n p (1-p)}$.
+    solution: |-
+      **Kennzahlen:** $\mu = n p \approx [[o.mu]]$, $\sigma = \sqrt{n p (1-p)} \approx [[o.sg]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Wurzel bei $\sigma$ vergessen (das wäre die Varianz).
+  c2:
+    hints:
+      - |-
+        $c = \frac{[[o.x]] - \mu}{\sigma}$.
+      - |-
+        $\mu \approx [[o.mu]]$, $\sigma \approx [[o.sg]]$.
+      - |-
+        $c$ gibt an, um wie viele Standardabweichungen der Wert vom Erwartungswert abweicht.
+    solution: |-
+      **Rechnung:** $c = \frac{[[o.x]] - [[o.mu]]}{[[o.sg]]} \approx [[o.cv]]$.
+
+      **Deutung:** Der beobachtete Wert liegt rund $[[o.cv]]$ Standardabweichungen über dem Erwartungswert.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit der Varianz statt mit $\sigma$ dividieren.

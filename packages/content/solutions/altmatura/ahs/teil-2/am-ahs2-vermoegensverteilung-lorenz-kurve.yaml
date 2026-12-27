@@ -1,0 +1,50 @@
+id: am-ahs2-vermoegensverteilung-lorenz-kurve
+subtasks:
+  a2:
+    hints:
+      - |-
+        Lineare Zunahme zwischen [[o.lo]] % (€ [[o.s20]]) und [[o.hi]] % (€ [[o.s40]]).
+      - |-
+        [[o.q]] % liegt bei $\frac{[[o.q]] - [[o.lo]]}{[[o.hi]] - [[o.lo]]}$ des Weges.
+      - |-
+        $[[o.slo]] + ([[o.shi]] - [[o.slo]]) \cdot \frac{[[o.q]] - [[o.lo]]}{[[o.hi]] - [[o.lo]]}$.
+    solution: |-
+      **Lineare Interpolation:** $[[o.slo]] + ([[o.shi]] - [[o.slo]]) \cdot \frac{[[o.q]] - [[o.lo]]}{[[o.hi]] - [[o.lo]]} \approx [[o.vv]]$ €.
+
+      **Mit GeoGebra:** `Gerade(([[o.lo]], [[o.slo]]), ([[o.hi]], [[o.shi]]))` und den Funktionswert an der Stelle [[o.q]] ablesen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das arithmetische Mittel der beiden Schwellenwerte nehmen, obwohl [[o.q]] % nicht in der Mitte liegen muss.
+  c1:
+    hints:
+      - |-
+        Die Fläche unter der 45°-Linie (Dreieck) ist $\frac{1}{2}$.
+      - |-
+        Fläche zwischen 45°-Linie und $L_1$: $\frac{1}{2} - \int_0^1 L_1(x)\,\mathrm{d}x$.
+      - |-
+        Gini $= 1 - 2\int_0^1 L_1(x)\,\mathrm{d}x$.
+    solution: |-
+      **1. Integral:** $\int_0^1 L_1(x)\,\mathrm{d}x \approx [[o.I]]$.
+
+      **2. Gini:** $G = \frac{\frac{1}{2} - [[o.I]]}{\frac{1}{2}} = 1 - 2 \cdot [[o.I]] \approx [[o.G]]$.
+
+      **Mit GeoGebra:** $L_1$ eingeben (Dezimalpunkt), dann `1 - 2 Integral(L_1, 0, 1)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das Integral selbst als Gini-Koeffizienten angeben.
+  c2:
+    hints:
+      - |-
+        Gini $= 0$ bedeutet völlige Gleichverteilung.
+      - |-
+        Je größer der Gini-Koeffizient, desto ungleicher.
+      - |-
+        Vergleichen Sie $[[o.G]]$ mit dem Wert für Österreich (0,76).
+    solution: |-
+      **Vergleich:** Gini von S $\approx [[o.G]]$, Österreich $0{,}76$ ⇒ das Land mit dem kleineren Wert ist gleichmäßiger verteilt.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Größeren Gini mit gleichmäßigerer Verteilung verwechseln.
