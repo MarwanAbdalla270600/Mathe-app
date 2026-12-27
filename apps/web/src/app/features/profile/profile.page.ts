@@ -27,11 +27,11 @@ import { type ThemePreference, ThemeService } from '../../core/theme/theme.servi
       <h1 class="text-2xl font-bold tracking-tight">{{ 'profile.heading' | t }}</h1>
       <div class="mt-6 grid gap-6 lg:grid-cols-2">
         <mmp-card [heading]="'profile.account' | t">
-          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
             <dt class="text-fg-muted">{{ 'profile.name' | t }}</dt>
             <dd>{{ me.name }}</dd>
             <dt class="text-fg-muted">{{ 'profile.email' | t }}</dt>
-            <dd>{{ me.email }}</dd>
+            <dd class="break-all">{{ me.email }}</dd>
             <dt class="text-fg-muted">{{ 'profile.role' | t }}</dt>
             <dd>
               <mmp-badge tone="primary">{{ roleLabel() | t }}</mmp-badge>

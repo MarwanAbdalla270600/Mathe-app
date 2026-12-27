@@ -57,7 +57,9 @@ interface TopicArea {
                   (change)="toggleArea(a, $any($event.target).checked)"
                 />
                 <span>{{ a.code }} – {{ a.name }}</span>
-                <span class="ml-auto text-sm font-normal text-fg-muted">
+                <span
+                  class="ml-auto shrink-0 text-sm font-normal whitespace-nowrap text-fg-muted tabular-nums"
+                >
                   {{ countIn(a) }} / {{ a.competences.length }}
                 </span>
               </label>

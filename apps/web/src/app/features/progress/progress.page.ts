@@ -135,8 +135,8 @@ const COLOR: Record<Status, string> = {
                 [label]="'progress.recentLabel' | t"
                 [showValue]="t.recent !== null"
               />
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs text-fg-muted">
+              <div class="flex items-center justify-between gap-3">
+                <p class="min-w-0 text-xs text-fg-muted">
                   {{ 'progress.topicLine' | t: { attempted: t.attempted, tasks: t.tasks } }}
                   @if (t.lastAnsweredAt) {
                     · {{ 'progress.last' | t: { date: date(t.lastAnsweredAt) } }}
@@ -145,6 +145,7 @@ const COLOR: Record<Status, string> = {
                 <button
                   mmpButton
                   size="sm"
+                  class="shrink-0"
                   [variant]="t.status === 'sicher' ? 'ghost' : 'secondary'"
                   [disabled]="busy()"
                   (click)="practice(t.topic)"

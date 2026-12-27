@@ -72,7 +72,26 @@ interface Option {
         />
       </mmp-form-field>
 
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <button
+        mmpButton
+        variant="secondary"
+        type="button"
+        class="sm:hidden"
+        [attr.aria-expanded]="filtersOpen()"
+        aria-controls="pool-filters"
+        (click)="filtersOpen.update((o) => !o)"
+      >
+        {{ (filtersOpen() ? 'pool.hideFilters' : 'pool.showFilters') | t }}
+        @if (activeCount() > 0) {
+          ({{ activeCount() }})
+        }
+      </button>
+      <div
+        id="pool-filters"
+        class="gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4"
+        [class.grid]="filtersOpen()"
+        [class.hidden]="!filtersOpen()"
+      >
         <mmp-form-field [label]="'pool.f.topic' | t">
           <select
             mmpInput
@@ -219,17 +238,28 @@ interface Option {
               [routerLink]="['/aufgaben', e.id]"
               class="block rounded-lg border border-border bg-surface p-4 transition hover:border-primary hover:shadow-sm focus-visible:border-primary"
             >
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-start gap-2">
                 <mmp-area-badge [code]="areaOf(e.competenceCodes[0])" [text]="areaText(e)" />
-                <span class="font-semibold text-fg">{{ e.title }}</span>
+                <span class="min-w-0 font-semibold text-fg">{{ e.title }}</span>
                 @if (e.srdpRef) {
-                  <mmp-badge tone="primary">SRDP {{ e.srdpRef }}</mmp-badge>
+                  <mmp-badge tone="primary" class="ml-auto shrink-0"
+                    >SRDP {{ e.srdpRef }}</mmp-badge
+                  >
                 }
-                <span class="ml-auto text-xs text-fg-muted">
-                  {{ 'pool.format.' + e.format | t }} ·
-                  {{ 'pool.minutes' | t: { n: e.estimatedMinutes } }}
-                </span>
               </div>
+              <p class="mt-1 text-xs text-fg-muted">
+                {{ 'pool.format.' + e.format | t }} ·
+                {{ 'pool.minutes' | t: { n: e.estimatedMinutes } }}
+                @for (k of e.responseKinds; track k) {
+                  · {{ 'pool.kinds.' + k | t }}
+                }
+                <span
+                  class="ml-1 tracking-widest whitespace-nowrap"
+                  [attr.aria-label]="'pool.difficultyN' | t: { n: e.difficulty }"
+                  [attr.title]="'pool.difficultyN' | t: { n: e.difficulty }"
+                  >{{ dots(e.difficulty) }}</span
+                >
+              </p>
               <p class="mt-2 line-clamp-2 text-sm text-fg-muted">{{ e.excerpt }}</p>
               <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
                 @for (tp of e.topics; track tp) {
@@ -237,15 +267,6 @@ interface Option {
                 }
                 @for (c of e.competenceCodes; track c) {
                   <mmp-badge [attr.title]="competenceName(c)">{{ c }}</mmp-badge>
-                }
-                <span
-                  class="ml-1 tracking-widest text-fg-muted"
-                  [attr.aria-label]="'pool.difficultyN' | t: { n: e.difficulty }"
-                  [attr.title]="'pool.difficultyN' | t: { n: e.difficulty }"
-                  >{{ dots(e.difficulty) }}</span
-                >
-                @for (k of e.responseKinds; track k) {
-                  <span class="text-fg-muted">· {{ 'pool.kinds.' + k | t }}</span>
                 }
               </div>
             </a>
@@ -308,6 +329,14 @@ export class PoolListPage {
   });
 
   protected readonly filter = signal<PoolFilter>(this.initialFilter());
+  /** Am Handy sind die zehn Filter eingeklappt */
+  protected readonly filtersOpen = signal(false);
+  protected readonly activeCount = computed(
+    () =>
+      (Object.keys(EMPTY_FILTER) as (keyof PoolFilter)[]).filter(
+        (k) => k !== 'sort' && k !== 'q' && this.filter()[k] !== EMPTY_FILTER[k],
+      ).length,
+  );
   protected readonly shown = signal(PAGE);
 
   protected readonly results = computed(() => applyFilter(this.pool.value() ?? [], this.filter()));

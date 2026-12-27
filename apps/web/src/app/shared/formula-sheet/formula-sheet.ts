@@ -14,7 +14,7 @@ export const FORMULA_SHEET_SOURCE = 'https://www.matura.gv.at/srdp/mathematik';
   template: `
     <button
       type="button"
-      class="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-fg-muted hover:text-fg sm:px-3"
+      class="inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg sm:px-3"
       [attr.title]="'formula.open' | t"
       (click)="open.set(true)"
     >

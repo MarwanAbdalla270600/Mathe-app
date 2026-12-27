@@ -70,7 +70,7 @@ const niceStep = (range: number): number => {
         (pointerup)="onPointerUp($event)"
         (pointercancel)="dragging.set(null)"
         (keydown)="onKey($event)"
-        (focus)="focused.set(true)"
+        (focus)="focused.set($any($event.target).matches(':focus-visible'))"
         (blur)="focused.set(false)"
         [class.cursor-crosshair]="interactive() && dragging() === null"
         [class.cursor-grabbing]="dragging() !== null"
@@ -276,7 +276,8 @@ const niceStep = (range: number): number => {
           />
         }
       </svg>
-      @if (interactive()) {
+      <!-- Tastaturhinweis nur bei Tastaturfokus – am Handy stört er -->
+      @if (interactive() && focused()) {
         <p class="mt-1 text-xs text-fg-muted" aria-live="polite">
           {{ 'ui.plot.keyboard' | t: { x: fmt(cursor().x), y: fmt(cursor().y) } }}
         </p>

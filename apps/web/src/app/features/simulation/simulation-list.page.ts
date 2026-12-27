@@ -77,49 +77,43 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
     <h2 class="mt-10 text-xl font-semibold">{{ 'simList.history' | t }}</h2>
     @if (history.value(); as list) {
       @if (list.length) {
-        <table class="mt-3 w-full text-left text-sm">
-          <caption class="sr-only">
-            {{
-              'simList.history' | t
-            }}
-          </caption>
-          <thead class="border-b border-border text-fg-muted">
-            <tr>
-              <th class="py-2">{{ 'simList.col.date' | t }}</th>
-              <th>{{ 'simList.col.sim' | t }}</th>
-              <th>{{ 'simList.col.result' | t }}</th>
-              <th>
-                <span class="sr-only">{{ 'simList.col.action' | t }}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (s of list; track s.id) {
-              <tr class="border-b border-border">
-                <td class="py-2">{{ date(s.startedAt) }}</td>
-                <td>{{ s.title }}</td>
-                <td>
-                  @if (s.grade) {
+        <ul class="mt-3 divide-y divide-border rounded-lg border border-border bg-surface">
+          @for (s of list.slice(0, historyShown()); track s.id) {
+            <li>
+              <a
+                class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm hover:bg-surface-muted"
+                [routerLink]="['/simulation', s.id]"
+              >
+                <span class="min-w-0 basis-full sm:basis-auto sm:flex-1">
+                  <span class="block font-medium text-fg">{{ s.title }}</span>
+                  <span class="block text-xs text-fg-muted">{{ date(s.startedAt) }}</span>
+                </span>
+                @if (s.grade) {
+                  <span class="flex items-center gap-2 whitespace-nowrap">
                     <mmp-badge [tone]="s.grade === 5 ? 'danger' : 'success'"
                       >{{ s.grade }} – {{ 'grade.' + s.grade | t }}</mmp-badge
                     >
-                    <span class="ml-2 text-fg-muted">{{ pct(s.share) }}</span>
-                  } @else {
-                    <mmp-badge tone="warning">{{ 'simList.running' | t }}</mmp-badge>
-                  }
-                </td>
-                <td class="text-right">
-                  <a
-                    class="font-medium text-primary underline"
-                    [routerLink]="['/simulation', s.id]"
-                  >
-                    {{ (s.status === 'in_progress' ? 'simList.resume' : 'simList.view') | t }}
-                  </a>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
+                    <span class="w-10 text-right text-fg-muted tabular-nums">{{
+                      pct(s.share)
+                    }}</span>
+                  </span>
+                } @else {
+                  <mmp-badge tone="warning">{{ 'simList.running' | t }}</mmp-badge>
+                }
+                <span class="ml-auto font-medium text-primary whitespace-nowrap">
+                  {{ (s.status === 'in_progress' ? 'simList.resume' : 'simList.view') | t }} →
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+        @if (list.length > historyShown()) {
+          <div class="mt-3 flex justify-center">
+            <button mmpButton variant="secondary" (click)="historyShown.update((n) => n + 10)">
+              {{ 'pool.more' | t: { n: list.length - historyShown() } }}
+            </button>
+          </div>
+        }
       } @else {
         <mmp-empty-state class="mt-3" [heading]="'simList.empty' | t">{{
           'simList.emptyText' | t
@@ -150,6 +144,7 @@ export class SimulationListPage {
   private readonly router = inject(Router);
   protected readonly blueprints = resource({ loader: () => this.api.blueprints() });
   protected readonly history = resource({ loader: () => this.api.list() });
+  protected readonly historyShown = signal(10);
   protected readonly fixed = computed(() =>
     (this.blueprints.value() ?? []).filter((b) => !b.custom),
   );

@@ -171,15 +171,98 @@ export const revealSolution = (s: Subtask) => {
 /* ---------- Aufgabenpool ---------- */
 
 /** Markdown/LaTeX grob zu Klartext – reicht für Suche und Vorschau. */
+/** LaTeX-Befehle, die in der Textvorschau als Zeichen lesbar bleiben sollen */
+const SYMBOLS: Readonly<Record<string, string>> = {
+  cdot: '·',
+  times: '·',
+  neq: '≠',
+  ne: '≠',
+  leq: '≤',
+  le: '≤',
+  geq: '≥',
+  ge: '≥',
+  approx: '≈',
+  in: '∈',
+  notin: '∉',
+  subset: '⊂',
+  subseteq: '⊆',
+  cup: '∪',
+  cap: '∩',
+  infty: '∞',
+  pm: '±',
+  to: '→',
+  Rightarrow: '⇒',
+  sqrt: '√',
+  pi: 'π',
+  alpha: 'α',
+  beta: 'β',
+  gamma: 'γ',
+  delta: 'δ',
+  Delta: 'Δ',
+  lambda: 'λ',
+  mu: 'μ',
+  sigma: 'σ',
+  varphi: 'φ',
+  varepsilon: 'ε',
+  circ: '°',
+  degree: '°',
+  mid: '|',
+  vert: '|',
+  ldots: '…',
+  dots: '…',
+  setminus: '∖',
+  colon: ':',
+  lbrack: '[',
+  rbrack: ']',
+  lbrace: '{',
+  rbrace: '}',
+  N: 'ℕ',
+  Z: 'ℤ',
+  Q: 'ℚ',
+  R: 'ℝ',
+  C: 'ℂ',
+};
+
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const cells = (body: string): string[] =>
+  body
+    .split(/\\\\/)
+    .map((c) => c.replace(/&/g, ' ').trim())
+    .filter(Boolean);
+
 const plain = (md: string): string =>
   md
     .replace(/\$([^$]*)\$/g, '$1')
-    .replace(/\\(?:left|right|,|;|!|quad)/g, ' ')
-    .replace(/\\(frac|dfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '$2/$3')
-    .replace(/\\(?:cdot|times)/g, '·')
-    .replace(/\\[a-zA-Z]+/g, ' ')
-    .replace(/[{}*_#|>`]/g, ' ')
+    .replace(
+      /\\begin\{[pbv]?matrix\}([\s\S]*?)\\end\{[pbv]?matrix\}/g,
+      (_, body: string) => `(${cells(body).join(', ')})`,
+    )
+    .replace(
+      /\\begin\{(aligned|cases|array|align\*?)\}(?:\{[^}]*\})?([\s\S]*?)\\end\{\1\}/g,
+      (_, _env: string, body: string) => ` ${cells(body).join('; ')} `,
+    )
+    .replace(/_\{?(\d+)\}?/g, (_, d: string) => [...d].map((c) => SUB[Number(c)]).join(''))
+    .replace(/_\{([^{}]*)\}|_([A-Za-z])/g, (_, a?: string, b?: string) => a ?? b ?? '')
     .replace(/\{,\}/g, ',')
+    .replace(/\\%/g, '%')
+    .replace(/\\\{/g, '\uE000')
+    .replace(/\\\}/g, '\uE001')
+    .replace(/\\mathbb\{([A-Z])\}/g, (_, l: string) => SYMBOLS[l] ?? l)
+    .replace(/\\(?:left|right|,|;|!|quad|qquad|\s)/g, ' ')
+    .replace(/\\not\s*=/g, '≠')
+    .replace(/\|?(?:\s*:?-{3,}:?\s*\|)+/g, ' ')
+    .replace(/\\(?:frac|dfrac|tfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+    .replace(/\\(?:text|mathrm|mathit|operatorname|textrm)\{([^{}]*)\}/g, '$1')
+    .replace(/\\([a-zA-Z]+)/g, (_, cmd: string) => (SYMBOLS[cmd] ? ` ${SYMBOLS[cmd]} ` : ' '))
+    .replace(/\^(?:\{2\}|2(?!\d))/g, '²')
+    .replace(/\^(?:\{3\}|3(?!\d))/g, '³')
+    .replace(/[{}]/g, '')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/[*_#`]/g, ' ')
+    .replace(/\uE000\s*/g, '{')
+    .replace(/\s*\uE001/g, '}')
+    .replace(/\s+([,.;:)])/g, '$1')
+    .replace(/([([])\s+/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 

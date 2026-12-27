@@ -134,10 +134,11 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
         </aside>
 
         <!-- Schublade am Handy: natives <dialog> (Fokusfalle, Esc) -->
-        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
         <dialog
           #drawer
-          class="m-0 h-dvh max-h-dvh w-72 max-w-[85vw] border-r border-border bg-surface p-0 text-fg backdrop:bg-black/40 md:hidden"
+          tabindex="-1"
+          class="m-0 h-dvh outline-none max-h-dvh w-72 max-w-[85vw] border-r border-border bg-surface p-0 text-fg backdrop:bg-black/40 md:hidden"
           [attr.aria-label]="'shell.nav' | t"
           (click)="onDrawerBackdrop($event)"
           (close)="drawerOpen.set(false)"
@@ -149,7 +150,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
             />
             <button
               type="button"
-              class="rounded-md p-2 text-fg-muted hover:text-fg"
+              class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg"
               [attr.aria-label]="'shell.closeMenu' | t"
               (click)="drawerOpen.set(false)"
             >
@@ -171,7 +172,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
             <div class="flex h-14 items-center gap-2 px-3 sm:px-6">
               <button
                 type="button"
-                class="rounded-md p-2 text-fg-muted hover:text-fg md:hidden"
+                class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg md:hidden"
                 [attr.aria-label]="'shell.openMenu' | t"
                 [attr.aria-expanded]="drawerOpen()"
                 (click)="drawerOpen.set(true)"
@@ -190,7 +191,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
                 <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
                 <select
                   id="lang"
-                  class="rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-medium text-fg-muted hover:border-border hover:text-fg"
+                  class="h-9 appearance-none rounded-md border border-transparent bg-transparent px-2 text-sm font-medium text-fg-muted hover:border-border hover:text-fg"
                   [value]="i18n.lang()"
                   (change)="setLang($any($event.target).value)"
                 >
@@ -199,7 +200,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
                 </select>
                 <button
                   type="button"
-                  class="rounded-md p-2 text-fg-muted hover:text-fg"
+                  class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg"
                   [attr.aria-label]="'shell.themeNow' | t: { theme: (themeLabel() | t) }"
                   [attr.title]="'shell.themeNow' | t: { theme: (themeLabel() | t) }"
                   (click)="cycleTheme()"
@@ -209,10 +210,10 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
 
                 <details #profileMenu class="relative">
                   <summary
-                    class="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 pr-2 text-sm font-medium text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden"
+                    class="flex h-9 cursor-pointer list-none items-center gap-2 rounded-full p-0.5 sm:pr-2 text-sm font-medium text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden"
                   >
                     <span
-                      class="flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary"
+                      class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary"
                       aria-hidden="true"
                       >{{ initials() }}</span
                     >
@@ -261,7 +262,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
             <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
             <select
               id="lang"
-              class="rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-medium text-fg-muted hover:border-border"
+              class="h-9 appearance-none rounded-md border border-transparent bg-transparent px-2 text-sm font-medium text-fg-muted hover:border-border"
               [value]="i18n.lang()"
               (change)="setLang($any($event.target).value)"
             >
@@ -270,7 +271,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
             </select>
             <button
               type="button"
-              class="rounded-md p-2 text-fg-muted hover:text-fg"
+              class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg"
               [attr.aria-label]="'shell.themeNow' | t: { theme: (themeLabel() | t) }"
               (click)="cycleTheme()"
             >
@@ -279,12 +280,12 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
             @if (auth.status() === 'anonymous') {
               <a
                 routerLink="/anmelden"
-                class="rounded-md px-3 py-1.5 text-sm font-medium text-primary"
+                class="hidden h-9 items-center rounded-md px-3 text-sm font-medium text-primary min-[400px]:inline-flex"
                 >{{ 'shell.signIn' | t }}</a
               >
               <a
                 routerLink="/registrieren"
-                class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
+                class="inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium whitespace-nowrap text-primary-fg hover:bg-primary-hover"
                 >{{ 'shell.start' | t }}</a
               >
             }
@@ -364,7 +365,11 @@ export class Shell {
     effect(() => {
       const el = this.drawer()?.nativeElement;
       if (!el) return;
-      if (this.drawerOpen() && !el.open) el.showModal();
+      if (this.drawerOpen() && !el.open) {
+        el.showModal();
+        // Fokus auf die Schublade selbst – sonst landet er auf dem Logo (Fokusring in Safari)
+        el.focus();
+      }
       if (!this.drawerOpen() && el.open) el.close();
     });
     effect(() =>
