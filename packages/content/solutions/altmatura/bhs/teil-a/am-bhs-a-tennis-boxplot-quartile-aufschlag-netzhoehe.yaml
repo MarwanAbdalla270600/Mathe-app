@@ -1,0 +1,38 @@
+id: am-bhs-a-tennis-boxplot-quartile-aufschlag-netzhoehe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Welcher Kennwert teilt die unteren 25 % ab?
+      - |-
+        Das ist das 1. Quartil $q_1$.
+      - |-
+        Quartilsabstand $= q_3 - q_1$.
+    solution: |-
+      **1. Wert:** $q_1 = [[o.q1]]$ km/h – mindestens 25 % der Teilnehmer waren nicht schneller.
+
+      **2. Quartilsabstand:** $q_3 - q_1 = [[o.q3]] - [[o.q1]] = [[o.q3 - o.q1]]$ km/h.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Spannweite ($[[o.mx - o.mn]]$) statt Quartilsabstand angeben oder $q_3$ wählen.
+  b1:
+    hints:
+      - |-
+        Koordinatensystem: Grundlinie bei $x = 0$, Ball auf $(0 \mid [[num(val(o.h), 1)]])$.
+      - |-
+        Ziel: $([[num(val(o.dn) + val(o.ds), 1)]] \mid 0)$.
+      - |-
+        Höhe der Geraden bei $x = [[num(val(o.dn), 1)]]$ (Netz) mit [[o.nh]] m vergleichen.
+    solution: |-
+      **1. Gerade:** $y = [[num(val(o.h), 1)]] - \frac{[[num(val(o.h), 1)]]}{[[num(val(o.dn) + val(o.ds), 1)]]} \cdot x$.
+
+      **2. Höhe am Netz:** $y([[num(val(o.dn), 1)]]) = [[num(val(o.h), 1)]] \cdot \frac{[[num(val(o.ds), 1)]]}{[[num(val(o.dn) + val(o.ds), 1)]]} \approx [[num(val(o.h) * val(o.ds) / (val(o.dn) + val(o.ds)), 2)]]$ m (ähnliche Dreiecke).
+
+      **3. Vergleich** mit der Mindesthöhe von [[o.nh]] m.
+
+      **Mit GeoGebra:** `g = Gerade((0, [[dot(val(o.h))]]), ([[dot(val(o.dn) + val(o.ds))]], 0))`, dann `Schneide(g, x = [[dot(val(o.dn))]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das Verhältnis $\frac{[[num(val(o.dn), 1)]]}{[[num(val(o.dn) + val(o.ds), 1)]]}$ statt $\frac{[[num(val(o.ds), 1)]]}{[[num(val(o.dn) + val(o.ds), 1)]]}$ verwenden.

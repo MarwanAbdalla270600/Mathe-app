@@ -1,0 +1,52 @@
+id: am-bhs-a-thermistor-monotonie-tangente-relativer-fehler
+subtasks:
+  a1:
+    hints:
+      - |-
+        Monotonie über das Vorzeichen von $R'$.
+      - |-
+        Kettenregel: innere Funktion $\frac{b}{T}$ mit Ableitung $-\frac{b}{T^2}$.
+      - |-
+        $R'(T) = a \cdot e^{\frac{b}{T}} \cdot \left(-\frac{b}{T^2}\right)$.
+    solution: |-
+      **Ableitung:** $R'(T) = -\frac{a b}{T^2} e^{\frac{b}{T}}$. Da $a, b > 0$, $T^2 > 0$ und $e^{\frac{b}{T}} > 0$, ist $R'(T) < 0$ für alle $T > 0$ ⇒ streng monoton fallend.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die innere Ableitung vergessen ($R' = a e^{b/T}$).
+  b1:
+    hints:
+      - |-
+        Tangente: $t(T) = R(T_0) + R'(T_0) (T - T_0)$.
+      - |-
+        $R'([[o.T0]]) = -\frac{[[o.a]] \cdot [[o.b]]}{[[o.T0]]^2} e^{\frac{[[o.b]]}{[[o.T0]]}}$.
+      - |-
+        Relativer Fehler $= \frac{|t([[o.T]]) - R([[o.T]])|}{R([[o.T]])}$.
+    solution: |-
+      **1. Werte:** $R([[o.T0]]) \approx [[num(val(o.a) * exp(o.b / val(o.T0)), 2)]]$ Ω, $R'([[o.T0]]) \approx [[num(-val(o.a) * o.b / val(o.T0)^2 * exp(o.b / val(o.T0)), 4)]]$ Ω/K.
+
+      **2. Tangente:** $t([[o.T]]) \approx [[num(val(o.a) * exp(o.b / val(o.T0)), 2)]] + ([[num(-val(o.a) * o.b / val(o.T0)^2 * exp(o.b / val(o.T0)), 4)]]) \cdot [[o.T - val(o.T0)]] \approx [[num(val(o.a) * exp(o.b / val(o.T0)) - val(o.a) * o.b / val(o.T0)^2 * exp(o.b / val(o.T0)) * (o.T - val(o.T0)), 2)]]$ Ω.
+
+      **3. Exakt:** $R([[o.T]]) \approx [[num(val(o.a) * exp(o.b / o.T), 2)]]$ Ω.
+
+      **4. Relativer Fehler:** $\frac{|t - R|}{R} \approx [[num(100 * abs(val(o.a) * exp(o.b / val(o.T0)) - val(o.a) * o.b / val(o.T0)^2 * exp(o.b / val(o.T0)) * (o.T - val(o.T0)) - val(o.a) * exp(o.b / o.T)) / (val(o.a) * exp(o.b / o.T)), 2)]]\,\%$.
+
+      **Mit GeoGebra:** `R(T) = [[dot(val(o.a))]] exp([[o.b]] / T)`, `t = Tangente([[dot(val(o.T0))]], R)`, dann `abs(t([[o.T]]) - R([[o.T]])) / R([[o.T]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch den Tangentenwert statt durch den exakten Wert dividieren.
+  c1:
+    hints:
+      - |-
+        Was bedeutet eine Nullstelle von $P'$ geometrisch?
+      - |-
+        $P'(x) = 0$ ⇔ waagrechte Tangente (Extremum oder Sattelpunkt).
+      - |-
+        Der Graph ist [[o.mono]].
+    solution: |-
+      **Begründung:** Eine Nullstelle von $P'$ wäre eine Stelle mit waagrechter Tangente – also eine Extremstelle oder ein Sattelpunkt. Der Graph ist [[o.mono]], hat also keine solche Stelle; daher hat $P'$ keine reelle Nullstelle.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Mit den Nullstellen von $P$ oder $P''$ argumentieren.

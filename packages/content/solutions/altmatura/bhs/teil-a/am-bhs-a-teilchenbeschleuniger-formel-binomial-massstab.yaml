@@ -1,0 +1,50 @@
+id: am-bhs-a-teilchenbeschleuniger-formel-binomial-massstab
+subtasks:
+  a1:
+    hints:
+      - |-
+        In einer Sekunde: $a$ Umläufe, insgesamt $[[o.s]]$ m.
+      - |-
+        Länge eines Umlaufs in m: $\frac{[[o.s]]}{a}$.
+      - |-
+        Von m in km: durch $10^3$ dividieren.
+    solution: |-
+      **Herleitung:** $u = \frac{[[o.s]]\,\text{m}}{a} = \frac{[[o.s]]}{10^3 \cdot a}$ km – der Exponent von 10 wird um 3 kleiner.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Beim Umrechnen mit $10^3$ multiplizieren statt zu dividieren oder $a$ in den Zähler schreiben.
+  b1:
+    hints:
+      - |-
+        $\binom{n}{k} p^k (1-p)^{n-k}$ ist $P(X = k)$.
+      - |-
+        Hier $n = [[o.n]]$, $k = [[o.k]]$: genau [[o.k]] solche Teilchen.
+      - |-
+        Erwartungswert $E = n \cdot p$ mit $n = [[o.N]]$.
+    solution: |-
+      **1. Ereignis:** Bei [[o.n]] Kollisionen entstehen genau [[o.k]] Teilchen dieses Typs.
+
+      **2. Erwartungswert:** $E = [[num(val(o.N), 0)]] \cdot [[o.pd]] = [[num(val(o.N) * val(o.pd), 1)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** „genau“ mit „höchstens“ verwechseln oder den Erwartungswert mit $n = [[o.n]]$ berechnen.
+  c1:
+    hints:
+      - |-
+        Das Verhältnis „Atom : Kern“ ist [[o.da]] : [[o.dk]] – beides in dieselbe Einheit umrechnen.
+      - |-
+        Atomdurchmesser $= 10^{[[o.e]]}$ m · Verhältnis.
+      - |-
+        Volumenanteil $= \left(\frac{d_{Kern}}{d_{Atom}}\right)^3$.
+    solution: |-
+      **1. Verhältnis:** [[o.da]] und [[o.dk]] in dieselbe Einheit umrechnen und dividieren – das ist der Faktor $k$, um den das Atom größer ist.
+
+      **2. Atomdurchmesser:** $d_{Atom} = k \cdot 10^{[[o.e]]}$ m.
+
+      **3. Volumenanteil:** $\frac{V_{Kern}}{V_{Atom}} = \frac{1}{k^3}$, da sich Kugelvolumina wie die dritten Potenzen der Durchmesser verhalten.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Für den Volumenanteil $\frac{1}{k}$ oder $\frac{1}{k^2}$ verwenden oder Einheiten nicht angleichen.
