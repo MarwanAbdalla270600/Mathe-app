@@ -1,0 +1,24 @@
+id: srdp-bhs-a-trinkwasser-wasserstrahl-scheitel
+subtasks:
+  a:
+    hints:
+      - |-
+        Was bedeuten $f'([[o.xs]]) = 0$ und $f''([[o.xs]]) < 0$ für die Lage des Scheitels und die Öffnung der Parabel?
+      - |-
+        Hochpunkt bei $x = [[o.xs]]$ → Scheitelform $f(x) = -a (x - [[o.xs]])^2 + y_S$ mit $a > 0$.
+      - |-
+        Prüfen Sie für die passenden Kandidaten, ob $f([[o.xp]]) = [[o.yp]]$ gilt.
+    solution: |-
+      **1. Bedingungen übersetzen:**
+      - $f'([[o.xs]]) = 0$: Scheitel bei $x = [[o.xs]]$ → Klammer $(x - [[o.xs]])$, nicht $(x + [[o.xs]])$ oder $(x - [[o.xp]])$.
+      - $f''([[o.xs]]) < 0$: nach unten offen → negativer Vorfaktor.
+
+      **2. Punktprobe:** In der verbleibenden Gleichung $x = [[o.xp]]$ einsetzen: $(x - [[o.xs]])^2 = [[num((val(o.xp) - o.xs)^2, 2)]]$; der Funktionswert muss $[[o.yp]]$ ergeben.
+
+      **Mit GeoGebra:** Die Kandidaten eingeben und `f([[dot(val(o.xp))]])` sowie `Extremum(f)` prüfen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Austrittspunkt $P$ für den Scheitel halten.
+      - Das Vorzeichen in der Klammer falsch deuten: $(x + [[o.xs]])$ verschiebt nach **links**.

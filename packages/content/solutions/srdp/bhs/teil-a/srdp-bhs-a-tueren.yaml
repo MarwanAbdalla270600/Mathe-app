@@ -1,0 +1,38 @@
+id: srdp-bhs-a-tueren
+subtasks:
+  c1:
+    hints:
+      - |-
+        Welcher Pfad im Baumdiagramm gehört zu „sowohl nach der Sommer- als auch nach der Wintersaison repariert"?
+      - |-
+        Pfad $S$ – $W$: $P(S) \cdot P(W \mid S) = [[num(a, 2)]] \cdot p_1$.
+      - |-
+        $[[num(a, 2)]] \cdot p_1 = [[num(j, 4)]]$ nach $p_1$ umformen.
+    solution: |-
+      **1. Pfadregel:** $P(S \cap W) = P(S) \cdot P(W \mid S) = [[num(a, 2)]] \cdot p_1$
+
+      **2. Gleichung:**
+      $$[[num(a, 2)]] \cdot p_1 = [[num(j, 4)]] \Rightarrow p_1 = \frac{[[num(j, 4)]]}{[[num(a, 2)]]} = [[num(p1, 4)]]$$
+
+      **Ergebnis:** $p_1 = [[num(p1, 4)]]$
+
+      **Typische Fehler:**
+      - Multiplizieren statt dividieren.
+      - Durch $1 - [[num(a, 2)]]$ dividieren (falscher Ast).
+  c2:
+    hints:
+      - |-
+        Welcher Pfad hat die Wahrscheinlichkeit $[[num(1 - a, 2)]] \cdot (1 - p_2)$?
+      - |-
+        $[[num(1 - a, 2)]] = P(\overline{S})$, $1 - p_2 = P(\overline{W} \mid \overline{S})$: Die Tür wird **nie** repariert.
+      - |-
+        $1 - P(\text{nie repariert})$ ist das Gegenereignis.
+    solution: |-
+      **1. Pfad:** $[[num(1 - a, 2)]] \cdot (1 - p_2) = P(\overline{S} \cap \overline{W})$ – weder nach der Sommer- noch nach der Wintersaison repariert.
+
+      **2. Gegenereignis:** $1 - P(\overline{S} \cap \overline{W})$ ist die Wahrscheinlichkeit, dass die Tür nach **mindestens einer** der beiden Saisonen repariert wird.
+
+      **Ergebnis:** Die Zimmertür wird nach mindestens einer der beiden Saisonen repariert.
+
+      **Typische Fehler:**
+      - Das Gegenereignis von „keine" mit „beide" verwechseln.

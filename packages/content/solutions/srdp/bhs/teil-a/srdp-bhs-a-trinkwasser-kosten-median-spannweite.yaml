@@ -1,0 +1,25 @@
+id: srdp-bhs-a-trinkwasser-kosten-median-spannweite
+subtasks:
+  a:
+    hints:
+      - |-
+        Ordnen Sie die $6$ Werte. Was sind Median und Spannweite?
+      - |-
+        Median bei $6$ Werten: Mittel des $3.$ und $4.$ Werts. Nach dem Weglassen ($5$ Werte): der $3.$ Wert.
+      - |-
+        Die Spannweite ändert sich nur, wenn der größte ($[[o.v0]]$) oder kleinste Wert ($[[o.v5]]$) wegfällt.
+    solution: |-
+      **1. Ausgangslage:** Werte absteigend: $[[num(o.v0, 2)]]$, $[[num(o.v1, 2)]]$, $[[num(o.v2, 2)]]$, $[[num(o.v3, 2)]]$, $[[num(o.v4, 2)]]$, $[[num(o.v5, 2)]]$
+      - Median $= \frac{[[num(o.v2, 2)]] + [[num(o.v3, 2)]]}{2} = [[num((o.v2 + o.v3) / 2, 3)]]$
+      - Spannweite $= [[num(o.v0, 2)]] - [[num(o.v5, 2)]] = [[num(o.v0 - o.v5, 2)]]$
+
+      **2. Einen Wert weglassen:** Bei $5$ Werten ist der Median der mittlere Wert.
+      - Fällt ein Wert **über** dem alten Median weg, rückt der Median auf den niedrigeren mittleren Wert → er **sinkt**.
+      - Fällt ein Wert **unter** dem alten Median weg, rückt er auf den höheren mittleren Wert → er **steigt**.
+      - Die Spannweite bleibt gleich, solange weder Maximum noch Minimum entfernt wird.
+
+      **Ergebnis:** [[o.l1]] [[o.r1]] – [[o.l2]] [[o.r2]]
+
+      **Typische Fehler:**
+      - Den Median der ungeordneten Werte bestimmen.
+      - Annehmen, dass jede Änderung der Daten auch die Spannweite ändert.

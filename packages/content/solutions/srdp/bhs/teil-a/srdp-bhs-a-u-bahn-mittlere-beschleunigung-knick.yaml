@@ -1,0 +1,21 @@
+id: srdp-bhs-a-u-bahn-mittlere-beschleunigung-knick
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Beschleunigung $=$ Geschwindigkeitsänderung durch Zeitdauer. Wann wird die Höchstgeschwindigkeit erreicht?
+      - |-
+        Von $t = 0$ ($v = 0$) bis $t = [[o.T1]]$ ($v = [[o.vm]]$): $\bar a = \frac{[[o.vm]]}{[[o.T1]]}$.
+      - |-
+        Für (2): Die momentane Beschleunigung ist die Steigung von $v$. Was passiert mit ihr an der Stelle $t = [[o.T1]]$?
+    solution: |-
+      **1. Mittlere Beschleunigung:**
+      $$\bar a = \frac{v([[o.T1]]) - v(0)}{[[o.T1]] - 0} = \frac{[[o.vm]]}{[[o.T1]]} \approx [[num(val(o.vm) / o.T1, 2)]] \text{ m/s}^2$$
+
+      **2. Verlauf am Übergang:** Kurz vor $t = [[o.T1]]$ ist die Beschleunigung $v_1'([[o.T1]]) = 2 \cdot [[o.k]] \cdot [[o.T1]] = [[num(2 * val(o.k) * o.T1, 2)]]$ m/s², unmittelbar danach $0$. Der Graph hat dort einen **Knick** – die Beschleunigung würde sprunghaft abfallen, was ein Zug in Wirklichkeit nicht macht (Ruck).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die momentane Beschleunigung $v_1'([[o.T1]])$ statt der mittleren angeben (das ist genau das Doppelte).
+      - Die Höchstgeschwindigkeit selbst als Beschleunigung deuten.
