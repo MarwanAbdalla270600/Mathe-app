@@ -1,0 +1,25 @@
+id: am-ahs1-unabhaengige-kontrollen-entdeckungswahrscheinlichkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm mit $[[o.n]]$ Stufen: Jede Kontrolle entdeckt den Gegenstand (Wahrscheinlichkeit $p = [[o.p]]$) oder nicht ($1 - p$).
+      - |-
+        Weil die Kontrollen unabhängig sind, werden die Wahrscheinlichkeiten entlang eines Pfades multipliziert. Überlegen Sie, welche Pfade zum gefragten Ereignis gehören.
+      - |-
+        „Bei jeder“: $p^{n}$. „Bei keiner“: $(1-p)^{n}$. „Entdeckt“ (mindestens einmal): $1 - (1-p)^{n}$. „Genau einmal“: $n \cdot p \cdot (1-p)^{n-1}$.
+    solution: |-
+      **1. Modell:** Es gibt $n = [[o.n]]$ unabhängige Kontrollen, jede entdeckt mit $p = [[o.p]]$. Die Anzahl der Entdeckungen ist binomialverteilt.
+
+      **2. Passende Formel zum gefragten Ereignis** („[[o.ev]]“):
+
+      - bei jeder Kontrolle entdeckt: $P = p^{n}$
+      - bei keiner Kontrolle entdeckt: $P = (1-p)^{n}$
+      - überhaupt entdeckt (mindestens einmal): $P = 1 - (1-p)^{n}$
+      - bei genau einer Kontrolle entdeckt: $P = n \cdot p \cdot (1-p)^{n-1}$ (es gibt $n$ Pfade mit genau einer Entdeckung)
+
+      **3. Einsetzen** liefert den Wert [[o.a1A]].
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Bei „genau einer“ den Faktor $n$ vergessen; bei „entdeckt“ nur $p$ statt der Gegenwahrscheinlichkeit von „keinmal entdeckt“ verwenden.

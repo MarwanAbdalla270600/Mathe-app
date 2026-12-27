@@ -1,0 +1,28 @@
+id: am-ahs1-wahrscheinlichkeit-mindestens-k-folgerungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Schreiben Sie die Angabe als Gleichung: $P(X \geq [[o.k]]) = [[o.pd]]$.
+      - |-
+        Das Gegenereignis von $X \geq [[o.k]]$ ist $X \leq [[o.km]]$ (gleichbedeutend $X < [[o.k]]$).
+      - |-
+        Über einzelne Werte wie $X \geq [[o.k]] + 1$ weiß man nur, dass ihre Wahrscheinlichkeit höchstens $[[o.pd]]$ ist; für $X \leq [[o.k]]$ gilt mindestens $1 - [[o.pd]]$.
+    solution: |-
+      **1. Angabe:** $P(X \geq [[o.k]]) = [[o.pd]]$.
+
+      **2. Folgerungen, die sicher gelten:**
+
+      - Gegenereignis: $P(X \leq [[o.km]]) = P(X < [[o.k]]) = 1 - [[o.pd]]$.
+      - $P(X > [[o.km]])$ ist dasselbe wie $P(X \geq [[o.k]]) = [[o.pd]]$.
+      - $X \leq [[o.k]]$ enthält $X \leq [[o.km]]$, daher $P(X \leq [[o.k]]) \geq 1 - [[o.pd]]$.
+      - $X \geq [[o.k]] + 1$ ist ein Teil von $X \geq [[o.k]]$, daher $P(X \geq [[o.k]] + 1) \leq [[o.pd]]$ – Gleichheit ist nicht gesichert.
+
+      **3. Aussagen prüfen** mit diesen Beziehungen.
+
+      **Ergebnis:** Zutreffend sind
+
+      - [[o.a1R1]]
+      - [[o.a1R2]]
+
+      **Typische Fehler:** $X > [[o.k]]$ mit $X \geq [[o.k]]$ verwechseln; Gleichheit behaupten, wo nur eine Ungleichung folgt.
