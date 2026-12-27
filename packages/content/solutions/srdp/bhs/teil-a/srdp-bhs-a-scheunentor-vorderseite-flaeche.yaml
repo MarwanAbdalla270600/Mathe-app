@@ -1,0 +1,23 @@
+id: srdp-bhs-a-scheunentor-vorderseite-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Vorderseite ist die Fläche zwischen dem Graphen von $f$ und dem Boden ($x$-Achse). Von wo bis wo reicht das Tor?
+      - |-
+        Zwei Flügel zu je $[[o.b]]$ m, symmetrisch zur Mitte: von $x = -[[o.b]]$ bis $x = [[o.b]]$. $A = \int_{-[[o.b]]}^{[[o.b]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Stammfunktion: $F(x) = -\frac{[[o.k]]}{3} x^3 + [[o.H]] x$. Wegen der Symmetrie: $A = 2 \cdot F([[o.b]])$.
+    solution: |-
+      **1. Ansatz:** $A = \int_{-[[o.b]]}^{[[o.b]]} (-[[o.k]] x^2 + [[o.H]])\,\mathrm{d}x = 2 \cdot \int_0^{[[o.b]]} (-[[o.k]] x^2 + [[o.H]])\,\mathrm{d}x$
+
+      **2. Integrieren:**
+      $$A = 2 \cdot \left\lbrack -\frac{[[o.k]]}{3} x^3 + [[o.H]] x \right\rbrack_0^{[[o.b]]} = 2 \cdot \left( [[num(val(o.H) * val(o.b), 3)]] - [[num(val(o.k) / 3 * val(o.b)^3, 4)]] \right) \approx [[num(2 * (val(o.H) * val(o.b) - val(o.k) / 3 * val(o.b)^3), 2)]] \text{ m}^2$$
+
+      **Mit GeoGebra:** `Integral(-[[dot(val(o.k))]] x^2 + [[dot(val(o.H))]], -[[dot(val(o.b))]], [[dot(val(o.b))]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur einen Flügel berechnen (halbe Fläche).
+      - Ein Rechteck $2 \cdot [[o.b]] \cdot [[o.H]]$ statt des Integrals nehmen.

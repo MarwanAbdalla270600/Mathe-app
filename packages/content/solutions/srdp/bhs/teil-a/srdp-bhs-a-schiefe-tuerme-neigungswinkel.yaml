@@ -1,0 +1,23 @@
+id: srdp-bhs-a-schiefe-tuerme-neigungswinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Skizzieren Sie das rechtwinkelige Dreieck aus vertikaler Höhe und Überhang. Der Neigungswinkel liegt an der Senkrechten.
+      - |-
+        Gegenkathete $=$ Überhang $[[o.u]]$ m, Ankathete $=$ Höhe $[[o.h]]$ m: $\tan(\beta) = \frac{[[o.u]]}{[[o.h]]}$.
+      - |-
+        Vergleichen Sie das Ergebnis mit $[[o.b]]°$.
+    solution: |-
+      **1. Neigungswinkel von Turm $A$:**
+      $$\tan(\beta) = \frac{[[o.u]]}{[[o.h]]} \ \Rightarrow\ \beta = \arctan\left(\frac{[[o.u]]}{[[o.h]]}\right) \approx [[num(atand(val(o.u) / val(o.h)), 2)]]°$$
+
+      **2. Vergleich:** $[[num(atand(val(o.u) / val(o.h)), 2)]]° [[atand(val(o.u) / val(o.h)) > val(o.b) ? ">" : "<"]] [[o.b]]°$ – einen größeren Neigungswinkel hat [[atand(val(o.u) / val(o.h)) > val(o.b) ? "Turm $A$" : "Turm $B$"]].
+
+      **Mit GeoGebra:** `atan([[dot(val(o.u))]] / [[dot(val(o.h))]]) / °`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Winkel gegen die Waagrechte berechnen ($90° - \beta$).
+      - Sinus statt Tangens: Die Turmlänge ist nicht gegeben, nur Höhe und Überhang.

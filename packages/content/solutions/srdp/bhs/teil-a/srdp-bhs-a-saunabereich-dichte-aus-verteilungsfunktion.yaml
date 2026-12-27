@@ -1,0 +1,26 @@
+id: srdp-bhs-a-saunabereich-dichte-aus-verteilungsfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        $F(\mu) = 0{,}5$ – welcher Wert ist also $\mu$? Und an welcher Stelle gilt $F \approx 0{,}84$?
+      - |-
+        $\mu = [[o.mu]]$. $F(\mu + \sigma) \approx 0{,}84$, also $\mu + \sigma = [[o.x1]]$ und $\sigma = [[num(val(o.x1) - val(o.mu), 2)]]$.
+      - |-
+        Die Dichtefunktion hat den Hochpunkt bei $\mu$ und die Wendestellen bei $\mu \pm \sigma$.
+    solution: |-
+      **1. Erwartungswert:** $F([[o.mu]]) = 0{,}5$, also $\mu = [[o.mu]]$ h (die Hälfte der Gäste bleibt kürzer).
+
+      **2. Standardabweichung:** $P(X \le \mu + \sigma) \approx 0{,}84$, also $\mu + \sigma = [[o.x1]]$ und $\sigma = [[num(val(o.x1) - val(o.mu), 2)]]$ h.
+
+      **3. Dichtefunktion:**
+      - Hochpunkt bei $x = \mu = [[o.mu]]$
+      - Wendestellen bei $\mu \pm \sigma$: $x = [[num(2 * val(o.mu) - val(o.x1), 2)]]$ und $x = [[o.x1]]$
+
+      Der Funktionswert $f([[o.mu]])$ ist nicht $0{,}5$ – das ist der Wert von $F$, nicht von $f$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Wendestellen bei $\mu \pm 2\sigma$ vermuten.
+      - $f(\mu) = F(\mu) = 0{,}5$ annehmen.

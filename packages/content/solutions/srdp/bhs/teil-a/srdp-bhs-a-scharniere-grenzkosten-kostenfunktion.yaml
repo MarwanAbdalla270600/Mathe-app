@@ -1,0 +1,27 @@
+id: srdp-bhs-a-scharniere-grenzkosten-kostenfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie zuerst die lineare Grenzkostenfunktion $K'(x) = k \cdot x + d$ aus den beiden Werten auf. Wie kommt man von $K'$ zu $K$?
+      - |-
+        $K'(x) = [[num((o.k40 - o.k0) / 40, 4)]] x + [[o.k0]]$. Integrieren: $K(x) = [[num((o.k40 - o.k0) / 80, 4)]] x^2 + [[o.k0]] x + C$ mit $C = K(0) = [[o.F]]$ (Fixkosten).
+      - |-
+        $E'(x) = 0$: Dort hat der Erlös eine waagrechte Tangente – ein Maximum, weil $E'$ fällt.
+    solution: |-
+      **1. Grenzkosten:** $K'(0) = [[o.k0]]$, Steigung $\frac{[[o.k40]] - [[o.k0]]}{40} = [[num((o.k40 - o.k0) / 40, 4)]]$:
+      $$K'(x) = [[num((o.k40 - o.k0) / 40, 4)]] \cdot x + [[o.k0]]$$
+
+      **2. Kostenfunktion:** Stammfunktion mit $K(0) = [[o.F]]$:
+      $$K(x) = \frac{[[num((o.k40 - o.k0) / 40, 4)]]}{2} x^2 + [[o.k0]] x + [[o.F]] = [[num((o.k40 - o.k0) / 80, 4)]] \cdot x^2 + [[o.k0]] \cdot x + [[o.F]]$$
+
+      **3. Nullstelle von $E'$:** $-[[o.e1]] x + [[o.e0]] = 0 \ \Rightarrow\ x = \frac{[[o.e0]]}{[[o.e1]]} = [[num(o.e0 / val(o.e1), 1)]]$ ME. Dort wechselt $E'$ von $+$ auf $-$: Der Erlös ist maximal.
+
+      **Mit GeoGebra:** `Integral([[dot((o.k40 - o.k0) / 40)]] x + [[o.k0]])` (dann $+ [[o.F]]$) und `Nullstelle(-[[dot(val(o.e1))]] x + [[o.e0]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Beim Integrieren den Faktor $\frac{1}{2}$ vergessen.
+      - Die Fixkosten weglassen.
+      - Erlösmaximum mit Gewinnmaximum verwechseln (dafür müsste $E' = K'$ gelten).

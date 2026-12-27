@@ -1,0 +1,25 @@
+id: srdp-bhs-a-saunagaeste-sigma-aus-wendestellen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Wendestellen der Glockenkurve liegen genau eine Standardabweichung vom Erwartungswert entfernt.
+      - |-
+        $\sigma = [[o.w2]] - [[o.mu]] = [[num(val(o.w2) - val(o.mu), 2)]]$ min. Gesucht: $P(X > [[o.b]]) = 1 - P(X \le [[o.b]])$.
+      - |-
+        Standardisieren: $z = \frac{[[o.b]] - [[o.mu]]}{[[num(val(o.w2) - val(o.mu), 2)]]} = [[num((val(o.b) - val(o.mu)) / (val(o.w2) - val(o.mu)), 2)]]$, dann $1 - \Phi(z)$.
+    solution: |-
+      **1. Standardabweichung:** Wendestellen bei $\mu \pm \sigma$, also $\sigma = [[o.w2]] - [[o.mu]] = [[num(val(o.w2) - val(o.mu), 2)]]$ min.
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.b]] - [[o.mu]]}{[[num(val(o.w2) - val(o.mu), 2)]]} = [[num((val(o.b) - val(o.mu)) / (val(o.w2) - val(o.mu)), 2)]]$$
+
+      **3. Wahrscheinlichkeit:** $P(X > [[o.b]]) = 1 - \Phi([[num((val(o.b) - val(o.mu)) / (val(o.w2) - val(o.mu)), 2)]])$
+
+      **Mit GeoGebra:** `1 - Normal([[dot(val(o.mu))]], [[dot(val(o.w2) - val(o.mu))]], [[dot(val(o.b))]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Abstand der beiden Wendestellen ($[[num(val(o.w2) - val(o.w1), 2)]]$ min) für $\sigma$ halten.
+      - $P(X \le [[o.b]])$ statt $P(X > [[o.b]])$ angeben.

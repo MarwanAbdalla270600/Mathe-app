@@ -1,0 +1,24 @@
+id: srdp-bhs-a-schiffsfaehre-weg-zeit-aussagen
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Weg-Zeit-Diagramm ist die Steigung die Geschwindigkeit und die Krümmung zeigt das Vorzeichen der Beschleunigung.
+      - |-
+        Positiv gekrümmt bis $t = [[num(o.T / 2, 0)]]$ s: Geschwindigkeit steigt; danach negativ gekrümmt: Geschwindigkeit sinkt. Am Wendepunkt ist sie maximal, die Beschleunigung dort null.
+      - |-
+        Mittlere Geschwindigkeit $= \frac{\text{Weg}}{\text{Zeit}}$; für die ganze Fahrt $\frac{[[o.L]]}{[[o.T]]} = [[num(o.L / o.T, 1)]]$ m/s.
+    solution: |-
+      **1. Geschwindigkeit:** Sie ist die Steigung des Graphen. Bis $t = [[num(o.T / 2, 0)]]$ s wird der Graph steiler, danach flacher – die Geschwindigkeit ist bei $t = [[num(o.T / 2, 0)]]$ s (Wendepunkt) **maximal** und **nicht** im ganzen Intervall steigend.
+
+      **2. Beschleunigung:** positiv in der ersten Hälfte, negativ in der zweiten, am Wendepunkt **null** (also dort nicht maximal).
+
+      **3. Mittlere Geschwindigkeit:** gesamte Fahrt $\frac{[[o.L]]}{[[o.T]]} = [[num(o.L / o.T, 1)]]$ m/s. In der ersten Phase (positiv gekrümmt) liegt die Sekante unter der Tangente am rechten Ende – die mittlere Geschwindigkeit in $[0; t]$ ist dort **kleiner** als die Momentangeschwindigkeit bei $t$.
+
+      **4. Weg:** Wegen der Punktsymmetrie zum Wendepunkt ist nach $[[num(o.T / 2, 0)]]$ s genau die halbe Strecke ($[[num(o.L / 2, 0)]]$ m) zurückgelegt.
+
+      **Ergebnis:** Zutreffend ist [[o.A]]
+
+      **Typische Fehler:**
+      - Maximale Geschwindigkeit mit maximaler Beschleunigung verwechseln.
+      - Mittlere und momentane Geschwindigkeit verwechseln.

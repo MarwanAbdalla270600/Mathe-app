@@ -1,0 +1,22 @@
+id: srdp-bhs-a-sauna-termine-ereignis-beschreiben
+subtasks:
+  a:
+    hints:
+      - |-
+        Was bedeutet $[[o.q]] = 1 - [[num(val(o.pp) / 100, 2)]]$ im Sachzusammenhang?
+      - |-
+        $[[o.q]]$ ist die Wahrscheinlichkeit, einen Termin **nicht** wahrzunehmen. $[[o.q]]^n$: an **keinem** der $n$ Termine.
+      - |-
+        $1 - [[o.q]]^n$ ist die Wahrscheinlichkeit des Gegenereignisses von „an keinem Termin".
+    solution: |-
+      **1. Einzelwahrscheinlichkeit:** $[[o.q]] = 1 - [[num(val(o.pp) / 100, 2)]]$ – Frau Maier geht an einem bestimmten [[o.wd]] nicht in die Sauna.
+
+      **2. Produkt:** Die Termine sind unabhängig, also ist $[[o.q]]^n$ die Wahrscheinlichkeit, an **keinem** der $n$ Termine zu gehen.
+
+      **3. Gegenereignis:** $1 - [[o.q]]^n$ = Wahrscheinlichkeit, an **mindestens einem** Termin zu gehen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $1 - [[o.q]]^n$ mit „an allen Terminen" verwechseln (das wäre $[[num(val(o.pp) / 100, 2)]]^n$).
+      - „Mindestens einmal" mit „genau einmal" verwechseln.
