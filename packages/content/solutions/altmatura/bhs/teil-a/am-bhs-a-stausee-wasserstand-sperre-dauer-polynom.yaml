@@ -1,0 +1,38 @@
+id: am-bhs-a-stausee-wasserstand-sperre-dauer-polynom
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die Sperre beginnt und endet, wenn $h(t) = [[num(val(o.H), 1)]]$ ist.
+      - |-
+        Die Gleichung $h(t) = [[num(val(o.H), 1)]]$ hat im Intervall $[0; 150]$ zwei Lösungen $t_1 < t_2$.
+      - |-
+        Dauer $= t_2 - t_1$ (dazwischen gilt $h(t) \geq [[num(val(o.H), 1)]]$).
+    solution: |-
+      **1. Gleichung:** $-[[o.a]] \cdot 10^{-6} t^3 + [[o.b]] t^2 + [[o.c]] t + [[o.d]] = [[num(val(o.H), 1)]]$ – eine Gleichung 3. Grades, am besten mit Technologie lösen.
+
+      **2. Dauer:** Die beiden Lösungen im Intervall subtrahieren: $t_2 - t_1$.
+
+      **Mit GeoGebra:** `h(t) = Wenn(0 <= t <= 150, -[[dot(val(o.a))]]*10^(-6) t^3 + [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t + [[dot(val(o.d))]])`, dann `Schneide(h, y = [[dot(val(o.H))]])` und die $x$-Koordinaten subtrahieren.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Einen Schnittpunkt als Dauer angeben oder eine Lösung außerhalb von $[0; 150]$ verwenden.
+  b2:
+    hints:
+      - |-
+        Maximum: $h'(t) = 0$.
+      - |-
+        $h'(t) = -3 \cdot [[o.a]] \cdot 10^{-6} t^2 + 2 \cdot [[o.b]] t + [[o.c]]$.
+      - |-
+        Die positive Lösung der quadratischen Gleichung nehmen und in $h$ einsetzen.
+    solution: |-
+      **1. Extremstelle:** $h'(t) = 0$ ⇒ $t \approx [[num((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6)), 1)]]$ h (Vorzeichenwechsel von $+$ nach $-$).
+
+      **2. Wasserstand:** $h \approx [[num(-val(o.a) * 10^(-6) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6)))^3 + val(o.b) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6)))^2 + val(o.c) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * 10^(-6) * val(o.c))) / (6 * val(o.a) * 10^(-6))) + val(o.d), 2)]]$ m.
+
+      **Mit GeoGebra:** `Extremum(h, 0, 150)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Wendestelle ($h'' = 0$) statt der Extremstelle berechnen.

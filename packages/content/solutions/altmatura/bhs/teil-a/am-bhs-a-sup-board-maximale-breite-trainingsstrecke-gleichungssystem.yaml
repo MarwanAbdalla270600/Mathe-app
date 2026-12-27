@@ -1,0 +1,42 @@
+id: am-bhs-a-sup-board-maximale-breite-trainingsstrecke-gleichungssystem
+subtasks:
+  a1:
+    hints:
+      - |-
+        Das Board ist symmetrisch zur $x$-Achse: Breite $= 2 \cdot f(x)$.
+      - |-
+        $f'(x) = -3 \cdot [[o.a]] x^2 + 2 \cdot [[o.b]] x + [[o.c]] = 0$.
+      - |-
+        Die positive Lösung in $f$ einsetzen und verdoppeln.
+    solution: |-
+      **1. Extremstelle:** $f'(x) = 0$ ⇒ $x \approx [[num((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 3)]]$ m.
+
+      **2. Halbe Breite:** $f(x) \approx [[num(-val(o.a) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^3 + val(o.b) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^2 + val(o.c) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a))) + val(o.d), 4)]]$ m.
+
+      **3. Breite:** $b = 2 \cdot f(x) \approx [[num(2 * (-val(o.a) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^3 + val(o.b) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)))^2 + val(o.c) * ((2 * val(o.b) + sqrt(4 * val(o.b)^2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a))) + val(o.d)), 3)]]$ m.
+
+      **Mit GeoGebra:** `f(x) = Wenn(0 <= x <= [[dot(val(o.L))]], -[[dot(val(o.a))]] x^3 + [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]] x + [[dot(val(o.d))]])`, dann `2 y(Extremum(f, 0, [[dot(val(o.L))]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur $f_{\max}$ (die halbe Breite) angeben oder die Länge $[[o.L]]$ m verwechseln.
+  b1:
+    hints:
+      - |-
+        Vier Unbekannte ⇒ vier Gleichungen.
+      - |-
+        Für $H$: $p([[o.hx]]) = [[o.hy]]$ und $p'([[o.hx]]) = 0$; für $T$ analog.
+      - |-
+        $p'(x) = 3 a x^2 + 2 b x + c$.
+    solution: |-
+      **Bedingungen:**
+      - $p([[o.hx]]) = [[o.hy]]$: $[[o.hx^3]] a + [[o.hx^2]] b + [[o.hx]] c + d = [[o.hy]]$
+      - $p'([[o.hx]]) = 0$: $[[3 * o.hx^2]] a + [[2 * o.hx]] b + c = 0$
+      - $p([[o.tx]]) = [[o.ty]]$: $[[o.tx^3]] a + [[o.tx^2]] b + [[o.tx]] c + d = [[o.ty]]$
+      - $p'([[o.tx]]) = 0$: $[[3 * o.tx^2]] a + [[2 * o.tx]] b + c = 0$
+
+      **Mit GeoGebra:** Im CAS `Löse({…}, {a, b, c, d})` mit den vier Gleichungen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $x$- und $y$-Koordinaten vertauschen oder $d$ in der Ableitungsbedingung stehen lassen.

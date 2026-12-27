@@ -1,0 +1,52 @@
+id: am-bhs-a-studentenfutter-mischungsrechnung-mittelwert-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Variablen: $r$, $m$, $w$ in kg.
+      - |-
+        $r + m + w = [[o.M]]$, $r = m$, $[[o.pr]] r + [[o.pm]] m + [[o.pw]] w = [[o.pz * o.M]]$.
+      - |-
+        $r = m = x$ und $w = [[o.M]] - 2x$ einsetzen.
+    solution: |-
+      **1. Einsetzen:** $[[o.pr + o.pm]] x + [[o.pw]] ([[o.M]] - 2x) = [[o.pz * o.M]]$ ⇒ $[[o.pr + o.pm - 2 * o.pw]] x = [[o.pz * o.M - o.pw * o.M]]$ ⇒ $x = [[num(o.M * (o.pw - o.pz) / (2 * o.pw - o.pr - o.pm), 1)]]$.
+
+      **2. Walnüsse:** $w = [[o.M]] - 2 \cdot [[num(o.M * (o.pw - o.pz) / (2 * o.pw - o.pr - o.pm), 1)]] = [[num(o.M - 2 * o.M * (o.pw - o.pz) / (2 * o.pw - o.pr - o.pm), 1)]]$ kg.
+
+      **Mit GeoGebra:** CAS: `Löse({r + m + w = [[o.M]], r = m, [[o.pr]] r + [[o.pm]] m + [[o.pw]] w = [[o.pz * o.M]]}, {r, m, w})`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** In der Preisgleichung $[[o.pz]]$ statt $[[o.pz]] \cdot [[o.M]]$ auf die rechte Seite schreiben.
+  b1:
+    hints:
+      - |-
+        Jeder Preis kommt mehrfach vor.
+      - |-
+        Gewichtetes Mittel: $\frac{\sum n_i q_i}{\sum n_i}$.
+      - |-
+        Gesamtanzahl: $[[o.n1]] + [[o.n2]] + [[o.n3]] = [[o.n1 + o.n2 + o.n3]]$.
+    solution: |-
+      **Rechnung:** $\bar{x} = \frac{[[o.n1]] \cdot [[num(val(o.q1), 2)]] + [[o.n2]] \cdot [[num(val(o.q2), 2)]] + [[o.n3]] \cdot [[num(val(o.q3), 2)]]}{[[o.n1 + o.n2 + o.n3]]} \approx [[num((o.n1 * val(o.q1) + o.n2 * val(o.q2) + o.n3 * val(o.q3)) / (o.n1 + o.n2 + o.n3), 2)]]$ €.
+
+      **Mit GeoGebra:** `Mittelwert({[[dot(val(o.q1))]], [[dot(val(o.q2))]], [[dot(val(o.q3))]]}, {[[o.n1]], [[o.n2]], [[o.n3]]})`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur die drei Preise mitteln (durch 3 dividieren).
+  c1:
+    hints:
+      - |-
+        $X \sim N([[o.mu]]; [[o.sg]])$.
+      - |-
+        $z = \frac{[[o.g]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P(X < [[o.g]]) = \Phi(z)$.
+    solution: |-
+      **Rechnung:** $z = \frac{[[o.g]] - [[o.mu]]}{[[o.sg]]} = [[num((o.g - o.mu) / o.sg, 2)]]$ ⇒ $P(X < [[o.g]]) = \Phi([[num((o.g - o.mu) / o.sg, 2)]])$.
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[o.sg]], [[o.g]], true)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $1 - \Phi(z)$ rechnen (das wäre „mehr als [[o.g]] g“).
