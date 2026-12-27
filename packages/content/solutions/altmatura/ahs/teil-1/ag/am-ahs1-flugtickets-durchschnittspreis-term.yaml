@@ -1,0 +1,25 @@
+id: am-ahs1-flugtickets-durchschnittspreis-term
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Durchschnittspreis ist ein gewichtetes Mittel: Jeder Preis zählt mit dem Anteil der Tickets, die zu diesem Preis verkauft werden.
+      - |-
+        Ein Ticket für Reiseunternehmen kostet um $[[o.p]]\,\%$ weniger, also $[[o.f]] \cdot x$. Der Anteil der Privatpersonen ist $[[o.q]]$, jener der Reiseunternehmen $[[o.r]]$.
+      - |-
+        Durchschnittspreis $= [[o.q]] \cdot x + [[o.r]] \cdot [[o.f]] \cdot x$. Heben Sie $x$ heraus.
+    solution: |-
+      **1. Preise:**
+
+      - Privatperson: $x$
+      - Reiseunternehmen: $[[o.p]]\,\%$ billiger, also $(1 - [[o.p]] : 100) \cdot x = [[o.f]] \cdot x$
+
+      **2. Anteile:** Privatpersonen $[[o.q]]$, Reiseunternehmen $1 - [[o.q]] = [[o.r]]$.
+
+      **3. Gewichtetes Mittel:**
+
+      $$\bar{p} = [[o.q]] \cdot x + [[o.r]] \cdot [[o.f]] \cdot x = [[o.res]] \cdot x$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das einfache arithmetische Mittel der beiden Preise bilden (gilt nur bei gleich vielen Tickets) oder die Anteile vertauschen.
