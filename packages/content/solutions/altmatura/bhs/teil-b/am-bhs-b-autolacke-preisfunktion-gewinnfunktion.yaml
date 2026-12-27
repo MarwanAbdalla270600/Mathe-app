@@ -1,0 +1,83 @@
+id: am-bhs-b-autolacke-preisfunktion-gewinnfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Erlös $=$ Preis $\cdot$ Menge, also $p(x) = \frac{E(x)}{x}$.
+      - |-
+        Erlösmaximum: $E'(x) = -[[num(2 * val(o.e2), 2)]] x + [[o.e1]] = 0$.
+      - |-
+        Den gefundenen $x$-Wert in $p(x)$ einsetzen.
+    solution: |-
+      **1. Preisfunktion:** $p(x) = \frac{-[[o.e2]] x^2 + [[o.e1]] x}{x} = -[[o.e2]] x + [[o.e1]]$
+
+      **2. Erlösmaximum:** $E'(x) = -[[num(2 * val(o.e2), 2)]] x + [[o.e1]] = 0 \Rightarrow x = [[num(o.e1 / (2 * val(o.e2)), 1)]]$ L
+
+      **3. Preis:** $p([[num(o.e1 / (2 * val(o.e2)), 1)]]) = [[num(o.e1 / 2, 1)]]$ €/L
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die erlösmaximierende Menge statt des Preises angeben.
+      - $p(x) = E'(x)$ setzen.
+  b1:
+    hints:
+      - |-
+        Was bedeuten Höchstpreis und Sättigungsmenge als Punkte im Koordinatensystem?
+      - |-
+        Höchstpreis: $(0 \mid p_H)$; Sättigungsmenge: $(x_S \mid 0)$.
+      - |-
+        Steigung $k = \frac{0 - p_H}{x_S - 0}$; Achsenabschnitt $p_H$.
+    solution: |-
+      **1. Punkte:** $(0 \mid p_H)$ und $(x_S \mid 0)$
+
+      **2. Steigung:** $k = -\frac{p_H}{x_S}$
+
+      **3. Gleichung:** $p(x) = -\frac{p_H}{x_S} \cdot x + p_H$ (Probe: $p(x_S) = 0$)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Positives Vorzeichen der Steigung (Nachfragefunktionen fallen).
+      - Bruch umgekehrt: $\frac{x_S}{p_H}$.
+  c1:
+    hints:
+      - |-
+        Langfristige Preisuntergrenze $=$ minimale Stückkosten $\overline{K}$.
+      - |-
+        Kostenkehre $=$ Wendestelle von $K$ $=$ Minimumstelle von $K'$.
+      - |-
+        Bei der Preisuntergrenze ist ein **Preis** (Funktionswert) gefragt, bei der Kostenkehre eine **Menge** (Stelle).
+    solution: |-
+      **1. Langfristige Preisuntergrenze:** Minimum der Stückkostenfunktion $\overline{K}$ (Betriebsoptimum; dort schneidet $K'$ den Graphen von $\overline{K}$). Abgelesen wird der **Funktionswert**.
+
+      **2. Kostenkehre:** Wendestelle von $K$, also die **Stelle** des Minimums der Grenzkostenfunktion $K'$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Preisuntergrenze und Kostenkehre vertauschen.
+      - Bei der Kostenkehre den Funktionswert statt der Stelle angeben.
+  d1:
+    hints:
+      - |-
+        Drei Unbekannte brauchen drei Gleichungen. Was bedeuten Break-even-Point und maximaler Gewinn?
+      - |-
+        $G([[o.xb]]) = 0$, $G([[o.xm]]) = [[o.Gm]]$, $G'([[o.xm]]) = 0$.
+      - |-
+        $G'(x) = 3 a x^2 + 2 b x + c$; das lineare Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Gleichungen:**
+      - $G([[o.xb]]) = [[o.xb^3]] a + [[o.xb^2]] b + [[o.xb]] c - [[o.F]] = 0$
+      - $G([[o.xm]]) = [[o.xm^3]] a + [[o.xm^2]] b + [[o.xm]] c - [[o.F]] = [[o.Gm]]$
+      - $G'([[o.xm]]) = [[3 * o.xm^2]] a + [[2 * o.xm]] b + c = 0$
+
+      **2. Lösung:** $a \approx [[o.a]]$, $b \approx [[o.b]]$, $c \approx [[o.c]]$
+
+      **Mit GeoGebra:** `G(x) = a x^3 + b x^2 + c x - [[o.F]]`, dann im CAS `Löse({G([[o.xb]]) = 0, G([[o.xm]]) = [[o.Gm]], G'([[o.xm]]) = 0}, {a, b, c})`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $G'([[o.xb]]) = 0$ ansetzen – am Break-even-Point ist der Gewinn null, nicht seine Ableitung.
+      - Die Fixkosten $[[o.F]]$ vergessen.

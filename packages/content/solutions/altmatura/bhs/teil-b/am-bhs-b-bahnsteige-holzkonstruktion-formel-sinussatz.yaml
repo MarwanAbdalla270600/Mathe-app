@@ -1,0 +1,43 @@
+id: am-bhs-b-bahnsteige-holzkonstruktion-formel-sinussatz
+subtasks:
+  b1:
+    hints:
+      - |-
+        $\overline{DF}$ ist die Höhe von $D$ über dem Bahnsteig. Sie setzt sich aus der Stützenhöhe und einem zusätzlichen Stück zusammen.
+      - |-
+        Gegenüber der Waagrechten steigt der Dachbalken um den Winkel $\alpha - 90°$ an.
+      - |-
+        Zusätzliche Höhe $= \overline{AD} \cdot \sin(\alpha - 90°)$ (Gegenkathete im rechtwinkeligen Dreieck).
+    solution: |-
+      **1. Zerlegung:** $\overline{DF} = \overline{AE} + h$, wobei $h$ die Höhe von $D$ über $A$ ist.
+
+      **2. Rechtwinkeliges Dreieck:** Hypotenuse $\overline{AD}$, Winkel zur Waagrechten $\alpha - 90°$, Gegenkathete $h = \overline{AD} \cdot \sin(\alpha - 90°)$.
+
+      **3. Formel:** $\overline{DF} = \overline{AE} + \overline{AD} \cdot \sin(\alpha - 90°)$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sin(\alpha)$ statt $\sin(\alpha - 90°)$ verwenden.
+      - Die Stützenhöhe $\overline{AE}$ vergessen.
+  b2:
+    hints:
+      - |-
+        Betrachten Sie das Dreieck $ABC$: Welche Seite und welche Winkel kennen Sie?
+      - |-
+        $\overline{AB} = [[o.ya]] - [[o.yb]] = [[num(val(o.ya) - val(o.yb), 2)]]$ m; Winkel bei $A$: $[[o.al]]°$, bei $B$: $180° - [[o.be]]° = [[180 - o.be]]°$, bei $C$: $[[o.be - o.al]]°$.
+      - |-
+        Sinussatz: $\frac{\overline{BC}}{\sin(\alpha)} = \frac{\overline{AB}}{\sin(\gamma)}$.
+    solution: |-
+      **1. Dreieck $ABC$:** $\overline{AB} = [[num(val(o.ya) - val(o.yb), 2)]]$ m; Winkel $[[o.al]]°$ bei $A$, $[[180 - o.be]]°$ bei $B$, also $180° - [[o.al]]° - [[180 - o.be]]° = [[o.be - o.al]]°$ bei $C$.
+
+      **2. Sinussatz:**
+      $$\overline{BC} = \frac{\overline{AB} \cdot \sin([[o.al]]°)}{\sin([[o.be - o.al]]°)} = \frac{[[num(val(o.ya) - val(o.yb), 2)]] \cdot [[num(sind(o.al), 4)]]}{[[num(sind(o.be - o.al), 4)]]} \approx [[num((val(o.ya) - val(o.yb)) * sind(o.al) / sind(o.be - o.al), 2)]] \text{ m}$$
+
+      **Mit GeoGebra:** `[[dot(val(o.ya) - val(o.yb))]] sin([[o.al]]°) / sin([[o.be - o.al]]°)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Als Winkel bei $B$ direkt $[[o.be]]°$ verwenden (gesucht ist der Innenwinkel des Dreiecks).
+      - Den Taschenrechner im Bogenmaß rechnen lassen.

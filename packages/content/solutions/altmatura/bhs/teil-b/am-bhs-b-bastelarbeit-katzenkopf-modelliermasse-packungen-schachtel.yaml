@@ -1,0 +1,83 @@
+id: am-bhs-b-bastelarbeit-katzenkopf-modelliermasse-packungen-schachtel
+subtasks:
+  a:
+    hints:
+      - |-
+        Welcher Graph liegt zwischen den Schnittstellen $x = -2$ und $x = 2$ oben?
+      - |-
+        Testen Sie an einer bequemen Stelle dazwischen, z. B. $x = 0$.
+      - |-
+        $f(0) = 5$, $g(0) = 1$.
+    solution: |-
+      **1. Testwert:** $f(0) = 5$, $g(0) = 1$, also $f(0) > g(0)$.
+
+      **2. Folgerung:** Zwischen den Schnittstellen wechseln die Graphen nicht die Lage – $f$ liegt dort überall oberhalb von $g$, beschreibt also die obere Begrenzung.
+
+      **Ergebnis:** [[o.aA]]
+
+      **Typische Fehler:**
+      - Mit dem Grad oder dem Leitkoeffizienten argumentieren – das sagt nur etwas über das Verhalten für große $|x|$.
+      - Außerhalb von $\lbrack -2; 2 \rbrack$ testen.
+  b1:
+    hints:
+      - |-
+        Rechnen Sie die Kantenlängen zuerst in cm um.
+      - |-
+        $[[o.B]]$ mm $= [[o.B / 10]]$ cm usw.
+      - |-
+        Volumen $=$ Länge $\cdot$ Breite $\cdot$ Höhe.
+    solution: |-
+      **1. Umrechnen:** $[[o.B / 10]]$ cm, $[[o.Tt / 10]]$ cm, $[[o.H / 10]]$ cm
+
+      **2. Volumen:** $[[o.B / 10]] \cdot [[o.Tt / 10]] \cdot [[o.H / 10]] = [[num(o.B * o.Tt * o.H / 1000)]]$ cm³
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Erst in mm³ rechnen und durch $100$ statt durch $1\,000$ dividieren.
+      - Nur eine Kante umrechnen.
+  b2:
+    hints:
+      - |-
+        Volumen eines Katzenkopfes $=$ Grundfläche $\cdot$ Dicke. Die Grundfläche liegt zwischen den Graphen.
+      - |-
+        $A = \int_{-2}^{2} (f(x) - g(x))\,\mathrm{d}x = \int_{-2}^{2} (-0{,}5 x^4 + x^2 + 4)\,\mathrm{d}x$.
+      - |-
+        Gesamtvolumen für $[[o.n]]$ Kinder durch das Packungsvolumen dividieren und **aufrunden**.
+    solution: |-
+      **1. Fläche:**
+      $$A = \int_{-2}^{2} (-0{,}5 x^4 + x^2 + 4)\,\mathrm{d}x = \left\lbrack -0{,}1 x^5 + \frac{x^3}{3} + 4 x \right\rbrack_{-2}^{2} \approx 14{,}93 \text{ cm}^2$$
+
+      **2. Masse für alle Kinder:** $[[o.n]] \cdot 14{,}93 \cdot [[num(val(o.d), 1)]] \approx [[num(o.n * 14.9333 * val(o.d), 1)]]$ cm³
+
+      **3. Packungen:** $\frac{[[num(o.n * 14.9333 * val(o.d), 1)]]}{[[num(o.B * o.Tt * o.H / 1000)]]} \approx [[num(o.n * 14.9333 * val(o.d) / (o.B * o.Tt * o.H / 1000), 2)]]$ → aufrunden: $[[-floor(-(o.n * 14.9333 * val(o.d) / (o.B * o.Tt * o.H / 1000)))]]$ Packungen
+
+      **Mit GeoGebra:** `f(x) = -0.5x^4 + 1.8x^2 + 5`, `g(x) = 0.8x^2 + 1`, `Integral(f, g, -2, 2)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Abrunden – dann reicht die Masse nicht.
+      - Nur $\int f$ statt $\int (f - g)$ berechnen.
+  c:
+    hints:
+      - |-
+        Die Schachtel muss so lang sein wie der Katzenkopf vom tiefsten bis zum höchsten Punkt.
+      - |-
+        Höchster Punkt von $f$: $f'(x) = -2 x^3 + 3{,}6 x = 0$. Tiefster Punkt von $g$: Scheitel bei $x = 0$.
+      - |-
+        $x^2 = 1{,}8$ → $f = -0{,}5 \cdot 1{,}8^2 + 1{,}8 \cdot 1{,}8 + 5$.
+    solution: |-
+      **1. Maximum von $f$:** $f'(x) = 0 \Rightarrow x^2 = 1{,}8$; $f = -0{,}5 \cdot 3{,}24 + 3{,}24 + 5 = 6{,}62$ cm
+
+      **2. Minimum von $g$:** $g(0) = 1$ cm
+
+      **3. Länge:** $6{,}62 - 1 = 5{,}62$ cm
+
+      **Mit GeoGebra:** `Extremum(f)` und `Extremum(g)`.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - $f(0) - g(0) = 4$ cm nehmen – $f$ hat bei $0$ ein lokales Minimum, nicht das Maximum.
+      - Den Funktionswert $6{,}62$ ohne Abzug von $g(0)$ angeben.

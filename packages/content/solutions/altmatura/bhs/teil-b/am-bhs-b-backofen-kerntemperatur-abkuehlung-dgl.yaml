@@ -1,0 +1,83 @@
+id: am-bhs-b-backofen-kerntemperatur-abkuehlung-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Stelle des Maximums findet man über $T'(t) = 0$.
+      - |-
+        Was passiert beim Ableiten mit dem konstanten Summanden $a$?
+      - |-
+        Ein konstanter Summand verschiebt den Graphen nur nach oben oder unten.
+    solution: |-
+      **1. Ableitung:** $T'(t) = A \cdot e^{1 - c t} \cdot (1 - c t)$ – $a$ kommt darin nicht vor.
+
+      **2. Maximumstelle:** $T'(t) = 0 \Rightarrow t = \frac{1}{c}$, unabhängig von $a$.
+
+      **3. Geometrisch:** $a$ verschiebt den Graphen senkrecht; die Lage des Hochpunkts in $t$-Richtung bleibt gleich.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $a$ als waagrechte Verschiebung deuten.
+      - Mit $T(0) = a$ argumentieren – das erklärt nicht die Lage des Maximums.
+  a2:
+    hints:
+      - |-
+        $T(0) = a$ liefert die Anfangstemperatur. Die Formel für den Hochpunkt ist gegeben.
+      - |-
+        $a = [[o.a]]$; $a + \frac{A}{c} = [[o.Tm]]$.
+      - |-
+        $c = \frac{A}{[[o.Tm]] - [[o.a]]}$; Maximumstelle $\frac{1}{c}$.
+    solution: |-
+      **1. Anfangstemperatur:** $T(0) = a = [[o.a]]$
+
+      **2. Maximum:** $[[o.a]] + \frac{A}{c} = [[o.Tm]] \Rightarrow c = \frac{A}{[[o.Tm - o.a]]} = \frac{[[num(val(o.A), 4)]]}{[[o.Tm - o.a]]} \approx [[num(val(o.A) / (o.Tm - o.a), 4)]]$
+
+      **3. Zeitpunkt:** $t = \frac{1}{c} \approx [[num((o.Tm - o.a) / val(o.A), 2)]]$ h
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\frac{A}{[[o.Tm]]}$ ohne Abzug von $a$ rechnen.
+      - $c$ selbst als Zeitpunkt angeben.
+  b1:
+    hints:
+      - |-
+        „Momentane Änderungsrate“ $= \frac{\mathrm{d}T}{\mathrm{d}t}$; „proportional zu“ heißt „$k$ mal“.
+      - |-
+        Beim Abkühlen ($T > T_U$) muss $\frac{\mathrm{d}T}{\mathrm{d}t}$ negativ sein → Minuszeichen.
+      - |-
+        Homogene Gleichung $\frac{\mathrm{d}T}{\mathrm{d}t} = -k T$ hat die Lösung $C \cdot e^{-k t}$.
+    solution: |-
+      **1. Differenzialgleichung:** $\frac{\mathrm{d}T}{\mathrm{d}t} = -k \cdot (T - T_U)$ – für $T > T_U$ ist die Änderung negativ.
+
+      **2. Homogener Teil:** $\frac{\mathrm{d}T}{\mathrm{d}t} = -k T$ → Trennen der Variablen: $T_h(t) = C \cdot e^{-k t}$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Ohne Minus: Die Temperatur würde steigen.
+      - Die homogene Lösung mit $e^{+k t}$ angeben.
+  b2:
+    hints:
+      - |-
+        Allgemeine Lösung: $T(t) = T_U + C \cdot e^{-k t}$.
+      - |-
+        $T(0) = [[o.TU]] + C = [[o.T0]] \Rightarrow C = [[o.C]]$.
+      - |-
+        $T([[o.t1]]) = [[o.TU]] + [[o.C]] \cdot e^{-[[o.k]] \cdot [[o.t1]]}$.
+    solution: |-
+      **1. Konstante:** $C = [[o.T0]] - [[o.TU]] = [[o.C]]$
+
+      **2. Spezielle Lösung:** $T(t) = [[o.TU]] + [[o.C]] \cdot e^{-[[o.k]] t}$
+
+      **3. Nach $[[o.t1]]$ min:**
+      $$T([[o.t1]]) = [[o.TU]] + [[o.C]] \cdot e^{-[[num(val(o.k) * o.t1, 3)]]} \approx [[num(o.TU + o.C * exp(-val(o.k) * o.t1), 1)]] \text{ °C}$$
+
+      **Mit GeoGebra:** `LöseDGL(T' = -[[dot(val(o.k))]] (T - [[o.TU]]), (0, [[o.T0]]))`, dann den Funktionswert bei $[[o.t1]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $C = [[o.T0]]$ setzen (die Umgebungstemperatur nicht abziehen).
+      - Minuten und Stunden vermischen ($k$ ist in min⁻¹ gegeben).

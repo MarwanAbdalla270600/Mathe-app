@@ -1,0 +1,89 @@
+id: am-bhs-b-baugrundstuecke-zinssatz-kredit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wachstum mit Zinseszins: $K_n = K_0 \cdot (1 + i)^n$.
+      - |-
+        $(1 + i)^{[[o.n]]} = \frac{[[num(val(o.Knt))]]}{[[num(val(o.K0t))]]}$.
+      - |-
+        $i = \sqrt[ [[o.n]] ]{\frac{K_n}{K_0}} - 1$.
+    solution: |-
+      **1. Faktor:** $\frac{[[num(val(o.Knt))]]}{[[num(val(o.K0t))]]} \approx [[num(val(o.Knt) / val(o.K0t), 4)]]$
+
+      **2. Zinssatz:** $i = \sqrt[ [[o.n]] ]{[[num(val(o.Knt) / val(o.K0t), 4)]]} - 1 \approx [[num(100 * ((val(o.Knt) / val(o.K0t))^(1 / o.n) - 1), 2)]]\,\%$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Gesamtzuwachs durch $[[o.n]]$ dividieren (einfache Verzinsung).
+      - Die Wurzel vergessen.
+  b1:
+    hints:
+      - |-
+        Barwerte: Jede Zahlung auf $t = 0$ abzinsen, $q = [[num(1 + val(o.ib) / 100, 3)]]$.
+      - |-
+        Angebot 1: $[[o.A1]] + \frac{[[o.A2]]}{q^2}$; Angebot 2: $\frac{[[o.B]]}{q}$.
+      - |-
+        Die Gleichung $[[o.A1]] x^2 + [[o.A2]] = [[o.B]] x$ entsteht aus „Endwerte bei $t = 2$ gleich“ mit $x = q$.
+    solution: |-
+      **1. Barwerte:**
+      - Angebot 1: $[[o.A1]] + \frac{[[o.A2]]}{[[num((1 + val(o.ib) / 100), 3)]]^2} \approx [[num(o.A1 + o.A2 / (1 + val(o.ib) / 100)^2, 2)]]$ €
+      - Angebot 2: $\frac{[[o.B]]}{[[num((1 + val(o.ib) / 100), 3)]]} \approx [[num(o.B / (1 + val(o.ib) / 100), 2)]]$ €
+
+      **2. Differenz:** $\approx [[num(abs(o.A1 + o.A2 / (1 + val(o.ib) / 100)^2 - o.B / (1 + val(o.ib) / 100)), 2)]]$ €
+
+      **3. Bedeutung von $x$:** $[[o.A1]] x^2 + [[o.A2]] = [[o.B]] x$ vergleicht die Werte beider Angebote bei $t = 2$ mit $x = 1 + i$. Die Lösung $x \approx [[o.x]]$ ist der Aufzinsungsfaktor, bei dem beide Angebote gleichwertig sind.
+
+      **Mit GeoGebra:** `Löse([[o.A1]] x^2 + [[o.A2]] = [[o.B]] x, x)`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Zahlungen zu verschiedenen Zeitpunkten direkt vergleichen.
+      - $x$ als Zinssatz in Prozent deuten ($x = 1 + i$).
+  c1:
+    hints:
+      - |-
+        Die $[[o.m]]$ Raten von Jahr $3$ bis $[[o.mE]]$ bilden eine nachschüssige Rente mit Barwert bei $t = 2$.
+      - |-
+        Schuld bei $t = 2$: $[[o.S]] \cdot q^2 - [[o.P]] \cdot q$ mit $q = [[num(1 + val(o.ic) / 100, 2)]]$.
+      - |-
+        $[[o.B2]] = R \cdot \frac{1 - q^{-[[o.m]]}}{q - 1}$ nach $R$ lösen.
+    solution: |-
+      **1. Schuld bei $t = 2$:** $[[o.S]] \cdot [[num((1 + val(o.ic) / 100), 2)]]^2 - [[o.P]] \cdot [[num((1 + val(o.ic) / 100), 2)]] = [[o.B2]]$ €
+
+      **2. Rentenbarwertfaktor:** $\frac{1 - [[num((1 + val(o.ic) / 100), 2)]]^{-[[o.m]]}}{[[num((1 + val(o.ic) / 100) - 1, 2)]]} \approx [[num((1 - (1 + val(o.ic) / 100)^(-o.m)) / ((1 + val(o.ic) / 100) - 1), 4)]]$
+
+      **3. Rate:** $R = \frac{[[o.B2]]}{[[num((1 - (1 + val(o.ic) / 100)^(-o.m)) / ((1 + val(o.ic) / 100) - 1), 4)]]} \approx [[o.R]]$ €
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.S))]] * [[dot((1 + val(o.ic) / 100))]]^2 - [[dot(val(o.P))]] * [[dot((1 + val(o.ic) / 100))]] = R (1 - [[dot((1 + val(o.ic) / 100))]]^(-[[o.m]])) / [[dot((1 + val(o.ic) / 100) - 1)]], R)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Rentenbarwert auf $t = 0$ statt auf $t = 2$ beziehen.
+      - Die Zahlung $[[o.P]]$ € nicht verzinsen.
+  d1:
+    hints:
+      - |-
+        Im Jahr $1$ wächst die Schuld um die Zinsen, im Jahr $2$ werden genau die Zinsen bezahlt.
+      - |-
+        Restschuld vor der ersten Annuität: $[[num(val(o.Ct))]] \cdot [[num(1 + val(o.id) / 100, 3)]] = [[o.RS]]$ €.
+      - |-
+        $[[o.RS]] = [[num(val(o.At))]] \cdot \frac{1 - q^{-n}}{q - 1}$ nach $n$ lösen.
+    solution: |-
+      **1. Restschuld:** Jahr $1$: $[[num(val(o.Ct))]] \cdot [[num(1 + val(o.id) / 100, 3)]] = [[o.RS]]$ €; Jahr $2$: nur Zinsen → bleibt $[[o.RS]]$ €.
+
+      **2. Laufzeit:**
+      $$[[o.RS]] = [[num(val(o.At))]] \cdot \frac{1 - q^{-n}}{q - 1} \Rightarrow n = \frac{-\ln\left(1 - \frac{[[o.RS]] \cdot [[num(val(o.id) / 100, 3)]]}{[[num(val(o.At))]]}\right)}{\ln [[num(1 + val(o.id) / 100, 3)]]} \approx [[o.nd]]$$
+
+      **3. Volle Annuitäten:** $[[o.nv]]$ (danach bleibt eine Restzahlung).
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.RS))]] = [[dot(val(o.At))]] (1 - [[dot(1 + val(o.id) / 100)]]^(-n)) / [[dot(val(o.id) / 100)]], n)`
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die Schuld im Jahr $2$ nochmals verzinsen (die Zinsen werden bezahlt).
+      - Aufrunden statt die vollen Annuitäten abzuzählen.

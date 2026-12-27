@@ -1,0 +1,86 @@
+id: am-bhs-b-autokauf-null-prozent-drittelfinanzierung-tilgungsplan-zinssatz
+subtasks:
+  a2:
+    hints:
+      - |-
+        „Null Prozent“ heißt: Die Summe aller Zahlungen ist genau der Listenpreis.
+      - |-
+        Summe $= [[o.anz]] + [[o.n]] \cdot [[o.r]]$.
+      - |-
+        Vergleichen Sie diese Summe mit $[[o.L]]$ €.
+    solution: |-
+      **1. Summe der Zahlungen:** $[[o.anz]] + [[o.n]] \cdot [[o.r]] = [[num(val(o.anz) + o.n * val(o.r), 2)]]$ €
+
+      **2. Vergleich:** Listenpreis $[[o.L]]$ € – [[abs(val(o.anz) + o.n * val(o.r) - val(o.L)) < 0.01 ? 'die Beträge stimmen überein, es werden keine Zinsen verrechnet.' : 'die Beträge unterscheiden sich.']]
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Anzahlung vergessen.
+      - Annehmen, nachschüssige Raten seien automatisch verzinst – entscheidend ist die Summe.
+  b:
+    hints:
+      - |-
+        Äquivalenzprinzip: Der Listenpreis entspricht dem Barwert der drei Zahlungen.
+      - |-
+        Zahlungen bei $t = 0$, $t = 2$, $t = 3$; Barwerte $R$, $\frac{R}{q^2}$, $\frac{R}{q^3}$ mit $q = [[num(1 + val(o.i) / 100, 3)]]$.
+      - |-
+        $R$ herausheben: $[[o.L]] = R \cdot \left(1 + q^{-2} + q^{-3}\right)$.
+    solution: |-
+      **1. Gleichung:**
+      $$[[o.L]] = R + \frac{R}{[[num((1 + val(o.i) / 100), 3)]]^2} + \frac{R}{[[num((1 + val(o.i) / 100), 3)]]^3}$$
+
+      **2. Faktor:** $1 + [[num((1 + val(o.i) / 100), 3)]]^{-2} + [[num((1 + val(o.i) / 100), 3)]]^{-3} \approx [[num(1 + (1 + val(o.i) / 100)^(-2) + (1 + val(o.i) / 100)^(-3), 5)]]$
+
+      **3. Betrag:** $R = \frac{[[o.L]]}{[[num(1 + (1 + val(o.i) / 100)^(-2) + (1 + val(o.i) / 100)^(-3), 5)]]} \approx [[num(val(o.L) / (1 + (1 + val(o.i) / 100)^(-2) + (1 + val(o.i) / 100)^(-3)), 2)]]$ €
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.L))]] = R + R/[[dot((1 + val(o.i) / 100))]]^2 + R/[[dot((1 + val(o.i) / 100))]]^3, R)`
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Die Zahlungszeitpunkte $1$ und $2$ statt $2$ und $3$ verwenden.
+      - Die sofortige Zahlung ebenfalls abzinsen.
+  c:
+    hints:
+      - |-
+        Erstellen Sie die ersten Zeilen eines Tilgungsplans mit $q = [[num(1 + val(o.j) / 100, 3)]]$.
+      - |-
+        Restschuld nach Jahr $1$: $[[o.L]] \cdot q - [[o.A]]$; nach Jahr $2$: $(\ldots) \cdot q - [[o.A]]$.
+      - |-
+        Die Restzahlung am Ende von Jahr $3$ ist die Restschuld nach Jahr $2$, noch ein Jahr verzinst.
+    solution: |-
+      **1. Ende Jahr 1:** $[[o.L]] \cdot [[num((1 + val(o.j) / 100), 3)]] - [[o.A]] \approx [[num(val(o.L) * (1 + val(o.j) / 100) - val(o.A), 2)]]$ €
+
+      **2. Ende Jahr 2:** $[[num(val(o.L) * (1 + val(o.j) / 100) - val(o.A), 2)]] \cdot [[num((1 + val(o.j) / 100), 3)]] - [[o.A]] \approx [[num((val(o.L) * (1 + val(o.j) / 100) - val(o.A)) * (1 + val(o.j) / 100) - val(o.A), 2)]]$ €
+
+      **3. Restzahlung Ende Jahr 3:** $[[num((val(o.L) * (1 + val(o.j) / 100) - val(o.A)) * (1 + val(o.j) / 100) - val(o.A), 2)]] \cdot [[num((1 + val(o.j) / 100), 3)]] \approx [[num(((val(o.L) * (1 + val(o.j) / 100) - val(o.A)) * (1 + val(o.j) / 100) - val(o.A)) * (1 + val(o.j) / 100), 2)]]$ €
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Die Zahlungen ohne Zinsen vom Preis abziehen.
+      - Die Restschuld für das 3. Jahr nicht mehr verzinsen.
+  d:
+    hints:
+      - |-
+        Barpreis $= [[o.L]] \cdot (1 - [[num(o.rab / 100, 2)]])$. Bei Gleichwertigkeit ist der Barwert der Ratenfinanzierung genau so groß.
+      - |-
+        $\text{Barpreis} = [[o.anz]] + [[o.r]] \cdot \frac{1 - q_{12}^{-[[o.n]]}}{q_{12} - 1}$.
+      - |-
+        $q_{12}$ mit Technologie bestimmen, dann $i = q_{12}^{12} - 1$.
+    solution: |-
+      **1. Barpreis:** $[[o.L]] \cdot [[num(1 - o.rab / 100, 2)]] = [[num(val(o.L) * (1 - o.rab / 100), 2)]]$ €
+
+      **2. Gleichung:**
+      $$[[num(val(o.L) * (1 - o.rab / 100), 2)]] = [[o.anz]] + [[o.r]] \cdot \frac{1 - q_{12}^{-[[o.n]]}}{q_{12} - 1}$$
+
+      **3. Lösen:** Mit Technologie $q_{12}$ bestimmen; der Jahreszinssatz ist $i = q_{12}^{12} - 1$.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.L) * (1 - o.rab / 100))]] = [[dot(val(o.anz))]] + [[dot(val(o.r))]] (1 - q^(-[[o.n]])) / (q - 1), q = 1.005)`, danach `q^12 - 1`.
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Den Monatszinssatz mit $12$ multiplizieren statt $q_{12}^{12} - 1$ zu rechnen.
+      - Die Anzahlung in die Rentenformel einbeziehen.
