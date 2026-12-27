@@ -1,0 +1,22 @@
+id: srdp-bhs-a-bremsweg-linear-und-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Bremsweg ist die Fläche unter dem Zeit-Geschwindigkeit-Graphen bis zum Stillstand.
+      - |-
+        PKW: Die Fläche ist ein Dreieck, $\frac{[[o.v0]] \cdot t_1}{2} = [[o.sb]]$. Anderes Fahrzeug: zuerst den Stillstand aus $v(t) = 0$ bestimmen, dann $\int_0^{t_s} v(t)\,\mathrm{d}t$.
+      - |-
+        $t_1 = \frac{2 \cdot [[o.sb]]}{[[o.v0]]}$ und $t_s = \frac{\ln\left(\frac{[[o.A]]}{[[o.c]]}\right)}{[[o.k]]} \approx [[num(ln(o.A / val(o.c)) / val(o.k), 3)]]$ s.
+    solution: |-
+      **1. PKW:** $\frac{[[o.v0]] \cdot t_1}{2} = [[o.sb]]$ ⇒ $t_1 = \frac{2 \cdot [[o.sb]]}{[[o.v0]]} \approx [[num(2 * o.sb / o.v0, 2)]]$ s.
+
+      **2. Stillstand des anderen Fahrzeugs:** $[[o.A]] \cdot e^{-[[o.k]] \cdot t} - [[o.c]] = 0$ ⇒ $e^{-[[o.k]] \cdot t} = \frac{[[o.c]]}{[[o.A]]}$ ⇒ $t_s = \frac{\ln\left(\frac{[[o.A]]}{[[o.c]]}\right)}{[[o.k]]} \approx [[num(ln(o.A / val(o.c)) / val(o.k), 3)]]$ s.
+
+      **3. Bremsweg:** $\int_0^{t_s} v(t)\,\mathrm{d}t = \left[-\frac{[[o.A]]}{[[o.k]]} \cdot e^{-[[o.k]] \cdot t} - [[o.c]] \cdot t\right]_0^{t_s} = \frac{[[o.A]] - [[o.c]]}{[[o.k]]} - [[o.c]] \cdot t_s \approx [[num((o.A - val(o.c)) / val(o.k) - val(o.c) * ln(o.A / val(o.c)) / val(o.k), 1)]]$ m (dabei wurde $e^{-[[o.k]] t_s} = \frac{[[o.c]]}{[[o.A]]}$ verwendet).
+
+      **Mit GeoGebra:** `v(t) = [[o.A]] exp(-[[dot(val(o.k))]] t) - [[dot(val(o.c))]]`, `ts = Nullstelle(v)` bzw. `NLöse(v(t) = 0)` und `Integral(v, 0, ts)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Beim PKW den Faktor $\frac{1}{2}$ vergessen ($t_1 = \frac{[[o.sb]]}{[[o.v0]]}$); beim zweiten Fahrzeug über einen falschen Zeitraum integrieren oder $\frac{[[o.A]]}{[[o.k]]}$ (Integral ohne den Term $-[[o.c]]$) als Bremsweg angeben.

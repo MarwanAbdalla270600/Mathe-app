@@ -1,0 +1,24 @@
+id: srdp-bhs-a-bmx-profillinie-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Bedingung „gleiche Steigung“ betrifft die 1. Ableitung $g'$, nicht die Funktionswerte von $g$.
+      - |-
+        $g'(x) = 3a \cdot x^2 + 2b \cdot x + c$. Die Steigung von $f$ ist $k = \frac{[[o.yp]] - [[o.h0]]}{[[o.xp]]}$; ein Steigungswinkel $\varphi$ bedeutet $g'(x) = \tan(\varphi)$.
+      - |-
+        Setzen Sie $x = [[o.xp]]$ bzw. $x = [[o.xs]]$ in $g'$ ein: $g'([[o.xp]]) = \frac{[[num(val(o.yp) - o.h0, 1)]]}{[[o.xp]]}$ und $g'([[o.xs]]) = \tan([[o.ph]]°)$.
+    solution: |-
+      **1. Steigung von $f$:** $k = \frac{[[o.yp]] - [[o.h0]]}{[[o.xp]] - 0} = [[num((val(o.yp) - o.h0) / o.xp, 4)]]$.
+
+      **2. Ableitung von $g$:** $g'(x) = 3a \cdot x^2 + 2b \cdot x + c$.
+
+      **3. Bedingung in $P$:** $g'([[o.xp]]) = k$ ⇒ $3 \cdot [[o.xp ^ 2]] \cdot a + 2 \cdot [[o.xp]] \cdot b + c = [[num((val(o.yp) - o.h0) / o.xp, 4)]]$, also $[[3 * o.xp ^ 2]] \cdot a + [[2 * o.xp]] \cdot b + c = [[num((val(o.yp) - o.h0) / o.xp, 4)]]$.
+
+      **4. Bedingung in $S$:** Steigungswinkel $[[o.ph]]°$ ⇒ $g'([[o.xs]]) = \tan([[o.ph]]°) \approx [[num(tand(o.ph), 4)]]$, also $[[3 * o.xs ^ 2]] \cdot a + [[2 * o.xs]] \cdot b + c = [[num(tand(o.ph), 4)]]$.
+
+      **Mit GeoGebra:** Zur Kontrolle `tand([[o.ph]])` berechnen. Mit allen vier Bedingungen (zusätzlich $g([[o.xp]]) = [[o.yp]]$, $g([[o.xs]]) = [[o.ys]]$) liefert der Befehl `Löse({…}, {a, b, c, d})` die Koeffizienten.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Funktionswert statt der Steigung einsetzen (z. B. $= [[o.yp]]$), den Winkel selbst ($[[o.ph]]$) oder im Bogenmaß als Steigung verwenden statt $\tan([[o.ph]]°)$; $g$ statt $g'$ ansetzen (Terme mit $d$).

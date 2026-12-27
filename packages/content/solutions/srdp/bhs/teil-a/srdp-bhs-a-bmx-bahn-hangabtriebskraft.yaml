@@ -1,0 +1,22 @@
+id: srdp-bhs-a-bmx-bahn-hangabtriebskraft
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Neigungswinkel folgt aus dem Steigungsdreieck des Teilstücks: Höhenunterschied und waagrechte Strecke.
+      - |-
+        $\tan(\alpha) = \frac{\text{Höhenunterschied}}{\text{waagrechte Strecke}} = \frac{[[o.h0]] - [[o.h1]]}{[[o.x1]]}$. Im Kräftedreieck ist $\vec{F}_G$ die Hypotenuse, $\vec{F}_H$ liegt $\alpha$ gegenüber.
+      - |-
+        $\alpha = \arctan\left(\frac{[[num(val(o.h0) - val(o.h1), 1)]]}{[[o.x1]]}\right)$ und $|\vec{F}_H| = [[o.FG]] \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Neigungswinkel:** $\tan(\alpha) = \frac{[[o.h0]] - [[o.h1]]}{[[o.x1]]} = \frac{[[num(val(o.h0) - val(o.h1), 1)]]}{[[o.x1]]}$ ⇒ $\alpha = \arctan\left(\frac{[[num(val(o.h0) - val(o.h1), 1)]]}{[[o.x1]]}\right) \approx [[num(atand((val(o.h0) - val(o.h1)) / o.x1), 2)]]°$.
+
+      **2. Kräftezerlegung:** Im rechtwinkeligen Kräftedreieck ist $|\vec{F}_G|$ die Hypotenuse, die Hangabtriebskraft ist die Gegenkathete zu $\alpha$: $|\vec{F}_H| = |\vec{F}_G| \cdot \sin(\alpha)$.
+
+      **3. Einsetzen:** $|\vec{F}_H| = [[o.FG]] \cdot \sin([[num(atand((val(o.h0) - val(o.h1)) / o.x1), 2)]]°) \approx [[num(o.FG * sind(atand((val(o.h0) - val(o.h1)) / o.x1)), 1)]]$ N.
+
+      **Mit GeoGebra:** `α = atand([[dot(val(o.h0) - val(o.h1))]] / [[o.x1]])` und `[[o.FG]] sind(α)` – auf Gradmaß achten.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Winkel gegenüber der Senkrechten berechnen (Gegenwinkel $90° - \alpha$) oder $\cos$ statt $\sin$ verwenden (das liefert die Normalkraft).

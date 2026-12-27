@@ -1,0 +1,22 @@
+id: srdp-bhs-a-bremsversuche-abstand-geschwindigkeitsvergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Abstand ist der Funktionswert $s_A(t)$, die Geschwindigkeit ist die Änderungsrate des Abstands, also $s'(t)$.
+      - |-
+        Setzen Sie $t = [[o.t0]]$ in $s_A$ ein. Für den Vergleich bilden Sie $s_A'(t) = [[o.pA]] - 2 \cdot [[o.q]] \cdot t$ und $s_B'(t) = [[o.pB]] - 2 \cdot [[o.q]] \cdot t$.
+      - |-
+        $s_A'([[o.t1]]) = [[num(o.pA - 2 * val(o.q) * val(o.t1), 2)]]$ m/s, $s_B'([[o.t1]]) = [[num(o.pB - 2 * val(o.q) * val(o.t1), 2)]]$ m/s.
+    solution: |-
+      **1. Abstand:** $s_A([[o.t0]]) = -[[o.q]] \cdot [[o.t0]]^2 + [[o.pA]] \cdot [[o.t0]] + [[o.cA]] = [[num(-val(o.q) * val(o.t0) ^ 2 + o.pA * val(o.t0) + o.cA, 2)]]$ m.
+
+      **2. Geschwindigkeiten:** $s_A'(t) = -2 \cdot [[o.q]] \cdot t + [[o.pA]]$, $s_B'(t) = -2 \cdot [[o.q]] \cdot t + [[o.pB]]$.
+
+      **3. Vergleich bei $t = [[o.t1]]$:** $s_A'([[o.t1]]) = [[num(o.pA - 2 * val(o.q) * val(o.t1), 2)]]$ m/s $<$ $s_B'([[o.t1]]) = [[num(o.pB - 2 * val(o.q) * val(o.t1), 2)]]$ m/s. Ausschlaggebend ist die Ableitung – der Abstand selbst sagt nichts über die Geschwindigkeit aus, und die gleiche 2. Ableitung (Bremsverzögerung) auch nicht.
+
+      **Mit GeoGebra:** `sA(t) = -[[dot(val(o.q))]] t^2 + [[o.pA]] t + [[o.cA]]`, `sB(t) = -[[dot(val(o.q))]] t^2 + [[o.pB]] t`, dann `sA([[dot(val(o.t0))]])`, `sA'([[dot(val(o.t1))]])` und `sB'([[dot(val(o.t1))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Geschwindigkeit über die Abstände $s_A([[o.t1]])$ und $s_B([[o.t1]])$ vergleichen; beim Ableiten den Faktor $2$ vergessen.
