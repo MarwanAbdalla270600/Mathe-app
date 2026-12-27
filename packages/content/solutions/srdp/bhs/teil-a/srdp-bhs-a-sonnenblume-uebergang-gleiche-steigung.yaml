@@ -1,0 +1,25 @@
+id: srdp-bhs-a-sonnenblume-uebergang-gleiche-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Die fehlende Beschriftung ist die Höhe zum Zeitpunkt $t = 0$. Welche Funktion gilt dort?
+      - |-
+        (1): $f(0) = [[o.n]]$. (2): „Gleiche Steigung" heißt gleiche Ableitung: $g'([[o.T]]) = f'([[o.T]])$.
+      - |-
+        $f'(t) = \frac{2}{[[o.kd]]} t + [[o.m]]$ und $g'(t) = 2a t + b$. Setzen Sie $t = [[o.T]]$ ein.
+    solution: |-
+      **1. Achsenbeschriftung:** $f(0) = \frac{1}{[[o.kd]]} \cdot 0 + [[o.m]] \cdot 0 + [[o.n]] = [[o.n]]$
+
+      **2. Steigung von $f$ in $P$:**
+      $$f'([[o.T]]) = \frac{2 \cdot [[o.T]]}{[[o.kd]]} + [[o.m]] \approx [[num(2 * o.T / o.kd + val(o.m), 4)]]$$
+
+      **3. Bedingung für $g$:** $g'([[o.T]]) = 2a \cdot [[o.T]] + b = [[o.T2]] a + b$, also
+      $$[[o.T2]] \cdot a + b = [[num(2 * o.T / o.kd + val(o.m), 4)]]$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Funktionswerte statt Ableitungen gleichsetzen – das ist die zweite Bedingung (gleicher Punkt), nicht „gleiche Steigung".
+      - Die Höhe $f([[o.T]]) = [[o.fT]]$ als Steigung verwenden.
+      - Beim Ableiten von $a t^2$ den Faktor $2$ vergessen.

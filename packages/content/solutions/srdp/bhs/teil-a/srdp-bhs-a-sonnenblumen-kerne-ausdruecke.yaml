@@ -1,0 +1,25 @@
+id: srdp-bhs-a-sonnenblumen-kerne-ausdruecke
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der keimenden Kerne, $X \sim B([[o.n]];\ p)$. Welche Werte von $X$ gehören zu „höchstens 1"?
+      - |-
+        „Höchstens 1" $= P(X = 0) + P(X = 1)$. Bei „genau $k$" steht $p^k \cdot (1 - p)^{[[o.n]] - k}$.
+      - |-
+        $P(X = 0) = (1 - p)^{[[o.n]]}$, $P(X = 1) = \binom{[[o.n]]}{1} p (1 - p)^{[[o.n1]]}$, $P(X = [[o.n1]]) = \binom{[[o.n]]}{[[o.n1]]} p^{[[o.n1]]} (1 - p)$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ p)$ mit $P(X = k) = \binom{[[o.n]]}{k} p^k (1 - p)^{[[o.n]] - k}$
+
+      **2. Höchstens 1 Kern keimt:**
+      $$P(X \le 1) = P(X = 0) + P(X = 1) = (1 - p)^{[[o.n]]} + \binom{[[o.n]]}{1} \cdot p \cdot (1 - p)^{[[o.n1]]}$$
+
+      **3. Genau $[[o.n1]]$ Kerne keimen:**
+      $$P(X = [[o.n1]]) = \binom{[[o.n]]}{[[o.n1]]} \cdot p^{[[o.n1]]} \cdot (1 - p)^1$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei „höchstens 1" den Summanden $P(X = 0)$ vergessen.
+      - Bei „genau $[[o.n1]]$" die Exponenten von $p$ und $1 - p$ vertauschen.
+      - „Genau" mit „mindestens" verwechseln und $1 - \ldots$ rechnen.

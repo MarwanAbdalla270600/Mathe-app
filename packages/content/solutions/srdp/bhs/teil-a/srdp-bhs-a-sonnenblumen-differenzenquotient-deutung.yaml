@@ -1,0 +1,24 @@
+id: srdp-bhs-a-sonnenblumen-differenzenquotient-deutung
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Term hat die Form „Höhenänderung durch Zeitdauer". Welche Art von Änderungsrate ist das?
+      - |-
+        $g(42) = [[o.H]]$ ist angegeben. Berechnen Sie $f([[o.t1]]) = \frac{[[o.t1]]^2}{[[o.k]]} + [[o.c]] \cdot [[o.t1]] + [[o.h0]]$.
+      - |-
+        Wert $= \frac{[[o.H]] - f([[o.t1]])}{42 - [[o.t1]]}$ in cm pro Tag – eine **mittlere** Änderungsrate.
+    solution: |-
+      **1. Höhe am Tag $[[o.t1]]$:**
+      $$f([[o.t1]]) = \frac{[[o.t1]]^2}{[[o.k]]} + [[o.c]] \cdot [[o.t1]] + [[o.h0]] \approx [[num(o.t1^2 / o.k + val(o.c) * o.t1 + o.h0, 3)]] \text{ cm}$$
+
+      **2. Differenzenquotient:**
+      $$\frac{[[o.H]] - [[num(o.t1^2 / o.k + val(o.c) * o.t1 + o.h0, 3)]]}{42 - [[o.t1]]} \approx [[num((val(o.H) - (o.t1^2 / o.k + val(o.c) * o.t1 + o.h0)) / (42 - o.t1), 2)]] \text{ cm pro Tag}$$
+
+      **3. Deutung:** Höhenzunahme dividiert durch die Zeitdauer $=$ mittlere Wachstumsgeschwindigkeit im Intervall $\lbrack [[o.t1]];\ 42 \rbrack$ (nicht die Zunahme selbst und nicht die momentane Geschwindigkeit).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur den Zähler berechnen (das wäre die Höhenzunahme in cm).
+      - Den Differenzenquotienten mit dem Differentialquotienten (momentane Rate) verwechseln.

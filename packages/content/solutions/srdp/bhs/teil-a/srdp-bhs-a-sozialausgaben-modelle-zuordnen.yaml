@@ -1,0 +1,22 @@
+id: srdp-bhs-a-sozialausgaben-modelle-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Unterscheiden Sie: Ändert sich der Wert jedes Jahr um denselben **Betrag** oder um denselben **Prozentsatz**?
+      - |-
+        Gleicher Betrag → lineare Funktion $S_0 + d \cdot t$. Gleicher Prozentsatz → Exponentialfunktion $S_0 \cdot q^t$.
+      - |-
+        Zunahme um $[[o.p]]\,\%$: $q = 1 + [[num(val(o.p) / 100, 3)]]$; Abnahme um $[[o.p]]\,\%$: $q = 1 - [[num(val(o.p) / 100, 3)]]$.
+    solution: |-
+      **1. Prozentuelle Zunahme um $[[o.p]]\,\%$:** jedes Jahr mal $1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$ → $S(t) = [[o.S0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$
+
+      **2. Absolute Zunahme um $[[o.d]]$ Mrd. €:** jedes Jahr $+[[o.d]]$ → $S(t) = [[o.S0]] + [[o.d]] \cdot t$
+
+      **3. Prozentuelle Abnahme um $[[o.p]]\,\%$:** jedes Jahr mal $1 - \frac{[[o.p]]}{100} = [[num(1 - val(o.p) / 100, 3)]]$ → $S(t) = [[o.S0]] \cdot [[num(1 - val(o.p) / 100, 3)]]^t$
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]
+
+      **Typische Fehler:**
+      - Den Prozentsatz direkt als Basis nehmen ($[[o.p]]^t$ statt $[[num(1 + val(o.p) / 100, 3)]]^t$).
+      - Bei der linearen Abnahme/Zunahme das Vorzeichen falsch wählen.

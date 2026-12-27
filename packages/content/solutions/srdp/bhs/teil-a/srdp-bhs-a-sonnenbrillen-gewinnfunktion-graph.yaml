@@ -1,0 +1,27 @@
+id: srdp-bhs-a-sonnenbrillen-gewinnfunktion-graph
+subtasks:
+  a:
+    hints:
+      - |-
+        Was bedeuten die Nullstellen, der Scheitel und der Funktionswert bei $x = 0$ einer Gewinnfunktion?
+      - |-
+        Nullstellen $=$ Gewinngrenzen ($E = K$); Scheitel liegt in der Mitte $\frac{[[o.x1]] + [[o.x2]]}{2} = [[(o.x1 + o.x2) / 2]]$ (maximaler Gewinn); $G(0) = -$Fixkosten.
+      - |-
+        $G(x) = -k (x - [[o.x1]])(x - [[o.x2]])$; $k$ aus $G([[(o.x1 + o.x2) / 2]]) = [[o.Gm]]$ bestimmen, dann $-G(0)$ berechnen.
+    solution: |-
+      **1. Gewinngrenzen:** $G([[o.x1]]) = G([[o.x2]]) = 0$ – dort sind Erlös und Kosten gleich; der Gewinnbereich ist $\left] [[o.x1]];\ [[o.x2]] \right[$.
+
+      **2. Maximum:** Der Scheitel liegt symmetrisch in der Mitte bei $x = [[(o.x1 + o.x2) / 2]]$ ME mit $G_{\max} = [[o.Gm]]$ GE.
+
+      **3. Fixkosten:** Ansatz $G(x) = -k (x - [[o.x1]])(x - [[o.x2]])$:
+      $$[[o.Gm]] = k \cdot [[(o.x2 - o.x1) / 2]]^2 \Rightarrow k \approx [[num(o.Gm / ((o.x2 - o.x1) / 2)^2, 6)]]$$
+      $$\text{Fixkosten} = -G(0) = k \cdot [[o.x1]] \cdot [[o.x2]] \approx [[num(o.Gm / ((o.x2 - o.x1) / 2)^2 * o.x1 * o.x2, 2)]] \text{ GE}$$
+
+      **Mit GeoGebra:** `G(x) = -k (x - [[o.x1]]) (x - [[o.x2]])`, `Löse(G([[(o.x1 + o.x2) / 2]]) = [[o.Gm]], k)`, dann `-G(0)`.
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die die Nullstellen als Gewinngrenzen, den Scheitel als Gewinnmaximum bzw. $-G(0)$ als Fixkosten korrekt deuten.
+
+      **Typische Fehler:**
+      - Nullstelle und Maximum verwechseln.
+      - Den maximalen Gewinn $[[o.Gm]]$ für die Fixkosten halten.
+      - Den Gewinnbereich bei $0$ beginnen lassen.

@@ -1,0 +1,23 @@
+id: srdp-bhs-a-sozialausgaben-mittleres-jaehrliches-wachstum
+subtasks:
+  a:
+    hints:
+      - |-
+        Was gibt der Quotient $\frac{[[o.b]]}{[[o.a]]}$ an – eine Differenz oder einen Faktor?
+      - |-
+        $\frac{[[o.b]]}{[[o.a]]}$ ist der Wachstumsfaktor über $5$ Jahre. Die 5. Wurzel davon ist der **durchschnittliche jährliche** Faktor.
+      - |-
+        Faktor minus $1$ $=$ relative Zunahme; $[[o.qv]]$ entspricht $[[num(val(o.qv) * 100, 1)]]\,\%$ pro Jahr.
+    solution: |-
+      **1. Gesamtfaktor über 5 Jahre:** $\frac{[[o.b]]}{[[o.a]]} \approx [[num(val(o.b) / val(o.a), 4)]]$
+
+      **2. Mittlerer jährlicher Faktor:** Ist $q$ der konstante jährliche Faktor, so gilt $q^5 = \frac{[[o.b]]}{[[o.a]]}$, also
+      $$q = \sqrt[5]{\frac{[[o.b]]}{[[o.a]]}} \approx [[num((val(o.b) / val(o.a))^(1 / 5), 4)]]$$
+
+      **3. Deutung:** $q - 1 \approx [[o.qv]]$, d. h. eine durchschnittliche Zunahme um rund $[[num(val(o.qv) * 100, 1)]]\,\%$ **pro Jahr** (relativ zum jeweiligen Vorjahr).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Ergebnis als Gesamtzunahme über $5$ Jahre deuten (die wäre $\approx [[num((val(o.b) / val(o.a) - 1) * 100, 1)]]\,\%$).
+      - $[[o.qv]]$ als absolute Zunahme in Milliarden Euro lesen.

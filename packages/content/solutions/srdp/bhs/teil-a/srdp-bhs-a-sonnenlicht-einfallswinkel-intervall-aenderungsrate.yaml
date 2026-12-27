@@ -1,0 +1,26 @@
+id: srdp-bhs-a-sonnenlicht-einfallswinkel-intervall-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        (1): Wo liegt der Graph von $S$ auf oder über der waagrechten Geraden $y = [[o.thr]]$? (2): Welche Art von Änderungsrate ist der Bruch?
+      - |-
+        Lösen Sie $S(t) = [[o.thr]]$ – es gibt zwei Lösungen im Jahr, dazwischen ist $S(t) \ge [[o.thr]]$.
+      - |-
+        Der Bruch $\frac{S([[o.dd]]) - S(0)}{[[o.dd]]}$ ist ein Differenzenquotient: mittlere Änderung in Grad **pro Tag** im Intervall $[0;\ [[o.dd]]]$.
+    solution: |-
+      **1. Gleichung $S(t) = [[o.thr]]$:**
+      $$\cos\left(\tfrac{2\pi}{365} (t - [[o.ph]])\right) = \frac{[[o.thr]] - [[o.M]]}{[[o.Am]]} \approx [[num((o.thr - val(o.M)) / o.Am, 4)]]$$
+      $$t \approx [[o.ph]] \pm [[num(acosd((o.thr - val(o.M)) / o.Am) * 365 / 360, 1)]] \ \Rightarrow\ t_1 \approx [[num(o.ph - acosd((o.thr - val(o.M)) / o.Am) * 365 / 360, 1)]], \quad t_2 \approx [[num(o.ph + acosd((o.thr - val(o.M)) / o.Am) * 365 / 360, 1)]]$$
+      Dazwischen (um das Maximum bei $t = [[o.ph]]$) ist $S(t) \ge [[o.thr]]$.
+
+      **2. Deutung des Differenzenquotienten:** $\frac{S([[o.dd]]) - S(0)}{[[o.dd]]} \approx [[o.q]]$ Grad pro Tag ist die **mittlere** Zunahme pro Tag in den ersten $[[o.dd]]$ Tagen – weder die Gesamtzunahme noch die momentane Zunahme am Tag $[[o.dd]]$.
+
+      **Mit GeoGebra:** `S(t) = [[dot(val(o.M))]] + [[o.Am]] cos(2 pi / 365 (t - [[o.ph]]))`, `y = [[o.thr]]`, dann `Schneide(S, y = [[o.thr]], 0, 365)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Gradmodus rechnen lassen, obwohl das Argument in Bogenmaß ist.
+      - Das Intervall außerhalb der beiden Schnittstellen wählen (dort ist $S < [[o.thr]]$).
+      - Die mittlere Änderungsrate als absolute Änderung in Grad deuten.
