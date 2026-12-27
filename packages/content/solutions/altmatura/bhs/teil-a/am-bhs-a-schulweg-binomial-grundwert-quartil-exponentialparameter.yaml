@@ -1,0 +1,50 @@
+id: am-bhs-a-schulweg-binomial-grundwert-quartil-exponentialparameter
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; [[num(o.p / 100, 2)]])$.
+      - |-
+        Mehr als die Hälfte von [[o.n]] heißt $X \geq [[o.k]]$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[num(o.p / 100, 2)]])$, gesucht $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(o.p / 100)]], [[o.km]], true)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „mehr als die Hälfte“ als $X \geq [[o.km]]$ lesen oder die Gegenwahrscheinlichkeit angeben.
+  b1:
+    hints:
+      - |-
+        [[o.N]] Fahrzeuge entsprechen [[o.pc]] % – gesucht ist der Grundwert (100 %).
+      - |-
+        $G = \frac{[[num(val(o.N), 0)]]}{[[num(o.pc / 100, 2)]]}$.
+      - |-
+        Unter $q_3$ liegen rund 75 % der Werte; unter [[o.vg]] km/h liegen aber schon [[o.pc]] %.
+    solution: |-
+      **1. Grundwert:** $G = \frac{[[num(val(o.N), 0)]]}{[[num(o.pc / 100, 2)]]} \approx [[num(val(o.N) / (o.pc / 100), 0)]]$ Fahrzeuge.
+
+      **2. Quartil:** Da bereits [[o.pc]] % (mehr als 75 %) langsamer als [[o.vg]] km/h fuhren, liegt $q_3$ bei höchstens [[o.vg]] km/h – [[o.v3]] km/h ist unmöglich.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $[[num(val(o.N), 0)]] \cdot [[num(o.pc / 100, 2)]]$ rechnen (Prozentwert statt Grundwert).
+  c1:
+    hints:
+      - |-
+        $f(0) = [[o.c]] + [[o.a]] \cdot b^0$.
+      - |-
+        Für $b > 1$ wächst $b^t$, für $0 < b < 1$ fällt $b^t$ gegen 0.
+      - |-
+        Prüfen Sie jede Aussage mit diesen Eigenschaften ($f(0) = [[num(val(o.c) + val(o.a), 2)]]$, Grenzwert für $0 < b < 1$: $[[o.c]]$).
+    solution: |-
+      **Eigenschaften:** $f(0) = [[o.c]] + [[o.a]] = [[num(val(o.c) + val(o.a), 2)]]$. Da $[[o.a]] > 0$, ist $f$ für $b > 1$ streng monoton steigend und für $0 < b < 1$ streng monoton fallend mit Grenzwert $[[o.c]]$ (waagrechte Asymptote).
+
+      **Mit GeoGebra:** Schieberegler für $b$ anlegen und `f(t) = [[dot(val(o.c))]] + [[dot(val(o.a))]] b^t` zeichnen – so sieht man das Verhalten für verschiedene $b$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $f(0) = [[o.c]]$ annehmen (vergessen, dass $b^0 = 1$ ist).

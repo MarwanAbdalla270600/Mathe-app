@@ -1,0 +1,30 @@
+id: am-bhs-a-sinkflug-lineare-flughoehe-vergleich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstante Abnahme pro Minute ⇒ lineare Funktion.
+      - |-
+        Startwert $h_1(0) = [[num(val(o.H), 0)]]$ m.
+      - |-
+        Steigung $-[[o.v]]$ m/min.
+    solution: |-
+      **Funktion:** $h_1(t) = [[num(val(o.H), 0)]] - [[o.v]] \cdot t$ ($t$ in min, $h_1$ in m).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Startwert und Steigung vertauschen oder $+[[o.v]]$ (Steigflug) schreiben.
+  a2:
+    hints:
+      - |-
+        Sinkgeschwindigkeit des zweiten Flugzeugs: Höhenverlust pro Minute.
+      - |-
+        $\frac{[[num(val(o.H2), 0)]] - [[num(val(o.H3), 0)]]}{[[o.T]]}$ m/min.
+      - |-
+        Mit [[o.v]] m/min vergleichen.
+    solution: |-
+      **Rechnung:** $\frac{[[num(val(o.H2), 0)]] - [[num(val(o.H3), 0)]]}{[[o.T]]} = [[num((val(o.H2) - val(o.H3)) / o.T, 1)]]$ m/min – im Vergleich zu [[o.v]] m/min beim ersten Flugzeug.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Nur die Endhöhen vergleichen statt der Sinkgeschwindigkeiten.

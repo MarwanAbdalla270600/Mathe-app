@@ -1,0 +1,30 @@
+id: am-bhs-a-section-control-lineare-abnahme-anfangsgeschwindigkeit
+subtasks:
+  c1:
+    hints:
+      - |-
+        Zeichnen Sie das $v$-$t$-Diagramm: Gerade von $v_A$ auf $v_E$.
+      - |-
+        Der Weg ist die Trapezfläche: $s = \frac{v_A + v_E}{2} \cdot t$.
+      - |-
+        Nach $v_A$ umformen.
+    solution: |-
+      **Herleitung:** $s = \frac{v_A + v_E}{2} \cdot t$ ⇒ $\frac{2s}{t} = v_A + v_E$ ⇒ $v_A = \frac{2s}{t} - v_E$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Faktor 2 vergessen (die mittlere Geschwindigkeit ist $\frac{v_A + v_E}{2}$).
+  c2:
+    hints:
+      - |-
+        $v_A = \frac{2s}{t} - v_E$.
+      - |-
+        $t = [[o.t]]$ min $= \frac{[[o.t]]}{60}$ h.
+      - |-
+        $s$ in km, $t$ in h ⇒ $v$ in km/h.
+    solution: |-
+      **Rechnung:** $v_A = \frac{2 \cdot [[num(val(o.s), 1)]]}{[[o.t]] / 60} - [[o.vE]] = [[num(2 * val(o.s) * 60 / o.t, 1)]] - [[o.vE]] \approx [[num(2 * val(o.s) * 60 / o.t - o.vE, 1)]]$ km/h.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Minuten nicht in Stunden umrechnen.
