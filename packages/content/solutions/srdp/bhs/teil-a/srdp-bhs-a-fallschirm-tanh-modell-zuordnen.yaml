@@ -1,0 +1,24 @@
+id: srdp-bhs-a-fallschirm-tanh-modell-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Beschleunigung ist ein Differenzenquotient von $w$; Weg ist die Fläche unter $w$.
+      - |-
+        Für den Zeitpunkt mit $w(t) = [[o.vs]]$: Gleichung mit $e^{[[o.b]] t}$ – nach $e^{[[o.b]] t}$ auflösen, dann logarithmieren.
+      - |-
+        Weg in der ersten Sekunde: $\int_0^1 w(t)\,\mathrm{d}t$; Zeit für $[[o.D]]$ m: $\int_0^{t} w(u)\,\mathrm{d}u = [[o.D]]$ mit Technologie lösen.
+    solution: |-
+      **1. Mittlere Beschleunigung:** $\frac{w([[o.t2]]) - w([[o.t1]])}{[[o.t2]] - [[o.t1]]}$ mit $w([[o.t1]]) \approx [[num(val(o.A) * (exp(val(o.b) * val(o.t1)) - 1) / (exp(val(o.b) * val(o.t1)) + 1), 3)]]$ und $w([[o.t2]]) \approx [[num(val(o.A) * (exp(val(o.b) * val(o.t2)) - 1) / (exp(val(o.b) * val(o.t2)) + 1), 3)]]$ m/s.
+
+      **2. Zeitpunkt für $[[o.vs]]$ m/s:** $[[o.A]] \cdot \frac{e^{[[o.b]] t} - 1}{e^{[[o.b]] t} + 1} = [[o.vs]]$ ⇒ $e^{[[o.b]] t} = \frac{[[o.A]] + [[o.vs]]}{[[o.A]] - [[o.vs]]}$ ⇒ $t = \frac{1}{[[o.b]]} \ln\left(\frac{[[num(val(o.A) + val(o.vs), 1)]]}{[[num(val(o.A) - val(o.vs), 1)]]}\right) \approx [[num(ln((val(o.A) + val(o.vs)) / (val(o.A) - val(o.vs))) / val(o.b), 3)]]$ s.
+
+      **3. Weg in der ersten Sekunde:** $\int_0^1 w(t)\,\mathrm{d}t \approx [[num(val(o.A) * 2 / val(o.b) * ln((exp(val(o.b) / 2) + exp(-val(o.b) / 2)) / 2), 3)]]$ m.
+
+      **4. Zeit für $[[o.D]]$ m:** $\int_0^{t} w(u)\,\mathrm{d}u = [[o.D]]$ ⇒ $t \approx [[num(2 / val(o.b) * ln(exp(o.D * val(o.b) / (2 * val(o.A))) + sqrt(exp(o.D * val(o.b) / val(o.A)) - 1)), 3)]]$ s.
+
+      **Mit GeoGebra:** `w(t) = [[dot(val(o.A))]] (exp([[dot(val(o.b))]] t) - 1) / (exp([[dot(val(o.b))]] t) + 1)`, dann `(w([[dot(val(o.t2))]]) - w([[dot(val(o.t1))]])) / [[dot(val(o.t2) - val(o.t1))]]`, `NLöse(w(t) = [[dot(val(o.vs))]], t = 1)`, `Integral(w, 0, 1)` und `NLöse(Integral(w, 0, x) = [[o.D]], x = 2)`.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:** Die momentane Beschleunigung $w'$ statt der mittleren berechnen; für den Weg $w(1)$ statt des Integrals verwenden.

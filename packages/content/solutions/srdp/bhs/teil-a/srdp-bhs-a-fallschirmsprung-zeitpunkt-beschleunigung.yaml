@@ -1,0 +1,22 @@
+id: srdp-bhs-a-fallschirmsprung-zeitpunkt-beschleunigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Beschleunigung ist die Ableitung der Geschwindigkeit.
+      - |-
+        $v'(t) = [[o.V]] \cdot [[o.k]] \cdot e^{-[[o.k]] t} = [[o.vk]] \cdot e^{-[[o.k]] t}$. Setzen Sie $v'(t_1) = [[o.a1]]$.
+      - |-
+        $e^{-[[o.k]] t_1} = \frac{[[o.a1]]}{[[o.vk]]}$ ⇒ $t_1 = \frac{\ln\left(\frac{[[o.vk]]}{[[o.a1]]}\right)}{[[o.k]]}$.
+    solution: |-
+      **1. Ableitung:** $v'(t) = [[o.V]] \cdot [[o.k]] \cdot e^{-[[o.k]] t} = [[o.vk]] \cdot e^{-[[o.k]] t}$ (Kettenregel).
+
+      **2. Gleichung:** $[[o.vk]] \cdot e^{-[[o.k]] t_1} = [[o.a1]]$ ⇒ $e^{-[[o.k]] t_1} = \frac{[[o.a1]]}{[[o.vk]]}$.
+
+      **3. Logarithmieren:** $t_1 = \frac{\ln\left(\frac{[[o.vk]]}{[[o.a1]]}\right)}{[[o.k]]} \approx [[num(ln(val(o.vk) / o.a1) / val(o.k), 2)]]$ s.
+
+      **Mit GeoGebra:** `v(t) = [[o.V]] (1 - exp(-[[dot(val(o.k))]] t))` und `Löse(v'(t) = [[o.a1]], t)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $v(t) = [[o.a1]]$ statt $v'(t) = [[o.a1]]$ lösen; beim Ableiten den inneren Faktor $[[o.k]]$ vergessen.

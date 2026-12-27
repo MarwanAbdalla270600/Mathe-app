@@ -1,0 +1,24 @@
+id: srdp-bhs-a-fallschirm-luftwiderstand-groessen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Ordnen Sie jede Größe einem Werkzeug zu: Differenzenquotient, Integral (Weg), Funktionswerte vergleichen, Ableitung (Beschleunigung).
+      - |-
+        Höhe beim Öffnen: $[[o.H]] - \int_0^{[[o.T]]} v_1(t)\,\mathrm{d}t$. Ohne Luftwiderstand: $v(t) = 9{,}81 \cdot t$, Beschleunigung konstant $9{,}81$ m/s².
+      - |-
+        $v_1'(t) = \frac{[[o.vT]]}{[[o.tau]]} \cdot e^{-\frac{t}{[[o.tau]]}}$. Prozentuelle Verringerung: $\frac{9{,}81 - v_1'([[o.t9]])}{9{,}81}$.
+    solution: |-
+      **1. Mittlere Beschleunigung:** $v_1(10) \approx [[num(o.vT * (1 - exp(-10 / val(o.tau))), 2)]]$, $v_1(5) \approx [[num(o.vT * (1 - exp(-5 / val(o.tau))), 2)]]$ ⇒ $w \approx \frac{[[num(o.vT * (exp(-5 / val(o.tau)) - exp(-10 / val(o.tau))), 2)]]}{5} \approx [[num(o.vT * (exp(-5 / val(o.tau)) - exp(-10 / val(o.tau))) / 5, 2)]]$ m/s².
+
+      **2. Höhe beim Öffnen:** $\int_0^{[[o.T]]} v_1(t)\,\mathrm{d}t = [[o.vT]] \cdot [[o.T]] - [[o.vT]] \cdot [[o.tau]] \cdot (1 - e^{-\frac{[[o.T]]}{[[o.tau]]}}) \approx [[num(o.vT * o.T - o.vT * val(o.tau) * (1 - exp(-o.T / val(o.tau))), 2)]]$ m ⇒ Höhe $\approx [[num(val(o.H) - (o.vT * o.T - o.vT * val(o.tau) * (1 - exp(-o.T / val(o.tau)))), 2)]]$ m.
+
+      **3. Geschwindigkeitsdifferenz:** Ohne Luftwiderstand $9{,}81 \cdot [[o.t9]] = [[num(9.81 * o.t9, 2)]]$ m/s; $v_1([[o.t9]]) \approx [[num(o.vT * (1 - exp(-o.t9 / val(o.tau))), 2)]]$ m/s ⇒ Differenz $\approx [[num(9.81 * o.t9 - o.vT * (1 - exp(-o.t9 / val(o.tau))), 2)]]$ m/s.
+
+      **4. Beschleunigung in Prozent:** $v_1'([[o.t9]]) \approx [[num(o.vT / val(o.tau) * exp(-o.t9 / val(o.tau)), 3)]]$ m/s² ⇒ $\frac{9{,}81 - [[num(o.vT / val(o.tau) * exp(-o.t9 / val(o.tau)), 3)]]}{9{,}81} \approx [[num(100 * (9.81 - o.vT / val(o.tau) * exp(-o.t9 / val(o.tau))) / 9.81, 2)]]\,\%$ geringer.
+
+      **Mit GeoGebra:** `v(t) = [[o.vT]] - [[o.vT]] exp(-t / [[dot(val(o.tau))]])`, dann `(v(10) - v(5)) / 5`, `[[dot(val(o.H))]] - Integral(v, 0, [[o.T]])`, `9.81 * [[o.t9]] - v([[o.t9]])` und `(9.81 - v'([[o.t9]])) / 9.81`.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:** Bei der Höhe nur die Fallstrecke angeben (nicht von $[[o.H]]$ m abziehen); die Prozentangabe auf die Beschleunigung mit Luftwiderstand statt auf $9{,}81$ beziehen.

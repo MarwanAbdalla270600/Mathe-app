@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fallschirmsprung-fallgesetz-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist die Ableitung der Fallstrecke nach der Zeit.
+      - |-
+        $s(t) = \frac{9{,}81}{2} t^2$ ⇒ $v(t) = s'(t) = 9{,}81 \cdot t$.
+      - |-
+        Fläche unter dem Geschwindigkeit-Zeit-Graphen: Einheit m/s $\cdot$ s $=$ m – also ein Weg.
+    solution: |-
+      **1. Geschwindigkeit:** $s'(t) = 9{,}81 \cdot t$ ⇒ $s'([[o.t1]]) = 9{,}81 \cdot [[o.t1]] \approx [[num(9.81 * val(o.t1), 2)]]$ m/s.
+
+      **2. Fläche:** $\int_0^{[[o.Tz]]} v(t)\,\mathrm{d}t$ hat die Einheit m – es ist die in den ersten $[[o.Tz]]$ s zurückgelegte Fallstrecke. Abschätzen über ein Rechteck (Endgeschwindigkeit $\cdot [[o.Tz]]$) minus den Teil, der in der Anfangsphase fehlt.
+
+      **Mit GeoGebra:** Hat man eine Modellfunktion $v$, liefert `Integral(v, 0, [[o.Tz]])` die Fallstrecke.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $s([[o.t1]]) = 4{,}905 \cdot [[o.t1]]^2$ als Geschwindigkeit nehmen; die Fläche als Geschwindigkeit (m/s) oder in km deuten.

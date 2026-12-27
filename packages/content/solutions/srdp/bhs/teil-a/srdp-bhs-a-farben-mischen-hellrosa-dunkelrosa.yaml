@@ -1,0 +1,24 @@
+id: srdp-bhs-a-farben-mischen-hellrosa-dunkelrosa
+subtasks:
+  a:
+    hints:
+      - |-
+        Für die Mischung steht nur die Restmenge zur Verfügung: Ziehen Sie die direkt aufgetragenen Mengen ab.
+      - |-
+        Weiß: $[[o.W]] - [[o.dw]] = [[num(val(o.W) - o.dw, 0)]]$ kg; Rot: $[[o.R]] - [[o.dr]] = [[num(val(o.R) - o.dr, 0)]]$ kg. Je eine Gleichung für Weiß und für Rot (Tabellenspalten als Koeffizienten).
+      - |-
+        $[[o.wh]] h + [[o.wd]] d = [[num(val(o.W) - o.dw, 0)]]$ und $[[o.rh]] h + [[o.rd]] d = [[num(val(o.R) - o.dr, 0)]]$.
+    solution: |-
+      **1. Restmengen:** Weiß $[[num(val(o.W) - o.dw, 0)]]$ kg, Rot $[[num(val(o.R) - o.dr, 0)]]$ kg.
+
+      **2. Gleichungssystem:**
+      - Weiß: $[[o.wh]] \cdot h + [[o.wd]] \cdot d = [[num(val(o.W) - o.dw, 0)]]$
+      - Rot: $[[o.rh]] \cdot h + [[o.rd]] \cdot d = [[num(val(o.R) - o.dr, 0)]]$
+
+      **3. Lösen:** $h = [[num(((val(o.W) - o.dw) * val(o.rd) - (val(o.R) - o.dr) * val(o.wd)) / (val(o.wh) * val(o.rd) - val(o.wd) * val(o.rh)), 1)]]$ kg, $d = [[num(((val(o.R) - o.dr) * val(o.wh) - (val(o.W) - o.dw) * val(o.rh)) / (val(o.wh) * val(o.rd) - val(o.wd) * val(o.rh)), 1)]]$ kg.
+
+      **Mit GeoGebra:** `Löse({[[dot(val(o.wh))]] h + [[dot(val(o.wd))]] d = [[val(o.W) - o.dw]], [[dot(val(o.rh))]] h + [[dot(val(o.rd))]] d = [[val(o.R) - o.dr]]}, {h, d})`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Gesamtmengen $[[o.W]]$ und $[[o.R]]$ kg ohne Abzug verwenden; Tabellenzeilen und -spalten vertauschen.
