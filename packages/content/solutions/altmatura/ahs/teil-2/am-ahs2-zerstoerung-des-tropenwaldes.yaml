@@ -1,0 +1,108 @@
+id: am-ahs2-zerstoerung-des-tropenwaldes
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstante relative Abnahme ⇒ Exponentialfunktion.
+      - |-
+        Jährlicher Faktor: $1 - \frac{[[o.rp]]}{100} = [[o.q]]$.
+      - |-
+        Startwert $[[o.B]]$.
+    solution: |-
+      **Modell:** $f_1(t) = [[o.B]] \cdot [[o.q]]^t$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Prozentsatz $[[o.rp]] \%$ als Faktor verwenden oder linear abziehen.
+  a2:
+    hints:
+      - |-
+        $[[o.B]] \cdot [[o.q]]^t < [[o.S]]$.
+      - |-
+        $[[o.q]]^t < \frac{[[o.S]]}{[[o.B]]}$.
+      - |-
+        Logarithmieren; da $\ln([[o.q]]) < 0$, dreht sich das Ungleichheitszeichen um.
+    solution: |-
+      **Rechnung:** $t > \frac{\ln([[o.S]] / [[o.B]])}{\ln([[o.q]])} \approx [[o.ta]]$ Jahre.
+
+      **Mit GeoGebra:** `Löse([[o.B]] * [[dot(val(o.q))]]^t = [[o.S]], t)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Ungleichheitszeichen nicht umdrehen.
+  b1:
+    hints:
+      - |-
+        Konstante absolute Abnahme ⇒ lineare Funktion.
+      - |-
+        $f_2(t) = [[o.B]] - [[o.C]] t$.
+      - |-
+        Verschwunden bei $f_2(t) = 0$.
+    solution: |-
+      **1. Modell:** $f_2(t) = [[o.B]] - [[o.C]] t$.
+
+      **2. Nullstelle:** $t = \frac{[[o.B]]}{[[o.C]]} \approx [[o.tb]]$ Jahre.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Prozentsatz statt der absoluten Rodungsfläche verwenden.
+  c1:
+    hints:
+      - |-
+        Abholzungsrate (Betrag): $[[o.C]] \cdot e^{[[o.k]] t}$.
+      - |-
+        $[[o.C]] \cdot e^{[[o.k]] t} = [[o.X]]$.
+      - |-
+        $t_1 = \frac{\ln([[o.X]] / [[o.C]])}{[[o.k]]}$.
+    solution: |-
+      **Rechnung:** $e^{[[o.k]] t_1} = \frac{[[o.X]]}{[[o.C]]}$ ⇒ $t_1 = \frac{\ln([[o.X]] / [[o.C]])}{[[o.k]]} \approx [[o.t1]]$ Jahre.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das Minuszeichen von $f_3'$ mitnehmen und $e^{[[o.k]] t} = -\frac{[[o.X]]}{[[o.C]]}$ ansetzen.
+  c2:
+    hints:
+      - |-
+        $\int_0^{t_1} f_3'(t)\,\mathrm{d}t = f_3(t_1) - f_3(0)$ – eine Bestandsänderung.
+      - |-
+        Stammfunktion: $-\frac{[[o.C]]}{[[o.k]]} e^{[[o.k]] t}$.
+      - |-
+        $e^{[[o.k]] t_1} = \frac{[[o.X]]}{[[o.C]]}$ einsetzen.
+    solution: |-
+      **1. Integral:** $-\frac{[[o.C]]}{[[o.k]]}\left(e^{[[o.k]] t_1} - 1\right) = -\frac{[[o.X]] - [[o.C]]}{[[o.k]]} \approx [[o.I]]$.
+
+      **2. Deutung:** Der Bestand nimmt in den ersten $t_1$ Jahren um rund $[[o.Ia]]$ Millionen Hektar ab.
+
+      **Mit GeoGebra:** `Integral(-[[o.C]] exp([[dot(val(o.k))]] t), 0, [[dot(val(o.t1))]])`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Das Vorzeichen falsch deuten – negativ heißt Abnahme des Bestands.
+  d1:
+    hints:
+      - |-
+        „Jedes Jahr mehr abgeholzt als im Jahr davor“: Die Abholzungsrate steigt.
+      - |-
+        Szenario 2: konstante Rate. Szenario 1: Rate sinkt mit dem Bestand.
+      - |-
+        In welchem Szenario wächst der Betrag der Rate?
+    solution: |-
+      **Vergleich:** Szenario 1: Rate nimmt ab; Szenario 2: Rate konstant; Szenario 3: Rate nimmt zu ⇒ Szenario 3.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Szenario 1 wählen, weil es „exponentiell“ ist.
+  d2:
+    hints:
+      - |-
+        Änderung der Abholzungsrate: $|f_3''(t)| = [[o.C]] \cdot [[o.k]] \cdot e^{[[o.k]] t}$.
+      - |-
+        Werte bei $t = 10$ und $t = 22$ berechnen.
+      - |-
+        Mit $0{,}2101$ vergleichen.
+    solution: |-
+      **Werte:** $|f_3''(10)| \approx [[o.f10]]$, $|f_3''(22)| \approx [[o.f22]]$ – beide größer als $0{,}2101$.
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:** $f_3'$ statt $f_3''$ vergleichen.
