@@ -1,0 +1,22 @@
+id: srdp-bhs-a-fahrradtour-zeitdauer-beschleunigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Der zurückgelegte Weg ist das Integral der Geschwindigkeit; die Beschleunigung ist ihre Ableitung.
+      - |-
+        $s(t) = \int_0^t v(x)\,\mathrm{d}x = [[o.v0]] t - \frac{[[o.k]]}{3} t^3$. Gesucht ist $t$ mit $s(t) = [[o.D]]$.
+      - |-
+        $v'(t) = -2 \cdot [[o.k]] \cdot t$; Einheit: km/h pro h $=$ km/h².
+    solution: |-
+      **1. Weg-Zeit-Funktion:** $s(t) = [[o.v0]] t - \frac{[[o.k]]}{3} t^3$ (mit $s(0) = 0$).
+
+      **2. Zeit für $[[o.D]]$ km:** $[[o.v0]] t - \frac{[[o.k]]}{3} t^3 = [[o.D]]$ ist eine Gleichung 3. Grades – mit Technologie lösen und die Lösung im Intervall $[0;\ 2]$ nehmen. Kontrolle: Bei konstant $[[o.v0]]$ km/h wären es $\frac{[[o.D]]}{[[o.v0]]} \approx [[num(o.D / o.v0, 3)]]$ h – wegen der abnehmenden Geschwindigkeit dauert es etwas länger.
+
+      **3. Beschleunigung:** $v'([[o.t1]]) = -2 \cdot [[o.k]] \cdot [[o.t1]] = [[num(-2 * val(o.k) * val(o.t1), 2)]]$ km/h² (negativ: Bettina wird langsamer).
+
+      **Mit GeoGebra:** `v(t) = -[[dot(val(o.k))]] t^2 + [[o.v0]]`, `NLöse(Integral(v, 0, x) = [[o.D]], x = 1)` und `v'([[dot(val(o.t1))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Geschwindigkeit $v([[o.t1]])$ statt der Ableitung angeben; die Einheit km/h statt km/h² verwenden; $\frac{[[o.D]]}{[[o.v0]]}$ als Zeit nehmen.

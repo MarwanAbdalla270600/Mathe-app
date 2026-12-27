@@ -1,0 +1,18 @@
+id: srdp-bhs-a-fahrzeit-ereignis-integralgrenzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Wahrscheinlichkeit bei einer stetigen Zufallsvariablen ist ein Integral der Dichtefunktion über das passende Intervall.
+      - |-
+        Übersetzen Sie das Ereignis: $\mu + [[o.d1]] \leq X \leq \mu + [[o.d2]]$.
+      - |-
+        Mit $\mu = [[o.mu]]$: $[[o.mu + o.d1]] \leq X \leq [[o.mu + o.d2]]$.
+    solution: |-
+      **1. Ereignis:** „mindestens $[[o.d1]]$ min länger als $\mu$“ ⇒ $X \geq [[o.mu]] + [[o.d1]] = [[o.mu + o.d1]]$; „höchstens $[[o.d2]]$ min länger“ ⇒ $X \leq [[o.mu]] + [[o.d2]] = [[o.mu + o.d2]]$.
+
+      **2. Integral:** $P(E) = P([[o.mu + o.d1]] \leq X \leq [[o.mu + o.d2]]) = \int_{[[o.mu + o.d1]]}^{[[o.mu + o.d2]]} f(x)\,\mathrm{d}x$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Abweichungen $[[o.d1]]$ und $[[o.d2]]$ direkt als Grenzen nehmen; nach oben unbeschränkt integrieren (das wäre nur „mindestens $[[o.d1]]$ min länger“).

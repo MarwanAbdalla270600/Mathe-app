@@ -1,0 +1,38 @@
+id: srdp-bhs-a-fahrscheine
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die erste Stufe des Baumdiagramms: kontrolliert oder nicht – bezogen auf alle $[[tt]]$ Millionen Fahrgäste.
+      - |-
+        $P(\text{kontrolliert}) = \frac{[[num(k, 1)]]}{[[tt]]}$. Die zweite Stufe bezieht sich nur auf die kontrollierten Fahrgäste.
+      - |-
+        Zweite Stufe: kein gültiger Fahrschein mit $[[num(r, 1)]]\,\% = [[num(r / 100, 3)]]$, gültig mit $1 - [[num(r / 100, 3)]]$.
+    solution: |-
+      **1. Kästchen 1 (kontrolliert):** $\frac{[[num(k, 1)]]}{[[tt]]} \approx [[fix(pk, 5)]]$.
+
+      **2. Kästchen 2 (nicht kontrolliert):** $1 - [[fix(pk, 5)]] \approx [[fix(1 - pk, 5)]]$.
+
+      **3. Kästchen 3 (gültiger Fahrschein):** $1 - [[num(r / 100, 3)]] = [[num(1 - r / 100, 3)]]$.
+
+      **4. Kästchen 4 (kein gültiger Fahrschein):** $[[num(r, 1)]]\,\% = [[num(r / 100, 3)]]$.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:** Den Prozentwert $[[num(r, 1)]]$ statt $[[num(r / 100, 3)]]$ eintragen; ein Pfadprodukt (z. B. $[[fix(pk * r / 100, 6)]]$) in ein Kästchen schreiben.
+  a2:
+    hints:
+      - |-
+        „Kontrolliert und kein gültiger Fahrschein“ ist ein Pfad im Baumdiagramm.
+      - |-
+        Pfadregel: Wahrscheinlichkeiten entlang des Pfades multiplizieren.
+      - |-
+        $P = \frac{[[num(k, 1)]]}{[[tt]]} \cdot [[num(r / 100, 3)]]$.
+    solution: |-
+      **1. Pfad:** kontrolliert ($\approx [[fix(pk, 5)]]$) und dann kein gültiger Fahrschein ($[[num(r / 100, 3)]]$).
+
+      **2. Produkt:** $P = [[fix(pk, 5)]] \cdot [[num(r / 100, 3)]] \approx [[fix(pk * r / 100, 6)]] \approx [[fix(pk * r, 4)]]\,\%$.
+
+      **Ergebnis:** $\approx [[fix(pk * r, 4)]]\,\%$
+
+      **Typische Fehler:** Nur die bedingte Wahrscheinlichkeit $[[num(r, 1)]]\,\%$ angeben – sie gilt nur für kontrollierte Fahrgäste; die Wahrscheinlichkeiten addieren statt multiplizieren.

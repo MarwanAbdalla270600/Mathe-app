@@ -1,0 +1,24 @@
+id: srdp-bhs-a-fahrscheine-vollpreis-ermaessigt
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Angaben – Anzahl und Einnahmen – liefern zwei Gleichungen.
+      - |-
+        Anzahl: $x + y = [[o.N]]$. Einnahmen: $[[o.pv]] \cdot x + [[o.pe]] \cdot y = [[o.E]]$.
+      - |-
+        $y = [[o.N]] - x$ einsetzen: $([[o.pv]] - [[o.pe]]) \cdot x = [[o.E]] - [[o.pe]] \cdot [[o.N]]$.
+    solution: |-
+      **1. Gleichungssystem:**
+      - $x + y = [[o.N]]$
+      - $[[o.pv]] \cdot x + [[o.pe]] \cdot y = [[o.E]]$
+
+      **2. Einsetzen:** $y = [[o.N]] - x$ ⇒ $[[o.pv]] x + [[o.pe]] \cdot ([[o.N]] - x) = [[o.E]]$ ⇒ $[[num(val(o.pv) - val(o.pe), 2)]] \cdot x = [[num(val(o.E) - val(o.pe) * val(o.N), 0)]]$.
+
+      **3. Lösung:** $x = [[num((val(o.E) - val(o.pe) * val(o.N)) / (val(o.pv) - val(o.pe)), 0)]]$, $y = [[num(val(o.N) - (val(o.E) - val(o.pe) * val(o.N)) / (val(o.pv) - val(o.pe)), 0)]]$.
+
+      **Mit GeoGebra:** `Löse({x + y = [[dot(val(o.N))]], [[dot(val(o.pv))]] x + [[dot(val(o.pe))]] y = [[dot(val(o.E))]]}, {x, y})`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Preise den falschen Variablen zuordnen ($[[o.pe]] x + [[o.pv]] y$); Anzahl und Einnahmen auf den rechten Seiten vertauschen.

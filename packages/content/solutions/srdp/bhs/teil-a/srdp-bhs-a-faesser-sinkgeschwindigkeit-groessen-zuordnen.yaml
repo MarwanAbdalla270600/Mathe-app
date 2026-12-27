@@ -1,0 +1,24 @@
+id: srdp-bhs-a-faesser-sinkgeschwindigkeit-groessen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie jede Größe: Eintauchen ist $t = 0$, Beschleunigung ist $v_1'$, Wassertiefe ist die Fläche unter $v_1$.
+      - |-
+        $v_1(0) = [[o.vE]] - [[o.d]]$. $v_1'(t) = [[o.d]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$ ist streng monoton fallend – also bei $t = 0$ am größten.
+      - |-
+        Tiefe: $\int_0^{t} v_1(u)\,\mathrm{d}u = [[o.D]]$ mit Technologie lösen. Mittlere Sinkgeschwindigkeit $= \frac{[[o.D]]\text{ m}}{\text{benötigte Zeit}}$.
+    solution: |-
+      **1. Eintauchen:** $v_1(0) = [[o.vE]] - [[o.d]] \cdot e^0 = [[o.vE - o.d]]$ m/s.
+
+      **2. Größte Beschleunigung:** $a(t) = v_1'(t) = [[o.d]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$ fällt streng monoton, Maximum bei $t = 0$: $a(0) = [[o.d]] \cdot [[o.k]] = [[num(o.d * val(o.k), 2)]]$ m/s².
+
+      **3. Zeit bis $[[o.D]]$ m:** $s(t) = \int_0^t v_1(u)\,\mathrm{d}u = [[o.vE]] t + \frac{[[o.d]]}{[[o.k]]} \cdot (e^{-[[o.k]] t} - 1)$. Die Gleichung $s(t) = [[o.D]]$ wird mit Technologie gelöst.
+
+      **4. Mittlere Sinkgeschwindigkeit:** $\bar{v} = \frac{[[o.D]]}{t_{[[o.D]]}}$ mit der Zeit aus Schritt 3 – sie liegt zwischen $v_1(0)$ und $[[o.vE]]$ m/s.
+
+      **Mit GeoGebra:** `v(t) = [[o.vE]] - [[o.d]] exp(-[[dot(val(o.k))]] t)`, `s(x) = Integral(v, 0, x)`, `T = NLöse(s(x) = [[o.D]], x = 10)`, dann `[[o.D]] / T` und `v'(0)`.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:** Die Grenzgeschwindigkeit $[[o.vE]]$ m/s als Eintauchgeschwindigkeit nehmen; die mittlere Geschwindigkeit als Mittelwert von Anfangs- und Endgeschwindigkeit berechnen.

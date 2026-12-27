@@ -1,0 +1,18 @@
+id: srdp-bhs-a-fahrscheine-kontrolle-ausdruecke
+subtasks:
+  a:
+    hints:
+      - |-
+        $p = [[num(val(o.pq) / 100, 3)]]$ ist die Kontrollwahrscheinlichkeit; ihr Exponent gibt an, wie oft kontrolliert wird.
+      - |-
+        Der erste Ausdruck ist ein einzelner Summand der Binomialverteilung mit $k = 3$.
+      - |-
+        Der zweite Ausdruck ist $1$ minus $P(X = 0) + P(X = 1) + P(X = 2)$ – das Gegenereignis von „höchstens $2$“.
+    solution: |-
+      **1. Erster Ausdruck:** $\binom{[[o.n]]}{3} \cdot [[num(1 - val(o.pq) / 100, 3)]]^{[[o.n - 3]]} \cdot [[num(val(o.pq) / 100, 3)]]^3 = P(X = 3)$: genau $3$ Kontrollen.
+
+      **2. Zweiter Ausdruck:** $1 - P(X = 2) - P(X = 1) - P(X = 0) = 1 - P(X \leq 2) = P(X \geq 3)$: mindestens $3$ Kontrollen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Kontroll- und Nicht-Kontrollwahrscheinlichkeit verwechseln; beim Gegenereignis „mindestens $2$“ oder „höchstens $3$“ wählen.
