@@ -1,0 +1,18 @@
+id: srdp-bhs-a-darts-bulls-eye-ausdruecke-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Summand ist eine Binomialwahrscheinlichkeit; der Exponent von $p$ gibt die Anzahl der Treffer an.
+      - |-
+        Der erste Ausdruck enthält $p^{[[o.n - 1]]}$ und $p^{[[o.n]]}$ – also die Fälle „genau $[[o.n - 1]]$“ und „genau $[[o.n]]$“ Treffer.
+      - |-
+        Der zweite Ausdruck ist $1$ minus den ersten – das Gegenereignis.
+    solution: |-
+      **1. Erster Ausdruck:** $\binom{[[o.n]]}{[[o.n - 1]]} \cdot p^{[[o.n - 1]]} \cdot (1 - p)$ ist $P(X = [[o.n - 1]])$, $p^{[[o.n]]}$ ist $P(X = [[o.n]])$. Die Summe ist $P(X \geq [[o.n - 1]])$: mindestens $[[o.n - 1]]$ Treffer.
+
+      **2. Zweiter Ausdruck:** $1 - P(X = [[o.n - 1]]) - P(X = [[o.n]]) = 1 - P(X \geq [[o.n - 1]]) = P(X \leq [[o.n - 2]])$: höchstens $[[o.n - 2]]$ Treffer.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Beim Gegenereignis „höchstens $[[o.n - 1]]$“ wählen – die Grenze verschiebt sich aber um $1$; „mindestens“ und „höchstens“ verwechseln.

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-diabetes-mindestens-k-betroffene
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Personen werden zufällig und unabhängig ausgewählt, jede hat mit gleicher Wahrscheinlichkeit Diabetes – Binomialverteilung.
+      - |-
+        $X \sim B(n = [[o.n]];\ p = [[num(val(o.p) / 100, 3)]])$. Gesucht ist $P(X \geq [[o.k]])$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der Personen mit Diabetes, $X \sim B([[o.n]];\ [[num(val(o.p) / 100, 3)]])$.
+
+      **2. Gegenereignis:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+
+      **3. Kontrolle:** $P(X = 0) = [[num(1 - val(o.p) / 100, 3)]]^{[[o.n]]} \approx [[num((1 - val(o.p) / 100) ^ o.n, 4)]]$ – davon ausgehend werden die Fälle bis $[[o.k - 1]]$ addiert und von $1$ abgezogen.
+
+      **Mit GeoGebra:** Im Wahrscheinlichkeitsrechner „Binomial“ mit $n = [[o.n]]$, $p = [[dot(val(o.p) / 100)]]$ das rechtsseitige Intervall $P([[o.k]] \leq X)$ einstellen – oder `1 - Binomial([[o.n]], [[dot(val(o.p) / 100)]], [[o.k - 1]], true)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k]])$ rechnen (dann fehlt der Fall $X = [[o.k]]$); den Prozentsatz $[[o.p]]$ direkt als $p$ verwenden.

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-dammhoehe-messlatte-hoehenwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Gleichungen, zwei Unbekannte ($h$ und $e$): Lösen Sie eine nach $e$ auf und setzen Sie in die andere ein.
+      - |-
+        Aus $\tan(\beta) = \frac{h}{e}$ folgt $e = \frac{h}{\tan(\beta)}$. Einsetzen: $\tan(\alpha) \cdot \frac{h}{\tan(\beta)} = h + [[o.L]]$.
+      - |-
+        $h \cdot \left(\frac{\tan(\alpha)}{\tan(\beta)} - 1\right) = [[o.L]]$ ⇒ $h = \frac{[[o.L]] \cdot \tan(\beta)}{\tan(\alpha) - \tan(\beta)}$.
+    solution: |-
+      **1. Nach $e$ auflösen:** $\tan([[o.be]]°) = \frac{h}{e}$ ⇒ $e = \frac{h}{\tan([[o.be]]°)}$.
+
+      **2. Einsetzen:** $\tan([[o.al]]°) = \frac{h + [[o.L]]}{e} = \frac{(h + [[o.L]]) \cdot \tan([[o.be]]°)}{h}$ ⇒ $h \cdot \tan([[o.al]]°) = (h + [[o.L]]) \cdot \tan([[o.be]]°)$.
+
+      **3. Nach $h$ auflösen:** $h \cdot (\tan([[o.al]]°) - \tan([[o.be]]°)) = [[o.L]] \cdot \tan([[o.be]]°)$ ⇒ $h = \frac{[[o.L]] \cdot \tan([[o.be]]°)}{\tan([[o.al]]°) - \tan([[o.be]]°)} \approx \frac{[[num(val(o.L) * tand(val(o.be)), 4)]]}{[[num(tand(o.al) - tand(val(o.be)), 4)]]} \approx [[num(val(o.L) * tand(val(o.be)) / (tand(o.al) - tand(val(o.be))), 2)]]$ m.
+
+      **Mit GeoGebra:** `Löse({tand([[o.al]]) = (h + [[dot(val(o.L))]]) / e, tand([[dot(val(o.be))]]) = h / e}, {h, e})` (Gradmaß einstellen).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $e = h \cdot \tan(\beta)$ (falsch umgeformt); $\alpha$ und $\beta$ vertauschen; den Taschenrechner im Bogenmaß lassen.

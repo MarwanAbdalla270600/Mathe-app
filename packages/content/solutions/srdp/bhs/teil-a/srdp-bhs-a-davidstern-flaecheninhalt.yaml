@@ -1,0 +1,22 @@
+id: srdp-bhs-a-davidstern-flaecheninhalt
+subtasks:
+  a:
+    hints:
+      - |-
+        Zerlegen Sie den Stern in lauter gleich große kleine gleichseitige Dreiecke.
+      - |-
+        Das Sechseck in der Mitte besteht aus $6$ kleinen Dreiecken mit Seitenlänge $\frac{a}{3}$, dazu kommen die $6$ Zacken – insgesamt $12$ kleine Dreiecke.
+      - |-
+        Gleichseitiges Dreieck: $A = \frac{\sqrt{3}}{4} \cdot s^2$ mit $s = \frac{[[o.a]]}{3}$.
+    solution: |-
+      **1. Zerlegung:** Sechseck ($6$ kleine Dreiecke) plus $6$ Zacken: $12$ gleichseitige Dreiecke mit Seitenlänge $s = \frac{a}{3}$.
+
+      **2. Ein kleines Dreieck:** $s = \frac{[[o.a]]}{3} \approx [[num(val(o.a) / 3, 3)]]$ cm, $A_\Delta = \frac{\sqrt{3}}{4} \cdot s^2 \approx [[num(sqrt(3) / 4 * (val(o.a) / 3) ^ 2, 3)]]$ cm².
+
+      **3. Stern:** $A = 12 \cdot A_\Delta = \frac{\sqrt{3}}{3} \cdot a^2 = \frac{\sqrt{3}}{3} \cdot [[o.a]]^2 \approx [[num(sqrt(3) / 3 * val(o.a) ^ 2, 2)]]$ cm².
+
+      **Mit GeoGebra:** `12 * sqrt(3) / 4 * ([[dot(val(o.a))]] / 3)^2` – oder den Stern mit `Vieleck` zeichnen und `Fläche` verwenden.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Beide großen Dreiecke einfach addieren (das Sechseck wird dann doppelt gezählt); nur $6$ statt $12$ kleine Dreiecke zählen.

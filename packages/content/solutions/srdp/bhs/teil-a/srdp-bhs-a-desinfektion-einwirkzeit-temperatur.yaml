@@ -1,0 +1,22 @@
+id: srdp-bhs-a-desinfektion-einwirkzeit-temperatur
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei $f(x) = c \cdot a^x$ ergibt der Quotient zweier Funktionswerte eine Potenz von $a$ – $c$ fällt weg.
+      - |-
+        $\frac{f(80)}{f(70)} = a^{10} = \frac{[[o.t80]]}{[[o.t70]]}$. Für $f(90)$ gilt $f(90) = f(80) \cdot a^{10}$.
+      - |-
+        Für die Temperatur: $[[o.mins]]$ min $= [[o.mins * 60]]$ s; $f(x) = [[o.mins * 60]]$ mit dem Logarithmus lösen.
+    solution: |-
+      **1. Parameter $a$:** $a^{10} = \frac{[[o.t80]]}{[[o.t70]]} = [[num(o.t80 / o.t70, 4)]]$ ⇒ $a = \sqrt[10]{[[num(o.t80 / o.t70, 4)]]} \approx [[num((o.t80 / o.t70) ^ 0.1, 4)]]$.
+
+      **2. $f(90)$:** $f(90) = f(80) \cdot a^{10} = [[o.t80]] \cdot [[num(o.t80 / o.t70, 4)]] = [[num(o.t80 ^ 2 / o.t70, 1)]]$ s.
+
+      **3. Temperatur:** $f(x) = f(70) \cdot a^{x - 70} = [[o.mins * 60]]$ ⇒ $x - 70 = \frac{\ln\left(\frac{[[o.mins * 60]]}{[[o.t70]]}\right)}{\ln(a)}$ ⇒ $x \approx 70 + [[num(ln(o.mins * 60 / o.t70) / ln((o.t80 / o.t70) ^ 0.1), 2)]] \approx [[num(70 + ln(o.mins * 60 / o.t70) / ln((o.t80 / o.t70) ^ 0.1), 1)]]$ °C.
+
+      **Mit GeoGebra:** `Löse({c a^70 = [[o.t70]], c a^80 = [[o.t80]]}, {a, c})`, dann `f(x) = c a^x`, `f(90)` und `Löse(f(x) = [[o.mins * 60]], x)`.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C
+
+      **Typische Fehler:** Den Tabellenwert $f(90) = [[o.t90]]$ übernehmen – das Modell geht aber nur durch die Werte bei 70 °C und 80 °C; die Minuten nicht in Sekunden umrechnen.

@@ -1,0 +1,20 @@
+id: srdp-bhs-a-deepfakes-mindestens-haelfte
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Einstufungen sind unabhängig mit gleicher Erfolgswahrscheinlichkeit – welche Verteilung passt?
+      - |-
+        $X$ … Anzahl der richtig eingestuften Fotos, $X \sim B(n = [[o.n]];\ p = [[num(val(o.pp) / 100, 2)]])$. „Mindestens die Hälfte“ heißt $X \geq [[o.k]]$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$.
+
+      **2. Ereignis:** Die Hälfte von $[[o.n]]$ ist $[[o.k]]$, also $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+
+      **Mit GeoGebra:** Im Wahrscheinlichkeitsrechner „Binomial“ mit $n = [[o.n]]$, $p = [[dot(val(o.pp) / 100)]]$ das Intervall $P([[o.k]] \leq X)$ wählen – oder `1 - Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k - 1]], true)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X > [[o.k]])$ berechnen (der Fall $X = [[o.k]]$ fehlt) oder nur $P(X = [[o.k]])$; $p = [[o.pp]]$ statt $[[num(val(o.pp) / 100, 2)]]$ eingeben.

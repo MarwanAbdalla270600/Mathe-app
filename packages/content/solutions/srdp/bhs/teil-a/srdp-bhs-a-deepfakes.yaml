@@ -1,0 +1,34 @@
+id: srdp-bhs-a-deepfakes
+subtasks:
+  b1:
+    hints:
+      - |-
+        Im Baumdiagramm stehen auf der ersten Stufe die Anteile der Fotoarten, auf der zweiten die bedingten Wahrscheinlichkeiten fürs richtige Einstufen.
+      - |-
+        Erste Stufe: $P(\text{real}) = \frac{[[re]]}{[[re + ki]]}$, $P(\text{KI}) = \frac{[[ki]]}{[[re + ki]]}$.
+      - |-
+        Zweite Stufe: richtig mit $[[num(q, 2)]]$, falsch mit $1 - [[num(q, 2)]] = [[num(1 - q, 2)]]$ – unabhängig von der Fotoart.
+    solution: |-
+      **1. Erste Stufe:** Kästchen 1: $\frac{[[re]]}{[[re + ki]]} = [[frac(re, re + ki)]]$; Kästchen 2: $\frac{[[ki]]}{[[re + ki]]} = [[frac(ki, re + ki)]]$ (zusammen $1$).
+
+      **2. Zweite Stufe:** Kästchen 3 (richtig eingestuft): $[[num(q, 2)]]$; Kästchen 4 (falsch eingestuft): $[[num(1 - q, 2)]]$ (Gegenwahrscheinlichkeit).
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:** Das Verhältnis $\frac{[[re]]}{[[ki]]}$ statt des Anteils an allen Fotos nehmen; ein Pfadprodukt (z. B. $\frac{[[re]]}{[[re + ki]]} \cdot [[num(q, 2)]]$) in ein Kästchen schreiben.
+  c1:
+    hints:
+      - |-
+        Die beiden Einstufungen sind unabhängig – die Wahrscheinlichkeiten werden multipliziert.
+      - |-
+        Reales Video: richtig $[[num(r, 3)]]$, falsch $[[num(1 - r, 3)]]$. Deepfake: richtig $[[num(d, 3)]]$, falsch $[[num(1 - d, 3)]]$.
+      - |-
+        „Als real eingestuft“ heißt beim realen Video richtig, beim Deepfake-Video aber falsch.
+    solution: |-
+      **1. Beide richtig:** $P = [[num(r, 3)]] \cdot [[num(d, 3)]] \approx [[num(r * d, 4)]]$.
+
+      **2. Beide als real:** reales Video richtig ($[[num(r, 3)]]$), Deepfake-Video falsch ($[[num(1 - d, 3)]]$): $P = [[num(r, 3)]] \cdot [[num(1 - d, 3)]] \approx [[num(r * (1 - d), 4)]]$.
+
+      **Ergebnis:** 1 – A, 2 – C
+
+      **Typische Fehler:** Bei „beide als real“ $[[num(r, 3)]] \cdot [[num(d, 3)]]$ nehmen (das wäre „beide richtig“); die Gegenwahrscheinlichkeiten beim falschen Video vertauschen.

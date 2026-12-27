@@ -1,0 +1,22 @@
+id: srdp-bhs-a-dachziegel-breite-zwischen
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesucht ist die Fläche unter der Glockenkurve zwischen $[[o.a]]$ und $[[o.b]]$.
+      - |-
+        $P([[o.a]] \leq X \leq [[o.b]]) = P(X \leq [[o.b]]) - P(X < [[o.a]])$ für $X \sim N([[o.mu]];\ [[o.s]])$.
+      - |-
+        Standardisiert: $z_1 = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 2)]]$, $z_2 = \frac{[[o.b]] - [[o.mu]]}{[[o.s]]} \approx [[num((val(o.b) - val(o.mu)) / val(o.s), 2)]]$.
+    solution: |-
+      **1. Modell:** $X$ … Breite eines Dachziegels in mm, $X \sim N(\mu = [[o.mu]];\ \sigma = [[o.s]])$.
+
+      **2. Ansatz:** $P([[o.a]] \leq X \leq [[o.b]]) = F([[o.b]]) - F([[o.a]])$.
+
+      **3. Standardisieren (Kontrolle):** $z_1 \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 2)]]$, $z_2 \approx [[num((val(o.b) - val(o.mu)) / val(o.s), 2)]]$, also $P = \Phi(z_2) - \Phi(z_1)$.
+
+      **Mit GeoGebra:** Im Wahrscheinlichkeitsrechner „Normal“ mit $\mu = [[o.mu]]$, $\sigma = [[o.s]]$ das beidseitige Intervall $[[o.a]] \leq X \leq [[o.b]]$ eintragen – oder `Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(val(o.b))]]) - Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(val(o.a))]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur $P(X \leq [[o.b]])$ berechnen und den linken Teil nicht abziehen; die Gegenwahrscheinlichkeit (außerhalb des Intervalls) angeben.
