@@ -1,0 +1,25 @@
+id: srdp-bhs-a-niederschlag-hochpunkt-wendepunkte
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Dichtefunktion der Normalverteilung ist eine symmetrische Glockenkurve. Wo liegt ihr höchster Punkt?
+      - |-
+        Der Hochpunkt liegt beim Erwartungswert $\mu$, die beiden Wendepunkte liegen jeweils eine Standardabweichung links und rechts davon.
+      - |-
+        Wendestellen: $\mu - \sigma$ und $\mu + \sigma$. Gefragt ist der [[s.w]] Wendepunkt.
+    solution: |-
+      **1. Hochpunkt:** Die Glockenkurve ist symmetrisch zu $x = \mu$ und hat dort ihr Maximum: Hochstelle $x = [[mu]]$.
+
+      **2. Wendepunkte:** Die Dichtefunktion wechselt eine Standardabweichung vom Erwartungswert entfernt ihr Krümmungsverhalten:
+      $$x_{W,\text{links}} = [[mu]] - [[sg]] = [[mu - sg]], \qquad x_{W,\text{rechts}} = [[mu]] + [[sg]] = [[mu + sg]]$$
+
+      Der [[s.w]] Wendepunkt liegt also bei $x = [[mu + s.f * sg]]$.
+
+      **Mit GeoGebra:** `f(x) = Normal([[mu]], [[sg]], x, false)`, dann `Extremum(f)` und `Wendepunkt(f)` zur Kontrolle.
+
+      **Ergebnis:** (1) $[[mu]]$, (2) $[[mu + s.f * sg]]$
+
+      **Typische Fehler:**
+      - Die Wendestelle bei $\mu \pm 2\sigma$ vermuten.
+      - Die Standardabweichung $\sigma = [[sg]]$ selbst als Stelle des Hochpunkts angeben.

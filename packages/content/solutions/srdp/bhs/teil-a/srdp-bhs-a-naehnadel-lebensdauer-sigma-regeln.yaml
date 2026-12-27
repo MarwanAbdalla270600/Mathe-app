@@ -1,0 +1,28 @@
+id: srdp-bhs-a-naehnadel-lebensdauer-sigma-regeln
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie viele Standardabweichungen $\sigma = [[o.s]]$ liegen die Grenzen der Ereignisse vom Erwartungswert $\mu = [[o.mu]]$ entfernt?
+      - |-
+        Schreiben Sie jede Grenze als $\mu + k \cdot \sigma$. Dann gilt $P(X \le \mu + k\sigma) = \Phi(k)$ mit $\Phi(1) \approx 0{,}841$, $\Phi(2) \approx 0{,}977$, $\Phi(0) = 0{,}5$.
+      - |-
+        Für Intervalle: $P(\mu + k_1\sigma \le X \le \mu + k_2\sigma) = \Phi(k_2) - \Phi(k_1)$; „mindestens" ergibt $1 - \Phi(k)$; außerdem $\Phi(-k) = 1 - \Phi(k)$.
+    solution: |-
+      **1. Standardisieren:** Für jede Grenze $x$ berechnet man $z = \frac{x - [[o.mu]]}{[[o.s]]}$. Bei dieser Aufgabe sind alle Grenzen ganzzahlige Vielfache von $\sigma$ vom Erwartungswert entfernt ($z \in \{-2, -1, 0, 1, 2\}$).
+
+      **2. Wichtige Werte:**
+      - $P(\mu - \sigma \le X \le \mu + \sigma) \approx 0{,}683$, $P(\mu - 2\sigma \le X \le \mu + 2\sigma) \approx 0{,}954$
+      - $P(\mu \le X \le \mu + \sigma) \approx 0{,}341$, $P(\mu \le X \le \mu + 2\sigma) \approx 0{,}477$
+      - $P(X \le \mu + \sigma) \approx 0{,}841$, $P(X \ge \mu + \sigma) \approx 0{,}159$, $P(X \ge \mu + 2\sigma) \approx 0{,}023$
+      - $P(\mu - 2\sigma \le X \le \mu + \sigma) \approx 0{,}819$
+
+      **3. Zuordnen:** Für die beiden Ereignisse die $z$-Werte bestimmen und mit der passenden Fläche vergleichen.
+
+      **Mit GeoGebra:** z. B. `Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], b) - Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], a)` für $P(a \le X \le b)$ (mit den Grenzen aus dem Ereignis).
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]
+
+      **Typische Fehler:**
+      - Bei „mindestens" bzw. „höchstens" die falsche Seite der Glockenkurve nehmen.
+      - Bei einseitigen Intervallen ab $\mu$ die Fläche nicht halbieren ($0{,}341$ statt $0{,}683$).

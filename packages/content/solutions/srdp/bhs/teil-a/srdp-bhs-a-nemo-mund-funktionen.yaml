@@ -1,0 +1,26 @@
+id: srdp-bhs-a-nemo-mund-funktionen
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Tiefpunkt ist der Scheitelpunkt. Welche Form der Funktionsgleichung einer quadratischen Funktion verwendet ihn direkt?
+      - |-
+        Scheitelpunktform: $y = a \cdot (x - [[o.u]])^2 + ([[o.v]])$. Es fehlt nur noch $a$.
+      - |-
+        Setzen Sie den Schnittpunkt mit der senkrechten Achse $(0 \mid [[o.y0]])$ bzw. $(0 \mid [[o.y1]])$ ein und lösen Sie nach $a$ auf.
+    solution: |-
+      **1. Ansatz (Scheitelpunktform):** $y = a \cdot (x - [[o.u]])^2 + ([[o.v]])$
+
+      **2. $m_o$:** Punkt $(0 \mid [[o.y0]])$ einsetzen:
+      $$[[o.y0]] = a \cdot [[o.u]]^2 + ([[o.v]]) \ \Rightarrow\ a = \frac{[[o.y0]] - ([[o.v]])}{[[o.u]]^2} \approx [[num((val(o.y0) - val(o.v)) / val(o.u)^2, 3)]]$$
+
+      **3. $m_u$:** Punkt $(0 \mid [[o.y1]])$ einsetzen:
+      $$a = \frac{[[o.y1]] - ([[o.v]])}{[[o.u]]^2} \approx [[num((val(o.y1) - val(o.v)) / val(o.u)^2, 3)]]$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.y0))]] = a (0 - [[dot(val(o.u))]])^2 + ([[dot(val(o.v))]]), a)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Vorzeichenfehler in der Klammer: Der Scheitel bei $x = [[o.u]]$ ergibt $(x - [[o.u]])$, nicht $(x + [[o.u]])$.
+      - Beim Auflösen nicht durch $[[o.u]]^2$, sondern nur durch $[[o.u]]$ dividieren.

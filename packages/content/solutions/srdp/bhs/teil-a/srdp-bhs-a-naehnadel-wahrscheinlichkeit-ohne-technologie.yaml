@@ -1,0 +1,24 @@
+id: srdp-bhs-a-naehnadel-wahrscheinlichkeit-ohne-technologie
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie, wie viele Standardabweichungen ($\sigma = [[o.s]]$) die Grenzen des Ereignisses von $\mu = [[o.mu]]$ entfernt sind.
+      - |-
+        Standardisieren: $z = \frac{x - \mu}{\sigma}$. Verwenden Sie $\Phi(0) = 0{,}5$, $\Phi(1) \approx 0{,}841$, $\Phi(2) \approx 0{,}977$ und $\Phi(-z) = 1 - \Phi(z)$.
+      - |-
+        Eine Skizze der Glockenkurve hilft: Liegt die gesuchte Fläche links, rechts oder zwischen zwei Grenzen?
+    solution: |-
+      **1. Ereignis übersetzen:** Die Grenze(n) des Ereignisses als $\mu + k \cdot \sigma$ mit $\mu = [[o.mu]]$, $\sigma = [[o.s]]$ schreiben, z. B. $[[o.mu]] + [[o.s]] = \mu + \sigma$.
+
+      **2. Fläche bestimmen** (ohne Technologie, mit den $\sigma$-Regeln):
+      - $P(X \le \mu + \sigma) = \Phi(1) \approx 0{,}841$, $P(X \le \mu - \sigma) = 1 - \Phi(1) \approx 0{,}159$
+      - $P(X \le \mu + 2\sigma) \approx 0{,}977$, $P(X \le \mu - 2\sigma) \approx 0{,}023$
+      - $P(\mu \le X \le \mu + \sigma) = \Phi(1) - 0{,}5 \approx 0{,}341$
+      - $P(\mu - \sigma \le X \le \mu + \sigma) \approx 0{,}683$, $P(\mu - 2\sigma \le X \le \mu + \sigma) \approx 0{,}819$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - „Höchstens" und „mindestens" vertauschen (Gegenwahrscheinlichkeit).
+      - Für das Intervall von $\mu$ bis $\mu + \sigma$ den Wert $0{,}683$ statt der Hälfte nehmen.

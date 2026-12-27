@@ -1,0 +1,26 @@
+id: srdp-bhs-a-navigation-weghaelften-mittlere-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie, wie lange jede Weghälfte dauert. Der Knickpunkt des Weg-Zeit-Graphen liegt am Ende der ersten Hälfte.
+      - |-
+        $t_1 = \frac{[[num(o.L / 2, 0)]]}{[[o.v1]]}$ h, $t_2 = \frac{[[num(o.L / 2, 0)]]}{[[o.v2]]}$ h. Mittlere Geschwindigkeit $= \frac{\text{Gesamtweg}}{\text{Gesamtzeit}}$.
+      - |-
+        $\bar v = \frac{[[o.L]]}{t_1 + t_2}$ – nicht das arithmetische Mittel von $[[o.v1]]$ und $[[o.v2]]$.
+    solution: |-
+      **1. Zeit für die erste Hälfte:** $t_1 = \frac{[[num(o.L / 2, 0)]]}{[[o.v1]]} \approx [[num(o.L / 2 / o.v1, 2)]]$ h, also Knickpunkt $([[num(o.L / 2 / o.v1, 2)]] \mid [[num(o.L / 2, 0)]])$.
+
+      **2. Zeit für die zweite Hälfte:** $t_2 = \frac{[[num(o.L / 2, 0)]]}{[[o.v2]]} \approx [[num(o.L / 2 / o.v2, 2)]]$ h
+
+      **3. Mittlere Geschwindigkeit:**
+      $$\bar v = \frac{[[o.L]]}{[[num(o.L / 2 / o.v1, 2)]] + [[num(o.L / 2 / o.v2, 2)]]} \approx [[num(2 * o.v1 * o.v2 / (o.v1 + o.v2), 1)]] \text{ km/h}$$
+      (allgemein das harmonische Mittel $\frac{2 v_1 v_2}{v_1 + v_2}$).
+
+      Die Behauptung $[[o.avg]]$ km/h ist falsch: Mit der langsameren Geschwindigkeit ist man *länger* unterwegs, deshalb zählt sie stärker.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel $\frac{[[o.v1]] + [[o.v2]]}{2} = [[o.avg]]$ km/h nehmen.
+      - Die Gesamtzeit für den Knickpunkt verwenden oder mit $[[o.v2]]$ statt $[[o.v1]]$ rechnen.

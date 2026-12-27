@@ -1,0 +1,26 @@
+id: srdp-bhs-a-nennfuellmenge-unterschreitung
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Füllmenge entspricht einer Unterschreitung um $[[num(o.pc, 1)]]\,\%$? Gesucht ist die Wahrscheinlichkeit, dass $X$ unter diesem Wert liegt.
+      - |-
+        $[[o.mu]] \cdot (1 - [[num(o.pc / 100, 3)]]) = [[o.cm]]$ g. Gesucht: $P(X < [[o.cm]])$.
+      - |-
+        Standardisieren: $z = \frac{[[o.cm]] - [[o.mu]]}{[[num(val(o.sg), 1)]]}$ – dann $\Phi(z)$.
+    solution: |-
+      **1. Grenze:** $[[num(o.pc, 1)]]\,\%$ von $[[o.mu]]$ g sind $[[num(o.mu * o.pc / 100, 1)]]$ g, also $[[o.mu]] - [[num(o.mu * o.pc / 100, 1)]] = [[o.cm]]$ g.
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.cm]] - [[o.mu]]}{[[num(val(o.sg), 1)]]} = [[num((val(o.cm) - o.mu) / val(o.sg), 2)]]$$
+
+      **3. Wahrscheinlichkeit:** $P(X < [[o.cm]]) = \Phi([[num((val(o.cm) - o.mu) / val(o.sg), 2)]]) \approx [[o.a_]]$
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(val(o.sg))]], [[dot(val(o.cm))]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X > [[o.cm]])$ statt $P(X < [[o.cm]])$ berechnen (Gegenwahrscheinlichkeit).
+      - Eine beidseitige Abweichung berechnen – gefragt ist nur das Unterschreiten.
+      - $[[num(o.pc, 1)]]$ g statt $[[num(o.pc, 1)]]\,\%$ abziehen.

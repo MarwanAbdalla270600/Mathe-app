@@ -1,0 +1,23 @@
+id: srdp-bhs-a-netzwerk-image-uebertragungsdauer
+subtasks:
+  a:
+    hints:
+      - |-
+        Datenmenge in Byte, Rate in Bit – bringen Sie beides auf dieselbe Einheit.
+      - |-
+        $[[o.mb]]$ Mbit/s $= \frac{[[o.mb]]}{8}$ MByte/s $= [[o.rate]]$ MByte/s; $[[o.gb]]$ GByte $= [[o.gb * 1000]]$ MByte.
+      - |-
+        Zeit $= \frac{\text{Datenmenge}}{\text{Rate}}$ in Sekunden, dann durch $60$ für Minuten.
+    solution: |-
+      **1. Rate umrechnen:** $\frac{[[o.mb]] \text{ Mbit/s}}{8} = [[o.rate]]$ MByte/s
+
+      **2. Datenmenge:** $[[o.gb]]$ GByte $= [[num(o.gb * 1000, 0)]]$ MByte
+
+      **3. Dauer:**
+      $$t = \frac{[[num(o.gb * 1000, 0)]]}{[[o.rate]]} = [[num(o.gb * 1000 / val(o.rate), 0)]] \text{ s} = \frac{[[num(o.gb * 1000 / val(o.rate), 0)]]}{60} \approx [[num(o.gb * 1000 / val(o.rate) / 60, 1)]] \text{ min}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Umrechnung Bit → Byte vergessen (Ergebnis um den Faktor $8$ zu klein) oder in die falsche Richtung ausführen (Ergebnis um den Faktor $8$ zu groß).
+      - Sekunden mit Minuten verwechseln.

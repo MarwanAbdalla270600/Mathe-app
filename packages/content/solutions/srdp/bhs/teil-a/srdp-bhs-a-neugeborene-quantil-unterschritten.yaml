@@ -1,0 +1,25 @@
+id: srdp-bhs-a-neugeborene-quantil-unterschritten
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesucht ist ein Wert $x$, sodass $P(X < x) = [[num(val(o.q), 1)]]\,\%$. Liegt $x$ links oder rechts von $\mu$?
+      - |-
+        Bestimmen Sie das Quantil der Standardnormalverteilung: $\Phi(z) = [[num(val(o.q) / 100, 3)]]$ ergibt $z \approx [[o.z]]$.
+      - |-
+        Zurückrechnen: $x = \mu + z \cdot \sigma$.
+    solution: |-
+      **1. Ansatz:** $P(X < x) = [[num(val(o.q) / 100, 3)]]$. Da weniger als die Hälfte unterschreitet, liegt $x$ links von $\mu = [[o.mu]]$ g.
+
+      **2. Quantil:** $\Phi(z) = [[num(val(o.q) / 100, 3)]] \ \Rightarrow\ z \approx [[o.z]]$
+
+      **3. Zurückrechnen:**
+      $$x = [[o.mu]] + ([[o.z]]) \cdot [[o.sg]] \approx [[o.a_]] \text{ g}$$
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.sg]], [[dot(val(o.q) / 100)]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $1 - [[num(val(o.q) / 100, 3)]]$ verwenden – das ergibt den Wert rechts von $\mu$ ([[o.B]]).
+      - $z$ und $\sigma$ addieren statt multiplizieren.
