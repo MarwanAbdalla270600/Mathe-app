@@ -1,0 +1,56 @@
+id: am-bhs-b-deiche-trapez-querschnitt-boeschungswinkel-mengen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Trapezfläche: $A = \frac{(b + k) \cdot h}{2}$ mit den parallelen Seiten $b$ (unten) und $k$ (Krone).
+      - |-
+        $[[o.A]] = \frac{(b + [[o.k]]) \cdot [[o.h]]}{2}$.
+      - |-
+        $b = \frac{2 A}{h} - k$.
+    solution: |-
+      **1. Ansatz:** $[[o.A]] = \frac{(b + [[o.k]]) \cdot [[o.h]]}{2}$
+
+      **2. Umformen:** $b + [[o.k]] = \frac{2 \cdot [[o.A]]}{[[o.h]]} = [[num(2 * o.A / o.h, 2)]] \Rightarrow b = [[num(2 * o.A / o.h - o.k, 2)]]$ m
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ vergessen.
+      - Die Kronenbreite nicht abziehen.
+  a2:
+    hints:
+      - |-
+        Die Außenböschung ist die Hypotenuse eines rechtwinkeligen Dreiecks mit der Höhe $h$ als Gegenkathete zu $\alpha$.
+      - |-
+        $\sin(\alpha) = \frac{[[o.h]]}{[[num(val(o.L))]]}$.
+      - |-
+        $\alpha = \arcsin\left(\frac{[[o.h]]}{[[num(val(o.L))]]}\right)$.
+    solution: |-
+      **1. Sinus:** $\sin(\alpha) = \frac{[[o.h]]}{[[num(val(o.L))]]} \approx [[num(o.h / val(o.L), 4)]]$
+
+      **2. Winkel:** $\alpha \approx [[num(asind(o.h / val(o.L)), 2)]]°$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\tan$ statt $\sin$ verwenden (die Böschungslänge ist die Hypotenuse).
+      - Den Winkel zur Senkrechten angeben.
+  b:
+    hints:
+      - |-
+        $\cap$ … Schnittmenge, $\cup$ … Vereinigungsmenge, $\setminus$ … Differenzmenge.
+      - |-
+        [[o.hint]].
+      - |-
+        Übersetzen Sie $[[o.op]]$ in Worte mit „und“, „oder“ bzw. „aber nicht“.
+    solution: |-
+      **1. Symbol:** $[[o.op]]$ – [[o.hint]].
+
+      **2. Übersetzung:** $W$: Abschnitte, die [[o.wv]]; $M$: Abschnitte, die [[o.mv]].
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Schnitt- und Vereinigungsmenge verwechseln („und“ vs. „oder“).
+      - Bei der Differenzmenge die Reihenfolge vertauschen.

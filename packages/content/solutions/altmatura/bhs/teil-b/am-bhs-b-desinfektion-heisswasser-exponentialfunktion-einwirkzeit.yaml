@@ -1,0 +1,45 @@
+id: am-bhs-b-desinfektion-heisswasser-exponentialfunktion-einwirkzeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Punkte bestimmen eine Exponentialfunktion $c \cdot a^x$. Dividieren Sie die beiden Gleichungen.
+      - |-
+        $a^{[[o.dx]]} = \frac{f([[o.x2]])}{f([[o.x1]])}$, also $a = \left(\frac{f([[o.x2]])}{f([[o.x1]])}\right)^{1/[[o.dx]]}$.
+      - |-
+        $c = \frac{f([[o.x1]])}{a^{[[o.x1]]}}$.
+    solution: |-
+      **1. Werte:** [[o.tab]]
+
+      **2. Basis:** $a = \left(\frac{f([[o.x2]])}{f([[o.x1]])}\right)^{\frac{1}{[[o.dx]]}}$ (die Einwirkzeit nimmt ab → $a < 1$)
+
+      **3. Faktor:** $c = \frac{f([[o.x1]])}{a^{[[o.x1]]}}$ – eine sehr große Zahl, weil $a^{[[o.x1]]}$ sehr klein ist.
+
+      **Mit GeoGebra:** `Löse({c a^[[o.x1]] = f1, c a^[[o.x2]] = f2}, {a, c})` mit den Tabellenwerten.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Kehrwert für $a$ nehmen ($a > 1$, steigende Funktion).
+      - $c$ gleich dem ersten Tabellenwert setzen (der gilt bei $x = [[o.x1]]$, nicht bei $x = 0$).
+  a2:
+    hints:
+      - |-
+        Berechnen Sie $f([[o.x3]])$ und vergleichen Sie mit der Tabelle.
+      - |-
+        $[[o.mn]]$ min $= [[o.sec]]$ s; lösen Sie $c \cdot a^x = [[o.sec]]$.
+      - |-
+        $x = \frac{\ln\left(\frac{[[o.sec]]}{c}\right)}{\ln(a)}$.
+    solution: |-
+      **1. Vergleich:** $f([[o.x3]])$ mit dem Tabellenwert vergleichen.
+
+      **2. Einwirkzeit $[[o.mn]]$ min $= [[o.sec]]$ s:**
+      $$c \cdot a^x = [[o.sec]] \Rightarrow x = \frac{\ln\left(\frac{[[o.sec]]}{c}\right)}{\ln(a)}$$
+
+      **Mit GeoGebra:** `f([[o.x3]])` und `Löse(f(x) = [[o.sec]], x)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Minuten nicht in Sekunden umrechnen.
+      - $\ln$ von $a$ falsch behandeln ($\ln a < 0$).

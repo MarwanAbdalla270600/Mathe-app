@@ -1,0 +1,42 @@
+id: am-bhs-b-distelsamen-masse-stichprobe-konfidenzintervall
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittelwert: Summe durch $[[o.n]]$.
+      - |-
+        Stichprobenstandardabweichung: durch $n - 1 = [[o.n - 1]]$ dividieren.
+      - |-
+        $s_{n-1} = \sqrt{\frac{1}{[[o.n - 1]]} \sum (x_i - \bar{x})^2}$.
+    solution: |-
+      **1. Mittelwert:** $\bar{x} = \frac{1}{[[o.n]]} \sum x_i$ mit den Werten [[o.smp]].
+
+      **2. Standardabweichung:** $s_{n-1} = \sqrt{\frac{1}{[[o.n - 1]]} \sum (x_i - \bar{x})^2}$
+
+      **Mit GeoGebra:** `L = {…}` (Dezimalpunkt!), dann `Mittelwert(L)` und `Stichprobenstandardabweichung(L)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Durch $n$ statt durch $n - 1$ dividieren.
+      - Den Median statt des Mittelwerts angeben.
+  a2:
+    hints:
+      - |-
+        Unbekanntes $\sigma$ → $t$-Verteilung mit $n - 1 = [[o.n - 1]]$ Freiheitsgraden.
+      - |-
+        Zweiseitig $[[o.g]]\,\%$: Quantil $t_{[[o.n - 1]];\,[[num(1 - (1 - o.g / 100) / 2, 3)]]}$.
+      - |-
+        $\bar{x} \pm t \cdot \frac{s_{n-1}}{\sqrt{[[o.n]]}}$.
+    solution: |-
+      **1. Quantil:** $t_{[[o.n - 1]];\,[[num(1 - (1 - o.g / 100) / 2, 3)]]}$ (Tabelle oder Technologie)
+
+      **2. Intervall:** $\bar{x} \pm t \cdot \frac{s_{n-1}}{\sqrt{[[o.n]]}}$ mit den Werten aus Teil 1.
+
+      **Mit GeoGebra:** `TMittelwertSchätzer(L, [[dot(o.g / 100)]])` bzw. `InversTVerteilung([[o.n - 1]], [[dot(1 - (1 - o.g / 100) / 2)]])` für das Quantil.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Das $z$-Quantil der Normalverteilung verwenden (Intervall zu schmal).
+      - Durch $n$ statt durch $\sqrt{n}$ dividieren.

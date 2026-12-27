@@ -1,0 +1,78 @@
+id: am-bhs-b-dreieckspannung-effektivwert-fourier-gleichanteil
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jeder Abschnitt ist eine Gerade durch zwei bekannte Punkte.
+      - |-
+        Steigender Teil: durch $(0 \mid [[num(val(o.U1))]])$ und $(\pi \mid [[num(val(o.U2))]])$ → Steigung $\frac{[[num(val(o.U2))]] - [[num(val(o.U1))]]}{\pi}$.
+      - |-
+        Fallender Teil: durch $(\pi \mid [[num(val(o.U2))]])$ und $(2\pi \mid [[num(val(o.U1))]])$; Achsenabschnitt bei $t = 0$ ausrechnen.
+    solution: |-
+      **1. Steigender Teil:** $u(t) = [[num(val(o.U1))]] + \frac{[[num(val(o.U2) - val(o.U1))]]}{\pi} \cdot t$ für $0 \leq t \leq \pi$
+
+      **2. Fallender Teil:** Steigung $-\frac{[[num(val(o.U2) - val(o.U1))]]}{\pi}$; durch $(2\pi \mid [[num(val(o.U1))]])$: $u(t) = [[num(2 * val(o.U2) - val(o.U1))]] - \frac{[[num(val(o.U2) - val(o.U1))]]}{\pi} \cdot t$ für $\pi < t \leq 2\pi$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Steigung ohne Division durch $\pi$ angeben.
+      - Den Achsenabschnitt des fallenden Teils gleich $[[num(val(o.U2))]]$ setzen.
+  a2:
+    hints:
+      - |-
+        Wegen der Symmetrie ist $\int_0^{2\pi} u^2\,\mathrm{d}t = 2 \int_0^{\pi} u^2\,\mathrm{d}t$.
+      - |-
+        $U_{\text{eff}}^2 = \frac{1}{\pi} \int_0^{\pi} \left([[num(val(o.U1))]] + \frac{[[num(val(o.U2) - val(o.U1))]]}{\pi} t\right)^2 \mathrm{d}t$.
+      - |-
+        Für eine lineare Funktion ergibt das $\frac{U_1^2 + U_1 U_2 + U_2^2}{3}$.
+    solution: |-
+      **1. Symmetrie:** $U_{\text{eff}}^2 = \frac{1}{\pi} \int_0^{\pi} u(t)^2\,\mathrm{d}t$
+
+      **2. Integral:** Für die Gerade von $[[num(val(o.U1))]]$ auf $[[num(val(o.U2))]]$ gilt $U_{\text{eff}}^2 = \frac{[[num(val(o.U1))]]^2 + [[num(val(o.U1))]] \cdot [[num(val(o.U2))]] + [[num(val(o.U2))]]^2}{3} = [[num((val(o.U1)^2 + val(o.U1) * val(o.U2) + val(o.U2)^2) / 3, 3)]]$
+
+      **3. Effektivwert:** $U_{\text{eff}} \approx [[num(sqrt((val(o.U1)^2 + val(o.U1) * val(o.U2) + val(o.U2)^2) / 3), 2)]]$ V
+
+      **Mit GeoGebra:** `sqrt(1/pi * Integral(([[num(val(o.U1))]] + [[num(val(o.U2) - val(o.U1))]]/pi t)^2, 0, pi))`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert $\frac{[[num(val(o.U1))]] + [[num(val(o.U2))]]}{2}$ als Effektivwert nehmen.
+      - Die Wurzel vergessen.
+  b1:
+    hints:
+      - |-
+        Ist $u$ (bezüglich $t = 0$ periodisch fortgesetzt) gerade oder ungerade?
+      - |-
+        Der Graph ist symmetrisch zur senkrechten Achse → gerade Funktion; Sinusanteile sind ungerade.
+      - |-
+        Gleichanteil $=$ Mittelwert über eine Periode $= \frac{[[num(val(o.U1))]] + [[num(val(o.U2))]]}{2}$ (Dreieck).
+    solution: |-
+      **1. Symmetrie:** $u(-t) = u(t)$ → gerade Funktion. Eine gerade Funktion enthält keine (ungeraden) Sinusanteile: alle $b_n = 0$.
+
+      **2. Gleichanteil:** Mittelwert über eine Periode $= \frac{[[num(val(o.U1))]] + [[num(val(o.U2))]]}{2} = [[num((val(o.U1) + val(o.U2)) / 2, 1)]]$ V
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mit „Sinus ist gerade“ argumentieren.
+      - Den Maximalwert als Gleichanteil angeben.
+  c1:
+    hints:
+      - |-
+        Gleichanteil $=$ Mittelwert $= \frac{1}{2\pi} \int_0^{2\pi} u(t)\,\mathrm{d}t$.
+      - |-
+        Das Integral ist die Rechteckfläche $\hat{u} \cdot [[o.L]]$.
+      - |-
+        $\frac{\hat{u} \cdot [[o.L]]}{2\pi} = [[num(val(o.G))]]$ nach $\hat{u}$ lösen.
+    solution: |-
+      **1. Mittelwert:** $\frac{1}{2\pi} \cdot \hat{u} \cdot [[o.L]] = [[num(val(o.G))]]$
+
+      **2. Lösen:** $\hat{u} = [[num(val(o.G))]] \cdot \frac{2\pi}{[[o.L]]} = [[num(val(o.uh))]]$ V
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Durch $\pi$ statt $2\pi$ dividieren.
+      - Den Gleichanteil mit $\hat{u}$ gleichsetzen.

@@ -1,0 +1,82 @@
+id: am-bhs-b-dreibein-vektoren-rotation-abkuehlung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $A$ liegt am Boden: $z$-Koordinate $0$. Setzen Sie die $z$-Koordinate der Geradengleichung null.
+      - |-
+        Daraus folgt $t = [[o.t]]$; einsetzen ergibt $A$.
+      - |-
+        Die Kette hängt senkrecht: Nur die $z$-Koordinate von $S$ verringert sich um $[[o.L]]$.
+    solution: |-
+      **1. Parameter:** $z$-Koordinate von $S + t \cdot [[o.u]]$ gleich $0$ → $t = [[o.t]]$
+
+      **2. Standpunkt:** $A = S + ([[o.t]]) \cdot [[o.u]] = [[o.Ap]]$
+
+      **3. Kettenende:** $P = S - [[o.L]] \cdot \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} = [[o.Pp]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Ein positives $t$ verwenden (Punkt oberhalb von $S$).
+      - Die Kette entlang der Geraden $g$ statt senkrecht abtragen.
+  a2:
+    hints:
+      - |-
+        Gesucht ist ein Winkel in einem Dreieck, dessen drei Seiten bekannt sind.
+      - |-
+        Cosinussatz: $\overline{BC}^2 = \overline{SB}^2 + \overline{SC}^2 - 2 \cdot \overline{SB} \cdot \overline{SC} \cdot \cos(\alpha)$.
+      - |-
+        Nach $\cos(\alpha)$ umformen.
+    solution: |-
+      **1. Cosinussatz:** $\overline{BC}^2 = \overline{SB}^2 + \overline{SC}^2 - 2 \cdot \overline{SB} \cdot \overline{SC} \cdot \cos(\alpha)$
+
+      **2. Umformen:** $\alpha = \arccos\left(\frac{\overline{SB}^2 + \overline{SC}^2 - \overline{BC}^2}{2 \cdot \overline{SB} \cdot \overline{SC}}\right)$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Seite gegenüber von $\alpha$ ($\overline{BC}$) mit einer anliegenden Seite verwechseln.
+      - Das Vorzeichen vor dem Produktterm falsch umformen.
+  b1:
+    hints:
+      - |-
+        Rotation um die $y$-Achse: $V = \pi \int_0^{[[o.h]]} x^2\,\mathrm{d}y$.
+      - |-
+        $y = \frac{x^4}{[[o.kk]]} \Rightarrow x^2 = \sqrt{[[o.kk]] y}$.
+      - |-
+        $\int_0^{[[o.h]]} \sqrt{[[o.kk]]} \cdot y^{1/2}\,\mathrm{d}y = \sqrt{[[o.kk]]} \cdot \frac{2}{3} \cdot [[o.h]]^{3/2}$.
+    solution: |-
+      **1. Umkehrung:** $x^2 = \sqrt{[[o.kk]] \cdot y}$
+
+      **2. Volumen:**
+      $$V = \pi \int_0^{[[o.h]]} \sqrt{[[o.kk]]} \cdot \sqrt{y}\,\mathrm{d}y = \pi \cdot \sqrt{[[o.kk]]} \cdot \frac{2}{3} \cdot [[o.h]]^{3/2} \approx [[num(pi * sqrt(o.kk) * 2 / 3 * o.h^1.5, 0)]] \text{ cm}^3$$
+
+      **Mit GeoGebra:** `pi * Integral(sqrt([[o.kk]] y), 0, [[o.h]])` (im CAS mit Variable $y$).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Um die $x$-Achse rotieren lassen.
+      - $x^2 = \sqrt[4]{[[o.kk]] y}$ (falsch umgeformt).
+  c1:
+    hints:
+      - |-
+        $a = T(0) = [[o.T0]]$. $b$ aus $T([[o.t1]]) = [[o.T1]]$.
+      - |-
+        $b = \left(\frac{[[o.T1]]}{[[o.T0]]}\right)^{1/[[o.t1]]}$.
+      - |-
+        $[[o.T0]] \cdot b^t = [[o.Tz]] \Rightarrow t = \frac{\ln\left(\frac{[[o.Tz]]}{[[o.T0]]}\right)}{\ln(b)}$.
+    solution: |-
+      **1. Basis:** $b = \left(\frac{[[o.T1]]}{[[o.T0]]}\right)^{\frac{1}{[[o.t1]]}} \approx [[num((o.T1 / o.T0)^(1 / o.t1), 4)]]$
+
+      **2. Zeitpunkt:**
+      $$t = \frac{\ln\left(\frac{[[o.Tz]]}{[[o.T0]]}\right)}{\ln([[num((o.T1 / o.T0)^(1 / o.t1), 4)]])} \approx [[num(ln(o.Tz / o.T0) / ln((o.T1 / o.T0)^(1 / o.t1)), 1)]] \text{ min}$$
+
+      **Mit GeoGebra:** `T(t) = [[o.T0]] ([[o.T1]]/[[o.T0]])^(t/[[o.t1]])`, dann `Löse(T(t) = [[o.Tz]], t)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Lineare Abnahme annehmen.
+      - Den Kehrwert $\frac{[[o.T0]]}{[[o.T1]]}$ verwenden.
