@@ -1,0 +1,24 @@
+id: srdp-bhs-a-psi-test-summen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der Treffer, $X \sim B([[o.n]];\ 0{,}5)$. Jeder Summand $\binom{[[o.n]]}{k} \cdot 0{,}5^k \cdot 0{,}5^{[[o.n]] - k}$ ist $P(X = k)$.
+      - |-
+        Die Summe läuft genau über die Trefferanzahlen, die zum Ereignis gehören. Welche Werte von $k$ gehören zu „mindestens $[[o.k]]$", welche zu „höchstens $[[o.j]]$"?
+      - |-
+        „Mindestens $[[o.k]]$": $k = [[o.k]], \ldots, [[o.n]]$. „Höchstens $[[o.j]]$": $k = 0, \ldots, [[o.j]]$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ 0{,}5)$, $P(X = k) = \binom{[[o.n]]}{k} \cdot 0{,}5^k \cdot 0{,}5^{[[o.n]] - k}$
+
+      **2. „Mindestens $[[o.k]]$ Treffer":** $P(X \ge [[o.k]]) = \sum_{k=[[o.k]]}^{[[o.n]]} P(X = k)$ – untere Grenze $[[o.k]]$, obere Grenze $[[o.n]]$.
+
+      **3. „Höchstens $[[o.j]]$ Treffer":** $P(X \le [[o.j]]) = \sum_{k=0}^{[[o.j]]} P(X = k)$ – von $0$ bis $[[o.j]]$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 0.5, [[o.k - 1]], true)` bzw. `Binomial([[o.n]], 0.5, [[o.j]], true)` zur Kontrolle der Zahlenwerte.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]
+
+      **Typische Fehler:**
+      - Die Summengrenzen von „mindestens" und „höchstens" vertauschen.
+      - Bei „mindestens $[[o.k]]$" von $0$ bis $[[o.k]]$ summieren.

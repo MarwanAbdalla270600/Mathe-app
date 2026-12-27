@@ -1,0 +1,27 @@
+id: srdp-bhs-a-pilzkultur-masse-erstmals
+subtasks:
+  a:
+    hints:
+      - |-
+        Täglich mit demselben Faktor multiplizieren – welches Wachstumsmodell ist das? Achten Sie auch auf die Einheiten g und kg.
+      - |-
+        $m(n) = [[o.m0]] \cdot [[o.word == "verdoppelt" ? 2 : 3]]^n$ (in g); Grenze: $[[o.M]]$ kg $= [[num(o.M * 1000, 0)]]$ g.
+      - |-
+        $[[o.m0]] \cdot [[o.word == "verdoppelt" ? 2 : 3]]^n > [[num(o.M * 1000, 0)]]$ mit Logarithmus lösen und auf die nächste ganze Zahl aufrunden.
+    solution: |-
+      **1. Modell:** Die Masse [[o.word]] sich täglich: $m(n) = [[o.m0]] \cdot [[o.word == "verdoppelt" ? 2 : 3]]^n$ ($n$ in Tagen, $m$ in g).
+
+      **2. Einheiten:** $[[o.M]]$ kg $= [[num(o.M * 1000, 0)]]$ g
+
+      **3. Ungleichung lösen:**
+      $$[[o.word == "verdoppelt" ? 2 : 3]]^n > \frac{[[num(o.M * 1000, 0)]]}{[[o.m0]]} \approx [[num(o.M * 1000 / val(o.m0), 1)]] \ \Rightarrow\ n > \frac{\ln([[num(o.M * 1000 / val(o.m0), 1)]])}{\ln([[o.word == "verdoppelt" ? 2 : 3]])} \approx [[num(ln(o.M * 1000 / val(o.m0)) / ln(o.word == "verdoppelt" ? 2 : 3), 2)]]$$
+
+      **4. Ganze Tage:** Erstmals überschritten nach $[[floor(ln(o.M * 1000 / val(o.m0)) / ln(o.word == "verdoppelt" ? 2 : 3)) + 1]]$ Tagen.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.m0))]] * [[o.word == "verdoppelt" ? 2 : 3]]^n = [[o.M * 1000]], n)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - kg und g nicht umrechnen (ergibt viel zu wenige Tage).
+      - Abrunden statt aufrunden – dann ist die Grenze noch nicht erreicht.

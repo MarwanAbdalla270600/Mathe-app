@@ -1,0 +1,26 @@
+id: srdp-bhs-a-preisgelder-drei-plaetze
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie jede Angabe in eine Gleichung. Achten Sie darauf, wer mit wem verglichen wird („$x$ ist höher als $y$").
+      - |-
+        $x + y + z = [[o.Tt]]$; $x = [[num(1 + o.pc / 100, 2)]] \cdot y$ (um $[[o.pc]]\,\%$ höher); $y = z + [[o.Dm]]$ (in Mio. US-Dollar).
+      - |-
+        Alles durch $z$ ausdrücken: $y = z + [[o.Dm]]$, $x = [[num(1 + o.pc / 100, 2)]] \cdot (z + [[o.Dm]])$, in die Summe einsetzen.
+    solution: |-
+      **1. Gleichungssystem** (Beträge in Mio. US-Dollar, $[[o.Dk]]$ US-Dollar $= [[o.Dm]]$ Mio.):
+      $$x + y + z = [[o.Tt]], \qquad x = [[num(1 + o.pc / 100, 2)]] \cdot y, \qquad y = z + [[o.Dm]]$$
+
+      **2. Einsetzen:**
+      $$[[num(1 + o.pc / 100, 2)]] (z + [[o.Dm]]) + (z + [[o.Dm]]) + z = [[o.Tt]] \ \Rightarrow\ [[num(3 + o.pc / 100, 2)]] z + [[num((2 + o.pc / 100) * val(o.Dm), 4)]] = [[o.Tt]]$$
+      $$z = \frac{[[o.Tt]] - [[num((2 + o.pc / 100) * val(o.Dm), 4)]]}{[[num(3 + o.pc / 100, 2)]]} \approx [[num((val(o.Tt) - (2 + o.pc / 100) * val(o.Dm)) / (3 + o.pc / 100), 3)]]$$
+
+      **Mit GeoGebra:** `Löse({x + y + z = [[dot(val(o.Tt))]], x = [[dot(1 + o.pc / 100)]] y, y = z + [[dot(val(o.Dm))]]}, {x, y, z})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - „Um $[[o.pc]]\,\%$ höher" als Faktor $[[num(o.pc / 100, 2)]]$ statt $[[num(1 + o.pc / 100, 2)]]$ schreiben.
+      - Die Beziehungen umdrehen ($y = [[num(1 + o.pc / 100, 2)]] x$ bzw. $z = y + [[o.Dm]]$).
+      - $[[o.Dk]]$ US-Dollar nicht in Millionen umrechnen.

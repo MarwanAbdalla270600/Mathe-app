@@ -1,0 +1,25 @@
+id: srdp-bhs-a-photovoltaik-ertrag-integrale
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Ertrag ist das Integral der Leistung. Was sagt der Quotient $[[o.q]] < 1$ darüber aus, welche Anlage insgesamt mehr Ertrag liefert?
+      - |-
+        Prüfen Sie jede Aussage einzeln: Wo liegt $f$ über $g$ (dort ist $g - f < 0$)? Was folgt aus der Symmetrie zu $t = 9$ für Hälften und für die Intervalle $[0;\ [[o.t1]]]$ und $\lbrack [[o.t2]];\ 18 \rbrack$?
+      - |-
+        Gesucht ist die **eine** falsche Aussage. Zwischen $[[o.t1]]$ und $[[o.t2]]$ ist $f > g$, also $\int (g - f)\,\mathrm{d}t < 0$; insgesamt gilt $\int_0^{18} g > \int_0^{18} f$.
+    solution: |-
+      **1. Gesamtertrag:** $\frac{\int_0^{18} f}{\int_0^{18} g} = [[o.q]] < 1 \ \Rightarrow\ \int_0^{18} g(t)\,\mathrm{d}t > \int_0^{18} f(t)\,\mathrm{d}t$, also auch $\int_0^{18} (g - f)\,\mathrm{d}t > 0$.
+
+      **2. Symmetrie zu $t = 9$:** Jede Hälfte ist halb so groß wie das Ganze, daher $\frac{\int_0^9 f}{\int_0^9 g} = [[o.q]]$ (nicht die Hälfte davon). Ebenso sind die Flächen in $[0;\ [[o.t1]]]$ und $\lbrack [[o.t2]];\ 18 \rbrack$ spiegelbildlich gleich: $\int_0^{[[o.t1]]} (g - f)\,\mathrm{d}t = \int_{[[o.t2]]}^{18} (g - f)\,\mathrm{d}t$.
+
+      **3. Zwischen den Schnittpunkten:** Für $[[o.t1]] < t < [[o.t2]]$ liegt $f$ über $g$, also $g - f < 0$ und $\int_{[[o.t1]]}^{[[o.t2]]} (g - f)\,\mathrm{d}t < 0$ (insbesondere $\le 0$).
+
+      **4. Fazit:** Die nicht zutreffende Aussage widerspricht einem dieser Punkte.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Aus $f > g$ *zwischen* den Schnittpunkten auf einen größeren Gesamtertrag von $f$ schließen.
+      - Bei der halben Fläche auch den Quotienten halbieren.
+      - Übersehen, dass die **nicht** zutreffende Aussage gesucht ist.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-pflegekraefte-grundgehalt-ueberstunden
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie für jede Person eine Gleichung auf: Gesamtentgelt $=$ Grundgehalt $+$ Anzahl der Überstunden $\cdot$ Betrag pro Überstunde.
+      - |-
+        Georg: $G + [[o.h1]] u = [[o.e1]]$, Katharina: $G + [[o.h2]] u = [[o.e2]]$.
+      - |-
+        Subtrahieren Sie die erste Gleichung von der zweiten – $G$ fällt weg.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$\text{I: } G + [[o.h1]] \cdot u = [[o.e1]], \qquad \text{II: } G + [[o.h2]] \cdot u = [[o.e2]]$$
+
+      **2. II $-$ I:** $[[o.h2 - o.h1]] \cdot u = [[num(val(o.e2) - val(o.e1), 0)]] \ \Rightarrow\ u = [[num((val(o.e2) - val(o.e1)) / (o.h2 - o.h1), 2)]]$ €
+
+      **3. Einsetzen in I:** $G = [[o.e1]] - [[o.h1]] \cdot [[num((val(o.e2) - val(o.e1)) / (o.h2 - o.h1), 2)]] = [[num(val(o.e1) - o.h1 * (val(o.e2) - val(o.e1)) / (o.h2 - o.h1), 2)]]$ €
+
+      **Mit GeoGebra:** `Löse({G + [[o.h1]] u = [[val(o.e1)]], G + [[o.h2]] u = [[val(o.e2)]]}, {G, u})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Grundgehalt und Überstundenzahl vertauschen ($[[o.h1]] \cdot G + u$).
+      - Die Entgelte den falschen Personen zuordnen.
+      - $u = \frac{[[o.e2]]}{[[o.h2]]}$ rechnen und das Grundgehalt ignorieren.
