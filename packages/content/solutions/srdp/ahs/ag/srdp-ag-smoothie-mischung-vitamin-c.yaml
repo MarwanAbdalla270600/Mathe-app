@@ -1,0 +1,26 @@
+id: srdp-ag-smoothie-mischung-vitamin-c
+subtasks:
+  a:
+    hints:
+      - |-
+        Führen Sie zwei Variablen ein: $x$ = Masse von [[o.f1]] in g, $y$ = Masse von [[o.f2]] in g.
+      - |-
+        Gleichung 1: Gesamtmasse $x + y = [[o.m]]$. Gleichung 2: Vitamin C – $[[o.c1]]$ mg pro $100$ g heißt $\frac{[[o.c1]]}{100}$ mg pro Gramm.
+      - |-
+        $\frac{[[o.c1]]}{100} x + \frac{[[o.c2]]}{100} y = [[o.Vc]]$. Setzen Sie $y = [[o.m]] - x$ ein und lösen Sie nach $x$.
+    solution: |-
+      **1. Gleichungssystem:**
+
+      $$\text{I: } x + y = [[o.m]] \qquad \text{II: } \frac{[[o.c1]]}{100} \cdot x + \frac{[[o.c2]]}{100} \cdot y = [[o.Vc]]$$
+
+      **2. Einsetzen:** $y = [[o.m]] - x$ in II, mit $100$ multiplizieren:
+
+      $$[[o.c1]] x + [[o.c2]] \cdot ([[o.m]] - x) = [[o.Vc]] \cdot 100 \quad\Rightarrow\quad x = \frac{[[o.Vc]] \cdot 100 - [[o.c2]] \cdot [[o.m]]}{[[o.c1]] - [[o.c2]]}$$
+
+      **3. Zweite Menge:** $y = [[o.m]] - x$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Mit GeoGebra:** Im CAS-Fenster `Löse({x + y = [[o.m]], [[o.c1]] / 100 x + [[o.c2]] / 100 y = [[o.Vc]]}, {x, y})` eingeben. Überlegen Sie vorher, welche Gleichung welche Information (Masse bzw. Vitamin-C-Menge) beschreibt – das ist der eigentliche Lösungsschritt.
+
+      **Typische Fehler:** Den Gehalt pro $100$ g direkt mit Gramm multiplizieren (Faktor $100$ vergessen) oder die beiden Mengen vertauschen.
