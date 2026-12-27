@@ -1,0 +1,21 @@
+id: srdp-bhs-a-pflanzenwachstum-formel-hoehe
+subtasks:
+  a:
+    hints:
+      - |-
+        Prozentuelles Wachstum bezogen auf den jeweiligen Vortag: Ist das lineares oder exponentielles Wachstum?
+      - |-
+        Wachstum um $[[o.p]]\,\%$ heißt Multiplikation mit dem Faktor $1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$ – jeden Tag erneut.
+      - |-
+        Nach $[[o.n]]$ Tagen wurde $[[o.n]]$-mal mit $[[num(1 + val(o.p) / 100, 3)]]$ multipliziert: $H_0 \cdot [[num(1 + val(o.p) / 100, 3)]]^{[[o.n]]}$.
+    solution: |-
+      **1. Wachstumsfaktor:** $[[o.p]]\,\%$ Zunahme pro Tag $\Rightarrow$ Faktor $1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$
+
+      **2. Wiederholtes Multiplizieren:**
+      $$H_1 = H_0 \cdot [[num(1 + val(o.p) / 100, 3)]], \quad H_2 = H_0 \cdot [[num(1 + val(o.p) / 100, 3)]]^2, \quad \ldots, \quad H = H_0 \cdot [[num(1 + val(o.p) / 100, 3)]]^{[[o.n]]}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $[[o.p]]\,\%$ als Faktor $[[o.p]]$ statt $[[num(1 + val(o.p) / 100, 3)]]$ verwenden.
+      - Linear rechnen ($H_0 + [[o.n]] \cdot \ldots$) oder mit $[[o.n]]$ multiplizieren statt zu potenzieren.

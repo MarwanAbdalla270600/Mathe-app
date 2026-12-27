@@ -1,0 +1,26 @@
+id: srdp-bhs-a-pferdesport-schlangenlinie-parabel
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Punkt auf dem Graphen liefert eine Gleichung: $x$-Koordinate einsetzen, $y$-Koordinate auf die rechte Seite.
+      - |-
+        Punkt $([[o.xm]] \mid [[o.ym]])$: $a \cdot [[o.xm]]^2 + b \cdot [[o.xm]] + c = [[o.ym]]$. Analog für die beiden anderen Punkte – ein lineares Gleichungssystem.
+      - |-
+        Die Punkte $([[o.x1]] \mid [[o.y1]])$ und $([[o.x2]] \mid [[o.y1]])$ liegen symmetrisch zu $x = [[o.xm]]$ – also ist $([[o.xm]] \mid [[o.ym]])$ der Scheitel. Das spart Rechenarbeit.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$\begin{aligned} a \cdot [[o.x1 * o.x1]] + b \cdot [[o.x1]] + c &= [[o.y1]] \\ a \cdot [[num(val(o.xm)^2, 0)]] + b \cdot [[o.xm]] + c &= [[o.ym]] \\ a \cdot [[num(val(o.x2)^2, 0)]] + b \cdot [[o.x2]] + c &= [[o.y1]] \end{aligned}$$
+
+      **2. Lösen (über den Scheitel):** $f(x) = a \cdot (x - [[o.xm]])^2 + [[o.ym]]$ mit
+      $$a = \frac{[[o.y1]] - [[o.ym]]}{([[o.x1]] - [[o.xm]])^2} \approx [[num((val(o.y1) - val(o.ym)) / (o.x1 - val(o.xm))^2, 4)]]$$
+      Ausmultipliziert: $b = -2a \cdot [[o.xm]] \approx [[num(-2 * (val(o.y1) - val(o.ym)) / (o.x1 - val(o.xm))^2 * val(o.xm), 4)]]$, $c = a \cdot [[o.xm]]^2 + [[o.ym]] \approx [[num((val(o.y1) - val(o.ym)) / (o.x1 - val(o.xm))^2 * val(o.xm)^2 + val(o.ym), 4)]]$
+
+      **Mit GeoGebra:** `Polynom({([[o.x1]], [[dot(val(o.y1))]]), ([[dot(val(o.xm))]], [[dot(val(o.ym))]]), ([[dot(val(o.x2))]], [[dot(val(o.y1))]])})` oder `Löse({a*[[o.x1]]^2 + b*[[o.x1]] + c = [[dot(val(o.y1))]], a*[[dot(val(o.xm))]]^2 + b*[[dot(val(o.xm))]] + c = [[dot(val(o.ym))]], a*[[dot(val(o.x2))]]^2 + b*[[dot(val(o.x2))]] + c = [[dot(val(o.y1))]]}, {a, b, c})`
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Werten bzw. der korrekt aufgestellten Gleichung $a \cdot [[num(val(o.xm)^2, 0)]] + b \cdot [[o.xm]] + c = [[o.ym]]$ übereinstimmen.
+
+      **Typische Fehler:**
+      - $x$ und $x^2$ beim Einsetzen vertauschen.
+      - Vorzeichenfehler: Die Parabel ist nach unten offen ($a < 0$), daher $b > 0$.
+      - $c = [[o.y1]]$ annehmen – $c$ ist $f(0)$, nicht $f([[o.x1]])$.

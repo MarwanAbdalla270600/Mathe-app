@@ -1,0 +1,26 @@
+id: srdp-bhs-a-pfeil-bogen-flugbahn
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Graph einer quadratischen Funktion ist symmetrisch zur senkrechten Geraden durch den Scheitelpunkt. Wo liegt $x = [[o.x2]]$ im Vergleich zum Abschusspunkt?
+      - |-
+        $[[o.x2]] = 2 \cdot [[o.xs]]$: spiegelbildlich zu $x = 0$. Für (2): Scheitelpunktform $f(x) = a \cdot (x - [[o.xs]])^2 + [[o.ys]]$.
+      - |-
+        $a$ aus dem Abschusspunkt $(0 \mid [[o.h0]])$: $[[o.h0]] = a \cdot [[o.xs]]^2 + [[o.ys]]$. Dann $f([[o.q]])$ berechnen.
+    solution: |-
+      **1. Symmetrie:** Der Scheitel liegt bei $x = [[o.xs]]$. Die Stellen $0$ und $[[o.x2]]$ liegen gleich weit davon entfernt, daher $f([[o.x2]]) = f(0) = [[o.h0]]$ m.
+
+      **2. Funktionsgleichung:** $f(x) = a \cdot (x - [[o.xs]])^2 + [[o.ys]]$ mit
+      $$[[o.h0]] = a \cdot [[o.xs]]^2 + [[o.ys]] \ \Rightarrow\ a = \frac{[[o.h0]] - [[o.ys]]}{[[o.xs * o.xs]]} \approx [[num((val(o.h0) - o.ys) / o.xs^2, 5)]]$$
+
+      **3. Höhe bei $[[o.q]]$ m:**
+      $$f([[o.q]]) = [[num((val(o.h0) - o.ys) / o.xs^2, 5)]] \cdot ([[o.q]] - [[o.xs]])^2 + [[o.ys]] \approx [[num((val(o.h0) - o.ys) / o.xs^2 * (o.q - o.xs)^2 + o.ys, 2)]] \text{ m}$$
+
+      **Mit GeoGebra:** `f(x) = Polynom({(0, [[dot(val(o.h0))]]), ([[o.xs]], [[o.ys]]), ([[o.x2]], [[dot(val(o.h0))]])})`, dann `f([[o.q]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei $x = [[o.x2]]$ die Maximalhöhe $[[o.ys]]$ m annehmen.
+      - Die Scheitelpunktform mit $(x + [[o.xs]])$ ansetzen.

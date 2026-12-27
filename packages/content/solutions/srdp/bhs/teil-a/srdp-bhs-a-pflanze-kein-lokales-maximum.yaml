@@ -1,0 +1,25 @@
+id: srdp-bhs-a-pflanze-kein-lokales-maximum
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein lokales Maximum im Inneren des Beobachtungszeitraums braucht eine Stelle mit $h'(t) = 0$. Wo hat $h'$ Nullstellen?
+      - |-
+        $h'(t) = \frac{1}{[[o.k]]} \cdot (-3t^2 + [[2 * o.p]] t) = \frac{1}{[[o.k]]} \cdot t \cdot ([[2 * o.p]] - 3t)$
+      - |-
+        Nullstellen: $t = 0$ und $t = \frac{[[2 * o.p]]}{3} = [[num(2 * o.p / 3, 2)]]$. Liegt diese Stelle im Beobachtungszeitraum $[0;\ [[o.T]]]$?
+    solution: |-
+      **1. Ableitung:**
+      $$h'(t) = \frac{1}{[[o.k]]} \cdot (-3t^2 + [[2 * o.p]] t) = \frac{1}{[[o.k]]} \cdot t \cdot ([[2 * o.p]] - 3t)$$
+
+      **2. Nullstellen von $h'$:** $t = 0$ und $t = \frac{[[2 * o.p]]}{3} = [[num(2 * o.p / 3, 2)]]$
+
+      **3. Bewertung:** Bei $t = 0$ liegt ein Tiefpunkt ($h''(0) = \frac{[[2 * o.p]]}{[[o.k]]} > 0$). Die Hochstelle $t = [[num(2 * o.p / 3, 2)]]$ liegt außerhalb von $[0;\ [[o.T]]]$, da $[[num(2 * o.p / 3, 2)]] > [[o.T]]$. Im Beobachtungszeitraum ist $h' > 0$ – die Pflanze wächst ständig, ein lokales Maximum gibt es dort nicht.
+
+      **Mit GeoGebra:** `Extremum(1/[[o.k]] (-t^3 + [[o.p]] t^2 + [[o.c0]]))` zeigt die Extrempunkte.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Wendestelle $\frac{[[o.p]]}{3}$ mit einer Extremstelle verwechseln.
+      - Beim Herausheben den Faktor $3$ übersehen und $t = [[2 * o.p]]$ erhalten.

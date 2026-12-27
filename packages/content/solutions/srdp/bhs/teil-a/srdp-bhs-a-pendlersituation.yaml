@@ -1,0 +1,42 @@
+id: srdp-bhs-a-pendlersituation
+subtasks:
+  c1:
+    hints:
+      - |-
+        Im Baumdiagramm steht in der ersten Stufe das Verkehrsmittel (PKW ja/nein), in der zweiten Stufe Fernpendler ja/nein. Welche Angabe gehört in welche Stufe?
+      - |-
+        $[[num(100 * a, 0)]]\,\%$ fahren mit dem PKW: erste Stufe $[[num(a, 2)]]$ bzw. $1 - [[num(a, 2)]]$. Die $[[num(100 * b, 1)]]\,\%$ gelten nur für PKW-Fahrer – also bedingte Wahrscheinlichkeit in der zweiten Stufe.
+      - |-
+        Die Wahrscheinlichkeiten an den Ästen, die von einem Knoten ausgehen, ergeben zusammen $1$.
+    solution: |-
+      **1. Erste Stufe (Verkehrsmittel):** $P(\text{PKW}) = [[num(a, 2)]]$, $P(\text{kein PKW}) = 1 - [[num(a, 2)]] = [[num(1 - a, 2)]]$.
+
+      **2. Zweite Stufe nach „PKW":** $P(\text{Fernpendler} \mid \text{PKW}) = [[num(b, 3)]]$, $P(\text{kein Fernpendler} \mid \text{PKW}) = 1 - [[num(b, 3)]] = [[num(1 - b, 3)]]$.
+
+      **Ergebnis:** Kästchen 1: $[[num(a, 2)]]$, Kästchen 2: $[[num(1 - a, 2)]]$, Kästchen 3: $[[num(b, 3)]]$, Kästchen 4: $[[num(1 - b, 3)]]$.
+
+      **Typische Fehler:**
+      - Das Produkt $[[num(a, 2)]] \cdot [[num(b, 3)]] = [[num(a * b, 5)]]$ an einen Ast schreiben – das ist die Wahrscheinlichkeit des ganzen Pfads.
+      - Prozentwerte ($[[num(100 * b, 1)]]$) statt Wahrscheinlichkeiten ($[[num(b, 3)]]$) eintragen.
+  c2:
+    hints:
+      - |-
+        Fernpendler kann man auf zwei Pfaden werden: mit PKW oder ohne PKW. Wie erhält man die Gesamtwahrscheinlichkeit?
+      - |-
+        Pfadregeln: $P(\text{Fernpendler}) = [[num(a, 2)]] \cdot [[num(b, 3)]] + [[num(1 - a, 2)]] \cdot x$
+      - |-
+        $[[num(a, 2)]] \cdot [[num(b, 3)]] + [[num(1 - a, 2)]] \cdot x = [[num(f, 5)]]$ nach $x$ lösen.
+    solution: |-
+      **1. Totale Wahrscheinlichkeit:** Summe der beiden Pfade zu „Fernpendler":
+      $$P(\text{Fernpendler}) = [[num(a, 2)]] \cdot [[num(b, 3)]] + [[num(1 - a, 2)]] \cdot x = [[num(f, 5)]]$$
+
+      **2. Nach $x$ lösen:**
+      $$[[num(1 - a, 2)]] \cdot x = [[num(f, 5)]] - [[num(a * b, 5)]] \ \Rightarrow\ x = \frac{[[num(f - a * b, 5)]]}{[[num(1 - a, 2)]]} \approx [[fix(x, 3)]]$$
+
+      **Mit GeoGebra:** `Löse([[dot(a)]] * [[dot(b)]] + [[dot(1 - a)]] x = [[dot(f)]], x)`
+
+      **Ergebnis:** $x \approx [[fix(x, 3)]]$
+
+      **Typische Fehler:**
+      - Den PKW-Pfad nicht abziehen ($x \approx [[fix(f / (1 - a), 3)]]$).
+      - Die Gesamtwahrscheinlichkeit selbst für $x$ halten ($[[fix(f, 3)]]$).
