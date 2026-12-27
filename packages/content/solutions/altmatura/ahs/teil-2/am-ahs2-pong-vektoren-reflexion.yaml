@@ -1,0 +1,98 @@
+id: am-ahs2-pong-vektoren-reflexion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der obere Rand ist waagrecht.
+      - |-
+        Zeichnen Sie das Steigungsdreieck mit $v_x = [[o.vx]]$ und $v_y = [[o.vy]]$.
+      - |-
+        $\tan(\alpha) = \frac{v_y}{v_x}$.
+    solution: |-
+      **Winkel zum Rand:** $\tan(\alpha) = \frac{[[o.vy]]}{[[o.vx]]}$ ⇒ $\alpha = \arctan\left(\frac{[[o.vy]]}{[[o.vx]]}\right) \approx [[o.al]]°$.
+
+      **Mit GeoGebra:** `atand([[o.vy]] / [[o.vx]])` oder `Winkel(Vektor((1, 0)), Vektor(([[o.vx]], [[o.vy]])))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\frac{v_x}{v_y}$ verwenden (Winkel zur Senkrechten).
+  a2:
+    hints:
+      - |-
+        Der Winkel zum Rand ist klein, wenn $|v_y|$ klein und $|v_x|$ groß ist.
+      - |-
+        $|v_y| = 0$ geht nicht (der Ball träfe nie auf); also $|v_y| = 1$.
+      - |-
+        Dann bleibt $|v_x| = [[o.S]] - 1 = [[o.S1]]$.
+    solution: |-
+      **1. Flachster Vektor:** $|v_y| = 1$, $|v_x| = [[o.S1]]$ (Summe $[[o.S]]$).
+
+      **2. Winkel:** $\beta_{\min} = \arctan\left(\frac{1}{[[o.S1]]}\right) \approx [[o.bm]]°$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $|v_x| = [[o.S]]$ nehmen und die Summenbedingung verletzen.
+  b1:
+    hints:
+      - |-
+        Pro Bildaufbau sinkt $y$ um [[o.wy]].
+      - |-
+        $[[o.y0]] - [[o.wy]] \cdot n = 1$.
+      - |-
+        Jeder Bildaufbau dauert $0{,}02$ s.
+    solution: |-
+      **1. Bildaufbauten:** $[[o.y0]] - [[o.wy]] n = 1$ ⇒ $n = [[o.n]]$.
+
+      **2. Zeit:** $[[o.n]] \cdot 0{,}02 = [[o.t]]$ s.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $y = 0$ statt $y = 1$ ansetzen (der unterste Bildpunkt hat $y = 1$).
+  b2:
+    hints:
+      - |-
+        Auftreffpunkt: $x = [[o.x0]] + [[o.wx]] \cdot [[o.n]]$, $y = 1$.
+      - |-
+        Bei Reflexion am waagrechten Rand wechselt nur die $y$-Komponente das Vorzeichen.
+      - |-
+        Neue Richtung $\begin{pmatrix} [[o.wx]] \\ [[o.wy]] \end{pmatrix}$.
+    solution: |-
+      **1. Auftreffpunkt:** $x = [[o.x0]] + [[o.wx]] \cdot [[o.n]] = [[o.xr]]$ ⇒ $R = ([[o.xr]] \mid 1)$.
+
+      **2. Richtung:** $\begin{pmatrix} [[o.wx]] \\ -[[o.wy]] \end{pmatrix} \to \begin{pmatrix} [[o.wx]] \\ [[o.wy]] \end{pmatrix}$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das Vorzeichen der $x$-Komponente ändern oder den Startpunkt statt des Auftreffpunkts verwenden.
+  c1:
+    hints:
+      - |-
+        Relative Häufigkeit $h = \frac{[[o.w]]}{[[o.ng]]}$.
+      - |-
+        $h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        $h \approx [[o.h]]$, $n = [[o.ng]]$.
+    solution: |-
+      **1. Schätzwert:** $h = \frac{[[o.w]]}{[[o.ng]]} \approx [[o.h]]$.
+
+      **2. Intervall:** $h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{[[o.ng]]}}$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Anteils“, Erfolge [[o.w]], $N$ = [[o.ng]], Konfidenzniveau 0.95.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $1{,}645$ (90 %) statt $1{,}96$ verwenden.
+  c2:
+    hints:
+      - |-
+        Mit welcher Sicherheit liegt ein unbekannter Anteil in $\lbrack 0; 1 \rbrack$?
+      - |-
+        Je höher die Sicherheit, desto breiter das Intervall.
+      - |-
+        Was sagt ein Intervall aus, das alle möglichen Werte enthält?
+    solution: |-
+      **Begründung:** Nur das ganze Intervall $\lbrack 0; 1 \rbrack$ enthält den wahren Wert mit Sicherheit – es schränkt aber nichts ein und ist daher wertlos.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Glauben, mehr Sicherheit sei immer besser.
