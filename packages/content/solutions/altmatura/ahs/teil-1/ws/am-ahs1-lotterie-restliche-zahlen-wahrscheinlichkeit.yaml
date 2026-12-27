@@ -1,0 +1,21 @@
+id: am-ahs1-lotterie-restliche-zahlen-wahrscheinlichkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wie viele Zahlen sind noch im Spiel, und wie viele werden noch gezogen?
+      - |-
+        Noch $[[o.N]] - [[o.k]] = [[o.M]]$ Zahlen, davon werden noch $[[o.r]]$ gezogen – ohne Reihenfolge.
+      - |-
+        Genau eine dieser Auswahlen ist günstig: $P = \frac{1}{\binom{[[o.M]]}{[[o.r]]}}$.
+    solution: |-
+      **1. Restsituation:** $[[o.M]]$ Zahlen übrig, $[[o.r]]$ werden noch gezogen.
+
+      **2. Mögliche Fälle:** $\binom{[[o.M]]}{[[o.r]]}$ gleich wahrscheinliche Auswahlen.
+
+      **3. Günstige Fälle:** genau $1$ (die $[[o.r]]$ getippten Zahlen).
+      $$P = \frac{1}{\binom{[[o.M]]}{[[o.r]]}} = [[o.P]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit allen $[[o.N]]$ Zahlen rechnen; mit Zurücklegen rechnen ($\frac{1}{[[o.M]]^{[[o.r]]}}$).

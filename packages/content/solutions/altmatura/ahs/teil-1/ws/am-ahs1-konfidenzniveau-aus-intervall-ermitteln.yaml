@@ -1,0 +1,22 @@
+id: am-ahs1-konfidenzniveau-aus-intervall-ermitteln
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bestimmen Sie die halbe Intervallbreite $\varepsilon = \frac{[[o.hi]] - [[o.lo]]}{2}$ und $h = [[num(o.hp / 100, 2)]]$.
+      - |-
+        Aus $\varepsilon = z \cdot \sqrt{\frac{h(1 - h)}{n}}$ folgt $z = \frac{\varepsilon}{\sqrt{h(1 - h)/n}}$.
+      - |-
+        $\gamma = 2 \cdot \Phi(z) - 1$. Merkwerte: $z \approx 1{,}28$ → $80\,\%$, $1{,}645$ → $90\,\%$, $1{,}96$ → $95\,\%$, $2{,}576$ → $99\,\%$.
+    solution: |-
+      **1. Halbe Breite:** $\varepsilon = \frac{[[o.hi]] - [[o.lo]]}{2}$, $h = [[num(o.hp / 100, 2)]]$.
+
+      **2. $z$-Wert:**
+      $$z = \frac{\varepsilon}{\sqrt{\frac{h(1 - h)}{[[o.n]]}}} \approx [[o.z]]$$
+
+      **3. Konfidenzniveau:**
+      $$\gamma = 2 \cdot \Phi([[o.z]]) - 1 \approx [[o.g]]\,\%$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die ganze statt der halben Breite verwenden; $\gamma = \Phi(z)$ statt $2\Phi(z) - 1$ rechnen.
