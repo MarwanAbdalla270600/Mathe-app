@@ -1,0 +1,66 @@
+id: am-ahs2-roulette-martingale
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X$ = Anzahl der Treffer einer bestimmten Zahl, $X \sim B\left([[o.n]]; \frac{1}{37}\right)$.
+      - |-
+        „Mindestens [[o.k]]“ ⇒ Gegenereignis „höchstens [[o.k1]]“.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k1]])$.
+    solution: |-
+      **Gegenereignis:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k1]]) \approx [[o.pa]]$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 1/37, [[o.k1]], true)` oder Wahrscheinlichkeitsrechner, rechtsseitig $P(X \geq [[o.k]])$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k]])$ rechnen (dann fehlt $X = [[o.k]]$).
+  a2:
+    hints:
+      - |-
+        Beeinflusst ein früheres Spiel ein späteres?
+      - |-
+        Die Wahrscheinlichkeit jeder Zahl ist in jedem Spiel gleich.
+      - |-
+        Das Gesetz der großen Zahlen gilt für sehr viele Spiele, nicht für das nächste.
+    solution: |-
+      **Begründung:** Die Spiele sind unabhängig, jede Zahl hat in jedem Spiel $P = \frac{1}{37}$ – die Vorgeschichte ändert nichts.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Gesetz der großen Zahlen als „Ausgleich“ in kurzen Serien deuten.
+  b1:
+    hints:
+      - |-
+        Verlustwahrscheinlichkeit pro Spiel: 19 von 37 Fächern.
+      - |-
+        Unabhängige Spiele ⇒ multiplizieren.
+      - |-
+        $q = \left(\frac{19}{37}\right)^{[[o.m]]}$.
+    solution: |-
+      **Berechnung:** $q = \left(\frac{19}{37}\right)^{[[o.m]]} \approx [[o.q]]$.
+
+      **Mit GeoGebra:** `(19/37)^[[o.m]]`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\frac{18}{37}$ (Gewinnwahrscheinlichkeit) oder $\frac{1}{2}$ verwenden.
+  b2:
+    hints:
+      - |-
+        Zwei Fälle: Serie gewonnen (Gewinn € [[o.s]]) oder alle [[o.m]] Spiele verloren.
+      - |-
+        Gesamtverlust: $[[o.s]] \cdot (1 + 2 + 4 + \dots + 2^{[[o.m - 1]]}) = [[o.s]] \cdot (2^{[[o.m]]} - 1) = [[o.L]]$ €.
+      - |-
+        $E = [[o.s]] \cdot (1 - q) - [[o.L]] \cdot q$.
+    solution: |-
+      **1. Verlust bei [[o.m]] Niederlagen:** $[[o.s]] \cdot (2^{[[o.m]]} - 1) = [[o.L]]$ € (geometrische Reihe).
+
+      **2. Erwartungswert:** $E = [[o.s]] \cdot (1 - q) - [[o.L]] \cdot q \approx [[o.E]]$ €.
+
+      **Mit GeoGebra:** `[[o.s]] (1 - (19/37)^[[o.m]]) - [[o.L]] (19/37)^[[o.m]]`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Nur den letzten Einsatz $[[o.s]] \cdot 2^{[[o.m - 1]]}$ als Verlust rechnen.

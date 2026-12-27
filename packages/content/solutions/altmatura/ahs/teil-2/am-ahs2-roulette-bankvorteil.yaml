@@ -1,0 +1,64 @@
+id: am-ahs2-roulette-bankvorteil
+subtasks:
+  a1:
+    hints:
+      - |-
+        Hat die Kugel ein Gedächtnis?
+      - |-
+        Die Spiele sind voneinander unabhängig.
+      - |-
+        $P(\text{Noir})$ ist in jedem Spiel gleich groß.
+    solution: |-
+      **Begründung:** Die Spiele sind unabhängig; auch nach fünfmal Rot gilt $P(\text{Rouge}) = P(\text{Noir}) = \frac{18}{37}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „Spielerfehlschluss“: Das Gesetz der großen Zahlen gleicht nicht in einzelnen Spielen aus.
+  a2:
+    hints:
+      - |-
+        $X$ = Anzahl „Rot“ in [[o.n]] Spielen.
+      - |-
+        $X \sim B([[o.n]]; \frac{18}{37})$.
+      - |-
+        Gesucht: $P(X \leq [[o.m]])$ (kumuliert).
+    solution: |-
+      **Modell:** $X \sim B\left([[o.n]]; \frac{18}{37}\right)$.
+
+      **Berechnung:** $P(X \leq [[o.m]]) \approx [[o.P]]$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], 18/37, [[o.m]], true)` oder Wahrscheinlichkeitsrechner (Binomial, linksseitig $\leq [[o.m]]$).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $p = \frac{18}{36}$ (die Null vergessen) oder $P(X = [[o.m]])$ statt $P(X \leq [[o.m]])$.
+  b1:
+    hints:
+      - |-
+        Bei [[o.bet]] gewinnt man in [[o.k]] von 37 Fällen.
+      - |-
+        Gewinn im Erfolgsfall: € [[o.g]], sonst Verlust des Einsatzes € [[o.E]].
+      - |-
+        $E = \frac{[[o.k]]}{37} \cdot [[o.g]] - \frac{[[o.kk]]}{37} \cdot [[o.E]]$; dann durch den Einsatz dividieren.
+    solution: |-
+      **1. Erwarteter Gewinn:** $E = \frac{[[o.k]]}{37} \cdot [[o.g]] - \frac{[[o.kk]]}{37} \cdot [[o.E]] = -\frac{[[o.E]]}{37} \approx -[[o.L]]$ €.
+
+      **2. Bankvorteil:** $\frac{[[o.L]]}{[[o.E]]} = \frac{1}{37} \approx 2{,}7 \%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den ausbezahlten Betrag inklusive Einsatz als Gewinn rechnen.
+  b2:
+    hints:
+      - |-
+        Rechnen Sie allgemein mit dem Einsatz $a$.
+      - |-
+        Die Quoten sind so gewählt, dass Gewinnfächer und Quote zusammenpassen, als gäbe es nur 36 Fächer.
+      - |-
+        Das grüne Fach 0 ist der einzige Vorteil der Bank.
+    solution: |-
+      **Allgemein:** Für jede Wette gilt $E = -\frac{a}{37}$ ⇒ Bankvorteil $\frac{1}{37} \approx 2{,}7 \%$, unabhängig von der Wette und vom Einsatz.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Höhere Quoten mit höherem Bankvorteil verwechseln.
