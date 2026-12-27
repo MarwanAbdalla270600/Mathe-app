@@ -1,0 +1,25 @@
+id: srdp-bhs-a-tee-teebeutel-prognose
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Schritte: erst den Gesamtverbrauch im Jahr $[[o.y]]$, dann den Anteil aus Teebeuteln.
+      - |-
+        Von 2016 bis $[[o.y]]$ vergehen $[[o.n]]$ Jahre; jedes Jahr mal $[[num(1 + val(o.p) / 100, 3)]]$.
+      - |-
+        $[[o.L0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^{[[o.n]]}$, davon $[[o.s]]\,\%$.
+    solution: |-
+      **1. Verbrauch im Jahr $[[o.y]]$:**
+      $$V = [[o.L0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^{[[o.n]]} \approx [[num(o.L0 * (1 + val(o.p) / 100)^o.n, 2)]] \text{ L}$$
+
+      **2. Anteil aus Teebeuteln:**
+      $$[[num(o.s / 100, 2)]] \cdot [[num(o.L0 * (1 + val(o.p) / 100)^o.n, 2)]] \approx [[num(o.s / 100 * o.L0 * (1 + val(o.p) / 100)^o.n, 2)]] \text{ L}$$
+
+      **Mit GeoGebra:** `[[o.L0]] * [[dot(1 + val(o.p) / 100)]]^[[o.n]] * [[dot(o.s / 100)]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Anteil vergessen (nur Gesamtverbrauch).
+      - Lineares statt exponentielles Wachstum ($[[o.L0]] \cdot (1 + [[o.n]] \cdot [[num(val(o.p) / 100, 3)]])$).
+      - Eine falsche Anzahl an Jahren ($[[o.y]] - 2016 = [[o.n]]$).

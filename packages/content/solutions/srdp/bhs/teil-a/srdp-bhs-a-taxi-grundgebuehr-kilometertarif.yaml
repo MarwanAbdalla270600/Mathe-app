@@ -1,0 +1,23 @@
+id: srdp-bhs-a-taxi-grundgebuehr-kilometertarif
+subtasks:
+  a:
+    hints:
+      - |-
+        Was bedeuten Achsenabschnitt und Steigung von $K_1$ im Sachzusammenhang?
+      - |-
+        $G = K_1(0) = [[o.Gg]]$; $p = \frac{K_1(5) - K_1(0)}{5} = \frac{[[o.K5]] - [[o.Gg]]}{5}$.
+      - |-
+        $K_2(x) = [[o.p2]] x + d$ geht durch $(5 \mid [[o.K5]])$: $[[o.p2]] \cdot 5 + d = [[o.K5]]$.
+    solution: |-
+      **1. Grundgebühr und Kilometertarif:**
+      $$G = K_1(0) = [[o.Gg]] \text{ €}, \qquad p = \frac{[[o.K5]] - [[o.Gg]]}{5 - 0} = [[num((val(o.K5) - val(o.Gg)) / 5, 2)]] \text{ €/km}$$
+
+      **2. Funktion $K_2$:** $K_2(x) = [[o.p2]] \cdot x + d$ mit $K_2(5) = K_1(5) = [[o.K5]]$:
+      $$[[o.p2]] \cdot 5 + d = [[o.K5]] \Rightarrow d = [[num(val(o.K5) - 5 * val(o.p2), 2)]]$$
+      $$K_2(x) = [[o.p2]] \cdot x + [[num(val(o.K5) - 5 * val(o.p2), 2)]]$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Endwert $[[o.K5]]$ durch $5$ dividieren, ohne die Grundgebühr abzuziehen.
+      - Für $K_2$ dieselbe Grundgebühr $[[o.Gg]]$ als Achsenabschnitt übernehmen.

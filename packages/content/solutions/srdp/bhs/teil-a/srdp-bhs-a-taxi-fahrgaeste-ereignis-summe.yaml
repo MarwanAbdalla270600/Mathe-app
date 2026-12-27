@@ -1,0 +1,23 @@
+id: srdp-bhs-a-taxi-fahrgaeste-ereignis-summe
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Summe $[[o.a]] + [[o.b]]$ setzt sich aus zwei Wahrscheinlichkeiten aus dem Text zusammen. Welche?
+      - |-
+        $[[o.a]] = P(\text{genau } [[o.k]])$ und $[[o.b]] = P([[o.k1]] \text{ oder mehr})$. Die Ereignisse schließen einander aus.
+      - |-
+        „Genau $[[o.k]]$" oder „mindestens $[[o.k1]]$" zusammen ergibt „mindestens $[[o.k]]$".
+    solution: |-
+      **1. Summanden zuordnen:**
+      - $[[o.a]] = [[o.pa]]\,\%$: genau $[[o.k]]$ Fahrgäste
+      - $[[o.b]] = [[o.pb]]\,\%$: $[[o.k1]]$ oder mehr Fahrgäste
+
+      **2. Vereinigung:** Die beiden Ereignisse sind unvereinbar, also darf man addieren:
+      $$P(X = [[o.k]]) + P(X \ge [[o.k1]]) = P(X \ge [[o.k]])$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - „mehr als $[[o.k]]$" wählen – dann fehlt der Fall „genau $[[o.k]]$".
+      - Die Summe als „genau $[[o.k1]]$" deuten.

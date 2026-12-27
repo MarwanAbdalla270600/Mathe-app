@@ -1,0 +1,24 @@
+id: srdp-bhs-a-tauchen-druck-lineares-modell
+subtasks:
+  a:
+    hints:
+      - |-
+        „Alle $10$ m um $1$ bar" – um wie viel bar steigt der Druck pro Meter?
+      - |-
+        Lineares Modell $P(n) = 0{,}1 \cdot n + d$. Bestimmen Sie $d$ aus $P([[o.d0]]) = [[o.p0]]$.
+      - |-
+        $0{,}1 \cdot [[o.d0]] + d = [[o.p0]] \Rightarrow d = [[num(val(o.p0) - 0.1 * o.d0, 1)]]$. Dann $P([[o.d]])$ berechnen.
+    solution: |-
+      **1. Steigung:** $k = \frac{1 \text{ bar}}{10 \text{ m}} = 0{,}1$ bar pro m
+
+      **2. Achsenabschnitt:** $P([[o.d0]]) = 0{,}1 \cdot [[o.d0]] + d = [[o.p0]] \Rightarrow d = [[num(val(o.p0) - 0.1 * o.d0, 1)]]$ (Druck an der Wasseroberfläche)
+
+      **3. Druck in $[[o.d]]$ m Tiefe:**
+      $$P([[o.d]]) = 0{,}1 \cdot [[o.d]] + [[num(val(o.p0) - 0.1 * o.d0, 1)]] = [[num(0.1 * val(o.d) + val(o.p0) - 0.1 * o.d0, 3)]] \text{ bar}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur $0{,}1 \cdot [[o.d]]$ rechnen und den Druck an der Oberfläche vergessen.
+      - $0{,}1 \cdot [[o.d]]$ zum Druck in $[[o.d0]]$ m addieren.
+      - Mit dem Verhältnis $\frac{[[o.p0]]}{[[o.d0]]}$ (direkte Proportionalität) rechnen.

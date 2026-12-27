@@ -1,0 +1,27 @@
+id: srdp-bhs-a-taxi
+subtasks:
+  b1:
+    hints:
+      - |-
+        Wie viele Reihenfolgen gibt es für „eine aus [[ctx.a]], eine aus [[ctx.b]]"?
+      - |-
+        Zwei Pfade: zuerst [[ctx.a]], dann [[ctx.b]] – oder umgekehrt. Jeder Pfad hat die Wahrscheinlichkeit $p \cdot q$.
+      - |-
+        $P = 2 \cdot [[num(p, 2)]] \cdot [[num(q, 2)]]$
+    solution: |-
+      **1. Baumdiagramm:** Zwei unabhängige Auswahlen mit $P(\text{[[ctx.a]]}) = [[num(p, 2)]]$ und $P(\text{[[ctx.b]]}) = [[num(q, 2)]]$.
+
+      **2. Günstige Pfade:**
+      - erst [[ctx.a]], dann [[ctx.b]]: $[[num(p, 2)]] \cdot [[num(q, 2)]]$
+      - erst [[ctx.b]], dann [[ctx.a]]: $[[num(q, 2)]] \cdot [[num(p, 2)]]$
+
+      **3. Summe:**
+      $$P = 2 \cdot [[num(p, 2)]] \cdot [[num(q, 2)]] = [[num(2 * p * q, 4)]]$$
+
+      **Mit GeoGebra:** `Binomial(2, [[dot(p)]], 1, false)` liefert dasselbe.
+
+      **Ergebnis:** $[[num(2 * p * q, 4)]]$
+
+      **Typische Fehler:**
+      - Nur einen Pfad berechnen ($[[num(p * q, 4)]]$).
+      - $p^2 + q^2$ rechnen – das ist „beide gleich".

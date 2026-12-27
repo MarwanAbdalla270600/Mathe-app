@@ -1,0 +1,26 @@
+id: srdp-bhs-a-teemischung-packungen
+subtasks:
+  a:
+    hints:
+      - |-
+        Je **Zutat** (Tabellenzeile) eine Gleichung. Wie viel Süßholzwurzel stecken in $h$ Packungen Hustentee?
+      - |-
+        Süßholz: $28h + 4b + 5l = [[o.s]]$; Fenchel: $23h + 5b + 5l = [[o.fe]]$; Ringelblume: $4b + 5l = [[o.ri]]$.
+      - |-
+        Trick: Erste minus dritte Gleichung liefert sofort $28h = [[o.s - o.ri]]$.
+    solution: |-
+      **1. Gleichungssystem** (Zeile $=$ Zutat):
+      $$28h + 4b + 5l = [[o.s]], \qquad 23h + 5b + 5l = [[o.fe]], \qquad 4b + 5l = [[o.ri]]$$
+
+      **2. Lösen:**
+      - (I) − (III): $28h = [[o.s - o.ri]] \Rightarrow h = [[num((o.s - o.ri) / 28, 2)]]$
+      - (II) − (III): $23h + b = [[o.fe - o.ri]] \Rightarrow b = [[o.fe - o.ri]] - 23 \cdot [[num((o.s - o.ri) / 28, 2)]] = [[num(o.fe - o.ri - 23 * (o.s - o.ri) / 28, 2)]]$
+      - (III): $5l = [[o.ri]] - 4b \Rightarrow l = [[num((o.ri - 4 * (o.fe - o.ri - 23 * (o.s - o.ri) / 28)) / 5, 2)]]$
+
+      **Mit GeoGebra:** `Löse({28h + 4b + 5l = [[o.s]], 23h + 5b + 5l = [[o.fe]], 4b + 5l = [[o.ri]]}, {h, b, l})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Tabelle spaltenweise lesen (Koeffizienten einer Teesorte in eine Gleichung).
+      - Die $0$ beim Hustentee in der Ringelblumen-Zeile übersehen.

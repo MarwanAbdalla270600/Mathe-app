@@ -1,0 +1,26 @@
+id: srdp-bhs-a-tauchen-notaufstieg-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Welcher Zeitpunkt ist „$[[o.d]]$ s bevor sie die Oberfläche erreicht"?
+      - |-
+        Die Oberfläche wird bei $t = [[o.T]]$ erreicht, gesucht ist also $t = [[o.T]] - [[o.d]] = [[o.T - o.d]]$ s. Momentangeschwindigkeit $= s'(t)$.
+      - |-
+        $s'(t) = 2 \cdot [[o.k]] \cdot t$. Setzen Sie $t = [[o.T - o.d]]$ ein.
+    solution: |-
+      **1. Zeitpunkt:** $t = [[o.T]] - [[o.d]] = [[o.T - o.d]]$ s
+
+      **2. Geschwindigkeitsfunktion:** $v(t) = s'(t) = 2 \cdot [[o.k]] \cdot t = [[num(2 * val(o.k), 3)]] t$
+
+      **3. Einsetzen:**
+      $$s'([[o.T - o.d]]) = [[num(2 * val(o.k), 3)]] \cdot [[o.T - o.d]] = [[num(2 * val(o.k) * (o.T - o.d), 2)]] \text{ m/s}$$
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.k))]] t^2`, dann `s'([[o.T - o.d]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $s'([[o.d]])$ statt $s'([[o.T - o.d]])$ berechnen.
+      - Die mittlere Geschwindigkeit $\frac{s([[o.T]]) - s([[o.T - o.d]])}{[[o.d]]}$ angeben.
+      - Den Faktor $2$ beim Ableiten vergessen.

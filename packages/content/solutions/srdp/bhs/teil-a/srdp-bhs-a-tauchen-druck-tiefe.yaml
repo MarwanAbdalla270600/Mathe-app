@@ -1,0 +1,21 @@
+id: srdp-bhs-a-tauchen-druck-tiefe
+subtasks:
+  a:
+    hints:
+      - |-
+        In $p(d) = [[o.p0]] + [[o.b]] \cdot d$: Welche Zahl ist der Startwert, welche die Steigung?
+      - |-
+        $[[o.b]]$ ist die Steigung: Zunahme des Drucks in hPa **pro Meter** Tiefe (absolut, nicht in Prozent).
+      - |-
+        Für (2): $[[o.p0]] + [[o.b]] \cdot d = [[o.P]]$ nach $d$ lösen.
+    solution: |-
+      **1. Deutung von $[[o.b]]$:** Steigung der linearen Funktion – pro Meter Tiefe nimmt der Druck um $[[o.b]]$ hPa zu. ($[[o.p0]]$ hPa ist der Druck an der Oberfläche.)
+
+      **2. Tiefe für $[[o.P]]$ hPa:**
+      $$[[o.p0]] + [[o.b]] d = [[o.P]] \Rightarrow d = \frac{[[o.P]] - [[o.p0]]}{[[o.b]]} = \frac{[[o.P - o.p0]]}{[[o.b]]} \approx [[num((o.P - o.p0) / o.b, 2)]] \text{ m}$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.P]]}{[[o.b]]}$ rechnen und den Startwert $[[o.p0]]$ nicht abziehen.
+      - Die Steigung als prozentuelle Zunahme deuten.
