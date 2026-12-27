@@ -1,0 +1,96 @@
+id: am-ahs2-zuverlaessigkeit-eines-systems
+subtasks:
+  a1:
+    hints:
+      - |-
+        Seriensystem: Alle Bauteile müssen funktionieren.
+      - |-
+        „und“ bei unabhängigen Ereignissen ⇒ multiplizieren.
+      - |-
+        $z_A = P(T_1 \text{ funktioniert}) \cdot P(T_2 \text{ funktioniert})$.
+    solution: |-
+      **Begründung:** Das System funktioniert nur, wenn $T_1$ und $T_2$ funktionieren; unabhängig ⇒ $z_A = p_1 \cdot p_2$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $1 - (1 - p_1)(1 - p_2)$ – das ist das Parallelsystem.
+  a2:
+    hints:
+      - |-
+        Aktuelle Ausfallwahrscheinlichkeit: $1 - [[o.p]]^2$.
+      - |-
+        Neue Ausfallwahrscheinlichkeit: $[[o.fr]] \cdot (1 - [[o.p]]^2) = [[o.an]]$.
+      - |-
+        $1 - p_{neu}^2 = [[o.an]]$ nach $p_{neu}$ auflösen.
+    solution: |-
+      **1. Neue Ausfallwahrscheinlichkeit:** $[[o.fr]] \cdot (1 - [[o.p]]^2) = [[o.an]]$.
+
+      **2. Auflösen:** $p_{neu}^2 = 1 - [[o.an]]$ ⇒ $p_{neu} = \sqrt{1 - [[o.an]]} \approx [[o.pn]]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Ausfallwahrscheinlichkeit eines Bauteils statt des Systems senken.
+  b1:
+    hints:
+      - |-
+        Parallelsystem: Es fällt nur aus, wenn beide Bauteile ausfallen.
+      - |-
+        $P(\text{beide fallen aus}) = (1 - p)^2$.
+      - |-
+        Gegenereignis und ausmultiplizieren.
+    solution: |-
+      **Gegenereignis:** $z_B(p) = 1 - (1 - p)^2 = 2p - p^2$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $p + p = 2p$ (Ereignisse sind nicht unvereinbar).
+  b2:
+    hints:
+      - |-
+        Monotonie ⇒ Vorzeichen der Ableitung.
+      - |-
+        $z_B'(p) = 2 - 2p$.
+      - |-
+        Für $p < 1$ ist $2 - 2p > 0$.
+    solution: |-
+      **Ableitung:** $z_B'(p) = 2 - 2p > 0$ für alle $p \in (0; 1)$ ⇒ streng monoton steigend.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Nur zwei Funktionswerte vergleichen – das beweist keine Monotonie.
+  c1:
+    hints:
+      - |-
+        $1 - z_C(p)$ ist die Ausfallwahrscheinlichkeit von System C.
+      - |-
+        $1 - z_C([[o.q1]]) \approx [[o.f1]]$, $1 - z_C([[o.q2]]) \approx [[o.f2]]$.
+      - |-
+        Der Quotient vergleicht die beiden Ausfallwahrscheinlichkeiten.
+    solution: |-
+      **1. Ausfallwahrscheinlichkeiten:** $[[o.f1]]$ bzw. $[[o.f2]]$.
+
+      **2. Quotient:** $\frac{[[o.f1]]}{[[o.f2]]} \approx [[o.Q]]$ – Anteil der neuen an der ursprünglichen Ausfallwahrscheinlichkeit.
+
+      **Mit GeoGebra:** `z(p) = p^4 - 4p^3 + 4p^2`, dann `(1 - z([[dot(val(o.q1))]])) / (1 - z([[dot(val(o.q2))]]))`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Quotienten der Zuverlässigkeiten statt der Ausfallwahrscheinlichkeiten bilden.
+  c2:
+    hints:
+      - |-
+        D: zwei Ketten (je $p^2$) parallel ⇒ $z_D(p) = 1 - (1 - p^2)^2 = 2p^2 - p^4$.
+      - |-
+        Bilden Sie $z_C(p) - z_D(p)$.
+      - |-
+        $2p^4 - 4p^3 + 2p^2 = 2p^2(1 - p)^2$.
+    solution: |-
+      **1. Differenz:** $z_C(p) - z_D(p) = 2p^4 - 4p^3 + 2p^2 = 2p^2(1 - p)^2 > 0$ für $0 < p < 1$.
+
+      **2. Anschaulich:** C übersteht jeden Ausfall, den D übersteht, und zusätzlich z. B. den Ausfall je eines Bauteils aus beiden Blöcken.
+
+      **Mit GeoGebra:** Beide Funktionen zeichnen – der Graph von $z_C$ liegt im Intervall $(0; 1)$ über dem von $z_D$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Glauben, gleiche Anzahl an Bauteilen bedeute gleiche Zuverlässigkeit.

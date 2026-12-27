@@ -1,0 +1,40 @@
+id: srdp-typ2-co2-und-klimaschutz
+subtasks:
+  a:
+    hints:
+      - |-
+        Rechnen Sie schrittweise: Liter → kg $\text{CO}_2$ → Bäume.
+      - |-
+        Liter für $s$ km: $\frac{s}{100} \cdot [[num(c10 / 10, 1)]]$.
+      - |-
+        Mal $[[num(e, 2)]]$ kg pro Liter, dann durch $[[t]]$ kg pro Baum.
+    solution: |-
+      **1. Benzin:** $\frac{s}{100} \cdot [[num(c10 / 10, 1)]]$ Liter.
+
+      **2. $\text{CO}_2$:** $\frac{s}{100} \cdot [[num(c10 / 10, 1)]] \cdot [[num(e, 2)]]$ kg.
+
+      **3. Bäume:** durch $[[t]]$ dividieren:
+
+      $$b = \frac{s \cdot [[num(c10 / 10, 1)]] \cdot [[num(e, 2)]]}{100 \cdot [[t]]}$$
+
+      **Ergebnis:** $b = \dfrac{s \cdot [[num(c10 / 10, 1)]] \cdot [[num(e, 2)]]}{100 \cdot [[t]]}$
+
+      **Typische Fehler:** Mit $[[t]]$ multiplizieren statt dividieren oder den Faktor $\frac{1}{100}$ vergessen.
+  b:
+    hints:
+      - |-
+        Rechnen Sie rückwärts: Bäume → kg $\text{CO}_2$ → Liter → Liter pro 100 km.
+      - |-
+        $[[n]] \cdot [[t]] = [[n * t]]$ kg $\text{CO}_2$.
+      - |-
+        Durch $[[num(e, 2)]]$ ergibt Liter; dann durch $[[num(km, 0)]]$ km und mal 100.
+    solution: |-
+      **1. $\text{CO}_2$:** $[[n]] \cdot [[t]] = [[n * t]]$ kg.
+
+      **2. Benzin:** $\frac{[[n * t]]}{[[num(e, 2)]]} \approx [[num(n * t / e, 1)]]$ Liter.
+
+      **3. Verbrauch:** $\frac{[[num(n * t / e, 1)]]}{[[num(km, 0)]]} \cdot 100 \approx [[num(n * t * 100 / (km * e), 2)]]$ Liter pro 100 km.
+
+      **Ergebnis:** $[[num(n * t * 100 / (km * e), 2)]]$ Liter pro $100$ km
+
+      **Typische Fehler:** Mit $[[num(e, 2)]]$ multiplizieren statt dividieren.

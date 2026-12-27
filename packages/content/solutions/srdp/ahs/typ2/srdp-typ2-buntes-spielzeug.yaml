@@ -1,0 +1,34 @@
+id: srdp-typ2-buntes-spielzeug
+subtasks:
+  a1:
+    hints:
+      - |-
+        Das Teil besteht nur, wenn Rot **und** Blau korrekt aufgetragen sind.
+      - |-
+        Die Düsen arbeiten unabhängig ⇒ Wahrscheinlichkeiten multiplizieren.
+      - |-
+        $[[num(r / 100, 3)]] \cdot [[num(bl / 100, 3)]]$.
+    solution: |-
+      **1. Ereignis:** Beide Farben korrekt (unabhängig).
+
+      **2. Rechnung:** $P = [[num(r / 100, 3)]] \cdot [[num(bl / 100, 3)]] \approx [[fix(r * bl / 10000, 4)]] = [[fix(r * bl / 100, 2)]]\,\%$.
+
+      **Ergebnis:** $\approx [[fix(r * bl / 100, 2)]]\,\%$
+
+      **Typische Fehler:** Die Prozentsätze mitteln oder mit $1 - (1 - p_1)(1 - p_2)$ rechnen (das wäre „mindestens eine Farbe korrekt“).
+  a2:
+    hints:
+      - |-
+        Was berechnet das Produkt $[[num(r / 100, 3)]] \cdot [[num(y / 100, 3)]]$?
+      - |-
+        Das rot-gelbe Teil besteht die Kontrolle.
+      - |-
+        „$1 -$“ bildet das Gegenereignis.
+    solution: |-
+      **1. Produkt:** Wahrscheinlichkeit, dass beide Farben korrekt sind (Teil besteht).
+
+      **2. Gegenereignis:** $1 - (\dots)$ ⇒ das rot-gelbe Teil besteht die Kontrolle **nicht** (mindestens eine Farbe fehlerhaft).
+
+      **Ergebnis:** Ein Spielzeugteil in den Farben Rot und Gelb besteht die Qualitätskontrolle nicht.
+
+      **Typische Fehler:** „Beide Farben fehlerhaft“ – das wäre $(1 - [[num(r / 100, 3)]]) \cdot (1 - [[num(y / 100, 3)]])$.
