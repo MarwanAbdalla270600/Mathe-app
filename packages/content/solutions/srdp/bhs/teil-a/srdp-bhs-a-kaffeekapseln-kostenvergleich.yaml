@@ -1,0 +1,28 @@
+id: srdp-bhs-a-kaffeekapseln-kostenvergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        $K_1$ setzt sich aus einem festen Teil (Anschaffung) und einem Teil pro Tasse zusammen. Wie viel kosten die Bohnen für eine Tasse?
+      - |-
+        $[[o.g]]$ g $= [[num(o.g / 1000, 3)]]$ kg, also kostet eine Tasse $[[o.pk]] \cdot [[num(o.g / 1000, 3)]] = [[num(o.pk * o.g / 1000, 3)]]$ €. Damit $K_1(x) = [[num(o.pk * o.g / 1000, 3)]] \cdot x + [[o.A]]$.
+      - |-
+        Lösen Sie $K_1(x) = K_2(x)$. Für größere $x$ ist die Funktion mit der kleineren Steigung günstiger.
+    solution: |-
+      **1. Kosten pro Tasse beim Vollautomaten:** $[[o.pk]] \text{ €/kg} \cdot [[num(o.g / 1000, 3)]] \text{ kg} = [[num(o.pk * o.g / 1000, 3)]]$ €
+
+      **2. Kostenfunktion:** $K_1(x) = [[num(o.pk * o.g / 1000, 3)]] \cdot x + [[o.A]]$
+
+      **3. Gleichsetzen:**
+      $$[[num(o.pk * o.g / 1000, 3)]] x + [[o.A]] = [[o.k2]] x + [[o.d2]] \ \Rightarrow\ x = \frac{[[o.A]] - [[o.d2]]}{[[o.k2]] - [[num(o.pk * o.g / 1000, 3)]]} \approx [[num((o.A - o.d2) / (val(o.k2) - o.pk * o.g / 1000), 1)]]$$
+
+      **4. Deutung:** $K_1$ hat die kleinere Steigung, ist also ab dieser Anzahl günstiger: für mehr als $[[num((o.A - o.d2) / (val(o.k2) - o.pk * o.g / 1000), 1)]]$ Tassen.
+
+      **Mit GeoGebra:** Beide Funktionen eingeben (`K_1(x) = [[dot(o.pk * o.g / 1000)]] x + [[o.A]]`, `K_2(x) = [[dot(val(o.k2))]] x + [[o.d2]]`) und `Schneide(K_1, K_2)` ausführen. Am Graphen ablesen, welche Gerade rechts vom Schnittpunkt tiefer liegt.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Gramm nicht in Kilogramm umrechnen (Steigung $[[o.pk * o.g]]$ statt $[[num(o.pk * o.g / 1000, 3)]]$).
+      - Steigung und Fixkosten vertauschen.
+      - Die Ungleichung falsch herum deuten: Der Automat ist erst bei vielen Tassen günstiger.

@@ -1,0 +1,28 @@
+id: srdp-bhs-a-kaese-enzym-exponentielle-abnahme
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie zuerst die Funktionsgleichung auf: Anfangswert $[[o.m0]]$, nach $[[o.n]]$ Wochen der Wert $[[o.m1]]$.
+      - |-
+        Ansatz $f(t) = [[o.m0]] \cdot a^t$ mit $[[o.m0]] \cdot a^{[[o.n]]} = [[o.m1]]$, also $a = \left(\frac{[[o.m1]]}{[[o.m0]]}\right)^{\frac{1}{[[o.n]]}}$.
+      - |-
+        $a \approx [[num((val(o.m1) / val(o.m0)) ^ (1 / o.n), 4)]]$, die wöchentliche Abnahme ist $(1 - a) \cdot 100\,\% \approx [[num((1 - (val(o.m1) / val(o.m0)) ^ (1 / o.n)) * 100, 1)]]\,\%$. Prüfen Sie damit Funktionswerte und Aussagen.
+    solution: |-
+      **1. Funktionsgleichung:**
+      $$a = \left(\frac{[[o.m1]]}{[[o.m0]]}\right)^{\frac{1}{[[o.n]]}} \approx [[num((val(o.m1) / val(o.m0)) ^ (1 / o.n), 4)]], \qquad f(t) \approx [[o.m0]] \cdot [[num((val(o.m1) / val(o.m0)) ^ (1 / o.n), 4)]]^t$$
+
+      **2. Wöchentliche Abnahme:** $1 - a \approx [[num(1 - (val(o.m1) / val(o.m0)) ^ (1 / o.n), 4)]]$, also rund $[[num((1 - (val(o.m1) / val(o.m0)) ^ (1 / o.n)) * 100, 1)]]\,\%$ pro Woche.
+
+      **3. Punkte prüfen:** Ein Punkt $(t \mid y)$ liegt auf dem Graphen, wenn $f(t) \approx y$ gilt – also $t$ in die Funktionsgleichung einsetzen.
+
+      **4. Verlauf:** Wegen $0 < a < 1$ ist $f$ streng monoton fallend und linksgekrümmt.
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.m0))]] * ([[dot(val(o.m1))]]/[[dot(val(o.m0))]])^(t/[[o.n]])` eingeben, dann die Funktionswerte der angegebenen Punkte mit `f(…)` überprüfen.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit $f(t) \approx [[o.m0]] \cdot [[num((val(o.m1) / val(o.m0)) ^ (1 / o.n), 4)]]^t$ übereinstimmen (Funktionsgleichung, Punkt auf dem Graphen bzw. Abnahme um rund $[[num((1 - (val(o.m1) / val(o.m0)) ^ (1 / o.n)) * 100, 1)]]\,\%$ pro Woche).
+
+      **Typische Fehler:**
+      - Den Gesamtfaktor $\frac{[[o.m1]]}{[[o.m0]]}$ als wöchentlichen Faktor verwenden.
+      - Linear rechnen (gleiche Abnahme pro Woche).
+      - „Linksgekrümmt“ mit „steigend“ verwechseln.

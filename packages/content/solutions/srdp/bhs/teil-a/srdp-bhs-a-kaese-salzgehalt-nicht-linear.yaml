@@ -1,0 +1,25 @@
+id: srdp-bhs-a-kaese-salzgehalt-nicht-linear
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Differenzenquotient ist die mittlere Änderung pro Woche: Änderung des Messwerts geteilt durch die Länge des Zeitintervalls.
+      - |-
+        $[0; 2]$: $\frac{[[o.y2]] - [[o.y0]]}{2 - 0}$; $[2; 15]$: $\frac{[[o.y15]] - [[o.y2]]}{15 - 2}$.
+      - |-
+        Bei einem linearen Zusammenhang müssten beide Differenzenquotienten gleich sein. Vergleichen Sie Wert und Vorzeichen.
+    solution: |-
+      **1. Intervall $[0; 2]$:**
+      $$\frac{[[o.y2]] - [[o.y0]]}{2} = \frac{[[num(val(o.y2) - val(o.y0), 4)]]}{2} = [[num((val(o.y2) - val(o.y0)) / 2, 5)]] \text{ pro Woche}$$
+
+      **2. Intervall $[2; 15]$:**
+      $$\frac{[[o.y15]] - [[o.y2]]}{13} = \frac{[[num(val(o.y15) - val(o.y2), 4)]]}{13} \approx [[num((val(o.y15) - val(o.y2)) / 13, 5)]] \text{ pro Woche}$$
+
+      **3. Linearität:** Die beiden Differenzenquotienten sind verschieden (sogar mit unterschiedlichem Vorzeichen). Bei einer linearen Funktion wären sie in jedem Intervall gleich – der Zusammenhang ist also nicht linear.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Im zweiten Intervall durch $15$ statt durch $13$ dividieren.
+      - Das Vorzeichen vergessen: Der Messwert nimmt zuerst ab.
+      - Aus einem kleinen Differenzenquotienten auf Linearität schließen.

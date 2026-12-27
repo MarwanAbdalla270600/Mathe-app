@@ -1,0 +1,21 @@
+id: srdp-bhs-a-kaffeepackung-sigma-aus-verteilungsfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        $F([[o.x]]) \approx [[o.Fv]]$ bedeutet $P(X \le [[o.x]]) \approx [[o.Fv]]$. Welchem Vielfachen von $\sigma$ entspricht diese Wahrscheinlichkeit?
+      - |-
+        Merkwerte: $F(\mu + \sigma) \approx 0{,}84$, $F(\mu - \sigma) \approx 0{,}16$, $F(\mu + 2\sigma) \approx 0{,}98$, $F(\mu - 2\sigma) \approx 0{,}02$.
+      - |-
+        Hier gilt $[[o.x]] \approx \mu [[val(o.Fv) == 0.98 ? "+ 2\sigma" : (val(o.Fv) == 0.84 ? "+ \sigma" : (val(o.Fv) == 0.16 ? "- \sigma" : "- 2\sigma"))]]$. Lösen Sie nach $\sigma$ auf.
+    solution: |-
+      **1. Merkwert zuordnen:** $F([[o.x]]) \approx [[o.Fv]]$ entspricht $F\left(\mu [[val(o.Fv) == 0.98 ? "+ 2\sigma" : (val(o.Fv) == 0.84 ? "+ \sigma" : (val(o.Fv) == 0.16 ? "- \sigma" : "- 2\sigma"))]]\right)$.
+
+      **2. Gleichung:**
+      $$[[o.x]] = [[o.mu]] [[val(o.Fv) == 0.98 ? "+ 2\sigma" : (val(o.Fv) == 0.84 ? "+ \sigma" : (val(o.Fv) == 0.16 ? "- \sigma" : "- 2\sigma"))]] \ \Rightarrow\ \sigma = [[num(abs(val(o.x) - val(o.mu)) / (val(o.Fv) == 0.98 || val(o.Fv) == 0.02 ? 2 : 1), 2)]] \text{ g}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Abweichung $[[num(abs(val(o.x) - val(o.mu)), 2)]]$ g direkt als $\sigma$ nehmen, obwohl sie $2\sigma$ (bzw. $\sigma$) entspricht.
+      - Die Merkwerte für $\mu \pm \sigma$ und $\mu \pm 2\sigma$ verwechseln.

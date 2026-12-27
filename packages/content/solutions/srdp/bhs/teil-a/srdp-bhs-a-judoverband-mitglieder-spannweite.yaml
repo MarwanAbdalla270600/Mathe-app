@@ -1,0 +1,23 @@
+id: srdp-bhs-a-judoverband-mitglieder-spannweite
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Spannweite ist eine Streuungskennzahl. Welche zwei Werte der Datenreihe braucht man dafür?
+      - |-
+        Spannweite $=$ größter Wert $-$ kleinster Wert. Suchen Sie im Diagramm die höchste und die niedrigste Säule – nicht einfach die erste und die letzte.
+      - |-
+        Größter Wert: $[[max(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]]$, kleinster Wert: $[[min(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]]$.
+    solution: |-
+      **1. Extremwerte ablesen:**
+      - größter Wert: $[[max(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]]$
+      - kleinster Wert: $[[min(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]]$
+
+      **2. Spannweite:**
+      $$[[max(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]] - [[min(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]] = [[max(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7) - min(o.y0, o.y1, o.y2, o.y3, o.y4, o.y5, o.y6, o.y7)]]$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Letzter minus erster Wert ($[[o.y7]] - [[o.y0]]$) rechnen.
+      - Den größten Wert selbst als Spannweite angeben.

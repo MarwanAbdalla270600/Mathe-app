@@ -1,0 +1,26 @@
+id: srdp-bhs-a-joghurtbecher-hoechstens-verdorben
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Becher ist entweder verdorben oder nicht, mit gleichbleibender Wahrscheinlichkeit. Welche Verteilung beschreibt die Anzahl der verdorbenen Becher?
+      - |-
+        $X$ … Anzahl der verdorbenen Becher, binomialverteilt mit $n = [[o.n]]$ und $p = [[num(val(o.p) / 100, 2)]]$. Gesucht: $P(X \le [[o.k]])$.
+      - |-
+        $P(X \le [[o.k]]) = P(X = 0) + P(X = 1) + \dots + P(X = [[o.k]])$ – mit Technologie über die kumulierte Binomialverteilung.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ [[num(val(o.p) / 100, 2)]])$. Erwartungswert: $[[o.n]] \cdot [[num(val(o.p) / 100, 2)]] = [[o.mu]]$ Becher.
+
+      **2. Ereignis:** „Höchstens $[[o.k]]$“ bedeutet $X \le [[o.k]]$, also $X \in \{0, 1, \dots, [[o.k]]\}$.
+
+      **3. Berechnung:**
+      $$P(X \le [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} \cdot [[num(val(o.p) / 100, 2)]]^i \cdot [[num(1 - val(o.p) / 100, 2)]]^{[[o.n]] - i}$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.p) / 100)]], [[o.k]], true)` berechnet die kumulierte Wahrscheinlichkeit $P(X \le [[o.k]])$. Alternativ im Wahrscheinlichkeitsrechner die Binomialverteilung wählen und den linksseitigen Bereich bis $[[o.k]]$ markieren.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur $P(X = [[o.k]])$ berechnen (das „genau“ statt „höchstens“).
+      - $P(X < [[o.k]])$ berechnen und den Wert $[[o.k]]$ vergessen.
+      - Die Gegenwahrscheinlichkeit $P(X > [[o.k]])$ ankreuzen.
