@@ -1,0 +1,28 @@
+id: srdp-fa-leistungsfaehigkeit-exponentielles-modell
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie ein exponentielles Modell auf, das bei $t = [[t1]]$ den Wert $[[p1]]$ hat. Wie viele Jahre liegen zwischen den beiden Messungen?
+      - |-
+        $P(t) = [[p1]] \cdot a^{t - [[t1]]}$. In $5$ Jahren sinkt die Punktzahl auf $[[p2]]$: $a^5 = \frac{[[p2]]}{[[p1]]}$.
+      - |-
+        Lösen Sie $[[p1]] \cdot a^{t - [[t1]]} = [[p3]]$ durch Logarithmieren nach $t$.
+    solution: |-
+      **1. Jährlicher Faktor:**
+
+      $$a^5 = \frac{[[p2]]}{[[p1]]} \quad\Rightarrow\quad a = \left(\frac{[[p2]]}{[[p1]]}\right)^{\frac{1}{5}} \approx [[fix(a, 5)]]$$
+
+      **2. Modell:** $P(t) = [[p1]] \cdot a^{t - [[t1]]}$ ($t$ … Alter in Jahren).
+
+      **3. Gleichung lösen:**
+
+      $$[[p1]] \cdot a^{t - [[t1]]} = [[p3]] \quad\Rightarrow\quad t - [[t1]] = \frac{\ln\left(\frac{[[p3]]}{[[p1]]}\right)}{\ln(a)} \quad\Rightarrow\quad t \approx [[fix(te, 1)]]$$
+
+      Ab diesem Alter erreicht [[name]] höchstens $[[p3]]$ Punkte.
+
+      **Mit GeoGebra:** `TrendExp2({([[t1]], [[p1]]), ([[t1 + 5]], [[p2]])})` liefert das Modell $P(t) = c \cdot b^t$; danach `Schneide(P, y = [[p3]])` – die $x$-Koordinate des Schnittpunkts ist das gesuchte Alter.
+
+      **Ergebnis:** ab ca. $[[fix(te, 1)]]$ Jahren
+
+      Typische Fehler: linear weiterrechnen (ergäbe ca. $[[fix(tl, 1)]]$ Jahre), oder nur die Zeitdauer $t - [[t1]]$ statt des Alters angeben.
