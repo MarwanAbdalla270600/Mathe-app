@@ -1,0 +1,24 @@
+id: srdp-ws-therapie-groesser-als-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; p)$ mit $p$ = [[o.p]]. Berechnen Sie $E(X) = n \cdot p$.
+      - |-
+        $E(X) = [[o.mu]]$. „Größer als der Erwartungswert“ heißt $X > [[o.mu]]$, also $X \geq [[o.mu + 1]]$ – der Wert $[[o.mu]]$ selbst gehört nicht dazu.
+      - |-
+        $P(X > [[o.mu]]) = 1 - P(X \leq [[o.mu]])$ – mit Technologie berechnen.
+    solution: |-
+      **1. Erwartungswert:** $E(X) = [[o.n]] \cdot p = [[o.mu]]$.
+
+      **2. Ereignis:** $X > [[o.mu]]$, d. h. $X \in \{[[o.mu + 1]], \ldots, [[o.n]]\}$.
+
+      **3. Berechnung über das Gegenereignis:**
+
+      $$P(X > [[o.mu]]) = 1 - P(X \leq [[o.mu]]) \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], p, [[o.mu]], true)` mit dem Anteil [[o.p]] als Dezimalzahl für $p$. Im Wahrscheinlichkeitsrechner „Binomial“ das rechtsseitige Intervall $P([[o.mu + 1]] \leq X)$ einstellen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X \geq [[o.mu]])$ berechnen (Erwartungswert mitgezählt); $P(X \leq [[o.mu]])$ angeben.

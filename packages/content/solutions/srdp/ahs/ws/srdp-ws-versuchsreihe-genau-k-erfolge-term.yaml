@@ -1,0 +1,24 @@
+id: srdp-ws-versuchsreihe-genau-k-erfolge-term
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein bestimmter Ablauf mit $[[o.k]]$ Erfolg(en) und $[[o.n - o.k]]$ Misserfolgen hat die Wahrscheinlichkeit $[[o.L]]^{[[o.k]]} \cdot (1 - [[o.L]])^{[[o.n - o.k]]}$.
+      - |-
+        Die Erfolge können an verschiedenen Stellen der Versuchsreihe liegen. Wie viele Möglichkeiten gibt es, $[[o.k]]$ von $[[o.n]]$ Positionen auszuwählen?
+      - |-
+        Multiplizieren Sie mit $\binom{[[o.n]]}{[[o.k]]}$.
+    solution: |-
+      **1. Ein Ablauf:** $[[o.k]]$ Erfolge (je $[[o.L]]$), $[[o.n - o.k]]$ Misserfolge (je $1 - [[o.L]]$):
+
+      $$[[o.L]]^{[[o.k]]} \cdot (1 - [[o.L]])^{[[o.n - o.k]]}$$
+
+      **2. Anzahl der Abläufe:** $\binom{[[o.n]]}{[[o.k]]}$ Möglichkeiten für die Positionen der Erfolge.
+
+      **3. Gesamt:**
+
+      $$\binom{[[o.n]]}{[[o.k]]} \cdot [[o.L]]^{[[o.k]]} \cdot (1 - [[o.L]])^{[[o.n - o.k]]}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten weglassen; die Exponenten von $[[o.L]]$ und $1 - [[o.L]]$ vertauschen.

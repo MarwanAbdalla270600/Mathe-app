@@ -1,0 +1,22 @@
+id: srdp-ws-vogelzaehlung
+subtasks:
+  a:
+    hints:
+      - |-
+        Als Schätzwert für die Wahrscheinlichkeit dient die relative Häufigkeit der Art „[[v]]“.
+      - |-
+        Addieren Sie zuerst alle gezählten Vögel: $[[num(k)]] + [[num(a)]] + [[num(s)]]$.
+      - |-
+        $p = \frac{\text{Anzahl „[[v]]“}}{\text{alle Vögel}}$.
+    solution: |-
+      **1. Gesamtzahl:**
+
+      $$[[num(k)]] + [[num(a)]] + [[num(s)]] = [[num(n)]]$$
+
+      **2. Relative Häufigkeit:**
+
+      $$p = \frac{[[num(k)]]}{[[num(n)]]} \approx [[fix(k / n, 3)]]$$
+
+      **Ergebnis:** $p \approx [[fix(k / n, 3)]]$
+
+      **Typische Fehler:** Durch die Anzahl der **anderen** Vögel teilen; nur zwei der drei Gruppen addieren.

@@ -1,0 +1,25 @@
+id: srdp-ws-urne-binomialverteilt-erkennen
+subtasks:
+  a:
+    hints:
+      - |-
+        Voraussetzungen der Binomialverteilung: feste Anzahl $n$ von Versuchen, nur zwei Ausgänge, gleichbleibende Erfolgswahrscheinlichkeit, Unabhängigkeit.
+      - |-
+        Beim Ziehen **ohne** Zurücklegen ändert sich die Zusammensetzung der Urne – die Wahrscheinlichkeit bleibt nicht gleich.
+      - |-
+        „Anzahl der Züge, bis …“ hat keine feste Versuchsanzahl – $X$ zählt dann keine Erfolge in $n$ Versuchen.
+    solution: |-
+      **1. Kriterien prüfen:**
+
+      - Feste Anzahl von Zügen? Bei „Anzahl der Züge bis …“ nicht erfüllt.
+      - Gleichbleibende Wahrscheinlichkeit und Unabhängigkeit? Nur mit Zurücklegen.
+      - $X$ zählt die Erfolge (Kugeln einer Farbe)?
+
+      **2. Binomialverteilt** ist $X$ also genau dann, wenn eine feste Anzahl von Zügen **mit Zurücklegen** erfolgt und $X$ die Kugeln einer Farbe zählt. Mit $p = \frac{[[o.w]]}{[[o.w + o.r]]}$ (weiß) bzw. $p = \frac{[[o.r]]}{[[o.w + o.r]]}$ (rot).
+
+      **Ergebnis:** Zwei zutreffende Fälle sind z. B.
+
+      - [[o.R1]]
+      - [[o.R2]]
+
+      **Typische Fehler:** Ziehen ohne Zurücklegen als binomialverteilt ansehen (das ist hypergeometrisch).
