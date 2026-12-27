@@ -1,0 +1,26 @@
+id: srdp-bhs-a-kfz-kennzeichen-hoechstens
+subtasks:
+  a:
+    hints:
+      - |-
+        „Höchstens [[o.c]] g“ beschreibt die Fläche links von [[o.c]] unter der Glockenkurve. Wie weit liegt dieser Wert vom Erwartungswert entfernt – in Standardabweichungen gemessen?
+      - |-
+        Gesucht: $P(X \le [[o.cm]])$. Standardisieren: $z = \frac{[[o.cm]] - [[o.mum]]}{[[o.sgm]]}$.
+      - |-
+        $z \approx [[num((val(o.c) - o.mu) / o.sg, 2)]]$. Ein Wert so weit links vom Erwartungswert hat nur eine sehr kleine Wahrscheinlichkeit.
+    solution: |-
+      **1. Ereignis:** $X \le [[o.cm]]$ mit $X \sim N([[o.mum]];\ [[o.sgm]])$.
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.cm]] - [[o.mum]]}{[[o.sgm]]} \approx [[num((val(o.c) - o.mu) / o.sg, 2)]]$$
+      Der Wert liegt also mehr als $[[num(abs(val(o.c) - o.mu) / o.sg, 1)]]$ Standardabweichungen unter dem Erwartungswert.
+
+      **3. Wahrscheinlichkeit:** $P(X \le [[o.cm]]) = \Phi([[num((val(o.c) - o.mu) / o.sg, 2)]]) \approx [[o.a_]]$ (auf vier Nachkommastellen gerundet).
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(o.sg)]], [[dot(val(o.c))]])` berechnen oder im Wahrscheinlichkeitsrechner die linksseitige Wahrscheinlichkeit bis [[o.c]] ablesen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gegenwahrscheinlichkeit $P(X > [[o.cm]])$ angeben.
+      - $0{,}5$ ankreuzen – das wäre $P(X \le \mu)$.

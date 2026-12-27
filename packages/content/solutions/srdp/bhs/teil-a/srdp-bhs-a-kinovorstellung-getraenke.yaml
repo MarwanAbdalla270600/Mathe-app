@@ -1,0 +1,28 @@
+id: srdp-bhs-a-kinovorstellung-getraenke
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie eine Gleichung für die Personenanzahl und eine für die Anzahl der Getränkekonsumenten auf.
+      - |-
+        $x + y = [[o.N]]$. $[[o.pa]]\,\%$ von $x$ ist $[[num(o.pa / 100, 2)]] \cdot x$, $[[o.pk]]\,\%$ von $y$ ist $[[num(o.pk / 100, 2)]] \cdot y$; zusammen $[[o.K]]$.
+      - |-
+        $y = [[o.N]] - x$ einsetzen: $[[num(o.pa / 100, 2)]] x + [[num(o.pk / 100, 2)]] \cdot ([[o.N]] - x) = [[o.K]]$.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$x + y = [[o.N]], \qquad [[num(o.pa / 100, 2)]] \cdot x + [[num(o.pk / 100, 2)]] \cdot y = [[o.K]]$$
+
+      **2. Einsetzen:**
+      $$[[num(o.pa / 100, 2)]] x + [[num(o.pk / 100, 2)]] \cdot ([[o.N]] - x) = [[o.K]] \ \Rightarrow\ [[num(o.pk / 100 * o.N, 2)]] - [[num((o.pk - o.pa) / 100, 2)]] x = [[o.K]]$$
+
+      **3. Lösen:**
+      $$x = \frac{[[num(o.pk / 100 * o.N, 2)]] - [[o.K]]}{[[num((o.pk - o.pa) / 100, 2)]]} = [[num((o.pk * o.N - 100 * o.K) / (o.pk - o.pa), 0)]], \qquad y = [[num(o.N - (o.pk * o.N - 100 * o.K) / (o.pk - o.pa), 0)]]$$
+
+      **Mit GeoGebra:** `Löse({x + y = [[o.N]], [[dot(o.pa / 100)]] x + [[dot(o.pk / 100)]] y = [[o.K]]}, {x, y})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Prozentsätze nicht als Dezimalzahl schreiben ($[[o.pa]] x$ statt $[[num(o.pa / 100, 2)]] x$).
+      - Gesamtzahl und Getränkeanzahl in den Gleichungen vertauschen.
+      - Die Anzahl der Kinder statt der Erwachsenen angeben.

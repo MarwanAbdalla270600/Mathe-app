@@ -1,0 +1,27 @@
+id: srdp-bhs-a-kino-sehwinkel-leinwand
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Sichtlinie teilt die Situation in zwei rechtwinklige Dreiecke. Welche Seiten sind jeweils Ankathete und Gegenkathete?
+      - |-
+        Ankathete ist jeweils $e$. Gegenkathete zu $\alpha$: oberer Teil $h - x$, zu $\beta$: unterer Teil $x$. Also $\tan(\alpha) = \frac{h - x}{e}$, $\tan(\beta) = \frac{x}{e}$.
+      - |-
+        Addiert: $e \cdot \tan(\alpha) + e \cdot \tan(\beta) = (h - x) + x = h$. Für den Sehwinkel: $\arctan\left(\frac{[[num(val(o.h) - val(o.x), 2)]]}{[[o.e]]}\right) + \arctan\left(\frac{[[o.x]]}{[[o.e]]}\right)$.
+    solution: |-
+      **1. Zusammenhang:** Im oberen Dreieck gilt $h - x = e \cdot \tan(\alpha)$, im unteren $x = e \cdot \tan(\beta)$. Addiert:
+      $$h = e \cdot (\tan(\alpha) + \tan(\beta))$$
+
+      **2. Teilwinkel:**
+      $$\alpha = \arctan\left(\frac{[[o.h]] - [[o.x]]}{[[o.e]]}\right) \approx [[num(atand((val(o.h) - val(o.x)) / o.e), 2)]]°, \qquad \beta = \arctan\left(\frac{[[o.x]]}{[[o.e]]}\right) \approx [[num(atand(val(o.x) / o.e), 2)]]°$$
+
+      **3. Sehwinkel:** $\alpha + \beta \approx [[num(atand((val(o.h) - val(o.x)) / o.e) + atand(val(o.x) / o.e), 1)]]°$
+
+      **Mit GeoGebra:** `atand(([[dot(val(o.h))]] - [[dot(val(o.x))]])/[[o.e]]) + atand([[dot(val(o.x))]]/[[o.e]])` liefert den Sehwinkel in Grad.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Ankathete und Gegenkathete vertauschen ($\arctan\left(\frac{e}{x}\right)$).
+      - Die ganze Höhe $h$ statt des oberen Teils $h - x$ für $\alpha$ verwenden.
+      - Im Bogenmaß rechnen.

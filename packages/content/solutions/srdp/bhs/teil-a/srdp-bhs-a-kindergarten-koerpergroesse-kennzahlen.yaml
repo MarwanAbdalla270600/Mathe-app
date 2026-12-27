@@ -1,0 +1,28 @@
+id: srdp-bhs-a-kindergarten-koerpergroesse-kennzahlen
+subtasks:
+  a:
+    hints:
+      - |-
+        Was sagen die Quartile und der Median über die Anteile der Daten aus?
+      - |-
+        Mindestens $25\,\%$ der Werte sind $\le q_1$, mindestens $50\,\%$ sind $\le$ Median, mindestens $75\,\%$ sind $\le q_3$ – und umgekehrt mindestens $75\,\%$ sind $\ge q_1$.
+      - |-
+        Spannweite $= [[num(o.ma, 1)]] - [[o.mi]] = [[num(o.ma - o.mi, 1)]]$ cm, Quartilsabstand $= [[o.q3]] - [[o.q1]] = [[num(val(o.q3) - val(o.q1), 1)]]$ cm. Prüfen Sie jede Aussage einzeln.
+    solution: |-
+      **1. Kennzahlen:**
+      - Spannweite: $[[num(o.ma, 1)]] - [[o.mi]] = [[num(o.ma - o.mi, 1)]]$ cm
+      - Quartilsabstand: $[[o.q3]] - [[o.q1]] = [[num(val(o.q3) - val(o.q1), 1)]]$ cm
+
+      **2. Anteile:**
+      - Mindestens $50\,\%$ der Kinder sind höchstens $[[o.md]]$ cm groß (Median).
+      - Mindestens $75\,\%$ der Kinder sind mindestens $[[o.q1]]$ cm groß ($1.$ Quartil).
+      - Mindestens $75\,\%$ der Kinder sind höchstens $[[o.q3]]$ cm groß ($3.$ Quartil).
+
+      **3. Aussagen prüfen:** Eine Aussage ist richtig, wenn Zahl und Anteil zu diesen Kennzahlen passen. „Höchstens $[[o.q1]]$ cm“ gilt nur für mindestens $25\,\%$, nicht für $75\,\%$.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Kennzahlen übereinstimmen.
+
+      **Typische Fehler:**
+      - „Mindestens“ und „höchstens“ beim $1.$ Quartil vertauschen.
+      - Spannweite und Quartilsabstand verwechseln.
+      - Den Median als Mittelwert von $q_1$ und $q_3$ berechnen.

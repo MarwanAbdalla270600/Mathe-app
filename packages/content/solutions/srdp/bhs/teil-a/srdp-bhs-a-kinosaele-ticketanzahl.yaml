@@ -1,0 +1,28 @@
+id: srdp-bhs-a-kinosaele-ticketanzahl
+subtasks:
+  a:
+    hints:
+      - |-
+        Es gibt drei Unbekannte, also brauchen Sie drei Gleichungen: Anzahl der Tickets, Einnahmen und den Vergleich von Saal $Z$ mit Saal $X$.
+      - |-
+        $x + y + z = [[o.N]]$, $[[o.px]] x + [[o.py]] y + [[o.pz]] z = [[o.E]]$. „$[[o.pc]]\,\%$ mehr als $x$“: $z = [[num(1 + o.pc / 100, 2)]] \cdot x$.
+      - |-
+        Setzen Sie $z = [[num(1 + o.pc / 100, 2)]] x$ und $y = [[o.N]] - [[num(2 + o.pc / 100, 2)]] x$ in die Einnahmengleichung ein – dann bleibt nur $x$ übrig.
+    solution: |-
+      **1. Gleichungssystem:**
+      - $x + y + z = [[o.N]]$
+      - $[[o.px]] \cdot x + [[o.py]] \cdot y + [[o.pz]] \cdot z = [[o.E]]$
+      - $z = [[num(1 + o.pc / 100, 2)]] \cdot x$
+
+      **2. Einsetzen:** Aus der ersten und dritten Gleichung: $y = [[o.N]] - [[num(2 + o.pc / 100, 2)]] x$. In die Einnahmengleichung:
+      $$[[o.px]] x + [[o.py]] \cdot ([[o.N]] - [[num(2 + o.pc / 100, 2)]] x) + [[o.pz]] \cdot [[num(1 + o.pc / 100, 2)]] x = [[o.E]]$$
+
+      **3. Lösen:** $x = [[num((val(o.E) - val(o.py) * o.N) / (val(o.px) - (2 + o.pc / 100) * val(o.py) + (1 + o.pc / 100) * val(o.pz)), 0)]]$, $z = [[num(1 + o.pc / 100, 2)]] \cdot x = [[num((1 + o.pc / 100) * (val(o.E) - val(o.py) * o.N) / (val(o.px) - (2 + o.pc / 100) * val(o.py) + (1 + o.pc / 100) * val(o.pz)), 0)]]$, $y = [[num(o.N - (2 + o.pc / 100) * (val(o.E) - val(o.py) * o.N) / (val(o.px) - (2 + o.pc / 100) * val(o.py) + (1 + o.pc / 100) * val(o.pz)), 0)]]$.
+
+      **Mit GeoGebra:** Im CAS `Löse({x + y + z = [[o.N]], [[dot(val(o.px))]] x + [[dot(val(o.py))]] y + [[dot(val(o.pz))]] z = [[dot(val(o.E))]], z = [[dot(1 + o.pc / 100)]] x}, {x, y, z})` eingeben. Kontrollieren Sie, dass ganzzahlige Ticketanzahlen herauskommen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Beziehung umdrehen ($x = [[num(1 + o.pc / 100, 2)]] z$).
+      - „$[[o.pc]]\,\%$ mehr“ als $z = [[num(o.pc / 100, 2)]] x$ übersetzen.

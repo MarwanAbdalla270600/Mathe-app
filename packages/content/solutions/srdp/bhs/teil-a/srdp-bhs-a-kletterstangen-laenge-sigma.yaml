@@ -1,0 +1,25 @@
+id: srdp-bhs-a-kletterstangen-laenge-sigma
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.pp]]\,\%$ höchstens $[[o.b]]$ cm bedeutet $P(X \le [[o.b]]) = [[num(val(o.pp) / 100, 2)]]$. Wie viele Standardabweichungen liegt $[[o.b]]$ über $\mu$?
+      - |-
+        Das $[[o.pp]]\,\%$-Quantil der Standardnormalverteilung ist $z \approx [[o.z]]$. Es gilt $\frac{[[o.b]] - [[o.mu]]}{\sigma} = [[o.z]]$.
+      - |-
+        $\sigma = \frac{[[o.b]] - [[o.mu]]}{[[o.z]]}$
+    solution: |-
+      **1. Ansatz:** $P(X \le [[o.b]]) = [[num(val(o.pp) / 100, 2)]]$ mit $X \sim N([[o.mu]];\ \sigma)$.
+
+      **2. Standardisieren:** $\Phi\left(\frac{[[o.b]] - [[o.mu]]}{\sigma}\right) = [[num(val(o.pp) / 100, 2)]] \Rightarrow \frac{[[o.b]] - [[o.mu]]}{\sigma} \approx [[o.z]]$
+
+      **3. Nach $\sigma$ auflösen:**
+      $$\sigma = \frac{[[num(val(o.b) - o.mu, 2)]]}{[[o.z]]} \approx [[num((val(o.b) - o.mu) / val(o.z), 3)]] \text{ cm}$$
+
+      **Mit GeoGebra:** `NLöse(Normal([[o.mu]], s, [[dot(val(o.b))]]) = [[dot(val(o.pp) / 100)]], s)` – als Startwert ein positives $s$ angeben, z. B. `NLöse(…, s = 1)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das zweiseitige Quantil verwenden (z. B. $z \approx 1{,}44$ für $85\,\%$ symmetrisch um $\mu$).
+      - Mit $z$ multiplizieren statt dividieren.
