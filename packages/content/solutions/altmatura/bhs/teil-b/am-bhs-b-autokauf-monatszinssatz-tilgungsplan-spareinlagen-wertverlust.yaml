@@ -1,0 +1,67 @@
+id: am-bhs-b-autokauf-monatszinssatz-tilgungsplan-spareinlagen-wertverlust
+subtasks:
+  b1:
+    hints:
+      - |-
+        Äquivalenter Monatszinssatz: zwölfmal angewendet ergibt er den Jahreszinssatz.
+      - |-
+        $i_{12} = \sqrt[12]{1 + [[num(val(o.i) / 100, 3)]]} - 1$. Zinsanteil im 1. Monat $= [[num(val(o.K))]] \cdot i_{12}$.
+      - |-
+        Restschuld $=$ Kredit $-$ (Rate $-$ Zinsanteil).
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = \sqrt[12]{[[num(1 + val(o.i) / 100, 3)]]} - 1 \approx [[num(100 * ((1 + val(o.i) / 100)^(1 / 12) - 1), 4)]]\,\%$
+
+      **2. Zinsanteil:** $[[num(val(o.K))]] \cdot [[num(((1 + val(o.i) / 100)^(1 / 12) - 1), 6)]] \approx [[num(val(o.K) * ((1 + val(o.i) / 100)^(1 / 12) - 1), 2)]]$ €
+
+      **3. Tilgungsanteil:** $[[num(val(o.R), 2)]] - [[num(val(o.K) * ((1 + val(o.i) / 100)^(1 / 12) - 1), 2)]] \approx [[num(val(o.R) - val(o.K) * ((1 + val(o.i) / 100)^(1 / 12) - 1), 2)]]$ €
+
+      **4. Restschuld:** $[[num(val(o.K))]] - [[num(val(o.R) - val(o.K) * ((1 + val(o.i) / 100)^(1 / 12) - 1), 2)]] \approx [[num(val(o.K) - val(o.R) + val(o.K) * ((1 + val(o.i) / 100)^(1 / 12) - 1), 2)]]$ €
+
+      **Mit GeoGebra:** `i12 = (1 + [[dot(val(o.i) / 100)]])^(1/12) - 1`, dann `[[dot(val(o.K))]] - ([[dot(val(o.R))]] - [[dot(val(o.K))]] i12)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Jahreszinssatz durch $12$ dividieren (relativer statt äquivalenter Zinssatz).
+      - Die ganze Rate von der Schuld abziehen.
+  c1:
+    hints:
+      - |-
+        Jeder Betrag wird vom Einzahlungszeitpunkt bis zum gefragten Zeitpunkt verzinst.
+      - |-
+        Gefragt ist der Wert [[o.when]]. Wie viele Jahre liegt jeder Betrag bis dahin auf dem Konto?
+      - |-
+        Der Exponent von $q = [[num(1 + val(o.p) / 100, 3)]]$ ist jeweils diese Verzinsungsdauer.
+    solution: |-
+      **1. Bezugszeitpunkt:** [[(o.when == 'zum heutigen Zeitpunkt') ? 'heute' : 'Einzahlung von $B_2$ (vor $' + o.n2 + '$ Jahr(en))']].
+
+      **2. Verzinsungsdauer:** $B_1$: $[[(o.when == 'zum heutigen Zeitpunkt') ? o.n1 : o.n1 - o.n2]]$ Jahre; $B_2$: $[[(o.when == 'zum heutigen Zeitpunkt') ? o.n2 : 0]]$ Jahre.
+
+      **3. Summe:** $B_1 \cdot [[num(1 + val(o.p) / 100, 3)]]^{[[(o.when == 'zum heutigen Zeitpunkt') ? o.n1 : o.n1 - o.n2]]} + B_2 [[(o.when == 'zum heutigen Zeitpunkt') ? '\cdot ' + num(1 + val(o.p) / 100, 3) + '^{' + o.n2 + '}' : '']]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Einzahlungs-„vor“-Jahre als Exponenten nehmen, obwohl ein früherer Zeitpunkt gefragt ist (oder umgekehrt).
+      - Einen Betrag abzinsen statt aufzinsen.
+  d:
+    hints:
+      - |-
+        Lineare Funktion durch zwei Punkte: $([[o.t1]] \mid [[num(val(o.W1))]])$ und $([[o.t2]] \mid [[num(val(o.W2))]])$.
+      - |-
+        $k = \frac{[[num(val(o.W2))]] - [[num(val(o.W1))]]}{[[o.t2]] - [[o.t1]]}$.
+      - |-
+        $d$ aus $f([[o.t1]]) = [[num(val(o.W1))]]$. Die Steigung ist die Wertänderung pro Jahr.
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{[[num(val(o.W2))]] - [[num(val(o.W1))]]}{[[o.t2 - o.t1]]} = [[num((val(o.W2) - val(o.W1)) / (o.t2 - o.t1), 2)]] \text{ € pro Jahr}$$
+
+      **2. Achsenabschnitt:** $d = [[num(val(o.W1))]] - ([[num((val(o.W2) - val(o.W1)) / (o.t2 - o.t1), 2)]]) \cdot [[o.t1]] = [[num(val(o.W1) - (val(o.W2) - val(o.W1)) / (o.t2 - o.t1) * o.t1, 2)]]$
+
+      **3. Deutung:** Der Wert des Autos sinkt (im Modell) um $[[num((val(o.W1) - val(o.W2)) / (o.t2 - o.t1), 2)]]$ € pro Jahr.
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Die Steigung als „Wert nach einem Jahr“ deuten.
+      - $d$ mit dem Wert nach $[[o.t1]]$ Jahr(en) verwechseln.

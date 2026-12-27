@@ -1,0 +1,102 @@
+id: am-bhs-b-arzneimittel-abbau-modelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vollständig abgebaut heißt: $m(t) = 0$. Welche Lösung ist gesucht?
+      - |-
+        $t = 0$ ist auch eine Lösung (vor der Einnahme). Gesucht ist die positive Nullstelle.
+      - |-
+        Die Gleichung $[[o.M]] \cdot (1 - e^{-[[o.l]] t}) = [[o.be]] t$ ist nur mit Technologie lösbar.
+    solution: |-
+      **1. Ansatz:** $m(t) = [[o.M]] \cdot (1 - e^{-[[o.l]] t}) - [[o.be]] t = 0$
+
+      **2. Lösen mit Technologie:** Neben $t = 0$ liefert die Gleichung $t \approx [[o.t0]]$ min.
+
+      **Mit GeoGebra:** `m(t) = [[o.M]] (1 - exp(-[[dot(val(o.l))]] t)) - [[dot(val(o.be))]] t`, dann `NLöse(m(t) = 0, t = 150)` oder `Nullstelle(m, 1, 500)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $t = 0$ angeben.
+      - Den Zeitpunkt der maximalen Wirkstoffmenge ($m' = 0$) berechnen.
+  a2:
+    hints:
+      - |-
+        Momentane Änderungsrate $= m'(t)$.
+      - |-
+        $m'(t) = [[o.Ml]] \cdot e^{-[[o.l]] t} - [[o.be]]$. Setzen Sie $m'(t) = [[o.r]]$.
+      - |-
+        $e^{-[[o.l]] t} = \frac{[[o.r]] + [[o.be]]}{[[o.Ml]]}$, dann logarithmieren.
+    solution: |-
+      **1. Ableitung:** $m'(t) = [[o.M]] \cdot [[o.l]] \cdot e^{-[[o.l]] t} - [[o.be]] = [[o.Ml]] \cdot e^{-[[o.l]] t} - [[o.be]]$
+
+      **2. Gleichung:**
+      $$[[o.Ml]] \cdot e^{-[[o.l]] t} - [[o.be]] = [[o.r]] \Rightarrow e^{-[[o.l]] t} = \frac{[[num(val(o.r) + val(o.be), 2)]]}{[[o.Ml]]}$$
+
+      **3. Logarithmieren:**
+      $$t = \frac{\ln\left(\frac{[[o.Ml]]}{[[num(val(o.r) + val(o.be), 2)]]}\right)}{[[o.l]]} \approx [[num(ln(val(o.Ml) / (val(o.r) + val(o.be))) / val(o.l), 2)]] \text{ min}$$
+
+      **Mit GeoGebra:** `NLöse(m'(t) = [[dot(val(o.r))]], t)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen beim Logarithmieren falsch behandeln (negative Zeit).
+      - $m(t) = [[o.r]]$ statt $m'(t) = [[o.r]]$ lösen.
+  a3:
+    hints:
+      - |-
+        Die Krümmung bestimmt das Vorzeichen der 2. Ableitung.
+      - |-
+        $m''(t) = -[[o.Ml2]] \cdot e^{-[[o.l]] t}$.
+      - |-
+        $e^{(\ldots)}$ ist immer positiv – welches Vorzeichen hat also $m''$?
+    solution: |-
+      **1. Zweite Ableitung:** $m''(t) = -[[o.M]] \cdot [[o.l]]^2 \cdot e^{-[[o.l]] t} = -[[o.Ml2]] \cdot e^{-[[o.l]] t}$
+
+      **2. Vorzeichen:** $e^{-[[o.l]] t} > 0$ für alle $t$, also $m''(t) < 0$ überall → $m$ ist überall negativ gekrümmt.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Mit $m' < 0$ argumentieren – das betrifft das Fallen, nicht die Krümmung (und gilt nicht überall).
+      - Mit $m > 0$ argumentieren.
+  b1:
+    hints:
+      - |-
+        Wie oft muss man halbieren, um [[o.fr]] zu erhalten?
+      - |-
+        [[o.fr]] $= \left(\frac{1}{2}\right)^{[[o.kk]]}$ → in $[[o.Tb]]$ min liegen $[[o.kk]]$ Halbwertszeiten.
+      - |-
+        $T_{1/2} = \frac{[[o.Tb]]}{[[o.kk]]}$.
+    solution: |-
+      **1. Anzahl der Halbierungen:** [[o.fr]] $= \left(\frac{1}{2}\right)^{[[o.kk]]}$
+
+      **2. Halbwertszeit:** $[[o.kk]] \cdot T_{1/2} = [[o.Tb]] \Rightarrow T_{1/2} = \frac{[[o.Tb]]}{[[o.kk]]} = [[o.th]]$ min
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $[[o.Tb]]$ min direkt als Halbwertszeit nehmen.
+      - Mit dem Kehrwert rechnen ($[[o.Tb]] \cdot [[o.kk]]$).
+  b2:
+    hints:
+      - |-
+        Für welchen Funktionstyp ist die Änderungsrate konstant?
+      - |-
+        Linear: $W'(t) = k$ konstant. Exponentiell: $W'(t) = \lambda \cdot W(t)$ ändert sich mit $W$.
+      - |-
+        Steigung des linearen Modells: $\frac{W(\text{Ende}) - W(0)}{[[o.Tb]]}$.
+    solution: |-
+      **1. Konstante Ableitung:** Nur bei einer linearen Funktion ist $\frac{\mathrm{d}W}{\mathrm{d}t}$ zu jedem Zeitpunkt gleich.
+
+      **2. Steigung:** $\frac{[[o.W1]] - [[o.W0]]}{[[o.Tb]]} = [[o.sl]]$ mg/min
+
+      **3. Exponentielles Modell:** Dort ist $W'(t)$ proportional zu $W(t)$ und wird mit der Zeit betragsmäßig kleiner.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - „Für beide Modelle“ wählen, weil sie Anfangs- und Endwert gemeinsam haben.
+      - Die Halbwertszeit mit einer konstanten Änderungsrate verwechseln.

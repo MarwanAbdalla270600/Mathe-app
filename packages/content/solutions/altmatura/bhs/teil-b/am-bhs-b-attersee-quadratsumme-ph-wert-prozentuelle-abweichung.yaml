@@ -1,0 +1,44 @@
+id: am-bhs-b-attersee-quadratsumme-ph-wert-prozentuelle-abweichung
+subtasks:
+  a4:
+    hints:
+      - |-
+        Wie lautet die Abweichung des $i$-ten Messwerts vom Modellwert?
+      - |-
+        Abweichung: $y_i - f(t_i)$. Diese wird **zuerst** quadriert …
+      - |-
+        … und **dann** über alle $[[o.n]]$ Messpunkte summiert.
+    solution: |-
+      **1. Einzelabweichung:** $y_i - f(t_i)$
+
+      **2. Quadrieren:** $(y_i - f(t_i))^2$
+
+      **3. Summieren:** $s = \sum_{i=1}^{[[o.n]]} (y_i - f(t_i))^2$ (Summe der Fehlerquadrate, wie bei der Methode der kleinsten Quadrate).
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - Erst summieren, dann quadrieren – positive und negative Abweichungen heben sich dabei auf.
+      - Beträge statt Quadrate verwenden.
+  b2:
+    hints:
+      - |-
+        $c = 10^{-\text{pH}}$. Höherer pH-Wert → kleinere oder größere Konzentration?
+      - |-
+        Kleinste Konzentration bei pH $= [[o.hi]]$, größte bei pH $= [[o.lo]]$.
+      - |-
+        Verhältnisse: $\frac{10^{-[[o.hi]]}}{10^{-[[o.p]]}} = 10^{-[[num(val(o.hi) - val(o.p), 2)]]}$ und $\frac{10^{-[[o.lo]]}}{10^{-[[o.p]]}} = 10^{[[num(val(o.p) - val(o.lo), 2)]]}$.
+    solution: |-
+      **1. Untere Grenze der Konzentration (pH $= [[o.hi]]$):**
+      $$\frac{c_{\min}}{c_2} = 10^{-[[num(val(o.hi) - val(o.p), 2)]]} \approx [[num(10^(val(o.p) - val(o.hi)), 4)]] \Rightarrow \text{rund } [[num(100 * (1 - 10^(val(o.p) - val(o.hi))), 1)]]\,\% \text{ darunter}$$
+
+      **2. Obere Grenze der Konzentration (pH $= [[o.lo]]$):**
+      $$\frac{c_{\max}}{c_2} = 10^{[[num(val(o.p) - val(o.lo), 2)]]} \approx [[num(10^(val(o.p) - val(o.lo)), 4)]] \Rightarrow \text{rund } [[num(100 * (10^(val(o.p) - val(o.lo)) - 1), 1)]]\,\% \text{ darüber}$$
+
+      **Mit GeoGebra:** `10^(-[[dot(val(o.hi))]]) / 10^(-[[dot(val(o.p))]])` und `10^(-[[dot(val(o.lo))]]) / 10^(-[[dot(val(o.p))]])`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Unter- und Obergrenze vertauschen (höherer pH heißt **kleinere** Konzentration).
+      - Die pH-Abweichung $\pm[[num(val(o.hi) - val(o.p), 2)]]$ direkt in Prozent umrechnen – die Skala ist logarithmisch.

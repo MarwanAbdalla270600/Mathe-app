@@ -1,0 +1,92 @@
+id: am-bhs-b-ansparplaene-zinseszins-rate
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zinseszinsformel: $E = B \cdot (1 + i)^n$.
+      - |-
+        Zuerst durch $B$ dividieren, dann die $n$-te Wurzel ziehen.
+      - |-
+        $1 + i = \sqrt[n]{\frac{E}{B}}$.
+    solution: |-
+      **1. Ansatz:** $E = B \cdot (1 + i)^n$
+
+      **2. Umformen:** $\frac{E}{B} = (1 + i)^n \Rightarrow 1 + i = \sqrt[n]{\frac{E}{B}} \Rightarrow i = \sqrt[n]{\frac{E}{B}} - 1$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit $n$ multiplizieren statt die $n$-te Wurzel zu ziehen (das wäre einfache Verzinsung).
+      - $E - B$ statt $\frac{E}{B}$ verwenden.
+  b1:
+    hints:
+      - |-
+        Äquivalenzprinzip: Alle Zahlungen auf denselben Zeitpunkt (Jahr $[[o.N]]$) beziehen.
+      - |-
+        $[[o.P0]]$ € wird $[[o.N]]$ Jahre verzinst, $[[o.P1]]$ € $[[o.N1]]$ Jahre, $R$ noch $[[o.N - o.N1]]$ Jahr.
+      - |-
+        $[[o.P0]] \cdot [[o.q]]^{[[o.N]]} + [[o.P1]] \cdot [[o.q]]^{[[o.N1]]} + R \cdot [[o.q]] = [[o.Z]]$ nach $R$ lösen.
+    solution: |-
+      **1. Aufzinsen auf Jahr $[[o.N]]$:**
+      - $[[o.P0]] \cdot [[o.q]]^{[[o.N]]} \approx [[num(val(o.P0) * val(o.q)^o.N, 2)]]$ €
+      - $[[o.P1]] \cdot [[o.q]]^{[[o.N1]]} \approx [[num(val(o.P1) * val(o.q)^o.N1, 2)]]$ €
+
+      **2. Gleichung:**
+      $$[[num(val(o.P0) * val(o.q)^o.N, 2)]] + [[num(val(o.P1) * val(o.q)^o.N1, 2)]] + R \cdot [[o.q]] = [[o.Z]]$$
+
+      **3. Restbetrag:**
+      $$R = \frac{[[o.Z]] - [[num(val(o.P0) * val(o.q)^o.N, 2)]] - [[num(val(o.P1) * val(o.q)^o.N1, 2)]]}{[[o.q]]} \approx [[o.Rb]] \text{ €}$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.P0))]] * [[dot(val(o.q))]]^[[o.N]] + [[dot(val(o.P1))]] * [[dot(val(o.q))]]^[[o.N1]] + R * [[dot(val(o.q))]] = [[dot(val(o.Z))]], R)`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Zinsen ignorieren: $[[o.Z]] - [[o.P0]] - [[o.P1]]$.
+      - Den Restbetrag nicht mehr verzinsen bzw. alle Zahlungen gleich lang verzinsen.
+  c1:
+    hints:
+      - |-
+        Der Exponent gibt an, wie viele Perioden ein Betrag verzinst wird.
+      - |-
+        $[[o.c0]]$ € wird $[[o.cn]]$ Perioden verzinst, $[[o.c1]]$ € nur $[[o.cm]]$ Perioden.
+      - |-
+        Der zweite Betrag kommt also nach $[[o.cn]] - [[o.cm]] = [[o.cn - o.cm]]$ Perioden dazu; der Zinssatz folgt aus $[[o.cq]]$.
+    solution: |-
+      **1. Zinssatz:** Faktor $[[o.cq]]$ → $[[num(100 * (val(o.cq) - 1), 2)]]\,\%$ pro Periode.
+
+      **2. Erster Betrag:** $[[o.c0]]$ € über $[[o.cn]]$ Perioden.
+
+      **3. Zweiter Betrag:** $[[o.c1]]$ € über $[[o.cm]]$ Perioden – er wird also nach $[[o.cn - o.cm]]$ Perioden eingezahlt.
+
+      **4. Endwert:** $\approx [[o.cE]]$ € nach insgesamt $[[o.cn]]$ Perioden.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Exponenten $[[o.cm]]$ als Einzahlungszeitpunkt deuten.
+      - Den Faktor $[[o.cq]]$ als $[[num(val(o.cq) * 100)]]\,\%$ lesen.
+  d1:
+    hints:
+      - |-
+        Zwei Teile wachsen bis zum Ziel: das vorhandene Guthaben und die Monatsraten (nachschüssige Rente, $24$ Raten).
+      - |-
+        $[[o.D0]] \cdot [[o.qm]]^{24} + R \cdot \frac{[[o.qm]]^{24} - 1}{[[o.imd]]} = [[o.D]]$.
+      - |-
+        Zuerst den Endwert des Guthabens berechnen, abziehen, dann durch den Rentenendwertfaktor dividieren.
+    solution: |-
+      **1. Endwert des Guthabens:** $[[o.D0]] \cdot [[o.qm]]^{24} \approx [[num(val(o.D0) * val(o.qm)^24, 2)]]$ €
+
+      **2. Rentenendwertfaktor:** $\frac{[[o.qm]]^{24} - 1}{[[o.imd]]} \approx [[num((val(o.qm)^24 - 1) / val(o.imd), 4)]]$
+
+      **3. Monatsbetrag:**
+      $$R = \frac{[[o.D]] - [[num(val(o.D0) * val(o.qm)^24, 2)]]}{[[num((val(o.qm)^24 - 1) / val(o.imd), 4)]]} \approx [[o.Rd]] \text{ €}$$
+      (Kontrolle: ohne Zinsen wären es $\frac{[[o.D]] - [[o.D0]]}{24} = [[o.R0]]$ € – mit Zinsen etwas weniger.)
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.D0))]] * [[dot(val(o.qm))]]^24 + R ([[dot(val(o.qm))]]^24 - 1) / [[dot(val(o.imd))]] = [[dot(val(o.D))]], R)`
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Das vorhandene Guthaben nicht verzinsen.
+      - Die vorschüssige Rentenformel verwenden (zusätzlicher Faktor $[[o.qm]]$).

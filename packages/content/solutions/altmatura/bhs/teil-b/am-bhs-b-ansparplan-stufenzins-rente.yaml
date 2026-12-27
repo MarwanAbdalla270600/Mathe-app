@@ -1,0 +1,92 @@
+id: am-bhs-b-ansparplan-stufenzins-rente
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei wechselnden Zinssätzen werden die Aufzinsungsfaktoren multipliziert.
+      - |-
+        Gesamtfaktor $= [[num(1 + val(o.p1) / 100, 3)]]^{[[o.y1]]} \cdot [[num(1 + val(o.p2) / 100, 3)]]^{[[o.y2]]} \cdot [[num(1 + val(o.p3) / 100, 3)]]^{[[o.y3]]}$.
+      - |-
+        Mittlerer Zinssatz $i = \sqrt[ [[o.n]] ]{\text{Gesamtfaktor}} - 1$; Anlagebetrag $= \frac{[[o.Zm]]}{\text{Gesamtfaktor}}$.
+    solution: |-
+      **1. Gesamtfaktor:**
+      $$[[num(1 + val(o.p1) / 100, 3)]]^{[[o.y1]]} \cdot [[num(1 + val(o.p2) / 100, 3)]]^{[[o.y2]]} \cdot [[num(1 + val(o.p3) / 100, 3)]]^{[[o.y3]]} \approx [[num(((1 + val(o.p1) / 100)^o.y1 * (1 + val(o.p2) / 100)^o.y2 * (1 + val(o.p3) / 100)^o.y3), 5)]]$$
+
+      **2. Mittlerer Zinssatz:** $i = \sqrt[ [[o.n]] ]{[[num(((1 + val(o.p1) / 100)^o.y1 * (1 + val(o.p2) / 100)^o.y2 * (1 + val(o.p3) / 100)^o.y3), 5)]]} - 1 \approx [[num(100 * (((1 + val(o.p1) / 100)^o.y1 * (1 + val(o.p2) / 100)^o.y2 * (1 + val(o.p3) / 100)^o.y3)^(1 / o.n) - 1), 3)]]\,\%$
+
+      **3. Anlagebetrag:** $K_0 = \frac{[[o.Zm]]}{[[num(((1 + val(o.p1) / 100)^o.y1 * (1 + val(o.p2) / 100)^o.y2 * (1 + val(o.p3) / 100)^o.y3), 5)]]} \approx [[num(val(o.Zm) / ((1 + val(o.p1) / 100)^o.y1 * (1 + val(o.p2) / 100)^o.y2 * (1 + val(o.p3) / 100)^o.y3), 2)]]$ €
+
+      **Mit GeoGebra:** `F = [[dot(1 + val(o.p1) / 100)]]^[[o.y1]] * [[dot(1 + val(o.p2) / 100)]]^[[o.y2]] * [[dot(1 + val(o.p3) / 100)]]^[[o.y3]]`, dann `F^(1/[[o.n]]) - 1` und `[[dot(val(o.Zm))]] / F`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das gewichtete arithmetische Mittel der Zinssätze nehmen.
+      - Den Anlagebetrag mit dem mittleren Zinssatz, aber falscher Laufzeit abzinsen.
+  b1:
+    hints:
+      - |-
+        Alle Zahlungen auf das Jahr $[[o.n]]$ aufzinsen (Äquivalenzprinzip).
+      - |-
+        $q = [[num(1 + val(o.ib) / 100, 3)]]$. Die Beträge $Z$ werden noch $[[o.v1]]$ bzw. $[[o.v2]]$ Jahre verzinst.
+      - |-
+        $[[o.E]] \cdot q^{[[o.n]]} + Z \cdot (q^{[[o.v1]]} + q^{[[o.v2]]}) = [[o.Zm]]$.
+    solution: |-
+      **1. Gleichung (Jahr $[[o.n]]$):**
+      $$[[o.E]] \cdot q^{[[o.n]]} + Z \cdot q^{[[o.v1]]} + Z \cdot q^{[[o.v2]]} = [[o.Zm]] \quad\text{mit } q = [[num(1 + val(o.ib) / 100, 3)]]$$
+
+      **2. Werte:** $[[o.E]] \cdot q^{[[o.n]]} \approx [[num(val(o.E) * (1 + val(o.ib) / 100)^o.n, 2)]]$; $q^{[[o.v1]]} + q^{[[o.v2]]} \approx [[num((1 + val(o.ib) / 100)^o.v1 + (1 + val(o.ib) / 100)^o.v2, 5)]]$
+
+      **3. Lösen:**
+      $$Z = \frac{[[o.Zm]] - [[num(val(o.E) * (1 + val(o.ib) / 100)^o.n, 2)]]}{[[num((1 + val(o.ib) / 100)^o.v1 + (1 + val(o.ib) / 100)^o.v2, 5)]]} \approx [[num((val(o.Zm) - val(o.E) * (1 + val(o.ib) / 100)^o.n) / ((1 + val(o.ib) / 100)^o.v1 + (1 + val(o.ib) / 100)^o.v2), 2)]] \text{ €}$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.E))]] q^[[o.n]] + Z q^[[o.v1]] + Z q^[[o.v2]] = [[dot(val(o.Zm))]], Z)` mit `q = [[dot((1 + val(o.ib) / 100))]]`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Einzahlungszeitpunkte $[[o.u1]]$ und $[[o.u2]]$ als Exponenten nehmen (gesucht ist die restliche Laufzeit).
+      - Ohne Zinsen rechnen: $\frac{[[o.Zm]] - [[o.E]]}{2}$.
+  c1:
+    hints:
+      - |-
+        Einzahlung zu Beginn jedes Jahres → vorschüssige Rente mit $[[o.n]]$ Raten.
+      - |-
+        Endwert vorschüssig: $R \cdot q \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$ mit $q = [[num(1 + val(o.ib) / 100, 3)]]$.
+      - |-
+        Diesen Endwert gleich $[[o.Zm]]$ setzen und nach $R$ lösen.
+    solution: |-
+      **1. Ansatz:**
+      $$R \cdot [[num((1 + val(o.ib) / 100), 3)]] \cdot \frac{[[num((1 + val(o.ib) / 100), 3)]]^{[[o.n]]} - 1}{[[num((1 + val(o.ib) / 100) - 1, 3)]]} = [[o.Zm]]$$
+
+      **2. Faktor:** $[[num((1 + val(o.ib) / 100), 3)]] \cdot \frac{[[num((1 + val(o.ib) / 100), 3)]]^{[[o.n]]} - 1}{[[num((1 + val(o.ib) / 100) - 1, 3)]]} \approx [[num((1 + val(o.ib) / 100) * ((1 + val(o.ib) / 100)^o.n - 1) / ((1 + val(o.ib) / 100) - 1), 4)]]$
+
+      **3. Rate:** $R = \frac{[[o.Zm]]}{[[num((1 + val(o.ib) / 100) * ((1 + val(o.ib) / 100)^o.n - 1) / ((1 + val(o.ib) / 100) - 1), 4)]]} \approx [[num(val(o.Zm) / ((1 + val(o.ib) / 100) * ((1 + val(o.ib) / 100)^o.n - 1) / ((1 + val(o.ib) / 100) - 1)), 2)]]$ €
+
+      **Mit GeoGebra:** `Löse(R * [[dot((1 + val(o.ib) / 100))]] ([[dot((1 + val(o.ib) / 100))]]^[[o.n]] - 1) / [[dot((1 + val(o.ib) / 100) - 1)]] = [[dot(val(o.Zm))]], R)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die nachschüssige Formel verwenden (ohne Faktor $q$) – die Rate wird dann zu groß.
+      - $\frac{[[o.Zm]]}{[[o.n]]}$ ohne Zinsen rechnen.
+  c2:
+    hints:
+      - |-
+        Vergleichen Sie, wann das Geld im Jahr eingezahlt wird.
+      - |-
+        Bei $R$ am Jahresbeginn ist der ganze Jahresbetrag sofort verzinst; bei $\frac{R}{12}$ monatlich kommt ein Teil erst später.
+      - |-
+        Später eingezahltes Geld wird kürzer verzinst → kleinerer Endwert.
+    solution: |-
+      **1. Vergleich:** Pro Jahr wird in beiden Fällen $R$ eingezahlt, bei monatlicher Zahlung jedoch verteilt über das Jahr.
+
+      **2. Verzinsung:** Die Monatsbeträge sind im Schnitt kürzer verzinst als ein Jahresbetrag zu Jahresbeginn.
+
+      **3. Folgerung:** Der Endwert ist kleiner als $[[o.Zm]]$ € – das Sparziel wird nicht rechtzeitig erreicht.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, gleiche Summe der Einzahlungen bedeute gleichen Endwert.
+      - Annehmen, häufigeres Einzahlen bringe automatisch mehr Zinsen.
