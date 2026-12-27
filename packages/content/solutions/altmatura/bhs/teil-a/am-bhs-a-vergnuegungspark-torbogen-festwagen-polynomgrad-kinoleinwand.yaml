@@ -1,0 +1,50 @@
+id: am-bhs-a-vergnuegungspark-torbogen-festwagen-polynomgrad-kinoleinwand
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Wagen braucht eine Durchfahrtshöhe von $[[num(val(o.h), 1)]] + 0{,}1 = [[num(val(o.h) + 0.1, 1)]]$ m.
+      - |-
+        $[[o.H]] - [[o.kx]] = [[num(val(o.h) + 0.1, 1)]]$ lösen – die Breite ist der Abstand der beiden Lösungen.
+      - |-
+        Folie: $\int_{-x_0}^{x_0} ([[o.H]] - [[o.kx]])\,\mathrm{d}x$ mit den Nullstellen $\pm x_0$.
+    solution: |-
+      **1. Breite:** $[[o.kx]] = [[num(val(o.H) - val(o.h) - 0.1, 1)]]$ ⇒ $x = \pm [[num(sqrt((val(o.H) - val(o.h) - 0.1) / (o.kx == "x^2" ? 1 : (o.kx == "0{,}4 x^2" ? 0.4 : (o.kx == "0{,}5 x^2" ? 0.5 : (o.kx == "0{,}6 x^2" ? 0.6 : 1.2))))), 3)]]$ ⇒ $b \approx [[num(2 * sqrt((val(o.H) - val(o.h) - 0.1) / (o.kx == "x^2" ? 1 : (o.kx == "0{,}4 x^2" ? 0.4 : (o.kx == "0{,}5 x^2" ? 0.5 : (o.kx == "0{,}6 x^2" ? 0.6 : 1.2))))), 2)]]$ m.
+
+      **2. Nullstellen:** $x_0 = \pm [[num(sqrt(val(o.H) / (o.kx == "x^2" ? 1 : (o.kx == "0{,}4 x^2" ? 0.4 : (o.kx == "0{,}5 x^2" ? 0.5 : (o.kx == "0{,}6 x^2" ? 0.6 : 1.2))))), 3)]]$.
+
+      **3. Folie:** $\int_{-x_0}^{x_0} ([[o.H]] - [[o.kx]])\,\mathrm{d}x \approx [[num(4 / 3 * val(o.H) * sqrt(val(o.H) / (o.kx == "x^2" ? 1 : (o.kx == "0{,}4 x^2" ? 0.4 : (o.kx == "0{,}5 x^2" ? 0.5 : (o.kx == "0{,}6 x^2" ? 0.6 : 1.2))))), 2)]]$ m².
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.H))]] - [[o.kx == "x^2" ? "" : (o.kx == "0{,}4 x^2" ? "0.4" : (o.kx == "0{,}5 x^2" ? "0.5" : (o.kx == "0{,}6 x^2" ? "0.6" : "1.2")))]] x^2`, `Schneide(f, y = [[dot(val(o.h) + 0.1)]])` und `Integral(f, -[[dot(round(sqrt(val(o.H) / (o.kx == "x^2" ? 1 : (o.kx == "0{,}4 x^2" ? 0.4 : (o.kx == "0{,}5 x^2" ? 0.5 : (o.kx == "0{,}6 x^2" ? 0.6 : 1.2))))) * 1000) / 1000)]], [[dot(round(sqrt(val(o.H) / (o.kx == "x^2" ? 1 : (o.kx == "0{,}4 x^2" ? 0.4 : (o.kx == "0{,}5 x^2" ? 0.5 : (o.kx == "0{,}6 x^2" ? 0.6 : 1.2))))) * 1000) / 1000)]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Sicherheitsabstand von 10 cm vergessen oder nur die halbe Breite angeben.
+  b1:
+    hints:
+      - |-
+        Grad $n$ ⇒ höchstens $n - 1$ Extremstellen und $n - 2$ Wendestellen.
+      - |-
+        Der Graph hat [[o.feat]].
+      - |-
+        Den kleinsten Grad wählen, der alle Bedingungen erfüllt.
+    solution: |-
+      **Überlegung:** Für $w$ Wendepunkte braucht man mindestens Grad $w + 2$, für $e$ Extrempunkte mindestens Grad $e + 1$. Für „[[o.feat]]“ ergibt sich der Mindestgrad aus der strengeren Bedingung.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Grad $= $ Anzahl der Extrem- bzw. Wendepunkte setzen.
+  c1:
+    hints:
+      - |-
+        Zwei rechtwinkelige Dreiecke mit gleicher Ankathete $a = [[o.a]]$ m.
+      - |-
+        Höhe bis oben: $a \tan(\beta)$; bis unten: $a \tan(\alpha)$.
+      - |-
+        $h = a \tan(\beta) - a \tan(\alpha)$.
+    solution: |-
+      **Formel:** $h = a (\tan(\beta) - \tan(\alpha)) = [[o.a]] (\tan([[o.be]]°) - \tan([[o.al]]°)) \approx [[num(o.a * (tand(o.be) - tand(o.al)), 2)]]$ m.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $a \tan(\beta - \alpha)$ rechnen – der Tangens ist nicht linear.

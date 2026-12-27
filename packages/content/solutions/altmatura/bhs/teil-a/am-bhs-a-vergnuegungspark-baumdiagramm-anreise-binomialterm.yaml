@@ -1,0 +1,32 @@
+id: am-bhs-a-vergnuegungspark-baumdiagramm-anreise-binomialterm
+subtasks:
+  a1:
+    hints:
+      - |-
+        Baumdiagramm: 1. Stufe Inland ([[o.pi]] %) / Ausland ([[100 - o.pi]] %), 2. Stufe PKW / öffentlich.
+      - |-
+        Inland: PKW [[o.ip]] %, öffentlich [[100 - o.ip]] %; Ausland: öffentlich [[o.ao]] %, PKW [[100 - o.ao]] %.
+      - |-
+        Für „[[o.wtxt]]“ alle passenden Pfade multiplizieren und addieren.
+    solution: |-
+      **Pfade:** [[o.wtxt == "aus dem Ausland öffentlich an" ? "nur der Pfad Ausland – öffentlich" : (o.wtxt == "aus dem Inland mit dem PKW an" ? "nur der Pfad Inland – PKW" : (o.wtxt == "mit dem PKW an" ? "Inland – PKW und Ausland – PKW" : "Inland – öffentlich und Ausland – öffentlich"))]].
+
+      **Rechnung:** $P = [[o.wtxt == "aus dem Ausland öffentlich an" ? num((100 - o.pi) / 100, 2) + " \cdot " + num(o.ao / 100, 2) : (o.wtxt == "aus dem Inland mit dem PKW an" ? num(o.pi / 100, 2) + " \cdot " + num(o.ip / 100, 2) : (o.wtxt == "mit dem PKW an" ? num(o.pi / 100, 2) + " \cdot " + num(o.ip / 100, 2) + " + " + num((100 - o.pi) / 100, 2) + " \cdot " + num((100 - o.ao) / 100, 2) : num(o.pi / 100, 2) + " \cdot " + num((100 - o.ip) / 100, 2) + " + " + num((100 - o.pi) / 100, 2) + " \cdot " + num(o.ao / 100, 2)))]] \approx [[num(o.wtxt == "aus dem Ausland öffentlich an" ? (100 - o.pi) * o.ao / 10000 : (o.wtxt == "aus dem Inland mit dem PKW an" ? o.pi * o.ip / 10000 : (o.wtxt == "mit dem PKW an" ? (o.pi * o.ip + (100 - o.pi) * (100 - o.ao)) / 10000 : (o.pi * (100 - o.ip) + (100 - o.pi) * o.ao) / 10000)), 4)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur die bedingte Wahrscheinlichkeit der 2. Stufe angeben oder einen Pfad vergessen.
+  c1:
+    hints:
+      - |-
+        $\binom{n}{k} p^k (1 - p)^{n - k} = P(X = k)$.
+      - |-
+        $X$ = Anzahl der Personen, die die Attraktion nutzen.
+      - |-
+        Der Exponent von $p$ ist $k$.
+    solution: |-
+      **Deutung:** $[[o.expr]]$ ist eine einzelne Binomialwahrscheinlichkeit $P(X = k)$, wobei $k$ der Exponent von $p$ ist: genau so viele der [[o.n]] Personen nutzen die Attraktion.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Exponenten von $1 - p$ als Anzahl der Nutzer lesen oder „genau“ mit „höchstens“ verwechseln.

@@ -1,0 +1,46 @@
+id: am-bhs-a-vernetzte-welt-exponentialfunktion-verdopplung-ausfall
+subtasks:
+  a1:
+    hints:
+      - |-
+        $F(t) = F(0) \cdot a^t$ mit $F(0) = [[num(val(o.N0), 0)]]$.
+      - |-
+        $F([[o.y1 - o.y0]]) = [[num(val(o.N1), 0)]]$.
+      - |-
+        $a = \left(\frac{[[num(val(o.N1), 0)]]}{[[num(val(o.N0), 0)]]}\right)^{1/[[o.y1 - o.y0]]}$.
+    solution: |-
+      **Rechnung:** $a^{[[o.y1 - o.y0]]} = \frac{[[num(val(o.N1), 0)]]}{[[num(val(o.N0), 0)]]} = [[num(val(o.N1) / val(o.N0), 2)]]$ ⇒ $a \approx [[num((val(o.N1) / val(o.N0))^(1 / (o.y1 - o.y0)), 4)]]$ ⇒ $F(t) = [[num(val(o.N0), 0)]] \cdot [[num((val(o.N1) / val(o.N0))^(1 / (o.y1 - o.y0)), 4)]]^t$.
+
+      **Mit GeoGebra:** `TrendExp` ist hier nicht nötig: `Löse([[dot(val(o.N0))]] a^[[o.y1 - o.y0]] = [[dot(val(o.N1))]], a)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Linear rechnen oder $t = [[o.y1]]$ statt $t = [[o.y1 - o.y0]]$ verwenden.
+  b1:
+    hints:
+      - |-
+        Zeitspanne: $[[o.y3 - o.y2]]$ Jahre $= [[12 * (o.y3 - o.y2)]]$ Monate.
+      - |-
+        Anzahl der Verdopplungen: $\frac{[[12 * (o.y3 - o.y2)]]}{[[o.dm]]}$.
+      - |-
+        Faktor $= 2^{\text{Anzahl}}$ – mit [[o.cl]] vergleichen.
+    solution: |-
+      **Rechnung:** $\frac{[[12 * (o.y3 - o.y2)]]}{[[o.dm]]} = [[12 * (o.y3 - o.y2) / o.dm]]$ Verdopplungen ⇒ Faktor $2^{[[12 * (o.y3 - o.y2) / o.dm]]} = [[2^(12 * (o.y3 - o.y2) / o.dm)]]$; behauptet war [[o.cl]].
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Pro Verdopplung den Faktor 2 addieren statt multiplizieren.
+  c1:
+    hints:
+      - |-
+        „Mindestens 1 Bauteil fällt aus“ – Gegenereignis?
+      - |-
+        Kein Bauteil fällt aus: $(1 - [[num(val(o.q) / 100, 3)]])^{[[o.n]]}$.
+      - |-
+        $P = 1 - (1 - q)^{[[o.n]]}$.
+    solution: |-
+      **Rechnung:** $P = 1 - [[num(1 - val(o.q) / 100, 3)]]^{[[o.n]]} \approx [[num(1 - (1 - val(o.q) / 100)^o.n, 4)]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $[[o.n]] \cdot q$ rechnen (Wahrscheinlichkeiten addieren).

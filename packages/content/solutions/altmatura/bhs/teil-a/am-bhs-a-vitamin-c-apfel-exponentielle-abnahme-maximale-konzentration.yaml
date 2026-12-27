@@ -1,0 +1,38 @@
+id: am-bhs-a-vitamin-c-apfel-exponentielle-abnahme-maximale-konzentration
+subtasks:
+  a1:
+    hints:
+      - |-
+        Alle [[o.w]] Wochen Faktor $1 - [[o.pd]] = [[num(1 - val(o.pd), 2)]]$.
+      - |-
+        In $t$ Wochen: $\frac{t}{[[o.w]]}$ solche Zeitabschnitte.
+      - |-
+        $f(t) = [[o.c0]] \cdot [[num(1 - val(o.pd), 2)]]^{t / [[o.w]]}$.
+    solution: |-
+      **1. Funktion:** $f(t) = [[o.c0]] \cdot [[num(1 - val(o.pd), 2)]]^{t / [[o.w]]}$.
+
+      **2. Wert:** $f([[o.t]]) = [[o.c0]] \cdot [[num(1 - val(o.pd), 2)]]^{[[o.t / o.w]]} \approx [[num(o.c0 * (1 - val(o.pd))^(o.t / o.w), 2)]]$ mg.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Exponenten $t$ statt $\frac{t}{[[o.w]]}$ verwenden.
+  c1:
+    hints:
+      - |-
+        Maximum: $c'(t) = 0$.
+      - |-
+        $c'(t) = [[o.A]] (-[[o.k1]] e^{-[[o.k1]] t} + [[o.k2]] e^{-[[o.k2]] t})$.
+      - |-
+        $[[o.k2]] e^{-[[o.k2]] t} = [[o.k1]] e^{-[[o.k1]] t}$ ⇒ $t = \frac{\ln([[o.k2]] / [[o.k1]])}{[[o.k2]] - [[o.k1]]}$.
+    solution: |-
+      **1. Extremstelle:** $t = \frac{\ln\left(\frac{[[o.k2]]}{[[o.k1]]}\right)}{[[o.k2]] - [[o.k1]]} \approx [[num(ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1)), 3)]]$ h.
+
+      **2. Maximum:** $c(t) \approx [[num(o.A * (exp(-val(o.k1) * ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1))) - exp(-val(o.k2) * ln(val(o.k2) / val(o.k1)) / (val(o.k2) - val(o.k1)))) + val(o.d), 2)]]$ µg/ml.
+
+      **3. Einheit:** $1\,\frac{\mu\text{g}}{\text{ml}} = \frac{10^{-3}\,\text{mg}}{10^{-3}\,\text{L}} = 1\,\frac{\text{mg}}{\text{L}}$.
+
+      **Mit GeoGebra:** `c(t) = [[o.A]] (exp(-[[dot(val(o.k1))]] t) - exp(-[[dot(val(o.k2))]] t)) + [[dot(val(o.d))]]`, dann `Extremum(c, 0, 50)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Summanden $[[o.d]]$ vergessen oder bei der Umrechnung mit 1000 multiplizieren.
