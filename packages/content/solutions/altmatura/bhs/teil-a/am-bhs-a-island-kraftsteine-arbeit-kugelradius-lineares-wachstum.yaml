@@ -1,0 +1,50 @@
+id: am-bhs-a-island-kraftsteine-arbeit-kugelradius-lineares-wachstum
+subtasks:
+  a1:
+    hints:
+      - |-
+        $W = m \cdot g \cdot h$ mit $h$ in Metern.
+      - |-
+        [[o.h]] cm $= [[num(o.h / 100, 2)]]$ m.
+      - |-
+        $W = [[o.m]] \cdot 9{,}81 \cdot [[num(o.h / 100, 2)]]$.
+    solution: |-
+      **Rechnung:** $W = [[o.m]] \cdot 9{,}81 \cdot [[num(o.h / 100, 2)]] \approx [[num(o.m * 9.81 * o.h / 100, 1)]]$ J.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Höhe in cm einsetzen (Faktor 100).
+  a2:
+    hints:
+      - |-
+        $m = \varrho \cdot \frac{4}{3} r^3 \pi$ nach $r^3$ umformen.
+      - |-
+        $r = \sqrt[3]{\frac{3m}{4\pi\varrho}}$.
+      - |-
+        Gleiche Dichte ⇒ $\frac{r_2}{r_1} = \sqrt[3]{\frac{m_2}{m_1}}$.
+    solution: |-
+      **1. Formel:** $m = \varrho \cdot \frac{4}{3} r^3 \pi$ ⇒ $r = \sqrt[3]{\frac{3m}{4\pi\varrho}}$.
+
+      **2. Vergleich:** $\frac{r_2}{r_1} = \sqrt[3]{\frac{[[o.m2]]}{[[o.m1]]}} \approx [[num((o.m2 / o.m1)^(1 / 3), 4)]]$ ⇒ um rund $[[num(((o.m2 / o.m1)^(1 / 3) - 1) * 100, 1)]] \%$ größer.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Massenverhältnis direkt als Radiusverhältnis nehmen.
+  b1:
+    hints:
+      - |-
+        $f(0) = [[o.d]]$ ist die Höhe zum Zeitpunkt der Pflanzung.
+      - |-
+        Beginn [[o.Y]]: $t = [[o.Y - o.y0]]$.
+      - |-
+        Abweichung $= \frac{f([[o.Y - o.y0]]) - [[num(val(o.hm), 1)]]}{[[num(val(o.hm), 1)]]}$.
+    solution: |-
+      **1. Deutung:** $[[o.d]]$ = Höhe des Baumes bei der Pflanzung (in m); $[[o.k]]$ wäre das jährliche Wachstum.
+
+      **2. Modellwert:** $f([[o.Y - o.y0]]) = [[o.k]] \cdot [[o.Y - o.y0]] + [[o.d]] = [[num(val(o.k) * (o.Y - o.y0) + val(o.d), 2)]]$ m.
+
+      **3. Abweichung:** $\frac{|[[num(val(o.k) * (o.Y - o.y0) + val(o.d), 2)]] - [[num(val(o.hm), 1)]]|}{[[num(val(o.hm), 1)]]} \approx [[num(abs(val(o.k) * (o.Y - o.y0) + val(o.d) - val(o.hm)) / val(o.hm) * 100, 2)]] \%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Steigung und Achsenabschnitt verwechseln oder die Abweichung auf den Modellwert beziehen.

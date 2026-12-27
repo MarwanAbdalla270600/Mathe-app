@@ -1,0 +1,50 @@
+id: am-bhs-a-infusion-dosierung-verduennung-schlauchvolumen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wie viel Wirkstoff ist insgesamt vorbereitet?
+      - |-
+        Wirkstoff $= [[o.v]] \text{ ml} \cdot [[num(val(o.c), 2)]] \text{ mg/ml}$.
+      - |-
+        Körpermasse = Wirkstoff : [[o.dose]] mg pro kg.
+    solution: |-
+      **1. Wirkstoff:** $[[o.v]] \cdot [[num(val(o.c), 2)]] = [[num(o.v * val(o.c), 1)]]$ mg.
+
+      **2. Körpermasse:** $\frac{[[num(o.v * val(o.c), 1)]]}{[[num(val(o.dose), 2)]]} = [[num(o.v * val(o.c) / val(o.dose), 1)]]$ kg.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das Volumen statt der Wirkstoffmenge durch die Dosis dividieren.
+  a2:
+    hints:
+      - |-
+        Beim Verdünnen bleibt die Wirkstoffmenge gleich.
+      - |-
+        Neues Volumen: $[[o.v]] + [[o.w]] = [[o.v + o.w]]$ ml.
+      - |-
+        Konzentration = Wirkstoff : Volumen, dann mit [[o.lim]] mg/ml vergleichen.
+    solution: |-
+      **1. Wirkstoff:** $[[num(o.v * val(o.c), 1)]]$ mg.
+
+      **2. Konzentration:** $\frac{[[num(o.v * val(o.c), 1)]]}{[[o.v + o.w]]} \approx [[num(o.v * val(o.c) / (o.v + o.w), 3)]]$ mg/ml.
+
+      **3. Vergleich:** Grenze [[o.lim]] mg/ml.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Nur durch [[o.w]] ml (statt durch das Gesamtvolumen) dividieren.
+  b1:
+    hints:
+      - |-
+        Einheiten: 1 ml = 1 cm³, also alles in cm.
+      - |-
+        Innendurchmesser [[o.dd]] mm $= [[num(val(o.dd) / 10, 2)]]$ cm ⇒ $r = [[num(val(o.dd) / 20, 3)]]$ cm.
+      - |-
+        $V = r^2 \pi \cdot [[o.L]]$.
+    solution: |-
+      **Rechnung:** $V = [[num(val(o.dd) / 20, 3)]]^2 \cdot \pi \cdot [[o.L]] \approx [[num((val(o.dd) / 20)^2 * pi * o.L, 2)]]$ cm³ $= [[num((val(o.dd) / 20)^2 * pi * o.L, 2)]]$ ml.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** mm und cm mischen (Faktor 100 beim Quadrieren) oder den Durchmesser als Radius verwenden.
