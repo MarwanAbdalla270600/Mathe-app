@@ -1,0 +1,26 @@
+id: srdp-bhs-a-temperatur-volumen-wasser
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Tiefpunkt ist bekannt – welche Form der Parabelgleichung nutzt den Scheitel direkt?
+      - |-
+        Scheitelpunktform: $V(T) = a \cdot (T - [[o.T0]])^2 + [[o.V0]]$. Achten Sie auf das Vorzeichen in der Klammer.
+      - |-
+        $V(0) = [[o.V1]]$: $a \cdot [[o.T0 * o.T0]] + [[o.V0]] = [[o.V1]]$, nach $a$ lösen.
+    solution: |-
+      **1. Ansatz:** Scheitel $([[o.T0]] \mid [[o.V0]])$:
+      $$V(T) = a \cdot (T - [[o.T0]])^2 + [[o.V0]]$$
+
+      **2. Parameter aus $V(0) = [[o.V1]]$:**
+      $$a \cdot (0 - [[o.T0]])^2 + [[o.V0]] = [[o.V1]] \Rightarrow a = \frac{[[o.V1]] - [[o.V0]]}{[[o.T0 * o.T0]]} = \frac{[[num(val(o.V1) - val(o.V0), 5)]]}{[[o.T0 * o.T0]]} \approx [[num((val(o.V1) - val(o.V0)) / (o.T0 * o.T0) * 1000000, 2)]] \cdot 10^{-6}$$
+      $a > 0$ passt zum Tiefpunkt (nach oben geöffnet).
+
+      **Mit GeoGebra:** `Löse(a * [[o.T0]]^2 + [[dot(val(o.V0))]] = [[dot(val(o.V1))]], a)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $(T + [[o.T0]])^2$ schreiben – das verschiebt den Scheitel nach links.
+      - Durch $[[o.T0]]$ statt durch $[[o.T0]]^2$ dividieren.
+      - Ein negatives $a$ – dann wäre der Scheitel ein Hochpunkt.

@@ -1,0 +1,27 @@
+id: srdp-bhs-a-teleskoplader-weg-trapez-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Weg ist die Fläche unter dem Geschwindigkeit-Zeit-Graphen. In welche einfachen Figuren zerfällt das Trapez?
+      - |-
+        Dreieck $[0;\ [[o.k]]]$, Rechteck $\left[ [[o.k]];\ [[o.tk]] \right]$, Dreieck $\left[ [[o.tk]];\ [[o.t]] \right]$ – jeweils mit Höhe $[[o.u]]$ m/s.
+      - |-
+        Dreieck: $\frac{\text{Breite} \cdot [[o.u]]}{2}$; Rechteck: $\text{Breite} \cdot [[o.u]]$. Für längere Intervalle die Teilflächen addieren.
+    solution: |-
+      **1. Teilflächen** (Höhe $[[o.u]]$ m/s):
+      - Anstieg $[0;\ [[o.k]]]$: $\frac{[[o.k]] \cdot [[o.u]]}{2} = [[num(val(o.k) * val(o.u) / 2, 3)]]$ m
+      - konstant $\left[ [[o.k]];\ [[o.tk]] \right]$: $[[num(val(o.tk) - val(o.k), 1)]] \cdot [[o.u]] = [[num((val(o.tk) - val(o.k)) * val(o.u), 3)]]$ m
+      - Abfall $\left[ [[o.tk]];\ [[o.t]] \right]$: $\frac{[[num(o.t - val(o.tk), 1)]] \cdot [[o.u]]}{2} = [[num((o.t - val(o.tk)) * val(o.u) / 2, 3)]]$ m
+
+      **2. Intervalle:**
+      - [[o.l1]]: nur der Abfall $\to [[num((o.t - val(o.tk)) * val(o.u) / 2, 3)]]$ m
+      - [[o.l2]]: alles $\to [[num(val(o.k) * val(o.u) / 2 + (val(o.tk) - val(o.k)) * val(o.u) + (o.t - val(o.tk)) * val(o.u) / 2, 3)]]$ m
+      - [[o.l3]]: nur das Rechteck $\to [[num((val(o.tk) - val(o.k)) * val(o.u), 3)]]$ m
+      - [[o.l4]]: Anstieg $+$ Rechteck $\to [[num(val(o.k) * val(o.u) / 2 + (val(o.tk) - val(o.k)) * val(o.u), 3)]]$ m
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Die Dreiecke wie Rechtecke berechnen (Faktor $\frac{1}{2}$ vergessen).
+      - Geschwindigkeit mal Gesamtzeit ($[[o.u]] \cdot [[o.t]]$) für den Gesamtweg nehmen.

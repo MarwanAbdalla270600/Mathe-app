@@ -1,0 +1,24 @@
+id: srdp-bhs-a-testfahrten-weg-zeit-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Erste Testfahrt: Wie sieht die Ableitung (Geschwindigkeit) eines linearen bzw. quadratischen Weg-Zeit-Abschnitts aus?
+      - |-
+        Linear → konstante Geschwindigkeit $[[o.vL]]$ m/s; quadratisch → $v_1$ ist eine Strecke, die von $[[o.vL]]$ m/s bei $t = [[o.T1]]$ auf $0$ bei $t = [[o.T2]]$ fällt.
+      - |-
+        Zweite Testfahrt: Beschleunigung beim Abbremsen $= \frac{0 - [[o.vm]]}{[[o.tb]] - [[o.ta]]}$. Mittlere Geschwindigkeit $=$ Weg durch die dafür benötigte Zeit.
+    solution: |-
+      **1. Erste Testfahrt – Geschwindigkeit:** Im linearen Teil ist $v_1 = [[o.vL]]$ m/s konstant. Im quadratischen Teil ist $v_1 = s_1'$ linear; wegen gleicher Steigung bei $t = [[o.T1]]$ und Steigung $0$ bei $t = [[o.T2]]$ ist der Graph eine Strecke von $([[o.T1]] \mid [[o.vL]])$ nach $([[o.T2]] \mid 0)$.
+
+      **2. Erste Testfahrt – Weg im Bremsabschnitt:** Fläche des Dreiecks $\frac{([[o.T2]] - [[o.T1]]) \cdot [[o.vL]]}{2}$. Für die mittlere Geschwindigkeit auf den letzten Metern: Zeitpunkt bestimmen, ab dem nur noch diese Meter fehlen, dann Weg durch Zeit.
+
+      **3. Zweite Testfahrt – Beschleunigungen:**
+      - Anfahren: $\frac{[[o.vm]]}{[[o.ta]]}$ m/s²
+      - Abbremsen: $\frac{0 - [[o.vm]]}{[[o.tb]] - [[o.ta]]} \approx [[num(-val(o.vm) / (val(o.tb) - val(o.ta)), 3)]]$ m/s²
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die diesen Überlegungen entsprechen (mittlere Geschwindigkeit als Weg durch tatsächliche Zeit, linearer Abfall von $v_1$, Beschleunigung als Steigung des $v$-$t$-Graphen).
+
+      **Typische Fehler:**
+      - Die mittlere Geschwindigkeit als Mittel aus Anfangs- und Endgeschwindigkeit eines nicht linearen Abschnitts berechnen.
+      - Das Vorzeichen der Bremsverzögerung vergessen.

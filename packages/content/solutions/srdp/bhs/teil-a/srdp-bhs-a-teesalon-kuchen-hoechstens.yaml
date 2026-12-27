@@ -1,0 +1,25 @@
+id: srdp-bhs-a-teesalon-kuchen-hoechstens
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der Bestellungen mit Kuchen. Welche Verteilung hat $X$, und welche Werte gehören zu „höchstens $[[o.k]]$"?
+      - |-
+        $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$; gesucht ist $P(X \le [[o.k]]) = P(X = 0) + \ldots + P(X = [[o.k]])$.
+      - |-
+        Mit Technologie die kumulierte Binomialverteilung berechnen.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$ – $[[o.n]]$ unabhängige Bestellungen, Trefferwahrscheinlichkeit $[[num(val(o.pp) / 100, 2)]]$.
+
+      **2. Ereignis:** „höchstens $[[o.k]]$-mal Kuchen" $= X \le [[o.k]]$ (einschließlich $[[o.k]]$).
+
+      **3. Berechnung:**
+      $$P(X \le [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} \cdot [[num(val(o.pp) / 100, 2)]]^i \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]] - i} \approx [[num(100 * ((0 <= o.k ? binom(o.n, 0) * (val(o.pp) / 100)^0 * (1 - val(o.pp) / 100)^(o.n - 0) : 0) + (1 <= o.k ? binom(o.n, 1) * (val(o.pp) / 100)^1 * (1 - val(o.pp) / 100)^(o.n - 1) : 0) + (2 <= o.k ? binom(o.n, 2) * (val(o.pp) / 100)^2 * (1 - val(o.pp) / 100)^(o.n - 2) : 0) + (3 <= o.k ? binom(o.n, 3) * (val(o.pp) / 100)^3 * (1 - val(o.pp) / 100)^(o.n - 3) : 0) + (4 <= o.k ? binom(o.n, 4) * (val(o.pp) / 100)^4 * (1 - val(o.pp) / 100)^(o.n - 4) : 0) + (5 <= o.k ? binom(o.n, 5) * (val(o.pp) / 100)^5 * (1 - val(o.pp) / 100)^(o.n - 5) : 0) + (6 <= o.k ? binom(o.n, 6) * (val(o.pp) / 100)^6 * (1 - val(o.pp) / 100)^(o.n - 6) : 0)), 2)]]\,\%$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X < [[o.k]])$ berechnen und den Fall $X = [[o.k]]$ vergessen.
+      - Die Gegenwahrscheinlichkeit $P(X > [[o.k]])$ angeben.

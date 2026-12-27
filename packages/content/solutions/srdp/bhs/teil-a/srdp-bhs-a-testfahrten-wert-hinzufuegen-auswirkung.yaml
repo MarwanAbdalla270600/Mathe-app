@@ -1,0 +1,25 @@
+id: srdp-bhs-a-testfahrten-wert-hinzufuegen-auswirkung
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie für die ursprüngliche Liste Mittelwert, Median und Spannweite.
+      - |-
+        Bei $4$ Werten ist der Median das Mittel der beiden mittleren Werte; nach dem Hinzufügen ($5$ Werte) ist er der mittlere Wert der geordneten Liste.
+      - |-
+        Liegt der neue Wert unter dem Mittelwert, sinkt das Mittel; liegt er außerhalb von Minimum/Maximum, wächst die Spannweite – kleiner werden kann sie nie.
+    solution: |-
+      **1. Ausgangsliste:** $[[o.dl]]$ – Mittelwert $=$ Summe $/ 4$, Median $=$ Mittel der beiden mittleren Werte, Spannweite $=$ Maximum $-$ Minimum.
+
+      **2. Wirkung eines zusätzlichen Werts:**
+      - **Mittelwert:** wird größer, wenn der neue Wert über dem bisherigen Mittel liegt, sonst kleiner.
+      - **Median:** Neuer Median ist der 3. von 5 geordneten Werten; mit dem alten Median vergleichen.
+      - **Spannweite:** wird größer, wenn der neue Wert kleiner als das Minimum oder größer als das Maximum ist; sonst bleibt sie gleich. Kleiner kann sie durch Hinzufügen nie werden.
+
+      **3. Anwenden** auf die beiden Werte in den Aussagen.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]
+
+      **Typische Fehler:**
+      - Den Median der ungeordneten Liste ablesen.
+      - Annehmen, dass sich die Spannweite durch einen zusätzlichen Wert verkleinern kann.

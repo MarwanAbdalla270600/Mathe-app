@@ -1,0 +1,24 @@
+id: srdp-bhs-a-teesorten-wahrscheinlichkeiten-gls
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie jeden Satz in eine Gleichung. Welche zusätzliche Bedingung gilt für alle Wahrscheinlichkeiten zusammen?
+      - |-
+        „Schwarz ist [[o.kw]] so groß wie weiß": $p_s = [[o.k]] \cdot p_w$. „Grün ist $[[o.m]]$-mal so groß wie schwarz und weiß zusammen": $p_g = [[o.m]] \cdot (p_s + p_w)$. Summe $= 1$.
+      - |-
+        Alles durch $p_w$ ausdrücken: $p_s + p_w = [[num(val(o.k) + 1, 1)]] p_w$, $p_g = [[num(val(o.m) * (val(o.k) + 1), 1)]] p_w$.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$p_s = [[o.k]] \cdot p_w, \qquad p_g = [[o.m]] \cdot (p_s + p_w), \qquad p_s + p_g + p_w = 1$$
+
+      **2. Einsetzen:** $p_s + p_w = [[num(val(o.k) + 1, 1)]] \, p_w$ und $p_g = [[num(val(o.m) * (val(o.k) + 1), 1)]] \, p_w$, also
+      $$[[num(val(o.k) + 1, 1)]] \, p_w + [[num(val(o.m) * (val(o.k) + 1), 1)]] \, p_w = 1 \Rightarrow p_w = \frac{1}{[[num((val(o.k) + 1) * (1 + val(o.m)), 2)]]} \approx [[num(1 / ((val(o.k) + 1) * (1 + val(o.m))), 4)]]$$
+
+      **Mit GeoGebra:** `Löse({s = [[dot(val(o.k))]] w, g = [[dot(val(o.m))]] (s + w), s + g + w = 1}, {s, g, w})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Beziehung umdrehen ($p_w = [[o.k]] \cdot p_s$).
+      - Die Summe gleich $100$ setzen – Wahrscheinlichkeiten addieren sich zu $1$.

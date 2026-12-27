@@ -1,0 +1,24 @@
+id: srdp-bhs-a-teilchen-kollision-ereignis-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Vergleichen Sie den Term mit der Binomialformel $\binom{n}{k} p^k (1 - p)^{n - k}$: Was ist $n$, was $k$?
+      - |-
+        $n = [[o.n]]$ Kollisionen, $k = [[o.k]]$ Treffer (Exponent von $p$). Es ist eine Wahrscheinlichkeit für **genau** $[[o.k]]$.
+      - |-
+        Erwartungswert $E(X) = n \cdot p = [[o.N]] \cdot [[o.pp]]$.
+    solution: |-
+      **1. Deutung des Terms:** $X \sim B([[o.n]];\ [[o.pp]])$, und
+      $$\binom{[[o.n]]}{[[o.k]]} \cdot [[o.pp]]^{[[o.k]]} \cdot [[o.qq]]^{[[o.nk]]} = P(X = [[o.k]])$$
+      – genau $[[o.k]]$ der $[[o.n]]$ Kollisionen erzeugen ein solches Teilchen.
+
+      **2. Erwartungswert bei $[[o.N]]$ Kollisionen:**
+      $$E(X) = [[o.N]] \cdot [[o.pp]] = [[num(val(o.N) * val(o.pp), 2)]]$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - „genau" mit „höchstens" verwechseln (dafür bräuchte man eine Summe).
+      - Den Exponenten $[[o.nk]]$ als Anzahl der Teilchen deuten.
+      - Mit $n = [[o.n]]$ statt $[[o.N]]$ oder mit der Varianz $n p (1 - p)$ rechnen.
