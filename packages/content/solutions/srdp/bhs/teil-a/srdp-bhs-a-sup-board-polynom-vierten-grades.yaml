@@ -1,0 +1,26 @@
+id: srdp-bhs-a-sup-board-polynom-vierten-grades
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Hochpunkt liefert zwei Informationen. Welche?
+      - |-
+        Hochpunkt $A$: $f([[o.p]]) = [[o.q]]$ und $f'([[o.p]]) = 0$ mit $f'(x) = 4a x^3 + 2b x$. Dazu $f([[o.z]]) = 0$ aus Punkt $B$.
+      - |-
+        $f'([[o.p]]) = 4 \cdot [[o.p * o.p * o.p]] a + 2 \cdot [[o.p]] b = [[4 * o.p * o.p * o.p]] a + [[2 * o.p]] b = 0$. Das System aus drei Gleichungen mit Technologie lösen.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$f([[o.p]]) = [[o.q]]: \quad [[o.p * o.p * o.p * o.p]] a + [[o.p * o.p]] b + c = [[o.q]]$$
+      $$f'([[o.p]]) = 0: \quad [[4 * o.p * o.p * o.p]] a + [[2 * o.p]] b = 0$$
+      $$f([[o.z]]) = 0: \quad [[o.z * o.z * o.z * o.z]] a + [[o.z * o.z]] b + c = 0$$
+
+      **2. Lösen:** Aus der zweiten Gleichung $b = -[[2 * o.p * o.p]] a$. Einsetzen und subtrahieren liefert
+      $$a = -\frac{[[o.q]]}{([[o.z * o.z]] - [[o.p * o.p]])^2} \approx [[num(-o.q / (o.z * o.z - o.p * o.p)^2, 7)]], \qquad c = [[o.q]] + a \cdot [[o.p * o.p * o.p * o.p]] \approx [[num(o.q - o.q * o.p^4 / (o.z * o.z - o.p * o.p)^2, 2)]]$$
+
+      **Mit GeoGebra:** im CAS `f(x) := a x^4 + b x^2 + c`, dann `Löse({f([[o.p]]) = [[o.q]], f'([[o.p]]) = 0, f([[o.z]]) = 0}, {a, b, c})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Ableitung gleich $[[o.q]]$ setzen statt null.
+      - $f([[o.p]]) = 0$ verwenden – der Hochpunkt liegt auf Höhe $[[o.q]]$.

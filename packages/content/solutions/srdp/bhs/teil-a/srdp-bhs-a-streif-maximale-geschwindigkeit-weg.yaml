@@ -1,0 +1,25 @@
+id: srdp-bhs-a-streif-maximale-geschwindigkeit-weg
+subtasks:
+  a:
+    hints:
+      - |-
+        Wo ist eine nach unten geöffnete Parabel maximal? Und wie hängen Geschwindigkeit und Weg zusammen?
+      - |-
+        Maximum: $v'(t) = -2 \cdot [[o.a]] \cdot t + [[o.b]] = 0$. Weg $=$ Fläche unter dem $v$-$t$-Graphen.
+      - |-
+        $t = \frac{[[o.b]]}{2 \cdot [[o.a]]}$; Weg $= \int_{60}^{90} v(t)\,\mathrm{d}t$.
+    solution: |-
+      **1. Maximale Geschwindigkeit:**
+      $$v'(t) = -[[num(2 * val(o.a), 2)]] t + [[o.b]] = 0 \Rightarrow t = \frac{[[o.b]]}{[[num(2 * val(o.a), 2)]]} = [[num(val(o.b) / (2 * val(o.a)), 2)]] \text{ s}$$
+      Diese Stelle liegt in $[60;\ 90]$ und $v'' < 0$ – also ein Maximum.
+
+      **2. Zurückgelegter Weg:** Der Weg ist das Integral der Geschwindigkeit:
+      $$s = \int_{60}^{90} v(t)\,\mathrm{d}t \approx [[num(-val(o.a) * (90^3 - 60^3) / 3 + val(o.b) * (90^2 - 60^2) / 2 - val(o.c) * 30, 1)]] \text{ m}$$
+
+      **Mit GeoGebra:** `v(t) = -[[dot(val(o.a))]] t^2 + [[dot(val(o.b))]] t - [[dot(val(o.c))]]`, dann `Extremum(v, 60, 90)` und `Integral(v, 60, 90)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $v(90) - v(60)$ als Weg verwenden – das ist die Geschwindigkeitsänderung.
+      - $v'$ integrieren statt $v$.

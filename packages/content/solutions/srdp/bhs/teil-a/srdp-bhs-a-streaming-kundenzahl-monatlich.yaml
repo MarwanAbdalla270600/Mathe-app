@@ -1,0 +1,27 @@
+id: srdp-bhs-a-streaming-kundenzahl-monatlich
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleicher Prozentsatz pro Monat – welcher Funktionstyp ist das, und wie lautet der Faktor?
+      - |-
+        $K(t) = [[o.K0]] \cdot [[num(1 + o.p / 100, 2)]]^t$. Für Zeitpunkte die Gleichung durch Logarithmieren lösen.
+      - |-
+        $[[num(1 + o.p / 100, 2)]]^t = \frac{[[o.K1]]}{[[o.K0]]}$ bzw. $[[num(1 + o.p / 100, 2)]]^t = 2 \Rightarrow t = \frac{\ln(\ldots)}{\ln([[num(1 + o.p / 100, 2)]])}$.
+    solution: |-
+      **1. Funktionsgleichung:** $K(t) = [[o.K0]] \cdot [[num(1 + o.p / 100, 2)]]^t$ (Exponentialfunktion, Faktor $1 + \frac{[[o.p]]}{100}$)
+
+      **2. Kunden nach $[[o.m]]$ Monaten:** $K([[o.m]]) = [[o.K0]] \cdot [[num(1 + o.p / 100, 2)]]^{[[o.m]]} \approx [[num(o.K0 * (1 + o.p / 100)^o.m, 0)]]$
+
+      **3. Zeit bis $[[o.K1]]$:**
+      $$[[num(1 + o.p / 100, 2)]]^t = [[num(o.K1 / o.K0, 2)]] \Rightarrow t = \frac{\ln [[num(o.K1 / o.K0, 2)]]}{\ln [[num(1 + o.p / 100, 2)]]} \approx [[num(ln(o.K1 / o.K0) / ln(1 + o.p / 100), 1)]] \text{ Monate}$$
+
+      **4. Verdopplungszeit:** $T_2 = \frac{\ln 2}{\ln [[num(1 + o.p / 100, 2)]]} \approx [[num(ln(2) / ln(1 + o.p / 100), 1)]]$ Monate
+
+      **Mit GeoGebra:** `K(t) = [[o.K0]] * [[dot(1 + o.p / 100)]]^t`, dann `K([[o.m]])`, `Löse(K(t) = [[o.K1]], t)`, `Löse(K(t) = [[o.K0 * 2]], t)`.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Lineares Wachstum ($[[o.K0]] + [[o.K0 * o.p / 100]] t$) annehmen.
+      - Als Basis $[[o.p]]$ oder $0{,}[[o.p]]$ statt $[[num(1 + o.p / 100, 2)]]$ verwenden.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-strassenrad-steigung-vergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Steigung in Prozent und Steigungswinkel in Grad sind nicht dasselbe. Wie hängen sie zusammen?
+      - |-
+        Steigung $= \tan(\alpha) \cdot 100\,\%$. Für (2): Die $[[o.L]]$ km entlang der Straße sind die **Hypotenuse**, der Höhenunterschied die Gegenkathete.
+      - |-
+        $\alpha = \arctan([[num(val(o.p) / 100, 3)]])$, Höhenunterschied $= [[num(val(o.L) * 1000, 0)]] \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Skipiste in Prozent:** $\tan([[o.w]]°) \approx [[num(tand(val(o.w)), 4)]]$, also rund $[[num(100 * tand(val(o.w)), 1)]]\,\%$. Vergleich mit $[[o.s1]]\,\%$: Die Skipiste ist [[100 * tand(val(o.w)) < o.s1 ? 'weniger steil' : 'steiler']].
+
+      **2. Steigungswinkel der Radstrecke:** $\alpha = \arctan\left(\frac{[[o.p]]}{100}\right) \approx [[num(atand(val(o.p) / 100), 3)]]°$
+
+      **3. Höhenunterschied** (Straßenlänge $=$ Hypotenuse):
+      $$\Delta h = [[num(val(o.L) * 1000, 0)]] \cdot \sin([[num(atand(val(o.p) / 100), 3)]]°) \approx [[num(val(o.L) * 1000 * sind(atand(val(o.p) / 100)), 1)]] \text{ m}$$
+
+      **Mit GeoGebra:** `[[dot(val(o.L) * 1000)]] sin(atan([[dot(val(o.p) / 100)]]))` (Ergebnis in m)
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Grad direkt mit Prozent vergleichen ($[[o.w]]° \neq [[o.w]]\,\%$).
+      - Die Straßenlänge als waagrechte Strecke verwenden und $\tan$ statt $\sin$ rechnen.
+      - Kilometer nicht in Meter umrechnen.

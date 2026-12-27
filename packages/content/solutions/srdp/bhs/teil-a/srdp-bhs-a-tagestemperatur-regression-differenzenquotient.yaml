@@ -1,0 +1,26 @@
+id: srdp-bhs-a-tagestemperatur-regression-differenzenquotient
+subtasks:
+  a:
+    hints:
+      - |-
+        Zuerst braucht man die Funktion $f$: Sie entsteht durch kubische Regression aus den Tabellenwerten.
+      - |-
+        Mit Technologie: Punkte $(2 \mid [[o.f0]])$, $(5 \mid [[o.f1]])$, …, $(23 \mid [[o.f7]])$ eingeben und ein Polynom 3. Grades anpassen. Dann $\frac{f([[o.a2]]) - f([[o.a1]])}{[[o.a2]] - [[o.a1]]}$.
+      - |-
+        Ein Differenzenquotient ist eine **mittlere** Änderungsrate – Einheit °C pro Stunde.
+    solution: |-
+      **1. Regression:** Kubische Regression durch die $8$ Messpunkte liefert $f(t) = a t^3 + b t^2 + c t + d$ (Koeffizienten auf 4 Nachkommastellen runden).
+
+      **2. Differenzenquotient:**
+      $$\frac{f([[o.a2]]) - f([[o.a1]])}{[[o.a2]] - [[o.a1]]} = \frac{f([[o.a2]]) - f([[o.a1]])}{[[o.a2 - o.a1]]}$$
+
+      **3. Deutung:** Mittlere Änderungsrate der Temperatur im Intervall $\left[ [[o.a1]];\ [[o.a2]] \right]$, also um wie viel °C die Temperatur zwischen [[o.a1]] Uhr und [[o.a2]] Uhr **im Mittel pro Stunde** steigt.
+
+      **Mit GeoGebra:** `L = {(2, [[dot(val(o.f0))]]), (5, [[dot(val(o.f1))]]), (8, [[dot(val(o.f2))]]), (11, [[dot(val(o.f3))]]), (14, [[dot(val(o.f4))]]), (17, [[dot(val(o.f5))]]), (20, [[dot(val(o.f6))]]), (23, [[dot(val(o.f7))]])}`, `f = RegressionPolynom(L, 3)`, dann `(f([[o.a2]]) - f([[o.a1]])) / [[o.a2 - o.a1]]`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Tabellenwerte statt der Regressionsfunktion verwenden (die Intervallgrenzen sind keine Messzeitpunkte).
+      - Nicht durch die Intervalllänge dividieren (das ergibt die Temperaturänderung insgesamt).
+      - Den Differenzenquotienten als momentane Änderungsrate oder als mittlere Temperatur deuten.

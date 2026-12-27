@@ -1,0 +1,24 @@
+id: srdp-bhs-a-sup-board-zweifarbig-flaeche-formel
+subtasks:
+  a:
+    hints:
+      - |-
+        Die farbige Fläche ist „alles unter $f$" ohne den hellen Bereich. Bis wohin reicht jeweils welcher Graph?
+      - |-
+        $f$ reicht bis $x = [[o.L]]$, $g$ nur bis $x = [[o.x1]]$. Dahinter ist die $x$-Achse die untere Grenze.
+      - |-
+        Fläche unter $f$ von $0$ bis $[[o.L]]$ minus Fläche unter $g$ von $0$ bis $[[o.x1]]$.
+    solution: |-
+      **1. Gesamtfläche unter $f$:** $\int_0^{[[o.L]]} f(x)\,\mathrm{d}x$ (obere Hälfte des Boards)
+
+      **2. Heller Bereich:** $\int_0^{[[o.x1]]} g(x)\,\mathrm{d}x$ – $g$ trifft bei $x = [[o.x1]]$ auf die $x$-Achse.
+
+      **3. Farbige Fläche:**
+      $$A = \int_0^{[[o.L]]} f(x)\,\mathrm{d}x - \int_0^{[[o.x1]]} g(x)\,\mathrm{d}x$$
+      Ein einziges Integral $\int (f - g)$ funktioniert nicht, weil $f$ und $g$ verschieden weit reichen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\int_0^{[[o.L]]} (f - g)$ rechnen – $g$ ist jenseits von $[[o.x1]]$ nicht Teil der Begrenzung.
+      - Nur den Bereich ab $[[o.x1]]$ berücksichtigen.
