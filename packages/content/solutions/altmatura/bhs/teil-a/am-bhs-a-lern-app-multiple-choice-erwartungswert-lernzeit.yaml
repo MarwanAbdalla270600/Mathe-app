@@ -1,0 +1,50 @@
+id: am-bhs-a-lern-app-multiple-choice-erwartungswert-lernzeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gefragt ist nach Übungen **ohne** Multiple-Choice-Aufgaben.
+      - |-
+        $P(\text{ohne}) = 1 - [[num(o.p / 100, 2)]] = [[o.qd]]$.
+      - |-
+        $E(X) = n \cdot p = [[o.n]] \cdot [[o.qd]]$.
+    solution: |-
+      **Rechnung:** $E(X) = [[o.n]] \cdot [[o.qd]] = [[num(o.n * (1 - o.p / 100), 2)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit [[o.p]] % (mit Multiple Choice) rechnen.
+  a2:
+    hints:
+      - |-
+        „Keine“: alle [[o.m]] Übungen ohne Multiple Choice.
+      - |-
+        $P(\text{keine}) = [[o.qd]]^{[[o.m]]} = (1 - [[num(o.p / 100, 2)]])^{[[o.m]]}$.
+      - |-
+        „Mindestens 1“ ist das Gegenereignis: $1 - [[o.qd]]^{[[o.m]]}$.
+    solution: |-
+      **Zuordnung:**
+      - Keine Übung mit Multiple Choice: $[[o.qd]]^{[[o.m]]}$ – auch als $(1 - [[num(o.p / 100, 2)]])^{[[o.m]]}$ geschrieben.
+      - Mindestens eine: $1 - [[o.qd]]^{[[o.m]]}$.
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:** $1 - [[num(o.p / 100, 2)]]^{[[o.m]]}$ wählen – das ist „nicht alle mit Multiple Choice“.
+  b1:
+    hints:
+      - |-
+        $X \sim N([[o.mu]]; [[o.sg]])$, gesucht $P(X \geq [[o.x]])$.
+      - |-
+        $z = \frac{[[o.x]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P(X \geq [[o.x]]) = 1 - \Phi(z)$.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.x - o.mu]]}{[[o.sg]]} = [[num((o.x - o.mu) / o.sg, 3)]]$.
+
+      **2. Wahrscheinlichkeit:** $1 - \Phi(z)$.
+
+      **Mit GeoGebra:** `1 - Normal([[o.mu]], [[o.sg]], [[o.x]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $P(X \leq [[o.x]])$ angeben.
