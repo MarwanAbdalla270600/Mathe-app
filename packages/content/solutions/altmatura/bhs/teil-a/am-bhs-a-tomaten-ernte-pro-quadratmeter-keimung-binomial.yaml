@@ -1,0 +1,34 @@
+id: am-bhs-a-tomaten-ernte-pro-quadratmeter-keimung-binomial
+subtasks:
+  b1:
+    hints:
+      - |-
+        Weltweiten Durchschnitt in kg/m² berechnen.
+      - |-
+        [[o.M]] Mt $= [[o.M]] \cdot 10^9$ kg, [[o.F]] km² $= [[num(val(o.F), 0)]] \cdot 10^6$ m².
+      - |-
+        Dann $\frac{[[o.nl]]}{\text{Durchschnitt}}$ mit [[o.k]] vergleichen.
+    solution: |-
+      **1. Durchschnitt:** $\frac{[[o.M]] \cdot 10^9}{[[num(val(o.F), 0)]] \cdot 10^6} \approx [[num(o.M * 1000 / val(o.F), 2)]]$ kg/m².
+
+      **2. Vergleich:** $\frac{[[o.nl]]}{[[num(o.M * 1000 / val(o.F), 2)]]} \approx [[num(o.nl / (o.M * 1000 / val(o.F)), 1)]]$ – mit dem behaupteten [[o.k]]-Fachen vergleichen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Mega ($10^6$) mit Giga verwechseln oder km² nur mit $10^3$ umrechnen.
+  d1:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; [[num(o.p / 100, 2)]])$.
+      - |-
+        „Höchstens [[o.m]]“: $P(X \leq [[o.m]])$.
+      - |-
+        Kumulierte Binomialwahrscheinlichkeit mit Technologie.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[num(o.p / 100, 2)]])$, gesucht $P(X \leq [[o.m]])$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(o.p / 100)]], [[o.m]], true)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $P(X \geq [[o.m]])$ oder $P(X < [[o.m]])$ berechnen.

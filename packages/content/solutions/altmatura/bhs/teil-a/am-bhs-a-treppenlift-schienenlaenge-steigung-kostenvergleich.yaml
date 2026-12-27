@@ -1,0 +1,50 @@
+id: am-bhs-a-treppenlift-schienenlaenge-steigung-kostenvergleich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Pro Stufe: rechtwinkeliges Dreieck mit Katheten $t$ und $h = \frac{[[o.rh]]}{[[o.rt]]} t$.
+      - |-
+        Hypotenuse $= \sqrt{t^2 + h^2} = t \cdot \sqrt{1 + \left(\frac{[[o.rh]]}{[[o.rt]]}\right)^2}$.
+      - |-
+        Die Schiene läuft über [[o.n]] Stufen.
+    solution: |-
+      **1. Pro Stufe:** $\sqrt{t^2 + \left(\frac{[[o.rh]]}{[[o.rt]]} t\right)^2} = \frac{\sqrt{[[o.rt^2]] + [[o.rh^2]]}}{[[o.rt]]} \cdot t = \frac{[[num(sqrt(o.rt^2 + o.rh^2), 3)]]}{[[o.rt]]} t$.
+
+      **2. Gesamt:** $l(t) = [[o.n]] \cdot \frac{[[num(sqrt(o.rt^2 + o.rh^2), 3)]]}{[[o.rt]]} \cdot t \approx [[num(o.n * sqrt(o.rt^2 + o.rh^2) / o.rt, 3)]] \cdot t$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur die Stufentiefen addieren (ohne Pythagoras) oder durch $h$ statt $t$ dividieren.
+  b1:
+    hints:
+      - |-
+        Steigung $= \frac{\text{Höhenunterschied}}{\text{horizontale Entfernung}}$.
+      - |-
+        [[o.p]] % $= [[num(o.p / 100, 2)]]$: pro 1 m horizontal $[[num(o.p / 100, 2)]]$ m Höhe.
+      - |-
+        $\alpha = \arctan([[num(o.p / 100, 2)]])$.
+    solution: |-
+      **1. Bedeutung:** Auf 1 m horizontale Entfernung steigt der Lift um $[[num(o.p / 100, 2)]]$ m.
+
+      **2. Winkel:** $\alpha = \arctan([[num(o.p / 100, 2)]]) \approx [[num(atand(o.p / 100), 1)]]°$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** [[o.p]] % als Winkel deuten oder den Kehrwert nehmen.
+  c1:
+    hints:
+      - |-
+        Laufzeit: $12 \cdot [[o.Y]] = [[12 * o.Y]]$ Monate.
+      - |-
+        $K_2 = [[o.E]] + [[o.m]] \cdot [[12 * o.Y]]$.
+      - |-
+        Mit $K_1 = [[num(val(o.P), 0)]]$ € vergleichen.
+    solution: |-
+      **Rechnung:** $K_2 = [[o.E]] + [[o.m]] \cdot [[12 * o.Y]] = [[num(o.E + o.m * 12 * o.Y, 0)]]$ €, $K_1 = [[num(val(o.P), 0)]]$ € – das Angebot mit den geringeren Kosten ist günstiger.
+
+      **Mit GeoGebra:** `K2(x) = [[o.E]] + [[o.m]] x` und `Schneide(K2, y = [[dot(val(o.P))]])` liefert die Monatsanzahl, ab der Kauf günstiger wird.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Jahre statt Monate einsetzen oder die Einmalzahlung vergessen.

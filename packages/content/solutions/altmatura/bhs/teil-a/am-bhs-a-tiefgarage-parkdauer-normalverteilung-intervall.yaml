@@ -1,0 +1,22 @@
+id: am-bhs-a-tiefgarage-parkdauer-normalverteilung-intervall
+subtasks:
+  c1:
+    hints:
+      - |-
+        Grenzen in Minuten: [[o.lo]] und [[o.hi]].
+      - |-
+        $P(a \leq X \leq b) = \Phi\left(\frac{b - \mu}{\sigma}\right) - \Phi\left(\frac{a - \mu}{\sigma}\right)$.
+      - |-
+        $\mu = [[o.mu]]$, $\sigma = [[o.sg]]$.
+    solution: |-
+      **1. Umrechnen:** $a = [[o.lo == "einer halben Stunde" ? 30 : (o.lo == "1 Stunde" ? 60 : 90)]]$ min, $b = [[o.hi == "2 Stunden" ? 120 : (o.hi == "1,5 Stunden" ? 90 : 150)]]$ min.
+
+      **2. Standardisieren:** $z_a = \frac{[[o.lo == "einer halben Stunde" ? 30 : (o.lo == "1 Stunde" ? 60 : 90)]] - [[o.mu]]}{[[o.sg]]} = [[num(((o.lo == "einer halben Stunde" ? 30 : (o.lo == "1 Stunde" ? 60 : 90)) - o.mu) / o.sg, 2)]]$, $z_b = [[num(((o.hi == "2 Stunden" ? 120 : (o.hi == "1,5 Stunden" ? 90 : 150)) - o.mu) / o.sg, 2)]]$.
+
+      **3. Wahrscheinlichkeit:** $\Phi(z_b) - \Phi(z_a)$.
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[o.sg]], [[o.hi == "2 Stunden" ? 120 : (o.hi == "1,5 Stunden" ? 90 : 150)]], true) - Normal([[o.mu]], [[o.sg]], [[o.lo == "einer halben Stunde" ? 30 : (o.lo == "1 Stunde" ? 60 : 90)]], true)` oder im Wahrscheinlichkeitsrechner das Intervall eingeben.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Stunden nicht in Minuten umrechnen oder nur $\Phi(z_b)$ angeben.

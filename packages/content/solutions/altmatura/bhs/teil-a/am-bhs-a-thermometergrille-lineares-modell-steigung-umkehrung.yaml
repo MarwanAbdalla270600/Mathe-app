@@ -1,0 +1,36 @@
+id: am-bhs-a-thermometergrille-lineares-modell-steigung-umkehrung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $T$ hängt von $N$ ab: Punkte $(N \mid T)$ sind $([[o.N1]] \mid [[o.T1]])$ und $([[o.N2]] \mid [[o.T2]])$.
+      - |-
+        $k = \frac{[[o.T1]] - [[o.T2]]}{[[o.N1]] - [[o.N2]]}$ (°F pro Zirpen/min).
+      - |-
+        $d = [[o.T1]] - k \cdot [[o.N1]]$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.T1 - o.T2]]}{[[o.N1 - o.N2]]} = [[num((o.T1 - o.T2) / (o.N1 - o.N2), 3)]]$ °F pro (Zirpen/min).
+
+      **2. Achsenabschnitt:** $d = [[o.T1]] - [[num((o.T1 - o.T2) / (o.N1 - o.N2), 3)]] \cdot [[o.N1]] = [[num(o.T1 - (o.T1 - o.T2) / (o.N1 - o.N2) * o.N1, 2)]]$.
+
+      **3. Deutung:** Pro zusätzlichem Zirpen pro Minute steigt die Temperatur um $[[num((o.T1 - o.T2) / (o.N1 - o.N2), 3)]]$ °F.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $N$ und $T$ vertauschen (das liefert $N(T)$ mit dem Kehrwert als Steigung).
+  b1:
+    hints:
+      - |-
+        $T(N) = [[o.Tq]]$ nach $N$ auflösen.
+      - |-
+        $N$ ist pro Minute angegeben.
+      - |-
+        15 Sekunden = $\frac{1}{4}$ Minute.
+    solution: |-
+      **1. Pro Minute:** $N = \frac{[[o.Tq]] - [[num(o.T1 - (o.T1 - o.T2) / (o.N1 - o.N2) * o.N1, 2)]]}{[[num((o.T1 - o.T2) / (o.N1 - o.N2), 3)]]} = [[num((o.Tq - (o.T1 - (o.T1 - o.T2) / (o.N1 - o.N2) * o.N1)) / ((o.T1 - o.T2) / (o.N1 - o.N2)), 1)]]$.
+
+      **2. In 15 s:** $\frac{N}{4} \approx [[num((o.Tq - (o.T1 - (o.T1 - o.T2) / (o.N1 - o.N2) * o.N1)) / ((o.T1 - o.T2) / (o.N1 - o.N2)) / 4, 1)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das Ergebnis pro Minute angeben oder $T([[o.Tq]])$ statt $T(N) = [[o.Tq]]$ rechnen.
