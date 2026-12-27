@@ -1,0 +1,26 @@
+id: srdp-bhs-a-ruderboot-eintauchwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Betrachten Sie das rechtwinkelige Dreieck aus dem Ruderstück (Länge $b$, Hypotenuse), seiner waagrechten und seiner senkrechten Projektion.
+      - |-
+        Waagrechte Projektion: vom Auflagepunkt bei $x = [[o.xa]]$ bis zum inneren Ende bei $x = \frac{d}{2}$, also $[[o.xa]] - \frac{d}{2}$. Sie ist die Ankathete von $\alpha$.
+      - |-
+        $\cos(\alpha) = \frac{[[o.xa]] - 0{,}5 \cdot d}{b}$; dann $b = [[o.b]]$ und $d = [[o.d]]$ einsetzen.
+    solution: |-
+      **1. Dreieck:** Hypotenuse $b$ (Ruderstück), Ankathete $=$ waagrechter Abstand zwischen Auflagepunkt und innerem Ende $= [[o.xa]] - \frac{d}{2}$ (die inneren Enden liegen symmetrisch bei $x = \pm\frac{d}{2}$).
+
+      **2. Formel:**
+      $$\cos(\alpha) = \frac{[[o.xa]] - 0{,}5 \cdot d}{b} \ \Rightarrow\ \alpha = \arccos\left(\frac{[[o.xa]] - 0{,}5 \cdot d}{b}\right)$$
+
+      **3. Einsetzen:**
+      $$\alpha = \arccos\left(\frac{[[o.xa]] - [[num(val(o.d) / 2, 2)]]}{[[o.b]]}\right) \approx \arccos([[num((val(o.xa) - val(o.d) / 2) / val(o.b), 4)]]) \approx [[num(acosd((val(o.xa) - val(o.d) / 2) / val(o.b)), 1)]]°$$
+
+      **Mit GeoGebra:** `acos(([[dot(val(o.xa))]] - [[dot(val(o.d))]] / 2) / [[dot(val(o.b))]]) / °`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Sinus statt Kosinus – die waagrechte Strecke liegt am Winkel an.
+      - Den ganzen Abstand $d$ statt $\frac{d}{2}$ abziehen.

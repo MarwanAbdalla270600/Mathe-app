@@ -1,0 +1,25 @@
+id: srdp-bhs-a-roulette-zahl-mindestens
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei jedem Spiel fällt die Kugel mit Wahrscheinlichkeit $\frac{1}{37}$ auf die bestimmte Zahl. Welche Verteilung hat $X$?
+      - |-
+        $X \sim B\left([[o.n]];\ \frac{1}{37}\right)$, gesucht $P(X \ge [[o.k]])$.
+      - |-
+        Gegenwahrscheinlichkeit: $P(X \ge [[o.k]]) = 1 - P(X \le [[o.k - 1]])$.
+    solution: |-
+      **1. Modell:** $X \sim B\left([[o.n]];\ \frac{1}{37}\right)$ (unabhängige Spiele, gleiche Trefferwahrscheinlichkeit).
+
+      **2. Gegenwahrscheinlichkeit:**
+      $$P(X \ge [[o.k]]) = 1 - \sum_{i=0}^{[[o.k - 1]]} \binom{[[o.n]]}{i} \left(\frac{1}{37}\right)^i \left(\frac{36}{37}\right)^{[[o.n]] - i}$$
+
+      **3. Berechnen:** $P(X \le [[o.k - 1]]) \approx [[num(binom(o.n, 0) * (1 / 37)^0 * (36 / 37)^(o.n - 0) + (o.k > 1 ? binom(o.n, 1) * (1 / 37)^1 * (36 / 37)^(o.n - 1) : 0) + (o.k > 2 ? binom(o.n, 2) * (1 / 37)^2 * (36 / 37)^(o.n - 2) : 0) + (o.k > 3 ? binom(o.n, 3) * (1 / 37)^3 * (36 / 37)^(o.n - 3) : 0) + (o.k > 4 ? binom(o.n, 4) * (1 / 37)^4 * (36 / 37)^(o.n - 4) : 0) + (o.k > 5 ? binom(o.n, 5) * (1 / 37)^5 * (36 / 37)^(o.n - 5) : 0), 4)]]$, also $P(X \ge [[o.k]]) \approx [[num(100 * (1 - (binom(o.n, 0) * (1 / 37)^0 * (36 / 37)^(o.n - 0) + (o.k > 1 ? binom(o.n, 1) * (1 / 37)^1 * (36 / 37)^(o.n - 1) : 0) + (o.k > 2 ? binom(o.n, 2) * (1 / 37)^2 * (36 / 37)^(o.n - 2) : 0) + (o.k > 3 ? binom(o.n, 3) * (1 / 37)^3 * (36 / 37)^(o.n - 3) : 0) + (o.k > 4 ? binom(o.n, 4) * (1 / 37)^4 * (36 / 37)^(o.n - 4) : 0) + (o.k > 5 ? binom(o.n, 5) * (1 / 37)^5 * (36 / 37)^(o.n - 5) : 0))), 2)]]\,\%$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 1/37, [[o.k - 1]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $1 - P(X \le [[o.k]])$ rechnen (dann fehlt $P(X = [[o.k]])$).
+      - $P(X \le [[o.k]])$ statt $P(X \ge [[o.k]])$ angeben.

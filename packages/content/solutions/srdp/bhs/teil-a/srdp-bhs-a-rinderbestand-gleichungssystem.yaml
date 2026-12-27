@@ -1,0 +1,26 @@
+id: srdp-bhs-a-rinderbestand-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesamtbestand $=$ durchschnittlicher Bestand pro Hof $\cdot$ Anzahl der Höfe. Welcher Durchschnitt gehört zum Jahr 2010?
+      - |-
+        I: $r = [[o.r10]] \cdot b$. Für 2020: Der Gesamtbestand ist um $[[o.pc]]\,\%$ kleiner, also $r \cdot \left(1 - \frac{[[o.pc]]}{100}\right)$.
+      - |-
+        Die Anzahl der Höfe 2020 ist $b - [[o.db]]$; der Durchschnitt 2020 ist $[[o.r20]]$.
+    solution: |-
+      **1. Gleichung I (2010):** $r = [[o.r10]] \cdot b$ – also $\square_1 = [[o.r10]]$.
+
+      **2. Gleichung II (2020):**
+      - Gesamtbestand 2020: um $[[o.pc]]\,\%$ weniger als $r$, also $r \cdot [[num(1 - val(o.pc) / 100, 3)]]$
+      - Höfe 2020: $b - [[o.db]]$, Durchschnitt $[[o.r20]]$
+      $$r \cdot [[num(1 - val(o.pc) / 100, 3)]] = [[o.r20]] \cdot (b - [[o.db]])$$
+      also $\square_2 = [[num(1 - val(o.pc) / 100, 3)]]$ und $\square_3 = [[o.db]]$.
+
+      **Mit GeoGebra:** `Löse({r = [[o.r10]] b, r * [[dot(1 - val(o.pc) / 100)]] = [[o.r20]] (b - [[val(o.db)]])}, {r, b})` liefert zusätzlich die konkreten Werte.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Durchschnitt von 1999 oder 2020 in Gleichung I verwenden.
+      - Für den Rückgang den Faktor $[[num(val(o.pc) / 100, 3)]]$ (nur den Rückgang) oder $[[num(1 + val(o.pc) / 100, 3)]]$ (Zunahme) nehmen.

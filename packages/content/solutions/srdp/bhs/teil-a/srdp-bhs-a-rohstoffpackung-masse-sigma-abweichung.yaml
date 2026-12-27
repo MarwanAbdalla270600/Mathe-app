@@ -1,0 +1,25 @@
+id: srdp-bhs-a-rohstoffpackung-masse-sigma-abweichung
+subtasks:
+  a:
+    hints:
+      - |-
+        „Höchstens $[[o.d]]$ kg Abweichung" ist das symmetrische Intervall $\lbrack \mu - [[o.d]];\ \mu + [[o.d]] \rbrack$. Wie viel Prozent liegen links bzw. rechts außerhalb?
+      - |-
+        Außerhalb liegen $[[num(100 - val(o.cp), 0)]]\,\%$, je Seite $[[num((100 - val(o.cp)) / 2, 1)]]\,\%$. Also $\Phi\left(\frac{[[o.d]]}{\sigma}\right) = [[num((1 + val(o.cp) / 100) / 2, 3)]]$.
+      - |-
+        $\frac{[[o.d]]}{\sigma} = z \approx [[o.z]]$, also $\sigma = \frac{[[o.d]]}{[[o.z]]}$.
+    solution: |-
+      **1. Ansatz:** $P([[o.mu]] - [[o.d]] \le X \le [[o.mu]] + [[o.d]]) = [[num(val(o.cp) / 100, 2)]]$
+
+      **2. Quantil:** $\Phi(z) = \frac{1 + [[num(val(o.cp) / 100, 2)]]}{2} = [[num((1 + val(o.cp) / 100) / 2, 3)]] \ \Rightarrow\ z \approx [[o.z]]$
+
+      **3. Standardabweichung:**
+      $$\frac{[[o.d]]}{\sigma} = [[o.z]] \ \Rightarrow\ \sigma = \frac{[[o.d]]}{[[o.z]]} \approx [[num(val(o.d) / val(o.z), 4)]] \text{ kg}$$
+
+      **Mit GeoGebra:** `NLöse(Normal([[dot(val(o.mu))]], s, [[dot(val(o.mu) + val(o.d))]]) - Normal([[dot(val(o.mu))]], s, [[dot(val(o.mu) - val(o.d))]]) = [[dot(val(o.cp) / 100)]], s)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das einseitige Quantil zu $[[num(val(o.cp) / 100, 2)]]$ verwenden.
+      - $\sigma = [[o.d]] \cdot z$ statt $\frac{[[o.d]]}{z}$.

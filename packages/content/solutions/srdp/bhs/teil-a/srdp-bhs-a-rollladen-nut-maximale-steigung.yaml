@@ -1,0 +1,26 @@
+id: srdp-bhs-a-rollladen-nut-maximale-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesucht ist die Stelle, an der die Steigung $g'$ am größten ist. Welche Bedingung gilt für ein Maximum von $g'$?
+      - |-
+        $g'$ ist maximal, wo $g''(x) = 0$ (Wendestelle von $g$). $g''(x) = 6 \cdot ([[o.a]]) \cdot x + 2 \cdot [[o.b]]$.
+      - |-
+        $x = -\frac{2 \cdot [[o.b]]}{6 \cdot ([[o.a]])} = -\frac{[[o.b]]}{3 \cdot ([[o.a]])}$
+    solution: |-
+      **1. Ableitungen:**
+      $$g'(x) = 3 \cdot ([[o.a]]) \cdot x^2 + 2 \cdot [[o.b]] \cdot x + 8{,}75 \cdot 10^{-2}, \qquad g''(x) = 6 \cdot ([[o.a]]) \cdot x + 2 \cdot [[o.b]]$$
+
+      **2. Wendestelle:**
+      $$g''(x) = 0 \ \Rightarrow\ x = -\frac{[[o.b]]}{3 \cdot ([[o.a]])} \approx [[num(-val(o.b) / (3 * (o.a == "-1 \cdot 10^{-4}" ? -0.0001 : o.a == "-5 \cdot 10^{-5}" ? -0.00005 : o.a == "-7{,}5 \cdot 10^{-5}" ? -0.000075 : o.a == "-8 \cdot 10^{-5}" ? -0.00008 : o.a == "-6{,}25 \cdot 10^{-5}" ? -0.0000625 : o.a == "-4 \cdot 10^{-5}" ? -0.00004 : -0.00012)), 1)]] \text{ mm}$$
+
+      **3. Maximum von $g'$:** $g'''(x) = 6 \cdot ([[o.a]]) < 0$ – an dieser Stelle hat $g'$ ein Maximum.
+
+      **Mit GeoGebra:** `g(x) = [[dot((o.a == "-1 \cdot 10^{-4}" ? -0.0001 : o.a == "-5 \cdot 10^{-5}" ? -0.00005 : o.a == "-7{,}5 \cdot 10^{-5}" ? -0.000075 : o.a == "-8 \cdot 10^{-5}" ? -0.00008 : o.a == "-6{,}25 \cdot 10^{-5}" ? -0.0000625 : o.a == "-4 \cdot 10^{-5}" ? -0.00004 : -0.00012))]] x^3 + [[dot(val(o.b))]] x^2 + 0.0875 x`, dann `Wendepunkt(g)` oder `Extremum(g', 0, 100)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $g'(x) = 0$ lösen – das liefert Extremstellen von $g$, nicht die größte Steigung.
+      - Beim Auflösen das Minus vergessen (negatives $x$).

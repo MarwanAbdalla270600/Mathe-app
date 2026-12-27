@@ -1,0 +1,31 @@
+id: srdp-bhs-a-roboterarm-geschwindigkeit-aussagen
+subtasks:
+  a:
+    hints:
+      - |-
+        Skizzieren Sie den Graphen: Tiefpunkt $(0 \mid 0)$, Hochpunkt $([[o.h]] \mid [[o.d]])$, wieder $0$ bei $t = [[o.u]]$. Welche Symmetrie hat er?
+      - |-
+        $a = v'$ ist die Steigung von $v$: positiv bis $t = [[o.h]]$, null am Hochpunkt, danach negativ. $s$ wächst, solange $v > 0$.
+      - |-
+        Die Wendepunkte liegen bei $t = [[num(o.u / 4, 2)]]$ und $t = [[num(3 * o.u / 4, 2)]]$; dort ist $v = \frac{[[o.d]]}{2}$. Gesucht ist die **nicht** zutreffende Aussage.
+    solution: |-
+      **1. Funktion bestimmen:** Tiefpunkt bei $0$ am Anfang und am Ende der Periode, Hochpunkt in der Mitte, Wertebereich von $0$ bis zum Maximum:
+      - Mittellage $c = \frac{\max}{2}$, Amplitude $A = \frac{\max}{2}$, $\omega = \frac{2\pi}{\text{Periode}}$.
+      - Damit ist $v(t) = \frac{\max}{2} - \frac{\max}{2} \cos(\omega t)$.
+
+      **2. Eigenschaften:**
+      - **Symmetrie** zur Senkrechten durch den Hochpunkt: gleich breite Flächen links und rechts davon sind gleich groß; Steigungen an symmetrischen Stellen sind entgegengesetzt gleich, also $a(t_1) + a(t_2) = 0$.
+      - **Wendepunkte** bei einem Viertel und drei Vierteln der Periode; dort ist $v$ gleich der Mittellage und $|a|$ maximal.
+      - Am Hochpunkt ist $a = 0$ (waagrechte Tangente).
+      - **Weg:** Da $v \ge 0$, wächst $s$ ständig – ein späterer Zeitpunkt hat einen größeren Weg.
+
+      **3. Prüfen:** Jede Aussage mit diesen Eigenschaften vergleichen – genau eine widerspricht ihnen.
+
+      Konkret: $v(t) = \frac{[[o.d]]}{2} - \frac{[[o.d]]}{2} \cos\left(\frac{2\pi}{[[o.u]]} t\right)$, Hochpunkt $([[o.h]] \mid [[o.d]])$, Wendestellen $[[num(o.u / 4, 2)]]$ und $[[num(3 * o.u / 4, 2)]]$ mit $v = [[num(val(o.d) / 2, 2)]]$.
+
+      **Ergebnis:** Nicht zutreffend ist [[o.A]]
+
+      **Typische Fehler:**
+      - $v$ und $a$ verwechseln (am Hochpunkt von $v$ ist $a = 0$).
+      - Vergessen, dass der Weg immer zunimmt, weil $v \ge 0$.
+      - Übersehen, dass die **nicht** zutreffende Aussage gesucht ist.

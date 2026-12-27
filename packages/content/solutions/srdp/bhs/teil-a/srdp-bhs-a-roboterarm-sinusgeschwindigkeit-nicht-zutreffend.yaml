@@ -1,0 +1,30 @@
+id: srdp-bhs-a-roboterarm-sinusgeschwindigkeit-nicht-zutreffend
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie aus dem Verlauf (Start $0$, Maximum $d$ bei $\frac{u}{2}$, Ende $0$ bei $u$) die Parameter $A$, $c$ und $\omega$.
+      - |-
+        Wertebereich $\lbrack 0;\ d \rbrack$: Mittellage $c = \frac{d}{2}$, Amplitude $A = \frac{d}{2}$. Eine volle Periode dauert $u$: $\omega = \frac{2\pi}{u}$.
+      - |-
+        Symmetrie zu $t = \frac{u}{2}$: gleich breite Flächen links und rechts davon sind gleich; $a\left(\frac{u}{4}\right) = -a\left(\frac{3u}{4}\right)$; am Hochpunkt ist $a = 0$. Gesucht ist die **nicht** zutreffende Aussage.
+    solution: |-
+      **1. Funktion bestimmen:** Tiefpunkt bei $0$ am Anfang und am Ende der Periode, Hochpunkt in der Mitte, Wertebereich von $0$ bis zum Maximum:
+      - Mittellage $c = \frac{\max}{2}$, Amplitude $A = \frac{\max}{2}$, $\omega = \frac{2\pi}{\text{Periode}}$.
+      - Damit ist $v(t) = \frac{\max}{2} - \frac{\max}{2} \cos(\omega t)$.
+
+      **2. Eigenschaften:**
+      - **Symmetrie** zur Senkrechten durch den Hochpunkt: gleich breite Flächen links und rechts davon sind gleich groß; Steigungen an symmetrischen Stellen sind entgegengesetzt gleich, also $a(t_1) + a(t_2) = 0$.
+      - **Wendepunkte** bei einem Viertel und drei Vierteln der Periode; dort ist $v$ gleich der Mittellage und $|a|$ maximal.
+      - Am Hochpunkt ist $a = 0$ (waagrechte Tangente).
+      - **Weg:** Da $v \ge 0$, wächst $s$ ständig – ein späterer Zeitpunkt hat einen größeren Weg.
+
+      **3. Prüfen:** Jede Aussage mit diesen Eigenschaften vergleichen – genau eine widerspricht ihnen.
+
+      Konkret: $c = A = \frac{d}{2}$, $\omega = \frac{2\pi}{u}$, $v(t) = \frac{d}{2} - \frac{d}{2} \cos\left(\frac{2\pi}{u} t\right)$; $a\left(\frac{u}{2}\right) = 0$ und z. B. $\int_{u/4}^{3u/4} v\,\mathrm{d}t = 2 \int_{u/2}^{3u/4} v\,\mathrm{d}t$ (Symmetrie).
+
+      **Ergebnis:** Nicht zutreffend ist [[o.A]]
+
+      **Typische Fehler:**
+      - Die Mittellage $c$ mit dem Maximum $d$ verwechseln.
+      - Am Hochpunkt eine maximale Beschleunigung annehmen.
