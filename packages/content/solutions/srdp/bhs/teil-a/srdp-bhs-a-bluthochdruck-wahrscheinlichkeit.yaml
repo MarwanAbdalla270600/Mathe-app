@@ -1,0 +1,22 @@
+id: srdp-bhs-a-bluthochdruck-wahrscheinlichkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Die markierte Fläche unter der Dichtefunktion entspricht der gesuchten Wahrscheinlichkeit.
+      - |-
+        Gesucht ist $P(X \geq [[o.cm]])$ für $X \sim N(\mu = [[o.mum]];\ \sigma = [[o.sgm]])$. Verwenden Sie die Gegenwahrscheinlichkeit $1 - P(X < [[o.cm]])$.
+      - |-
+        Standardisiert: $z = \frac{[[o.cm]] - [[o.mum]]}{[[o.sgm]]} \approx [[num((o.cn - o.mu) / o.sg, 3)]]$.
+    solution: |-
+      **1. Modell:** $X$ … systolischer Blutdruck in mmHg, $X \sim N([[o.mum]];\ [[o.sgm]])$.
+
+      **2. Gegenwahrscheinlichkeit:** $P(X \geq [[o.cm]]) = 1 - P(X < [[o.cm]])$.
+
+      **3. Standardisieren (Kontrolle):** $z = \frac{[[o.cm]] - [[o.mum]]}{[[o.sgm]]} \approx [[num((o.cn - o.mu) / o.sg, 3)]]$, also $P(X \geq [[o.cm]]) = 1 - \Phi([[num((o.cn - o.mu) / o.sg, 3)]]) \approx [[o.a_]]$.
+
+      **Mit GeoGebra:** Im Wahrscheinlichkeitsrechner „Normal“ mit $\mu = [[o.mum]]$, $\sigma = [[o.sgm]]$ wählen und das rechtsseitige Intervall $P([[o.cm]] \leq X)$ einstellen – oder direkt `1 - Normal([[o.mu]], [[dot(o.sg)]], [[o.cn]])` eingeben.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X \leq [[o.cm]])$ statt der rechten Fläche angeben (das ist die Gegenwahrscheinlichkeit); Erwartungswert und Standardabweichung beim Eingeben vertauschen.

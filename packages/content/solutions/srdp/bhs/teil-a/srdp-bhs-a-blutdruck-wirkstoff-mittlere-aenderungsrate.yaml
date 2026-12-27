@@ -1,0 +1,22 @@
+id: srdp-bhs-a-blutdruck-wirkstoff-mittlere-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Die mittlere Änderungsrate ist der Differenzenquotient: Änderung der Konzentration geteilt durch die Länge des Zeitintervalls.
+      - |-
+        Berechnen Sie $f([[o.t1]])$ und $f([[o.t2]])$ und bilden Sie $\frac{f([[o.t2]]) - f([[o.t1]])}{[[o.t2]] - [[o.t1]]}$.
+      - |-
+        $f([[o.t1]]) \approx [[num(o.c0 * o.t1 * exp(-val(o.k) * o.t1), 3)]]$ und $f([[o.t2]]) \approx [[num(o.c0 * o.t2 * exp(-val(o.k) * o.t2), 3)]]$.
+    solution: |-
+      **1. Funktionswerte:** $f([[o.t1]]) = [[o.c0]] \cdot [[o.t1]] \cdot e^{-[[o.k]] \cdot [[o.t1]]} \approx [[num(o.c0 * o.t1 * exp(-val(o.k) * o.t1), 3)]]$ und $f([[o.t2]]) = [[o.c0]] \cdot [[o.t2]] \cdot e^{-[[o.k]] \cdot [[o.t2]]} \approx [[num(o.c0 * o.t2 * exp(-val(o.k) * o.t2), 3)]]$.
+
+      **2. Differenzenquotient:** $\frac{f([[o.t2]]) - f([[o.t1]])}{[[o.t2]] - [[o.t1]]} \approx \frac{[[num(o.c0 * o.t2 * exp(-val(o.k) * o.t2) - o.c0 * o.t1 * exp(-val(o.k) * o.t1), 3)]]}{[[o.t2 - o.t1]]} \approx [[num((o.c0 * o.t2 * exp(-val(o.k) * o.t2) - o.c0 * o.t1 * exp(-val(o.k) * o.t1)) / (o.t2 - o.t1), 3)]]$ mg/L pro Stunde.
+
+      **3. Interpretation:** Das negative Vorzeichen bedeutet, dass die Konzentration in diesem Zeitraum im Mittel abnimmt.
+
+      **Mit GeoGebra:** `f(t) = [[o.c0]] t exp(-[[dot(val(o.k))]] t)` eingeben, dann `(f([[o.t2]]) - f([[o.t1]])) / ([[o.t2]] - [[o.t1]])` berechnen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur die Differenz $f([[o.t2]]) - f([[o.t1]])$ angeben (ohne Division durch die Intervalllänge) oder die momentane Änderungsrate $f'$ an einer Stelle berechnen.

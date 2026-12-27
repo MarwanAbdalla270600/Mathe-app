@@ -1,0 +1,20 @@
+id: srdp-bhs-a-blutkreislauf-stroemungsgeschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Überlegen Sie, wie sich $v(x)$ verändert, wenn $x$ von $0$ (Mitte) bis $R$ (Gefäßwand) wächst.
+      - |-
+        Der Term $\frac{x^2}{R^2}$ wächst mit $x$, also wird $1 - \frac{x^2}{R^2}$ kleiner. Für die Lücke (2) setzen Sie $x = [[o.x]]$ ein.
+      - |-
+        $\frac{x}{R} = \frac{[[o.x]]}{[[o.R]]} \approx [[num(val(o.x) / val(o.R), 4)]]$, also $v = [[o.vm]] \cdot (1 - [[num(val(o.x) / val(o.R), 4)]]^2)$.
+    solution: |-
+      **1. Verlauf:** $v(0) = [[o.vm]]$ ist der größte Wert (Hochpunkt $(0 \mid [[o.vm]])$), $v(R) = 0$. Da $x^2$ auf $[0; R]$ wächst, ist $v$ dort streng monoton fallend – der Graph ist ein nach unten geöffneter Parabelast.
+
+      **2. Einsetzen:** $v([[o.x]]) = [[o.vm]] \cdot \left(1 - \frac{[[o.x]]^2}{[[o.R]]^2}\right) \approx [[o.vm]] \cdot (1 - [[num((val(o.x) / val(o.R)) ^ 2, 4)]]) \approx [[num(val(o.vm) * (1 - (val(o.x) / val(o.R)) ^ 2), 4)]]$ m/s.
+
+      **Mit GeoGebra:** `v(x) = [[dot(val(o.vm))]] (1 - x^2 / [[dot(val(o.R))]]^2)` eingeben, mit `Funktion(v, 0, [[dot(val(o.R))]])` den Verlauf ansehen und `v([[dot(val(o.x))]])` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Das Quadrat vergessen ($1 - \frac{x}{R}$ statt $1 - \frac{x^2}{R^2}$) oder nur $v_{\max} \cdot \frac{x^2}{R^2}$ berechnen (das ist der Geschwindigkeits*verlust*).

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-blutdruck-wirkstoff-stammfunktion-abbau
+subtasks:
+  a:
+    hints:
+      - |-
+        Aus der Änderungsrate $m'$ erhält man die Wirkstoffmenge $m$ durch Integrieren. Die Integrationskonstante legt der Anfangswert fest.
+      - |-
+        Eine Stammfunktion von $e^{-k t}$ ist $-\frac{1}{k} \cdot e^{-k t}$. Bestimmen Sie $C$ aus $m(0) = [[o.m0]]$.
+      - |-
+        $m(t) = -\frac{[[o.amp]]}{[[o.k]]} \cdot e^{-[[o.k]] \cdot t} - [[o.c]] \cdot t + C$ mit $C = [[o.m0]] + \frac{[[o.amp]]}{[[o.k]]} \approx [[num(o.m0 + val(o.amp) / val(o.k), 2)]]$. Dann $m(t) = 0$ lösen.
+    solution: |-
+      **1. Stammfunktion:** $m(t) = \int m'(t)\,\mathrm{d}t = -\frac{[[o.amp]]}{[[o.k]]} \cdot e^{-[[o.k]] \cdot t} - [[o.c]] \cdot t + C$, also $m(t) \approx -[[num(val(o.amp) / val(o.k), 2)]] \cdot e^{-[[o.k]] \cdot t} - [[o.c]] \cdot t + C$.
+
+      **2. Integrationskonstante:** $m(0) = -[[num(val(o.amp) / val(o.k), 2)]] + C = [[o.m0]]$ ⇒ $C \approx [[num(o.m0 + val(o.amp) / val(o.k), 2)]]$.
+
+      **3. Vollständiger Abbau:** $m(t) = 0$ ist eine Gleichung mit $e$-Funktion und linearem Term – sie lässt sich nicht elementar lösen, daher mit Technologie. Für große $t$ ist $e^{-[[o.k]] t}$ nahezu $0$, also $t \approx \frac{C}{[[o.c]]}$ als Kontrolle.
+
+      **Mit GeoGebra:** `m(t) = Integral([[dot(val(o.amp))]] exp(-[[dot(val(o.k))]] t) - [[dot(val(o.c))]], 0, t) + [[o.m0]]` definieren (dann gilt automatisch $m(0) = [[o.m0]]$) und `NLöse(m(t) = 0, t = 300)` – die positive Nullstelle ist der gesuchte Zeitpunkt.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Integrationskonstante vergessen oder $C = [[o.m0]]$ setzen (dabei wird übersehen, dass der $e$-Term bei $t = 0$ nicht $0$ ist); Vorzeichenfehler bei der Stammfunktion von $e^{-k t}$.

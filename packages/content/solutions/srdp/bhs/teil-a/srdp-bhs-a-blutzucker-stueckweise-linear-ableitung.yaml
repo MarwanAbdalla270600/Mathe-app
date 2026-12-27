@@ -1,0 +1,20 @@
+id: srdp-bhs-a-blutzucker-stueckweise-linear-ableitung
+subtasks:
+  a:
+    hints:
+      - |-
+        Auf einem linearen Abschnitt ist die Ableitung die (konstante) Steigung dieses Abschnitts.
+      - |-
+        Steigung $= \frac{\Delta h}{\Delta t}$: Änderung des Blutzuckerwerts geteilt durch die vergangene Zeit.
+      - |-
+        Abschnitt 1: von $[[o.y0]]$ mg/dL bei $t = 0$ auf $[[o.y1]]$ mg/dL bei $t = [[o.t1]]$. Abschnitt 2: von $[[o.y1]]$ auf $[[o.y2]]$ mg/dL in $[[o.T]] - [[o.t1]]$ h – hier fällt der Wert.
+    solution: |-
+      **1. Erster Abschnitt ($0 < t < [[o.t1]]$):** $h'(t) = \frac{[[o.y1]] - [[o.y0]]}{[[o.t1]] - 0} = [[num((o.y1 - o.y0) / val(o.t1), 2)]]$ mg/dL pro h.
+
+      **2. Zweiter Abschnitt ($[[o.t1]] < t < [[o.T]]$):** $h'(t) = \frac{[[o.y2]] - [[o.y1]]}{[[o.T]] - [[o.t1]]} = \frac{[[o.y2 - o.y1]]}{[[num(val(o.T) - val(o.t1), 1)]]} \approx [[num((o.y2 - o.y1) / (val(o.T) - val(o.t1)), 2)]]$ mg/dL pro h.
+
+      **3. Kontrolle:** Im ersten Abschnitt steigt der Wert (positive Ableitung), im zweiten sinkt er (negative Ableitung).
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:** Beim zweiten Abschnitt durch $[[o.T]]$ statt durch die Dauer $[[o.T]] - [[o.t1]]$ dividieren oder das Minuszeichen vergessen.

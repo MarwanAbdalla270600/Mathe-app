@@ -1,0 +1,20 @@
+id: srdp-bhs-a-bluthochdruck-summe-ereignis
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Summand ist eine Binomialwahrscheinlichkeit $\binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$: $p$ steht für „hat Bluthochdruck“.
+      - |-
+        Lesen Sie an den Exponenten von $p$ ab, wie viele Personen mit Bluthochdruck jeweils gezählt werden.
+      - |-
+        Die Summe umfasst die Fälle $0, 1, \dots, [[o.k]]$ Personen mit Bluthochdruck – also „höchstens“ oder „mindestens“?
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der Personen mit Bluthochdruck unter $[[o.n]]$ Personen, $X$ ist binomialverteilt mit $n = [[o.n]]$ und $p$.
+
+      **2. Summanden deuten:** Der Exponent von $p$ gibt die Anzahl $k$ der Personen mit Bluthochdruck an. In der Summe kommen die Werte $k = 0$ bis $k = [[o.k]]$ vor.
+
+      **3. Ereignis:** $P(E) = P(X = 0) + \dots + P(X = [[o.k]]) = P(X \leq [[o.k]])$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** „Mindestens“ mit „höchstens“ verwechseln oder $p$ und $1 - p$ vertauschen (dann ginge es um Personen *ohne* Bluthochdruck); nur den ersten Summanden betrachten („genau“).

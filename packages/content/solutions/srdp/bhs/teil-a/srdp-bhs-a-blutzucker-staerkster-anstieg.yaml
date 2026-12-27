@@ -1,0 +1,22 @@
+id: srdp-bhs-a-blutzucker-staerkster-anstieg
+subtasks:
+  a:
+    hints:
+      - |-
+        „Am stärksten ansteigen“ heißt: Die Änderungsrate $f'$ ist maximal.
+      - |-
+        Das Maximum von $f'$ liegt dort, wo $f'' = 0$ gilt – an der Wendestelle von $f$.
+      - |-
+        $f''(t) = -6 \cdot [[o.a]] \cdot t + 2 \cdot [[o.b]] = 0$ ⇒ $t = \frac{[[o.b]]}{3 \cdot [[o.a]]}$ Stunden. Danach in Minuten umrechnen.
+    solution: |-
+      **1. Ableitungen:** $f'(t) = -3 \cdot [[o.a]] \cdot t^2 + 2 \cdot [[o.b]] \cdot t - [[o.c]]$, $f''(t) = -6 \cdot [[o.a]] \cdot t + 2 \cdot [[o.b]]$.
+
+      **2. Wendestelle:** $f''(t) = 0$ ⇒ $t = \frac{2 \cdot [[o.b]]}{6 \cdot [[o.a]]} = \frac{[[o.b]]}{3 \cdot [[o.a]]} \approx [[num(val(o.b) / (3 * val(o.a)), 3)]]$ h. Da $f'''(t) = -6 \cdot [[o.a]] < 0$, hat $f'$ dort ein Maximum.
+
+      **3. Umrechnen:** $[[num(val(o.b) / (3 * val(o.a)), 3)]]$ h $\cdot\ 60 \approx [[num(val(o.b) / (3 * val(o.a)) * 60, 0)]]$ min.
+
+      **Mit GeoGebra:** `f(t) = -[[dot(val(o.a))]] t^3 + [[dot(val(o.b))]] t^2 - [[dot(val(o.c))]] t + [[o.d]]` eingeben, dann `Wendepunkt(f)` bzw. `Extremum(f')` – die $x$-Koordinate mal $60$ ergibt die Minuten.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Das Maximum von $f$ (höchster Blutzuckerwert, $f' = 0$) statt des Maximums von $f'$ suchen; das Ergebnis in Stunden stehen lassen.
