@@ -1,0 +1,52 @@
+id: am-ahs2-spielwuerfel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm mit zwei Stufen.
+      - |-
+        Pfad 1: gleich beim ersten Wurf mindestens [[o.k]] ($[[o.p1]]$). Pfad 2: erst kleiner, dann beim zweiten Wurf mindestens [[o.k]].
+      - |-
+        $[[o.p1]] + [[o.q1]] \cdot [[o.p1]]$.
+    solution: |-
+      **1. Einzelwahrscheinlichkeit:** $P(\text{Augenzahl} \geq [[o.k]]) = [[o.p1]]$.
+
+      **2. Pfade:** $P(X \geq [[o.k]]) = [[o.p1]] + [[o.q1]] \cdot [[o.p1]] = [[o.pv]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur den ersten Wurf berücksichtigen ($[[o.p1]]$).
+  b2:
+    hints:
+      - |-
+        Für $x \geq [[o.k]]$ kann $x$ auf zwei Wegen entstehen, für $x < [[o.k]]$ nur im zweiten Wurf.
+      - |-
+        $P(X = x) = \frac{1}{[[o.s]]} + [[o.q1]] \cdot \frac{1}{[[o.s]]}$ für $x \geq [[o.k]]$, sonst $[[o.q1]] \cdot \frac{1}{[[o.s]]}$.
+      - |-
+        $E(X) = \sum x \cdot P(X = x)$.
+    solution: |-
+      **1. Verteilung:** $P(X = x) = \frac{1}{[[o.s]]}\left(1 + [[o.q1]]\right)$ für $x \geq [[o.k]]$, $P(X = x) = [[o.q1]] \cdot \frac{1}{[[o.s]]}$ für $x < [[o.k]]$.
+
+      **2. Erwartungswert:** $E(X) = \sum_{x=1}^{[[o.s]]} x \cdot P(X = x) = [[o.ev]]$.
+
+      **Mit GeoGebra:** `Summe(Folge(x * P(x), x, 1, [[o.s]]))` mit der Wahrscheinlichkeitsfunktion $P$ als `Wenn(x >= [[o.k]], …, …)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Den Erwartungswert eines einfachen Wurfs angeben – die Strategie erhöht ihn.
+  c1:
+    hints:
+      - |-
+        Laplace: günstige durch mögliche Ausgänge.
+      - |-
+        Kniffel: $\frac{6}{7776}$ in Prozent umrechnen.
+      - |-
+        Full House: $0{,}038580 \cdot 7776$.
+    solution: |-
+      **1. Kniffel:** $\frac{6}{7776} \approx 0{,}000772 = 0{,}0772 \%$.
+
+      **2. Full House:** $0{,}03858 \cdot 7776 \approx 300$ günstige Ausgänge.
+
+      **Ergebnis:** (1) [[o.c1g1a]], (2) [[o.c1g2a]]
+
+      **Typische Fehler:** Beim Umrechnen in Prozent den Faktor 100 falsch setzen.

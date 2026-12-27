@@ -1,0 +1,64 @@
+id: am-ahs2-sportwagen-beschleunigung-weg
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Beschleunigung ist die Ableitung der Geschwindigkeit.
+      - |-
+        $a(t) = v'(t) = -[[o.a3]] t^2 + [[o.b2]] t$.
+      - |-
+        $t = [[o.t0]]$ einsetzen.
+    solution: |-
+      **1. Ableitung:** $a(t) = -[[o.a3]] t^2 + [[o.b2]] t$.
+
+      **2. Wert:** $a([[o.t0]]) = [[o.at]]$ m/s².
+
+      **Mit GeoGebra:** `v(t) = -[[dot(val(o.a))]] t^3 + [[dot(val(o.b))]] t^2` und `v'([[o.t0]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $v([[o.t0]])$ statt $v'([[o.t0]])$ berechnen.
+  b1:
+    hints:
+      - |-
+        Weg = Integral der Geschwindigkeit.
+      - |-
+        Stammfunktion: $-[[o.a4]] t^4 + [[o.b3]] t^3$.
+      - |-
+        Von $0$ bis $[[o.T]]$ auswerten.
+    solution: |-
+      **Integral:** $s([[o.T]]) = \int_0^{[[o.T]]} v(t)\,\mathrm{d}t = \left[-[[o.a4]] t^4 + [[o.b3]] t^3\right]_0^{[[o.T]]} = [[o.s]]$ m.
+
+      **Mit GeoGebra:** `Integral(v, 0, [[o.T]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $v([[o.T]]) \cdot [[o.T]]$ rechnen – die Geschwindigkeit ist nicht konstant.
+  c1:
+    hints:
+      - |-
+        Gleichmäßige Beschleunigung ⇒ $v_1$ ist linear.
+      - |-
+        Start bei $0$ ⇒ $v_1(t) = k \cdot t$.
+      - |-
+        $k = \frac{[[o.vTm]]}{[[o.T]]}$.
+    solution: |-
+      **Steigung:** $k = \frac{[[o.vTm]]}{[[o.T]]} = [[o.k1]]$ ⇒ $v_1(t) = [[o.k1]] t$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Endgeschwindigkeit als Steigung nehmen.
+  c2:
+    hints:
+      - |-
+        Weg = Fläche unter dem Graphen von $v_1$.
+      - |-
+        Die Fläche ist ein Dreieck.
+      - |-
+        $\frac{[[o.T]] \cdot [[o.vTm]]}{2}$.
+    solution: |-
+      **Dreiecksfläche:** $\frac{[[o.T]] \cdot [[o.vTm]]}{2} = [[o.s1]]$ m.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Division durch 2 vergessen.

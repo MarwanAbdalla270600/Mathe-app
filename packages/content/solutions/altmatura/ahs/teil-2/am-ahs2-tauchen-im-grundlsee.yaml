@@ -1,0 +1,52 @@
+id: am-ahs2-tauchen-im-grundlsee
+subtasks:
+  b1:
+    hints:
+      - |-
+        $v$ ist eine Geschwindigkeit in vertikaler Richtung (m/min).
+      - |-
+        Fläche unter einer Geschwindigkeitskurve = zurückgelegter Weg.
+      - |-
+        Hier: Weg nach unten in den ersten [[o.t1T]] min.
+    solution: |-
+      **Deutung:** $\int_0^{[[o.t1]]} v(t)\,\mathrm{d}t$ ist der vertikal zurückgelegte Weg, also die Tauchtiefe (in m) nach [[o.t1T]] min.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Fläche als Geschwindigkeit oder mittlere Geschwindigkeit deuten.
+  b2:
+    hints:
+      - |-
+        Tauchtiefe nach [[o.T]] min: $\int_0^{[[o.T]]} v(t)\,\mathrm{d}t = [[o.D]]$.
+      - |-
+        $v(t) = c (t^2 - [[o.T]] t)$, Stammfunktion $c\left(\frac{t^3}{3} - \frac{[[o.T]] t^2}{2}\right)$.
+      - |-
+        $-\frac{c \cdot [[o.T3]]}{6} = [[o.D]]$.
+    solution: |-
+      **1. Integral:** $\int_0^{[[o.T]]} c (t^2 - [[o.T]] t)\,\mathrm{d}t = c\left(\frac{[[o.T3]]}{3} - \frac{[[o.T3]]}{2}\right) = -\frac{c \cdot [[o.T3]]}{6}$.
+
+      **2. Gleichung:** $-\frac{c \cdot [[o.T3]]}{6} = [[o.D]]$ ⇒ $c = [[o.cv]]$.
+
+      **Mit GeoGebra:** Im CAS `Löse(Integral(c t (t - [[o.T]]), t, 0, [[o.T]]) = [[o.D]], c)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Ein positives $c$ – dann wäre $v < 0$ im Intervall.
+  b3:
+    hints:
+      - |-
+        Gesucht sind die Zeitpunkte mit $v(t) = [[o.w]]$.
+      - |-
+        $[[o.cv]] \cdot t (t - [[o.T]]) = [[o.w]]$ ist eine quadratische Gleichung.
+      - |-
+        Zwischen den beiden Lösungen liegt $v$ darüber (Parabel nach unten offen).
+    solution: |-
+      **1. Gleichung:** $[[o.cv]] \cdot t (t - [[o.T]]) = [[o.w]]$ ⇒ $t_1 \approx [[o.ta]]$, $t_2 \approx [[o.tb]]$.
+
+      **2. Intervall:** Dazwischen gilt $v(t) \geq [[o.w]]$.
+
+      **Mit GeoGebra:** $v$ mit dem berechneten $c$ eingeben und `Schneide(v, y = [[o.w]])`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:** Das Intervall außerhalb der Lösungen angeben.
