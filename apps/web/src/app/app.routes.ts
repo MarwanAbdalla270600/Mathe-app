@@ -146,6 +146,14 @@ export const routes: Routes = [
     loadComponent: () => import('./features/editor/editor-task.page').then((m) => m.EditorTaskPage),
   },
 
+  { path: 'admin', redirectTo: 'admin/konten', pathMatch: 'full' },
+  {
+    path: 'admin/feedback',
+    title: 'title.adminFeedback',
+    canActivate: [permissionGuard('users:manage')],
+    loadComponent: () =>
+      import('./features/admin/admin-feedback.page').then((m) => m.AdminFeedbackPage),
+  },
   {
     path: 'admin/konten',
     title: 'title.admin',

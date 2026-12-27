@@ -15,6 +15,7 @@ import { FigureView } from '../../shared/task/figure-view';
 import { areaOf } from '../practice/area';
 import { PoolStateService } from './pool-state.service';
 import { PoolSubtask } from './pool-subtask';
+import { FeedbackContextService } from '../../core/feedback/feedback-context.service';
 
 /** Detailansicht im Aufgabenpool: neue Werte würfeln, Lösung ein-/ausblenden, Hinweise, Blättern. */
 @Component({
@@ -162,6 +163,11 @@ export class PoolTaskPage {
   });
 
   constructor() {
+    // Rückmeldungen schicken Aufgabe und Variante automatisch mit
+    inject(FeedbackContextService).track(() => {
+      const t = this.task.value();
+      return t ? { taskId: t.id, variant: t.variant, title: t.title } : null;
+    });
     // Zufällige Variante in die URL schreiben, damit Neuladen und Teilen dieselben Zahlen zeigen
     effect(() => {
       const t = this.task.value();

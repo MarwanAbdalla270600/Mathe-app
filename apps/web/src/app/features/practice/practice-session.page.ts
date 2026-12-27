@@ -25,6 +25,7 @@ import { PracticeApi } from '../../core/api/practice-api';
 import { FigureView } from '../../shared/task/figure-view';
 import { areaOf } from './area';
 import { PracticeSubtask } from './practice-subtask';
+import { FeedbackContextService } from '../../core/feedback/feedback-context.service';
 
 /** Ablauf einer Übungseinheit: Aufgabe für Aufgabe, am Ende eine Zusammenfassung. */
 @Component({
@@ -181,6 +182,10 @@ export class PracticeSessionPage {
   });
 
   constructor() {
+    inject(FeedbackContextService).track(() => {
+      const t = this.current();
+      return t ? { taskId: t.id, variant: t.variant, title: t.title } : null;
+    });
     effect(() => {
       const id = this.id();
       this.api.session(id).then(

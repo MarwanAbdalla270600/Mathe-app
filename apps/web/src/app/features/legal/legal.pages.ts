@@ -119,6 +119,10 @@ export class OperatorEmail {
             <strong>Technical:</strong> session cookie (HttpOnly), IP address and browser identifier
             to secure the session.
           </li>
+          <li>
+            <strong>Feedback:</strong> if you send feedback in the app: your message, the page and
+            task you were on, screen size and browser.
+          </li>
         </ul>
         <h2 class="mt-6 text-lg font-semibold">For what purpose and on what legal basis?</h2>
         <p>
@@ -140,7 +144,7 @@ export class OperatorEmail {
         <h2 class="mt-6 text-lg font-semibold">Who can see my data?</h2>
         <p>
           Only you. There are no teacher or parent accounts; your progress is visible only in your
-          own account.
+          own account. Feedback you send is read by the operator team to improve the app.
         </p>
         <h2 class="mt-6 text-lg font-semibold">AI tutor (optional)</h2>
         <p>
@@ -181,6 +185,10 @@ export class OperatorEmail {
             <strong>Technisch:</strong> Sitzungs-Cookie (HttpOnly), IP-Adresse und Browserkennung
             zur Absicherung der Sitzung.
           </li>
+          <li>
+            <strong>Feedback:</strong> Wenn du über „Feedback“ eine Rückmeldung sendest: deine
+            Nachricht, die Seite und Aufgabe, auf der du warst, Bildschirmgröße und Browser.
+          </li>
         </ul>
         <h2 class="mt-6 text-lg font-semibold">Wofür und auf welcher Grundlage?</h2>
         <p>
@@ -204,7 +212,8 @@ export class OperatorEmail {
         <h2 class="mt-6 text-lg font-semibold">Wer sieht meine Daten?</h2>
         <p>
           Nur du. Es gibt keine Lehrer- oder Elternkonten; dein Lernfortschritt ist ausschließlich
-          in deinem eigenen Konto sichtbar.
+          in deinem eigenen Konto sichtbar. Rückmeldungen, die du über „Feedback“ sendest, liest das
+          Betreiberteam, um die App zu verbessern.
         </p>
         <h2 class="mt-6 text-lg font-semibold">KI-Tutor (optional)</h2>
         <p>

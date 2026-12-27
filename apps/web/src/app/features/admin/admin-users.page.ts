@@ -23,6 +23,7 @@ import {
 import { AdminApi } from '../../core/api/admin-api';
 import { AuthService } from '../../core/auth/auth.service';
 import { urlState } from '../../shared/url/url-state';
+import { AdminTabs } from './admin-tabs';
 
 const ROLE_TONE: Record<Role, BadgeTone> = {
   student: 'neutral',
@@ -33,9 +34,10 @@ const ROLE_TONE: Record<Role, BadgeTone> = {
 /** Kontoverwaltung (nur Administration): Konten ansehen, Rollen vergeben, bestätigen, löschen. */
 @Component({
   selector: 'mmp-admin-users-page',
-  imports: [TranslatePipe, DatePipe, Badge, Button, FormField, Input, Skeleton],
+  imports: [TranslatePipe, DatePipe, Badge, Button, FormField, Input, Skeleton, AdminTabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <mmp-admin-tabs />
     <h1 class="text-2xl font-bold tracking-tight">{{ 'admin.heading' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">{{ 'admin.lead' | t }}</p>
 

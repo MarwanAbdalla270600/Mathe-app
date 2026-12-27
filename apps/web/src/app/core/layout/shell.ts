@@ -14,6 +14,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { I18n, type Lang, ToastHost, TranslatePipe } from '@mmp/ui';
 import { filter } from 'rxjs';
+import { FeedbackButton } from '../../shared/feedback/feedback-button';
 import { FormulaSheet } from '../../shared/formula-sheet/formula-sheet';
 import { AuthService } from '../auth/auth.service';
 import { type ThemePreference, ThemeService } from '../theme/theme.service';
@@ -45,6 +46,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
     RouterLink,
     RouterLinkActive,
     ToastHost,
+    FeedbackButton,
     FormulaSheet,
     NavIcon,
     NgTemplateOutlet,
@@ -187,6 +189,7 @@ const THEME_ICON: Record<ThemePreference, NavIconName> = {
               </div>
 
               <div class="ml-auto flex items-center gap-1 sm:gap-2">
+                <mmp-feedback-button />
                 <mmp-formula-sheet />
                 <label class="sr-only" for="lang">{{ 'shell.language' | t }}</label>
                 <select
@@ -342,7 +345,7 @@ export class Shell {
       ? [{ path: '/redaktion', label: 'title.editor', icon: 'editor' as const }]
       : []),
     ...(this.auth.can('users:manage')
-      ? [{ path: '/admin/konten', label: 'title.admin', icon: 'users' as const }]
+      ? [{ path: '/admin', label: 'title.adminArea', icon: 'users' as const }]
       : []),
   ]);
 

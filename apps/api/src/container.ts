@@ -21,6 +21,9 @@ import {
   createDrizzleEngagementRepository,
   createReminderJob,
   engagementRoutes,
+  FeedbackService,
+  createDrizzleFeedbackRepository,
+  feedbackRoutes,
 } from './modules/engagement/index.js';
 import {
   contentRoutes,
@@ -173,6 +176,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
       analyticsRoutes(analytics, profiles),
       privacyRoutes(privacy),
       engagementRoutes(engagement, profiles, totalAreasFor),
+      feedbackRoutes(new FeedbackService(createDrizzleFeedbackRepository(db))),
       editorRoutes(taskRepository, () => analyticsRead.taskStatistics()),
       coachingRoutes({
         analytics,

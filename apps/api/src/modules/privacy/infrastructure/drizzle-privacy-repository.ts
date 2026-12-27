@@ -5,6 +5,7 @@ import {
   competenceMastery,
   consents,
   dailyActivity,
+  feedback,
   outbox,
   practiceAttempts,
   practiceSessions,
@@ -65,6 +66,7 @@ export const createDrizzlePrivacyRepository = (db: Database): PrivacyRepository 
       engagement: {
         abzeichen: await db.select().from(badges).where(by(badges)),
         erinnerungen: await db.select().from(remindersSent).where(by(remindersSent)),
+        rueckmeldungen: await db.select().from(feedback).where(by(feedback)),
       },
     };
   },
