@@ -1,0 +1,25 @@
+id: srdp-bhs-a-rennrad-geschwindigkeit-trittfrequenz
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie die Steigung $k = \frac{\Delta v}{\Delta x}$ aus den beiden Punkten. Hat die Gerade einen Achsenabschnitt?
+      - |-
+        Prüfen Sie $\frac{[[o.v1]]}{[[o.x1]]}$ und $\frac{[[o.v2]]}{[[o.x2]]}$: Sind beide (fast) gleich, ist $v$ direkt proportional zu $x$, also $d = 0$.
+      - |-
+        $v(x) = k \cdot x$, dann $x = [[o.x3]]$ einsetzen.
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{[[o.v2]] - [[o.v1]]}{[[o.x2]] - [[o.x1]]} = \frac{[[num(val(o.v2) - val(o.v1), 2)]]}{[[o.x2 - o.x1]]} \approx [[num((val(o.v2) - val(o.v1)) / (o.x2 - o.x1), 3)]]$$
+
+      **2. Achsenabschnitt:** $\frac{[[o.v1]]}{[[o.x1]]} \approx [[num(val(o.v1) / o.x1, 3)]]$ und $\frac{[[o.v2]]}{[[o.x2]]} \approx [[num(val(o.v2) / o.x2, 3)]]$ sind (bis auf Rundung) gleich – die Gerade geht durch den Ursprung, $d = 0$. Also $v(x) \approx [[num(val(o.v1) / o.x1, 2)]] \cdot x$.
+
+      **3. Einsetzen:** $v([[o.x3]]) \approx [[num(val(o.v1) / o.x1, 2)]] \cdot [[o.x3]] \approx [[num(val(o.v1) / o.x1 * o.x3, 2)]]$ km/h
+
+      **Mit GeoGebra:** `Gerade(([[o.x1]], [[dot(val(o.v1))]]), ([[o.x2]], [[dot(val(o.v2))]]))`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung umgekehrt bilden ($\frac{\Delta x}{\Delta v}$).
+      - Einen Achsenabschnitt $[[o.v1]]$ ergänzen, obwohl die Gerade durch den Ursprung geht.

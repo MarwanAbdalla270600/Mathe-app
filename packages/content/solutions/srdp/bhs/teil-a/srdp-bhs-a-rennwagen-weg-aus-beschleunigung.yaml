@@ -1,0 +1,25 @@
+id: srdp-bhs-a-rennwagen-weg-aus-beschleunigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Beschleunigung → Geschwindigkeit → Weg: Jeder Schritt ist eine Integration. Welche Anfangsbedingungen legen die Integrationskonstanten fest?
+      - |-
+        $v(t) = \int [[o.k]] t\,\mathrm{d}t = \frac{[[o.k]]}{2} t^2 + C_1$ mit $v(0) = [[o.v0]]$.
+      - |-
+        $s(t) = \int v(t)\,\mathrm{d}t$ mit $s(0) = 0$.
+    solution: |-
+      **1. Geschwindigkeit:**
+      $$v(t) = \frac{[[o.k]]}{2} t^2 + C_1, \quad v(0) = [[o.v0]] \ \Rightarrow\ v(t) = [[o.vv]]$$
+
+      **2. Weg:**
+      $$s(t) = \frac{[[num(o.k / 2, 2)]]}{3} t^3 + [[o.v0]] t + C_2, \quad s(0) = 0 \ \Rightarrow\ s(t) = [[num(o.k / 6, 3)]] \cdot t^3 + [[o.v0]] \cdot t$$
+
+      **3. Kontrolle:** $s'(t) = [[num(o.k / 2, 2)]] t^2 + [[o.v0]] = v(t)$ ✓, $s''(t) = [[o.k]] t = a(t)$ ✓
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Beim Integrieren von $t^2$ den Faktor $\frac{1}{3}$ vergessen.
+      - Die Anfangsgeschwindigkeit als Konstante im Weg ($+ [[o.v0]]$ statt $+ [[o.v0]] t$) einsetzen.
+      - Nur einmal integrieren.

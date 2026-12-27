@@ -1,0 +1,26 @@
+id: srdp-bhs-a-restaurant-rutsche-steilster-punkt
+subtasks:
+  a:
+    hints:
+      - |-
+        „Am steilsten" heißt: Der Betrag der Steigung $h'$ ist maximal. Wo hat $h'$ ein Extremum?
+      - |-
+        Extremstellen von $h'$ sind Wendestellen von $h$: $h''(x) = 6 \cdot [[o.a]] \cdot x - 2 \cdot [[o.b]] = 0$.
+      - |-
+        $x_W = \frac{2 \cdot [[o.b]]}{6 \cdot [[o.a]]} = \frac{[[o.b]]}{3 \cdot [[o.a]]}$; dann den Funktionswert $h(x_W)$ berechnen.
+    solution: |-
+      **1. Ableitungen:** $h'(x) = 3 \cdot [[o.a]] \cdot x^2 - 2 \cdot [[o.b]] \cdot x$, $\quad h''(x) = 6 \cdot [[o.a]] \cdot x - 2 \cdot [[o.b]]$
+
+      **2. Wendestelle:**
+      $$h''(x) = 0 \ \Rightarrow\ x_W = \frac{[[o.b]]}{3 \cdot [[o.a]]} = [[num(val(o.b) / (3 * val(o.a)), 2)]]$$
+
+      **3. Höhe:**
+      $$h([[num(val(o.b) / (3 * val(o.a)), 2)]]) = [[o.a]] \cdot [[num(val(o.b) / (3 * val(o.a)), 2)]]^3 - [[o.b]] \cdot [[num(val(o.b) / (3 * val(o.a)), 2)]]^2 + [[o.h]] \approx [[num(val(o.a) * (val(o.b) / (3 * val(o.a)))^3 - val(o.b) * (val(o.b) / (3 * val(o.a)))^2 + val(o.h), 2)]]$$
+
+      **Mit GeoGebra:** `h(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[dot(val(o.h))]]`, dann `Wendepunkt(h)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Tiefpunkt (Ende der Rutsche, $h' = 0$) für den steilsten Punkt halten.
+      - Nur die $x$-Koordinate bestimmen und $h(x_W)$ falsch schätzen (z. B. die halbe Starthöhe ist hier zufällig richtig, aber nicht allgemein).

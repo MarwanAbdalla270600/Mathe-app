@@ -1,0 +1,25 @@
+id: srdp-bhs-a-ressourcen-gleiche-steigung-linear-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Steigung der Geraden $g$ ist überall gleich. Wie verhält sich die Steigung der Exponentialfunktion $h$?
+      - |-
+        $h'$ wächst streng monoton. Am Anfang ist $h$ flacher, am Ende steiler als $g$ (beide verbinden dieselben Punkte). Wie oft sind die Steigungen dann gleich?
+      - |-
+        $g'(t) = \frac{[[o.y1]] - [[o.y0]]}{[[o.T]]} = [[num((o.y1 - o.y0) / o.T, 2)]]$; $h(t) = [[o.y0]] \cdot a^t$ mit $a = \left(\frac{[[o.y1]]}{[[o.y0]]}\right)^{\frac{1}{[[o.T]]}}$. Lösen Sie $h'(t) = g'(t)$.
+    solution: |-
+      **1. Steigung von $g$:** $g'(t) = \frac{[[o.y1]] - [[o.y0]]}{[[o.T]]} = [[num((o.y1 - o.y0) / o.T, 2)]]$ (konstant)
+
+      **2. Funktion $h$:** $h(t) = [[o.y0]] \cdot a^t$ mit $a = \left(\frac{[[o.y1]]}{[[o.y0]]}\right)^{\frac{1}{[[o.T]]}} \approx [[num((o.y1 / o.y0)^(1 / o.T), 5)]]$, also $h'(t) = [[o.y0]] \cdot \ln(a) \cdot a^t$ – streng monoton wachsend.
+
+      **3. Gleiche Steigung (Mittelwertsatz):** Da $h$ dieselben Randpunkte hat, ist die mittlere Steigung von $h$ auf $[0;\ [[o.T]]]$ gleich $g'$. Weil $h'$ streng monoton wächst, wird dieser Wert an **genau einer** Stelle angenommen:
+      $$[[o.y0]] \ln(a) \cdot a^t = [[num((o.y1 - o.y0) / o.T, 2)]] \ \Rightarrow\ t = \frac{\ln\left(\frac{[[num((o.y1 - o.y0) / o.T, 2)]]}{[[o.y0]] \ln(a)}\right)}{\ln(a)} \approx [[num(ln((o.y1 - o.y0) / o.T / (o.y0 * ln(o.y1 / o.y0) / o.T)) / (ln(o.y1 / o.y0) / o.T), 1)]]$$
+
+      **Mit GeoGebra:** `g(x) = [[o.gx]]`, `h(x) = [[o.y0]] * ([[o.y1]] / [[o.y0]])^(x / [[o.T]])`, dann `NLöse(g'(x) = h'(x), x)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Gleiche Steigung mit gleichen Funktionswerten verwechseln (die gelten bei $t = 0$ und $t = [[o.T]]$).
+      - Die Stelle in der Mitte ($t = [[num(o.T / 2, 0)]]$) vermuten – $h$ ist nicht symmetrisch.

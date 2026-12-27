@@ -1,0 +1,24 @@
+id: srdp-bhs-a-richtfunk-antennengewinn-dezibel
+subtasks:
+  a:
+    hints:
+      - |-
+        $\lambda$ steht im Nenner und ist quadriert. Was passiert mit $G$, wenn $\lambda$ mit einem Faktor $q$ multipliziert wird?
+      - |-
+        $\lambda \to q \lambda$ ergibt $\lambda^2 \to q^2 \lambda^2$, also $G \to \frac{1}{q^2} \cdot G$. Hier ist $q = [[(o.mt == "verzehnfacht" ? 10 : o.mt == "verdreifacht" ? 3 : o.mt == "halbiert" ? 0.5 : o.mt == "vervierfacht" ? 4 : o.mt == "verfünffacht" ? 5 : 2)]]$.
+      - |-
+        Für $g$: $10 \cdot \lg(r \cdot G) = 10 \cdot \lg(r) + 10 \cdot \lg(G)$ – der Antennengewinn ändert sich um $10 \cdot \lg(r)$ dB mit $r = [[(o.ft == "verzehnfacht" ? 10 : o.ft == "verdreifacht" ? 3 : o.ft == "halbiert" ? 0.5 : o.ft == "vervierfacht" ? 4 : o.ft == "verfünffacht" ? 5 : 2)]]$.
+    solution: |-
+      **1. Änderung von $\lambda$** ($\lambda$ wird [[o.mt]], Faktor $q = [[(o.mt == "verzehnfacht" ? 10 : o.mt == "verdreifacht" ? 3 : o.mt == "halbiert" ? 0.5 : o.mt == "vervierfacht" ? 4 : o.mt == "verfünffacht" ? 5 : 2)]]$):
+      $$G_{\text{neu}} = \frac{4\pi}{(q\lambda)^2} \cdot A \cdot \eta = \frac{1}{q^2} \cdot G = [[num(1 / ((o.mt == "verzehnfacht" ? 10 : o.mt == "verdreifacht" ? 3 : o.mt == "halbiert" ? 0.5 : o.mt == "vervierfacht" ? 4 : o.mt == "verfünffacht" ? 5 : 2))^2, 4)]] \cdot G$$
+
+      **2. Änderung von $g$** ($G$ wird [[o.ft]], Faktor $r = [[(o.ft == "verzehnfacht" ? 10 : o.ft == "verdreifacht" ? 3 : o.ft == "halbiert" ? 0.5 : o.ft == "vervierfacht" ? 4 : o.ft == "verfünffacht" ? 5 : 2)]]$):
+      $$g_{\text{neu}} = 10 \cdot \lg(r \cdot G) = g + 10 \cdot \lg(r), \qquad 10 \cdot \lg(r) \approx [[num(10 * ln((o.ft == "verzehnfacht" ? 10 : o.ft == "verdreifacht" ? 3 : o.ft == "halbiert" ? 0.5 : o.ft == "vervierfacht" ? 4 : o.ft == "verfünffacht" ? 5 : 2)) / ln(10), 2)]] \text{ dB}$$
+
+      **Mit GeoGebra:** `10 lg([[dot((o.ft == "verzehnfacht" ? 10 : o.ft == "verdreifacht" ? 3 : o.ft == "halbiert" ? 0.5 : o.ft == "vervierfacht" ? 4 : o.ft == "verfünffacht" ? 5 : 2))]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Quadrat übersehen (Faktor $\frac{1}{q}$ statt $\frac{1}{q^2}$) oder den Kehrwert vergessen.
+      - Annehmen, $g$ ändere sich um denselben Faktor wie $G$ – $g$ ist logarithmisch, es wird ein fester Betrag addiert.

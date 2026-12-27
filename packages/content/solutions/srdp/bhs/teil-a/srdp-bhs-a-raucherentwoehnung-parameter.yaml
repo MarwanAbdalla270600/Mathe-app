@@ -1,0 +1,25 @@
+id: srdp-bhs-a-raucherentwoehnung-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei einer linearen Funktion $f(t) = k \cdot t + d$: Welcher Parameter ist der Anfangswert, welcher die Änderung pro Jahr?
+      - |-
+        $d = f(0) = [[o.p0]]$. $k$ ist die Steigung: Zunahme $[[o.p1]] - [[o.p0]]$ in $[[o.n]]$ Jahren.
+      - |-
+        $k = \frac{[[o.p1]] - [[o.p0]]}{[[o.n]]}$, dann $f([[o.t]]) = k \cdot [[o.t]] + d$.
+    solution: |-
+      **1. Anfangswert:** $d = f(0) = [[o.p0]]$
+
+      **2. Steigung:**
+      $$k = \frac{[[o.p1]] - [[o.p0]]}{[[o.n]] - 0} = \frac{[[num(val(o.p1) - val(o.p0), 1)]]}{[[o.n]]} \approx [[num((val(o.p1) - val(o.p0)) / o.n, 3)]]$$
+
+      **3. Wert bei $t = [[o.t]]$:**
+      $$f([[o.t]]) = [[num((val(o.p1) - val(o.p0)) / o.n, 3)]] \cdot [[o.t]] + [[o.p0]] \approx [[num((val(o.p1) - val(o.p0)) / o.n * o.t + val(o.p0), 1)]]\,\%$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $d = [[o.p1]]$ (Endwert statt Anfangswert).
+      - Nicht durch die Anzahl der Jahre dividieren (Steigung $10$-mal zu groß).
+      - Für (2) von $[[o.p1]]$ ausgehend $k \cdot [[o.t]]$ addieren (Zeit falsch gezählt).

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-regentage-urlaub-binomial
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie groß ist die Wahrscheinlichkeit, dass ein beliebiger Tag im [[o.mo]] ein Regentag ist?
+      - |-
+        $p = \frac{[[o.rv]]}{[[o.dd]]} \approx [[num(val(o.rv) / o.dd, 4)]]$. $X$ … Anzahl der Regentage im Urlaub, $X \sim B([[o.d]];\ p)$.
+      - |-
+        „Nicht mehr als $[[o.k]]$" bedeutet $P(X \le [[o.k]]) = P(X = 0) + \ldots + P(X = [[o.k]])$.
+    solution: |-
+      **1. Trefferwahrscheinlichkeit:** $p = \frac{[[o.rv]]}{[[o.dd]]} \approx [[num(val(o.rv) / o.dd, 4)]]$
+
+      **2. Modell:** $X \sim B([[o.d]];\ [[num(val(o.rv) / o.dd, 4)]])$ (unabhängige Tage)
+
+      **3. Wahrscheinlichkeit:**
+      $$P(X \le [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.d]]}{i} \cdot p^i \cdot (1 - p)^{[[o.d]] - i} \approx [[num(100 * (binom(o.d, 0) * (val(o.rv) / o.dd)^0 * (1 - val(o.rv) / o.dd)^(o.d - 0) + binom(o.d, 1) * (val(o.rv) / o.dd)^1 * (1 - val(o.rv) / o.dd)^(o.d - 1) + (o.k >= 2 ? binom(o.d, 2) * (val(o.rv) / o.dd)^2 * (1 - val(o.rv) / o.dd)^(o.d - 2) : 0)), 2)]]\,\%$$
+
+      **Mit GeoGebra:** `Binomial([[o.d]], [[dot(val(o.rv))]] / [[o.dd]], [[o.k]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X = [[o.k]])$ oder $P(X > [[o.k]])$ berechnen.
+      - $n = [[o.dd]]$ (Tage im Monat) statt $n = [[o.d]]$ (Urlaubstage) verwenden.
