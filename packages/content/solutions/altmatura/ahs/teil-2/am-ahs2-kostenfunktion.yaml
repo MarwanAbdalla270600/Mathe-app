@@ -1,0 +1,108 @@
+id: am-ahs2-kostenfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Durchschnittlicher Kostenanstieg pro ME = Differenzenquotient.
+      - |-
+        $\frac{K([[o.u2]]) - K([[o.u1]])}{[[o.du]]}$.
+      - |-
+        Funktionswerte mit Technologie berechnen (kleine Koeffizienten!).
+    solution: |-
+      **Differenzenquotient:**
+
+      $$\frac{K([[o.u2]]) - K([[o.u1]])}{[[o.u2]] - [[o.u1]]} \approx [[o.dq]] \text{ GE/ME}$$
+
+      **Mit GeoGebra:** $K$ eingeben (Zehnerpotenzen z. B. als `8*10^(-7)`), dann `(K([[o.u2]]) - K([[o.u1]])) / [[o.du]]`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch [[o.u2]] statt durch die Intervallbreite teilen; Zehnerpotenzen falsch eintippen.
+  a2:
+    hints:
+      - |-
+        Grenzkosten $= K'(x)$. Sie steigen, wo $K''(x) > 0$.
+      - |-
+        $K''(x) = 6 \cdot [[o.a3]] \cdot x - 2 \cdot [[o.a2]]$.
+      - |-
+        $K''(x) = 0$ liefert die Wendestelle; danach ist $K'' > 0$.
+    solution: |-
+      **1. Zweite Ableitung:** $K''(x) = 6 \cdot [[o.a3]] \cdot x - 2 \cdot [[o.a2]]$ (linear, steigend).
+
+      **2. Nullstelle:** $x = \frac{2 \cdot [[o.a2]]}{6 \cdot [[o.a3]]} = [[o.xw]]$ ME.
+
+      **3. Folgerung:** Ab $[[o.xw]]$ ME ist $K'' > 0$ ⇒ Grenzkosten steigen (Kostenkehre).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $K'(x) = 0$ lösen; das Betriebsoptimum angeben.
+  b1:
+    hints:
+      - |-
+        Stückkosten $\bar K(x) = \frac{K(x)}{x}$.
+      - |-
+        Minimum: $\bar K'(x) = 0$.
+      - |-
+        Gleichung mit Technologie lösen.
+    solution: |-
+      **1. Stückkosten:** $\bar K(x) = [[o.a3]] x^2 - [[o.a2]] x + [[o.a1]] + \frac{[[o.a0]]}{x}$.
+
+      **2. Minimum:** $\bar K'(x) = 0$ ⇒ $x_{opt} \approx [[o.xo]]$ ME.
+
+      **Mit GeoGebra:** `Extremum(K(x)/x, 1, 1000)` – der Tiefpunkt liefert $x_{opt}$ und die minimalen Stückkosten.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das Minimum von $K$ oder von $K'$ suchen.
+  b2:
+    hints:
+      - |-
+        $K(x_{opt})$ berechnen.
+      - |-
+        Diese Kosten sind [[o.pp]] % des Kapitals.
+      - |-
+        Kapital $= \frac{K(x_{opt})}{[[o.pp / 100]]}$.
+    solution: |-
+      **1. Kosten:** $K([[o.xo]]) \approx [[o.Ko]]$ GE.
+
+      **2. Kapital:** $\frac{[[o.Ko]]}{[[o.pp / 100]]} \approx [[o.cap]]$ GE.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Mit $[[o.pp / 100]]$ multiplizieren statt dividieren.
+  c1:
+    hints:
+      - |-
+        Gewinn $G(x) = p x - K(x)$.
+      - |-
+        Maximum bei $x = [[o.xg]]$: $G'([[o.xg]]) = 0$.
+      - |-
+        $p - K'([[o.xg]]) = 0$ ⇒ $p = K'([[o.xg]])$.
+    solution: |-
+      **1. Bedingung:** $G'(x) = p - K'(x) = 0$ bei $x = [[o.xg]]$.
+
+      **2. Preis:** $p = K'([[o.xg]]) \approx [[o.pv]]$ GE/ME.
+
+      **Mit GeoGebra:** `K'([[o.xg]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $p = \bar K([[o.xg]])$ oder $p = K([[o.xg]])$ setzen.
+  c2:
+    hints:
+      - |-
+        Gewinn, wo $G(x) = [[o.pv]] x - K(x) > 0$.
+      - |-
+        Nullstellen von $G$ mit Technologie bestimmen.
+      - |-
+        Die Kapazitätsgrenze [[o.xm]] ME beachten.
+    solution: |-
+      **1. Nullstellen** von $G(x) = [[o.pv]] x - K(x)$: erste bei $x \approx [[o.g1]]$.
+
+      **2. Obergrenze:** zweite Nullstelle bzw. Kapazitätsgrenze $[[o.g2]]$ ME.
+
+      **Mit GeoGebra:** `G(x) = [[dot(val(o.pv))]] x - K(x)`, `Nullstelle(G, 0, [[o.xm]])` und den Bereich mit $G > 0$ am Graphen ablesen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Kapazitätsgrenze ignorieren.

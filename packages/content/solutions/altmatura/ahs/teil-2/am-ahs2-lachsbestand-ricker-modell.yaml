@@ -1,0 +1,88 @@
+id: am-ahs2-lachsbestand-ricker-modell
+subtasks:
+  a1:
+    hints:
+      - |-
+        $a n e^{-b n} = n$ – durch $n \neq 0$ dividieren.
+      - |-
+        $a e^{-b n} = 1$ ⇒ $e^{-b n} = \frac{1}{a}$.
+      - |-
+        Logarithmieren: $n_0 = \frac{\ln a}{b}$.
+    solution: |-
+      **1. Dividieren:** $a e^{-b n} = 1$.
+
+      **2. Logarithmieren:** $-b n = -\ln a$ ⇒
+
+      $$n_0 = \frac{\ln [[o.a]]}{[[o.b]]} \approx [[o.n0]]$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.a))]] n exp(-[[dot(val(o.b))]] n) = n, n)` – neben $n = 0$ erscheint $n_0$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das Vorzeichen beim Logarithmieren; $n = 0$ als Lösung angeben.
+  a2:
+    hints:
+      - |-
+        $R(n_0) = n_0$: Nachfolgegeneration = Elterngeneration.
+      - |-
+        Was passiert dann in der nächsten Generation?
+      - |-
+        Ein solcher Wert heißt Gleichgewicht (Fixpunkt).
+    solution: |-
+      **Deutung:** Bei rund $[[o.n0]]$ tausend Lachsen bleibt der Bestand von Generation zu Generation gleich – Gleichgewichtsbestand.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit dem Maximum von $R$ verwechseln.
+  b1:
+    hints:
+      - |-
+        Produktregel: $R'(n) = a e^{-b n} + a n (-b) e^{-b n} = a e^{-b n}(1 - b n)$.
+      - |-
+        $R'(n) = 0$ ⇔ $1 - b n = 0$.
+      - |-
+        $R\left(\frac{1}{b}\right) = a \cdot \frac{1}{b} \cdot e^{-1}$.
+    solution: |-
+      **1. Ableitung:** $R'(n) = a e^{-b n}(1 - b n)$.
+
+      **2. Nullstelle:** $n_E = \frac{1}{b}$.
+
+      **3. Funktionswert:** $R(n_E) = \frac{a}{b} e^{-1} = \frac{a}{b e}$.
+
+      **4. Art:** $R'$ wechselt von $+$ zu $-$ ⇒ Maximum.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die innere Ableitung $-b$ vergessen.
+  b2:
+    hints:
+      - |-
+        Bedingung: $R(n_E) > n_E$.
+      - |-
+        $\frac{a}{b e} > \frac{1}{b}$.
+      - |-
+        Mit $b > 0$ multiplizieren.
+    solution: |-
+      **Ungleichung:** $\frac{a}{b e} > \frac{1}{b}$ ⇔ $\frac{a}{e} > 1$ ⇔ $a > e \approx 2{,}718$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Beim Multiplizieren das Ungleichheitszeichen umdrehen ($b > 0$, kein Umdrehen nötig).
+  c2:
+    hints:
+      - |-
+        Rekursiv: $n_{k+1} = R(n_k)$ mit $n_0 = [[o.s0]]$.
+      - |-
+        Erste Generation: $R([[o.s0]])$.
+      - |-
+        Zweite: $R(R([[o.s0]]))$, dritte: $R(R(R([[o.s0]])))$.
+    solution: |-
+      **Iteration:**
+
+      $$R([[o.s0]]) \approx [[o.s1]], \quad R([[o.s1]]) \approx [[o.s2]], \quad R([[o.s2]]) \approx [[o.s3]]$$
+
+      **Mit GeoGebra:** `IterationsListe(R, [[o.s0]], 3)` liefert die Werte der Generationen auf einmal. Man sieht, wie sich der Bestand dem Gleichgewicht $n_0$ nähert.
+
+      **Ergebnis:** (1) [[o.c2g1a]], (2) [[o.c2g2a]]
+
+      **Typische Fehler:** Immer $[[o.s0]]$ einsetzen statt des jeweils vorigen Werts; Generationen verzählen.
