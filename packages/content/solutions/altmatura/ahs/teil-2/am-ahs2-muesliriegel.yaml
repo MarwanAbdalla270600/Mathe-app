@@ -1,0 +1,66 @@
+id: am-ahs2-muesliriegel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Erwartungswert = durchschnittlicher Gewinn pro Riegel.
+      - |-
+        Gesamte Gewinnsumme: $[[o.n1]] \cdot [[o.w1]] + [[o.n2]] \cdot [[o.w2]] + [[o.n3]] \cdot [[o.w3]]$.
+      - |-
+        Durch die Anzahl aller Riegel teilen.
+    solution: |-
+      **Erwartungswert:**
+
+      $$E(X) = \frac{[[o.n1]] \cdot [[o.w1]] + [[o.n2]] \cdot [[o.w2]] + [[o.n3]] \cdot [[o.w3]]}{[[o.N]]} = [[o.EX]]$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur durch die Anzahl der Gewinne teilen (Erwartungswert pro Gewinn statt pro Riegel).
+  b2:
+    hints:
+      - |-
+        Gegenereignis: Bei keinem der [[o.k]] Riegel gibt es einen Gewinn.
+      - |-
+        Anteil ohne Gewinn: $1 - \frac{[[o.n1]] + [[o.n2]] + [[o.n3]]}{[[o.N]]} \approx [[o.q]]$.
+      - |-
+        $P = 1 - [[o.q]]^{[[o.k]]}$ (näherungsweise unabhängig, weil sehr viele Riegel).
+    solution: |-
+      **1. Anteil ohne Gewinn:** $\frac{[[o.N]] - [[o.n1 + o.n2 + o.n3]]}{[[o.N]]} \approx [[o.q]]$.
+
+      **2. Gegenereignis:** $P(\text{mind. ein Gewinn}) = 1 - [[o.q]]^{[[o.k]]} \approx [[o.Pv]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $[[o.k]] \cdot$ Gewinnanteil rechnen (Wahrscheinlichkeiten addieren).
+  c1:
+    hints:
+      - |-
+        $Y \sim B(n = [[o.n]]; p = [[o.p]])$.
+      - |-
+        $\sigma = \sqrt{n p (1-p)}$.
+      - |-
+        $1 - p = [[o.qq]]$.
+    solution: |-
+      **Standardabweichung:**
+
+      $$\sigma(Y) = \sqrt{[[o.n]] \cdot [[o.p]] \cdot [[o.qq]]} \approx [[o.sv]]$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Wurzel vergessen (Varianz statt Standardabweichung).
+  c2:
+    hints:
+      - |-
+        $Y \geq [[o.y]]$: mindestens [[o.y]] Riegel mit Mindestmasse.
+      - |-
+        Die Wahrscheinlichkeit dafür ist rund $[[o.Py]]$.
+      - |-
+        Formulieren Sie beides im Kontext der Stichprobe.
+    solution: |-
+      **Deutung:** Mit einer Wahrscheinlichkeit von rund $[[o.Py]]$ haben in einer Stichprobe von [[o.nT]] Riegeln mindestens [[o.y]] die Mindestmasse.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(val(o.p))]], [[o.y - 1]], true)` bestätigt den Wert.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** „höchstens“ statt „mindestens“; die Wahrscheinlichkeit als Anteil der Riegel deuten.

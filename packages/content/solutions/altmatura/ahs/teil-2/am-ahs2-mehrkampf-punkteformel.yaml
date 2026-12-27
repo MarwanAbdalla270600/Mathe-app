@@ -1,0 +1,92 @@
+id: am-ahs2-mehrkampf-punkteformel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Welche Formel gilt für [[o.n1]] – Lauf oder Sprung/Wurf?
+      - |-
+        Die Differenz zwischen Leistung und $b$: $[[o.d1]]$.
+      - |-
+        $P = [[o.a1]] \cdot [[o.d1]]^{[[o.c1]]}$ mit dem Taschenrechner.
+    solution: |-
+      **1. Formel wählen** und Parameter aus der Tabelle: $a = [[o.a1]]$, $b = [[o.b1]]$, $c = [[o.c1]]$.
+
+      **2. Differenz:** Leistung und $b$ liegen $[[o.d1]]$ auseinander.
+
+      **3. Punkte:**
+
+      $$P = [[o.a1]] \cdot [[o.d1]]^{[[o.c1]]} \approx [[o.P1]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Lauf- statt der Wurfformel verwenden; den Exponenten nur auf $a$ anwenden.
+  a2:
+    hints:
+      - |-
+        Für $M \leq b$ (bei Würfen/Sprüngen) gibt es 0 Punkte.
+      - |-
+        $b$ ist also eine Grenzleistung.
+      - |-
+        Erst Leistungen über $b$ bringen Punkte.
+    solution: |-
+      **Deutung:** $b$ ist die Mindestleistung: Erst Leistungen, die $b$ übertreffen, bringen Punkte; bei $M = b$ ist $P = 0$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $b$ als Rekord- oder Durchschnittsleistung deuten.
+  b1:
+    hints:
+      - |-
+        Ableitung mit der Potenz- und Kettenregel: $P'(M) = a \cdot c \cdot (M - b)^{c - 1}$.
+      - |-
+        $M - b = [[o.d2]]$, $c - 1 = [[o.c21]]$.
+      - |-
+        Die Tangentensteigung gibt Punkte pro cm an.
+    solution: |-
+      **1. Ableitung:** $P'(M) = [[o.a2]] \cdot [[o.c2]] \cdot (M - [[o.b2]])^{[[o.c21]]}$.
+
+      **2. Einsetzen:** $P'([[o.M2]]) = [[o.a2]] \cdot [[o.c2]] \cdot [[o.d2]]^{[[o.c21]]} \approx [[o.dP]]$.
+
+      **3. Deutung:** Bei einer Leistung von [[o.M2]] cm bringt ein zusätzlicher Zentimeter etwa $[[o.dP]]$ Punkte mehr.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Exponenten nicht um 1 verringern; $P([[o.M2]])$ statt $P'([[o.M2]])$.
+  c1:
+    hints:
+      - |-
+        Berechnen Sie $P([[o.m1]])$ und $P([[o.m2]])$ mit der Laufformel.
+      - |-
+        Gerade durch die beiden Punkte: Steigung $k = \frac{P([[o.m2]]) - P([[o.m1]])}{[[o.m2 - o.m1]]}$.
+      - |-
+        Nullstelle der Geraden bestimmen.
+    solution: |-
+      **1. Punkte:** $P([[o.m1]]) \approx [[o.p1]]$, $P([[o.m2]]) \approx [[o.p2]]$.
+
+      **2. Steigung:** $k \approx [[o.k]]$.
+
+      **3. Nullstelle:** $[[o.p1]] + k \cdot (M - [[o.m1]]) = 0$ ⇒ $M \approx [[o.M0]]$ s.
+
+      **Mit GeoGebra:** `g = Gerade(([[o.m1]], P([[o.m1]])), ([[o.m2]], P([[o.m2]])))` und `Nullstelle(g)` (vorher $P$ als Funktion der Laufzeit definieren).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Nullstelle der Originalformel ($M = [[o.b3]]$) angeben.
+  d1:
+    hints:
+      - |-
+        Mittlere Änderungsrate = Differenzenquotient.
+      - |-
+        $\frac{P([[o.m2]]) - P([[o.m1]])}{[[o.m2]] - [[o.m1]]}$ und $\frac{P([[o.m3]]) - P([[o.m2]])}{[[o.m3]] - [[o.m2]]}$.
+      - |-
+        Negative Werte: Mehr Zeit bedeutet weniger Punkte.
+    solution: |-
+      **1. Erstes Intervall:** $\approx [[o.r1]]$ Punkte pro Sekunde.
+
+      **2. Zweites Intervall:** $\approx [[o.r2]]$ Punkte pro Sekunde.
+
+      **3. Deutung:** Bei schnelleren Zeiten kostet jede Sekunde mehr Punkte als bei langsameren – $P$ ist linksgekrümmt.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Das negative Vorzeichen weglassen.
