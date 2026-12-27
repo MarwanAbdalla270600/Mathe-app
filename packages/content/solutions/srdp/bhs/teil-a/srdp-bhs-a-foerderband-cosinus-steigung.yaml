@@ -1,0 +1,22 @@
+id: srdp-bhs-a-foerderband-cosinus-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Nutzen Sie $\cos(0) = 1$ und $\cos(\pi) = -1$: $h(0) = a + d$, $h([[o.L]]) = -a + d$.
+      - |-
+        $a + d = [[o.lo]]$ und $-a + d = [[o.hi]]$ ⇒ $d$ ist der Mittelwert, $a$ ist negativ (Tiefpunkt am Anfang).
+      - |-
+        $h'(x) = -a \cdot \frac{\pi}{[[o.L]]} \cdot \sin\left(\frac{\pi}{[[o.L]]} x\right)$ ist maximal, wenn der Sinus $1$ ist – also bei $x = \frac{[[o.L]]}{2}$.
+    solution: |-
+      **1. Parameter:** $d = \frac{[[o.lo]] + [[o.hi]]}{2} = [[num((val(o.lo) + val(o.hi)) / 2, 2)]]$, $a = \frac{[[o.lo]] - [[o.hi]]}{2} = [[num((val(o.lo) - val(o.hi)) / 2, 2)]]$.
+
+      **2. Steigung:** $h'(x) = -a \cdot \frac{\pi}{[[o.L]]} \cdot \sin\left(\frac{\pi}{[[o.L]]} x\right)$, maximal bei $x = [[o.L / 2]]$ (Wendestelle).
+
+      **3. Größte Steigung:** $h'([[o.L / 2]]) = |a| \cdot \frac{\pi}{[[o.L]]} = \frac{[[num((val(o.hi) - val(o.lo)) / 2, 2)]] \cdot \pi}{[[o.L]]} \approx [[num((val(o.hi) - val(o.lo)) / 2 * pi / o.L, 3)]]$.
+
+      **Mit GeoGebra:** `h(x) = [[dot((val(o.lo) - val(o.hi)) / 2)]] cos(π / [[o.L]] x) + [[dot((val(o.lo) + val(o.hi)) / 2)]]`, `Extremum(h', 0, [[o.L]])`.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Werten übereinstimmen.
+
+      **Typische Fehler:** $a > 0$ wählen (dann läge bei $x = 0$ ein Hochpunkt); $d = [[o.lo]]$ setzen; die größte Steigung am Ende $x = [[o.L]]$ vermuten (dort ist sie $0$).

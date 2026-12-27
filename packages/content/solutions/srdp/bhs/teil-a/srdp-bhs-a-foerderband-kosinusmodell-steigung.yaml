@@ -1,0 +1,22 @@
+id: srdp-bhs-a-foerderband-kosinusmodell-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        $\cos(0) = 1$ und $\cos(\pi) = -1$ – setzen Sie $x = 0$ und $x = [[o.L]]$ ein.
+      - |-
+        $a + d = [[o.y0]]$ und $-a + d = [[o.y1]]$. Die größte Steigung liegt in der Mitte bei $x = \frac{[[o.L]]}{2}$.
+      - |-
+        Maximale Steigung $= |a| \cdot \frac{\pi}{[[o.L]]}$; als Prozentwert mit $[[o.p]]\,\%$ vergleichen.
+    solution: |-
+      **1. Parameter:** Addieren: $2d = [[num(val(o.y0) + val(o.y1), 2)]]$ ⇒ $d = [[num((val(o.y0) + val(o.y1)) / 2, 2)]]$; subtrahieren: $2a = [[num(val(o.y0) - val(o.y1), 2)]]$ ⇒ $a = [[num((val(o.y0) - val(o.y1)) / 2, 2)]]$.
+
+      **2. Ableitung:** $h'(x) = -a \cdot \frac{\pi}{[[o.L]]} \cdot \sin\left(\frac{\pi}{[[o.L]]} x\right)$, maximal bei $x = [[num(o.L / 2, 1)]]$ m.
+
+      **3. Maximale Steigung:** $|a| \cdot \frac{\pi}{[[o.L]]} = [[num((val(o.y1) - val(o.y0)) / 2, 2)]] \cdot \frac{\pi}{[[o.L]]} \approx [[num((val(o.y1) - val(o.y0)) / 2 * pi / o.L, 3)]] \approx [[num(100 * (val(o.y1) - val(o.y0)) / 2 * pi / o.L, 1)]]\,\%$ – verglichen mit der Vorgabe von $[[o.p]]\,\%$.
+
+      **Mit GeoGebra:** `h(x) = [[dot((val(o.y0) - val(o.y1)) / 2)]] cos(π / [[o.L]] x) + [[dot((val(o.y0) + val(o.y1)) / 2)]]`, dann `h'([[dot(o.L / 2)]])` oder `Extremum(h', 0, [[o.L]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Das Vorzeichen von $a$ falsch wählen; den Steigungswert $[[num((val(o.y1) - val(o.y0)) / 2 * pi / o.L, 3)]]$ direkt mit $[[o.p]]$ vergleichen, ohne in Prozent umzurechnen.

@@ -1,0 +1,20 @@
+id: srdp-bhs-a-forellen-stichprobenmittel-wendepunkte
+subtasks:
+  a:
+    hints:
+      - |-
+        Hochpunkt und Wendestellen der Glockenkurve verraten Erwartungswert und Standardabweichung.
+      - |-
+        Hochpunkt bei $\mu = [[o.mu]]$, Wendestellen bei $\mu \pm \sigma_{\bar X}$ ⇒ $\sigma_{\bar X} = \frac{[[o.w2]] - [[o.w1]]}{2}$.
+      - |-
+        $\sigma_{\bar X}$ ist schon die Standardabweichung der Mittelwerte – nicht noch einmal durch $\sqrt{[[o.n]]}$ dividieren.
+    solution: |-
+      **1. Parameter:** $\mu = [[o.mu]]$ g, $\sigma_{\bar X} = \frac{[[o.w2]] - [[o.w1]]}{2} = [[num((val(o.w2) - val(o.w1)) / 2, 2)]]$ g.
+
+      **2. Wahrscheinlichkeit:** $P([[o.a]] \leq \bar X \leq [[o.b]])$ mit $\bar X \sim N([[o.mu]];\ [[num((val(o.w2) - val(o.w1)) / 2, 2)]])$. Standardisiert: $z_1 = [[num((val(o.a) - val(o.mu)) / ((val(o.w2) - val(o.w1)) / 2), 2)]]$, $z_2 = [[num((val(o.b) - val(o.mu)) / ((val(o.w2) - val(o.w1)) / 2), 2)]]$.
+
+      **Mit GeoGebra:** `Normal([[dot(val(o.mu))]], [[dot((val(o.w2) - val(o.w1)) / 2)]], [[dot(val(o.b))]]) - Normal([[dot(val(o.mu))]], [[dot((val(o.w2) - val(o.w1)) / 2)]], [[dot(val(o.a))]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $\sigma_{\bar X}$ nochmals durch $\sqrt{[[o.n]]}$ dividieren; den Abstand der Wendestellen ($[[num(val(o.w2) - val(o.w1), 2)]]$) als $\sigma$ nehmen.

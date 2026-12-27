@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fluss-ammonium-tonnen-pro-tag
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie zuerst, wie viele Liter Wasser pro Tag durchfließen, dann die Ammoniummenge in mg.
+      - |-
+        $1$ m³ $= 1\,000$ L und $1$ Tag $= 86\,400$ s. Pro Liter sind $[[o.c]]$ mg Ammonium enthalten.
+      - |-
+        Am Ende mg in t umrechnen: $1$ t $= 10^9$ mg.
+    solution: |-
+      **1. Wasser pro Tag:** $[[o.Q]]$ m³/s $\cdot\ 86\,400$ s $= [[num(o.Q * 86400, 0)]]$ m³ $= [[num(o.Q * 86400000, 0)]]$ L.
+
+      **2. Ammonium:** $[[num(o.Q * 86400000, 0)]]$ L $\cdot\ [[o.c]]$ mg/L $\approx [[num(o.Q * 86400000 * val(o.c), 0)]]$ mg.
+
+      **3. In Tonnen:** $\frac{[[num(o.Q * 86400000 * val(o.c), 0)]]}{10^9} \approx [[num(o.Q * 86400 * val(o.c) / 1000, 2)]]$ t.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** m³ nicht in Liter umrechnen (Faktor $1\,000$ fehlt); mit $3\,600$ s (eine Stunde) statt $86\,400$ s rechnen; mg in t mit $10^6$ statt $10^9$ umrechnen.

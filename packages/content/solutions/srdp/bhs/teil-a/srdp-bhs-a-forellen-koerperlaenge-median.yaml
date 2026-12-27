@@ -1,0 +1,20 @@
+id: srdp-bhs-a-forellen-koerperlaenge-median
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Median ist der mittlere Wert der der Größe nach geordneten Liste.
+      - |-
+        Bei $[[o.n]]$ Werten (ungerade) steht der Median an Position $\frac{[[o.n]] + 1}{2} = [[(o.n + 1) / 2]]$.
+      - |-
+        Summieren Sie die Anzahlen von der kleinsten Länge aufwärts, bis Sie Position $[[(o.n + 1) / 2]]$ erreichen.
+    solution: |-
+      **1. Position:** $\frac{[[o.n]] + 1}{2} = [[(o.n + 1) / 2]]$ – gesucht ist der $[[(o.n + 1) / 2]]$. Wert der geordneten Liste.
+
+      **2. Kumulieren:** Die Häufigkeiten der Tabelle von kleinen zu großen Längen aufaddieren. Die Länge, bei der die kumulierte Anzahl erstmals $[[(o.n + 1) / 2]]$ erreicht oder übersteigt, ist der Median.
+
+      **3. Kontrolle:** Links und rechts vom Median liegen je $[[(o.n - 1) / 2]]$ Werte.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Median der verschiedenen Längen (ohne Häufigkeiten) bestimmen; das arithmetische Mittel angeben.

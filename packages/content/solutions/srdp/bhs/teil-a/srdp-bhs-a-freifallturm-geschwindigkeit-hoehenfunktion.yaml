@@ -1,0 +1,22 @@
+id: srdp-bhs-a-freifallturm-geschwindigkeit-hoehenfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei konstanter Beschleunigung aus dem Stillstand gilt $v(t) = g \cdot t$ und für die Fallstrecke $s(t) = \frac{g}{2} t^2$.
+      - |-
+        Höhe $=$ Starthöhe minus Fallstrecke: $h(t) = [[o.H]] - \frac{[[o.g]]}{2} \cdot t^2$. Geschwindigkeit in km/h: mal $3{,}6$.
+      - |-
+        $h$ ist eine nach unten offene Parabel mit Scheitel bei $t = 0$ – auf $[0;\ [[o.T]]]$ fallend und negativ gekrümmt.
+    solution: |-
+      **1. Geschwindigkeit:** $v(t) = [[o.g]] \cdot t$ m/s, z. B. $v(2{,}5) = [[num(val(o.g) * 2.5, 3)]]$ m/s $\approx [[num(val(o.g) * 2.5 * 3.6, 1)]]$ km/h.
+
+      **2. Höhe:** $h(t) = [[o.H]] - \frac{[[o.g]]}{2} \cdot t^2 = [[o.H]] - [[num(val(o.g) / 2, 3)]] \cdot t^2$.
+
+      **3. Verlauf:** $h'(t) = -[[o.g]] \cdot t < 0$ für $t > 0$ (fallend), $h''(t) = -[[o.g]] < 0$ (negativ gekrümmt).
+
+      **Mit GeoGebra:** `h(t) = [[o.H]] - [[dot(val(o.g))]] / 2 t^2` im Intervall `Funktion(h, 0, [[dot(val(o.T))]])` zeichnen; `3.6 * [[dot(val(o.g))]] * 2.5`.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Ergebnissen übereinstimmen.
+
+      **Typische Fehler:** m/s nicht in km/h umrechnen; den Faktor $\frac{1}{2}$ in der Höhenfunktion vergessen; die Krümmung falsch beurteilen.
