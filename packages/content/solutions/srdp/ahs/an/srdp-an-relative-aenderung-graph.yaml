@@ -1,0 +1,19 @@
+id: srdp-an-relative-aenderung-graph
+subtasks:
+  a:
+    hints:
+      - |-
+        Lesen Sie $f([[x1]])$ und $f([[x2]])$ am Graphen ab (ganzzahlige Koordinaten).
+      - |-
+        Relative Änderung $= \frac{f([[x2]]) - f([[x1]])}{f([[x1]])}$ – bezogen auf den Anfangswert.
+      - |-
+        Das Ergebnis mit $100$ multiplizieren, um es in Prozent anzugeben. Eine Abnahme ergibt einen negativen Wert.
+    solution: |-
+      **1. Ablesen:** $f([[x1]]) = [[y1]]$, $f([[x2]]) = [[y2]]$.
+
+      **2. Relative Änderung:**
+      $$\frac{[[y2]] - ([[y1]])}{[[y1]]} \approx [[fix(100 * (y2 - y1) / y1, 1)]]\,\%$$
+
+      **Ergebnis:** $[[fix(100 * (y2 - y1) / y1, 1)]]\,\%$
+
+      **Typische Fehler:** Durch den Endwert dividieren; den Quotienten $\frac{f([[x2]])}{f([[x1]])}$ angeben; durch die Intervalllänge dividieren (mittlere Änderungsrate).
