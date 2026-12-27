@@ -1,0 +1,34 @@
+id: am-bhs-a-feinstaub-kreisdiagramm-winkel-prozent-groesser
+subtasks:
+  b1:
+    hints:
+      - |-
+        Der ganze Kreis hat 360°.
+      - |-
+        Für die beiden LKW-Sektoren bleiben $360° - [[o.w]]° = [[360 - o.w]]°$.
+      - |-
+        Verhältnis [[o.k]] : 1 ⇒ $[[o.k + 1]]$ gleiche Teile.
+    solution: |-
+      **1. Rest:** $360° - [[o.w]]° = [[360 - o.w]]°$.
+
+      **2. Teilen:** ein Teil $= \frac{[[360 - o.w]]°}{[[o.k + 1]]} = [[num((360 - o.w) / (o.k + 1), 1)]]°$.
+
+      **3. Sektoren:** sonstiger LKW-Verkehr $[[num((360 - o.w) / (o.k + 1), 1)]]°$, Transit $[[o.k]] \cdot [[num((360 - o.w) / (o.k + 1), 1)]]° = [[num(o.k * (360 - o.w) / (o.k + 1), 1)]]°$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Rest halbieren oder die Zuordnung vertauschen.
+  c2:
+    hints:
+      - |-
+        „Um $p$ % größer“ heißt: Grundwert plus $p$ % davon.
+      - |-
+        Faktor $1 + \frac{[[o.p]]}{100} = [[num(1 + o.p / 100, 2)]]$.
+      - |-
+        $[[o.M]] \cdot [[num(1 + o.p / 100, 2)]]$.
+    solution: |-
+      **Rechnung:** $[[o.M]] \cdot \left(1 + \frac{[[o.p]]}{100}\right) = [[o.M]] \cdot [[num(1 + o.p / 100, 2)]] = [[num(o.M * (1 + o.p / 100), 1)]]$ µg/m³.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Nur $[[o.p]] \%$ von [[o.M]] berechnen ($[[num(o.M * o.p / 100, 1)]]$) – das ist der Zuschlag, nicht der neue Wert.

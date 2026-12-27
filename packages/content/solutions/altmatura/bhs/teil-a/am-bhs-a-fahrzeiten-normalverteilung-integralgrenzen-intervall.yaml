@@ -1,0 +1,36 @@
+id: am-bhs-a-fahrzeiten-normalverteilung-integralgrenzen-intervall
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Integralgrenzen sind Fahrzeiten in Minuten, keine Abweichungen.
+      - |-
+        „[[o.dir]] als $\mu$“: Die Fahrzeiten liegen [[o.dir == 'kürzer' ? 'links' : 'rechts']] von $\mu = [[o.mu1]]$.
+      - |-
+        Grenzen: $[[o.mu1]] [[o.dir == 'kürzer' ? '-' : '+']] [[o.d1]]$ und $[[o.mu1]] [[o.dir == 'kürzer' ? '-' : '+']] [[o.d2]]$ – die kleinere Zahl ist die untere Grenze.
+    solution: |-
+      **1. Grenzen:** [[o.dir]] um [[o.d1]] bis [[o.d2]] min heißt: Fahrzeiten von $[[o.dir == 'kürzer' ? o.mu1 - o.d2 : o.mu1 + o.d1]]$ bis $[[o.dir == 'kürzer' ? o.mu1 - o.d1 : o.mu1 + o.d2]]$ min.
+
+      **2. Wahrscheinlichkeit = Fläche unter der Dichtefunktion** zwischen diesen Grenzen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Abweichungen [[o.d1]] und [[o.d2]] direkt als Grenzen verwenden.
+  b1:
+    hints:
+      - |-
+        Symmetrisch um $\mu$: je $\frac{100 - [[o.P]]}{2}$ % liegen links und rechts außerhalb.
+      - |-
+        Untere Grenze = $[[num((100 - o.P) / 200, 3)]]$-Quantil, obere = $[[num((100 + o.P) / 200, 3)]]$-Quantil.
+      - |-
+        $[\mu - z\sigma; \mu + z\sigma]$ mit $\Phi(z) = [[num((100 + o.P) / 200, 3)]]$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[num((100 + o.P) / 200, 3)]]$ ⇒ $z \approx [[o.P == 90 ? '1{,}645' : (o.P == 95 ? '1{,}96' : '1{,}282')]]$.
+
+      **2. Intervall:** $[[o.mu2]] \pm z \cdot [[o.sg]]$.
+
+      **Mit GeoGebra:** `InversNormal([[o.mu2]], [[dot(val(o.sg))]], [[dot((100 - o.P) / 200)]])` und `InversNormal([[o.mu2]], [[dot(val(o.sg))]], [[dot((100 + o.P) / 200)]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das $[[num(o.P / 100, 2)]]$-Quantil verwenden (dann lägen [[o.P]] % links der oberen Grenze, nicht im Intervall).

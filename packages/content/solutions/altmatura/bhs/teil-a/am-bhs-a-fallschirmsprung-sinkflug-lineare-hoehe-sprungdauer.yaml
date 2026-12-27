@@ -1,0 +1,38 @@
+id: am-bhs-a-fallschirmsprung-sinkflug-lineare-hoehe-sprungdauer
+subtasks:
+  c1:
+    hints:
+      - |-
+        Gleichmäßige Abnahme ⇒ lineare Funktion $h(t) = k \cdot t + d$.
+      - |-
+        $d = h(0)$ = [[o.H]] m.
+      - |-
+        Sinkgeschwindigkeit $\frac{[[o.dh]]}{[[o.dt]]}$ m/s – die Höhe nimmt ab, also $k < 0$.
+    solution: |-
+      **1. Startwert:** $d = [[num(val(o.H), 0)]]$.
+
+      **2. Steigung:** $k = -\frac{[[o.dh]]}{[[o.dt]]} = -[[num(o.dh / o.dt, 4)]]$ m/s.
+
+      **3. Funktion:** $h(t) = [[num(val(o.H), 0)]] - [[num(o.dh / o.dt, 4)]] \cdot t$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Positives Vorzeichen (der Springer würde steigen) oder $\frac{[[o.dt]]}{[[o.dh]]}$ als Steigung.
+  c2:
+    hints:
+      - |-
+        Landung: $h(t) = [[o.L]]$.
+      - |-
+        $t = \frac{[[num(val(o.H), 0)]] - [[o.L]]}{[[num(o.dh / o.dt, 4)]]}$.
+      - |-
+        $t$ zählt erst ab [[o.t0]] s nach dem Absprung – addieren!
+    solution: |-
+      **1. Sinkzeit:** $[[num(val(o.H), 0)]] - [[num(o.dh / o.dt, 4)]] t = [[o.L]]$ ⇒ $t = \frac{[[num(val(o.H) - o.L, 0)]]}{[[num(o.dh / o.dt, 4)]]} \approx [[num((val(o.H) - o.L) / (o.dh / o.dt), 1)]]$ s.
+
+      **2. Gesamtdauer:** $[[o.t0]] + [[num((val(o.H) - o.L) / (o.dh / o.dt), 1)]] \approx [[num(o.t0 + (val(o.H) - o.L) / (o.dh / o.dt), 0)]]$ s.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.H))]] - [[dot(o.dh / o.dt)]] t = [[o.L]], t)` und [[o.t0]] addieren.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $h(t) = 0$ setzen (Meereshöhe statt Feldhöhe) oder die ersten [[o.t0]] s vergessen.

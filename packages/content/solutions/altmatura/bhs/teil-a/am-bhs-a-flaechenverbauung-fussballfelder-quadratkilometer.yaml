@@ -1,0 +1,20 @@
+id: am-bhs-a-flaechenverbauung-fussballfelder-quadratkilometer
+subtasks:
+  c1:
+    hints:
+      - |-
+        Beide Flächen in dieselbe Einheit bringen.
+      - |-
+        1 km² $= 1000 \text{ m} \cdot 1000 \text{ m} = 10^6$ m².
+      - |-
+        Anzahl $= \frac{\text{verbaute Fläche}}{\text{Fläche eines Feldes}}$.
+    solution: |-
+      **1. Umrechnen:** [[o.A]] km² $= [[num(val(o.A) * 1000000, 0)]]$ m².
+
+      **2. Fußballfeld:** $[[o.a]] \cdot [[o.b]] = [[o.a * o.b]]$ m².
+
+      **3. Anzahl:** $\frac{[[num(val(o.A) * 1000000, 0)]]}{[[o.a * o.b]]} \approx [[num(val(o.A) * 1000000 / (o.a * o.b), 1)]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** 1 km² = 1 000 m² annehmen (Faktor 1 000 statt $10^6$).
