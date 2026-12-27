@@ -1,0 +1,51 @@
+id: am-bhs-a-erderwaermung-temperaturanomalie-exponentialmodell
+subtasks:
+  b1:
+    hints:
+      - |-
+        Gesucht ist die **falsche** Aussage.
+      - |-
+        $E(t) = [[o.E0]] \cdot [[o.a]]^t$ mit Basis $> 1$: steigend, positiv gekrümmt; die Ableitungen sind wieder Exponentialfunktionen.
+      - |-
+        $Q$ quadratisch ⇒ $Q'$ linear, $Q''$ konstant.
+    solution: |-
+      **Fakten:**
+      - $E$ ist streng monoton steigend (Basis $[[o.a]] > 1$, $[[o.E0]] > 0$).
+      - $E'(t) = [[o.E0]] \ln([[o.a]]) \cdot [[o.a]]^t$ und $E''$ sind Exponentialfunktionen – nicht linear.
+      - $Q'$ ist linear, $Q''$ konstant.
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.b1A]]
+
+      **Typische Fehler:** Übersehen, dass nach der **nicht** zutreffenden Aussage gefragt ist.
+  c1:
+    hints:
+      - |-
+        $[[o.a]]$ ist der Wachstumsfaktor pro Jahr.
+      - |-
+        Faktor $1 + \frac{p}{100}$ ⇒ Zunahme um $p$ %.
+      - |-
+        Prozentuelle, nicht absolute Zunahme.
+    solution: |-
+      **Deutung:** Jedes Jahr wird die Anomalie mit $[[o.a]]$ multipliziert, d. h. sie nimmt um $([[o.a]] - 1) \cdot 100 \% = [[num((val(o.a) - 1) * 100, 1)]] \%$ zu.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Faktor als absolute Zunahme in °C oder als Zunahme um $[[num(val(o.a) * 100, 1)]] \%$ deuten.
+  c2:
+    hints:
+      - |-
+        Gleichung: $[[o.E0]] \cdot [[o.a]]^t = [[o.Z]]$.
+      - |-
+        Durch $[[o.E0]]$ dividieren, dann logarithmieren.
+      - |-
+        $t = \frac{\ln([[o.Z]] / [[o.E0]])}{\ln([[o.a]])}$.
+    solution: |-
+      **1. Umformen:** $[[o.a]]^t = \frac{[[o.Z]]}{[[o.E0]]}$.
+
+      **2. Logarithmieren:** $t = \frac{\ln\left(\frac{[[o.Z]]}{[[o.E0]]}\right)}{\ln([[o.a]])} \approx [[num(ln(val(o.Z) / val(o.E0)) / ln(val(o.a)), 1)]]$ Jahre.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.E0))]] * [[dot(val(o.a))]]^t = [[dot(val(o.Z))]], t)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $\ln([[o.Z]]) / \ln([[o.a]])$ ohne Division durch $[[o.E0]]$ rechnen.

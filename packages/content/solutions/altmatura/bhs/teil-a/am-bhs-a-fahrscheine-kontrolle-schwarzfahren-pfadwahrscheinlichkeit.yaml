@@ -1,0 +1,32 @@
+id: am-bhs-a-fahrscheine-kontrolle-schwarzfahren-pfadwahrscheinlichkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Baumdiagramm: erste Stufe kontrolliert / nicht kontrolliert, zweite Stufe gültig / ungültig.
+      - |-
+        $P(\text{kontrolliert}) = \frac{[[num(val(o.K), 1)]]}{[[num(val(o.N), 1)]]}$.
+      - |-
+        Mit $P(\text{ungültig} \mid \text{kontrolliert})$ = [[o.p]] % multiplizieren.
+    solution: |-
+      **1. Kontrolle:** $P(K) = \frac{[[num(val(o.K), 1)]]}{[[num(val(o.N), 1)]]} \approx [[num(val(o.K) / val(o.N), 5)]]$.
+
+      **2. Pfad:** $P(K \cap U) = P(K) \cdot [[num(val(o.p) / 100, 3)]] \approx [[num(val(o.K) / val(o.N) * val(o.p) / 100, 7)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur [[o.p]] % angeben – das ist die bedingte Wahrscheinlichkeit unter den Kontrollierten.
+  a2:
+    hints:
+      - |-
+        Gegenereignis zu „kontrolliert“.
+      - |-
+        $P(\overline{K}) = 1 - P(K)$.
+      - |-
+        $P(K) = \frac{[[num(val(o.K), 1)]]}{[[num(val(o.N), 1)]]}$.
+    solution: |-
+      **Rechnung:** $P(\overline{K}) = 1 - \frac{[[num(val(o.K), 1)]]}{[[num(val(o.N), 1)]]} \approx [[num(1 - val(o.K) / val(o.N), 4)]]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $1 - [[num(val(o.p) / 100, 3)]]$ rechnen (das wäre „kontrolliert mit gültigem Fahrschein“ unter den Kontrollierten).

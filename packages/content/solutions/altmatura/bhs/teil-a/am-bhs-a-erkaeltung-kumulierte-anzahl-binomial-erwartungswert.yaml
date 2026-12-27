@@ -1,0 +1,50 @@
+id: am-bhs-a-erkaeltung-kumulierte-anzahl-binomial-erwartungswert
+subtasks:
+  a1:
+    hints:
+      - |-
+        $N(t)$ ist eine **Gesamtanzahl** seit Jahresbeginn (kumuliert).
+      - |-
+        Die Differenz zweier kumulierter Werte = Zuwachs dazwischen.
+      - |-
+        Wer kommt zwischen Woche [[o.t1]] und Woche [[o.t2]] neu dazu?
+    solution: |-
+      **Deutung:** $N([[o.t2]]) - N([[o.t1]])$ ist die Zunahme der Gesamtzahl der jemals Erkälteten, also die Anzahl der Neuerkrankungen zwischen Woche [[o.t1]] und Woche [[o.t2]].
+
+      **Wert:** $N([[o.t2]]) - N([[o.t1]]) \approx [[num((-val(o.a) * o.t2^3 + val(o.b) * o.t2^2 + val(o.c) * o.t2) - (-val(o.a) * o.t1^3 + val(o.b) * o.t1^2 + val(o.c) * o.t1), 0)]]$.
+
+      **Mit GeoGebra:** `N(t) = -[[dot(val(o.a))]] t^3 + [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t`, dann `N([[o.t2]]) - N([[o.t1]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $N$ als Anzahl der gerade Erkälteten deuten – wer gesund wird, wird von $N$ nicht abgezogen.
+  b1:
+    hints:
+      - |-
+        $X$ = Anzahl mit Fieber, $X \sim B([[o.n]]; [[num(o.p / 100, 2)]])$.
+      - |-
+        „Genau $k$“: $\binom{n}{k} p^k (1-p)^{n-k}$; „mindestens 1“: $1 - (1-p)^n$; „keine“: $(1-p)^n$.
+      - |-
+        Für „genau 1“ nicht den Binomialkoeffizienten $\binom{[[o.n]]}{1} = [[o.n]]$ vergessen.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[num(o.p / 100, 2)]])$, Ereignis: [[o.ev]] Person(en) mit Fieber.
+
+      **Passende Formel** je nach Ereignis wählen (siehe Hinweise) und mit den Antwortmöglichkeiten vergleichen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Bei „genau 1“ nur einen Pfad $p (1-p)^{[[o.n - 1]]}$ berechnen – es gibt [[o.n]] solche Pfade.
+  b2:
+    hints:
+      - |-
+        Binomialverteilung mit $n = [[o.M]]$.
+      - |-
+        $E(X) = n \cdot p$.
+      - |-
+        $[[o.M]] \cdot [[num(o.p / 100, 2)]]$.
+    solution: |-
+      **Rechnung:** $E(X) = [[o.M]] \cdot [[num(o.p / 100, 2)]] = [[num(o.M * o.p / 100, 1)]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Den Stichprobenumfang [[o.n]] aus b1 statt [[o.M]] verwenden.
