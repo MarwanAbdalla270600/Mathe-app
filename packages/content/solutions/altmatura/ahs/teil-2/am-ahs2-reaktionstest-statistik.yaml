@@ -1,0 +1,94 @@
+id: am-ahs2-reaktionstest-statistik
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittelwert: Summe durch 10.
+      - |-
+        Standardabweichung: $s = \sqrt{\frac{1}{n} \sum (t_i - \bar t)^2}$.
+      - |-
+        Mit Technologie: Liste eingeben, Kennzahlen ablesen.
+    solution: |-
+      **1. Mittel:** $\bar t = [[o.m]]$ s.
+
+      **2. Standardabweichung:** $s_t \approx [[o.s]]$ s.
+
+      **Mit GeoGebra:** Die zehn Zeiten als Liste `l = {…}` eingeben (Dezimalpunkt), dann `Mittelwert(l)` und `stdevp(l)` bzw. `Standardabweichung(l)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Varianz statt der Standardabweichung angeben.
+  a2:
+    hints:
+      - |-
+        Das Mittel bleibt gleich, wenn $t_{11} + t_{12} = 2\bar t$.
+      - |-
+        Die Streuung sinkt, wenn die neuen Werte näher als $s_t$ an $\bar t$ liegen.
+      - |-
+        Symmetrisch um $[[o.m]]$ mit kleinem Abstand.
+    solution: |-
+      **1. Mittel:** $t_{11}$ und $t_{12}$ symmetrisch um $\bar t = [[o.m]]$.
+
+      **2. Streuung:** Liegen beide näher als $s_t \approx [[o.s]]$ an $\bar t$, sinkt die mittlere quadratische Abweichung.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Werte weit außerhalb wählen – das Mittel bleibt, aber die Streuung steigt.
+  b1:
+    hints:
+      - |-
+        Betrachten Sie die größten Werte der Liste.
+      - |-
+        Einzelne extreme Werte ziehen das Mittel mit.
+      - |-
+        Welches Zentralmaß ist gegenüber Ausreißern robust?
+    solution: |-
+      **Begründung:** Die Ausreißer [[o.out]] heben das Mittel deutlich an; der Median hängt nur von der Reihenfolge ab und ist robuster.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Modus empfehlen – bei stetigen Zeiten wenig aussagekräftig.
+  b2:
+    hints:
+      - |-
+        Das 1. Quartil: mindestens 25 % der Werte sind $\leq q_1$.
+      - |-
+        25 % von 500 sind 125.
+      - |-
+        Können viele Werte genau gleich $q_1$ sein?
+    solution: |-
+      **Begründung:** „Mindestens 125 Werte sind $\leq 22{,}4$ s“ gilt. Gleich große Werte können aber dazu führen, dass deutlich mehr als 125 Werte $\leq 22{,}4$ s sind ⇒ „höchstens 125“ ist nicht jedenfalls richtig.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das Quartil als exakte 25-%-Grenze ansehen.
+  c1:
+    hints:
+      - |-
+        Binomialverteilung: $n$ unabhängige Versuche mit zwei Ausgängen.
+      - |-
+        Was ist hier ein „Versuch“, was ein „Erfolg“?
+      - |-
+        Die Wahrscheinlichkeit muss bei jedem Versuch gleich sein.
+    solution: |-
+      **Voraussetzungen:** 20 Reaktionen, jede richtig oder falsch, gleiche Fehlerwahrscheinlichkeit bei jedem Muster, Reaktionen voneinander unabhängig.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Unabhängigkeit vergessen (z. B. Ermüdung würde sie verletzen).
+  c2:
+    hints:
+      - |-
+        $H \sim B(20; [[o.p]])$.
+      - |-
+        Gegenereignis: $P(H > [[o.k]]) = 1 - P(H \leq [[o.k]])$.
+      - |-
+        Kumulierte Binomialwahrscheinlichkeit mit Technologie.
+    solution: |-
+      **Gegenereignis:** $P(H > [[o.k]]) = 1 - P(H \leq [[o.k]]) \approx [[o.P]]$.
+
+      **Mit GeoGebra:** `1 - Binomial(20, [[dot(val(o.p))]], [[o.k]], true)` oder im Wahrscheinlichkeitsrechner $P(H \geq [[o.k + 1]])$ einstellen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $1 - P(H < [[o.k]])$ rechnen und damit $H = [[o.k]]$ fälschlich mitzählen.

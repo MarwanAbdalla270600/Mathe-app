@@ -1,0 +1,100 @@
+id: am-ahs2-quiz-mit-spielbrett
+subtasks:
+  a1:
+    hints:
+      - |-
+        Nach einer ungeraden Anzahl von Fragen steht die Figur auf einem ungeraden Feld.
+      - |-
+        Feld 2 nach 2 Fragen: richtig, richtig. Nach 4 Fragen: 3 richtig, 1 falsch.
+      - |-
+        Achtung: Die Pfade mit „richtig, richtig“ am Anfang enden schon nach 2 Fragen.
+    solution: |-
+      **1. Nach 2 Fragen:** Pfad R R mit Wahrscheinlichkeit $p^2$.
+
+      **2. Nach genau 4 Fragen:** 3 richtig, 1 falsch, die letzten beiden richtig, aber nicht die ersten beiden: F R R R und R F R R ⇒ $2 p^3 (1-p)$.
+
+      **3. Summe:** $P(A) = p^2 + 2p^3(1-p)$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Alle $\binom{4}{3} = 4$ Anordnungen zählen – R R R F und R R F R enden bereits nach der 2. Frage.
+  a2:
+    hints:
+      - |-
+        „Wächst am stärksten“ heißt: $P'(p)$ ist maximal.
+      - |-
+        Maximum von $P'$ ⇒ $P''(p) = 0$ (Wendestelle von $P$).
+      - |-
+        $P(p) = p^2 + 2p^3 - 2p^4$ ⇒ $P''(p) = 2 + 12p - 24p^2$.
+    solution: |-
+      **1. Ausmultiplizieren:** $P(p) = p^2 + 2p^3 - 2p^4$.
+
+      **2. Wendestelle:** $P''(p) = 2 + 12p - 24p^2 = 0$ ⇒ $p = \frac{3 + \sqrt{21}}{12} \approx 0{,}632$ (die zweite Lösung ist negativ).
+
+      **Mit GeoGebra:** `P(x) = x^2 + 2x^3 (1 - x)`, dann `Wendepunkt(P)` oder `Extremum(P', 0, 1)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $P'(p) = 0$ lösen (das liefert Extremstellen von $P$, nicht die stärkste Zunahme).
+  b1:
+    hints:
+      - |-
+        $X$ = Anzahl der richtigen Antworten ist binomialverteilt mit $n = [[o.n]]$.
+      - |-
+        $Y = X - ([[o.n]] - X) = 2X - [[o.n]]$.
+      - |-
+        $E(Y) = 2 E(X) - [[o.n]]$ mit $E(X) = n \cdot p$.
+    solution: |-
+      **1. Erwartungswert von $X$:** $E(X) = [[o.n]] \cdot$ [[o.pT]] $= [[o.EX]]$.
+
+      **2. Linearität:** $E(Y) = 2 \cdot [[o.EX]] - [[o.n]] = [[o.EY]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $E(X)$ als $E(Y)$ angeben (die falschen Antworten ziehen die Figur zurück).
+  b2:
+    hints:
+      - |-
+        [[o.hint]]
+      - |-
+        $\mu = [[o.EY]]$, $\sigma = [[o.s]]$.
+      - |-
+        Intervall $\lbrack \mu - [[o.zk]]\sigma; \mu + [[o.zk]]\sigma \rbrack$.
+    solution: |-
+      **σ-Regel:** [[o.cT]] % entsprechen $\mu \pm [[o.zk]] \sigma$ ⇒ $\lbrack [[o.EY]] - [[o.zk]] \cdot [[o.s]]; [[o.EY]] + [[o.zk]] \cdot [[o.s]] \rbrack$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner, Normalverteilung mit $\mu = [[o.EY]]$, $\sigma = [[o.s]]$, Intervall eintragen und prüfen, dass etwa [[o.cT]] % herauskommen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $\mu \pm \sigma$ und $\mu \pm 2\sigma$ verwechseln.
+  c1:
+    hints:
+      - |-
+        $\binom{n}{n/2} \cdot 0{,}5^n$ ist eine Binomialwahrscheinlichkeit.
+      - |-
+        Genau $\frac{n}{2}$ richtige und $\frac{n}{2}$ falsche Antworten.
+      - |-
+        Wo steht die Figur dann?
+    solution: |-
+      **Deutung:** Genau die Hälfte richtig ⇒ gleich viele Schritte nach rechts wie nach links ⇒ die Figur steht wieder auf Feld 0.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** „Mindestens die Hälfte richtig“ – das wäre eine Summe von Binomialwahrscheinlichkeiten.
+  c2:
+    hints:
+      - |-
+        $\tilde M(n)$ ist proportional zu $\frac{1}{\sqrt n}$.
+      - |-
+        $\frac{1}{\sqrt{n^*}} = [[o.fr]] \cdot \frac{1}{\sqrt{n}}$.
+      - |-
+        Kehrwert und quadrieren.
+    solution: |-
+      **1. Ansatz:** $\sqrt{\frac{2}{\pi n^*}} = [[o.fr]] \cdot \sqrt{\frac{2}{\pi n}}$ ⇒ $\frac{1}{\sqrt{n^*}} = \frac{[[o.fr]]}{\sqrt n}$.
+
+      **2. Auflösen:** $n^* = \frac{n}{\left([[o.fr]]\right)^2} = [[o.fac]] n$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Wurzel vergessen und nur mit dem Faktor statt seinem Quadrat rechnen.

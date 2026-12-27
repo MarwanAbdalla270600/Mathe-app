@@ -1,0 +1,96 @@
+id: am-ahs2-radiokohlenstoff-altersbestimmung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Nach der Halbwertszeit $\tau$ ist die Hälfte übrig.
+      - |-
+        $e^{-\lambda \tau} = \frac{1}{2}$.
+      - |-
+        Logarithmieren: $\tau = \frac{\ln 2}{\lambda}$.
+    solution: |-
+      **1. Ansatz:** $N_0 e^{-\lambda \tau} = \frac{N_0}{2}$ ⇒ $-\lambda \tau = \ln\frac{1}{2}$.
+
+      **2. Ergebnis:** $\tau = \frac{\ln 2}{1{,}21 \cdot 10^{-4}} \approx 5728$ Jahre.
+
+      **Mit GeoGebra:** `Löse(exp(-0.000121 t) = 0.5, t)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\frac{1}{2\lambda}$ statt $\frac{\ln 2}{\lambda}$.
+  a2:
+    hints:
+      - |-
+        Nach $n$ Halbwertszeiten ist der Anteil $\left(\frac{1}{2}\right)^n$ übrig.
+      - |-
+        Gesucht ist das kleinste $n$ mit $\left(\frac{1}{2}\right)^n < [[o.lim]]$.
+      - |-
+        Probieren Sie $n = [[o.nh1]]$ und $n = [[o.nh]]$.
+    solution: |-
+      **Prüfen:** $\left(\frac{1}{2}\right)^{[[o.nh1]]} \geq [[o.lim]]$, aber $\left(\frac{1}{2}\right)^{[[o.nh]]} \approx [[o.q]] < [[o.lim]]$.
+
+      **Mit GeoGebra:** `Folge((1/2)^n, n, 1, 15)` und den ersten Wert unter der Grenze suchen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die letzte Halbwertszeit über der Grenze angeben.
+  b1:
+    hints:
+      - |-
+        Sind $[[o.p]] \%$ zerfallen, ist der Anteil $1 - \frac{[[o.p]]}{100}$ übrig.
+      - |-
+        Mit Messfehler: übrig ist zwischen $[[o.r2]]$ und $[[o.r1]]$.
+      - |-
+        Für jede Grenze $e^{-\lambda t} = r$ ⇒ $t = \frac{\ln r}{-\lambda}$.
+    solution: |-
+      **1. Restanteile:** $[[o.r1]]$ bzw. $[[o.r2]]$.
+
+      **2. Zeiten:** $t_1 = \frac{\ln([[o.r1]])}{-\lambda} \approx$ [[o.t1]], $t_2 = \frac{\ln([[o.r2]])}{-\lambda} \approx$ [[o.t2]].
+
+      **Mit GeoGebra:** `Löse(exp(-0.000121 t) = [[dot(val(o.r1))]], t)` und analog mit `[[dot(val(o.r2))]]`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Mit dem zerfallenen Anteil $[[o.p]] \%$ statt mit dem Restanteil rechnen.
+  b2:
+    hints:
+      - |-
+        Betrachten Sie den Graphen von $N$: Wie ändert sich seine Steigung?
+      - |-
+        Gleiche Spanne auf der $N$-Achse, flacherer Graph …
+      - |-
+        … ⇒ größere Spanne auf der $t$-Achse.
+    solution: |-
+      **Begründung:** Je später, desto flacher verläuft $N$. Der gleiche Messfehler (gleiche Breite auf der $N$-Achse) entspricht dann einem größeren Zeitintervall ⇒ das Altersintervall wird breiter.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Annehmen, die Breite bleibe gleich, weil der Messfehler gleich bleibt.
+  c1:
+    hints:
+      - |-
+        $N'(t)$ ist eine momentane Änderungsrate.
+      - |-
+        Einheit: Atome pro Jahr.
+      - |-
+        $N'(t) < 0$ – was nimmt ab?
+    solution: |-
+      **Deutung:** $N'(t)$ ist die momentane Änderungsrate der Anzahl der $^{14}$C-Atome zum Zeitpunkt $t$, also (negativ) die momentane Zerfallsgeschwindigkeit in Atomen pro Jahr.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $N'(t)$ als Anzahl der noch vorhandenen Atome deuten.
+  c2:
+    hints:
+      - |-
+        Änderung in einer Zeiteinheit: $N(t+1) - N(t)$.
+      - |-
+        Konstanter Prozentsatz ⇒ Abnahme proportional zum Bestand.
+      - |-
+        Vorzeichen beachten: Es handelt sich um eine Abnahme.
+    solution: |-
+      **Modell:** $N(t+1) - N(t) = -p \cdot N(t)$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $-p$ als konstante Abnahme (linear) statt $-p \cdot N(t)$.
