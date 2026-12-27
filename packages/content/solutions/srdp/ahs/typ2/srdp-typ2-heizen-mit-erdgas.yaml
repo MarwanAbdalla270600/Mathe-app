@@ -1,0 +1,36 @@
+id: srdp-typ2-heizen-mit-erdgas
+subtasks:
+  c1:
+    hints:
+      - |-
+        Die Anzahl der Umstellungen $X$ ist binomialverteilt.
+      - |-
+        $E(X) = n \cdot p = [[n]] \cdot [[num(pe, 2)]]$.
+      - |-
+        Erwartete Prämie = $E(X) \cdot [[pr]]$ €.
+    solution: |-
+      **1. Erwartungswert:** $E(X) = [[n]] \cdot [[num(pe, 2)]] = [[num(n * pe, 1)]]$ Umstellungen.
+
+      **2. Prämie:** $[[num(n * pe, 1)]] \cdot [[pr]] = [[num(n * pe * pr, 2)]]$ €.
+
+      **Ergebnis:** € [[eur(n * pe * pr)]]
+
+      **Typische Fehler:** Alle [[n]] Gespräche als erfolgreich zählen.
+  c2:
+    hints:
+      - |-
+        Im Baumdiagramm führen zwei Pfade zu „Umstellung“.
+      - |-
+        $p \cdot [[num(a, 2)]] + (1 - p) \cdot [[num(b, 2)]] = [[num(s, 4)]]$.
+      - |-
+        Nach $p$ auflösen.
+    solution: |-
+      **1. Totale Wahrscheinlichkeit:** $p \cdot [[num(a, 2)]] + (1 - p) \cdot [[num(b, 2)]] = [[num(s, 4)]]$.
+
+      **2. Auflösen:** $p = \frac{[[num(s, 4)]] - [[num(b, 2)]]}{[[num(a, 2)]] - [[num(b, 2)]]} \approx [[fix(p, 3)]]$.
+
+      **Mit GeoGebra:** `Löse(p * [[dot(a)]] + (1 - p) * [[dot(b)]] = [[dot(s)]], p)`.
+
+      **Ergebnis:** $p \approx [[fix(p, 3)]]$
+
+      **Typische Fehler:** Nur einen Pfad berücksichtigen oder $p$ und $1 - p$ vertauschen.

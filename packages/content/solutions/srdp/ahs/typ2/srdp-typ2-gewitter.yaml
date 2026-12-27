@@ -1,0 +1,18 @@
+id: srdp-typ2-gewitter
+subtasks:
+  a:
+    hints:
+      - |-
+        „In mindestens einer Stadt kein [[ev]]“ ist umständlich direkt zu berechnen.
+      - |-
+        Gegenereignis: In allen drei Städten tritt [[ev]] auf.
+      - |-
+        $P(\text{alle drei}) = [[num(a / 100, 2)]] \cdot [[num(b / 100, 2)]] \cdot [[num(c / 100, 2)]]$; dann $1 - \dots$
+    solution: |-
+      **1. Gegenereignis:** $P(\text{in allen drei Städten [[ev]]}) = [[num(a / 100, 2)]] \cdot [[num(b / 100, 2)]] \cdot [[num(c / 100, 2)]] = [[num(a * b * c / 1000000, 4)]]$.
+
+      **2. Ergebnis:** $1 - [[num(a * b * c / 1000000, 4)]] = [[num(1 - a * b * c / 1000000, 4)]]$.
+
+      **Ergebnis:** $[[num(1 - a * b * c / 1000000, 4)]]$
+
+      **Typische Fehler:** „In keiner Stadt [[ev]]“ ($[[num((100 - a) * (100 - b) * (100 - c) / 1000000, 4)]]$) mit „in mindestens einer Stadt kein [[ev]]“ verwechseln.

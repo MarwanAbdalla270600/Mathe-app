@@ -1,0 +1,22 @@
+id: srdp-typ2-freizeitpark
+subtasks:
+  c1:
+    hints:
+      - |-
+        Das erste Ticket darf jede Farbe haben. Das zweite muss eine der $n - 1$ anderen Farben haben, …
+      - |-
+        $P(\text{[[m]] verschiedene Farben}) = [[m == 2 ? '\frac{n - 1}{n}' : m == 3 ? '\frac{(n - 1)(n - 2)}{n^2}' : '\frac{(n - 1)(n - 2)(n - 3)}{n^3}']]$.
+      - |-
+        Probieren Sie die angebotenen Werte für $n$ der Reihe nach: Gesucht ist der kleinste mit $P \geq [[num(c.t / 100, 2)]]$.
+    solution: |-
+      **1. Wahrscheinlichkeit (Multiplikationsregel):**
+
+      $$P(\text{[[m]] verschiedene Farben}) = [[m == 2 ? '\frac{n - 1}{n}' : m == 3 ? '\frac{(n - 1)(n - 2)}{n^2}' : '\frac{(n - 1)(n - 2)(n - 3)}{n^3}']]$$
+
+      **2. Probieren:** Für $n = [[q]]$ ergibt sich $\approx [[fix(pq, 3)]]$ (zu klein), für $n = [[n]]$ ergibt sich $\approx [[fix(pn, 3)]] \geq [[num(c.t / 100, 2)]]$.
+
+      **Mit GeoGebra:** `Folge((n, [[m == 2 ? '(n - 1)/n' : m == 3 ? '(n - 1)(n - 2)/n^2' : '(n - 1)(n - 2)(n - 3)/n^3']]), n, 2, 60)` und den ersten Punkt mit $y$-Wert über $[[num(c.t / 100, 2)]]$ suchen.
+
+      **Ergebnis:** $n = [[n]]$
+
+      **Typische Fehler:** Mit $\left(\frac{1}{n}\right)^{[[m]]}$ rechnen (alle gleiche Farbe) oder die Bedingung „mindestens“ übersehen und einen zu kleinen Wert nehmen.
