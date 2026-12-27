@@ -1,0 +1,80 @@
+id: am-bhs-b-bruecke-millau-seilgerade-schnittpunkt-fahrbahn-vektoren-schweissnaht
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Winkel $\alpha$ ist zur Senkrechten gemessen. Welchen Winkel bildet das Seil mit der Waagrechten?
+      - |-
+        Winkel zur Waagrechten: $90° - [[o.al]]° = [[90 - o.al]]°$; das Seil fällt → negative Steigung.
+      - |-
+        $k = -\tan([[90 - o.al]]°)$, $d = [[o.h]]$.
+    solution: |-
+      **1. Steigungswinkel:** $90° - [[o.al]]° = [[90 - o.al]]°$
+
+      **2. Steigung:** $k = -\tan([[90 - o.al]]°) \approx [[num(-tand(90 - o.al), 3)]]$
+
+      **3. Gerade:** $g(x) = [[num(-tand(90 - o.al), 3)]] \cdot x + [[o.h]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\tan([[o.al]]°)$ statt $\tan([[90 - o.al]]°)$ verwenden.
+      - Positive Steigung angeben.
+  a2:
+    hints:
+      - |-
+        Fahrbahn: Gefälle $[[num(val(o.s))]]\,\%$ durch den Ursprung → $y = -[[o.sd]] \cdot x$.
+      - |-
+        Schnittpunkt: $g(x) = -[[o.sd]] \cdot x$.
+      - |-
+        $[[num(-tand(90 - o.al), 3)]] x + [[o.h]] = -[[o.sd]] x$ nach $x$ lösen.
+    solution: |-
+      **1. Gleichung:** $[[num(-tand(90 - o.al), 3)]] x + [[o.h]] = -[[o.sd]] x$
+
+      **2. Lösen:** $x = \frac{[[o.h]]}{[[num(tand(90 - o.al), 5)]] - [[o.sd]]} \approx [[num(o.h / (tand(90 - o.al) - val(o.sd)), 2)]]$; $y = -[[o.sd]] \cdot x \approx [[num(-val(o.sd) * o.h / (tand(90 - o.al) - val(o.sd)), 2)]]$
+
+      **Mit GeoGebra:** `Schneide(g, y = -[[dot(val(o.sd))]] x)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Fahrbahn als waagrecht ($y = 0$) annehmen.
+      - $[[num(val(o.s))]]$ statt $[[o.sd]]$ als Steigung verwenden.
+  a4:
+    hints:
+      - |-
+        Unterscheiden Sie Vektoren und Zahlen: Eine Gleichung „Vektor $=$ Zahl“ ist sinnlos.
+      - |-
+        $\vec a + \overrightarrow{RS} = \vec b$ (Vektorkette $T \to R \to S$); Einheitsvektoren haben Betrag $1$.
+      - |-
+        Prüfen Sie jede Aussage auf richtige Typen und richtige Vektorkette.
+    solution: |-
+      **1. Gültige Beziehungen:** $\vec a + \overrightarrow{RS} = \vec b$; $|\vec a_0| = |\vec b_0| = 1$; $\vec a = |\vec a| \cdot \vec a_0$.
+
+      **2. Typprüfung:** $\frac{1}{2} \cdot (\vec a + \vec b)$ ist ein Vektor und kann nicht gleich einer Zahl wie $[[o.t]]$ sein.
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.a4A]]
+
+      **Typische Fehler:**
+      - Vektoren und Beträge gleichsetzen.
+      - Die Richtung von $\overrightarrow{RS}$ falsch herum lesen.
+  b1:
+    hints:
+      - |-
+        Skizzieren Sie: fallender Graph, waagrechte Linie auf Höhe $f(b)$, senkrechte Linie bei $x = a$.
+      - |-
+        Die Fläche liegt zwischen $f$ und $y = f(b)$ im Intervall $\lbrack a; b \rbrack$.
+      - |-
+        $A = \int_a^b f(x)\,\mathrm{d}x - (b - a) \cdot f(b)$.
+    solution: |-
+      **1. Fläche unter $f$:** $\int_a^b f(x)\,\mathrm{d}x$
+
+      **2. Abzug:** das Rechteck unter $y = f(b)$: $(b - a) \cdot f(b)$
+
+      **3. Formel:** $A = \int_a^b f(x)\,\mathrm{d}x - (b - a) \cdot f(b) = \int_a^b (f(x) - f(b))\,\mathrm{d}x$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Rechteck mit $f(a)$ statt $f(b)$ berechnen.
+      - Die Integrationsgrenzen vertauschen.

@@ -1,0 +1,89 @@
+id: am-bhs-b-bruecken-stuetzen-parabelbogen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Länge eines Vektors mit Pythagoras; Winkel zwischen zwei Vektoren mit dem Skalarprodukt (oder Cosinussatz).
+      - |-
+        $\overrightarrow{MA} = \begin{pmatrix} -[[o.h]] \\ [[o.H]] \end{pmatrix}$, $\overrightarrow{MD} = \begin{pmatrix} [[o.dx]] \\ [[o.dy]] \end{pmatrix}$.
+      - |-
+        $\cos(\alpha) = \frac{\overrightarrow{MA} \cdot \overrightarrow{MD}}{|\overrightarrow{MA}| \cdot |\overrightarrow{MD}|}$.
+    solution: |-
+      **1. Länge:** $s = \sqrt{[[o.h]]^2 + [[o.H]]^2} \approx [[num(sqrt(o.h^2 + o.H^2), 2)]]$ m; $\overline{MD} = \sqrt{[[o.dx]]^2 + [[o.dy]]^2} \approx [[num(sqrt(o.dx^2 + o.dy^2), 2)]]$ m
+
+      **2. Skalarprodukt:** $(-[[o.h]]) \cdot [[o.dx]] + [[o.H]] \cdot [[o.dy]] = [[-o.h * o.dx + o.H * o.dy]]$
+
+      **3. Winkel:**
+      $$\alpha = \arccos\left(\frac{[[-o.h * o.dx + o.H * o.dy]]}{[[num(sqrt(o.h^2 + o.H^2), 2)]] \cdot [[num(sqrt(o.dx^2 + o.dy^2), 2)]]}\right) \approx [[num(acosd((-o.h * o.dx + o.H * o.dy) / (sqrt(o.h^2 + o.H^2) * sqrt(o.dx^2 + o.dy^2))), 2)]]°$$
+
+      **Mit GeoGebra:** `Winkel(D, M, A)` nach Eingabe der Punkte.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Nebenwinkel $180° - \alpha$ angeben.
+      - Die $x$-Koordinate von $A$ mit positivem Vorzeichen verwenden.
+  b1:
+    hints:
+      - |-
+        Scheitelform: $p(x) = a (x - [[o.xs]])^2 + [[o.ys]]$.
+      - |-
+        Punkt $A$ einsetzen: $[[o.y0]] = a \cdot [[o.xs]]^2 + [[o.ys]]$.
+      - |-
+        Ausmultiplizieren liefert $b = -2 a \cdot [[o.xs]]$ und $c = [[o.y0]]$.
+    solution: |-
+      **1. Scheitelform:** $p(x) = a (x - [[o.xs]])^2 + [[o.ys]]$
+
+      **2. Punkt $A$:** $[[o.y0]] = a \cdot [[o.xs^2]] + [[o.ys]] \Rightarrow a = \frac{[[o.y0]] - [[o.ys]]}{[[o.xs^2]]} \approx [[num((val(o.y0) - val(o.ys)) / o.xs^2, 4)]]$
+
+      **3. Ausmultiplizieren:** $b = -2 a \cdot [[o.xs]] \approx [[num(-2 * (val(o.y0) - val(o.ys)) / o.xs, 4)]]$, $c = [[o.y0]]$
+
+      **Mit GeoGebra:** `Polynom({(0, [[dot(val(o.y0))]]), ([[o.xs]], [[dot(val(o.ys))]]), ([[o.L]], [[dot(val(o.y0))]])})`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $a$ falsch (der Bogen ist nach unten offen).
+      - $b = 2 a \cdot [[o.xs]]$ statt $-2 a \cdot [[o.xs]]$.
+  b2:
+    hints:
+      - |-
+        Steigung der Tangente in $A$: $p'(0) = b$.
+      - |-
+        Steigungswinkel zur Waagrechten: $\arctan(p'(0))$.
+      - |-
+        Winkel zur Senkrechten: $90°$ minus Steigungswinkel.
+    solution: |-
+      **1. Steigung:** $p'(0) = b \approx [[o.b]]$
+
+      **2. Steigungswinkel:** $\arctan([[o.b]]) \approx [[num(atand(val(o.b)), 2)]]°$
+
+      **3. Winkel zur Senkrechten:** $\beta = 90° - [[num(atand(val(o.b)), 2)]]° \approx [[num(90 - atand(val(o.b)), 2)]]°$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Steigungswinkel selbst angeben.
+      - $p(0)$ statt $p'(0)$ verwenden.
+  c1:
+    hints:
+      - |-
+        $\overrightarrow{LB} = B - L$.
+      - |-
+        $\overrightarrow{LB} = \begin{pmatrix} [[o.vx]] \\ [[o.vy]] \end{pmatrix}$, $|\overrightarrow{LB}| = \sqrt{[[o.vx]]^2 + [[o.vy]]^2}$.
+      - |-
+        Einheitsvektor: jede Koordinate durch den Betrag dividieren.
+    solution: |-
+      **1. Vektor:** $\overrightarrow{LB} = \begin{pmatrix} [[o.Bx]] - [[o.Lx]] \\ [[o.By]] - [[o.Ly]] \end{pmatrix} = \begin{pmatrix} [[o.vx]] \\ [[o.vy]] \end{pmatrix}$
+
+      **2. Betrag:** $\sqrt{[[o.vx]]^2 + [[o.vy]]^2} \approx [[num(sqrt(o.vx^2 + o.vy^2), 3)]]$
+
+      **3. Einheitsvektor:** $\frac{1}{[[num(sqrt(o.vx^2 + o.vy^2), 3)]]} \begin{pmatrix} [[o.vx]] \\ [[o.vy]] \end{pmatrix} \approx \begin{pmatrix} [[o.ex]] \\ [[o.ey]] \end{pmatrix}$
+
+      **Mit GeoGebra:** `EinheitsVektor(Vektor(([[o.vx]], [[o.vy]])))`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $L - B$ statt $B - L$.
+      - Nur eine Koordinate durch den Betrag dividieren.

@@ -1,0 +1,80 @@
+id: am-bhs-b-brieftauben-vektoren-betrag-einheitsvektor
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vektor von Punkt $P$ nach Punkt $Q$: $\overrightarrow{PQ} = Q - P$.
+      - |-
+        Lesen Sie die Koordinaten von [[o.s1]] (Start) und [[o.s2]] (Ziel) aus der Liste ab.
+      - |-
+        Länge $= \sqrt{w_x^2 + w_y^2}$ Längeneinheiten, mal $10$ km.
+    solution: |-
+      **1. Koordinaten:** [[o.map]]
+
+      **2. Vektor:** $\vec{w} = $ Koordinaten von [[o.s2]] $-$ Koordinaten von [[o.s1]].
+
+      **3. Länge:** $|\vec{w}| = \sqrt{w_x^2 + w_y^2}$ LE, mal $10$ km/LE.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Start minus Ziel rechnen (Vektor in Gegenrichtung).
+      - Die Umrechnung $1$ LE $= 10$ km vergessen.
+  b1:
+    hints:
+      - |-
+        Zielpunkt $=$ Startpunkt $+$ Vektor.
+      - |-
+        Koordinaten von [[o.s3]] plus $\vec{v} = [[o.v]]$.
+      - |-
+        $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$.
+    solution: |-
+      **1. Ziel:** Koordinaten von [[o.s3]] $+ [[o.v]]$ ergeben die Koordinaten der Heimatstadt (in der Liste nachsehen).
+
+      **2. Betrag:** $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\vec{v}$ vom Startpunkt abziehen.
+      - Den Betrag als Summe der Koordinaten rechnen.
+  c1:
+    hints:
+      - |-
+        Gesucht ist ein Vektor mit vorgegebener Richtung und vorgegebener Länge.
+      - |-
+        Länge in LE: $[[num(val(o.L))]] \text{ km} : 10 = [[num(val(o.L) / 10, 3)]]$ LE.
+      - |-
+        Vektor $= [[num(val(o.L) / 10, 3)]] \cdot \frac{\vec{r}}{|\vec{r}|}$ mit $\vec{r} =$ [[o.r]].
+    solution: |-
+      **1. Einheitsvektor:** $\vec{r}_0 = \frac{\vec{r}}{|\vec{r}|}$ mit $\vec{r} =$ [[o.r]].
+
+      **2. Länge in LE:** $[[num(val(o.L))]] : 10 = [[num(val(o.L) / 10, 3)]]$
+
+      **3. Flugvektor:** $[[num(val(o.L) / 10, 3)]] \cdot \vec{r}_0$
+
+      **Mit GeoGebra:** `[[dot(val(o.L) / 10)]] * EinheitsVektor(Vektor((r1, r2)))` mit den Koordinaten von $\vec{r}$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\vec{r}$ nicht normieren.
+      - Mit $[[num(val(o.L))]]$ statt mit $[[num(val(o.L) / 10, 3)]]$ multiplizieren.
+  d1:
+    hints:
+      - |-
+        Skalarprodukt in Koordinaten: $u_1 \cdot [[o.p]] + u_2 \cdot a$.
+      - |-
+        Mit $\vec{u} = [[o.u]]$ ergibt das eine lineare Gleichung für $a$.
+      - |-
+        Gleichung $= [[o.s]]$ setzen und nach $a$ lösen.
+    solution: |-
+      **1. Skalarprodukt:** $[[o.u]] \cdot \begin{pmatrix} [[o.p]] \\ a \end{pmatrix} = u_1 \cdot [[o.p]] + u_2 \cdot a$
+
+      **2. Gleichung:** $u_1 \cdot [[o.p]] + u_2 \cdot a = [[o.s]]$ → $a = \frac{[[o.s]] - u_1 \cdot [[o.p]]}{u_2} = [[o.a]]$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Koordinaten über Kreuz multiplizieren.
+      - Das Ergebnis als Vektor angeben – das Skalarprodukt ist eine Zahl.

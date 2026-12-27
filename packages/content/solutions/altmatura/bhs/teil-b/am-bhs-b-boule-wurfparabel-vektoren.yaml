@@ -1,0 +1,65 @@
+id: am-bhs-b-boule-wurfparabel-vektoren
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f(0) = [[o.c]]$ – was bedeutet das im Kontext? Die Wurfweite ist die positive Nullstelle von $f$.
+      - |-
+        $-[[o.a]] x^2 + [[o.b]] x + [[o.c]] = 0$ mit der Lösungsformel lösen.
+      - |-
+        Aufprallwinkel: $\tan(\alpha) = |f'(w)|$ mit $f'(x) = -[[num(2 * val(o.a), 2)]] x + [[o.b]]$.
+    solution: |-
+      **1. Bedeutung von $[[o.c]]$:** $f(0) = [[o.c]]$ ist die Abwurfhöhe in m.
+
+      **2. Wurfweite:**
+      $$w = \frac{[[o.b]] + \sqrt{[[o.b]]^2 + 4 \cdot [[o.a]] \cdot [[o.c]]}}{2 \cdot [[o.a]]} \approx [[num(((val(o.b) + sqrt(val(o.b)^2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a))), 2)]] \text{ m}$$
+
+      **3. Aufprallwinkel:** $f'(w) = -[[num(2 * val(o.a), 2)]] \cdot [[num(((val(o.b) + sqrt(val(o.b)^2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a))), 2)]] + [[o.b]] \approx [[num(-2 * val(o.a) * ((val(o.b) + sqrt(val(o.b)^2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a))) + val(o.b), 3)]]$
+      $$\alpha = \arctan\left|[[num(-2 * val(o.a) * ((val(o.b) + sqrt(val(o.b)^2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a))) + val(o.b), 3)]]\right| \approx [[num(atand(abs(-2 * val(o.a) * ((val(o.b) + sqrt(val(o.b)^2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a))) + val(o.b))), 2)]]°$$
+
+      **Mit GeoGebra:** `f(x) = -[[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x + [[dot(val(o.c))]]`, `Nullstelle(f)`, dann `arctan(abs(f'(w)))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Scheitelstelle oder die negative Nullstelle als Wurfweite nehmen.
+      - Den Winkel zur Senkrechten ($90° - \alpha$) angeben.
+  b1:
+    hints:
+      - |-
+        Richtung von $A$ nach $B$: $\overrightarrow{AB} = B - A$. Für eine bestimmte Strecke braucht man den Einheitsvektor.
+      - |-
+        $\overrightarrow{AB} = \begin{pmatrix} [[o.Bx - o.Ax]] \\ [[o.By - o.Ay]] \end{pmatrix}$, $|\overrightarrow{AB}| = [[num(sqrt((o.Bx - o.Ax)^2 + (o.By - o.Ay)^2), 3)]]$.
+      - |-
+        Neue Lage $= A + [[o.d]] \cdot \frac{\overrightarrow{AB}}{|\overrightarrow{AB}|}$; $\overline{BZ} = |Z - B|$.
+    solution: |-
+      **1. Richtung:** $\overrightarrow{AB} = \begin{pmatrix} [[o.Bx - o.Ax]] \\ [[o.By - o.Ay]] \end{pmatrix}$, $|\overrightarrow{AB}| \approx [[num(sqrt((o.Bx - o.Ax)^2 + (o.By - o.Ay)^2), 3)]]$
+
+      **2. Neue Lage:**
+      $$A + \frac{[[o.d]]}{[[num(sqrt((o.Bx - o.Ax)^2 + (o.By - o.Ay)^2), 3)]]} \cdot \begin{pmatrix} [[o.Bx - o.Ax]] \\ [[o.By - o.Ay]] \end{pmatrix} \approx \left([[num(o.Ax + o.d * (o.Bx - o.Ax) / sqrt((o.Bx - o.Ax)^2 + (o.By - o.Ay)^2), 2)]] \mid [[num(o.Ay + o.d * (o.By - o.Ay) / sqrt((o.Bx - o.Ax)^2 + (o.By - o.Ay)^2), 2)]]\right)$$
+
+      **3. Abstand:** $\overline{BZ} = \sqrt{[[o.Zx - o.Bx]]^2 + [[o.Zy - o.By]]^2} \approx [[num(sqrt((o.Zx - o.Bx)^2 + (o.Zy - o.By)^2), 2)]]$ cm
+
+      **Mit GeoGebra:** `A + [[o.d]] EinheitsVektor(B - A)` und `Abstand(B, Z)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $A + [[o.d]] \cdot \overrightarrow{AB}$ ohne Normieren rechnen.
+      - $\overrightarrow{BA}$ statt $\overrightarrow{AB}$ verwenden.
+  c1:
+    hints:
+      - |-
+        Der Interquartilsabstand ist die Länge der Box.
+      - |-
+        $q_3 - q_1$.
+      - |-
+        $[[o.q3]] - [[o.q1]]$.
+    solution: |-
+      **Interquartilsabstand:** $q_3 - q_1 = [[o.q3]] - [[o.q1]] = [[o.iq]]$ s
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Spannweite $[[o.mx]] - [[o.mn]]$ angeben.
+      - Den Median einbeziehen.

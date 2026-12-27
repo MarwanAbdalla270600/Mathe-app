@@ -1,0 +1,86 @@
+id: am-bhs-b-buegeleisen-kosten-erloes-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        Degressiv heißt negativ gekrümmt: $K''(x) < 0$.
+      - |-
+        $K''(x) = [[o.k36]] x - [[o.k22]]$.
+      - |-
+        Ungleichung $[[o.k36]] x - [[o.k22]] < 0$ lösen.
+    solution: |-
+      **1. Zweite Ableitung:** $K'(x) = [[num(3 * val(o.k3), 3)]] x^2 - [[num(2 * val(o.k2), 2)]] x + [[o.k1]]$, $K''(x) = [[o.k36]] x - [[o.k22]]$
+
+      **2. Ungleichung:** $[[o.k36]] x - [[o.k22]] < 0 \Rightarrow x < \frac{[[o.k22]]}{[[o.k36]]} \approx [[o.xw]]$
+
+      **3. Bereich:** degressiv für $0 \leq x \leq [[o.xw]]$ ME (bis zur Kostenkehre).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Ungleichheitszeichen umdrehen (progressiver Bereich).
+      - $K'(x) < 0$ untersuchen.
+  b1:
+    hints:
+      - |-
+        Stückkosten $\overline{K}(x) = \frac{K(x)}{x}$; Minimum über $\overline{K}'(x) = 0$.
+      - |-
+        $\overline{K}(x) = [[o.k3]] x^2 - [[o.k2]] x + [[o.k1]] + \frac{[[o.F]]}{x}$.
+      - |-
+        Im Betriebsoptimum gilt $\overline{K}(x) = K'(x)$ (die Grenzkosten schneiden die Stückkosten im Minimum).
+    solution: |-
+      **1. Stückkosten:** $\overline{K}(x) = [[o.k3]] x^2 - [[o.k2]] x + [[o.k1]] + \frac{[[o.F]]}{x}$
+
+      **2. Minimum:** $\overline{K}'(x) = [[num(2 * val(o.k3), 3)]] x - [[o.k2]] - \frac{[[o.F]]}{x^2} = 0$ → mit Technologie $x_{opt} \approx [[o.xo]]$ ME
+
+      **3. Wert:** $\overline{K}(x_{opt}) = K'(x_{opt}) \approx [[o.Ko]]$ GE/ME
+
+      **Mit GeoGebra:** `K(x) = [[dot(val(o.k3))]] x^3 - [[dot(val(o.k2))]] x^2 + [[dot(val(o.k1))]] x + [[o.F]]`, `Extremum(K(x)/x, 1, 200)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $K'(x) = 0$ lösen.
+      - Die Kostenkehre ($[[o.xw]]$ ME) mit dem Betriebsoptimum verwechseln.
+  c1:
+    hints:
+      - |-
+        Die Nullstellen $0$ und $[[o.xN]]$ geben $E(x) = a x (x - [[o.xN]])$.
+      - |-
+        Der Hochpunkt liegt in der Mitte bei $x = [[o.xH]]$ mit $E = [[o.Em]]$.
+      - |-
+        $a \cdot [[o.xH]] \cdot ([[o.xH]] - [[o.xN]]) = [[o.Em]]$.
+    solution: |-
+      **1. Ansatz:** $E(x) = a x (x - [[o.xN]])$
+
+      **2. Hochpunkt einsetzen:** $a \cdot [[o.xH]] \cdot ([[o.xH - o.xN]]) = [[o.Em]] \Rightarrow a = [[num(-o.Em / o.xH^2, 4)]]$
+
+      **3. Ausmultiplizieren:** $b = -a \cdot [[o.xN]] = [[num(o.Em * o.xN / o.xH^2, 4)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Positives $a$ (dann gäbe es keinen Hochpunkt).
+      - Den Hochpunkt bei $[[o.xN]]$ statt in der Mitte annehmen.
+  c2:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x)$.
+      - |-
+        $G(x) = [[o.G0]]$ ist eine Gleichung 3. Grades.
+      - |-
+        Mit Technologie lösen; zwei positive Lösungen im sinnvollen Bereich.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = [[o.a]] x^2 + [[o.b]] x - ([[o.k3]] x^3 - [[o.k2]] x^2 + [[o.k1]] x + [[o.F]])$
+
+      **2. Gleichung:** $G(x) = [[o.G0]]$ mit Technologie lösen.
+
+      **3. Lösungen:** $x_1 \approx [[o.g1]]$ ME, $x_2 \approx [[o.g2]]$ ME
+
+      **Mit GeoGebra:** `G(x) = E(x) - K(x)`, dann `NLöse(G(x) = [[o.G0]], x = 20)` und `NLöse(G(x) = [[o.G0]], x = 70)` – oder `Schneide(G, y = [[o.G0]])`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $E(x) = [[o.G0]]$ lösen.
+      - Nur eine der beiden Lösungen angeben.
