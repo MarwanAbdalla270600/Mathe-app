@@ -1,0 +1,30 @@
+id: srdp-bhs-a-laufband-abschnitt-gleichung-weg
+subtasks:
+  a:
+    hints:
+      - |-
+        Für (1) brauchen Sie die Gerade durch die Punkte $(11 \mid [[o.vb]])$ und $(13 \mid [[o.vc]])$. Für (2): Der Weg ist die Fläche unter dem Geschwindigkeits-Zeit-Graphen.
+      - |-
+        Steigung $k = \frac{[[o.vc]] - [[o.vb]]}{13 - 11} = [[(o.vc - o.vb) / 2]]$. Die Fläche von $0$ bis $11$ zerlegen Sie in Dreieck, Rechteck, Trapez und Rechteck.
+      - |-
+        Flächen: $\frac{1 \cdot [[o.va]]}{2}$, $4 \cdot [[o.va]]$, $\frac{[[o.va]] + [[o.vb]]}{2} \cdot 1$, $5 \cdot [[o.vb]]$ – in m; zum Schluss durch $1000$.
+    solution: |-
+      **1. Gerade im Intervall $[11; 13]$:**
+      $$k = \frac{[[o.vc]] - [[o.vb]]}{2} = [[(o.vc - o.vb) / 2]], \qquad v(t) = [[o.vb]] + [[(o.vc - o.vb) / 2]] \cdot (t - 11) = [[(o.vc - o.vb) / 2]] t - [[11 * (o.vc - o.vb) / 2 - o.vb]]$$
+
+      **2. Weg in den ersten 11 Minuten** (Fläche unter dem Graphen):
+      - $[0; 1]$: Dreieck $\frac{1 \cdot [[o.va]]}{2} = [[o.va / 2]]$ m
+      - $[1; 5]$: Rechteck $4 \cdot [[o.va]] = [[4 * o.va]]$ m
+      - $[5; 6]$: Trapez $\frac{[[o.va]] + [[o.vb]]}{2} = [[(o.va + o.vb) / 2]]$ m
+      - $[6; 11]$: Rechteck $5 \cdot [[o.vb]] = [[5 * o.vb]]$ m
+
+      Summe: $[[o.va / 2 + 4 * o.va + (o.va + o.vb) / 2 + 5 * o.vb]]$ m $\approx [[num((o.va / 2 + 4 * o.va + (o.va + o.vb) / 2 + 5 * o.vb) / 1000, 3)]]$ km.
+
+      **Mit GeoGebra:** Die Funktion abschnittsweise mit `Wenn(…)` eingeben und `Integral(v, 0, 11)` berechnen; das Ergebnis ist in Metern.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Gerade durch $(0 \mid [[o.vb]])$ legen (Achsenabschnitt $[[o.vb]]$).
+      - Meter nicht in Kilometer umrechnen.
+      - Die schrägen Abschnitte als Rechtecke rechnen.

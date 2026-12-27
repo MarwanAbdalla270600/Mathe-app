@@ -1,0 +1,22 @@
+id: srdp-bhs-a-lebensversicherung-auszahlung-jahre
+subtasks:
+  a:
+    hints:
+      - |-
+        „Innerhalb der ersten $[[o.n]]$ Jahre“ umfasst viele Fälle (Tod im 1., 2., … Jahr). Was ist das einfachere Gegenereignis?
+      - |-
+        Gegenereignis: Er überlebt jedes der $[[o.n]]$ Jahre. Die Überlebenswahrscheinlichkeit pro Jahr ist $1 - [[num(val(o.p) / 100, 3)]] = [[num(1 - val(o.p) / 100, 3)]]$.
+      - |-
+        $P = 1 - [[num(1 - val(o.p) / 100, 3)]]^{[[o.n]]}$
+    solution: |-
+      **1. Gegenereignis:** Der Versicherungsnehmer überlebt alle $[[o.n]]$ Jahre:
+      $$P(\text{überlebt}) = [[num(1 - val(o.p) / 100, 3)]]^{[[o.n]]} \approx [[num((1 - val(o.p) / 100) ^ o.n, 5)]]$$
+
+      **2. Auszahlung:**
+      $$P(\text{Auszahlung}) = 1 - [[num(1 - val(o.p) / 100, 3)]]^{[[o.n]]} \approx [[num(1 - (1 - val(o.p) / 100) ^ o.n, 5)]] \approx [[num((1 - (1 - val(o.p) / 100) ^ o.n) * 100, 3)]]\,\%$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Wahrscheinlichkeiten einfach addieren ($[[o.n]] \cdot [[o.p]]\,\% = [[num(o.n * val(o.p), 1)]]\,\%$) – das ist nur eine Näherung.
+      - Die Überlebenswahrscheinlichkeit statt der Auszahlungswahrscheinlichkeit ankreuzen.

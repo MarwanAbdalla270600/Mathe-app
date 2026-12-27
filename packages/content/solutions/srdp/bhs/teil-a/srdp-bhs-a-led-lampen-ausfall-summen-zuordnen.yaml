@@ -1,0 +1,23 @@
+id: srdp-bhs-a-led-lampen-ausfall-summen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der ausgefallenen Lampen ist binomialverteilt mit $p = [[num(val(o.pp) / 100, 3)]]$. Übersetzen Sie jedes Ereignis in eine Bedingung für $X$.
+      - |-
+        „Mindestens $[[o.k]]$ fallen aus“: $X \ge [[o.k]]$, Gegenereignis $X \le [[o.k - 1]]$. „Mindestens $[[o.k]]$ fallen nicht aus“: höchstens $n - [[o.k]]$ fallen aus, also $X \le n - [[o.k]]$.
+      - |-
+        Achten Sie in den Summen darauf, dass $p = [[num(val(o.pp) / 100, 3)]]$ (Ausfall) mit dem Exponenten $a$ (Anzahl der Ausfälle) steht.
+    solution: |-
+      **1. „Mindestens $[[o.k]]$ fallen aus“:**
+      $$P(X \ge [[o.k]]) = 1 - P(X \le [[o.k - 1]]) = 1 - \sum_{a=0}^{[[o.k - 1]]} \binom{n}{a} \cdot [[num(val(o.pp) / 100, 3)]]^{a} \cdot [[num(1 - val(o.pp) / 100, 3)]]^{n-a}$$
+
+      **2. „Mindestens $[[o.k]]$ fallen nicht aus“:** Dann fallen höchstens $n - [[o.k]]$ aus:
+      $$P(X \le n - [[o.k]]) = \sum_{a=0}^{n-[[o.k]]} \binom{n}{a} \cdot [[num(val(o.pp) / 100, 3)]]^{a} \cdot [[num(1 - val(o.pp) / 100, 3)]]^{n-a}$$
+
+      **Ergebnis:** 1 – A, 2 – B
+
+      **Typische Fehler:**
+      - „Mindestens $[[o.k]]$“ mit „genau $[[o.k]]$“ verwechseln.
+      - Die Wahrscheinlichkeiten $[[num(val(o.pp) / 100, 3)]]$ und $[[num(1 - val(o.pp) / 100, 3)]]$ in der Summe vertauschen.
+      - Beim Gegenereignis bis $[[o.k]]$ statt bis $[[o.k - 1]]$ summieren.

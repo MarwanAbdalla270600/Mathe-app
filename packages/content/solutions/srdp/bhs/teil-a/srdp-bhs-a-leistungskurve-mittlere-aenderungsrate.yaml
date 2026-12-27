@@ -1,0 +1,22 @@
+id: srdp-bhs-a-leistungskurve-mittlere-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Die mittlere Änderungsrate ist die Änderung geteilt durch die Zeitdauer. Hier wird in Prozentpunkten pro Stunde gerechnet.
+      - |-
+        (1) $\frac{[[o.L2]] - [[o.L1]]}{[[o.t2]] - [[o.t1]]}$. (2) Von $[[o.t2]]$ bis $[[o.t3]]$ Uhr ändert sich der Wert um $[[o.r2]] \cdot ([[o.t3]] - [[o.t2]])$ Prozentpunkte.
+      - |-
+        (2) $[[o.L2]] + ([[o.r2]]) \cdot [[o.t3 - o.t2]]$
+    solution: |-
+      **1. Mittlere Änderungsrate von $[[o.t1]]$ bis $[[o.t2]]$ Uhr:**
+      $$\frac{[[o.L2]] - [[o.L1]]}{[[o.t2]] - [[o.t1]]} = \frac{[[o.L2 - o.L1]]}{[[o.t2 - o.t1]]} = [[num((o.L2 - o.L1) / (o.t2 - o.t1), 2)]] \,\%\text{ pro Stunde}$$
+
+      **2. Wert um $[[o.t3]]$ Uhr:** Die mittlere Änderungsrate $[[o.r2]]$ % pro Stunde über $[[o.t3 - o.t2]]$ Stunden ergibt eine Änderung um $[[o.r2 * (o.t3 - o.t2)]]$ Prozentpunkte:
+      $$[[o.L2]] + ([[o.r2]]) \cdot [[o.t3 - o.t2]] = [[o.L2 + o.r2 * (o.t3 - o.t2)]]\,\%$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Änderung durch den Anfangswert dividieren (relative Änderung statt Änderungsrate).
+      - Bei (2) die Rate nicht mit der Zeitdauer multiplizieren.

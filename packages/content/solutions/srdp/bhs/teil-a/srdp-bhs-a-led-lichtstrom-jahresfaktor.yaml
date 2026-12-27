@@ -1,0 +1,25 @@
+id: srdp-bhs-a-led-lichtstrom-jahresfaktor
+subtasks:
+  a:
+    hints:
+      - |-
+        $a$ ist der Faktor, mit dem der Lichtstrom jedes Jahr multipliziert wird. Wie oft wird in $[[o.n]]$ Jahren multipliziert?
+      - |-
+        $a^{[[o.n]]} = [[o.k]]$, also $a = \sqrt[\,[[o.n]]\,]{[[o.k]]} = [[o.k]]^{\frac{1}{[[o.n]]}}$.
+      - |-
+        $a \approx [[num(o.k ^ (1 / o.n), 4)]]$. „Auf das $a$-Fache steigen“ heißt: neuer Wert $=$ alter Wert $\cdot a$.
+    solution: |-
+      **1. Ansatz:** $L([[o.n]]) = [[o.k]] \cdot L_0$, also $L_0 \cdot a^{[[o.n]]} = [[o.k]] \cdot L_0$ und damit $a^{[[o.n]]} = [[o.k]]$.
+
+      **2. Parameter:**
+      $$a = [[o.k]]^{\frac{1}{[[o.n]]}} \approx [[num(o.k ^ (1 / o.n), 4)]]$$
+
+      **3. Deutung:** Der Lichtstrom steigt jedes Jahr auf das $[[num(o.k ^ (1 / o.n), 4)]]$-Fache des Vorjahreswerts, also um rund $[[num((o.k ^ (1 / o.n) - 1) * 100, 1)]]\,\%$ pro Jahr.
+
+      **Mit GeoGebra:** `[[o.k]]^(1/[[o.n]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.k]]}{[[o.n]]}$ statt $\sqrt[\,[[o.n]]\,]{[[o.k]]}$ rechnen (linear statt exponentiell).
+      - Den Faktor auf den Anfangswert $L_0$ statt auf den Vorjahreswert beziehen.

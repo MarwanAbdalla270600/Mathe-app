@@ -1,0 +1,28 @@
+id: srdp-bhs-a-landeanflug-wendepunkt-tiefpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Wendepunkt liefert zwei Informationen (Lage und Krümmungswechsel), ein Tiefpunkt ebenfalls (Lage und waagrechte Tangente). Das ergibt vier Gleichungen.
+      - |-
+        Wendepunkt: $h([[o.w]]) = [[o.H]]$ und $h''([[o.w]]) = 0$. Tiefpunkt: $h([[o.t]]) = 0$ und $h'([[o.t]]) = 0$.
+      - |-
+        $h''(x) = 6a x + 2b$, also $h''([[o.w]]) = [[6 * o.w]] a + 2b = 0$. Lösen Sie das Gleichungssystem mit Technologie.
+    solution: |-
+      **1. Ableitungen:** $h'(x) = 3a x^2 + 2b x + c$, $h''(x) = 6a x + 2b$
+
+      **2. Gleichungssystem:**
+      - $h([[o.w]]) = [[o.H]]$: $[[o.w ^ 3]] a + [[o.w ^ 2]] b + [[o.w]] c + d = [[o.H]]$
+      - $h''([[o.w]]) = 0$: $[[6 * o.w]] a + 2 b = 0$
+      - $h([[o.t]]) = 0$: $[[o.t ^ 3]] a + [[o.t ^ 2]] b + [[o.t]] c + d = 0$
+      - $h'([[o.t]]) = 0$: $[[3 * o.t ^ 2]] a + [[2 * o.t]] b + c = 0$
+
+      **3. Lösen:** Das lineare Gleichungssystem liefert $a \approx [[num(o.H / ((o.w ^ 3 - o.t ^ 3) - 3 * o.w * (o.w ^ 2 - o.t ^ 2) + (6 * o.w * o.t - 3 * o.t ^ 2) * (o.w - o.t)), 3)]]$.
+
+      **Mit GeoGebra:** Im CAS `h(x) := a x^3 + b x^2 + c x + d` und `Löse({h([[o.w]]) = [[o.H]], h''([[o.w]]) = 0, h([[o.t]]) = 0, h'([[o.t]]) = 0}, {a, b, c, d})`. Zur Kontrolle den Graphen zeichnen: Wendepunkt bei $x = [[o.w]]$, Tiefpunkt bei $x = [[o.t]]$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Beim Wendepunkt $h'' = [[o.H]]$ statt $h'' = 0$ setzen.
+      - Die Bedingung $h'([[o.t]]) = 0$ für den Tiefpunkt vergessen.

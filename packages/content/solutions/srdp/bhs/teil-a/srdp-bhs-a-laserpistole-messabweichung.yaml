@@ -1,0 +1,25 @@
+id: srdp-bhs-a-laserpistole-messabweichung
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Abweichung ist der Unterschied zwischen tatsächlicher und gemessener Geschwindigkeit.
+      - |-
+        $v_t - v_g = v_t - v_t \cdot \cos(\alpha) = v_t \cdot (1 - \cos(\alpha))$.
+      - |-
+        $[[o.vt]] \cdot (1 - \cos([[o.al]]°))$. Für (2): Wird $\alpha$ größer, wird $\cos(\alpha)$ kleiner – und damit $v_g$?
+    solution: |-
+      **1. Abweichung:**
+      $$v_t - v_g = [[o.vt]] \cdot (1 - \cos([[o.al]]°)) \approx [[num(o.vt * (1 - cosd(o.al)), 2)]] \text{ km/h}$$
+      (gemessen werden also nur rund $[[num(o.vt * cosd(o.al), 2)]]$ km/h).
+
+      **2. Monotonie:** Für $0° < \alpha < 90°$ ist $\cos$ streng monoton fallend und kleiner als $1$. Daher ist $v_g$ immer kleiner als $v_t$, und je größer $\alpha$, desto kleiner $\cos(\alpha)$ und desto größer der Unterschied zu $v_t$.
+
+      **Mit GeoGebra:** `[[o.vt]] (1 - cos([[o.al]]°))` – das Gradzeichen nicht vergessen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $v_g$ statt der Abweichung angeben.
+      - Im Bogenmaß rechnen.
+      - Annehmen, die Messung sei zu hoch – wegen $\cos(\alpha) < 1$ ist sie zu niedrig.

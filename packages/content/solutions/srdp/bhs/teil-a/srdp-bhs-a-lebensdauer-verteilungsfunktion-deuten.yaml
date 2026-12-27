@@ -1,0 +1,21 @@
+id: srdp-bhs-a-lebensdauer-verteilungsfunktion-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Verteilungsfunktion $F$ gibt an, mit welcher Wahrscheinlichkeit die Zufallsvariable höchstens einen bestimmten Wert annimmt.
+      - |-
+        $F(n) = P(X \le n) = \int_{-\infty}^{n} f(x) \,\mathrm{d}x$ (Fläche links von $n$). $1 - F(n)$ ist die Wahrscheinlichkeit des Gegenereignisses.
+      - |-
+        Gegenereignis von „höchstens $[[o.n]]$ Stunden“ ist „länger als $[[o.n]]$ Stunden“.
+    solution: |-
+      **1. Integral:** $F$ ist eine Stammfunktion der Dichtefunktion mit $F(-\infty) = 0$, also
+      $$\int_{-\infty}^{n} f(x) \,\mathrm{d}x = F(n) = P(X \le [[o.n]])$$
+
+      **2. Gegenwahrscheinlichkeit:** $1 - F(n) = P(X > [[o.n]])$ – das Gerät hält länger als $[[o.n]]$ Betriebsstunden.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $F'(n) = f(n)$ für eine Wahrscheinlichkeit halten.
+      - „Genau $[[o.n]]$ Stunden“ wählen – bei stetigen Verteilungen ist $P(X = n) = 0$.
