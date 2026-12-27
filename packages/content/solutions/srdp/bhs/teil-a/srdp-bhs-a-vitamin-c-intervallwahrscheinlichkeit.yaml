@@ -1,0 +1,26 @@
+id: srdp-bhs-a-vitamin-c-intervallwahrscheinlichkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Intervallwahrscheinlichkeit erhält man als Differenz zweier Werte der Verteilungsfunktion.
+      - |-
+        $P([[o.a]] \le X \le [[o.b]]) = P(X \le [[o.b]]) - P(X \le [[o.a]])$
+      - |-
+        Standardisiert: $z_1 = \frac{[[o.a]] - [[o.mu]]}{[[o.sg]]} = [[num((o.a - o.mu) / o.sg, 2)]]$, $z_2 = \frac{[[o.b]] - [[o.mu]]}{[[o.sg]]} = [[num((o.b - o.mu) / o.sg, 2)]]$.
+    solution: |-
+      **1. Modell:** $X \sim N([[o.mu]];\ [[o.sg]])$
+
+      **2. Standardisieren:**
+      $$z_1 = \frac{[[o.a]] - [[o.mu]]}{[[o.sg]]} = [[num((o.a - o.mu) / o.sg, 2)]], \qquad z_2 = \frac{[[o.b]] - [[o.mu]]}{[[o.sg]]} = [[num((o.b - o.mu) / o.sg, 2)]]$$
+
+      **3. Differenz:**
+      $$P([[o.a]] \le X \le [[o.b]]) = \Phi([[num((o.b - o.mu) / o.sg, 2)]]) - \Phi([[num((o.a - o.mu) / o.sg, 2)]]) \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[o.sg]], [[o.b]], true) - Normal([[o.mu]], [[o.sg]], [[o.a]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur $P(X \le [[o.b]])$ angeben.
+      - Die Gegenwahrscheinlichkeit (außerhalb des Intervalls) angeben.

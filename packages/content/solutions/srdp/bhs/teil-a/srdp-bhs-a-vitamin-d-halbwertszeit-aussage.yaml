@@ -1,0 +1,26 @@
+id: srdp-bhs-a-vitamin-d-halbwertszeit-aussage
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie viele Halbwertszeiten stecken in der jeweiligen Anzahl von Tagen?
+      - |-
+        Nach $n$ Halbwertszeiten ist noch $\left(\frac{1}{2}\right)^n$ vorhanden: $1 \to \frac{1}{2}$, $2 \to \frac{1}{4}$, $3 \to \frac{1}{8}$, $4 \to \frac{1}{16}$.
+      - |-
+        Teilen Sie die Tage durch $[[o.T]]$ und vergleichen Sie den Anteil mit der Aussage.
+    solution: |-
+      **1. Modell:** $N(t) = N_0 \cdot \left(\frac{1}{2}\right)^{t / [[o.T]]}$
+
+      **2. Anteile nach Vielfachen der Halbwertszeit:**
+      - $[[o.T]]$ Tage: $\frac{1}{2}$
+      - $[[2 * o.T]]$ Tage: $\frac{1}{4}$
+      - $[[3 * o.T]]$ Tage: $\frac{1}{8}$
+      - $[[4 * o.T]]$ Tage: $\frac{1}{16}$
+
+      Für die anderen Zeitangaben gilt z. B. „Drittel": $\left(\frac{1}{2}\right)^{t / [[o.T]]} = \frac{1}{3} \Rightarrow t \approx [[num(o.T * ln(3) / ln(2), 1)]]$ Tage.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Linear rechnen („doppelte Zeit $=$ doppelte Abnahme").
+      - Bei $n$ Halbwertszeiten $\frac{1}{2n}$ statt $\frac{1}{2^n}$ annehmen.

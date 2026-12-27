@@ -1,0 +1,22 @@
+id: srdp-bhs-a-verpackung-parameter-aus-verteilungsfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        An welcher Stelle hat die Verteilungsfunktion einer Normalverteilung den Wert $0{,}5$?
+      - |-
+        $F(\mu) = 0{,}5$. Außerdem gilt $F(\mu + \sigma) \approx 0{,}84$ (rund $68\,\%$ liegen in $[\mu - \sigma;\ \mu + \sigma]$).
+      - |-
+        $F([[o.x]]) \approx [[o.Fv]]$ heißt also $[[o.x]] \approx \mu + \sigma$.
+    solution: |-
+      **1. Erwartungswert:** $F([[o.mu]]) = 0{,}5 \Rightarrow \mu = [[o.mu]]$
+
+      **2. Standardabweichung:** Bei der Normalverteilung ist $F(\mu + \sigma) \approx 0{,}5 + 0{,}34 = 0{,}84$. Aus $F([[o.x]]) \approx [[o.Fv]]$ folgt
+      $$\mu + \sigma = [[o.x]] \Rightarrow \sigma = [[o.x]] - [[o.mu]] = [[num(val(o.x) - val(o.mu), 2)]]$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $[[o.Fv]]$ für $\sigma$ halten (das ist ein Wahrscheinlichkeitswert).
+      - $[[o.x]]$ als $\mu$ nehmen.
+      - $F(\mu + 2\sigma) \approx 0{,}84$ annehmen (richtig wäre $\approx 0{,}98$).

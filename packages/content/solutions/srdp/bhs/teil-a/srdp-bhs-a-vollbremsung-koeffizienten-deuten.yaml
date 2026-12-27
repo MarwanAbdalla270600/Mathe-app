@@ -1,0 +1,26 @@
+id: srdp-bhs-a-vollbremsung-koeffizienten-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Was bedeuten Steigung und Achsenabschnitt einer Zeit-Geschwindigkeit-Funktion?
+      - |-
+        Steigung $-[[o.acc]]$ $=$ Beschleunigung (Bremsverzögerung); Achsenabschnitt $[[o.v0]]$ $=$ Anfangsgeschwindigkeit.
+      - |-
+        $v(t) = 0 \Rightarrow t = \frac{[[o.v0]]}{[[o.acc]]}$ (Bremsdauer); Fläche des Dreiecks unter dem Graphen $=$ Bremsweg.
+    solution: |-
+      **1. Koeffizienten:**
+      - $-[[o.acc]]$: Steigung $=$ Beschleunigung in m/s² (negativ: Abbremsen)
+      - $[[o.v0]]$: $v(0)$ $=$ Geschwindigkeit zu Beginn der Vollbremsung in m/s
+
+      **2. Bremsdauer:** $-[[o.acc]] t + [[o.v0]] = 0 \Rightarrow t = \frac{[[o.v0]]}{[[o.acc]]} = [[num(o.v0 / val(o.acc), 2)]]$ s
+
+      **3. Bremsweg:** Dreiecksfläche unter dem Graphen:
+      $$s = \frac{[[o.v0]] \cdot [[num(o.v0 / val(o.acc), 2)]]}{2} \approx [[num(o.v0 * o.v0 / val(o.acc) / 2, 2)]] \text{ m}$$
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Die Bremsdauer mit dem Bremsweg verwechseln.
+      - Den Bremsweg ohne Faktor $\frac{1}{2}$ berechnen.
+      - $\frac{[[o.v0]]}{2}$ (mittlere Geschwindigkeit) als Bremsweg deuten.

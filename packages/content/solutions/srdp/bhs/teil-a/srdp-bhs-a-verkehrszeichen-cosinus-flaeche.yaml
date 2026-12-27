@@ -1,0 +1,23 @@
+id: srdp-bhs-a-verkehrszeichen-cosinus-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        (1): Setzen Sie $x = 0$ ein – welchen Wert hat $\cos(\pi)$? (2): Die Fläche ist das Integral von $g$ über $[0;\ [[o.n]]\pi]$.
+      - |-
+        $g(0) = [[o.a]] \cdot \cos(\pi) + [[o.d]] = -[[o.a]] + [[o.d]]$. Das Intervall umfasst ganze Perioden ($2\pi$) des Cosinus.
+      - |-
+        Über ganze Perioden ist $\int \cos(x + \pi)\,\mathrm{d}x = 0$ – es bleibt nur das Rechteck $[[o.d]] \cdot [[o.n]]\pi$.
+    solution: |-
+      **1. Startwert:** $g(0) = [[o.a]] \cdot \cos(\pi) + [[o.d]] = -[[o.a]] + [[o.d]] = [[num(val(o.d) - val(o.a), 2)]]$ (Tiefpunkt)
+
+      **2. Fläche:** $g > 0$ im ganzen Intervall (da $[[o.d]] > [[o.a]]$), also
+      $$A = \int_0^{[[o.n]]\pi} \left([[o.a]] \cos(x + \pi) + [[o.d]]\right) \mathrm{d}x = \underbrace{[[o.a]] \left[\sin(x + \pi)\right]_0^{[[o.n]]\pi}}_{= 0} + [[o.d]] \cdot [[o.n]]\pi \approx [[num(val(o.d) * o.n * pi, 2)]]$$
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.a))]] cos(x + pi) + [[dot(val(o.d))]], 0, [[o.n]] pi)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\cos(\pi) = 1$ annehmen (das liefert $[[num(val(o.d) + val(o.a), 2)]]$).
+      - Im Gradmodus integrieren.

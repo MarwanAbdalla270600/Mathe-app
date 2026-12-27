@@ -1,0 +1,24 @@
+id: srdp-bhs-a-waermepumpen-gewinnfunktion-scheitel
+subtasks:
+  a:
+    hints:
+      - |-
+        Gewinn $=$ Erlös minus Kosten. Achten Sie beim Abziehen auf die Vorzeichen.
+      - |-
+        $G(x) = [[o.m]] x - [[o.n]] x^2 - ([[o.k]] x + [[o.d]]) = -[[o.n]] x^2 + [[o.m - o.k]] x - [[o.d]]$.
+      - |-
+        Scheitel: $G'(x) = -2 \cdot [[o.n]] x + [[o.m - o.k]] = 0$.
+    solution: |-
+      **1. Gewinnfunktion:**
+      $$G(x) = E(x) - K(x) = -[[o.n]] x^2 + ([[o.m]] - [[o.k]]) x - [[o.d]] = -[[o.n]] x^2 + [[o.m - o.k]] x - [[o.d]]$$
+
+      **2. Scheitel:**
+      $$G'(x) = -[[num(2 * val(o.n), 1)]] x + [[o.m - o.k]] = 0 \Rightarrow x_S = \frac{[[o.m - o.k]]}{[[num(2 * val(o.n), 1)]]} \approx [[num((o.m - o.k) / (2 * val(o.n)), 2)]]$$
+
+      **Mit GeoGebra:** `G(x) = [[o.m]] x - [[dot(val(o.n))]] x^2 - ([[o.k]] x + [[o.d]])`, dann `Extremum(G)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten mit $+$ statt $-$ übernehmen (Klammer beim Abziehen vergessen).
+      - Den Scheitel der Erlösfunktion ($\frac{[[o.m]]}{2 \cdot [[o.n]]}$) angeben.

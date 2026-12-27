@@ -1,0 +1,23 @@
+id: srdp-bhs-a-vernetzte-bauteile-systemausfall
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens ein Bauteil fällt aus" hat viele Fälle. Welches Gegenereignis ist einfacher?
+      - |-
+        Gegenereignis: **kein** Bauteil fällt aus. Jedes Bauteil hält mit $1 - [[num(val(o.pp) / 100, 3)]] = [[num(1 - val(o.pp) / 100, 3)]]$.
+      - |-
+        $P = 1 - [[num(1 - val(o.pp) / 100, 3)]]^{[[o.n]]}$
+    solution: |-
+      **1. Gegenereignis:** Alle $[[o.n]]$ Bauteile halten: $[[num(1 - val(o.pp) / 100, 3)]]^{[[o.n]]} \approx [[num((1 - val(o.pp) / 100)^o.n, 4)]]$
+
+      **2. Systemausfall:**
+      $$P(\text{mind. 1 Ausfall}) = 1 - [[num(1 - val(o.pp) / 100, 3)]]^{[[o.n]]} \approx [[num(100 * (1 - (1 - val(o.pp) / 100)^o.n), 2)]]\,\%$$
+
+      **Mit GeoGebra:** `1 - [[dot(1 - val(o.pp) / 100)]]^[[o.n]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $[[num(val(o.pp) / 100, 3)]]^{[[o.n]]}$ rechnen – das ist „alle fallen aus".
+      - $P(X = 1)$ statt $P(X \ge 1)$ berechnen.

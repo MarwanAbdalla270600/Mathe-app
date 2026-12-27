@@ -1,0 +1,27 @@
+id: srdp-bhs-a-vitamin-c-saftmischung
+subtasks:
+  a:
+    hints:
+      - |-
+        (1): Welcher Saft liefert am meisten Vitamin C? Wie viel ist dann höchstens in $[[o.Vf]]$ ml?
+      - |-
+        Maximal mit reinem Orangensaft: $[[o.co]] \cdot \frac{[[o.Vf]]}{100}$ mg. (2): $b + o = [[o.V2]]$ und $\frac{[[o.cb]]}{100} b + \frac{[[o.co]]}{100} o = [[o.tot]]$.
+      - |-
+        $b = [[o.V2]] - o$ in die zweite Gleichung einsetzen.
+    solution: |-
+      **1. Höchster möglicher Gehalt:** Jede Mischung enthält höchstens so viel Vitamin C wie reiner Orangensaft:
+      $$[[o.co]] \cdot \frac{[[o.Vf]]}{100} = [[o.co * o.Vf / 100]] \text{ mg} < 100 \text{ mg}$$
+      Emines Behauptung stimmt.
+
+      **2. Mischung:**
+      $$b + o = [[o.V2]], \qquad [[num(o.cb / 100, 2)]] b + [[num(o.co / 100, 2)]] o = [[o.tot]]$$
+      Einsetzen von $b = [[o.V2]] - o$:
+      $$[[num(o.cb / 100, 2)]] \cdot [[o.V2]] + [[num((o.co - o.cb) / 100, 2)]] o = [[o.tot]] \Rightarrow o = [[num((100 * o.tot - o.cb * o.V2) / (o.co - o.cb), 1)]] \text{ ml}, \quad b = [[num(o.V2 - (100 * o.tot - o.cb * o.V2) / (o.co - o.cb), 1)]] \text{ ml}$$
+
+      **Mit GeoGebra:** `Löse({b + o = [[o.V2]], [[dot(o.cb / 100)]] b + [[dot(o.co / 100)]] o = [[o.tot]]}, {b, o})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Gehalt pro $100$ ml nicht auf die Flaschengröße umrechnen.
+      - Birnen- und Orangensaft vertauschen.
