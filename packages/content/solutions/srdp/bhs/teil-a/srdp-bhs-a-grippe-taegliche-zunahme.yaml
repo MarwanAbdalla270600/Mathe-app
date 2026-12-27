@@ -1,0 +1,27 @@
+id: srdp-bhs-a-grippe-taegliche-zunahme
+subtasks:
+  a:
+    hints:
+      - |-
+        Exponentielles Wachstum: Jeden Tag wird die Anzahl mit demselben Faktor $a$ multipliziert. Wie viele Tage liegen zwischen den beiden Zeitpunkten?
+      - |-
+        Zwischen dem $[[o.d0]]$. und dem $[[o.d1]]$. Februar liegen $[[o.d1 - o.d0]]$ Tage. Ansatz: $[[o.N0]] \cdot a^{[[o.d1 - o.d0]]} = [[o.N1]]$.
+      - |-
+        $a = \sqrt[\,[[o.d1 - o.d0]]\,]{\frac{[[o.N1]]}{[[o.N0]]}}$. Die prozentuelle Zunahme ist $(a - 1) \cdot 100\,\%$.
+    solution: |-
+      **1. Ansatz:** $N(t) = [[o.N0]] \cdot a^t$ mit $t$ in Tagen ab dem $[[o.d0]]$. Februar. Am $[[o.d1]]$. Februar ist $t = [[o.d1 - o.d0]]$:
+      $$[[o.N0]] \cdot a^{[[o.d1 - o.d0]]} = [[o.N1]]$$
+
+      **2. Wachstumsfaktor:**
+      $$a = \left(\frac{[[o.N1]]}{[[o.N0]]}\right)^{\frac{1}{[[o.d1 - o.d0]]}} \approx [[num((o.N1 / o.N0) ^ (1 / (o.d1 - o.d0)), 4)]]$$
+
+      **3. Prozentuelle Zunahme:** $a - 1 \approx [[num((o.N1 / o.N0) ^ (1 / (o.d1 - o.d0)) - 1, 4)]]$, also rund $[[num(((o.N1 / o.N0) ^ (1 / (o.d1 - o.d0)) - 1) * 100, 2)]]\,\%$ pro Tag.
+
+      **Mit GeoGebra:** `NLöse([[o.N0]] a^[[o.d1 - o.d0]] = [[o.N1]], a)` liefert den Faktor; Sie können aber auch direkt `([[o.N1]]/[[o.N0]])^(1/[[o.d1 - o.d0]])` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Gesamtfaktor $\frac{[[o.N1]]}{[[o.N0]]}$ für den täglichen Faktor halten.
+      - Lineare Rechnung (Gesamtzuwachs durch Anzahl der Tage) statt Wurzelziehen.
+      - Den Faktor $a$ selbst als Prozentsatz angeben ($a \cdot 100\,\%$ statt $(a - 1) \cdot 100\,\%$).

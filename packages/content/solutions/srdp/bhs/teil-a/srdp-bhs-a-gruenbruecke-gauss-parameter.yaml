@@ -1,0 +1,25 @@
+id: srdp-bhs-a-gruenbruecke-gauss-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Setzen Sie $x = 0$ in $f$ ein: Was bleibt übrig? Für $b$ verwenden Sie den zweiten gegebenen Punkt.
+      - |-
+        $f(0) = a = [[o.a]]$. Aus $[[o.a]] \cdot e^{-b \cdot [[o.x1]]^2} = [[o.h]]$ folgt $b$ durch Logarithmieren. Die größte Steigung liegt an einer Wendestelle.
+      - |-
+        $b = \frac{\ln([[o.a]] / [[o.h]])}{[[o.x1]]^2}$. Wendestellen: $f''(x) = 0$ ergibt $x = \pm\frac{1}{\sqrt{2b}}$; positiv steigt der Graph links vom Hochpunkt.
+    solution: |-
+      **1. Parameter $a$:** $f(0) = a \cdot e^0 = a$, also $a = [[o.a]]$.
+
+      **2. Parameter $b$:**
+      $$[[o.a]] \cdot e^{-b \cdot [[o.x1]]^2} = [[o.h]] \ \Rightarrow\ b = \frac{\ln\left(\frac{[[o.a]]}{[[o.h]]}\right)}{[[o.x1]]^2} \approx [[num(ln(o.a / o.h) / o.x1 ^ 2, 5)]]$$
+
+      **3. Stelle der größten Steigung:** Die Steigung ist an einer Wendestelle extremal. Aus $f''(x) = 0$ folgt $x = \pm\frac{1}{\sqrt{2b}} \approx \pm [[num(1 / sqrt(2 * ln(o.a / o.h) / o.x1 ^ 2), 2)]]$. Links vom Hochpunkt steigt der Graph, rechts fällt er – die größte (positive) Steigung liegt also bei $x \approx -[[num(1 / sqrt(2 * ln(o.a / o.h) / o.x1 ^ 2), 2)]]$.
+
+      **Mit GeoGebra:** Mit dem berechneten $b$ die Funktion `f(x) = [[o.a]] exp(-[[dot(ln(o.a / o.h) / o.x1 ^ 2)]] x^2)` eingeben und `Wendepunkt(f)` ausführen. Den Punkt mit der negativen $x$-Koordinate wählen, weil die Steigung dort positiv ist.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C
+
+      **Typische Fehler:**
+      - Die Höhe $[[o.h]]$ an der Stelle $x = [[o.x1]]$ als Parameter $a$ wählen.
+      - Den Wendepunkt mit positiver $x$-Koordinate nehmen: Dort ist die Steigung am stärksten negativ.

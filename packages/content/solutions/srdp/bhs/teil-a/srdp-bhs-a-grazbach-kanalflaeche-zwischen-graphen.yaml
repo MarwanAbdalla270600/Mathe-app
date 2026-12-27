@@ -1,0 +1,27 @@
+id: srdp-bhs-a-grazbach-kanalflaeche-zwischen-graphen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Fläche zwischen zwei Graphen erhält man als Integral der Differenz „obere minus untere Begrenzung“.
+      - |-
+        Weil $f(x) - g(x)$ bereits gegeben ist, brauchen Sie $f$ und $g$ einzeln gar nicht: Integrieren Sie $[[o.n0]] [[o.sg]] [[num(val(o.m), 3)]] \cdot x$ von $[[o.x1]]$ bis $[[o.x2]]$.
+      - |-
+        Eine Stammfunktion ist $[[o.n0]] x [[o.sg]] [[num(val(o.m) / 2, 4)]] \cdot x^2$. Setzen Sie die Grenzen ein und bilden Sie die Differenz.
+    solution: |-
+      **1. Ansatz:** $f$ ist die obere, $g$ die untere Begrenzung, daher
+      $$A = \int_{[[o.x1]]}^{[[o.x2]]} (f(x) - g(x)) \,\mathrm{d}x = \int_{[[o.x1]]}^{[[o.x2]]} \left([[o.n0]] [[o.sg]] [[num(val(o.m), 3)]] \cdot x\right) \mathrm{d}x$$
+
+      **2. Stammfunktion:** $F(x) = [[o.n0]] x [[o.sg]] [[num(val(o.m) / 2, 4)]] \cdot x^2$
+
+      **3. Grenzen einsetzen:**
+      $$A = [[o.n0]] \cdot ([[o.x2]] - ([[o.x1]])) [[o.sg]] [[num(val(o.m) / 2, 4)]] \cdot ([[o.x2]]^2 - ([[o.x1]])^2) \approx [[num(o.n0 * (o.x2 - o.x1) + (o.sg == "+" ? 1 : -1) * val(o.m) / 2 * (o.x2 ^ 2 - o.x1 ^ 2), 0)]] \text{ m}^2$$
+
+      **Mit GeoGebra:** `Integral([[o.n0]] [[o.sg]] [[dot(val(o.m))]] x, [[o.x1]], [[o.x2]])` berechnen. Vorher kurz prüfen, dass die Breite im ganzen Intervall positiv ist.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Reihenfolge vertauschen ($g - f$ ergibt einen negativen Wert).
+      - Die Integrale von $f$ und $g$ addieren statt subtrahieren.
+      - Bei der negativen unteren Grenze Vorzeichenfehler machen: $([[o.x1]])^2$ ist positiv.

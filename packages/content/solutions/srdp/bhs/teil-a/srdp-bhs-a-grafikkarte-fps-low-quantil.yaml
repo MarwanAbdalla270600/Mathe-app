@@ -1,0 +1,25 @@
+id: srdp-bhs-a-grafikkarte-fps-low-quantil
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei der Dichtefunktion der Normalverteilung liegt der Hochpunkt bei $\mu$ und die Wendepunkte bei $\mu \pm \sigma$.
+      - |-
+        $\sigma = [[o.mu]] - [[o.w]]$. Gesucht ist dann $x$ mit $P(X < x) = [[num(val(o.pp) / 100, 3)]]$.
+      - |-
+        Mit $\sigma = [[o.mu - o.w]]$: $x = [[o.mu]] - z \cdot [[o.mu - o.w]]$, wobei $z \approx [[num(val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263), 4)]]$ das zugehörige Quantil der Standardnormalverteilung ist.
+    solution: |-
+      **1. Standardabweichung:** Der Abstand zwischen Hochpunkt und Wendepunkt ist $\sigma$:
+      $$\sigma = [[o.mu]] - [[o.w]] = [[o.mu - o.w]] \text{ FPS}$$
+
+      **2. Quantil:** Gesucht ist $x$ mit $P(X < x) = [[num(val(o.pp) / 100, 3)]]$ für $X \sim N([[o.mu]];\ [[o.mu - o.w]])$. Mit dem Quantil $z \approx -[[num(val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263), 4)]]$ der Standardnormalverteilung gilt
+      $$x = [[o.mu]] - [[num(val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263), 4)]] \cdot [[o.mu - o.w]] \approx [[num(o.mu - (val(o.pp) == 0.5 ? 2.5758 : (val(o.pp) == 0.1 ? 3.0902 : 2.3263)) * (o.mu - o.w), 1)]] \text{ FPS}$$
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.mu - o.w]], [[dot(val(o.pp) / 100)]])` liefert direkt das Quantil. Achten Sie darauf, die Prozentangabe als Wahrscheinlichkeit einzugeben.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\sigma$ mit dem doppelten Abstand oder mit der Lage des Wendepunkts verwechseln.
+      - $[[o.pp]]\,\%$ als $[[o.pp]]$ statt als $[[num(val(o.pp) / 100, 3)]]$ eingeben.
+      - Das Quantil rechts statt links vom Mittelwert suchen.

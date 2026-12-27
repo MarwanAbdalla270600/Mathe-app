@@ -1,0 +1,26 @@
+id: srdp-bhs-a-golfball-hoechster-punkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Im höchsten Punkt der Flugbahn ist die Tangente waagrecht. Welche Bedingung für die Ableitung folgt daraus?
+      - |-
+        Bilden Sie $h'(x)$ und lösen Sie $h'(x) = 0$ für $x \ge 0$. Setzen Sie die Lösung anschließend in $h$ ein.
+      - |-
+        $h'(x) = -\frac{3}{[[o.k]]} \cdot x^2 + \frac{1}{[[o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)]]} = 0$
+    solution: |-
+      **1. Ableitung:** Mit $[[o.st]] = \frac{1}{[[o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)]]} \cdot x$ gilt
+      $$h'(x) = -\frac{3}{[[o.k]]} \cdot x^2 + \frac{1}{[[o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)]]}$$
+
+      **2. Nullstelle der Ableitung:**
+      $$x^2 = \frac{[[o.k]]}{3 \cdot [[o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)]]} \quad\Rightarrow\quad x = [[num(sqrt(o.k / (3 * (o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)))), 1)]] \ (x \ge 0)$$
+
+      **3. Höhe:** $h([[num(sqrt(o.k / (3 * (o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)))), 1)]]) \approx [[num(2 / 3 * sqrt(o.k / (3 * (o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)))) / (o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)), 1)]]$ m. Weil $h'$ dort von $+$ nach $-$ wechselt, ist es ein Hochpunkt.
+
+      **Mit GeoGebra:** `h(x) = -1/[[o.k]] x^3 + x/[[o.st == "\frac{x}{6}" ? 6 : (o.st == "\frac{x}{4}" ? 4 : 5)]]` eingeben und `Extremum(h, 0, 300)` ausführen – der angezeigte Punkt ist $H$. Kontrollieren Sie am Graphen, dass es wirklich der höchste Punkt ist.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Nullstelle von $h$ statt der von $h'$ berechnen (das ist der Aufprallpunkt, nicht der höchste Punkt).
+      - Nur die $x$-Koordinate bestimmen und die Höhe vergessen.
