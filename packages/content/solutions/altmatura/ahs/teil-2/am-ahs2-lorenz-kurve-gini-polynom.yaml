@@ -1,0 +1,68 @@
+id: am-ahs2-lorenz-kurve-gini-polynom
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f([[o.x0]])$ ist der Anteil der **ärmsten** [[o.x0]] % am Einkommen.
+      - |-
+        Die reichsten [[o.q]] % bekommen den Rest.
+      - |-
+        $100 - f([[o.x0]])$.
+    solution: |-
+      **1. Ärmste [[o.x0]] %:** $f([[o.x0]])$.
+
+      **2. Reichste [[o.q]] %:** $100 - f([[o.x0]]) \approx [[o.sh]]\,\%$.
+
+      **Mit GeoGebra:** $f$ eingeben (Zehnerpotenzen als `*10^(-7)` usw.) und `100 - f([[o.x0]])` berechnen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $f([[o.q]])$ berechnen (Anteil der ärmsten [[o.q]] %).
+  a2:
+    hints:
+      - |-
+        Linkskrümmung ⇔ $f'' > 0$.
+      - |-
+        $f''(x) = 12 \cdot [[o.al]] x^2 + 2 \cdot [[o.be]]$.
+      - |-
+        Beide Summanden sind nicht negativ, der zweite sogar positiv.
+    solution: |-
+      **Zweite Ableitung:** $f''(x) = [[o.al12]] x^2 + [[o.be2]]$ – Summe aus nichtnegativem und positivem Term ⇒ $f''(x) > 0$ ⇒ linksgekrümmt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit $f' > 0$ (Monotonie) statt mit $f''$ argumentieren.
+  b1:
+    hints:
+      - |-
+        Fläche unter $g$ in $[0; 100]$: $\frac{100 \cdot 100}{2} = 5000$.
+      - |-
+        Fläche zwischen $g$ und $f$: $5000 - \int_0^{100} f(x)\,\mathrm{d}x$.
+      - |-
+        Gini = (Fläche zwischen) : 5000.
+    solution: |-
+      **1. Integral:** $\int_0^{100} f(x)\,\mathrm{d}x = [[o.I]]$.
+
+      **2. Gini-Koeffizient:**
+
+      $$\frac{5000 - [[o.I]]}{5000} \approx [[o.G]]$$
+
+      **Mit GeoGebra:** `(5000 - Integral(f, 0, 100)) / 5000`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch 10000 (ganzes Quadrat) teilen.
+  b2:
+    hints:
+      - |-
+        Gleiche Einkommen ⇒ die unteren $x$ % haben genau $x$ % des Einkommens.
+      - |-
+        Dann gilt $f(x) = x$, die Lorenz-Kurve ist die Gerade $g$.
+      - |-
+        Wie groß ist die Fläche zwischen $g$ und $g$?
+    solution: |-
+      **Begründung:** Die Lorenz-Kurve fällt mit $g$ zusammen ⇒ Fläche dazwischen ist 0 ⇒ Gini-Koeffizient 0.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** 1 angeben (das wäre maximale Ungleichheit).

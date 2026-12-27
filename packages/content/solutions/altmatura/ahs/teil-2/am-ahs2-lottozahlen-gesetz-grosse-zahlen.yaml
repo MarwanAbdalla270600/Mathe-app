@@ -1,0 +1,68 @@
+id: am-ahs2-lottozahlen-gesetz-grosse-zahlen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jede Ziehung ist unabhängig von früheren Ziehungen.
+      - |-
+        Bei der ersten Kugel sind alle [[o.N]] Zahlen gleich wahrscheinlich.
+      - |-
+        Prüfen Sie jede Aussage: Welche Wahrscheinlichkeit gilt für die 2. Kugel ohne Bedingung?
+    solution: |-
+      **1. Erste Kugel:** Laplace mit [[o.N]] Möglichkeiten ⇒ $\frac{1}{[[o.N]]}$ ✓.
+
+      **2. Zweite Kugel:** Ohne Bedingung ist jede Zahl ebenfalls mit $\frac{1}{[[o.N]]}$ an 2. Stelle (nicht $\frac{1}{[[o.N - 1]]}$ – das wäre die bedingte Wahrscheinlichkeit).
+
+      **3. Unabhängigkeit:** Eine eben gezogene Zahl hat bei der nächsten Ziehung wieder $\frac{[[o.k]]}{[[o.N]]}$; jede Kombination ist gleich wahrscheinlich.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „Gezogene Zahlen kommen seltener“ (Spielerfehlschluss).
+  b1:
+    hints:
+      - |-
+        Relative Häufigkeit im Jahr: $\frac{[[o.h]]}{104}$; insgesamt: $\frac{[[o.Ht]]}{[[o.nt]]}$.
+      - |-
+        Vergleichen Sie beide mit $\frac{[[o.k]]}{[[o.N]]} \approx [[o.p]]$.
+      - |-
+        Gesetz der großen Zahlen: Bei vielen Ziehungen liegt die relative Häufigkeit näher an der Wahrscheinlichkeit.
+    solution: |-
+      **1. Ein Jahr (104 Ziehungen):** $\frac{[[o.h]]}{104}$ – kleine Stichprobe, größere Schwankung.
+
+      **2. Insgesamt ([[o.nt]] Ziehungen):** $\frac{[[o.Ht]]}{[[o.nt]]}$ – liegt nahe bei $[[o.p]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Aus der Jahreshäufigkeit auf eine „heiße“ oder „kalte“ Zahl schließen.
+  c1:
+    hints:
+      - |-
+        $X$ = Häufigkeit einer Zahl bei [[o.nt]] Ziehungen, $p = \frac{[[o.k]]}{[[o.N]]}$.
+      - |-
+        $\mu = n p$, $\sigma = \sqrt{n p (1-p)}$.
+      - |-
+        Grenzen: $\mu - 2\sigma$ und $\mu + 2\sigma$.
+    solution: |-
+      **1. Kennzahlen:** $\mu \approx [[o.mu]]$, $\sigma \approx [[o.sg]]$.
+
+      **2. Grenzen:** $\mu \pm 2\sigma$ ⇒ $[[o.lo]]$ und $[[o.hi]]$.
+
+      **3. Deutung:** Häufigkeiten unter $[[o.lo]]$ oder über $[[o.hi]]$ weichen um mehr als $2\sigma$ ab.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\sigma = n p (1-p)$ ohne Wurzel.
+  c2:
+    hints:
+      - |-
+        Voraussetzungen der Binomialverteilung: feste Anzahl $n$, zwei Ausgänge, konstantes $p$, Unabhängigkeit.
+      - |-
+        Pro Ziehung: Zahl wird gezogen oder nicht.
+      - |-
+        Ziehungen verschiedener Wochen beeinflussen einander nicht.
+    solution: |-
+      **Begründung:** Es wird gezählt, wie oft eine Zahl in $n$ unabhängigen Ziehungen vorkommt; jede Ziehung hat nur die Ausgänge „gezogen / nicht gezogen“ mit gleichbleibender Wahrscheinlichkeit $\frac{[[o.k]]}{[[o.N]]}$ ⇒ Bernoulli-Kette.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit dem Ziehen ohne Zurücklegen **innerhalb** einer Ziehung argumentieren – das betrifft nicht die Anzahl über viele Ziehungen.

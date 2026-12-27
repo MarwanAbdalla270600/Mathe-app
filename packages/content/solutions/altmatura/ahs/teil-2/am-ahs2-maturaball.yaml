@@ -1,0 +1,48 @@
+id: am-ahs2-maturaball
+subtasks:
+  b1:
+    hints:
+      - |-
+        Unabhängige Spiele mit gleicher Gewinnwahrscheinlichkeit ⇒ Binomialverteilung.
+      - |-
+        $P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} p^{[[o.k]]} (1-p)^{[[o.nk]]}$.
+      - |-
+        $p = [[o.p]]$, $1 - p = [[o.q]]$.
+    solution: |-
+      **Binomialverteilung:**
+
+      $$P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} \cdot [[o.p]]^{[[o.k]]} \cdot [[o.q]]^{[[o.nk]]} \approx [[o.Pv]]$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.p))]], [[o.k]], false)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten vergessen (nur ein Pfad).
+  c1:
+    hints:
+      - |-
+        Jeder Summand ist ein Pfad im Baumdiagramm (zwei Züge ohne Zurücklegen).
+      - |-
+        $\frac{[[o.M]]}{[[o.N]]} \cdot \frac{[[o.NM]]}{[[o.N1]]}$: zuerst markiert, dann nicht markiert.
+      - |-
+        Zweiter Summand: zuerst nicht markiert, dann markiert.
+    solution: |-
+      **Pfade:** „markiert – nicht markiert“ + „nicht markiert – markiert“ ⇒ genau eine markierte Ente ⇒ $X = 1$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $X \geq 1$ wählen (dann fehlte der Pfad „markiert – markiert“).
+  c2:
+    hints:
+      - |-
+        Binomialverteilung verlangt gleichbleibende Wahrscheinlichkeit und Unabhängigkeit.
+      - |-
+        Ändert sich die Wahrscheinlichkeit, eine markierte Ente zu ziehen, nach dem ersten Zug?
+      - |-
+        Ohne Zurücklegen: $\frac{[[o.M]]}{[[o.N]]}$ beim ersten, $\frac{[[o.M - 1]]}{[[o.N1]]}$ oder $\frac{[[o.M]]}{[[o.N1]]}$ beim zweiten Zug.
+    solution: |-
+      **Begründung:** Ohne Zurücklegen ändert sich die Wahrscheinlichkeit für „markiert“ beim zweiten Zug (abhängig vom ersten) ⇒ keine Bernoulli-Kette ⇒ nicht binomialverteilt (sondern hypergeometrisch).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit „mehr als zwei Ergebnissen“ argumentieren – es geht nur um markiert/nicht markiert.
