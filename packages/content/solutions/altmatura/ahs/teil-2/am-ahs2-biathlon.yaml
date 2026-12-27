@@ -1,0 +1,74 @@
+id: am-ahs2-biathlon
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Gesamtzeit setzt sich aus Teilzeiten zusammen: drei Runden, zwei Schießen, Strafrunden.
+      - |-
+        Für jede Teilstrecke gilt: Zeit $=$ Weg $:$ Geschwindigkeit. Jede Runde hat ihre eigene Geschwindigkeit.
+      - |-
+        [[o.f]] Fehler bedeuten $[[o.f]] \cdot 150 = [[150 * o.f]]$ m Strafrunde, gelaufen mit $v_S$.
+    solution: |-
+      **1. Laufzeit der Runden:** Jede Runde ist [[o.LT]] m lang; Runde $i$ dauert (Rundenlänge)$/v_i$ – drei getrennte Brüche.
+
+      **2. Schießen:** zweimal je $t^*$ ⇒ $2t^*$.
+
+      **3. Strafrunden:** $[[o.f]]$ Fehler ⇒ $[[150 * o.f]]$ m mit $v_S$ ⇒ $\frac{[[150 * o.f]]}{v_S}$.
+
+      **4. Summe** aller Teilzeiten.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Geschwindigkeiten mitteln (eine Durchschnittsgeschwindigkeit darf man nicht als arithmetisches Mittel der $v_i$ bilden); nur einmal $t^*$ zählen; Weg mal Geschwindigkeit rechnen.
+  b1:
+    hints:
+      - |-
+        $\int_0^T v(t)\,\mathrm{d}t$ ist der in der Zeit $[0; T]$ zurückgelegte Weg.
+      - |-
+        Weg geteilt durch Zeit ist welche Größe?
+      - |-
+        Der Faktor $\frac{1}{T}$ macht aus dem Integral einen Mittelwert.
+    solution: |-
+      **1. Integral der Geschwindigkeit:** $\int_0^T v(t)\,\mathrm{d}t$ = zurückgelegter Weg (in m) im Intervall $[0; T]$.
+
+      **2. Division durch $T$:** Weg $:$ Zeit = mittlere Geschwindigkeit (in m/s).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Ausdruck als Weg (ohne $\frac{1}{T}$) oder als mittlere Beschleunigung deuten.
+  b2:
+    hints:
+      - |-
+        $v'(t) = 0$ und $v''(t) < 0$ – das ist die hinreichende Bedingung für welche Art von Extremstelle?
+      - |-
+        Der Differenzenquotient einer Funktion ist ihre mittlere Änderungsrate.
+      - |-
+        Die Änderungsrate der Geschwindigkeit ist die Beschleunigung.
+    solution: |-
+      **1. Lücke (1):** $v' = 0$ und $v'' < 0$ (rechtsgekrümmt) ⇒ lokale Maximumstellen von $v$.
+
+      **2. Lücke (2):** $\frac{v(t_2) - v(t_1)}{t_2 - t_1}$ ist die mittlere Änderungsrate der Geschwindigkeit, also die durchschnittliche Beschleunigung in $[t_1; t_2]$.
+
+      **Ergebnis:** (1) [[o.b2g1a]], (2) [[o.b2g2a]]
+
+      **Typische Fehler:** $v'' < 0$ mit Minimum verwechseln; den Differenzenquotienten als mittlere Geschwindigkeit deuten.
+  c1:
+    hints:
+      - |-
+        Welche Trefferzahlen $k \in \{0, 1, \dots, 5\}$ erfüllen $[[o.ev]]$?
+      - |-
+        Binomialverteilung: $P(X = k) = \binom{5}{k} p^k (1-p)^{5-k}$.
+      - |-
+        Addieren Sie die Einzelwahrscheinlichkeiten der passenden $k$; $\binom{5}{1} = 5$, $\binom{5}{2} = 10$.
+    solution: |-
+      **1. Passende Werte bestimmen:** Für $[[o.ev]]$ alle $k$ aus $\{0, \dots, 5\}$ auflisten, die die Bedingung erfüllen.
+
+      **2. Einzelwahrscheinlichkeiten:** $P(X = k) = \binom{5}{k} p^k (1-p)^{5-k}$ mit $\binom{5}{0} = \binom{5}{5} = 1$, $\binom{5}{1} = \binom{5}{4} = 5$, $\binom{5}{2} = \binom{5}{3} = 10$.
+
+      **3. Summieren:**
+
+      $$[[o.ev]] = [[o.c1A]]$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Grenzen falsch (z. B. bei „$\leq$“ den Randwert vergessen); Binomialkoeffizienten weglassen; $p$ und $1-p$ vertauschen.

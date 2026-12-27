@@ -1,0 +1,83 @@
+id: am-ahs2-blobbing
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Tiefenwinkel wird von der Waagrechten nach unten gemessen.
+      - |-
+        Gegenkathete: Höhenunterschied $[[o.Jy]] - [[o.By]]$; Ankathete: waagrechter Abstand $[[o.Bx]] - 0{,}5$.
+      - |-
+        $\alpha = \arctan\left(\frac{[[o.Jy]] - [[o.By]]}{[[o.Bx]] - 0{,}5}\right)$.
+    solution: |-
+      **1. Rechtwinkeliges Dreieck:** waagrechte Kathete $[[o.Bx]] - 0{,}5$ m, senkrechte Kathete $[[o.Jy]] - [[o.By]]$ m.
+
+      **2. Tangens:**
+
+      $$\tan(\alpha) = \frac{[[o.Jy]] - [[o.By]]}{[[o.Bx]] - 0{,}5} \quad\Rightarrow\quad \alpha = \arctan(\dots)$$
+
+      **Mit GeoGebra:** `atand(([[dot(val(o.Jy))]] - [[dot(val(o.By))]]) / ([[dot(val(o.Bx))]] - 0.5))` liefert den Winkel in Grad.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Katheten vertauschen (liefert den Komplementärwinkel); $0{,}5$ beim waagrechten Abstand vergessen.
+  a2:
+    hints:
+      - |-
+        Drei Unbekannte ⇒ drei Bedingungen.
+      - |-
+        Startpunkt $B$; Hochpunkt mit Höhe $[[o.p]]\,\%$ von $[[o.Jy]]$ m bei $x = [[o.xs]]$.
+      - |-
+        Hochpunkt bedeutet zusätzlich: $h'([[o.xs]]) = 0$.
+    solution: |-
+      **1. Startpunkt:** $h([[o.Bx]]) = [[o.By]]$.
+
+      **2. Höhe des Hochpunkts:** $[[o.p]]\,\%$ von $[[o.Jy]]$ m $= [[o.H]]$ m ⇒ $h([[o.xs]]) = [[o.H]]$.
+
+      **3. Waagrechte Tangente im Hochpunkt:** $h'([[o.xs]]) = 0$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $h'$ an der Startstelle null setzen; den Hochpunkt auf Höhe 0 legen.
+  a3:
+    hints:
+      - |-
+        Wasseroberfläche: $h(x) = 0$.
+      - |-
+        Die quadratische Gleichung hat zwei Lösungen.
+      - |-
+        Relevant ist die Lösung rechts vom Hochpunkt $x = [[o.xs]]$.
+    solution: |-
+      **1. Gleichung:** $[[o.hx]] = 0$.
+
+      **2. Lösen** (große Lösungsformel oder Technologie): zwei Nullstellen, symmetrisch zu $x = [[o.xs]]$.
+
+      **3. Auswahl:** Der Blobber fliegt vom Startpunkt nach rechts, also zählt die größere Nullstelle.
+
+      **Mit GeoGebra:** die Funktion $h$ eingeben (Dezimalpunkt statt Komma) und `Nullstelle(h)` verwenden; die rechte Nullstelle ablesen.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** Die linke Nullstelle nehmen (die liegt vor dem Startpunkt); die Scheitelstelle angeben.
+  b1:
+    hints:
+      - |-
+        Wie viele Blobber erreichten mehr als 4,5 m? $20 - [[o.k1]] - [[o.k2]]$.
+      - |-
+        Median bei 20 Werten: Mittelwert aus dem 10. und 11. Wert der geordneten Liste.
+      - |-
+        Spannweite = Maximum − Minimum. Über Modus und arithmetisches Mittel lässt sich ohne Einzelwerte nichts sicher sagen.
+    solution: |-
+      **1. Mehr als 4,5 m:** $20 - [[o.k1]] - [[o.k2]] = [[o.r]]$ Blobber ⇒ relative Häufigkeit $\frac{[[o.r]]}{20}$.
+
+      **2. Median:** $[[o.k1 + o.k2]] \geq 11$ Werte sind höchstens 4,5 m ⇒ der 10. und 11. Wert sind $\leq 4{,}5$ m ⇒ Median höchstens 4,5 m.
+
+      **3. Spannweite:** [[o.mx]] m − [[o.mn]] m, also [[o.sp]] m.
+
+      **4. Nicht sicher:** Aussagen über Modus, Mittelwert oder genaue Quartile lassen sich aus den Angaben nicht ableiten.
+
+      **Ergebnis:** Zwei zutreffende Aussagen sind z. B.:
+      - [[o.b1R1]]
+      - [[o.b1R2]]
+      - [[o.b1R3]]
+
+      **Typische Fehler:** Absolute statt relative Häufigkeit; Median als Mitte zwischen Minimum und Maximum.

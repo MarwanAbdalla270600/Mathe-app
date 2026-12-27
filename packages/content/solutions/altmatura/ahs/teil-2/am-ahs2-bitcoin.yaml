@@ -1,0 +1,90 @@
+id: am-ahs2-bitcoin
+subtasks:
+  b1:
+    hints:
+      - |-
+        Relative Änderung $= \frac{f([[o.t2]]) - f([[o.t1]])}{f([[o.t1]])}$.
+      - |-
+        $t = [[o.t1]]$ bedeutet Anfang $[[2009 + o.t1]]$, $t = [[o.t2]]$ Anfang $[[2009 + o.t2]]$.
+      - |-
+        Die relative Änderung ist ein Prozentsatz, keine Menge.
+    solution: |-
+      **1. Funktionswerte** mit Technologie: $f([[o.t1]])$ und $f([[o.t2]])$.
+
+      **2. Relative Änderung:**
+
+      $$\frac{f([[o.t2]]) - f([[o.t1]])}{f([[o.t1]])} = \frac{f([[o.t2]])}{f([[o.t1]])} - 1 \approx [[o.rl]]$$
+
+      **3. Deutung:** Die umlaufende Menge nimmt in diesem Jahr um rund $[[o.rl]] \cdot 100\,\%$ zu.
+
+      **Mit GeoGebra:** `f(t) = 21*10^6 - 21*10^6 exp(-[[dot(val(o.k))]] t)`, dann `f([[o.t2]]) / f([[o.t1]]) - 1`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die absolute Änderung in Millionen angeben; als Anteil an allen Bitcoins deuten.
+  b2:
+    hints:
+      - |-
+        Insgesamt gibt es höchstens $21 \cdot 10^6$ Bitcoins; noch nicht in Umlauf: $21 \cdot 10^6 - f(t)$.
+      - |-
+        $21 \cdot 10^6 - f(t) = 21 \cdot 10^6 \cdot e^{-[[o.k]] t}$. Setzen Sie das gleich $[[o.M]]$.
+      - |-
+        Durch $21 \cdot 10^6$ dividieren, logarithmieren.
+    solution: |-
+      **1. Restmenge:** $21 \cdot 10^6 - f(t) = 21 \cdot 10^6 \cdot e^{-[[o.k]] t}$.
+
+      **2. Gleichung:**
+
+      $$21 \cdot 10^6 \cdot e^{-[[o.k]] t} = [[o.M]] \quad\Rightarrow\quad e^{-[[o.k]] t} = \frac{[[o.Mm]]}{21}$$
+
+      **3. Logarithmieren:**
+
+      $$t = \frac{\ln\left(\frac{21}{[[o.Mm]]}\right)}{[[o.k]]} \approx [[o.tv]]$$
+
+      **Mit GeoGebra:** `Löse(21*10^6 - f(t) = [[dot(val(o.Mm))]]*10^6, t)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $f(t) = [[o.M]]$ lösen (das ist die umlaufende Menge, nicht die Restmenge); Vorzeichen beim Logarithmieren.
+  c1:
+    hints:
+      - |-
+        Relativer Anteil in der Stichprobe: $h = \frac{[[o.x]]}{[[o.n]]}$.
+      - |-
+        95-%-Intervall: $h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        Berechnen Sie zuerst die Standardabweichung $\sqrt{\frac{h(1-h)}{[[o.n]]}}$.
+    solution: |-
+      **1. Punktschätzer:** $h = \frac{[[o.x]]}{[[o.n]]} \approx [[o.h]]$.
+
+      **2. Intervall:**
+
+      $$h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{[[o.n]]}}$$
+
+      **Mit GeoGebra:** Formel direkt eingeben: `h = [[o.x]]/[[o.n]]`, `h - 1.96 sqrt(h (1-h)/[[o.n]])` und `h + 1.96 sqrt(h (1-h)/[[o.n]])`. Im Wahrscheinlichkeitsrechner (Statistik → „Z-Schätzung eines Anteils“) erhalten Sie dasselbe Intervall.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $z = 1{,}645$ (das wäre 90 %) verwenden; die Wurzel über $\frac{h(1-h)}{n}$ vergessen.
+  c2:
+    hints:
+      - |-
+        Der weltweite Anteil $[[o.wd]]$ soll gerade noch am Rand des Intervalls liegen.
+      - |-
+        $z = \frac{|[[o.wd]] - h|}{\sqrt{h(1-h)/[[o.n]]}}$.
+      - |-
+        Konfidenzniveau: $\gamma = 2\Phi(z) - 1$.
+    solution: |-
+      **1. Halbe Intervallbreite** muss mindestens $|[[o.wd]] - h|$ sein.
+
+      **2. $z$-Wert:**
+
+      $$z = \frac{|[[o.wd]] - [[o.h]]|}{\sqrt{\frac{[[o.h]] \cdot (1 - [[o.h]])}{[[o.n]]}}} \approx [[o.z]]$$
+
+      **3. Konfidenzniveau:** $\gamma = 2\Phi([[o.z]]) - 1 \approx [[o.gam]]$.
+
+      **Mit GeoGebra:** `2 Normal(0, 1, [[dot(val(o.z))]], true) - 1`. Verständnis: Je höher das Konfidenzniveau, desto breiter das Intervall – gesucht ist das kleinste Niveau, bei dem $[[o.wd]]$ gerade enthalten ist.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $\Phi(z)$ statt $2\Phi(z) - 1$ angeben.
