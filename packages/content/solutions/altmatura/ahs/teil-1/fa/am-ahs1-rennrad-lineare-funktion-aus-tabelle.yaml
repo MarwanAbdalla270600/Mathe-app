@@ -1,0 +1,24 @@
+id: am-ahs1-rennrad-lineare-funktion-aus-tabelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Steigung $k$ ist die Änderung der Geschwindigkeit pro zusätzlicher Kurbelumdrehung pro Minute.
+      - |-
+        $k = \frac{[[o.v2]] - [[o.v1]]}{[[o.x2]] - [[o.x1]]}$. Danach bestimmen Sie $d$ durch Einsetzen eines Tabellenpunkts in $v(x) = k \cdot x + d$.
+      - |-
+        $[[o.v1]] = [[o.k]] \cdot [[o.x1]] + d$
+    solution: |-
+      **1. Steigung:**
+
+      $$k = \frac{[[o.v2]] - [[o.v1]]}{[[o.x2]] - [[o.x1]]} = \frac{[[num(val(o.v2) - val(o.v1))]]}{[[o.x2 - o.x1]]} = [[o.k]]$$
+
+      **2. Achsenabschnitt:** Punkt $([[o.x1]] \mid [[o.v1]])$ einsetzen:
+
+      $$[[o.v1]] = [[o.k]] \cdot [[o.x1]] + d \quad\Rightarrow\quad d = [[o.v1]] - [[num(val(o.k)*o.x1)]] = [[o.d]]$$
+
+      **3. Kontrolle:** $v([[o.x2]]) = [[o.k]] \cdot [[o.x2]] + ([[o.d]]) = [[o.v2]]$ ✓
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: $d$ vergessen ($v(x) = [[o.k]] \cdot x$), die Geschwindigkeit $[[o.v1]]$ als $d$ nehmen, oder den Kehrwert $\frac{[[o.x2 - o.x1]]}{[[num(val(o.v2) - val(o.v1))]]}$ als Steigung.

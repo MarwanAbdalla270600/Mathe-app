@@ -1,0 +1,26 @@
+id: am-ahs1-sauerstoff-exponentialfunktion-halbierung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ansatz: $S(T) = [[o.s0]] \cdot b^T$. Bestimmen Sie $b$ mit dem zweiten Tabellenwert.
+      - |-
+        $b^{[[o.t1]]} = \frac{[[o.s1]]}{[[o.s0]]}$. Für die Halbierung gilt $b^{T_1} = 0{,}5$.
+      - |-
+        Logarithmieren: $T_1 \cdot \ln(b) = \ln(0{,}5)$ und $[[o.t1]] \cdot \ln(b) = \ln\left(\frac{[[o.s1]]}{[[o.s0]]}\right)$. Dividieren Sie die beiden Gleichungen.
+    solution: |-
+      **1. Ansatz:** $S(T) = S(0) \cdot b^T = [[o.s0]] \cdot b^T$.
+
+      **2. Basis bestimmen:**
+
+      $$[[o.s0]] \cdot b^{[[o.t1]]} = [[o.s1]] \quad\Rightarrow\quad b = \left(\frac{[[o.s1]]}{[[o.s0]]}\right)^{\frac{1}{[[o.t1]]}} \approx [[num((val(o.s1)/val(o.s0))^(1/o.t1), 4)]]$$
+
+      **3. Halbierung:**
+
+      $$b^{T_1} = 0{,}5 \quad\Rightarrow\quad T_1 = \frac{\ln(0{,}5)}{\ln(b)} = [[o.t1]] \cdot \frac{\ln(0{,}5)}{\ln\left(\frac{[[o.s1]]}{[[o.s0]]}\right)} \approx [[o.T]]$$
+
+      **4. Plausibilität:** Bei $T = [[o.t1]]$ °C ist erst der Faktor $\frac{[[o.s1]]}{[[o.s0]]} \approx [[num(val(o.s1)/val(o.s0), 2)]]$ erreicht; [[val(o.s1)/val(o.s0) > 0.5 ? 'weil das mehr als die Hälfte ist, muss $T_1$ größer als ' : 'weil das schon weniger als die Hälfte ist, muss $T_1$ kleiner als ']]$[[o.t1]]$ sein ✓
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typischer Fehler: linear rechnen (die Abnahme pro Grad als konstant annehmen).

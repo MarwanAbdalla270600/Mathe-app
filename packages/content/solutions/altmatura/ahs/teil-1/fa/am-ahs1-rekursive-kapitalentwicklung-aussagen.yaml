@@ -1,0 +1,25 @@
+id: am-ahs1-rekursive-kapitalentwicklung-aussagen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zerlegen Sie die Formel $K_i = [[o.q]] \cdot K_{i-1} [[o.sR]]$: Welcher Teil beschreibt die Zinsen, welcher die Ein- bzw. Auszahlung?
+      - |-
+        Der Faktor $[[o.q]] = 1 + [[num(val(o.q) - 1, 4)]]$ bedeutet einen Zinssatz von $[[num((val(o.q) - 1)*100, 2)]]\,\%$. Der konstante Summand $[[o.sR]]$ ist der Betrag, der jedes Jahr [[o.act == 'derselbe Geldbetrag abgehoben wird' ? 'abgehoben' : 'eingezahlt']] wird.
+      - |-
+        Achtung: Die Änderung $K_i - K_{i-1} = [[num(val(o.q) - 1, 4)]] \cdot K_{i-1} [[o.sR]]$ hängt vom Kontostand ab – sie ist nicht jedes Jahr gleich.
+    solution: |-
+      **1. Zinsfaktor:** $[[o.q]] = 1 + \frac{[[num((val(o.q) - 1)*100, 2)]]}{100}$ – der Zinssatz beträgt $[[num((val(o.q) - 1)*100, 2)]]\,\%$ (nicht $[[num(val(o.q)*100, 2)]]\,\%$).
+
+      **2. Konstanter Summand:** $[[o.sR]]$ bedeutet, dass jährlich [[o.act]] – der Betrag ist jedes Jahr gleich groß.
+
+      **3. Änderung des Kontostands:**
+
+      $$K_i - K_{i-1} = [[num(val(o.q) - 1, 4)]] \cdot K_{i-1} [[o.sR]]$$
+
+      Die Zinsen hängen vom Kontostand ab, deshalb ist die jährliche Differenz **nicht** konstant und der Kontostand ändert sich nicht einfach um den festen Betrag. [[o.act == 'derselbe Geldbetrag eingezahlt wird' ? 'Weil zusätzlich zur Verzinsung eingezahlt wird, wächst das Kapital relativ um **mehr** als den Zinssatz.' : 'Ob das Kapital wächst oder schrumpft, hängt davon ab, ob die Zinsen größer oder kleiner als der abgehobene Betrag sind.']]
+
+      **Ergebnis:**
+
+      - [[o.a1R1]]
+      - [[o.a1R2]]
