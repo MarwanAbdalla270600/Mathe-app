@@ -1,0 +1,23 @@
+id: srdp-an-temperaturverlauf-differenzenquotient
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie die Angaben in Differenzen: $T([[ta]]) - T(0) = [[dt]]$ und $\frac{T(24) - T(0)}{24} = [[num(q, 2)]]$.
+      - |-
+        Daraus: $T(24) - T(0) = 24 \cdot [[num(q, 2)]] = [[num(24 * q, 2)]]$. Gesucht ist $\frac{T(24) - T([[ta]])}{24 - [[ta]]}$.
+      - |-
+        $T(24) - T([[ta]]) = \big(T(24) - T(0)\big) - \big(T([[ta]]) - T(0)\big)$.
+    solution: |-
+      **1. Gesamtänderung:**
+      $$T(24) - T(0) = 24 \cdot [[num(q, 2)]] = [[num(24 * q, 2)]]$$
+
+      **2. Änderung von [[ta]] Uhr bis 24 Uhr:**
+      $$T(24) - T([[ta]]) = [[num(24 * q, 2)]] - [[dt]] = [[num(24 * q - dt, 2)]]$$
+
+      **3. Differenzenquotient:**
+      $$\frac{T(24) - T([[ta]])}{24 - [[ta]]} = \frac{[[num(24 * q - dt, 2)]]}{[[24 - ta]]} \approx [[num(r, 3)]]\,°\text{C/h}$$
+
+      **Ergebnis:** $\approx [[num(r, 3)]]\,°\text{C/h}$
+
+      **Typische Fehler:** Die Temperaturerhöhung $[[dt]]$ addieren statt subtrahieren; durch $24$ statt durch $24 - [[ta]]$ dividieren.

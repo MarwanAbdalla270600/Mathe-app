@@ -1,0 +1,22 @@
+id: srdp-an-stammfunktion-werte-aus-flaechen
+subtasks:
+  a:
+    hints:
+      - |-
+        Wegen $F(0) = 0$ gilt $F(b) = \int_0^b f(x)\,\mathrm{d}x$ – der orientierte Flächeninhalt unter dem Graphen von $0$ bis $b$.
+      - |-
+        Von $0$ bis $[[p]]$: Rechteck mit Höhe $[[c]]$. Von $[[p]]$ bis $[[L]]$: Dreieck mit Grundlinie $[[L - p]]$ und Höhe $[[c]]$.
+      - |-
+        $F([[L]])$ ist Rechteck plus Dreieck.
+    solution: |-
+      **1. Ansatz:** $F(b) = F(0) + \int_0^b f(x)\,\mathrm{d}x = \int_0^b f(x)\,\mathrm{d}x$.
+
+      **2. $F([[p]])$ (Rechteck):**
+      $$F([[p]]) = [[c]] \cdot [[p]] = [[Fp]]$$
+
+      **3. $F([[L]])$ (Rechteck + Dreieck):**
+      $$F([[L]]) = [[Fp]] + \frac{[[L - p]] \cdot [[c]]}{2} = [[num(FL)]]$$
+
+      **Ergebnis:** $F([[p]]) = [[Fp]]$ und $F([[L]]) = [[num(FL)]]$
+
+      **Typische Fehler:** Das Dreieck als Rechteck rechnen; nur das Dreieck für $F([[L]])$ verwenden; Funktionswerte von $f$ ablesen statt Flächen zu berechnen.
