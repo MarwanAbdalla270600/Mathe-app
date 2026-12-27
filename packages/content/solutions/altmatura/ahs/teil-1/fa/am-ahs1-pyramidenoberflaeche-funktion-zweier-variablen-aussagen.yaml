@@ -1,0 +1,24 @@
+id: am-ahs1-pyramidenoberflaeche-funktion-zweier-variablen-aussagen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Nutzen Sie die Bedingung $h_1 > a$: Was bedeutet sie für den Term $2 \cdot a \cdot h_1$?
+      - |-
+        Wegen $h_1 > a$ gilt $O = a^2 + 2 \cdot a \cdot h_1 > a^2 + 2 \cdot a \cdot a = 3a^2$. Nach oben ist $O$ dagegen nicht beschränkt.
+      - |-
+        Prüfen Sie Aussagen über Verdopplung durch Einsetzen: $O(2a, 2h_1) = (2a)^2 + 2 \cdot 2a \cdot 2h_1 = 4 \cdot O(a, h_1)$.
+    solution: |-
+      **1. Untere Schranke:** Weil $h_1 > a$ ist, gilt
+
+      $$O(a, h_1) = a^2 + 2 \cdot a \cdot h_1 > a^2 + 2 \cdot a \cdot a = 3 \cdot a^2$$
+
+      [[o.why]].
+
+      **2. Keine obere Schranke:** $h_1$ kann beliebig groß sein, daher ist „sicher kleiner als …“ falsch.
+
+      **3. Verdopplung:** Werden $a$ und $h_1$ verdoppelt, so wird jeder Summand vervierfacht – die Oberfläche wird **vervierfacht**, nicht verdoppelt.
+
+      **4. Proportionalität:** Bei konstantem $h_1$ enthält $O$ den Summanden $a^2$, ist also nicht direkt proportional zu $a$. Mit $h_1 = a^2$ wird $O = a^2 + 2a^3$ – eine Polynomfunktion, keine Exponentialfunktion.
+
+      **Ergebnis:** [[o.a1A]]
