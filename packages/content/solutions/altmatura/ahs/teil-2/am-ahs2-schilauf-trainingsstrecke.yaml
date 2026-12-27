@@ -1,0 +1,96 @@
+id: am-ahs2-schilauf-trainingsstrecke
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittlere Geschwindigkeit = zurückgelegter Weg durch benötigte Zeit.
+      - |-
+        $\frac{s([[o.t0]]) - s(0)}{[[o.t0]]}$.
+      - |-
+        $s(0) = 0$, $s([[o.t0]]) = [[o.s0]]$.
+    solution: |-
+      **Differenzenquotient:** $\bar v = \frac{s([[o.t0]]) - s(0)}{[[o.t0]] - 0} = \frac{[[o.s0]]}{[[o.t0]]} \approx [[o.vm]]$ m/s.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Momentangeschwindigkeit $s'([[o.t0]])$ berechnen.
+  a2:
+    hints:
+      - |-
+        Gesucht ist $t$ mit $s(t) = [[o.L]]$.
+      - |-
+        Substitution $z = t^2$ ergibt eine quadratische Gleichung.
+      - |-
+        Die kleinere positive Lösung ist die erste Ankunft in $B$.
+    solution: |-
+      **1. Gleichung:** $-[[o.ci]] t^4 + [[o.b]] t^2 = [[o.L]]$.
+
+      **2. Lösen:** Mit $z = t^2$ quadratisch lösen; die kleinere positive Lösung ergibt $t = [[o.T]]$ s.
+
+      **Mit GeoGebra:** $s$ eingeben und `Schneide(s, y = [[dot(val(o.L))]], 0, 30)` – den ersten Schnittpunkt nehmen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die größere Lösung wählen (dort würde der Weg schon wieder abnehmen).
+  b1:
+    hints:
+      - |-
+        $s''$ ist die Beschleunigung.
+      - |-
+        $s''(t) = -[[o.c12]] t^2 + [[o.b2]] = 0$.
+      - |-
+        Wenn die Beschleunigung von positiv zu negativ wechselt, ist $s'$ maximal.
+    solution: |-
+      **1. Nullstelle:** $-[[o.c12]] t^2 + [[o.b2]] = 0$ ⇒ $t_1 \approx [[o.t1]]$ s.
+
+      **2. Deutung:** $s''$ wechselt dort von $+$ zu $-$ ⇒ die Geschwindigkeit $s'$ ist zu diesem Zeitpunkt maximal.
+
+      **Mit GeoGebra:** `Wendepunkt(s)` bzw. `Extremum(s')`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t_1$ als Zeitpunkt des größten Weges deuten.
+  c1:
+    hints:
+      - |-
+        Momentangeschwindigkeit = $s'(t)$.
+      - |-
+        $s'(t) = -[[o.c4]] t^3 + [[o.b2]] t$.
+      - |-
+        $t = [[o.t2]]$ einsetzen.
+    solution: |-
+      **Ableitung:** $s'([[o.t2]]) = -[[o.c4]] \cdot [[o.t2]]^3 + [[o.b2]] \cdot [[o.t2]] = [[o.v2]]$ m/s.
+
+      **Mit GeoGebra:** `s'([[o.t2]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\frac{s([[o.t2]])}{[[o.t2]]}$ (mittlere statt momentaner Geschwindigkeit).
+  c2:
+    hints:
+      - |-
+        Restweg: $[[o.L]] - s([[o.t2]])$.
+      - |-
+        $s([[o.t2]]) = [[o.s2]]$ m.
+      - |-
+        Zeit = Restweg : Geschwindigkeit $[[o.v2]]$ m/s.
+    solution: |-
+      **Rechnung:** $\frac{[[o.L]] - [[o.s2]]}{[[o.v2]]} \approx [[o.dt]]$ s.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Den gesamten Weg $[[o.L]]$ statt des Restwegs verwenden.
+  d1:
+    hints:
+      - |-
+        Die Geschwindigkeit ist $s_1'$.
+      - |-
+        (1) Start mit Geschwindigkeit 0.
+      - |-
+        (2) Streng monoton wachsend: $s_1' > 0$.
+    solution: |-
+      **Bedingungen:** (1) $s_1'(0) = 0$, (2) $s_1'(t) > 0$ für alle Zeitpunkte der Fahrt.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $s_1(0) = 0$ (Startpunkt) mit Geschwindigkeit 0 verwechseln.
