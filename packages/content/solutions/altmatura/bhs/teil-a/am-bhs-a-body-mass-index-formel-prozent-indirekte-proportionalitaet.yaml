@@ -1,0 +1,56 @@
+id: am-bhs-a-body-mass-index-formel-prozent-indirekte-proportionalitaet
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Körpergröße muss in Metern eingesetzt werden.
+      - |-
+        $\mathrm{BMI} = \frac{[[o.m]]}{[[num(o.l / 100, 2)]]^2}$.
+      - |-
+        Liegt der Wert über dem oberen Quartil [[o.p75]] kg/m²?
+    solution: |-
+      **1. BMI:** $\frac{[[o.m]]}{[[num(o.l / 100, 2)]]^2} \approx [[num(o.m / (o.l / 100)^2, 1)]]$ kg/m².
+
+      **2. Vergleich:** Über dem oberen Quartil [[o.p75]] kg/m² heißt im oberen Viertel.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Größe in cm einsetzen oder nicht quadrieren.
+  b1:
+    hints:
+      - |-
+        Größe von [[o.g]]: $[[o.fac]] \cdot l$.
+      - |-
+        $\mathrm{BMI} = \frac{m}{([[o.fac]] \cdot l)^2} = \frac{1}{[[o.fac]]^2} \cdot \frac{m}{l^2}$.
+      - |-
+        Prozentuelle Abnahme: $1 - \frac{1}{[[o.fac]]^2}$.
+    solution: |-
+      **1. Formel:** $\frac{m}{([[o.fac]] \cdot l)^2}$ – die ganze Größe wird quadriert.
+
+      **2. Faktor:** $\frac{1}{[[o.fac]]^2} \approx [[num(1 / (1 + o.p / 100)^2, 4)]]$.
+
+      **3. Abnahme:** $1 - [[num(1 / (1 + o.p / 100)^2, 4)]] \approx [[num((1 - 1 / (1 + o.p / 100)^2) * 100, 2)]] \%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur $l$ statt $l^2$ verändern oder annehmen, der BMI sinke ebenfalls um [[o.p]] %.
+  c1:
+    hints:
+      - |-
+        $g(l) = m \cdot l^{-2}$ ist eine Potenzfunktion mit negativem Exponenten.
+      - |-
+        Was passiert für $l \to 0$ und für $l \to \infty$?
+      - |-
+        Kann $\frac{m}{l^2}$ jemals 0 werden?
+    solution: |-
+      **Eigenschaften von $g(l) = \frac{m}{l^2}$ für $l > 0$:**
+      - streng monoton fallend,
+      - für $l \to \infty$ geht $g(l) \to 0$ (Annäherung an die $l$-Achse), aber $g(l) > 0$ – keine Nullstelle,
+      - für $l \to 0$ wächst $g(l)$ über alle Grenzen (senkrechte Asymptote).
+      - Doppelte Größe ⇒ ein Viertel des BMI (nicht die Hälfte).
+
+      **Mit GeoGebra:** z. B. `g(l) = 40 / l^2` zeichnen und das Verhalten an den Rändern ansehen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $g$ als indirekt proportional ($\frac{m}{l}$) behandeln.

@@ -1,0 +1,54 @@
+id: am-bhs-a-bodensee-erdkruemmung-sichthoehe-radfahrer-einholen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bogenlänge $b = r \cdot \varphi$ ($\varphi$ im Bogenmaß).
+      - |-
+        Skizze: Erdmittelpunkt, Berührpunkt der Sichtlinie, Beobachter – rechter Winkel am Berührpunkt.
+      - |-
+        $\cos(\varphi) = \frac{r}{r + h}$ ⇒ $h = \frac{r}{\cos(\varphi)} - r$.
+    solution: |-
+      **1. Winkel:** $\varphi = \frac{[[o.b]]}{6371}$ rad $\approx [[num(o.b / 6371 * 180 / pi, 4)]]°$.
+
+      **2. Höhe:** $h = \frac{6371}{\cos(\varphi)} - 6371 \approx [[num(6371 / cos(o.b / 6371) - 6371, 4)]]$ km, also rund [[num((6371 / cos(o.b / 6371) - 6371) * 1000, 0)]] m.
+
+      **Mit GeoGebra:** `6371 / cos([[o.b]] / 6371) - 6371` (Winkel im Bogenmaß).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Taschenrechner im Gradmodus lassen oder das Ergebnis in km statt m angeben.
+  c1:
+    hints:
+      - |-
+        Beide Positionen als Funktion der Zeit $t$ ab Sabines Start aufstellen.
+      - |-
+        $S(t) = [[o.d0]] + [[o.vs]] t$, $J(t) = [[o.vj]] (t - [[num(val(o.dt), 2)]])$.
+      - |-
+        Gleichsetzen, nach $t$ lösen – gefragt ist Johannas Fahrzeit $t - [[num(val(o.dt), 2)]]$.
+    solution: |-
+      **1. Ansatz:** $[[o.d0]] + [[o.vs]] t = [[o.vj]] (t - [[num(val(o.dt), 2)]])$.
+
+      **2. Lösen:** $t = \frac{[[o.d0]] + [[o.vj]] \cdot [[num(val(o.dt), 2)]]}{[[o.vj]] - [[o.vs]]} \approx [[num((o.d0 + o.vj * val(o.dt)) / (o.vj - o.vs), 2)]]$ h.
+
+      **3. Johannas Fahrzeit:** $t - [[num(val(o.dt), 2)]] \approx [[num((o.d0 + o.vj * val(o.dt)) / (o.vj - o.vs) - val(o.dt), 2)]]$ h.
+
+      **Mit GeoGebra:** `Löse([[o.d0]] + [[o.vs]] t = [[o.vj]] (t - [[dot(val(o.dt))]]), t)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Zeit $t$ ab Sabines Start als Antwort nehmen.
+  c2:
+    hints:
+      - |-
+        Das Integral summiert $v(t) \cdot \mathrm{d}t$ auf.
+      - |-
+        Einheit: km/h · h = km.
+      - |-
+        Integral der Geschwindigkeit = zurückgelegter Weg.
+    solution: |-
+      **Deutung:** $\int_0^{[[num(val(o.T), 2)]]} v(t)\,\mathrm{d}t$ hat die Einheit km/h · h = km und gibt den im Zeitintervall $[0; [[num(val(o.T), 2)]]]$ zurückgelegten Weg an.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Das Integral mit der Geschwindigkeit zum Zeitpunkt $[[num(val(o.T), 2)]]$ oder der Beschleunigung (Ableitung!) verwechseln.

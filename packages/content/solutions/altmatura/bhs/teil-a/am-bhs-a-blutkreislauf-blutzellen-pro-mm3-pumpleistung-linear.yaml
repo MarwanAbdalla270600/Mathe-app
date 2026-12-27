@@ -1,0 +1,40 @@
+id: am-bhs-a-blutkreislauf-blutzellen-pro-mm3-pumpleistung-linear
+subtasks:
+  a1:
+    hints:
+      - |-
+        Addieren Sie zuerst alle Blutzellen.
+      - |-
+        Bringen Sie die Zahlen auf dieselbe Zehnerpotenz, z. B. $10^{10}$.
+      - |-
+        [[o.L]] L $= [[num(val(o.L), 2)]] \cdot 10^6$ mm³ – Gesamtzahl durch dieses Volumen dividieren.
+    solution: |-
+      **1. Summe:** $[[o.rb]] + [[o.bp]] + [[o.wb]]$ Blutzellen (auf gleiche Zehnerpotenz bringen und addieren).
+
+      **2. Volumen:** 1 L = 1 dm³ = $10^6$ mm³, also [[o.L]] L $= [[num(val(o.L), 2)]] \cdot 10^6$ mm³ (mit [[o.L]] als Zahl).
+
+      **3. Pro mm³:** Summe durch das Volumen in mm³ dividieren.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** 1 L = $10^3$ mm³ oder $10^9$ mm³ annehmen (1 dm = 100 mm ⇒ 1 dm³ = $100^3$ mm³ = $10^6$ mm³).
+  b1:
+    hints:
+      - |-
+        Zwei Punkte: $([[o.a1]] \mid [[num(val(o.p1), 2)]])$ und $([[o.a2]] \mid [[num(val(o.p2), 2)]])$.
+      - |-
+        $k = \frac{[[num(val(o.p2), 2)]] - [[num(val(o.p1), 2)]]}{[[o.a2]] - [[o.a1]]}$, dann $d$ durch Einsetzen.
+      - |-
+        Die Einheit der Steigung ist L/min pro Lebensjahr.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.p2), 2)]] - [[num(val(o.p1), 2)]]}{[[o.a2]] - [[o.a1]]} = [[num((val(o.p2) - val(o.p1)) / (o.a2 - o.a1), 4)]]$.
+
+      **2. Achsenabschnitt:** $d = [[num(val(o.p1), 2)]] - k \cdot [[o.a1]] = [[num(val(o.p1) - (val(o.p2) - val(o.p1)) / (o.a2 - o.a1) * o.a1, 2)]]$.
+
+      **3. Deutung:** Pro Lebensjahr ändert sich die Pumpleistung um $k$ L/min.
+
+      **Mit GeoGebra:** `Gerade(([[o.a1]], [[dot(val(o.p1))]]), ([[o.a2]], [[dot(val(o.p2))]]))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Steigung als Prozentsatz deuten oder einen Messwert als $d$ übernehmen.

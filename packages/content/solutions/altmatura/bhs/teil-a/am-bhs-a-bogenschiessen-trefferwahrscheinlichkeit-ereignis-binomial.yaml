@@ -1,0 +1,34 @@
+id: am-bhs-a-bogenschiessen-trefferwahrscheinlichkeit-ereignis-binomial
+subtasks:
+  b1:
+    hints:
+      - |-
+        Bei einem Schuss: Treffer mit $[[o.p]]$, kein Treffer mit $[[o.q]]$. Welche der beiden Zahlen steht im Term?
+      - |-
+        $a^n$ = Wahrscheinlichkeit, dass bei **allen** $n$ Schüssen dasselbe Ergebnis eintritt.
+      - |-
+        $1 - a^n$ ist das Gegenereignis davon: „mindestens einmal das Andere“.
+    solution: |-
+      **1. Term lesen:** In $[[o.term]]$ steht die Wahrscheinlichkeit [[o.b1A == 'Er trifft mindestens einmal den schwarzen Bereich.' ? 'für „kein Treffer“; die Potenz ist $P$(bei allen Schüssen kein Treffer)' : 'für „Treffer“; die Potenz ist $P$(bei allen Schüssen ein Treffer)']].
+
+      **2. Gegenereignis:** [[o.b1A == 'Er trifft mindestens einmal den schwarzen Bereich.' ? 'Nicht „nie getroffen“ heißt „mindestens ein Treffer“.' : 'Nicht „immer getroffen“ heißt „mindestens einmal verfehlt“.']]
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Trefferwahrscheinlichkeit und Gegenwahrscheinlichkeit verwechseln – zuerst prüfen, welche im Term steht.
+  b2:
+    hints:
+      - |-
+        $X$ = Anzahl der Treffer, $X \sim B([[o.n]]; [[o.p]])$.
+      - |-
+        Gesucht ist $P(X \geq [[o.k]])$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[o.p]])$, gesucht $P(X \geq [[o.k]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(val(o.p))]], [[o.k - 1]], true)` oder im Wahrscheinlichkeitsrechner „Binomial“, rechtsseitig ab [[o.k]].
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k]])$ rechnen (dann fehlt $X = [[o.k]]$).
