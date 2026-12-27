@@ -1,0 +1,23 @@
+id: srdp-bhs-a-pelletsheizung-preise-aenderungsmasse
+subtasks:
+  a:
+    hints:
+      - |-
+        Unterscheiden Sie: Die mittlere Änderungsrate ist eine absolute Änderung pro Jahr, die prozentuelle Änderung ist eine relative Änderung bezogen auf den Anfangswert.
+      - |-
+        Pellets: $\frac{[[o.p2]] - [[o.p1]]}{[[o.y2]] - [[o.y1]]}$. Heizöl: $\frac{[[o.o2]] - [[o.o1]]}{[[o.o1]]}$.
+      - |-
+        Achten Sie auf das Vorzeichen bei (1) und multiplizieren Sie bei (2) mit $100\,\%$.
+    solution: |-
+      **1. Mittlere Änderungsrate des Pelletspreises:**
+      $$\frac{[[o.p2]] - [[o.p1]]}{[[o.y2]] - [[o.y1]]} = \frac{[[num(val(o.p2) - val(o.p1), 2)]]}{[[o.y2 - o.y1]]} \approx [[num((val(o.p2) - val(o.p1)) / (o.y2 - o.y1), 3)]] \text{ Cent/kWh pro Jahr}$$
+
+      **2. Relative Änderung des Heizölpreises:**
+      $$\frac{[[o.o2]] - [[o.o1]]}{[[o.o1]]} = \frac{[[num(val(o.o2) - val(o.o1), 2)]]}{[[o.o1]]} \approx [[num((val(o.o2) - val(o.o1)) / val(o.o1), 4)]] = [[num(100 * (val(o.o2) - val(o.o1)) / val(o.o1), 1)]]\,\%$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei (1) nur die Differenz $[[num(val(o.p2) - val(o.p1), 2)]]$ angeben und nicht durch die Anzahl der Jahre dividieren.
+      - Bei (2) durch den Endwert $[[o.o2]]$ statt durch den Anfangswert dividieren.
+      - Den Quotienten $\frac{[[o.o2]]}{[[o.o1]]}$ als Zunahme lesen (das wären über $100\,\%$).

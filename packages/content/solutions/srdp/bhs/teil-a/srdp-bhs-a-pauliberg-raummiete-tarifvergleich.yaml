@@ -1,0 +1,28 @@
+id: srdp-bhs-a-pauliberg-raummiete-tarifvergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Bisheriger Tarif: Fixkosten plus Kosten pro Person – das ist eine lineare Funktion $K(x) = k \cdot x + d$. Was ist $k$, was ist $d$?
+      - |-
+        $K(x) = [[o.v]] \cdot x + [[o.R]]$. Für den neuen Tarif lesen Sie zwei Punkte der Geraden ab, z. B. $([[o.k0x]] \mid [[o.k0y]])$ und $([[o.k1x]] \mid [[o.k1y]])$.
+      - |-
+        Neue Gerade: $N(x) = [[num((o.k1y - o.k0y) / (o.k1x - o.k0x), 2)]] \cdot x + [[o.k0y]]$. Lösen Sie $N(x) > K(x)$; $x$ muss eine ganze Zahl sein.
+    solution: |-
+      **1. Bisheriger Tarif:** Fixkosten $[[o.R]]$ €, $[[o.v]]$ € pro Person:
+      $$K(x) = [[o.v]] \cdot x + [[o.R]]$$
+
+      **2. Neuer Tarif (aus der Grafik):** durch $([[o.k0x]] \mid [[o.k0y]])$ und $([[o.k1x]] \mid [[o.k1y]])$:
+      $$k = \frac{[[o.k1y]] - [[o.k0y]]}{[[o.k1x]] - [[o.k0x]]} = [[num((o.k1y - o.k0y) / (o.k1x - o.k0x), 2)]], \qquad N(x) = [[num((o.k1y - o.k0y) / (o.k1x - o.k0x), 2)]] \cdot x + [[o.k0y]]$$
+
+      **3. Vergleich:**
+      $$[[num((o.k1y - o.k0y) / (o.k1x - o.k0x), 2)]] x + [[o.k0y]] > [[o.v]] x + [[o.R]] \ \Rightarrow\ [[num((o.k1y - o.k0y) / (o.k1x - o.k0x) - val(o.v), 2)]] x > [[o.R - o.k0y]] \ \Rightarrow\ x > [[num((o.R - o.k0y) / ((o.k1y - o.k0y) / (o.k1x - o.k0x) - val(o.v)), 2)]]$$
+      Bei genau $x = [[num((o.R - o.k0y) / ((o.k1y - o.k0y) / (o.k1x - o.k0x) - val(o.v)), 2)]]$ wären beide Tarife gleich teuer; die neue Preisgestaltung ist also ab $[[floor((o.R - o.k0y) / ((o.k1y - o.k0y) / (o.k1x - o.k0x) - val(o.v))) + 1]]$ Personen teurer.
+
+      **Mit GeoGebra:** `Schneide([[dot(val(o.v))]] x + [[o.R]], [[dot((o.k1y - o.k0y) / (o.k1x - o.k0x))]] x + [[o.k0y]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen ($[[o.R]] \cdot x + [[o.v]]$).
+      - Die Schnittstelle selbst als Antwort nehmen – dort sind beide Tarife gleich teuer, nicht der neue teurer.

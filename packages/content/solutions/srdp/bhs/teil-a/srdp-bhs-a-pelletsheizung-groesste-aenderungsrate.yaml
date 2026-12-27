@@ -1,0 +1,25 @@
+id: srdp-bhs-a-pelletsheizung-groesste-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Wo ist die Änderungsrate einer logistischen Funktion am größten? Denken Sie an den Graphen: Wo ist er am steilsten?
+      - |-
+        Die größte Änderungsrate liegt an der Wendestelle; dort ist $A(t) = \frac{[[o.K]]}{2}$, also $[[o.cc]] \cdot e^{-[[o.k]] t} = 1$.
+      - |-
+        $t = \frac{\ln([[o.cc]])}{[[o.k]]}$; $t = 0$ entspricht dem Beginn des Jahres 1997.
+    solution: |-
+      **1. Bedingung:** Die momentane Änderungsrate $A'(t)$ ist maximal, wo $A''(t) = 0$ – an der Wendestelle der logistischen Funktion. Dort ist die halbe Sättigungsgrenze erreicht.
+
+      **2. Wendestelle:**
+      $$\frac{[[o.K]]}{1 + [[o.cc]] e^{-[[o.k]] t}} = \frac{[[o.K]]}{2} \ \Rightarrow\ [[o.cc]] e^{-[[o.k]] t} = 1 \ \Rightarrow\ t = \frac{\ln([[o.cc]])}{[[o.k]]} \approx [[num(ln(o.cc) / val(o.k), 2)]]$$
+
+      **3. Jahr:** $t \approx [[num(ln(o.cc) / val(o.k), 2)]]$ Jahre nach Beginn 1997, also im Lauf des Jahres $1997 + [[floor(ln(o.cc) / val(o.k))]] = [[1997 + floor(ln(o.cc) / val(o.k))]]$.
+
+      **Mit GeoGebra:** `A(t) = [[o.K]] / (1 + [[o.cc]] exp(-[[dot(val(o.k))]] t))`, dann `Wendepunkt(A)` oder `Extremum(A', 0, 22)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Jahr mit dem größten *Bestand* (2019) angeben statt dem größten Zuwachs.
+      - Beim Umrechnen in das Kalenderjahr aufrunden statt den angebrochenen Jahresabschnitt zu beachten ($t = 0$ ist Anfang 1997).

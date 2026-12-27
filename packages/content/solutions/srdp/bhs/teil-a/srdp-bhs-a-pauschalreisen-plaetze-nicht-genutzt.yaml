@@ -1,0 +1,26 @@
+id: srdp-bhs-a-pauschalreisen-plaetze-nicht-genutzt
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Platz wird unabhängig mit derselben Wahrscheinlichkeit nicht genutzt. Welche Verteilung hat die Anzahl der nicht genutzten Plätze?
+      - |-
+        $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$, gesucht $P(X \le [[o.k]]) = P(X = 0) + \ldots + P(X = [[o.k]])$.
+      - |-
+        $P(X = i) = \binom{[[o.n]]}{i} \cdot [[num(val(o.pp) / 100, 2)]]^i \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]] - i}$ – mit Technologie aufsummieren.
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der nicht genutzten Plätze, $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$
+
+      **2. Ansatz:**
+      $$P(X \le [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} \cdot [[num(val(o.pp) / 100, 2)]]^i \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]] - i}$$
+
+      **3. Berechnen:** $P(X \le [[o.k]]) \approx [[num(100 * (binom(o.n, 0) * (val(o.pp) / 100)^0 * (1 - val(o.pp) / 100)^(o.n - 0) + (o.k >= 1 ? binom(o.n, 1) * (val(o.pp) / 100)^1 * (1 - val(o.pp) / 100)^(o.n - 1) : 0) + (o.k >= 2 ? binom(o.n, 2) * (val(o.pp) / 100)^2 * (1 - val(o.pp) / 100)^(o.n - 2) : 0) + (o.k >= 3 ? binom(o.n, 3) * (val(o.pp) / 100)^3 * (1 - val(o.pp) / 100)^(o.n - 3) : 0) + (o.k >= 4 ? binom(o.n, 4) * (val(o.pp) / 100)^4 * (1 - val(o.pp) / 100)^(o.n - 4) : 0) + (o.k >= 5 ? binom(o.n, 5) * (val(o.pp) / 100)^5 * (1 - val(o.pp) / 100)^(o.n - 5) : 0) + (o.k >= 6 ? binom(o.n, 6) * (val(o.pp) / 100)^6 * (1 - val(o.pp) / 100)^(o.n - 6) : 0)), 2)]]\,\%$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X = [[o.k]])$ statt $P(X \le [[o.k]])$ berechnen.
+      - $P(X < [[o.k]])$ nehmen – „höchstens $[[o.k]]$" schließt $[[o.k]]$ ein.
+      - Die Wahrscheinlichkeit für „genutzt" ($[[num(1 - val(o.pp) / 100, 2)]]$) als Trefferwahrscheinlichkeit verwenden.

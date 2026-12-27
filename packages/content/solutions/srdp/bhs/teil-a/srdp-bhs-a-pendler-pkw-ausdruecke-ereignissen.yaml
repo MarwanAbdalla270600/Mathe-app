@@ -1,0 +1,25 @@
+id: srdp-bhs-a-pendler-pkw-ausdruecke-ereignissen
+subtasks:
+  a:
+    hints:
+      - |-
+        Deuten Sie jeden Summanden: $[[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]]}$ heißt „alle $[[o.n]]$ fahren **nicht** mit dem PKW". Was bedeutet der zweite Summand?
+      - |-
+        $[[o.n]] \cdot [[num(val(o.pp) / 100, 2)]] \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n - 1]]} = P(X = 1)$. Zusammen: $P(X = 0) + P(X = 1)$.
+      - |-
+        $[[num(val(o.pp) / 100, 2)]]^{[[o.n]]} = P(X = [[o.n]])$ („alle fahren mit dem PKW"). $1 - P(X = [[o.n]])$ ist das Gegenereignis.
+    solution: |-
+      **Modell:** $X$ … Anzahl der Personen, die mit dem PKW fahren, $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$.
+
+      **1. Erster Ausdruck:**
+      - $[[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]]} = P(X = 0)$: niemand fährt mit dem PKW.
+      - $[[o.n]] \cdot [[num(val(o.pp) / 100, 2)]] \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n - 1]]} = P(X = 1)$: genau eine Person (auf $[[o.n]]$ mögliche Arten).
+      - Summe: $P(X \le 1)$ – höchstens $1$ Person fährt mit dem PKW.
+
+      **2. Zweiter Ausdruck:** $[[num(val(o.pp) / 100, 2)]]^{[[o.n]]} = P(X = [[o.n]])$, also ist $1 - [[num(val(o.pp) / 100, 2)]]^{[[o.n]]} = P(X \le [[o.n - 1]])$: höchstens $[[o.n - 1]]$ Personen fahren mit dem PKW (nicht alle).
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]
+
+      **Typische Fehler:**
+      - $1 - [[num(val(o.pp) / 100, 2)]]^{[[o.n]]}$ als „mindestens $1$" deuten – das wäre $1 - [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]]}$.
+      - Den Faktor $[[o.n]]$ beim zweiten Summanden übersehen.

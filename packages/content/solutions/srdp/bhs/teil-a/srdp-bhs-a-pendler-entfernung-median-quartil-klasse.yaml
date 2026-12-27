@@ -1,0 +1,32 @@
+id: srdp-bhs-a-pendler-entfernung-median-quartil-klasse
+subtasks:
+  a:
+    hints:
+      - |-
+        Ordnen Sie gedanklich alle $[[o.n]]$ Entfernungen der Größe nach. An welcher Position steht der Median, an welcher das 3. Quartil?
+      - |-
+        Median: Position $\frac{[[o.n]]}{2} \approx [[num(o.n / 2, 1)]]$; 3. Quartil: Position $\frac{3 \cdot [[o.n]]}{4} \approx [[num(3 * o.n / 4, 2)]]$.
+      - |-
+        Bilden Sie die kumulierten Häufigkeiten: $[[o.c0]]$, $[[o.c0 + o.c1]]$, $[[o.c0 + o.c1 + o.c2]]$, $[[o.c0 + o.c1 + o.c2 + o.c3]]$, … In welcher Klasse wird die jeweilige Position erreicht?
+    solution: |-
+      **1. Kumulierte Häufigkeiten:**
+
+      | Klasse | Anzahl | kumuliert |
+      |---|---|---|
+      | $< 1$ | $[[o.c0]]$ | $[[o.c0]]$ |
+      | $\lbrack 1; 5 \lbrack$ | $[[o.c1]]$ | $[[o.c0 + o.c1]]$ |
+      | $\lbrack 5; 10 \lbrack$ | $[[o.c2]]$ | $[[o.c0 + o.c1 + o.c2]]$ |
+      | $\lbrack 10; 20 \lbrack$ | $[[o.c3]]$ | $[[o.c0 + o.c1 + o.c2 + o.c3]]$ |
+      | $\lbrack 20; 50 \lbrack$ | $[[o.c4]]$ | $[[o.c0 + o.c1 + o.c2 + o.c3 + o.c4]]$ |
+      | $\ge 50$ | $[[o.c5]]$ | $[[o.n]]$ |
+
+      **2. Median:** Position $\frac{[[o.n]]}{2} \approx [[num(o.n / 2, 1)]]$. Die erste kumulierte Häufigkeit, die diese Position erreicht, legt die Klasse fest.
+
+      **3. 3. Quartil:** Position $\frac{3 \cdot [[o.n]]}{4} \approx [[num(3 * o.n / 4, 2)]]$ – ebenso in der Tabelle suchen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Klasse mit der größten Anzahl (Modalklasse) für die Median-Klasse halten.
+      - Die mittlere Klasse der Tabelle nehmen, ohne die Häufigkeiten zu beachten.
+      - Für das 3. Quartil die Position $\frac{n}{4}$ (1. Quartil) verwenden.

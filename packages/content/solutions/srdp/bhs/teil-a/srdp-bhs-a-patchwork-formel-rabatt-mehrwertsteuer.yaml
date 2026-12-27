@@ -1,0 +1,26 @@
+id: srdp-bhs-a-patchwork-formel-rabatt-mehrwertsteuer
+subtasks:
+  a:
+    hints:
+      - |-
+        Gehen Sie schrittweise vor: Preis für $n$ Geräte ohne Rabatt und ohne Steuer, dann Rabatt abziehen, dann Mehrwertsteuer aufschlagen.
+      - |-
+        Ein Rabatt von $s\,\%$ bedeutet: Es bleiben $(100 - s)\,\%$, also Multiplikation mit $1 - \frac{s}{100}$.
+      - |-
+        $[[o.vat]]\,\%$ Mehrwertsteuer aufschlagen heißt Multiplikation mit $1 + \frac{[[o.vat]]}{100} = [[num(1 + o.vat / 100, 2)]]$.
+    solution: |-
+      **1. Nettopreis aller Geräte:** $n \cdot p$
+
+      **2. Mengenrabatt von $s\,\%$:** Es bleibt der Anteil $1 - \frac{s}{100}$: $\quad n \cdot p \cdot \left(1 - \frac{s}{100}\right)$
+
+      **3. Mehrwertsteuer von $[[o.vat]]\,\%$** auf diesen Betrag aufschlagen (Faktor $[[num(1 + o.vat / 100, 2)]]$):
+      $$K = n \cdot p \cdot \left(1 - \frac{s}{100}\right) \cdot [[num(1 + o.vat / 100, 2)]]$$
+
+      Da nur multipliziert wird, ist die Reihenfolge von Rabatt und Steuer egal.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $(1 - s)$ statt $\left(1 - \frac{s}{100}\right)$ schreiben – $s$ ist in Prozent angegeben.
+      - Mit $[[num(o.vat / 100, 2)]]$ multiplizieren – das liefert nur die Steuer, nicht den Bruttopreis.
+      - Den Rabatt aufschlagen ($1 + \frac{s}{100}$).
