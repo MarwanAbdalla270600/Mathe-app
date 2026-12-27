@@ -1,0 +1,24 @@
+id: srdp-ws-reifen-mindestens-einer-defekt
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.L]]\,\%$ als Wahrscheinlichkeit geschrieben: $\frac{[[o.L]]}{100}$.
+      - |-
+        Gegenereignis von „mindestens einer defekt“: „keiner defekt“.
+      - |-
+        Ein Reifen bleibt mit $1 - \frac{[[o.L]]}{100}$ intakt; alle $[[o.n]]$ unabhängig: $\left(1 - \frac{[[o.L]]}{100}\right)^{[[o.n]]}$.
+    solution: |-
+      **1. Wahrscheinlichkeit für einen Defekt:** $\frac{[[o.L]]}{100}$.
+
+      **2. Gegenereignis:** Kein Reifen wird defekt:
+
+      $$P(\text{keiner}) = \left(1 - \frac{[[o.L]]}{100}\right)^{[[o.n]]}$$
+
+      **3. Gesuchte Wahrscheinlichkeit:**
+
+      $$P(\text{mindestens einer}) = 1 - \left(1 - \frac{[[o.L]]}{100}\right)^{[[o.n]]}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $1 - \left(\frac{[[o.L]]}{100}\right)^{[[o.n]]}$ (Gegenereignis von „alle defekt“); „genau einer“ mit „mindestens einer“ verwechseln.

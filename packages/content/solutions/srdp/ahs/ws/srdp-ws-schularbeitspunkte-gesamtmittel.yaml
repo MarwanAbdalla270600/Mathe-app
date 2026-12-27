@@ -1,0 +1,22 @@
+id: srdp-ws-schularbeitspunkte-gesamtmittel
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittelwerte kann man nicht einfach mitteln, wenn die Gruppen unterschiedlich groß sind. Rechnen Sie mit Summen.
+      - |-
+        Summe der ersten $[[n]]$ Schularbeiten: $[[n]] \cdot [[num(m)]]$.
+      - |-
+        Neue Summe: $[[n]] \cdot [[num(m)]] + [[p]] + [[q]]$, geteilt durch $[[n + 2]]$.
+    solution: |-
+      **1. Bisherige Summe:** $[[n]] \cdot [[num(m)]] = [[num(n * m)]]$ Punkte.
+
+      **2. Neue Summe:** $[[num(n * m)]] + [[p]] + [[q]] = [[num(n * m + p + q)]]$ Punkte.
+
+      **3. Neues Mittel:**
+
+      $$\bar{x} = \frac{[[num(n * m + p + q)]]}{[[n + 2]]} \approx [[num((n * m + p + q) / (n + 2), 2)]]$$
+
+      **Ergebnis:** $\bar{x} \approx [[num((n * m + p + q) / (n + 2), 2)]]$
+
+      **Typische Fehler:** Das alte Mittel wie einen einzelnen Wert behandeln ($\frac{[[num(m)]] + [[p]] + [[q]]}{3}$); durch $[[n]]$ statt durch $[[n + 2]]$ teilen.

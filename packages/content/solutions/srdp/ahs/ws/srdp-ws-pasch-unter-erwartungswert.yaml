@@ -1,0 +1,26 @@
+id: srdp-ws-pasch-unter-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; p)$ mit $p = [[o.pt]]$. Berechnen Sie zuerst $E(X) = n \cdot p$.
+      - |-
+        $E(X) = [[o.mu]]$ ist keine ganze Zahl. „Unter dem Erwartungswert“ heißt also $X \leq [[o.k]]$.
+      - |-
+        Gesucht ist die kumulierte Wahrscheinlichkeit $P(X \leq [[o.k]])$ – mit Technologie oder als Summe der Einzelwahrscheinlichkeiten.
+    solution: |-
+      **1. Erwartungswert:**
+
+      $$E(X) = [[o.n]] \cdot [[o.pt]] = [[o.mu]]$$
+
+      **2. Werte unterhalb:** $X$ ist ganzzahlig, also $X < [[o.mu]] \iff X \leq [[o.k]]$.
+
+      **3. Wahrscheinlichkeit:**
+
+      $$P(X \leq [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} \cdot p^{i} \cdot (1 - p)^{[[o.n]] - i} \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], p, [[o.k]], true)` mit $p = [[o.pt]]$ (als Bruch eingeben, z. B. `1/4`) liefert $P(X \leq [[o.k]])$. Den Schritt „unter $[[o.mu]]$ heißt höchstens $[[o.k]]$“ müssen Sie aber selbst setzen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X < [[o.k]])$ berechnen oder den Wert $[[o.k]]$ vergessen; $P(X > \mu)$ statt $P(X < \mu)$.

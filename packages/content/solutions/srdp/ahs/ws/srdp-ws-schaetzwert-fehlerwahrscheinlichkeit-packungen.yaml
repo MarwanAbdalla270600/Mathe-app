@@ -1,0 +1,23 @@
+id: srdp-ws-schaetzwert-fehlerwahrscheinlichkeit-packungen
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Schätzwert ist umso zuverlässiger, je mehr Daten er verwendet. Nutzen Sie alle drei Einheiten.
+      - |-
+        Fehlerhafte Teile insgesamt: $[[o.d0]] + [[o.d1]] + [[o.d2]] = [[o.S]]$. Kontrollierte Teile insgesamt: $3 \cdot [[o.n]] = [[o.N]]$.
+      - |-
+        $p = \frac{[[o.S]]}{[[o.N]]}$.
+    solution: |-
+      **1. Daten zusammenfassen:**
+
+      - fehlerhaft: $[[o.d0]] + [[o.d1]] + [[o.d2]] = [[o.S]]$
+      - kontrolliert: $3 \cdot [[o.n]] = [[o.N]]$
+
+      **2. Relative Häufigkeit als Schätzwert:**
+
+      $$p = \frac{[[o.S]]}{[[o.N]]} = [[o.p]]$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur eine Einheit verwenden; durch $[[o.n]]$ statt durch $[[o.N]]$ teilen.
