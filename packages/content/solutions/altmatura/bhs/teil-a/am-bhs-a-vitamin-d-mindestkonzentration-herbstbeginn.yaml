@@ -1,0 +1,32 @@
+id: am-bhs-a-vitamin-d-mindestkonzentration-herbstbeginn
+subtasks:
+  b1:
+    hints:
+      - |-
+        Nach [[o.t]] Tagen soll $N([[o.t]]) \geq [[o.g]]$ gelten.
+      - |-
+        $N_0 \cdot e^{-[[o.k]] \cdot [[o.t]]} = [[o.g]]$.
+      - |-
+        $N_0 = [[o.g]] \cdot e^{[[o.k]] \cdot [[o.t]]}$.
+    solution: |-
+      **Rechnung:** $N_0 = \frac{[[o.g]]}{e^{-[[o.k]] \cdot [[o.t]]}} = [[o.g]] \cdot e^{[[num(val(o.k) * o.t, 4)]]} \approx [[num(o.g * exp(val(o.k) * o.t), 1)]]$ ng/ml.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Mit $e^{-[[o.k]] \cdot [[o.t]]}$ multiplizieren statt dividieren.
+  b2:
+    hints:
+      - |-
+        Halbwertszeit $\tau$: $N(\tau) = \frac{N_0}{2}$.
+      - |-
+        $e^{-[[o.k]] \tau} = 0{,}5$.
+      - |-
+        $\tau = \frac{\ln 2}{[[o.k]]}$.
+    solution: |-
+      **Rechnung:** $\tau = \frac{\ln 2}{[[o.k]]} \approx [[num(ln(2) / val(o.k), 1)]]$ Tage.
+
+      **Mit GeoGebra:** `Löse(exp(-[[dot(val(o.k))]] t) = 0.5, t)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $\frac{0{,}5}{[[o.k]]}$ oder $\frac{\ln 0{,}5}{[[o.k]]}$ (negativ) rechnen.

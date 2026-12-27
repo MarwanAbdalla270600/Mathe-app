@@ -1,0 +1,46 @@
+id: am-bhs-a-wasser-verbrauch-einheiten-siedetemperatur-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        Verbrauch pro Jahr: Liter pro Tag · Personen · Tage.
+      - |-
+        $[[o.L]] \cdot [[o.p]] \cdot 365$ L.
+      - |-
+        1 m³ = 1000 L.
+    solution: |-
+      **Rechnung:** $[[o.L]] \cdot [[o.p]] \cdot 365 = [[num(o.L * o.p * 365, 0)]]$ L $= [[num(o.L * o.p * 365 / 1000, 1)]]$ m³.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nicht durch 1000 dividieren oder die Tage vergessen.
+  b1:
+    hints:
+      - |-
+        $s$ ist linear in $h$: $-[[o.k]]$ ist die Steigung.
+      - |-
+        Einheit der Steigung: °C pro m.
+      - |-
+        $100 - [[o.k]] h = [[o.T]]$ nach $h$ lösen.
+    solution: |-
+      **1. Deutung:** Pro Meter Höhe sinkt die Siedetemperatur um $[[o.k]]$ °C.
+
+      **2. Höhe:** $h = \frac{100 - [[o.T]]}{[[o.k]]} \approx [[num((100 - o.T) / val(o.k), 0)]]$ m.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Steigung als Prozentsatz deuten oder $\frac{[[o.T]]}{[[o.k]]}$ rechnen.
+  c1:
+    hints:
+      - |-
+        $f$ ist eine Rate (m³ pro s).
+      - |-
+        Gesamtmenge = Rate über die Zeit „aufsummiert“.
+      - |-
+        Bestimmtes Integral von $f$ über $[0; [[o.t]]]$.
+    solution: |-
+      **Formel:** $V = \int_0^{[[o.t]]} f(t)\,\mathrm{d}t$ – das Integral der Durchflussrate liefert die Wassermenge in m³.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $f'$ integrieren oder durch [[o.t]] dividieren (das wäre die mittlere Durchflussrate).

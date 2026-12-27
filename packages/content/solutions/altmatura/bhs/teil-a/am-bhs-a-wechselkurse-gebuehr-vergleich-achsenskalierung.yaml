@@ -1,0 +1,46 @@
+id: am-bhs-a-wechselkurse-gebuehr-vergleich-achsenskalierung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Reihenfolge: erst Gebühr abziehen, dann umrechnen.
+      - |-
+        $F = (B - G) \cdot w$.
+      - |-
+        $([[o.B]] - [[o.G]]) \cdot [[o.w]]$.
+    solution: |-
+      **Formel:** $F = (B - G) \cdot w = ([[o.B]] - [[o.G]]) \cdot [[o.w]] = [[num(o.B - val(o.G), 1)]] \cdot [[o.w]] \approx [[num((o.B - val(o.G)) * val(o.w), 2)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Klammer vergessen ($B - G \cdot w$) oder durch $w$ dividieren.
+  b1:
+    hints:
+      - |-
+        Günstiger heißt: weniger Euro zahlen.
+      - |-
+        $[[o.a1]] F + [[o.b1]] < [[o.a2]] F + [[o.b2]]$.
+      - |-
+        $F$-Terme auf eine Seite: $[[num(val(o.b1) - val(o.b2), 2)]] < [[num(val(o.a2) - val(o.a1), 3)]] F$.
+    solution: |-
+      **Ungleichung:** $[[o.a1]] F + [[o.b1]] < [[o.a2]] F + [[o.b2]]$ ⇒ $[[num(val(o.b1) - val(o.b2), 2)]] < [[num(val(o.a2) - val(o.a1), 3)]] F$ ⇒ $F > [[num((val(o.b1) - val(o.b2)) / (val(o.a2) - val(o.a1)), 0)]]$.
+
+      **Mit GeoGebra:** Beide Geraden zeichnen und `Schneide(EA, EB)` – rechts vom Schnittpunkt liegt $E_A$ unter $E_B$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das Ungleichheitszeichen falsch herum setzen (dann wäre B günstiger).
+  c1:
+    hints:
+      - |-
+        Die Achse beginnt nicht bei 0, sondern bei [[o.s]].
+      - |-
+        Die Säulenhöhen zeigen nur die Differenzen zu [[o.s]].
+      - |-
+        Relative Änderung: $\frac{v_2 - v_1}{v_1}$.
+    solution: |-
+      **Begründung:** Weil die Achse bei [[o.s]] beginnt, sind die Säulenhöhen nicht proportional zu den Werten. Tatsächlich: $\frac{[[num(val(o.v2), 2)]] - [[num(val(o.v1), 2)]]}{[[num(val(o.v1), 2)]]} \approx [[num(100 * (val(o.v2) - val(o.v1)) / val(o.v1), 2)]]\,\%$ – die Behauptung ist falsch.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Säulenhöhen ohne Blick auf die Achsenbeschriftung vergleichen.
