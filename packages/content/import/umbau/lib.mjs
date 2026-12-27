@@ -53,7 +53,7 @@ export const rebuild = (slug, lock, edit) => {
   edit(doc);
   doc.version = (doc.version ?? 1) + 1;
   const lic = doc.license;
-  if (lic?.attribution && !lic.attribution.includes('Zeichenaufgabe'))
+  if (lic?.attribution && !/Zeichenaufgabe|Abbildung/.test(lic.attribution))
     lic.attribution = lic.attribution.replace(
       /bearbeitet: [^)]*\)/,
       'bearbeitet: Zeichenaufgabe im Koordinatensystem und wechselnde Zahlen)',

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../../schema/task.schema.json
+# grafik: umbau/u02.mjs
 id: srdp-an-punkte-auf-einem-graphen-ableitungsvorzeichen
-version: 1
+version: 2
 status: review
 title: Punkte auf einem Graphen
 format: AHS_TYP_1
@@ -17,555 +18,966 @@ tags:
   - ableitung
   - extremstellen
   - wendestellen
+  - grafik
 topics:
   - Differentialrechnung
   - Kurvendiskussion
 parameters:
   o:
     pick:
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 5$',
-          'l4': '$x = 8$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "-2(x + 1)^2 \\cdot (x - 8)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 3$',
-          'l4': '$x = 4$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "-2(x - 1)^2 \\cdot (x - 4)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 4$',
-          'l3': '$x = 7$',
-          'l4': '$x = 10$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) > 0$",
-          'fx': "-(x - 1)^2 \\cdot (x - 10)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 1$',
-          'l3': '$x = 2$',
-          'l4': '$x = 3$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "2x^2 \\cdot (x - 3)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 3$',
-          'l4': '$x = 4$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "2(x - 1)^2 \\cdot (x - 4)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 4$',
-          'l3': '$x = 7$',
-          'l4': '$x = 10$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) = 0$",
-          'fx': "-2(x - 1)^2 \\cdot (x - 10)",
-        }
-      - {
-          'l1': '$x = -2$',
-          'l2': '$x = -1$',
-          'l3': '$x = 0$',
-          'l4': '$x = 1$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "-(x + 2)^2 \\cdot (x - 1)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 3$',
-          'l3': '$x = 4$',
-          'l4': '$x = 5$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "2(x - 2)^2 \\cdot (x - 5)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 3$',
-          'l3': '$x = 5$',
-          'l4': '$x = 7$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) = 0$",
-          'fx': "(x - 1)^2 \\cdot (x - 7)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 4$',
-          'l3': '$x = 7$',
-          'l4': '$x = 10$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "2(x - 1)^2 \\cdot (x - 10)",
-        }
-      - {
-          'l1': '$x = -2$',
-          'l2': '$x = 1$',
-          'l3': '$x = 4$',
-          'l4': '$x = 7$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "-(x + 2)^2 \\cdot (x - 7)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 2$',
-          'l3': '$x = 4$',
-          'l4': '$x = 6$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "-x^2 \\cdot (x - 6)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 4$',
-          'l3': '$x = 6$',
-          'l4': '$x = 8$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "2(x - 2)^2 \\cdot (x - 8)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 3$',
-          'l3': '$x = 6$',
-          'l4': '$x = 9$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) < 0$",
-          'fx': "x^2 \\cdot (x - 9)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 1$',
-          'l3': '$x = 2$',
-          'l4': '$x = 3$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) = 0$",
-          'fx': "x^2 \\cdot (x - 3)",
-        }
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 0$',
-          'l3': '$x = 1$',
-          'l4': '$x = 2$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "2(x + 1)^2 \\cdot (x - 2)",
-        }
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 0$',
-          'l3': '$x = 1$',
-          'l4': '$x = 2$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "-2(x + 1)^2 \\cdot (x - 2)",
-        }
-      - {
-          'l1': '$x = -2$',
-          'l2': '$x = 1$',
-          'l3': '$x = 4$',
-          'l4': '$x = 7$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) = 0$",
-          'fx': "(x + 2)^2 \\cdot (x - 7)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 4$',
-          'l3': '$x = 7$',
-          'l4': '$x = 10$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "(x - 1)^2 \\cdot (x - 10)",
-        }
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 5$',
-          'l4': '$x = 8$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "2(x + 1)^2 \\cdot (x - 8)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 3$',
-          'l3': '$x = 5$',
-          'l4': '$x = 7$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "-2(x - 1)^2 \\cdot (x - 7)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 3$',
-          'l3': '$x = 4$',
-          'l4': '$x = 5$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "(x - 2)^2 \\cdot (x - 5)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 1$',
-          'l3': '$x = 2$',
-          'l4': '$x = 3$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "-x^2 \\cdot (x - 3)",
-        }
-      - {
-          'l1': '$x = -2$',
-          'l2': '$x = 0$',
-          'l3': '$x = 2$',
-          'l4': '$x = 4$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "2(x + 2)^2 \\cdot (x - 4)",
-        }
-      - {
-          'l1': '$x = -2$',
-          'l2': '$x = 1$',
-          'l3': '$x = 4$',
-          'l4': '$x = 7$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "-2(x + 2)^2 \\cdot (x - 7)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 2$',
-          'l3': '$x = 4$',
-          'l4': '$x = 6$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "x^2 \\cdot (x - 6)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 5$',
-          'l3': '$x = 8$',
-          'l4': '$x = 11$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "(x - 2)^2 \\cdot (x - 11)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 3$',
-          'l3': '$x = 5$',
-          'l4': '$x = 7$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "-(x - 1)^2 \\cdot (x - 7)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 3$',
-          'l3': '$x = 6$',
-          'l4': '$x = 9$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) = 0$",
-          'fx': "-x^2 \\cdot (x - 9)",
-        }
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 0$',
-          'l3': '$x = 1$',
-          'l4': '$x = 2$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "-(x + 1)^2 \\cdot (x - 2)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 1$',
-          'l3': '$x = 2$',
-          'l4': '$x = 3$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "-2x^2 \\cdot (x - 3)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 5$',
-          'l3': '$x = 8$',
-          'l4': '$x = 11$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "2(x - 2)^2 \\cdot (x - 11)",
-        }
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 5$',
-          'l4': '$x = 8$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) = 0$",
-          'fx': "(x + 1)^2 \\cdot (x - 8)",
-        }
-      - {
-          'l1': '$x = -1$',
-          'l2': '$x = 1$',
-          'l3': '$x = 3$',
-          'l4': '$x = 5$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) = 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) < 0$",
-          'fx': "2(x + 1)^2 \\cdot (x - 5)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 3$',
-          'l4': '$x = 4$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) < 0$",
-          'fx': "(x - 1)^2 \\cdot (x - 4)",
-        }
-      - {
-          'l1': '$x = 1$',
-          'l2': '$x = 2$',
-          'l3': '$x = 3$',
-          'l4': '$x = 4$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) = 0$ und $f''(x) = 0$",
-          'fx': "-(x - 1)^2 \\cdot (x - 4)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 4$',
-          'l3': '$x = 6$',
-          'l4': '$x = 8$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) < 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "-2(x - 2)^2 \\cdot (x - 8)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 5$',
-          'l3': '$x = 8$',
-          'l4': '$x = 11$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) > 0$ und $f''(x) > 0$",
-          'fx': "-(x - 2)^2 \\cdot (x - 11)",
-        }
-      - {
-          'l1': '$x = 0$',
-          'l2': '$x = 2$',
-          'l3': '$x = 4$',
-          'l4': '$x = 6$',
-          'r1': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r2': "$f'(x) < 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r4': "$f'(x) > 0$ und $f''(x) > 0$",
-          'r5': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) > 0$",
-          'fx': "2x^2 \\cdot (x - 6)",
-        }
-      - {
-          'l1': '$x = 2$',
-          'l2': '$x = 3$',
-          'l3': '$x = 4$',
-          'l4': '$x = 5$',
-          'r1': "$f'(x) = 0$ und $f''(x) > 0$",
-          'r2': "$f'(x) > 0$ und $f''(x) = 0$",
-          'r3': "$f'(x) = 0$ und $f''(x) < 0$",
-          'r4': "$f'(x) < 0$ und $f''(x) < 0$",
-          'r5': "$f'(x) < 0$ und $f''(x) > 0$",
-          'r6': "$f'(x) < 0$ und $f''(x) = 0$",
-          'fx': "-2(x - 2)^2 \\cdot (x - 5)",
-        }
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: '-2(x + 1)^2 \cdot (x - 8)'
+        xlo: -2
+        xhi: 9
+        ylo: -129
+        yhi: 274
+        px1: -1
+        py1: 0
+        px2: 2
+        py2: 108
+        px3: 5
+        py3: 216
+        px4: 8
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: '-2(x - 1)^2 \cdot (x - 4)'
+        xlo: 0
+        xhi: 5
+        ylo: -13
+        yhi: 12
+        px1: 1
+        py1: 0
+        px2: 2
+        py2: 4
+        px3: 3
+        py3: 8
+        px4: 4
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) > 0$ und $f''(x) < 0$
+        r6: $f'(x) > 0$ und $f''(x) > 0$
+        fx: '-(x - 1)^2 \cdot (x - 10)'
+        xlo: 0
+        xhi: 11
+        ylo: -65
+        yhi: 137
+        px1: 1
+        py1: 0
+        px2: 4
+        py2: 54
+        px3: 7
+        py3: 108
+        px4: 10
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: 2x^2 \cdot (x - 3)
+        xlo: -1
+        xhi: 4
+        ylo: -12
+        yhi: 13
+        px1: 0
+        py1: -0.0
+        px2: 1
+        py2: -4
+        px3: 2
+        py3: -8
+        px4: 3
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: 2(x - 1)^2 \cdot (x - 4)
+        xlo: 0
+        xhi: 5
+        ylo: -12
+        yhi: 13
+        px1: 1
+        py1: -0.0
+        px2: 2
+        py2: -4
+        px3: 3
+        py3: -8
+        px4: 4
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) > 0$ und $f''(x) > 0$
+        r6: $f'(x) < 0$ und $f''(x) = 0$
+        fx: '-2(x - 1)^2 \cdot (x - 10)'
+        xlo: 0
+        xhi: 11
+        ylo: -129
+        yhi: 274
+        px1: 1
+        py1: 0
+        px2: 4
+        py2: 108
+        px3: 7
+        py3: 216
+        px4: 10
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) > 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: '-(x + 2)^2 \cdot (x - 1)'
+        xlo: -3
+        xhi: 2
+        ylo: -7
+        yhi: 6
+        px1: -2
+        py1: 0
+        px2: -1
+        py2: 2
+        px3: 0
+        py3: 4
+        px4: 1
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: 2(x - 2)^2 \cdot (x - 5)
+        xlo: 1
+        xhi: 6
+        ylo: -12
+        yhi: 13
+        px1: 2
+        py1: -0.0
+        px2: 3
+        py2: -4
+        px3: 4
+        py3: -8
+        px4: 5
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) < 0$ und $f''(x) < 0$
+        r6: $f'(x) > 0$ und $f''(x) = 0$
+        fx: (x - 1)^2 \cdot (x - 7)
+        xlo: 0
+        xhi: 8
+        ylo: -42
+        yhi: 27
+        px1: 1
+        py1: -0.0
+        px2: 3
+        py2: -16
+        px3: 5
+        py3: -32
+        px4: 7
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: 2(x - 1)^2 \cdot (x - 10)
+        xlo: 0
+        xhi: 11
+        ylo: -274
+        yhi: 129
+        px1: 1
+        py1: -0.0
+        px2: 4
+        py2: -108
+        px3: 7
+        py3: -216
+        px4: 10
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: '-(x + 2)^2 \cdot (x - 7)'
+        xlo: -3
+        xhi: 8
+        ylo: -65
+        yhi: 137
+        px1: -2
+        py1: 0
+        px2: 1
+        py2: 54
+        px3: 4
+        py3: 108
+        px4: 7
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: '-x^2 \cdot (x - 6)'
+        xlo: -1
+        xhi: 7
+        ylo: -27
+        yhi: 42
+        px1: 0
+        py1: 0
+        px2: 2
+        py2: 16
+        px3: 4
+        py3: 32
+        px4: 6
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: 2(x - 2)^2 \cdot (x - 8)
+        xlo: 1
+        xhi: 9
+        ylo: -84
+        yhi: 53
+        px1: 2
+        py1: -0.0
+        px2: 4
+        py2: -32
+        px3: 6
+        py3: -64
+        px4: 8
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) < 0$
+        fx: x^2 \cdot (x - 9)
+        xlo: -1
+        xhi: 10
+        ylo: -137
+        yhi: 65
+        px1: 0
+        py1: -0.0
+        px2: 3
+        py2: -54
+        px3: 6
+        py3: -108
+        px4: 9
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) = 0$
+        fx: x^2 \cdot (x - 3)
+        xlo: -1
+        xhi: 4
+        ylo: -6
+        yhi: 7
+        px1: 0
+        py1: -0.0
+        px2: 1
+        py2: -2
+        px3: 2
+        py3: -4
+        px4: 3
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) < 0$ und $f''(x) < 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: 2(x + 1)^2 \cdot (x - 2)
+        xlo: -2
+        xhi: 3
+        ylo: -12
+        yhi: 13
+        px1: -1
+        py1: -0.0
+        px2: 0
+        py2: -4
+        px3: 1
+        py3: -8
+        px4: 2
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: '-2(x + 1)^2 \cdot (x - 2)'
+        xlo: -2
+        xhi: 3
+        ylo: -13
+        yhi: 12
+        px1: -1
+        py1: 0
+        px2: 0
+        py2: 4
+        px3: 1
+        py3: 8
+        px4: 2
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) < 0$
+        r6: $f'(x) > 0$ und $f''(x) = 0$
+        fx: (x + 2)^2 \cdot (x - 7)
+        xlo: -3
+        xhi: 8
+        ylo: -137
+        yhi: 65
+        px1: -2
+        py1: -0.0
+        px2: 1
+        py2: -54
+        px3: 4
+        py3: -108
+        px4: 7
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: (x - 1)^2 \cdot (x - 10)
+        xlo: 0
+        xhi: 11
+        ylo: -137
+        yhi: 65
+        px1: 1
+        py1: -0.0
+        px2: 4
+        py2: -54
+        px3: 7
+        py3: -108
+        px4: 10
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) < 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: 2(x + 1)^2 \cdot (x - 8)
+        xlo: -2
+        xhi: 9
+        ylo: -274
+        yhi: 129
+        px1: -1
+        py1: -0.0
+        px2: 2
+        py2: -108
+        px3: 5
+        py3: -216
+        px4: 8
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) = 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: '-2(x - 1)^2 \cdot (x - 7)'
+        xlo: 0
+        xhi: 8
+        ylo: -53
+        yhi: 84
+        px1: 1
+        py1: 0
+        px2: 3
+        py2: 32
+        px3: 5
+        py3: 64
+        px4: 7
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: (x - 2)^2 \cdot (x - 5)
+        xlo: 1
+        xhi: 6
+        ylo: -6
+        yhi: 7
+        px1: 2
+        py1: -0.0
+        px2: 3
+        py2: -2
+        px3: 4
+        py3: -4
+        px4: 5
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: '-x^2 \cdot (x - 3)'
+        xlo: -1
+        xhi: 4
+        ylo: -7
+        yhi: 6
+        px1: 0
+        py1: 0
+        px2: 1
+        py2: 2
+        px3: 2
+        py3: 4
+        px4: 3
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: 2(x + 2)^2 \cdot (x - 4)
+        xlo: -3
+        xhi: 5
+        ylo: -84
+        yhi: 53
+        px1: -2
+        py1: -0.0
+        px2: 0
+        py2: -32
+        px3: 2
+        py3: -64
+        px4: 4
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) > 0$ und $f''(x) < 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: '-2(x + 2)^2 \cdot (x - 7)'
+        xlo: -3
+        xhi: 8
+        ylo: -129
+        yhi: 274
+        px1: -2
+        py1: 0
+        px2: 1
+        py2: 108
+        px3: 4
+        py3: 216
+        px4: 7
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: x^2 \cdot (x - 6)
+        xlo: -1
+        xhi: 7
+        ylo: -42
+        yhi: 27
+        px1: 0
+        py1: -0.0
+        px2: 2
+        py2: -16
+        px3: 4
+        py3: -32
+        px4: 6
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: (x - 2)^2 \cdot (x - 11)
+        xlo: 1
+        xhi: 12
+        ylo: -137
+        yhi: 65
+        px1: 2
+        py1: -0.0
+        px2: 5
+        py2: -54
+        px3: 8
+        py3: -108
+        px4: 11
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: '-(x - 1)^2 \cdot (x - 7)'
+        xlo: 0
+        xhi: 8
+        ylo: -27
+        yhi: 42
+        px1: 1
+        py1: 0
+        px2: 3
+        py2: 16
+        px3: 5
+        py3: 32
+        px4: 7
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) = 0$
+        fx: '-x^2 \cdot (x - 9)'
+        xlo: -1
+        xhi: 10
+        ylo: -65
+        yhi: 137
+        px1: 0
+        py1: 0
+        px2: 3
+        py2: 54
+        px3: 6
+        py3: 108
+        px4: 9
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: '-(x + 1)^2 \cdot (x - 2)'
+        xlo: -2
+        xhi: 3
+        ylo: -7
+        yhi: 6
+        px1: -1
+        py1: 0
+        px2: 0
+        py2: 2
+        px3: 1
+        py3: 4
+        px4: 2
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) > 0$ und $f''(x) > 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: '-2x^2 \cdot (x - 3)'
+        xlo: -1
+        xhi: 4
+        ylo: -13
+        yhi: 12
+        px1: 0
+        py1: 0
+        px2: 1
+        py2: 4
+        px3: 2
+        py3: 8
+        px4: 3
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) < 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: 2(x - 2)^2 \cdot (x - 11)
+        xlo: 1
+        xhi: 12
+        ylo: -274
+        yhi: 129
+        px1: 2
+        py1: -0.0
+        px2: 5
+        py2: -108
+        px3: 8
+        py3: -216
+        px4: 11
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) > 0$ und $f''(x) = 0$
+        fx: (x + 1)^2 \cdot (x - 8)
+        xlo: -2
+        xhi: 9
+        ylo: -137
+        yhi: 65
+        px1: -1
+        py1: -0.0
+        px2: 2
+        py2: -54
+        px3: 5
+        py3: -108
+        px4: 8
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) = 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) < 0$
+        fx: 2(x + 1)^2 \cdot (x - 5)
+        xlo: -2
+        xhi: 6
+        ylo: -84
+        yhi: 53
+        px1: -1
+        py1: -0.0
+        px2: 1
+        py2: -32
+        px3: 3
+        py3: -64
+        px4: 5
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) > 0$ und $f''(x) < 0$
+        fx: (x - 1)^2 \cdot (x - 4)
+        xlo: 0
+        xhi: 5
+        ylo: -6
+        yhi: 7
+        px1: 1
+        py1: -0.0
+        px2: 2
+        py2: -2
+        px3: 3
+        py3: -4
+        px4: 4
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) = 0$ und $f''(x) = 0$
+        fx: '-(x - 1)^2 \cdot (x - 4)'
+        xlo: 0
+        xhi: 5
+        ylo: -7
+        yhi: 6
+        px1: 1
+        py1: 0
+        px2: 2
+        py2: 2
+        px3: 3
+        py3: 4
+        px4: 4
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) > 0$ und $f''(x) < 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: '-2(x - 2)^2 \cdot (x - 8)'
+        xlo: 1
+        xhi: 9
+        ylo: -53
+        yhi: 84
+        px1: 2
+        py1: 0
+        px2: 4
+        py2: 32
+        px3: 6
+        py3: 64
+        px4: 8
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) > 0$ und $f''(x) > 0$
+        fx: '-(x - 2)^2 \cdot (x - 11)'
+        xlo: 1
+        xhi: 12
+        ylo: -65
+        yhi: 137
+        px1: 2
+        py1: 0
+        px2: 5
+        py2: 54
+        px3: 8
+        py3: 108
+        px4: 11
+        py4: -0.0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) < 0$
+        r2: $f'(x) < 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) > 0$
+        r4: $f'(x) > 0$ und $f''(x) > 0$
+        r5: $f'(x) > 0$ und $f''(x) = 0$
+        r6: $f'(x) < 0$ und $f''(x) > 0$
+        fx: 2x^2 \cdot (x - 6)
+        xlo: -1
+        xhi: 7
+        ylo: -84
+        yhi: 53
+        px1: 0
+        py1: -0.0
+        px2: 2
+        py2: -32
+        px3: 4
+        py3: -64
+        px4: 6
+        py4: 0
+      - l1: Punkt $P$
+        l2: Punkt $Q$
+        l3: Punkt $R$
+        l4: Punkt $S$
+        r1: $f'(x) = 0$ und $f''(x) > 0$
+        r2: $f'(x) > 0$ und $f''(x) = 0$
+        r3: $f'(x) = 0$ und $f''(x) < 0$
+        r4: $f'(x) < 0$ und $f''(x) < 0$
+        r5: $f'(x) < 0$ und $f''(x) > 0$
+        r6: $f'(x) < 0$ und $f''(x) = 0$
+        fx: '-2(x - 2)^2 \cdot (x - 5)'
+        xlo: 1
+        xhi: 6
+        ylo: -13
+        yhi: 12
+        px1: 2
+        py1: 0
+        px2: 3
+        py2: 4
+        px3: 4
+        py3: 8
+        px4: 5
+        py4: -0.0
 subtasks:
   - id: a
     label: a1
     competences:
       - AN 3.3
     prompt: |-
-      Gegeben ist die Polynomfunktion $f$ mit $f(x) = [[o.fx]]$.
+      In der nachstehenden Abbildung ist der Graph einer Polynomfunktion $f$ dritten Grades dargestellt. Die Punkte $P$, $Q$, $R$ und $S$ liegen auf dem Graphen.
 
-      Ordnen Sie den vier Stellen jeweils die zutreffende Aussage aus A bis F zu.
+      Ordnen Sie den vier Punkten jeweils die zutreffende Aussage über $f'$ und $f''$ an der jeweiligen Stelle aus A bis F zu.
     response:
       kind: matching
       left:
-        - { id: '1', text: '[[o.l1]]' }
-        - { id: '2', text: '[[o.l2]]' }
-        - { id: '3', text: '[[o.l3]]' }
-        - { id: '4', text: '[[o.l4]]' }
+        - id: '1'
+          text: '[[o.l1]]'
+        - id: '2'
+          text: '[[o.l2]]'
+        - id: '3'
+          text: '[[o.l3]]'
+        - id: '4'
+          text: '[[o.l4]]'
       right:
-        - { id: A, text: '[[o.r1]]' }
-        - { id: B, text: '[[o.r2]]' }
-        - { id: C, text: '[[o.r3]]' }
-        - { id: D, text: '[[o.r4]]' }
-        - { id: E, text: '[[o.r5]]' }
-        - { id: F, text: '[[o.r6]]' }
+        - id: A
+          text: '[[o.r1]]'
+        - id: B
+          text: '[[o.r2]]'
+        - id: C
+          text: '[[o.r3]]'
+        - id: D
+          text: '[[o.r4]]'
+        - id: E
+          text: '[[o.r5]]'
+        - id: F
+          text: '[[o.r6]]'
       correct:
         '1': A
         '2': B
@@ -573,13 +985,50 @@ subtasks:
         '4': D
     points: 1
     hints:
-      - "Berechnen Sie die Nullstellen von $f'$ und $f''$ und überlegen Sie die Vorzeichen dazwischen."
-    solution: 'Die doppelte Nullstelle ist eine Extremstelle, die zweite Extremstelle liegt bei zwei Dritteln des Abstands zur einfachen Nullstelle, die Wendestelle genau in der Mitte zwischen den beiden Extremstellen. An der einfachen Nullstelle ist die Funktion streng monoton und hat dieselbe Krümmung wie an der benachbarten Extremstelle.'
-    scoring: 'Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.'
+      - "Waagrechte Tangente: $f' = 0$; Graph steigt: $f' > 0$. Wendepunkt: $f'' = 0$; linksgekrümmt (nach oben offen): $f'' > 0$."
+    solution: |-
+      Die doppelte Nullstelle ist eine Extremstelle, die zweite Extremstelle liegt bei zwei Dritteln des Abstands zur einfachen Nullstelle, die Wendestelle genau in der Mitte zwischen den beiden Extremstellen. An der einfachen Nullstelle ist die Funktion streng monoton und hat dieselbe Krümmung wie an der benachbarten Extremstelle.
+
+      Der Funktionsterm des abgebildeten Graphen ist $f(x) = [[o.fx]]$.
+    scoring: Ein Punkt ist nur dann zu geben, wenn jedem Element ausschließlich die laut Lösungserwartung richtige Zuordnung zugewiesen ist.
+    figures:
+      - kind: function
+        functions:
+          - expr: '[[o.fx]]'
+            label: f
+        points:
+          - x:
+              calc: o.px1
+            'y':
+              calc: o.py1
+            label: P
+          - x:
+              calc: o.px2
+            'y':
+              calc: o.py2
+            label: Q
+          - x:
+              calc: o.px3
+            'y':
+              calc: o.py3
+            label: R
+          - x:
+              calc: o.px4
+            'y':
+              calc: o.py4
+            label: S
+        xRange:
+          - calc: o.xlo
+          - calc: o.xhi
+        yRange:
+          - calc: o.ylo
+          - calc: o.yhi
+        yLabel: f(x)
+        description: Graph einer Polynomfunktion f dritten Grades mit den markierten Punkten P, Q, R und S
 license:
   source: srdp
   license: CC-BY-4.0
-  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Punkte auf einem Graphen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_dr16a); bearbeitet: Auswahlformat und wechselnde Zahlen)'
+  attribution: 'Datenquelle: Bundesministerium für Bildung (SRDP-Aufgabenpool, Aufgabe „Punkte auf einem Graphen“, Teil a (SRDP-Nummer in der Übungssammlung nicht angegeben, interner Verweis ms_dr16a); bearbeitet: Graph als Abbildung, Zuordnungsformat und wechselnde Zahlen)'
   url: https://aufgabenpool.at/srdp/startseite/
 authors:
   - redaktion

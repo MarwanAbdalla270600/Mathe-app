@@ -43,9 +43,9 @@ import { TranslatePipe } from '../i18n/i18n';
               <option value="" [selected]="!value()[item.id]">
                 – {{ 'ui.pleaseChoose' | t }} –
               </option>
-              @for (target of right(); track target.id) {
+              @for (target of right(); track target.id; let j = $index) {
                 <option [value]="target.id" [selected]="value()[item.id] === target.id">
-                  {{ target.id }}
+                  {{ letter(j) }}
                 </option>
               }
             </select>
@@ -53,9 +53,9 @@ import { TranslatePipe } from '../i18n/i18n';
         }
       </ol>
       <ul class="space-y-3" [attr.aria-label]="'ui.matching.options' | t">
-        @for (target of right(); track target.id) {
+        @for (target of right(); track target.id; let j = $index) {
           <li class="flex items-start gap-2 rounded-md bg-surface-muted p-3">
-            <span class="font-semibold">{{ target.id }}</span>
+            <span class="font-semibold">{{ letter(j) }}</span>
             <mmp-markdown [content]="target.text" class="flex-1" />
           </li>
         }
@@ -70,6 +70,11 @@ export class Matching {
   readonly feedback = input<Readonly<Record<string, OptionFeedback>> | null>(null);
   readonly value = model<Readonly<Record<string, string>>>({});
   protected readonly id = uniqueId('mmp-match');
+
+  /** Anzeige-Buchstabe nach Position: Die Kennungen rechts sind gemischt, angezeigt wird immer A, B, C … */
+  protected letter(index: number): string {
+    return String.fromCharCode(65 + index);
+  }
 
   protected assign(leftId: string, rightId: string): void {
     const rest = Object.fromEntries(Object.entries(this.value()).filter(([key]) => key !== leftId));
