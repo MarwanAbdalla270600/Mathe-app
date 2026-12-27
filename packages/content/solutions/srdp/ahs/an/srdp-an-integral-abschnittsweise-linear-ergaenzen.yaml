@@ -1,0 +1,22 @@
+id: srdp-an-integral-abschnittsweise-linear-ergaenzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Teilen Sie das Integral auf: $\int_{-4}^4 f = \int_{-4}^0 f + \int_0^4 f$.
+      - |-
+        Linker Teil: ein Rechteck von $-4$ bis $[[o.x1]]$ mit Höhe $[[o.y0]]$ und ein Dreieck von $[[o.x1]]$ bis $0$ – beide unterhalb der Achse, also negativ.
+      - |-
+        Für $f(x) = k \cdot x$ ist $\int_0^4 f(x)\,\mathrm{d}x = \frac{1}{2} \cdot 4 \cdot 4k = 8k$. Lösen Sie $\int_{-4}^0 f + 8k = [[o.I]]$ nach $k$.
+    solution: |-
+      **1. Linker Teil (Rechteck + Dreieck, vorzeichenbehaftet):**
+      $$\int_{-4}^0 f(x)\,\mathrm{d}x = ([[o.y0]]) \cdot ([[o.x1]] + 4) + \frac{1}{2} \cdot ([[o.y0]]) \cdot (0 - ([[o.x1]]))$$
+
+      **2. Rechter Teil:** Für $f(x) = kx$ ergibt sich ein Dreieck mit Grundlinie $4$ und Höhe $4k$:
+      $$\int_0^4 kx\,\mathrm{d}x = 8k$$
+
+      **3. Gleichung lösen:** $\int_{-4}^0 f + 8k = [[o.I]]$ liefert $k$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den linken Teil positiv zählen; im rechten Teil $4k$ statt $8k$ verwenden.

@@ -1,0 +1,28 @@
+id: srdp-an-integral-und-flaecheninhalt-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Integral zählt eine Fläche unterhalb der $x$-Achse negativ: $\int_a^b f(x)\,\mathrm{d}x = -A_2$.
+      - |-
+        Also $\int_0^a f = A_1 = [[A1]]$, $\int_a^b f = -[[A2]]$, $\int_b^c f = A_3 = [[A3]]$.
+      - |-
+        Setzen Sie diese drei Werte in jeden Ausdruck ein. Achtung: $-\int_a^b f = +[[A2]]$.
+    solution: |-
+      **1. Teilintegrale:** $\int_0^a f = [[A1]]$, $\int_a^b f = -[[A2]]$, $\int_b^c f = [[A3]]$.
+
+      **2. Ausdrücke:**
+
+      - $\int_0^c f = [[A1]] - [[A2]] + [[A3]] = [[A1 - A2 + A3]]$
+      - $\int_0^a f + \int_a^b f = [[A1]] - [[A2]] = [[A1 - A2]]$
+      - $\int_0^a f - \int_a^b f + \int_b^c f = [[A1]] + [[A2]] + [[A3]] = [[A1 + A2 + A3]]$
+      - $\int_a^c f + [[K]] = -[[A2]] + [[A3]] + [[K]] = [[K - A2 + A3]]$
+
+      **Ergebnis:** Zuordnung:
+
+      - $\int_0^c f(x)\,\mathrm{d}x$ → $[[A1 - A2 + A3]]$
+      - $\int_0^a f + \int_a^b f$ → $[[A1 - A2]]$
+      - $\int_0^a f - \int_a^b f + \int_b^c f$ → $[[A1 + A2 + A3]]$
+      - $\int_a^c f + [[K]]$ → $[[K - A2 + A3]]$
+
+      **Typische Fehler:** Integral und Flächeninhalt gleichsetzen; das doppelte Minus bei $-\int_a^b f$ übersehen.

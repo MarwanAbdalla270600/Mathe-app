@@ -1,0 +1,20 @@
+id: srdp-an-integral-verschobene-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        $g(x) = f(x) + [[k]]$: Teilen Sie das Integral mit der Summenregel auf.
+      - |-
+        $\int_{[[u]]}^{[[v]]} g = \int_{[[u]]}^{[[v]]} f + \int_{[[u]]}^{[[v]]} [[k]]\,\mathrm{d}x$, wobei $\int_{[[u]]}^{[[v]]} [[k]]\,\mathrm{d}x = [[k]] \cdot ([[v]] - [[u]])$.
+      - |-
+        $\int_{[[u]]}^{[[v]]} f = F([[v]]) - F([[u]])$ – lesen Sie die Werte aus der Tabelle ab.
+    solution: |-
+      **1. Aufteilen:**
+      $$\int_{[[u]]}^{[[v]]} g(x)\,\mathrm{d}x = \int_{[[u]]}^{[[v]]} f(x)\,\mathrm{d}x + [[k]] \cdot ([[v]] - [[u]])$$
+
+      **2. Hauptsatz mit Tabellenwerten:**
+      $$F([[v]]) - F([[u]]) + [[k]] \cdot [[v - u]] = [[num(Fv)]] - [[num(Fu)]] + [[k * (v - u)]] = [[num(Fv - Fu + k * (v - u))]]$$
+
+      **Ergebnis:** $[[num(Fv - Fu + k * (v - u))]]$
+
+      **Typische Fehler:** Die Verschiebung um $[[k]]$ nur einmal addieren statt mit der Intervalllänge zu multiplizieren; die Verschiebung ganz vergessen.

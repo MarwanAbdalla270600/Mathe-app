@@ -1,0 +1,23 @@
+id: srdp-an-integral-abschnittsweise-linear
+subtasks:
+  a:
+    hints:
+      - |-
+        Zerlegen Sie die Fläche unter dem Graphen in Rechteck, Dreiecke bzw. Trapez. Flächen unterhalb der $x$-Achse zählen negativ.
+      - |-
+        Von $0$ bis $[[p]]$: Rechteck mit Höhe $[[h]]$. Von $[[p]]$ bis $[[q]]$: Der Graph fällt linear von $[[h]]$ auf $-[[h2]]$.
+      - |-
+        Der lineare Teil lässt sich als „Trapez mit vorzeichenbehafteten Höhen“ berechnen: $\frac{[[w]] \cdot ([[h]] + (-[[h2]]))}{2}$.
+    solution: |-
+      **1. Rechteck:** $\int_0^{[[p]]} f = [[h]] \cdot [[p]] = [[h * p]]$.
+
+      **2. Linearer Abschnitt:** Für eine lineare Funktion ist das Integral Intervalllänge mal Mittelwert der Randwerte:
+      $$\int_{[[p]]}^{[[q]]} f = [[w]] \cdot \frac{[[h]] + (-[[h2]])}{2}$$
+      (Das Dreieck oberhalb der Achse zählt positiv, das darunter negativ.)
+
+      **3. Summe:**
+      $$\int_0^{[[q]]} f(x)\,\mathrm{d}x = [[num(I, 3)]]$$
+
+      **Ergebnis:** $[[num(I, 3)]]$
+
+      **Typische Fehler:** Den Teil unterhalb der Achse positiv zählen (liefert den Flächeninhalt statt des Integrals); den fallenden Abschnitt vergessen.
