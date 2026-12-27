@@ -1,0 +1,108 @@
+id: am-ahs2-polynomfunktion-dritten-grades-schar
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f_t'(x) = [[o.k3]] x^2 - [[o.a4]] x + [[o.at]]$.
+      - |-
+        Multiplizieren Sie die Gleichung $f_t'(x) = 0$ mit $t$ und wenden Sie die Lösungsformel an (oder testen Sie $x = t$ und $x = \frac{t}{3}$).
+      - |-
+        Beide Werte erfüllen $f_t'(x) = 0$.
+    solution: |-
+      **1. Ableitung:** $f_t'(x) = [[o.k3]] x^2 - [[o.a4]] x + [[o.at]]$.
+
+      **2. Lösen:** Quadratische Gleichung in $x$ (z. B. mit $t$ multiplizieren und die Lösungsformel anwenden) ⇒ $x_1 = \frac{t}{3}$, $x_2 = t$.
+
+      **Mit GeoGebra:** Im CAS-Fenster $f_t$ mit $t$ als Variable definieren, dann `Löse(f'(x) = 0, x)` – GeoGebra liefert beide Lösungen in Abhängigkeit von $t$. Zur Kontrolle mit einem Schieberegler für $t$ die Extrempunkte im Grafikfenster beobachten.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $x = 0$ als Lösung angeben (das ist eine Nullstelle von $f_t$, nicht von $f_t'$).
+  a2:
+    hints:
+      - |-
+        $f_t(t) = 0$: Punkt auf der $x$-Achse.
+      - |-
+        $f_t'(t) = 0$: waagrechte Tangente.
+      - |-
+        $f_t''(t) > 0$: Linkskrümmung ⇒ Tiefpunkt.
+    solution: |-
+      **Deutung:** Bei $x = t$ liegt ein Punkt auf der $x$-Achse mit waagrechter Tangente und Linkskrümmung ⇒ Tiefpunkt auf der $x$-Achse; der Graph berührt die Achse dort (doppelte Nullstelle).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Hochpunkt (falsches Vorzeichen von $f''$).
+  b1:
+    hints:
+      - |-
+        Krümmungswechsel = Wendestelle: $f_t''(x) = 0$.
+      - |-
+        $f_t''(x) = [[o.k6]] x - [[o.a4]]$.
+      - |-
+        Nach $x$ auflösen.
+    solution: |-
+      **Wendestelle:** $[[o.k6]] x - [[o.a4]] = 0$ ⇒ $x_0 = \frac{2t}{3}$ (genau in der Mitte zwischen den Extremstellen $\frac{t}{3}$ und $t$).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $f_t'(x) = 0$ lösen.
+  b2:
+    hints:
+      - |-
+        Krümmung an einer Stelle: Vorzeichen von $f_t''$.
+      - |-
+        $f_t''(0) = [[o.k6]] \cdot 0 - [[o.a4]]$.
+      - |-
+        Hängt das Vorzeichen von $t$ ab?
+    solution: |-
+      **Wert:** $f_t''(0) = -[[o.a4]] < 0$ für alle $t$ ⇒ rechtsgekrümmt.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das Vorzeichen von $t$ ins Spiel bringen – der Term hängt nicht von $t$ ab.
+  c1:
+    hints:
+      - |-
+        Für $t > 0$ ist $f_t \geq 0$ in $[0; t]$ (Tiefpunkt bei $t$ auf der Achse).
+      - |-
+        $A(t) = \int_0^t f_t(x)\,\mathrm{d}x$.
+      - |-
+        Stammfunktion bilden, $t$ einsetzen, vereinfachen.
+    solution: |-
+      **1. Integral:** $A(t) = \int_0^t \left([[o.k1]] x^3 - [[o.a2]] x^2 + [[o.at]] x\right)\mathrm{d}x$.
+
+      **2. Ergebnis:** Alle Summanden enthalten $t^3$ ⇒ $A$ ist eine Polynomfunktion dritten Grades in $t$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $t$ beim Integrieren wie die Variable $x$ behandeln.
+  c2:
+    hints:
+      - |-
+        $A(t) = c \cdot t^3$.
+      - |-
+        $A([[o.tv]])$ einsetzen.
+      - |-
+        $A(2t) = c \cdot 8t^3$.
+    solution: |-
+      **1. Wert:** $A([[o.tv]]) = [[o.Av]]$.
+
+      **2. Verhältnis:** $A(t) : A(2t) = t^3 : (2t)^3 = 1 : 8$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $1 : 2$ (linear statt kubisch).
+  d1:
+    hints:
+      - |-
+        $f_{-1}(x) = f_1(-x)$: Der Funktionswert an der Stelle $x$ ist der von $f_1$ an der Stelle $-x$.
+      - |-
+        Welche Abbildung vertauscht $x$ und $-x$?
+      - |-
+        Spiegelung an der $y$-Achse.
+    solution: |-
+      **Deutung:** $f_{-1}(x) = f_1(-x)$ ⇒ Graph von $f_{-1}$ ist das Spiegelbild des Graphen von $f_1$ an der senkrechten Achse.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Spiegelung an der $x$-Achse ($-f_1(x)$).
