@@ -1,0 +1,23 @@
+id: srdp-bhs-a-hallenbad-wasserstand-relative-absolute-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Unterscheiden Sie: Die absolute Änderung ist eine Differenz (in cm), die relative Änderung setzt diese Differenz ins Verhältnis zum Anfangswert (in %).
+      - |-
+        Absolute Änderung: $W_7 - W_3$. Relative Änderung: $\frac{W_7 - W_3}{W_3}$.
+      - |-
+        $W_7 - W_3 = [[o.W7]] - [[o.W3]] = [[o.W7 - o.W3]]$ cm; teilen Sie diesen Wert durch $[[o.W3]]$ und rechnen Sie in Prozent um.
+    solution: |-
+      **1. Absolute Änderung:**
+      $$W_7 - W_3 = [[o.W7]] - [[o.W3]] = [[o.W7 - o.W3]] \text{ cm}$$
+
+      **2. Relative Änderung:**
+      $$\frac{W_7 - W_3}{W_3} = \frac{[[o.W7 - o.W3]]}{[[o.W3]]} \approx [[num((o.W7 - o.W3) / o.W3, 4)]] \approx [[num((o.W7 - o.W3) / o.W3 * 100, 1)]]\,\%$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\frac{W_7}{W_3}$ (Faktor $[[num(o.W7 / o.W3, 3)]]$, also $[[num(o.W7 / o.W3 * 100, 1)]]\,\%$) als relative Änderung angeben – davon muss noch $1$ bzw. $100\,\%$ abgezogen werden.
+      - Durch den Endwert $W_7$ statt durch den Anfangswert $W_3$ dividieren.
+      - Die mittlere Änderungsrate ($\frac{[[o.W7 - o.W3]]}{4}$ cm/h) mit der absoluten Änderung verwechseln.

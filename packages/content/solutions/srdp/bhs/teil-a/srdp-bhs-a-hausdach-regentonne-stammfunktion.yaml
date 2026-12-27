@@ -1,0 +1,25 @@
+id: srdp-bhs-a-hausdach-regentonne-stammfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        $F$ ist eine Stammfunktion von $f$. Wie hängen also die Eigenschaften von $F$ (Monotonie, Krümmung) mit $f$ und $f'$ zusammen?
+      - |-
+        $F' = f$ und $F'' = f'$. Wo $f > 0$ ist, steigt $F$. Wo $f$ ein lokales Maximum hat, wechselt $F''$ das Vorzeichen – dort hat $F$ eine Wendestelle.
+      - |-
+        Bei $t_1 = [[o.t1]]$ ist $f$ maximal: Links davon steigt $f$ ($F'' > 0$, $F$ positiv gekrümmt), rechts davon fällt $f$ ($F$ negativ gekrümmt). Die Wassermenge nach $T$ Stunden ist Anfangsmenge plus zugeflossene Menge.
+    solution: |-
+      **1. Monotonie:** $F' = f > 0$, daher ist $F$ streng monoton steigend – $F$ hat keine lokale Maximumstelle und keine waagrechte Tangente.
+
+      **2. Krümmung:** $F'' = f'$. Bis $t_1 = [[o.t1]]$ steigt $f$, also ist $F$ dort positiv gekrümmt; danach fällt $f$ und $F$ ist negativ gekrümmt. Bei $t_1 = [[o.t1]]$ hat $F$ eine Wendestelle (Steigung dort $f(t_1) = [[o.fm]]$ L/h, nicht null).
+
+      **3. Bedeutung des Integrals:** $\int_0^{T} f(t) \,\mathrm{d}t$ ist die in den ersten $T$ Stunden zugeflossene Wassermenge. Zusammen mit den $[[o.V0]]$ L Anfangsmenge ergibt $[[o.V0]] + \int_0^{T} f(t) \,\mathrm{d}t = F(T)$ die Wassermenge nach $T$ Stunden.
+
+      **4. Wendestelle von $f$:** Bei $t_2 = [[o.t2]]$ hat $f$ eine Wendestelle, $F$ dort aber kein Extremum (dafür müsste $f(t_2) = 0$ sein).
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit $F' = f > 0$ (steigend), $F'' = f'$ (Wendestelle bzw. Krümmung bei $t_1$) oder mit „Anfangsmenge plus Integral“ übereinstimmen.
+
+      **Typische Fehler:**
+      - Ein Maximum von $f$ für ein Maximum von $F$ halten.
+      - Den Funktionswert $f(t_1) = [[o.fm]]$ für den Wert $F(t_1)$ halten.
+      - Die Anfangsmenge $[[o.V0]]$ L beim Integral vergessen.

@@ -1,0 +1,27 @@
+id: srdp-bhs-a-herzmuster-flaechen-halbierung
+subtasks:
+  a:
+    hints:
+      - |-
+        Jedes Herz verdeckt die Mitte des vorigen. Welcher Teil des größten (schwarzen) Herzens bleibt sichtbar, welcher Teil des dritten?
+      - |-
+        Sichtbar schwarz ist: Herz 1 minus Herz 2, plus Herz 3 minus Herz 4, … Das ergibt eine Summe mit abwechselnden Vorzeichen: $A_1 - A_2 + A_3 - \dots$ mit $[[o.n]]$ Summanden.
+      - |-
+        Die Flächen bilden eine geometrische Folge mit $q = \frac{1}{2}$. Mit abwechselnden Vorzeichen ist der Faktor $-\frac{1}{2}$: $s_n = A_1 \cdot \frac{1 - (-\frac{1}{2})^n}{1 + \frac{1}{2}}$.
+    solution: |-
+      **1. Sichtbare schwarze Fläche:** Herz 1 ist schwarz, Herz 2 verdeckt dessen Mitte, Herz 3 ist wieder schwarz usw. Daher
+      $$A_{schwarz} = A_1 - A_2 + A_3 - A_4 + \dots \quad ([[o.n]] \text{ Summanden})$$
+
+      **2. Geometrische Reihe:** Mit $A_1 = [[o.Apie]]$ und dem Faktor $-\frac{1}{2}$:
+      $$A_{schwarz} = [[o.Apie]] \cdot \frac{1 - \left(-\frac{1}{2}\right)^{[[o.n]]}}{1 - \left(-\frac{1}{2}\right)} = [[o.Apie]] \cdot \frac{2}{3} \cdot \left(1 - \left(-\frac{1}{2}\right)^{[[o.n]]}\right)$$
+
+      **3. Zahlenwert:** $A_{schwarz} \approx [[num(val(o.At) * pi * 2 / 3 * (1 - (-0.5) ^ o.n), 3)]]$ dm²
+
+      **Mit GeoGebra:** `Summe(Folge([[dot(val(o.At))]] pi (-0.5)^(k-1), k, 1, [[o.n]]))` berechnet die Summe direkt.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Alle Herzflächen addieren (ohne die verdeckten Teile abzuziehen).
+      - Nur das größte Herz minus das zweite rechnen und die inneren schwarzen Herzen vergessen.
+      - Die Anzahl der Summanden falsch zählen.

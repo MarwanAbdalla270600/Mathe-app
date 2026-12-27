@@ -1,0 +1,24 @@
+id: srdp-bhs-a-heizen-erdgas-monatsverbrauch-vergleichen
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Integral über einen Monat ist die Fläche unter dem Graphen von $r$ in diesem Monat. Bei gleich langen Intervallen gilt: Je höher der Graph, desto größer die Fläche.
+      - |-
+        $r$ hat sein Maximum bei $t = [[o.t0]]$ (Winter) und sein Minimum bei $t = [[num(val(o.t0) + 6, 1)]]$ (Sommer). Ein Bruch $\frac{1}{b - a}\int_a^b r(t) \,\mathrm{d}t$ ist der mittlere Monatsverbrauch im Intervall $[a;\ b]$.
+      - |-
+        Vergleichen Sie die Höhe des Graphen im Monat [[o.mon]] ($[[o.km]] \le t \le [[o.k]]$) mit der Höhe im anderen Monat bzw. mit der mittleren Höhe im angegebenen Intervall – oder berechnen Sie alle Integrale mit Technologie.
+    solution: |-
+      **1. Verlauf von $r$:** Der Cosinus ist bei $t = [[o.t0]]$ maximal ($r = [[o.M + o.Am]]$ kWh/Monat) und bei $t = [[num(val(o.t0) + 6, 1)]]$ minimal ($r = [[o.M - o.Am]]$ kWh/Monat). Danach steigt der Verbrauch wieder.
+
+      **2. Monatsvergleich:** $\int_{[[o.km]]}^{[[o.k]]} r(t) \,\mathrm{d}t$ ist der Energieverbrauch im [[o.mon]]. Für einen anderen Monat gleicher Länge ist die Fläche größer, wenn der Graph dort höher liegt, also näher am Wintermaximum.
+
+      **3. Vergleich mit Mittelwert:** $\frac{1}{b - a}\int_a^b r(t) \,\mathrm{d}t$ ist der durchschnittliche Verbrauch pro Monat in $[a;\ b]$. Liegt der Graph im [[o.mon]] überwiegend über (unter) diesem Durchschnitt, ist der Verbrauch im [[o.mon]] größer (kleiner).
+
+      **Mit GeoGebra:** `r(t) = [[o.M]] + [[o.Am]] cos(pi/6 (t - [[dot(val(o.t0))]]))` eingeben und z. B. `Integral(r, [[o.km]], [[o.k]])` sowie die Vergleichsintegrale bzw. Mittelwerte berechnen. Am Graphen kontrollieren, dass das Ergebnis zur Lage der Monate passt.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Integralwert über mehrere Monate direkt mit dem Wert eines einzelnen Monats vergleichen, ohne durch die Anzahl der Monate zu dividieren.
+      - Den Graphen falsch lesen: Hoher Verbrauch ist im Winter, nicht im Sommer.

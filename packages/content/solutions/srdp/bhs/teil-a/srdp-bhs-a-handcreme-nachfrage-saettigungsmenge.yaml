@@ -1,0 +1,27 @@
+id: srdp-bhs-a-handcreme-nachfrage-saettigungsmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine lineare Funktion ist durch zwei Punkte festgelegt. Welche neue Menge gehört zum Preis $[[o.p2]]$ GE/ME?
+      - |-
+        Die Menge erhöht sich um $50\,\%$: $[[o.x1]] \cdot 1{,}5 = [[o.x1 * 1.5]]$ ME. Punkte: $([[o.x1]] \mid [[o.p1]])$ und $([[o.x1 * 1.5]] \mid [[o.p2]])$.
+      - |-
+        Steigung $k = \frac{[[o.p2]] - [[o.p1]]}{[[o.x1 * 1.5]] - [[o.x1]]}$; danach $d$ durch Einsetzen eines Punktes. Sättigungsmenge: $p_N(x) = 0$ lösen.
+    solution: |-
+      **1. Zweiter Punkt:** $x_2 = [[o.x1]] \cdot 1{,}5 = [[o.x1 * 1.5]]$ ME bei $p = [[o.p2]]$ GE/ME.
+
+      **2. Steigung:**
+      $$k = \frac{[[o.p2]] - [[o.p1]]}{[[o.x1 * 1.5]] - [[o.x1]]} = \frac{[[num(val(o.p2) - val(o.p1), 2)]]}{[[o.x1 / 2]]} = [[num((val(o.p2) - val(o.p1)) / (o.x1 / 2), 4)]]$$
+
+      **3. Achsenabschnitt:** $[[o.p1]] = [[num((val(o.p2) - val(o.p1)) / (o.x1 / 2), 4)]] \cdot [[o.x1]] + d \Rightarrow d = [[num(val(o.p1) - (val(o.p2) - val(o.p1)) / (o.x1 / 2) * o.x1, 2)]]$
+
+      **4. Sättigungsmenge:** $p_N(x) = 0 \Rightarrow x = \frac{[[num(val(o.p1) - (val(o.p2) - val(o.p1)) / (o.x1 / 2) * o.x1, 2)]]}{[[num(-(val(o.p2) - val(o.p1)) / (o.x1 / 2), 4)]]} = [[num((val(o.p1) - (val(o.p2) - val(o.p1)) / (o.x1 / 2) * o.x1) / (-(val(o.p2) - val(o.p1)) / (o.x1 / 2)), 0)]]$ ME
+
+      **Mit GeoGebra:** `p_N = Gerade(([[o.x1]], [[dot(val(o.p1))]]), ([[o.x1 * 1.5]], [[dot(val(o.p2))]]))` liefert die Gerade, `Schneide(p_N, xAchse)` die Sättigungsmenge.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Erhöhung um $50\,\%$ als $[[o.x1]] + 50$ statt $[[o.x1]] \cdot 1{,}5$ rechnen.
+      - Die Sättigungsmenge mit dem Höchstpreis ($p_N(0)$) verwechseln.

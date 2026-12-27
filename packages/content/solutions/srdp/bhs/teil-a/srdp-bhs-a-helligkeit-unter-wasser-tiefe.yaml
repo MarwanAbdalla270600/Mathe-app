@@ -1,0 +1,26 @@
+id: srdp-bhs-a-helligkeit-unter-wasser-tiefe
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Abnahme um einen festen Prozentsatz pro Meter bedeutet exponentielle Abnahme. Welcher Faktor pro Meter gehört zu $[[o.p]]\,\%$ Abnahme?
+      - |-
+        Faktor pro Meter: $1 - \frac{[[o.p]]}{100} = [[num(1 - o.p / 100, 2)]]$. Ansatz: $H_0 \cdot [[num(1 - o.p / 100, 2)]]^x = [[o.q]] \cdot H_0$.
+      - |-
+        $H_0$ kürzen und logarithmieren: $x = \frac{\ln([[o.q]])}{\ln([[num(1 - o.p / 100, 2)]])}$.
+    solution: |-
+      **1. Modell:** $H(x) = H_0 \cdot [[num(1 - o.p / 100, 2)]]^x$ ($x$ … Tiefe in m)
+
+      **2. Gleichung:**
+      $$H_0 \cdot [[num(1 - o.p / 100, 2)]]^x = [[o.q]] \cdot H_0 \ \Rightarrow\ [[num(1 - o.p / 100, 2)]]^x = [[o.q]]$$
+
+      **3. Logarithmieren:**
+      $$x = \frac{\ln([[o.q]])}{\ln([[num(1 - o.p / 100, 2)]])} \approx [[num(ln(val(o.q)) / ln(1 - o.p / 100), 2)]] \text{ m}$$
+
+      **Mit GeoGebra:** `NLöse([[dot(1 - o.p / 100)]]^x = [[dot(val(o.q))]], x)` liefert die Tiefe direkt.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Mit $[[num(o.p / 100, 2)]]$ statt mit dem Restfaktor $[[num(1 - o.p / 100, 2)]]$ rechnen.
+      - Linear rechnen ($[[num(100 - val(o.q) * 100, 0)]]\,\% : [[o.p]]\,\%$), das ergibt $\approx [[num((1 - val(o.q)) / (o.p / 100), 2)]]$ m.

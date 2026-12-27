@@ -1,0 +1,30 @@
+id: srdp-bhs-a-haunold-spaziergang-einholen-weg-zeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Zeichnen Sie für Andrea und Chris eine Gerade in das Weg-Zeit-Diagramm: Sie beginnt beim Startzeitpunkt auf der Zeitachse, ihre Steigung ist die Geschwindigkeit. Wo schneidet sie den Graphen von Luca und Florin?
+      - |-
+        Luca und Florin gehen mit $v = \frac{[[num(val(o.L) / 2, 2)]] \text{ km}}{[[o.am]] \text{ min}} = [[num(val(o.L) / 2 / (o.am / 60), 2)]]$ km/h. Andrea und Chris: $s(t) = [[num(val(o.w), 1)]] \cdot (t - t_S)$ mit $t_S = [[o.st == "9:15 Uhr" ? "0{,}25" : (o.st == "9:30 Uhr" ? "0{,}5" : "0{,}75")]]$ h nach 9:00 Uhr.
+      - |-
+        Prüfen Sie, in welchem Abschnitt (erste Hälfte, Pause, zweite Hälfte) der Schnittpunkt liegt, und setzen Sie die Wege gleich. Ankunft im Ziel: $t_S + \frac{[[num(val(o.L), 1)]]}{[[num(val(o.w), 1)]]}$ h.
+    solution: |-
+      **1. Weg-Zeit-Funktion von Luca und Florin** ($t$ in h nach 9:00 Uhr): Geschwindigkeit $v = [[num(val(o.L) / 2 / (o.am / 60), 2)]]$ km/h.
+      - $0 \le t \le [[num(o.am / 60, 3)]]$: $s = [[num(val(o.L) / 2 / (o.am / 60), 2)]] \cdot t$
+      - Pause bis $t = [[num((o.am + o.pm) / 60, 3)]]$: $s = [[num(val(o.L) / 2, 2)]]$
+      - danach: $s = [[num(val(o.L) / 2, 2)]] + [[num(val(o.L) / 2 / (o.am / 60), 2)]] \cdot (t - [[num((o.am + o.pm) / 60, 3)]])$
+
+      **2. Andrea und Chris:** $s = [[num(val(o.w), 1)]] \cdot (t - [[o.st == "9:15 Uhr" ? "0{,}25" : (o.st == "9:30 Uhr" ? "0{,}5" : "0{,}75")]])$
+
+      **3. Einholen:** Den Abschnitt bestimmen, in dem sich die Graphen schneiden (im Diagramm ablesen oder prüfen), und dort die beiden Wege gleichsetzen. Die Lösung $t$ in Stunden in eine Uhrzeit umrechnen.
+
+      **4. Ankunft im Ziel:** Für $[[num(val(o.L), 1)]]$ km brauchen Andrea und Chris $\frac{[[num(val(o.L), 1)]]}{[[num(val(o.w), 1)]]}$ h $= [[num(val(o.L) / val(o.w) * 60, 0)]]$ min, sie kommen also $[[num(val(o.L) / val(o.w) * 60, 0)]]$ min nach [[o.st]] an.
+
+      **Mit GeoGebra:** Die Funktion von Luca und Florin mit `Wenn(t <= …, …, t <= …, …, …)` abschnittsweise eingeben, Andrea und Chris als Gerade und dann `Schneide` verwenden. Die $x$-Koordinate ist die Zeit in Stunden nach 9:00 Uhr.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Pause im Graphen von Luca und Florin vergessen.
+      - Die Gerade von Andrea und Chris bei $t = 0$ statt beim späteren Startzeitpunkt beginnen lassen.
+      - Dezimalstunden falsch in Minuten umrechnen ($0{,}1$ h $= 6$ min).
