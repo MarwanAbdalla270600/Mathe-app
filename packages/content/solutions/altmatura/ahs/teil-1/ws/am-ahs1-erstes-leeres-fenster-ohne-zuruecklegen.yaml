@@ -1,0 +1,20 @@
+id: am-ahs1-erstes-leeres-fenster-ohne-zuruecklegen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Das Ereignis ist ein einziger Pfad im Baumdiagramm: zuerst nur „Treffer“ (mit Inhalt), erst zum genannten Zeitpunkt „leer“.
+      - |-
+        Ohne Zurücklegen: Nach jedem Öffnen wird die Gesamtzahl um $1$ kleiner, ebenso die Anzahl der Stücke mit Inhalt.
+      - |-
+        Multiplizieren Sie die Wahrscheinlichkeiten entlang des Pfads, z. B. $\frac{24}{30} \cdot \frac{23}{29} \cdot \frac{22}{28} \cdot \frac{6}{27}$ für „erst das vierte von 30 mit 6 leeren“.
+    solution: |-
+      **1. Situation:** [[o.ctx]]
+
+      **2. Pfad:** Gesucht ist die Wahrscheinlichkeit, dass [[o.ask]]. Alle vorherigen Stücke enthalten etwas, das letzte nicht.
+
+      **3. Pfadregel (ohne Zurücklegen):** Zähler: Anzahl der passenden Stücke, die noch übrig sind; Nenner: Anzahl aller Stücke, die noch übrig sind. Die Faktoren multiplizieren.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit Zurücklegen rechnen (gleiche Nenner); nur die Wahrscheinlichkeit für „leer“ beim letzten Zug angeben; die Reihenfolge ignorieren und mit einem Binomialkoeffizienten multiplizieren.

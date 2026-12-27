@@ -1,0 +1,22 @@
+id: am-ahs1-brettspiel-terme-ereignisse-zuordnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        [[o.a]] gewinnt eine Partie mit $p = [[num(o.pp / 100, 2)]]$ und verliert mit $1 - p = [[num(1 - o.pp / 100, 2)]]$.
+      - |-
+        $q^n$: alle $n$ Partien haben dasselbe Ergebnis. $1 - q^n$: Gegenereignis davon („mindestens 1 …“).
+      - |-
+        $n \cdot q^{n-1} \cdot (1 - q) + q^n$: genau einmal oder keinmal das „andere“ Ergebnis, also „höchstens 1“.
+    solution: |-
+      **1. Grundbausteine:** Gewinn $[[num(o.pp / 100, 2)]]$, Niederlage $[[num(1 - o.pp / 100, 2)]]$.
+
+      **2. Muster:**
+
+      - $0{,}x^n$: alle Partien gleich (z. B. alle verloren, wenn $0{,}x$ die Verlustwahrscheinlichkeit ist)
+      - $1 - 0{,}x^n$: Gegenereignis, also „mindestens 1“ Partie mit dem anderen Ergebnis
+      - $n \cdot 0{,}x^{n-1} \cdot 0{,}y + 0{,}x^n$: höchstens 1 Partie mit dem Ergebnis der Wahrscheinlichkeit $0{,}y$
+
+      **Ergebnis:** Zuordnung in dieser Variante: [[o.sol]]
+
+      **Typische Fehler:** Gewinn- und Verlustwahrscheinlichkeit vertauschen; „mindestens 1“ und „höchstens 1“ verwechseln.

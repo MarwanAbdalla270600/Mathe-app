@@ -1,0 +1,24 @@
+id: am-ahs1-binomialverteilung-terme-mehr-als-k
+subtasks:
+  a1:
+    hints:
+      - |-
+        „Mehr als $[[o.k]]$“ von $[[o.n]]$ bedeutet: $X = [[o.k + 1]]$ oder $X = [[o.n]]$.
+      - |-
+        $P(X = i) = \binom{[[o.n]]}{i} \cdot p^i \cdot (1 - p)^{[[o.n]] - i}$ mit $p = [[num(o.pp / 100, 2)]]$.
+      - |-
+        $\binom{[[o.n]]}{[[o.n - 1]]} = [[o.n]]$ – der Binomialkoeffizient kann also auch als Zahl dastehen.
+    solution: |-
+      **1. Ereignis:** $X > [[o.k]]$, also $X \in \{[[o.k + 1]], [[o.n]]\}$ mit $X \sim B([[o.n]]; [[num(o.pp / 100, 2)]])$.
+
+      **2. Summe der beiden Einzelwahrscheinlichkeiten:**
+      $$P(X > [[o.k]]) = \binom{[[o.n]]}{[[o.n - 1]]} \cdot [[num(o.pp / 100, 2)]]^{[[o.n - 1]]} \cdot [[num(1 - o.pp / 100, 2)]] + [[num(o.pp / 100, 2)]]^{[[o.n]]}$$
+
+      **3. Vereinfachung:** $\binom{[[o.n]]}{[[o.n - 1]]} = [[o.n]]$, daher ist auch die Schreibweise mit dem Faktor $[[o.n]]$ korrekt.
+
+      **Ergebnis:** Zutreffend sind
+
+      - [[o.a1R1]]
+      - [[o.a1R2]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten weglassen; $p$ und $1 - p$ vertauschen; $\binom{[[o.n - 1]]}{[[o.n]]}$ schreiben.
