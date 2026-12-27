@@ -53,7 +53,9 @@ interface Option {
   template: `
     <h1 class="text-2xl font-bold tracking-tight">{{ 'pool.heading' | t }}</h1>
     <p class="mt-2 max-w-prose text-fg-muted">{{ 'pool.lead' | t }}</p>
-    @if (schoolType(); as st) {
+    @if (seesAll()) {
+      <p class="mt-2 text-sm text-fg-muted">{{ 'pool.allSchoolTypes' | t }}</p>
+    } @else if (schoolType(); as st) {
       <p class="mt-2 text-sm text-fg-muted">
         {{ 'pool.forSchoolType' | t: { type: ('schoolType.' + st | t) } }}
         <a routerLink="/profil" class="text-primary underline">{{ 'pool.changeSchoolType' | t }}</a>
@@ -167,6 +169,20 @@ interface Option {
             }
           </select>
         </mmp-form-field>
+        @if (seesAll()) {
+          <mmp-form-field [label]="'profile.schoolType' | t">
+            <select
+              mmpInput
+              [value]="filter().school"
+              (change)="set('school', $any($event.target).value)"
+            >
+              <option value="">{{ 'pool.all' | t }}</option>
+              @for (o of options().school; track o.value) {
+                <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              }
+            </select>
+          </mmp-form-field>
+        }
       </div>
 
       <div class="flex flex-wrap items-end justify-between gap-3">
@@ -267,6 +283,8 @@ export class PoolListPage {
 
   protected readonly pool = resource({ loader: () => this.api.pool() });
   protected readonly schoolType = computed(() => this.auth.me()?.profile.schoolType ?? null);
+  /** Redaktion und Administration bekommen den Pool aller Schultypen */
+  protected readonly seesAll = computed(() => this.auth.can('content:read-drafts'));
   private readonly catalogs = resource({
     loader: () =>
       Promise.all([
@@ -342,6 +360,7 @@ export class PoolListPage {
       ),
       grade: build('grade', ['9', '10', '11', '12', '13'], (v) => t('pool.gradeN', { n: v })),
       source: build('source', ['altmatura', 'srdp'], (v) => t(`pool.sources.${v}`)),
+      school: build('school', ['AHS', 'HTL', 'HAK', 'HUM', 'BAFEP'], (v) => t(`schoolType.${v}`)),
     };
   });
 

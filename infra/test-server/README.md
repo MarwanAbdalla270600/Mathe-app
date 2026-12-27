@@ -120,6 +120,7 @@ Die Variablen stehen hier nur mit Namen. Die Werte gibt es ausschließlich am Se
 | `DOMAIN`                                                            | `5-222-0-163.sslip.io`; sslip.io löst den Namen auf die IP auf, Caddy holt dafür automatisch ein Let's-Encrypt-Zertifikat |
 | `POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD`                 | Datenbank                                                                                                                 |
 | `AUTH_SECRET`                                                       | Signaturschlüssel für better-auth (zufällig erzeugt)                                                                      |
+| `AUTH_REQUIRE_EMAIL_VERIFICATION`                                   | `true` (Standard): Registrierung mit Bestätigungsmail. `false`: neue Konten gelten sofort als bestätigt, keine Mail       |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | E-Mail-Versand; derzeit `mailpit:1025` ohne Anmeldung                                                                     |
 | `BACKUP_DIR`, `BACKUP_KEEP_DAYS`                                    | `/opt/mmp/backups`, 7 Tage                                                                                                |
 | `CONTENT_VISIBLE_STATUSES`                                          | `published,review`: auch Aufgaben im Review sind sichtbar                                                                 |
@@ -130,6 +131,18 @@ Die Variablen stehen hier nur mit Namen. Die Werte gibt es ausschließlich am Se
 Wer eine Variable ändert, muss die Container mit dieser Datei neu starten (siehe [Befehle](#befehle)).
 Ein neuer Basic-Auth-Hash lässt sich so erzeugen:
 `docker run --rm caddy:2 caddy hash-password --plaintext '<passwort>'`.
+
+### Admin-Konto
+
+Ein Admin-Konto sieht im Aufgabenpool alle Aufgaben aller Schultypen und unter `/admin/konten`
+alle Konten (Rolle ändern, E-Mail bestätigen, löschen). Anlegen oder hochstufen – das Passwort
+nur in der Shell, nie im Repository:
+
+```sh
+dc exec -e ADMIN_EMAIL=admin@… -e ADMIN_PASSWORD='…' api node dist/scripts/create-admin.js
+```
+
+Ein bestehendes Konto behält sein Passwort; mit `-e ADMIN_RESET_PASSWORD=true` wird es neu gesetzt.
 
 ### Container
 

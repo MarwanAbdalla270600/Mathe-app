@@ -33,6 +33,9 @@ import {
   createAuth,
   createDrizzleIdentityRepository,
   identityRoutes,
+  adminRoutes,
+  UserAdminService,
+  createDrizzleUserAdminRepository,
 } from './modules/identity/index.js';
 import {
   PracticeService,
@@ -76,6 +79,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
     baseUrl: env.WEB_PUBLIC_URL,
     trustedOrigins: env.CORS_ORIGINS,
     production: env.NODE_ENV === 'production',
+    requireEmailVerification: env.AUTH_REQUIRE_EMAIL_VERIFICATION,
     google:
       env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
         ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET }
@@ -150,6 +154,7 @@ export const createContainer = (env: Env, logger: Logger, overrides: { mailer?: 
         ...(env.GOOGLE_CLIENT_ID ? (['google'] as const) : []),
         ...(env.MICROSOFT_CLIENT_ID ? (['microsoft'] as const) : []),
       ]),
+      adminRoutes(new UserAdminService(createDrizzleUserAdminRepository(db))),
       legalRoutes({
         operator: env.LEGAL_OPERATOR,
         address: env.LEGAL_ADDRESS,

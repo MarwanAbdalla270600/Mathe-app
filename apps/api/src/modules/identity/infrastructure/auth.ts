@@ -24,12 +24,15 @@ export interface AuthConfig {
   readonly baseUrl: string;
   readonly trustedOrigins: readonly string[];
   readonly production: boolean;
+  /** E-Mail-Bestätigung erzwingen (Standard). `false`: Konten gelten sofort als bestätigt. */
+  readonly requireEmailVerification?: boolean | undefined;
   readonly google?: { clientId: string; clientSecret: string } | undefined;
   readonly microsoft?: { clientId: string; clientSecret: string } | undefined;
 }
 
-export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) =>
-  betterAuth({
+export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) => {
+  const mustVerify = config.requireEmailVerification ?? true;
+  return betterAuth({
     appName: 'MatheMaturaPilot',
     secret: config.secret,
     baseURL: config.baseUrl,
@@ -65,7 +68,7 @@ export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) =>
     },
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: true,
+      requireEmailVerification: mustVerify,
       minPasswordLength: 10,
       maxPasswordLength: 128,
       resetPasswordTokenExpiresIn: 60 * 60,
@@ -79,7 +82,7 @@ export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) =>
       },
     },
     emailVerification: {
-      sendOnSignUp: true,
+      sendOnSignUp: mustVerify,
       autoSignInAfterVerification: true,
       expiresIn: 60 * 60 * 24,
       sendVerificationEmail: async ({ user, url }) => {
@@ -114,6 +117,9 @@ export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) =>
     databaseHooks: {
       user: {
         create: {
+          // Ohne Bestätigungspflicht (Testinstanz) gilt die Adresse sofort als bestätigt
+          before: (user) =>
+            Promise.resolve(mustVerify ? true : { data: { ...user, emailVerified: true } }),
           // Mit der Registrierung werden AGB und Datenschutzerklärung akzeptiert (Checkbox im Formular).
           after: async (user) => {
             await db.insert(profiles).values({ userId: user.id }).onConflictDoNothing();
@@ -131,5 +137,6 @@ export const createAuth = (db: Database, mailer: Mailer, config: AuthConfig) =>
       },
     },
   });
+};
 
 export type Auth = ReturnType<typeof createAuth>;

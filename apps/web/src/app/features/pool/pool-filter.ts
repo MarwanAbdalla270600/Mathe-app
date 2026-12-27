@@ -11,6 +11,8 @@ export interface PoolFilter {
   readonly difficulty: string;
   readonly grade: string;
   readonly source: '' | 'srdp' | 'altmatura';
+  /** Schultyp – nur für Redaktion/Administration (sonst kommt er aus dem Profil) */
+  readonly school: string;
   readonly sort: PoolSort;
 }
 
@@ -27,6 +29,7 @@ export const EMPTY_FILTER: PoolFilter = {
   difficulty: '',
   grade: '',
   source: '',
+  school: '',
   sort: 'relevance',
 };
 
@@ -59,6 +62,8 @@ export const facetValues = (e: TaskPoolEntryDto, key: FacetKey): readonly string
       return [String(e.schoolGrade)];
     case 'source':
       return [isAltmatura(e) ? 'altmatura' : 'srdp'];
+    case 'school':
+      return e.schoolTypes;
   }
 };
 
@@ -71,6 +76,7 @@ export const FACETS: readonly FacetKey[] = [
   'difficulty',
   'grade',
   'source',
+  'school',
 ];
 
 /** Suchtext je Eintrag (einmal berechnet). */

@@ -340,6 +340,9 @@ export class Shell {
     ...(this.auth.can('content:review')
       ? [{ path: '/redaktion', label: 'title.editor', icon: 'editor' as const }]
       : []),
+    ...(this.auth.can('users:manage')
+      ? [{ path: '/admin/konten', label: 'title.admin', icon: 'users' as const }]
+      : []),
   ]);
 
   protected readonly themeIcon = computed(() => THEME_ICON[this.theme.preference()]);

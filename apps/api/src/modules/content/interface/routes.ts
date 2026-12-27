@@ -11,7 +11,7 @@ import {
   VariantQuerySchema,
 } from '@mmp/contracts';
 import { randomSeed } from '@mmp/content';
-import { type EquivalenceChecker, evaluateAnswer } from '@mmp/domain';
+import { type EquivalenceChecker, evaluateAnswer, hasPermission } from '@mmp/domain';
 import type { AppEnv } from '../../../shared/http/app-env.js';
 import { problem } from '../../../shared/http/problem-details.js';
 import { requireAuth } from '../../identity/index.js';
@@ -127,8 +127,12 @@ export const contentRoutes = (
       return c.json(tasks.map(toTaskSummary), 200);
     })
     .openapi(poolRoute, async (c) => {
-      // Nur Aufgaben, die zur eigenen Matura kommen können (Schultyp aus dem Profil)
-      const schoolType = (await schoolTypeOf(c.get('user')!.id)) ?? undefined;
+      // Nur Aufgaben, die zur eigenen Matura kommen können (Schultyp aus dem Profil);
+      // Redaktion und Administration sehen den gesamten Pool aller Schultypen
+      const user = c.get('user')!;
+      const schoolType = hasPermission(user.role, 'content:read-drafts')
+        ? undefined
+        : ((await schoolTypeOf(user.id)) ?? undefined);
       const tasks = await repo.list({ schoolType });
       return c.json(tasks.map(toPoolEntry), 200);
     })

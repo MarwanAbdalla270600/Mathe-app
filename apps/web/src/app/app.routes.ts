@@ -147,6 +147,13 @@ export const routes: Routes = [
   },
 
   {
+    path: 'admin/konten',
+    title: 'title.admin',
+    canActivate: [permissionGuard('users:manage')],
+    loadComponent: () => import('./features/admin/admin-users.page').then((m) => m.AdminUsersPage),
+  },
+
+  {
     path: 'datenschutz',
     title: 'title.privacy',
     loadComponent: () => import('./features/legal/legal.pages').then((m) => m.PrivacyPage),

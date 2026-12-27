@@ -9,6 +9,7 @@ export type NavIconName =
   | 'progress'
   | 'plan'
   | 'editor'
+  | 'users'
   | 'menu'
   | 'close'
   | 'collapse'
@@ -72,6 +73,11 @@ export type NavIconName =
           <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
           <path d="M14 3v6h6" />
           <path d="m9 15 2 2 4-4" />
+        }
+        @case ('users') {
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+          <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" />
         }
         @case ('menu') {
           <path d="M4 6h16M4 12h16M4 18h16" />

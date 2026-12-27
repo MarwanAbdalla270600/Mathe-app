@@ -20,6 +20,11 @@ const EnvSchema = z.object({
   SMTP_PORT: z.coerce.number().int().positive().default(1025),
   SMTP_USER: z.string().optional(),
   SMTP_PASSWORD: z.string().optional(),
+  /**
+   * E-Mail-Bestätigung bei der Registrierung. `false` nur für Testinstanzen: neue Konten gelten
+   * sofort als bestätigt und es wird keine Bestätigungsmail verschickt.
+   */
+  AUTH_REQUIRE_EMAIL_VERIFICATION: z.stringbool().default(true),
   MAIL_FROM: z.string().default('MatheMaturaPilot <noreply@mathematurapilot.local>'),
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),

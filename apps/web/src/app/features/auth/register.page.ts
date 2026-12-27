@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Button, Choice, FormField, Input, TranslatePipe } from '@mmp/ui';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthLayout } from './auth-layout';
@@ -93,6 +93,7 @@ import { AuthLayout } from './auth-layout';
 })
 export class RegisterPage {
   private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.maxLength(80)]],
     email: ['', [Validators.required, Validators.email]],
@@ -118,9 +119,14 @@ export class RegisterPage {
     }
     this.busy.set(true);
     const error = await this.auth.signUp(v.name.trim(), v.email.trim(), v.password);
-    this.busy.set(false);
     this.error.set(error);
-    if (!error) this.sentTo.set(v.email.trim());
+    if (!error) {
+      // Ohne Bestätigungspflicht (Testinstanz) ist man direkt angemeldet
+      await this.auth.refresh();
+      if (this.auth.isAuthenticated()) await this.router.navigateByUrl('/profil/einrichten');
+      else this.sentTo.set(v.email.trim());
+    }
+    this.busy.set(false);
   }
 
   protected async resend(email: string): Promise<void> {
