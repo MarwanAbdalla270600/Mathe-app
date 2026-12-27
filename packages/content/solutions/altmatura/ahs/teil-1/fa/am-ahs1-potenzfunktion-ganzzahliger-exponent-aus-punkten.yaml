@@ -1,0 +1,24 @@
+id: am-ahs1-potenzfunktion-ganzzahliger-exponent-aus-punkten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $x = 1$ ein: Was ist $f(1)$ bei $f(x) = a \cdot x^z$?
+      - |-
+        $f(1) = a \cdot 1^z = a$, also $a = [[o.y1]]$. Für $z$ betrachten Sie den Quotienten $\frac{f(2)}{f(1)} = 2^z$.
+      - |-
+        $2^z = \frac{[[o.y2]]}{[[o.y1]]}$ – welche ganze Zahl $z$ passt?
+    solution: |-
+      **1. Parameter $a$:** Wegen $1^z = 1$ gilt
+
+      $$f(1) = a = [[o.y1]]$$
+
+      **2. Exponent $z$:**
+
+      $$\frac{f(2)}{f(1)} = \frac{a \cdot 2^z}{a} = 2^z = \frac{[[o.y2]]}{[[o.y1]]} = [[num(val(o.y2)/o.y1, 4)]] \quad\Rightarrow\quad z = [[round(log(abs(val(o.y2)/o.y1), 2))]]$$
+
+      (Ist der Quotient kleiner als $1$, ist $z$ negativ.)
+
+      **3. Kontrolle:** $f(2) = [[o.y1 < 0 ? '(' : '']][[o.y1]][[o.y1 < 0 ? ')' : '']] \cdot 2^{[[round(log(abs(val(o.y2)/o.y1), 2))]]} = [[o.y2]]$ ✓ [[o.extra == '' ? '' : 'Auch die zusätzliche Angabe passt: Gerade Hochzahlen liefern Symmetrie zur senkrechten Achse, ungerade Punktsymmetrie zum Ursprung, und bei negativen Hochzahlen ist $f$ an der Stelle $0$ nicht definiert.']]
+
+      **Ergebnis:** [[o.a1A]]
