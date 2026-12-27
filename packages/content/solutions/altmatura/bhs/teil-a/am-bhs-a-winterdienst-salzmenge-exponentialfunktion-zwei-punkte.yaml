@@ -1,0 +1,32 @@
+id: am-bhs-a-winterdienst-salzmenge-exponentialfunktion-zwei-punkte
+subtasks:
+  c1:
+    hints:
+      - |-
+        $P = (0 \mid 100)$ liefert den Startwert: $f(x) = 100 \cdot a^x$.
+      - |-
+        $100 \cdot a^{[[o.x1]]} = [[o.y1]]$.
+      - |-
+        $a = \left(\frac{[[o.y1]]}{100}\right)^{1/[[o.x1]]}$.
+    solution: |-
+      **Rechnung:** $a^{[[o.x1]]} = [[num(o.y1 / 100, 2)]]$ ⇒ $a = [[num(o.y1 / 100, 2)]]^{1/[[o.x1]]} \approx [[num((o.y1 / 100)^(1 / val(o.x1)), 5)]]$ ⇒ $f(x) = 100 \cdot [[num((o.y1 / 100)^(1 / val(o.x1)), 5)]]^x$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Linear ansetzen oder $[[o.y1]]$ als Startwert verwenden.
+  c2:
+    hints:
+      - |-
+        $f(x) = 10$.
+      - |-
+        $a^x = 0{,}1$.
+      - |-
+        $x = \frac{\ln 0{,}1}{\ln a}$.
+    solution: |-
+      **Rechnung:** $x = \frac{\ln 0{,}1}{\ln [[num((o.y1 / 100)^(1 / val(o.x1)), 5)]]} = [[o.x1]] \cdot \frac{\ln 0{,}1}{\ln [[num(o.y1 / 100, 2)]]} \approx [[num(val(o.x1) * ln(0.1) / ln(o.y1 / 100), 0)]]$ Fahrzeuge.
+
+      **Mit GeoGebra:** `Löse(100 ([[dot(o.y1 / 100)]])^(x / [[dot(val(o.x1))]]) = 10, x)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit dem gerundeten $a$ rechnen (große Rundungsfehler) oder $f(x) = 0{,}1$ ansetzen.

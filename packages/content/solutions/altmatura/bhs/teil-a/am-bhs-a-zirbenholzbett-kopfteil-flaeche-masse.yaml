@@ -1,0 +1,34 @@
+id: am-bhs-a-zirbenholzbett-kopfteil-flaeche-masse
+subtasks:
+  a1:
+    hints:
+      - |-
+        Fläche zwischen Graph und $x$-Achse: $\int_{-1}^{1} f(x)\,\mathrm{d}x$.
+      - |-
+        $f$ ist gerade ⇒ $A = 2 \int_0^1 f(x)\,\mathrm{d}x$.
+      - |-
+        Stammfunktion: $\frac{[[o.a]]}{5} x^5 - \frac{[[o.b]]}{3} x^3 + [[o.c]] x$.
+    solution: |-
+      **Rechnung:** $A = 2 \left[\frac{[[o.a]]}{5} x^5 - \frac{[[o.b]]}{3} x^3 + [[o.c]] x\right]_0^1 = 2 \left(\frac{[[o.a]]}{5} - \frac{[[o.b]]}{3} + [[o.c]]\right) \approx [[num(2 * (val(o.a) / 5 - val(o.b) / 3 + val(o.c)), 3)]]$ m².
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.a))]] x^4 - [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]], -1, 1)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur von 0 bis 1 integrieren (halbe Fläche).
+  a2:
+    hints:
+      - |-
+        Volumen = Fläche · Dicke.
+      - |-
+        Dicke in m: $[[o.d]]$ mm $= [[num(o.d / 1000, 3)]]$ m.
+      - |-
+        Masse = Dichte · Volumen.
+    solution: |-
+      **1. Volumen:** $V \approx [[num(2 * (val(o.a) / 5 - val(o.b) / 3 + val(o.c)), 3)]] \cdot [[num(o.d / 1000, 3)]] \approx [[num(2 * (val(o.a) / 5 - val(o.b) / 3 + val(o.c)) * o.d / 1000, 5)]]$ m³.
+
+      **2. Masse:** $m = [[o.rho]] \cdot V \approx [[num(o.rho * 2 * (val(o.a) / 5 - val(o.b) / 3 + val(o.c)) * o.d / 1000, 2)]]$ kg.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** mm nicht oder falsch in m umrechnen (Faktor 10 oder 1000 daneben).

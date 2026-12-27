@@ -1,0 +1,70 @@
+id: am-bhs-a-wohnungskredit-monatszins-effektivzins-laufzeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Äquivalenter Monatszinssatz: $(1 + i_{12})^{12} = 1 + i$.
+      - |-
+        $i_{12} = \sqrt[12]{1 + [[num(val(o.i) / 100, 3)]]} - 1$.
+      - |-
+        Barwert der $[[12 * o.n]]$ Raten $= [[num(val(o.K), 0)]]$: $K = R \cdot \frac{1 - (1 + i_{12})^{-[[12 * o.n]]}}{i_{12}}$.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = [[num(1 + val(o.i) / 100, 3)]]^{1/12} - 1 \approx [[num(100 * ((1 + val(o.i) / 100)^(1 / 12) - 1), 4)]]\,\%$.
+
+      **2. Rate:** $R = \frac{[[num(val(o.K), 0)]] \cdot i_{12}}{1 - (1 + i_{12})^{-[[12 * o.n]]}} \approx [[num(val(o.K) * ((1 + val(o.i) / 100)^(1 / 12) - 1) / (1 - (1 + val(o.i) / 100)^(-o.n)), 2)]]$ €.
+
+      **Mit GeoGebra:** Finanzrechner oder `Löse([[dot(val(o.K))]] = R (1 - q^(-[[12 * o.n]])) / (q - 1), R)` mit `q = (1 + [[dot(val(o.i) / 100)]])^(1/12)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $i_{12} = \frac{i}{12}$ (relativer statt äquivalenter Zinssatz) oder die Anzahl der Raten mit $[[o.n]]$ statt $[[12 * o.n]]$.
+  b1:
+    hints:
+      - |-
+        Ausgezahlt wird nur $[[num(val(o.K), 0)]] \cdot (1 - [[num(val(o.g) / 100, 2)]]) = [[num(val(o.K) * (1 - val(o.g) / 100), 0)]]$ €.
+      - |-
+        Äquivalenzgleichung: $[[num(val(o.K) * (1 - val(o.g) / 100), 0)]] = [[num(val(o.Rb), 0)]] \cdot \frac{1 - q_4^{-[[4 * o.nb]]}}{q_4 - 1}$.
+      - |-
+        $q_4$ mit Technologie lösen, dann $i_{eff} = q_4^4 - 1$.
+    solution: |-
+      **1. Gleichung:** $[[num(val(o.K) * (1 - val(o.g) / 100), 0)]] = [[num(val(o.Rb), 0)]] \cdot \frac{1 - q_4^{-[[4 * o.nb]]}}{q_4 - 1}$ – nicht algebraisch lösbar, daher numerisch.
+
+      **2. Effektivzinssatz:** $i_{eff} = q_4^4 - 1$.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.K) * (1 - val(o.g) / 100))]] = [[dot(val(o.Rb))]] (1 - q^(-[[4 * o.nb]])) / (q - 1), q = 1.01)`, dann `q^4 - 1`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Bearbeitungsgebühr ignorieren oder den Quartalszinssatz mit 4 multiplizieren statt $q_4^4 - 1$ zu rechnen.
+  c1:
+    hints:
+      - |-
+        Im 1. Quartal ist die Restschuld $= [[num(val(o.K), 0)]]$ €.
+      - |-
+        $i_4 = \frac{\text{Zinsanteil}}{\text{Restschuld}}$.
+      - |-
+        Laufzeit aus $K = A \cdot \frac{1 - q^{-n}}{i_4}$: $n = -\frac{\ln\left(1 - \frac{K i_4}{A}\right)}{\ln q}$.
+    solution: |-
+      **1. Zinssatz:** $i_4 = \frac{[[num(val(o.Z), 2)]]}{[[num(val(o.K), 0)]]} = [[num(100 * val(o.Z) / val(o.K), 2)]]\,\%$ p. q.
+
+      **2. Laufzeit:** $n = -\frac{\ln\left(1 - \frac{[[num(val(o.Z), 2)]]}{[[num(val(o.A), 2)]]}\right)}{\ln(1 + i_4)} \approx [[num(-ln(1 - val(o.Z) / val(o.A)) / ln(1 + val(o.Z) / val(o.K)), 2)]]$ – aufgerundet auf ganze Quartale (die letzte, kleinere Rate braucht ein eigenes Quartal).
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.K))]] = [[dot(val(o.A))]] (1 - [[dot(1 + val(o.Z) / val(o.K))]]^(-n)) / [[dot(val(o.Z) / val(o.K))]], n)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Zinsanteil durch die Annuität statt durch die Restschuld dividieren oder $\frac{K}{A}$ als Laufzeit nehmen.
+  d1:
+    hints:
+      - |-
+        $q^n$ ist der Aufzinsungsfaktor für $n$ Jahre.
+      - |-
+        Zähler und Nenner durch $q^n$ dividieren.
+      - |-
+        $\frac{q^n}{q^n - 1} = \frac{1}{1 - q^{-n}}$.
+    solution: |-
+      **Umformung:** $q = 1 + i$ ist der Aufzinsungsfaktor. $A = K_0 \cdot \frac{i \cdot q^n}{q^n - 1} = K_0 \cdot \frac{i}{1 - q^{-n}}$ (Zähler und Nenner durch $q^n$ dividiert).
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $q$ als Zinssatz deuten oder beim Kürzen nur den Zähler dividieren.

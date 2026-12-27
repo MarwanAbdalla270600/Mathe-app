@@ -1,0 +1,46 @@
+id: am-bhs-a-zehnfingersystem-lineare-funktion-prozent-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f$ geht durch $(0 \mid 0)$ und $([[o.x1]] \mid [[o.y1]])$: $f(x) = k x$.
+      - |-
+        $k = \frac{[[o.y1]]}{[[o.x1]]}$ h pro ME.
+      - |-
+        Die [[o.ftxt]] Textmenge in gleicher Zeit ⇒ $g$ braucht nur den entsprechenden Bruchteil der Zeit: $g(x) = \frac{k}{[[o.ftxt == "doppelte" ? 2 : (o.ftxt == "dreifache" ? 3 : "2{,}5")]]} x$.
+    solution: |-
+      **1. Zwei Finger:** $f(x) = \frac{[[o.y1]]}{[[o.x1]]} x = [[num(o.y1 / o.x1, 3)]] x$.
+
+      **2. Zehn Finger:** $g(x) = \frac{[[num(o.y1 / o.x1, 3)]]}{[[o.ftxt == "doppelte" ? 2 : (o.ftxt == "dreifache" ? 3 : "2{,}5")]]} x = [[num(o.y1 / o.x1 / (o.ftxt == "doppelte" ? 2 : (o.ftxt == "dreifache" ? 3 : 2.5)), 3)]] x$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Steigung mit dem Faktor multiplizieren statt zu dividieren oder Textmenge und Zeit vertauschen.
+  b1:
+    hints:
+      - |-
+        Bezugswert ist die letztplatzierte Person ([[o.v2]]).
+      - |-
+        $\frac{[[o.v1]] - [[o.v2]]}{[[o.v2]]}$.
+      - |-
+        Mal 100 %.
+    solution: |-
+      **Rechnung:** $\frac{[[o.v1]] - [[o.v2]]}{[[o.v2]]} = \frac{[[o.v1 - o.v2]]}{[[o.v2]]} \approx [[num((o.v1 - o.v2) / o.v2, 4)]]$ ⇒ um rund $[[num(100 * (o.v1 - o.v2) / o.v2, 1)]]\,\%$ höher.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch [[o.v1]] dividieren (Bezugswert verwechselt).
+  c1:
+    hints:
+      - |-
+        $v$ ist eine Rate (Anschläge pro Minute).
+      - |-
+        Integral einer Rate über die Zeit = Gesamtmenge.
+      - |-
+        Zeitintervall von [[o.t1]] bis [[o.t2]] Minuten.
+    solution: |-
+      **Deutung:** $\int_{[[o.t1]]}^{[[o.t2]]} v(t)\,\mathrm{d}t$ ist die Anzahl der Anschläge im Zeitintervall von [[o.t1]] bis [[o.t2]] Minuten (Einheit: Anschläge/min · min = Anschläge).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Mit der mittleren Tippgeschwindigkeit verwechseln (dafür müsste durch $[[o.t2 - o.t1]]$ dividiert werden).
