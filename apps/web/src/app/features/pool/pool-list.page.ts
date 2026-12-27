@@ -100,7 +100,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().topic; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().topic">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -112,7 +114,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().format; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().format">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -120,7 +124,9 @@ interface Option {
           <select mmpInput [value]="filter().area" (change)="setArea($any($event.target).value)">
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().area; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().area">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -136,7 +142,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().competence; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().competence">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -148,7 +156,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().kind; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().kind">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -160,7 +170,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().difficulty; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().difficulty">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -172,7 +184,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().grade; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().grade">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -184,7 +198,9 @@ interface Option {
           >
             <option value="">{{ 'pool.all' | t }}</option>
             @for (o of options().source; track o.value) {
-              <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+              <option [value]="o.value" [selected]="o.value === filter().source">
+                {{ o.label }} ({{ o.count }})
+              </option>
             }
           </select>
         </mmp-form-field>
@@ -197,7 +213,9 @@ interface Option {
             >
               <option value="">{{ 'pool.all' | t }}</option>
               @for (o of options().school; track o.value) {
-                <option [value]="o.value">{{ o.label }} ({{ o.count }})</option>
+                <option [value]="o.value" [selected]="o.value === filter().school">
+                  {{ o.label }} ({{ o.count }})
+                </option>
               }
             </select>
           </mmp-form-field>
@@ -212,7 +230,9 @@ interface Option {
             (change)="set('sort', $any($event.target).value)"
           >
             @for (s of sorts; track s) {
-              <option [value]="s">{{ 'pool.sorts.' + s | t }}</option>
+              <option [value]="s" [selected]="s === filter().sort">
+                {{ 'pool.sorts.' + s | t }}
+              </option>
             }
           </select>
         </mmp-form-field>

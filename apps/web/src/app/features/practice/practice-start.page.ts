@@ -16,6 +16,7 @@ import { PoolApi } from '../../core/api/pool-api';
 import { PracticeApi } from '../../core/api/practice-api';
 import { AuthService } from '../../core/auth/auth.service';
 import { normalize } from '../pool/pool-filter';
+import { urlState } from '../../shared/url/url-state';
 
 type FormatChoice = '' | 'AHS_TYP_1' | 'AHS_TYP_2' | 'BHS_TEIL_A' | 'BHS_TEIL_B';
 
@@ -184,7 +185,7 @@ export class PracticeStartPage {
   protected readonly counts = [3, 5, 10, 20] as const;
   protected readonly count = signal<number>(5);
   protected readonly format = signal<FormatChoice>('');
-  protected readonly query = signal('');
+  protected readonly query = urlState('q', '');
   protected readonly empty: ReadonlySet<string> = new Set();
   protected readonly picked = signal<ReadonlySet<string> | null>(null);
   protected readonly selected = computed<ReadonlySet<string>>(

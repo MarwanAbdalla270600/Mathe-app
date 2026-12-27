@@ -7,6 +7,7 @@ const columns = {
   id: tasks.id,
   slug: tasks.slug,
   version: tasks.version,
+  contentHash: tasks.contentHash,
   status: tasks.status,
   competenceCodes: tasks.competenceCodes,
   document: tasks.document,
@@ -16,6 +17,7 @@ interface Row {
   id: string;
   slug: string;
   version: number;
+  contentHash: string | null;
   status: string;
   competenceCodes: string[];
   document: unknown;
@@ -23,6 +25,7 @@ interface Row {
 // Ältere Importe haben noch keine Parameter (vor ADR-0020)
 const toStored = (r: Row): StoredTask => ({
   ...r,
+  contentHash: r.contentHash ?? undefined,
   document: {
     parameters: {},
     constraints: [],

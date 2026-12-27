@@ -5,6 +5,8 @@ export interface StoredTask {
   readonly id: string;
   readonly slug: string;
   readonly version: number;
+  /** Prüfsumme des Inhalts: Caches erkennen daran neu eingespielte Fassungen derselben Version */
+  readonly contentHash?: string | undefined;
   readonly status: string;
   readonly competenceCodes: readonly string[];
   /** Vorlage mit Parametern; konkrete Varianten über `instantiate()` */

@@ -24,9 +24,11 @@ import {
 } from '@mmp/ui';
 import { AnalyticsApi } from '../../core/api/analytics-api';
 import { PracticeApi } from '../../core/api/practice-api';
+import { urlState } from '../../shared/url/url-state';
 
 type Status = TopicProgress['status'];
-type SortKey = 'status' | 'name' | 'recent';
+const SORT_KEYS = ['status', 'name', 'recent'] as const;
+type SortKey = (typeof SORT_KEYS)[number];
 
 const ORDER: Record<Status, number> = { ueben: 0, fast: 1, neu: 2, sicher: 3 };
 const TONE: Record<Status, BadgeTone> = {
@@ -113,9 +115,15 @@ const COLOR: Record<Status, string> = {
               [value]="sort()"
               (change)="sort.set($any($event.target).value)"
             >
-              <option value="status">{{ 'progress.sorts.status' | t }}</option>
-              <option value="recent">{{ 'progress.sorts.recent' | t }}</option>
-              <option value="name">{{ 'progress.sorts.name' | t }}</option>
+              <option value="status" [selected]="sort() === 'status'">
+                {{ 'progress.sorts.status' | t }}
+              </option>
+              <option value="recent" [selected]="sort() === 'recent'">
+                {{ 'progress.sorts.recent' | t }}
+              </option>
+              <option value="name" [selected]="sort() === 'name'">
+                {{ 'progress.sorts.name' | t }}
+              </option>
             </select>
           </label>
         </div>
@@ -223,7 +231,7 @@ export class ProgressPage {
 
   protected readonly topics = resource({ loader: () => this.api.topics() });
   protected readonly dashboard = resource({ loader: () => this.api.dashboard() });
-  protected readonly sort = signal<SortKey>('status');
+  protected readonly sort = urlState<SortKey>('sortierung', 'status', SORT_KEYS);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly legend: readonly Status[] = ['ueben', 'fast', 'sicher', 'neu'];

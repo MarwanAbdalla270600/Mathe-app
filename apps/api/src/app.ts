@@ -58,6 +58,13 @@ export const createApp = (deps: AppDependencies) => {
   });
 
   app.on(['GET', 'POST'], '/api/auth/*', (c) => deps.auth.handler(c.req.raw));
+  // Personenbezogene, sich ändernde Antworten nie aus dem Browser-Cache zeigen
+  // (Routen mit eigenem Cache-Control, z. B. Lehrplan, behalten ihren Wert)
+  app.use('/api/v1/*', async (c, next) => {
+    await next();
+    if (c.req.method === 'GET' && !c.res.headers.has('Cache-Control'))
+      c.res.headers.set('Cache-Control', 'private, no-cache');
+  });
   app.use('/api/v1/*', sessionMiddleware(deps.auth));
   app.use('/api/v1/*', rateLimit());
 

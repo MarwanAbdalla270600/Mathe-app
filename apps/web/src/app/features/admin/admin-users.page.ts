@@ -22,6 +22,7 @@ import {
 } from '@mmp/ui';
 import { AdminApi } from '../../core/api/admin-api';
 import { AuthService } from '../../core/auth/auth.service';
+import { urlState } from '../../shared/url/url-state';
 
 const ROLE_TONE: Record<Role, BadgeTone> = {
   student: 'neutral',
@@ -48,10 +49,14 @@ const ROLE_TONE: Record<Role, BadgeTone> = {
         />
       </mmp-form-field>
       <mmp-form-field [label]="'profile.role' | t" class="w-48">
-        <select mmpInput (change)="roleFilter.set($any($event.target).value)">
+        <select
+          mmpInput
+          [value]="roleFilter()"
+          (change)="roleFilter.set($any($event.target).value)"
+        >
           <option value="">{{ 'admin.allRoles' | t }}</option>
           @for (r of roles; track r) {
-            <option [value]="r">{{ 'role.' + r | t }}</option>
+            <option [value]="r" [selected]="r === roleFilter()">{{ 'role.' + r | t }}</option>
           }
         </select>
       </mmp-form-field>
@@ -159,8 +164,8 @@ export class AdminUsersPage {
 
   protected readonly roles = ROLES;
   protected readonly users = resource({ loader: () => this.api.users() });
-  protected readonly query = signal('');
-  protected readonly roleFilter = signal('');
+  protected readonly query = urlState('q', '');
+  protected readonly roleFilter = urlState('rolle', '');
   protected readonly busy = signal<string | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly meId = computed(() => this.auth.me()?.id ?? null);

@@ -102,7 +102,7 @@ const variantCache = new Map<string, Task>();
  * Kombination aus Aufgabe, Version und Seed ergibt immer dieselben Zahlen und Optionen.
  */
 export const instantiate = (t: StoredTask, variant: number): Task => {
-  const key = `${t.id}:${t.version}:${variant}`;
+  const key = `${t.id}:${t.version}:${t.contentHash ?? ''}:${variant}`;
   let task = variantCache.get(key);
   if (task) {
     // Als zuletzt benutzt markieren (einfacher LRU-Cache)
@@ -272,7 +272,7 @@ const poolCache = new Map<string, TaskPoolEntryDto>();
 
 /** Pool-Eintrag; die Vorschau stammt aus einer festen Variante (Seed 1), damit sie stabil bleibt. */
 export const toPoolEntry = (t: StoredTask): TaskPoolEntryDto => {
-  const key = `${t.id}:${t.version}`;
+  const key = `${t.id}:${t.version}:${t.contentHash ?? ''}`;
   const cached = poolCache.get(key);
   if (cached) return cached;
   const d = instantiateTask(t.document, 1);

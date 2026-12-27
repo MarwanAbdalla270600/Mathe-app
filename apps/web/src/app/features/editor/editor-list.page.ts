@@ -1,15 +1,9 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  resource,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
 import { PercentPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Badge, type BadgeTone, FormField, Input, Skeleton, I18n, TranslatePipe } from '@mmp/ui';
 import { EditorApi } from '../../core/api/editor-api';
+import { urlState } from '../../shared/url/url-state';
 
 const STATUS_TONE: Record<string, BadgeTone> = {
   draft: 'neutral',
@@ -38,12 +32,20 @@ const STATUS_TONE: Record<string, BadgeTone> = {
         />
       </mmp-form-field>
       <mmp-form-field [label]="'editor.status' | t" class="w-48">
-        <select mmpInput (change)="status.set($any($event.target).value)">
-          <option value="">{{ 'editor.all' | t }}</option>
-          <option value="draft">{{ 'editor.st.draft' | t }}</option>
-          <option value="review">{{ 'editor.st.review' | t }}</option>
-          <option value="published">{{ 'editor.st.published' | t }}</option>
-          <option value="retired">{{ 'editor.st.retired' | t }}</option>
+        <select mmpInput [value]="status()" (change)="status.set($any($event.target).value)">
+          <option value="" [selected]="status() === ''">{{ 'editor.all' | t }}</option>
+          <option value="draft" [selected]="status() === 'draft'">
+            {{ 'editor.st.draft' | t }}
+          </option>
+          <option value="review" [selected]="status() === 'review'">
+            {{ 'editor.st.review' | t }}
+          </option>
+          <option value="published" [selected]="status() === 'published'">
+            {{ 'editor.st.published' | t }}
+          </option>
+          <option value="retired" [selected]="status() === 'retired'">
+            {{ 'editor.st.retired' | t }}
+          </option>
         </select>
       </mmp-form-field>
     </div>
@@ -101,8 +103,8 @@ export class EditorListPage {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(EditorApi);
   protected readonly tasks = resource({ loader: () => this.api.tasks() });
-  protected readonly query = signal('');
-  protected readonly status = signal('');
+  protected readonly query = urlState('q', '');
+  protected readonly status = urlState('status', '');
   protected readonly filtered = computed(() => {
     const q = this.query().toLowerCase();
     return (this.tasks.value() ?? []).filter(
