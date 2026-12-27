@@ -1,0 +1,27 @@
+id: srdp-fa-gewinnfunktion-aus-kosten-und-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        Lesen Sie aus den Punkten die Funktionsgleichungen von $K$ und $E$ ab (Achsenabschnitt und Steigung).
+      - |-
+        $K(x) = [[o.k]] x + [[o.F]]$, $E(x) = [[o.p]] x$. Dann $G(x) = E(x) - K(x)$.
+      - |-
+        Für zwei Punkte genügen $G(0)$ und $G(6)$: $G(0) = -[[o.F]]$, $G(6) = [[o.E6]] - [[o.K6]]$.
+    solution: |-
+      **1. Kosten- und Erlösfunktion:**
+
+      $$K(x) = \frac{[[o.K6]] - [[o.F]]}{6} \cdot x + [[o.F]] = [[o.k]] \cdot x + [[o.F]], \qquad E(x) = \frac{[[o.E6]]}{6} \cdot x = [[o.p]] \cdot x$$
+
+      **2. Gewinnfunktion:**
+
+      $$G(x) = E(x) - K(x) = ([[o.p]] - [[o.k]]) \cdot x - [[o.F]] = [[num(val(o.p) - val(o.k), 4)]] \cdot x - [[o.F]]$$
+
+      **3. Zwei Punkte:**
+
+      - $G(0) = -[[o.F]]$ ⇒ Punkt $(0 \mid -[[o.F]])$
+      - $G(6) = E(6) - K(6) = [[o.E6]] - [[o.K6]] = [[num(o.G6)]]$ ⇒ Punkt $(6 \mid [[num(o.G6)]])$
+
+      Die Gerade durch diese Punkte ist der Graph von $G$. Sie schneidet die $x$-Achse genau dort, wo sich $K$ und $E$ schneiden (Gewinnschwelle).
+
+      Typischer Fehler: $K - E$ statt $E - K$ (Graph an der $x$-Achse gespiegelt).

@@ -1,0 +1,28 @@
+id: srdp-fa-gammastrahlung-abnahme-pro-cm
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei exponentieller Abnahme wird pro Zentimeter immer mit demselben Faktor $q$ multipliziert. Wie hängen zwei Tabellenwerte über $q$ zusammen?
+      - |-
+        Von $[[d1]]$ cm auf $[[d2]]$ cm kommen $[[dd]]$ cm dazu: $I([[d2]]) = I([[d1]]) \cdot q^{[[dd]]}$. Also $q = \left(\frac{I([[d2]])}{I([[d1]])}\right)^{\frac{1}{[[dd]]}}$.
+      - |-
+        Die prozentuelle Abnahme pro cm ist $(1 - q) \cdot 100\,\%$.
+    solution: |-
+      **1. Faktor pro cm:** Zwischen $[[d1]]$ cm und $[[d2]]$ cm liegen $[[dd]]$ cm:
+
+      $$q = \left(\frac{[[num(i2, 2)]]}{[[num(i1, 2)]]}\right)^{\frac{1}{[[dd]]}} \approx [[num(q)]]$$
+
+      **2. Kontrolle mit dem dritten Wert:**
+
+      $$\left(\frac{[[num(i3, 2)]]}{[[num(i2, 2)]]}\right)^{\frac{1}{2}} \approx [[num((i3/i2)^(1/2), 2)]]$$
+
+      Der Faktor ist gleich – das Modell passt.
+
+      **3. Abnahme:** Pro cm bleiben ca. $[[num(100 * q)]]\,\%$ übrig, die Intensität sinkt also um ca. $[[num(100 - 100 * q)]]\,\%$.
+
+      **Mit GeoGebra:** Die Tabellenwerte als Punkte `(d, I)` eingeben und `TrendExp2(Liste)` verwenden. Das Ergebnis hat die Form $a \cdot b^x$, und $b \approx [[num(q)]]$ ist der Faktor pro cm. Wichtig: $b$ ist der verbleibende Anteil, nicht die Abnahme.
+
+      **Ergebnis:** um ca. $[[num(100 - 100 * q)]]\,\%$
+
+      Typische Fehler: den Faktor $[[num(100 * q)]]\,\%$ (verbleibender Anteil) als Abnahme angeben, oder die Gesamtabnahme linear auf die Zentimeter verteilen.
