@@ -1,0 +1,45 @@
+id: srdp-bhs-a-ubahn-mittlere-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Geschwindigkeit $=$ zurückgelegter Weg durch die dafür benötigte Zeit.
+      - |-
+        $\bar v = \frac{s([[o.t2]]) - s([[o.t1]])}{[[o.t2]] - [[o.t1]]}$
+      - |-
+        $s(t) = -\frac{t^3}{[[o.k]]} + \frac{t^2}{2}$; berechnen Sie $s([[o.t1]])$ und $s([[o.t2]])$.
+    solution: |-
+      **1. Funktionswerte:**
+      $$s([[o.t1]]) = -\frac{[[o.t1]]^3}{[[o.k]]} + \frac{[[o.t1]]^2}{2} \approx [[num(-o.t1^3 / o.k + o.t1^2 / 2, 2)]] \text{ m}, \qquad s([[o.t2]]) \approx [[num(-o.t2^3 / o.k + o.t2^2 / 2, 2)]] \text{ m}$$
+
+      **2. Differenzenquotient:**
+      $$\bar v = \frac{[[num(-o.t2^3 / o.k + o.t2^2 / 2, 2)]] - [[num(-o.t1^3 / o.k + o.t1^2 / 2, 2)]]}{[[o.t2 - o.t1]]} \approx [[num((-o.t2^3 / o.k + o.t2^2 / 2 + o.t1^3 / o.k - o.t1^2 / 2) / (o.t2 - o.t1), 2)]] \text{ m/s}$$
+
+      **Mit GeoGebra:** `s(t) = -t^3 / [[o.k]] + t^2 / 2`, dann `(s([[o.t2]]) - s([[o.t1]])) / [[o.t2 - o.t1]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Momentangeschwindigkeit $s'$ an einem Zeitpunkt berechnen.
+      - $\frac{s([[o.t2]])}{[[o.t2]]}$ rechnen (Intervall ab $0$).
+  b:
+    hints:
+      - |-
+        Momentangeschwindigkeit $=$ Ableitung der Weg-Zeit-Funktion.
+      - |-
+        $v(t) = s'(t) = -\frac{3}{[[o1.k]]} t^2 + t$
+      - |-
+        Setzen Sie $t = [[o1.t3]]$ ein.
+    solution: |-
+      **1. Ableitung:** $s'(t) = -\frac{3 t^2}{[[o1.k]]} + t$
+
+      **2. Einsetzen:**
+      $$s'([[o1.t3]]) = -\frac{3 \cdot [[o1.t3]]^2}{[[o1.k]]} + [[o1.t3]] \approx [[num(-3 * o1.t3^2 / o1.k + o1.t3, 2)]] \text{ m/s}$$
+
+      **Mit GeoGebra:** `s(t) = -t^3 / [[o1.k]] + t^2 / 2`, dann `s'([[o1.t3]])`
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Den Funktionswert $s([[o1.t3]])$ (Weg) statt der Ableitung angeben.
+      - Die mittlere Geschwindigkeit $\frac{s([[o1.t3]])}{[[o1.t3]]}$ berechnen.

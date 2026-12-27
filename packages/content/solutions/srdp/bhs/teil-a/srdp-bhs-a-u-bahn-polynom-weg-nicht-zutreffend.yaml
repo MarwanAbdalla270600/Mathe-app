@@ -1,0 +1,29 @@
+id: srdp-bhs-a-u-bahn-polynom-weg-nicht-zutreffend
+subtasks:
+  a:
+    hints:
+      - |-
+        Prüfen Sie jede Aussage einzeln: Einheiten (m ↔ km, h ↔ min), Durchschnittsgeschwindigkeit, Stillstand in den Stationen.
+      - |-
+        Weg $= [[o.L]]$ m $= [[num(val(o.L) / 1000, 3)]]$ km; Durchschnittsgeschwindigkeit $= \frac{s(t_1) - s(t_0)}{t_1 - t_0} = [[o.vb]]$ km/h; Stillstand: $s'(t_0) = s'(t_1) = 0$.
+      - |-
+        Fahrzeit $= \frac{\text{Weg}}{\text{Durchschnittsgeschwindigkeit}}$ – in Minuten umrechnen. Und: Zwischen zwei Extremstellen von $s'$ … hat $s''$ eine Nullstelle.
+    solution: |-
+      **1. Weg:** $s(t_1) - s(t_0) = [[o.L]]$ m $= [[num(val(o.L) / 1000, 3)]]$ km.
+
+      **2. Durchschnittsgeschwindigkeit:** $\frac{s(t_1) - s(t_0)}{t_1 - t_0} = [[o.vb]]$ km/h (Differenzenquotient).
+
+      **3. Stillstand:** In beiden Stationen steht die U-Bahn: $s'(t_0) = s'(t_1) = 0$.
+
+      **4. Wendestelle:** $s'$ steigt von $0$ an und fällt wieder auf $0$, hat also dazwischen ein Maximum – dort ist $s''(t) = 0$.
+
+      **5. Fahrzeit:**
+      $$t_1 - t_0 = \frac{[[num(val(o.L) / 1000, 3)]] \text{ km}}{[[o.vb]] \text{ km/h}} \approx [[num(val(o.L) / 1000 / val(o.vb), 4)]] \text{ h} \approx [[num(val(o.L) / 1000 / val(o.vb) * 60, 2)]] \text{ min}$$
+
+      Die Aussage, die einem dieser Punkte widerspricht (falsche Einheit oder falscher Zahlenwert), ist die nicht zutreffende.
+
+      **Ergebnis:** Nicht zutreffend ist die Aussage: [[o.A]]
+
+      **Typische Fehler:**
+      - Meter und Kilometer verwechseln.
+      - Bei der Fahrzeit Stunden nicht in Minuten umrechnen.

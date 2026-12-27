@@ -1,0 +1,23 @@
+id: srdp-bhs-a-unter-wasser-beleuchtung-halbierung
+subtasks:
+  a:
+    hints:
+      - |-
+        Halbierung alle $[[o.h]]$ m – wie lautet die Funktion mit der Basis $0{,}5$?
+      - |-
+        $f(x) = [[o.E0]] \cdot 0{,}5^{x / [[o.h]]}$. Gesucht: $0{,}5^{x / [[o.h]]} = [[num(o.q / 100, 2)]]$.
+      - |-
+        Logarithmieren: $\frac{x}{[[o.h]]} = \frac{\ln [[num(o.q / 100, 2)]]}{\ln 0{,}5}$.
+    solution: |-
+      **1. Modell:** $f(x) = [[o.E0]] \cdot 0{,}5^{x / [[o.h]]}$
+
+      **2. Gleichung:** $[[o.q]]\,\%$ des Oberflächenwerts:
+      $$0{,}5^{x / [[o.h]]} = [[num(o.q / 100, 2)]] \Rightarrow x = [[o.h]] \cdot \frac{\ln [[num(o.q / 100, 2)]]}{\ln 0{,}5} \approx [[num(o.h * ln(o.q / 100) / ln(0.5), 1)]] \text{ m}$$
+
+      **Mit GeoGebra:** `Löse(0.5^(x / [[o.h]]) = [[dot(o.q / 100)]], x)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Lineare Abnahme annehmen.
+      - $\frac{[[o.q]]}{100} \cdot [[o.h]]$ o. Ä. rechnen statt zu logarithmieren.

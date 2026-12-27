@@ -1,0 +1,25 @@
+id: srdp-bhs-a-ueberholvorgang-geschwindigkeitsfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Beschleunigung ist die Ableitung der Geschwindigkeit. Was muss man also mit $a$ machen, um $v$ zu erhalten?
+      - |-
+        $v$ ist eine Stammfunktion von $a$: gliedweise integrieren ($t^n \to \frac{t^{n+1}}{n+1}$), dann die Konstante aus $v(0) = [[o.v0]]$ bestimmen.
+      - |-
+        Kontrolle: $v'(t)$ muss wieder $a(t)$ ergeben, und $v(0)$ muss $[[o.v0]]$ sein.
+    solution: |-
+      **1. Stammfunktion:** $v(t) = \int a(t)\,\mathrm{d}t$ mit $a(t) = [[o.a]]$; jeder Summand $c \cdot t^n$ wird zu $\frac{c}{n + 1} t^{n + 1}$, dazu eine Konstante $C$.
+
+      **2. Anfangsbedingung:** $v(0) = C = [[o.v0]]$.
+
+      **3. Probe:** Ableiten der gewählten Funktion liefert wieder $a(t)$, und $v(0) = [[o.v0]]$.
+
+      **Mit GeoGebra:** im CAS `Integral([[o.a]], t) + [[o.v0]]` – bzw. die Kandidaten ableiten und vergleichen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Ableiten statt integrieren.
+      - Die Konstante $[[o.v0]]$ vergessen.
+      - Beim Integrieren nicht durch den neuen Exponenten dividieren.

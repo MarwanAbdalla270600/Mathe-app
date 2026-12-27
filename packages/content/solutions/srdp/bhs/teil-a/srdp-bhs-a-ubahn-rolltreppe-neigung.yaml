@@ -1,0 +1,24 @@
+id: srdp-bhs-a-ubahn-rolltreppe-neigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie hängen Steigung in Prozent und Neigungswinkel zusammen? Welche Dreiecksseite ist die Rolltreppe?
+      - |-
+        Steigung $= \tan(\varphi) \cdot 100\,\%$. Rolltreppe $=$ Hypotenuse, Höhendifferenz $=$ Gegenkathete.
+      - |-
+        (1): $\tan([[o.w]]°)$. (2): $\sin(\varphi) = \frac{[[o.h]]}{[[o.L]]}$.
+    solution: |-
+      **1. Steigung aus dem Winkel:**
+      $$\tan([[o.w]]°) \approx [[num(tand(val(o.w)), 4)]] \ \Rightarrow\ \text{Steigung} \approx [[num(100 * tand(val(o.w)), 1)]]\,\%$$
+
+      **2. Winkel aus Länge und Höhe:**
+      $$\sin(\varphi) = \frac{[[o.h]]}{[[o.L]]} \approx [[num(val(o.h) / o.L, 4)]] \Rightarrow \varphi \approx [[num(asind(val(o.h) / o.L), 1)]]°$$
+
+      **Mit GeoGebra:** `tan([[dot(val(o.w))]]°) * 100` bzw. `asin([[dot(val(o.h))]] / [[o.L]])` (Ergebnis in Grad mit `°` anzeigen lassen).
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\tan$ statt $\sin$ verwenden – die Rolltreppe ist die Hypotenuse, nicht die waagrechte Kathete.
+      - Den Komplementärwinkel ($90° - \varphi$) angeben.

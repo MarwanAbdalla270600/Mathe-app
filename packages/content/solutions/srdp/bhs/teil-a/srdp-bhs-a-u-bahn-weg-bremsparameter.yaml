@@ -1,0 +1,27 @@
+id: srdp-bhs-a-u-bahn-weg-bremsparameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie berechnet man den Weg bei konstanter Geschwindigkeit? Und was bewirkt der Koeffizient vor $(t - [[o.T2]])^2$ in $v_3$?
+      - |-
+        Weg in $\left[ [[o.T1]];\ [[o.T2]] \right]$: $[[o.vm]] \cdot ([[o.T2]] - [[o.T1]])$ m. Ein betragsmäßig größerer Koeffizient lässt $v_3$ schneller auf $0$ fallen.
+      - |-
+        Stillstand: $v_3(t) = 0 \Rightarrow t = [[o.T2]] + \sqrt{\frac{[[o.vm]]}{|\text{Koeffizient}|}}$. Bremsweg $= \int v_3\,\mathrm{d}t$ bis dahin.
+    solution: |-
+      **1. Weg bei konstanter Geschwindigkeit:**
+      $$s = [[o.vm]] \cdot ([[o.T2]] - [[o.T1]]) = [[num(val(o.vm) * (val(o.T2) - val(o.T1)), 1)]] \text{ m}$$
+
+      **2. Bremsdauer:** $v_3(t) = 0 \Rightarrow (t - [[o.T2]])^2 = \frac{[[o.vm]]}{[[o.m]]} \Rightarrow t - [[o.T2]] = \sqrt{\frac{[[o.vm]]}{[[o.m]]}} \approx [[num(sqrt(val(o.vm) / val(o.m)), 2)]]$ s
+
+      **3. Bremsweg:** $\int_{[[o.T2]]}^{[[o.T3]]} v_3(t)\,\mathrm{d}t = \frac{2}{3} \cdot [[o.vm]] \cdot \sqrt{\frac{[[o.vm]]}{[[o.m]]}} \approx [[num(2 / 3 * val(o.vm) * sqrt(val(o.vm) / val(o.m)), 1)]]$ m
+
+      **4. Anderer Koeffizient:** Betragsmäßig größer → kürzere Bremsdauer und kürzerer Bremsweg; betragsmäßig kleiner → länger. Die Höchstgeschwindigkeit $[[o.vm]]$ m/s bleibt gleich (sie ist der Startwert von $v_3$).
+
+      **Mit GeoGebra:** `v3(t) = -[[dot(val(o.m))]] (t - [[dot(val(o.T2))]])^2 + [[dot(val(o.vm))]]`, dann `Nullstelle(v3)` und `Integral(v3, [[dot(val(o.T2))]], <Nullstelle>)`.
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die diesen Überlegungen entsprechen.
+
+      **Typische Fehler:**
+      - Annehmen, der Bremskoeffizient ändere die Höchstgeschwindigkeit.
+      - Den Weg im konstanten Abschnitt mit der falschen Zeitdauer berechnen.
