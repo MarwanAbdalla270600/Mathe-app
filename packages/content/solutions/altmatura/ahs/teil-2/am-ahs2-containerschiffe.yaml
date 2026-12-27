@@ -1,0 +1,58 @@
+id: am-ahs2-containerschiffe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Formen Sie $\vec k = \vec s + \vec a$ nach $\vec s$ um.
+      - |-
+        $\vec s = \vec k - \vec a$.
+      - |-
+        Komponentenweise subtrahieren – Achtung bei negativen Komponenten von $\vec a$.
+    solution: |-
+      **Umformen und rechnen:**
+
+      $$\vec s = \vec k - \vec a = [[o.kv]] - [[o.av]] = [[o.sv]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\vec k + \vec a$ rechnen; Vorzeichenfehler beim Subtrahieren negativer Komponenten.
+  c1:
+    hints:
+      - |-
+        Setzen Sie beide Wertepaare in $f(v) = a v^3 + b$ ein.
+      - |-
+        $[[o.v1]]^3 = [[o.c1]]$, $[[o.v2]]^3 = [[o.c2]]$.
+      - |-
+        Gleichungen subtrahieren: $a \cdot ([[o.c2]] - [[o.c1]]) = [[o.f2]] - [[o.f1]]$.
+    solution: |-
+      **1. Gleichungssystem:**
+
+      $$\text{I: } [[o.c1]] a + b = [[o.f1]] \qquad \text{II: } [[o.c2]] a + b = [[o.f2]]$$
+
+      **2. II − I:** $[[o.c2 - o.c1]] \cdot a = [[o.f2 - o.f1]]$ ⇒ $a = \frac{[[o.f2 - o.f1]]}{[[o.c2 - o.c1]]}$.
+
+      **3. $b$** aus I: $b = [[o.f1]] - [[o.c1]] a$.
+
+      **Mit GeoGebra:** `Löse({[[o.c1]] a + b = [[o.f1]], [[o.c2]] a + b = [[o.f2]]}, {a, b})` im CAS.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $v$ statt $v^3$ einsetzen.
+  d1:
+    hints:
+      - |-
+        Für $c$: Die Summe aller 10 befüllten Werte ist $10 \cdot$ Mittelwert.
+      - |-
+        $c = 10 \cdot \text{Mittelwert} - \text{Summe der ersten 9 Werte}$.
+      - |-
+        Für $d$: Bei 9 Werten ist der Median der 5. Wert. Bei 10 Werten ist er das Mittel aus 5. und 6. Wert – damit er gleich bleibt, muss $d$ gleich dem bisherigen Median sein.
+    solution: |-
+      **1. Befüllte Container:**
+
+      $$c = 10 \cdot [[o.M]] - [[o.S9]] = [[o.c]]$$
+
+      **2. Leere Container:** Der Median der ersten 9 Werte ist $[[o.m9]]$ (5. Wert der geordneten Liste). Kommt $d$ dazu, ist der neue Median das Mittel des 5. und 6. Werts. Er bleibt nur dann $[[o.m9]]$, wenn $d = [[o.m9]]$ (dann sind 5. und 6. Wert beide $[[o.m9]]$).
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $c$ gleich dem Mittelwert setzen; für $d$ den Mittelwert der leeren Container verwenden.

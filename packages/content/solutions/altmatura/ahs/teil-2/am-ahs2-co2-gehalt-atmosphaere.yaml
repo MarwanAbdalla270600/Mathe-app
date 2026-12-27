@@ -1,0 +1,84 @@
+id: am-ahs2-co2-gehalt-atmosphaere
+subtasks:
+  a1:
+    hints:
+      - |-
+        $K_0 = K(0)$ ist der Wert von [[o.ya]]: $[[o.Ka]]$ ppm.
+      - |-
+        [[o.yb]] entspricht $t = [[o.n]]$: $[[o.Ka]] \cdot a^{[[o.n]]} = [[o.Kb]]$.
+      - |-
+        Für die Prognose: [[o.yp]] entspricht $t = [[o.tp]]$.
+    solution: |-
+      **1. Wachstumsfaktor:**
+
+      $$a^{[[o.n]]} = \frac{[[o.Kb]]}{[[o.Ka]]} \quad\Rightarrow\quad a = \left(\frac{[[o.Kb]]}{[[o.Ka]]}\right)^{\frac{1}{[[o.n]]}} \approx [[o.a]]$$
+
+      **2. Modell:** $K(t) = [[o.Ka]] \cdot [[o.a]]^t$.
+
+      **3. Prognose:** $K([[o.tp]]) = [[o.Ka]] \cdot [[o.a]]^{[[o.tp]]} \approx [[o.Kp]]$ ppm.
+
+      **Mit GeoGebra:** `Löse([[o.Ka]] a^[[o.n]] = [[o.Kb]], a)` (positive Lösung), dann `K(t) = [[o.Ka]] a^t` und `K([[o.tp]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Ein lineares Modell aufstellen; für [[o.yp]] $t = [[o.yp]]$ statt $t = [[o.tp]]$ einsetzen.
+  b1:
+    hints:
+      - |-
+        Lineares Modell $K(t) = k t + d$ mit $t$ in Jahren ab 1800.
+      - |-
+        $d = K(0) = [[o.L0]]$, $k = \frac{[[o.L1]] - [[o.L0]]}{100}$.
+      - |-
+        2010 entspricht $t = 210$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.L1]] - [[o.L0]]}{100} = [[o.k]]$ ppm pro Jahr.
+
+      **2. Modell:** $K(t) = [[o.k]] t + [[o.L0]]$.
+
+      **3. Wert für 2010:** $K(210) = [[o.k]] \cdot 210 + [[o.L0]] = [[o.K210]]$ ppm.
+
+      Der tatsächlich gemessene Wert (rund 390 ppm) liegt weit darüber – der Anstieg hat sich stark beschleunigt.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t = 2010$ einsetzen; die Steigung durch 1900 statt durch 100 teilen.
+  c1:
+    hints:
+      - |-
+        Der Ausdruck ist ein Differenzenquotient: Änderung des Sauerstoffgehalts pro Zeitspanne.
+      - |-
+        Zähler in Volumsprozent, Nenner in Millionen Jahren.
+      - |-
+        Achtung: Die Zeit läuft von „vor [[o.o1]]“ nach „vor [[o.o2]]“ Mio. Jahren – in dieser Zeit sank der Gehalt.
+    solution: |-
+      **1. Wert:**
+
+      $$\frac{[[o.s1]] - [[o.s2]]}{[[o.o1]] - [[o.o2]]} = \frac{[[o.s1 - o.s2]]}{[[o.o1 - o.o2]]} = [[o.r]]$$
+
+      **2. Bedeutung:** Im Zeitraum von vor [[o.o1]] bis vor [[o.o2]] Mio. Jahren nahm der Sauerstoffgehalt durchschnittlich um $[[o.r]]$ Prozentpunkte pro Million Jahre ab.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Als Zunahme deuten; „Prozent“ statt „Prozentpunkte“ (absolute Änderung des Volumsanteils).
+  d1:
+    hints:
+      - |-
+        Lokale Extremstellen: $y'(t) = 0$.
+      - |-
+        $y'(t) = 3 \cdot [[o.y3]] t^2 + 2 \cdot [[o.y2]] t + [[o.y1]]$ – quadratische Gleichung.
+      - |-
+        Mit $y''$ prüfen, welche Stelle ein Maximum ist; $t < 0$ heißt „vor $|t|$ Mio. Jahren“.
+    solution: |-
+      **1. Ableitung:**
+
+      $$y'(t) = 3 \cdot [[o.y3]] t^2 + 2 \cdot [[o.y2]] t + [[o.y1]]$$
+
+      **2. Nullstellen:** $t_1 = [[o.r1]]$, $t_2 = [[o.r2]]$.
+
+      **3. Art:** $y''([[o.r1]]) < 0$ ⇒ lokales Maximum bei $t = [[o.r1]]$, also vor [[o.mr1]] Mio. Jahren ($t_2$ ist ein Minimum).
+
+      **Mit GeoGebra:** `y(t) = [[dot(val(o.y3))]] t^3 + [[dot(val(o.y2))]] t^2 + [[dot(val(o.y1))]] t` und `Extremum(y, -100, 0)`; am Graphen sieht man sofort, welcher Punkt Hoch- und welcher Tiefpunkt ist.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Das Minimum angeben; $t = [[o.r1]]$ als „in [[o.mr1]] Mio. Jahren“ deuten.

@@ -1,0 +1,78 @@
+id: am-ahs2-co2-und-klimaschutz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Kette: Strecke → Liter Benzin → kg CO₂ → Anzahl Bäume.
+      - |-
+        Benzinmenge: $\frac{s}{100} \cdot [[o.c]]$ Liter.
+      - |-
+        CO₂: Liter mal $[[o.e]]$; Bäume: CO₂ durch $[[o.B]]$.
+    solution: |-
+      **1. Benzin:** $\frac{s}{100} \cdot [[o.c]]$ L.
+
+      **2. CO₂:** $\frac{s \cdot [[o.c]]}{100} \cdot [[o.e]]$ kg.
+
+      **3. Bäume:** durch $[[o.B]]$ kg pro Baum teilen:
+
+      $$b = \frac{s \cdot [[o.c]] \cdot [[o.e]]}{100 \cdot [[o.B]]}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die 100 vergessen (Verbrauch pro 100 km); mit $[[o.B]]$ multiplizieren statt dividieren.
+  a2:
+    hints:
+      - |-
+        Rückwärts rechnen: Bäume → CO₂ → Liter → Verbrauch pro 100 km.
+      - |-
+        CO₂: $[[o.nb]] \cdot [[o.B]]$ kg; Liter: durch $[[o.e]]$.
+      - |-
+        Verbrauch pro 100 km: Liter durch die Strecke, mal 100.
+    solution: |-
+      **1. CO₂-Menge:** $[[o.nb]] \cdot [[o.B]] = [[o.co2]]$ kg.
+
+      **2. Benzin:** $\frac{[[o.co2]]}{[[o.e]]} \approx [[o.lit]]$ L.
+
+      **3. Verbrauch:** $\frac{[[o.lit]]}{[[o.sBT]] \text{ km}} \cdot 100$ km.
+
+      **Ergebnis:** [[o.a2A]] pro 100 km
+
+      **Typische Fehler:** Nicht mit 100 multiplizieren (Verbrauch pro km statt pro 100 km).
+  b1:
+    hints:
+      - |-
+        Gesucht ist ein gewichtetes Mittel – große Staaten zählen mehr.
+      - |-
+        Gesamtausstoß: Summe von (Einwohner · Wert pro Person).
+      - |-
+        $e = \frac{\text{Gesamtausstoß}}{\text{Gesamteinwohnerzahl}}$.
+    solution: |-
+      **1. Gesamtausstoß** (in Mio. t): Einwohnerzahl mal Pro-Kopf-Wert für jeden Staat, dann addieren.
+
+      **2. Gesamteinwohnerzahl** addieren.
+
+      **3. Gewichtetes Mittel:**
+
+      $$e = \frac{[[o.num]]}{[[o.den]]} \approx [[o.ev]]$$
+
+      **Mit GeoGebra:** In der Tabellenansicht Spalten für Einwohner und Pro-Kopf-Wert anlegen, dann `Summe(Liste1 * Liste2) / Summe(Liste1)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das arithmetische Mittel der Pro-Kopf-Werte bilden.
+  b2:
+    hints:
+      - |-
+        Beim arithmetischen Mittel zählt jeder Staat gleich viel, egal wie groß.
+      - |-
+        Haben die Staaten mit hohen Pro-Kopf-Werten viele oder wenige Einwohner?
+      - |-
+        Kleine Staaten mit hohen Werten ziehen $\bar x$ nach oben.
+    solution: |-
+      **1. Unterschied:** $\bar x$ = [[o.xb]] gewichtet alle Staaten gleich, $e$ gewichtet nach Einwohnerzahl.
+
+      **2. Begründung:** Staaten mit hohen Pro-Kopf-Werten haben vergleichsweise wenige Einwohner – im ungewichteten Mittel haben sie zu viel Gewicht.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Rundungsfehler als Ursache nennen.
