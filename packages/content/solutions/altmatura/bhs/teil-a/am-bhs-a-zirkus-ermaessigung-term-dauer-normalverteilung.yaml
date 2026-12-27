@@ -1,0 +1,46 @@
+id: am-bhs-a-zirkus-ermaessigung-term-dauer-normalverteilung
+subtasks:
+  b1:
+    hints:
+      - |-
+        Wie viele Personen zahlen am Ende?
+      - |-
+        $n + k$ Personen, jede zahlt den ermäßigten Preis.
+      - |-
+        [[o.e]] % Ermäßigung ⇒ Faktor $[[num(1 - o.e / 100, 2)]]$.
+    solution: |-
+      **Term:** $(n + k) \cdot p \cdot [[num(1 - o.e / 100, 2)]]$ – Personenanzahl mal ermäßigter Preis pro Person.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Klammer um $n + k$ vergessen (dann zahlen die $k$ zusätzlichen Personen keinen Preis) oder $[[num(o.e / 100, 2)]]$ statt $[[num(1 - o.e / 100, 2)]]$ verwenden.
+  c1:
+    hints:
+      - |-
+        $X \sim N([[o.mu]]; [[o.sg]])$.
+      - |-
+        „Mindestens“: $P(X \geq [[o.a]]) = 1 - P(X \leq [[o.a]])$.
+      - |-
+        $z = \frac{[[o.a]] - [[o.mu]]}{[[o.sg]]}$.
+    solution: |-
+      **Rechnung:** $z = \frac{[[o.a]] - [[o.mu]]}{[[o.sg]]} = [[num((o.a - o.mu) / o.sg, 3)]]$ ⇒ $P(X \geq [[o.a]]) = 1 - \Phi([[num((o.a - o.mu) / o.sg, 3)]])$.
+
+      **Mit GeoGebra:** `1 - Normal([[o.mu]], [[o.sg]], [[o.a]], true)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\Phi(z)$ statt $1 - \Phi(z)$ angeben.
+  c2:
+    hints:
+      - |-
+        $P(X \leq [[o.b]]) = F([[o.b]]) = \int_{-\infty}^{[[o.b]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Wegen der Symmetrie gilt $F([[o.mu]]) = 0{,}5$.
+      - |-
+        Welche Darstellung beschreibt stattdessen $P(X \geq [[o.b]])$?
+    solution: |-
+      **Begründung:** $F([[o.b]])$, $\int_{-\infty}^{[[o.b]]} f(x)\,\mathrm{d}x$, $0{,}5 + \int_{[[o.mu]]}^{[[o.b]]} f(x)\,\mathrm{d}x$ und $1 - \int_{[[o.b]]}^{\infty} f(x)\,\mathrm{d}x$ sind alle gleich $P(X \leq [[o.b]])$. $1 - F([[o.b]])$ ist dagegen $P(X > [[o.b]])$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Darstellung mit $0{,}5 + \int_{[[o.mu]]}^{[[o.b]]}$ für falsch halten – sie nutzt die Symmetrie um $\mu$.
