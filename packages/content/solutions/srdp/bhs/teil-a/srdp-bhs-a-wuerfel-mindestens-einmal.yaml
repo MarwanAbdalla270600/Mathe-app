@@ -1,0 +1,23 @@
+id: srdp-bhs-a-wuerfel-mindestens-einmal
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens einmal“ – rechnen Sie über das Gegenereignis.
+      - |-
+        Gegenereignis: Bei keinem der $[[o.n]]$ Würfe tritt das Gewünschte ein. Wahrscheinlichkeit pro Wurf dafür: $[[o.qt]]$.
+      - |-
+        $P = 1 - [[o.qt]]^{[[o.n]]}$ (die Würfe sind unabhängig).
+    solution: |-
+      **1. Gegenereignis:** Bei keinem Wurf tritt das gewünschte Ergebnis ein. Pro Wurf hat das die Wahrscheinlichkeit $[[o.qt]]$.
+
+      **2. Unabhängige Würfe:** $P(\text{kein Mal}) = [[o.qt]]^{[[o.n]]}$
+
+      **3. Gesuchte Wahrscheinlichkeit:**
+      $$P([[o.ev]]) = 1 - [[o.qt]]^{[[o.n]]}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $[[o.qt]]^{[[o.n]]}$ selbst angeben (das ist das Gegenereignis).
+      - Die Einzelwahrscheinlichkeiten addieren statt über das Gegenereignis zu rechnen.

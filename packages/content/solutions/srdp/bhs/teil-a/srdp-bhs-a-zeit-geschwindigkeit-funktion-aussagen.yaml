@@ -1,0 +1,26 @@
+id: srdp-bhs-a-zeit-geschwindigkeit-funktion-aussagen
+subtasks:
+  a:
+    hints:
+      - |-
+        $s$ ist eine Stammfunktion von $v$, $a = v'$. Was bedeutet $v > 0$ für $s$?
+      - |-
+        Wegdifferenzen $s(t_2) - s(t_1)$ sind Flächen unter dem Graphen von $v$. Die Beschleunigung ist die Steigung von $v$ – nach dem Hochpunkt negativ.
+      - |-
+        Ganze Fläche einer Parabel: $\frac{2}{3} \cdot [[o.T]] \cdot [[o.vmax]] = [[num(2 / 3 * o.T * val(o.vmax), 1)]]$ m. Teilflächen mit Technologie integrieren.
+    solution: |-
+      **1. Modell:** $v(t) = c \cdot t \cdot ([[o.T]] - t)$ mit $c = \frac{[[o.vmax]]}{[[o.Th]]^2}$, also `v(x) = [[o.fe]]`.
+
+      **2. Eigenschaften prüfen:**
+      - Im Inneren von $[0; [[o.T]]]$ ist $v > 0$ → $s$ ist streng monoton steigend.
+      - $a(t) = v'(t)$ ist nur bis $t = [[o.Th]]$ positiv, danach negativ.
+      - Der zurückgelegte Weg bei $t = [[o.T]]$ ist die ganze Fläche: $\int_0^{[[o.T]]} v(t)\,\mathrm{d}t = \frac{2}{3} \cdot [[o.T]] \cdot [[o.vmax]] = [[num(2 / 3 * o.T * val(o.vmax), 1)]]$ m (nicht $0$).
+      - Weitere Wegangaben über `Integral(v, 0, b)` überprüfen.
+
+      **Mit GeoGebra:** `v(x) = [[o.fe]]`, dann `Integral(v, 0, [[o.T]])` und für jede Aussage das passende Teilintegral.
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die diesen Eigenschaften entsprechen.
+
+      **Typische Fehler:**
+      - $v([[o.T]]) = 0$ als „Weg $= 0$“ deuten – der Körper steht nur still.
+      - Den Hochpunkt von $v$ für die Stelle maximaler Beschleunigung halten.

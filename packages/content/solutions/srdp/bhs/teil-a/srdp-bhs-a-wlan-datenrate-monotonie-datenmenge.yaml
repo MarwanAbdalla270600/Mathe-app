@@ -1,0 +1,25 @@
+id: srdp-bhs-a-wlan-datenrate-monotonie-datenmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Monotonie entscheidet das Vorzeichen von $f'$. Die Datenmenge ist die Fläche unter dem Graphen der Rate.
+      - |-
+        $f'(t) = -[[o.B]] \cdot (-[[o.k]]) \cdot e^{-[[o.k]] \cdot t}$ (Kettenregel) – die beiden Minus heben sich auf.
+      - |-
+        Datenmenge $= \int_0^{[[o.T]]} f(t)\,\mathrm{d}t$ mit $F(t) = [[o.A]] t + \frac{[[o.B]]}{[[o.k]]} e^{-[[o.k]] t}$.
+    solution: |-
+      **1. Ableitung:**
+      $$f'(t) = [[o.B]] \cdot [[o.k]] \cdot e^{-[[o.k]] \cdot t} = [[num(o.B * val(o.k), 2)]] \cdot e^{-[[o.k]] \cdot t} > 0$$
+      weil $e^{(\ldots)}$ immer positiv ist → $f$ ist streng monoton steigend.
+
+      **2. Datenmenge:**
+      $$\int_0^{[[o.T]]} f(t)\,\mathrm{d}t = [[o.A]] \cdot [[o.T]] + \frac{[[o.B]]}{[[o.k]]} \cdot \left(e^{-[[num(val(o.k) * o.T, 2)]]} - 1\right) \approx [[num(o.A * o.T + o.B / val(o.k) * (exp(-val(o.k) * o.T) - 1), 1)]] \text{ Mbit}$$
+
+      **Mit GeoGebra:** `f(t) = [[o.A]] - [[o.B]] exp(-[[dot(val(o.k))]] t)`, dann `Ableitung(f)` und `Integral(f, 0, [[o.T]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den inneren Faktor $-[[o.k]]$ beim Ableiten vergessen.
+      - Nur $[[o.A]] \cdot [[o.T]]$ rechnen (Maximalrate über die ganze Zeit).

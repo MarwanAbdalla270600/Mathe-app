@@ -1,0 +1,23 @@
+id: srdp-bhs-a-wollknaeuel-symmetrisches-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Symmetrisch um $\mu$: Links und rechts außerhalb liegen jeweils gleich viele Prozent.
+      - |-
+        Außerhalb liegen $[[num(100 - val(o.cp))]]\,\%$, also je $[[num((100 - val(o.cp)) / 2, 1)]]\,\%$ pro Seite. Gesucht ist $z$ mit $\Phi(z) = [[num((100 + val(o.cp)) / 200, 3)]]$.
+      - |-
+        $z \approx [[o.z]]$; Intervall $\left\lbrack \mu - z \sigma;\ \mu + z \sigma \right\rbrack$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = \frac{1 + [[num(val(o.cp) / 100, 2)]]}{2} = [[num((100 + val(o.cp)) / 200, 3)]] \Rightarrow z \approx [[o.z]]$
+
+      **2. Intervallgrenzen:**
+      $$[[o.mu]] \pm [[o.z]] \cdot [[o.s]] = [[o.mu]] \pm [[num(val(o.z) * val(o.s), 2)]] \Rightarrow \left\lbrack [[num(o.mu - val(o.z) * val(o.s), 2)]] \text{ m};\ [[num(o.mu + val(o.z) * val(o.s), 2)]] \text{ m} \right\rbrack$$
+
+      **Mit GeoGebra:** Untere Grenze `InversNormal([[o.mu]], [[dot(val(o.s))]], [[dot((100 - val(o.cp)) / 200)]])`, obere Grenze `InversNormal([[o.mu]], [[dot(val(o.s))]], [[dot((100 + val(o.cp)) / 200)]])`. Im Wahrscheinlichkeitsrechner (Normalverteilung) lässt sich das Ergebnis kontrollieren.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Mit $\Phi(z) = [[num(val(o.cp) / 100, 2)]]$ rechnen (einseitig statt symmetrisch).
+      - Nur eine Grenze bestimmen und $\mu$ als zweite Grenze nehmen.

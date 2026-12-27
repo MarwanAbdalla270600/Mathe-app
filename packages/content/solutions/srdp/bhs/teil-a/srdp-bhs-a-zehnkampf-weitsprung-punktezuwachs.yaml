@@ -1,0 +1,24 @@
+id: srdp-bhs-a-zehnkampf-weitsprung-punktezuwachs
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie die Punkte an allen vier Intervallrändern – und runden Sie jeweils ab.
+      - |-
+        $P([[o.x1]]) = 0{,}14354 \cdot [[o.x1 - 220]]^{1{,}4}$ usw.
+      - |-
+        Wie verhält sich der Graph einer Potenzfunktion mit Exponent größer als $1$ – wird er flacher oder steiler?
+    solution: |-
+      **1. Punkte (abgerundet):**
+      - $P([[o.x1]]) = [[floor(0.14354 * (o.x1 - 220)^1.4)]]$, $P([[o.x1d]]) = [[floor(0.14354 * (o.x1d - 220)^1.4)]]$ → Zuwachs $[[floor(0.14354 * (o.x1d - 220)^1.4) - floor(0.14354 * (o.x1 - 220)^1.4)]]$
+      - $P([[o.x2]]) = [[floor(0.14354 * (o.x2 - 220)^1.4)]]$, $P([[o.x2d]]) = [[floor(0.14354 * (o.x2d - 220)^1.4)]]$ → Zuwachs $[[floor(0.14354 * (o.x2d - 220)^1.4) - floor(0.14354 * (o.x2 - 220)^1.4)]]$
+
+      **2. Begründung:** Der Exponent $1{,}4$ ist größer als $1$, der Graph ist positiv gekrümmt: Seine Steigung nimmt zu, gleiche Weitenzuwächse bringen bei größeren Weiten mehr Punkte.
+
+      **Mit GeoGebra:** `P(x) = abrunden(0.14354 (x - 220)^1.4)`, dann `P([[o.x1d]]) - P([[o.x1]])` und `P([[o.x2d]]) - P([[o.x2]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Weite $x$ ohne Abzug von $220$ einsetzen.
+      - Kaufmännisch runden statt abrunden.

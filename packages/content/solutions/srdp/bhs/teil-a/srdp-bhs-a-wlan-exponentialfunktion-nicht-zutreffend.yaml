@@ -1,0 +1,28 @@
+id: srdp-bhs-a-wlan-exponentialfunktion-nicht-zutreffend
+subtasks:
+  a:
+    hints:
+      - |-
+        Nimmt die Datenrate mit der Entfernung zu oder ab? Was folgt daraus für den Änderungsfaktor $a$?
+      - |-
+        $a^{[[o.x2 - o.x1]]} = \frac{[[o.y2]]}{[[o.y1]]} \Rightarrow a = \left(\frac{[[o.y2]]}{[[o.y1]]}\right)^{1/[[o.x2 - o.x1]]} \approx [[num((o.y2 / o.y1)^(1 / (o.x2 - o.x1)), 4)]]$.
+      - |-
+        Für $0 < a < 1$: $k = \ln a < 0$, $d' < 0$, $d'' > 0$, $d(0) = c$, $x$-Achse ist Asymptote.
+    solution: |-
+      **1. Änderungsfaktor:**
+      $$a = \left(\frac{[[o.y2]]}{[[o.y1]]}\right)^{\frac{1}{[[o.x2 - o.x1]]}} \approx [[num((o.y2 / o.y1)^(1 / (o.x2 - o.x1)), 4)]] < 1$$
+
+      **2. Folgerungen:**
+      - $a = e^k$ mit $k = \ln a \approx [[num(ln((o.y2 / o.y1)^(1 / (o.x2 - o.x1))), 4)]] < 0$
+      - $d'(x) = c \cdot \ln(a) \cdot a^x < 0$ (fallend), $d''(x) > 0$ (positiv gekrümmt)
+      - $d(0) = c$; für $x \to \infty$ geht $d(x) \to 0$: die $x$-Achse ist Asymptote.
+
+      **3. Vergleich:** Nicht zutreffend ist die Aussage, die $a > 1$, $k > 0$ oder $d' > 0$ behauptet.
+
+      **Mit GeoGebra:** `Löse({[[o.y1]] = c a^[[o.x1]], [[o.y2]] = c a^[[o.x2]]}, {a, c})`
+
+      **Ergebnis:** Nicht zutreffend ist die angezeigte Aussage, die diesen Eigenschaften widerspricht.
+
+      **Typische Fehler:**
+      - Den Kehrwert $\frac{[[o.y1]]}{[[o.y2]]}$ verwenden ($a > 1$).
+      - Beim Exponenten $[[o.x2]]$ statt $[[o.x2 - o.x1]]$ nehmen.
