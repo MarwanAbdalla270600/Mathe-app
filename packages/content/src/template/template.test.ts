@@ -193,3 +193,21 @@ describe('Vorlagen', () => {
     expect(() => instantiateTask(impossible, 1)).toThrow(TemplateError);
   });
 });
+
+describe('val – formatierte Zahlen aus Variantenfeldern', () => {
+  it.each([
+    ['1{,}6', 1.6],
+    ['6.000', 6000],
+    ['12.500{,}5', 12500.5],
+    ['0,85', 0.85],
+    ['-\\frac{8}{3}', -8 / 3],
+    ['$2$', 2],
+    ['10\\,000', 10000],
+    [7, 7],
+  ])('%s', (input, expected) => {
+    expect(evaluate('val(x)', { x: input })).toBeCloseTo(expected);
+  });
+  it('wirft bei Text', () => {
+    expect(() => evaluate('val(x)', { x: 'abc' })).toThrow();
+  });
+});

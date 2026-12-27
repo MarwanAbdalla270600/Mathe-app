@@ -1,0 +1,20 @@
+id: am-ahs1-bakterienpopulation-prozent-pro-minute
+subtasks:
+  a1:
+    hints:
+      - |-
+        $[[o.q]]$ ist der Wachstumsfaktor für eine ganze Zeiteinheit (ein Jahr bzw. eine Stunde). Gesucht ist der Faktor für einen kürzeren Zeitraum.
+      - |-
+        Ein [[o.u2]] entspricht $t = \frac{1}{[[o.n]]}$. Der Faktor dafür ist $[[o.q]]^{\frac{1}{[[o.n]]}}$.
+      - |-
+        Aus einem Faktor $b$ erhalten Sie die prozentuelle Zunahme als $(b - 1) \cdot 100\,\%$. Achtung: Man darf die Gesamtzunahme nicht einfach durch $[[o.n]]$ teilen.
+    solution: |-
+      **1. Faktor für die kleinere Zeiteinheit:** Ein [[o.u2]] ist der $[[o.n]]$-te Teil der Zeiteinheit, also $t = \frac{1}{[[o.n]]}$:
+
+      $$\frac{N(t + \frac{1}{[[o.n]]})}{N(t)} = [[o.q]]^{\frac{1}{[[o.n]]}} \approx [[o.f]]$$
+
+      **2. In Prozent umrechnen:** Der Faktor $[[o.f]]$ bedeutet eine Zunahme um $([[o.f]] - 1) \cdot 100\,\% \approx [[o.p]]\,\%$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Warum nicht einfach teilen?** Bei exponentiellem Wachstum vervielfacht sich der Bestand. $[[o.n]]$-mal hintereinander um $[[o.p]]\,\%$ zu wachsen ergibt wieder den Faktor $[[o.q]]$ – teilt man die Gesamtzunahme durch $[[o.n]]$, ist das Ergebnis zu groß, weil der Zinseszins-Effekt fehlt.

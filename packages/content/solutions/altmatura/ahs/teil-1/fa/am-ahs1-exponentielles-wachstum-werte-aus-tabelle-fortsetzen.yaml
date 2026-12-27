@@ -1,0 +1,24 @@
+id: am-ahs1-exponentielles-wachstum-werte-aus-tabelle-fortsetzen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei exponentiellem Wachstum ist der **Quotient** aufeinanderfolgender Werte konstant – nicht die Differenz.
+      - |-
+        Bestimmen Sie den Faktor $a = \frac{f([[o.t1]])}{f([[o.t0]])} = \frac{[[o.y1]]}{[[o.y0]]}$.
+      - |-
+        Multiplizieren Sie $f([[o.t1]])$ ein- bzw. zweimal mit $a$.
+    solution: |-
+      **1. Wachstumsfaktor pro Zeiteinheit:**
+
+      $$a = \frac{f([[o.t1]])}{f([[o.t0]])} = \frac{[[o.y1]]}{[[o.y0]]} = [[num(val(o.y1) / val(o.y0), 4)]]$$
+
+      **2. Weitere Werte:** Pro Zeiteinheit wird mit $a$ multipliziert:
+
+      $$f([[o.ta]]) = [[o.y1]] \cdot [[num(val(o.y1) / val(o.y0), 4)]] = [[num(val(o.y1) ^ 2 / val(o.y0), 2)]]$$
+
+      $$f([[o.tb]]) = [[num(val(o.y1) ^ 2 / val(o.y0), 2)]] \cdot [[num(val(o.y1) / val(o.y0), 4)]] = [[num(val(o.y1) ^ 3 / val(o.y0) ^ 2, 2)]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typischer Fehler: die Differenz $[[o.y1]] - [[o.y0]]$ immer wieder addieren – das wäre lineares Wachstum.

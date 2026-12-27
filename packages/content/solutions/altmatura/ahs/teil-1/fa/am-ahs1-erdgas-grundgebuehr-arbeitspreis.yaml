@@ -1,0 +1,24 @@
+id: am-ahs1-erdgas-grundgebuehr-arbeitspreis
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Kosten sind eine lineare Funktion des Verbrauchs: $K(x) = k \cdot x + d$ mit $k$ = Preis pro kWh und $d$ = Grundgebühr.
+      - |-
+        Der Preis pro kWh ist die Steigung: Kostendifferenz geteilt durch Verbrauchsdifferenz.
+      - |-
+        Die Grundgebühr erhalten Sie, indem Sie einen Punkt einsetzen: $d = K(x_1) - k \cdot x_1$. Achten Sie auf die Umrechnung Euro → Cent.
+    solution: |-
+      **1. Modell:** $K(x) = k \cdot x + d$ ($x$ in kWh, $K(x)$ in Euro, $k$ … Preis pro kWh, $d$ … Grundgebühr).
+
+      **2. Preis pro kWh (Steigung):**
+
+      $$k = \frac{[[o.y2]] - [[o.y1]]}{[[o.x2]] - [[o.x1]]} = \frac{[[o.dy]]}{[[o.dx]]} = [[o.k]] \text{ Euro} = [[o.kc]] \text{ Cent}$$
+
+      **3. Grundgebühr:** Einsetzen von $([[o.x1]] \mid [[o.y1]])$:
+
+      $$d = [[o.y1]] - [[o.k]] \cdot [[o.x1]] = [[o.y1]] - [[num(val(o.k) * val(o.x1), 2)]] = [[o.d]] \text{ Euro}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Häufige Fehler: Euro und Cent verwechseln (Faktor 100) oder die Grundgebühr als $\frac{K(x_1)}{x_1}$ berechnen.

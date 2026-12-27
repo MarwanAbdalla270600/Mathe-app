@@ -290,7 +290,28 @@ const unaryMath =
   (x) =>
     f(num(x, name));
 
+/**
+ * Formatierte Zahl aus einem Variantenfeld lesen („1{,}6“, „6.000“, „-\\frac{8}{3}“, „0,85“) – damit
+ * Lösungswege mit Feldern rechnen können, die als Text gespeichert sind.
+ */
+export const parseFormatted = (v: Value): number => {
+  if (typeof v === 'number') return v;
+  if (typeof v !== 'string')
+    throw new ExpressionError(`val: Zahl erwartet, erhalten ${JSON.stringify(v)}`);
+  let s = v.replace(/\$/g, '').replace(/\\[,;!]|\s|~/g, '');
+  const neg = s.startsWith('-');
+  if (neg) s = s.slice(1);
+  const frac = /^\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}$/.exec(s);
+  if (frac) return (neg ? -1 : 1) * (parseFormatted(frac[1]!) / parseFormatted(frac[2]!));
+  s = s.replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(/\{,\}|,/g, '.');
+  const x = Number(s);
+  if (s === '' || Number.isNaN(x))
+    throw new ExpressionError(`val: keine Zahl: ${JSON.stringify(v)}`);
+  return neg ? -x : x;
+};
+
 export const FUNCTIONS: Readonly<Record<string, Fn>> = {
+  val: (x) => parseFormatted(x),
   abs: unaryMath(Math.abs, 'abs'),
   sqrt: unaryMath(Math.sqrt, 'sqrt'),
   cbrt: unaryMath(Math.cbrt, 'cbrt'),

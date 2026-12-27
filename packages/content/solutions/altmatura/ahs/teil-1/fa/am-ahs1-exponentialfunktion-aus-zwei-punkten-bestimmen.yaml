@@ -1,0 +1,20 @@
+id: am-ahs1-exponentialfunktion-aus-zwei-punkten-bestimmen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie zuerst den Punkt $P$ mit $x = 0$ ein – was bleibt von $a \cdot b^0$ übrig?
+      - |-
+        $f(0) = a$, also $a = [[o.y0]]$. Setzen Sie dann $Q$ ein: $[[o.y0]] \cdot b^{[[o.x1]]} = [[o.y1]]$.
+    solution: |-
+      **1. Parameter $a$:** $P = (0 \mid [[o.y0]])$ einsetzen: $f(0) = a \cdot b^0 = a = [[o.y0]]$.
+
+      **2. Parameter $b$:** $Q = ([[o.x1]] \mid [[o.y1]])$ einsetzen:
+
+      $$[[o.y0]] \cdot b^{[[o.x1]]} = [[o.y1]] \quad \Longrightarrow \quad b^{[[o.x1]]} = \frac{[[o.y1]]}{[[o.y0]]} \quad \Longrightarrow \quad b = [[num((val(o.y1) / o.y0) ^ (1 / o.x1), 4)]]$$
+
+      **3. Deutung:** $b [[val(o.y1) > o.y0 ? '>' : '<']] 1$, die Funktion ist also streng monoton [[val(o.y1) > o.y0 ? 'wachsend' : 'fallend']] – passend dazu, dass $[[o.y1]] [[val(o.y1) > o.y0 ? '>' : '<']] [[o.y0]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: $a$ und $f([[o.x1]])$ vertauschen oder den Kehrwert $\frac{[[o.y0]]}{[[o.y1]]}$ als Basis nehmen.

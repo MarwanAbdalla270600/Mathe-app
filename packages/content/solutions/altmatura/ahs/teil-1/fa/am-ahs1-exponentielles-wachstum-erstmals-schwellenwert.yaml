@@ -1,0 +1,22 @@
+id: am-ahs1-exponentielles-wachstum-erstmals-schwellenwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Stellen Sie die Wachstumsfunktion auf: Startwert $[[o.a0]]$, Faktor pro Zeitschritt $[[o.q]]$.
+      - |-
+        Gesucht ist das kleinste $n$ mit $[[o.a0]] \cdot [[o.q]]^n > [[o.a1]]$. Lösen Sie zuerst die Gleichung $[[o.a0]] \cdot [[o.q]]^n = [[o.a1]]$ mit dem Logarithmus.
+      - |-
+        Das Ergebnis ist keine ganze Zahl – runden Sie **auf** und kontrollieren Sie mit $n$ und $n - 1$.
+    solution: |-
+      **1. Modell:** Nach $n$ [[o.u]] gilt $A(n) = [[o.a0]] \cdot [[o.q]]^n$.
+
+      **2. Gleichung lösen:**
+
+      $$[[o.a0]] \cdot [[o.q]]^n = [[o.a1]] \quad \Longrightarrow \quad n = \frac{\ln\left(\frac{[[o.a1]]}{[[o.a0]]}\right)}{\ln([[o.q]])} \approx [[num(ln(val(o.a1) / val(o.a0)) / ln(val(o.q)), 2)]]$$
+
+      **3. Aufrunden:** Der Schwellenwert wird zwischen $n = [[o.nm]]$ und $n = [[o.n]]$ überschritten. Kontrolle:
+
+      $$A([[o.nm]]) = [[o.a0]] \cdot [[o.q]]^{[[o.nm]]} \approx [[o.valm]] \quad \text{(noch nicht)}, \qquad A([[o.n]]) \approx [[o.val]] \quad \text{(überschritten)}$$
+
+      **Ergebnis:** [[o.a1A]]

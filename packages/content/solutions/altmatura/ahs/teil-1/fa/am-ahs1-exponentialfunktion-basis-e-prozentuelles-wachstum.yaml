@@ -1,0 +1,22 @@
+id: am-ahs1-exponentialfunktion-basis-e-prozentuelles-wachstum
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vergleichen Sie $N(t + 1)$ mit $N(t)$: Mit welchem Faktor wird der Wert pro Zeiteinheit multipliziert?
+      - |-
+        $\frac{N(t + 1)}{N(t)} = \mathrm{e}^{[[o.k]]}$. Berechnen Sie diesen Faktor.
+      - |-
+        Aus dem Faktor $q$ folgt die prozentuelle Änderung $|q - 1| \cdot 100\,\%$. Achtung: $[[o.k]]$ selbst ist **nicht** der Prozentsatz.
+    solution: |-
+      **1. Faktor pro Zeiteinheit:**
+
+      $$\frac{N(t + 1)}{N(t)} = \frac{N_0 \cdot \mathrm{e}^{[[o.k]] \cdot (t + 1)}}{N_0 \cdot \mathrm{e}^{[[o.k]] \cdot t}} = \mathrm{e}^{[[o.k]]} \approx [[o.q]]$$
+
+      **2. In Prozent umrechnen:** Pro [[o.u1]] wird der Wert mit $[[o.q]]$ multipliziert. Die Änderung beträgt
+
+      $$|[[o.q]] - 1| \cdot 100\,\% \approx [[num(abs(val(o.q) - 1) * 100, 2)]]\,\%$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Warum nicht $[[num(abs(val(o.k)) * 100, 2)]]\,\%$? Der Exponent $[[o.k]]$ ist die (stetige) Wachstumskonstante. Nur für sehr kleine Werte ist $\mathrm{e}^{k} \approx 1 + k$; der tatsächliche Prozentsatz pro [[o.u1]] ergibt sich aus $\mathrm{e}^{k}$.

@@ -1,0 +1,28 @@
+id: am-ahs1-bleiplatte-strahlungsintensitaet-dicke-berechnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Nimmt die Intensität pro Millimeter um denselben Prozentsatz ab, liegt exponentielle Abnahme vor: $I(x) = I_0 \cdot q^x$.
+      - |-
+        Eine Abnahme um $[[o.p]]\,\%$ bedeutet den Faktor $q = 1 - \frac{[[o.p]]}{100} = [[o.q]]$. Gesucht ist $x$ mit $I(x) = [[o.zq]] \cdot I_0$.
+      - |-
+        Kürzen Sie $I_0$ und lösen Sie $[[o.q]]^x = [[o.zq]]$ durch Logarithmieren: $x \cdot \ln([[o.q]]) = \ln([[o.zq]])$.
+    solution: |-
+      **1. Modell aufstellen:** Pro $1$ mm Blei bleiben $100\,\% - [[o.p]]\,\%$ der Intensität übrig, also der Faktor $q = [[o.q]]$. Nach $x$ mm:
+
+      $$I(x) = I_0 \cdot [[o.q]]^x$$
+
+      **2. Gleichung aufstellen:** Die Intensität soll auf $[[o.z]]\,\%$ sinken:
+
+      $$I_0 \cdot [[o.q]]^x = [[o.zq]] \cdot I_0 \quad \Longrightarrow \quad [[o.q]]^x = [[o.zq]]$$
+
+      **3. Logarithmieren:** $x \cdot \ln([[o.q]]) = \ln([[o.zq]])$, also
+
+      $$x = \frac{\ln([[o.zq]])}{\ln([[o.q]])} \approx [[o.x]]$$
+
+      Beide Logarithmen sind negativ (Zahlen kleiner als $1$), der Quotient ist also positiv.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Plausibilitätskontrolle: Jeder Millimeter lässt nur $[[o.q]]$ der Strahlung durch – bei linearer Abnahme um $[[o.p]]$ Prozentpunkte pro mm bräuchte man nur $[[num((100 - o.z) / o.p, 1)]]$ mm. Exponentiell braucht es mehr, weil jede weitere Schicht nur noch einen Teil der bereits geschwächten Strahlung abhält.

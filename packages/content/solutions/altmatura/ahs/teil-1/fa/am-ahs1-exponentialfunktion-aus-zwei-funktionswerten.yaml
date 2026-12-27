@@ -1,0 +1,22 @@
+id: am-ahs1-exponentialfunktion-aus-zwei-funktionswerten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $f(x) = c \cdot a^x$ an. Was ist $f(0)$?
+      - |-
+        $f(0) = c \cdot a^0 = c$, also $c = [[o.c]]$. Aus $f([[o.n]]) = [[o.v]]$ folgt $a^{[[o.n]]} = \frac{[[o.v]]}{[[o.c]]}$.
+      - |-
+        Ziehen Sie die $[[o.n]]$-te Wurzel.
+    solution: |-
+      **1. Ansatz:** $f(x) = c \cdot a^x$ mit $a > 0$.
+
+      **2. Startwert:** $f(0) = c \cdot a^0 = c$, also $c = [[o.c]]$.
+
+      **3. Basis:** Aus $f([[o.n]]) = [[o.v]]$:
+
+      $$[[o.c]] \cdot a^{[[o.n]]} = [[o.v]] \quad \Longrightarrow \quad a^{[[o.n]]} = \frac{[[o.v]]}{[[o.c]]} = [[o.r]] \quad \Longrightarrow \quad a = \sqrt[ [[o.n]] ]{[[o.r]]} = [[num(val(o.r) ^ (1 / o.n), 4)]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Kontrolle: $[[o.c]] \cdot [[num(val(o.r) ^ (1 / o.n), 4)]]^{[[o.n]]} = [[o.v]]$ ✓. Ein häufiger Fehler ist, $[[o.r]]$ selbst als Basis zu nehmen – das wäre der Faktor für $[[o.n]]$ Schritte, nicht für einen.

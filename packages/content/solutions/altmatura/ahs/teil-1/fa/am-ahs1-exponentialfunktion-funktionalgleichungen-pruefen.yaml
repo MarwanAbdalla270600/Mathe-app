@@ -1,0 +1,29 @@
+id: am-ahs1-exponentialfunktion-funktionalgleichungen-pruefen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie in jede Gleichung $f(x) = c \cdot a^x$ ein und vereinfachen Sie beide Seiten mit den Potenzregeln.
+      - |-
+        Die wichtigste Regel: $a^{x + h} = a^x \cdot a^h$. Daraus folgt $f(x + h) = c \cdot a^x \cdot a^h = f(x) \cdot a^h$. Eine Verschiebung in $x$ wird also zu einem **Faktor**, nicht zu einem Summanden.
+      - |-
+        Prüfen Sie verdächtige Aussagen mit einem Gegenbeispiel, etwa $c = 1$, $a = 2$, $x = 1$, $h = 1$.
+    solution: |-
+      **Grundregel:** Mit $f(x) = c \cdot a^x$ gilt
+
+      $$f(x + h) = c \cdot a^{x + h} = c \cdot a^x \cdot a^h = f(x) \cdot a^h$$
+
+      **Daraus folgen (immer richtig):**
+
+      - $f(x + 1) = a \cdot f(x)$ und $f(x + 2) = a^2 \cdot f(x)$
+      - $f(x - 1) = f(x) \cdot a^{-1} = \frac{f(x)}{a}$
+      - $\frac{f(x + h)}{f(x)} = a^h$ (der Quotient hängt nur von $h$ ab)
+      - $f(0) = c \cdot a^0 = c$, und wegen $a^x > 0$ und $c \neq 0$ ist $f(x) \neq 0$ für alle $x$.
+
+      **Typische falsche Aussagen** (Gegenbeispiel $c = 1$, $a = 2$):
+
+      - $f(x + h) = f(x) + f(h)$ oder $f(x + 1) = f(x) + a$: additive Regeln gelten für lineare, nicht für exponentielle Funktionen ($2^{1+1} = 4 \neq 2 + 2$ geht zufällig, aber $2^{2+1} = 8 \neq 4 + 2$).
+      - $f(x \cdot h) = f(x) \cdot f(h)$ und $f(k \cdot x) = k \cdot f(x)$: $2^{2 \cdot 3} = 64$, aber $2^2 \cdot 2^3 = 32$ bzw. $3 \cdot 2^2 = 12$.
+      - $f(0) = 0$: falsch, denn $f(0) = c \neq 0$.
+
+      **Ergebnis:** [[o.a1R1]] und [[o.a1R2]]

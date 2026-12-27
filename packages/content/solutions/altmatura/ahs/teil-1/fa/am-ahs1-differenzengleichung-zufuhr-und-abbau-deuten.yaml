@@ -1,0 +1,25 @@
+id: am-ahs1-differenzengleichung-zufuhr-und-abbau-deuten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lesen Sie die Gleichung als „neue Menge = (Anteil der alten Menge) + (Zufuhr)“.
+      - |-
+        Der Summand $[[o.c]]$ hängt nicht von $x_n$ ab – das ist die Menge, die in jedem Schritt neu dazukommt.
+      - |-
+        Der Faktor $[[o.q]]$ ist der Anteil, der erhalten bleibt. Abgebaut wird der Rest $1 - [[o.q]]$ – in Prozent umrechnen.
+    solution: |-
+      **1. Aufbau der Gleichung:** In $x_{n+1} = [[o.q]] \cdot x_n + [[o.c]]$ besteht die neue Menge aus zwei Teilen:
+
+      - $[[o.q]] \cdot x_n$: der Teil der vorhandenen Menge, der nach einem Zeitschritt noch da ist,
+      - $[[o.c]]$: eine feste Menge, die in jedem Zeitschritt dazukommt.
+
+      **2. Zufuhr (Lücke 1):** Der konstante Summand ist die Zufuhr: [[o.a1g1a]].
+
+      **3. Abbau (Lücke 2):** Erhalten bleibt der Anteil $[[o.q]] = [[num(val(o.q) * 100, 2)]]\,\%$. Abgebaut wird also
+
+      $$1 - [[o.q]] = [[num(1 - val(o.q), 4)]] = [[num((1 - val(o.q)) * 100, 2)]]\,\%$$
+
+      **Ergebnis:** [[o.per]] werden [[o.a1g1a]] zugeführt, und es werden [[o.a1g2a]] der vorhandenen Menge abgebaut.
+
+      Typische Verwechslung: $[[num(val(o.q) * 100, 2)]]\,\%$ ist der Anteil, der **bleibt**, nicht der abgebaute Anteil.

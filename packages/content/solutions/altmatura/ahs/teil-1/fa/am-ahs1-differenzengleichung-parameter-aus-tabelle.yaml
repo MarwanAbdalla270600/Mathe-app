@@ -1,0 +1,24 @@
+id: am-ahs1-differenzengleichung-parameter-aus-tabelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Gleichung $x_{n+1} = a \cdot x_n + b$ gilt für jeden Übergang in der Tabelle. Jeder Übergang liefert also eine Gleichung für $a$ und $b$.
+      - |-
+        Setzen Sie die Übergänge $n = 0 \to 1$ und $n = 1 \to 2$ ein: $[[o.x1]] = a \cdot [[o.x0]] + b$ und $[[o.x2]] = a \cdot [[o.x1]] + b$.
+      - |-
+        Subtrahieren Sie die beiden Gleichungen – dabei fällt $b$ weg und Sie erhalten $a$ direkt.
+    solution: |-
+      **1. Gleichungssystem aufstellen:** Für die ersten beiden Übergänge gilt
+
+      $$\begin{aligned} [[o.x1]] &= a \cdot [[o.x0]] + b \\ [[o.x2]] &= a \cdot [[o.x1]] + b \end{aligned}$$
+
+      **2. $b$ eliminieren:** Zweite minus erste Gleichung:
+
+      $$[[o.x2]] - [[o.x1]] = a \cdot ([[o.x1]] - [[o.x0]]) \quad \Longrightarrow \quad a = \frac{[[val(o.x2) - val(o.x1)]]}{[[val(o.x1) - val(o.x0)]]} = [[frac(val(o.x2) - val(o.x1), val(o.x1) - val(o.x0))]]$$
+
+      **3. $b$ berechnen:** Einsetzen in die erste Gleichung: $b = [[o.x1]] - a \cdot [[o.x0]] = [[frac(val(o.x1) * (val(o.x1) - val(o.x0)) - (val(o.x2) - val(o.x1)) * val(o.x0), val(o.x1) - val(o.x0))]]$
+
+      **4. Kontrolle mit dem dritten Übergang:** Mit diesen Werten muss aus $x_2$ wieder $x_3$ aus der Tabelle entstehen – das bestätigt das Ergebnis.
+
+      **Ergebnis:** [[o.a1A]]
