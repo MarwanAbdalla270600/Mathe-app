@@ -1,0 +1,24 @@
+id: srdp-ws-erfolg-und-misserfolg
+subtasks:
+  a:
+    hints:
+      - |-
+        $p^{k}$ steht für $k$-mal „Erfolg“ hintereinander, $(1-p)^{k}$ für $k$-mal „Misserfolg“.
+      - |-
+        Ein vorangestelltes „$1 -$“ bedeutet: Gegenereignis. Ein Faktor $[[n]]$ vorne zählt die möglichen Positionen eines einzelnen Ereignisses.
+      - |-
+        Lesen Sie den Term $[[e]]$ von innen nach außen und formulieren Sie das Ereignis in Worten.
+    solution: |-
+      **1. Bausteine:**
+
+      - $p^{[[n]]}$: alle $[[n]]$ Versuche „Erfolg“
+      - $(1 - p)^{[[n]]}$: alle „Misserfolg“, also kein einziges Mal „Erfolg“
+      - $1 - (1 - p)^{[[n]]}$: Gegenereignis zu „kein Erfolg“ – mindestens einmal „Erfolg“
+      - $1 - p^{[[n]]}$: Gegenereignis zu „immer Erfolg“ – mindestens einmal „Misserfolg“
+      - $[[n]] \cdot p \cdot (1 - p)^{[[n - 1]]}$: genau einmal „Erfolg“ an einer der $[[n]]$ Stellen
+
+      **2. Anwenden** auf $[[e]]$.
+
+      **Ergebnis:** $E$: [[t.ev]]
+
+      **Typische Fehler:** „$1 - p^{n}$“ als „mindestens einmal Erfolg“ deuten – das Gegenereignis von „immer Erfolg“ ist „mindestens einmal Misserfolg“.

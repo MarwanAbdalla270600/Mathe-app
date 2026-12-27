@@ -1,0 +1,24 @@
+id: srdp-ws-ergaenzung-von-werten-median-mittel
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Bedingungen: Das arithmetische Mittel und der Median sollen gleich bleiben. Prüfen Sie beide.
+      - |-
+        Mittel: Die neue Summe muss $10 \cdot [[o.x]]$ sein, also $a + b = 2 \cdot [[o.x]] = [[o.s2]]$.
+      - |-
+        Median: Mit $10$ Werten ist der Median das Mittel des 5. und 6. Wertes. Das bleibt $\frac{[[o.x4]] + [[o.x5]]}{2} = [[o.m]]$, wenn $a \leq [[o.x4]]$ und $b \geq [[o.x5]]$.
+    solution: |-
+      **1. Ausgangslage:** $8$ Werte ([[o.L]]), Median $m = \frac{[[o.x4]] + [[o.x5]]}{2} = [[o.m]]$, Mittel $\bar{x} = [[o.x]]$, Summe $8 \cdot [[o.x]]$.
+
+      **2. Bedingung für das Mittel:** Neue Summe $= 10 \cdot [[o.x]]$, also
+
+      $$a + b = 10 \cdot [[o.x]] - 8 \cdot [[o.x]] = 2 \cdot [[o.x]] = [[o.s2]]$$
+
+      **3. Bedingung für den Median:** Ein neuer Wert muss links von $[[o.x4]]$ (oder gleich), einer rechts von $[[o.x5]]$ (oder gleich) liegen. Dann sind $[[o.x4]]$ und $[[o.x5]]$ wieder die beiden mittleren Werte.
+
+      **4. Prüfen:** $a = [[o.a]]$, $b = [[o.b]]$: $a + b = [[o.s2]]$ ✓, $[[o.a]] \leq [[o.x4]]$ ✓, $[[o.b]] \geq [[o.x5]]$ ✓.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur eine der beiden Bedingungen prüfen; beide Werte auf dieselbe Seite des Medians legen.

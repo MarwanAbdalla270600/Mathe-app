@@ -1,0 +1,24 @@
+id: srdp-ws-experiment-term-hoechstens-k
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Anzahl der Versuchsausgänge $A$ ist binomialverteilt mit $[[o.n]]$ Durchführungen und Erfolgswahrscheinlichkeit $[[o.a]]$; die Gegenwahrscheinlichkeit ist $[[o.b]]$.
+      - |-
+        $P(\text{genau } k\text{-mal } A) = \binom{[[o.n]]}{k} \cdot [[o.a]]^{k} \cdot [[o.b]]^{[[o.n]] - k}$. Für $k = 0$: $[[o.b]]^{[[o.n]]}$, für $k = 1$: $[[o.n]] \cdot [[o.a]] \cdot [[o.b]]^{[[o.n]] - 1}$.
+      - |-
+        Übersetzen Sie „[[o.w]]“ in eine Menge von $k$-Werten und addieren Sie die passenden Terme (oder verwenden Sie das Gegenereignis).
+    solution: |-
+      **1. Binomialmodell:** $P(A) = [[o.a]]$, $P(B) = [[o.b]] = 1 - [[o.a]]$.
+
+      **2. Einzelwahrscheinlichkeiten:**
+
+      - $0$-mal $A$: $[[o.b]]^{[[o.n]]}$
+      - $1$-mal $A$: $[[o.n]] \cdot [[o.a]] \cdot [[o.b]]^{[[o.n]] - 1}$
+      - $k$-mal $A$ allgemein: $\binom{[[o.n]]}{k} [[o.a]]^{k} [[o.b]]^{[[o.n]] - k}$
+
+      **3. Kombinieren:** „höchstens“ = Summe ab $k = 0$, „mindestens“ = $1 -$ Summe der kleineren Werte, „genau“ = einzelner Term.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $[[o.a]]$ und $[[o.b]]$ vertauschen; bei „mindestens 1-mal“ $1 - [[o.a]]^{[[o.n]]}$ statt $1 - [[o.b]]^{[[o.n]]}$.
