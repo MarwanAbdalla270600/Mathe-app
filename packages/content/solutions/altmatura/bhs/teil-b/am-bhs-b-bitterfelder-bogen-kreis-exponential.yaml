@@ -1,0 +1,85 @@
+id: am-bhs-b-bitterfelder-bogen-kreis-exponential
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: Mittelpunkt, halbe Sehne und Radius bilden ein rechtwinkeliges Dreieck.
+      - |-
+        Katheten $a$ und $r - h$, Hypotenuse $r$: $r^2 = a^2 + (r - h)^2$.
+      - |-
+        Ausmultiplizieren: $0 = a^2 - 2 r h + h^2 \Rightarrow r = \frac{a^2 + h^2}{2 h}$.
+    solution: |-
+      **1. Pythagoras:** $r^2 = a^2 + (r - h)^2$
+
+      **2. Umformen:** $r^2 = a^2 + r^2 - 2 r h + h^2 \Rightarrow r = \frac{a^2}{2 h} + \frac{h}{2}$
+
+      **3. Einsetzen:** $r = \frac{[[o.a]]^2}{2 \cdot [[o.h]]} + \frac{[[o.h]]}{2} = [[num(o.a^2 / (2 * o.h) + o.h / 2, 2)]]$ m
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $r = \sqrt{a^2 + h^2}$ (falsches Dreieck).
+      - Die ganze Sehne statt der halben einsetzen.
+  b1:
+    hints:
+      - |-
+        Plattform: Lösen Sie $f(x) = [[o.hp]]$. Wegen der Symmetrie ist $\overline{PQ} = 2x$.
+      - |-
+        $1 - e^{\frac{x - [[o.L]]}{[[o.k]]}} = \frac{[[o.hp]]}{[[o.A]]} \Rightarrow x = [[o.L]] + [[o.k]] \cdot \ln\left(1 - \frac{[[o.hp]]}{[[o.A]]}\right)$.
+      - |-
+        Winkel: $f'(0) = -\frac{[[o.A]]}{[[o.k]]} e^{-\frac{[[o.L]]}{[[o.k]]}}$; $\varphi = \arctan|f'(0)|$; $\alpha = 180° - 2 \varphi$.
+    solution: |-
+      **1. Plattform:**
+      $$x = [[o.L]] + [[o.k]] \cdot \ln\left(1 - \frac{[[o.hp]]}{[[o.A]]}\right) \approx [[num(o.L + o.k * ln(1 - o.hp / o.A), 3)]] \Rightarrow \overline{PQ} = 2x \approx [[num(2 * (o.L + o.k * ln(1 - o.hp / o.A)), 2)]] \text{ m}$$
+
+      **2. Steigung bei $x = 0$:** $f'(0) = -\frac{[[o.A]]}{[[o.k]]} \cdot e^{-[[num(o.L / o.k, 2)]]} \approx [[num(-o.A / o.k * exp(-o.L / o.k), 4)]]$; $\varphi = \arctan([[num(o.A / o.k * exp(-o.L / o.k), 4)]]) \approx [[num(atand(o.A / o.k * exp(-o.L / o.k)), 2)]]°$
+
+      **3. Schnittwinkel:** $g$ hat bei $0$ die entgegengesetzte Steigung, also $\alpha = 180° - 2 \cdot [[num(atand(o.A / o.k * exp(-o.L / o.k)), 2)]]° \approx [[num(180 - 2 * atand(o.A / o.k * exp(-o.L / o.k)), 2)]]°$
+
+      **Mit GeoGebra:** `f(x) = [[o.A]] (1 - exp((x - [[o.L]])/[[o.k]]))`, `Schneide(f, y = [[o.hp]])`, `arctan(abs(f'(0)))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur $x$ statt $2x$ als Plattformlänge angeben.
+      - Den spitzen Winkel $2 \varphi$ statt $180° - 2 \varphi$ nehmen.
+  b2:
+    hints:
+      - |-
+        Erkennen Sie die Formel $\int \sqrt{1 + f'(x)^2}\,\mathrm{d}x$?
+      - |-
+        Sie berechnet die Bogenlänge des Graphen von $f$ auf $\lbrack 0; [[o.L]] \rbrack$.
+      - |-
+        Der Faktor $2$ berücksichtigt das Spiegelbild $g$.
+    solution: |-
+      **1. Formel:** $\int_0^{[[o.L]]} \sqrt{1 + f'(x)^2}\,\mathrm{d}x$ ist die Länge des Graphen von $f$ zwischen $x = 0$ und $x = [[o.L]]$.
+
+      **2. Faktor 2:** Wegen der Symmetrie zu $g$ ergibt das die Länge des ganzen Bogens: $\approx [[o.BL]]$ m.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Formel als Fläche unter dem Graphen deuten.
+      - Den Faktor $2$ als Doppelbogen (zwei Bögen) interpretieren.
+  d1:
+    hints:
+      - |-
+        Konfidenzintervall bei unbekanntem $\sigma$: $\bar{x} \pm t \cdot \frac{s}{\sqrt{n}}$.
+      - |-
+        $n = [[o.df + 1]]$; $\bar{x}$ und $s$ (Stichprobenstandardabweichung) aus den Daten.
+      - |-
+        $\bar{x} \approx [[o.mx]]$, $s \approx [[o.sd]]$, $t = [[o.tq]]$.
+    solution: |-
+      **1. Kennzahlen:** $n = [[o.df + 1]]$, $\bar{x} \approx [[o.mx]]$, $s \approx [[o.sd]]$ (Division durch $n - 1$)
+
+      **2. Halbe Breite:** $[[o.tq]] \cdot \frac{[[o.sd]]}{\sqrt{[[o.df + 1]]}} \approx [[num(val(o.tq) * val(o.sd) / sqrt(o.df + 1), 2)]]$
+
+      **3. Intervall:** $\lbrack [[o.mx]] - [[num(val(o.tq) * val(o.sd) / sqrt(o.df + 1), 2)]];\ [[o.mx]] + [[num(val(o.tq) * val(o.sd) / sqrt(o.df + 1), 2)]] \rbrack \approx \lbrack [[o.lo]];\ [[o.hi]] \rbrack$
+
+      **Mit GeoGebra:** `TMittelwertSchätzer({[[o.data]]}, 0.95)` – oder `Mittelwert` und `Stichprobenstandardabweichung` der Liste.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den $z$-Wert $1{,}96$ statt des $t$-Quantils verwenden.
+      - Die Standardabweichung mit Division durch $n$ berechnen.

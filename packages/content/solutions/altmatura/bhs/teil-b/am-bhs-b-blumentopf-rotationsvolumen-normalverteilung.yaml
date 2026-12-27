@@ -1,0 +1,68 @@
+id: am-bhs-b-blumentopf-rotationsvolumen-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Funktion ist gerade, wenn $f(-x) = f(x)$ gilt. Welche Potenzen kommen vor?
+      - |-
+        Rotation um die $y$-Achse: $V = \pi \int_{[[o.b]]}^{[[o.H]]} x^2\,\mathrm{d}y$ – dafür $f$ nach $x^2$ umformen.
+      - |-
+        $x^2 = [[o.R]]^2 \cdot \left(\frac{y - [[o.b]]}{[[o.hh]]}\right)^{1/3}$.
+    solution: |-
+      **1. Gerade Funktion:** Nur die gerade Potenz $x^6$ und eine Konstante → $f(-x) = f(x)$.
+
+      **2. Umkehrung:** $y = \frac{[[o.hh]]}{[[o.R]]^6} x^6 + [[o.b]] \Rightarrow x^2 = [[o.R]]^2 \cdot \left(\frac{y - [[o.b]]}{[[o.hh]]}\right)^{1/3}$
+
+      **3. Volumen:**
+      $$V = \pi \int_{[[o.b]]}^{[[o.H]]} [[o.R]]^2 \left(\frac{y - [[o.b]]}{[[o.hh]]}\right)^{1/3} \mathrm{d}y = \pi \cdot \frac{3}{4} \cdot [[o.R]]^2 \cdot [[o.hh]] \approx [[num(0.75 * pi * o.R^2 * o.hh, 1)]] \text{ cm}^3$$
+
+      **Mit GeoGebra:** `pi * Integral([[o.R]]^2 ((y - [[o.b]])/[[o.hh]])^(1/3), [[o.b]], [[o.H]])` (Variable $y$ im CAS).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Um die $x$-Achse rotieren ($\pi \int f(x)^2\,\mathrm{d}x$).
+      - Bei $0$ statt bei $[[o.b]]$ (Boden) zu integrieren beginnen.
+  b1:
+    hints:
+      - |-
+        $P(X \leq [[o.xs]]) = [[num(val(o.pp) / 100, 2)]]$. Welches $z$ gehört dazu?
+      - |-
+        $\Phi(z) = [[num(val(o.pp) / 100, 2)]] \Rightarrow z \approx [[num((o.xs - o.mu) / val(o.sg), 3)]]$.
+      - |-
+        $\sigma = \frac{[[o.xs]] - [[o.mu]]}{z}$.
+    solution: |-
+      **1. Quantil:** $z \approx [[num((o.xs - o.mu) / val(o.sg), 3)]]$
+
+      **2. Standardabweichung:** $\sigma = \frac{[[o.xs - o.mu]]}{[[num((o.xs - o.mu) / val(o.sg), 3)]]} \approx [[o.sg]]$ cm
+
+      **Mit GeoGebra:** `[[o.xs - o.mu]] / InversNormal(0, 1, [[dot(val(o.pp) / 100)]])`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den zweiseitigen Wert $z \approx 1{,}96$ verwenden.
+      - $z$ mit $\sigma$ verwechseln.
+  c1:
+    hints:
+      - |-
+        $E(x) \geq [[o.Em]]$ ist eine quadratische Ungleichung.
+      - |-
+        Zuerst $[[o.e1]] x - [[o.e2]] x^2 = [[o.Em]]$ lösen.
+      - |-
+        Da die Parabel nach unten offen ist, gilt $E \geq [[o.Em]]$ zwischen den beiden Lösungen.
+    solution: |-
+      **1. Gleichung:** $[[o.e2]] x^2 - [[o.e1]] x + [[o.Em]] = 0$
+
+      **2. Lösungen:**
+      $$x = \frac{[[o.e1]] \pm \sqrt{[[o.e1]]^2 - 4 \cdot [[o.e2]] \cdot [[o.Em]]}}{2 \cdot [[o.e2]]} \Rightarrow x_1 \approx [[num((o.e1 - sqrt(o.e1^2 - 4 * val(o.e2) * o.Em)) / (2 * val(o.e2)), 2)]], \quad x_2 \approx [[num((o.e1 + sqrt(o.e1^2 - 4 * val(o.e2) * o.Em)) / (2 * val(o.e2)), 2)]]$$
+
+      **3. Intervall:** Die Parabel ist nach unten offen → $E(x) \geq [[o.Em]]$ für $x \in \lbrack [[o.u]];\ [[o.o]] \rbrack$.
+
+      **Mit GeoGebra:** `Löse([[o.e1]] x - [[dot(val(o.e2))]] x^2 >= [[o.Em]], x)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Bereich außerhalb der Nullstellen angeben.
+      - Bei $0$ beginnen.

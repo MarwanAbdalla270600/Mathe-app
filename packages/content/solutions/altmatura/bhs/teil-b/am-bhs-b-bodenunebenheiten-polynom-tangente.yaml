@@ -1,0 +1,66 @@
+id: am-bhs-b-bodenunebenheiten-polynom-tangente
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Messlatte berührt den Boden in $P_1$ und $P_2$ – was gilt in einem Berührpunkt?
+      - |-
+        Gleicher Funktionswert: $f(x_i) = p(x_i)$; gleiche Steigung: $p'(x_i) = k$.
+      - |-
+        Muss $p'(x_1)$ deshalb $0$ sein?
+    solution: |-
+      **1. Berührpunkte:** In $P_1$ und $P_2$ gilt $f(x_i) = p(x_i)$ und $p'(x_i) = k$.
+
+      **2. Steigung der Latte:** Da $P_1$ und $P_2$ auf der Latte liegen: $k = \frac{p(x_2) - p(x_1)}{x_2 - x_1}$.
+
+      **3. Nicht allgemein gültig:** $p'(x_1) = 0$ – das gilt nur, wenn die Latte waagrecht liegt ($k = 0$).
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.a1A]]
+
+      **Typische Fehler:**
+      - Berührpunkte mit Extrempunkten verwechseln.
+      - Den Differenzenquotienten für falsch halten – er ist die Steigung der Geraden durch $P_1$ und $P_2$.
+  c1:
+    hints:
+      - |-
+        $5$ Punkte → $5$ Gleichungen für $5$ Koeffizienten.
+      - |-
+        $p(0) = [[o.y0]] \Rightarrow e = [[o.y0]]$.
+      - |-
+        Die übrigen $4$ Gleichungen mit Technologie lösen.
+    solution: |-
+      **1. Gleichungen:**
+      - $p(0) = e = [[o.y0]]$
+      - $p(0{,}25) = [[o.y1]]$, $p(0{,}5) = [[o.y2]]$, $p(0{,}75) = [[o.y3]]$, $p(1) = [[o.y4]]$
+
+      **2. Lösung:** $a \approx [[o.a]]$, $b \approx [[o.b]]$, $c \approx [[o.c]]$, $d \approx [[o.d]]$, $e = [[o.y0]]$
+
+      **Mit GeoGebra:** `Polynom({(0, [[dot(val(o.y0))]]), (0.25, [[dot(val(o.y1))]]), (0.5, [[dot(val(o.y2))]]), (0.75, [[dot(val(o.y3))]]), (1, [[dot(val(o.y4))]])})` liefert das Polynom 4. Grades direkt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $e$ nicht gleich $p(0)$ setzen.
+      - Vorzeichen der Koeffizienten beim Abschreiben vertauschen.
+  d1:
+    hints:
+      - |-
+        Parallel heißt: gleiche Steigung.
+      - |-
+        $p'(x) = -280 x^3 + 450 x^2 - 200 x + 17 = [[o.k]]$.
+      - |-
+        Die Gleichung 3. Grades mit Technologie lösen und die Lösung in $(0{,}3;\ 0{,}7)$ wählen.
+    solution: |-
+      **1. Ableitung:** $p'(x) = -280 x^3 + 450 x^2 - 200 x + 17$
+
+      **2. Gleichung:** $-280 x^3 + 450 x^2 - 200 x + 17 = [[o.k]]$
+
+      **3. Lösung im Intervall:** $x \approx [[o.xT]]$
+
+      **Mit GeoGebra:** `p(x) = -70x^4 + 150x^3 - 100x^2 + 17x + 3`, dann `NLöse(p'(x) = [[dot(val(o.k))]], x = 0.5)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $p(x) = f(x)$ lösen (Schnittpunkte statt paralleler Tangente).
+      - Eine Lösung außerhalb von $(0{,}3;\ 0{,}7)$ wählen.

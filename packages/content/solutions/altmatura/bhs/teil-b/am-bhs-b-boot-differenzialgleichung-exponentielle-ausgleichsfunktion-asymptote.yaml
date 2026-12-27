@@ -1,0 +1,80 @@
+id: am-bhs-b-boot-differenzialgleichung-exponentielle-ausgleichsfunktion-asymptote
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lösen Sie die Differenzialgleichung nach $\frac{\mathrm{d}v}{\mathrm{d}t}$ auf.
+      - |-
+        $\frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{k}{m} \cdot v$.
+      - |-
+        Welches Vorzeichen hat das, wenn $k, m, v > 0$?
+    solution: |-
+      **1. Umformen:** $\frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{k}{m} \cdot v$
+
+      **2. Vorzeichen:** $k, m, v > 0 \Rightarrow \frac{\mathrm{d}v}{\mathrm{d}t} < 0$ → $v$ ist streng monoton fallend.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur mit $v > 0$ argumentieren (das allein sagt nichts über die Änderung).
+      - Falsch umformen ($-k \cdot v \cdot m$).
+  a2:
+    hints:
+      - |-
+        Trennen der Variablen: $\frac{\mathrm{d}v}{v} = -\frac{k}{m}\,\mathrm{d}t$.
+      - |-
+        $\frac{k}{m} = \frac{[[o.k]]}{[[o.m]]} = [[num(o.k / o.m, 3)]]$.
+      - |-
+        Integrieren: $\ln v = -[[num(o.k / o.m, 3)]] t + c$.
+    solution: |-
+      **1. Trennen:** $\frac{\mathrm{d}v}{v} = -\frac{[[o.k]]}{[[o.m]]}\,\mathrm{d}t = -[[num(o.k / o.m, 3)]]\,\mathrm{d}t$
+
+      **2. Integrieren:** $\ln v = -[[num(o.k / o.m, 3)]] t + c$
+
+      **3. Auflösen:** $v(t) = C \cdot e^{-[[num(o.k / o.m, 3)]] t}$ mit $C = e^c$
+
+      **Mit GeoGebra:** `LöseDGL(v' = -[[o.k]]/[[o.m]] v)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\frac{m}{k}$ statt $\frac{k}{m}$ in den Exponenten schreiben.
+      - Das Minus vergessen.
+  b:
+    hints:
+      - |-
+        Gesucht ist eine Funktion der Form $v(t) = c \cdot a^t$ (bzw. $c \cdot e^{\lambda t}$), die die Messwerte bestmöglich annähert.
+      - |-
+        Messwerte: [[o.tab]]. Exponentielle Regression mit Technologie.
+      - |-
+        Danach $t = [[o.te]]$ einsetzen.
+    solution: |-
+      **1. Regression:** Exponentielle Regression über die Messpunkte [[o.tab]].
+
+      **2. Schätzwert:** Die Ausgleichsfunktion an der Stelle $t = [[o.te]]$ auswerten.
+
+      **Mit GeoGebra:** Punkte als Liste `L = {(…), (…), …}` eingeben (Dezimalpunkt!), dann `f = RegressionExp(L)` bzw. `TrendExp(L)` für die $e$-Form, anschließend `f([[o.te]])`.
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Lineare Regression verwenden.
+      - Für den Schätzwert zwischen den Messwerten linear interpolieren.
+  c:
+    hints:
+      - |-
+        Untersuchen Sie $v_{MB}(t)$ für $t \to \infty$.
+      - |-
+        $e^{-[[o.r]] t} \to 0$ und $e^{-t} \to 0$.
+      - |-
+        Also $v_{MB}(t) \to a$.
+    solution: |-
+      **1. Grenzwerte:** Für $t \to \infty$ gilt $e^{-[[o.r]] t} \to 0$ und $e^{-t} \to 0$.
+
+      **2. Folgerung:** $v_{MB}(t) \to a + b \cdot (0 - 0) = a$ → die Gerade $v = a$ ist waagrechte Asymptote.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Mit $v_{MB}(0) = a$ argumentieren (das ist der Startwert, nicht das Verhalten für große $t$).
+      - Annehmen, $v_{MB}$ müsse monoton sein.

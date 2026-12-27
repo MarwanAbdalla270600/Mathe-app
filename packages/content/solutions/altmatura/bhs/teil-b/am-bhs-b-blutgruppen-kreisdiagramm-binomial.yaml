@@ -1,0 +1,76 @@
+id: am-bhs-b-blutgruppen-kreisdiagramm-binomial
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der ganze Kreis ($360°$) entspricht $100\,\%$.
+      - |-
+        Anteil der Blutgruppe [[o.g]]: $[[o.pgd]]$.
+      - |-
+        Winkel $= [[o.pgd]] \cdot 360°$.
+    solution: |-
+      **Winkel:** $[[o.pgd]] \cdot 360° = [[o.w]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Prozentsatz direkt als Winkel nehmen.
+      - Mit $180°$ statt $360°$ rechnen.
+  b1:
+    hints:
+      - |-
+        $X$ … Anzahl der Personen mit Blutgruppe 0, binomialverteilt mit $n = [[o.n]]$, $p = [[o.p0d]]$.
+      - |-
+        „Mindestens $[[o.k]]$“: Gegenereignis „höchstens $[[o.km]]$“.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ [[o.p0d]])$
+
+      **2. Gegenereignis:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$
+
+      **3. Berechnen:** $1 - \sum_{i=0}^{[[o.km]]} \binom{[[o.n]]}{i} \cdot [[o.p0d]]^i \cdot [[num(1 - val(o.p0d), 2)]]^{[[o.n]] - i} \approx [[o.P]]$
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(val(o.p0d))]], [[o.km]], true)` oder im Wahrscheinlichkeitsrechner $P([[o.k]] \leq X \leq [[o.n]])$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $1 - P(X \leq [[o.k]])$ rechnen (dann fehlt $X = [[o.k]]$).
+      - Nur $P(X = [[o.k]])$ berechnen.
+  c1:
+    hints:
+      - |-
+        Blutgruppe und Rhesusfaktor sind unabhängig.
+      - |-
+        Rhesus-negativ: $1 - [[num(o.rh / 100, 2)]] = [[o.rn]]$.
+      - |-
+        Pfadregel: $P = [[o.pg2]] \cdot [[o.rn]]$.
+    solution: |-
+      **1. Rhesus-negativ:** $1 - [[num(o.rh / 100, 2)]] = [[o.rn]]$
+
+      **2. Pfadregel (unabhängig):** $[[o.pg2]] \cdot [[o.rn]] = [[o.Pc]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Mit Rhesus-positiv ($[[num(o.rh / 100, 2)]]$) rechnen.
+      - Wahrscheinlichkeiten addieren statt multiplizieren.
+  c2:
+    hints:
+      - |-
+        Jeder Summand ist ein Pfad: Blutgruppe mal Rhesusfaktor.
+      - |-
+        $[[o.pAd]] \cdot [[o.rhd]]$: A und Rhesus-positiv; $[[o.pABd]] \cdot [[o.rhd]]$: AB und Rhesus-positiv.
+      - |-
+        Addierte Pfade bedeuten „oder“.
+    solution: |-
+      **1. Pfade:** „A und Rhesus-positiv“ sowie „AB und Rhesus-positiv“.
+
+      **2. Summe:** Die beiden Pfade werden addiert → Blutgruppe A **oder** AB, jeweils Rhesus-positiv.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - „A und AB“ lesen – eine Person hat nur eine Blutgruppe.
+      - Den Faktor $[[o.rhd]]$ als Rhesus-negativ deuten.
