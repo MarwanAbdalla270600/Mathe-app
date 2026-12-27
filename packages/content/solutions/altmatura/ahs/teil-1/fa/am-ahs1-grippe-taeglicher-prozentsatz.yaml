@@ -1,0 +1,26 @@
+id: am-ahs1-grippe-taeglicher-prozentsatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        „Um den gleichen Prozentsatz pro Tag“ heißt: exponentielles Wachstum mit einem Tagesfaktor $b$. Wie viele Tage liegen zwischen den beiden Abenden?
+      - |-
+        Zwischen dem [[o.d0]]. und dem [[o.d1]]. liegen $[[o.n]]$ Tage. Also gilt $[[o.N0]] \cdot b^{[[o.n]]} = [[o.N1]]$.
+      - |-
+        Lösen Sie nach $b$ auf ($[[o.n]]$-te Wurzel) und rechnen Sie den Faktor in einen Prozentsatz um: $(b - 1) \cdot 100\,\%$.
+    solution: |-
+      **1. Anzahl der Tage:** Vom Abend des [[o.d0]]. bis zum Abend des [[o.d1]]. [[o.mon]] vergehen $n = [[o.d1]] - [[o.d0]] = [[o.n]]$ Tage.
+
+      **2. Gleichung für den Tagesfaktor $b$:**
+
+      $$[[o.N0]] \cdot b^{[[o.n]]} = [[o.N1]] \quad \Longrightarrow \quad b^{[[o.n]]} = \frac{[[o.N1]]}{[[o.N0]]} = [[num(o.N1 / o.N0, 4)]]$$
+
+      **3. Wurzel ziehen:**
+
+      $$b = \sqrt[ [[o.n]] ]{[[num(o.N1 / o.N0, 4)]]} \approx [[o.b]]$$
+
+      **4. Prozentsatz:** $([[o.b]] - 1) \cdot 100\,\% \approx [[num((val(o.b) - 1) * 100, 2)]]\,\%$ pro Tag.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typischer Fehler: die Gesamtzunahme gleichmäßig auf die Tage verteilen ($\frac{[[num((o.N1 / o.N0 - 1) * 100, 2)]]\,\%}{[[o.n]]}$) – das wäre lineares Wachstum.

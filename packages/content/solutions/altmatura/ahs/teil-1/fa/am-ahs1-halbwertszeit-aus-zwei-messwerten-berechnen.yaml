@@ -1,0 +1,26 @@
+id: am-ahs1-halbwertszeit-aus-zwei-messwerten-berechnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $m(t) = [[o.m0]] \cdot a^t$ an und bestimmen Sie $a$ aus dem zweiten Messwert.
+      - |-
+        $a^{[[o.t1]]} = \frac{[[o.m1]]}{[[o.m0]]} = [[o.q]]$. Die Halbwertszeit erfüllt $a^{t_H} = \frac{1}{2}$.
+      - |-
+        Statt $a$ auszurechnen, geht es direkt: $(a^{[[o.t1]]})^{t_H / [[o.t1]]} = \frac{1}{2}$, also $t_H = [[o.t1]] \cdot \frac{\ln(0{,}5)}{\ln([[o.q]])}$.
+    solution: |-
+      **1. Faktor für $[[o.t1]]$ [[o.u]]:**
+
+      $$a^{[[o.t1]]} = \frac{m([[o.t1]])}{m(0)} = \frac{[[o.m1]]}{[[o.m0]]} = [[o.q]]$$
+
+      **2. Bedingung für die Halbwertszeit:** $a^{t_H} = 0{,}5$. Logarithmieren beider Gleichungen:
+
+      $$[[o.t1]] \cdot \ln(a) = \ln([[o.q]]), \qquad t_H \cdot \ln(a) = \ln(0{,}5)$$
+
+      **3. Division:**
+
+      $$t_H = [[o.t1]] \cdot \frac{\ln(0{,}5)}{\ln([[o.q]])} \approx [[o.th]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Plausibilität: In $[[o.t1]]$ [[o.u]] ist erst $[[num((1 - val(o.q)) * 100, 1)]]\,\%$ zerfallen, bis zur Hälfte dauert es also deutlich länger.

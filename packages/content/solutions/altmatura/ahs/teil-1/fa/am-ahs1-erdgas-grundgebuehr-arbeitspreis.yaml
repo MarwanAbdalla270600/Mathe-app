@@ -13,11 +13,11 @@ subtasks:
 
       **2. Preis pro kWh (Steigung):**
 
-      $$k = \frac{[[o.y2]] - [[o.y1]]}{[[o.x2]] - [[o.x1]]} = \frac{[[o.dy]]}{[[o.dx]]} = [[o.k]] \text{ Euro} = [[o.kc]] \text{ Cent}$$
+      $$k = \frac{[[o.y2]] - [[o.y1]]}{[[num(val(o.x2))]] - [[num(val(o.x1))]]} = \frac{[[o.dy]]}{[[o.dx]]} = [[o.k]] \text{ Euro} = [[num(val(o.k) * 100, 2)]] \text{ Cent}$$
 
-      **3. Grundgebühr:** Einsetzen von $([[o.x1]] \mid [[o.y1]])$:
+      **3. Grundgebühr:** Einsetzen von $([[num(val(o.x1))]] \mid [[o.y1]])$:
 
-      $$d = [[o.y1]] - [[o.k]] \cdot [[o.x1]] = [[o.y1]] - [[num(val(o.k) * val(o.x1), 2)]] = [[o.d]] \text{ Euro}$$
+      $$d = [[o.y1]] - [[o.k]] \cdot [[num(val(o.x1))]] = [[o.y1]] - [[num(val(o.k) * val(o.x1), 2)]] = [[o.d]] \text{ Euro}$$
 
       **Ergebnis:** [[o.a1A]]
 

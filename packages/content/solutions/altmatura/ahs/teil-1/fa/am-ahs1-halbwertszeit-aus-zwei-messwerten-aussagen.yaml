@@ -1,0 +1,24 @@
+id: am-ahs1-halbwertszeit-aus-zwei-messwerten-aussagen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vergleichen Sie $N([[o.t1]]) = [[o.N1]]$ mit $N(0) = [[o.N0]]$: Auf welchen Bruchteil ist die Menge gesunken?
+      - |-
+        Der Bruchteil ist $\frac{[[o.N1]]}{[[o.N0]]} = \frac{1}{[[o.N0 / o.N1]]}$. Wie oft muss man halbieren, um auf diesen Bruchteil zu kommen?
+      - |-
+        Teilen Sie $[[o.t1]]$ [[o.u]] durch die Anzahl der Halbierungen – das ist $t_H$. Prüfen Sie damit die Aussagen über $t_H$ und über Funktionswerte.
+    solution: |-
+      **1. Anzahl der Halbierungen:** Die Menge sinkt von $[[o.N0]]$ auf $[[o.N1]]$, also auf $\frac{1}{[[o.N0 / o.N1]]}$. Wegen $\left(\frac{1}{2}\right)^{[[log(o.N0 / o.N1, 2)]]} = \frac{1}{[[o.N0 / o.N1]]}$ sind das $[[log(o.N0 / o.N1, 2)]]$ Halbwertszeiten.
+
+      **2. Halbwertszeit:**
+
+      $$t_H = \frac{[[o.t1]]}{[[log(o.N0 / o.N1, 2)]]} = [[o.t1 / log(o.N0 / o.N1, 2)]]$$
+
+      (Zeit in [[o.u]].)
+
+      **3. Funktionswerte:** Nach einer Halbwertszeit gilt $N([[o.t1 / log(o.N0 / o.N1, 2)]]) = \frac{[[o.N0]]}{2} = [[o.N0 / 2]]$, nach zwei Halbwertszeiten $[[o.N0 / 4]]$ usw.
+
+      **Warum die anderen falsch sind:** Exponentieller Zerfall nimmt nicht um gleiche **Beträge** ab (also nicht „$N(t)$ sinkt linear“), und nach endlich vielen Halbwertszeiten ist nie alles zerfallen: $N(2 t_H) = \frac{N_0}{4} \neq 0$.
+
+      **Ergebnis:** [[o.a1R1]] und [[o.a1R2]]

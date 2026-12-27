@@ -1,0 +1,22 @@
+id: am-ahs1-halbwertszeit-anzahl-aus-prozent
+subtasks:
+  a1:
+    hints:
+      - |-
+        Nach jeder Halbwertszeit ist nur noch die Hälfte vorhanden. Welcher Anteil ist nach $n$ Halbwertszeiten übrig?
+      - |-
+        Nach $n$ Halbwertszeiten: Anteil $0{,}5^n$. Gesucht ist $n$ mit $0{,}5^n = [[o.pd]]$.
+      - |-
+        Logarithmieren: $n = \frac{\ln([[o.pd]])}{\ln(0{,}5)}$. $n$ muss keine ganze Zahl sein.
+    solution: |-
+      **1. Ansatz:** Nach $n$ Halbwertszeiten ist der Anteil $\left(\frac{1}{2}\right)^n = 0{,}5^n$ der ursprünglichen Menge vorhanden. $[[num(val(o.p), 4)]]\,\%$ entsprechen dem Anteil $[[o.pd]]$:
+
+      $$0{,}5^n = [[o.pd]]$$
+
+      **2. Logarithmieren:**
+
+      $$n \cdot \ln(0{,}5) = \ln([[o.pd]]) \quad \Longrightarrow \quad n = \frac{\ln([[o.pd]])}{\ln(0{,}5)} \approx [[o.n]]$$
+
+      **3. Kontrolle:** $0{,}5^{[[o.n]]} \approx [[num(0.5 ^ val(o.n), 4)]]$, das sind rund $[[num(val(o.p), 4)]]\,\%$ ✓
+
+      **Ergebnis:** [[o.a1A]]
