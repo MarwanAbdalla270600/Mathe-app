@@ -1,0 +1,22 @@
+id: srdp-bhs-a-speerwurf-momentane-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Die momentane Änderungsrate ist die Ableitung $h'(t)$. Wann steigt, wann fällt die Speerspitze?
+      - |-
+        $h'(t) = -2 \cdot [[o.a]] \cdot t + [[o.b]]$. Bestimmen Sie die Nullstelle von $h'$.
+      - |-
+        $h'(t) = 0$ bei $t = \frac{[[o.b]]}{2 \cdot [[o.a]]}$ (höchster Punkt). Danach ist $h'$ negativ.
+    solution: |-
+      **1. Ableitung:** $h'(t) = -2 \cdot [[o.a]] \cdot t + [[o.b]] = -[[num(2 * val(o.a), 2)]] t + [[o.b]]$
+
+      **2. Nullstelle:** $h'(t) = 0 \Rightarrow t = \frac{[[o.b]]}{[[num(2 * val(o.a), 2)]]} \approx [[num(val(o.b) / (2 * val(o.a)), 2)]]$ s – Scheitel, die Speerspitze ist am höchsten Punkt.
+
+      **3. Vorzeichen:** $h'$ ist eine fallende Gerade: für $t$ kleiner als die Nullstelle positiv (Speer steigt), für $t$ größer negativ (Speer sinkt).
+
+      **Ergebnis:** [[o.l1]] [[o.r1]]; [[o.l2]] [[o.r2]].
+
+      **Typische Fehler:**
+      - Die Änderungsrate mit der Höhe verwechseln ($h(t) < 0$ statt $h'(t) < 0$).
+      - $t = 0$ (Abwurf) für den Zeitpunkt mit Änderungsrate null halten.

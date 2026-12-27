@@ -1,0 +1,23 @@
+id: srdp-bhs-a-spielshow-mindestens-zu-lang
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens $[[o.d]]$ cm zu lang" – welche Länge muss das Stück dann mindestens haben?
+      - |-
+        Gesucht ist $P(X \ge [[o.c]])$ mit $X \sim N([[o.mu]];\ [[num(o.sg, 2)]])$.
+      - |-
+        $P(X \ge [[o.c]]) = 1 - P(X < [[o.c]])$; standardisiert $z = \frac{[[o.d]]}{[[num(o.sg, 2)]]} = [[num(o.d / o.sg, 2)]]$.
+    solution: |-
+      **1. Ereignis:** Länge $\ge [[o.mu]] + [[o.d]] = [[o.c]]$ cm
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.c]] - [[o.mu]]}{[[num(o.sg, 2)]]} = [[num(o.d / o.sg, 2)]], \qquad P(X \ge [[o.c]]) = 1 - \Phi([[num(o.d / o.sg, 2)]]) \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `1 - Normal([[o.mu]], [[dot(o.sg)]], [[o.c]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \le [[o.c]])$ angeben (Gegenwahrscheinlichkeit).
+      - Zweiseitig rechnen („um mindestens $[[o.d]]$ cm abweichen") und so den doppelten Wert erhalten.

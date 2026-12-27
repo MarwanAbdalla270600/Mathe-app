@@ -1,0 +1,26 @@
+id: srdp-bhs-a-speerwurf-auftreffstelle
+subtasks:
+  a:
+    hints:
+      - |-
+        Die maximale Höhe liegt am Scheitel der Parabel, der Auftreffpunkt dort, wo die Höhe null ist.
+      - |-
+        Scheitel: $f'(x) = -2 \cdot [[o.a]] \cdot x + [[o.b]] = 0$. Auftreffen: $f(x) = 0$, nur die positive Lösung ist sinnvoll.
+      - |-
+        $x_S = \frac{[[o.b]]}{2 \cdot [[o.a]]} \approx [[num(val(o.b) / (2 * val(o.a)), 2)]]$; dann $f(x_S)$ berechnen.
+    solution: |-
+      **1. Maximale Höhe:**
+      $$f'(x) = -2 \cdot [[o.a]] \cdot x + [[o.b]] = 0 \Rightarrow x_S = \frac{[[o.b]]}{[[num(2 * val(o.a), 3)]]} \approx [[num(val(o.b) / (2 * val(o.a)), 2)]] \text{ m}$$
+      $$f(x_S) = [[o.c]] + \frac{[[o.b]]^2}{4 \cdot [[o.a]]} \approx [[num(val(o.c) + val(o.b)^2 / (4 * val(o.a)), 2)]] \text{ m}$$
+
+      **2. Auftreffstelle:** $-[[o.a]] x^2 + [[o.b]] x + [[o.c]] = 0$
+      $$x = \frac{[[o.b]] \pm \sqrt{[[o.b]]^2 + 4 \cdot [[o.a]] \cdot [[o.c]]}}{2 \cdot [[o.a]]} \ \Rightarrow\ x \approx [[num((val(o.b) + sqrt(val(o.b)^2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a)), 2)]] \text{ m}$$
+      (Die zweite Lösung ist negativ und liegt hinter dem Abwurfpunkt.)
+
+      **Mit GeoGebra:** `f(x) = -[[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x + [[dot(val(o.c))]]`, dann `Extremum(f)` und `Nullstelle(f)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Scheitelstelle $x_S$ als maximale Höhe angeben.
+      - Die doppelte Scheitelstelle als Auftreffpunkt nehmen – wegen der Abwurfhöhe $[[o.c]]$ m liegt er weiter.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-spirometrie-durchflussrate-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Einheit hat das Integral einer Durchflussrate in L/s über die Zeit in s?
+      - |-
+        (1): L/s mal s ergibt L – ein Volumen. (2): $\int_0^{[[o.h]]} a \cdot t (t - [[o.h]])(t - [[o.H]])\,\mathrm{d}t = a \cdot I$ mit einer Zahl $I$.
+      - |-
+        Ausmultiplizieren: $t^3 - [[num(val(o.h) + val(o.H), 2)]] t^2 + [[num(val(o.h) * val(o.H), 2)]] t$, integrieren, Grenzen einsetzen, dann $a = \frac{[[o.Vv]]}{I}$.
+    solution: |-
+      **1. Deutung der Fläche:** Durchflussrate (L/s) $\times$ Zeit (s) $=$ Volumen (L). Da $Q > 0$ in $[0;\ [[o.h]]]$, ist die Fläche das **eingeatmete Luftvolumen** in L.
+
+      **2. Integral ohne $a$:**
+      $$I = \int_0^{[[o.h]]} \left(t^3 - [[num(val(o.h) + val(o.H), 2)]] t^2 + [[num(val(o.h) * val(o.H), 2)]] t\right) \mathrm{d}t = \frac{[[o.h]]^4}{4} - \frac{[[num(val(o.h) + val(o.H), 2)]] \cdot [[o.h]]^3}{3} + \frac{[[num(val(o.h) * val(o.H), 2)]] \cdot [[o.h]]^2}{2} \approx [[num(val(o.H) * val(o.h)^3 / 6 - val(o.h)^4 / 12, 4)]]$$
+
+      **3. Parameter:** $a \cdot I = [[o.Vv]] \Rightarrow a = \frac{[[o.Vv]]}{[[num(val(o.H) * val(o.h)^3 / 6 - val(o.h)^4 / 12, 4)]]} \approx [[num(val(o.Vv) / (val(o.H) * val(o.h)^3 / 6 - val(o.h)^4 / 12), 4)]]$
+
+      **Mit GeoGebra:** `[[dot(val(o.Vv))]] / Integral(t (t - [[dot(val(o.h))]]) (t - [[dot(val(o.H))]]), 0, [[dot(val(o.h))]])` oder im CAS `Löse(Integral(a t (t - [[dot(val(o.h))]]) (t - [[dot(val(o.H))]]), t, 0, [[dot(val(o.h))]]) = [[dot(val(o.Vv))]], a)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Fläche als (mittlere) Durchflussrate deuten.
+      - $a = \frac{I}{[[o.Vv]]}$ statt $\frac{[[o.Vv]]}{I}$ rechnen.
+      - Das Vorzeichen von $I$ falsch bestimmen – $a$ muss positiv sein, damit $Q > 0$ beim Einatmen gilt.

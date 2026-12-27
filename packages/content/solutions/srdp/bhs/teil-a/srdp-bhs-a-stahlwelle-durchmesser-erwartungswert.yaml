@@ -1,0 +1,25 @@
+id: srdp-bhs-a-stahlwelle-durchmesser-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Nur $[[o.pp]]\,\%$ liegen unter $[[o.L]]$ mm – liegt $\mu$ also links oder rechts von $[[o.L]]$?
+      - |-
+        $P(X < [[o.L]]) = [[num(val(o.pp) / 100, 3)]]$; das zugehörige $z$-Quantil ist $-[[o.z]]$.
+      - |-
+        $\frac{[[o.L]] - \mu}{[[o.s]]} = -[[o.z]]$ nach $\mu$ umformen.
+    solution: |-
+      **1. Bedingung:** $P(X < [[o.L]]) = [[num(val(o.pp) / 100, 3)]]$, $X \sim N(\mu;\ [[o.s]])$
+
+      **2. Quantil:** $\Phi(z) = [[num(val(o.pp) / 100, 3)]] \Rightarrow z \approx -[[o.z]]$
+
+      **3. Erwartungswert:**
+      $$\frac{[[o.L]] - \mu}{[[o.s]]} = -[[o.z]] \ \Rightarrow\ \mu = [[o.L]] + [[o.z]] \cdot [[o.s]] \approx [[num(val(o.L) + val(o.z) * val(o.s), 4)]] \text{ mm}$$
+
+      **Mit GeoGebra:** `[[dot(val(o.L))]] - InversNormal(0, [[dot(val(o.s))]], [[dot(val(o.pp) / 100)]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $z$ mit dem falschen Vorzeichen verwenden ($\mu$ läge dann unter $[[o.L]]$ mm).
+      - $[[o.pp]]\,\%$ als $[[o.pp]]$ statt $[[num(val(o.pp) / 100, 3)]]$ einsetzen.

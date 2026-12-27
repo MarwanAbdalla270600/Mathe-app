@@ -1,0 +1,23 @@
+id: srdp-bhs-a-speiseeis-halbwertszeit-funktionswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Nach jeweils $[[o.H]]$ h halbiert sich die Temperatur. Wie kann man $f$ mit der Basis $0{,}5$ schreiben?
+      - |-
+        $f(t) = c \cdot 0{,}5^{t / [[o.H]]}$ (gleichwertig: $\lambda = \frac{\ln 2}{[[o.H]]}$).
+      - |-
+        $f([[o.t0]]) = c \cdot 0{,}5^{[[o.t0]] / [[o.H]]}$ – der Faktor vor $c$ muss zwischen $0{,}5$ und $1$ liegen, weil $[[o.t0]] < [[o.H]]$.
+    solution: |-
+      **1. Parameter:** $e^{-\lambda \cdot [[o.H]]} = 0{,}5 \Rightarrow \lambda = \frac{\ln 2}{[[o.H]]} \approx [[num(ln(2) / o.H, 4)]]$
+
+      **2. Funktionswert:**
+      $$f([[o.t0]]) = c \cdot e^{-[[num(ln(2) / o.H, 4)]] \cdot [[o.t0]]} = c \cdot 0{,}5^{[[o.t0]] / [[o.H]]} \approx [[num(0.5^(val(o.t0) / o.H), 2)]] \cdot c$$
+
+      **Mit GeoGebra:** `0.5^([[dot(val(o.t0))]] / [[o.H]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Anteil berechnen, um den die Temperatur **gesunken** ist ($1 - [[num(0.5^(val(o.t0) / o.H), 2)]]$).
+      - $\lambda = [[o.H]]$ oder $\lambda = \frac{1}{[[o.H]]}$ einsetzen.

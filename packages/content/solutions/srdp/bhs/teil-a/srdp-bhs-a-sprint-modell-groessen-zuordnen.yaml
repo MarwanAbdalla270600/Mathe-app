@@ -1,0 +1,27 @@
+id: srdp-bhs-a-sprint-modell-groessen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Ordnen Sie zuerst jede Größe einer Rechenart zu: Ableitung, Integral oder mittlere Geschwindigkeit?
+      - |-
+        Beschleunigung $= v_B'(t)$; Weg $= \int v\,\mathrm{d}t$; $\frac{1}{t_2 - t_1} \int_{t_1}^{t_2} v\,\mathrm{d}t$ $=$ mittlere Geschwindigkeit; Restweg von Thompson $= 100 - \int_0^{[[o.tz]]} v_T\,\mathrm{d}t$.
+      - |-
+        $v_B'(t) = [[o.vB]] \cdot [[o.kB]] \cdot e^{-[[o.kB]] t}$ und $\int (1 - e^{-k t})\,\mathrm{d}t = t + \frac{1}{k} e^{-k t}$.
+    solution: |-
+      **1. Beschleunigung nach 1 s:** $v_B'(1) = [[o.vB]] \cdot [[o.kB]] \cdot e^{-[[o.kB]]} \approx [[num(val(o.vB) * val(o.kB) * exp(-val(o.kB)), 2)]]$ m/s²
+
+      **2. Mittlere Geschwindigkeit in $\lbrack [[o.t1]];\ [[o.t2]] \rbrack$:**
+      $$\frac{1}{[[o.t2 - o.t1]]} \int_{[[o.t1]]}^{[[o.t2]]} v_B(t)\,\mathrm{d}t \approx [[num(val(o.vB) * ((o.t2 - o.t1) + (exp(-val(o.kB) * o.t2) - exp(-val(o.kB) * o.t1)) / val(o.kB)) / (o.t2 - o.t1), 2)]] \text{ m/s}$$
+
+      **3. Restweg von Thompson:** $100 - \int_0^{[[o.tz]]} v_T(t)\,\mathrm{d}t \approx 100 - [[num(val(o.vT) * (val(o.tz) - (1 - exp(-val(o.kT) * val(o.tz))) / val(o.kT)), 2)]] \approx [[num(100 - val(o.vT) * (val(o.tz) - (1 - exp(-val(o.kT) * val(o.tz))) / val(o.kT)), 2)]]$ m
+
+      **4. Weg von Bolt in den ersten 2 s:** $\int_0^2 v_B(t)\,\mathrm{d}t \approx [[num(val(o.vB) * (2 - (1 - exp(-2 * val(o.kB))) / val(o.kB)), 2)]]$ m
+
+      **Mit GeoGebra:** `vB(t) = [[dot(val(o.vB))]] (1 - exp(-[[dot(val(o.kB))]] t))`, `vT(t) = [[dot(val(o.vT))]] (1 - exp(-[[dot(val(o.kT))]] t))`; dann `vB'(1)`, `Integral(vB, [[o.t1]], [[o.t2]]) / [[o.t2 - o.t1]]`, `100 - Integral(vT, 0, [[dot(val(o.tz))]])`, `Integral(vB, 0, 2)`.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Den Weg als Funktionswert $v(t)$ statt als Integral berechnen.
+      - Bei der mittleren Geschwindigkeit nicht durch die Intervalllänge dividieren.
