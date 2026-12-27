@@ -1,0 +1,22 @@
+id: srdp-ws-muenzwurf-genau-k-mal-kopf
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ = Anzahl „[[s.a]]“ bei $[[n]]$ Würfen, $X \sim B([[n]]; 0{,}5)$.
+      - |-
+        $P(X = k) = \binom{n}{k} \cdot 0{,}5^{k} \cdot 0{,}5^{n-k} = \binom{n}{k} \cdot 0{,}5^{n}$.
+      - |-
+        Setzen Sie $n = [[n]]$, $k = [[k]]$ ein: $\binom{[[n]]}{[[k]]} = [[binom(n, k)]]$.
+    solution: |-
+      **1. Modell:** $X \sim B([[n]]; 0{,}5)$.
+
+      **2. Binomialformel:**
+
+      $$P(X = [[k]]) = \binom{[[n]]}{[[k]]} \cdot 0{,}5^{[[k]]} \cdot 0{,}5^{[[n - k]]} = [[binom(n, k)]] \cdot 0{,}5^{[[n]]} \approx [[num(binom(n, k) * 0.5^n, 4)]]$$
+
+      **Mit GeoGebra:** `Binomial([[n]], 0.5, [[k]], false)` liefert $P(X = [[k]])$ direkt (`false` = nicht kumuliert). Alternativ `BinomialKoeffizient([[n]], [[k]]) * 0.5^[[n]]`.
+
+      **Ergebnis:** $[[num(binom(n, k) * 0.5^n, 4)]]$
+
+      **Typische Fehler:** Nur $0{,}5^{[[k]]}$ rechnen (Reihenfolgen und Misserfolge vergessen); $\frac{[[k]]}{[[n]]}$ als Wahrscheinlichkeit nehmen.

@@ -1,0 +1,22 @@
+id: srdp-ws-muenzwurf-mindestens
+subtasks:
+  a:
+    hints:
+      - |-
+        Jede der $2^{[[n]]}$ Wurffolgen ist gleich wahrscheinlich.
+      - |-
+        „Mindestens $[[n - d]]$-mal [[s.a]]“ heißt: $[[n - d]]$-, …, $[[n]]$-mal [[s.a]]. Zählen Sie die Folgen für jede dieser Anzahlen mit $\binom{[[n]]}{k}$.
+      - |-
+        Wegen der Symmetrie gilt $\binom{[[n]]}{[[n]]} = 1$, $\binom{[[n]]}{[[n - 1]]} = [[n]]$, $\binom{[[n]]}{[[n - 2]]} = [[binom(n, 2)]]$.
+    solution: |-
+      **1. Modell:** $X$ = Anzahl „[[s.a]]“, $X \sim B([[n]]; 0{,}5)$; jede Folge hat Wahrscheinlichkeit $\frac{1}{2^{[[n]]}} = \frac{1}{[[2^n]]}$.
+
+      **2. Günstige Folgen:** Für $k = [[n - d]], \ldots, [[n]]$ gibt es jeweils $\binom{[[n]]}{k}$ Folgen; zusammen $[[cnt]]$.
+
+      **3. Wahrscheinlichkeit:**
+
+      $$P(X \geq [[n - d]]) = \frac{[[cnt]]}{[[2^n]]} = [[frac(cnt, 2^n)]]$$
+
+      **Ergebnis:** $[[frac(cnt, 2^n)]]$
+
+      **Typische Fehler:** Nur „genau $[[n - d]]$-mal“ zählen; $\left(\frac{1}{2}\right)^{[[n - d]]}$ rechnen.

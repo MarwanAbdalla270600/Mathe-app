@@ -1,0 +1,31 @@
+id: srdp-ws-medikament-ereignis-beschreiben
+subtasks:
+  a:
+    hints:
+      - |-
+        Sei $X$ die Anzahl der Personen mit Nebenwirkungen, $X \sim B([[o.n]]; [[o.pd]])$. Deuten Sie die beiden Summanden in der Klammer.
+      - |-
+        $[[o.pd]]^{[[o.n]]} = P(X = [[o.n]])$, und $[[o.n]] \cdot [[o.qd]] \cdot [[o.pd]]^{[[o.n1]]} = P(X = [[o.n1]])$. Die Klammer ist also $P(X \geq [[o.n1]])$.
+      - |-
+        „$1 -$“ liefert das Gegenereignis: $X \leq [[o.n2]]$. Formulieren Sie das auch über die Personen **ohne** Nebenwirkungen.
+    solution: |-
+      **1. Summanden deuten** ($X$ = Anzahl mit Nebenwirkungen):
+
+      - $[[o.pd]]^{[[o.n]]} = P(X = [[o.n]])$: alle haben Nebenwirkungen
+      - $[[o.n]] \cdot [[o.qd]] \cdot [[o.pd]]^{[[o.n1]]} = P(X = [[o.n1]])$: genau eine Person hat keine
+
+      Klammer: $P(X \geq [[o.n1]])$.
+
+      **2. Gegenereignis:** $P(E) = 1 - P(X \geq [[o.n1]]) = P(X \leq [[o.n2]])$.
+
+      **3. Zwei Formulierungen:**
+
+      - Höchstens $[[o.n2]]$ der $[[o.n]]$ Personen haben Nebenwirkungen.
+      - Mindestens $[[o.n - o.n2]]$ der $[[o.n]]$ Personen haben **keine** Nebenwirkungen.
+
+      **Ergebnis:** Zwei zutreffende Beschreibungen sind z. B.
+
+      - [[o.R1]]
+      - [[o.R2]]
+
+      **Typische Fehler:** Das Gegenereignis von „mindestens $[[o.n1]]$“ als „höchstens $[[o.n1]]$“ angeben.

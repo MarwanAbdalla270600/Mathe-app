@@ -1,0 +1,24 @@
+id: srdp-ws-multiple-choice-mindestens-k-richtig
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei zufälligem Ankreuzen ist jede Frage unabhängig mit Wahrscheinlichkeit $\frac{1}{[[o.m]]}$ richtig.
+      - |-
+        $X$ = Anzahl richtiger Antworten, $X \sim B\left([[o.n]]; \frac{1}{[[o.m]]}\right)$. Gesucht: $P(X \geq [[o.k]])$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k - 1]])$ oder Summe der Einzelwahrscheinlichkeiten von $[[o.k]]$ bis $[[o.n]]$.
+    solution: |-
+      **1. Modell:** $X \sim B\left([[o.n]]; \frac{1}{[[o.m]]}\right)$.
+
+      **2. Ereignis:** mindestens $[[o.k]]$ richtig ⇒ $X \geq [[o.k]]$.
+
+      **3. Berechnung:**
+
+      $$P(X \geq [[o.k]]) = \sum_{i=[[o.k]]}^{[[o.n]]} \binom{[[o.n]]}{i} \left(\frac{1}{[[o.m]]}\right)^{i} \left(\frac{[[o.m - 1]]}{[[o.m]]}\right)^{[[o.n]] - i} \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 1/[[o.m]], [[o.k - 1]], true)` liefert den Wert. Im Wahrscheinlichkeitsrechner „Binomial“ mit $n = [[o.n]]$, $p = 1/[[o.m]]$ das rechtsseitige Intervall $X \geq [[o.k]]$ wählen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur $P(X = [[o.k]])$ berechnen; $1 - P(X \leq [[o.k]])$ statt $1 - P(X \leq [[o.k - 1]])$.

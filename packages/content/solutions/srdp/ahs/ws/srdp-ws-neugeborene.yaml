@@ -1,0 +1,22 @@
+id: srdp-ws-neugeborene
+subtasks:
+  a:
+    hints:
+      - |-
+        Relativer Anteil = Anzahl der Untergewichtigen / Anzahl **aller** Neugeborenen.
+      - |-
+        Gesamtzahl: alle drei Gewichtsklassen addieren.
+      - |-
+        $\frac{[[a]]}{[[nn]]}$ berechnen und in Prozent umrechnen.
+    solution: |-
+      **1. Gesamtzahl:** $[[a]] + [[b]] + [[c]] = [[nn]]$ Neugeborene.
+
+      **2. Untergewichtig** (weniger als $2\,500$ g): $[[a]]$.
+
+      **3. Relativer Anteil:**
+
+      $$\frac{[[a]]}{[[nn]]} \approx [[fix(a / nn, 4)]] \approx [[fix(100 * a / nn, 1)]]\,\%$$
+
+      **Ergebnis:** $\approx [[fix(100 * a / nn, 1)]]\,\%$
+
+      **Typische Fehler:** Durch die Anzahl der nicht untergewichtigen Neugeborenen teilen (Verhältnis statt Anteil).

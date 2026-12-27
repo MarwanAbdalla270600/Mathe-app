@@ -1,0 +1,22 @@
+id: srdp-ws-muenzwurf-bis-zum-zweiten-mal
+subtasks:
+  a:
+    hints:
+      - |-
+        $X = [[j]]$ bedeutet: Im $[[j]]$. Wurf erscheint eine Seite zum $[[m]]$. Mal – und vorher hatte keine Seite schon $[[m]]$ Treffer.
+      - |-
+        Angenommen, „[[obj.s1]]“ erreicht im $[[j]]$. Wurf $[[m]]$ Treffer. Dann kam „[[obj.s1]]“ in den ersten $[[j - 1]]$ Würfen genau $[[m - 1]]$-mal vor: $\binom{[[j - 1]]}{[[m - 1]]}$ Möglichkeiten.
+      - |-
+        Jede Wurffolge der Länge $[[j]]$ hat Wahrscheinlichkeit $\left(\frac{1}{2}\right)^{[[j]]}$. Dasselbe gilt für „[[obj.s2]]“ – daher Faktor $2$.
+    solution: |-
+      **1. Ereignis beschreiben:** Der $[[j]]$. Wurf bringt zum $[[m]]$. Mal dieselbe Seite, z. B. „[[obj.s1]]“. In den $[[j - 1]]$ Würfen davor kam „[[obj.s1]]“ genau $[[m - 1]]$-mal vor. „[[obj.s2]]“ kam dann $[[j - m]]$-mal vor, also weniger als $[[m]]$-mal (wegen $[[j]] \leq [[2 * m - 1]]$).
+
+      **2. Anzahl der Folgen:** $\binom{[[j - 1]]}{[[m - 1]]}$ für „[[obj.s1]]“, ebenso viele für „[[obj.s2]]“.
+
+      **3. Wahrscheinlichkeit:**
+
+      $$P(X = [[j]]) = 2 \cdot \binom{[[j - 1]]}{[[m - 1]]} \cdot \left(\frac{1}{2}\right)^{[[j]]} = [[frac(2 * binom(j - 1, m - 1), 2^j)]]$$
+
+      **Ergebnis:** $[[frac(2 * binom(j - 1, m - 1), 2^j)]]$
+
+      **Typische Fehler:** Den Faktor $2$ (beide Seiten) vergessen; $\binom{[[j]]}{[[m - 1]]}$ statt $\binom{[[j - 1]]}{[[m - 1]]}$ verwenden – der letzte Wurf ist festgelegt.
