@@ -1,0 +1,24 @@
+id: srdp-bhs-a-buchenblatt-nullstelle
+subtasks:
+  a:
+    hints:
+      - |-
+        $g(x) = -f(x)$: Jeder Funktionswert wechselt das Vorzeichen, die $x$-Werte bleiben gleich. Welche Spiegelung ist das?
+      - |-
+        Für die Nullstellen klammern Sie $x$ heraus: $f(x) = x \cdot ([[o.a]] \cdot x^2 - [[o.b]] \cdot x + [[o.c]])$.
+      - |-
+        Die Klammer mit der Lösungsformel nullsetzen: $x = \frac{[[o.b]] \pm \sqrt{[[o.b]]^2 - 4 \cdot [[o.a]] \cdot [[o.c]]}}{2 \cdot [[o.a]]}$ – die kleinere positive Lösung ist $x_N$.
+    solution: |-
+      **1. Spiegelung:** $g(x) = -f(x)$ ändert nur das Vorzeichen der $y$-Werte, also wird der Graph von $f$ an der $x$-Achse gespiegelt.
+
+      **2. Herausheben:** $f(x) = x \cdot ([[o.a]] \cdot x^2 - [[o.b]] \cdot x + [[o.c]]) = 0$ ⇒ $x = 0$ oder $[[o.a]] \cdot x^2 - [[o.b]] \cdot x + [[o.c]] = 0$.
+
+      **3. Lösungsformel:** $x = \frac{[[o.b]] \pm \sqrt{[[num(val(o.b) ^ 2 - 4 * val(o.a) * val(o.c), 4)]]}}{[[num(2 * val(o.a), 4)]]}$ ⇒ $x_1 \approx [[num((val(o.b) - sqrt(val(o.b) ^ 2 - 4 * val(o.a) * val(o.c))) / (2 * val(o.a)), 2)]]$, $x_2 \approx [[num((val(o.b) + sqrt(val(o.b) ^ 2 - 4 * val(o.a) * val(o.c))) / (2 * val(o.a)), 2)]]$.
+
+      **4. Kleinste positive Nullstelle:** $x_N \approx [[num((val(o.b) - sqrt(val(o.b) ^ 2 - 4 * val(o.a) * val(o.c))) / (2 * val(o.a)), 2)]]$ cm.
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]] x` und `Nullstelle(f)` – die kleinste positive Nullstelle ablesen; `g(x) = -f(x)` zeigt die Spiegelung.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Spiegelung an der $y$-Achse wählen (das wäre $f(-x)$); die größere Lösung der quadratischen Gleichung nehmen – das Blatt endet aber bei der ersten Nullstelle.

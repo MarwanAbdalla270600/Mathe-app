@@ -1,0 +1,24 @@
+id: srdp-bhs-a-bungee-schwingung-groessen-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Nutzen Sie die Startbedingung: Bei $t = 0$ ist Sabine auf der Plattform in $[[o.H]]$ m Höhe.
+      - |-
+        $h(0) = a \cdot (1 + 1) = 2a$. Tiefster Punkt näherungsweise, wenn der Kosinus erstmals $-1$ ist ($t = \frac{[[o.P]]}{2}$), höchster Punkt danach bei $\cos = 1$ ($t = [[o.P]]$).
+      - |-
+        Für die Zeitdauer lösen Sie $h(t) = [[o.hm]]$ (mit Technologie) und bilden die Differenzen der Schnittstellen, in denen $h$ über $[[o.hm]]$ liegt.
+    solution: |-
+      **1. Parameter $a$:** $h(0) = a \cdot (e^0 \cdot \cos(0) + 1) = 2a = [[o.H]]$ ⇒ $a = [[o.H / 2]]$.
+
+      **2. Erster tiefster Punkt:** näherungsweise bei $t = \frac{[[o.P]]}{2}$: $h\left(\frac{[[o.P]]}{2}\right) = [[o.H / 2]] \cdot (1 - e^{-[[o.k]] \cdot [[o.P / 2]]}) \approx [[num(o.H / 2 * (1 - exp(-val(o.k) * o.P / 2)), 2)]]$ m.
+
+      **3. Nach oben gezogen:** Der nächste höchste Punkt liegt bei etwa $t = [[o.P]]$: $h([[o.P]]) = [[o.H / 2]] \cdot (e^{-[[o.k]] \cdot [[o.P]]} + 1) \approx [[num(o.H / 2 * (1 + exp(-val(o.k) * o.P)), 2)]]$ m. Differenz: $\approx [[num(o.H / 2 * (1 + exp(-val(o.k) * o.P)) - o.H / 2 * (1 - exp(-val(o.k) * o.P / 2)), 2)]]$ m.
+
+      **4. Zeit über $[[o.hm]]$ m:** $h(t) = [[o.hm]]$ hat mehrere Lösungen; Sabine ist zwischen dem Start und der ersten Lösung sowie zwischen weiteren Lösungspaaren (beim Hochschwingen) über $[[o.hm]]$ m. Die Längen dieser Intervalle werden addiert.
+
+      **Mit GeoGebra:** `h(t) = [[o.H / 2]] (exp(-[[dot(val(o.k))]] t) cos(2π t / [[o.P]]) + 1)`, `y = [[o.hm]]` einzeichnen und `Schneide(h, y = [[o.hm]], 0, 60)` – die Abstände der Schnittpunkte liefern die Zeitdauer. `Extremum(h, 0, [[o.P * 1.5]])` gibt die exakten Tief- und Hochpunkte.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:** $a = [[o.H]]$ setzen (die $+1$ in der Klammer übersehen); bei Teil 3 die Höhe des Hochpunkts statt der Differenz angeben; den Kosinus im Gradmaß rechnen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-cappuccino-glas-maximaler-durchmesser
+subtasks:
+  a:
+    hints:
+      - |-
+        Der größte Außenradius ist der Funktionswert im Hochpunkt von $f$; der Durchmesser ist das Doppelte.
+      - |-
+        Hochpunkt aus $f'(x) = -2 \cdot [[o.a]] \cdot x + [[o.b]] = 0$.
+      - |-
+        $x_{\max} = \frac{[[o.b]]}{2 \cdot [[o.a]]} = [[num(val(o.b) / (2 * val(o.a)), 2)]]$; dann $d = 2 \cdot f(x_{\max})$.
+    solution: |-
+      **1. Ableitung:** $f'(x) = -2 \cdot [[o.a]] \cdot x + [[o.b]]$.
+
+      **2. Hochpunkt:** $f'(x) = 0$ ⇒ $x_{\max} = \frac{[[o.b]]}{2 \cdot [[o.a]]} = [[num(val(o.b) / (2 * val(o.a)), 2)]]$ (Maximum, da $f''(x) = -2 \cdot [[o.a]] < 0$).
+
+      **3. Radius:** $f([[num(val(o.b) / (2 * val(o.a)), 2)]]) \approx [[num(val(o.c) + val(o.b) ^ 2 / (4 * val(o.a)), 3)]]$ cm.
+
+      **4. Durchmesser:** $d = 2 \cdot f(x_{\max}) \approx [[num(2 * (val(o.c) + val(o.b) ^ 2 / (4 * val(o.a))), 2)]]$ cm.
+
+      **Mit GeoGebra:** `f(x) = -[[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x + [[dot(val(o.c))]]`, `Extremum(f)` und die $y$-Koordinate verdoppeln.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Radius $f(x_{\max})$ statt des Durchmessers angeben; die Stelle $x_{\max}$ selbst als Ergebnis nehmen.

@@ -1,0 +1,23 @@
+id: srdp-bhs-a-burgernomics-gleichungssystem-deutung
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder bekannte Preis liefert eine Gleichung: Zeitpunkt $t$ einsetzen, Preis auf die rechte Seite.
+      - |-
+        Die Jahre $[[o.Y0]]$, $[[o.Y1]]$, $[[o.Y2]]$ entsprechen $t = 0$, $t = 10$, $t = 20$. Dann gilt $t^2 = 0$, $100$ bzw. $400$.
+      - |-
+        $p(t)$ ist ein Preis (in US-Dollar), kein Preisanstieg; $t = [[o.tq]]$ bedeutet das Jahr $[[o.Y0 + o.tq]]$.
+    solution: |-
+      **1. Gleichungen aufstellen:**
+      - $p(0) = c = [[o.p0]]$
+      - $p(10) = 100a + 10b + c = [[o.p1]]$
+      - $p(20) = 400a + 20b + c = [[o.p2]]$
+
+      **2. Deutung von $p([[o.tq]])$:** $t = [[o.tq]]$ entspricht dem Jahr $[[o.Y0]] + [[o.tq]] = [[o.Y0 + o.tq]]$. Der Funktionswert ist der modellierte Preis eines Big Mac in diesem Jahr, also rund $[[o.pv]]$ US-Dollar.
+
+      **Mit GeoGebra:** `Löse({c = [[dot(val(o.p0))]], 100a + 10b + c = [[dot(val(o.p1))]], 400a + 20b + c = [[dot(val(o.p2))]]}, {a, b, c})` – oder `TrendPoly({(0, [[dot(val(o.p0))]]), (10, [[dot(val(o.p1))]]), (20, [[dot(val(o.p2))]])}, 2)` und `p([[o.tq]])` zur Kontrolle.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $t$ statt $t^2$ beim Koeffizienten $a$ einsetzen ($10a$ statt $100a$); die Preise vertauschen; den Funktionswert als Preis*änderung* deuten.

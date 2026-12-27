@@ -1,0 +1,22 @@
+id: srdp-bhs-a-cobalt60-aluminium-halbwertsdicke
+subtasks:
+  a:
+    hints:
+      - |-
+        „Pro $[[o.h]]$ cm um die Hälfte“ beschreibt eine Exponentialfunktion mit der Basis $0{,}5$ und der Halbwertsdicke $[[o.h]]$ cm.
+      - |-
+        $I(x) = 100 \cdot 0{,}5^{\frac{x}{[[o.h]]}}$. Lösen Sie $I(x) = [[o.p]]$ mit dem Logarithmus nach $x$.
+      - |-
+        $x = [[o.h]] \cdot \frac{\ln([[num(o.p / 100, 2)]])}{\ln(0{,}5)} \approx [[num(val(o.h) * ln(o.p / 100) / ln(0.5), 2)]]$ cm; durch $[[o.d]]$ cm dividieren und aufrunden.
+    solution: |-
+      **1. Modell:** Nach jeweils $[[o.h]]$ cm halbiert sich die Intensität: $I(x) = 100 \cdot 0{,}5^{\frac{x}{[[o.h]]}}$.
+
+      **2. Gleichung:** $100 \cdot 0{,}5^{\frac{x}{[[o.h]]}} = [[o.p]]$ ⇒ $\frac{x}{[[o.h]]} \cdot \ln(0{,}5) = \ln([[num(o.p / 100, 2)]])$ ⇒ $x = [[o.h]] \cdot \frac{\ln([[num(o.p / 100, 2)]])}{\ln(0{,}5)} \approx [[num(val(o.h) * ln(o.p / 100) / ln(0.5), 2)]]$ cm.
+
+      **3. Plattenanzahl:** $\frac{[[num(val(o.h) * ln(o.p / 100) / ln(0.5), 2)]]}{[[o.d]]} \approx [[num(val(o.h) * ln(o.p / 100) / ln(0.5) / o.d, 2)]]$. Da die Intensität *höchstens* $[[o.p]]\,\%$ betragen soll, wird auf die nächste ganze Zahl aufgerundet.
+
+      **Mit GeoGebra:** `Löse(100 * 0.5^(x / [[dot(val(o.h))]]) = [[o.p]], x)` und das Ergebnis durch $[[o.d]]$ dividieren.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Abrunden statt aufrunden (dann wäre die Intensität noch über $[[o.p]]\,\%$); die Halbwertsdicke in den Faktor statt in den Nenner der Hochzahl setzen ($0{,}5^{[[o.h]] x}$); lineare statt exponentielle Abnahme.

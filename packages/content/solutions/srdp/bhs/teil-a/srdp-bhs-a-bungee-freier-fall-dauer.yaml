@@ -1,0 +1,52 @@
+id: srdp-bhs-a-bungee-freier-fall-dauer
+subtasks:
+  a:
+    hints:
+      - |-
+        Der freie Fall endet, wenn der zurückgelegte Weg gleich der Seillänge ist.
+      - |-
+        Setzen Sie $s(t) = [[o.L]]$: $5 \cdot t^2 = [[o.L]]$.
+      - |-
+        $t^2 = \frac{[[o.L]]}{5}$, dann die positive Wurzel ziehen.
+    solution: |-
+      **1. Gleichung:** $\frac{10}{2} \cdot t^2 = [[o.L]]$ ⇒ $5 t^2 = [[o.L]]$.
+
+      **2. Umformen:** $t^2 = \frac{[[o.L]]}{5} = [[num(o.L / 5, 2)]]$ ⇒ $t = \sqrt{[[num(o.L / 5, 2)]]} \approx [[num(sqrt(o.L / 5), 2)]]$ s (nur die positive Lösung ist sinnvoll).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Faktor $\frac{1}{2}$ vergessen ($10 t^2 = [[o.L]]$) oder die Wurzel nicht ziehen ($t = \frac{[[o.L]]}{5}$).
+  b:
+    hints:
+      - |-
+        Die Momentangeschwindigkeit ist die Änderungsrate des Weges zu einem Zeitpunkt.
+      - |-
+        Leiten Sie $s(t) = 5 t^2$ ab: $v(t) = s'(t)$.
+      - |-
+        $v(t) = 10 \cdot t$; setzen Sie $t = [[o1.T]]$ ein.
+    solution: |-
+      **1. Ableitung:** $v(t) = s'(t) = 2 \cdot 5 \cdot t = 10 \cdot t$.
+
+      **2. Einsetzen:** $v([[o1.T]]) = 10 \cdot [[o1.T]] = [[num(10 * val(o1.T), 1)]]$ m/s.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:** Die mittlere Geschwindigkeit $\frac{s([[o1.T]])}{[[o1.T]]} = 5 \cdot [[o1.T]]$ angeben (halb so groß) oder den Weg $s([[o1.T]])$ statt der Geschwindigkeit berechnen.
+  c:
+    hints:
+      - |-
+        Prüfen Sie jede Aussage am Graphen von $s(t) = 5t^2$ oder durch Einsetzen.
+      - |-
+        Wird der Graph immer steiler, nimmt die Geschwindigkeit $v(t) = s'(t) = 10t$ zu – sie ist nicht konstant.
+      - |-
+        Für Zeit-Weg-Paare: $s(t) = 5t^2$ ausrechnen, z. B. $s(2{,}5) = 31{,}25$ m. Gleiche Zuwächse pro Sekunde gäbe es nur bei einer linearen Funktion.
+    solution: |-
+      **1. Geschwindigkeit:** $v(t) = 10t$ wächst mit $t$ – der Bungeejumper wird immer schneller, die Geschwindigkeit ist in keinem Intervall konstant.
+
+      **2. Zuwächse:** Weil $s$ quadratisch ist, wird der Weg pro Sekunde immer größer (z. B. $s(1) - s(0) = 5$ m, $s(2) - s(1) = 15$ m).
+
+      **3. Werte prüfen:** Zu einer angegebenen Fallstrecke $s$ gehört $t = \sqrt{\frac{s}{5}}$; z. B. $31{,}2$ m ⇒ $t \approx 2{,}5$ s.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Überlegungen übereinstimmen.
+
+      **Typische Fehler:** Die Steigung (Geschwindigkeit) mit dem Funktionswert (Weg) verwechseln; beim Zurückrechnen von $s$ auf $t$ die Wurzel vergessen.

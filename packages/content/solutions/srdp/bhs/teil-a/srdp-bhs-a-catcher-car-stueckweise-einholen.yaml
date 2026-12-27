@@ -1,0 +1,24 @@
+id: srdp-bhs-a-catcher-car-stueckweise-einholen
+subtasks:
+  a:
+    hints:
+      - |-
+        Prüfen Sie jede Aussage einzeln: Bei Funktionsgleichungen helfen Stetigkeitsbedingungen, bei Geschwindigkeiten die Steigung von $s$.
+      - |-
+        Mittelstück: Gerade durch $(0{,}5 \mid 0)$ und $(1{,}5 \mid s(1{,}5))$ mit $s(1{,}5) = [[o.c2]] \cdot 1{,}5 - [[o.K]]$. Im letzten Abschnitt ist die Geschwindigkeit die Steigung $[[o.c2]]$ km/h.
+      - |-
+        Weg des Läufers: $s_L(t) = \int_0^t v(u)\,\mathrm{d}u = -\frac{[[o.a]]}{3} t^3 + \frac{[[o.b]]}{2} t^2 + [[o.c0]] t$. Einholen: $s_L(t) = [[o.c2]] t - [[o.K]]$ im Intervall $\left] 1{,}5;\ 2{,}5 \right]$ lösen.
+    solution: |-
+      **1. Mittelstück:** $s(1{,}5) = [[o.c2]] \cdot 1{,}5 - [[o.K]] = [[o.c1]]$ km. Steigung der Geraden durch $(0{,}5 \mid 0)$ und $(1{,}5 \mid [[o.c1]])$: $k = \frac{[[o.c1]]}{1} = [[o.c1]]$ km/h, also $s(t) = [[o.c1]] \cdot (t - 0{,}5) = [[o.c1]] t - [[num(o.c1 / 2, 1)]]$.
+
+      **2. Letzter Abschnitt:** $s(t) = [[o.c2]] t - [[o.K]]$ hat die Steigung $[[o.c2]]$ – das Catcher-Car fährt dort mit $[[o.c2]]$ km/h.
+
+      **3. Weg des Läufers:** $s_L(t) = -\frac{[[o.a]]}{3} t^3 + \frac{[[o.b]]}{2} t^2 + [[o.c0]] t$ (Stammfunktion mit $s_L(0) = 0$).
+
+      **4. Einholzeitpunkt:** $s_L(t) = [[o.c2]] t - [[o.K]]$ mit Technologie lösen; die Lösung im Intervall $\left] 1{,}5;\ 2{,}5 \right]$ ist der Zeitpunkt, $s_L$ an dieser Stelle der Ort.
+
+      **Mit GeoGebra:** `sL(t) = Integral(-[[dot(val(o.a))]] u^2 + [[dot(val(o.b))]] u + [[o.c0]], u, 0, t)` bzw. direkt die Stammfunktion, dann `NLöse(sL(t) = [[o.c2]] t - [[dot(val(o.K))]], t = 2)` und `sL(` Lösung `)`.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Berechnungen übereinstimmen.
+
+      **Typische Fehler:** Beim Mittelstück den Achsenabschnitt vergessen ($s(t) = [[o.c1]] t$ startet nicht bei $t = 0{,}5$); die Geschwindigkeit $v(t)$ des Läufers mit dem Weg des Autos gleichsetzen statt die Wege.

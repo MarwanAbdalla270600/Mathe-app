@@ -1,0 +1,22 @@
+id: srdp-bhs-a-cd-durchmesser-ausserhalb
+subtasks:
+  a:
+    hints:
+      - |-
+        „Außerhalb des Intervalls“ ist das Gegenereignis zu „innerhalb des Intervalls“.
+      - |-
+        $P(\text{außerhalb}) = 1 - P(\mu - [[o.dm]] \leq X \leq \mu + [[o.dm]])$. Wegen der Symmetrie ist das auch $2 \cdot P(X < \mu - [[o.dm]])$.
+      - |-
+        Standardisiert: $z = \frac{[[o.dm]]}{[[o.sgm]]} \approx [[num(val(o.dm) / o.sg, 2)]]$, also $P = 2 \cdot (1 - \Phi([[num(val(o.dm) / o.sg, 2)]]))$.
+    solution: |-
+      **1. Modell:** $X$ … Durchmesser in cm, $X \sim N([[o.mum]];\ [[o.sgm]])$. Das Intervall reicht von $[[num(o.mu - val(o.dm), 2)]]$ bis $[[num(o.mu + val(o.dm), 2)]]$ cm.
+
+      **2. Gegenwahrscheinlichkeit:** $P(\text{außerhalb}) = 1 - P([[num(o.mu - val(o.dm), 2)]] \leq X \leq [[num(o.mu + val(o.dm), 2)]])$.
+
+      **3. Standardisieren (Kontrolle):** $z = \frac{[[o.dm]]}{[[o.sgm]]} \approx [[num(val(o.dm) / o.sg, 2)]]$, $P = 2 \cdot (1 - \Phi([[num(val(o.dm) / o.sg, 2)]])) \approx [[o.a_]]$.
+
+      **Mit GeoGebra:** `1 - (Normal([[o.mu]], [[dot(o.sg)]], [[dot(o.mu + val(o.dm))]]) - Normal([[o.mu]], [[dot(o.sg)]], [[dot(o.mu - val(o.dm))]]))` – oder im Wahrscheinlichkeitsrechner das Intervall eintragen und die Gegenwahrscheinlichkeit bilden.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeit *innerhalb* angeben; nur eine Seite berechnen (halber Wert) statt beider Ränder.
