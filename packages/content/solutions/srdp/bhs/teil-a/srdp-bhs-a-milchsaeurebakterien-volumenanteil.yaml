@@ -1,0 +1,25 @@
+id: srdp-bhs-a-milchsaeurebakterien-volumenanteil
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie zuerst das Volumen eines Bakteriums (Zylinder), dann das aller Bakterien in $1$ ml. Achten Sie auf einheitliche Einheiten.
+      - |-
+        $V = r^2 \pi h$ mit $r = [[num(val(o.d) / 2, 2)]]$ µm und $h = [[o.L]]$ µm. Außerdem: $1$ ml $= 1$ cm³ $= 10^{12}$ µm³.
+      - |-
+        Anteil $= \frac{[[o.N]] \cdot 10^6 \cdot V}{10^{12}}$, für Prozent noch mit $100$ multiplizieren.
+    solution: |-
+      **1. Volumen eines Bakteriums:**
+      $$V_1 = \left(\frac{[[o.d]]}{2}\right)^2 \cdot \pi \cdot [[o.L]] \approx [[num((val(o.d) / 2)^2 * pi * val(o.L), 3)]] \text{ µm}^3$$
+
+      **2. Volumen aller Bakterien:** $[[o.N]] \cdot 10^6 \cdot [[num((val(o.d) / 2)^2 * pi * val(o.L), 3)]] \approx [[num(o.N * (val(o.d) / 2)^2 * pi * val(o.L), 3)]] \cdot 10^6$ µm³
+
+      **3. Anteil:** $1$ ml $= 1$ cm³ $= (10^4 \text{ µm})^3 = 10^{12}$ µm³, also
+      $$\frac{[[num(o.N * (val(o.d) / 2)^2 * pi * val(o.L), 3)]] \cdot 10^6}{10^{12}} \cdot 100\,\% \approx [[num(o.N * (val(o.d) / 2)^2 * pi * val(o.L), 3)]] \cdot 10^{-4}\,\%$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Durchmesser statt des Radius quadrieren (ergibt das Vierfache).
+      - Falsche Umrechnung: $1$ cm $= 10^4$ µm, also $1$ cm³ $= 10^{12}$ µm³ (nicht $10^{4}$ oder $10^{6}$).
+      - Die Multiplikation mit $100$ für Prozent vergessen oder doppelt ausführen.

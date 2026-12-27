@@ -1,0 +1,25 @@
+id: srdp-bhs-a-minigolf-kreisbogen-winkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Verbinden Sie $M$ mit einem Eckpunkt und fällen Sie das Lot von $M$ auf die rechte Rechtecksseite. Welches Dreieck entsteht?
+      - |-
+        Im rechtwinkeligen Dreieck ist der Radius $[[o.R]]$ cm die Hypotenuse, die halbe Breite $[[num(o.w / 2, 1)]]$ cm liegt am Winkel $\alpha$ an.
+      - |-
+        Die Bahn reicht von der linken Rechtecksseite bis zum Kreisrand: $L = \ell + (\text{Abstand } M \text{ zur Seite}) + R$.
+    solution: |-
+      **1. Winkel:** Im rechtwinkeligen Dreieck aus halber Breite, Radius und Lot gilt mit Ankathete $\frac{[[o.w]]}{2} = [[num(o.w / 2, 1)]]$ und Hypotenuse $[[o.R]]$:
+      $$\cos(\alpha) = \frac{[[num(o.w / 2, 1)]]}{[[o.R]]} \ \Rightarrow\ \alpha = \arccos\left(\frac{[[num(o.w / 2, 1)]]}{[[o.R]]}\right) \approx [[num(acosd(o.w / 2 / o.R), 1)]]°$$
+
+      **2. Abstand von $M$ zur rechten Rechtecksseite (Pythagoras):**
+      $$a = \sqrt{[[o.R]]^2 - [[num(o.w / 2, 1)]]^2} \approx [[num(sqrt(o.R^2 - (o.w / 2)^2), 2)]] \text{ cm}$$
+
+      **3. Gesamtlänge:** Von der rechten Rechtecksseite bis $M$ und dann noch der Radius bis zum Rand:
+      $$L = \ell + [[num(sqrt(o.R^2 - (o.w / 2)^2), 2)]] + [[o.R]] \approx \ell + [[num(sqrt(o.R^2 - (o.w / 2)^2) + o.R, 2)]]$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Sinus statt Kosinus: Die halbe Breite liegt am Winkel $\alpha$ *an*.
+      - Nur den Radius addieren und den Abstand von $M$ zur Rechtecksseite vergessen – oder umgekehrt.

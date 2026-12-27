@@ -1,0 +1,26 @@
+id: srdp-bhs-a-mittlere-geschwindigkeit-gleiche-intervalle
+subtasks:
+  a:
+    hints:
+      - |-
+        Die mittlere Geschwindigkeit ist der Differenzenquotient $\frac{s(b) - s(a)}{b - a}$. Stellen Sie ihn für beide Intervalle auf.
+      - |-
+        Für $s(t) = c t^2$ vereinfacht sich der Differenzenquotient zu $\frac{c(b^2 - a^2)}{b - a} = c \cdot (a + b)$.
+      - |-
+        $[[o.c]] \cdot (0 + [[o.T]]) = [[o.c]] \cdot ([[o.u]] + t_1)$ – nach $t_1$ auflösen.
+    solution: |-
+      **1. Intervall $[0; [[o.T]]]$:**
+      $$\bar v = \frac{s([[o.T]]) - s(0)}{[[o.T]]} = \frac{[[o.c]] \cdot [[o.T]]^2}{[[o.T]]} = [[o.vm]] \text{ m/s}$$
+
+      **2. Intervall $[\,[[o.u]]; t_1\,]$:**
+      $$\bar v = \frac{[[o.c]] \cdot t_1^2 - [[o.c]] \cdot [[o.u]]^2}{t_1 - [[o.u]]} = [[o.c]] \cdot ([[o.u]] + t_1)$$
+
+      **3. Gleichsetzen:** $[[o.c]] \cdot ([[o.u]] + t_1) = [[o.vm]] \ \Rightarrow\ [[o.u]] + t_1 = [[o.T]] \ \Rightarrow\ t_1 = [[num(o.T - val(o.u), 1)]]$ s
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.c))]] t^2`, dann `NLöse((s(x) - s([[dot(val(o.u))]])) / (x - [[dot(val(o.u))]]) = (s([[o.T]]) - s(0)) / [[o.T]], x)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Intervalllänge gleich lang wählen ($t_1 = [[num(o.T + val(o.u), 1)]]$ s) – bei beschleunigter Bewegung ist die mittlere Geschwindigkeit dann größer.
+      - Mittlere Geschwindigkeit mit der Momentangeschwindigkeit $s'(t)$ verwechseln.

@@ -1,0 +1,23 @@
+id: srdp-bhs-a-mehlpackung-erwartungswert-sigma-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Nur $[[o.pp]]\,\%$ der Packungen wiegen höchstens $[[o.L]]$ g. Liegt der Erwartungswert dann über oder unter $[[o.L]]$ g?
+      - |-
+        Für die untere Grenze gilt $[[o.L]] = \mu - z \cdot \sigma$ mit dem Quantil $z \approx [[o.z]]$ (denn $\Phi(-z) = [[o.pp]]\,\%$).
+      - |-
+        Bei größerem $\sigma$ bleibt die Fläche unter der Dichtefunktion gleich $1$. Was passiert also mit der Höhe des Maximums?
+    solution: |-
+      **1. Erwartungswert:** $[[o.pp]]\,\%$ liegen unterhalb von $[[o.L]]$ g, also liegt $[[o.L]]$ g links von $\mu$:
+      $$\mu = [[o.L]] + [[o.z]] \cdot [[o.s]] \approx [[num(val(o.L) + val(o.z) * o.s, 1)]] \text{ g}$$
+
+      **Mit GeoGebra:** `NLöse(Normal(μ, [[o.s]], [[dot(val(o.L))]]) = [[dot(val(o.pp) / 100)]], μ)` oder direkt `InversNormal(0, 1, [[dot(val(o.pp) / 100)]])` für das Quantil.
+
+      **2. Änderung von $\sigma$:** Die Maximumstelle der Dichtefunktion liegt immer bei $\mu$ – da $\mu$ gleich bleibt, wird sie nicht verschoben. Ein größeres $\sigma$ macht die Glockenkurve breiter; weil die Gesamtfläche $1$ bleibt, muss sie dafür niedriger werden.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\mu = [[o.L]] - z \cdot \sigma$ rechnen, obwohl $[[o.L]]$ g die *untere* Grenze ist.
+      - Annehmen, der Graph wird breiter, bleibt aber gleich hoch – dann wäre die Fläche größer als $1$.

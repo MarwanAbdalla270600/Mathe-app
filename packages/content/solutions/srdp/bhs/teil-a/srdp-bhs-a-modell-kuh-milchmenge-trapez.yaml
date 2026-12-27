@@ -1,0 +1,28 @@
+id: srdp-bhs-a-modell-kuh-milchmenge-trapez
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Milchfluss ist eine Rate (kg/min). Die Gesamtmenge entspricht der Fläche zwischen Graph und Zeitachse.
+      - |-
+        Die Fläche ist ein Trapez: lange Grundseite von $t = [[o.t1]]$ bis $t = [[o.t4]]$, kurze Seite von $t = [[o.t2]]$ bis $t = [[o.t3]]$, Höhe $[[o.h]]$.
+      - |-
+        $A = \frac{a + c}{2} \cdot h$ mit $a = [[num(val(o.t4) - val(o.t1), 1)]]$ und $c = [[num(val(o.t3) - val(o.t2), 1)]]$.
+    solution: |-
+      **1. Ansatz:** Milchmenge $= \int \text{Milchfluss}\,\mathrm{d}t$ = Fläche unter dem Streckenzug, hier ein Trapez.
+
+      **2. Seitenlängen:**
+      - lange Seite: $[[o.t4]] - [[o.t1]] = [[num(val(o.t4) - val(o.t1), 1)]]$ min
+      - kurze Seite: $[[o.t3]] - [[o.t2]] = [[num(val(o.t3) - val(o.t2), 1)]]$ min
+      - Höhe: $[[o.h]]$ kg/min
+
+      **3. Fläche:**
+      $$A = \frac{[[num(val(o.t4) - val(o.t1), 1)]] + [[num(val(o.t3) - val(o.t2), 1)]]}{2} \cdot [[o.h]] = [[num((val(o.t4) - val(o.t1) + val(o.t3) - val(o.t2)) / 2 * val(o.h), 2)]] \text{ kg}$$
+
+      Alternativ: zwei Dreiecke plus ein Rechteck, $\frac{[[num(val(o.t2) - val(o.t1), 1)]] \cdot [[o.h]]}{2} + [[num(val(o.t3) - val(o.t2), 1)]] \cdot [[o.h]] + \frac{[[num(val(o.t4) - val(o.t3), 1)]] \cdot [[o.h]]}{2}$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur das Rechteck $[[num(val(o.t3) - val(o.t2), 1)]] \cdot [[o.h]]$ berechnen und die Anstiegs- und Abfallphase vergessen.
+      - Die lange Seite ab $t = 0$ statt ab $t = [[o.t1]]$ messen.

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-messung-der-geschwindigkeit-grenzwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Ausdruck $\frac{[[o.f]](t) - [[o.f]]([[o.t0]])}{t - [[o.t0]]}$ ist ein Differenzenquotient. Was wird aus ihm beim Grenzübergang $t \to [[o.t0]]$?
+      - |-
+        Der Grenzwert ist die Ableitung $[[o.f]]'([[o.t0]])$, also die momentane Änderungsrate von $[[o.f]]$ zum Zeitpunkt $t = [[o.t0]]$ s.
+      - |-
+        Überlegen Sie physikalisch: Die Ableitung des Weges ist die Geschwindigkeit, die Ableitung der Geschwindigkeit ist die Beschleunigung.
+    solution: |-
+      **1. Differenzenquotient:** $\frac{[[o.f]](t) - [[o.f]]([[o.t0]])}{t - [[o.t0]]}$ ist die mittlere Änderungsrate von $[[o.f]]$ im Intervall zwischen $[[o.t0]]$ und $t$.
+
+      **2. Grenzwert:** Für $t \to [[o.t0]]$ wird daraus der Differenzialquotient
+      $$\lim_{t \to [[o.t0]]} \frac{[[o.f]](t) - [[o.f]]([[o.t0]])}{t - [[o.t0]]} = [[o.f]]'([[o.t0]]),$$
+      die momentane Änderungsrate von $[[o.f]]$ zum Zeitpunkt $[[o.t0]]$ s.
+
+      **3. Deutung:** [[o.f == "v" ? "Die momentane Änderungsrate der Geschwindigkeit ist die momentane Beschleunigung (in m/s²)." : "Die momentane Änderungsrate des Weges ist die Momentangeschwindigkeit (in m/s)."]]
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die den Grenzwert als $[[o.f]]'([[o.t0]])$ bzw. als momentane Änderungsrate [[o.f == "v" ? "(Beschleunigung)" : "(Momentangeschwindigkeit)"]] zum Zeitpunkt $[[o.t0]]$ s beschreiben.
+
+      **Typische Fehler:**
+      - Den Grenzwert mit der *mittleren* Änderungsrate in $[0; [[o.t0]]]$ verwechseln.
+      - Den Grenzwert als zurückgelegten Weg (Fläche, Integral) deuten.
+      - Eine relative Änderung angeben – es wird nicht durch $[[o.f]]([[o.t0]])$ dividiert.
