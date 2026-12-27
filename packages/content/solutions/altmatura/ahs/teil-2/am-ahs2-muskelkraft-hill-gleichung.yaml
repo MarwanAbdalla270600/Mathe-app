@@ -1,0 +1,68 @@
+id: am-ahs2-muskelkraft-hill-gleichung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $v = 0$ ein.
+      - |-
+        $F(0) = \frac{[[o.c]]}{[[o.b]]} - [[o.a]]$.
+      - |-
+        $v = 0$ heißt: Der Muskel bewegt sich nicht (Haltekraft).
+    solution: |-
+      **1. Einsetzen:** $F(0) = \frac{[[o.c]]}{0 + [[o.b]]} - [[o.a]] = [[o.F0]]$ N.
+
+      **2. Bedeutung:** Kraft bei Kontraktionsgeschwindigkeit 0 (maximale Haltekraft).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $a$ addieren statt subtrahieren; $F(0)$ als Geschwindigkeit deuten.
+  a2:
+    hints:
+      - |-
+        Indirekt proportional: $F(v) = \frac{k}{v}$, also $F(v) \cdot v = k$ konstant.
+      - |-
+        Prüfen Sie das Produkt für $v = [[o.v0]]$ und $v = [[o.v20]]$.
+      - |-
+        Ist das Produkt gleich?
+    solution: |-
+      **Prüfung:** $F([[o.v0]]) \cdot [[o.v0]] \approx [[o.Fv0]]$, $F([[o.v20]]) \cdot [[o.v20]] \approx [[o.Fv2]]$ – verschieden ⇒ keine indirekte Proportionalität (wegen $+b$ im Nenner und $-a$).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Aus „$F$ fällt, wenn $v$ steigt“ auf indirekte Proportionalität schließen.
+  b1:
+    hints:
+      - |-
+        $P(v) = \frac{c v}{v + b} - a v$.
+      - |-
+        Quotientenregel: $\left(\frac{c v}{v + b}\right)' = \frac{c b}{(v + b)^2}$.
+      - |-
+        $\frac{c b}{(v + b)^2} = a$ nach $v$ lösen (positive Lösung).
+    solution: |-
+      **1. Ableitung:** $P'(v) = \frac{c b}{(v + b)^2} - a$.
+
+      **2. Nullsetzen:** $(v + b)^2 = \frac{c b}{a}$ ⇒
+
+      $$v_1 = \sqrt{\frac{[[o.c]] \cdot [[o.b]]}{[[o.a]]}} - [[o.b]] \approx [[o.v1]] \text{ m/s}$$
+
+      **Mit GeoGebra:** `P(v) = ([[o.c]]/(v + [[dot(val(o.b))]]) - [[o.a]]) v` und `Extremum(P, 0, 5)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die negative Wurzel nehmen; $F'(v) = 0$ statt $P'(v) = 0$ lösen.
+  b2:
+    hints:
+      - |-
+        Setzen Sie $v_1 \approx [[o.v1]]$ in $F$ ein.
+      - |-
+        $P(v_1) = F(v_1) \cdot v_1$.
+      - |-
+        Einheiten: N bzw. W.
+    solution: |-
+      **1. Kraft:** $F([[o.v1]]) \approx [[o.F1]]$ N.
+
+      **2. Leistung:** $P = [[o.F1]] \cdot [[o.v1]] \approx [[o.P1]]$ W.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die maximale Kraft $F(0)$ angeben.
