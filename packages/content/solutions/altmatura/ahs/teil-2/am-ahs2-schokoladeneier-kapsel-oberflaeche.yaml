@@ -1,0 +1,66 @@
+id: am-ahs2-schokoladeneier-kapsel-oberflaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        Relative Häufigkeit $h = \frac{[[o.x]]}{[[o.n]]}$.
+      - |-
+        Für 90 % gilt $z = 1{,}645$.
+      - |-
+        $h \pm 1{,}645 \cdot \sqrt{\frac{h(1-h)}{[[o.n]]}}$.
+    solution: |-
+      **1. Schätzwert:** $h = \frac{[[o.x]]}{[[o.n]]} = [[o.h]]$.
+
+      **2. Intervall:** $[[o.h]] \pm 1{,}645 \cdot \sqrt{\frac{[[o.h]] \cdot (1 - [[o.h]])}{[[o.n]]}}$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Anteils“, Erfolge [[o.x]], $N$ = [[o.n]], Konfidenzniveau 0.9.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $1{,}96$ (95 %) statt $1{,}645$ verwenden.
+  a2:
+    hints:
+      - |-
+        Die halbe Breite ist $z \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        $z$ ist durch das Konfidenzniveau festgelegt.
+      - |-
+        Was passiert, wenn $n$ größer wird?
+    solution: |-
+      **Begründung:** Bei festem Niveau (festes $z$) wird die Breite nur durch ein größeres $n$ kleiner – sie nimmt mit $\frac{1}{\sqrt n}$ ab.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Glauben, die Toleranz oder der Sollwert beeinflussten das Intervall direkt.
+  b1:
+    hints:
+      - |-
+        Minimum: $O'(r) = 0$.
+      - |-
+        $O'(r) = 4 r \pi - \frac{2 \cdot [[o.V]]}{r^2}$.
+      - |-
+        $r^3 = \frac{[[o.V]]}{2\pi}$.
+    solution: |-
+      **1. Ableitung null:** $4 r \pi = \frac{2 \cdot [[o.V]]}{r^2}$ ⇒ $r = \sqrt[3]{\frac{[[o.V]]}{2\pi}} \approx [[o.r]]$ cm (liegt im Definitionsbereich bis $[[o.rm]]$ cm).
+
+      **2. Oberfläche:** $O([[o.r]]) \approx [[o.O]]$ cm².
+
+      **Mit GeoGebra:** `O(r) = 2 r^2 pi + 2*[[o.V]]/r` und `Extremum(O, 0.1, [[dot(val(o.rm))]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Radius statt der Oberfläche angeben.
+  b2:
+    hints:
+      - |-
+        Hinreichende Bedingung: Vorzeichen von $O''$.
+      - |-
+        $O''(r) = 4\pi + \frac{4 \cdot [[o.V]]}{r^3}$.
+      - |-
+        Beide Summanden sind für $r > 0$ positiv.
+    solution: |-
+      **Begründung:** $O''(r) = 4\pi + \frac{4 \cdot [[o.V]]}{r^3} > 0$ für alle $r > 0$ ⇒ Linkskrümmung ⇒ Minimum.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Nur $O'(r) = 0$ als Begründung angeben.

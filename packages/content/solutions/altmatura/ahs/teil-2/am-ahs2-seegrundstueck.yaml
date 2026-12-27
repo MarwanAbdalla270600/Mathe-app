@@ -1,0 +1,50 @@
+id: am-ahs2-seegrundstueck
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f(0) = d = [[o.d]]$.
+      - |-
+        Setzen Sie $x = 50$ ein: $-0{,}0002 \cdot 50^3 + 0{,}013 \cdot 50^2 + 50c + [[o.d]] = [[o.f50]]$.
+      - |-
+        $-25 + 32{,}5 + 50c + [[o.d]] = [[o.f50]]$.
+    solution: |-
+      **1. $d$:** $f(0) = d = [[o.d]]$.
+
+      **2. $c$:** $-25 + 32{,}5 + 50 c + [[o.d]] = [[o.f50]]$ ⇒ $c = [[o.cv]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Potenzen falsch berechnen ($50^3 = 125\,000$, $50^2 = 2500$).
+  a2:
+    hints:
+      - |-
+        Gesamtfläche: $\int_0^{50} f(x)\,\mathrm{d}x$.
+      - |-
+        Gesucht ist $x_0$ mit $\int_0^{x_0} f(x)\,\mathrm{d}x = \frac{1}{2} \cdot$ Gesamtfläche.
+      - |-
+        Die Gleichung ist vierten Grades – mit Technologie lösen.
+    solution: |-
+      **1. Gesamtfläche:** $\int_0^{50} f(x)\,\mathrm{d}x \approx [[o.Ag]]$ m².
+
+      **2. Halbierung:** $\int_0^{x_0} f(x)\,\mathrm{d}x = [[o.Ah]]$ ⇒ $x_0 \approx [[o.x0]]$ m.
+
+      **Mit GeoGebra:** `f(x) = -0.0002x^3 + 0.013x^2 + [[dot(val(o.cv))]] x + [[o.d]]`, `A = Integral(f, 0, 50)`, dann `NLöse(Integral(f, 0, t) = A/2, t)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $x_0 = 25$ annehmen – das gilt nur, wenn $f$ konstant wäre; die Uferlinie steigt an.
+  b1:
+    hints:
+      - |-
+        Einheiten angleichen: [[o.L]] m = [[o.Lc]] cm.
+      - |-
+        Beginnt und endet der Zaun mit einem Brett: Wie viele Zwischenräume gibt es?
+      - |-
+        $n$ Bretter, $n - 1$ Zwischenräume.
+    solution: |-
+      **Modell:** $n \cdot b + (n - 1) \cdot a = [[o.Lc]]$ (alle Längen in cm).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $n$ oder $n + 1$ Zwischenräume zählen, oder m und cm mischen.

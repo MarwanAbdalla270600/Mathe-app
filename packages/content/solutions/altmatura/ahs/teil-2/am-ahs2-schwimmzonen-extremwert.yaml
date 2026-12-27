@@ -1,0 +1,82 @@
+id: am-ahs2-schwimmzonen-extremwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Seitenteile $x$, Mittelstück $[[o.L]] - 2x$.
+      - |-
+        $A(x) = x \cdot ([[o.L]] - 2x)$.
+      - |-
+        $A'(x) = [[o.L]] - 4x = 0$.
+    solution: |-
+      **1. Zielfunktion:** $A(x) = x([[o.L]] - 2x) = [[o.L]] x - 2x^2$.
+
+      **2. Maximum:** $A'(x) = [[o.L]] - 4x = 0$ ⇒ $x = [[o.x]]$ m; $A''(x) = -4 < 0$.
+
+      **3. Abmessungen:** Breite $[[o.x]]$ m, Länge $[[o.L]] - 2 \cdot [[o.x]]$ m.
+
+      **Mit GeoGebra:** `A(x) = x ([[o.L]] - 2x)` und `Extremum(A, 0, [[o.L / 2]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Ein Quadrat annehmen – der Strand braucht kein Seil.
+  b1:
+    hints:
+      - |-
+        Ein schräges Seitenteil ist die Hypotenuse eines Dreiecks mit Kathete $h$.
+      - |-
+        ⇒ $x \geq [[o.h]]$.
+      - |-
+        Das Mittelstück $[[o.L]] - 2x$ darf nicht negativ sein ⇒ $x \leq [[o.L / 2]]$.
+    solution: |-
+      **Untergrenze:** $x \geq h = [[o.h]]$ (Hypotenuse ≥ Kathete).
+
+      **Obergrenze:** $[[o.L]] - 2x \geq 0$ ⇒ $x \leq [[o.L / 2]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $x \geq 0$ als Untergrenze nehmen.
+  b2:
+    hints:
+      - |-
+        $h$ ist der Abstand der Bojenlinie vom Strand.
+      - |-
+        Im rechtwinkeligen Dreieck ist $h$ eine Kathete, $x$ die Hypotenuse.
+      - |-
+        $0 < h \leq x$.
+    solution: |-
+      **Begründung:** $h$ ist Kathete, $x = [[o.xb]]$ m die Hypotenuse ⇒ $0 < h \leq [[o.xb]]$ (bei $h = [[o.xb]]$ ist die Zone rechteckig).
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $h$ größer als $x$ zulassen.
+  c1:
+    hints:
+      - |-
+        Trapez: Höhe $[[o.s]] \cos\alpha$, Überhang je Seite $[[o.s]] \sin\alpha$.
+      - |-
+        Parallele Seiten: $[[o.s]]$ und $[[o.s]] + 2 \cdot [[o.s]] \sin\alpha$.
+      - |-
+        $A = \frac{a + c}{2} \cdot h$.
+    solution: |-
+      **Trapezfläche:** $A(\alpha) = \frac{[[o.s]] + [[o.s]] + 2 \cdot [[o.s]] \sin\alpha}{2} \cdot [[o.s]] \cos\alpha = [[o.s2]] \cos\alpha + [[o.s2]] \cos\alpha \sin\alpha$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\sin$ und $\cos$ vertauschen – $\alpha$ wird zur Normalen gemessen.
+  c2:
+    hints:
+      - |-
+        Der Strandabschnitt ist die längere parallele Seite.
+      - |-
+        $[[o.s]] + 2 \cdot [[o.s]] \cdot \sin 30°$.
+      - |-
+        $\sin 30° = 0{,}5$.
+    solution: |-
+      **Rechnung:** $[[o.s]] + 2 \cdot [[o.s]] \cdot 0{,}5 = [[o.st]]$ m.
+
+      **Mit GeoGebra:** Zur Kontrolle `Extremum([[o.s2]] cos(x) + [[o.s2]] cos(x) sin(x), 0, pi/2)` – Maximum bei $x = \frac{\pi}{6}$, also $30°$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Nur das Mittelstück $[[o.s]]$ m angeben.
