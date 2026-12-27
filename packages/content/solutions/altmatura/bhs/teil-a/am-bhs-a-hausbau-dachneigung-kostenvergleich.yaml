@@ -1,0 +1,40 @@
+id: am-bhs-a-hausbau-dachneigung-kostenvergleich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Höhe teilt das Dreieck in zwei rechtwinkelige Dreiecke mit den Katheten $\frac{a}{2}$ und $h$.
+      - |-
+        $\tan(\alpha) = \frac{h}{a/2} = \frac{2h}{a}$.
+      - |-
+        Einheiten angleichen: $h = [[o.h]]$ cm $= [[num(o.h / 100, 2)]]$ m.
+    solution: |-
+      **1. Formel:** $\alpha = \arctan\left(\frac{2h}{a}\right)$.
+
+      **2. Einsetzen:** $\alpha = \arctan\left(\frac{2 \cdot [[num(o.h / 100, 2)]]}{[[o.a]]}\right) \approx [[num(atand(2 * o.h / 100 / o.a), 2)]]°$.
+
+      **Mit GeoGebra:** `atand(2 * [[dot(o.h / 100)]] / [[o.a]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die ganze Basis $a$ statt $\frac{a}{2}$ verwenden oder cm und m mischen.
+  b1:
+    hints:
+      - |-
+        $K_2(x) = [[o.k2]] x + [[o.f2]]$.
+      - |-
+        Beide Funktionen bei $x = [[o.x]]$ auswerten.
+      - |-
+        Schnittpunkt: $K_1(x) = K_2(x)$ – darüber ist das Angebot mit der kleineren Steigung günstiger.
+    solution: |-
+      **1. Vergleich bei [[o.x]] m²:** $K_1([[o.x]]) = [[o.k1 * o.x + o.f1]]$ €, $K_2([[o.x]]) = [[o.k2 * o.x + o.f2]]$ € ⇒ Angebot [[o.k1 * o.x + o.f1 > o.k2 * o.x + o.f2 ? 2 : 1]] ist günstiger.
+
+      **2. Gleichstand:** $[[o.k1]] x + [[o.f1]] = [[o.k2]] x + [[o.f2]]$ ⇒ $x = \frac{[[o.f2 - o.f1]]}{[[o.k1 - o.k2]]} = [[num((o.f2 - o.f1) / (o.k1 - o.k2), 1)]]$ m².
+
+      **3. Deutung:** Angebot 2 hat die kleinere Steigung, ist also für größere Flächen günstiger.
+
+      **Mit GeoGebra:** `Schneide([[o.k1]] x + [[o.f1]], [[o.k2]] x + [[o.f2]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** „ab“ und „bis“ verwechseln – rechts vom Schnittpunkt liegt die flachere Gerade unten.

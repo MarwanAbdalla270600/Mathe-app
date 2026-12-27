@@ -1,0 +1,50 @@
+id: am-bhs-a-gummibaeren-mittelwert-anteil-aussortieren
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jede Anzahl kommt in mehreren Packungen vor – gewichten!
+      - |-
+        Zähler: Summe „Anzahl · Packungen“; Nenner: Anzahl aller Packungen.
+      - |-
+        $\bar{x} = \frac{\sum x_i h_i}{\sum h_i}$.
+    solution: |-
+      **Vorgehen:** Aus der Liste ([[o.tab]]) jede Stückzahl mit der Zahl ihrer Packungen multiplizieren, alles addieren und durch die Gesamtzahl der Packungen dividieren.
+
+      **Mit GeoGebra:** `Mittelwert({Stückzahlen}, {Häufigkeiten})`, z. B. die Stückzahlen als erste und die Packungsanzahlen als zweite Liste.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die verschiedenen Stückzahlen ohne Gewichtung mitteln.
+  c1:
+    hints:
+      - |-
+        Alle [[o.ng]] Geschmacksrichtungen kommen gleich oft vor.
+      - |-
+        Die Farbe [[o.col]] hat [[o.k]] Geschmacksrichtungen.
+      - |-
+        Anteil $= \frac{[[o.k]]}{[[o.ng]]}$.
+    solution: |-
+      **Rechnung:** $\frac{[[o.k]]}{[[o.ng]]} \approx [[num(o.k / o.ng * 100, 1)]] \%$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Durch die Anzahl der Farben ([[o.nf]]) dividieren.
+  d1:
+    hints:
+      - |-
+        Nicht aussortiert werden Massen zwischen $\mu - [[num(val(o.dl), 2)]]$ und $\mu + [[num(val(o.dl), 2)]]$.
+      - |-
+        $P(\text{aussortiert}) = 1 - P([[num(val(o.mu) - val(o.dl), 2)]] \leq X \leq [[num(val(o.mu) + val(o.dl), 2)]])$.
+      - |-
+        Mit Technologie berechnen.
+    solution: |-
+      **1. Intervall:** $[[num(val(o.mu) - val(o.dl), 2)]] \leq X \leq [[num(val(o.mu) + val(o.dl), 2)]]$.
+
+      **2. Gegenereignis:** $P(\text{aussortiert}) = 1 - P([[num(val(o.mu) - val(o.dl), 2)]] \leq X \leq [[num(val(o.mu) + val(o.dl), 2)]])$.
+
+      **Mit GeoGebra:** `1 - (Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.mu) + val(o.dl))]]) - Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.mu) - val(o.dl))]]))`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeit für „nicht aussortiert“ angeben oder nur eine Seite berücksichtigen.

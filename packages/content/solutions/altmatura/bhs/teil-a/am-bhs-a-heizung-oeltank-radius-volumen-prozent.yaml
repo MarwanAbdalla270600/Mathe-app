@@ -1,0 +1,32 @@
+id: am-bhs-a-heizung-oeltank-radius-volumen-prozent
+subtasks:
+  a1:
+    hints:
+      - |-
+        Neuer Radius: $[[num(1 + o.p / 100, 2)]] \cdot r$.
+      - |-
+        $V$ ist proportional zu $r^2$.
+      - |-
+        Neues Volumen: $[[num(1 + o.p / 100, 2)]]^2 \cdot V$.
+    solution: |-
+      **Rechnung:** $V_{neu} = ([[num(1 + o.p / 100, 2)]] r)^2 \pi \cdot [[o.L]] = [[num((1 + o.p / 100)^2, 4)]] \cdot V$ ⇒ Zunahme um $[[num(((1 + o.p / 100)^2 - 1) * 100, 2)]] \%$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Annehmen, das Volumen wachse ebenfalls um [[o.p]] %, oder den Faktor $[[num((1 + o.p / 100)^2 * 100, 2)]] \%$ als Zunahme angeben.
+  a2:
+    hints:
+      - |-
+        $V = r^2 \pi \cdot [[o.L]]$ in m³.
+      - |-
+        $r = [[num(val(o.r), 2)]]$ m einsetzen.
+      - |-
+        1 m³ = 1000 L.
+    solution: |-
+      **1. Volumen:** $V = [[num(val(o.r), 2)]]^2 \cdot \pi \cdot [[o.L]] \approx [[num(val(o.r)^2 * pi * val(o.L), 4)]]$ m³.
+
+      **2. Liter:** $\approx [[num(val(o.r)^2 * pi * val(o.L) * 1000, 0)]]$ L.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit dem Durchmesser rechnen oder falsch umrechnen (1 m³ = 1000 L).

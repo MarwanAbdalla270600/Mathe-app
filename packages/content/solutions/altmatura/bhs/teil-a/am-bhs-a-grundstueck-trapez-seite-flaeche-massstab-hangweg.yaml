@@ -1,0 +1,64 @@
+id: am-bhs-a-grundstueck-trapez-seite-flaeche-massstab-hangweg
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: Zerlegen Sie das Trapez in ein Rechteck ($a \times b$) und ein rechtwinkeliges Dreieck.
+      - |-
+        Das Dreieck hat die Kathete $c - a = [[o.c - o.a]]$ m und die Kathete $b$.
+      - |-
+        Der Winkel an der Kathete $c - a$ beträgt $[[o.w]]° - 90° = [[o.w - 90]]°$ ⇒ $\tan([[o.w - 90]]°) = \frac{b}{c - a}$.
+    solution: |-
+      **1. Teildreieck:** Kathete $c - a = [[o.c - o.a]]$ m, Winkel $[[o.w - 90]]°$.
+
+      **2. Seite $b$:** $b = [[o.c - o.a]] \cdot \tan([[o.w - 90]]°) \approx [[num((o.c - o.a) * tand(o.w - 90), 2)]]$ m.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit dem Winkel [[o.w]]° direkt rechnen oder $\sin$ statt $\tan$ verwenden.
+  a2:
+    hints:
+      - |-
+        Trapezfläche: Mittelwert der parallelen Seiten mal Höhe.
+      - |-
+        Die Höhe ist die Seite $b$ aus a1.
+      - |-
+        $A = \frac{([[o.a]] + [[o.c]]) \cdot b}{2}$.
+    solution: |-
+      **Rechnung:** $A = \frac{([[o.a]] + [[o.c]]) \cdot [[num((o.c - o.a) * tand(o.w - 90), 3)]]}{2} \approx [[num((o.a + o.c) * (o.c - o.a) * tand(o.w - 90) / 2, 1)]]$ m².
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Division durch 2 vergessen.
+  a3:
+    hints:
+      - |-
+        Maßstab = Planlänge : Wirklichkeit, in derselben Einheit.
+      - |-
+        $[[o.a]]$ m $= [[o.a * 100]]$ cm.
+      - |-
+        $\frac{[[o.a * 100]]}{[[num(val(o.pl), 1)]]}$ = ?
+    solution: |-
+      **Rechnung:** [[o.pl]] cm im Plan entsprechen $[[o.a * 100]]$ cm in Wirklichkeit; $\frac{[[o.a * 100]]}{[[num(val(o.pl), 1)]]} = [[num(o.a * 100 / val(o.pl), 0)]]$ ⇒ Maßstab $1 : [[num(o.a * 100 / val(o.pl), 0)]]$.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** Meter und Zentimeter mischen.
+  b1:
+    hints:
+      - |-
+        Steigung in % = Höhenunterschied pro 100 m waagrecht.
+      - |-
+        Abschnitt 1: $[[o.l1]] \cdot \frac{[[o.s1]]}{100}$ m.
+      - |-
+        Beide Höhenunterschiede addieren.
+    solution: |-
+      **1. Abschnitt 1:** $[[o.l1]] \cdot [[num(o.s1 / 100, 2)]] = [[num(o.l1 * o.s1 / 100, 3)]]$ m.
+
+      **2. Abschnitt 2:** $[[o.l2]] \cdot [[num(o.s2 / 100, 2)]] = [[num(o.l2 * o.s2 / 100, 3)]]$ m.
+
+      **3. Summe:** $h = [[num((o.l1 * o.s1 + o.l2 * o.s2) / 100, 3)]]$ m.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Prozentzahlen addieren und mit der Gesamtlänge multiplizieren.
