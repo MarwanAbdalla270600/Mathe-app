@@ -1,0 +1,28 @@
+id: srdp-ws-kegel-wahrscheinlichkeitsverteilung-ergaenzen
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ ist binomialverteilt mit $n = 3$ und $p = [[num(p)]]$ (Landen auf [[o.a]]).
+      - |-
+        $P(X = k) = \binom{3}{k} \cdot p^{k} \cdot (1 - p)^{3 - k}$. Wie viele Reihenfolgen gibt es für genau $2$ Erfolge?
+      - |-
+        $P(X = 2) = 3 \cdot p^2 \cdot (1 - p)$, $P(X = 3) = p^3$.
+    solution: |-
+      **1. Modell:** $X \sim B(3; [[num(p)]])$.
+
+      **2. Genau zweimal:** Es gibt $\binom{3}{2} = 3$ Reihenfolgen (der eine Misserfolg kann im 1., 2. oder 3. Wurf sein):
+
+      $$P(X = 2) = 3 \cdot [[num(p)]]^2 \cdot [[num(1 - p)]] \approx [[num(3 * p^2 * (1 - p), 3)]]$$
+
+      **3. Dreimal:** Nur eine Reihenfolge:
+
+      $$P(X = 3) = [[num(p)]]^3 \approx [[num(p^3, 3)]]$$
+
+      **Kontrolle:** $P(X = 0) + P(X = 1) + P(X = 2) + P(X = 3) = 1$.
+
+      **Mit GeoGebra:** `Binomial(3, [[dot(p)]], 2, false)` und `Binomial(3, [[dot(p)]], 3, false)` liefern die Einzelwahrscheinlichkeiten (der letzte Parameter `false` bedeutet „nicht kumuliert“). Wichtig ist das Verständnis, warum bei $X = 2$ der Faktor $3$ auftritt.
+
+      **Ergebnis:** (1) $[[num(3 * p^2 * (1 - p), 3)]]$, (2) $[[num(p^3, 3)]]$
+
+      **Typische Fehler:** Den Faktor $3$ (Anzahl der Reihenfolgen) vergessen.

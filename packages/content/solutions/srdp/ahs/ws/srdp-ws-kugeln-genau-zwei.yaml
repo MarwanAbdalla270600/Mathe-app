@@ -1,0 +1,22 @@
+id: srdp-ws-kugeln-genau-zwei
+subtasks:
+  a:
+    hints:
+      - |-
+        Insgesamt sind $n + [[r]]$ Kugeln im Gefäß. Ohne Zurücklegen wird der Nenner bei jedem Zug um $1$ kleiner.
+      - |-
+        Ein günstiger Pfad ist z. B. „[[c.bb]], [[c.bb]], andere Farbe“. Berechnen Sie seine Wahrscheinlichkeit.
+      - |-
+        Die andersfarbige Kugel kann als 1., 2. oder 3. gezogen werden – alle drei Pfade haben dieselbe Wahrscheinlichkeit, daher Faktor $3$.
+    solution: |-
+      **1. Ein Pfad** ([[c.bb]] – [[c.bb]] – andere Farbe):
+
+      $$\frac{n}{n + [[r]]} \cdot \frac{n - 1}{n + [[r - 1]]} \cdot \frac{[[r]]}{n + [[r - 2]]}$$
+
+      **2. Anzahl der Pfade:** Die eine [[c.a]] Kugel kann an Position 1, 2 oder 3 stehen ⇒ $3$ Pfade. In jedem Pfad stehen im Zähler dieselben Faktoren ($n$, $n - 1$, $[[r]]$) und im Nenner dieselben ($n + [[r]]$, $n + [[r - 1]]$, $n + [[r - 2]]$) – die Pfade sind gleich wahrscheinlich.
+
+      **3. Ergebnis:**
+
+      $$p = \frac{n}{n + [[r]]} \cdot \frac{n - 1}{n + [[r - 1]]} \cdot \frac{[[r]]}{n + [[r - 2]]} \cdot 3$$
+
+      **Typische Fehler:** Die Nenner gleich lassen (das wäre mit Zurücklegen); den Faktor $3$ vergessen.
