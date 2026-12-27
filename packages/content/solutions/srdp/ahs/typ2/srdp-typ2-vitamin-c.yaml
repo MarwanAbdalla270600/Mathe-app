@@ -1,0 +1,34 @@
+id: srdp-typ2-vitamin-c
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im Histogramm entspricht der **Flächeninhalt** eines Rechtecks der Anzahl – nicht die Höhe.
+      - |-
+        Das Rechteck für $[[g.lo + 20]]$ bis $[[g.lo + 40]]$ mg ist 20 mg breit.
+      - |-
+        Anzahl = Breite · Höhe.
+    solution: |-
+      **Flächeninhalt:** $20 \cdot [[num(n3 / 20, 2)]] = [[n3]]$ Portionen.
+
+      **Ergebnis:** $[[n3]]$
+
+      **Typische Fehler:** Die Höhe $[[num(n3 / 20, 2)]]$ direkt als Anzahl ablesen.
+  a2:
+    hints:
+      - |-
+        „Höchstens 2“ ⇒ Gegenereignis „alle 3“.
+      - |-
+        Ohne Zurücklegen: $\frac{[[n3]]}{[[nn]]} \cdot \frac{[[n3 - 1]]}{[[nn - 1]]} \cdot \frac{[[n3 - 2]]}{[[nn - 2]]}$.
+      - |-
+        Von 1 abziehen.
+    solution: |-
+      **1. Gegenereignis (alle 3):** $\frac{[[n3]]}{[[nn]]} \cdot \frac{[[n3 - 1]]}{[[nn - 1]]} \cdot \frac{[[n3 - 2]]}{[[nn - 2]]}$.
+
+      **2. Ergebnis:** $P = 1 - \frac{[[n3]]}{[[nn]]} \cdot \frac{[[n3 - 1]]}{[[nn - 1]]} \cdot \frac{[[n3 - 2]]}{[[nn - 2]]} \approx [[fix(pr, 4)]]$.
+
+      **Mit GeoGebra:** `1 - BinomialKoeffizient([[n3]], 3) / BinomialKoeffizient([[nn]], 3)` (hypergeometrisch).
+
+      **Ergebnis:** $\approx [[fix(pr, 4)]]$
+
+      **Typische Fehler:** Mit Zurücklegen rechnen: $1 - \left(\frac{[[n3]]}{[[nn]]}\right)^3$.
