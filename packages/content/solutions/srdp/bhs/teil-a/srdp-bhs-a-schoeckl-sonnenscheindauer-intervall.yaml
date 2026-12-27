@@ -1,0 +1,24 @@
+id: srdp-bhs-a-schoeckl-sonnenscheindauer-intervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Im symmetrischen Intervall liegen $[[o.g]]\,\%$. Wie viel Prozent liegen links bzw. rechts außerhalb?
+      - |-
+        Je $[[num((100 - val(o.g)) / 2, 1)]]\,\%$ außerhalb, also $\Phi(z) = [[num((1 + val(o.g) / 100) / 2, 2)]]$ und $z \approx [[o.z]]$.
+      - |-
+        Intervall: $\lbrack \mu - z\sigma;\ \mu + z\sigma \rbrack$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = \frac{1 + [[num(val(o.g) / 100, 2)]]}{2} = [[num((1 + val(o.g) / 100) / 2, 2)]] \ \Rightarrow\ z \approx [[o.z]]$
+
+      **2. Grenzen:**
+      $$[[o.mu]] \pm [[o.z]] \cdot [[o.sg]] \approx [[o.mu]] \pm [[num((val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996) * o.sg, 0)]]$$
+      also $\lbrack [[num(o.mu - (val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996) * o.sg, 0)]];\ [[num(o.mu + (val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996) * o.sg, 0)]] \rbrack$ [[o.u]].
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.sg]], [[dot((1 - val(o.g) / 100) / 2)]])` und `InversNormal([[o.mu]], [[o.sg]], [[dot((1 + val(o.g) / 100) / 2)]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[num(val(o.g) / 100, 2)]]$ statt zu $[[num((1 + val(o.g) / 100) / 2, 2)]]$ verwenden.
+      - $\mu \pm \sigma$ ($\approx 68\,\%$) oder $\mu \pm 2\sigma$ ($\approx 95\,\%$) nehmen.

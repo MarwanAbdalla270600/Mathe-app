@@ -1,0 +1,26 @@
+id: srdp-bhs-a-schneedecke-schmelzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Zuerst die Parameter bestimmen: $h_0 = [[o.h0]]$, und $a$ aus dem zweiten Messwert.
+      - |-
+        $[[o.h0]] - a \cdot [[o.t1]]^2 = [[o.h1]] \ \Rightarrow\ a = \frac{[[o.h0]] - [[o.h1]]}{[[o.t1]]^2}$. Dann $h(t) = 0$ lösen.
+      - |-
+        Für (2): Je größer $a$, desto größer der abgezogene Term $a t^2$ zur selben Zeit.
+    solution: |-
+      **1. Parameter:** $h_0 = [[o.h0]]$ und
+      $$a = \frac{[[o.h0]] - [[o.h1]]}{[[o.t1]]^2} = [[num((o.h0 - o.h1) / val(o.t1)^2, 3)]]$$
+
+      **2. Schmelzzeitpunkt:**
+      $$[[o.h0]] - [[num((o.h0 - o.h1) / val(o.t1)^2, 3)]] t^2 = 0 \ \Rightarrow\ t = \sqrt{\frac{[[o.h0]]}{[[num((o.h0 - o.h1) / val(o.t1)^2, 3)]]}} \approx [[num(val(o.t1) * sqrt(o.h0 / (o.h0 - o.h1)), 2)]] \text{ Tage}$$
+
+      **3. Größeres $a$:** $h(t) = h_0 - a t^2$ wird schneller kleiner, der Graph fällt steiler – die Schneedecke schmilzt schneller. Der Anfangswert $h_0$ bleibt gleich.
+
+      **Mit GeoGebra:** `Löse([[o.h0]] - a * [[dot(val(o.t1))]]^2 = [[o.h1]], a)` und danach `Löse([[o.h0]] - a t^2 = 0, t)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a$ ohne Quadrat berechnen ($\frac{[[o.h0]] - [[o.h1]]}{[[o.t1]]}$).
+      - Annehmen, $a$ beeinflusse die Anfangshöhe.

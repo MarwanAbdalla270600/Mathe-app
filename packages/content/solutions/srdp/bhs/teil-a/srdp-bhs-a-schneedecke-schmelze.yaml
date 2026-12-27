@@ -1,0 +1,24 @@
+id: srdp-bhs-a-schneedecke-schmelze
+subtasks:
+  a:
+    hints:
+      - |-
+        Vollständig geschmolzen heißt: $h(t) = 0$. Für die durchschnittliche Abnahme brauchen Sie die mittlere Änderungsrate.
+      - |-
+        $[[o.h0]] - [[o.a]] t^2 = 0 \ \Rightarrow\ t = \sqrt{\frac{[[o.h0]]}{[[o.a]]}}$ (nur die positive Lösung).
+      - |-
+        Mittlere Abnahme: $\frac{h(0) - h([[o.T]])}{[[o.T]]} = \frac{[[o.a]] \cdot [[o.T]]^2}{[[o.T]]}$.
+    solution: |-
+      **1. Schmelzzeitpunkt:**
+      $$[[o.h0]] - [[o.a]] t^2 = 0 \ \Rightarrow\ t = \sqrt{\frac{[[o.h0]]}{[[o.a]]}} \approx [[num(sqrt(o.h0 / val(o.a)), 2)]] \text{ Tage}$$
+
+      **2. Mittlere Abnahme in den ersten $[[o.T]]$ Tagen:**
+      $$\frac{h(0) - h([[o.T]])}{[[o.T]]} = \frac{[[o.h0]] - [[num(o.h0 - val(o.a) * o.T^2, 2)]]}{[[o.T]]} = [[num(val(o.a) * o.T, 2)]] \text{ cm pro Tag}$$
+
+      **Mit GeoGebra:** `Löse([[o.h0]] - [[dot(val(o.a))]] t^2 = 0, t)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Wurzel vergessen ($t = \frac{[[o.h0]]}{[[o.a]]}$).
+      - Die Höhe $h([[o.T]])$ statt der Abnahme pro Tag angeben.

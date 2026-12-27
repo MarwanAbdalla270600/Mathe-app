@@ -1,0 +1,25 @@
+id: srdp-bhs-a-schilfhalme-durchmesser-symmetrie-sigma
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Glockenkurve ist symmetrisch zu $\mu = [[o.mu]]$. Welche Stelle liegt genauso weit links von $\mu$ wie $[[o.b]]$ rechts davon?
+      - |-
+        $[[o.b]]$ liegt $[[num(val(o.b) - val(o.mu), 2)]]$ cm über $\mu$; spiegelbildlich: $[[o.mu]] - [[num(val(o.b) - val(o.mu), 2)]] = [[num(2 * val(o.mu) - val(o.b), 2)]]$ cm.
+      - |-
+        Für $\sigma$: $P(X > [[o.b]]) = [[num((o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3), 2)]]$, also $\frac{[[o.b]] - [[o.mu]]}{\sigma} = z$ mit $\Phi(z) = [[num(1 - (o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3), 2)]]$, $z \approx [[num((o.fr == "Ein Fünftel" ? 0.84162 : o.fr == "Ein Zehntel" ? 1.28155 : o.fr == "Ein Viertel" ? 0.67449 : 0.5244), 4)]]$.
+    solution: |-
+      **1. Symmetrie:** $[[o.b]] = \mu + [[num(val(o.b) - val(o.mu), 2)]]$. Die gespiegelte Stelle ist $\mu - [[num(val(o.b) - val(o.mu), 2)]] = [[num(2 * val(o.mu) - val(o.b), 2)]]$ cm; unterhalb davon liegt derselbe Anteil.
+
+      **2. Quantil:** $P(X > [[o.b]]) = [[num((o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3), 2)]] \ \Rightarrow\ \Phi\left(\frac{[[o.b]] - [[o.mu]]}{\sigma}\right) = [[num(1 - (o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3), 2)]] \ \Rightarrow\ \frac{[[num(val(o.b) - val(o.mu), 2)]]}{\sigma} \approx [[num((o.fr == "Ein Fünftel" ? 0.84162 : o.fr == "Ein Zehntel" ? 1.28155 : o.fr == "Ein Viertel" ? 0.67449 : 0.5244), 4)]]$
+
+      **3. Standardabweichung:**
+      $$\sigma = \frac{[[num(val(o.b) - val(o.mu), 2)]]}{[[num((o.fr == "Ein Fünftel" ? 0.84162 : o.fr == "Ein Zehntel" ? 1.28155 : o.fr == "Ein Viertel" ? 0.67449 : 0.5244), 4)]]} \approx [[num((val(o.b) - val(o.mu)) / (o.fr == "Ein Fünftel" ? 0.84162 : o.fr == "Ein Zehntel" ? 1.28155 : o.fr == "Ein Viertel" ? 0.67449 : 0.5244), 3)]] \text{ cm}$$
+
+      **Mit GeoGebra:** `NLöse(1 - Normal([[dot(val(o.mu))]], s, [[dot(val(o.b))]]) = [[dot((o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3))]], s)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Abweichung $[[num(val(o.b) - val(o.mu), 2)]]$ cm selbst als Grenze angeben.
+      - Das Quantil zu $[[num((o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3), 2)]]$ statt zu $[[num(1 - (o.fr == "Ein Fünftel" ? 0.2 : o.fr == "Ein Zehntel" ? 0.1 : o.fr == "Ein Viertel" ? 0.25 : 0.3), 2)]]$ verwenden (negatives $\sigma$).

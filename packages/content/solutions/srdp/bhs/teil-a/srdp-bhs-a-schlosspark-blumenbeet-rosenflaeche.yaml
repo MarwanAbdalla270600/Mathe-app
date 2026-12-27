@@ -1,0 +1,26 @@
+id: srdp-bhs-a-schlosspark-blumenbeet-rosenflaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Rosenfläche ist das ganze Rechteck ohne die Tulpenfläche. Wie berechnet man die Tulpenfläche?
+      - |-
+        Rechteck: $[[o.b]] \cdot [[o.h]]$. Tulpen: Fläche zwischen Graph und $x$-Achse von $x = [[o.a]]$ bis $x = [[o.b]]$, also $\int_{[[o.a]]}^{[[o.b]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Das Integral mit Technologie berechnen (oder $f$ ausmultiplizieren und integrieren).
+    solution: |-
+      **1. Rechteck:** $[[o.b]] \cdot [[o.h]] = [[num(o.b * val(o.h), 2)]]$ m²
+
+      **2. Tulpenfläche:**
+      $$\int_{[[o.a]]}^{[[o.b]]} [[o.k]] \cdot (x - [[o.a]])^2 \cdot ([[o.b]] - x)\,\mathrm{d}x \approx [[num(val(o.k) * (o.b - val(o.a))^4 / 12, 2)]] \text{ m}^2$$
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.k))]] (x - [[dot(val(o.a))]])^2 ([[o.b]] - x), [[dot(val(o.a))]], [[o.b]])`
+
+      **3. Rosenfläche:**
+      $$A = [[num(o.b * val(o.h), 2)]] - [[num(val(o.k) * (o.b - val(o.a))^4 / 12, 2)]] \approx [[num(o.b * val(o.h) - val(o.k) * (o.b - val(o.a))^4 / 12, 2)]] \text{ m}^2$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die Tulpenfläche angeben.
+      - Das Rechteck nur von $[[o.a]]$ bis $[[o.b]]$ statt von $0$ bis $[[o.b]]$ rechnen.

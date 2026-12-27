@@ -1,0 +1,22 @@
+id: srdp-bhs-a-schlafdauer-symmetrische-wahrscheinlichkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Dichtefunktion ist symmetrisch zu $\mu = [[mu]]$. Wie weit liegt $[[mu + s.f * d]]$ vom Erwartungswert entfernt?
+      - |-
+        $[[mu + s.f * d]]$ liegt $[[d]]$ min [[s.f > 0 ? "über" : "unter"]] $\mu$. Beim Spiegeln an $\mu$ kehrt sich auch das Ungleichheitszeichen um.
+      - |-
+        $c = [[mu]] [[s.f > 0 ? "-" : "+"]] [[d]]$
+    solution: |-
+      **1. Abstand zum Erwartungswert:** $[[mu + s.f * d]] = [[mu]] [[s.f > 0 ? "+" : "-"]] [[d]]$
+
+      **2. Spiegeln an $\mu = [[mu]]$:** Die Fläche [[s.f > 0 ? "rechts" : "links"]] von $[[mu + s.f * d]]$ ist genauso groß wie die Fläche [[s.f > 0 ? "links" : "rechts"]] von $[[mu]] [[s.f > 0 ? "-" : "+"]] [[d]] = [[mu - s.f * d]]$.
+
+      **3. Ergebnis:** $P(X [[s.a]] [[mu + s.f * d]]) = P(X [[s.b]] [[mu - s.f * d]])$, also $c = [[mu - s.f * d]]$.
+
+      **Ergebnis:** $c = [[mu - s.f * d]]$
+
+      **Typische Fehler:**
+      - Den Abstand $d = [[d]]$ selbst für $c$ halten.
+      - Doppelt so weit spiegeln ($[[mu - 2 * s.f * d]]$).
