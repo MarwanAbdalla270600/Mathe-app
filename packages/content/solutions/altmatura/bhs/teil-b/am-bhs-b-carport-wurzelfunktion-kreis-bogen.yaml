@@ -1,0 +1,76 @@
+id: am-bhs-b-carport-wurzelfunktion-kreis-bogen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Verschiebung nach links um $[[o.sx]]$: $x$ durch $x + [[o.sx]]$ ersetzen; nach unten: $[[o.sy]]$ abziehen.
+      - |-
+        $h(x) = a \sqrt{x + [[o.sx]]} - [[o.sy]]$.
+      - |-
+        $g([[o.ex]]) = [[o.ey]] \Rightarrow b = \frac{[[o.ey]]}{\sqrt{[[o.ex]]}}$.
+    solution: |-
+      **1. Verschiebung:** $h(x) = a \sqrt{x + [[o.sx]]} - [[o.sy]]$
+
+      **2. Parameter $b$:** $b \cdot \sqrt{[[o.ex]]} = [[o.ey]] \Rightarrow b = \frac{[[o.ey]]}{\sqrt{[[o.ex]]}} \approx [[num(val(o.ey) / sqrt(val(o.ex)), 3)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $x - [[o.sx]]$ für eine Verschiebung nach links schreiben.
+      - Die Verschiebung außerhalb der Wurzel addieren.
+  a2:
+    hints:
+      - |-
+        $h$ entsteht aus $f$ durch Verschieben. Was passiert dabei mit der Steigung?
+      - |-
+        Die Steigung von $f$ an der Stelle $x$ findet man bei $h$ an der Stelle $x - [[o.sx]]$.
+      - |-
+        Also $f'(x) = h'(x - [[o.sx]])$.
+    solution: |-
+      **1. Verschiebung:** $h(x) = f(x + [[o.sx]]) - [[o.sy]]$ → $h'(x) = f'(x + [[o.sx]])$
+
+      **2. Folgerung:** $f'(0{,}1) = h'(0{,}1 - [[o.sx]])$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Gleiche Steigung an derselben Stelle annehmen.
+      - Die senkrechte Verschiebung bei der Ableitung berücksichtigen (sie fällt weg).
+  b1:
+    hints:
+      - |-
+        Die Tangente an einen Kreis steht normal auf den Radius.
+      - |-
+        $\overrightarrow{MG} = \begin{pmatrix} [[o.vx]] \\ [[o.vy]] \end{pmatrix}$ hat die Steigung $\frac{[[o.vy]]}{[[o.vx]]}$.
+      - |-
+        Normale Steigung: negativer Kehrwert.
+    solution: |-
+      **1. Radiusvektor:** $\overrightarrow{MG} = G - M = \begin{pmatrix} [[o.vx]] \\ [[o.vy]] \end{pmatrix}$, Steigung $\frac{[[o.vy]]}{[[o.vx]]} = [[num(val(o.vy) / val(o.vx), 2)]]$
+
+      **2. Tangente:** normal dazu → Steigung $-\frac{[[o.vx]]}{[[o.vy]]} = [[num(-val(o.vx) / val(o.vy), 2)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Steigung des Radius selbst angeben.
+      - Nur den Kehrwert ohne Vorzeichenwechsel nehmen.
+  b2:
+    hints:
+      - |-
+        Länge eines Funktionsgraphen: Bogenlängenformel.
+      - |-
+        $L = \int_{1{,}18}^{[[o.xe]]} \sqrt{1 + q'(x)^2}\,\mathrm{d}x$.
+      - |-
+        Das Integral ist nur mit Technologie berechenbar.
+    solution: |-
+      **1. Ansatz:** $L = \int_{1{,}18}^{[[o.xe]]} \sqrt{1 + q'(x)^2}\,\mathrm{d}x$
+
+      **2. Ergebnis mit Technologie:** $L \approx [[o.Lq]]$ m
+
+      **Mit GeoGebra:** `q(x) = -0.00078x^4 + 0.0312x^3 - 0.366x^2 + 1.74x - 0.593`, dann `Länge(q, 1.18, [[dot(val(o.xe))]])`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $\int q(x)\,\mathrm{d}x$ (Fläche) berechnen.
+      - Nur die horizontale Breite $[[o.xe]] - 1{,}18$ angeben.

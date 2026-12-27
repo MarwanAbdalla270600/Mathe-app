@@ -1,0 +1,79 @@
+id: am-bhs-b-bushaltestelle-kreissektor-bremsvorgang
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Linie besteht aus einem Kreisbogen und einem Funktionsgraphen.
+      - |-
+        Kreisbogen: $b = 2 r \pi \cdot \frac{\alpha}{360°} = r \pi \cdot \frac{\alpha}{180°}$.
+      - |-
+        Graph: Bogenlänge $\int_{x_1}^{x_2} \sqrt{1 + f'(x)^2}\,\mathrm{d}x$.
+    solution: |-
+      **1. Kreisbogen:** $r \cdot \pi \cdot \frac{\alpha}{180°}$
+
+      **2. Graph von $f$:** $\int_{x_1}^{x_2} \sqrt{1 + f'(x)^2}\,\mathrm{d}x$
+
+      **3. Summe:** $L = r \cdot \pi \cdot \frac{\alpha}{180°} + \int_{x_1}^{x_2} \sqrt{1 + f'(x)^2}\,\mathrm{d}x$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Sektorfläche $r^2 \pi \frac{\alpha}{360°}$ statt der Bogenlänge verwenden.
+      - $\int f(x)\,\mathrm{d}x$ (Fläche) statt der Bogenlänge nehmen.
+  a2:
+    hints:
+      - |-
+        Fläche $=$ Kreissektor $+$ Dreieck.
+      - |-
+        Sektor: $[[o.r]]^2 \pi \cdot \frac{[[o.al]]°}{360°}$.
+      - |-
+        Dreieck: Katheten $r \sin([[o.be]]°)$ und $r \cos([[o.be]]°)$.
+    solution: |-
+      **1. Sektor:** $[[o.r]]^2 \cdot \pi \cdot \frac{[[o.al]]}{360} \approx [[num(val(o.r)^2 * pi * o.al / 360, 3)]]$ m²
+
+      **2. Dreieck:** $\frac{[[o.r]] \sin([[o.be]]°) \cdot [[o.r]] \cos([[o.be]]°)}{2} \approx [[num(val(o.r)^2 * sind(o.be) * cosd(o.be) / 2, 3)]]$ m²
+
+      **3. Gesamt:** $\approx [[num(val(o.r)^2 * pi * o.al / 360 + val(o.r)^2 * sind(o.be) * cosd(o.be) / 2, 2)]]$ m²
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Beim Sektor durch $180°$ statt $360°$ dividieren.
+      - Für das Dreieck $\frac{r^2}{2}$ ohne Winkelfunktionen ansetzen.
+  b1:
+    hints:
+      - |-
+        Die Geschwindigkeitsänderung ist das Integral der Beschleunigung.
+      - |-
+        Von $[[o.v0]]$ m/s auf $0$: Änderung $-[[o.v0]]$ m/s.
+      - |-
+        $[[o.a1]] \cdot [[o.t1]] + a_2 \cdot [[o.dt]] = -[[o.v0]]$.
+    solution: |-
+      **1. Erster Abschnitt:** $\Delta v_1 = [[o.a1]] \cdot [[o.t1]] = [[num(val(o.a1) * o.t1, 1)]]$ m/s → $v([[o.t1]]) = [[num(o.v0 + val(o.a1) * o.t1, 1)]]$ m/s
+
+      **2. Zweiter Abschnitt:** In $[[o.dt]]$ s von $[[num(o.v0 + val(o.a1) * o.t1, 1)]]$ m/s auf $0$:
+      $$a_2 = \frac{0 - [[num(o.v0 + val(o.a1) * o.t1, 1)]]}{[[o.dt]]} = [[num(-(o.v0 + val(o.a1) * o.t1) / o.dt, 2)]] \text{ m/s}^2$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mit der Gesamtzeit $[[o.t2]]$ s statt mit $[[o.dt]]$ s dividieren.
+      - Den ersten Abschnitt vergessen.
+  b2:
+    hints:
+      - |-
+        Konstante Beschleunigung → wie sieht der $v$-$t$-Graph aus?
+      - |-
+        $a$ konstant und negativ → $v$ linear fallend (Gerade).
+      - |-
+        $s$ ist eine Stammfunktion einer linearen Funktion → quadratisch; $s'' = a < 0$ → negativ gekrümmt.
+    solution: |-
+      **1. $v$-$t$:** In beiden Abschnitten ist $a$ konstant und negativ → zwei Geradenstücke mit negativer Steigung.
+
+      **2. $s$-$t$:** Stammfunktionen linearer Funktionen sind quadratisch; wegen $s'' = a < 0$ → zwei Parabelstücke mit negativer Krümmung (steigend, weil $v \geq 0$).
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den $s$-$t$-Graphen fallend zeichnen – der Weg wächst, solange der Bus fährt.
+      - Positive Krümmung annehmen.

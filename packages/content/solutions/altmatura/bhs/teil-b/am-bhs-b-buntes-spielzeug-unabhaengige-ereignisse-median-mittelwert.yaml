@@ -1,0 +1,44 @@
+id: am-bhs-b-buntes-spielzeug-unabhaengige-ereignisse-median-mittelwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Unabhängige Ereignisse: Die Wahrscheinlichkeit, dass beide eintreten, ist das Produkt.
+      - |-
+        $P([[o.f1]] \text{ und } [[o.f2]] \text{ in Ordnung}) = [[num((o.f1 == 'Rot' ? val(o.pr) : (o.f1 == 'Gelb' ? val(o.py) : val(o.pb))) / 100, 3)]] \cdot [[num((o.f2 == 'Rot' ? val(o.pr) : (o.f2 == 'Gelb' ? val(o.py) : val(o.pb))) / 100, 3)]]$.
+      - |-
+        $1 - (q_1 \cdot q_2)$ ist die Gegenwahrscheinlichkeit von „beide Farben in Ordnung“.
+    solution: |-
+      **1. Wahrscheinlichkeit:** $[[num((o.f1 == 'Rot' ? val(o.pr) : (o.f1 == 'Gelb' ? val(o.py) : val(o.pb))) / 100, 3)]] \cdot [[num((o.f2 == 'Rot' ? val(o.pr) : (o.f2 == 'Gelb' ? val(o.py) : val(o.pb))) / 100, 3)]] \approx [[num((o.f1 == 'Rot' ? val(o.pr) : (o.f1 == 'Gelb' ? val(o.py) : val(o.pb))) * (o.f2 == 'Rot' ? val(o.pr) : (o.f2 == 'Gelb' ? val(o.py) : val(o.pb))) / 10000, 4)]]$
+
+      **2. Deutung von $1 - ([[o.q1]] \cdot [[o.q2]])$:** $[[o.q1]] \cdot [[o.q2]]$ ist die Wahrscheinlichkeit, dass beide zugehörigen Farben in Ordnung sind. Das Gegenereignis: Mindestens eine der beiden Farben ist fehlerhaft – das Teil besteht die Kontrolle nicht.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Wahrscheinlichkeiten addieren statt multiplizieren.
+      - Das Gegenereignis als „beide Farben fehlerhaft“ deuten.
+  b1:
+    hints:
+      - |-
+        Median: Werte der Größe nach ordnen und den mittleren Wert suchen – die Stückzahlen zählen mit.
+      - |-
+        Gelb: [[o.gelb]]. Bei gerader Anzahl ist der Median der Mittelwert der beiden mittleren Werte.
+      - |-
+        Gewichtetes Mittel: $\frac{\sum \text{Länge} \cdot \text{Anzahl}}{\sum \text{Anzahl}}$ für Rot und für Blau.
+    solution: |-
+      **1. Median (gelb):** Gesamtanzahl bestimmen, die mittlere Position (bzw. die beiden mittleren) suchen und den zugehörigen Längenwert ablesen. Daten: [[o.gelb]].
+
+      **2. Mittelwerte:**
+      - Rot: [[o.rot]] → $\bar{x}_{\text{rot}} = \frac{\sum \text{Länge} \cdot \text{Anzahl}}{\sum \text{Anzahl}}$
+      - Blau: [[o.blau]] → $\bar{x}_{\text{blau}}$ analog
+
+      **3. Vergleich:** die beiden Mittelwerte gegenüberstellen.
+
+      **Mit GeoGebra:** z. B. `Median({3.5, 4.5, 6}, {8, 12, 21})` bzw. `Mittelwert({Längen}, {Anzahlen})` mit den jeweiligen Werten.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Median der drei verschiedenen Längen ohne Stückzahlen bilden.
+      - Ungewichtet mitteln.

@@ -1,0 +1,64 @@
+id: am-bhs-b-catering-lineare-optimierung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Übersetzen Sie jede Bedingung einzeln.
+      - |-
+        „mindestens [[o.N]] Stück insgesamt“: $x + y \geq [[o.N]]$; „höchstens [[o.D]] Dessert“: $y \leq [[o.D]]$.
+      - |-
+        „mindestens [[o.mw]] so viel Fingerfood wie Dessert“: $x \geq [[o.m]] y$.
+    solution: |-
+      **1. Gesamtmenge:** $x + y \geq [[o.N]]$
+
+      **2. Dessert:** $y \leq [[o.D]]$
+
+      **3. Verhältnis:** $x \geq [[o.m]] y$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Beim Verhältnis $x$ und $y$ vertauschen.
+      - „mindestens“ als $\leq$ übersetzen.
+  b1:
+    hints:
+      - |-
+        Zielfunktion: $Z = [[o.c1]] x + [[o.c2]] y$ soll minimal werden.
+      - |-
+        Das Minimum liegt in einem Eckpunkt des Lösungsbereichs. Berechnen Sie die Eckpunkte an der Geraden $x + y = [[o.S]]$.
+      - |-
+        Eckpunkte: $x + y = [[o.S]]$ mit $y = [[o.ym]]$ bzw. mit $x = 2 y$.
+    solution: |-
+      **1. Eckpunkte an $x + y = [[o.S]]$:**
+      - mit $y = [[o.ym]]$: $x = [[o.S - o.ym]]$ → $Z = [[o.c1]] \cdot [[o.S - o.ym]] + [[o.c2]] \cdot [[o.ym]] = [[num(val(o.c1) * (o.S - o.ym) + val(o.c2) * o.ym, 2)]]$
+      - mit $x = 2 y$: $y = [[num(o.S / 3, 2)]]$, $x = [[num(2 * o.S / 3, 2)]]$ → $Z = [[num(val(o.c1) * 2 * o.S / 3 + val(o.c2) * o.S / 3, 2)]]$
+
+      **2. Vergleich:** Die übrigen Eckpunkte (mit $x = [[o.xM]]$) liegen weiter vom Ursprung entfernt und sind teurer. Minimum bei $x = [[o.xo]]$, $y = [[o.ym]]$ mit $Z = [[o.Zo]]$ €.
+
+      **Mit GeoGebra:** Die Ungleichungen als Bereich zeichnen, Eckpunkte mit `Schneide` bestimmen und $Z$ in jedem Eckpunkt berechnen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Maximum statt des Minimums suchen.
+      - Einen Punkt wählen, der eine Bedingung verletzt.
+  c1:
+    hints:
+      - |-
+        Stellen Sie die Gleichungen beider Begrenzungsgeraden auf.
+      - |-
+        Gerade 1: durch $(0 \mid [[o.b1]])$ mit Steigung $-\frac{[[o.dy]]}{[[o.dx]]}$; Gerade 2: $y = -x + [[o.s2]]$.
+      - |-
+        Gleichsetzen und nach $x$ lösen.
+    solution: |-
+      **1. Geraden:** $y = -\frac{[[o.dy]]}{[[o.dx]]} x + [[o.b1]]$ und $y = -x + [[o.s2]]$
+
+      **2. Gleichsetzen:** $-\frac{[[o.dy]]}{[[o.dx]]} x + [[o.b1]] = -x + [[o.s2]] \Rightarrow x \cdot \left(1 - \frac{[[o.dy]]}{[[o.dx]]}\right) = [[o.s2 - o.b1]] \Rightarrow x = [[num((o.s2 - o.b1) / (1 - o.dy / o.dx), 2)]]$
+
+      **3. $y$-Wert:** $y = [[o.s2]] - [[num((o.s2 - o.b1) / (1 - o.dy / o.dx), 2)]] = [[num(o.s2 - (o.s2 - o.b1) / (1 - o.dy / o.dx), 2)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Steigung von Gerade 1 als $-\frac{[[o.dx]]}{[[o.dy]]}$ berechnen.
+      - $x$ und $y$ des Schnittpunkts vertauschen.

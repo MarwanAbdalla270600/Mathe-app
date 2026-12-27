@@ -1,0 +1,41 @@
+id: am-bhs-b-champagner-abkuehlung-differenzialgleichung-loesung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Änderungsrate $\frac{\mathrm{d}\vartheta}{\mathrm{d}t}$ proportional zur Differenz $\vartheta - \vartheta_U$.
+      - |-
+        „proportional“ heißt „$k$ mal“.
+      - |-
+        $\vartheta_U = [[o.TU]]$ ist konstant; $\vartheta$ ist die veränderliche Temperatur.
+    solution: |-
+      **Ansatz:** $\frac{\mathrm{d}\vartheta}{\mathrm{d}t} = k \cdot (\vartheta - [[o.TU]])$ (beim Abkühlen ist $k < 0$).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Anfangstemperatur $[[o.T0]]$ statt der Umgebungstemperatur einsetzen.
+      - Eine konstante rechte Seite verwenden.
+  a2:
+    hints:
+      - |-
+        Allgemeine Lösung: $\vartheta(t) = C \cdot e^{k t} + [[o.TU]]$.
+      - |-
+        $\vartheta(0) = [[o.T0]] \Rightarrow C = [[o.T0 - o.TU]]$.
+      - |-
+        $\vartheta([[o.t1]]) = [[o.T1]] \Rightarrow e^{[[o.t1]] k} = \frac{[[o.T1 - o.TU]]}{[[o.T0 - o.TU]]}$.
+    solution: |-
+      **1. Konstante:** $C = [[o.T0]] - [[o.TU]] = [[o.T0 - o.TU]]$
+
+      **2. Parameter $k$:**
+      $$[[o.T0 - o.TU]] \cdot e^{[[o.t1]] k} + [[o.TU]] = [[o.T1]] \Rightarrow k = \frac{\ln\left(\frac{[[o.T1 - o.TU]]}{[[o.T0 - o.TU]]}\right)}{[[o.t1]]} \approx [[num(ln((o.T1 - o.TU) / (o.T0 - o.TU)) / o.t1, 4)]]$$
+
+      **3. Lösung:** $\vartheta(t) = [[o.T0 - o.TU]] \cdot e^{[[num(ln((o.T1 - o.TU) / (o.T0 - o.TU)) / o.t1, 4)]] t} + [[o.TU]]$
+
+      **Mit GeoGebra:** `LöseDGL(y' = k (y - [[o.TU]]), (0, [[o.T0]]))`, danach $k$ mit `Löse(f([[o.t1]]) = [[o.T1]], k)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $C = [[o.T0]]$ setzen.
+      - Positives $k$ (dann würde der Champagner wärmer).
