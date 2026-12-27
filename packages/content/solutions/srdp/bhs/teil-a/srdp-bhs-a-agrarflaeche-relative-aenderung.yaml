@@ -1,0 +1,20 @@
+id: srdp-bhs-a-agrarflaeche-relative-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        „Um $[[o.p]]\,\%$ kleiner“ heißt $N(t) = [[num(1 - o.p / 100, 2)]] \cdot N_0$.
+      - |-
+        $[[o.q]]^t = [[num(1 - o.p / 100, 2)]]$ mit dem Logarithmus lösen.
+      - |-
+        Relative Änderung: $\frac{N(T) - N(0)}{N(0)}$ – $N_0$ kürzt sich.
+    solution: |-
+      **1. Zeit:** $[[o.q]]^t = [[num(1 - o.p / 100, 2)]]$ ⇒ $t = \frac{\ln [[num(1 - o.p / 100, 2)]]}{\ln [[o.q]]} \approx [[num(ln(1 - o.p / 100) / ln(val(o.q)), 1)]]$ Jahre.
+
+      **2. Relative Änderung:** $\frac{N_0 \cdot [[o.q]]^T - N_0}{N_0} = [[o.q]]^T - 1$.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.q))]]^t = [[dot(1 - o.p / 100)]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $[[o.q]]^T$ (Wachstumsfaktor) mit der relativen Änderung verwechseln oder linear mit $-[[num(1 - val(o.q), 3)]] \cdot T$ rechnen.
