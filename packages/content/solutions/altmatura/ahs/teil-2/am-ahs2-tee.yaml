@@ -1,0 +1,72 @@
+id: am-ahs2-tee
+subtasks:
+  b1:
+    hints:
+      - |-
+        Lineare Funktion: $g(t) = k \cdot t + d$ mit $t = 0$ für 2011.
+      - |-
+        $d = g(0) = [[o.m0]]$.
+      - |-
+        $k = \frac{[[o.m6]] - [[o.m0]]}{6}$ (2017 entspricht $t = 6$).
+    solution: |-
+      **1. Startwert:** $d = [[o.m0]]$.
+
+      **2. Steigung:** $k = \frac{[[o.m6]] - [[o.m0]]}{6} \approx [[o.k]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t = 2017$ statt $t = 6$ einsetzen oder Startwert und Steigung vertauschen.
+  b2:
+    hints:
+      - |-
+        Berechnen Sie $g(2)$ (2013) und $g(4)$ (2015).
+      - |-
+        Vergleichen Sie mit den Tabellenwerten $[[o.m2]]$ und $[[o.m4]]$.
+      - |-
+        Der größere Betrag der Differenz ist gesucht.
+    solution: |-
+      **1. Abweichung 2013:** $|g(2) - [[o.m2]]| \approx [[o.e2]]$.
+
+      **2. Abweichung 2015:** $|g(4) - [[o.m4]]| \approx [[o.e4]]$.
+
+      **Mit GeoGebra:** `g(t) = [[dot(val(o.k))]] t + [[dot(val(o.m0))]]`, dann `abs(g(2) - Wert 2013)` und `abs(g(4) - Wert 2015)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Vorzeichen vergleichen statt der Beträge.
+  c1:
+    hints:
+      - |-
+        $T([[o.t]]) = [[o.Tt]]$ einsetzen.
+      - |-
+        $([[o.T0]] - [[o.TU]]) e^{-[[o.t]] k} + [[o.TU]] = [[o.Tt]]$.
+      - |-
+        $e^{-[[o.t]] k} = \frac{[[o.Tt]] - [[o.TU]]}{[[o.T0]] - [[o.TU]]}$, dann logarithmieren.
+    solution: |-
+      **1. Umformen:** $e^{-[[o.t]] k} = \frac{[[o.Tt]] - [[o.TU]]}{[[o.T0]] - [[o.TU]]}$.
+
+      **2. Logarithmieren:** $k = -\frac{1}{[[o.t]]} \ln\left(\frac{[[o.Tt]] - [[o.TU]]}{[[o.T0]] - [[o.TU]]}\right) \approx [[o.kv]]$.
+
+      **Mit GeoGebra:** `NLöse(([[o.T0]] - [[o.TU]]) exp(-[[o.t]] k) + [[o.TU]] = [[o.Tt]], k)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Umgebungstemperatur nicht abziehen.
+  c2:
+    hints:
+      - |-
+        Halbe Anfangstemperatur zum selben Zeitpunkt ⇒ gleicher Faktor $e^{-kt}$ für beide Tees.
+      - |-
+        $\frac{[[o.h0]] - T_U}{[[o.T0]] - T_U} = \frac{[[o.h1]] - T_U}{[[o.T1]] - T_U}$.
+      - |-
+        Für welches $T_U$ ist der Quotient für jede Anfangstemperatur $\frac{1}{2}$?
+    solution: |-
+      **1. Bedingung:** $e^{-kt} = \frac{T_0/2 - T_U}{T_0 - T_U}$ muss für beide Tees gleich sein.
+
+      **2. Lösung:** Mit $T_U = 0$ ist der Quotient immer $\frac{1}{2}$; die Gleichung $\frac{[[o.h0]] - T_U}{[[o.T0]] - T_U} = \frac{[[o.h1]] - T_U}{[[o.T1]] - T_U}$ hat genau diese Lösung.
+
+      **Mit GeoGebra:** Im CAS `Löse(([[dot(val(o.h0))]] - u) / ([[o.T0]] - u) = ([[dot(val(o.h1))]] - u) / ([[o.T1]] - u), u)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Gleiche Temperaturdifferenzen statt gleicher Quotienten ansetzen.

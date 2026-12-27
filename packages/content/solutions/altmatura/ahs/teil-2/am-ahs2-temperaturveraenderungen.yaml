@@ -1,0 +1,66 @@
+id: am-ahs2-temperaturveraenderungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        $g(t^*) = [[o.Ts]]$ ansetzen.
+      - |-
+        $[[o.A]] e^{-[[o.k]] t^*} = [[o.Ts]] - [[o.U]]$.
+      - |-
+        Logarithmieren: $t^* = -\frac{1}{[[o.k]]} \ln\left(\frac{[[o.Ts]] - [[o.U]]}{[[o.A]]}\right)$.
+    solution: |-
+      **1. Umformen:** $e^{-[[o.k]] t^*} = \frac{[[o.Ts]] - [[o.U]]}{[[o.A]]}$.
+
+      **2. Logarithmieren:** $t^* = -\frac{1}{[[o.k]]} \ln\left(\frac{[[o.Ts]] - [[o.U]]}{[[o.A]]}\right) \approx [[o.tsv]]$ min.
+
+      **Mit GeoGebra:** `g(t) = [[o.A]] exp(-[[dot(val(o.k))]] t) + [[o.U]]` und `Schneide(g, y = [[o.Ts]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[o.U]]$ nicht abziehen.
+  a2:
+    hints:
+      - |-
+        Differenzenquotient: $\frac{g([[o.t2]]) - g([[o.t1]])}{[[o.t2]] - [[o.t1]]}$.
+      - |-
+        Einheit: °C pro Minute.
+      - |-
+        „Mittlere“ Änderung im Intervall, nicht momentan.
+    solution: |-
+      **1. Rechnung:** $\frac{g([[o.t2]]) - g([[o.t1]])}{[[o.dt]]} \approx [[o.mr]]$ °C/min.
+
+      **2. Deutung:** Im Intervall sinkt die Temperatur im Mittel um diesen Betrag pro Minute.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Den Wert als momentane Abkühlung zu einem Zeitpunkt deuten.
+  b1:
+    hints:
+      - |-
+        Zunahme pro Minute: $T_{t+1} - T_t$.
+      - |-
+        Sie beträgt [[o.r]] % der Differenz $[[o.UW]] - T_t$.
+      - |-
+        $T_{t+1} = T_t + [[o.rd]] \cdot ([[o.UW]] - T_t)$.
+    solution: |-
+      **Modell:** $T_{t+1} - T_t = [[o.rd]] \cdot ([[o.UW]] - T_t)$ ⇒ $T_{t+1} = T_t + [[o.rd]] \cdot ([[o.UW]] - T_t)$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Differenz umgekehrt bilden ($T_t - [[o.UW]]$) – dann würde der Wein abkühlen.
+  b2:
+    hints:
+      - |-
+        Start: $T_0 = [[o.W0]]$.
+      - |-
+        $T_1 = [[o.W0]] + [[o.rd]] \cdot ([[o.UW]] - [[o.W0]])$.
+      - |-
+        Noch zweimal anwenden.
+    solution: |-
+      **Schritte:** $T_1 \approx [[o.T1]]$, $T_2 \approx [[o.T2]]$, $T_3 \approx [[o.T3]]$ °C.
+
+      **Mit GeoGebra:** `IterationsListe(T + [[dot(val(o.rd))]] ([[o.UW]] - T), T, {[[o.W0]]}, 3)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Immer mit der Anfangsdifferenz $[[o.UW]] - [[o.W0]]$ rechnen (lineares statt beschränktes Wachstum).

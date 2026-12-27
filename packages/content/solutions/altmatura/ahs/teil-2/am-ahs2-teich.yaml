@@ -1,0 +1,50 @@
+id: am-ahs2-teich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wie viel des Teichs leert jeder Abfluss pro Stunde?
+      - |-
+        $\frac{1}{[[o.T1]]}$ und $\frac{1}{[[o.T2]]}$ Teich pro Stunde – zusammen addieren.
+      - |-
+        $\frac{1}{T} = \frac{1}{[[o.T1]]} + \frac{1}{[[o.T2]]}$.
+    solution: |-
+      **1. Raten addieren:** $\frac{1}{T} = \frac{1}{[[o.T1]]} + \frac{1}{[[o.T2]]}$.
+
+      **2. Auflösen:** $T = \frac{[[o.T1]] \cdot [[o.T2]]}{[[o.T1]] + [[o.T2]]} = [[o.Tv]]$ h.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Zeiten mitteln oder addieren – beide Abflüsse zusammen müssen schneller sein als jeder einzeln.
+  b1:
+    hints:
+      - |-
+        Volumen = Zuflussgeschwindigkeit · Zeit.
+      - |-
+        $z \cdot d(z) = [[o.V]]$.
+      - |-
+        Nach $d(z)$ auflösen.
+    solution: |-
+      **Modell:** $z \cdot d(z) = [[o.V]]$ ⇒ $d(z) = \frac{[[o.V]]}{z}$ (indirekt proportional).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $d(z) = [[o.V]] \cdot z$ – doppelte Zuflussgeschwindigkeit muss die Zeit halbieren.
+  b2:
+    hints:
+      - |-
+        Fülldauer: $d([[o.z]]) = \frac{[[o.V]]}{[[o.z]]} = [[o.Tf]]$ h.
+      - |-
+        Die letzten [[o.L]] h: von $t = [[o.Ta]]$ bis $t = [[o.Tf]]$.
+      - |-
+        Stammfunktion von $\frac{[[o.c]]}{\sqrt t}$ ist $2 \cdot [[o.c]] \sqrt t$.
+    solution: |-
+      **1. Fülldauer:** $\frac{[[o.V]]}{[[o.z]]} = [[o.Tf]]$ h.
+
+      **2. Höhenzunahme:** $\int_{[[o.Ta]]}^{[[o.Tf]]} \frac{[[o.c]]}{\sqrt t}\,\mathrm{d}t = 2 \cdot [[o.c]] \cdot \left(\sqrt{[[o.Tf]]} - \sqrt{[[o.Ta]]}\right) \approx [[o.Hv]]$ m.
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.c))]] / sqrt(t), [[dot(val(o.Ta))]], [[dot(val(o.Tf))]])`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Von $0$ bis $[[o.L]]$ integrieren (die ersten statt der letzten Stunden).
