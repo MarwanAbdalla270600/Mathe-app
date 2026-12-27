@@ -1,0 +1,28 @@
+id: am-ahs1-wurzelfunktion-parameter-aus-zwei-punkten
+subtasks:
+  a1:
+    hints:
+      - |-
+        $x^{\frac{1}{2}} = \sqrt{x}$. Setzen Sie beide Punkte in $f(x) = a \cdot \sqrt{x} + b$ ein.
+      - |-
+        Sie erhalten $[[o.y1]] = a \cdot \sqrt{[[o.x1]]} + b$ und $[[o.y2]] = a \cdot \sqrt{[[o.x2]]} + b$. Die Wurzeln lassen sich genau berechnen.
+      - |-
+        Subtrahieren Sie die beiden Gleichungen – dabei fällt $b$ weg und Sie erhalten $a$.
+    solution: |-
+      **1. Punkte einsetzen:**
+
+      $$\text{I: } [[o.y1]] = a \cdot \sqrt{[[o.x1]]} + b = [[sqrt(o.x1)]] \cdot a + b$$
+
+      $$\text{II: } [[o.y2]] = a \cdot \sqrt{[[o.x2]]} + b = [[sqrt(o.x2)]] \cdot a + b$$
+
+      **2. Parameter $a$:** II − I:
+
+      $$[[num(val(o.y2) - val(o.y1), 4)]] = [[sqrt(o.x2) - sqrt(o.x1)]] \cdot a \quad\Rightarrow\quad a = [[num((val(o.y2) - val(o.y1))/(sqrt(o.x2) - sqrt(o.x1)), 4)]]$$
+
+      **3. Parameter $b$:** In I einsetzen:
+
+      $$b = [[o.y1]] - [[sqrt(o.x1)]] \cdot a = [[num(val(o.y1) - sqrt(o.x1)*(val(o.y2) - val(o.y1))/(sqrt(o.x2) - sqrt(o.x1)), 4)]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typischer Fehler: $x^{\frac{1}{2}}$ als $\frac{x}{2}$ lesen.

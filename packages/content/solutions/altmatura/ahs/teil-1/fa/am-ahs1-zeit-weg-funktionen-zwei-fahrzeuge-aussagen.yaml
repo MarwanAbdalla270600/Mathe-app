@@ -1,0 +1,28 @@
+id: am-ahs1-zeit-weg-funktionen-zwei-fahrzeuge-aussagen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lesen Sie aus den Funktionstermen ab: Wann startet jedes Fahrzeug, wie schnell fährt es, wann kommt es an?
+      - |-
+        Die Steigung ist die Geschwindigkeit: Auto $[[o.vA]]$ km/h, Motorrad $[[o.vM]]$ km/h. Das Motorrad startet bei $t = [[o.d]]$, also $[[o.d]]$ h nach dem Auto.
+      - |-
+        Reine Fahrzeit: Auto $[[o.TA]]$ h, Motorrad $[[o.TM]] - [[o.d]]$ h. Gesamtzeit (ab Abfahrt des Autos): Auto $[[o.TA]]$ h, Motorrad $[[o.TM]]$ h.
+    solution: |-
+      **1. Startzeitpunkte:** $s_A$ beginnt bei $t = 0$, $s_M$ bei $t = [[o.d]]$ (dort ist $s_M = 0$). Das Motorrad startet also $[[o.d]]$ Stunden nach dem Auto.
+
+      **2. Geschwindigkeiten:** Steigungen: $v_A = [[o.vA]]$ km/h, $v_M = [[o.vM]]$ km/h.
+
+      **3. Fahrzeiten** für $[[o.D]]$ km:
+
+      - Auto: $\frac{[[o.D]]}{[[o.vA]]} = [[num(o.D/o.vA, 2)]]$ h, Ankunft bei $t = [[o.TA]]$.
+      - Motorrad: $\frac{[[o.D]]}{[[o.vM]]} = [[num(o.D/o.vM, 2)]]$ h reine Fahrzeit, Ankunft bei $t = [[o.TM]]$.
+
+      Die reine Fahrzeit des Motorrads ist um $[[num(o.D/o.vA - o.D/o.vM, 2)]]$ h kürzer.
+
+      **4. Aussagen prüfen:** Mit diesen Werten jede Aussage vergleichen (Start, Geschwindigkeit, reine Fahrzeit vs. Gesamtfahrzeit).
+
+      **Ergebnis:**
+
+      - [[o.a1R1]]
+      - [[o.a1R2]]

@@ -1,0 +1,24 @@
+id: am-ahs1-wirkstoffabbau-exponentiell-restanteil-nach-stunden
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wenn nach einer Stunde $[[o.p]]\,\%$ abgebaut sind – wie viel Prozent sind dann noch vorhanden?
+      - |-
+        Es bleiben $100\,\% - [[o.p]]\,\% = [[100 - o.p]]\,\%$, also der Faktor $[[o.q]]$ pro Stunde. Bei exponentieller Abnahme gilt das in **jeder** Stunde für die jeweils vorhandene Menge.
+      - |-
+        Nach $[[o.n]]$ Stunden: $[[o.q]]^{[[o.n]]}$.
+    solution: |-
+      **1. Faktor pro Stunde:** Abbau von $[[o.p]]\,\%$ ⇒ es bleiben $[[100 - o.p]]\,\%$, Faktor $[[o.q]]$.
+
+      **2. Exponentielles Modell:** $M(t) = M_0 \cdot [[o.q]]^t$.
+
+      **3. Restanteil nach $[[o.n]]$ Stunden:**
+
+      $$\frac{M([[o.n]])}{M_0} = [[o.q]]^{[[o.n]]} \approx [[o.r]]$$
+
+      Das sind etwa $[[num(val(o.r)*100, 2)]]\,\%$ der Anfangsmenge.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: linear rechnen ($[[o.n]] \cdot [[o.p]]\,\%$ abziehen), den abgebauten statt des verbliebenen Anteils angeben, oder $[[o.q]]$ nur quadrieren.
