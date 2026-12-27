@@ -1,0 +1,24 @@
+id: srdp-bhs-a-hotelzimmer-renoviert-pfadregeln
+subtasks:
+  a:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm: erste Stufe „Familienzimmer / übriges Zimmer“, zweite Stufe „renoviert / nicht renoviert“.
+      - |-
+        Erste Stufe: $P(\text{Familienzimmer}) = [[num(o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3))), 4)]]$. Zweite Stufe: renoviert mit $[[num(o.pt == "vier Fünftel" ? 0.8 : (o.pt == "drei Viertel" ? 0.75 : (o.pt == "zwei Drittel" ? 2 / 3 : 0.5)), 4)]]$ bzw. $[[num(o.pN / 100, 2)]]$.
+      - |-
+        Multiplizieren Sie entlang der beiden Pfade, die bei „renoviert“ enden, und addieren Sie die Ergebnisse.
+    solution: |-
+      **1. Baumdiagramm:**
+      - Familienzimmer: $[[num(o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3))), 4)]]$, davon renoviert $[[num(o.pt == "vier Fünftel" ? 0.8 : (o.pt == "drei Viertel" ? 0.75 : (o.pt == "zwei Drittel" ? 2 / 3 : 0.5)), 4)]]$
+      - übrige Zimmer: $[[num(1 - (o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3)))), 4)]]$, davon renoviert $[[num(o.pN / 100, 2)]]$
+
+      **2. Pfadregeln:**
+      $$P(\text{renoviert}) = [[num(o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3))), 4)]] \cdot [[num(o.pt == "vier Fünftel" ? 0.8 : (o.pt == "drei Viertel" ? 0.75 : (o.pt == "zwei Drittel" ? 2 / 3 : 0.5)), 4)]] + [[num(1 - (o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3)))), 4)]] \cdot [[num(o.pN / 100, 2)]] \approx [[num(100 * ((o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3)))) * (o.pt == "vier Fünftel" ? 0.8 : (o.pt == "drei Viertel" ? 0.75 : (o.pt == "zwei Drittel" ? 2 / 3 : 0.5))) + (1 - (o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3))))) * o.pN / 100), 2)]]\,\%$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur einen der beiden Pfade berücksichtigen.
+      - Die Prozentsätze der zweiten Stufe addieren, ohne sie mit den Anteilen der ersten Stufe zu gewichten.
+      - Für die übrigen Zimmer $[[num(o.rt == "Zwei Fünftel" ? 0.4 : (o.rt == "Ein Fünftel" ? 0.2 : (o.rt == "Ein Drittel" ? 1 / 3 : (o.rt == "Ein Viertel" ? 0.25 : 0.3))), 4)]]$ statt der Gegenwahrscheinlichkeit verwenden.

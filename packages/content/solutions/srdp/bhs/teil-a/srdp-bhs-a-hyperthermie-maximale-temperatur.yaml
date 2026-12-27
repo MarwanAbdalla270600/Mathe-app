@@ -1,0 +1,28 @@
+id: srdp-bhs-a-hyperthermie-maximale-temperatur
+subtasks:
+  a:
+    hints:
+      - |-
+        Die höchste Temperatur liegt an einem Hochpunkt (oder am Rand des Intervalls). Welche Bedingung gilt im Hochpunkt?
+      - |-
+        $f'(t) = -[[num(3 * val(o.a), 2)]] t^2 + [[num(2 * val(o.b), 2)]] t + [[o.c]] = 0$ lösen. Nur die positive Lösung im Intervall $[0;\ 5]$ ist relevant.
+      - |-
+        Mit der Lösungsformel erhalten Sie $t \approx [[num((2 * val(o.b) + sqrt(4 * val(o.b) ^ 2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]]$. Setzen Sie diesen Wert in $f$ ein.
+    solution: |-
+      **1. Ableitung:**
+      $$f'(t) = -[[num(3 * val(o.a), 2)]] t^2 + [[num(2 * val(o.b), 2)]] t + [[o.c]]$$
+
+      **2. Nullstellen von $f'$:**
+      $$t = \frac{-[[num(2 * val(o.b), 2)]] \pm \sqrt{[[num(2 * val(o.b), 2)]]^2 + 4 \cdot [[num(3 * val(o.a), 2)]] \cdot [[o.c]]}}{-2 \cdot [[num(3 * val(o.a), 2)]]}$$
+      Die positive Lösung ist $t \approx [[num((2 * val(o.b) + sqrt(4 * val(o.b) ^ 2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]]$ h (die andere ist negativ). Dort wechselt $f'$ von $+$ nach $-$, es ist ein Hochpunkt.
+
+      **3. Maximale Temperatur:**
+      $$f([[num((2 * val(o.b) + sqrt(4 * val(o.b) ^ 2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)), 2)]]) \approx [[num(-val(o.a) * ((2 * val(o.b) + sqrt(4 * val(o.b) ^ 2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a))) ^ 3 + val(o.b) * ((2 * val(o.b) + sqrt(4 * val(o.b) ^ 2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a))) ^ 2 + val(o.c) * (2 * val(o.b) + sqrt(4 * val(o.b) ^ 2 + 12 * val(o.a) * val(o.c))) / (6 * val(o.a)) + val(o.d), 2)]] \text{ °C}$$
+
+      **Mit GeoGebra:** `f(t) = Funktion(-[[dot(val(o.a))]] t^3 + [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t + [[dot(val(o.d))]], 0, 5)` eingeben und `Extremum(f, 0, 5)` ausführen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die negative Lösung von $f'(t) = 0$ verwenden (liegt außerhalb des Definitionsbereichs).
+      - Die Stelle $t$ statt des Funktionswerts als maximale Temperatur angeben.

@@ -1,0 +1,43 @@
+id: srdp-bhs-a-infusion
+subtasks:
+  d1:
+    hints:
+      - |-
+        Die erste Stufe des Baumdiagramms unterscheidet „mit Wirkstoff / ohne Wirkstoff“, die zweite „Besserung / keine Besserung“.
+      - |-
+        Äste von einem Knoten ergänzen sich auf $1$. Die Prozentangaben zur Besserung beziehen sich jeweils auf die Gruppe (mit bzw. ohne Wirkstoff).
+      - |-
+        Kästchen 1: $1 - [[num(a, 2)]]$; Kästchen 2: $1 - [[num(b, 2)]]$; Kästchen 3: Besserung ohne Wirkstoff.
+    solution: |-
+      **1. Erste Stufe:** mit Wirkstoff $[[num(a, 2)]]$, ohne Wirkstoff $1 - [[num(a, 2)]] = [[num(1 - a, 2)]]$ (Kästchen 1).
+
+      **2. Zweite Stufe, mit Wirkstoff:** Besserung $[[num(b, 2)]]$, keine Besserung $1 - [[num(b, 2)]] = [[num(1 - b, 2)]]$ (Kästchen 2).
+
+      **3. Zweite Stufe, ohne Wirkstoff:** Besserung $[[num(c, 2)]]$ (Kästchen 3), keine Besserung $[[num(1 - c, 2)]]$.
+
+      **Ergebnis:** (1) $[[num(1 - a, 2)]]$, (2) $[[num(1 - b, 2)]]$, (3) $[[num(c, 2)]]$
+
+      **Typische Fehler:**
+      - Die Prozentsätze auf alle Personen statt auf die jeweilige Gruppe beziehen.
+      - Die Werte der beiden Teilbäume vertauschen.
+  d2:
+    hints:
+      - |-
+        Jeder Summand ist das Produkt entlang eines Pfades. Welche Pfade sind das?
+      - |-
+        $[[num(a, 2)]] \cdot [[num(b, 2)]]$: mit Wirkstoff und Besserung. $[[num(1 - a, 2)]] \cdot [[num(c, 2)]]$: ohne Wirkstoff und Besserung.
+      - |-
+        Die Summe zweier Pfade mit demselben Endergebnis („Besserung“) ist nach der zweiten Pfadregel die Gesamtwahrscheinlichkeit dieses Ergebnisses.
+    solution: |-
+      **1. Pfade erkennen:**
+      - $[[num(a, 2)]] \cdot [[num(b, 2)]]$: Wirkstoff **und** Besserung
+      - $[[num(1 - a, 2)]] \cdot [[num(c, 2)]]$: kein Wirkstoff **und** Besserung
+
+      **2. Summe:** Beide Pfade enden bei „Besserung“. Ihre Summe ist also die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person eine Besserung verspürte – egal ob mit oder ohne Wirkstoff:
+      $$P(A) \approx [[num(a * b + (1 - a) * c, 4)]]$$
+
+      **Ergebnis:** Eine zufällig ausgewählte Person der Studie verspürte eine Besserung.
+
+      **Typische Fehler:**
+      - Nur den ersten Pfad sehen („Wirkstoff und Besserung“).
+      - Die Summe mit einer bedingten Wahrscheinlichkeit verwechseln („…, die eine Besserung verspürte, bekam den Wirkstoff“ – dafür müsste man dividieren).

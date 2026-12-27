@@ -1,0 +1,44 @@
+id: srdp-bhs-a-im-kino
+subtasks:
+  b1:
+    hints:
+      - |-
+        Von jedem Knoten im Baumdiagramm gehen Äste aus, deren Wahrscheinlichkeiten zusammen $1$ ergeben.
+      - |-
+        Kästchen 1 ergänzt $p$ auf $1$. Die Kästchen 2 und 3 ergänzen jeweils den anderen Ast desselben Knotens auf $1$.
+      - |-
+        $1 - p$, $1 - [[num(a, 2)]]$ und $1 - [[num(b, 2)]]$
+    solution: |-
+      **Regel:** Die Äste, die von einem Knoten ausgehen, ergänzen sich auf $1$.
+
+      - Kästchen 1: Gegenast zu $p$, also $1 - p$
+      - Kästchen 2: $1 - [[num(a, 2)]] = [[num(1 - a, 2)]]$
+      - Kästchen 3: $1 - [[num(b, 2)]] = [[num(1 - b, 2)]]$
+
+      **Ergebnis:** (1) $1 - p$, (2) $[[num(1 - a, 2)]]$, (3) $[[num(1 - b, 2)]]$
+
+      **Typische Fehler:**
+      - $p - 1$ statt $1 - p$ (das wäre negativ).
+      - Die Gegenwahrscheinlichkeit des falschen Astes nehmen (Werte der beiden Teilbäume verwechseln).
+  b2:
+    hints:
+      - |-
+        „Getränk und Popcorn“ entspricht einem einzigen Pfad im Baumdiagramm. Wie berechnet man die Wahrscheinlichkeit eines Pfades?
+      - |-
+        Erste Pfadregel: entlang des Pfades multiplizieren: $p \cdot [[num(a, 2)]] = [[num(j, 4)]]$.
+      - |-
+        Nach $p$ umformen: $p = \frac{[[num(j, 4)]]}{[[num(a, 2)]]}$.
+    solution: |-
+      **1. Pfad:** „Getränk“ (Wahrscheinlichkeit $p$) und danach „Popcorn“ (Wahrscheinlichkeit $[[num(a, 2)]]$).
+
+      **2. Gleichung:**
+      $$p \cdot [[num(a, 2)]] = [[num(j, 4)]]$$
+
+      **3. Umformen:**
+      $$p = \frac{[[num(j, 4)]]}{[[num(a, 2)]]} = [[num(p, 4)]]$$
+
+      **Ergebnis:** $p = [[num(p, 4)]]$
+
+      **Typische Fehler:**
+      - Mit $[[num(a, 2)]]$ multiplizieren statt dividieren.
+      - $[[num(100 * j, 2)]]\,\%$ direkt als $p$ übernehmen.

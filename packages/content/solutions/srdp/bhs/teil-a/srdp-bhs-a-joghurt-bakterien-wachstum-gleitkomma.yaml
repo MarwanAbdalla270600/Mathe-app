@@ -1,0 +1,27 @@
+id: srdp-bhs-a-joghurt-bakterien-wachstum-gleitkomma
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Faktor $[[o.b]]$ gibt an, womit die Masse pro Minute multipliziert wird. Wie liest man daraus den Prozentsatz ab?
+      - |-
+        Prozentuelles Wachstum: $([[o.b]] - 1) \cdot 100\,\%$. Für die Masse: $N([[o.T]])$ in µg berechnen und mit $10^{-6}$ in g umrechnen.
+      - |-
+        $N([[o.T]]) = [[o.a]] \cdot [[o.b]]^{[[o.T]]} \approx [[num(o.a * val(o.b) ^ o.T, 2)]]$ µg. Schreiben Sie das in Gramm als $z \cdot 10^k$ mit $1 \le z < 10$.
+    solution: |-
+      **1. Prozentuelles Wachstum:** $[[o.b]] = 1 + [[num(val(o.b) - 1, 5)]]$, also wächst die Masse pro Minute um $[[num((val(o.b) - 1) * 100, 3)]]\,\%$.
+
+      **2. Masse nach $[[o.T]]$ Minuten:**
+      $$N([[o.T]]) = [[o.a]] \cdot [[o.b]]^{[[o.T]]} \approx [[num(o.a * val(o.b) ^ o.T, 2)]] \ \mu\text{g}$$
+
+      **3. Umrechnen in Gramm:** $1\ \mu\text{g} = 10^{-6}$ g, also
+      $$[[num(o.a * val(o.b) ^ o.T, 2)]] \ \mu\text{g} = [[num(o.a * val(o.b) ^ o.T, 2)]] \cdot 10^{-6} \text{ g}$$
+      In Gleitkommadarstellung (Mantisse zwischen $1$ und $10$) ergibt das [[o.g2a]].
+
+      **Mit GeoGebra:** `[[o.a]] * [[dot(val(o.b))]]^[[o.T]] * 10^(-6)` berechnen und das Ergebnis in Gleitkommadarstellung umschreiben.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Faktor $[[o.b]]$ direkt als $[[num(val(o.b) * 100, 3)]]\,\%$ angeben.
+      - Mit $10^{-3}$ (Milligramm) statt $10^{-6}$ umrechnen.
