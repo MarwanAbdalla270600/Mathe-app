@@ -1,0 +1,18 @@
+id: srdp-bhs-a-bienenhaltung-imker-modell
+subtasks:
+  a:
+    hints:
+      - |-
+        $f(0) = d = [[o.A]]$.
+      - |-
+        2019 ⇒ $t = 4$: $16c + [[o.A]] = [[o.B]]$.
+      - |-
+        2017 ⇒ $t = 2$: $f(2) = 4c + d$ mit dem Tabellenwert $[[o.M]]$ vergleichen.
+    solution: |-
+      **1. Parameter:** $d = [[o.A]]$, $c = \frac{[[o.B]] - [[o.A]]}{16} = [[num((o.B - o.A) / 16, 2)]]$.
+
+      **2. Modellwert 2017:** $f(2) = 4 \cdot [[num((o.B - o.A) / 16, 2)]] + [[o.A]] = [[num((o.B - o.A) / 4 + o.A, 0)]]$; Differenz zum Tabellenwert: $[[o.M]] - [[num((o.B - o.A) / 4 + o.A, 0)]] = [[num(o.M - (o.B - o.A) / 4 - o.A, 0)]]$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Jahreszahlen statt $t$ einsetzen oder $t = 4$ mit $4$ statt $16$ (also $t$ statt $t^2$) verwenden.

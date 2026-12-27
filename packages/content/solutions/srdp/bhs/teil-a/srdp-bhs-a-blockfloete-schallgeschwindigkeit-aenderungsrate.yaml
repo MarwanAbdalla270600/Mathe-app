@@ -1,0 +1,20 @@
+id: srdp-bhs-a-blockfloete-schallgeschwindigkeit-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Änderungsrate: $\frac{c([[o.T2]]) - c([[o.T1]])}{[[o.T2]] - [[o.T1]]}$.
+      - |-
+        Einheit: m/s pro °C.
+      - |-
+        Tangentensteigung = Ableitung an der Stelle.
+    solution: |-
+      **1. Mittlere Änderungsrate:** $c([[o.T1]]) \approx [[num(331.5 * sqrt(1 + o.T1 / 273.15), 2)]]$, $c([[o.T2]]) \approx [[num(331.5 * sqrt(1 + o.T2 / 273.15), 2)]]$ ⇒ $\frac{[[num(331.5 * sqrt(1 + o.T2 / 273.15) - 331.5 * sqrt(1 + o.T1 / 273.15), 2)]]}{[[o.T2 - o.T1]]} \approx [[num((331.5 * sqrt(1 + o.T2 / 273.15) - 331.5 * sqrt(1 + o.T1 / 273.15)) / (o.T2 - o.T1), 3)]]$ m/s pro °C.
+
+      **2. Tangente:** Die Steigung der Tangente bei $T = [[o.T0]]$ ist $c'([[o.T0]])$.
+
+      **Mit GeoGebra:** `c(T) = 331.5 sqrt(1 + T / 273.15)`, `(c([[o.T2]]) - c([[o.T1]])) / [[o.T2 - o.T1]]` und `c'([[o.T0]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Nur die Differenz $c([[o.T2]]) - c([[o.T1]])$ angeben oder durch $c([[o.T1]])$ dividieren (relative Änderung).

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-blobbing-tiefenwinkel-flugbahn
+subtasks:
+  a:
+    hints:
+      - |-
+        Tiefenwinkel: $\tan(\alpha) = \frac{[[o.Jy]] - [[o.By]]}{[[o.Bx]] - [[o.Jx]]}$.
+      - |-
+        Scheitel $([[o.xm]] \mid H)$ mit $H = [[num(o.pc / 100, 2)]] \cdot [[o.Jy]]$; Scheitelform $h(x) = a (x - [[o.xm]])^2 + H$.
+      - |-
+        $a$ aus $h([[o.Bx]]) = [[o.By]]$, dann $h(x) = 0$ lösen (größere Lösung).
+    solution: |-
+      **1. Tiefenwinkel:** $\alpha = \arctan\left(\frac{[[num(val(o.Jy) - val(o.By), 2)]]}{[[num(val(o.Bx) - val(o.Jx), 2)]]}\right) \approx [[num(atand((val(o.Jy) - val(o.By)) / (val(o.Bx) - val(o.Jx))), 1)]]°$.
+
+      **2. Scheitel:** $H = [[num(o.pc / 100 * val(o.Jy), 3)]]$ m; $a = \frac{[[o.By]] - H}{([[o.Bx]] - [[o.xm]])^2} \approx [[num((val(o.By) - o.pc / 100 * val(o.Jy)) / (val(o.Bx) - val(o.xm))^2, 4)]]$.
+
+      **3. Aufprall:** $h(x) = 0$ ⇒ $x = [[o.xm]] + \sqrt{-\frac{H}{a}} \approx [[num(val(o.xm) + sqrt(-(o.pc / 100 * val(o.Jy)) / ((val(o.By) - o.pc / 100 * val(o.Jy)) / (val(o.Bx) - val(o.xm))^2)), 2)]]$ m.
+
+      **Mit GeoGebra:** `h(x) = a (x - [[dot(val(o.xm))]])^2 + [[dot(o.pc / 100 * val(o.Jy))]]` mit `Löse(h([[dot(val(o.Bx))]]) = [[dot(val(o.By))]], a)`, dann `Nullstelle(h)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Beim Tiefenwinkel Gegen- und Ankathete vertauschen oder den Scheitel bei $x = 0$ annehmen.

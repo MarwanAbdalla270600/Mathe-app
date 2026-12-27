@@ -1,0 +1,20 @@
+id: srdp-bhs-a-bienenvoelker-abnahme-halbierung
+subtasks:
+  a:
+    hints:
+      - |-
+        Abnahme um $[[o.p]]\,\%$ pro Jahr ⇒ Faktor $q = [[num(1 - o.p / 100, 2)]]$.
+      - |-
+        $g(t) = [[o.B0]] \cdot [[num(1 - o.p / 100, 2)]]^t$.
+      - |-
+        Halbierung: $q^T = 0{,}5$ ⇒ $T = \frac{\ln 0{,}5}{\ln q}$.
+    solution: |-
+      **1. Funktion:** $g(t) = [[o.B0]] \cdot [[num(1 - o.p / 100, 2)]]^t$.
+
+      **2. Halbierungszeit:** $T = \frac{\ln 0{,}5}{\ln [[num(1 - o.p / 100, 2)]]} \approx [[num(ln(0.5) / ln(1 - o.p / 100), 2)]]$ Jahre.
+
+      **Mit GeoGebra:** `Löse([[dot(1 - o.p / 100)]]^T = 0.5, T)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Faktor $1 + [[num(o.p / 100, 2)]]$ (Zunahme) oder linear rechnen.

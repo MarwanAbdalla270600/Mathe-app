@@ -1,0 +1,18 @@
+id: srdp-bhs-a-bildfahrplan-abfahrtszeit-gleiche-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        In Burghausen ist die Entfernung von Altheim $[[o.L]]$ km.
+      - |-
+        $-[[o.vv]] t + [[o.c]] = [[o.L]]$ nach $t$ lösen.
+      - |-
+        Geschwindigkeit = Betrag der Steigung im Bildfahrplan.
+    solution: |-
+      **1. Abfahrt:** $t = \frac{[[o.c]] - [[o.L]]}{[[o.vv]]} = [[num((val(o.c) - o.L) / o.vv, 2)]]$ h nach Mitternacht (Nachkommastellen in Minuten umrechnen: $\cdot 60$).
+
+      **2. Gleiche Geschwindigkeit:** Die Steigung der Strecke ist die Geschwindigkeit – gleiche Geschwindigkeit bedeutet parallele Graphen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $s(t) = 0$ lösen (das ist die Ankunft in Altheim) oder Dezimalstunden direkt als Minuten lesen.
