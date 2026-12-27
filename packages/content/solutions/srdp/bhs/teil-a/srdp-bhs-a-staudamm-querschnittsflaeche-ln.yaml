@@ -1,0 +1,25 @@
+id: srdp-bhs-a-staudamm-querschnittsflaeche-ln
+subtasks:
+  a:
+    hints:
+      - |-
+        Zerlegen Sie den Querschnitt in zwei Teile: links ein Rechteck, rechts die Fläche unter der Böschung.
+      - |-
+        Rechteck: $[[o.x1]] \cdot [[o.H]]$. Böschung: $\int_{[[o.x1]]}^{[[o.x2]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Stammfunktion von $\ln(x)$: $x \ln(x) - x$. Oder das Integral mit Technologie berechnen.
+    solution: |-
+      **1. Rechteck** (Dammkrone): $A_1 = [[o.x1]] \cdot [[o.H]] = [[o.x1 * o.H]]$ m²
+
+      **2. Fläche unter der Böschung:**
+      $$A_2 = \int_{[[o.x1]]}^{[[o.x2]]} \left([[o.al]] - [[o.be]] \ln(x)\right) \mathrm{d}x = \Big\lbrack [[o.al]] x - [[o.be]] (x \ln x - x)\Big\rbrack_{[[o.x1]]}^{[[o.x2]]} \approx [[num(val(o.al) * (o.x2 - o.x1) - val(o.be) * ((o.x2 * ln(o.x2) - o.x2) - (o.x1 * ln(o.x1) - o.x1)), 1)]] \text{ m}^2$$
+
+      **3. Gesamt:** $A = A_1 + A_2 \approx [[num(o.x1 * o.H + val(o.al) * (o.x2 - o.x1) - val(o.be) * ((o.x2 * ln(o.x2) - o.x2) - (o.x1 * ln(o.x1) - o.x1)), 0)]]$ m²
+
+      **Mit GeoGebra:** `[[o.x1]] * [[o.H]] + Integral([[dot(val(o.al))]] - [[dot(val(o.be))]] ln(x), [[o.x1]], [[o.x2]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur das Integral angeben und das Rechteck vergessen.
+      - Von $0$ bis $[[o.x2]]$ integrieren – bei $x = 0$ ist $\ln(x)$ nicht definiert.

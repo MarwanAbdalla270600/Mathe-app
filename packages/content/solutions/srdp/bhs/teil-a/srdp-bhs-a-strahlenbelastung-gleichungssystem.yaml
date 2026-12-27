@@ -1,0 +1,26 @@
+id: srdp-bhs-a-strahlenbelastung-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Messwert ist ein Punkt $(t \mid f(t))$ des Graphen und liefert eine Gleichung.
+      - |-
+        Punkte: $(0 \mid [[o.y0]])$, $([[o.h]] \mid [[o.y1]])$, $([[o.h2]] \mid [[o.y2]])$. In $f(t) = a t^2 + b t + c$ einsetzen.
+      - |-
+        $f(0) = c$; $f([[o.h]]) = [[o.h * o.h]] a + [[o.h]] b + c$; $f([[o.h2]]) = [[o.h2 * o.h2]] a + [[o.h2]] b + c$. Achten Sie auf das Quadrat bei $a$.
+    solution: |-
+      **1. Gleichungssystem aus den drei Messwerten:**
+      $$f(0) = [[o.y0]]: \quad c = [[o.y0]]$$
+      $$f([[o.h]]) = [[o.y1]]: \quad [[o.h * o.h]] a + [[o.h]] b + c = [[o.y1]]$$
+      $$f([[o.h2]]) = [[o.y2]]: \quad [[o.h2 * o.h2]] a + [[o.h2]] b + c = [[o.y2]]$$
+
+      **2. Abgleich mit den Antworten:** Zwei der angebotenen Gleichungen stimmen mit diesem System überein; die anderen haben einen falschen Koeffizienten bei $a$ (z. B. $t$ statt $t^2$), lassen $c$ weg oder setzen $t = 1$ statt $t = 0$ ein.
+
+      **Mit GeoGebra:** Zur Kontrolle `Polynom({(0, [[dot(val(o.y0))]]), ([[o.h]], [[o.y1]]), ([[o.h2]], [[o.y2]])})`
+
+      **Ergebnis:** Richtig sind [[o.R1]] und [[o.R2]].
+
+      **Typische Fehler:**
+      - Bei $a$ den Wert $t$ statt $t^2$ einsetzen.
+      - Für „0 Uhr" $t = 1$ verwenden.
+      - Das $c$ in einer Gleichung vergessen.

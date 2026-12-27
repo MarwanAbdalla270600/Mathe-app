@@ -1,0 +1,26 @@
+id: srdp-bhs-a-stau-maximale-geschwindigkeit-schnittpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben ist der **Weg**. Wie erhält man daraus die Geschwindigkeit – und wo ist sie maximal?
+      - |-
+        $v_A(t) = s_A'(t) = -3 \cdot [[o.a3]] \cdot t^2 + 2 \cdot [[o.a2]] \cdot t$. Maximum dort, wo $v_A'(t) = s_A''(t) = 0$.
+      - |-
+        Ein Schnittpunkt zweier Geschwindigkeitsgraphen bedeutet gleiche Geschwindigkeit, nicht gleichen Ort. Zunehmende Geschwindigkeit ↔ Weg-Zeit-Graph positiv gekrümmt.
+    solution: |-
+      **1. Maximale Geschwindigkeit von $A$:**
+      $$v_A(t) = -[[num(3 * val(o.a3), 2)]] t^2 + [[num(2 * val(o.a2), 2)]] t, \qquad v_A'(t) = -[[num(6 * val(o.a3), 2)]] t + [[num(2 * val(o.a2), 2)]] = 0 \Rightarrow t \approx [[num(val(o.a2) / (3 * val(o.a3)), 2)]] \text{ s}$$
+      $$v_A\left([[num(val(o.a2) / (3 * val(o.a3)), 2)]]\right) = \frac{[[o.a2]]^2}{3 \cdot [[o.a3]]} \approx [[num(val(o.a2)^2 / (3 * val(o.a3)), 2)]] \text{ m/s}$$
+
+      **2. Schnittpunkt der $v$-Graphen:** Zur Zeit $t_1$ haben beide Autos dieselbe **Geschwindigkeit**; über die zurückgelegten Wege (oder ob sie nebeneinander sind) sagt das nichts aus.
+
+      **3. Krümmung des Weg-Zeit-Graphen:** $s'' = v'$. Solange $v$ zunimmt, ist $s'' > 0$ (positiv gekrümmt); nimmt $v$ ab, ist $s$ negativ gekrümmt.
+
+      **Mit GeoGebra:** `s(t) = -[[dot(val(o.a3))]] t^3 + [[dot(val(o.a2))]] t^2`, dann `Extremum(s')`.
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die die maximale Geschwindigkeit, die Bedeutung des Schnittpunkts bzw. die Krümmung korrekt beschreiben.
+
+      **Typische Fehler:**
+      - Das Maximum von $s_A$ (größter Weg) statt von $v_A$ suchen.
+      - Aus dem Schnittpunkt der $v$-Graphen schließen, dass die Autos gleich weit gefahren sind.

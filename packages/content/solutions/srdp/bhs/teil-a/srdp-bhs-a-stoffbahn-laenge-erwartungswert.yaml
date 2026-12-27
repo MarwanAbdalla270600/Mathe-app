@@ -1,0 +1,25 @@
+id: srdp-bhs-a-stoffbahn-laenge-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Nur $[[o.qp]]\,\%$ sind mindestens $[[o.L]]$ cm lang – liegt $\mu_2$ also über oder unter $[[o.L]]$?
+      - |-
+        $P(X \le [[o.L]]) = [[num(1 - val(o.qp) / 100, 2)]]$; das zugehörige $z$-Quantil ist $[[o.z]]$.
+      - |-
+        $\frac{[[o.L]] - \mu_2}{[[o.s]]} = [[o.z]]$ nach $\mu_2$ umformen.
+    solution: |-
+      **1. Bedingung:** $P(X \ge [[o.L]]) = [[num(val(o.qp) / 100, 2)]]$, also $P(X \le [[o.L]]) = [[num(1 - val(o.qp) / 100, 2)]]$
+
+      **2. Quantil:** $\Phi(z) = [[num(1 - val(o.qp) / 100, 2)]] \Rightarrow z \approx [[o.z]]$
+
+      **3. Erwartungswert:**
+      $$\frac{[[o.L]] - \mu_2}{[[o.s]]} = [[o.z]] \ \Rightarrow\ \mu_2 = [[o.L]] - [[o.z]] \cdot [[o.s]] \approx [[num(val(o.L) - val(o.z) * val(o.s), 3)]] \text{ cm}$$
+
+      **Mit GeoGebra:** `[[dot(val(o.L))]] - InversNormal(0, [[dot(val(o.s))]], [[dot(1 - val(o.qp) / 100)]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $z$ zu $[[num(val(o.qp) / 100, 2)]]$ statt zu $[[num(1 - val(o.qp) / 100, 2)]]$ bestimmen – dann liegt $\mu_2$ auf der falschen Seite.
+      - $\mu_2 = [[o.L]] + z \cdot \sigma_2$ rechnen.
