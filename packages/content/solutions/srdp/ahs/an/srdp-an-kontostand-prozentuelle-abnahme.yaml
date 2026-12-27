@@ -1,0 +1,19 @@
+id: srdp-an-kontostand-prozentuelle-abnahme
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesucht ist eine relative Änderung. Worauf wird sie bezogen?
+      - |-
+        Bezugswert ist der Kontostand **vor** der Bezahlung: € [[eur(k)]].
+      - |-
+        Rechnen Sie $\frac{\text{Rechnungsbetrag}}{\text{alter Kontostand}}$ und wandeln Sie in Prozent um.
+    solution: |-
+      **1. Ansatz:** Die Abnahme ist der Rechnungsbetrag € [[eur(r)]], der Bezugswert der alte Kontostand € [[eur(k)]].
+
+      **2. Relative Änderung:**
+      $$\frac{[[num(r, 2)]]}{[[num(k, 2)]]} = [[num(pr / 100, 3)]] = [[num(pr, 2)]]\,\%$$
+
+      **Ergebnis:** um $[[num(pr, 2)]]\,\%$
+
+      **Typische Fehler:** Durch den neuen Kontostand dividieren; den Dezimalwert $[[num(pr / 100, 3)]]$ direkt als Prozentzahl lesen; den verbleibenden Anteil $[[num(100 - pr, 2)]]\,\%$ angeben.

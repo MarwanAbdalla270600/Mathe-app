@@ -1,0 +1,22 @@
+id: srdp-an-mittlere-geschwindigkeit-graph
+subtasks:
+  a:
+    hints:
+      - |-
+        Die mittlere Geschwindigkeit ist der Differenzenquotient der Zeit-Weg-Funktion.
+      - |-
+        Für $s(t) = c t^2$ gilt: $\frac{s(v) - s(u)}{v - u} = \frac{c(v^2 - u^2)}{v - u} = c \cdot (u + v)$.
+      - |-
+        Setzen Sie $c \cdot (0 + [[T]]) = c \cdot ([[num(a)]] + t_1)$ und lösen Sie nach $t_1$.
+    solution: |-
+      **1. Mittlere Geschwindigkeit in $[0; [[T]]]$:**
+      $$\frac{s([[T]]) - s(0)}{[[T]]} = c \cdot [[T]]$$
+
+      **2. Mittlere Geschwindigkeit in $[\,[[num(a)]]; t_1]$** (mit der dritten binomischen Formel):
+      $$\frac{c\,(t_1^2 - [[num(a)]]^2)}{t_1 - [[num(a)]]} = c \cdot ([[num(a)]] + t_1)$$
+
+      **3. Gleichsetzen:** $c \cdot [[T]] = c \cdot ([[num(a)]] + t_1) \Rightarrow t_1 = [[num(T - a)]]$.
+
+      **Ergebnis:** $t_1 = [[num(T - a)]]\,\text{s}$
+
+      **Typische Fehler:** Momentan- statt mittlere Geschwindigkeit verwenden; $t_1 = [[num(T + a)]]$ durch Vorzeichenfehler.
