@@ -1,0 +1,110 @@
+id: am-ahs2-ozonmessungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstante Beschleunigung aus dem Stillstand: $v(t) = [[o.a]] t$.
+      - |-
+        $t_1$ aus $v(t_1) = [[o.v]]$: $t_1 = \frac{[[o.v]]}{[[o.a]]}$.
+      - |-
+        Weg: $s(t) = \int_0^t v = \frac{[[o.a]]}{2} t^2$.
+    solution: |-
+      **1. Zeitpunkt:** $t_1 = \frac{[[o.v]]}{[[o.a]]} = [[o.t1]]$ s.
+
+      **2. Höhe über der Station:**
+
+      $$s(t_1) = \frac{[[o.a]]}{2} \cdot [[o.t1]]^2 = [[o.s1]] \text{ m}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $s = v \cdot t$ (gilt nur bei konstanter Geschwindigkeit); den Faktor $\frac{1}{2}$ vergessen.
+  a2:
+    hints:
+      - |-
+        Bis $t_1$ ist der Ballon auf $[[o.h0]] + [[o.s1]]$ m Seehöhe.
+      - |-
+        Restliche Höhe bis 2000 m: $2000 - [[o.h0]] - [[o.s1]]$.
+      - |-
+        Zeit dafür: Rest : [[o.vT]] m/s; dann $t_1$ addieren.
+    solution: |-
+      **1. Restliche Höhe:** $2000 - [[o.h0]] - [[o.s1]]$ m.
+
+      **2. Restzeit:** $\frac{2000 - [[o.h0]] - [[o.s1]]}{[[o.v]]}$ s.
+
+      **3. Gesamt:** $t_1 + \text{Restzeit} \approx [[o.tg]]$ s.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Seehöhe der Station nicht abziehen; $t_1$ nicht addieren.
+  b1:
+    hints:
+      - |-
+        Indirekt proportional: $p(h) \cdot V(h) = \text{konstant}$.
+      - |-
+        Konstante aus dem Startzustand: $1013{,}25 \cdot [[o.V0]]$.
+      - |-
+        $V(h) = \frac{1013{,}25 \cdot [[o.V0]]}{p(h)}$, dann $1013{,}25$ kürzen.
+    solution: |-
+      **1. Ansatz:** $V(h) \cdot p(h) = [[o.V0]] \cdot 1013{,}25$.
+
+      **2. Auflösen:**
+
+      $$V(h) = \frac{[[o.V0]] \cdot 1013{,}25}{1013{,}25 \cdot \left(1 - \frac{0{,}0065 h}{288{,}15}\right)^{5{,}255}} = \frac{[[o.V0]]}{\left(1 - \frac{0{,}0065 h}{288{,}15}\right)^{5{,}255}}$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Direkte statt indirekte Proportionalität ansetzen (mal statt durch).
+  b2:
+    hints:
+      - |-
+        Volumen $V(h)$ für $h = $ [[o.hbT]] m berechnen.
+      - |-
+        Kugelvolumen: $V = \frac{\pi d^3}{6}$.
+      - |-
+        $d = \sqrt[3]{\frac{6V}{\pi}}$.
+    solution: |-
+      **1. Volumen:** $V \approx [[o.Vb]]$ m³.
+
+      **2. Durchmesser:**
+
+      $$d = \sqrt[3]{\frac{6 \cdot [[o.Vb]]}{\pi}} \approx [[o.d]] \text{ m}$$
+
+      **Mit GeoGebra:** $V(h)$ aus b1 definieren und `cbrt(6 V(…)/pi)` mit der Platzhöhe ohne Tausenderpunkt.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Den Radius statt des Durchmessers angeben; $V = \frac{4}{3}\pi d^3$ mit $d$ statt $r$.
+  c1:
+    hints:
+      - |-
+        Scheitelform: $f(h) = a (h - [[o.hm]])^2 + [[o.fm]]$.
+      - |-
+        Punkt $([[o.h2]] \mid [[o.f2]])$ einsetzen.
+      - |-
+        $[[o.f2]] = a \cdot [[o.dd2]] + [[o.fm]]$.
+    solution: |-
+      **1. Scheitelform:** $f(h) = a (h - [[o.hm]])^2 + [[o.fm]]$.
+
+      **2. Einsetzen:** $[[o.f2]] = a \cdot [[o.dd2]] + [[o.fm]]$ ⇒ $a = [[o.af]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Vorzeichen in $(h - [[o.hm]])$ falsch; $a > 0$ (Maximum verlangt $a < 0$).
+  c2:
+    hints:
+      - |-
+        Integral der Ozondichte über die Höhe ergibt DU.
+      - |-
+        $\int_{[[o.u]]}^{[[o.h2]]} f(h)\,\mathrm{d}h$ mit Technologie.
+      - |-
+        1 DU = 0,01 mm.
+    solution: |-
+      **1. Integral:** $\int_{[[o.u]]}^{[[o.h2]]} f(h)\,\mathrm{d}h \approx [[o.I]]$ DU.
+
+      **2. Umrechnen:** mal 0,01 mm.
+
+      **Mit GeoGebra:** `Integral(f, [[o.u]], [[o.h2]]) * 0.01`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Nicht in mm umrechnen.
