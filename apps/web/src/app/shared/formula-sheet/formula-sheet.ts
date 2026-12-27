@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { Button, Dialog, TranslatePipe } from '@mmp/ui';
 
 /** Offizielle Formelsammlung (BMBWF, Stand 1. Dezember 2022) – unverändert als PDF ausgeliefert. */
 export const FORMULA_SHEET_URL = '/formelsammlung/srdp-formelsammlung-mathematik-2022-12-01.pdf';
+export const FORMULA_SHEET_PAGES = 24;
 export const FORMULA_SHEET_SOURCE = 'https://www.matura.gv.at/srdp/mathematik';
 
 /** Knopf, der jederzeit die offizielle Formelsammlung zeigt (eingebettet oder in neuem Tab). */
@@ -23,11 +23,24 @@ export const FORMULA_SHEET_SOURCE = 'https://www.matura.gv.at/srdp/mathematik';
     </button>
     <mmp-dialog [heading]="'formula.heading' | t" [wide]="true" [(open)]="open">
       @if (open()) {
-        <iframe
-          [src]="frameUrl"
-          [title]="'formula.heading' | t"
-          class="h-[70dvh] w-full rounded-md border border-border bg-white"
-        ></iframe>
+        <!-- Seiten als Bilder: PDFs in iframes zeigen Android gar nicht und iOS nur Seite 1 -->
+        <div
+          class="h-[70dvh] space-y-3 overflow-y-auto rounded-md border border-border bg-surface-muted p-2 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          tabindex="0"
+          [attr.aria-label]="'formula.heading' | t"
+        >
+          @for (n of pages; track n) {
+            <img
+              [src]="pageUrl(n)"
+              [alt]="('formula.heading' | t) + ' – ' + n + '/' + pages.length"
+              width="1191"
+              height="1684"
+              loading="lazy"
+              decoding="async"
+              class="mx-auto block h-auto w-full max-w-3xl bg-white shadow-sm"
+            />
+          }
+        </div>
       }
       <p class="mt-2 text-xs">
         {{ 'formula.source' | t }}
@@ -45,8 +58,10 @@ export const FORMULA_SHEET_SOURCE = 'https://www.matura.gv.at/srdp/mathematik';
 export class FormulaSheet {
   protected readonly open = signal(false);
   protected readonly url = FORMULA_SHEET_URL;
-  // Fester, eigener Pfad – keine Nutzereingabe
-  protected readonly frameUrl =
-    inject(DomSanitizer).bypassSecurityTrustResourceUrl(FORMULA_SHEET_URL);
+  /** Seitenbilder (WebP, 2-fach gerendert aus dem PDF mit PyMuPDF) unter /formelsammlung/seiten/ */
+  protected readonly pages = Array.from({ length: FORMULA_SHEET_PAGES }, (_, i) => i + 1);
+  protected pageUrl(n: number): string {
+    return `/formelsammlung/seiten/s${n}.webp`;
+  }
   protected readonly source = FORMULA_SHEET_SOURCE;
 }
