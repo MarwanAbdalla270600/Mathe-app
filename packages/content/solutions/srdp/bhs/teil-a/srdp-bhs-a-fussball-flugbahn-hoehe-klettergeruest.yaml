@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fussball-flugbahn-hoehe-klettergeruest
+subtasks:
+  a:
+    hints:
+      - |-
+        Julia fängt den Ball in $[[o.hc]]$ m Höhe – das passiert auf dem Weg nach oben und auf dem Weg nach unten.
+      - |-
+        Lösen Sie $h(x) = [[o.hc]]$ mit Technologie; es gibt zwei positive Lösungen. Für das Gerüst berechnen Sie $h([[o.dg]])$.
+      - |-
+        $h([[o.dg]]) = -[[o.a]] \cdot [[o.dg]]^3 + [[o.b]] \cdot [[o.dg]]^2 \approx [[num(-val(o.a) * o.dg ^ 3 + val(o.b) * o.dg ^ 2, 2)]]$ m – mit $[[o.hg]]$ m vergleichen.
+    solution: |-
+      **1. Fangstellen:** $-[[o.a]] x^3 + [[o.b]] x^2 = [[o.hc]]$ ist eine Gleichung 3. Grades. Mit Technologie erhält man zwei Lösungen zwischen $0$ und der Nullstelle $x = \frac{[[o.b]]}{[[o.a]]} \approx [[num(val(o.b) / val(o.a), 2)]]$ m.
+
+      **2. Klettergerüst:** $h([[o.dg]]) \approx [[num(-val(o.a) * o.dg ^ 3 + val(o.b) * o.dg ^ 2, 2)]]$ m. Ist dieser Wert größer als $[[o.hg]]$ m, fliegt der Ball darüber, sonst nicht.
+
+      **Mit GeoGebra:** `h(x) = -[[dot(val(o.a))]] x^3 + [[dot(val(o.b))]] x^2`, `Schneide(h, y = [[dot(val(o.hc))]])` und `h([[o.dg]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Nur eine Lösung angeben; bei der Begründung die Ungleichung falsch herum interpretieren.

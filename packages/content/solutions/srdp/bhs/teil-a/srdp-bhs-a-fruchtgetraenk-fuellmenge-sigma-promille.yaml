@@ -1,0 +1,22 @@
+id: srdp-bhs-a-fruchtgetraenk-fuellmenge-sigma-promille
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben ist eine Wahrscheinlichkeit am linken Rand: $P(X < [[o.a]]) = [[o.pm]]\,‰$. Daraus lässt sich $\sigma$ über das passende Quantil bestimmen.
+      - |-
+        $[[o.pm]]\,‰ = [[num(val(o.pm) / 1000, 4)]]$. Ansatz: $\Phi\left(\frac{[[o.a]] - [[o.mu]]}{\sigma}\right) = [[num(val(o.pm) / 1000, 4)]]$.
+      - |-
+        Das Quantil ist $z \approx -[[o.z]]$, also $\frac{[[o.a]] - [[o.mu]]}{\sigma} = -[[o.z]]$.
+    solution: |-
+      **1. Ansatz:** $P(X < [[o.a]]) = [[num(val(o.pm) / 1000, 4)]]$ ⇒ $\frac{[[o.a]] - [[o.mu]]}{\sigma} = z$ mit $\Phi(z) = [[num(val(o.pm) / 1000, 4)]]$.
+
+      **2. Quantil:** $z \approx -[[o.z]]$.
+
+      **3. Auflösen:** $\sigma = \frac{[[o.mu]] - [[o.a]]}{[[o.z]]} = \frac{[[o.mu - o.a]]}{[[o.z]]} \approx [[num((o.mu - o.a) / val(o.z), 3)]]$ g.
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(val(o.pm) / 1000)]])` liefert $z$; oder direkt `Löse(Normal([[o.mu]], s, [[o.a]]) = [[dot(val(o.pm) / 1000)]], s)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Promille als Prozent verwenden ($[[num(val(o.pm) / 100, 2)]]$ statt $[[num(val(o.pm) / 1000, 4)]]$); das Quantil zur Gegenwahrscheinlichkeit falsch einsetzen.

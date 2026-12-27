@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fussball-park-definitionsbereich-hoechster-punkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Sinnvoll ist $h$ nur, solange der Ball in der Luft ist: $h(x) \geq 0$ – vom Abschuss bis zur Landung.
+      - |-
+        $h(x) = x^2 \cdot ([[o.b]] - [[o.a]] x) = 0$ ⇒ $x = 0$ oder $x = \frac{[[o.b]]}{[[o.a]]}$. Hochpunkt aus $h'(x) = 0$.
+      - |-
+        $h'(x) = -3 \cdot [[o.a]] x^2 + 2 \cdot [[o.b]] x = x \cdot (2 \cdot [[o.b]] - 3 \cdot [[o.a]] x) = 0$ ⇒ $x = \frac{2 \cdot [[o.b]]}{3 \cdot [[o.a]]}$.
+    solution: |-
+      **1. Landepunkt:** $x = \frac{[[o.b]]}{[[o.a]]} \approx [[num(val(o.b) / val(o.a), 2)]]$ m ⇒ Definitionsbereich $[0;\ [[num(val(o.b) / val(o.a), 2)]]]$.
+
+      **2. Hochpunkt:** $x = \frac{2 \cdot [[o.b]]}{3 \cdot [[o.a]]} \approx [[num(2 * val(o.b) / (3 * val(o.a)), 2)]]$ m, $h \approx [[num(-val(o.a) * (2 * val(o.b) / (3 * val(o.a))) ^ 3 + val(o.b) * (2 * val(o.b) / (3 * val(o.a))) ^ 2, 2)]]$ m. ($h'' < 0$ dort ⇒ Maximum.)
+
+      **Mit GeoGebra:** `h(x) = -[[dot(val(o.a))]] x^3 + [[dot(val(o.b))]] x^2`, `Nullstelle(h)` und `Extremum(h)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Hochstelle als Ende des Definitionsbereichs nehmen; beim Hochpunkt die $y$-Koordinate falsch berechnen (z. B. mit $h'$ statt $h$).

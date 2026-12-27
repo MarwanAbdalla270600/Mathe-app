@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fussballtor-stuetzstange-masse
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Stange ist ein Hohlzylinder: großer Zylinder minus innerer Hohlraum. Die Masse ist Dichte mal Volumen.
+      - |-
+        Innendurchmesser $= d - 2w = [[num(o.d - 2 * val(o.w), 1)]]$ mm. Die Dichte ist in kg/dm³ – rechnen Sie alle Längen in dm um.
+      - |-
+        $d = [[num(o.d / 100, 2)]]$ dm, Innendurchmesser $[[num((o.d - 2 * val(o.w)) / 100, 3)]]$ dm, $a = [[num(val(o.a) * 10, 1)]]$ dm.
+    solution: |-
+      **1. Einheiten:** $d = [[num(o.d / 100, 2)]]$ dm, $d_i = [[num((o.d - 2 * val(o.w)) / 100, 3)]]$ dm, $a = [[num(val(o.a) * 10, 1)]]$ dm.
+
+      **2. Volumen:** $V = \frac{\pi}{4} \cdot (d^2 - d_i^2) \cdot a = \frac{\pi}{4} \cdot ([[num((o.d / 100) ^ 2, 4)]] - [[num(((o.d - 2 * val(o.w)) / 100) ^ 2, 4)]]) \cdot [[num(val(o.a) * 10, 1)]] \approx [[num(pi / 4 * ((o.d / 100) ^ 2 - ((o.d - 2 * val(o.w)) / 100) ^ 2) * val(o.a) * 10, 3)]]$ dm³.
+
+      **3. Masse:** $m = \rho \cdot V = [[o.rho]] \cdot [[num(pi / 4 * ((o.d / 100) ^ 2 - ((o.d - 2 * val(o.w)) / 100) ^ 2) * val(o.a) * 10, 3)]] \approx [[num(val(o.rho) * pi / 4 * ((o.d / 100) ^ 2 - ((o.d - 2 * val(o.w)) / 100) ^ 2) * val(o.a) * 10, 2)]]$ kg.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Wandstärke nur einmal abziehen ($d - w$); die Stange als Vollzylinder rechnen; Einheiten mischen (mm und m).

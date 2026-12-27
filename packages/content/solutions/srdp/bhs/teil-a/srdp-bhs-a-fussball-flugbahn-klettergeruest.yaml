@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fussball-flugbahn-klettergeruest
+subtasks:
+  a:
+    hints:
+      - |-
+        Entscheidend ist die Höhe des Balles genau an der Stelle des Klettergerüsts.
+      - |-
+        Berechnen Sie $h([[o.d]]) = -[[o.a]] \cdot [[o.d]]^3 + [[o.b]] \cdot [[o.d]]^2$.
+      - |-
+        Vergleichen Sie $h([[o.d]])$ mit der Gerüsthöhe $[[o.H]]$ m.
+    solution: |-
+      **1. Einsetzen:** $h([[o.d]]) = -[[o.a]] \cdot [[o.d ^ 3]] + [[o.b]] \cdot [[o.d ^ 2]] \approx -[[num(val(o.a) * o.d ^ 3, 3)]] + [[num(val(o.b) * o.d ^ 2, 3)]] \approx [[num(-val(o.a) * o.d ^ 3 + val(o.b) * o.d ^ 2, 2)]]$ m.
+
+      **2. Vergleich:** $[[num(-val(o.a) * o.d ^ 3 + val(o.b) * o.d ^ 2, 2)]]$ m gegenüber $[[o.H]]$ m – liegt der Ball niedriger, trifft er das Gerüst.
+
+      **Mit GeoGebra:** `h(x) = -[[dot(val(o.a))]] x^3 + [[dot(val(o.b))]] x^2` und `h([[o.d]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Das Vorzeichen des kubischen Terms übersehen ($+[[o.a]] x^3$); die Potenzen vertauschen.
