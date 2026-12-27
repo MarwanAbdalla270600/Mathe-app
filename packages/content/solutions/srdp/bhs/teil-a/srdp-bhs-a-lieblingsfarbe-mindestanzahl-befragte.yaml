@@ -1,0 +1,26 @@
+id: srdp-bhs-a-lieblingsfarbe-mindestanzahl-befragte
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens 1 Person“ lässt sich über das Gegenereignis „niemand nennt Orange“ ausdrücken.
+      - |-
+        $P(\text{mind. 1}) = 1 - [[num(1 - val(o.pp) / 100, 2)]]^n$. Die Bedingung lautet $1 - [[num(1 - val(o.pp) / 100, 2)]]^n \ge [[num(val(o.cp) / 100, 2)]]$.
+      - |-
+        Umformen: $[[num(1 - val(o.pp) / 100, 2)]]^n \le [[num(1 - val(o.cp) / 100, 2)]]$. Logarithmieren – $\ln([[num(1 - val(o.pp) / 100, 2)]])$ ist negativ, daher dreht sich beim Dividieren das Ungleichheitszeichen.
+    solution: |-
+      **1. Ansatz:**
+      $$1 - [[num(1 - val(o.pp) / 100, 2)]]^n \ge [[num(val(o.cp) / 100, 2)]] \ \Rightarrow\ [[num(1 - val(o.pp) / 100, 2)]]^n \le [[num(1 - val(o.cp) / 100, 2)]]$$
+
+      **2. Logarithmieren:**
+      $$n \cdot \ln([[num(1 - val(o.pp) / 100, 2)]]) \le \ln([[num(1 - val(o.cp) / 100, 2)]]) \ \Rightarrow\ n \ge \frac{\ln([[num(1 - val(o.cp) / 100, 2)]])}{\ln([[num(1 - val(o.pp) / 100, 2)]])} \approx [[o.x]]$$
+
+      **3. Ganzzahlig aufrunden:** $n$ muss eine ganze Zahl sein, also mindestens $n = [[o.N]]$.
+
+      **Mit GeoGebra:** `NLöse(1 - [[dot(1 - val(o.pp) / 100)]]^n = [[dot(val(o.cp) / 100)]], n)` und das Ergebnis aufrunden. Kontrolle: `1 - [[dot(1 - val(o.pp) / 100)]]^[[o.N]]` muss mindestens $[[num(val(o.cp) / 100, 2)]]$ ergeben, `1 - [[dot(1 - val(o.pp) / 100)]]^[[o.N - 1]]` weniger.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Abrunden statt aufrunden ($n = [[o.N - 1]]$ reicht nicht).
+      - Das Ungleichheitszeichen beim Dividieren durch den negativen Logarithmus nicht umdrehen.

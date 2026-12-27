@@ -1,0 +1,25 @@
+id: srdp-bhs-a-lkw-bremsvorgang-anfangsgeschwindigkeit-stillstand
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist die Ableitung der Weg-Zeit-Funktion. Was gilt zu Beginn ($t = 0$) und was beim Stillstand?
+      - |-
+        $v(t) = s_L'(t) = [[o.p]] - [[num(2 * val(o.q), 2)]] t$ in m/s. Beginn: $v(0)$; Stillstand: $v(t) = 0$.
+      - |-
+        $v(0) = [[o.p]]$ m/s $= [[o.p]] \cdot 3{,}6$ km/h. Stillstand: $[[o.p]] - [[num(2 * val(o.q), 2)]] t = 0$.
+    solution: |-
+      **1. Geschwindigkeitsfunktion:** $v(t) = s_L'(t) = [[o.p]] - [[num(2 * val(o.q), 2)]] \cdot t$ (in m/s)
+
+      **2. Anfangsgeschwindigkeit:** $v(0) = [[o.p]]$ m/s $= [[o.p]] \cdot 3{,}6 = [[num(3.6 * o.p, 1)]]$ km/h
+
+      **3. Stillstand:**
+      $$[[o.p]] - [[num(2 * val(o.q), 2)]] t = 0 \ \Rightarrow\ t = \frac{[[o.p]]}{[[num(2 * val(o.q), 2)]]} = [[num(o.p / (2 * val(o.q)), 2)]] \text{ s}$$
+
+      **Mit GeoGebra:** `s(t) = [[o.p]] t - [[dot(val(o.q))]] t^2`, dann `s'(0)` und `Nullstelle(s')`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - m/s nicht in km/h umrechnen (oder durch $3{,}6$ dividieren statt zu multiplizieren).
+      - $s_L(t) = 0$ statt $s_L'(t) = 0$ lösen – das ergibt den doppelten Zeitpunkt.

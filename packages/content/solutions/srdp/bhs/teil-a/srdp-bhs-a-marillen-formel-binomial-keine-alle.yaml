@@ -1,0 +1,26 @@
+id: srdp-bhs-a-marillen-formel-binomial-keine-alle
+subtasks:
+  a:
+    hints:
+      - |-
+        Mit welcher Wahrscheinlichkeit hat eine einzelne Marille Schäden, mit welcher keine?
+      - |-
+        $P(\text{Schaden}) = [[num(o.p / 100, 2)]]$, $P(\text{kein Schaden}) = [[num(1 - o.p / 100, 2)]]$. „Alle“ bzw. „keine“: Produkt aus $n$ gleichen Faktoren.
+      - |-
+        „Mindestens eine …“ ist das Gegenereignis von „keine …“ – also $1 -$ Produkt.
+    solution: |-
+      **1. Einzelwahrscheinlichkeiten:** Schaden $[[num(o.p / 100, 2)]]$, kein Schaden $[[num(1 - o.p / 100, 2)]]$.
+
+      **2. Bausteine:**
+      - alle $n$ mit Schaden: $[[num(o.p / 100, 2)]]^n$
+      - alle $n$ ohne Schaden: $[[num(1 - o.p / 100, 2)]]^n$
+      - mindestens eine mit Schaden: $1 - [[num(1 - o.p / 100, 2)]]^n$
+      - mindestens eine ohne Schaden: $1 - [[num(o.p / 100, 2)]]^n$
+
+      **3. Zuordnen:** Für „[[o.ev]]“ passt der entsprechende Baustein.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Bei „mindestens eine mit Schaden“ $1 - [[num(o.p / 100, 2)]]^n$ nehmen (das ist „mindestens eine ohne Schaden“).
+      - Das Gegenereignis vergessen.

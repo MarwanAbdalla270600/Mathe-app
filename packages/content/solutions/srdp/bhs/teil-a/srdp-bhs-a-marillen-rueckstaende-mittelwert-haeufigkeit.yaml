@@ -1,0 +1,24 @@
+id: srdp-bhs-a-marillen-rueckstaende-mittelwert-haeufigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Tabelle ist eine Häufigkeitstabelle. Jeder Wert (Anzahl der Mittel) kommt mehrfach vor – wie berechnet man dann das arithmetische Mittel?
+      - |-
+        Gewichtetes Mittel: Jeden Wert mit seiner Häufigkeit multiplizieren, alles addieren und durch die Gesamtzahl $[[o.n]]$ dividieren.
+      - |-
+        $\bar x = \frac{1 \cdot [[o.h0]] + 2 \cdot [[o.h1]] + 3 \cdot [[o.h2]] + 4 \cdot [[o.h3]] + 5 \cdot [[o.h4]] + 6 \cdot [[o.h5]]}{[[o.n]]}$
+    solution: |-
+      **1. Summe aller Werte:**
+      $$1 \cdot [[o.h0]] + 2 \cdot [[o.h1]] + 3 \cdot [[o.h2]] + 4 \cdot [[o.h3]] + 5 \cdot [[o.h4]] + 6 \cdot [[o.h5]] = [[o.h0 + 2 * o.h1 + 3 * o.h2 + 4 * o.h3 + 5 * o.h4 + 6 * o.h5]]$$
+
+      **2. Mittelwert:**
+      $$\bar x = \frac{[[o.h0 + 2 * o.h1 + 3 * o.h2 + 4 * o.h3 + 5 * o.h4 + 6 * o.h5]]}{[[o.n]]} \approx [[num((o.h0 + 2 * o.h1 + 3 * o.h2 + 4 * o.h3 + 5 * o.h4 + 6 * o.h5) / o.n, 2)]]$$
+
+      **Mit GeoGebra:** `Mittelwert({1, 2, 3, 4, 5, 6}, {[[o.h0]], [[o.h1]], [[o.h2]], [[o.h3]], [[o.h4]], [[o.h5]]})` berechnet das gewichtete Mittel direkt.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Werte $1$ bis $6$ ungewichtet mitteln ($3{,}5$).
+      - Die Häufigkeiten mitteln ($\frac{[[o.n]]}{6}$).
