@@ -1,0 +1,22 @@
+id: srdp-fa-besondere-eigenschaft-faktor
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Beziehung sagt: Erhöht man $x$ um $1$, wird der Funktionswert mit $[[num(q)]]$ multipliziert. Welcher Funktionstyp hat diese Eigenschaft?
+      - |-
+        Konstanter Faktor pro Schritt ⇒ Exponentialfunktion $f(x) = c \cdot [[num(q)]]^x$. Prüfen Sie durch Einsetzen von $x + 1$.
+      - |-
+        $c \cdot [[num(q)]]^{x + 1} = [[num(q)]] \cdot c \cdot [[num(q)]]^x$ – bei den anderen Termen klappt das nicht.
+    solution: |-
+      **1. Exponentialfunktion prüfen:**
+
+      $$f(x + 1) = [[c]] \cdot [[num(q)]]^{x + 1} = [[num(q)]] \cdot [[c]] \cdot [[num(q)]]^x = [[num(q)]] \cdot f(x) \quad ✓$$
+
+      **2. Andere Terme prüfen:**
+
+      - Linear $[[num(q)]] x + [[c]]$: $f(x + 1) = f(x) + [[num(q)]]$ – hier wird **addiert**, nicht multipliziert.
+      - Potenz $[[c]] x^{[[num(q)]]}$: $(x + 1)^{[[num(q)]]}$ ist kein festes Vielfaches von $x^{[[num(q)]]}$.
+      - $[[num(q)]]^x + [[c]]$: $f(x + 1) = [[num(q)]] \cdot [[num(q)]]^x + [[c]] \neq [[num(q)]] \cdot ([[num(q)]]^x + [[c]])$, weil die Konstante nicht mitmultipliziert wird.
+
+      **Ergebnis:** $f(x) = [[c]] \cdot [[num(q)]]^x$

@@ -1,0 +1,30 @@
+id: srdp-fa-eigenschaften-exponentialfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Was passiert mit dem Funktionswert, wenn $x$ um $1$ größer wird?
+      - |-
+        $f(x + 1) = [[num(b)]] \cdot f(x)$ – Multiplikation mit $[[num(b)]]$, also eine Zunahme um $[[num(100 * (b - 1))]]\,\%$. Wegen $[[num(b)]] > 1$ ist $f$ streng monoton steigend.
+      - |-
+        Bei $x + [[k]]$ wird mit $[[num(b)]]^{[[k]]} \approx [[num(b^k, 4)]]$ multipliziert. Und $f(0) = [[a]]$ – der Graph geht nicht durch den Ursprung.
+    solution: |-
+      **1. Monotonie und Krümmung:** $f(x) = [[a]] \cdot [[num(b)]]^x$ mit $[[a]] > 0$ und $[[num(b)]] > 1$ ist streng monoton steigend und linksgekrümmt (positiv gekrümmt).
+
+      **2. Änderung um 1:**
+
+      $$f(x + 1) = [[num(b)]] \cdot f(x)$$
+
+      Der Funktionswert wird um $[[num(100 * (b - 1))]]\,\%$ größer.
+
+      **3. Änderung um [[k]]:**
+
+      $$f(x + [[k]]) = [[num(b)]]^{[[k]]} \cdot f(x) \approx [[num(b^k, 4)]] \cdot f(x)$$
+
+      **4. Schnittpunkt mit der $y$-Achse:** $f(0) = [[a]] \neq 0$ – der Graph geht **nicht** durch $(0 \mid 0)$.
+
+      **Mit GeoGebra (zur Kontrolle):** `f(x) = [[a]]*[[dot(b)]]^x` eingeben – Monotonie und Krümmung sieht man am Graphen; `f(x+1)/f(x)` vereinfacht ergibt $[[num(b)]]$.
+
+      **Ergebnis:** Zutreffend sind die beiden Aussagen, die zu 1–4 passen.
+
+      Typische Fehler: „um $[[num(b)]]\,\%$ größer“ statt „$[[num(b)]]$-mal so groß“, oder $[[k]] \cdot [[num(b)]]$ statt $[[num(b)]]^{[[k]]}$.
