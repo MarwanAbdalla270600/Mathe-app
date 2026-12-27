@@ -1,0 +1,25 @@
+id: srdp-bhs-a-holzbestand-relative-aenderung
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie die Anleitung des Studenten Schritt für Schritt in eine Formel.
+      - |-
+        „Subtrahieren“: $H(t_2) - H(t_1)$. „Dividieren durch den Bestand zum Zeitpunkt $t_1$“: $r = \frac{H(t_2) - H(t_1)}{H(t_1)}$.
+      - |-
+        $r = \frac{[[o.H2]] - [[o.H1]]}{[[o.H1]]} = \frac{[[o.H2 - o.H1]]}{[[o.H1]]}$
+    solution: |-
+      **1. Formel aus der Anleitung:**
+      $$r = \frac{H(t_2) - H(t_1)}{H(t_1)}$$
+
+      **2. Einsetzen:**
+      $$r = \frac{[[o.H2]] - [[o.H1]]}{[[o.H1]]} = \frac{[[o.H2 - o.H1]]}{[[o.H1]]} \approx [[num((o.H2 - o.H1) / o.H1, 4)]]$$
+
+      Der Bestand hat also um rund $[[num((o.H2 - o.H1) / o.H1 * 100, 2)]]\,\%$ zugenommen. Die Jahreszahlen werden dafür nicht benötigt.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Durch $H(t_2)$ statt durch $H(t_1)$ dividieren.
+      - Den Quotienten $\frac{H(t_2)}{H(t_1)}$ (Änderungsfaktor) angeben.
+      - Durch die Zeitdifferenz $[[o.t2 - o.t1]]$ dividieren (das wäre die mittlere Änderungsrate).

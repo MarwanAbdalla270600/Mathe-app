@@ -1,0 +1,25 @@
+id: srdp-bhs-a-hochbeet-gartenerde-liter
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Gartenerde füllt einen Quader mit der Grundfläche des Beets. Wie hoch ist diese oberste Schicht?
+      - |-
+        Höhe der Erdschicht: $c - ([[o.h1]] + [[o.h2]])$ cm. Achten Sie auf einheitliche Einheiten (m bzw. cm).
+      - |-
+        $V = [[o.a]] \cdot [[o.b]] \cdot [[num(val(o.c) - (o.h1 + o.h2) / 100, 2)]]$ m³ und $1\text{ m}^3 = 1\,000$ L.
+    solution: |-
+      **1. Höhe der Erdschicht:**
+      $$[[o.c]] \text{ m} - \frac{[[o.h1]] + [[o.h2]]}{100} \text{ m} = [[o.c]] - [[num((o.h1 + o.h2) / 100, 2)]] = [[num(val(o.c) - (o.h1 + o.h2) / 100, 2)]] \text{ m}$$
+
+      **2. Volumen:**
+      $$V = [[o.a]] \cdot [[o.b]] \cdot [[num(val(o.c) - (o.h1 + o.h2) / 100, 2)]] = [[num(val(o.a) * val(o.b) * (val(o.c) - (o.h1 + o.h2) / 100), 3)]] \text{ m}^3$$
+
+      **3. In Liter:** $[[num(val(o.a) * val(o.b) * (val(o.c) - (o.h1 + o.h2) / 100), 3)]] \text{ m}^3 = [[num(val(o.a) * val(o.b) * (val(o.c) - (o.h1 + o.h2) / 100) * 1000, 0)]]$ L
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - cm und m mischen (z. B. $[[o.c]] - [[o.h1 + o.h2]]$ rechnen).
+      - Das Volumen des ganzen Beets statt nur der obersten Schicht berechnen.
+      - Falsch umrechnen: $1\text{ m}^3 = 1\,000$ L, nicht $100$ L.

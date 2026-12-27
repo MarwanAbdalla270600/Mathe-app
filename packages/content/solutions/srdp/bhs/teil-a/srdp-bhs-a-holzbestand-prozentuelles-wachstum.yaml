@@ -1,0 +1,26 @@
+id: srdp-bhs-a-holzbestand-prozentuelles-wachstum
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Bestand wächst jedes Jahr um denselben Prozentsatz des Vorjahresbestands. Welche Art von Wachstum ist das?
+      - |-
+        Exponentielles Wachstum: Pro Jahr wird mit $1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$ multipliziert.
+      - |-
+        $f(t) = [[o.N0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$; setzen Sie $t = [[o.n]]$ ein.
+    solution: |-
+      **1. Wachstumsfaktor:** $[[o.p]]\,\%$ Zunahme pro Jahr bedeutet den Faktor $1 + \frac{[[o.p]]}{100} = [[num(1 + val(o.p) / 100, 3)]]$.
+
+      **2. Funktionsgleichung:**
+      $$f(t) = [[o.N0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^t$$
+
+      **3. Bestand nach $[[o.n]]$ Jahren:**
+      $$f([[o.n]]) = [[o.N0]] \cdot [[num(1 + val(o.p) / 100, 3)]]^{[[o.n]]} \approx [[num(o.N0 * (1 + val(o.p) / 100) ^ o.n, 0)]] \text{ m}^3$$
+
+      **Mit GeoGebra:** `f(t) = [[o.N0]] * [[dot(1 + val(o.p) / 100)]]^t` eingeben und `f([[o.n]])` berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.p]]$ statt $[[num(1 + val(o.p) / 100, 3)]]$ als Basis verwenden.
+      - Linear rechnen: jedes Jahr dieselbe Menge $[[num(o.N0 * val(o.p) / 100, 0)]]$ m³ dazuzählen – das berücksichtigt nicht, dass sich der Prozentsatz auf den wachsenden Bestand bezieht.

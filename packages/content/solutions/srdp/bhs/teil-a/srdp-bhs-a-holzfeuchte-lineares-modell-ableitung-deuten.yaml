@@ -1,0 +1,27 @@
+id: srdp-bhs-a-holzfeuchte-lineares-modell-ableitung-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine lineare Funktion $f(x) = k \cdot x + d$ ist durch zwei Punkte festgelegt. Und was gibt eine Ableitung im Sachzusammenhang an?
+      - |-
+        $k = \frac{[[o.y2]] - [[o.y1]]}{[[o.x2]] - [[o.x1]]}$, danach $d$ durch Einsetzen von $A$. $w'(x_0)$ ist die momentane Änderungsrate des Wassergehalts bezogen auf die Luftfeuchtigkeit.
+      - |-
+        $k \approx [[num((val(o.y2) - val(o.y1)) / (o.x2 - o.x1), 3)]]$. $w'(x_0) = 1$: Steigt die Luftfeuchtigkeit (lokal) um $1$ Prozentpunkt, so steigt der Wassergehalt um etwa $1$ Prozentpunkt.
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{[[o.y2]] - [[o.y1]]}{[[o.x2]] - [[o.x1]]} = \frac{[[num(val(o.y2) - val(o.y1), 2)]]}{[[o.x2 - o.x1]]} \approx [[num((val(o.y2) - val(o.y1)) / (o.x2 - o.x1), 3)]]$$
+
+      **2. Achsenabschnitt:**
+      $$d = [[o.y1]] - [[num((val(o.y2) - val(o.y1)) / (o.x2 - o.x1), 3)]] \cdot [[o.x1]] \approx [[num(val(o.y1) - (val(o.y2) - val(o.y1)) / (o.x2 - o.x1) * o.x1, 2)]]$$
+
+      **3. Deutung von $w'(x_0) = 1$:** Die Ableitung ist die momentane Änderungsrate in Prozentpunkten Wassergehalt pro Prozentpunkt Luftfeuchtigkeit. Bei $x_0$ nimmt der Wassergehalt also pro Prozentpunkt Luftfeuchtigkeit um rund $1$ Prozentpunkt zu. Über den Wert $w(x_0)$ selbst sagt das nichts aus.
+
+      **Mit GeoGebra:** `Gerade(([[o.x1]], [[dot(val(o.y1))]]), ([[o.x2]], [[dot(val(o.y2))]]))` liefert die Geradengleichung zur Kontrolle.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Kehrwert $\frac{\Delta x}{\Delta y}$ als Steigung nehmen.
+      - $d = [[o.y1]]$ setzen (das wäre nur richtig, wenn $A$ auf der $y$-Achse läge).
+      - $w'(x_0) = 1$ als Funktionswert $w(x_0) = 1$ deuten.

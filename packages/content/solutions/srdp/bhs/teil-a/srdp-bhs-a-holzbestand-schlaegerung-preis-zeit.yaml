@@ -1,0 +1,26 @@
+id: srdp-bhs-a-holzbestand-schlaegerung-preis-zeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie viel Holz wird geschlägert, wenn der Bestand von $[[o.G1]]$ m³ wieder auf den Anfangsbestand zurückgesetzt wird?
+      - |-
+        Geschlägert werden $[[o.G1]] - [[o.g0]] = [[o.G1 - o.g0]]$ m³. Preis pro m³: Einnahmen durch Menge. Für die Zeit: $g(t) = [[o.G1]]$ lösen.
+      - |-
+        $[[o.g0]] \cdot [[o.q]]^t = [[o.G1]] \Rightarrow t = \frac{\ln\left(\frac{[[o.G1]]}{[[o.g0]]}\right)}{\ln([[o.q]])}$
+    solution: |-
+      **1. Geschlägerte Menge:** $[[o.G1]] - [[o.g0]] = [[o.G1 - o.g0]]$ m³
+
+      **2. Durchschnittspreis:**
+      $$\frac{[[o.E]]}{[[o.G1 - o.g0]]} \approx [[num(o.E / (o.G1 - o.g0), 2)]] \text{ € pro m}^3$$
+
+      **3. Zeitpunkt:**
+      $$[[o.g0]] \cdot [[o.q]]^t = [[o.G1]] \ \Rightarrow\ t = \frac{\ln\left(\frac{[[o.G1]]}{[[o.g0]]}\right)}{\ln([[o.q]])} \approx [[num(ln(o.G1 / o.g0) / ln(val(o.q)), 2)]] \text{ Jahre}$$
+
+      **Mit GeoGebra:** `NLöse([[o.g0]] * [[dot(val(o.q))]]^t = [[o.G1]], t)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Einnahmen durch den ganzen Bestand $[[o.G1]]$ m³ statt durch die geschlägerte Menge dividieren.
+      - Beim Logarithmieren den Anfangsbestand nicht vorher durch Division entfernen.

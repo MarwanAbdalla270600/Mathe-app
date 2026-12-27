@@ -1,0 +1,27 @@
+id: srdp-bhs-a-holzstueck-zu-lang
+subtasks:
+  a:
+    hints:
+      - |-
+        Übersetzen Sie „um mindestens $[[o.d]]$ cm zu lang“ in eine Bedingung für die Länge $X$.
+      - |-
+        Gesucht ist $P(X \ge [[o.a]])$ für $X \sim N([[o.mu]];\ [[o.s]])$. Das ist $1 - P(X < [[o.a]])$.
+      - |-
+        Standardisieren: $z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} = [[num(o.d / val(o.s), 2)]]$, also $P(X \ge [[o.a]]) = 1 - \Phi([[num(o.d / val(o.s), 2)]])$.
+    solution: |-
+      **1. Ereignis:** „Um mindestens $[[o.d]]$ cm zu lang“ bedeutet $X \ge [[o.mu]] + [[o.d]] = [[o.a]]$.
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} = [[num(o.d / val(o.s), 2)]]$$
+
+      **3. Wahrscheinlichkeit:**
+      $$P(X \ge [[o.a]]) = 1 - \Phi([[num(o.d / val(o.s), 2)]])$$
+      Mit Technologie bzw. Tabelle ergibt das [[o.A]].
+
+      **Mit GeoGebra:** `1 - Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(val(o.a))]])` oder im Wahrscheinlichkeitsrechner die Normalverteilung mit $\mu = [[o.mu]]$, $\sigma = [[o.s]]$ wählen und die rechtsseitige Wahrscheinlichkeit ab $[[o.a]]$ ablesen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \le [[o.a]])$ statt $P(X \ge [[o.a]])$ angeben (Gegenwahrscheinlichkeit).
+      - „Zu lang oder zu kurz“ berechnen, also beide Seiten addieren.
