@@ -1,0 +1,38 @@
+id: am-bhs-a-genussformel-maximum-ei-kochzeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        $e^x$ ist streng monoton steigend – $G$ ist maximal, wenn der Exponent maximal ist.
+      - |-
+        Der Exponent $-[[o.c]](n - [[o.m]])^2$ ist nie positiv.
+      - |-
+        Er ist 0 genau bei $n = [[o.m]]$; dann $G([[o.n1]])$ einsetzen.
+    solution: |-
+      **1. Maximum:** $(n - [[o.m]])^2 \geq 0$ ⇒ Exponent $\leq 0$, gleich 0 bei $n = [[o.m]]$ ⇒ $G([[o.m]]) = e^0 = 1$ (Maximum).
+
+      **2. Wert:** $G([[o.n1]]) = e^{-[[o.c]]([[o.n1]] - [[o.m]])^2} = e^{-[[o.c]][[(o.n1 - o.m)^2]]} \approx [[num(exp(-(o.c == '' ? 1 : 0.5) * (o.n1 - o.m)^2), 3)]]$.
+
+      **Mit GeoGebra:** `G(n) = exp(-[[o.c == '' ? '' : '0.5 ']](n - [[o.m]])^2)`, dann `Extremum(G)` und `G([[o.n1]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $n = 0$ als Maximum vermuten oder das Minuszeichen im Exponenten übersehen.
+  c1:
+    hints:
+      - |-
+        Gleichung $100 - [[o.A]] e^{-\frac{[[o.p]] t}{[[o.q]]}} = [[o.T]]$.
+      - |-
+        $e^{-\frac{[[o.p]] t}{[[o.q]]}} = \frac{100 - [[o.T]]}{[[o.A]]}$.
+      - |-
+        Logarithmieren: $-\frac{[[o.p]] t}{[[o.q]]} = \ln\left(\frac{[[100 - o.T]]}{[[o.A]]}\right)$.
+    solution: |-
+      **1. Umformen:** $e^{-\frac{[[o.p]] t}{[[o.q]]}} = \frac{[[100 - o.T]]}{[[o.A]]}$.
+
+      **2. Lösen:** $t = -\frac{[[o.q]]}{[[o.p]]} \ln\left(\frac{[[100 - o.T]]}{[[o.A]]}\right) \approx [[num(-o.q / o.p * ln((100 - o.T) / o.A), 2)]]$ min.
+
+      **Mit GeoGebra:** `Löse(100 - [[o.A]] exp(-[[o.p]] t / [[o.q]]) = [[o.T]], t)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das Vorzeichen beim Logarithmieren verlieren (negative Zeit) oder $\frac{[[o.T]]}{[[o.A]]}$ statt $\frac{100 - [[o.T]]}{[[o.A]]}$ verwenden.

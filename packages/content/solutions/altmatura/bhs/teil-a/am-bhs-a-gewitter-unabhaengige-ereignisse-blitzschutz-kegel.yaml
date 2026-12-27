@@ -1,0 +1,38 @@
+id: am-bhs-a-gewitter-unabhaengige-ereignisse-blitzschutz-kegel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Kein Gewitter: Gegenwahrscheinlichkeiten $[[num(1 - o.pa / 100, 2)]]$, $[[num(1 - o.pb / 100, 2)]]$, $[[num(1 - o.pc / 100, 2)]]$.
+      - |-
+        Unabhängigkeit ⇒ Wahrscheinlichkeiten multiplizieren.
+      - |-
+        „In mindestens einer Stadt kein Gewitter“ = Gegenereignis von „in allen drei Städten Gewitter“.
+    solution: |-
+      [[o.evtxt == 'allen drei Städten' ? '**Kein Gewitter in allen drei Städten:** $P = (1 - p_A)(1 - p_B)(1 - p_C)$.' : '**Mindestens eine Stadt ohne Gewitter:** Gegenereignis von „überall Gewitter“, also $P = 1 - p_A \cdot p_B \cdot p_C$.']]
+
+      **Einsetzen:** $p_A = [[num(o.pa / 100, 2)]]$, $p_B = [[num(o.pb / 100, 2)]]$, $p_C = [[num(o.pc / 100, 2)]]$ ⇒ $P \approx [[num(o.evtxt == 'allen drei Städten' ? (1 - o.pa / 100) * (1 - o.pb / 100) * (1 - o.pc / 100) : 1 - o.pa * o.pb * o.pc / 1000000, 3)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „mindestens eine ohne“ mit „alle ohne“ verwechseln.
+  b1:
+    hints:
+      - |-
+        Skizze: Fangstange = Kegelhöhe $h$, Mantellinie unter dem Winkel $\alpha$ zur Stange.
+      - |-
+        $\tan(\alpha) = \frac{r}{h}$ ⇒ $r = h \tan(\alpha)$.
+      - |-
+        Kegelhöhe im Abstand $e$: $h - \frac{e}{\tan(\alpha)}$ – ist sie mindestens [[o.ha]] m?
+    solution: |-
+      **1. Radius:** $r = [[num(val(o.h), 2)]] \cdot \tan([[o.al]]°) \approx [[num(val(o.h) * tand(o.al), 2)]]$ m.
+
+      **2. Höhe des Schutzbereichs bei $e$ = [[o.e]] m:** $[[num(val(o.h), 2)]] - \frac{[[num(val(o.e), 2)]]}{\tan([[o.al]]°)} \approx [[num(val(o.h) - val(o.e) / tand(o.al), 2)]]$ m.
+
+      **3. Vergleich** mit der Antennenhöhe [[o.ha]] m: Die Antenne liegt vollständig im Schutzbereich, wenn die Kegelhöhe dort mindestens so groß ist.
+
+      **Mit GeoGebra:** `[[dot(val(o.h))]] tand([[o.al]])` und `[[dot(val(o.h))]] - [[dot(val(o.e))]] / tand([[o.al]])` (Winkel in Grad).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Winkel zum Boden statt zur Stange messen ($\tan$ und $\cot$ vertauscht).

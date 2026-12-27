@@ -1,0 +1,32 @@
+id: am-bhs-a-geschwindigkeitskontrolle-binomial-formel-erwartungswert
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; [[o.pd]])$.
+      - |-
+        $P(X = a) = \binom{n}{a} p^a (1 - p)^{n - a}$.
+      - |-
+        $p$ gehört zu „zu schnell“ und hat den Exponenten $a$.
+    solution: |-
+      **Formel:** $P(X = a) = \binom{[[o.n]]}{a} \cdot [[o.pd]]^a \cdot [[num(1 - val(o.p) / 100, 2)]]^{[[o.n]] - a}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten weglassen oder $p$ und $1 - p$ vertauschen.
+  a2:
+    hints:
+      - |-
+        $E(X) = n \cdot p$.
+      - |-
+        $\sigma = \sqrt{n p (1 - p)}$.
+      - |-
+        $n = [[o.n]]$, $p = [[o.pd]]$.
+    solution: |-
+      **1. Erwartungswert:** $E(X) = [[o.n]] \cdot [[o.pd]] = [[num(val(o.n) * val(o.p) / 100, 2)]]$.
+
+      **2. Standardabweichung:** $\sigma = \sqrt{[[o.n]] \cdot [[o.pd]] \cdot [[num(1 - val(o.p) / 100, 2)]]} \approx [[num(sqrt(val(o.n) * val(o.p) / 100 * (1 - val(o.p) / 100)), 2)]]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Varianz $n p (1-p)$ statt der Standardabweichung angeben oder $\sqrt{n p}$ rechnen.
