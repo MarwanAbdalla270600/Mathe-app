@@ -1,0 +1,22 @@
+id: srdp-bhs-a-gefaess-kugeln-mit-zuruecklegen
+subtasks:
+  a:
+    hints:
+      - |-
+        Mit Zurücklegen ändert sich der Inhalt des Gefäßes nicht – die Wahrscheinlichkeiten sind bei beiden Zügen gleich.
+      - |-
+        $P(\text{rot}) = \frac{[[o.r]]}{a}$, $P(\text{weiß}) = \frac{a - [[o.r]]}{a}$. Zweimal rot: $\left(\frac{[[o.r]]}{a}\right)^2$.
+      - |-
+        $\left(\frac{[[o.r]]}{a}\right)^2 = [[num(val(o.P) / 100, 6)]]$ ⇒ $\frac{[[o.r]]}{a} = \sqrt{[[num(val(o.P) / 100, 6)]]}$.
+    solution: |-
+      **1. Weiß:** $P(\text{weiß}) = \frac{a - [[o.r]]}{a}$ (alle Kugeln außer den roten).
+
+      **2. Zweimal rot:** $\left(\frac{[[o.r]]}{a}\right)^2 = \frac{[[o.P]]}{100} = [[num(val(o.P) / 100, 6)]]$.
+
+      **3. Auflösen:** $\frac{[[o.r]]}{a} = \sqrt{[[num(val(o.P) / 100, 6)]]} \approx [[num(sqrt(val(o.P) / 100), 4)]]$ ⇒ $a = \frac{[[o.r]]}{[[num(sqrt(val(o.P) / 100), 4)]]} \approx [[num(o.r / sqrt(val(o.P) / 100), 1)]]$.
+
+      **Mit GeoGebra:** `Löse(([[o.r]] / a)^2 = [[dot(val(o.P) / 100)]], a)` – die positive Lösung.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Prozentangabe nicht durch $100$ dividieren; die Wurzel vergessen ($\frac{[[o.r]]}{a} = [[num(val(o.P) / 100, 6)]]$).

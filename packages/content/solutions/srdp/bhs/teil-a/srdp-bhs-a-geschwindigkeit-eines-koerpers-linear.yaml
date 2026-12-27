@@ -1,0 +1,22 @@
+id: srdp-bhs-a-geschwindigkeit-eines-koerpers-linear
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Punkte $(t \mid v)$ legen die lineare Funktion fest.
+      - |-
+        Steigung $a = \frac{[[o.v2]] - [[o.v1]]}{[[o.t2]] - [[o.t1]]}$, dann $b$ aus $v([[o.t1]]) = [[o.v1]]$.
+      - |-
+        $a = [[o.a]]$, $b = [[o.b]]$; setzen Sie $t = [[o.t3]]$ ein.
+    solution: |-
+      **1. Steigung:** $a = \frac{[[o.v2]] - [[o.v1]]}{[[o.t2]] - [[o.t1]]} = \frac{[[num(val(o.v2) - val(o.v1), 2)]]}{[[o.t2 - o.t1]]} = [[o.a]]$ m/s².
+
+      **2. Achsenabschnitt:** $[[o.v1]] = [[o.a]] \cdot [[o.t1]] + b$ ⇒ $b = [[o.b]]$ m/s.
+
+      **3. Einsetzen:** $v([[o.t3]]) = [[o.a]] \cdot [[o.t3]] + [[o.b]] = [[num(val(o.a) * val(o.t3) + val(o.b), 2)]]$ m/s.
+
+      **Mit GeoGebra:** `Löse({a * [[o.t1]] + b = [[dot(val(o.v1))]], a * [[o.t2]] + b = [[dot(val(o.v2))]]}, {a, b})`, danach `a * [[dot(val(o.t3))]] + b`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $b = [[o.v1]]$ setzen (aber $t = [[o.t1]]$, nicht $0$); Zeit- und Geschwindigkeitsdifferenz im Quotienten vertauschen.

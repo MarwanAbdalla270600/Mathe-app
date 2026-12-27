@@ -1,0 +1,22 @@
+id: srdp-bhs-a-gefluegelbestand-e-funktion-pruefen
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Modell wird aus den Werten von 1999 ($t = 0$) und 2020 ($t = 21$) bestimmt; 2010 dient zur Überprüfung.
+      - |-
+        $a = [[o.a]]$, $[[o.a]] \cdot e^{21 \lambda} = [[o.f21]]$ ⇒ $\lambda = \frac{\ln\left(\frac{[[o.f21]]}{[[o.a]]}\right)}{21}$.
+      - |-
+        Modellwert 2010: $f(11)$. Relative Abweichung $= \frac{|f(11) - [[o.f10]]|}{[[o.f10]]}$.
+    solution: |-
+      **1. Parameter:** $\lambda = \frac{\ln\left(\frac{[[o.f21]]}{[[o.a]]}\right)}{21} \approx [[num(ln(o.f21 / o.a) / 21, 5)]]$.
+
+      **2. Modellwert 2010:** $f(11) = [[o.a]] \cdot e^{[[num(ln(o.f21 / o.a) / 21, 5)]] \cdot 11} \approx [[num(o.a * exp(11 * ln(o.f21 / o.a) / 21), 2)]]$ Tiere.
+
+      **3. Abweichung:** $\frac{|[[num(o.a * exp(11 * ln(o.f21 / o.a) / 21), 2)]] - [[o.f10]]|}{[[o.f10]]} \approx [[num(100 * abs(o.a * exp(11 * ln(o.f21 / o.a) / 21) - o.f10) / o.f10, 2)]]\,\%$.
+
+      **Mit GeoGebra:** `λ = ln([[o.f21]] / [[o.a]]) / 21`, `f(t) = [[o.a]] exp(λ t)` und `abs(f(11) - [[o.f10]]) / [[o.f10]]`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Durch $20$ statt $21$ Jahre teilen; $\lambda = \frac{[[o.f21]] - [[o.a]]}{21 \cdot [[o.a]]}$ (linear gedacht); die Abweichung auf den Modellwert statt auf den tatsächlichen Wert beziehen.

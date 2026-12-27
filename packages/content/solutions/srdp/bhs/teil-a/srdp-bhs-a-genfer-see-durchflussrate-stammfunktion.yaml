@@ -1,0 +1,24 @@
+id: srdp-bhs-a-genfer-see-durchflussrate-stammfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        $f$ ist eine Rate (m³/h). Was ergibt das Integral einer Rate über die Zeit?
+      - |-
+        $F' = f$: Das Vorzeichen von $f$ bestimmt das Monotonieverhalten von $F$, das Monotonieverhalten von $f$ die Krümmung von $F$.
+      - |-
+        $f > 0$ überall ⇒ $F$ steigt überall. $f$ steigt zwischen $t = [[o.tmin]]$ und $t = [[o.tmax]]$ ⇒ $F$ dort positiv gekrümmt; größter Anstieg von $F$ beim Maximum von $f$.
+    solution: |-
+      **1. Integral:** $\int_0^{48} f(t)\,\mathrm{d}t$ hat die Einheit m³/h $\cdot$ h $=$ m³ – die in $48$ Stunden abgeflossene Wassermenge.
+
+      **2. Monotonie von $F$:** $f(t) \geq ([[o.M]] - [[o.Am]]) \cdot 10^5 > 0$ ⇒ $F$ ist überall streng monoton steigend.
+
+      **3. Krümmung von $F$:** $F'' = f'$. Wo $f$ fällt (z. B. vor $t = [[o.tmin]]$), ist $F$ negativ gekrümmt; wo $f$ steigt (zwischen $[[o.tmin]]$ und $[[o.tmax]]$), positiv gekrümmt.
+
+      **4. Größter Anstieg von $F$:** dort, wo $f$ maximal ist, also bei $t = [[o.tmax]]$.
+
+      **Mit GeoGebra:** `f(t) = ([[o.M]] - [[o.Am]] cos(2π / [[o.P]] (t - [[o.tmin]]))) * 10^5` und `Integral(f, 0, 48)`; `Stammfunktion(f)` zeichnen und das Steigungsverhalten mit $f$ vergleichen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Das Integral als mittlere Rate deuten (dafür müsste man durch $48$ dividieren); Krümmung von $F$ aus dem Vorzeichen von $f$ statt aus dem Monotonieverhalten von $f$ ableiten.

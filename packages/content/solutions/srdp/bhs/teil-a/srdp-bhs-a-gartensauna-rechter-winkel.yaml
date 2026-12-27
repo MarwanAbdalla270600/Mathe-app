@@ -1,0 +1,20 @@
+id: srdp-bhs-a-gartensauna-rechter-winkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Dreieck ist genau dann rechtwinkelig, wenn die Seitenlängen den Satz von Pythagoras erfüllen (Umkehrung des Satzes).
+      - |-
+        Prüfen Sie $[[o.p]]^2 + [[o.q]]^2 \stackrel{?}{=} [[o.d]]^2$. Dann ist $\gamma = 90°$ und $[[o.d]]$ m die Hypotenuse.
+      - |-
+        Für $\alpha$ (an der $[[o.p]]$-m-Wand): Gegenkathete $[[o.q]]$, Ankathete $[[o.p]]$ ⇒ $\tan(\alpha) = \frac{[[o.q]]}{[[o.p]]}$.
+    solution: |-
+      **1. Pythagoras prüfen:** $[[o.p]]^2 + [[o.q]]^2 = [[num(val(o.p) ^ 2 + val(o.q) ^ 2, 4)]]$ und $[[o.d]]^2 = [[num(val(o.d) ^ 2, 4)]]$ – gleich, also ist $\gamma = 90°$.
+
+      **2. Winkel $\alpha$:** $\tan(\alpha) = \frac{[[o.q]]}{[[o.p]]}$ ⇒ $\alpha = \arctan\left(\frac{[[o.q]]}{[[o.p]]}\right) \approx [[num(atand(val(o.q) / val(o.p)), 1)]]°$.
+
+      **Mit GeoGebra:** `atand([[dot(val(o.q))]] / [[dot(val(o.p))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Seitenlängen addieren statt quadrieren; bei $\alpha$ Gegen- und Ankathete vertauschen (das ergäbe $[[num(90 - atand(val(o.q) / val(o.p)), 1)]]°$).

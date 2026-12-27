@@ -1,0 +1,20 @@
+id: srdp-bhs-a-geschwindigkeit-formel-genau-a
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ ist binomialverteilt: $n = [[o.n]]$ unabhängige Fahrzeuge, jedes mit derselben Wahrscheinlichkeit zu schnell.
+      - |-
+        $p = [[num(val(o.pq) / 100, 2)]]$ (zu schnell), $1 - p = [[num(1 - val(o.pq) / 100, 2)]]$.
+      - |-
+        $P(X = a) = \binom{n}{a} \cdot p^a \cdot (1 - p)^{n - a}$ – Reihenfolge im Binomialkoeffizienten beachten.
+    solution: |-
+      **1. Modell:** $X \sim B(n = [[o.n]];\ p = [[num(val(o.pq) / 100, 2)]])$.
+
+      **2. Formel:** $P(X = a) = \binom{[[o.n]]}{a} \cdot [[num(val(o.pq) / 100, 2)]]^a \cdot [[num(1 - val(o.pq) / 100, 2)]]^{[[o.n]] - a}$.
+
+      **3. Bedeutung der Teile:** $\binom{[[o.n]]}{a}$ zählt die möglichen Positionen der $a$ zu schnellen Fahrzeuge; $p^a$ gehört zu den zu schnellen, $(1 - p)^{[[o.n]] - a}$ zu den übrigen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $p$ und $1 - p$ vertauschen; den Binomialkoeffizienten weglassen oder $\binom{a}{n}$ schreiben.
