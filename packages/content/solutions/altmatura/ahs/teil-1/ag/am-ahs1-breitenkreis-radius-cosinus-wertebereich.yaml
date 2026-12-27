@@ -1,0 +1,24 @@
+id: am-ahs1-breitenkreis-radius-cosinus-wertebereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Überlegen Sie, wie sich $\cos(\varphi)$ zwischen $0^\circ$ und $90^\circ$ verhält: steigt oder fällt der Wert?
+      - |-
+        $\cos$ ist in diesem Bereich streng monoton fallend. Den größten Radius erhält man also bei $\varphi = [[o.lo]]^\circ$, den kleinsten bei $\varphi = [[o.hi]]^\circ$.
+      - |-
+        Berechnen Sie $6\,370 \cdot \cos([[o.hi]]^\circ)$ und $6\,370 \cdot \cos([[o.lo]]^\circ)$. Diese beiden Werte sind die Intervallgrenzen.
+    solution: |-
+      **1. Monotonie:** Für $0^\circ \leq \varphi \leq 90^\circ$ fällt $\cos(\varphi)$ streng monoton von $1$ auf $0$. Damit fällt auch $r = 6\,370 \cdot \cos(\varphi)$.
+
+      **2. Randwerte:** Weil $r$ monoton ist, liegen das kleinste und das größte $r$ an den Rändern des Breitenbereichs:
+
+      $$r_{\min} = 6\,370 \cdot \cos([[o.hi]]^\circ), \qquad r_{\max} = 6\,370 \cdot \cos([[o.lo]]^\circ)$$
+
+      Merkwerte: $\cos(0^\circ) = 1$, $\cos(30^\circ) \approx 0{,}866$, $\cos(45^\circ) \approx 0{,}707$, $\cos(60^\circ) = 0{,}5$, $\cos(90^\circ) = 0$.
+
+      **3. Intervall:** $W = [r_{\min}; r_{\max}]$, auf ganze km gerundet.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Grenzen vertauschen (der kleinere Winkel gibt den **größeren** Radius) oder einfach $[0; 6\,370]$ ankreuzen. Dieses Intervall enthält zwar alle Werte, ist aber nicht das kleinstmögliche.

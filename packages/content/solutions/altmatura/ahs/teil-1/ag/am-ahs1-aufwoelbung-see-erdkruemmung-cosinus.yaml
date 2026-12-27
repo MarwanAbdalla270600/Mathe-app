@@ -1,0 +1,22 @@
+id: am-ahs1-aufwoelbung-see-erdkruemmung-cosinus
+subtasks:
+  a1:
+    hints:
+      - |-
+        Fertigen Sie eine Skizze an: Kreismittelpunkt $M$, zwei Radien zu den Endpunkten des Sees, die Sehne dazwischen und den Radius durch die Sehnenmitte.
+      - |-
+        Der Radius durch die Sehnenmitte halbiert den Winkel $\varphi$ und steht normal auf die Sehne. So entsteht ein rechtwinkeliges Dreieck mit Hypotenuse $R$ und Winkel $\frac{\varphi}{2}$ bei $M$.
+      - |-
+        Der Abstand von $M$ zur Sehnenmitte ist $R \cdot \cos\left(\frac{\varphi}{2}\right)$. Die Aufwölbung ist der Rest bis zur Kugeloberfläche: $R - R \cdot \cos\left(\frac{\varphi}{2}\right)$. Rechnen Sie in Metern.
+    solution: |-
+      **1. Rechtwinkeliges Dreieck:** Der Radius durch die Mitte der Sehne halbiert den Mittelpunktswinkel und steht normal auf die Sehne. Im Dreieck aus $M$, einem Endpunkt und der Sehnenmitte gilt daher:
+
+      $$\cos\left(\frac{\varphi}{2}\right) = \frac{\overline{M\,\text{Sehnenmitte}}}{R} \quad\Rightarrow\quad \overline{M\,\text{Sehnenmitte}} = R \cdot \cos\left(\frac{\varphi}{2}\right)$$
+
+      **2. Aufwölbung:** Das ist die Differenz zwischen dem Radius und diesem Abstand:
+
+      $$h = R - R \cdot \cos\left(\frac{\varphi}{2}\right) = 6\,370\,000\,\text{m} \cdot \left(1 - \cos\left(\frac{[[o.phi]]^\circ}{2}\right)\right) \approx [[o.h]]\,\text{m}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den ganzen Winkel $\varphi$ statt $\frac{\varphi}{2}$ verwenden, den Taschenrechner im Bogenmaß statt im Gradmaß rechnen lassen oder km und m verwechseln. Weil $\cos\left(\frac{\varphi}{2}\right)$ sehr nahe bei $1$ liegt, müssen Sie mit genügend Nachkommastellen rechnen.
