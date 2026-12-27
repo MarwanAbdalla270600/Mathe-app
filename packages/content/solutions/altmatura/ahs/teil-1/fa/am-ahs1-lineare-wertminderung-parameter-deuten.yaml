@@ -1,0 +1,22 @@
+id: am-ahs1-lineare-wertminderung-parameter-deuten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $t = 0$ ein. Was bedeutet $W(0)$ im Sachzusammenhang?
+      - |-
+        $W(0) = d$ ist der Wert direkt bei der Anschaffung. Wenn $t$ um $1$ zunimmt, ändert sich $W(t)$ um $-k$.
+      - |-
+        $k$ ist also ein Betrag in Euro, um den der Wert pro Zeiteinheit sinkt – keine Prozentangabe und keine Zeitangabe.
+    solution: |-
+      **1. Startwert:** $W(0) = [[o.eq == 'd - k \cdot t' ? 'd - k \cdot 0' : '-k \cdot 0 + d']] = d$. Also ist $d$ der Wert zum Zeitpunkt der Anschaffung: der **Anschaffungswert** in Euro.
+
+      **2. Änderung pro Zeiteinheit:**
+
+      $$W(t + 1) - W(t) = -k$$
+
+      Pro Zeiteinheit nimmt der Wert um $k$ Euro ab – $k$ ist die **Wertminderung pro Zeiteinheit** in Euro. Weil $k$ mit dem Faktor $t$ multipliziert wird (und nicht als Exponent auftritt), ist es eine konstante Abnahme in Euro, keine prozentuelle.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: Rollen von $k$ und $d$ vertauschen, $k$ als prozentuelle Abnahme deuten (das wäre ein exponentielles Modell) oder $d$ für die gesamte Wertminderung halten.

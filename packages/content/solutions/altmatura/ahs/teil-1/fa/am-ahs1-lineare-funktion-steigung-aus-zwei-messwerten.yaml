@@ -1,0 +1,22 @@
+id: am-ahs1-lineare-funktion-steigung-aus-zwei-messwerten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Steigung $k$ einer linearen Funktion ist die Änderung des Funktionswerts pro Zeiteinheit.
+      - |-
+        $k = \frac{[[o.F]]([[o.t]]) - [[o.F]](0)}{[[o.t]] - 0}$. Nimmt der Wert ab, wird $k$ negativ.
+      - |-
+        $k = \frac{[[o.y1]] - [[o.y0]]}{[[o.t]]}$
+    solution: |-
+      **1. Werte ablesen:** $[[o.F]](0) = [[o.y0]]$ und $[[o.F]]([[o.t]]) = [[o.y1]]$.
+
+      **2. Differenzenquotient:**
+
+      $$k = \frac{[[o.F]]([[o.t]]) - [[o.F]](0)}{[[o.t]] - 0} = \frac{[[o.y1]] - [[o.y0]]}{[[o.t]]} = \frac{[[num(val(o.y1) - val(o.y0), 4)]]}{[[o.t]]} = [[o.k]]$$
+
+      **3. Deutung:** Pro Zeiteinheit ändert sich der Wert um $[[o.k]]$[[val(o.k) < 0 ? ' – er nimmt ab, deshalb ist $k$ negativ' : ' – er nimmt zu']].
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: Kehrwert $\frac{[[o.t]]}{\ldots}$, nur die Gesamtänderung $[[num(val(o.y1) - val(o.y0), 4)]]$ ohne Division durch die Zeit, Vorzeichenfehler, oder $\frac{[[o.y1]]}{[[o.t]]}$ (Endwert statt Änderung).

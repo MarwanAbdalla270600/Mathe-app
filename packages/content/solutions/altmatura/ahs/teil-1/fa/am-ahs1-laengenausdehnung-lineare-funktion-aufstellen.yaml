@@ -1,0 +1,24 @@
+id: am-ahs1-laengenausdehnung-lineare-funktion-aufstellen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine lineare Funktion hat die Form $l(T) = k \cdot T + d$. Die Steigung $k$ ist die Längenänderung pro $1$ °C.
+      - |-
+        $k = \frac{[[o.d]]}{[[o.dT]]}$. Achtung: $d$ ist **nicht** einfach $[[o.L0]]$, weil die Länge $[[o.L0]]$ m bei $[[o.T0]]$ °C gilt und nicht bei $0$ °C.
+      - |-
+        Setzen Sie den Punkt $([[o.T0]] \mid [[o.L0]])$ ein: $[[o.L0]] = [[o.k]] \cdot ([[o.T0]]) + d$.
+    solution: |-
+      **1. Steigung:** Bei einer Erwärmung um $[[o.dT]]$ °C wird es um $[[o.d]]$ m länger:
+
+      $$k = \frac{[[o.d]]}{[[o.dT]]} = [[o.k]]$$
+
+      **2. Achsenabschnitt:** Die Funktion muss durch den Punkt $([[o.T0]] \mid [[o.L0]])$ gehen:
+
+      $$[[o.L0]] = [[o.k]] \cdot ([[o.T0]]) + d \quad\Rightarrow\quad d = [[o.L0]] - [[o.k]] \cdot ([[o.T0]]) = [[num(val(o.L0) - val(o.k)*val(o.T0), 4)]]$$
+
+      **3. Kontrolle:** $d = l(0)$ ist die Länge bei $0$ °C. [[val(o.T0) < 0 ? 'Weil $0$ °C wärmer ist als die Ausgangstemperatur, muss sie etwas größer' : 'Weil $0$ °C kälter ist als die Ausgangstemperatur, muss sie etwas kleiner']] als $[[o.L0]]$ m sein.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: $d = [[o.L0]]$ (Länge bei $[[o.T0]]$ °C mit der Länge bei $0$ °C verwechselt), falsches Vorzeichen beim Einsetzen der Temperatur, oder $[[o.d]]$ direkt als Steigung (Ausdehnung für $[[o.dT]]$ °C statt pro °C).

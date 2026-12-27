@@ -1,0 +1,24 @@
+id: am-ahs1-kredit-schuldenstand-differenzengleichung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gehen Sie die Reihenfolge am Ende eines [[o.per]] durch: Was passiert zuerst mit dem Schuldenstand $S(t)$, was danach?
+      - |-
+        Eine Erhöhung um $[[o.i]]\,\%$ bedeutet Multiplikation mit dem Zinsfaktor $1 + \frac{[[o.i]]}{100} = [[num(1 + val(o.i)/100, 4)]]$. Die Rückzahlung verringert die Schulden.
+      - |-
+        Zuerst $S(t) \cdot [[num(1 + val(o.i)/100, 4)]]$, dann wird $[[o.R]]$ abgezogen.
+    solution: |-
+      **1. Verzinsung:** Die Schulden wachsen um $[[o.i]]\,\%$. Das neue Kapital ist $100\,\% + [[o.i]]\,\%$ des alten, also
+
+      $$S(t) \cdot \left(1 + \frac{[[o.i]]}{100}\right) = S(t) \cdot [[num(1 + val(o.i)/100, 4)]]$$
+
+      **2. Rückzahlung:** Danach wird die Rate von $[[o.R]]$ Euro zurückgezahlt – sie wird **abgezogen**, und zwar erst **nach** der Verzinsung.
+
+      **3. Differenzengleichung:**
+
+      $$S(t + 1) = S(t) \cdot [[num(1 + val(o.i)/100, 4)]] - [[o.R]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: nur $[[num(val(o.i)/100, 4)]]$ statt $[[num(1 + val(o.i)/100, 4)]]$ als Faktor (das wären nur die Zinsen ohne die bestehenden Schulden), $+$ statt $-$ bei der Rate, oder Rate vor der Verzinsung abziehen ($(S(t) - [[o.R]]) \cdot \ldots$).
