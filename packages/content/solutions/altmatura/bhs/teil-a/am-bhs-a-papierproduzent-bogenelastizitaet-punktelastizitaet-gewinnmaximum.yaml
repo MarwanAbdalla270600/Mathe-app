@@ -1,0 +1,48 @@
+id: am-bhs-a-papierproduzent-bogenelastizitaet-punktelastizitaet-gewinnmaximum
+subtasks:
+  b1:
+    hints:
+      - |-
+        Nachfragemenge aus dem Preis: $x(p) = \frac{[[o.p0]] - p}{[[o.s]]}$.
+      - |-
+        $x_1 = x([[num(val(o.pa), 2)]])$, $x_2 = x([[num(val(o.pb), 2)]])$.
+      - |-
+        $\varepsilon = \frac{(x_2 - x_1) / x_1}{(p_2 - p_1) / p_1}$.
+    solution: |-
+      **1. Mengen:** $x_1 = \frac{[[o.p0]] - [[num(val(o.pa), 2)]]}{[[o.s]]} = [[num((o.p0 - val(o.pa)) / val(o.s), 1)]]$, $x_2 = \frac{[[o.p0]] - [[num(val(o.pb), 2)]]}{[[o.s]]} = [[num((o.p0 - val(o.pb)) / val(o.s), 1)]]$ ME.
+
+      **2. Relative Änderungen:** $\frac{\Delta x}{x_1} \approx [[num(((o.p0 - val(o.pb)) - (o.p0 - val(o.pa))) / (o.p0 - val(o.pa)), 4)]]$, $\frac{\Delta p}{p_1} \approx [[num((val(o.pb) - val(o.pa)) / val(o.pa), 4)]]$.
+
+      **3. Bogenelastizität:** $\varepsilon \approx [[num((((o.p0 - val(o.pb)) - (o.p0 - val(o.pa))) / (o.p0 - val(o.pa))) / ((val(o.pb) - val(o.pa)) / val(o.pa)), 2)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die absoluten statt der relativen Änderungen verwenden oder den Kehrwert bilden.
+  b2:
+    hints:
+      - |-
+        Nach $x$ umformen: $x(p) = \frac{[[o.p0]] - p}{[[o.s]]}$.
+      - |-
+        $x'(p) = -\frac{1}{[[o.s]]}$.
+      - |-
+        $\varepsilon(p) = x'(p) \cdot \frac{p}{x(p)}$ – $[[o.s]]$ kürzt sich weg.
+    solution: |-
+      **Rechnung:** $\varepsilon(p) = -\frac{1}{[[o.s]]} \cdot \frac{p}{\frac{[[o.p0]] - p}{[[o.s]]}} = \frac{-p}{[[o.p0]] - p} = \frac{p}{p - [[o.p0]]}$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $p_N'(x)$ statt $x'(p)$ verwenden.
+  d1:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x)$.
+      - |-
+        Notwendige Bedingung für ein Maximum: $G'(x) = 0$.
+      - |-
+        $G'(x) = E'(x) - K'(x)$.
+    solution: |-
+      **Begründung:** $G'(x) = E'(x) - K'(x) = 0$ ⇔ $E'(x) = K'(x)$ – Grenzerlös = Grenzkosten.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Das Gewinnmaximum mit dem Erlösmaximum oder der Gewinngrenze verwechseln.

@@ -1,0 +1,48 @@
+id: am-bhs-a-parallelogramm-flaecheninhalt-sinus-diagonale-cosinussatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie die Höhe $h_a$ von $D$ auf $a$ ein.
+      - |-
+        Es entsteht ein rechtwinkeliges Dreieck mit Hypotenuse $b$ und Winkel $\alpha$.
+      - |-
+        $h_a$ ist die Gegenkathete von $\alpha$.
+    solution: |-
+      **Begründung:** Im rechtwinkeligen Dreieck gilt $\sin(\alpha) = \frac{h_a}{b}$ ⇒ $h_a = b \sin(\alpha)$; in (1) eingesetzt: $A = a \cdot b \cdot \sin(\alpha)$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\cos$ statt $\sin$ verwenden ($h_a$ liegt gegenüber von $\alpha$).
+  b1:
+    hints:
+      - |-
+        Formel (2) nach $a$ umformen.
+      - |-
+        $a = \frac{A}{b \sin(\alpha)}$.
+      - |-
+        Diagonale $BD$ liegt gegenüber von $\alpha$: Cosinussatz.
+    solution: |-
+      **1. Seite:** $a = \frac{[[num(val(o.A), 0)]]}{[[num(val(o.b), 1)]] \cdot \sin([[o.al]]°)} \approx [[num(val(o.A) / (val(o.b) * sind(o.al)), 1)]]$ m.
+
+      **2. Diagonale:** $\overline{BD}^2 = a^2 + b^2 - 2ab\cos([[o.al]]°)$ ⇒ $\overline{BD} \approx [[num(sqrt((val(o.A) / (val(o.b) * sind(o.al)))^2 + val(o.b)^2 - 2 * val(o.A) / (val(o.b) * sind(o.al)) * val(o.b) * cosd(o.al)), 1)]]$ m.
+
+      **Mit GeoGebra:** `a = [[dot(val(o.A))]] / ([[dot(val(o.b))]] sind([[o.al]]))`, dann `sqrt(a^2 + [[dot(val(o.b))]]^2 - 2 a [[dot(val(o.b))]] cosd([[o.al]]))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Für $\overline{BD}$ den Winkel $180° - \alpha$ verwenden (das ergibt die andere Diagonale $\overline{AC}$).
+  c1:
+    hints:
+      - |-
+        $A = a \cdot h_a$ – beide Faktoren ändern sich.
+      - |-
+        Seite: [[o.ftxt]] ⇒ Faktor $k$; Höhe: [[o.htxt]] ⇒ Faktor $m$.
+      - |-
+        Neuer Flächeninhalt $= k \cdot m \cdot A$.
+    solution: |-
+      **Vorgehen:** Faktor für $a$ ([[o.ftxt]]) und Faktor für $h_a$ ([[o.htxt]]) bestimmen und multiplizieren; das Produkt gibt an, wie sich $A$ ändert.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Prozentänderungen addieren statt Faktoren multiplizieren.

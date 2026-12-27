@@ -1,0 +1,62 @@
+id: am-bhs-a-pauschalreisen-binomial-ueberbuchung-gewinnformel
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X$ = Anzahl nicht in Anspruch genommener Plätze.
+      - |-
+        $X \sim B([[o.N]]; [[o.qd]])$.
+      - |-
+        Gesucht $P(X \leq [[o.k]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.N]]; [[o.qd]])$, $P(X \leq [[o.k]])$.
+
+      **Mit GeoGebra:** `Binomial([[o.N]], [[dot(o.q / 100)]], [[o.k]], true)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit $p = [[o.pd]]$ rechnen (das zählt die in Anspruch genommenen Plätze).
+  a2:
+    hints:
+      - |-
+        Struktur: $\binom{n}{k} p^k (1-p)^{n-k}$.
+      - |-
+        $p = [[o.qd]]$ gehört zu „nicht in Anspruch genommen“, $k = [[o.j]]$.
+      - |-
+        Das ist $P(X = [[o.j]])$.
+    solution: |-
+      **Deutung:** $\binom{[[o.N]]}{[[o.j]]} [[o.qd]]^{[[o.j]]} [[o.pd]]^{[[o.Nj]]} = P(X = [[o.j]])$: genau [[o.j]] der [[o.N]] Plätze werden nicht in Anspruch genommen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** „genau“ mit „mindestens“ oder „höchstens“ verwechseln.
+  b1:
+    hints:
+      - |-
+        Jetzt $n = [[o.M]]$, $p = [[o.qd]]$.
+      - |-
+        Die Plätze reichen nicht, wenn mehr als [[o.N]] Personen kommen, also weniger als [[o.ex]] Plätze frei bleiben.
+      - |-
+        $P(X \leq [[o.ex - 1]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.M]]; [[o.qd]])$; nicht ausreichend, wenn $X \leq [[o.ex - 1]]$.
+
+      **Mit GeoGebra:** `Binomial([[o.M]], [[dot(o.q / 100)]], [[o.ex - 1]], true)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $P(X \leq [[o.ex]])$ berechnen – bei $X = [[o.ex]]$ reichen die Plätze genau.
+  c1:
+    hints:
+      - |-
+        Gewinn aus gebuchten Plätzen: $a \cdot x$.
+      - |-
+        Verlust: $[[o.L]] \cdot ([[o.N]] - x)$.
+      - |-
+        $G = a x - [[o.L]] ([[o.N]] - x)$ nach $x$ umformen.
+    solution: |-
+      **Umformen:** $G = a x - [[o.L * o.N]] + [[o.L]] x$ ⇒ $G + [[o.L * o.N]] = (a + [[o.L]]) x$ ⇒ $x = \frac{G + [[o.L * o.N]]}{a + [[o.L]]}$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Vorzeichenfehler beim Ausmultiplizieren von $-[[o.L]]([[o.N]] - x)$.
