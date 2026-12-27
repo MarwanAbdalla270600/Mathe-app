@@ -1,0 +1,50 @@
+id: am-bhs-a-new-horizons-weg-zehnerpotenz-lineares-modell-sehwinkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Weg = Geschwindigkeit · Zeit – Zeit in Sekunden.
+      - |-
+        $[[o.y]]$ Jahre $= [[o.y]] \cdot 365 \cdot 24 \cdot 3600$ s.
+      - |-
+        Ergebnis in Gleitkommadarstellung angeben.
+    solution: |-
+      **1. Zeit:** $[[o.y]] \cdot 365 \cdot 24 \cdot 3600 = [[num(o.y * 31536000, 0)]]$ s.
+
+      **2. Weg:** $[[num(val(o.v), 1)]] \cdot [[num(o.y * 31536000, 0)]] \approx [[num(val(o.v) * o.y * 31536000 / 1000000000, 2)]] \cdot 10^{9}$ km.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit Stunden statt Sekunden rechnen.
+  b1:
+    hints:
+      - |-
+        Neue Geschwindigkeit: [[o.ftxt]] von $[[o.k]]$ AE pro Jahr.
+      - |-
+        Die Sonde startet [[o.ds]] Jahre später ⇒ Graph um [[o.ds]] nach rechts verschoben.
+      - |-
+        $E_2(t) = k_2 \cdot (t - [[o.ds]])$.
+    solution: |-
+      **1. Steigung:** $k_2$ = [[o.ftxt]] Geschwindigkeit, also $[[o.k]]$ mit dem entsprechenden Faktor multiplizieren.
+
+      **2. Verschiebung:** $E_2([[o.ds]]) = 0$ ⇒ $E_2(t) = k_2 \cdot (t - [[o.ds]])$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $t + [[o.ds]]$ statt $t - [[o.ds]]$ oder $k_2 t - [[o.ds]]$ schreiben.
+  c1:
+    hints:
+      - |-
+        Skizze: gleichschenkeliges Dreieck mit Spitze bei der Sonde, Basis $2r$.
+      - |-
+        Halber Sehwinkel: $\tan\left(\frac{\alpha}{2}\right) = \frac{r}{x}$.
+      - |-
+        $\alpha = 2 \arctan\left(\frac{r}{x}\right)$ – Gradmodus.
+    solution: |-
+      **Formel:** $\alpha = 2 \arctan\left(\frac{r}{x}\right) = 2 \arctan\left(\frac{[[o.r]]}{[[o.x]]}\right)$.
+
+      **Mit GeoGebra:** `2 atand(696000 / x)`, wobei für `x` der Abstand $[[o.x]]$ km eingesetzt wird (z. B. `6.2*10^9`).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Nur $\arctan\left(\frac{r}{x}\right)$ ohne Faktor 2 oder $\frac{x}{r}$ einsetzen.

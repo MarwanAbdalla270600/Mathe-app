@@ -1,0 +1,64 @@
+id: am-bhs-a-neugeborene-wahrscheinlichkeit-vorname-koerpermasse-aenderung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Laplace: günstige durch mögliche Fälle.
+      - |-
+        Günstig: [[o.B]] Buben; möglich: [[o.N]] Kinder.
+      - |-
+        $P = \frac{[[num(val(o.B), 0)]]}{[[num(val(o.N), 0)]]}$.
+    solution: |-
+      **Rechnung:** $P = \frac{[[num(val(o.B), 0)]]}{[[num(val(o.N), 0)]]} \approx [[num(val(o.B) / val(o.N), 4)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch die Anzahl der Mädchen dividieren.
+  b1:
+    hints:
+      - |-
+        $[[o.q]] = 1 - [[num(val(o.p) / 100, 3)]]$: Ein Bub heißt **nicht** [[o.name]].
+      - |-
+        $[[o.q]]^{[[o.n]]}$: keiner der [[o.n]] Buben heißt [[o.name]].
+      - |-
+        $1 - \ldots$: Gegenereignis.
+    solution: |-
+      **Deutung:** $1 - [[o.q]]^{[[o.n]]}$ = Wahrscheinlichkeit, dass mindestens einer der [[o.n]] Buben [[o.name]] heißt – rund $[[num(val(o.r) * 100, 0)]] \%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeit als Anteil der Buben deuten.
+  c1:
+    hints:
+      - |-
+        Gesucht ist die **nicht** zutreffende Aussage.
+      - |-
+        Absolute Änderung: [[o.m1]] kg − [[o.m0]] kg bzw. [[o.m2]] kg − [[o.m1]] kg; relative Änderung: bezogen auf den Anfangswert.
+      - |-
+        Mittlere Änderung pro Monat: Änderung : 12.
+    solution: |-
+      **Kennzahlen:**
+      - 1. Lebensjahr: $+[[num(val(o.m1) - val(o.m0), 1)]]$ kg, also $+[[num((val(o.m1) - val(o.m0)) / val(o.m0) * 100, 1)]] \%$, im Mittel $[[num((val(o.m1) - val(o.m0)) / 12, 3)]]$ kg pro Monat.
+      - 2. Lebensjahr: $+[[num(val(o.m2) - val(o.m1), 1)]]$ kg, also $+[[num((val(o.m2) - val(o.m1)) / val(o.m1) * 100, 1)]] \%$, im Mittel $[[num((val(o.m2) - val(o.m1)) / 12, 3)]]$ kg pro Monat.
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.c1A]]
+
+      **Typische Fehler:** Übersehen, dass die **falsche** Aussage gesucht ist.
+  c3:
+    hints:
+      - |-
+        Steigung aus zwei Punkten.
+      - |-
+        $k = \frac{[[o.m2d]] - [[o.m1d]]}{24 - 12}$.
+      - |-
+        $d = [[o.m1d]] - 12 k$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.m2) - val(o.m1), 1)]]}{12} \approx [[num((val(o.m2) - val(o.m1)) / 12, 4)]]$ kg pro Monat.
+
+      **2. Achsenabschnitt:** $d = [[o.m1d]] - 12 k = [[num(2 * val(o.m1) - val(o.m2), 2)]]$.
+
+      **Mit GeoGebra:** `Gerade((12, [[dot(val(o.m1))]]), (24, [[dot(val(o.m2))]]))`.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:** $d = [[o.m1d]]$ setzen (das wäre der Wert bei $t = 0$ nur, wenn die Gerade dort beginnt).

@@ -1,0 +1,50 @@
+id: am-bhs-a-niederschlagsmessung-boxplot-prozent-stueckweise
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwischen benachbarten Kennzahlen liegen jeweils rund 25 % der Werte.
+      - |-
+        $q_3$ = [[o.q3]] mm: mindestens 75 % der Werte sind höchstens so groß.
+      - |-
+        Minimum [[o.mn]] mm heißt: Es gab mindestens einen Tag ohne Niederschlag.
+    solution: |-
+      **Bedeutung der Kennzahlen:**
+      - Median [[o.me]] mm: mindestens die Hälfte der Tage hatte höchstens [[o.me]] mm.
+      - $q_3$ = [[o.q3]] mm: an mindestens 75 % der Tage höchstens [[o.q3]] mm.
+      - Minimum [[o.mn]] mm: nicht an jedem Tag Niederschlag.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „höchstens“ und „mehr als“ verwechseln.
+  b1:
+    hints:
+      - |-
+        Bezugsgröße ist der Normalwert [[o.nw]] mm.
+      - |-
+        Abweichung: $|[[o.h]] - [[o.nw]]| = [[abs(o.h - o.nw)]]$ mm.
+      - |-
+        $\frac{[[abs(o.h - o.nw)]]}{[[o.nw]]}$ in Prozent.
+    solution: |-
+      **Rechnung:** $\frac{[[abs(o.h - o.nw)]]}{[[o.nw]]} \approx [[num(abs(o.h - o.nw) / o.nw * 100, 1)]] \%$ [[o.dir]] dem Normalwert.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Auf den gemessenen Wert [[o.h]] mm beziehen.
+  c1:
+    hints:
+      - |-
+        Drei Bereiche: bis 500 m, über 500 bis 800 m, über 800 m.
+      - |-
+        „bis einschließlich“: 500 m gehört noch zum ersten Bereich, 800 m zum zweiten.
+      - |-
+        Ordnen Sie [[o.H1]], [[o.H2]] und [[o.H3]] jeweils zu.
+    solution: |-
+      **Zuordnung:**
+      - [[o.H1]] m → [[o.H1 <= 500 ? '1' : (o.H1 <= 800 ? '1,5' : '2')]] m
+      - [[o.H2]] m → [[o.H2 <= 500 ? '1' : (o.H2 <= 800 ? '1,5' : '2')]] m
+      - [[o.H3]] m → [[o.H3 <= 500 ? '1' : (o.H3 <= 800 ? '1,5' : '2')]] m
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Grenzwerte wie 500 m oder 800 m dem höheren Bereich zuordnen.

@@ -1,0 +1,50 @@
+id: am-bhs-a-nachhaltige-entwicklungsziele-armut-linear-zehnerpotenz-exponentiell
+subtasks:
+  a1:
+    hints:
+      - |-
+        $A(t) = k t + d$ mit $d = A(0)$ = [[o.A0]].
+      - |-
+        $k = \frac{[[o.A1]] - [[num(val(o.A0), 0)]]}{[[o.y1 - o.y0]]}$.
+      - |-
+        Nullstelle $A(t) = 0$ berechnen und mit $t = [[o.Z - o.y0]]$ vergleichen.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(o.A1 - val(o.A0), 0)]]}{[[o.y1 - o.y0]]} \approx [[num((o.A1 - val(o.A0)) / (o.y1 - o.y0), 2)]]$ Millionen pro Jahr.
+
+      **2. Nullstelle:** $t_0 = \frac{[[num(val(o.A0), 0)]]}{[[num((val(o.A0) - o.A1) / (o.y1 - o.y0), 2)]]} \approx [[num(val(o.A0) / ((val(o.A0) - o.A1) / (o.y1 - o.y0)), 2)]]$.
+
+      **3. Vergleich:** Beginn [[o.Z]] entspricht $t = [[o.Z - o.y0]]$.
+
+      **Mit GeoGebra:** `Nullstelle(Gerade((0, [[dot(val(o.A0))]]), ([[o.y1 - o.y0]], [[o.A1]])))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Wert von [[o.y1]] als Achsenabschnitt verwenden.
+  b1:
+    hints:
+      - |-
+        1 t = $10^3$ kg.
+      - |-
+        1 Million = $10^6$, 1 Milliarde = $10^9$.
+      - |-
+        [[o.m]] [[o.unit]] t = [[o.m]] · (Zehnerpotenz) · 1000 kg – in Gleitkommadarstellung schreiben.
+    solution: |-
+      **Rechnung:** [[o.m]] [[o.unit]] Tonnen $= [[num(val(o.m), 2)]] \cdot [[o.unit == 'Millionen' ? '10^6' : '10^9']] \cdot 10^3$ kg $= [[num(val(o.m), 2)]] \cdot [[o.unit == 'Millionen' ? '10^9' : '10^{12}']]$ kg; dann das Komma so verschieben, dass eine Ziffer davor steht.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Umrechnung Tonne → kg vergessen.
+  c1:
+    hints:
+      - |-
+        Nach [[o.n]] Jahren ist $K = [[o.frm]] \cdot a$.
+      - |-
+        $a \cdot b^{[[o.n]]} = [[o.frm]] \cdot a$ ⇒ $b^{[[o.n]]} = [[o.frm]]$.
+      - |-
+        $b = \left([[o.frm]]\right)^{\frac{1}{[[o.n]]}}$.
+    solution: |-
+      **Rechnung:** $b = \left([[o.frm]]\right)^{\frac{1}{[[o.n]]}}$ (mit Technologie berechnen).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\frac{[[o.frm]]}{[[o.n]]}$ rechnen (linear statt exponentiell).
