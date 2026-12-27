@@ -1,0 +1,94 @@
+id: am-ahs2-ueberlagerung-von-schwingungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Sinusfunktion hat die Periode $2\pi$.
+      - |-
+        Nach einer Periode $T$ hat das Argument um $2\pi$ zugenommen.
+      - |-
+        $c \pi T = 2\pi$.
+    solution: |-
+      **Bedingung:** $c \pi T = 2\pi$ ⇒ $T = \frac{2}{c}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $T = \frac{2\pi}{c}$ – das $\pi$ steckt schon im Argument.
+  a2:
+    hints:
+      - |-
+        Periode von $p$: $T = \frac{2\pi}{\omega} = [[o.Tp]]$.
+      - |-
+        $\int_0^T \hat p^2 \sin^2(\omega t)\,\mathrm{d}t = \hat p^2 \cdot \frac{T}{2}$.
+      - |-
+        $p_{eff} = \sqrt{\frac{1}{T} \cdot \hat p^2 \cdot \frac{T}{2}} = \frac{\hat p}{\sqrt 2}$.
+    solution: |-
+      **1. Integral:** $\int_0^{[[o.Tp]]} p^2(t)\,\mathrm{d}t = [[o.p2]] \cdot \frac{[[o.Tp]]}{2}$.
+
+      **2. Effektivwert:** $p_{eff} = \frac{[[o.p]]}{\sqrt 2} \approx [[o.pe]]$ Pa.
+
+      **Mit GeoGebra:** $p$ eingeben und `sqrt(1 / [[o.Tp]] * Integral(p^2, 0, [[o.Tp]]))`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Wurzel vergessen oder nicht durch $T$ dividieren.
+  c1:
+    hints:
+      - |-
+        Zeichnen Sie $h = h_1 + h_2 + h_3$ mit Technologie.
+      - |-
+        Die Amplitude ist der größte Funktionswert.
+      - |-
+        Suchen Sie das erste Maximum ab $t = 0$.
+    solution: |-
+      **Technologie:** Das erste Maximum liegt bei $t \approx [[o.tm]]$ ms mit $h \approx [[o.am]]$.
+
+      **Mit GeoGebra:** $h$ als Summe der drei Sinusfunktionen eingeben und mit `Extremum(h, 0, Obergrenze)` in einem kleinen Intervall ab $0$ das erste Maximum bestimmen; im Grafikfenster prüfen, dass kein größerer Wert vorkommt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Amplituden einfach addieren (3).
+  c2:
+    hints:
+      - |-
+        Jede Einzelschwingung hat höchstens den Wert $1$.
+      - |-
+        Die Summe 3 entstünde nur, wenn alle drei gleichzeitig $1$ wären.
+      - |-
+        Liegen die Maxima an denselben Stellen?
+    solution: |-
+      **Begründung:** Die drei Töne haben verschiedene Perioden; ihre Maxima liegen an verschiedenen Stellen ⇒ sie erreichen nie gleichzeitig $1$, die Summe bleibt unter 3.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Auslöschung durch Phasenverschiebung als einzigen Grund annehmen.
+  d1:
+    hints:
+      - |-
+        Der Winkel wird von der positiven $y$-Achse im Uhrzeigersinn gemessen.
+      - |-
+        $x$-Koordinate: $r \sin(\alpha)$, $y$-Koordinate: $r \cos(\alpha)$.
+      - |-
+        $r = [[o.r]]$, $\alpha = [[o.al]]°$.
+    solution: |-
+      **Koordinaten:** $R_1 = \left([[o.r]] \sin([[o.al]]°) \mid [[o.r]] \cos([[o.al]]°)\right)$.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** $\sin$ und $\cos$ vertauschen (Winkel zur $x$-Achse gemessen).
+  d2:
+    hints:
+      - |-
+        $R_2$ liegt um $[[o.al]]° + [[o.be]]° = [[o.ab]]°$ von der $y$-Achse entfernt, $L_2$ symmetrisch dazu.
+      - |-
+        Der Abstand ist das Doppelte der $x$-Koordinate.
+      - |-
+        $2 \cdot [[o.r]] \cdot \sin([[o.ab]]°)$.
+    solution: |-
+      **Abstand:** $\overline{L_2 R_2} = 2 \cdot [[o.r]] \cdot \sin([[o.ab]]°) \approx [[o.dd]]$ m.
+
+      **Mit GeoGebra:** `R2 = ([[dot(val(o.r))]]; [[90 - o.ab]]°)` in Polarkoordinaten, `L2 = Spiegle(R2, yAchse)`, dann `Abstand(L2, R2)`.
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:** Nur bis $R_2$ von der Achse messen (halber Abstand).
