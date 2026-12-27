@@ -1,0 +1,32 @@
+id: am-bhs-a-windkraftanlage-rotorblatt-horizontale-entfernung-winkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Rechtwinkeliges Dreieck mit Hypotenuse $\ell$ (Rotorblatt).
+      - |-
+        Waagrechte Komponente $= \ell \cos(\alpha)$ (Ankathete).
+      - |-
+        Zur Entfernung $a$ des Mittelpunkts addieren.
+    solution: |-
+      **Formel:** $b = a + \ell \cos(\alpha)$ – das Blatt zeigt vom Turm weg, daher wird die waagrechte Komponente addiert.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\sin$ statt $\cos$ verwenden oder $a$ subtrahieren.
+  a2:
+    hints:
+      - |-
+        $\cos(\alpha_W) = \frac{b - a}{\ell}$ für den Winkel zur Waagrechten.
+      - |-
+        $\frac{[[o.b]] - [[o.a]]}{[[o.l]]} \approx [[num((o.b - val(o.a)) / o.l, 4)]]$.
+      - |-
+        Gefragt ist der Winkel zur [[o.ref]].
+    solution: |-
+      **1. Winkel zur Waagrechten:** $\alpha_W = \arccos\left(\frac{[[o.b]] - [[o.a]]}{[[o.l]]}\right) \approx [[num(acosd((o.b - val(o.a)) / o.l), 1)]]°$.
+
+      **2. Gefragter Winkel:** [[o.ref == "Waagrechten" ? "Das ist bereits der gesuchte Winkel." : "Zur Senkrechten: $90° - \alpha_W$."]] $\alpha \approx [[num(o.ref == "Waagrechten" ? acosd((o.b - val(o.a)) / o.l) : 90 - acosd((o.b - val(o.a)) / o.l), 1)]]°$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $a$ nicht abziehen ($\frac{b}{\ell}$) oder Waagrechte und Senkrechte verwechseln.

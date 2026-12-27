@@ -1,0 +1,30 @@
+id: am-bhs-a-wellness-sanduhr-fliesen-umsatzsteuer-rabatt
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gesamtmenge Sand: Dauer · Rieselmenge pro Minute.
+      - |-
+        $[[o.D]] \cdot [[o.g]] = [[o.D * o.g]]$ g sind zu Beginn oben.
+      - |-
+        Pro Minute nimmt die Menge oben um [[o.g]] g ab.
+    solution: |-
+      **Funktion:** $S(t) = [[o.D * o.g]] - [[o.g]] \cdot t$ für $0 \leq t \leq [[o.D]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Dauer [[o.D]] als Startwert nehmen oder $+[[o.g]] t$ schreiben (das wäre die Menge unten).
+  b1:
+    hints:
+      - |-
+        Nettopreis: $[[o.F]] \cdot [[o.P]]$ €.
+      - |-
+        Umsatzsteuer: Faktor 1,2; Rabatt: Faktor $1 - [[num(o.r / 100, 2)]]$.
+      - |-
+        Alle Faktoren multiplizieren.
+    solution: |-
+      **Rechnung:** $[[o.F]] \cdot [[o.P]] \cdot 1{,}2 \cdot [[num(1 - o.r / 100, 2)]] = [[num(o.F * o.P * 1.2 * (1 - o.r / 100), 2)]]$ €.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Rabatt oder Umsatzsteuer vergessen, oder Prozentsätze addieren ($+20\,\% - [[o.r]]\,\%$).

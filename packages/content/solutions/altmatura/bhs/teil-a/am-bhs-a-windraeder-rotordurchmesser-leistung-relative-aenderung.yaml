@@ -1,0 +1,48 @@
+id: am-bhs-a-windraeder-rotordurchmesser-leistung-relative-aenderung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $A = \frac{P_N}{c}$ mit $c = [[o.c]] \cdot 10^{-3}$ MW/m².
+      - |-
+        $A = \frac{[[num(val(o.PN), 2)]]}{[[o.c]] \cdot 10^{-3}}$ m².
+      - |-
+        $d = \sqrt{\frac{4A}{\pi}}$.
+    solution: |-
+      **1. Fläche:** $A = \frac{[[num(val(o.PN), 2)]]}{[[o.c]] \cdot 10^{-3}} \approx [[num(val(o.PN) / (val(o.c) / 1000), 1)]]$ m².
+
+      **2. Durchmesser:** $d = \sqrt{\frac{4A}{\pi}} \approx [[num(sqrt(4 * val(o.PN) / (val(o.c) / 1000) / pi), 1)]]$ m.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Radius statt des Durchmessers angeben oder den Faktor $10^{-3}$ vergessen.
+  c1:
+    hints:
+      - |-
+        $[[o.p2]] v^2 - [[o.p1]] v + [[o.p0]] = [[num(val(o.L), 2)]]$.
+      - |-
+        Auf Normalform bringen: $[[o.p2]] v^2 - [[o.p1]] v + [[num(val(o.p0) - val(o.L), 3)]] = 0$.
+      - |-
+        Lösungsformel; nur die Lösung in $[5; 10]$ ist sinnvoll.
+    solution: |-
+      **Rechnung:** $v = \frac{[[o.p1]] \pm \sqrt{[[o.p1]]^2 - 4 \cdot [[o.p2]] \cdot ([[num(val(o.p0) - val(o.L), 3)]])}}{2 \cdot [[o.p2]]}$ ⇒ $v \approx [[num((val(o.p1) + sqrt(val(o.p1)^2 - 4 * val(o.p2) * (val(o.p0) - val(o.L)))) / (2 * val(o.p2)), 2)]]$ m/s (die andere Lösung ist negativ bzw. liegt außerhalb).
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.p2))]] v^2 - [[dot(val(o.p1))]] v + [[dot(val(o.p0))]] = [[dot(val(o.L))]], v)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Lösung außerhalb des Definitionsbereichs angeben.
+  c2:
+    hints:
+      - |-
+        Zähler: Änderung der Leistung.
+      - |-
+        Nenner: Ausgangswert $P([[o.v1]])$.
+      - |-
+        Änderung durch Ausgangswert = relative Änderung.
+    solution: |-
+      **Deutung:** $\frac{P([[o.v2]]) - P([[o.v1]])}{P([[o.v1]])}$ ist die relative Änderung der Leistung, wenn die Windgeschwindigkeit von [[o.v1]] m/s auf [[o.v2]] m/s steigt.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Mit der mittleren Änderungsrate verwechseln – dort würde durch $[[o.v2]] - [[o.v1]]$ dividiert.

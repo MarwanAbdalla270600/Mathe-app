@@ -1,0 +1,30 @@
+id: am-bhs-a-windkraftanlagen-einheiten-gigawatt-kreisflaeche-prozent
+subtasks:
+  a2:
+    hints:
+      - |-
+        kilo $= 10^3$, Giga $= 10^9$.
+      - |-
+        1 GW $= 10^6$ kW.
+      - |-
+        Durch $10^6$ dividieren.
+    solution: |-
+      **Rechnung:** $[[num(val(o.kw), 0)]]$ kW $= \frac{[[num(val(o.kw), 0)]]}{10^6}$ GW $= [[num(val(o.kw) / 1000000, 7)]]$ GW.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Nur durch $10^3$ dividieren (das ergibt MW).
+  b1:
+    hints:
+      - |-
+        $A = \frac{d^2 \pi}{4}$ – $A$ ist proportional zu $d^2$.
+      - |-
+        Durchmesser-Faktor: $[[num(1 + o.p / 100, 2)]]$.
+      - |-
+        Flächen-Faktor: $[[num(1 + o.p / 100, 2)]]^2$.
+    solution: |-
+      **Rechnung:** $[[num(1 + o.p / 100, 2)]]^2 = [[num((1 + o.p / 100)^2, 4)]]$ ⇒ die Fläche ist um $[[num(100 * (1 + o.p / 100)^2 - 100, 2)]]\,\%$ größer.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Prozentsatz verdoppeln ($2 \cdot [[o.p]]\,\%$) oder nur quadrieren ($[[o.p]]^2$ ‰).
