@@ -1,0 +1,18 @@
+id: srdp-bhs-a-flugreisen-parkgebuehren-prozent-mittelwert
+subtasks:
+  a:
+    hints:
+      - |-
+        „Um wie viel Prozent höher als Salzburg“: Salzburg ist der Grundwert.
+      - |-
+        $\frac{[[o.I]] - [[o.Sz]]}{[[o.Sz]]} \cdot 100\,\%$. Für (2): $D = \frac{\text{Summe aller 6 Werte}}{6}$ nach $G$ umformen.
+      - |-
+        $6D = K + [[o.Sz]] + L + G + W + [[o.I]]$.
+    solution: |-
+      **1. Prozentueller Unterschied:** $\frac{[[o.I]] - [[o.Sz]]}{[[o.Sz]]} = \frac{[[o.I - o.Sz]]}{[[o.Sz]]} \approx [[num((o.I - o.Sz) / o.Sz, 4)]]$, also rund $[[num(100 * (o.I - o.Sz) / o.Sz, 1)]]\,\%$ höher.
+
+      **2. Mittelwert umformen:** $D = \frac{K + [[o.Sz]] + L + G + W + [[o.I]]}{6}$ ⇒ $6D = K + [[o.Sz]] + L + G + W + [[o.I]]$ ⇒ $G = 6 \cdot D - K - [[o.Sz]] - L - W - [[o.I]]$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Durch Innsbruck statt durch Salzburg dividieren; den Quotienten $\frac{[[o.I]]}{[[o.Sz]]}$ (also $[[num(100 * o.I / o.Sz, 1)]]\,\%$) als Erhöhung angeben; beim Umformen die Multiplikation mit $6$ vergessen.

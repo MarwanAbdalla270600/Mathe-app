@@ -1,0 +1,18 @@
+id: srdp-bhs-a-fluggepaeck-beschaedigt-ereignis
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.q]] = 1 - [[num(val(o.pp) / 100, 2)]]$ ist die Wahrscheinlichkeit, dass ein Gepäckstück **nicht** beschädigt wird.
+      - |-
+        $[[o.q]]^{[[o.n]]}$: Alle $[[o.n]]$ Gepäckstücke bleiben unbeschädigt.
+      - |-
+        $1 - [[o.q]]^{[[o.n]]}$ ist das Gegenereignis davon.
+    solution: |-
+      **1. Potenz deuten:** $[[o.q]]^{[[o.n]]} = P(\text{kein Gepäckstück beschädigt})$.
+
+      **2. Gegenereignis:** $1 - [[o.q]]^{[[o.n]]} = P(\text{mindestens 1 Gepäckstück beschädigt})$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** „Genau 1“ wählen (dafür bräuchte man $[[o.n]] \cdot [[num(val(o.pp) / 100, 2)]] \cdot [[o.q]]^{[[o.n - 1]]}$); das Gegenereignis mit „höchstens $[[o.n - 1]]$“ verwechseln.

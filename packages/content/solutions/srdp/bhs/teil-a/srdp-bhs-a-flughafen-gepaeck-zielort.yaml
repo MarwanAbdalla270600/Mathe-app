@@ -1,0 +1,20 @@
+id: srdp-bhs-a-flughafen-gepaeck-zielort
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens 1 von 2 nicht nach Salzburg“ – welches ist das Gegenereignis?
+      - |-
+        Gegenereignis: beide nach Salzburg, Wahrscheinlichkeit $p^2$. Also $1 - p^2 = [[num(val(o.q) / 100, 4)]]$.
+      - |-
+        „Keines nach Salzburg“ bei $[[o.n]]$ Stücken: jedes mit $1 - p$.
+    solution: |-
+      **1. Gleichung:** $1 - p^2 = [[num(val(o.q) / 100, 4)]]$ ⇒ $p^2 = [[num(1 - val(o.q) / 100, 4)]]$ ⇒ $p = \sqrt{[[num(1 - val(o.q) / 100, 4)]]} = [[num(sqrt(1 - val(o.q) / 100), 3)]]$.
+
+      **2. Keines nach Salzburg:** $P = (1 - p)^{[[o.n]]} = [[num(1 - sqrt(1 - val(o.q) / 100), 3)]]^{[[o.n]]}$.
+
+      **Mit GeoGebra:** `Löse(1 - p^2 = [[dot(val(o.q) / 100)]], p)` – nur die positive Lösung.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** $p = 1 - [[num(val(o.q) / 100, 4)]]$ setzen (ohne Wurzel); bei (2) $1 - (1 - p)^{[[o.n]]}$ wählen (das ist „mindestens eines nach Salzburg“).

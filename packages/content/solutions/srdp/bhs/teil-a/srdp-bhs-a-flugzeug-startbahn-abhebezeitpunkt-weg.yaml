@@ -1,0 +1,22 @@
+id: srdp-bhs-a-flugzeug-startbahn-abhebezeitpunkt-weg
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist die Ableitung des Weges – in m/s, weil $s$ in m und $t$ in s gemessen werden.
+      - |-
+        $[[o.vk]]$ km/h $= \frac{[[o.vk]]}{3{,}6} = [[num(o.vk / 3.6, 2)]]$ m/s. $s'(t) = 2 \cdot [[o.a]] \cdot t + [[o.b]]$.
+      - |-
+        $2 \cdot [[o.a]] \cdot t + [[o.b]] = [[num(o.vk / 3.6, 2)]]$ nach $t$ lösen, dann $s(t)$ berechnen.
+    solution: |-
+      **1. Umrechnen:** $[[o.vk]]$ km/h $= [[num(o.vk / 3.6, 2)]]$ m/s.
+
+      **2. Abhebezeitpunkt:** $s'(t) = [[num(2 * val(o.a), 2)]] \cdot t + [[o.b]] = [[num(o.vk / 3.6, 2)]]$ ⇒ $t = \frac{[[num(o.vk / 3.6 - val(o.b), 2)]]}{[[num(2 * val(o.a), 2)]]} \approx [[num((o.vk / 3.6 - val(o.b)) / (2 * val(o.a)), 2)]]$ s.
+
+      **3. Weg:** $s([[num((o.vk / 3.6 - val(o.b)) / (2 * val(o.a)), 2)]]) \approx [[num(val(o.a) * ((o.vk / 3.6 - val(o.b)) / (2 * val(o.a))) ^ 2 + val(o.b) * (o.vk / 3.6 - val(o.b)) / (2 * val(o.a)), 1)]]$ m.
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.a))]] t^2 + [[dot(val(o.b))]] t`, `T = Löse(s'(t) = [[o.vk]] / 3.6, t)` und `s(T)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** km/h nicht in m/s umrechnen; $s(t) = [[o.vk]]$ statt $s'(t)$ ansetzen.

@@ -1,0 +1,20 @@
+id: srdp-bhs-a-fluggepaeck-abweichung-veranschaulichen
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Wahrscheinlichkeit wird bei einer Dichtefunktion als Fläche unter dem Graphen veranschaulicht.
+      - |-
+        „Weicht um höchstens [[o.d]] kg vom Erwartungswert ab“: $|X - \mu| \leq [[num(val(o.d), 1)]]$, also $\mu - [[num(val(o.d), 1)]] \leq X \leq \mu + [[num(val(o.d), 1)]]$.
+      - |-
+        Mit $\mu = [[o.mu]]$: von $[[num(o.mu - val(o.d), 1)]]$ kg bis $[[num(o.mu + val(o.d), 1)]]$ kg – beidseitig um $\mu$.
+    solution: |-
+      **1. Übersetzen:** $|X - [[o.mu]]| \leq [[num(val(o.d), 1)]]$ ⇔ $[[num(o.mu - val(o.d), 1)]] \leq X \leq [[num(o.mu + val(o.d), 1)]]$.
+
+      **2. Veranschaulichen:** $P([[num(o.mu - val(o.d), 1)]] \leq X \leq [[num(o.mu + val(o.d), 1)]])$ ist die Fläche unter der Glockenkurve zwischen diesen beiden Stellen.
+
+      **3. Abgrenzung:** Die Wendestellen liegen bei $\mu \pm \sigma = [[o.mu]] \pm [[num(o.sg, 2)]]$ – sie stimmen nur dann mit den Grenzen überein, wenn $[[num(val(o.d), 1)]] = \sigma$. Eine Fläche nur auf einer Seite von $\mu$ beschreibt nur eine Abweichung nach oben oder unten.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur die Abweichung nach oben betrachten (Fläche von $\mu$ bis $\mu + [[num(val(o.d), 1)]]$); die Wendestellen mit den Grenzen $\mu \pm [[num(val(o.d), 1)]]$ verwechseln.

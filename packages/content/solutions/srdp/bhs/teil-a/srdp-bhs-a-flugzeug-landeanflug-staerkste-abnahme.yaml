@@ -1,0 +1,22 @@
+id: srdp-bhs-a-flugzeug-landeanflug-staerkste-abnahme
+subtasks:
+  a:
+    hints:
+      - |-
+        „Die Höhe nimmt am stärksten ab“: Die Änderungsrate $h'$ ist dort negativ und am kleinsten.
+      - |-
+        Ein Minimum von $h'$ liegt an einer Wendestelle von $h$: $h''([[o.x0]]) = 0$.
+      - |-
+        Links und rechts von $[[o.x0]]$ ist $h'$ größer (weniger negativ) als an der Stelle $[[o.x0]]$.
+    solution: |-
+      **1. Abnahme:** Die Höhe sinkt ⇒ $h'([[o.x0]]) < 0$.
+
+      **2. Stärkste Abnahme:** $h'$ hat bei $x = [[o.x0]]$ ein Minimum ⇒ $h''([[o.x0]]) = 0$, $[[o.x0]]$ ist Wendestelle von $h$.
+
+      **3. Umgebung:** Da $h'([[o.x0]])$ der kleinste Wert ist, gilt $h'([[o.x0 - 1]]) > h'([[o.x0]])$ und $h'([[o.x0 + 1]]) > h'([[o.x0]])$.
+
+      **4. Was nicht gilt:** $h([[o.x0]]) = 0$ (das Flugzeug setzt erst bei $[[o.D]]$ km auf), $h'([[o.x0]]) = 0$ oder $h''([[o.x0]]) \neq 0$.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Eigenschaften übereinstimmen.
+
+      **Typische Fehler:** Stärkste Abnahme mit Extremstelle von $h$ verwechseln ($h' = 0$); annehmen, $h'$ sei rechts von $[[o.x0]]$ noch kleiner.

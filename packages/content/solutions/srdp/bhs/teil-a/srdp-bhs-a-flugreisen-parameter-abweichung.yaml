@@ -1,0 +1,24 @@
+id: srdp-bhs-a-flugreisen-parameter-abweichung
+subtasks:
+  a:
+    hints:
+      - |-
+        $a$ ist der Wert bei $t = 0$ (1955); $b$ ist der jährliche Wachstumsfaktor.
+      - |-
+        $a = [[o.N0]]$ und $[[o.N0]] \cdot b^{[[o.y1 - 1955]]} = [[o.N1]]$ ⇒ $b = \left(\frac{[[o.N1]]}{[[o.N0]]}\right)^{\frac{1}{[[o.y1 - 1955]]}}$.
+      - |-
+        Modellwert für $[[o.y2]]$: $N([[o.y2 - 1955]])$. Relative Abweichung $= \frac{|N([[o.y2 - 1955]]) - [[o.N2]]|}{[[o.N2]]}$.
+    solution: |-
+      **1. Parameter $a$:** $N(0) = a = [[o.N0]]$.
+
+      **2. Parameter $b$:** $b = \left(\frac{[[o.N1]]}{[[o.N0]]}\right)^{\frac{1}{[[o.y1 - 1955]]}} \approx [[num((val(o.N1) / val(o.N0)) ^ (1 / (o.y1 - 1955)), 4)]]$.
+
+      **3. Modellwert $[[o.y2]]$:** $N([[o.y2 - 1955]]) = [[o.N0]] \cdot [[num((val(o.N1) / val(o.N0)) ^ (1 / (o.y1 - 1955)), 4)]]^{[[o.y2 - 1955]]} \approx [[num(val(o.N0) * (val(o.N1) / val(o.N0)) ^ ((o.y2 - 1955) / (o.y1 - 1955)), 2)]]$ Millionen.
+
+      **4. Abweichung:** $\frac{|[[num(val(o.N0) * (val(o.N1) / val(o.N0)) ^ ((o.y2 - 1955) / (o.y1 - 1955)), 2)]] - [[o.N2]]|}{[[o.N2]]} \approx [[num(100 * abs(val(o.N0) * (val(o.N1) / val(o.N0)) ^ ((o.y2 - 1955) / (o.y1 - 1955)) - val(o.N2)) / val(o.N2), 2)]]\,\%$.
+
+      **Mit GeoGebra:** `b = ([[dot(val(o.N1))]] / [[dot(val(o.N0))]])^(1 / [[o.y1 - 1955]])`, `N(t) = [[dot(val(o.N0))]] b^t` und `abs(N([[o.y2 - 1955]]) - [[dot(val(o.N2))]]) / [[dot(val(o.N2))]]`.
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die mit diesen Werten übereinstimmen.
+
+      **Typische Fehler:** $a = [[o.N1]]$ setzen (falscher Bezugszeitpunkt); $b = \frac{[[o.N1]]}{[[o.N0]]}$ ohne Wurzel; die Abweichung auf den Modellwert statt auf den tatsächlichen Wert beziehen.
