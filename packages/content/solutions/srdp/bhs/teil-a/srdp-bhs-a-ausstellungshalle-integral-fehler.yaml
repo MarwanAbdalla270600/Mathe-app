@@ -1,0 +1,20 @@
+id: srdp-bhs-a-ausstellungshalle-integral-fehler
+subtasks:
+  a:
+    hints:
+      - |-
+        Wann darf man zwei Integrale zu einem zusammenfassen?
+      - |-
+        $\int_a^b f + \int_a^b g = \int_a^b (f + g)$ gilt nur bei gleichen Grenzen.
+      - |-
+        Richtig: beide Integrale getrennt berechnen und addieren.
+    solution: |-
+      **1. Fehler:** Die Integrale haben verschiedene Grenzen ($[0; [[o.xs]]]$ und $\lbrack [[o.xs]]; [[o.X]] \rbrack$) – sie dürfen nicht zu einem Integral über $[0; [[o.X]]]$ mit $f_1 + g_1$ zusammengefasst werden.
+
+      **2. Richtig:** $\int_0^{[[o.xs]]} f_1(x)\,\mathrm{d}x = [[num(val(o.y0) * o.xs + val(o.m) * o.xs^2 / 2, 2)]]$, $\int_{[[o.xs]]}^{[[o.X]]} g_1(x)\,\mathrm{d}x \approx [[num(val(o.ys) * (val(o.X) - o.xs) + val(o.m) * (val(o.X) - o.xs)^2 / 2 - val(o.k) * (val(o.X) - o.xs)^3 / 3, 2)]]$ ⇒ $A \approx [[num(val(o.y0) * o.xs + val(o.m) * o.xs^2 / 2 + val(o.ys) * (val(o.X) - o.xs) + val(o.m) * (val(o.X) - o.xs)^2 / 2 - val(o.k) * (val(o.X) - o.xs)^3 / 3, 1)]]$ m².
+
+      **Mit GeoGebra:** `Integral(f1, 0, [[o.xs]]) + Integral(g1, [[o.xs]], [[dot(val(o.X))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Das erste Gleichheitszeichen für falsch halten – die Aufteilung in zwei Integrale ist korrekt.

@@ -1,0 +1,18 @@
+id: srdp-bhs-a-auslastung-fluege-tickets-plaetze
+subtasks:
+  a:
+    hints:
+      - |-
+        $E = n \cdot p$ mit $p = [[num(val(o.p) / 100, 2)]]$.
+      - |-
+        $n = \frac{[[o.E]]}{[[num(val(o.p) / 100, 2)]]}$.
+      - |-
+        $n = m \cdot (1 + [[num(o.o / 100, 2)]])$ ⇒ $m = \frac{n}{[[num(1 + o.o / 100, 2)]]}$.
+    solution: |-
+      **1. Tickets:** $n = \frac{[[o.E]]}{[[num(val(o.p) / 100, 2)]]} = [[num(val(o.E) / (val(o.p) / 100), 0)]]$.
+
+      **2. Plätze:** $m = \frac{[[num(val(o.E) / (val(o.p) / 100), 0)]]}{[[num(1 + o.o / 100, 2)]]} = [[num(val(o.E) / (val(o.p) / 100) / (1 + o.o / 100), 0)]]$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Für $m$ von $n$ einfach $[[o.o]]\,\%$ abziehen (falscher Grundwert).

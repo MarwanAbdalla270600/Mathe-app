@@ -1,0 +1,18 @@
+id: srdp-bhs-a-aufzug-steigung-gesamtweg
+subtasks:
+  a:
+    hints:
+      - |-
+        Steigung der Geraden von $([[o.T2]] \mid [[o.vm]])$ nach $([[o.T3]] \mid 0)$; Einheit m/s pro s = m/s².
+      - |-
+        Weg = Fläche unter dem $v$-$t$-Graphen.
+      - |-
+        Drei Teile: S-Kurve (Fläche $\frac{[[o.vm]] \cdot [[o.T1]]}{2}$), Rechteck, Dreieck.
+    solution: |-
+      **1. Steigung:** $k = \frac{0 - [[o.vm]]}{[[o.T3]] - [[o.T2]]} \approx [[num(-val(o.vm) / (o.T3 - o.T2), 4)]]$ m/s² – die Geschwindigkeit nimmt pro Sekunde ab.
+
+      **2. Weg:** $\frac{[[o.vm]] \cdot [[o.T1]]}{2} + [[o.vm]] \cdot [[o.T2 - o.T1]] + \frac{[[o.vm]] \cdot [[o.T3 - o.T2]]}{2} = [[num(val(o.vm) * o.T1 / 2 + val(o.vm) * (o.T2 - o.T1) + val(o.vm) * (o.T3 - o.T2) / 2, 1)]]$ m.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Steigung in m/s angeben (Einheit falsch) oder positives Vorzeichen wählen.
