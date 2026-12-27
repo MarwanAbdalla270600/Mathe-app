@@ -1,0 +1,70 @@
+id: am-ahs2-fsme-zecken-wahrscheinlichkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Drei Schritte nacheinander: Zecke infiziert → Übertragung → Krankheitserscheinungen.
+      - |-
+        Ungünstigster Fall: jeweils die höchste Wahrscheinlichkeit ([[o.rz]] %, [[o.u]] %, [[o.sy]] %).
+      - |-
+        Pfadregel: multiplizieren.
+    solution: |-
+      **Pfadregel:**
+
+      $$[[o.rzd]] \cdot [[o.ud]] \cdot [[o.syd]] = [[o.p]] = [[o.pp]]\,\%$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Wahrscheinlichkeiten addieren; den günstigsten statt des ungünstigsten Falls nehmen.
+  a2:
+    hints:
+      - |-
+        Nur der erste Faktor ändert sich: Anteil infizierter Zecken.
+      - |-
+        Außerhalb: $\frac{1}{[[o.Nzm]]}$; im Risikogebiet: $[[o.rzd]]$.
+      - |-
+        Faktor $= \frac{\text{neu}}{\text{alt}}$.
+    solution: |-
+      **Verhältnis:**
+
+      $$\frac{1/[[o.Nzm]]}{[[o.rzd]]} = \frac{1}{[[o.Nzm]] \cdot [[o.rzd]]} = \frac{1}{[[o.f]]}$$
+
+      Die anderen Faktoren kürzen sich weg.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Den Kehrwert angeben (Faktor $[[o.f]]$).
+  b1:
+    hints:
+      - |-
+        1 % der Erkrankungen verläuft tödlich.
+      - |-
+        Erwartete Todesfälle: $0{,}01 \cdot [[o.ne]]$.
+      - |-
+        Vergleichen Sie mit den tatsächlichen [[o.td]] Todesfällen.
+    solution: |-
+      **1. Erwartungswert:** $0{,}01 \cdot [[o.ne]] = [[o.ex]]$ Todesfälle.
+
+      **2. Vergleich:** tatsächlich [[o.td]] Todesfälle.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** 1 % auf die Zeckenbisse statt auf die Erkrankungen beziehen.
+  b2:
+    hints:
+      - |-
+        $h = \frac{[[o.x]]}{[[o.n]]}$.
+      - |-
+        $h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        Erst $\sqrt{\frac{h(1-h)}{[[o.n]]}}$ berechnen.
+    solution: |-
+      **1. Punktschätzer:** $h = \frac{[[o.x]]}{[[o.n]]} = [[o.h]]$.
+
+      **2. Intervall:** $[[o.h]] \pm 1{,}96 \cdot \sqrt{\frac{[[o.h]] \cdot (1 - [[o.h]])}{[[o.n]]}}$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Anteils“ mit $[[o.x]]$ Erfolgen und $n = [[o.n]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Wurzel vergessen; $z = 1{,}645$ verwenden.
