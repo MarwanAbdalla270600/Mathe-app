@@ -1,0 +1,24 @@
+id: srdp-fa-sauerstoff-halbierung
+subtasks:
+  a:
+    hints:
+      - |-
+        Ansatz: $S(T) = [[num(s0)]] \cdot a^T$. Was liefert der zweite gegebene Wert über $a$?
+      - |-
+        $a^{[[t2]]} = \frac{[[num(s2)]]}{[[num(s0)]]}$. Gesucht ist $T_1$ mit $a^{T_1} = \frac{1}{2}$.
+      - |-
+        Logarithmieren: $T_1 = \frac{\ln(0{,}5)}{\ln(a)} = [[t2]] \cdot \frac{\ln(0{,}5)}{\ln\left(\frac{[[num(s2)]]}{[[num(s0)]]}\right)}$.
+    solution: |-
+      **1. Basis:**
+
+      $$a^{[[t2]]} = \frac{[[num(s2)]]}{[[num(s0)]]} \quad\Rightarrow\quad \ln(a) = \frac{1}{[[t2]]} \cdot \ln\left(\frac{[[num(s2)]]}{[[num(s0)]]}\right)$$
+
+      **2. Halbierung:**
+
+      $$a^{T_1} = 0{,}5 \quad\Rightarrow\quad T_1 = \frac{\ln(0{,}5)}{\ln(a)} = [[t2]] \cdot \frac{\ln(0{,}5)}{\ln\left(\frac{[[num(s2)]]}{[[num(s0)]]}\right)} \approx [[fix(th, 1)]] \text{ °C}$$
+
+      **Mit GeoGebra:** `S(T) = [[dot(s0)]]*a^T` mit Schieberegler ist umständlich – einfacher: `Löse([[dot(s0)]]*([[dot(s2)]]/[[dot(s0)]])^(T/[[t2]]) = [[dot(s0 / 2)]], T)`. Das liefert $T_1$ direkt.
+
+      **Ergebnis:** $T_1 \approx [[fix(th, 1)]]$ °C
+
+      Typische Fehler: linear rechnen (Abnahme pro Grad konstant) oder einfach $\frac{[[t2]]}{2}$ nehmen.
