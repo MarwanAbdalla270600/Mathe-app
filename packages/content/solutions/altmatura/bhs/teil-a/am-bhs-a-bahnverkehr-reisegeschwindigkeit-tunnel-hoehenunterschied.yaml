@@ -1,0 +1,38 @@
+id: am-bhs-a-bahnverkehr-reisegeschwindigkeit-tunnel-hoehenunterschied
+subtasks:
+  a1:
+    hints:
+      - |-
+        Rechnen Sie die Fahrzeit in Stunden um: [[o.h]] h [[o.mi]] min $= [[o.h]] + \frac{[[o.mi]]}{60}$ h.
+      - |-
+        Strecke $s = v \cdot t$ bleibt gleich.
+      - |-
+        Neue Zeit: $[[o.dm]]$ min weniger; neue Geschwindigkeit $= \frac{s}{t_{neu}}$.
+    solution: |-
+      **1. Strecke:** $s$ = [[o.v]] km/h $\cdot \left([[o.h]] + \frac{[[o.mi]]}{60}\right)$ h.
+
+      **2. Neue Zeit:** $t_{neu} = [[o.h]] + \frac{[[o.mi]]}{60} - \frac{[[o.dm]]}{60}$ h.
+
+      **3. Geschwindigkeit:** $v_{neu} = \frac{s}{t_{neu}}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Minuten als Dezimalstellen lesen ([[o.h]] h [[o.mi]] min ≠ $[[o.h]]{,}[[o.mi]]$ h).
+  b1:
+    hints:
+      - |-
+        Die Fahrtstrecke im Tunnel ist die **Hypotenuse** (schräge Strecke).
+      - |-
+        $\Delta h$ ist die Gegenkathete von $\alpha$.
+      - |-
+        $\sin(\alpha) = \frac{\Delta h}{\text{Strecke}}$ ⇒ $\Delta h = \text{Strecke} \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Winkel:** $\tan(\alpha) = [[o.sd]]$ ⇒ $\alpha = \arctan([[o.sd]])$.
+
+      **2. Höhenunterschied:** $\Delta h = [[o.Lm]] \cdot \sin(\alpha)$ m – multiplizieren, nicht dividieren.
+
+      **Mit GeoGebra:** `[[dot(val(o.Lm))]] sin(atan([[dot(val(o.sd))]]))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Durch $\sin(\alpha)$ dividieren (das ergäbe eine Strecke länger als der Tunnel) oder $\Delta h = $ Strecke $\cdot$ Steigung, als wäre die Strecke horizontal.

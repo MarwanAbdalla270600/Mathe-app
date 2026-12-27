@@ -1,0 +1,56 @@
+id: am-bhs-a-bakterienkultur-differenzialgleichung-wachstum-logistisch
+subtasks:
+  a1:
+    hints:
+      - |-
+        „Änderungsrate proportional zum Bestand“: $N' = k \cdot N$.
+      - |-
+        Trennen der Variablen: $N(t) = N_0 \cdot e^{k t}$ mit $N_0 = [[o.N0]]$.
+      - |-
+        $k$ aus $N([[o.t1]]) = [[o.N1]]$: $k = \frac{\ln([[o.N1]] / [[o.N0]])}{[[o.t1]]}$.
+    solution: |-
+      **1. Differenzialgleichung:** $N' = k \cdot N$ ⇒ $\frac{\mathrm{d}N}{N} = k\,\mathrm{d}t$ ⇒ $N(t) = N_0 e^{k t}$.
+
+      **2. Anfangswert:** $N_0 = [[o.N0]]$.
+
+      **3. Wachstumskonstante:** $[[o.N0]] e^{[[o.t1]] k} = [[o.N1]]$ ⇒ $k = \frac{\ln([[o.N1]] / [[o.N0]])}{[[o.t1]]}$.
+
+      **Mit GeoGebra:** `LöseDgl(y' = k y, (0, [[o.N0]]))` im CAS, dann $k$ mit `Löse([[o.N0]] exp([[o.t1]] k) = [[o.N1]], k)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den zweiten Messwert $[[o.N1]]$ als Anfangswert verwenden.
+  a2:
+    hints:
+      - |-
+        [[o.h]] h $= [[o.h * 60]]$ min.
+      - |-
+        $N([[o.h * 60]])$ mit der Funktion aus a1 berechnen.
+      - |-
+        Größeres $k$ ⇒ steilere Exponentialfunktion.
+    solution: |-
+      **1. Umrechnen:** [[o.h]] h $= [[o.h * 60]]$ min.
+
+      **2. Einsetzen:** $N([[o.h * 60]]) = [[o.N0]] \cdot e^{k \cdot [[o.h * 60]]}$.
+
+      **3. Deutung:** Ein größeres $k$ bedeutet schnelleres Wachstum.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Stunden direkt für $t$ einsetzen, obwohl $t$ in Minuten gemessen wird.
+  c1:
+    hints:
+      - |-
+        $B$ nimmt zu, wenn $\frac{\mathrm{d}B}{\mathrm{d}t} > 0$.
+      - |-
+        $B > 0$ und der Faktor $[[o.kl]] > 0$ ⇒ es kommt auf $[[o.G]] - B$ an.
+      - |-
+        $B \cdot ([[o.G]] - B)$ ist eine nach unten offene Parabel in $B$ mit Scheitel in der Mitte der Nullstellen.
+    solution: |-
+      **1. Zunahme:** $\frac{\mathrm{d}B}{\mathrm{d}t} > 0$ ⇔ $[[o.G]] - B > 0$ ⇔ $0 < B < [[o.G]]$.
+
+      **2. Stärkstes Wachstum:** Die Parabel $B([[o.G]] - B)$ hat ihren Scheitel bei der halben Kapazität.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das stärkste Wachstum bei der Kapazitätsgrenze vermuten – dort ist die Wachstumsrate null.

@@ -1,0 +1,32 @@
+id: am-bhs-a-batterien-stichprobe-binomial-erwartungswert-deuten
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X$ = Anzahl defekter Batterien in der Stichprobe.
+      - |-
+        $X \sim B(n; p)$ mit $n = [[o.n]]$ und $p = [[num(val(o.p) / 100, 4)]]$ (umfangreiche Lieferung ⇒ binomial).
+      - |-
+        $P(X \leq [[o.k]])$ kumuliert mit Technologie.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[num(val(o.p) / 100, 4)]])$, gesucht $P(X \leq [[o.k]])$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.p) / 100)]], [[o.k]], true)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $P(X = [[o.k]])$ oder $P(X < [[o.k]])$ berechnen.
+  b1:
+    hints:
+      - |-
+        $[[o.m]] \cdot a$ ist die Anzahl aller Batterien.
+      - |-
+        Erwartungswert einer Binomialverteilung: $n \cdot p$.
+      - |-
+        Was zählt die Zufallsvariable hier?
+    solution: |-
+      **Deutung:** $n = [[o.m]] \cdot a$ Batterien insgesamt, jede mit Wahrscheinlichkeit $p$ defekt ⇒ $n \cdot p$ ist die erwartete Anzahl defekter Batterien in der gesamten Lieferung.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Ausdruck als Wahrscheinlichkeit oder als Anzahl defekter Packungen deuten.
