@@ -1,0 +1,20 @@
+id: srdp-ws-wahlumfrage
+subtasks:
+  a:
+    hints:
+      - |-
+        Als Schätzwert dient die relative Häufigkeit der Verweigerungen.
+      - |-
+        Befragt wurden insgesamt $[[a]] + [[b]] = [[a + b]]$ Personen.
+      - |-
+        $p = \frac{\text{Verweigerungen}}{\text{alle Befragten}}$ – eine Wahrscheinlichkeit, kein Prozentwert.
+    solution: |-
+      **1. Gesamtzahl der Befragten:** $[[a]] + [[b]] = [[a + b]]$.
+
+      **2. Relative Häufigkeit der Verweigerungen:**
+
+      $$p = \frac{[[b]]}{[[a + b]]} \approx [[num(b / (a + b), 3)]]$$
+
+      **Ergebnis:** $p = \frac{[[b]]}{[[a + b]]}$
+
+      **Typische Fehler:** Durch die Anzahl der Antwortenden teilen ($\frac{[[b]]}{[[a]]}$); mit $100$ multiplizieren, obwohl eine Wahrscheinlichkeit gesucht ist.

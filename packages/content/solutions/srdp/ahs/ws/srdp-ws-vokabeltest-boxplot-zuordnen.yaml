@@ -1,0 +1,25 @@
+id: srdp-ws-vokabeltest-boxplot-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Jede Säule gibt an, wie viele Schüler/innen genau $k$ Vokabel richtig hatten. Schreiben Sie die $[[o.n]]$ Werte geordnet auf.
+      - |-
+        Minimum und Maximum: kleinster bzw. größter $k$-Wert mit Säule > 0. Median: Wert an Position $\frac{[[o.n]] + 1}{2}$.
+      - |-
+        $q_1$: kleinster Wert, bis zu dem mindestens 25 % der Werte liegen; $q_3$ analog mit 75 %. Kumulieren Sie die Säulenhöhen.
+    solution: |-
+      **1. Häufigkeiten:** [[o.desc]] (Vokabel: Anzahl Schüler/innen).
+
+      **2. Kumulieren** (von links aufaddieren), Gesamtzahl $[[o.n]]$.
+
+      **3. Kennzahlen:**
+
+      - Minimum / Maximum: erster bzw. letzter $k$-Wert mit positiver Häufigkeit
+      - $q_1 = [[o.q1]]$ (dort werden erstmals mindestens 25 % erreicht)
+      - Median $= [[o.md]]$ (Position $\frac{[[o.n]] + 1}{2}$)
+      - $q_3 = [[o.q3]]$ (dort werden erstmals mindestens 75 % erreicht)
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Säulenhöhen statt der $k$-Werte als Daten verwenden; das Minimum bei einem $k$ mit Häufigkeit $0$ ansetzen.

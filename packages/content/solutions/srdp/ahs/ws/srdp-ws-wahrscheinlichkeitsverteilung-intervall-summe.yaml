@@ -1,0 +1,20 @@
+id: srdp-ws-wahrscheinlichkeitsverteilung-intervall-summe
+subtasks:
+  a:
+    hints:
+      - |-
+        Achten Sie genau auf die Zeichen: $\leq$ schließt den Rand ein, $<$ schließt ihn aus.
+      - |-
+        $[[o.a]] \leq X < [[o.b]]$ umfasst die Werte $k = [[o.a]], \ldots, [[o.b - 1]]$.
+      - |-
+        Addieren Sie die Tabellenwerte für diese $k$.
+    solution: |-
+      **1. Werte bestimmen:** $[[o.a]] \leq X < [[o.b]]$ ⇒ $X \in \{[[o.a]], \ldots, [[o.b - 1]]\}$. Der Wert $[[o.b]]$ gehört nicht dazu.
+
+      **2. Summieren:**
+
+      $$P([[o.a]] \leq X < [[o.b]]) = P(X = [[o.a]]) + \ldots + P(X = [[o.b - 1]])$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X = [[o.b]])$ mitzählen oder $P(X = [[o.a]])$ weglassen.
