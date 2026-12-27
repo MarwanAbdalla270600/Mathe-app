@@ -1,0 +1,19 @@
+id: am-bhs-a-kartenspiel-herz-ziehen-mit-zuruecklegen-ausdruck-deuten
+subtasks:
+  b2:
+    hints:
+      - |-
+        Bei einem Zug: [[o.sym]] mit $\frac{1}{[[o.s]]}$, kein [[o.sym]] mit $\frac{[[o.s - 1]]}{[[o.s]]}$.
+      - |-
+        $\left(\frac{1}{[[o.s]]}\right)^{[[o.n]]}$: jedes Mal [[o.sym]]; $\left(\frac{[[o.s - 1]]}{[[o.s]]}\right)^{[[o.n]]}$: nie [[o.sym]]; $[[o.n]] \cdot \frac{1}{[[o.s]]}$ ist ein Erwartungswert.
+      - |-
+        $1 - \left(\frac{[[o.s - 1]]}{[[o.s]]}\right)^{[[o.n]]}$ = Gegenereignis von „nie“.
+    solution: |-
+      **Bedeutungen ($n = [[o.n]]$ Züge mit Zurücklegen):**
+      - $\left(\frac{1}{[[o.s]]}\right)^{[[o.n]]}$ – genau [[o.n]]-mal (also immer) [[o.sym]],
+      - $1 - \left(\frac{[[o.s - 1]]}{[[o.s]]}\right)^{[[o.n]]}$ – mindestens einmal [[o.sym]],
+      - $[[o.n]] \cdot \frac{1}{[[o.s]]}$ – Erwartungswert der Anzahl der [[o.sym]]-Karten.
+
+      **Ergebnis:** (1) [[o.b2g1a]], (2) [[o.b2g2a]]
+
+      **Typische Fehler:** Den Erwartungswert $n \cdot p$ für eine Wahrscheinlichkeit halten.

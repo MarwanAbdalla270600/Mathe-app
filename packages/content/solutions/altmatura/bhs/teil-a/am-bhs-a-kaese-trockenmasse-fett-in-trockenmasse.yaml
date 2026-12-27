@@ -1,0 +1,20 @@
+id: am-bhs-a-kaese-trockenmasse-fett-in-trockenmasse
+subtasks:
+  c1:
+    hints:
+      - |-
+        Zuerst Wasser und Trockenmasse bestimmen.
+      - |-
+        Trockenmasse = [[o.M]] g − [[o.w]] % von [[o.M]] g.
+      - |-
+        Fett = [[o.f]] % der **Trockenmasse**, nicht der Gesamtmasse.
+    solution: |-
+      **1. Wasser:** $[[o.M]] \cdot [[num(o.w / 100, 2)]] = [[num(o.M * o.w / 100, 1)]]$ g.
+
+      **2. Trockenmasse:** $[[o.M]] - [[num(o.M * o.w / 100, 1)]] = [[num(o.M * (1 - o.w / 100), 1)]]$ g (Anteil $[[100 - o.w]] \%$).
+
+      **3. Fett:** $[[num(o.M * (1 - o.w / 100), 1)]] \cdot [[num(o.f / 100, 2)]] = [[num(o.M * (1 - o.w / 100) * o.f / 100, 2)]]$ g, Anteil an der Gesamtmasse $[[num((1 - o.w / 100) * o.f, 2)]] \%$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Fettanteil auf die Gesamtmasse beziehen oder Wasser- und Trockenmasseanteil vertauschen.

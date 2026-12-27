@@ -1,0 +1,32 @@
+id: am-bhs-a-kartenspiel-strategien-totale-wahrscheinlichkeit
+subtasks:
+  b1:
+    hints:
+      - |-
+        Baumdiagramm: 1. Stufe Strategie, 2. Stufe Gewinn/Verlust.
+      - |-
+        Gewinnwahrscheinlichkeit = Summe der beiden Gewinn-Pfade.
+      - |-
+        $[[o.ad]] \cdot p + [[o.rd]] \cdot [[o.dd]] = [[o.gd]]$ nach $p$ lösen.
+    solution: |-
+      **1. Gleichung:** $[[o.ad]] \cdot p + [[o.rd]] \cdot [[o.dd]] = [[o.gd]]$.
+
+      **2. Lösen:** $p = \frac{[[o.gd]] - [[o.rd]] \cdot [[o.dd]]}{[[o.ad]]} \approx [[num((val(o.gd) - val(o.rd) * val(o.dd)) / val(o.ad), 3)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeiten einfach mitteln oder den Pfad der defensiven Strategie vergessen.
+  b2:
+    hints:
+      - |-
+        Pfad: defensiv **und** verlieren.
+      - |-
+        $P(\text{defensiv}) = [[o.rd]]$, $P(\text{verlieren} \mid \text{defensiv}) = 1 - [[o.dd]]$.
+      - |-
+        Pfadregel: multiplizieren.
+    solution: |-
+      **Rechnung:** $[[o.rd]] \cdot (1 - [[o.dd]]) = [[o.rd]] \cdot [[num(1 - val(o.dd), 3)]] \approx [[num(val(o.rd) * (1 - val(o.dd)), 3)]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Nur $1 - [[o.dd]]$ angeben (bedingte Wahrscheinlichkeit) oder die aggressive Strategie verwenden.
