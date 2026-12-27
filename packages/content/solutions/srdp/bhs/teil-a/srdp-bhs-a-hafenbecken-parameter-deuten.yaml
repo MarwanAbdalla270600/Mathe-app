@@ -1,0 +1,27 @@
+id: srdp-bhs-a-hafenbecken-parameter-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Cosinus schwankt zwischen $-1$ und $1$. Um welchen Wert schwankt dann $H(t)$, und wie weit nach oben und unten?
+      - |-
+        $[[o.d]]$ ist die Mittellage, $[[o.a]]$ die Amplitude (größte Abweichung von der Mittellage), $\frac{2\pi}{[[o.b]]}$ die Periodendauer.
+      - |-
+        Für den letzten Wert: $[[o.hh]]$ h $[[o.mm]]$ min $= [[num(o.hh + o.mm / 60, 2)]]$ h nach Mitternacht.
+    solution: |-
+      **1. Mittellage:** Da $\cos$ zwischen $-1$ und $1$ schwankt, schwankt $H$ um $[[o.d]]$ m – das ist der mittlere Wasserstand.
+
+      **2. Amplitude:** $[[o.a]]$ ist die größte Abweichung vom mittleren Wasserstand; der Wasserstand liegt zwischen $[[num(val(o.d) - val(o.a), 2)]]$ m und $[[num(val(o.d) + val(o.a), 2)]]$ m.
+
+      **3. Periode:** $\frac{2\pi}{[[o.b]]} \approx [[num(2 * pi / val(o.b), 2)]]$ h ist die Zeit, nach der sich der Verlauf wiederholt, also die Dauer zwischen zwei aufeinanderfolgenden Hochwassern.
+
+      **4. Funktionswert:** $[[o.hh]]$:$[[o.mm]]$ Uhr entspricht $t = [[o.hh]] + \frac{[[o.mm]]}{60} = [[num(o.hh + o.mm / 60, 2)]]$; $H([[num(o.hh + o.mm / 60, 2)]])$ ist der Wasserstand zu diesem Zeitpunkt.
+
+      **Mit GeoGebra:** `H(t) = [[dot(val(o.d))]] + [[dot(val(o.a))]] cos([[dot(val(o.b))]] t)` eingeben (Bogenmaß!) und `H([[dot(o.hh + o.mm / 60)]])` berechnen. Am Graphen erkennt man Mittellage, Amplitude und Periode.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:**
+      - $[[o.mm]]$ min als $0{,}[[o.mm]]$ h statt als $\frac{[[o.mm]]}{60}$ h umrechnen.
+      - Die Amplitude mit dem höchsten Wasserstand verwechseln.
+      - $H(0)$ (Wasserstand um Mitternacht) für den mittleren Wasserstand halten.

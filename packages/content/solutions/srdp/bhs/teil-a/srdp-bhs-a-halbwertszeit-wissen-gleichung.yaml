@@ -1,0 +1,22 @@
+id: srdp-bhs-a-halbwertszeit-wissen-gleichung
+subtasks:
+  a:
+    hints:
+      - |-
+        Halbwertszeit bedeutet: Nach $[[o.T]]$ Jahren ist nur noch die Hälfte übrig. Welche Bedingungen muss $N$ also bei $t = 0$ und $t = [[o.T]]$ erfüllen?
+      - |-
+        Es muss $N(0) = [[o.W0]]$ und $N([[o.T]]) = [[num(o.W0 / 2, 1)]]$ gelten. Prüfen Sie jede Gleichung mit diesen beiden Werten.
+      - |-
+        Die allgemeine Form lautet $N(t) = N_0 \cdot 0{,}5^{\frac{t}{T}}$: Nach jeweils $T$ Jahren kommt ein Faktor $0{,}5$ dazu.
+    solution: |-
+      **1. Bedingungen:** $N(0) = [[o.W0]]$ (Anfangswert) und $N([[o.T]]) = [[num(o.W0 / 2, 1)]]$ (Hälfte nach einer Halbwertszeit).
+
+      **2. Modell:** Mit dem Faktor $0{,}5$ pro Halbwertszeit gilt $N(t) = [[o.W0]] \cdot 0{,}5^{\frac{t}{[[o.T]]}}$. Kontrolle: $N([[o.T]]) = [[o.W0]] \cdot 0{,}5^1 = [[num(o.W0 / 2, 1)]]$ ✓.
+
+      **3. Andere Gleichungen ausschließen:** $0{,}5^{[[o.T]] t}$ halbiert schon nach $\frac{1}{[[o.T]]}$ Jahr, $2^{\frac{t}{[[o.T]]}}$ wächst, die lineare Funktion ist keine exponentielle Abnahme, und $\frac{[[o.W0]]}{2} \cdot 0{,}5^t$ hat den falschen Anfangswert.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Exponenten $\frac{t}{T}$ mit $T \cdot t$ verwechseln.
+      - Basis $2$ statt $0{,}5$ verwenden (das wäre Verdopplung).

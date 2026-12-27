@@ -1,0 +1,26 @@
+id: srdp-bhs-a-grundstueck-diagonale-cosinussatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Diagonale $BD$ teilt das Viereck in zwei Dreiecke. In welchem Dreieck kennen Sie genug Stücke?
+      - |-
+        Im Dreieck $ABD$ kennen Sie zwei Seiten ($a$ und $d$) und den eingeschlossenen Winkel $\alpha$ – das ist der typische Fall für den Cosinussatz.
+      - |-
+        $\overline{BD}^2 = [[o.a]]^2 + [[o.d]]^2 - 2 \cdot [[o.a]] \cdot [[o.d]] \cdot \cos([[o.al]]°)$
+    solution: |-
+      **1. Dreieck wählen:** Im Dreieck $ABD$ sind $\overline{AB} = [[o.a]]$ m, $\overline{DA} = [[o.d]]$ m und der eingeschlossene Winkel $\alpha = [[o.al]]°$ bekannt. Die gesuchte Diagonale $BD$ liegt dem Winkel $\alpha$ gegenüber.
+
+      **2. Cosinussatz:**
+      $$\overline{BD}^2 = [[o.a]]^2 + [[o.d]]^2 - 2 \cdot [[o.a]] \cdot [[o.d]] \cdot \cos([[o.al]]°) \approx [[num(o.a ^ 2 + o.d ^ 2 - 2 * o.a * o.d * cosd(o.al), 1)]]$$
+
+      **3. Wurzel ziehen:** $\overline{BD} \approx [[num(sqrt(o.a ^ 2 + o.d ^ 2 - 2 * o.a * o.d * cosd(o.al)), 1)]]$ m
+
+      **Mit GeoGebra:** `sqrt([[o.a]]^2 + [[o.d]]^2 - 2*[[o.a]]*[[o.d]]*cos([[o.al]]°))` eingeben – das Gradzeichen nicht vergessen, sonst rechnet GeoGebra im Bogenmaß.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Bogenmaß statt im Gradmaß rechnen lassen.
+      - Das Minus vor dem Cosinus-Term vergessen (dann ergibt sich ein zu großer Wert).
+      - Am Ende die Wurzel nicht ziehen.

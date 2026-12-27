@@ -1,0 +1,27 @@
+id: srdp-bhs-a-halbwertszeit-wissen-e-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        $N(0) = 100$: Die Werte von $N$ können Sie daher direkt als Prozent des Anfangswissens lesen.
+      - |-
+        Abnahme nach $t$ Jahren in Prozent: $100 - N(t)$. Halbwertszeit $T$: $e^{-[[o.k]] \cdot T} = 0{,}5$. Jährlicher Faktor: $e^{-[[o.k]]}$.
+      - |-
+        $T = \frac{\ln 2}{[[o.k]]}$; jährliche Abnahme in Prozent: $(1 - e^{-[[o.k]]}) \cdot 100$.
+    solution: |-
+      **1. Abnahme nach $[[o.n1]]$ Jahren:** $N([[o.n1]]) = 100 \cdot e^{-[[o.k]] \cdot [[o.n1]]} \approx [[num(100 * exp(-val(o.k) * o.n1), 1)]]$, also eine Abnahme um rund $[[num(100 - 100 * exp(-val(o.k) * o.n1), 1)]]\,\%$.
+
+      **2. Halbwertszeit:**
+      $$e^{-[[o.k]] \cdot T} = 0{,}5 \ \Rightarrow\ T = \frac{\ln 2}{[[o.k]]} \approx [[num(ln(2) / val(o.k), 1)]] \text{ Jahre}$$
+
+      **3. Jährliche Abnahme:** Der jährliche Faktor ist $e^{-[[o.k]]} \approx [[num(exp(-val(o.k)), 4)]]$, die Abnahme also rund $[[num(100 - 100 * exp(-val(o.k)), 2)]]\,\%$ pro Jahr.
+
+      **4. Wissen nach $[[o.n2]]$ Jahren:** $N([[o.n2]]) = 100 \cdot e^{-[[o.k]] \cdot [[o.n2]]} \approx [[num(100 * exp(-val(o.k) * o.n2), 1)]]$ Einheiten.
+
+      **Mit GeoGebra:** `N(t) = 100 exp(-[[dot(val(o.k))]] t)` eingeben, dann `N([[o.n1]])`, `N([[o.n2]])` und `NLöse(N(t) = 50, t)` berechnen.
+
+      **Ergebnis:** 1 – A, 2 – B, 3 – C, 4 – D
+
+      **Typische Fehler:**
+      - Die Abnahme mit dem verbleibenden Wissen $N(t)$ verwechseln.
+      - Den Parameter $[[o.k]]$ direkt als jährliche Abnahme in Prozent interpretieren ($[[num(val(o.k) * 100, 2)]]\,\%$ statt $[[num(100 - 100 * exp(-val(o.k)), 2)]]\,\%$).

@@ -1,0 +1,29 @@
+id: srdp-bhs-a-halbwertszeit-wissen-graphpunkte
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie zuerst die Funktionsgleichung auf: Anfangswert $[[o.W0]]$, nach jeweils $[[o.T]]$ Jahren halbiert sich der Wert.
+      - |-
+        $N(t) = [[o.W0]] \cdot 0{,}5^{\frac{t}{[[o.T]]}}$. Ein Punkt $P = (t \mid y)$ liegt auf dem Graphen, wenn $N(t) = y$ gilt.
+      - |-
+        Nach $[[o.T]]$, $[[2 * o.T]]$, $[[3 * o.T]]$ Jahren bleibt die Hälfte, ein Viertel, ein Achtel. Nach einer halben Halbwertszeit ist der Faktor $0{,}5^{0{,}5} \approx 0{,}7071$. Der Graph erreicht nie $0$.
+    solution: |-
+      **1. Funktionsgleichung:** $N(t) = [[o.W0]] \cdot 0{,}5^{\frac{t}{[[o.T]]}}$
+
+      **2. Typische Punkte:**
+      - $N([[o.T]]) = [[num(o.W0 / 2, 2)]]$
+      - $N([[2 * o.T]]) = [[num(o.W0 / 4, 2)]]$
+      - $N([[3 * o.T]]) = [[num(o.W0 / 8, 2)]]$
+      - $N([[4 * o.T]]) = [[num(o.W0 / 16, 2)]]$
+      - $N([[num(o.T / 2, 1)]]) = [[o.W0]] \cdot 0{,}5^{0{,}5} \approx [[num(o.W0 * sqrt(0.5), 2)]]$
+
+      **3. Punkte prüfen:** Ein angebotener Punkt ist richtig, wenn seine $y$-Koordinate mit dem berechneten Funktionswert übereinstimmt. Punkte mit $y = 0$ oder mit linear abgenommenen Werten liegen nicht auf dem Graphen.
+
+      **Mit GeoGebra:** `N(t) = [[o.W0]] * 0.5^(t/[[o.T]])` eingeben und die angebotenen Punkte als `P = (…, …)` hinzufügen – oder einfach `N(…)` für die jeweilige Zeit ausrechnen und vergleichen.
+
+      **Ergebnis:** Richtig sind genau die beiden Punkte, deren Koordinaten die Gleichung $N(t) = [[o.W0]] \cdot 0{,}5^{\frac{t}{[[o.T]]}}$ erfüllen.
+
+      **Typische Fehler:**
+      - Linear statt exponentiell rechnen (z. B. nach $[[2 * o.T]]$ Jahren den Wert $0$ annehmen).
+      - Nach einer halben Halbwertszeit $75\,\%$ statt rund $70{,}71\,\%$ annehmen.
