@@ -1,0 +1,32 @@
+id: am-bhs-a-pizzalieferdienst-klassen-median-standardabweichung-term
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei 100 Werten liegt der Median zwischen dem 50. und 51. Wert.
+      - |-
+        Die Häufigkeiten der Klassen der Reihe nach aufsummieren.
+      - |-
+        Die Klasse, in der die kumulierte Häufigkeit erstmals 50 überschreitet, enthält den Median.
+    solution: |-
+      **Vorgehen:** Kumulierte Häufigkeiten aus der Tabelle ([[o.tab]]) bilden; die erste Klasse mit kumulierter Häufigkeit $\geq 51$ enthält den 50. und 51. Wert und damit den Median.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Klasse mit der größten Häufigkeit oder die mittlere Klasse (3 bzw. 4) wählen.
+  a2:
+    hints:
+      - |-
+        Standardabweichung = Wurzel aus der mittleren quadratischen Abweichung.
+      - |-
+        Jede Klassenmitte $m_i$ steht für $h_i$ Werte.
+      - |-
+        $s = \sqrt{\frac{\sum (m_i - [[o.m]])^2 \cdot h_i}{100}}$.
+    solution: |-
+      **Formel:** $s \approx \sqrt{\frac{\sum_{i=1}^{6} (m_i - \bar{x})^2 \cdot h_i}{100}}$ mit $\bar{x} = [[o.m]]$: Abweichungen **quadrieren**, mit der Häufigkeit gewichten, durch die Gesamtanzahl 100 (nicht durch 6) dividieren.
+
+      **Mit GeoGebra:** `SD({5, 15, 25, 35, 45, 55}, {h1, …, h6})` mit den Häufigkeiten liefert den Wert zur Kontrolle.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Abweichungen nicht quadrieren oder durch die Anzahl der Klassen dividieren.

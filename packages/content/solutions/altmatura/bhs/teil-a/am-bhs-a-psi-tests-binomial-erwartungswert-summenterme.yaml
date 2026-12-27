@@ -1,0 +1,50 @@
+id: am-bhs-a-psi-tests-binomial-erwartungswert-summenterme
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X \sim B\left([[o.n]]; \frac{1}{[[o.b]]}\right)$.
+      - |-
+        $E(X) = n \cdot p$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.
+    solution: |-
+      **1. Erwartungswert:** $E(X) = [[o.n]] \cdot \frac{1}{[[o.b]]} \approx [[num(o.n / o.b, 2)]]$.
+
+      **2. Bestehen:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 1/[[o.b]], [[o.km]], true)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $P(X \leq [[o.km]])$ (die Gegenwahrscheinlichkeit) angeben.
+  a2:
+    hints:
+      - |-
+        „Gar kein Treffer“: alle [[o.n]] Versuche falsch.
+      - |-
+        $P(X = 0) = \left(1 - \frac{1}{[[o.b]]}\right)^{[[o.n]]}$.
+      - |-
+        $P(X \geq 1) = 1 - P(X = 0)$ – beide vergleichen.
+    solution: |-
+      **Rechnung:** $P(X = 0) = \left(\frac{[[o.b - 1]]}{[[o.b]]}\right)^{[[o.n]]} \approx [[num(((o.b - 1) / o.b)^o.n, 4)]]$, $P(X \geq 1) \approx [[num(1 - ((o.b - 1) / o.b)^o.n, 4)]]$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], 1/[[o.b]], 0, false)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Annehmen, dass „kein Treffer“ wegen der kleinen Trefferwahrscheinlichkeit wahrscheinlicher ist.
+  b1:
+    hints:
+      - |-
+        $X \sim B([[o.N]]; 0{,}5)$.
+      - |-
+        „Mindestens $a$“ ⇒ Summe von $k = a$ bis $[[o.N]]$; „höchstens $a$“ ⇒ von $k = 0$ bis $a$.
+      - |-
+        Jeder Summand: $\binom{[[o.N]]}{k} \cdot 0{,}5^k \cdot 0{,}5^{[[o.N]] - k}$.
+    solution: |-
+      **Vorgehen:** Für „[[o.ev]]“ die Summengrenzen bestimmen und die Binomialwahrscheinlichkeiten $\binom{[[o.N]]}{k} 0{,}5^k 0{,}5^{[[o.N]] - k}$ aufsummieren.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Bei „mindestens“ die Obergrenze falsch setzen oder bei „höchstens“ mit $k = 1$ statt $k = 0$ beginnen.

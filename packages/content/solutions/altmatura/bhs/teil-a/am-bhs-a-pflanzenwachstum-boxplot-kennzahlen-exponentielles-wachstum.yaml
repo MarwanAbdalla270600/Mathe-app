@@ -1,0 +1,34 @@
+id: am-bhs-a-pflanzenwachstum-boxplot-kennzahlen-exponentielles-wachstum
+subtasks:
+  b1:
+    hints:
+      - |-
+        Der Interquartilsabstand ist die Breite der Box.
+      - |-
+        $\text{IQR} = q_3 - q_1$, Spannweite $= \max - \min$.
+      - |-
+        $q_3 = [[o.q1]] + [[o.iqr]]$, $\max = [[o.mn]] + [[o.sp]]$.
+    solution: |-
+      **1. 3. Quartil:** $q_3 = q_1 + \text{IQR} = [[o.q1]] + [[o.iqr]] = [[o.q1 + o.iqr]]$ cm.
+
+      **2. Maximum:** $\max = \min + \text{Spannweite} = [[o.mn]] + [[o.sp]] = [[o.mn + o.sp]]$ cm.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den IQR selbst als $q_3$ angeben oder die Spannweite zum Median addieren.
+  c1:
+    hints:
+      - |-
+        Prozentuelles Wachstum bezogen auf den Vortag: exponentielles Modell.
+      - |-
+        Täglicher Faktor $1 + [[o.pd]]$.
+      - |-
+        Nach [[o.n]] Tagen: $H = H_0 \cdot (1 + [[o.pd]])^{[[o.n]]}$.
+    solution: |-
+      **1. Modell:** $H = H_0 \cdot (1 + [[o.pd]])^{[[o.n]]}$.
+
+      **2. Prozent:** $(1 + [[o.pd]])^{[[o.n]]} \approx [[num((1 + val(o.pd))^o.n, 4)]]$, also rund $[[num(100 * (1 + val(o.pd))^o.n, 2)]]\,\%$ von $H_0$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Linear rechnen ([[o.n]] · [[o.p]] % addieren) oder den Exponenten um 1 zu klein wählen.
