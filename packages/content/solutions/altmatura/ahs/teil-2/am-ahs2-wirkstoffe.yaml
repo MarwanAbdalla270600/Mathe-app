@@ -1,0 +1,50 @@
+id: am-ahs2-wirkstoffe
+subtasks:
+  b1:
+    hints:
+      - |-
+        Gleicher Funktionswert und gleiche Steigung bei $t_0 = [[o.t0]]$ ⇒ $f$ ist die Tangente.
+      - |-
+        $f(t) = m'([[o.t0]]) \cdot (t - [[o.t0]]) + m([[o.t0]])$.
+      - |-
+        $m'(t) = [[o.c]] \cdot e^{-[[o.k]] t} \cdot (1 - [[o.k]] t)$ (Produktregel).
+    solution: |-
+      **1. Funktionswert:** $m([[o.t0]]) \approx [[o.mv]]$.
+
+      **2. Steigung:** $m'(t) = [[o.c]] e^{-[[o.k]] t} (1 - [[o.k]] t)$ ⇒ $m'([[o.t0]]) \approx [[o.sv]]$.
+
+      **3. Tangente:** $f(t) = [[o.sv]] \cdot (t - [[o.t0]]) + [[o.mv]]$, ausmultipliziert.
+
+      **Mit GeoGebra:** `m(t) = [[dot(val(o.c))]] t exp(-[[dot(val(o.k))]] t)` und `Tangente([[o.t0]], m)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Produktregel vergessen oder $m([[o.t0]])$ als $y$-Achsenabschnitt verwenden.
+  c1:
+    hints:
+      - |-
+        $[[o.q]]$ ist die Wahrscheinlichkeit, dass eine Person keine Übelkeit hat.
+      - |-
+        $[[o.q]]^n$: niemand von $n$ Personen hat Übelkeit.
+      - |-
+        $1 - [[o.q]]^n$: mindestens eine Person hat Übelkeit.
+    solution: |-
+      **Deutung:** $1 - [[o.q]]^n$ ist die Wahrscheinlichkeit, dass bei mindestens einer von $n$ Personen Übelkeit auftritt; gesucht sind alle $n$, für die das mindestens [[o.gp]] % beträgt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** „Genau eine Person“ statt „mindestens eine Person“.
+  c2:
+    hints:
+      - |-
+        Unabhängige Ereignisse: $P(M \cap U) = P(M) \cdot P(U)$.
+      - |-
+        $a \cdot [[o.pq]] = [[o.both]]$.
+      - |-
+        Nach $a$ auflösen.
+    solution: |-
+      **Rechnung:** $a = \frac{[[o.both]]}{[[o.pq]]} = [[o.av]]$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeiten addieren.
