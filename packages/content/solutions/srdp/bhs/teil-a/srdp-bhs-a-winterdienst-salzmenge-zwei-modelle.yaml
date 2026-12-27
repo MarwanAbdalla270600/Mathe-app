@@ -1,0 +1,27 @@
+id: srdp-bhs-a-winterdienst-salzmenge-zwei-modelle
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie beide Funktionsgleichungen auf: $f$ aus den Punkten $P$ und $Q$, $g$ aus der Halbierungszahl $[[o.H]]$.
+      - |-
+        $f(x) = 100 \cdot \left(\frac{[[o.Q]]}{100}\right)^{x/[[o.X]]}$, $g(x) = 100 \cdot 0{,}5^{x/[[o.H]]}$.
+      - |-
+        Prüfen Sie jede Aussage durch Einsetzen bzw. durch Lösen von $f(x) = 10$; vergleichen Sie die Basen von $f$ und $g$ für die Lage der Graphen.
+    solution: |-
+      **1. Funktion $f$:** $100 \cdot b^{[[o.X]]} = [[o.Q]] \Rightarrow b = \left(\frac{[[o.Q]]}{100}\right)^{1/[[o.X]]} \approx [[num((o.Q / 100)^(1 / o.X), 6)]]$
+
+      **2. Funktion $g$:** $0{,}5^{1/[[o.H]]} \approx [[num(0.5^(1 / o.H), 6)]]$
+
+      **3. Aussagen prüfen:**
+      - $10\,\%$-Marke von $f$: $b^x = 0{,}1 \Rightarrow x = \frac{\ln 0{,}1}{\ln b} \approx [[num(ln(0.1) / ln((o.Q / 100)^(1 / o.X)), 0)]]$ Fahrzeuge.
+      - $g(1\,200) = 100 \cdot 0{,}5^{1\,200/[[o.H]]} \approx [[num(100 * 0.5^(1200 / o.H), 1)]]$.
+      - Die größere Basis gehört zum Graphen, der für $x > 0$ oberhalb liegt.
+
+      **Mit GeoGebra:** `f(x) = 100 ([[o.Q]]/100)^(x/[[o.X]])`, `g(x) = 100 * 0.5^(x/[[o.H]])`, dann `Löse(f(x) = 10)` und `g(1200)`.
+
+      **Ergebnis:** Richtig sind genau die beiden angezeigten Aussagen, die diesen Werten entsprechen.
+
+      **Typische Fehler:**
+      - Bei $f$ die Zahl $[[o.Q]]$ als Prozentsatz der Abnahme (statt des Rests) deuten.
+      - Bei $g$ mit $0{,}5^x$ ohne Division durch $[[o.H]]$ rechnen.

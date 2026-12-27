@@ -1,0 +1,28 @@
+id: srdp-bhs-a-wlan-datenrate-eigenschaften
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie zuerst $a$ und $c$ aus den beiden Messwerten. Ist $a$ größer oder kleiner als $1$?
+      - |-
+        $\frac{d([[o.x2]])}{d([[o.x1]])} = a^{[[o.x2 - o.x1]]} = \frac{[[o.d2]]}{[[o.d1]]}$, also $a = \left(\frac{[[o.d2]]}{[[o.d1]]}\right)^{1/[[o.x2 - o.x1]]} \approx [[num((o.d2 / o.d1)^(1 / (o.x2 - o.x1)), 4)]]$.
+      - |-
+        Für $0 < a < 1$ und $c > 0$: $d'(x) = c \ln(a) \, a^x < 0$, $d''(x) = c \ln(a)^2 a^x > 0$; $d(0) = c$; die $x$-Achse ist Asymptote.
+    solution: |-
+      **1. Parameter:**
+      $$a = \left(\frac{[[o.d2]]}{[[o.d1]]}\right)^{\frac{1}{[[o.x2 - o.x1]]}} \approx [[num((o.d2 / o.d1)^(1 / (o.x2 - o.x1)), 4)]], \qquad c = \frac{[[o.d1]]}{a^{[[o.x1]]}} \approx [[num(o.d1 / ((o.d2 / o.d1)^(1 / (o.x2 - o.x1)))^o.x1, 1)]]$$
+
+      **2. Eigenschaften:** Da $0 < a < 1$ und $c > 0$:
+      - $d$ ist streng monoton fallend: $d'(x) < 0$.
+      - $d$ ist positiv gekrümmt (linksgekrümmt): $d''(x) > 0$.
+      - $d(0) = c$, und die $x$-Achse ist waagrechte Asymptote.
+
+      **3. Vergleich:** Die Aussage, die einer dieser Eigenschaften widerspricht, ist nicht zutreffend.
+
+      **Mit GeoGebra:** `Löse({[[o.d1]] = c a^[[o.x1]], [[o.d2]] = c a^[[o.x2]]}, {a, c})`
+
+      **Ergebnis:** Nicht zutreffend ist die Aussage: [[o.A]]
+
+      **Typische Fehler:**
+      - Aus der fallenden Funktion auf negative Krümmung schließen.
+      - $c$ mit dem ersten Messwert $[[o.d1]]$ verwechseln (der gilt bei $x = [[o.x1]]$, nicht bei $x = 0$).

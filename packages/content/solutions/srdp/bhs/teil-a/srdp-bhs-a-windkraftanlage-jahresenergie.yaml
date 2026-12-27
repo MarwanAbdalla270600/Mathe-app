@@ -1,0 +1,23 @@
+id: srdp-bhs-a-windkraftanlage-jahresenergie
+subtasks:
+  a:
+    hints:
+      - |-
+        Energie $=$ Leistung $\cdot$ Zeit. Welche mittlere Leistung liefert die Anlage tatsächlich?
+      - |-
+        Mittlere Leistung: $[[o.cf]]\,\%$ von $[[o.P]]$ MW. Zeit: $365 \cdot 24$ Stunden.
+      - |-
+        $E = [[o.P]] \cdot [[num(o.cf / 100, 2)]] \cdot 8\,760$ MWh – MW mal h ergibt MWh.
+    solution: |-
+      **1. Mittlere Leistung:** $[[o.P]] \text{ MW} \cdot [[num(o.cf / 100, 2)]] = [[num(val(o.P) * o.cf / 100, 3)]]$ MW
+
+      **2. Stunden pro Jahr:** $365 \cdot 24 = 8\,760$ h
+
+      **3. Energie:**
+      $$E = [[num(val(o.P) * o.cf / 100, 3)]] \text{ MW} \cdot 8\,760 \text{ h} \approx [[num(val(o.P) * o.cf / 100 * 8760, 0)]] \text{ MWh}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Mit der vollen Nennleistung rechnen (ohne die $[[o.cf]]\,\%$).
+      - Nur mit $365$ Tagen statt mit $8\,760$ Stunden multiplizieren.

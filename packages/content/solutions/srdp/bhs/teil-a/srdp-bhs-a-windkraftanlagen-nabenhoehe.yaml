@@ -1,0 +1,23 @@
+id: srdp-bhs-a-windkraftanlagen-nabenhoehe
+subtasks:
+  a:
+    hints:
+      - |-
+        Lineare Funktion $f(t) = k \cdot t + d$: Der Startwert ($t = 0$, Jahr 2000) liefert $d$.
+      - |-
+        $k = \frac{[[o.h1]] - [[o.h0]]}{18 - 0}$ (2018 entspricht $t = 18$).
+      - |-
+        Für das Jahr $[[o.yr]]$ ist $t = [[o.yr - 2000]]$ einzusetzen.
+    solution: |-
+      **1. Steigung und Startwert:**
+      $$k = \frac{[[o.h1]] - [[o.h0]]}{18} = \frac{[[o.h1 - o.h0]]}{18} \approx [[num((o.h1 - o.h0) / 18, 3)]], \qquad d = [[o.h0]]$$
+      $f(t) = [[num((o.h1 - o.h0) / 18, 3)]] \cdot t + [[o.h0]]$
+
+      **2. Jahr $[[o.yr]]$:** $t = [[o.yr - 2000]]$:
+      $$f([[o.yr - 2000]]) = [[num((o.h1 - o.h0) / 18, 3)]] \cdot [[o.yr - 2000]] + [[o.h0]] \approx [[num((o.h1 - o.h0) / 18 * (o.yr - 2000) + o.h0, 1)]] \text{ m}$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Wert von 2018 als Startwert $d$ verwenden.
+      - Die Jahreszahl $[[o.yr]]$ statt $t = [[o.yr - 2000]]$ einsetzen.

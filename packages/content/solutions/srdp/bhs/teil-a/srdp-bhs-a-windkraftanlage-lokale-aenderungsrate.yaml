@@ -1,0 +1,22 @@
+id: srdp-bhs-a-windkraftanlage-lokale-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Lokale Änderungsrate $=$ Steigung der Tangente $=$ $P'([[o.mid]])$.
+      - |-
+        Zeichnen Sie im Graphen die Tangente an der steilsten Stelle $v = [[o.mid]]$ und lesen Sie ein Steigungsdreieck ab.
+      - |-
+        Grobe Kontrolle: Die mittlere Änderungsrate zwischen $[[o.a]]$ und $[[o.b]]$ m/s ist $\frac{[[o.Pm]]}{[[o.b - o.a]]} \approx [[num(o.Pm / (o.b - o.a), 0)]]$ kW pro m/s – an der steilsten Stelle muss der Wert größer sein.
+    solution: |-
+      **1. Tangente an der Stelle $v = [[o.mid]]$:** An der steilsten Stelle (Wendepunkt) die Tangente einzeichnen und ein Steigungsdreieck ablesen.
+
+      **2. Plausibilität:** Die mittlere Änderungsrate über den ganzen Anstieg beträgt $\frac{[[o.Pm]] - 0}{[[o.b]] - [[o.a]]} \approx [[num(o.Pm / (o.b - o.a), 0)]]$ kW pro m/s. Die lokale Änderungsrate an der steilsten Stelle ist größer, aber nicht extrem viel größer: Für dieses S-förmige Modell ist sie das $1{,}5$-Fache, also $\approx [[num(1.5 * o.Pm / (o.b - o.a), 0)]]$ kW pro m/s.
+
+      **Mit GeoGebra:** `P(x) = [[o.fx]]` eingeben (Funktion aus der Abbildung) und `P'([[o.mid]])` berechnen; oder `Tangente([[o.mid]], P)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Funktionswert $P([[o.mid]])$ (eine Leistung in kW) statt der Steigung angeben.
+      - Die mittlere Änderungsrate über den ganzen Anstieg nehmen (zu klein).

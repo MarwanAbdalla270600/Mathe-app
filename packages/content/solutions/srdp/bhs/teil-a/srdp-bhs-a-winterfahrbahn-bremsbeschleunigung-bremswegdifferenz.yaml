@@ -1,0 +1,24 @@
+id: srdp-bhs-a-winterfahrbahn-bremsbeschleunigung-bremswegdifferenz
+subtasks:
+  a:
+    hints:
+      - |-
+        Im $v$-$t$-Diagramm: Beschleunigung $=$ Steigung, Weg $=$ Fläche unter dem Graphen.
+      - |-
+        $a_S = \frac{0 - [[o.v0]]}{[[o.tS]] - 0}$. Die Fläche unter jeder Geraden ist ein Dreieck.
+      - |-
+        Bremswege: $\frac{[[o.v0]] \cdot [[o.tS]]}{2}$ und $\frac{[[o.v0]] \cdot [[o.tT]]}{2}$ – dann die Differenz.
+    solution: |-
+      **1. Beschleunigung (schneebedeckt):**
+      $$a_S = \frac{0 - [[o.v0]]}{[[o.tS]]} \approx [[num(-o.v0 / o.tSn, 2)]] \text{ m/s}^2$$
+
+      **2. Bremswege (Dreiecksflächen):**
+      $$s_S = \frac{[[o.v0]] \cdot [[o.tS]]}{2} = [[num(o.v0 * o.tSn / 2, 1)]] \text{ m}, \qquad s_T = \frac{[[o.v0]] \cdot [[o.tT]]}{2} = [[num(o.v0 * o.tTn / 2, 1)]] \text{ m}$$
+
+      **3. Differenz:** $[[num(o.v0 * o.tSn / 2, 1)]] - [[num(o.v0 * o.tTn / 2, 1)]] = [[num(o.v0 * (o.tSn - o.tTn) / 2, 1)]]$ m
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Kehrwert $\frac{[[o.tS]]}{[[o.v0]]}$ als Beschleunigung nehmen.
+      - Rechteck- statt Dreiecksfläche berechnen (doppelter Weg).
