@@ -1,0 +1,24 @@
+id: srdp-bhs-a-schularbeiten-fehlen-verteilung-term
+subtasks:
+  a:
+    hints:
+      - |-
+        Was ist hier ein „Treffer"? $X$ zählt die Schularbeiten, bei denen **mindestens eine Person fehlt**.
+      - |-
+        Treffer: „mindestens eine Person fehlt" – Gegenereignis zu „niemand fehlt", also $p = 1 - [[num(val(o.hp) / 100, 2)]] = [[num(1 - val(o.hp) / 100, 2)]]$.
+      - |-
+        $X \sim B([[o.m]];\ [[num(1 - val(o.hp) / 100, 2)]])$. Welche Werte kann $X$ annehmen?
+    solution: |-
+      **1. Trefferwahrscheinlichkeit:** $P(\text{mindestens eine Person fehlt}) = 1 - [[num(val(o.hp) / 100, 2)]] = [[num(1 - val(o.hp) / 100, 2)]]$
+
+      **2. Verteilung:** $[[o.m]]$ unabhängige Schularbeiten, also $X \sim B([[o.m]];\ [[num(1 - val(o.hp) / 100, 2)]])$:
+      $$P(X = k) = \binom{[[o.m]]}{k} \cdot [[num(1 - val(o.hp) / 100, 2)]]^k \cdot [[num(val(o.hp) / 100, 2)]]^{[[o.m]] - k}$$
+
+      **3. Wertebereich:** Es können $0, 1, \ldots, [[o.m]]$ Schularbeiten betroffen sein: $k \in \lbrace 0, 1, \ldots, [[o.m]] \rbrace$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[num(val(o.hp) / 100, 2)]]$ als Trefferwahrscheinlichkeit verwenden (das zählt Schularbeiten ohne Fehlende).
+      - Den Binomialkoeffizienten weglassen.
+      - $k = 0$ oder $k = [[o.m]]$ aus dem Wertebereich ausschließen.

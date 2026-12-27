@@ -1,0 +1,25 @@
+id: srdp-bhs-a-schulweg-tempolimit-mehr-als-haelfte
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der Lenker/innen, die sich an das Tempolimit halten. Welche Verteilung hat $X$?
+      - |-
+        $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$. „Mehr als die Hälfte" von $[[o.n]]$ heißt $X > [[o.k]]$, also $X \ge [[o.k + 1]]$.
+      - |-
+        $P(X \ge [[o.k + 1]]) = 1 - P(X \le [[o.k]])$ – mit Technologie berechnen.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$
+
+      **2. Ereignis:** mehr als die Hälfte von $[[o.n]]$: $X > [[o.k]]$, d. h. $X \ge [[o.k + 1]]$ (genau $[[o.k]]$ ist nur die Hälfte, nicht mehr).
+
+      **3. Berechnen:**
+      $$P(X \ge [[o.k + 1]]) = 1 - P(X \le [[o.k]])$$
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \ge [[o.k]])$ berechnen – dann wird „genau die Hälfte" mitgezählt.
+      - Die Gegenwahrscheinlichkeit $P(X \le [[o.k]])$ angeben.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-schwimmbecken-pumpen-verdunstung
+subtasks:
+  a:
+    hints:
+      - |-
+        Doppelt so viele Pumpen – wie lange dauert das Füllen dann? Welche Art von Zusammenhang ist das?
+      - |-
+        Indirekt proportional: $T \cdot p$ ist konstant $= [[o.p0]] \cdot [[o.T0]] = [[o.p0 * o.T0]]$. Für (2): Die Änderung der Wassermenge ist das Integral der Änderungsrate.
+      - |-
+        $\int_0^{[[o.t1]]} W(t)\,\mathrm{d}t$ mit der Stammfunktion $-[[o.al]] \frac{t^4}{4} + [[o.be]] \frac{t^3}{3} - [[o.ga]] \frac{t^2}{2}$; das Ergebnis ist negativ, sein Betrag ist die Abnahme.
+    solution: |-
+      **1. Fülldauer:** $T \cdot p = [[o.p0]] \cdot [[o.T0]] = [[o.p0 * o.T0]]$, also $T = \frac{[[o.p0 * o.T0]]}{p}$.
+
+      **2. Änderung der Wassermenge in $[0;\ [[o.t1]]]$:**
+      $$\int_0^{[[o.t1]]} W(t)\,\mathrm{d}t = \left\lbrack -[[o.al]] \cdot \frac{t^4}{4} + [[o.be]] \cdot \frac{t^3}{3} - [[o.ga]] \cdot \frac{t^2}{2} \right\rbrack_0^{[[o.t1]]} \approx [[num(-val(o.al) * o.t1^4 / 4 + val(o.be) * o.t1^3 / 3 - val(o.ga) * o.t1^2 / 2, 3)]] \text{ m}^3$$
+      Das negative Vorzeichen bedeutet eine Abnahme um rund $[[num(abs(-val(o.al) * o.t1^4 / 4 + val(o.be) * o.t1^3 / 3 - val(o.ga) * o.t1^2 / 2), 3)]]$ m³.
+
+      **Mit GeoGebra:** `Integral(-[[dot(val(o.al))]] t^3 + [[dot(val(o.be))]] t^2 - [[dot(val(o.ga))]] t, 0, [[o.t1]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Direkte statt indirekte Proportionalität annehmen ($T = [[o.T0 / o.p0]] \cdot p$).
+      - Den Funktionswert $W([[o.t1]])$ (eine Rate) statt des Integrals angeben.

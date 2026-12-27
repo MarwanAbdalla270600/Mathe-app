@@ -1,0 +1,23 @@
+id: srdp-bhs-a-schuelerzahlen-keine-abmeldung
+subtasks:
+  a:
+    hints:
+      - |-
+        „Keine/keiner meldet sich ab" heißt: Alle $[[o.n]]$ bleiben angemeldet. Mit welcher Wahrscheinlichkeit bleibt eine einzelne Person?
+      - |-
+        Eine Person bleibt mit $1 - [[num(o.p / 100, 2)]] = [[num(1 - o.p / 100, 2)]]$. Die Personen sind unabhängig.
+      - |-
+        $P(X = 0) = [[num(1 - o.p / 100, 2)]]^{[[o.n]]}$
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der Abmeldungen, $X \sim B([[o.n]];\ [[num(o.p / 100, 2)]])$
+
+      **2. Keine Abmeldung:**
+      $$P(X = 0) = \binom{[[o.n]]}{0} \cdot [[num(o.p / 100, 2)]]^0 \cdot [[num(1 - o.p / 100, 2)]]^{[[o.n]]} = [[num(1 - o.p / 100, 2)]]^{[[o.n]]} \approx [[num(100 * (1 - o.p / 100)^o.n, 2)]]\,\%$$
+
+      **Mit GeoGebra:** `[[dot(1 - o.p / 100)]]^[[o.n]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $1 - [[num(1 - o.p / 100, 2)]]^{[[o.n]]}$ berechnen – das ist „mindestens eine Abmeldung".
+      - Den Erwartungswert $n \cdot p = [[o.mu]]$ mit einer Wahrscheinlichkeit verwechseln.

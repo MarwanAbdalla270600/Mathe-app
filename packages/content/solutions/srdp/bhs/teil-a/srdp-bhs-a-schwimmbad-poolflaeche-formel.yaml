@@ -1,0 +1,25 @@
+id: srdp-bhs-a-schwimmbad-poolflaeche-formel
+subtasks:
+  a:
+    hints:
+      - |-
+        Berechnen Sie zuerst die Fläche zwischen der oberen Begrenzung und der $x$-Achse und ziehen Sie dann das Ausgeschnittene ab.
+      - |-
+        Die obere Begrenzung ist von $[[o.xQ]]$ bis $[[o.xT]]$ der Graph von $w$, von $[[o.xT]]$ bis $[[o.xR]]$ der Graph von $f$ – also zwei Integrale.
+      - |-
+        Der Parabelbogen $p$ zwischen $[[o.p1]]$ und $[[o.p2]]$ gehört nicht zum Pool: $\int_{[[o.p1]]}^{[[o.p2]]} p(x)\,\mathrm{d}x$ abziehen.
+    solution: |-
+      **1. Fläche unter der oberen Begrenzung:**
+      $$\int_{[[o.xQ]]}^{[[o.xT]]} w(x)\,\mathrm{d}x + \int_{[[o.xT]]}^{[[o.xR]]} f(x)\,\mathrm{d}x$$
+      (Bei $T$ wechselt die Begrenzungsfunktion, deshalb wird das Integral dort aufgeteilt.)
+
+      **2. Ausgeschnittener Parabelbogen:** $\int_{[[o.p1]]}^{[[o.p2]]} p(x)\,\mathrm{d}x$ – liegt oberhalb der $x$-Achse und gehört nicht zur Poolfläche, wird also **abgezogen**.
+
+      **3. Gesamt:**
+      $$A = \int_{[[o.xQ]]}^{[[o.xT]]} w(x)\,\mathrm{d}x + \int_{[[o.xT]]}^{[[o.xR]]} f(x)\,\mathrm{d}x - \int_{[[o.p1]]}^{[[o.p2]]} p(x)\,\mathrm{d}x$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Fläche unter $p$ addieren statt abziehen.
+      - $w$ über das ganze Intervall bis $[[o.xR]]$ integrieren.

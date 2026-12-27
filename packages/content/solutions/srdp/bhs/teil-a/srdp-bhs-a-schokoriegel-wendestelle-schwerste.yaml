@@ -1,0 +1,23 @@
+id: srdp-bhs-a-schokoriegel-wendestelle-schwerste
+subtasks:
+  a:
+    hints:
+      - |-
+        Wo liegen die Wendestellen der Glockenkurve? Und: Welcher Anteil der Riegel ist **leichter** als die gesuchte Grenze?
+      - |-
+        Wendestellen bei $\mu \pm \sigma$. Für die schwersten $[[o.qp]]\,\%$ gilt $P(X \le x) = [[num(1 - val(o.qp) / 100, 2)]]$.
+      - |-
+        $z \approx [[num((val(o.qp) == 25 ? 0.67449 : val(o.qp) == 20 ? 0.84162 : val(o.qp) == 15 ? 1.03643 : val(o.qp) == 10 ? 1.28155 : 1.64485), 4)]]$ (Quantil zu $[[num(1 - val(o.qp) / 100, 2)]]$), dann $x = \mu + z \cdot \sigma$.
+    solution: |-
+      **1. Rechte Wendestelle:** $\mu + \sigma = [[o.mu]] + [[o.s]] = [[num(val(o.mu) + val(o.s), 2)]]$ g
+
+      **2. Grenze für die schwersten $[[o.qp]]\,\%$:** $P(X \ge x) = [[num(val(o.qp) / 100, 2)]]$, also $P(X \le x) = [[num(1 - val(o.qp) / 100, 2)]]$ und $z \approx [[num((val(o.qp) == 25 ? 0.67449 : val(o.qp) == 20 ? 0.84162 : val(o.qp) == 15 ? 1.03643 : val(o.qp) == 10 ? 1.28155 : 1.64485), 4)]]$:
+      $$x = [[o.mu]] + [[num((val(o.qp) == 25 ? 0.67449 : val(o.qp) == 20 ? 0.84162 : val(o.qp) == 15 ? 1.03643 : val(o.qp) == 10 ? 1.28155 : 1.64485), 4)]] \cdot [[o.s]] \approx [[num(val(o.mu) + (val(o.qp) == 25 ? 0.67449 : val(o.qp) == 20 ? 0.84162 : val(o.qp) == 15 ? 1.03643 : val(o.qp) == 10 ? 1.28155 : 1.64485) * val(o.s), 2)]] \text{ g}$$
+
+      **Mit GeoGebra:** `InversNormal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(1 - val(o.qp) / 100)]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[num(val(o.qp) / 100, 2)]]$ nehmen – das liefert die Grenze der **leichtesten** Riegel.
+      - Die Wendestelle bei $\mu + 2\sigma$ vermuten.

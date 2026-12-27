@@ -1,0 +1,26 @@
+id: srdp-bhs-a-schokolade-mischung-kakaoanteil
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Unbekannte, zwei Bedingungen: eine für die Gesamtmasse, eine für die Kakaomasse.
+      - |-
+        Gesamtmasse: $v + w = [[o.Tm]]$. Kakao: $[[num(o.kv / 100, 2)]] v + [[num(o.kw / 100, 2)]] w = [[num(val(o.p) / 100, 3)]] \cdot [[o.Tm]] = [[num(val(o.p) / 100 * o.Tm, 2)]]$ g.
+      - |-
+        Aus der ersten Gleichung $w = [[o.Tm]] - v$ in die zweite einsetzen.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$v + w = [[o.Tm]], \qquad [[num(o.kv / 100, 2)]] \cdot v + [[num(o.kw / 100, 2)]] \cdot w = [[num(val(o.p) / 100 * o.Tm, 2)]]$$
+      (rechts: $[[o.p]]\,\%$ von $[[o.Tm]]$ g Kakao)
+
+      **2. Einsetzen** $w = [[o.Tm]] - v$:
+      $$[[num(o.kv / 100, 2)]] v + [[num(o.kw / 100, 2)]] ([[o.Tm]] - v) = [[num(val(o.p) / 100 * o.Tm, 2)]] \ \Rightarrow\ [[num((o.kv - o.kw) / 100, 2)]] v = [[num(val(o.p) / 100 * o.Tm - o.kw / 100 * o.Tm, 2)]]$$
+      $$v = [[num(o.Tm * (val(o.p) - o.kw) / (o.kv - o.kw), 1)]] \text{ g}, \qquad w = [[num(o.Tm - o.Tm * (val(o.p) - o.kw) / (o.kv - o.kw), 1)]] \text{ g}$$
+
+      **Mit GeoGebra:** `Löse({v + w = [[o.Tm]], [[dot(o.kv / 100)]] v + [[dot(o.kw / 100)]] w = [[dot(val(o.p) / 100 * o.Tm)]]}, {v, w})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Rechts nur den Anteil $[[num(val(o.p) / 100, 3)]]$ statt der Kakaomasse in Gramm einsetzen.
+      - $v$ und $w$ vertauschen (Vollmilch hat mehr Kakao – da $[[o.p]]\,\%$ näher bei $[[o.kw]]\,\%$ liegt, braucht man mehr weiße Schokolade).
