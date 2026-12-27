@@ -1,0 +1,36 @@
+id: am-bhs-a-fussball-park-flugbahn-fanghoehe-zwei-stellen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Gesucht sind alle $x$ mit $h(x) = [[num(val(o.H), 2)]]$.
+      - |-
+        Die Gleichung $-[[o.a]] x^3 + [[o.b]] x^2 = [[num(val(o.H), 2)]]$ hat (meist) drei Lösungen.
+      - |-
+        Sinnvoll sind nur Lösungen zwischen Abschussstelle und Landestelle ($0 < x < \frac{[[o.b]]}{[[o.a]]}$).
+    solution: |-
+      **1. Gleichung:** $-[[o.a]] x^3 + [[o.b]] x^2 = [[num(val(o.H), 2)]]$.
+
+      **2. Lösen** mit Technologie; die negative Lösung fällt weg (der Ball fliegt nur für $x \geq 0$).
+
+      **Mit GeoGebra:** `h(x) = -[[dot(val(o.a))]] x^3 + [[dot(val(o.b))]] x^2`, dann `NLöse(h(x) = [[dot(val(o.H))]], x)` oder `Schneide(h, y = [[dot(val(o.H))]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur eine Lösung angeben – auf dem Weg nach oben und nach unten wird die Höhe je einmal erreicht.
+  b2:
+    hints:
+      - |-
+        Landung: $h(x) = 0$.
+      - |-
+        Ausklammern: $x^2 \cdot (-[[o.a]] x + [[o.b]]) = 0$.
+      - |-
+        Die Lösung $x = 0$ ist die Abschussstelle.
+    solution: |-
+      **Rechnung:** $x^2(-[[o.a]] x + [[o.b]]) = 0$ ⇒ $x = 0$ oder $x = \frac{[[o.b]]}{[[o.a]]} = [[num(val(o.b) / val(o.a), 2)]]$ m.
+
+      **Mit GeoGebra:** `Nullstelle(h)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Stelle des Hochpunkts ($x = [[num(2 * val(o.b) / (3 * val(o.a)), 2)]]$ m) als Landestelle angeben.

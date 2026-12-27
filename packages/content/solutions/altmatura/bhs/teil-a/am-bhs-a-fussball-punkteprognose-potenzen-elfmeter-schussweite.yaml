@@ -1,0 +1,82 @@
+id: am-bhs-a-fussball-punkteprognose-potenzen-elfmeter-schussweite
+subtasks:
+  a1:
+    hints:
+      - |-
+        Berechnen Sie beide Prognosen: Formel und Verdopplung $2 \cdot [[o.h]]$.
+      - |-
+        $P = \frac{[[o.T]]^{1{,}32}}{[[o.T]]^{1{,}32} + [[o.G]]^{1{,}32}} \cdot 36 \cdot 2{,}753$.
+      - |-
+        Welche Prognose liegt näher an [[o.E]]?
+    solution: |-
+      **1. Formel:** $P \approx [[num(o.T^1.32 / (o.T^1.32 + o.G^1.32) * 36 * 2.753, 1)]]$ Punkte, Abstand $\approx [[num(abs(o.T^1.32 / (o.T^1.32 + o.G^1.32) * 36 * 2.753 - o.E), 1)]]$.
+
+      **2. Verdopplung:** $2 \cdot [[o.h]] = [[2 * o.h]]$ Punkte, Abstand $[[abs(2 * o.h - o.E)]]$.
+
+      **Mit GeoGebra:** `[[o.T]]^1.32 / ([[o.T]]^1.32 + [[o.G]]^1.32) * 36 * 2.753`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur den Wert der Formel berechnen, ohne mit der Verdopplung zu vergleichen.
+  a2:
+    hints:
+      - |-
+        Der Taschenrechner rechnet „Punkt vor Strich“.
+      - |-
+        Was wird bei der Eingabe durch $[[o.T]]^{1{,}32}$ dividiert?
+      - |-
+        Der ganze Nenner $T^{1{,}32} + G^{1{,}32}$ muss in Klammern.
+    solution: |-
+      **Analyse:** Die Eingabe rechnet $\frac{[[o.T]]^{1{,}32}}{[[o.T]]^{1{,}32}} + [[o.G]]^{1{,}32} \cdot 36 \cdot 2{,}753$ – also $1 + \ldots$. Richtig wäre $[[o.T]]^{1{,}32} \div ([[o.T]]^{1{,}32} + [[o.G]]^{1{,}32}) \cdot 36 \cdot 2{,}753$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Reihenfolge der Multiplikation für den Fehler halten – sie spielt keine Rolle.
+  a3:
+    hints:
+      - |-
+        Schreiben Sie den Exponenten als Bruch.
+      - |-
+        $1{,}32 = \frac{132}{100}$.
+      - |-
+        $x^{\frac{m}{n}} = \sqrt[n]{x^m}$.
+    solution: |-
+      **Umformung:** $T^{1{,}32} = T^{\frac{132}{100}} = \sqrt[100]{T^{132}}$ (gekürzt auch $\sqrt[25]{T^{33}}$).
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** Zähler und Nenner vertauschen ($\sqrt[132]{T^{100}}$).
+  b1:
+    hints:
+      - |-
+        $X$ = Anzahl verwandelter Elfmeter, $X \sim B([[o.n]]; [[num(o.pe / 100, 2)]])$.
+      - |-
+        $P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} p^{[[o.k]]} (1-p)^{[[o.n - o.k]]}$.
+      - |-
+        $\binom{[[o.n]]}{[[o.k]]} = [[binom(o.n, o.k)]]$.
+    solution: |-
+      **Rechnung:** $P(X = [[o.k]]) = [[binom(o.n, o.k)]] \cdot [[num(o.pe / 100, 2)]]^{[[o.k]]} \cdot [[num(1 - o.pe / 100, 2)]]^{[[o.n - o.k]]} \approx [[num(binom(o.n, o.k) * (o.pe / 100)^o.k * (1 - o.pe / 100)^(o.n - o.k), 4)]]$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(o.pe / 100)]], [[o.k]], false)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten vergessen oder kumuliert ($P(X \leq [[o.k]])$) rechnen.
+  c1:
+    hints:
+      - |-
+        Zuerst horizontal: rechtwinkeliges Dreieck $E$, $B$, $A$.
+      - |-
+        $\overline{EA} = \sqrt{[[o.AB]]^2 + [[o.BE]]^2}$.
+      - |-
+        Schräg nach oben: $\overline{EP} = \frac{\overline{EA}}{\cos([[o.al]]°)}$; Geschwindigkeit $= \frac{\overline{EP}}{[[num(val(o.t), 2)]] \text{ s}}$, dann · 3,6.
+    solution: |-
+      **1. Horizontal:** $\overline{EA} = \sqrt{[[o.AB]]^2 + [[o.BE]]^2} \approx [[num(sqrt(val(o.AB)^2 + o.BE^2), 3)]]$ m.
+
+      **2. Flugstrecke:** $\overline{EP} = \frac{\overline{EA}}{\cos([[o.al]]°)} \approx [[num(sqrt(val(o.AB)^2 + o.BE^2) / cosd(o.al), 2)]]$ m.
+
+      **3. Geschwindigkeit:** $\frac{[[num(sqrt(val(o.AB)^2 + o.BE^2) / cosd(o.al), 2)]]}{[[num(val(o.t), 2)]]} \approx [[num(sqrt(val(o.AB)^2 + o.BE^2) / cosd(o.al) / val(o.t), 1)]]$ m/s $\approx [[num(sqrt(val(o.AB)^2 + o.BE^2) / cosd(o.al) / val(o.t) * 3.6, 0)]]$ km/h.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\overline{BE}$ statt $\overline{EA}$ verwenden oder mit $\sin$ statt $\cos$ rechnen.

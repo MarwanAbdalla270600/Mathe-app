@@ -1,0 +1,37 @@
+id: am-bhs-a-gartenzaeune-scheitelpunkt-gleichungssystem-flaechenformel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ein Scheitelpunkt liefert **zwei** Bedingungen.
+      - |-
+        $f([[o.sx]]) = [[o.sy]]$ und $f'([[o.sx]]) = 0$ mit $f'(x) = 2ax + b$.
+      - |-
+        Dritte Bedingung: $f([[o.px]]) = [[o.py]]$.
+    solution: |-
+      **Bedingungen:**
+      - I: $f([[o.sx]]) = [[o.sy]]$ (Scheitel liegt auf dem Graphen),
+      - II: $f'([[o.sx]]) = 2a \cdot [[o.sx]] + b = 0$ (waagrechte Tangente im Scheitel),
+      - III: $f([[o.px]]) = [[o.py]]$.
+
+      **Mit GeoGebra:** `Löse({[[dot(val(o.sy))]] = a [[dot(val(o.sx))]]^2 + b [[dot(val(o.sx))]] + c, 0 = 2a [[dot(val(o.sx))]] + b, [[dot(val(o.py))]] = a [[dot(val(o.px))]]^2 + b [[dot(val(o.px))]] + c}, {a, b, c})` im CAS.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $f'(x_S) = 0$ falsch als $2a + b = 0$ aufschreiben oder $x$- und $y$-Koordinate vertauschen.
+  b1:
+    hints:
+      - |-
+        $g(x) - h(x) = [[o.c]]$ ist konstant.
+      - |-
+        $A = \int_0^{[[o.L]]} (g(x) - h(x))\,\mathrm{d}x = [[o.c]] \cdot [[o.L]]$.
+      - |-
+        Prüfen Sie jede Formel: Ergibt sie diesen Wert? Gesucht ist die **nicht** zutreffende.
+    solution: |-
+      **Richtig sind alle Darstellungen, die $\int_0^{[[o.L]]} (g(x) - h(x))\,\mathrm{d}x = [[o.c]] \cdot [[o.L]]$ ergeben**, z. B. $\int_0^{[[o.L]]} [[o.c]]\,\mathrm{d}x$ oder $\int_0^{[[o.L]]} g(x)\,\mathrm{d}x - \int_0^{[[o.L]]} h(x)\,\mathrm{d}x$.
+
+      **Nicht zutreffend:** [[o.b1A]] – hier wird $[[o.c]]$ zusätzlich zur Differenz addiert, die Fläche wäre doppelt so groß.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Übersehen, dass die **nicht** zutreffende Formel gesucht ist.

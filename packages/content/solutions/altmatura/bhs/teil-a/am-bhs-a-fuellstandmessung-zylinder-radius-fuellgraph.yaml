@@ -1,0 +1,36 @@
+id: am-bhs-a-fuellstandmessung-zylinder-radius-fuellgraph
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstanter Zufluss: in jedem Zylinder steigt die Höhe gleichmäßig ⇒ Geradenstücke.
+      - |-
+        In einem schmäleren Zylinder steigt das Wasser schneller (gleiches Volumen auf kleinerer Grundfläche).
+      - |-
+        Der untere Zylinder ist [[o.lower]] – welcher Abschnitt ist also steiler?
+    solution: |-
+      **1. Form:** Konstanter Zufluss und konstante Querschnittsfläche je Zylinder ⇒ Höhe wächst linear; beim Übergang auf halber Höhe ändert sich die Steigung (Knick).
+
+      **2. Steigung:** $h'(t) = \frac{1 \text{ L/s}}{\text{Grundfläche}}$ – kleinere Grundfläche ⇒ steiler. Der untere Zylinder ist [[o.lower]], also ist das erste Stück [[o.lower == 'schmäler' ? 'steiler' : 'flacher']].
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Eine gekrümmte Kurve wählen – gekrümmt wäre der Graph nur bei sich ändernder Querschnittsfläche (z. B. Kegel, Kugel).
+  c1:
+    hints:
+      - |-
+        Volumen = Zufluss · Zeit, 1 L = 1 dm³.
+      - |-
+        $V = [[o.t]]$ dm³.
+      - |-
+        $V = r^2 \pi h$ ⇒ $r = \sqrt{\frac{V}{\pi h}}$.
+    solution: |-
+      **1. Volumen:** $V = 1 \cdot [[o.t]] = [[o.t]]$ dm³.
+
+      **2. Radius:** $r = \sqrt{\frac{[[o.t]]}{\pi \cdot [[num(val(o.h), 2)]]}} \approx [[num(sqrt(o.t / (pi * val(o.h))), 3)]]$ dm.
+
+      **Mit GeoGebra:** `sqrt([[o.t]] / (π [[dot(val(o.h))]]))`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Wurzel vergessen oder den Durchmesser angeben.
