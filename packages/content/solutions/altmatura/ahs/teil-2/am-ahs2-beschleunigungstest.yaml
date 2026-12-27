@@ -1,0 +1,40 @@
+id: am-ahs2-beschleunigungstest
+subtasks:
+  a1:
+    hints:
+      - |-
+        Direkt proportional: $v_1(t) = k \cdot t$ (kein konstanter Term).
+      - |-
+        Setzen Sie den bekannten Punkt $([[o.t0]] \mid [[o.v0]])$ ein.
+      - |-
+        $k = \frac{[[o.v0]]}{[[o.t0]]}$.
+    solution: |-
+      **1. Ansatz:** $v_1(t) = k \cdot t$.
+
+      **2. Einsetzen:** $v_1([[o.t0]]) = [[o.v0]]$ ⇒ $k = \frac{[[o.v0]]}{[[o.t0]]} = [[o.kv]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $k = \frac{[[o.t0]]}{[[o.v0]]}$ rechnen; einen konstanten Term $+[[o.t0]]$ ergänzen.
+  c1:
+    hints:
+      - |-
+        Setzen Sie $v = 80$ und $v = 160$ in $a(v)$ ein.
+      - |-
+        $0{,}0003 \cdot 80^2 = 1{,}92$ und $0{,}0003 \cdot 160^2 = 7{,}68$.
+      - |-
+        Ziehen Sie die erste Gleichung von der zweiten ab – dann fällt $c$ weg.
+    solution: |-
+      **1. Gleichungssystem:**
+
+      $$\text{I: } 1{,}92 + 80 b + c = [[o.a80]] \qquad \text{II: } 7{,}68 + 160 b + c = [[o.a160]]$$
+
+      **2. II − I:** $5{,}76 + 80 b = [[o.a160]] - [[o.a80]]$ ⇒ $b$.
+
+      **3. $c$** aus I berechnen.
+
+      **Mit GeoGebra:** `Löse({1.92 + 80 b + c = [[dot(val(o.a80))]], 7.68 + 160 b + c = [[dot(val(o.a160))]]}, {b, c})` im CAS.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den quadratischen Term $0{,}0003 v^2$ vergessen; Vorzeichen von $b$ falsch (die Beschleunigung nimmt ab, also $b < 0$).

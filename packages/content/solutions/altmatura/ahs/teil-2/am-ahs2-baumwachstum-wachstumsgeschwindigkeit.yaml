@@ -1,0 +1,76 @@
+id: am-ahs2-baumwachstum-wachstumsgeschwindigkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        $i$ ist die Wachstumsgeschwindigkeit, also die momentane Änderungsrate der Höhe $h$: $h' = i$.
+      - |-
+        Die Höhe zum Zeitpunkt $t_3$ erhält man, indem man alle Zuwächse von $0$ bis $t_3$ aufsummiert – also integriert.
+      - |-
+        $h([[o.t3]]) = \int_0^{[[o.t3]]} i(t)\,\mathrm{d}t$ – mit Technologie auswerten.
+    solution: |-
+      **1. Zusammenhang:** $h'(t) = i(t)$ und $h(0) = 0$ ⇒ $h(t_3) = \int_0^{t_3} i(t)\,\mathrm{d}t$.
+
+      **2. Berechnen:**
+
+      $$\int_0^{[[o.t3]]} [[o.c]] \cdot t \cdot e^{-t/[[o.tau]]}\,\mathrm{d}t \approx [[o.H]] \text{ m}$$
+
+      **Mit GeoGebra:** `i(t) = [[dot(val(o.c))]] t exp(-t/[[o.tau]])` und `Integral(i, 0, [[o.t3]])`. Das Integral ist hier die Fläche unter dem Graphen der Wachstumsgeschwindigkeit = zurückgelegte „Höhe“.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $i([[o.t3]])$ (das ist nur der Zuwachs pro Jahr) oder $i'([[o.t3]])$ angeben.
+  a2:
+    hints:
+      - |-
+        Linear wachsende Höhe heißt: in gleichen Zeitabständen gleicher Zuwachs.
+      - |-
+        Die Steigung von $h$ ist $i$. Wann ist die Steigung von $h$ konstant?
+      - |-
+        Gesucht ist ein Bereich, in dem $i$ (fast) gleich bleibt.
+    solution: |-
+      **1. Lineares Wachstum** von $h$ bedeutet konstante Steigung $h'$.
+
+      **2. Wegen $h' = i$** muss also $i$ annähernd konstant sein – der Graph von $i$ verläuft dort nahezu waagrecht.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $i$ linear statt konstant verlangen – dann wäre $h$ quadratisch.
+  b1:
+    hints:
+      - |-
+        Produktregel: $u = [[o.c]] \cdot t$, $v = e^{-t/[[o.tau]]}$.
+      - |-
+        $i'(t) = [[o.c]] \cdot e^{-t/[[o.tau]]} \cdot \left(1 - \frac{t}{[[o.tau]]}\right)$. Die $e$-Funktion ist nie null.
+      - |-
+        $1 - \frac{t}{[[o.tau]]} = 0$ ⇒ $t^* = [[o.tau]]$. Was ist ein Maximum von $i$ im Sachkontext?
+    solution: |-
+      **1. Ableitung (Produktregel):**
+
+      $$i'(t) = [[o.c]] \cdot e^{-t/[[o.tau]]} + [[o.c]] t \cdot \left(-\frac{1}{[[o.tau]]}\right) e^{-t/[[o.tau]]} = [[o.c]] \cdot e^{-t/[[o.tau]]} \left(1 - \frac{t}{[[o.tau]]}\right)$$
+
+      **2. Nullstelle:** $e^{-t/[[o.tau]]} > 0$ ⇒ $1 - \frac{t}{[[o.tau]]} = 0$ ⇒ $t^* = [[o.tau]]$.
+
+      **3. Art:** Davor ist $i' > 0$, danach $i' < 0$ ⇒ Maximum von $i$: Hier wächst der Baum am schnellsten ($i([[o.tau]]) \approx [[o.imax]]$ m/Jahr). Die Höhe selbst wächst danach weiter.
+
+      **Mit GeoGebra:** `Extremum(i, 0, 200)` liefert den Hochpunkt $([[o.tau]] \mid [[o.imax]])$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Maximum von $i$ mit maximaler Höhe verwechseln.
+  b2:
+    hints:
+      - |-
+        $i$ ist die Geschwindigkeit, mit der die Höhe zunimmt.
+      - |-
+        Steigt $i$, wächst der Baum immer schneller; fällt $i$ (bleibt aber positiv), wächst er langsamer – aber er wächst noch.
+      - |-
+        Die Höhe nimmt nur ab, wenn $i < 0$ wäre.
+    solution: |-
+      **1. Jugendphase:** $i$ steigt ⇒ der jährliche Zuwachs wird größer ⇒ der Baum wächst immer schneller ($h$ ist linksgekrümmt).
+
+      **2. Altersphase:** $i$ fällt, bleibt aber positiv ⇒ der Baum wird weiter höher, aber der Zuwachs wird kleiner ($h$ ist rechtsgekrümmt).
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** „$i$ fällt“ als „Höhe nimmt ab“ deuten.

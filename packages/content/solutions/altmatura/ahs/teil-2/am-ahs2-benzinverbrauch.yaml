@@ -1,0 +1,102 @@
+id: am-ahs2-benzinverbrauch
+subtasks:
+  a1:
+    hints:
+      - |-
+        Berechnen Sie $B([[o.va]])$ und $B([[o.vb]])$.
+      - |-
+        Relative Änderung $= \frac{\text{neu} - \text{alt}}{\text{alt}}$, Bezugswert ist der Verbrauch bei [[o.va]] km/h.
+      - |-
+        $\frac{B([[o.vb]])}{B([[o.va]])} - 1$ in Prozent.
+    solution: |-
+      **1. Funktionswerte:** $B([[o.va]]) \approx [[o.Ba]]$, $B([[o.vb]]) \approx [[o.Bb]]$ (L/100 km).
+
+      **2. Relative Änderung:**
+
+      $$\frac{[[o.Bb]]}{[[o.Ba]]} - 1$$
+
+      **Mit GeoGebra:** `B(v) = 0.000483 v^2 - 0.0326 v + 2.1714 + 66/v`, dann `B([[o.vb]]) / B([[o.va]]) - 1`.
+
+      **Ergebnis:** [[o.a1A]] höher
+
+      **Typische Fehler:** Durch $B([[o.vb]])$ statt $B([[o.va]])$ dividieren; absolute statt relative Differenz angeben.
+  a2:
+    hints:
+      - |-
+        „Um [[o.r]] % geringer“ bedeutet: $B(40) = [[o.f]] \cdot B(v_1)$.
+      - |-
+        Also $B(v_1) = \frac{B(40)}{[[o.f]]}$.
+      - |-
+        Diese Gleichung hat mehrere Lösungen – nur die mit $20 < v_1 < 40$ ist gesucht.
+    solution: |-
+      **1. Ansatz:** $B(40) = [[o.f]] \cdot B(v_1)$ ⇒ $B(v_1) = \frac{B(40)}{[[o.f]]} \approx [[o.Bt]]$.
+
+      **2. Lösen:** $B(v) = [[o.Bt]]$ hat zwei Lösungen; im Intervall $(20; 40)$ liegt $v_1 \approx [[o.v1]]$ km/h.
+
+      **Mit GeoGebra:** `Löse(B(v) = B(40) / [[dot(val(o.f))]], v)` – dann die Lösung zwischen 20 und 40 wählen. Am Graphen sieht man, warum es zwei Lösungen gibt (Tiefpunkt dazwischen).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $B(v_1) = [[o.f]] \cdot B(40)$ ansetzen (falsche Bezugsgröße); die zweite Lösung über 100 km/h nehmen.
+  b1:
+    hints:
+      - |-
+        Die Gerade geht durch $([[o.p1]] \mid B([[o.p1]]))$ und $([[o.p2]] \mid B([[o.p2]]))$.
+      - |-
+        $k = \frac{B([[o.p2]]) - B([[o.p1]])}{[[o.dp]]}$.
+      - |-
+        $d = B([[o.p1]]) - k \cdot [[o.p1]]$.
+    solution: |-
+      **1. Steigung:**
+
+      $$k = \frac{B([[o.p2]]) - B([[o.p1]])}{[[o.p2]] - [[o.p1]]} \approx [[o.k]]$$
+
+      **2. Achsenabschnitt:** $d = B([[o.p1]]) - k \cdot [[o.p1]]$.
+
+      **Mit GeoGebra:** `Gerade(([[o.p1]], B([[o.p1]])), ([[o.p2]], B([[o.p2]])))` liefert direkt die Gleichung.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Beim Achsenabschnitt das Vorzeichen falsch übernehmen; Steigung durch $[[o.p2]]$ statt durch die Differenz teilen.
+  c1:
+    hints:
+      - |-
+        Minimum: $B'(v) = 0$.
+      - |-
+        $B'(v) = 0{,}000966 v - 0{,}0326 - \frac{66}{v^2}$.
+      - |-
+        Gleichung mit Technologie lösen, dann $B(v_{min})$ berechnen.
+    solution: |-
+      **1. Ableitung:**
+
+      $$B'(v) = 0{,}000966 v - 0{,}0326 - \frac{66}{v^2}$$
+
+      **2. Nullstelle:** $B'(v) = 0$ ⇒ $v_{min} \approx [[o.vm]]$ km/h (Vorzeichenwechsel von $-$ nach $+$ ⇒ Minimum).
+
+      **3. Minimalverbrauch:** $B([[o.vm]]) \approx [[o.Bm]]$ L/100 km.
+
+      **Mit GeoGebra:** `Extremum(B, 20, 150)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Ableitung von $\frac{66}{v}$ falsch bilden; $B'$ statt $B$ als Minimalverbrauch angeben.
+  c2:
+    hints:
+      - |-
+        Gesucht sind die Stellen mit $g(v) = B_{min} + [[o.d]]$.
+      - |-
+        $[[o.gf]] \cdot B(v) = [[o.tgt]]$.
+      - |-
+        Die Gleichung hat zwei Lösungen im Definitionsbereich – mit Technologie lösen.
+    solution: |-
+      **1. Zielwert:** $B_{min} + [[o.d]] \approx [[o.Bm]] + [[o.d]] = [[o.tgt]]$.
+
+      **2. Gleichung:** $[[o.gf]] \cdot B(v) = [[o.tgt]]$.
+
+      **3. Lösungen:** $v \approx [[o.u1]]$ km/h und $v \approx [[o.u2]]$ km/h.
+
+      **Mit GeoGebra:** `g(v) = [[dot(val(o.gf))]] B(v)` und `Schneide(g, y = [[dot(val(o.tgt))]])` – beide Schnittpunkte ablesen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $B_{min}$ von $g$ statt von $B$ verwenden; nur eine Lösung angeben.
