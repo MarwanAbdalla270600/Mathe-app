@@ -1,11 +1,18 @@
 /* eslint-disable no-console */
 /** Lösungswege prüfen: alle Overlays der genannten Aufgaben mit vielen Seeds rendern, eine Variante zeigen. */
-import { instantiateTask, loadTasks, TASKS_DIR } from '../../dist/index.js';
+import { checkInstance, instantiateTask, loadTasks, TASKS_DIR } from '../../dist/index.js';
 
-const ids = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+const all = process.argv.includes('--all');
+const argIds = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const quiet = process.argv.includes('-q');
 const { tasks, errors } = await loadTasks(TASKS_DIR);
 for (const e of errors) console.log('FEHLER', e.file, JSON.stringify(e.issues));
+// --all: jede Aufgabe mit Overlay (Lösungsweg in subtasks) prüfen
+const ids = all
+  ? tasks.filter((t) => t.subtasks.some((s) => s.solution && s.hints.length > 1)).map((t) => t.id)
+  : argIds;
+// Seeds wie im Qualitätstest (tasks-quality.test.ts: seed * 7919, 150 Stück)
+const QSEEDS = Array.from({ length: 150 }, (_, i) => (i + 1) * 7919);
 for (const id of ids) {
   const t = tasks.find((x) => x.id === id);
   if (!t) {
@@ -30,7 +37,21 @@ for (const id of ids) {
       if (bad === 1) console.log(id, 'seed', seed, e.message);
     }
   }
-  if (warn.size)
+  for (const seed of QSEEDS) {
+    let issues;
+    try {
+      issues = checkInstance(instantiateTask(t, seed));
+    } catch (e) {
+      issues = [{ message: e.message }];
+    }
+    if (issues.length) {
+      console.log(
+        `!! ${id} (Seed ${seed}): ${issues[0].message.replace(/\n/g, ' ').slice(0, 160)}`,
+      );
+      break;
+    }
+  }
+  if (warn.size && !all)
     console.log(
       `?? ${id}: ${[...warn].slice(0, 2).join(' | ')}${warn.size > 2 ? ` (+${warn.size - 2})` : ''}`,
     );
