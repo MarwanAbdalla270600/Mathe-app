@@ -1,0 +1,28 @@
+id: am-ahs1-lohnsteuer-abschnittsweise-funktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        In jedem Abschnitt ist $L$ eine lineare Funktion von $E$. Der Graph ist also ein Streckenzug – entscheidend sind die Funktionswerte an den Grenzen $[[o.g1t]]$, $[[o.g2t]]$ und $[[o.g3t]]$.
+      - |-
+        Bei $E = [[o.g1t]]$ ist $L = 0$. Bei $E = [[o.g2t]]$ gilt $L = \frac{[[o.p1]]}{100} \cdot ([[o.g2t]] - [[o.g1t]])$.
+      - |-
+        Bei $E = [[o.g3t]]$: $L = [[o.L2t]] + \frac{[[o.p2]]}{100} \cdot ([[o.g3t]] - [[o.g2t]])$. Vergleichen Sie den letzten Punkt in den Antworten.
+    solution: |-
+      **1. Erster Abschnitt:** Bis $[[o.g1t]]$ € ist $L = 0$ – der Graph verläuft von $(0 \mid 0)$ bis $([[o.g1t]] \mid 0)$ auf der $E$-Achse.
+
+      **2. Zweite Knickstelle:**
+
+      $$L([[o.g2t]]) = \frac{[[o.p1]]}{100} \cdot ([[o.g2t]] - [[o.g1t]]) = [[num(val(o.p1)/100*(val(o.g2t) - val(o.g1t)))]]$$
+
+      Das ist genau der Sockelbetrag $[[o.L2t]]$ € des dritten Abschnitts – der Graph hat also keinen Sprung.
+
+      **3. Letzter Punkt:**
+
+      $$L([[o.g3t]]) = [[o.L2t]] + \frac{[[o.p2]]}{100} \cdot ([[o.g3t]] - [[o.g2t]]) = [[o.L2t]] + [[num(val(o.p2)/100*(val(o.g3t) - val(o.g2t)))]] = [[num(val(o.L2t) + val(o.p2)/100*(val(o.g3t) - val(o.g2t)))]]$$
+
+      **4. Graph:** Zwischen den Punkten verläuft der Graph geradlinig, weil in jedem Abschnitt ein fester Prozentsatz vom Mehrbetrag gilt.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: $[[o.p2]]\,\%$ vom ganzen Einkommen $[[o.g3t]]$ statt vom Mehrbetrag $[[o.g3t]] - [[o.g2t]]$, oder den Sockelbetrag $[[o.L2t]]$ vergessen.

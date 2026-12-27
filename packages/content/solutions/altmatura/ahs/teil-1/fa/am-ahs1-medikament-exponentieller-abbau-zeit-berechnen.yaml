@@ -1,0 +1,28 @@
+id: am-ahs1-medikament-exponentieller-abbau-zeit-berechnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Abnahme um $[[o.p]]\,\%$ pro Stunde bedeutet: Pro Stunde bleiben $100\,\% - [[o.p]]\,\%$ übrig. Welcher Faktor ist das?
+      - |-
+        Modell: $M(t) = [[o.M0]] \cdot [[o.q]]^t$. Gesucht ist $t$ mit $M(t) = [[o.M1]]$.
+      - |-
+        $[[o.q]]^t = \frac{[[o.M1]]}{[[o.M0]]}$ – logarithmieren Sie beide Seiten.
+    solution: |-
+      **1. Modell:** Abnahme um $[[o.p]]\,\%$ pro Stunde ⇒ Faktor $1 - \frac{[[o.p]]}{100} = [[o.q]]$:
+
+      $$M(t) = [[o.M0]] \cdot [[o.q]]^t$$
+
+      **2. Gleichung aufstellen:**
+
+      $$[[o.M0]] \cdot [[o.q]]^t = [[o.M1]] \quad\Rightarrow\quad [[o.q]]^t = \frac{[[o.M1]]}{[[o.M0]]} = [[num(o.M1/o.M0, 4)]]$$
+
+      **3. Logarithmieren:**
+
+      $$t \cdot \ln([[o.q]]) = \ln([[num(o.M1/o.M0, 4)]]) \quad\Rightarrow\quad t = \frac{\ln([[num(o.M1/o.M0, 4)]])}{\ln([[o.q]])} \approx [[num(ln(o.M1/o.M0)/ln(val(o.q)), 2)]]$$
+
+      Beide Logarithmen sind negativ, deshalb ist $t$ positiv.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: $[[num(val(o.p)/100, 2)]]$ statt $[[o.q]]$ als Faktor, lineare statt exponentielle Abnahme rechnen ($[[o.p]]\,\%$ von $[[o.M0]]$ pro Stunde abziehen) oder den Bruch umdrehen.
