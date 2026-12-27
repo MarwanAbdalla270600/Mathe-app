@@ -1,0 +1,30 @@
+id: srdp-ag-treppe-steigungswinkel-grenzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Wegen $2h + l = [[o.S]]$ gilt $h = \frac{[[o.S]] - l}{2}$: Je länger die Stufe, desto niedriger ist sie.
+      - |-
+        Der Winkel $\varphi = \arctan\left(\frac{h}{l}\right)$ ist am kleinsten, wenn $l$ am größten ist, und am größten, wenn $l$ am kleinsten ist. Rechnen Sie also mit den Intervallgrenzen $l = [[o.l2]]$ und $l = [[o.l1]]$.
+      - |-
+        $l = [[o.l2]] \Rightarrow h = [[o.h1]]$; $l = [[o.l1]] \Rightarrow h = [[o.h2]]$. Berechnen Sie jeweils $\arctan\left(\frac{h}{l}\right)$.
+    solution: |-
+      **1. Höhe durch Länge ausdrücken:**
+
+      $$h = \frac{[[o.S]] - l}{2}$$
+
+      **2. Monotonie:** Wird $l$ größer, wird $h$ kleiner – der Quotient $\frac{h}{l}$ und damit $\varphi$ nehmen ab. Extremwerte liegen daher an den Intervallgrenzen.
+
+      **3. Kleinster Winkel** bei $l = [[o.l2]]$ cm: $h = [[o.h1]]$ cm,
+
+      $$\varphi_{\min} = \arctan\left(\frac{[[o.h1]]}{[[o.l2]]}\right)$$
+
+      **4. Größter Winkel** bei $l = [[o.l1]]$ cm: $h = [[o.h2]]$ cm,
+
+      $$\varphi_{\max} = \arctan\left(\frac{[[o.h2]]}{[[o.l1]]}\right)$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Mit GeoGebra:** `atand([[dot(val(o.h1))]] / [[dot(val(o.l2))]])` und `atand([[dot(val(o.h2))]] / [[dot(val(o.l1))]])` liefern die beiden Winkel in Grad. Die Überlegung, welche Stufenlänge zu welchem Extremwert gehört, müssen Sie aber selbst treffen.
+
+      **Typische Fehler:** Die Grenzen vertauschen (kleinste Stufenlänge ergibt **nicht** den kleinsten Winkel) oder $h = [[o.S]] - l$ ohne Halbierung verwenden.
