@@ -1,0 +1,25 @@
+id: srdp-bhs-a-tischplatte-sinusbogen-segment
+subtasks:
+  a:
+    hints:
+      - |-
+        Die farbige Fläche liegt zwischen dem Sinusbogen (oben) und der Geraden $y = [[o.h]]$ (unten). Wo schneiden sie einander?
+      - |-
+        $[[o.amp]] \sin\left(\frac{\pi}{[[o.L]]} x\right) = [[o.h]]$ hat zwei Lösungen $x_1 < x_2$, symmetrisch zu $x = [[o.L / 2]]$.
+      - |-
+        $A = \int_{x_1}^{x_2} \left(q(x) - [[o.h]]\right) \mathrm{d}x$ – im Bogenmaß rechnen!
+    solution: |-
+      **1. Schnittstellen:**
+      $$\sin\left(\frac{\pi}{[[o.L]]} x\right) = \frac{[[o.h]]}{[[o.amp]]} \Rightarrow x_1 \approx [[num(o.L / 180 * asind(val(o.h) / val(o.amp)), 3)]], \quad x_2 = [[o.L]] - x_1 \approx [[num(o.L - o.L / 180 * asind(val(o.h) / val(o.amp)), 3)]]$$
+
+      **2. Flächeninhalt** (obere minus untere Begrenzung):
+      $$A = \int_{x_1}^{x_2} \left([[o.amp]] \sin\left(\tfrac{\pi}{[[o.L]]} x\right) - [[o.h]]\right) \mathrm{d}x \approx [[num(2 * val(o.amp) * o.L / pi * sqrt(1 - (val(o.h) / val(o.amp))^2) - val(o.h) * (o.L - 2 * o.L / 180 * asind(val(o.h) / val(o.amp))), 2)]] \text{ dm}^2$$
+
+      **Mit GeoGebra:** `q(x) = [[dot(val(o.amp))]] sin(pi / [[o.L]] x)`, `S = Schneide(q, y = [[dot(val(o.h))]])`, dann `Integral(q - [[dot(val(o.h))]], x(S_1), x(S_2))` (GeoGebra rechnet im Bogenmaß).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Über $[0;\ [[o.L]]]$ integrieren – dort ist $q$ teilweise unter der Geraden.
+      - Die Gerade $y = [[o.h]]$ nicht abziehen (das liefert die Fläche unter $q$).
+      - Im Gradmodus rechnen.

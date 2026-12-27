@@ -1,0 +1,23 @@
+id: srdp-bhs-a-tomate-masse-verteilungsfunktion-quantil
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Verteilungsfunktion $F(x)$ gibt $P(X \le x)$ an. Wie hängt das mit $P(X \ge x)$ zusammen?
+      - |-
+        $P(X \ge x) = 1 - F(x) = [[o.q]] \Rightarrow F(x) = [[num(1 - val(o.q), 2)]]$.
+      - |-
+        $x = \mu + z \cdot \sigma$ mit dem $z$-Quantil zu $[[num(1 - val(o.q), 2)]]$ ($z \approx [[num((val(o.q) == 0.1 ? 1.28155 : val(o.q) == 0.2 ? 0.84162 : val(o.q) == 0.25 ? 0.67449 : val(o.q) == 0.3 ? 0.5244 : 1.03643), 4)]]$).
+    solution: |-
+      **1. Bedingung:** $P(X \ge x) = 1 - F(x) = [[o.q]] \Rightarrow F(x) = [[num(1 - val(o.q), 2)]]$
+
+      **2. Quantil:** $\Phi(z) = [[num(1 - val(o.q), 2)]] \Rightarrow z \approx [[num((val(o.q) == 0.1 ? 1.28155 : val(o.q) == 0.2 ? 0.84162 : val(o.q) == 0.25 ? 0.67449 : val(o.q) == 0.3 ? 0.5244 : 1.03643), 4)]]$
+      $$x = [[o.mu]] + [[num((val(o.q) == 0.1 ? 1.28155 : val(o.q) == 0.2 ? 0.84162 : val(o.q) == 0.25 ? 0.67449 : val(o.q) == 0.3 ? 0.5244 : 1.03643), 4)]] \cdot [[o.s]] \approx [[num(o.mu + (val(o.q) == 0.1 ? 1.28155 : val(o.q) == 0.2 ? 0.84162 : val(o.q) == 0.25 ? 0.67449 : val(o.q) == 0.3 ? 0.5244 : 1.03643) * o.s, 1)]] \text{ g}$$
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.s]], [[dot(1 - val(o.q))]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $F(x) = [[o.q]]$ setzen – das liefert die Grenze der **leichtesten** $[[num(100 * val(o.q), 0)]]\,\%$.
+      - Das $z$-Quantil mit dem falschen Vorzeichen verwenden.

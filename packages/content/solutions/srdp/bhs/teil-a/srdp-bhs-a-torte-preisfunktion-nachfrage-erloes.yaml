@@ -1,0 +1,22 @@
+id: srdp-bhs-a-torte-preisfunktion-nachfrage-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben ist der Preis, gesucht die Menge. Welche Gleichung muss man lösen?
+      - |-
+        $f(x) = [[o.p]]$: $-[[o.m]] x + [[o.q]] = [[o.p]]$.
+      - |-
+        Erlös $=$ Preis $\cdot$ Menge $= [[o.p]] \cdot x$.
+    solution: |-
+      **1. Nachgefragte Menge:**
+      $$-[[o.m]] x + [[o.q]] = [[o.p]] \Rightarrow x = \frac{[[o.q]] - [[o.p]]}{[[o.m]]} = [[num((val(o.q) - val(o.p)) / val(o.m), 0)]] \text{ Stück}$$
+
+      **2. Erlös:**
+      $$E = [[o.p]] \cdot [[num((val(o.q) - val(o.p)) / val(o.m), 0)]] = [[num(val(o.p) * (val(o.q) - val(o.p)) / val(o.m), 2)]] \text{ €}$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $f([[o.p]])$ berechnen statt $f(x) = [[o.p]]$ zu lösen.
+      - Den Höchstpreis $[[o.q]]$ € statt des Angebotspreises in den Erlös einsetzen.

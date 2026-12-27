@@ -1,0 +1,25 @@
+id: srdp-bhs-a-triathlon-teilnehmer-mittlere-zunahme
+subtasks:
+  a:
+    hints:
+      - |-
+        „Im Mittel pro Jahr gestiegen" – welche Art von Änderungsrate ist gesucht, und welches Intervall?
+      - |-
+        Mittlere Änderungsrate in $[0;\ [[o.N]]]$ (1978 bis $[[o.Y]]$).
+      - |-
+        $n = \frac{f([[o.N]]) - f(0)}{[[o.N]]}$; $f(0) = [[o.d]]$.
+    solution: |-
+      **1. Intervall:** 1978 $\hat{=}$ $t = 0$, $[[o.Y]]$ $\hat{=}$ $t = [[o.N]]$.
+
+      **2. Funktionswerte:** $f(0) = [[o.d]]$, $f([[o.N]]) = [[o.a]] \cdot [[o.N]]^3 - [[o.b]] \cdot [[o.N]]^2 + [[o.c]] \cdot [[o.N]] + [[o.d]] \approx [[num(val(o.a) * o.N^3 - val(o.b) * o.N^2 + val(o.c) * o.N + o.d, 1)]]$
+
+      **3. Mittlere Zunahme:**
+      $$n = \frac{[[num(val(o.a) * o.N^3 - val(o.b) * o.N^2 + val(o.c) * o.N + o.d, 1)]] - [[o.d]]}{[[o.N]]} \approx [[num(val(o.a) * o.N^2 - val(o.b) * o.N + val(o.c), 1)]] \text{ Personen pro Jahr}$$
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.a))]] t^3 - [[dot(val(o.b))]] t^2 + [[dot(val(o.c))]] t + [[o.d]]`, dann `(f([[o.N]]) - f(0)) / [[o.N]]`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gesamtzunahme $f([[o.N]]) - f(0)$ ohne Division angeben.
+      - $f'([[o.N]])$ (momentane Rate) berechnen.

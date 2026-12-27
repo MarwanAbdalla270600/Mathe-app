@@ -1,0 +1,25 @@
+id: srdp-bhs-a-tomaten-saatgut-keimen-hoechstens
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der keimenden Körner. Welche Verteilung hat $X$?
+      - |-
+        $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$; „höchstens $[[o.k]]$" heißt $X \le [[o.k]]$ (einschließlich).
+      - |-
+        Kumulierte Binomialverteilung mit Technologie berechnen – händisch wären das $[[o.k + 1]]$ Summanden.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$, Erwartungswert $\mu = [[num(o.n * val(o.pp) / 100, 1)]]$.
+
+      **2. Ereignis:** $X \le [[o.k]]$ – das liegt etwas unter dem Erwartungswert, die Wahrscheinlichkeit ist also kleiner als $50\,\%$.
+
+      **3. Berechnung:**
+      $$P(X \le [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} [[num(val(o.pp) / 100, 2)]]^i \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n]] - i}$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k]], true)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X < [[o.k]])$ berechnen (`Binomial(…, [[o.k - 1]], true)`).
+      - Die Gegenwahrscheinlichkeit $P(X > [[o.k]])$ angeben.

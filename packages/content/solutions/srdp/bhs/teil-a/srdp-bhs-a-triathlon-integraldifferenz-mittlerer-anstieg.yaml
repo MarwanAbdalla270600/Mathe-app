@@ -1,0 +1,25 @@
+id: srdp-bhs-a-triathlon-integraldifferenz-mittlerer-anstieg
+subtasks:
+  a:
+    hints:
+      - |-
+        Was ergibt das Integral einer Geschwindigkeit? Und warum beginnt das zweite Integral bei $[[o.dl]]$?
+      - |-
+        $\int_0^{[[o.T]]} v_S$ ist Stefanies Weg, $\int_{[[o.dl]]}^{[[o.T]]} v_T$ Tanjas Weg bis $t = [[o.T]]$ (sie startet später). Für $n$: mittlere Änderungsrate von $f$.
+      - |-
+        1978 bis $[[o.Y1]]$: $t \in [0;\ [[o.Y]]]$. $n = \frac{f([[o.Y]]) - f(0)}{[[o.Y]]}$.
+    solution: |-
+      **1. Deutung des Ausdrucks:** Stefanies zurückgelegter Weg bis $t = [[o.T]]$ minus Tanjas Weg bis zum selben Zeitpunkt $=$ Vorsprung von Stefanie in km zum Zeitpunkt $t = [[o.T]]$.
+
+      **2. Mittlerer Anstieg:**
+      $$n = \frac{f([[o.Y]]) - f(0)}{[[o.Y]]} = [[o.c3]] \cdot [[o.Y]]^2 - [[o.c2]] \cdot [[o.Y]] + [[o.c1]] \approx [[num(val(o.c3) * o.Y^2 - val(o.c2) * o.Y + val(o.c1), 1)]]$$
+      (Der Summand $[[o.c0]]$ fällt in der Differenz weg.)
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.c3))]] t^3 - [[dot(val(o.c2))]] t^2 + [[dot(val(o.c1))]] t + [[o.c0]]`, dann `(f([[o.Y]]) - f(0)) / [[o.Y]]`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Ergebnis als Zeitdifferenz deuten (die Einheit ist km).
+      - Die momentane Änderungsrate $f'([[o.Y]])$ statt der mittleren berechnen.
+      - $t = [[o.Y1]]$ statt $t = [[o.Y]]$ einsetzen.
