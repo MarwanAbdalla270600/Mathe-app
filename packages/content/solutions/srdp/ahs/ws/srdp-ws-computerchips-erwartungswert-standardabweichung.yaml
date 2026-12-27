@@ -1,0 +1,24 @@
+id: srdp-ws-computerchips-erwartungswert-standardabweichung
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Anzahl der [[o.b]]en Stück ist binomialverteilt mit $n = [[n]]$ und $p = [[num(p)]]$.
+      - |-
+        Erwartungswert $\mu = n \cdot p$, Standardabweichung $\sigma = \sqrt{n \cdot p \cdot (1-p)}$.
+      - |-
+        $\sigma = \sqrt{[[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]]}$ – die Wurzel nicht vergessen.
+    solution: |-
+      **1. Modell:** $X \sim B([[n]]; [[num(p)]])$, $X$ = Anzahl der [[o.b]]en Stück.
+
+      **2. Erwartungswert:**
+
+      $$\mu = [[n]] \cdot [[num(p)]] = [[num(n * p)]]$$
+
+      **3. Standardabweichung:**
+
+      $$\sigma = \sqrt{[[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]]} = \sqrt{[[num(n * p * (1 - p), 2)]]} \approx [[num(sqrt(n * p * (1 - p)), 2)]]$$
+
+      **Ergebnis:** (1) $[[num(n * p)]]$, (2) $[[num(sqrt(n * p * (1 - p)), 2)]]$
+
+      **Typische Fehler:** Den Erwartungswert der **nicht** [[o.b]]en Stück ($n \cdot (1-p)$) angeben; Varianz statt Standardabweichung.

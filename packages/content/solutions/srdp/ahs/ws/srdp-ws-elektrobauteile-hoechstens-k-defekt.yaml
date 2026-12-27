@@ -1,0 +1,24 @@
+id: srdp-ws-elektrobauteile-hoechstens-k-defekt
+subtasks:
+  a:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; [[o.pp]])$. „Höchstens $[[o.k]]$“ übersetzt sich in $X \leq [[o.k]]$.
+      - |-
+        $P(X \leq [[o.k]]) = P(X = 0) + P(X = 1) + \ldots + P(X = [[o.k]])$.
+      - |-
+        Jeder Summand ist $\binom{[[o.n]]}{i} \cdot [[o.pp]]^{i} \cdot [[o.q]]^{[[o.n]] - i}$ – die Summe mit Technologie berechnen.
+    solution: |-
+      **1. Modell:** $X$ = Anzahl nicht funktionstüchtiger Bauteile, $X \sim B([[o.n]]; [[o.pp]])$.
+
+      **2. Ereignis:** höchstens $[[o.k]]$ ⇒ $X \leq [[o.k]]$.
+
+      **3. Berechnung:**
+
+      $$P(X \leq [[o.k]]) = \sum_{i=0}^{[[o.k]]} \binom{[[o.n]]}{i} \cdot [[o.pp]]^{i} \cdot [[o.q]]^{[[o.n]] - i} \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp))]], [[o.k]], true)` liefert die kumulierte Wahrscheinlichkeit $P(X \leq [[o.k]])$ direkt (der letzte Parameter `true` bedeutet „kumuliert“). Im Wahrscheinlichkeitsrechner wählen Sie „Binomial“, $n = [[o.n]]$, $p = [[o.pp]]$ und das linksseitige Intervall $P(X \leq [[o.k]])$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Nur $P(X = [[o.k]])$ berechnen; $P(X < [[o.k]])$ statt $P(X \leq [[o.k]])$.

@@ -1,0 +1,20 @@
+id: srdp-ws-eishockeytore-median-saeulendiagramm
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Datenliste enthält jede Toranzahl so oft, wie die zugehörige Säule hoch ist. Insgesamt sind es $[[o.n]]$ Werte.
+      - |-
+        Bei $[[o.n]]$ Werten liegt der Median an Position $\frac{[[o.n]] + 1}{2}$ der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren Werte).
+      - |-
+        Addieren Sie die Säulenhöhen von links, bis Sie die mittlere Position erreichen bzw. überschreiten.
+    solution: |-
+      **1. Geordnete Liste:** Das Säulendiagramm ist bereits nach Toranzahl geordnet. Säule für $k$ Tore mit Höhe $h_k$ heißt: Der Wert $k$ kommt $h_k$-mal vor.
+
+      **2. Position des Medians:** $[[o.n]]$ Werte – mittlere Position $\frac{[[o.n]] + 1}{2}$ (ist das keine ganze Zahl, nimmt man die beiden benachbarten Positionen).
+
+      **3. Kumulieren:** Säulenhöhen von links aufaddieren, bis die mittlere Position erreicht ist. Die zugehörige Toranzahl ist der Median: $[[o.m]]$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die mittlere Toranzahl auf der Achse nehmen, ohne die Häufigkeiten zu berücksichtigen; das arithmetische Mittel berechnen.

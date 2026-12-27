@@ -1,0 +1,22 @@
+id: srdp-ws-eissalon
+subtasks:
+  a:
+    hints:
+      - |-
+        Auswahl ohne Reihenfolge und ohne Wiederholung (verschiedene Sorten) – welche Zählformel passt?
+      - |-
+        Der Binomialkoeffizient: $\binom{[[m]]}{[[k]]} = \frac{[[m]]!}{[[k]]! \cdot [[m - k]]!}$.
+      - |-
+        Kürzen: im Zähler $[[k]]$ Faktoren ab $[[m]]$ absteigend, im Nenner $[[k]]! = [[fact(k)]]$.
+    solution: |-
+      **1. Zählmodell:** $[[k]]$ verschiedene aus $[[m]]$ Sorten, Reihenfolge egal ⇒ Binomialkoeffizient.
+
+      **2. Berechnen:**
+
+      $$\binom{[[m]]}{[[k]]} = \frac{[[num(fact(m) / fact(m - k))]]}{[[fact(k)]]} = [[num(binom(m, k))]]$$
+
+      Der Zähler $[[num(fact(m) / fact(m - k))]]$ wäre die Anzahl **mit** Reihenfolge; durch $[[k]]! = [[fact(k)]]$ wird geteilt, weil jede Auswahl in $[[fact(k)]]$ Reihenfolgen vorkommt.
+
+      **Ergebnis:** $[[num(binom(m, k))]]$
+
+      **Typische Fehler:** Die Reihenfolge mitzählen ($\frac{[[m]]!}{[[m - k]]!}$) oder $[[m]]^{[[k]]}$ (mit Wiederholung) rechnen.

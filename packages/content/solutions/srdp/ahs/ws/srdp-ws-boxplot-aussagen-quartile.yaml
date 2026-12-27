@@ -1,0 +1,32 @@
+id: srdp-ws-boxplot-aussagen-quartile
+subtasks:
+  a:
+    hints:
+      - |-
+        Lesen Sie die fünf Kennzahlen ab: Minimum, 1. Quartil, Median, 3. Quartil, Maximum.
+      - |-
+        Zwischen zwei benachbarten Kennzahlen liegt jeweils etwa ein Viertel der Werte. Unterhalb des Medians liegen höchstens 50 %, oberhalb von $q_3$ höchstens 25 %.
+      - |-
+        Achten Sie auf „mindestens“/„höchstens“/„genau“: Aus einem Boxplot folgen nur Mindest- bzw. Höchstanteile, nie „genau die Hälfte“ für einen anderen Wert als den Median.
+    solution: |-
+      **1. Kennzahlen ablesen** (Einheit [[o.u]]):
+
+      | Minimum | $q_1$ | Median | $q_3$ | Maximum |
+      |---|---|---|---|---|
+      | $[[o.bmi]]$ | $[[o.bq1]]$ | $[[o.bmd]]$ | $[[o.bq3]]$ | $[[o.bma]]$ |
+
+      **2. Bedeutung der Kennzahlen:**
+
+      - Mindestens 25 % der Werte sind $\leq q_1$, mindestens 75 % sind $\geq q_1$.
+      - Mindestens 50 % sind $\leq$ Median, mindestens 50 % sind $\geq$ Median.
+      - Mindestens 50 % liegen in der Box $[q_1; q_3]$.
+      - Spannweite $=$ Maximum $-$ Minimum $= [[o.bma - o.bmi]]$ [[o.u]].
+
+      **3. Aussagen prüfen** mit diesen Regeln.
+
+      **Ergebnis:** Zutreffend sind
+
+      - [[o.R1]]
+      - [[o.R2]]
+
+      **Typische Fehler:** Aussagen über „genau die Hälfte“ für einen Wert, der nicht der Median ist; die Box als Bereich für „höchstens 50 %“ deuten (es sind mindestens 50 %).

@@ -1,0 +1,24 @@
+id: srdp-ws-computerspiel-raten-gewinnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Jede Frage wird unabhängig mit Wahrscheinlichkeit $\frac{1}{[[o.m]]}$ richtig beantwortet (die richtige Antwort steht zufällig an erster Stelle).
+      - |-
+        $X$ = Anzahl richtiger Antworten, $X \sim B\left([[o.nq]]; \frac{1}{[[o.m]]}\right)$. „Mehr als die Hälfte von $[[o.nq]]$“ heißt $X \geq [[o.need]]$.
+      - |-
+        $P(X \geq [[o.need]]) = 1 - P(X \leq [[o.need - 1]])$ – mit Technologie auswerten.
+    solution: |-
+      **1. Modell:** Bei jeder der $[[o.nq]]$ Fragen ist die erste Antwort mit $p = \frac{1}{[[o.m]]}$ richtig, unabhängig voneinander. Also $X \sim B\left([[o.nq]]; \frac{1}{[[o.m]]}\right)$.
+
+      **2. Gewinnbedingung:** Mehr als die Hälfte von $[[o.nq]]$ Fragen heißt mindestens $[[o.need]]$ richtige Antworten.
+
+      **3. Wahrscheinlichkeit:**
+
+      $$P(X \geq [[o.need]]) = 1 - P(X \leq [[o.need - 1]]) \approx [[o.a_]]$$
+
+      **Mit GeoGebra:** `1 - Binomial([[o.nq]], 1/[[o.m]], [[o.need - 1]], true)` liefert den Wert. Im Wahrscheinlichkeitsrechner „Binomial“ mit $n = [[o.nq]]$, $p = 1/[[o.m]]$ und dem rechtsseitigen Intervall $X \geq [[o.need]]$ erhalten Sie dasselbe Ergebnis. Entscheidend ist, die Bedingung „mehr als die Hälfte“ richtig in $X \geq [[o.need]]$ zu übersetzen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X > [[o.need]])$ statt $P(X \geq [[o.need]])$ berechnen; die Gegenwahrscheinlichkeit angeben.
