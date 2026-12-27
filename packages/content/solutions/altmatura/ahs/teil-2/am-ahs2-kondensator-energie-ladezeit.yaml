@@ -1,0 +1,58 @@
+id: am-ahs2-kondensator-energie-ladezeit
+subtasks:
+  a2:
+    hints:
+      - |-
+        Aus $C = \frac{Q}{U}$ folgt $U(Q) = \frac{Q}{C}$.
+      - |-
+        $\int_0^{Q_1} \frac{Q}{C}\,\mathrm{d}Q = \frac{Q_1^2}{2C}$.
+      - |-
+        $Q_1 = C \cdot U_1$ einsetzen.
+    solution: |-
+      **1. Integral:**
+
+      $$W = \int_0^{Q_1} \frac{Q}{C}\,\mathrm{d}Q = \frac{Q_1^2}{2C}$$
+
+      **2. Einsetzen** $Q_1 = C U_1$: $W = \frac{C^2 U_1^2}{2C} = \frac{C \cdot U_1^2}{2}$.
+
+      **3. Zahlen:** $W = \frac{[[o.C]] \cdot [[o.U]]^2}{2} = [[o.W]]$ J.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Den Faktor $\frac{1}{2}$ vergessen; $U_1$ nicht quadrieren.
+  b1:
+    hints:
+      - |-
+        $U(t) = [[o.pd]] \cdot U^*$.
+      - |-
+        $1 - e^{-t/\tau} = [[o.pd]]$ ⇒ $e^{-t/\tau} = [[o.q]]$.
+      - |-
+        Logarithmieren: $t = -\tau \ln([[o.q]])$.
+    solution: |-
+      **1. Ansatz:** $U^*(1 - e^{-t/\tau}) = [[o.pd]] U^*$ ⇒ $e^{-t/\tau} = [[o.q]]$.
+
+      **2. Logarithmieren:**
+
+      $$t = -\tau \cdot \ln([[o.q]]) \approx [[o.f]] \cdot \tau$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $e^{-t/\tau} = [[o.pd]]$ ansetzen (falscher Anteil).
+  b2:
+    hints:
+      - |-
+        Ableitung von $1 - e^{-t/\tau}$ mit der Kettenregel.
+      - |-
+        Innere Ableitung von $-\frac{t}{\tau}$: $-\frac{1}{\tau}$.
+      - |-
+        Welches Vorzeichen hat jeder Faktor?
+    solution: |-
+      **1. Ableitung:**
+
+      $$U'(t) = U^* \cdot \left(0 - e^{-t/\tau} \cdot \left(-\frac{1}{\tau}\right)\right) = \frac{U^*}{\tau} e^{-\frac{t}{\tau}}$$
+
+      **2. Vorzeichen:** $U^* > 0$, $\tau > 0$, $e^{\dots} > 0$ ⇒ $U'(t) > 0$ ⇒ $U$ steigt ständig.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das Minus der inneren Ableitung vergessen ⇒ falsches Vorzeichen.

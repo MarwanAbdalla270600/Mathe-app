@@ -1,0 +1,84 @@
+id: am-ahs2-kosten-erloes-gewinnschwellen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Durchschnittlicher Anstieg pro ME = Differenzenquotient.
+      - |-
+        $\frac{K([[o.x2]]) - K([[o.x1]])}{[[o.x2]] - [[o.x1]]}$.
+      - |-
+        $K([[o.x1]])$ und $K([[o.x2]])$ einzeln berechnen.
+    solution: |-
+      **Differenzenquotient:**
+
+      $$\frac{K([[o.x2]]) - K([[o.x1]])}{[[o.dx]]} = [[o.dq]] \text{ GE/ME}$$
+
+      **Mit GeoGebra:** `K(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]] x + [[o.d]]`, dann `(K([[o.x2]]) - K([[o.x1]])) / [[o.dx]]`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nicht durch die Intervallbreite teilen.
+  a2:
+    hints:
+      - |-
+        Degressiv: Der Kostenzuwachs $K'$ nimmt ab ⇒ $K'' < 0$.
+      - |-
+        $K''(x) = [[o.a6]] x - [[o.b2]]$.
+      - |-
+        $K''(x) < 0$ nach $x$ lösen, $x \geq 0$.
+    solution: |-
+      **1. Zweite Ableitung:** $K''(x) = 6 \cdot [[o.a]] x - 2 \cdot [[o.b]] = [[o.a6]] x - [[o.b2]]$.
+
+      **2. Ungleichung:** $K''(x) < 0$ ⇔ $x < [[o.w]]$.
+
+      **3. Intervall:** $\lbrack 0; [[o.w]])$ (danach progressiv, $x = [[o.w]]$ ist die Wendestelle).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** $K' < 0$ untersuchen (sinkende Kosten statt sinkender Zuwächse).
+  b1:
+    hints:
+      - |-
+        Linear durch den Ursprung (ohne Verkauf kein Erlös): $E(x) = p \cdot x$.
+      - |-
+        $E([[o.xe]]) = [[o.Ee]]$.
+      - |-
+        $p = \frac{[[o.Ee]]}{[[o.xe]]}$.
+    solution: |-
+      **Preis:** $p = \frac{[[o.Ee]]}{[[o.xe]]} = [[o.p]]$ GE/ME ⇒ $E(x) = [[o.p]] x$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Fixkosten zum Erlös addieren.
+  c1:
+    hints:
+      - |-
+        Gewinn $G(x) = E(x) - K(x)$.
+      - |-
+        An den Schnittstellen gilt $E = K$, also $G = 0$.
+      - |-
+        Zwischen den Schnittstellen liegt $E$ über $K$.
+    solution: |-
+      **Deutung:** Die Schnittstellen sind die Gewinnschwellen (Kosten = Erlös, Gewinn 0). Dazwischen ist $E(x) > K(x)$ ⇒ Gewinnzone.
+
+      **Mit GeoGebra:** `Schneide(K, E)` liefert die Gewinnschwellen direkt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Schnittstellen als Gewinnmaximum deuten.
+  c2:
+    hints:
+      - |-
+        $G([[o.x0]]) = E([[o.x0]]) - K([[o.x0]])$.
+      - |-
+        $E([[o.x0]]) = [[o.p]] \cdot [[o.x0]]$.
+      - |-
+        Ein negatives Ergebnis bedeutet Verlust.
+    solution: |-
+      **Gewinn:**
+
+      $$G([[o.x0]]) = [[o.p]] \cdot [[o.x0]] - K([[o.x0]]) = [[o.G]] \text{ GE}$$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $K - E$ statt $E - K$ (Vorzeichen).
