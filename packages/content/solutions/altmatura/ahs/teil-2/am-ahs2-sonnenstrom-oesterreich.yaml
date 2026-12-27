@@ -1,0 +1,80 @@
+id: am-ahs2-sonnenstrom-oesterreich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ein Differenzenquotient ist eine mittlere Änderungsrate.
+      - |-
+        $f([[o.tb]]) = [[o.f13]]$ MW – lesen Sie $f([[o.ta]])$ aus der Tabelle ab.
+      - |-
+        Einheit: MW pro Jahr.
+    solution: |-
+      **1. Rechnung:** $\frac{f([[o.tb]]) - f([[o.ta]])}{[[o.dt]]} \approx [[o.dq]]$.
+
+      **2. Deutung:** mittlere jährliche Zunahme der installierten Leistung (in MW pro Jahr) zwischen $t = [[o.ta]]$ und $t = [[o.tb]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nicht durch die Zeitspanne dividieren.
+  a2:
+    hints:
+      - |-
+        Was ergibt Leistung × Zeit?
+      - |-
+        Das Integral summiert $f(t) \cdot \Delta t$ auf.
+      - |-
+        Einheit MW · Jahr ist eine Energieeinheit.
+    solution: |-
+      **Deutung:** $\int_0^{13} f(t)\,\mathrm{d}t$ ist die von 2000 bis 2013 insgesamt (näherungsweise) erzeugte Energie in MW · Jahren.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Integral als Zunahme der Leistung deuten – das wäre $f(13) - f(0)$.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie die Quotienten $\frac{f(10)}{f(9)}$, $\frac{f(11)}{f(10)}$, $\frac{f(12)}{f(11)}$.
+      - |-
+        Etwa konstante Faktoren sprechen für exponentielles Wachstum.
+      - |-
+        $\frac{f([[o.u2]]) - f([[o.u1]])}{f([[o.u1]])} + 1 = \frac{f([[o.u2]])}{f([[o.u1]])}$.
+    solution: |-
+      **1. Faktoren:** $\frac{[[o.f10]]}{[[o.f9]]}$, $\frac{[[o.f11]]}{[[o.f10]]}$, $\frac{[[o.f12]]}{[[o.f11]]}$ liegen jeweils bei etwa $2$ ⇒ konstanter Faktor, exponentielles Modell passt.
+
+      **2. Ausdruck:** $\frac{f([[o.u2]])}{f([[o.u1]])} = \frac{a b^{[[o.u2]]}}{a b^{[[o.u1]]}} = b^{[[o.du]]}$.
+
+      **Mit GeoGebra:** Punkte $(9 \mid [[o.f9]])$ bis $(12 \mid [[o.f12]])$ als Liste und `TrendExp2(Liste)` liefert $a \cdot b^t$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Differenzen statt Quotienten vergleichen (das prüft lineares Wachstum).
+  c1:
+    hints:
+      - |-
+        Formel: $\alpha = 90° + \delta - \varphi$.
+      - |-
+        $\delta \approx 23{,}5°$, $\varphi \approx [[o.phi]]°$.
+      - |-
+        Einsetzen.
+    solution: |-
+      **Rechnung:** $\alpha = 90° + 23{,}5° - [[o.phi]]° = [[o.al]]°$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\delta$ abziehen statt addieren (das wäre der 21. Dezember).
+  c2:
+    hints:
+      - |-
+        Licht rechtwinkelig auf das Modul: Dreieck aus Boden, Modul und Sonnenstrahl.
+      - |-
+        $\beta + 90° + \alpha = 180°$.
+      - |-
+        Im Winter steht die Sonne tiefer ($\alpha$ kleiner).
+    solution: |-
+      **1. Winkel:** $\beta_{\text{opt}} = 90° - \alpha = [[o.be]]°$.
+
+      **2. Winter:** $\alpha$ wird kleiner ⇒ $\beta_{\text{opt}}$ wird größer (Module steiler stellen).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $\beta_{\text{opt}} = \alpha$ setzen.

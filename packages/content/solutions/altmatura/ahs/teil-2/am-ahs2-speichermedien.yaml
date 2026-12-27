@@ -1,0 +1,70 @@
+id: am-ahs2-speichermedien
+subtasks:
+  a1:
+    hints:
+      - |-
+        Rechnen Sie die Kapazität in Kilobyte um.
+      - |-
+        $[[o.C]] \cdot 1024 \cdot 1024$ Kilobyte.
+      - |-
+        Anzahl = Kapazität : Größe eines Fotos.
+    solution: |-
+      **1. Kapazität:** $[[o.C]] \cdot 1024 \cdot 1024 = [[o.KB]]$ Kilobyte.
+
+      **2. Funktion:** $N(F) = \frac{[[o.KB]]}{F}$ (indirekt proportional).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit 1000 statt 1024 umrechnen.
+  b1:
+    hints:
+      - |-
+        Alle Fotos sind verfügbar, wenn A funktioniert – oder wenn A ausfällt und B, C, D alle funktionieren.
+      - |-
+        Die beiden Fälle schließen einander aus ⇒ addieren.
+      - |-
+        $[[o.p]] + [[o.q]] \cdot [[o.p]]^3$.
+    solution: |-
+      **1. Fall A funktioniert:** $[[o.p]]$.
+
+      **2. Fall A fällt aus, B, C, D funktionieren:** $[[o.q]] \cdot [[o.p]]^3$.
+
+      **3. Summe:** $[[o.p]] + [[o.q]] \cdot [[o.p]]^3 \approx [[o.P1]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur einen der drei Sicherungssticks verlangen – jeder enthält ein anderes Drittel.
+  b2:
+    hints:
+      - |-
+        $Y$ = Anzahl funktionierender Sticks unter B, C, D: $Y \sim B(3; [[o.p]])$.
+      - |-
+        $P(Y \geq 2) = P(Y = 2) + P(Y = 3)$.
+      - |-
+        $3 \cdot [[o.p]]^2 \cdot [[o.q]] + [[o.p]]^3$.
+    solution: |-
+      **Binomial:** $P(Y \geq 2) = \binom{3}{2} [[o.p]]^2 \cdot [[o.q]] + [[o.p]]^3 \approx [[o.P2]]$.
+
+      **Mit GeoGebra:** `1 - Binomial(3, [[dot(val(o.p))]], 1, true)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten $3$ vergessen.
+  c1:
+    hints:
+      - |-
+        $P(0) = a + [[o.c]] = [[o.P0]]$.
+      - |-
+        $a = [[o.av]]$; dann $P(9) = [[o.av]] \cdot b^9 + [[o.c]] = [[o.P9]]$.
+      - |-
+        $b^9 = \frac{[[o.P9]] - [[o.c]]}{[[o.av]]}$ ⇒ neunte Wurzel.
+    solution: |-
+      **1. $a$:** $a = [[o.P0]] - [[o.c]] = [[o.av]]$.
+
+      **2. $b$:** $b = \left(\frac{[[o.P9]] - [[o.c]]}{[[o.av]]}\right)^{\frac{1}{9}} \approx [[o.bv]]$.
+
+      **Mit GeoGebra:** `((Preis 2011 - [[o.c]]) / a)^(1/9)` mit den Zahlen in Dezimalpunkt-Schreibweise.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die Konstante $[[o.c]]$ beim Einsetzen vergessen.

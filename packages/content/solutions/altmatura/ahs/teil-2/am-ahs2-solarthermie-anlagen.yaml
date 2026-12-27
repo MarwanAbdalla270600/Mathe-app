@@ -1,0 +1,66 @@
+id: am-ahs2-solarthermie-anlagen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: Modul (Länge $l$) als Hypotenuse, Stütze $s$ senkrecht, Boden waagrecht.
+      - |-
+        Modul normal zu den Strahlen ⇒ $\varphi = 90° - \varepsilon$.
+      - |-
+        $s = l \cdot \sin(\varphi)$ und $\sin(90° - \varepsilon) = \cos(\varepsilon)$.
+    solution: |-
+      **1. Winkel:** Das Modul steht normal zu den Strahlen ⇒ $\varphi + \varepsilon = 90°$.
+
+      **2. Stütze:** $s = l \cdot \sin(\varphi) = l \cdot \sin(90° - \varepsilon) = l \cdot \cos(\varepsilon)$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $s = l \cdot \sin(\varepsilon)$ – das gilt für den Bodenwinkel $\varphi$, nicht für $\varepsilon$.
+  a2:
+    hints:
+      - |-
+        $s = [[o.l]] \cdot \cos(\varepsilon)$ mit $\varepsilon \in \lbrack [[o.e1]]°; [[o.e2]]° \rbrack$.
+      - |-
+        $\cos$ ist auf $\lbrack 0°; 90° \rbrack$ fallend.
+      - |-
+        Maximum beim kleinsten Winkel $[[o.e1]]°$.
+    solution: |-
+      **Maximum:** $s_{\max} = [[o.l]] \cdot \cos([[o.e1]]°) \approx [[o.sv]]$ mm.
+
+      **Mit GeoGebra:** `[[o.l]] cos([[o.e1]]°)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Beim größten Winkel $[[o.e2]]°$ rechnen.
+  b1:
+    hints:
+      - |-
+        Nullstellen von $P$: $t = 0$ (Sonnenaufgang) und $0{,}1 a t - 1 = 0$.
+      - |-
+        Zweite Nullstelle $t = \frac{10}{a}$ = Tageslänge.
+      - |-
+        Tageslänge von [[o.auf]] bis [[o.unt]] Uhr: [[o.DT]] h.
+    solution: |-
+      **1. Tageslänge:** [[o.auf]] bis [[o.unt]] Uhr ⇒ $[[o.D]]$ h.
+
+      **2. Nullstelle:** $\frac{10}{a} = [[o.D]]$ ⇒ $a = \frac{10}{[[o.D]]} \approx [[o.av]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Uhrzeiten falsch subtrahieren (Minuten als Dezimalstellen lesen).
+  b2:
+    hints:
+      - |-
+        Arbeit = Integral der Leistung über die Zeit.
+      - |-
+        $W = \int_0^{[[o.D]]} P(t)\,\mathrm{d}t$.
+      - |-
+        Mit Technologie und $a \approx [[o.av]]$ berechnen.
+    solution: |-
+      **Integral:** $W = \int_0^{[[o.D]]} P(t)\,\mathrm{d}t \approx [[o.Wv]]$ kWh.
+
+      **Mit GeoGebra:** `a = 10 / [[dot(val(o.D))]]`, `P(t) = 1.36 a t^2 (0.1 a t - 1)^2`, dann `Integral(P, 0, [[dot(val(o.D))]])`. Den exakten Wert für $a$ verwenden, nicht den gerundeten.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die maximale Leistung mit der Tageslänge multiplizieren.
