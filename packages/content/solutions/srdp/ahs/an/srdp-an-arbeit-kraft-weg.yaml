@@ -1,0 +1,23 @@
+id: srdp-an-arbeit-kraft-weg
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Arbeit ist der Flächeninhalt unter dem Kraft-Weg-Graphen: $W = \int F(s)\,\mathrm{d}s$.
+      - |-
+        Teilen Sie die Fläche in zwei Teile: von $0$ bis $[[s1]]$ (Parabel $f_1$) und von $[[s1]]$ bis $[[s2]]$ (Gerade $f_2$, ein Dreieck).
+      - |-
+        Erster Teil: $\int_0^{[[s1]]} [[frac(F1, s1^2)]] s^2\,\mathrm{d}s$. Zweiter Teil: Dreieck mit Grundlinie $[[s2 - s1]]$ m und Höhe $[[F1]]$ N.
+    solution: |-
+      **1. Erster Abschnitt (Parabel):**
+      $$W_1 = \int_0^{[[s1]]} [[frac(F1, s1^2)]] s^2\,\mathrm{d}s = [[frac(F1, s1^2)]] \cdot \frac{[[s1]]^3}{3} = [[frac(F1 * s1, 3)]]\,\text{J}$$
+
+      **2. Zweiter Abschnitt (Dreieck):**
+      $$W_2 = \frac{[[s2 - s1]] \cdot [[F1]]}{2} = [[num(F1 * (s2 - s1) / 2)]]\,\text{J}$$
+
+      **3. Summe:**
+      $$W = W_1 + W_2 \approx [[fix(W, 2)]]\,\text{J}$$
+
+      **Ergebnis:** $W \approx [[fix(W, 2)]]\,\text{J}$
+
+      **Typische Fehler:** Den ersten Abschnitt als Dreieck rechnen (das liefert $\frac{[[s1]] \cdot [[F1]]}{2}$ statt $\frac{[[s1]] \cdot [[F1]]}{3}$); den ersten Abschnitt als Rechteck rechnen; einen Abschnitt vergessen.
