@@ -1,0 +1,24 @@
+id: am-ahs1-bestimmtes-integral-streckenzug
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizzieren Sie den Streckenzug durch [[o.pts]]. Das Integral ist die orientierte Fläche zwischen Graph und $x$-Achse.
+      - |-
+        Zerlegen Sie die Fläche in Streifen der Breite $1$ zwischen den gegebenen $x$-Werten. Ein Streifen ist ein Trapez: Fläche $= \frac{y_{\text{links}} + y_{\text{rechts}}}{2} \cdot 1$.
+      - |-
+        Die Trapezformel mit Vorzeichen funktioniert auch, wenn der Graph die $x$-Achse kreuzt: Negative $y$-Werte liefern automatisch negative Beiträge. Summieren Sie alle Beiträge.
+    solution: |-
+      **1. Zerlegung:** Zwischen benachbarten Punkten ist $f$ linear. Für jeden Abschnitt der Breite $1$ gilt
+
+      $$\int_{x_i}^{x_i + 1} f(x)\,\mathrm{d}x = \frac{f(x_i) + f(x_i + 1)}{2}$$
+
+      (orientierte Trapezfläche – Werte unterhalb der $x$-Achse zählen negativ).
+
+      **2. Summieren** über alle Abschnitte von $[[o.a]]$ bis $[[o.b]]$:
+
+      $$\int_{[[o.a]]}^{[[o.b]]} f(x)\,\mathrm{d}x = [[o.I]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Flächen unterhalb der $x$-Achse positiv zählen (Gesamtfläche statt Integral) oder Abschnitte doppelt bzw. gar nicht berücksichtigen.
