@@ -1,0 +1,25 @@
+id: srdp-bhs-a-ruderboot-wendepunkte-verbindung
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie die Wendestelle von $f$. Wo liegt der Wendepunkt von $h$, wenn $h$ das Spiegelbild von $f$ an der senkrechten Achse ist?
+      - |-
+        $f''(x) = 6 \cdot [[o.a]] \cdot x - 2 \cdot [[o.b]] = 0$. Der Wendepunkt von $h$ liegt bei $-x_W$ auf gleicher Höhe.
+      - |-
+        Die horizontale Verbindung reicht von $-x_W$ bis $x_W$: $s = 2 \cdot x_W$.
+    solution: |-
+      **1. Wendestelle von $f$:**
+      $$f''(x) = [[num(6 * val(o.a), 2)]] x - [[num(2 * val(o.b), 2)]] = 0 \ \Rightarrow\ x_W = \frac{[[o.b]]}{3 \cdot [[o.a]]} = [[num(val(o.b) / (3 * val(o.a)), 3)]]$$
+
+      **2. Symmetrie:** $h(x) = f(-x)$, also liegt $W_2$ bei $x = -[[num(val(o.b) / (3 * val(o.a)), 3)]]$ auf derselben Höhe – die Verbindung ist tatsächlich horizontal.
+
+      **3. Länge:** $s = 2 \cdot [[num(val(o.b) / (3 * val(o.a)), 3)]] \approx [[num(2 * val(o.b) / (3 * val(o.a)), 2)]]$ m
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[dot(val(o.c))]] x - [[dot(val(o.d))]]`, dann `Wendepunkt(f)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur $x_W$ statt $2 x_W$ angeben.
+      - Die $y$-Koordinate des Wendepunkts als Länge nehmen.

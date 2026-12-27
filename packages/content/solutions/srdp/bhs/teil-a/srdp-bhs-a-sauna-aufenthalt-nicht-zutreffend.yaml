@@ -1,0 +1,26 @@
+id: srdp-bhs-a-sauna-aufenthalt-nicht-zutreffend
+subtasks:
+  a:
+    hints:
+      - |-
+        Lesen Sie $\mu$ und $\sigma$ aus dem Intervall $\lbrack \mu - \sigma;\ \mu + \sigma \rbrack = \lbrack [[o.a]];\ [[o.b]] \rbrack$ ab.
+      - |-
+        $\mu = \frac{[[o.a]] + [[o.b]]}{2} = [[num((val(o.a) + val(o.b)) / 2, 2)]]$, $\sigma = \frac{[[o.b]] - [[o.a]]}{2} = [[num((val(o.b) - val(o.a)) / 2, 2)]]$.
+      - |-
+        Prüfen Sie jede Aussage mit $P(X \le \mu + \sigma) \approx 0{,}84$, $P(\mu - 2\sigma \le X \le \mu + 2\sigma) \approx 0{,}95$ und der Symmetrie um $\mu$. Gesucht ist die **nicht** zutreffende.
+    solution: |-
+      **1. Parameter:**
+      $$\mu = \frac{[[o.a]] + [[o.b]]}{2} = [[num((val(o.a) + val(o.b)) / 2, 2)]] \text{ min}, \qquad \sigma = \frac{[[o.b]] - [[o.a]]}{2} = [[num((val(o.b) - val(o.a)) / 2, 2)]] \text{ min}$$
+
+      **2. Werkzeuge:**
+      - $P(X \le \mu + \sigma) = P(X \le [[o.b]]) \approx 0{,}84$
+      - $P(\mu - 2\sigma \le X \le \mu + 2\sigma) = P([[num((val(o.a) + val(o.b)) / 2 - (val(o.b) - val(o.a)), 2)]] \le X \le [[num((val(o.a) + val(o.b)) / 2 + (val(o.b) - val(o.a)), 2)]]) \approx 0{,}95$
+      - Symmetrie: Intervalle gleicher Länge, die spiegelbildlich zu $\mu = [[num((val(o.a) + val(o.b)) / 2, 2)]]$ liegen, haben dieselbe Wahrscheinlichkeit.
+
+      **3. Prüfen:** Die Aussage, die einem dieser Punkte widerspricht (z. B. falsches $\mu$ oder $\sigma$, nicht spiegelbildliche Intervalle), ist die gesuchte.
+
+      **Ergebnis:** Nicht zutreffend ist [[o.A]]
+
+      **Typische Fehler:**
+      - Die ganze Intervallbreite $[[num(val(o.b) - val(o.a), 2)]]$ für $\sigma$ halten.
+      - Symmetrie bei Intervallen annehmen, die nicht gleich weit von $\mu$ entfernt sind.

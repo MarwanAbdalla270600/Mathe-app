@@ -1,0 +1,27 @@
+id: srdp-bhs-a-san-francisco-steigungswinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Straße ist die schräge Seite (Hypotenuse), der Höhenunterschied die Gegenkathete des Steigungswinkels. Welche Winkelfunktion passt?
+      - |-
+        $\sin(\alpha) = \frac{[[o.h]]}{[[o.L]]}$. Die Steigung in Prozent ist $\tan(\alpha) \cdot 100\,\%$.
+      - |-
+        Vergleichen Sie $\tan(\alpha) \cdot 100$ mit $\tan([[o.b]]°) \cdot 100$ – ist der neue Wert genau die Hälfte?
+    solution: |-
+      **1. Ursprünglicher Steigungswinkel:**
+      $$\sin(\alpha) = \frac{[[o.h]]}{[[o.L]]} \ \Rightarrow\ \alpha = \arcsin\left(\frac{[[o.h]]}{[[o.L]]}\right) \approx [[num(asind(o.h / o.L), 2)]]°$$
+
+      **2. Steigungen in Prozent:**
+      - früher: $\tan([[num(asind(o.h / o.L), 2)]]°) \cdot 100\,\% \approx [[num(100 * tand(asind(o.h / o.L)), 1)]]\,\%$
+      - jetzt: $\tan([[o.b]]°) \cdot 100\,\% \approx [[num(100 * tand(val(o.b)), 1)]]\,\%$
+
+      Die Hälfte von $[[num(100 * tand(asind(o.h / o.L)), 1)]]\,\%$ wäre $[[num(50 * tand(asind(o.h / o.L)), 1)]]\,\%$ – die Steigung wurde also **nicht** halbiert.
+
+      **Mit GeoGebra:** `asin([[o.h]] / [[o.L]]) / °` und `tan([[dot(val(o.b))]]°)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\tan(\alpha) = \frac{[[o.h]]}{[[o.L]]}$ ansetzen – $[[o.L]]$ m ist die Straßenlänge, nicht die waagrechte Strecke.
+      - Winkel in Grad mit der Steigung in Prozent verwechseln.

@@ -1,0 +1,28 @@
+id: srdp-bhs-a-ruderboot-querschnitt-quadratisch
+subtasks:
+  a:
+    hints:
+      - |-
+        „Gleiche Steigung in $N = (1 \mid 0)$" heißt $f'(1) = g'(1)$. Wie lautet $g'(1)$ allgemein?
+      - |-
+        $g'(x) = 2a x + b$, also $g'(1) = 2a + b$. $f'(1) = 3 \cdot [[o.p3]] - 2 \cdot [[o.p2]] + [[o.p1]] = [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]]$.
+      - |-
+        Drei Bedingungen: $g(1) = 0$, $g'(1) = [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]]$, $g([[o.xa]]) = [[o.ya]]$ – Gleichungssystem lösen.
+    solution: |-
+      **1. Steigung von $f$ in $N$:**
+      $$f'(x) = [[num(3 * val(o.p3), 2)]] x^2 - [[num(2 * val(o.p2), 2)]] x + [[o.p1]] \ \Rightarrow\ f'(1) = [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]]$$
+      Bedingung: $g'(1) = 2a + b = [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]]$.
+
+      **2. Gleichungssystem:**
+      $$\text{I: } a + b + c = 0, \qquad \text{II: } 2a + b = [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]], \qquad \text{III: } [[num(val(o.xa)^2, 4)]] a + [[o.xa]] b + c = [[o.ya]]$$
+
+      **3. Lösen:** Am einfachsten mit dem Ansatz $g(x) = a (x - 1)^2 + [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]] (x - 1)$ (erfüllt I und II automatisch):
+      $$[[o.ya]] = a \cdot [[num(val(o.xa) - 1, 2)]]^2 + [[num(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1), 2)]] \cdot [[num(val(o.xa) - 1, 2)]] \ \Rightarrow\ a \approx [[num((val(o.ya) - (3 * val(o.p3) - 2 * val(o.p2) + val(o.p1)) * (val(o.xa) - 1)) / (val(o.xa) - 1)^2, 2)]]$$
+
+      **Mit GeoGebra:** `Löse({a + b + c = 0, 2a + b = [[dot(3 * val(o.p3) - 2 * val(o.p2) + val(o.p1))]], a*[[dot(val(o.xa))]]^2 + b*[[dot(val(o.xa))]] + c = [[dot(val(o.ya))]]}, {a, b, c})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Gleiche Steigung mit $g'(1) = 0$ verwechseln.
+      - $g(1) = 0$ mit der Steigungsbedingung verwechseln ($a + b + c$ statt $2a + b$).

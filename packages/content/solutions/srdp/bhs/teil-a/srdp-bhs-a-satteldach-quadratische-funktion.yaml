@@ -1,0 +1,25 @@
+id: srdp-bhs-a-satteldach-quadratische-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Punkt auf dem Graphen liefert eine Gleichung: $x$-Koordinate in $f(x) = a x^2 + b x + c$ einsetzen, $y$-Koordinate rechts.
+      - |-
+        $A$: $c = [[o.y0]]$. $B$: $a \cdot [[num(val(o.x1)^2, 2)]] + b \cdot [[o.x1]] + c = [[o.y1]]$. $C$ analog.
+      - |-
+        Mit $c = [[o.y0]]$ bleiben zwei Gleichungen für $a$ und $b$ – mit Technologie oder Eliminationsverfahren lösen.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$\begin{aligned} A&: \quad c = [[o.y0]] \\ B&: \quad [[num(val(o.x1)^2, 2)]] a + [[o.x1]] b + c = [[o.y1]] \\ C&: \quad [[num(val(o.x2)^2, 2)]] a + [[o.x2]] b + c = [[o.y2]] \end{aligned}$$
+
+      **2. Lösen:** $c = [[o.y0]]$ einsetzen, dann $B$ durch $[[o.x1]]$ und $C$ durch $[[o.x2]]$ dividieren und subtrahieren:
+      $$a = \frac{\frac{[[o.y1]] - [[o.y0]]}{[[o.x1]]} - \frac{[[o.y2]] - [[o.y0]]}{[[o.x2]]}}{[[o.x1]] - [[o.x2]]} \approx [[num(((val(o.y1) - val(o.y0)) / val(o.x1) - (val(o.y2) - val(o.y0)) / val(o.x2)) / (val(o.x1) - val(o.x2)), 4)]]$$
+
+      **Mit GeoGebra:** `Polynom({(0, [[dot(val(o.y0))]]), ([[dot(val(o.x1))]], [[dot(val(o.y1))]]), ([[dot(val(o.x2))]], [[dot(val(o.y2))]])})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $x$ und $x^2$ vertauschen ($[[o.x1]] a + [[num(val(o.x1)^2, 2)]] b$).
+      - $c$ vergessen.
+      - Vorzeichen von $a$: Das Dach hat einen höchsten Punkt, also ist die Parabel nach unten offen ($a < 0$).

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-sauerstoffverbrauch-lineare-rate-integral
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Integral über eine Rate ist eine Fläche unter dem Graphen. Welche geometrische Figur entsteht unter einer Geraden?
+      - |-
+        Trapez mit den parallelen Seiten $u(0) = [[o.d]]$ und $u([[o.t1]]) = [[o.u1]]$ und der Höhe $[[o.t1]]$.
+      - |-
+        Einheiten: L/min mal min ergibt L – was beschreibt also das Integral?
+    solution: |-
+      **1. Fläche unter der Geraden (Trapez):**
+      $$\int_0^{[[o.t1]]} u(t)\,\mathrm{d}t = \frac{u(0) + u([[o.t1]])}{2} \cdot [[o.t1]] = \frac{[[o.d]] + [[o.u1]]}{2} \cdot [[o.t1]] = [[num((val(o.d) + val(o.u1)) / 2 * o.t1, 2)]]$$
+
+      **2. Alternative:** $u(t) = [[o.d]] + [[num((val(o.u1) - val(o.d)) / o.t1, 3)]] \cdot t$, Stammfunktion $[[o.d]] t + [[num((val(o.u1) - val(o.d)) / o.t1 / 2, 4)]] t^2$, bei $[[o.t1]]$ ausgewertet: dasselbe Ergebnis.
+
+      **3. Deutung:** $u$ ist eine Änderungsrate in L/min; das Integral über die Zeit (min) liefert eine Menge in L – den gesamten Sauerstoffverbrauch in den ersten $[[o.t1]]$ min.
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.d))]] + [[dot((val(o.u1) - val(o.d)) / o.t1)]] t, 0, [[o.t1]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur das Rechteck $[[o.u1]] \cdot [[o.t1]]$ oder die Differenz $[[o.u1]] - [[o.d]]$ berechnen.
+      - Das Integral als Rate (L/min) deuten.
