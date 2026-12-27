@@ -1,0 +1,68 @@
+id: am-ahs2-intercity-express-beschleunigung-bremsweg
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittlere Änderungsrate = Differenzenquotient.
+      - |-
+        $\frac{v_1([[o.T]]) - v_1(0)}{[[o.T]] - 0}$.
+      - |-
+        Start im Stillstand: $v_1(0) = 0$.
+    solution: |-
+      **Differenzenquotient:**
+
+      $$\frac{[[o.vm]] - 0}{[[o.T]]} \approx [[o.ma]] \text{ m/s}^2$$
+
+      Das ist die mittlere Beschleunigung.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** km/h statt m/s verwenden; durch Minuten teilen.
+  a2:
+    hints:
+      - |-
+        Integral der Geschwindigkeit über die Zeit.
+      - |-
+        m/s · s = m.
+      - |-
+        Fläche unter dem $v$-$t$-Graphen.
+    solution: |-
+      **Deutung:** $\int_0^{[[o.T]]} v_1(t)\,\mathrm{d}t$ ist der in den ersten [[o.T]] s zurückgelegte Weg (in m).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Als mittlere Geschwindigkeit deuten (dafür müsste man noch durch [[o.T]] teilen).
+  b1:
+    hints:
+      - |-
+        Die Geschwindigkeit ist die Ableitung des Weges: $v_2 = s'$.
+      - |-
+        $s'(t) = [[o.v0]] - 2 \cdot [[o.r2]] t$.
+      - |-
+        $k$ ist die Steigung der Geschwindigkeitsfunktion, also eine Beschleunigung.
+    solution: |-
+      **1. Ableitung:** $v_2(t) = s'(t) = [[o.v0]] - [[o.r]] t$.
+
+      **2. Bedeutung:** $k = -[[o.r]]$ m/s²: Die Geschwindigkeit nimmt pro Sekunde um $[[o.r]]$ m/s ab. $d = [[o.v0]]$ m/s ist die Geschwindigkeit bei Bremsbeginn.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Faktor 2 beim Ableiten vergessen ($-[[o.r2]] t$).
+  b2:
+    hints:
+      - |-
+        Stillstand: $v_2(t) = 0$.
+      - |-
+        $t = \frac{[[o.v0]]}{[[o.r]]}$.
+      - |-
+        Bremsweg $= s(t)$ an diesem Zeitpunkt.
+    solution: |-
+      **1. Bremsdauer:** $[[o.v0]] - [[o.r]] t = 0$ ⇒ $t = [[o.ts]]$ s.
+
+      **2. Bremsweg:** $s([[o.ts]]) = [[o.v0]] \cdot [[o.ts]] - [[o.r2]] \cdot [[o.ts]]^2 = [[o.sb]]$ m.
+
+      **Mit GeoGebra:** `s(t) = [[o.v0]] t - [[dot(val(o.r2))]] t^2` und `Extremum(s)` – der Hochpunkt von $s$ ist genau der Stillstand ($s' = 0$).
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $s(t) = 0$ lösen (das ist der Startpunkt bzw. ein unphysikalischer Wert).

@@ -1,0 +1,66 @@
+id: am-ahs2-kino
+subtasks:
+  a1:
+    hints:
+      - |-
+        $1 - P(X < [[o.g]])$ ist die Wahrscheinlichkeit des Gegenereignisses von „$X < [[o.g]]$“.
+      - |-
+        Gegenereignis: $X \geq [[o.g]]$.
+      - |-
+        $X$ = Anzahl belegter Plätze in allen drei Sälen.
+    solution: |-
+      **Umformen:** $1 - P(X < [[o.g]]) = P(X \geq [[o.g]])$.
+
+      **Deutung:** Wahrscheinlichkeit, dass in allen Sälen zusammen mindestens [[o.g]] Plätze belegt sind.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** „mehr als“ statt „mindestens“; belegte und freie Plätze verwechseln.
+  a2:
+    hints:
+      - |-
+        Zwei Lose ohne Zurücklegen aus [[o.N]] Tickets.
+      - |-
+        Beide aus Saal 1: $\frac{[[o.s1]]}{[[o.N]]} \cdot \frac{[[o.s1m]]}{[[o.Nm]]}$.
+      - |-
+        Analog für Saal 2 und 3, dann addieren.
+    solution: |-
+      **Ohne Zurücklegen, Summe über die Säle:**
+
+      $$\frac{[[o.s1]] \cdot [[o.s1m]] + [[o.s2]] \cdot [[o.s2m]] + [[o.s3]] \cdot [[o.s3m]]}{[[o.N]] \cdot [[o.Nm]]} \approx [[o.Pv]]$$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit Zurücklegen rechnen ($\left(\frac{[[o.s1]]}{[[o.N]]}\right)^2$ …).
+  b1:
+    hints:
+      - |-
+        $h = \frac{[[o.k]]}{[[o.n]]}$.
+      - |-
+        $h \pm 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        Zuerst die Wurzel berechnen.
+    solution: |-
+      **1. Punktschätzer:** $h = \frac{[[o.k]]}{[[o.n]]} \approx [[o.h]]$.
+
+      **2. Intervall:** $[[o.h]] \pm 1{,}96 \cdot \sqrt{\frac{[[o.h]] \cdot (1 - [[o.h]])}{[[o.n]]}}$.
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Anteils“ mit $[[o.k]]$ Erfolgen und $n = [[o.n]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Wurzel vergessen.
+  b2:
+    hints:
+      - |-
+        Breite $= 2 \cdot 1{,}96 \cdot \sqrt{\frac{h(1-h)}{n}}$.
+      - |-
+        $n$ wird [[o.m]]-mal so groß – was passiert mit $\frac{1}{\sqrt n}$?
+      - |-
+        $\frac{1}{\sqrt{[[o.m]] n}} = \frac{1}{\sqrt{[[o.m]]}} \cdot \frac{1}{\sqrt n}$.
+    solution: |-
+      **Abhängigkeit:** Breite $\sim \frac{1}{\sqrt n}$ ⇒ bei $[[o.m]]$-facher Stichprobe wird die Breite mit $\frac{1}{\sqrt{[[o.m]]}}$ multipliziert.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Breite durch [[o.m]] teilen (Wurzel vergessen).
