@@ -1,0 +1,90 @@
+id: am-ahs2-autokauf
+subtasks:
+  a2:
+    hints:
+      - |-
+        $m$ ist linear: $m(t) = k \cdot t + d$. Die Ausgaben pro Monat sind die Steigung $k$, der Kaufpreis ist $m(0) = d$.
+      - |-
+        $k = \frac{m(50) - m(10)}{50 - 10}$.
+      - |-
+        $d = m(10) - 10 \cdot k$.
+    solution: |-
+      **1. Steigung (Ausgaben pro Monat):**
+
+      $$k = \frac{[[o.m50]] - [[o.m10]]}{50 - 10} = [[o.km]] \text{ €/Monat}$$
+
+      **2. Kaufpreis:**
+
+      $$m(0) = [[o.m10]] - 10 \cdot [[o.km]] = [[o.M0]] \text{ €}$$
+
+      **Ergebnis:** (1) [[o.a2g1a]], (2) [[o.a2g2a]]
+
+      **Typische Fehler:** Durch $50$ statt durch $40$ Monate teilen; $m(10)$ als Kaufpreis nehmen.
+  a1:
+    hints:
+      - |-
+        Stellen Sie beide Kostenfunktionen auf: $e(t) = [[o.E0]] + [[o.ke]] t$, $m(t) = [[o.M0]] + [[o.km]] t$.
+      - |-
+        Gleiche Kosten: $e(t) = m(t)$.
+      - |-
+        Nach $t$ auflösen: $t = \frac{[[o.E0]] - [[o.M0]]}{[[o.km]] - [[o.ke]]}$.
+    solution: |-
+      **1. Gleichung:**
+
+      $$[[o.E0]] + [[o.ke]] t = [[o.M0]] + [[o.km]] t$$
+
+      **2. Umformen:**
+
+      $$[[o.E0]] - [[o.M0]] = ([[o.km]] - [[o.ke]]) t \quad\Rightarrow\quad t = \frac{[[o.E0 - o.M0]]}{[[o.km - o.ke]]} \approx [[o.ts]]$$
+
+      **3. Deutung:** Das Elektroauto ist teurer in der Anschaffung, aber billiger im Betrieb; nach etwa $[[o.ts]]$ Monaten holt es den Preisnachteil auf.
+
+      **Mit GeoGebra:** Beide Geraden eingeben und `Schneide(e, m)` – die $x$-Koordinate des Schnittpunkts ist der gesuchte Zeitpunkt.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Kaufpreise und Monatskosten vertauschen.
+  a3:
+    hints:
+      - |-
+        Gesamtkosten des Elektroautos nach 60 Monaten: $e(60) = [[o.E0]] + 60 \cdot [[o.ke]]$.
+      - |-
+        Gefahrene Kilometer in 60 Monaten: $60 \cdot [[o.km1]]$.
+      - |-
+        Kosten pro km $= \frac{\text{Gesamtkosten}}{\text{Kilometer}}$.
+    solution: |-
+      **1. Gesamtkosten:** $e(60) = [[o.E0]] + 60 \cdot [[o.ke]] = [[o.E0 + 60 * o.ke]]$ €.
+
+      **2. Kilometer:** $60 \cdot [[o.km1]] = [[60 * o.km1]]$ km.
+
+      **3. Kosten pro km:**
+
+      $$\frac{[[o.E0 + 60 * o.ke]]}{[[60 * o.km1]]} \approx [[o.pk]] \text{ €/km}$$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** Den Kaufpreis weglassen; nur die Kilometer eines Monats verwenden.
+  b1:
+    hints:
+      - |-
+        Minimum von $f$: $f'(v) = 0$ setzen.
+      - |-
+        $f'(v) = 0{,}02 v - \frac{[[o.c]]}{v^2}$.
+      - |-
+        $0{,}02 v^3 = [[o.c]]$ ⇒ $v = \sqrt[3]{\frac{[[o.c]]}{0{,}02}}$.
+    solution: |-
+      **1. Ableitung:**
+
+      $$f'(v) = 0{,}02 v - \frac{[[o.c]]}{v^2}$$
+
+      **2. Nullsetzen:**
+
+      $$0{,}02 v = \frac{[[o.c]]}{v^2} \quad\Rightarrow\quad v^3 = \frac{[[o.c]]}{0{,}02} \quad\Rightarrow\quad v \approx [[o.vm]] \text{ km/h}$$
+
+      **3. Art des Extremums:** $f''(v) = 0{,}02 + \frac{2 \cdot [[o.c]]}{v^3} > 0$ ⇒ Minimum. Der Wert liegt in $[8; 130]$.
+
+      **Mit GeoGebra:** `f(v) = 0.01 v^2 + [[o.c]]/v + 56` und `Extremum(f, 8, 130)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Ableitung von $\frac{[[o.c]]}{v}$ falsch bilden (richtig: $-\frac{[[o.c]]}{v^2}$); die Randgeschwindigkeit $130$ km/h angeben.

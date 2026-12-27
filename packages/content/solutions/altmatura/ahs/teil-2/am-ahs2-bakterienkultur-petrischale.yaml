@@ -1,0 +1,74 @@
+id: am-ahs2-bakterienkultur-petrischale
+subtasks:
+  a1:
+    hints:
+      - |-
+        In $A(t) = A_0 \cdot q^t$ ist $A_0 = A(0)$ der Anfangswert.
+      - |-
+        Der Faktor $q = [[o.q]]$ gibt an, mit welcher Zahl die Fläche pro Stunde multipliziert wird.
+      - |-
+        Prozentuelle Zunahme $= (q - 1) \cdot 100\,\%$.
+    solution: |-
+      **1. Anfangswert:** $A(0) = [[o.A0]] \cdot [[o.q]]^0 = [[o.A0]]$ mm².
+
+      **2. Wachstumsrate:** $q = [[o.q]]$ ⇒ pro Stunde Zunahme um $(q - 1) \cdot 100\,\% = [[o.pc]]\,\%$.
+
+      **Ergebnis:** (1) [[o.a1g1a]], (2) [[o.a1g2a]]
+
+      **Typische Fehler:** Den Faktor $[[o.q]]$ als Prozentsatz lesen.
+  a2:
+    hints:
+      - |-
+        Exponentielles Wachstum wächst unbeschränkt. Was begrenzt die Fläche in der Realität?
+      - |-
+        Die Bakterien können höchstens den Boden der Schale bedecken.
+      - |-
+        Bodenfläche eines Kreises mit Durchmesser $[[o.D]]$ mm: $\left(\frac{[[o.D]]}{2}\right)^2 \pi$.
+    solution: |-
+      **1. Problem des Modells:** $A(t)$ wächst über alle Grenzen.
+
+      **2. Reale Grenze:** Die Bodenfläche der Schale:
+
+      $$\left(\frac{[[o.D]]}{2}\right)^2 \cdot \pi \approx [[o.F]] \text{ mm}^2$$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit dem Durchmesser statt dem Radius rechnen (4-fache Fläche); den Umfang angeben.
+  b1:
+    hints:
+      - |-
+        Verdopplung: $A(t) = 2 \cdot A(0)$.
+      - |-
+        $[[o.A0]] \cdot [[o.q]]^t = 2 \cdot [[o.A0]]$ ⇒ $[[o.q]]^t = 2$.
+      - |-
+        Logarithmieren: $t = \frac{\ln 2}{\ln [[o.q]]}$.
+    solution: |-
+      **1. Ansatz:** $[[o.A0]] \cdot [[o.q]]^t = 2 \cdot [[o.A0]]$.
+
+      **2. Kürzen:** $[[o.q]]^t = 2$.
+
+      **3. Logarithmieren:**
+
+      $$t = \frac{\ln 2}{\ln [[o.q]]} \approx [[o.td]] \text{ h}$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.q))]]^t = 2, t)` im CAS.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\frac{2}{[[o.q]]}$ oder $\frac{\ln 2}{[[o.q]]}$ rechnen.
+  b2:
+    hints:
+      - |-
+        Setzen Sie in der Gleichung für die Verdopplungszeit eine allgemeine Anfangsfläche $A_0$ ein.
+      - |-
+        $A_0 \cdot [[o.q]]^t = 2 A_0$ – was passiert mit $A_0$?
+      - |-
+        $A_0$ kürzt sich heraus; die Verdopplungszeit hängt nur von $q$ ab.
+    solution: |-
+      **1. Allgemein:** $A_0 \cdot [[o.q]]^t = 2 A_0 \Rightarrow [[o.q]]^t = 2$.
+
+      **2. Folgerung:** $A_0$ fällt heraus – die Verdopplungszeit $\frac{\ln 2}{\ln [[o.q]]}$ ist unabhängig von der Anfangsfläche. Das ist eine charakteristische Eigenschaft exponentiellen Wachstums.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Glauben, eine größere Anfangsfläche verkürze die Verdopplungszeit.

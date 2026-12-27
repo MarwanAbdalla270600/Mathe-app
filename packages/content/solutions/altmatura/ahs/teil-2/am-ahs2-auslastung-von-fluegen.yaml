@@ -1,0 +1,40 @@
+id: am-ahs2-auslastung-von-fluegen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Gesucht ist das Minimum von $V$ im Intervall $[2000; 10000]$. Kandidaten: Nullstellen von $V'$ im Inneren und die Randstellen.
+      - |-
+        Die Ableitung ist aufwendig (Produktregel mit $e$-Funktion) – hier ist Technologie sinnvoll.
+      - |-
+        Vergleichen Sie $V$ an der Nullstelle von $V'$ mit $V(2000)$ und $V(10000)$.
+    solution: |-
+      **1. Ansatz:** Minimum von $V$ auf $[2000; 10000]$ – lokale Extremstellen ($V'(s) = 0$) und Randwerte prüfen.
+
+      **2. Ableitung** (Produktregel): $V'(s)$ enthält den Faktor $e^{-\frac{s}{[[o.L]]}} > 0$, die Nullstelle hängt nur vom übrigen Faktor ab. Mit Technologie: $V'(d) = 0$ für $d \approx [[o.d]]$ km.
+
+      **3. Vergleich:** $V(d) \approx [[o.Vd]]$ ist kleiner als die Werte an den Rändern – globales Minimum.
+
+      **Mit GeoGebra:** `V(s) = 4 + (s/[[o.K]] - 1/4) * s/1000 * exp(-s/[[o.L]])` eingeben, dann `Extremum(V, 2000, 10000)`. Kontrollieren Sie im Graphen, dass es ein Tiefpunkt ist und die Ränder nicht tiefer liegen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nur $V'(s) = 0$ lösen, ohne die Randwerte zu vergleichen; die Grenze $[[o.L]]$ mit der Lösung verwechseln.
+  b2:
+    hints:
+      - |-
+        $V(d)$ ist der Verbrauch **pro Fluggast und pro 100 km**.
+      - |-
+        Die Strecke $d$ besteht aus $\frac{d}{100}$ Abschnitten zu je 100 km.
+      - |-
+        Gesamtverbrauch $= V(d) \cdot \frac{d}{100} \cdot [[o.n]]$.
+    solution: |-
+      **1. Einheiten zerlegen:** $V(d) \approx [[o.Vd]]$ L pro Fluggast pro 100 km.
+
+      **2. Hochrechnen:**
+
+      $$[[o.Vd]] \cdot \frac{[[o.d]]}{100} \cdot [[o.n]] \approx [[o.tot]] \text{ L}$$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Nicht durch $100$ teilen (Ergebnis 100-mal zu groß); die Anzahl der Fluggäste vergessen.
