@@ -1,0 +1,52 @@
+id: am-bhs-a-marathon-pace-wartezeit-geschwindigkeit-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gesamtzeit in Minuten: $[[o.h]] \cdot 60 + [[o.m]] + \frac{[[o.s]]}{60}$.
+      - |-
+        Pace (Minuten pro km) = Gesamtzeit : 42,195.
+      - |-
+        Den Nachkommaanteil mal 60 ergibt die Sekunden.
+    solution: |-
+      **1. Gesamtzeit:** $[[o.h * 60 + o.m]] + \frac{[[o.s]]}{60} \approx [[num(o.h * 60 + o.m + o.s / 60, 3)]]$ min.
+
+      **2. Pace:** $\frac{[[num(o.h * 60 + o.m + o.s / 60, 3)]]}{42{,}195} \approx [[num((o.h * 60 + o.m + o.s / 60) / 42.195, 3)]]$ min pro km.
+
+      **3. Umrechnen:** $[[floor((o.h * 60 + o.m + o.s / 60) / 42.195)]]$ min und $\approx [[num(((o.h * 60 + o.m + o.s / 60) / 42.195 - floor((o.h * 60 + o.m + o.s / 60) / 42.195)) * 60, 0)]]$ s.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die Dezimalstellen direkt als Sekunden schreiben (z. B. 2,87 → „2:87“).
+  b1:
+    hints:
+      - |-
+        Laufzeit = Strecke : Geschwindigkeit.
+      - |-
+        $t_1 = \frac{42{,}195}{[[o.v1]]}$ h, $t_2 = \frac{42{,}195}{[[o.v2]]}$ h.
+      - |-
+        Differenz in Minuten umrechnen (· 60).
+    solution: |-
+      **1. Laufzeiten:** $t_1 \approx [[num(42.195 / o.v1, 4)]]$ h, $t_2 \approx [[num(42.195 / o.v2, 4)]]$ h.
+
+      **2. Wartezeit:** $(t_2 - t_1) \cdot 60 \approx [[num((42.195 / o.v2 - 42.195 / o.v1) * 60, 1)]]$ min.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Die Differenz der Geschwindigkeiten durch die Strecke dividieren.
+  c1:
+    hints:
+      - |-
+        Steigung $= \frac{v([[o.t1]]) - v(0)}{[[o.t1]]}$, Einheit km/h pro h.
+      - |-
+        $\int_0^b v(t)\,\mathrm{d}t$ ist der in $b$ Stunden zurückgelegte Weg.
+      - |-
+        Weg = 42,195 km ⇒ $b$ ist die Laufzeit.
+    solution: |-
+      **1. Steigung:** $\frac{[[o.vb]] - [[o.va]]}{[[o.t1]]} = [[num((o.vb - o.va) / o.t1, 2)]]$ km/h².
+
+      **2. Deutung von $b$:** Das Integral der Geschwindigkeit ist der Weg; er erreicht 42,195 km nach $b$ Stunden – $b$ ist die Laufzeit für den Marathon.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $b$ als mittlere Geschwindigkeit deuten.

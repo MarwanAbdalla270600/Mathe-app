@@ -1,0 +1,36 @@
+id: am-bhs-a-marmelade-median-fehlende-haeufigkeit-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ein Median wie [[o.med]] g entsteht als Mittel zweier verschiedener Werte – die Gesamtanzahl ist gerade.
+      - |-
+        Die beiden mittleren Werte müssen links und rechts von [[o.med]] g liegen.
+      - |-
+        Zählen Sie: Wie viele Gläser liegen unter bzw. über dem Median? Beide Hälften müssen gleich groß sein.
+    solution: |-
+      **Daten:** [[o.tab]].
+
+      **Vorgehen:** Unterhalb des Medians liegen die Gläser bis zum kleineren Mittelwert; oberhalb müssen gleich viele liegen. Die fehlende Anzahl wird so gewählt, dass beide Hälften gleich groß sind und die beiden mittleren Werte genau den Median [[o.med]] g ergeben.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Mittelwert statt des Medians verwenden.
+  c1:
+    hints:
+      - |-
+        $P(X \leq [[o.nf]])$ mit der Normalverteilung.
+      - |-
+        $z = \frac{[[o.nf]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        Intervall: $[[o.mu]] \pm z_2 \cdot [[o.sg]]$ mit $\Phi(z_2) = [[num((100 + o.P) / 200, 3)]]$.
+    solution: |-
+      **1. Unterfüllung:** $P(X \leq [[o.nf]]) = \Phi\left(\frac{[[o.nf - o.mu]]}{[[o.sg]]}\right)$.
+
+      **2. Intervall:** $[[o.mu]] \pm z_2 \cdot [[o.sg]]$.
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(val(o.sg))]], [[o.nf]])`, `InversNormal([[o.mu]], [[dot(val(o.sg))]], [[dot((100 - o.P) / 200)]])` und `InversNormal([[o.mu]], [[dot(val(o.sg))]], [[dot((100 + o.P) / 200)]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $1 - \Phi(z)$ berechnen oder das $[[num(o.P / 100, 2)]]$-Quantil als Intervallgrenze nehmen.

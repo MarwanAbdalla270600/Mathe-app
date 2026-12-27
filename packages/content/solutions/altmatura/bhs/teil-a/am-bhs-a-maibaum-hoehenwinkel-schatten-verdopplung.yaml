@@ -1,0 +1,36 @@
+id: am-bhs-a-maibaum-hoehenwinkel-schatten-verdopplung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: Die Schattenenden fallen zusammen – Maibaum und Person bilden ähnliche Dreiecke.
+      - |-
+        Der Schatten von [[o.who]] ist $[[num(val(o.L), 2)]] - [[num(val(o.d), 2)]] = [[num(val(o.L) - val(o.d), 2)]]$ m lang.
+      - |-
+        $\tan(\alpha) = \frac{[[num(val(o.h), 2)]]}{[[num(val(o.L) - val(o.d), 2)]]}$.
+    solution: |-
+      **1. Schatten der Person:** $[[num(val(o.L) - val(o.d), 2)]]$ m.
+
+      **2. Winkel:** $\alpha = \arctan\left(\frac{[[num(val(o.h), 2)]]}{[[num(val(o.L) - val(o.d), 2)]]}\right) \approx [[num(atand(val(o.h) / (val(o.L) - val(o.d))), 1)]]°$.
+
+      **Mit GeoGebra:** `atand([[dot(val(o.h))]] / ([[dot(val(o.L))]] - [[dot(val(o.d))]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch die ganze Schattenlänge [[o.L]] m oder durch [[o.d]] m dividieren.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie zuerst die Höhe $H$ des Maibaums.
+      - |-
+        $H = [[o.D]] \cdot \tan([[num(val(o.b), 1)]]°)$.
+      - |-
+        Neuer Winkel: $\tan(\beta_2) = \frac{H}{[[o.D / 2]]}$ – ist das das Doppelte von [[o.b]]°?
+    solution: |-
+      **1. Höhe:** $H = [[o.D]] \cdot \tan([[num(val(o.b), 1)]]°) \approx [[num(o.D * tand(val(o.b)), 2)]]$ m.
+
+      **2. Neuer Winkel:** $\beta_2 = \arctan\left(\frac{[[num(o.D * tand(val(o.b)), 2)]]}{[[o.D / 2]]}\right) \approx [[num(atand(2 * tand(val(o.b))), 1)]]°$ – nicht $[[num(2 * val(o.b), 1)]]°$, weil der Tangens nicht linear ist.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Annehmen, Winkel und Entfernung seien indirekt proportional.
