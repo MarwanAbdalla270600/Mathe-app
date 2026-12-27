@@ -1,0 +1,26 @@
+id: srdp-bhs-a-nussbaum-wachstum-staerkste-abnahme
+subtasks:
+  a:
+    hints:
+      - |-
+        „Am stärksten abnehmen" bedeutet: $v'(t)$ ist minimal. Wo hat die Ableitung ein Minimum?
+      - |-
+        Extremstellen von $v'$ sind Wendestellen von $v$. Die gesuchte Wendestelle liegt **rechts** vom Maximum bei $t = [[o.m]]$.
+      - |-
+        Für $v(t) = c \cdot e^{-\left(\frac{t - m}{s}\right)^2}$ liegen die Wendestellen bei $t = m \pm \frac{s}{\sqrt{2}}$.
+    solution: |-
+      **1. Bedingung:** Die Abnahme ist am stärksten, wo $v'$ minimal ist, also bei einer Wendestelle von $v$ ($v''(t_1) = 0$) mit $v'(t_1) < 0$.
+
+      **2. Wendestellen:** Mit $u = \frac{t - [[o.m]]}{[[o.s]]}$ gilt $v'' = 0 \Leftrightarrow 4u^2 - 2 = 0 \Leftrightarrow u = \pm \frac{1}{\sqrt{2}}$, also
+      $$t = [[o.m]] \pm \frac{[[o.s]]}{\sqrt{2}} \approx [[o.m]] \pm [[num(o.s / sqrt(2), 2)]]$$
+
+      **3. Auswahl:** Nach dem Maximum (rechts von $t = [[o.m]]$) nimmt $v$ ab:
+      $$t_1 = [[o.m]] + [[num(o.s / sqrt(2), 2)]] \approx [[num(o.m + o.s / sqrt(2), 1)]]$$
+
+      **Mit GeoGebra:** `v(t) = [[dot(val(o.vm))]] exp(-((t - [[o.m]]) / [[o.s]])^2)`, dann `Wendepunkt(v)` – oder `Extremum(v', [[o.m]], [[o.m + 3 * o.s]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Maximumstelle $t = [[o.m]]$ angeben – dort ist $v' = 0$, die Geschwindigkeit ändert sich gerade nicht.
+      - Die linke Wendestelle wählen – dort nimmt $v$ am stärksten **zu**.

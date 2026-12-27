@@ -1,0 +1,27 @@
+id: srdp-bhs-a-obst-nachfrage-zeitungsjungen-modell
+subtasks:
+  a:
+    hints:
+      - |-
+        Aus $\mu$ und einem abgelesenen Punkt der Verteilungsfunktion lässt sich $\sigma$ bestimmen. Welches Quantil der Standardnormalverteilung gehört zu $[[o.F]]$?
+      - |-
+        $\Phi\left(\frac{[[o.x]] - [[o.mu]]}{\sigma}\right) = [[o.F]]$ ergibt $\frac{[[o.x]] - [[o.mu]]}{\sigma} \approx [[num(o.F == "0{,}2" ? -0.84162 : o.F == "0{,}25" ? -0.67449 : o.F == "0{,}1" ? -1.28155 : -0.5244, 4)]]$.
+      - |-
+        Für die Bestandsmenge: $P(X \le q) = \frac{[[o.p]] - [[o.c]]}{[[o.p]]} \approx [[num((o.p - o.c) / o.p, 4)]]$ – das ist wieder eine Quantilberechnung, jetzt mit dem bekannten $\sigma$.
+    solution: |-
+      **1. Standardabweichung:**
+      $$\Phi\left(\frac{[[o.x]] - [[o.mu]]}{\sigma}\right) = [[o.F]] \ \Rightarrow\ \frac{[[num(val(o.x) - o.mu, 0)]]}{\sigma} \approx [[num(o.F == "0{,}2" ? -0.84162 : o.F == "0{,}25" ? -0.67449 : o.F == "0{,}1" ? -1.28155 : -0.5244, 4)]] \ \Rightarrow\ \sigma \approx [[num((val(o.x) - o.mu) / (o.F == "0{,}2" ? -0.84162 : o.F == "0{,}25" ? -0.67449 : o.F == "0{,}1" ? -1.28155 : -0.5244), 2)]] \text{ ME}$$
+
+      **Mit GeoGebra:** `NLöse(Normal([[o.mu]], s, [[dot(val(o.x))]]) = [[dot(val(o.F))]], s)`
+
+      **2. Kritisches Verhältnis:** $P(X \le q) = \frac{[[o.p]] - [[o.c]]}{[[o.p]]} \approx [[num((o.p - o.c) / o.p, 4)]]$
+
+      **3. Optimale Bestandsmenge:** $q$ ist das $[[num((o.p - o.c) / o.p, 4)]]$-Quantil der Normalverteilung mit $\mu = [[o.mu]]$ und $\sigma \approx [[num((val(o.x) - o.mu) / (o.F == "0{,}2" ? -0.84162 : o.F == "0{,}25" ? -0.67449 : o.F == "0{,}1" ? -1.28155 : -0.5244), 2)]]$. Da das Verhältnis größer als $0{,}5$ ist, liegt $q$ über $\mu$.
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[dot((val(o.x) - o.mu) / (o.F == "0{,}2" ? -0.84162 : o.F == "0{,}25" ? -0.67449 : o.F == "0{,}1" ? -1.28155 : -0.5244))]], ([[o.p]] - [[o.c]]) / [[o.p]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Ein negatives $\sigma$ stehen lassen – $[[o.x]]$ liegt links von $\mu$, das Quantil ist negativ, $\sigma$ aber positiv.
+      - $\frac{[[o.c]]}{[[o.p]]}$ statt $\frac{[[o.p]] - [[o.c]]}{[[o.p]]}$ verwenden (ergibt einen Wert unter $\mu$).

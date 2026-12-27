@@ -1,0 +1,27 @@
+id: srdp-bhs-a-nigeria-exponentiell-nachweisen
+subtasks:
+  a:
+    hints:
+      - |-
+        Woran erkennt man in einer Tabelle mit gleichen Zeitabständen exponentielles Wachstum – an gleichen Differenzen oder an gleichen Quotienten?
+      - |-
+        Berechnen Sie $\frac{[[o.v2]]}{[[o.v1]]}$, $\frac{[[o.v3]]}{[[o.v2]]}$, $\frac{[[o.v4]]}{[[o.v3]]}$. Der Faktor für $10$ Jahre ist $\frac{[[o.v4]]}{[[o.v3]]}$, der jährliche Faktor dessen zehnte Wurzel.
+      - |-
+        Modell ab 2010: $N(n) = [[o.v4]] \cdot a^n$ ($n$ … Jahre nach 2010). Lösen Sie $N(n) = [[o.Z]]$ nach $n$.
+    solution: |-
+      **1. Quotienten:** $\frac{[[o.v2]]}{[[o.v1]]} \approx [[num(val(o.v2) / val(o.v1), 2)]]$, $\frac{[[o.v3]]}{[[o.v2]]} \approx [[num(val(o.v3) / val(o.v2), 2)]]$, $\frac{[[o.v4]]}{[[o.v3]]} \approx [[num(val(o.v4) / val(o.v3), 2)]]$ – annähernd gleich, also exponentielles Wachstum. (Die Differenzen $[[num(val(o.v2) - val(o.v1), 1)]]$; $[[num(val(o.v3) - val(o.v2), 1)]]$; $[[num(val(o.v4) - val(o.v3), 1)]]$ wachsen dagegen deutlich.)
+
+      **2. Jährlicher Faktor** (aus 2000 und 2010):
+      $$a = \left(\frac{[[o.v4]]}{[[o.v3]]}\right)^{\frac{1}{10}} \approx [[num((val(o.v4) / val(o.v3))^0.1, 4)]]$$
+
+      **3. Zeitpunkt für $[[o.Z]]$ Millionen:**
+      $$[[o.v4]] \cdot [[num((val(o.v4) / val(o.v3))^0.1, 4)]]^n = [[o.Z]] \ \Rightarrow\ n = \frac{\ln\left(\frac{[[o.Z]]}{[[o.v4]]}\right)}{\ln([[num((val(o.v4) / val(o.v3))^0.1, 4)]])} \approx [[num(ln(o.Z / val(o.v4)) / ln((val(o.v4) / val(o.v3))^0.1), 2)]]$$
+      Also wird die Grenze im Lauf des Jahres $2010 + [[num(ln(o.Z / val(o.v4)) / ln((val(o.v4) / val(o.v3))^0.1), 2)]]$ überschritten, d. h. im Jahr $[[2010 + floor(ln(o.Z / val(o.v4)) / ln((val(o.v4) / val(o.v3))^0.1)) + 1]]$.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.v4))]] * ([[dot(val(o.v4))]] / [[dot(val(o.v3))]])^(n / 10) = [[o.Z]], n)`
+
+      **Ergebnis:** Richtig sind genau die beiden Aussagen, die zu diesen Rechnungen passen (annähernd gleiche Quotienten, Faktor $\approx [[num((val(o.v4) / val(o.v3))^0.1, 4)]]$ pro Jahr bzw. das daraus berechnete Jahr).
+
+      **Typische Fehler:**
+      - Gleiche Differenzen als Merkmal für exponentielles Wachstum ansehen (das wäre lineares Wachstum).
+      - Den 10-Jahres-Faktor $[[num(val(o.v4) / val(o.v3), 2)]]$ durch $10$ dividieren statt die zehnte Wurzel zu ziehen.

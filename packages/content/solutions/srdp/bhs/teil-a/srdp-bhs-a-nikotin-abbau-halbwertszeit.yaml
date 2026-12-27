@@ -1,0 +1,24 @@
+id: srdp-bhs-a-nikotin-abbau-halbwertszeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Setzen Sie die beiden bekannten Werte in $N(t) = N_0 \cdot a^t$ ein. Welcher Wert ist $N_0$?
+      - |-
+        $[[o.N0]] \cdot a^{[[o.t1]]} = [[o.N1]] \ \Rightarrow\ a = \left(\frac{[[o.N1]]}{[[o.N0]]}\right)^{\frac{1}{[[o.t1]]}}$
+      - |-
+        Halbwertszeit $T$: $a^T = 0{,}5$, also $T = \frac{\ln(0{,}5)}{\ln(a)}$.
+    solution: |-
+      **1. Parameter $a$:** $N_0 = [[o.N0]]$, und
+      $$[[o.N0]] \cdot a^{[[o.t1]]} = [[o.N1]] \ \Rightarrow\ a = \left(\frac{[[o.N1]]}{[[o.N0]]}\right)^{\frac{1}{[[o.t1]]}} \approx [[num((val(o.N1) / val(o.N0))^(1 / val(o.t1)), 4)]]$$
+
+      **2. Halbwertszeit:**
+      $$a^T = 0{,}5 \ \Rightarrow\ T = \frac{\ln(0{,}5)}{\ln([[num((val(o.N1) / val(o.N0))^(1 / val(o.t1)), 4)]])} \approx [[num(ln(0.5) * val(o.t1) / ln(val(o.N1) / val(o.N0)), 2)]] \text{ h}$$
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.N0))]] a^[[dot(val(o.t1))]] = [[dot(val(o.N1))]], a)` und danach `NLöse(a^T = 0.5, T)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a = \frac{[[o.N1]]}{[[o.N0]]}$ nehmen – das ist der Faktor für $[[o.t1]]$ Stunden, nicht für eine Stunde.
+      - Die Halbwertszeit mit der Zeit verwechseln, nach der $N(t) = 0{,}5$ mg ist.

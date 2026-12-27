@@ -1,0 +1,27 @@
+id: srdp-bhs-a-oberarmlaenge-mindestens
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens $[[o.a]]$ cm" ist die Fläche rechts von $[[o.a]]$. Liegt $[[o.a]]$ links oder rechts vom Erwartungswert?
+      - |-
+        $P(X \ge [[o.a]]) = 1 - P(X < [[o.a]])$; standardisiert $z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]}$.
+      - |-
+        $z \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 2)]]$, gesucht ist $1 - \Phi(z) = \Phi(-z)$.
+    solution: |-
+      **1. Ansatz:** $P(X \ge [[o.a]]) = 1 - P(X < [[o.a]])$
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 2)]]$$
+
+      **3. Wahrscheinlichkeit:** $P(X \ge [[o.a]]) = 1 - \Phi([[num((val(o.a) - val(o.mu)) / val(o.s), 2)]]) = \Phi([[num(-(val(o.a) - val(o.mu)) / val(o.s), 2)]])$
+
+      **Mit GeoGebra:** `1 - Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(val(o.a))]])`
+
+      Plausibilität: [[val(o.a) < val(o.mu) ? "$" + o.a + "$ liegt unter $\mu$, die Wahrscheinlichkeit muss also größer als $50\,\%$ sein." : "$" + o.a + "$ liegt über $\mu$, die Wahrscheinlichkeit muss also kleiner als $50\,\%$ sein."]]
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \le [[o.a]])$ statt $P(X \ge [[o.a]])$ berechnen (Gegenwahrscheinlichkeit, [[o.B]]).
+      - Ein Intervall $\mu \pm \ldots$ betrachten – gefragt ist eine einseitige Wahrscheinlichkeit.

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-objektive-sigma-und-dichtevergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.pp]]\,\%$ liegen über $[[o.a]]$ LP/BH, also liegen $[[num(100 - val(o.pp), 1)]]\,\%$ darunter. Welches Quantil der Standardnormalverteilung gehört dazu?
+      - |-
+        $\Phi\left(\frac{[[o.a]] - [[o.mu]]}{\sigma_C}\right) = [[num(1 - val(o.pp) / 100, 3)]]$, also $\frac{[[o.a]] - [[o.mu]]}{\sigma_C} \approx -[[num(val(o.pp) == 99 ? 2.3263 : val(o.pp) == 97.5 ? 1.95996 : val(o.pp) == 95 ? 1.64485 : val(o.pp) == 97.7 ? 1.99539 : 1.28155, 4)]]$.
+      - |-
+        Größere Standardabweichung bei gleicher Gesamtfläche $1$: Wie verändert sich die Form der Glockenkurve?
+    solution: |-
+      **1. Quantil:** $P(X \ge [[o.a]]) = [[num(val(o.pp) / 100, 3)]] \ \Rightarrow\ P(X < [[o.a]]) = [[num(1 - val(o.pp) / 100, 3)]]$, also $z \approx -[[num(val(o.pp) == 99 ? 2.3263 : val(o.pp) == 97.5 ? 1.95996 : val(o.pp) == 95 ? 1.64485 : val(o.pp) == 97.7 ? 1.99539 : 1.28155, 4)]]$.
+
+      **2. Standardabweichung:**
+      $$\frac{[[o.a]] - [[o.mu]]}{\sigma_C} = -[[num(val(o.pp) == 99 ? 2.3263 : val(o.pp) == 97.5 ? 1.95996 : val(o.pp) == 95 ? 1.64485 : val(o.pp) == 97.7 ? 1.99539 : 1.28155, 4)]] \ \Rightarrow\ \sigma_C = \frac{[[num(val(o.mu) - val(o.a), 0)]]}{[[num(val(o.pp) == 99 ? 2.3263 : val(o.pp) == 97.5 ? 1.95996 : val(o.pp) == 95 ? 1.64485 : val(o.pp) == 97.7 ? 1.99539 : 1.28155, 4)]]} \approx [[num((val(o.mu) - val(o.a)) / (val(o.pp) == 99 ? 2.3263 : val(o.pp) == 97.5 ? 1.95996 : val(o.pp) == 95 ? 1.64485 : val(o.pp) == 97.7 ? 1.99539 : 1.28155), 2)]] \text{ LP/BH}$$
+
+      **Mit GeoGebra:** `NLöse(1 - Normal([[dot(val(o.mu))]], s, [[dot(val(o.a))]]) = [[dot(val(o.pp) / 100)]], s)`
+
+      **3. Vergleich der Dichtefunktionen:** $\sigma_B > \sigma_A$ bei gleichem $\mu$: Die Werte streuen stärker, die Glockenkurve von $B$ ist breiter. Da die Fläche darunter immer $1$ ist, muss sie dafür niedriger sein.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[num(val(o.pp) / 100, 3)]]$ statt zu $[[num(1 - val(o.pp) / 100, 3)]]$ verwenden (Vorzeichen bzw. Seite verwechselt).
+      - Annehmen, eine breitere Kurve bleibe gleich hoch.

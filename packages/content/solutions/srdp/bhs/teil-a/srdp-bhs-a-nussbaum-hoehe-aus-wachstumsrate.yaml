@@ -1,0 +1,25 @@
+id: srdp-bhs-a-nussbaum-hoehe-aus-wachstumsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        $v$ ist eine Änderungsrate (m pro Jahr). Wie erhält man daraus die gesamte Höhenzunahme?
+      - |-
+        Die Höhe ist die Fläche unter dem Graphen von $v$. Bis $t = [[o.t0]]$ ist $v = 0$, also: $H = \int_{[[o.t0]]}^{[[o.T]]} v(t)\,\mathrm{d}t$.
+      - |-
+        Das Integral ist nur mit Technologie berechenbar. Plausibilitätscheck: $H$ ist kleiner als $([[o.T]] - [[o.t0]]) \cdot [[o.vm]]$ (Rechteck mit der Maximalgeschwindigkeit).
+    solution: |-
+      **1. Ansatz:** Die Höhe zur Zeit $[[o.T]]$ ist die Gesamtänderung, also das Integral der Wachstumsgeschwindigkeit (Anfangshöhe $0$ m, bis $t = [[o.t0]]$ kein Wachstum):
+      $$H = \int_{[[o.t0]]}^{[[o.T]]} [[o.c]] \cdot (t - [[o.t0]])^2 \cdot e^{-\frac{t - [[o.t0]]}{[[o.tau]]}}\,\mathrm{d}t$$
+
+      **2. Berechnen (Technologie):**
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.c))]] (t - [[o.t0]])^2 exp(-(t - [[o.t0]]) / [[dot(val(o.tau))]]), [[o.t0]], [[o.T]])`
+
+      **3. Plausibilität:** Die Geschwindigkeit ist nie größer als $[[o.vm]]$ m pro Jahr, also gilt $H < ([[o.T]] - [[o.t0]]) \cdot [[o.vm]] = [[num((o.T - o.t0) * val(o.vm), 1)]]$ m. [[o.T < val(o.tm) ? "Da das Maximum erst bei $t = " + o.tm + "$ erreicht wird, ist der Baum bis $t = " + o.T + "$ noch langsam gewachsen – die Höhe ist deutlich kleiner." : "Am Anfang ist die Geschwindigkeit klein, deshalb liegt $H$ deutlich unter dieser Schranke."]]
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Funktionswert $v([[o.T]])$ als Höhe angeben (Geschwindigkeit statt Höhe).
+      - Das Integral ab $0$ mit der Formel für $v$ berechnen – für $t < [[o.t0]]$ gilt aber $v(t) = 0$.
