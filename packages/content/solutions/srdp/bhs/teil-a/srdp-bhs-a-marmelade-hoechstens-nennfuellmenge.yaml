@@ -1,0 +1,25 @@
+id: srdp-bhs-a-marmelade-hoechstens-nennfuellmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        „Höchstens die Nennfüllmenge“ entspricht welcher Fläche unter der Glockenkurve?
+      - |-
+        Gesucht ist $P(X \le [[o.a]])$, die Fläche links von $[[o.a]]$. Standardisieren: $z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]}$.
+      - |-
+        $z \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 4)]]$, also $P = \Phi([[num((val(o.a) - val(o.mu)) / val(o.s), 4)]])$ – mit Technologie oder Tabelle.
+    solution: |-
+      **1. Ereignis:** $X \le [[o.a]]$ mit $X \sim N([[o.mu]];\ [[o.s]])$.
+
+      **2. Standardisieren:**
+      $$z = \frac{[[o.a]] - [[o.mu]]}{[[o.s]]} \approx [[num((val(o.a) - val(o.mu)) / val(o.s), 4)]]$$
+
+      **3. Wahrscheinlichkeit:** $P(X \le [[o.a]]) = \Phi([[num((val(o.a) - val(o.mu)) / val(o.s), 4)]])$. Weil die Nennfüllmenge unter dem Erwartungswert liegt, ist das Ergebnis kleiner als $50\,\%$.
+
+      **Mit GeoGebra:** `Normal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(val(o.a))]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gegenwahrscheinlichkeit $P(X > [[o.a]])$ angeben.
+      - Durch $\sigma^2$ statt $\sigma$ dividieren.

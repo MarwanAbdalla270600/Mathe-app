@@ -1,0 +1,24 @@
+id: srdp-bhs-a-medikament-terme-binomial-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Wahrscheinlichkeit gehört zu „wirkt positiv“, welche zu „wirkt nicht positiv“? Welche davon steht im Term?
+      - |-
+        $[[num(o.p / 100, 2)]]$: positive Wirkung, $[[num(1 - o.p / 100, 2)]]$: keine positive Wirkung. $q^n$ heißt: bei **allen** $n$ Frauen tritt das zu $q$ gehörende Ergebnis ein.
+      - |-
+        „$1 - q^n$“ ist das Gegenereignis von „alle“, also „mindestens eine nicht“.
+    solution: |-
+      **1. Bausteine:**
+      - $[[num(o.p / 100, 2)]]^n$: Bei allen $n$ Frauen wirkt das Medikament positiv.
+      - $[[num(1 - o.p / 100, 2)]]^n$: Bei keiner der $n$ Frauen wirkt es positiv.
+      - $1 - [[num(o.p / 100, 2)]]^n$: Mindestens eine Frau zeigt keine positive Wirkung.
+      - $1 - [[num(1 - o.p / 100, 2)]]^n$: Mindestens eine Frau zeigt eine positive Wirkung.
+
+      **2. Zuordnen:** Der Term $[[o.ex]]$ entspricht einem dieser Bausteine.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die beiden Basen verwechseln.
+      - Bei „$1 -$“ das Gegenereignis falsch bilden: Das Gegenteil von „alle“ ist „mindestens eine nicht“, nicht „keine“.

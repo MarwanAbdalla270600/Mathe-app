@@ -1,0 +1,23 @@
+id: srdp-bhs-a-markt-erloes-verteilungsfunktion-symmetrie
+subtasks:
+  a:
+    hints:
+      - |-
+        $F([[o.a]]) = [[o.p]]$ bedeutet $P(X \le [[o.a]]) = [[o.p]]$. Welche Stelle liegt symmetrisch zu $[[o.a]]$ auf der anderen Seite von $\mu = [[o.mu]]$?
+      - |-
+        Gespiegelte Stelle: $2 \cdot [[o.mu]] - [[o.a]] = [[2 * o.mu - o.a]]$. Wegen der Symmetrie gilt $P(X \ge [[2 * o.mu - o.a]]) = [[o.p]]$.
+      - |-
+        Für das Intervall dazwischen bleiben $1 - 2 \cdot [[o.p]]$. Ein einzelner Wert („genau“) hat bei einer stetigen Verteilung die Wahrscheinlichkeit $0$.
+    solution: |-
+      **1. Symmetrie:** $[[o.a]]$ liegt $[[o.mu - o.a]]$ Euro unter $\mu$; die gespiegelte Stelle ist $[[o.mu]] + [[o.mu - o.a]] = [[2 * o.mu - o.a]]$ Euro, und $P(X \ge [[2 * o.mu - o.a]]) = [[o.p]]$.
+
+      **2. Wahrscheinlichkeit dazwischen:**
+      $$P([[o.a]] \le X \le [[2 * o.mu - o.a]]) = 1 - 2 \cdot [[o.p]] = [[num(1 - 2 * val(o.p), 2)]] = [[num((1 - 2 * val(o.p)) * 100, 0)]]\,\%$$
+
+      **3. Andere Möglichkeiten:** „Mindestens $[[o.a]]$“ hätte $1 - [[o.p]] = [[num(1 - val(o.p), 2)]]$, „genau $[[o.a]]$“ hätte $0$.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur eine Randfläche abziehen.
+      - $F([[o.a]])$ als Wahrscheinlichkeit für „genau $[[o.a]]$“ deuten.

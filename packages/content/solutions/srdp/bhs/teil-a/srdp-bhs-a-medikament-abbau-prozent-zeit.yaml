@@ -1,0 +1,23 @@
+id: srdp-bhs-a-medikament-abbau-prozent-zeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Abnahme um einen festen Prozentsatz bezogen auf den Vorwert bedeutet exponentielle Abnahme. Welcher Faktor gehört zu $[[o.p]]\,\%$ Abnahme?
+      - |-
+        Faktor pro Stunde: $1 - \frac{[[o.p]]}{100} = [[num(1 - o.p / 100, 2)]]$, also $M(t) = [[o.M0]] \cdot [[num(1 - o.p / 100, 2)]]^t$.
+      - |-
+        $[[o.M0]] \cdot [[num(1 - o.p / 100, 2)]]^t = [[o.M1]]$ durch $[[o.M0]]$ dividieren und logarithmieren.
+    solution: |-
+      **1. Funktionsgleichung:** $M(t) = [[o.M0]] \cdot [[num(1 - o.p / 100, 2)]]^t$
+
+      **2. Zeitpunkt:**
+      $$[[num(1 - o.p / 100, 2)]]^t = \frac{[[o.M1]]}{[[o.M0]]} \ \Rightarrow\ t = \frac{\ln\left(\frac{[[o.M1]]}{[[o.M0]]}\right)}{\ln([[num(1 - o.p / 100, 2)]])} \approx [[num(ln(o.M1 / o.M0) / ln(1 - o.p / 100), 1)]] \text{ h}$$
+
+      **Mit GeoGebra:** `NLöse([[o.M0]] * [[dot(1 - o.p / 100)]]^t = [[o.M1]], t)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Wachstumsfaktor $[[num(1 + o.p / 100, 2)]]$ statt Abnahmefaktor verwenden.
+      - Linear rechnen ($[[o.p]]$ µg pro Stunde).

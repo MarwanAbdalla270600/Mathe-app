@@ -1,0 +1,27 @@
+id: srdp-bhs-a-martiniglaeser-lineare-nachfrage
+subtasks:
+  a:
+    hints:
+      - |-
+        Wenn der Preis sinkt, steigt die Menge. Welches Vorzeichen hat dann die Steigung von $p_N$?
+      - |-
+        Steigung: $k = \frac{\Delta p}{\Delta x} = \frac{-[[o.dp]]}{[[o.dx]]}$. Die Gerade geht durch $([[o.x0]] \mid [[o.p0]])$.
+      - |-
+        $k \approx [[num(-val(o.dp) / o.dx, 4)]]$, $d = [[o.p0]] - k \cdot [[o.x0]]$.
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{-[[o.dp]]}{[[o.dx]]} \approx [[num(-val(o.dp) / o.dx, 4)]]$$
+
+      **2. Achsenabschnitt:**
+      $$d = [[o.p0]] - ([[num(-val(o.dp) / o.dx, 4)]]) \cdot [[o.x0]] \approx [[num(val(o.p0) + val(o.dp) / o.dx * o.x0, 2)]]$$
+
+      **3. Preisfunktion:** $p_N(x) = [[num(-val(o.dp) / o.dx, 4)]] \cdot x + [[num(val(o.p0) + val(o.dp) / o.dx * o.x0, 2)]]$
+
+      **Mit GeoGebra:** `Gerade(([[o.x0]], [[dot(val(o.p0))]]), ([[o.x0 + o.dx]], [[dot(val(o.p0) - val(o.dp))]]))`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Kehrwert $\frac{\Delta x}{\Delta p}$ als Steigung nehmen.
+      - Eine positive Steigung verwenden.
+      - Beim Achsenabschnitt das Vorzeichen falsch übernehmen.

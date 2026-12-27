@@ -1,0 +1,27 @@
+id: srdp-bhs-a-maturaball-vorverkauf-abendkassa
+subtasks:
+  a:
+    hints:
+      - |-
+        Stellen Sie eine Gleichung für die Anzahl der Karten und eine für den Gesamtpreis auf. Wie viel kostet eine Karte an der Abendkassa?
+      - |-
+        Abendkassa: $[[o.p]] \cdot [[num(1 + o.q / 100, 2)]] = [[num(o.p * (1 + o.q / 100), 2)]]$ €. Gleichungen: $x + y = [[o.N]]$ und $[[o.p]] x + [[num(o.p * (1 + o.q / 100), 2)]] y = [[o.E]]$.
+      - |-
+        $x = [[o.N]] - y$ in die zweite Gleichung einsetzen und nach $y$ lösen.
+    solution: |-
+      **1. Gleichungssystem:**
+      $$x + y = [[o.N]], \qquad [[o.p]] x + [[num(o.p * (1 + o.q / 100), 2)]] y = [[o.E]]$$
+
+      **2. Einsetzen:** $[[o.p]] \cdot ([[o.N]] - y) + [[num(o.p * (1 + o.q / 100), 2)]] y = [[o.E]] \Rightarrow [[num(o.p * o.N, 0)]] + [[num(o.p * o.q / 100, 2)]] y = [[o.E]]$
+
+      **3. Lösen:**
+      $$y = \frac{[[o.E]] - [[num(o.p * o.N, 0)]]}{[[num(o.p * o.q / 100, 2)]]} = [[num((val(o.E) - o.p * o.N) / (o.p * o.q / 100), 0)]]$$
+
+      **Mit GeoGebra:** `Löse({x + y = [[o.N]], [[o.p]] x + [[dot(o.p * (1 + o.q / 100))]] y = [[dot(val(o.E))]]}, {x, y})`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für die Abendkassa nur den Aufschlag ($[[num(o.p * o.q / 100, 2)]]$ €) statt des ganzen Preises einsetzen.
+      - Anzahl und Gesamtpreis in den Gleichungen vertauschen.
+      - Die Anzahl der Vorverkaufskarten statt der Abendkassa-Karten angeben.
