@@ -1,0 +1,20 @@
+id: srdp-ws-spielwuerfel
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie groß ist die Wahrscheinlichkeit, bei einem Wurf [[e.text]] zu werfen? Zählen Sie die passenden Augenzahlen.
+      - |-
+        $X$ = Anzahl der Würfe mit [[e.text]], $X \sim B\left([[n]]; [[frac(e.z, e.m)]]\right)$.
+      - |-
+        $P(X = [[k]]) = \binom{[[n]]}{[[k]]} \cdot p^{[[k]]} \cdot (1 - p)^{[[n - k]]}$.
+    solution: |-
+      **1. Trefferwahrscheinlichkeit:** $p = [[frac(e.z, e.m)]]$, Gegenwahrscheinlichkeit $1 - p = [[frac(e.m - e.z, e.m)]]$.
+
+      **2. Binomialformel:**
+
+      $$P(X = [[k]]) = \binom{[[n]]}{[[k]]} \cdot \left([[frac(e.z, e.m)]]\right)^{[[k]]} \cdot \left([[frac(e.m - e.z, e.m)]]\right)^{[[n - k]]} = [[ok]]$$
+
+      **Ergebnis:** $[[ok]]$
+
+      **Typische Fehler:** Den Binomialkoeffizienten weglassen (nur eine Reihenfolge); $p$ und $1 - p$ vertauschen; $\frac{[[k]]}{[[n]]}$ als Wahrscheinlichkeit nehmen.

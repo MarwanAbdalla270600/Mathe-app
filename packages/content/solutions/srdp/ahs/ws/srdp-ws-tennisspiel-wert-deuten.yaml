@@ -1,0 +1,27 @@
+id: srdp-ws-tennisspiel-wert-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        [[o.a]] gewinnt einen Satz mit [[o.p]], [[o.b]] mit der Gegenwahrscheinlichkeit.
+      - |-
+        Im Ausdruck $[[o.expr]]$: Welche Wahrscheinlichkeit steht mit Exponent $[[o.k]]$, welche mit Exponent $[[o.nk]]$?
+      - |-
+        Wenn [[o.b]] genau $[[o.k]]$ Sätze gewinnt, gewinnt [[o.a]] genau $[[o.nk]]$ – beides beschreibt dasselbe Ereignis.
+    solution: |-
+      **1. Wahrscheinlichkeiten pro Satz:** [[o.a]]: [[o.p]]; [[o.b]]: $1 -$ [[o.p]].
+
+      **2. Ausdruck zerlegen:** $[[o.expr]] \approx [[o.val]]$
+
+      - Binomialkoeffizient: alle Reihenfolgen
+      - Faktor mit Exponent $[[o.k]]$: Satzgewinne von [[o.b]]
+      - Faktor mit Exponent $[[o.nk]]$: Satzgewinne von [[o.a]]
+
+      **3. Deutung:** [[o.b]] gewinnt genau $[[o.k]]$ der $[[o.n]]$ Sätze ⟺ [[o.a]] gewinnt genau $[[o.nk]]$ der $[[o.n]]$ Sätze.
+
+      **Ergebnis:** Zwei zutreffende Aussagen sind z. B.
+
+      - [[o.R1]]
+      - [[o.R2]]
+
+      **Typische Fehler:** Die Personen vertauschen; „genau“ mit „höchstens“/„mindestens“ verwechseln; die feste Reihenfolge „die ersten … Sätze“ wählen (dafür fehlt der Binomialkoeffizient).

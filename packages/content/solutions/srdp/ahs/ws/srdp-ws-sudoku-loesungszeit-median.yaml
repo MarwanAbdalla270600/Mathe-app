@@ -1,0 +1,24 @@
+id: srdp-ws-sudoku-loesungszeit-median
+subtasks:
+  a:
+    hints:
+      - |-
+        Ordnen Sie die fünf bekannten Zeiten: $[[o.t0]], [[o.t1]], [[o.t2]], [[o.t3]], [[o.t4]]$.
+      - |-
+        Bei $6$ Werten ist der Median das Mittel des 3. und 4. Wertes. Der Median $[[o.M]]$ ist kein bekannter Wert – also muss $t$ einer der beiden mittleren Werte sein.
+      - |-
+        Der andere mittlere Wert ist der mittlere der fünf bekannten Werte, $[[o.s3]]$. Lösen Sie $\frac{[[o.s3]] + t}{2} = [[o.M]]$.
+    solution: |-
+      **1. Ordnen:** Die fünf bekannten Zeiten geordnet; ihr mittlerer Wert ist $[[o.s3]]$, die Nachbarn sind $[[o.s2]]$ und $[[o.s4]]$.
+
+      **2. Median bei 6 Werten:** Mittel des 3. und 4. Wertes. Weil $[[o.M]]$ zwischen $[[o.s3]]$ und dem Nachbarwert liegt, bilden $[[o.s3]]$ und $t$ die beiden mittleren Werte.
+
+      **3. Gleichung:**
+
+      $$\frac{[[o.s3]] + t}{2} = [[o.M]] \quad\Rightarrow\quad t = 2 \cdot [[o.M]] - [[o.s3]] = [[o.A]]$$
+
+      **4. Kontrolle:** Mit $t = [[o.A]]$ ergibt die geordnete Liste tatsächlich den Median $[[o.M]]$.
+
+      **Ergebnis:** $t = [[o.A]]$ s
+
+      **Typische Fehler:** $t = [[o.M]]$ setzen; mit dem arithmetischen Mittel rechnen.
