@@ -1,0 +1,64 @@
+id: am-bhs-a-lieblingsfarbe-binomial-mindestanzahl-mehrfachnennung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X \sim B([[o.n1]]; [[num(o.p1 / 100, 2)]])$.
+      - |-
+        $P(X = [[o.k1]]) = \binom{[[o.n1]]}{[[o.k1]]} p^{[[o.k1]]} (1-p)^{[[o.n1 - o.k1]]}$.
+      - |-
+        $\binom{[[o.n1]]}{[[o.k1]]} = [[binom(o.n1, o.k1)]]$.
+    solution: |-
+      **Rechnung:** $P(X = [[o.k1]]) = [[binom(o.n1, o.k1)]] \cdot [[num(o.p1 / 100, 2)]]^{[[o.k1]]} \cdot [[num(1 - o.p1 / 100, 2)]]^{[[o.n1 - o.k1]]} \approx [[num(binom(o.n1, o.k1) * (o.p1 / 100)^o.k1 * (1 - o.p1 / 100)^(o.n1 - o.k1), 4)]]$.
+
+      **Mit GeoGebra:** `Binomial([[o.n1]], [[dot(o.p1 / 100)]], [[o.k1]], false)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Kumuliert rechnen oder den Binomialkoeffizienten vergessen.
+  b1:
+    hints:
+      - |-
+        „Mindestens 1“ über das Gegenereignis „keine“.
+      - |-
+        $1 - [[num(1 - o.p2 / 100, 2)]]^n \geq [[num(o.P / 100, 2)]]$.
+      - |-
+        $n \geq \frac{\ln([[num(1 - o.P / 100, 2)]])}{\ln([[num(1 - o.p2 / 100, 2)]])}$ – aufrunden (Ungleichungszeichen dreht sich, weil $\ln < 0$).
+    solution: |-
+      **1. Ungleichung:** $[[num(1 - o.p2 / 100, 2)]]^n \leq [[num(1 - o.P / 100, 2)]]$.
+
+      **2. Logarithmieren:** $n \geq \frac{\ln([[num(1 - o.P / 100, 2)]])}{\ln([[num(1 - o.p2 / 100, 2)]])} \approx [[num(ln(1 - o.P / 100) / ln(1 - o.p2 / 100), 2)]]$ ⇒ $n = [[ceil(ln(1 - o.P / 100) / ln(1 - o.p2 / 100))]]$.
+
+      **Mit GeoGebra:** `Löse(1 - [[dot(1 - o.p2 / 100)]]^n = [[dot(o.P / 100)]], n)` und aufrunden.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Abrunden – dann wird die geforderte Wahrscheinlichkeit knapp verfehlt.
+  c1:
+    hints:
+      - |-
+        $P(X \leq 3)$ ist eine Summe von Einzelwahrscheinlichkeiten.
+      - |-
+        $P(X \leq 3) = P(X=0) + P(X=1) + P(X=2) + P(X=3)$.
+      - |-
+        Nach $P(X = 2)$ umformen.
+    solution: |-
+      **Rechnung:** $P(X = 2) = [[o.q03]] - [[o.q0]] - [[o.q1]] - [[o.q3]] \approx [[num(val(o.q03) - val(o.q0) - val(o.q1) - val(o.q3), 2)]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $P(X = 3)$ nicht abziehen.
+  d1:
+    hints:
+      - |-
+        Addieren Sie die Prozentwerte: [[o.pcs]].
+      - |-
+        Bei genau einer Nennung pro Person müssten sie höchstens 100 % ergeben.
+      - |-
+        Mehr als 100 % ⇒ manche Personen nannten mehrere Farben.
+    solution: |-
+      **Überlegung:** Die Anteile [[o.pcs]] ergeben zusammen mehr als 100 %. Das ist nur möglich, wenn manche Personen mehrere Farben nannten.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Aus der Anzahl der Farben auf Mehrfachnennungen schließen.

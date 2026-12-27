@@ -1,0 +1,50 @@
+id: am-bhs-a-luftdruck-hoehenformel-halbwertshoehe-lineare-modelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        $p(0) = p_0 \cdot e^0 = p_0$.
+      - |-
+        Halber Druck: $e^{-\frac{h}{[[o.H]]}} = \frac{1}{2}$.
+      - |-
+        $h = [[o.H]] \cdot \ln(2)$.
+    solution: |-
+      **1. Deutung:** $p_0 = p(0)$ = Luftdruck auf Meeresniveau.
+
+      **2. Halbwertshöhe:** $-\frac{h}{[[o.H]]} = \ln\left(\frac{1}{2}\right)$ ⇒ $h = [[o.H]] \ln(2) \approx [[num(o.H * ln(2), 0)]]$ m.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $h = \frac{[[o.H]]}{2}$ setzen (der Druck nimmt nicht linear ab).
+  b1:
+    hints:
+      - |-
+        Lineares Modell $f(h) = k h + d$.
+      - |-
+        $d = [[o.p0]]$ (Meeresniveau).
+      - |-
+        $k = -\frac{[[o.dp]]}{100}$ hPa pro m.
+    solution: |-
+      **Funktion:** $f(h) = [[o.p0]] - [[num(o.dp / 100, 2)]] \cdot h$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** [[o.dp]] als Abnahme pro Meter statt pro 100 m nehmen oder das Vorzeichen vergessen.
+  c1:
+    hints:
+      - |-
+        Steigung aus beiden Messpunkten: $k = \frac{[[o.p2]] - [[o.p1]]}{[[o.h2]] - [[o.h1]]}$.
+      - |-
+        Vom Punkt $([[o.h1]] \mid [[o.p1]])$ aus: $f(h) = [[o.p1]] + k (h - [[o.h1]])$.
+      - |-
+        $h = [[o.h]]$ einsetzen.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.p2 - o.p1]]}{[[o.h2 - o.h1]]} \approx [[num((o.p2 - o.p1) / (o.h2 - o.h1), 4)]]$ hPa/m.
+
+      **2. Wert:** $f([[o.h]]) = [[o.p1]] + k \cdot [[o.h - o.h1]] \approx [[num(o.p1 + (o.p2 - o.p1) / (o.h2 - o.h1) * (o.h - o.h1), 1)]]$ hPa.
+
+      **Mit GeoGebra:** `g = Gerade(([[o.h1]], [[o.p1]]), ([[o.h2]], [[o.p2]]))`, dann `Schneide(g, x = [[o.h]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Das Modell aus b1 verwenden statt aus den Messwerten.

@@ -1,0 +1,48 @@
+id: am-bhs-a-luftverschmutzung-prozent-ueberschreitung-lineares-modell-exponentiell
+subtasks:
+  a1:
+    hints:
+      - |-
+        Überschreitung um [[o.u]] % ⇒ Grenzwert plus [[o.u]] % davon.
+      - |-
+        Faktor $1 + \frac{[[o.u]]}{100} = [[num(1 + o.u / 100, 2)]]$.
+      - |-
+        $[[o.G]] \cdot [[num(1 + o.u / 100, 2)]]$.
+    solution: |-
+      **Rechnung:** $[[o.G]] \cdot [[num(1 + o.u / 100, 2)]] = [[num(o.G * (1 + o.u / 100), 1)]]$ μg/m³.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur den Zuschlag ($[[num(o.G * o.u / 100, 1)]]$) angeben.
+  b1:
+    hints:
+      - |-
+        $S(t) = k t + d$ mit $d = [[num(val(o.S0), 0)]]$.
+      - |-
+        $k = \frac{[[num(val(o.S1), 0)]] - [[num(val(o.S0), 0)]]}{[[o.y1 - o.y0]]}$.
+      - |-
+        $S([[o.Y - o.y0]])$ berechnen – kann eine Staubmenge negativ sein?
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.S1) - val(o.S0), 0)]]}{[[o.y1 - o.y0]]} = [[num((val(o.S1) - val(o.S0)) / (o.y1 - o.y0), 1)]]$ t pro Jahr.
+
+      **2. Wert:** $S([[o.Y - o.y0]]) = [[num(val(o.S0), 0)]] + [[num((val(o.S1) - val(o.S0)) / (o.y1 - o.y0), 1)]] \cdot [[o.Y - o.y0]] \approx [[num(val(o.S0) + (val(o.S1) - val(o.S0)) / (o.y1 - o.y0) * (o.Y - o.y0), 0)]]$ t.
+
+      **3. Beurteilung:** Ein negativer Wert ist nicht sinnvoll – das lineare Modell darf nicht beliebig weit fortgesetzt werden.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den negativen Wert als „sinnvoll“ ansehen.
+  c1:
+    hints:
+      - |-
+        $[[o.a]]$ ist der jährliche Wachstumsfaktor.
+      - |-
+        Ist $[[o.a]] > 1$ oder $< 1$?
+      - |-
+        Prozentuelle Änderung $= ([[o.a]] - 1) \cdot 100 \%$.
+    solution: |-
+      **Deutung:** Faktor $[[o.a]]$ pro Jahr ⇒ der Ausstoß ändert sich jährlich um $([[o.a]] - 1) \cdot 100 \% = [[num((val(o.a) - 1) * 100, 1)]] \%$; $[[o.c0]]$ t ist der Anfangswert.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $[[num(val(o.a) * 100, 1)]] \%$ als Zunahme angeben oder die Änderung als linear deuten.
