@@ -1,0 +1,40 @@
+id: am-bhs-a-fluessigkeitsbehaelter-zylinder-durchmesser-restflaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        1 L = 1 dm³ – rechnen Sie alles in dm.
+      - |-
+        Füllhöhe: $[[o.h]] - [[num(o.c / 10, 1)]] = [[num(o.h - o.c / 10, 1)]]$ dm.
+      - |-
+        $V = r^2 \pi h_F$ ⇒ $r = \sqrt{\frac{V}{\pi h_F}}$, $d = 2r$.
+    solution: |-
+      **1. Füllhöhe:** $h_F = [[o.h]] - [[num(o.c / 10, 1)]] = [[num(o.h - o.c / 10, 1)]]$ dm.
+
+      **2. Radius:** $r = \sqrt{\frac{[[num(val(o.V), 0)]]}{\pi \cdot [[num(o.h - o.c / 10, 1)]]}} \approx [[num(sqrt(val(o.V) / (pi * (o.h - o.c / 10))), 3)]]$ dm.
+
+      **3. Durchmesser:** $d = 2r \approx [[num(2 * sqrt(val(o.V) / (pi * (o.h - o.c / 10))), 2)]]$ dm.
+
+      **Mit GeoGebra:** `Löse((d/2)^2 π [[dot(o.h - o.c / 10)]] = [[dot(val(o.V))]], d)` – positive Lösung.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit der vollen Höhe [[o.h]] dm rechnen oder den Radius als Durchmesser angeben.
+  b1:
+    hints:
+      - |-
+        [[o.n]] Gefäße nebeneinander füllen die Seite $a$ genau aus.
+      - |-
+        Durchmesser $\frac{a}{[[o.n]]}$, Radius $\frac{a}{[[2 * o.n]]}$.
+      - |-
+        Freie Fläche = Quadrat − $[[o.n * o.n]]$ Kreisflächen.
+    solution: |-
+      **1. Radius:** $r = \frac{a}{[[2 * o.n]]}$.
+
+      **2. Kreisflächen:** $[[o.n * o.n]] \cdot \left(\frac{a}{[[2 * o.n]]}\right)^2 \pi = \frac{a^2 \pi}{4}$.
+
+      **3. Freie Fläche:** $A = a^2 - \frac{a^2 \pi}{4} = a^2 \left(1 - \frac{\pi}{4}\right)$ – unabhängig von der Anzahl der Gefäße.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Den Durchmesser $\frac{a}{[[o.n]]}$ als Radius verwenden.

@@ -1,0 +1,62 @@
+id: am-bhs-a-fluggepaeck-mittelwert-standardabweichung-median-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittelwert = Summe aller Gepäckstücke : Anzahl der Fluggäste.
+      - |-
+        Gepäckstücke: $0 \cdot H_0 + 1 \cdot H_1 + 2 \cdot H_2$.
+      - |-
+        Fluggäste: $H_0 + H_1 + H_2$.
+    solution: |-
+      **Gewichtetes Mittel:** $\bar x = \frac{0 \cdot H_0 + 1 \cdot H_1 + 2 \cdot H_2}{H_0 + H_1 + H_2}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Durch 3 (Anzahl der möglichen Werte) statt durch die Anzahl der Fluggäste dividieren.
+  a2:
+    hints:
+      - |-
+        Standardabweichung = Wurzel aus der mittleren quadratischen Abweichung.
+      - |-
+        Die Werte sind 0, 1 und 2 – jede Abweichung $(x_i - \bar x)^2$ kommt $H_i$-mal vor.
+      - |-
+        Durch die Anzahl der Fluggäste $H_0 + H_1 + H_2$ dividieren.
+    solution: |-
+      **Formel:** $s = \sqrt{\frac{\sum (x_i - \bar x)^2 \cdot H_i}{\sum H_i}}$ mit $x_i \in \{0, 1, 2\}$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Häufigkeiten statt Werte einsetzen oder die Gewichtung weglassen.
+  a3:
+    hints:
+      - |-
+        Bei [[o.n]] Werten ist der Median der [[o.n % 2 == 1 ? (o.n + 1) / 2 : o.n / 2]].[[o.n % 2 == 1 ? '' : ' und ' + txt(o.n / 2 + 1) + '.']] Wert der geordneten Liste.
+      - |-
+        Die [[o.h0]] Nullen stehen vorne – danach kommen die Einser, dann die Zweier.
+      - |-
+        Prüfen Sie für jede Aufteilung: Ergibt die Summe [[o.n]], und steht in der Mitte der Wert [[o.md]]?
+    solution: |-
+      **Vorgehen:** Geordnete Liste: [[o.h0]]-mal 0, dann die Einser, dann die Zweier. Die Aufteilung muss insgesamt [[o.n]] Fluggäste ergeben, und der mittlere Wert muss [[o.md]] sein.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** Den Median mit dem Mittelwert verwechseln oder die Gesamtanzahl nicht prüfen.
+  b1:
+    hints:
+      - |-
+        $X \sim N([[o.mu]]; [[o.sg]])$, gesucht $P(X \geq [[o.x]])$.
+      - |-
+        $z = \frac{[[o.x]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P(X \geq [[o.x]]) = 1 - \Phi(z)$.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.x]] - [[o.mu]]}{[[o.sg]]} \approx [[num((o.x - o.mu) / val(o.sg), 3)]]$.
+
+      **2. Wahrscheinlichkeit:** $1 - \Phi(z)$.
+
+      **Mit GeoGebra:** `1 - Normal([[o.mu]], [[dot(val(o.sg))]], [[o.x]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\Phi(z)$ statt $1 - \Phi(z)$ angeben.

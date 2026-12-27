@@ -1,0 +1,40 @@
+id: am-bhs-a-fliegen-baumdiagramm-fensterplatz-mindestens-einer
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm: 1. Stufe Klasse, 2. Stufe Fensterplatz ja/nein.
+      - |-
+        Business Class: $1 - [[num(o.pE / 100, 2)]] = [[num(1 - o.pE / 100, 2)]]$.
+      - |-
+        $P(F) = [[num(o.pE / 100, 2)]] \cdot [[num(o.fE / 100, 2)]] + [[num(1 - o.pE / 100, 2)]] \cdot [[num(o.fB / 100, 2)]]$.
+    solution: |-
+      **1. Pfad Economy:** $[[num(o.pE / 100, 2)]] \cdot [[num(o.fE / 100, 2)]] = [[num(o.pE * o.fE / 10000, 4)]]$.
+
+      **2. Pfad Business:** $[[num(1 - o.pE / 100, 2)]] \cdot [[num(o.fB / 100, 2)]] = [[num((100 - o.pE) * o.fB / 10000, 4)]]$.
+
+      **3. Summe (totale Wahrscheinlichkeit):** $P(F) = [[num((o.pE * o.fE + (100 - o.pE) * o.fB) / 10000, 4)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die beiden Fensterplatz-Anteile einfach mitteln, ohne nach der Klassengröße zu gewichten.
+  b1:
+    hints:
+      - |-
+        Einzelwahrscheinlichkeiten: vegetarisch $p$, nicht vegetarisch $1 - p$.
+      - |-
+        „keiner“: $(1-p)^n$; „alle“: $p^n$.
+      - |-
+        „mindestens einer“ = Gegenereignis von „keiner“; „nicht alle“ = Gegenereignis von „alle“.
+    solution: |-
+      **Übersicht:**
+      - keiner wählt vegetarisch: $(1-p)^n$
+      - alle wählen vegetarisch: $p^n$
+      - mindestens einer: $1 - (1-p)^n$
+      - nicht alle: $1 - p^n$
+
+      **Hier:** Ereignis „[[o.ev]]“, Wahrscheinlichkeit $[[num(o.P / 100, 2)]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** „nicht alle“ mit „keiner“ verwechseln oder $1 - p \cdot n$ ansetzen (nicht unabhängig multipliziert).
