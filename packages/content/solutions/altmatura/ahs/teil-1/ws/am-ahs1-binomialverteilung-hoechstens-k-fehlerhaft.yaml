@@ -1,0 +1,21 @@
+id: am-ahs1-binomialverteilung-hoechstens-k-fehlerhaft
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X$ = Anzahl der fehlerhaften Stück ist binomialverteilt mit $n = [[o.n]]$ und $p = [[o.pp]]$.
+      - |-
+        „Höchstens $k$“ bedeutet $P(X \le k) = P(X = 0) + \ldots + P(X = k)$; „mindestens $k$“ rechnet man über das Gegenereignis: $1 - P(X \le k - 1)$.
+      - |-
+        $P(X = i) = \binom{[[o.n]]}{i} \cdot [[o.pp]]^i \cdot (1 - [[o.pp]])^{[[o.n]] - i}$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]]; [[o.pp]])$.
+
+      **2. Gesuchtes Ereignis:** [[o.what]] fehlerhafte Stück. Bei „höchstens“ die Einzelwahrscheinlichkeiten von $0$ bis $k$ addieren, bei „mindestens“ das Gegenereignis verwenden.
+
+      **3. Einzelwahrscheinlichkeiten:**
+      $$P(X = i) = \binom{[[o.n]]}{i} \cdot [[o.pp]]^i \cdot \left(1 - [[o.pp]]\right)^{[[o.n]] - i}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur $P(X = k)$ statt der Summe berechnen; bei „mindestens“ das Gegenereignis falsch bilden ($1 - P(X \le k)$ statt $1 - P(X \le k - 1)$); den Prozentwert nicht in $[[o.pp]]$ umrechnen.

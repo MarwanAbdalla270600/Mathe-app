@@ -1,0 +1,25 @@
+id: am-ahs1-auswahl-ohne-zuruecklegen-wahrscheinlichkeitsterme
+subtasks:
+  a1:
+    hints:
+      - |-
+        Es wird ohne Zurücklegen ausgewählt: Nach jeder Auswahl gibt es eine Person weniger (Nenner $25$, $24$, $23$).
+      - |-
+        Ein Pfad im Baumdiagramm: Produkt der Einzelwahrscheinlichkeiten. „Genau zwei“ aus drei Auswahlen hat $3$ mögliche Reihenfolgen.
+      - |-
+        Ohne Information über die vorherigen Auswahlen ist jede Position gleich wahrscheinlich eine Schülerin: $\frac{[[o.g]]}{[[o.g + o.b]]}$.
+    solution: |-
+      **1. Einzelne Positionen:** Die Wahrscheinlichkeit, dass die erste (oder – ohne weitere Information – die zweite oder dritte) Person eine Schülerin ist, beträgt $\frac{[[o.g]]}{[[o.g + o.b]]}$; für einen Schüler $\frac{[[o.b]]}{[[o.g + o.b]]}$.
+
+      **2. Pfadwahrscheinlichkeiten:** z. B. drei Schüler: $\frac{[[o.b]]}{[[o.g + o.b]]} \cdot \frac{[[o.b - 1]]}{[[o.g + o.b - 1]]} \cdot \frac{[[o.b - 2]]}{[[o.g + o.b - 2]]}$.
+
+      **3. „Genau zwei Schülerinnen“:** Ein Pfad hat die Wahrscheinlichkeit $\frac{[[o.g]]}{[[o.g + o.b]]} \cdot \frac{[[o.g - 1]]}{[[o.g + o.b - 1]]} \cdot \frac{[[o.b]]}{[[o.g + o.b - 2]]}$; es gibt $3$ solche Pfade, daher der Faktor $3$.
+
+      **4. „Mindestens eine“:** Gegenereignis „keine“ – also $1 - P(\text{nur Schüler})$, nicht $1 - P(\text{nur Schülerinnen})$.
+
+      **Ergebnis:** Zutreffend sind
+
+      - [[o.a1R1]]
+      - [[o.a1R2]]
+
+      **Typische Fehler:** Den Faktor $3$ für die Reihenfolgen vergessen; mit Zurücklegen rechnen; das falsche Gegenereignis verwenden.

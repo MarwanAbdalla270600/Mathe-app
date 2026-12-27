@@ -1,0 +1,23 @@
+id: am-ahs1-aufdecken-bis-erste-dame-erwartungswert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Welche Werte kann $X$ annehmen? Zeichnen Sie ein Baumdiagramm (ohne Zurücklegen), das endet, sobald die erste Dame aufgedeckt ist.
+      - |-
+        Berechnen Sie für jeden möglichen Wert $k$ die Wahrscheinlichkeit $P(X = k)$ als Produkt entlang des Pfades „$k - 1$ Könige, dann eine Dame“.
+      - |-
+        $E(X) = \sum k \cdot P(X = k)$. Kontrolle: Die Wahrscheinlichkeiten müssen zusammen $1$ ergeben.
+    solution: |-
+      **1. Werte von $X$:** $X$ kann von $1$ (Dame sofort) bis „Anzahl der Könige $+ 1$“ gehen.
+
+      **2. Wahrscheinlichkeiten (Baumdiagramm ohne Zurücklegen):** Zum Beispiel $P(X = 2) = P(\text{König}) \cdot P(\text{Dame} \mid \text{König})$. Insgesamt ergibt sich:
+
+      [[o.dist]]
+
+      **3. Erwartungswert:**
+      $$E(X) = \sum k \cdot P(X = k)$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit Zurücklegen rechnen; den Wert $X = 1$ vergessen; die Wahrscheinlichkeiten nicht gewichten, sondern nur die Werte mitteln.
