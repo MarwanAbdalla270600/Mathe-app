@@ -1,0 +1,22 @@
+id: srdp-bhs-a-feinstaub-differenzenquotient-uhrzeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Differenzenquotient ist eine mittlere Änderungsrate – Einheit µg/m³ pro Stunde, bezogen auf ein Zeitintervall.
+      - |-
+        $t = 0$ ist 5:00 Uhr, $t = [[o.t2]]$ ist $[[5 + o.t2]]$:00 Uhr. Für (2): $f'(t) = -2 \cdot [[o.a]] \cdot t + [[o.b]] = [[o.rate]]$ lösen.
+      - |-
+        $t = \frac{[[o.b]] - ([[o.rate]])}{2 \cdot [[o.a]]} \approx [[num((val(o.b) - o.rate) / (2 * val(o.a)), 3)]]$ h; zu 5:00 Uhr addieren (Nachkommaanteil mal $60$ ergibt Minuten).
+    solution: |-
+      **1. Deutung:** $\frac{f([[o.t2]]) - f(0)}{[[o.t2]] - 0} = [[o.dq]]$ bedeutet: Zwischen 5:00 Uhr und $[[5 + o.t2]]$:00 Uhr nimmt die Belastung im Mittel um $[[o.dq]]$ µg/m³ pro Stunde zu.
+
+      **2. Ableitung:** $f'(t) = -2 \cdot [[o.a]] \cdot t + [[o.b]]$.
+
+      **3. Gleichung:** $-[[num(2 * val(o.a), 2)]] \cdot t + [[o.b]] = [[o.rate]]$ ⇒ $t = \frac{[[num(val(o.b) - o.rate, 2)]]}{[[num(2 * val(o.a), 2)]]} \approx [[num((val(o.b) - o.rate) / (2 * val(o.a)), 3)]]$ h $\approx [[num(60 * (val(o.b) - o.rate) / (2 * val(o.a)), 0)]]$ min nach 5:00 Uhr.
+
+      **Mit GeoGebra:** `f(t) = -[[dot(val(o.a))]] t^2 + [[dot(val(o.b))]] t + [[o.c]]` und `Löse(f'(t) = [[o.rate]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Differenzenquotienten als Funktionswert oder als Prozentsatz deuten; $t$ als Uhrzeit ablesen, ohne 5:00 Uhr zu addieren; $f(t) = [[o.rate]]$ statt $f'(t) = [[o.rate]]$ lösen.

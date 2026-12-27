@@ -1,0 +1,20 @@
+id: srdp-bhs-a-flaechenverbauung-reduktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Lineares Modell: $f(t) = [[o.a]] + k \cdot t$. Bestimmen Sie $k$ aus den beiden Jahreswerten.
+      - |-
+        Zwischen 2013 und $[[o.yr]]$ liegen $[[o.n]]$ Jahre: $k = \frac{[[o.b]] - [[o.a]]}{[[o.n]]}$.
+      - |-
+        Dann $f(t) = [[o.Z]]$ nach $t$ lösen.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.b]] - [[o.a]]}{[[o.n]]} \approx [[num((val(o.b) - o.a) / o.n, 3)]]$ Hektar pro Jahr ⇒ $f(t) = [[o.a]] - [[num((o.a - val(o.b)) / o.n, 3)]] \cdot t$.
+
+      **2. Zielwert:** $[[o.a]] - [[num((o.a - val(o.b)) / o.n, 3)]] \cdot t = [[o.Z]]$ ⇒ $t = \frac{[[o.a]] - [[o.Z]]}{[[num((o.a - val(o.b)) / o.n, 3)]]} \approx [[num((o.a - val(o.Z)) * o.n / (o.a - val(o.b)), 1)]]$ Jahre (ab 2013).
+
+      **Mit GeoGebra:** `f = Gerade((0, [[o.a]]), ([[o.n]], [[dot(val(o.b))]]))` und `Schneide(f, y = [[dot(val(o.Z))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Gesamtabnahme $[[num(o.a - val(o.b), 1)]]$ als Steigung pro Jahr nehmen; den Startwert $[[o.b]]$ statt $[[o.a]]$ verwenden.

@@ -1,0 +1,21 @@
+id: srdp-bhs-a-feinstaub-stueckweise-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Linearer Teil: Gerade durch $(0 \mid [[o.E0]])$ und $([[o.tA]] \mid [[o.EA]])$. Quadratischer Teil: drei Bedingungen für $a$, $b$, $c$.
+      - |-
+        Steigung $k = \frac{[[o.EA]] - [[o.E0]]}{[[o.tA]]}$. Für die Parabel: $A$ und $S$ liegen auf dem Graphen, und im Scheitel gilt $E'([[o.tS]]) = 0$.
+      - |-
+        $E'(t) = 2a \cdot t + b$; die Scheitelbedingung lautet also $2a \cdot [[o.tS]] + b = 0$.
+    solution: |-
+      **1. Linearer Teil:** $k = \frac{[[o.EA]] - [[o.E0]]}{[[o.tA]] - 0} = [[num((o.EA - o.E0) / o.tA, 2)]]$ ⇒ $E(t) = [[o.E0]] + [[num((o.EA - o.E0) / o.tA, 2)]] \cdot t$.
+
+      **2. Bedingungen für die Parabel:**
+      - $A$ liegt auf dem Graphen: $a \cdot [[o.tA ^ 2]] + b \cdot [[o.tA]] + c = [[o.EA]]$
+      - $S$ liegt auf dem Graphen: $a \cdot [[o.tS ^ 2]] + b \cdot [[o.tS]] + c = [[o.ES]]$
+      - Scheitel: $E'([[o.tS]]) = 2a \cdot [[o.tS]] + b = 0$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Scheitelbedingung an der Stelle $[[o.tA]]$ statt $[[o.tS]]$ ansetzen; beim linearen Teil die Steigung mit dem Startwert vertauschen.

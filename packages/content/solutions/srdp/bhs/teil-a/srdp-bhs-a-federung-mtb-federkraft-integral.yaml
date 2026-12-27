@@ -1,0 +1,22 @@
+id: srdp-bhs-a-federung-mtb-federkraft-integral
+subtasks:
+  a:
+    hints:
+      - |-
+        Die mittlere Änderungsrate ist ein Differenzenquotient von $F$; das Integral von $f = F'$ hängt über den Hauptsatz mit $F$ zusammen.
+      - |-
+        (1) $\frac{F([[o.x2]]) - F([[o.x1]])}{[[o.x2]] - [[o.x1]]}$. (2) $\int_{[[o.u1]]}^{[[o.u2]]} f(x)\,\mathrm{d}x = F([[o.u2]]) - F([[o.u1]])$.
+      - |-
+        Setzen Sie in $F$ ein: z. B. $F([[o.x1]]) = [[o.al]] \cdot [[o.x1 - o.m]]^3 + [[o.q]] \cdot [[o.x1 - o.m]] + [[o.F0]]$.
+    solution: |-
+      **1. Funktionswerte:** $F([[o.x1]]) \approx [[num(val(o.al) * (o.x1 - o.m) ^ 3 + o.q * (o.x1 - o.m) + o.F0, 2)]]$ N, $F([[o.x2]]) \approx [[num(val(o.al) * (o.x2 - o.m) ^ 3 + o.q * (o.x2 - o.m) + o.F0, 2)]]$ N.
+
+      **2. Mittlere Änderungsrate:** $\frac{F([[o.x2]]) - F([[o.x1]])}{[[o.x2 - o.x1]]} \approx [[num((val(o.al) * ((o.x2 - o.m) ^ 3 - (o.x1 - o.m) ^ 3) + o.q * (o.x2 - o.x1)) / (o.x2 - o.x1), 2)]]$ N/mm.
+
+      **3. Integral (Hauptsatz):** $\int_{[[o.u1]]}^{[[o.u2]]} f(x)\,\mathrm{d}x = F([[o.u2]]) - F([[o.u1]]) \approx [[num(val(o.al) * ((o.u2 - o.m) ^ 3 - (o.u1 - o.m) ^ 3) + o.q * (o.u2 - o.u1), 1)]]$ N – die Zunahme der Federkraft zwischen $[[o.u1]]$ mm und $[[o.u2]]$ mm Stauchung.
+
+      **Mit GeoGebra:** `F(x) = [[dot(val(o.al))]] (x - [[o.m]])^3 + [[o.q]] (x - [[o.m]]) + [[o.F0]]`, `(F([[o.x2]]) - F([[o.x1]])) / [[o.x2 - o.x1]]` und `Integral(F', [[o.u1]], [[o.u2]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Differenz $F([[o.x2]]) - F([[o.x1]])$ ohne Division angeben; beim Integral $f([[o.u2]]) - f([[o.u1]])$ statt $F([[o.u2]]) - F([[o.u1]])$ rechnen.
