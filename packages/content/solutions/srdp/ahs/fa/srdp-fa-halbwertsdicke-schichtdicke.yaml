@@ -1,0 +1,22 @@
+id: srdp-fa-halbwertsdicke-schichtdicke
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie oft muss man die Intensität halbieren, um von $100\,\%$ auf $[[o.pct]]\,\%$ zu kommen?
+      - |-
+        $100\,\% \to 50\,\% \to 25\,\% \to 12{,}5\,\% \to 6{,}25\,\% \ldots$ – jede Halbwertsdicke ist ein Schritt.
+      - |-
+        $[[o.pct]]\,\% = \left(\frac{1}{2}\right)^{[[o.k]]} \cdot 100\,\%$, also werden [[o.k]] Halbwertsdicken benötigt.
+    solution: |-
+      **1. Anzahl der Halbierungen:**
+
+      $$\left(\frac{1}{2}\right)^{[[o.k]]} = [[num(0.5^o.k, 5)]] = [[o.pct]]\,\%$$
+
+      **2. Dicke:** Jede Halbwertsdicke ist $[[o.hd]]$ cm dick:
+
+      $$d = [[o.k]] \cdot [[o.hd]] \text{ cm} = [[o.d]] \text{ cm}$$
+
+      **Ergebnis:** [[o.A]]
+
+      Typische Fehler: linear rechnen (Prozentsatz proportional zur Dicke) oder mit der Anzahl der Halbierungen dividieren statt multiplizieren.

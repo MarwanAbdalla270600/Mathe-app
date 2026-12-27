@@ -1,0 +1,22 @@
+id: srdp-fa-halbwertszeit-aequivalenter-ausdruck
+subtasks:
+  a:
+    hints:
+      - |-
+        Was passiert mit der Masse während einer Halbwertszeit – egal, wann man zu messen beginnt?
+      - |-
+        In jeder Halbwertszeit halbiert sich die **gerade vorhandene** Masse. Vom Zeitpunkt $[[sym.t]]$ aus vergehen hier [[k]] Halbwertszeit(en).
+      - |-
+        Nach [[k]] Halbierungen ist die Masse mit $\left(\frac{1}{2}\right)^{[[k]]} = \frac{1}{[[2^k]]}$ multipliziert.
+    solution: |-
+      **1. Eigenschaft der Halbwertszeit:** Für jedes $t$ gilt $N(t + [[sym.tau]]) = \frac{1}{2} \cdot N(t)$, denn
+
+      $$N(t + [[sym.tau]]) = N_0 \cdot e^{-k(t + [[sym.tau]])} = N_0 \cdot e^{-kt} \cdot e^{-k[[sym.tau]]} = N(t) \cdot \frac{1}{2}$$
+
+      **2. Mehrere Halbwertszeiten:** Bei [[k]] Halbwertszeiten wird [[k]]-mal halbiert:
+
+      $$N([[sym.t]] + [[k == 1 ? '' : k + ' \cdot ']][[sym.tau]]) = \left(\frac{1}{2}\right)^{[[k]]} \cdot N([[sym.t]]) = \frac{1}{[[2^k]]} \cdot N([[sym.t]])$$
+
+      **Ergebnis:** $\frac{1}{[[2^k]]} \cdot N([[sym.t]])$
+
+      Typische Fehler: auf $N_0$ statt auf $N([[sym.t]])$ beziehen, oder linear rechnen ($\frac{1}{2k}$ statt $\frac{1}{2^k}$).

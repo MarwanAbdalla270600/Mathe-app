@@ -1,0 +1,20 @@
+id: srdp-fa-halbwertszeit-prozent-ausgangsmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Wie viele Halbwertszeiten sind $[[k * T]]$ Jahre?
+      - |-
+        $\frac{[[k * T]]}{[[T]]} = [[k]]$ Halbwertszeiten. Nach jeder halbiert sich die vorhandene Menge.
+      - |-
+        $100 \cdot \left(\frac{1}{2}\right)^{[[k]]}$
+    solution: |-
+      **1. Anzahl der Halbwertszeiten:** $\frac{[[k * T]]}{[[T]]} = [[k]]$.
+
+      **2. Restanteil:**
+
+      $$f([[k * T]]) = 100 \cdot \left(\frac{1}{2}\right)^{[[k]]} = \frac{100}{[[2^k]]} = [[num(100 / 2^k, 2)]]$$
+
+      **Ergebnis:** $f([[k * T]]) = [[num(100 / 2^k, 2)]]$
+
+      Typische Fehler: den **zerfallenen** Anteil angeben ($[[num(100 - 100 / 2^k, 2)]]\,\%$), linear rechnen ($\frac{100}{2 \cdot [[k]]}$) oder $50\,\%$ (gilt nur nach einer Halbwertszeit).
