@@ -1,0 +1,23 @@
+id: srdp-bhs-a-gitarrenkoerper-quadratische-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Tiefpunkt hat der Graph eine waagrechte Tangente: $f'(x_T) = 0$.
+      - |-
+        $f'(x) = 2a \cdot x + b$ ⇒ $2a \cdot [[o.xt]] + b = 0$. Außerdem $c = [[o.y0]]$ und $f([[o.xt]]) = [[o.yt]]$.
+      - |-
+        Aus der Tangentenbedingung $b = -[[num(2 * val(o.xt), 2)]] a$; in $f([[o.xt]]) = [[o.yt]]$ einsetzen.
+    solution: |-
+      **1. Bedingungen:**
+      - $f(0) = c = [[o.y0]]$
+      - $f'([[o.xt]]) = 0$: $[[num(2 * val(o.xt), 2)]] \cdot a + b = 0$
+      - $f([[o.xt]]) = [[o.yt]]$: $[[num(val(o.xt) ^ 2, 2)]] \cdot a + [[o.xt]] \cdot b + c = [[o.yt]]$
+
+      **2. Einsetzen:** $b = -[[num(2 * val(o.xt), 2)]] a$ ⇒ $[[num(val(o.xt) ^ 2, 2)]] a - [[num(2 * val(o.xt) ^ 2, 2)]] a + [[o.y0]] = [[o.yt]]$ ⇒ $a = \frac{[[o.y0]] - [[o.yt]]}{[[num(val(o.xt) ^ 2, 2)]]} \approx [[num((val(o.y0) - val(o.yt)) / val(o.xt) ^ 2, 4)]]$.
+
+      **Mit GeoGebra:** `Löse({c = [[dot(val(o.y0))]], [[dot(2 * val(o.xt))]] a + b = 0, [[dot(val(o.xt) ^ 2)]] a + [[dot(val(o.xt))]] b + c = [[dot(val(o.yt))]]}, {a, b, c})`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Tangentenbedingung mit dem Funktionswert gleichsetzen ($= [[o.yt]]$ statt $= 0$); $f$ statt $f'$ verwenden; Vorzeichen von $a$ (Tiefpunkt ⇒ $a > 0$).

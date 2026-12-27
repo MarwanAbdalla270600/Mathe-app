@@ -1,0 +1,22 @@
+id: srdp-bhs-a-glimmlampe-leuchtdauer-sinus
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Intervall $[0;\ 0{,}01]$ durchläuft die Spannung eine positive Halbwelle (von $0$ bis zum Maximum und zurück).
+      - |-
+        Einschalten auf dem steigenden Ast: $u(t_1) = [[o.on]]$. Ausschalten auf dem fallenden Ast: $u(t_2) = [[o.off]]$ mit $t_2 > 0{,}005$.
+      - |-
+        $100\pi t_1 = \arcsin\left(\frac{[[o.on]]}{[[o.U]]}\right)$ und $100\pi t_2 = \pi - \arcsin\left(\frac{[[o.off]]}{[[o.U]]}\right)$ (Bogenmaß).
+    solution: |-
+      **1. Einschalten:** $t_1 = \frac{\arcsin\left(\frac{[[o.on]]}{[[o.U]]}\right)}{100\pi} \approx [[num(asind(o.on / o.U) / 18000, 6)]]$ s.
+
+      **2. Ausschalten:** $t_2 = \frac{\pi - \arcsin\left(\frac{[[o.off]]}{[[o.U]]}\right)}{100\pi} \approx [[num((180 - asind(o.off / o.U)) / 18000, 6)]]$ s.
+
+      **3. Anteil:** $\frac{t_2 - t_1}{0{,}01} \approx [[num(100 * (180 - asind(o.off / o.U) - asind(o.on / o.U)) / 180, 1)]]\,\%$.
+
+      **Mit GeoGebra:** `u(t) = [[o.U]] sin(100π t)`, `Schneide(u, y = [[o.on]], 0, 0.005)` und `Schneide(u, y = [[o.off]], 0.005, 0.01)`, dann die Differenz durch $0{,}01$ dividieren.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Beide Zeitpunkte auf dem steigenden Ast suchen; den Taschenrechner im Gradmaß lassen, obwohl $100\pi t$ im Bogenmaß steht.

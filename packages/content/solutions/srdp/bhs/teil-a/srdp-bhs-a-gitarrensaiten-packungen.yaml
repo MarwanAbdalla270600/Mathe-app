@@ -1,0 +1,20 @@
+id: srdp-bhs-a-gitarrensaiten-packungen
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Angaben – Anzahl der Packungen und Gesamtpreis – ergeben zwei Gleichungen.
+      - |-
+        $x + y = [[o.N]]$ und $[[o.pe]] \cdot x + [[o.ph]] \cdot y = [[o.E]]$.
+      - |-
+        $y = [[o.N]] - x$ einsetzen: $([[o.pe]] - [[o.ph]]) \cdot x = [[o.E]] - [[o.ph]] \cdot [[o.N]]$.
+    solution: |-
+      **1. Gleichungssystem:** $x + y = [[o.N]]$, $[[o.pe]] x + [[o.ph]] y = [[o.E]]$.
+
+      **2. Einsetzen:** $[[num(val(o.pe) - val(o.ph), 2)]] \cdot x = [[num(val(o.E) - val(o.ph) * o.N, 2)]]$ ⇒ $x = [[num((val(o.E) - val(o.ph) * o.N) / (val(o.pe) - val(o.ph)), 0)]]$, $y = [[num(o.N - (val(o.E) - val(o.ph) * o.N) / (val(o.pe) - val(o.ph)), 0)]]$.
+
+      **Mit GeoGebra:** `Löse({x + y = [[o.N]], [[dot(val(o.pe))]] x + [[dot(val(o.ph))]] y = [[dot(val(o.E))]]}, {x, y})`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Preise den falschen Variablen zuordnen; Anzahl und Gesamtpreis auf den rechten Seiten vertauschen.

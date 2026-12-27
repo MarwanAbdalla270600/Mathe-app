@@ -1,0 +1,20 @@
+id: srdp-bhs-a-goldene-spirale-laenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Spirale besteht aus Viertelkreisbögen; jeder hat die Länge $\frac{1}{4} \cdot 2 r \pi = \frac{\pi}{2} r$.
+      - |-
+        Radien: $r_1 = b = [[o.b]]$, $r_2 = a - b = [[o.a - o.b]]$, jeder weitere Radius ist die Differenz der beiden vorherigen.
+      - |-
+        Länge $= \frac{\pi}{2} \cdot (r_1 + r_2 + \dots + r_{[[o.k]]})$.
+    solution: |-
+      **1. Radien:** $[[o.b]]$, $[[o.a - o.b]]$, $[[2 * o.b - o.a]]$[[o.k >= 4 ? ", " + (2 * o.a - 3 * o.b) : ""]][[o.k >= 5 ? ", " + (5 * o.b - 3 * o.a) : ""]][[o.k >= 6 ? ", " + (5 * o.a - 8 * o.b) : ""]] cm.
+
+      **2. Summe der Radien:** $[[o.k == 3 ? 2 * o.b : o.k == 4 ? 2 * o.a - o.b : o.k == 5 ? 4 * o.b - o.a : 4 * o.a - 4 * o.b]]$ cm.
+
+      **3. Länge:** $\frac{\pi}{2} \cdot [[o.k == 3 ? 2 * o.b : o.k == 4 ? 2 * o.a - o.b : o.k == 5 ? 4 * o.b - o.a : 4 * o.a - 4 * o.b]] \approx [[num(pi / 2 * (o.k == 3 ? 2 * o.b : o.k == 4 ? 2 * o.a - o.b : o.k == 5 ? 4 * o.b - o.a : 4 * o.a - 4 * o.b), 1)]]$ cm.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Ganze Kreisumfänge oder Halbkreise statt Viertelkreise nehmen; den Durchmesser statt des Radius verwenden.

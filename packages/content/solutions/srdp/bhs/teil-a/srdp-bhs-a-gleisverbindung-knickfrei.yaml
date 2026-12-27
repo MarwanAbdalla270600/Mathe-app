@@ -1,0 +1,24 @@
+id: srdp-bhs-a-gleisverbindung-knickfrei
+subtasks:
+  a:
+    hints:
+      - |-
+        „Knickfrei“ heißt: An jedem Anschlusspunkt stimmen Funktionswert und Steigung überein – das ergibt vier Bedingungen.
+      - |-
+        $g([[o.xa]]) = 0$, $g'([[o.xa]]) = 0$, $g([[o.xb]]) = [[o.yb]]$, $g'([[o.xb]]) = [[o.m]]$ mit $g'(x) = 3a x^2 + 2b x + c$.
+      - |-
+        Die Steigungsbedingung in $B$: $3a \cdot [[o.xb]]^2 + 2b \cdot [[o.xb]] + c = [[o.m]]$. Das System mit Technologie lösen.
+    solution: |-
+      **1. Bedingungen:**
+      - $g([[o.xa]]) = 0$ und $g'([[o.xa]]) = 0$ (Anschluss an die $x$-Achse)
+      - $g([[o.xb]]) = [[o.yb]]$ und $g'([[o.xb]]) = [[o.m]]$ (Anschluss an das zweite Gleis)
+
+      **2. Steigung in $B$:** $3a \cdot [[num(val(o.xb) ^ 2, 2)]] + 2b \cdot [[o.xb]] + c = [[o.m]]$, also $[[num(3 * val(o.xb) ^ 2, 2)]] a + [[num(2 * val(o.xb), 2)]] b + c = [[o.m]]$.
+
+      **3. Lösung:** Das lineare Gleichungssystem liefert $a \approx [[num((val(o.m) * (val(o.xb) - val(o.xa)) - 2 * val(o.yb)) / (val(o.xb) - val(o.xa)) ^ 3, 5)]]$.
+
+      **Mit GeoGebra:** `g(x) = a x^3 + b x^2 + c x + d` mit `Löse({g([[dot(val(o.xa))]]) = 0, g'([[dot(val(o.xa))]]) = 0, g([[dot(val(o.xb))]]) = [[dot(val(o.yb))]], g'([[dot(val(o.xb))]]) = [[dot(val(o.m))]]}, {a, b, c, d})` – bzw. die vier Gleichungen ausgeschrieben eingeben.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Funktionswert statt der Steigung einsetzen ($= [[o.yb]]$); $g$ statt $g'$ ansetzen (Terme mit $d$).
