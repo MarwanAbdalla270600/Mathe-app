@@ -1,0 +1,52 @@
+id: am-bhs-a-medikamentenabbau-tabelle-halbwertszeit-wiederverabreichung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Exponentiell: gleiche Zeitschritte, gleicher Faktor.
+      - |-
+        $\frac{N(2)}{N(0)} = \frac{[[o.n2]]}{[[o.n0]]} = a^2$.
+      - |-
+        $a = \sqrt{\frac{[[o.n2]]}{[[o.n0]]}}$, dann $N(3) = [[o.n0]] \cdot a^3$.
+    solution: |-
+      **1. Faktor:** $a^2 = \frac{[[o.n2]]}{[[o.n0]]} = [[num(val(o.n2) / o.n0, 4)]]$ ⇒ $a = [[num(sqrt(val(o.n2) / o.n0), 4)]]$.
+
+      **2. Funktion:** $N(t) = [[o.n0]] \cdot [[num(sqrt(val(o.n2) / o.n0), 4)]]^t$.
+
+      **3. Wert:** $N(3) \approx [[num(o.n0 * (val(o.n2) / o.n0)^1.5, 1)]]$ mg.
+
+      **Mit GeoGebra:** `TrendExp2({(0, [[o.n0]]), (2, [[dot(val(o.n2))]]), (4, [[dot(val(o.n4))]])})`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Faktor für 2 Stunden ($[[num(val(o.n2) / o.n0, 4)]]$) als Faktor pro Stunde verwenden oder linear interpolieren.
+  c1:
+    hints:
+      - |-
+        Nach einer Halbwertszeit ist die Hälfte vorhanden.
+      - |-
+        Nach $m$ Halbwertszeiten: $\left(\frac{1}{2}\right)^m$ der Ausgangsmenge.
+      - |-
+        Achten Sie auf „vorhanden“ vs. „abgebaut“.
+    solution: |-
+      **Regel:** Nach $m \cdot T_{1/2}$ ist noch $\left(\frac{1}{2}\right)^m = \frac{1}{2^m}$ der Ausgangsmenge vorhanden, abgebaut sind $1 - \frac{1}{2^m}$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\frac{1}{2m}$ statt $\frac{1}{2^m}$ rechnen oder „vorhanden“ und „abgebaut“ vertauschen.
+  d1:
+    hints:
+      - |-
+        $N(t) = [[num(o.p / 100, 2)]] \cdot [[o.N0]]$.
+      - |-
+        $e^{-[[o.k]] t} = [[num(o.p / 100, 2)]]$.
+      - |-
+        $t = \frac{\ln([[num(o.p / 100, 2)]])}{-[[o.k]]}$.
+    solution: |-
+      **Rechnung:** $t = \frac{\ln([[num(o.p / 100, 2)]])}{-[[o.k]]} \approx [[num(ln(o.p / 100) / -val(o.k), 2)]]$ h.
+
+      **Mit GeoGebra:** `Löse(exp(-[[dot(val(o.k))]] t) = [[dot(o.p / 100)]], t)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Mit $\frac{[[o.p]]}{100} \cdot [[o.N0]]$ als Exponent rechnen oder die Ausgangsmenge nicht kürzen.

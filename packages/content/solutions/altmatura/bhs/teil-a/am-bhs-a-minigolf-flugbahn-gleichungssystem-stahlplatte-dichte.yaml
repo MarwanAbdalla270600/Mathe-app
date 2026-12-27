@@ -1,0 +1,35 @@
+id: am-bhs-a-minigolf-flugbahn-gleichungssystem-stahlplatte-dichte
+subtasks:
+  a1:
+    hints:
+      - |-
+        Drei Bedingungen: Startpunkt, Startsteigung, Punkt $R$.
+      - |-
+        $f(0) = c = [[o.h]]$; $f'(0) = b$ = Rampensteigung $\frac{[[o.h]]}{[[o.l]]}$.
+      - |-
+        $f([[o.rx]]) = [[o.ry]]$: $[[o.rx]]^2 a + [[o.rx]] b + c = [[o.ry]]$.
+    solution: |-
+      **Bedingungen:**
+      - $f(0) = [[o.h]]$ ⇒ $c = [[o.h]]$
+      - $f'(0) = \frac{[[o.h]]}{[[o.l]]} = [[num(val(o.h) / val(o.l), 3)]]$ ⇒ $b = [[num(val(o.h) / val(o.l), 3)]]$ (wegen $f'(x) = 2ax + b$)
+      - $f([[o.rx]]) = [[o.ry]]$ ⇒ $[[num(val(o.rx)^2, 4)]] a + [[o.rx]] b + c = [[o.ry]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $f'(0) = 2a + b$ ansetzen oder $c = 0$ setzen.
+  d1:
+    hints:
+      - |-
+        Volumen in m³: mm in m umrechnen (1 mm = 0,001 m).
+      - |-
+        $V = [[num(o.dx / 1000, 3)]] \cdot [[num(o.dy / 1000, 3)]] \cdot [[num(o.dz / 1000, 3)]]$ m³.
+      - |-
+        $\varrho = \frac{m}{V}$.
+    solution: |-
+      **1. Volumen:** $V = [[num(o.dx / 1000, 3)]] \cdot [[num(o.dy / 1000, 3)]] \cdot [[num(o.dz / 1000, 3)]] = [[num(o.dx * o.dy * o.dz / 1000000000, 6)]]$ m³.
+
+      **2. Dichte:** $\varrho = \frac{[[num(val(o.m), 1)]]}{[[num(o.dx * o.dy * o.dz / 1000000000, 6)]]} \approx [[num(val(o.m) / (o.dx * o.dy * o.dz / 1000000000), 0)]]$ kg/m³.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** 1 mm³ = $10^{-6}$ m³ annehmen (richtig: $10^{-9}$ m³).

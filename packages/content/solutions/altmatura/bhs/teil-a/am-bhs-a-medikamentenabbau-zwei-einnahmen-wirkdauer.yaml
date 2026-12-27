@@ -1,0 +1,50 @@
+id: am-bhs-a-medikamentenabbau-zwei-einnahmen-wirkdauer
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bis zur zweiten Einnahme vergehen [[o.dt]] h $= \frac{[[o.dt]]}{[[o.T]]}$ Halbwertszeiten.
+      - |-
+        Rest der ersten Tablette: $[[o.D]] \cdot 0{,}5^{[[o.dt]] / [[o.T]]}$; dazu kommen [[o.D]] mg.
+      - |-
+        Diese Summe wird weitere $24 - [[o.dt]] = [[24 - o.dt]]$ h abgebaut.
+    solution: |-
+      **1. Rest um [[o.t2]] Uhr:** $[[o.D]] \cdot 0{,}5^{[[o.dt]] / [[o.T]]} \approx [[num(o.D * 0.5^(o.dt / o.T), 1)]]$ mg.
+
+      **2. Nach der zweiten Einnahme:** $[[num(o.D * 0.5^(o.dt / o.T), 1)]] + [[o.D]] \approx [[num(o.D * 0.5^(o.dt / o.T) + o.D, 1)]]$ mg.
+
+      **3. Nach 24 h:** $[[num(o.D * 0.5^(o.dt / o.T) + o.D, 1)]] \cdot 0{,}5^{[[24 - o.dt]] / [[o.T]]} \approx [[num((o.D * 0.5^(o.dt / o.T) + o.D) * 0.5^((24 - o.dt) / o.T), 1)]]$ mg.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die zweite Tablette ab 7 Uhr abbauen lassen oder die Mengen einfach addieren.
+  b1:
+    hints:
+      - |-
+        $N(t) = N_0 \cdot 0{,}5^{t / T}$.
+      - |-
+        Kann $0{,}5^x$ jemals 0 werden?
+      - |-
+        Exponentielle Abnahme halbiert immer nur.
+    solution: |-
+      **Begründung:** $0{,}5^{t/T} > 0$ für alle $t$ – die Menge nähert sich 0, erreicht 0 aber nie.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Glauben, nach einer bestimmten Anzahl von Halbwertszeiten sei alles abgebaut.
+  c1:
+    hints:
+      - |-
+        Anfangsmenge: $[[o.z]] \cdot [[o.D]] = [[o.z * o.D]]$ mg.
+      - |-
+        $[[o.z * o.D]] \cdot 0{,}5^{t / [[o.T]]} = [[o.M]]$.
+      - |-
+        $t = [[o.T]] \cdot \frac{\ln([[o.M]] / [[o.z * o.D]])}{\ln(0{,}5)}$.
+    solution: |-
+      **Rechnung:** $t = [[o.T]] \cdot \frac{\ln\left(\frac{[[o.M]]}{[[o.z * o.D]]}\right)}{\ln(0{,}5)} \approx [[num(o.T * ln(o.M / (o.z * o.D)) / ln(0.5), 2)]]$ h.
+
+      **Mit GeoGebra:** `Löse([[o.z * o.D]] * 0.5^(t / [[o.T]]) = [[o.M]], t)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Nur eine Tablette ([[o.D]] mg) als Anfangsmenge verwenden.

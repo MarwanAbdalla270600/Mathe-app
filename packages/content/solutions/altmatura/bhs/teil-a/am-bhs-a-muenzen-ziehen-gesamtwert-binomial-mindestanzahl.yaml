@@ -1,0 +1,48 @@
+id: am-bhs-a-muenzen-ziehen-gesamtwert-binomial-mindestanzahl
+subtasks:
+  a1:
+    hints:
+      - |-
+        € 3 entsteht nur als € 1 + € 2.
+      - |-
+        Zwei Pfade: [[o.s]] € 1 und [[o.m]] € 2 – oder umgekehrt.
+      - |-
+        $P = \frac{[[o.s1]]}{[[o.s1 + o.s2]]} \cdot \frac{[[o.m2]]}{[[o.m1 + o.m2]]} + \frac{[[o.s2]]}{[[o.s1 + o.s2]]} \cdot \frac{[[o.m1]]}{[[o.m1 + o.m2]]}$.
+    solution: |-
+      **Rechnung:** $P = \frac{[[o.s1]] \cdot [[o.m2]] + [[o.s2]] \cdot [[o.m1]]}{[[o.s1 + o.s2]] \cdot [[o.m1 + o.m2]]} = \frac{[[o.s1 * o.m2 + o.s2 * o.m1]]}{[[(o.s1 + o.s2) * (o.m1 + o.m2)]]} \approx [[num((o.s1 * o.m2 + o.s2 * o.m1) / ((o.s1 + o.s2) * (o.m1 + o.m2)), 4)]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur einen der beiden Pfade berücksichtigen.
+  b1:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; 0{,}5)$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.km]])$.
+      - |-
+        Mit Technologie berechnen.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; 0{,}5)$, gesucht $P(X \geq [[o.k]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], 0.5, [[o.km]], true)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k]])$ rechnen.
+  c1:
+    hints:
+      - |-
+        $0{,}5^n = 1 - [[o.P]]$.
+      - |-
+        $n = \frac{\ln(1 - [[o.P]])}{\ln(0{,}5)}$.
+      - |-
+        $n$ ist der Parameter der Binomialverteilung – was zählt er?
+    solution: |-
+      **1. Lösen:** $0{,}5^n = [[num(1 - val(o.P), 6)]]$ ⇒ $n = \frac{\ln([[num(1 - val(o.P), 6)]])}{\ln(0{,}5)} = [[num(ln(1 - val(o.P)) / ln(0.5), 2)]]$.
+
+      **2. Deutung:** $n$ ist die Anzahl der Münzwürfe.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $n$ als Anzahl der Würfe mit „Zahl“ deuten (das ist $X$).
