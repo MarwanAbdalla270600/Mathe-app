@@ -1,0 +1,30 @@
+id: srdp-ws-blutgruppe-terme-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Anzahl der Personen mit dem Merkmal ist binomialverteilt mit $n = [[n]]$ und $p$. „Keine“ heißt: alle $[[n]]$ haben das Merkmal nicht.
+      - |-
+        „Genau eine“: Eine Person hat das Merkmal ($p$), die anderen $[[n - 1]]$ nicht; es gibt $[[n]]$ mögliche Positionen. „Mindestens eine“ über das Gegenereignis „keine“.
+      - |-
+        „Höchstens eine“ = „keine“ oder „genau eine“ – die beiden Terme addieren.
+    solution: |-
+      **1. Keine Person:** Alle $[[n]]$ haben das Merkmal nicht:
+
+      $$P(X = 0) = (1 - p)^{[[n]]}$$
+
+      **2. Genau eine Person:** $p \cdot (1-p)^{[[n - 1]]}$ für eine bestimmte Reihenfolge, mal $[[n]]$ mögliche Positionen:
+
+      $$P(X = 1) = p \cdot (1 - p)^{[[n - 1]]} \cdot [[n]]$$
+
+      **3. Mindestens eine Person:** Gegenereignis von „keine“:
+
+      $$P(X \geq 1) = 1 - (1 - p)^{[[n]]}$$
+
+      **4. Höchstens eine Person:** „keine“ oder „genau eine“:
+
+      $$P(X \leq 1) = (1 - p)^{[[n]]} + p \cdot (1 - p)^{[[n - 1]]} \cdot [[n]]$$
+
+      **Ergebnis:** Jedes Ereignis erhält den oben angegebenen Term.
+
+      **Typische Fehler:** Bei „genau eine“ den Faktor $[[n]]$ vergessen; „mindestens eine“ mit $1 - p^{[[n]]}$ verwechseln.

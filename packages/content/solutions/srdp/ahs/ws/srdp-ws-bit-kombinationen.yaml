@@ -1,0 +1,20 @@
+id: srdp-ws-bit-kombinationen
+subtasks:
+  a:
+    hints:
+      - |-
+        Ist $\binom{[[n]]}{[[k]]}$ eine Wahrscheinlichkeit oder eine Anzahl? Berechnen Sie den Wert.
+      - |-
+        $\binom{n}{k}$ zählt, auf wie viele Arten man $k$ von $n$ Plätzen auswählen kann.
+      - |-
+        Wählen Sie die $[[k]]$ Stellen aus, an denen ein 1er steht – an allen anderen Stellen steht dann $0$.
+    solution: |-
+      **1. Anzahl, keine Wahrscheinlichkeit:** $\binom{[[n]]}{[[k]]} = [[binom(n, k)]] > 1$, daher kommt keine Wahrscheinlichkeit infrage.
+
+      **2. Deutung:** Ein [[wort]] mit genau $[[k]]$ 1ern ist festgelegt, sobald man weiß, **an welchen** $[[k]]$ der $[[n]]$ Stellen die 1er stehen. Die Anzahl solcher Auswahlen ist $\binom{[[n]]}{[[k]]}$.
+
+      **3. Abgrenzung:** „Hintereinander“ oder „die ersten $[[k]]$ Bits“ legt die Positionen fest; das sind viel weniger Möglichkeiten.
+
+      **Ergebnis:** $\binom{[[n]]}{[[k]]}$ gibt die Anzahl der Möglichkeiten an, dass ein [[wort]] genau $[[k]]$ 1er enthält.
+
+      **Typische Fehler:** $\binom{n}{k}$ als Wahrscheinlichkeit deuten – die Wahrscheinlichkeit wäre $\binom{[[n]]}{[[k]]} \cdot \left(\frac{1}{2}\right)^{[[n]]}$.

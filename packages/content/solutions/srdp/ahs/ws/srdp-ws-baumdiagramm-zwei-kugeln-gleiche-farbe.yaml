@@ -1,0 +1,26 @@
+id: srdp-ws-baumdiagramm-zwei-kugeln-gleiche-farbe
+subtasks:
+  a:
+    hints:
+      - |-
+        „Gleiche Farbe“ besteht aus drei Pfaden im Baumdiagramm: R-R, B-B und G-G.
+      - |-
+        Erste Pfadregel: Entlang eines Pfades werden die Wahrscheinlichkeiten multipliziert. Zweite Pfadregel: Die Pfade werden addiert.
+      - |-
+        $P = P(R) \cdot P(R \mid R) + P(B) \cdot P(B \mid B) + P(G) \cdot P(G \mid G)$ – lesen Sie die sechs Werte am Baum ab.
+    solution: |-
+      **1. Günstige Pfade:** R-R, B-B, G-G.
+
+      **2. Pfadwahrscheinlichkeiten** (erste Stufe mal zweite Stufe):
+
+      - R-R: $[[o.f0]] \cdot [[o.s00]]$
+      - B-B: $[[o.f1]] \cdot [[o.s11]]$
+      - G-G: $[[o.f2]] \cdot [[o.s22]]$
+
+      **3. Addieren:**
+
+      $$P = [[o.f0]] \cdot [[o.s00]] + [[o.f1]] \cdot [[o.s11]] + [[o.f2]] \cdot [[o.s22]] = [[o.P]]$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Die Wahrscheinlichkeiten der ersten Stufe quadrieren (das wäre Ziehen mit Zurücklegen) statt die Werte der zweiten Stufe abzulesen; einen Pfad vergessen.

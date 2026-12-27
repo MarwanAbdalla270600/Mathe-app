@@ -1,0 +1,29 @@
+id: srdp-ws-binomialkoeffizient-anzahlen
+subtasks:
+  a:
+    hints:
+      - |-
+        $\binom{n}{k}$ zählt, wie viele Möglichkeiten es gibt, $k$ Elemente aus $n$ verschiedenen auszuwählen – **ohne** Reihenfolge, **ohne** Wiederholung.
+      - |-
+        Prüfen Sie bei jeder Anzahl: Spielt die Reihenfolge eine Rolle? Darf etwas mehrfach vorkommen? Wird überhaupt ausgewählt?
+      - |-
+        Denken Sie an die Symmetrie $\binom{n}{k} = \binom{n}{n-k}$: $k$ auswählen heißt zugleich $n - k$ nicht auswählen.
+    solution: |-
+      **1. Bedeutung:** $\binom{[[n]]}{[[k]]} = [[binom(n, k)]]$ ist die Anzahl der Auswahlen von $[[k]]$ aus $[[n]]$ verschiedenen Elementen ohne Reihenfolge und ohne Wiederholung.
+
+      **2. Passend sind daher:**
+
+      - $[[k]]$-elementige Teilmengen einer $[[n]]$-elementigen Menge
+      - Auswahlen von $[[k]]$ Personen aus $[[n]]$ bzw. von $[[k]]$ verschiedenen [[dinge.pl]] aus $[[n]]$
+      - wegen $\binom{[[n]]}{[[k]]} = \binom{[[n]]}{[[n - k]]}$ auch $[[n - k]]$-elementige Teilmengen
+
+      **3. Nicht passend:**
+
+      - $[[n]]$ Münzwürfe: $2^{[[n]]}$ Ausgänge
+      - $[[k]]$-mal würfeln mit $[[n]]$ Seiten: $[[n]]^{[[k]]}$ (mit Wiederholung, mit Reihenfolge)
+      - verschiedene Preise vergeben: $\frac{[[n]]!}{[[n - k]]!}$ (mit Reihenfolge)
+      - alle in eine Reihe stellen: $[[n]]!$
+
+      **Ergebnis:** Zwei zutreffende Anzahlen sind z. B. die Anzahl der $[[k]]$-elementigen Teilmengen einer $[[n]]$-elementigen Menge und die Anzahl der Möglichkeiten, $[[k]]$ Personen aus $[[n]]$ auszuwählen.
+
+      **Typische Fehler:** Anzahlen mit Reihenfolge (verschiedene Preise, Plätze) für $\binom{n}{k}$ halten.

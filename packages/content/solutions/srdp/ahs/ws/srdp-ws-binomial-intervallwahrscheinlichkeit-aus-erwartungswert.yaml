@@ -1,0 +1,26 @@
+id: srdp-ws-binomial-intervallwahrscheinlichkeit-aus-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Für eine binomialverteilte Zufallsvariable gilt $E(X) = n \cdot p$. Damit können Sie $p$ bestimmen.
+      - |-
+        $p = \frac{[[o.mu]]}{[[o.n]]}$. Dann ist $X \sim B([[o.n]]; p)$ vollständig bekannt.
+      - |-
+        $P([[o.a]] \leq X \leq [[o.b]]) = P(X \leq [[o.b]]) - P(X \leq [[o.a - 1]])$ – mit Technologie berechnen.
+    solution: |-
+      **1. Parameter $p$:**
+
+      $$p = \frac{E(X)}{n} = \frac{[[o.mu]]}{[[o.n]]} = [[o.pp]]$$
+
+      **2. Intervallwahrscheinlichkeit** über die Verteilungsfunktion:
+
+      $$P([[o.a]] \leq X \leq [[o.b]]) = P(X \leq [[o.b]]) - P(X \leq [[o.a - 1]]) \approx [[o.a_]]$$
+
+      (Gleichwertig: Summe der Einzelwahrscheinlichkeiten $P(X = k)$ für $k = [[o.a]], \ldots, [[o.b]]$.)
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp))]], [[o.b]], true) - Binomial([[o.n]], [[dot(val(o.pp))]], [[o.a - 1]], true)` liefert den Wert direkt. Alternativ im Wahrscheinlichkeitsrechner „Binomial“ mit $n = [[o.n]]$, $p = [[o.pp]]$ wählen und das Intervall $[[o.a]] \leq X \leq [[o.b]]$ einstellen. Achten Sie darauf, die untere Grenze $[[o.a - 1]]$ (nicht $[[o.a]]$) abzuziehen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** $P(X \leq [[o.b]]) - P(X \leq [[o.a]])$ rechnen – dann fehlt $P(X = [[o.a]])$.

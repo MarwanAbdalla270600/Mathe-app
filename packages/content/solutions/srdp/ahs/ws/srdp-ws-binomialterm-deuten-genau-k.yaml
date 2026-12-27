@@ -1,0 +1,24 @@
+id: srdp-ws-binomialterm-deuten-genau-k
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Ausdruck hat die Form der Binomialformel $\binom{n}{k} \cdot p^{k} \cdot (1-p)^{n-k}$. Welche Zahl ist $n$, welche $k$, welche $p$?
+      - |-
+        $p = [[o.pd]]$ ist die Wahrscheinlichkeit für [[o.g]], die [[o.desc]]. Der Exponent $[[o.k]]$ bei $p$ zählt diese „Erfolge“.
+      - |-
+        Ein einzelner Binomialterm (ohne Summe) gibt immer „genau $k$“ an – nicht „höchstens“ oder „mindestens“.
+    solution: |-
+      **1. Formel erkennen:** $P(X = k) = \binom{n}{k} \cdot p^{k} \cdot (1-p)^{n-k}$.
+
+      **2. Zuordnen:**
+
+      - $n = [[o.N]]$ ausgewählte [[o.g]]
+      - $p = [[o.pd]]$: Wahrscheinlichkeit, dass eine Person [[o.desc]]
+      - $k = [[o.k]]$ Erfolge, $n - k = [[o.nk]]$ Misserfolge
+
+      **3. Deutung:** Es ist $P(X = [[o.k]])$ für $X \sim B([[o.N]]; [[o.pd]])$ – genau $[[o.k]]$ Personen, die [[o.desc]].
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** „genau“ mit „höchstens“ oder „mindestens“ verwechseln (dafür bräuchte man eine Summe); Erfolg und Misserfolg vertauschen.

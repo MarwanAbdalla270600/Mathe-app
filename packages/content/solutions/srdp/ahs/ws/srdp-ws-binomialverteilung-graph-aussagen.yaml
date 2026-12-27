@@ -1,0 +1,30 @@
+id: srdp-ws-binomialverteilung-graph-aussagen
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Erwartungswert $E(X) = n \cdot p$ liegt bei der Binomialverteilung (fast) dort, wo die Säulen am höchsten sind.
+      - |-
+        Aus $E(X)$ und $n = 30$ folgt $p = \frac{E(X)}{30}$. Liegt das Maximum links von $15$, ist $p < 0{,}5$.
+      - |-
+        $1 - P(X \leq k)$ ist die Summe der Säulen **rechts** von $k$. $X$ kann nur Werte von $0$ bis $30$ annehmen.
+    solution: |-
+      **1. Erwartungswert ablesen:** Die Verteilung hat ihr Maximum bzw. ihren Schwerpunkt bei $E(X) = [[o.mu]]$.
+
+      **2. Parameter $p$:** $p = \frac{[[o.mu]]}{30}$. Liegt der Schwerpunkt links der Mitte $15$, ist $p < 0{,}5$, liegt er rechts davon, ist $p > 0{,}5$. In dieser Variante gilt: [[o.R2]].
+
+      **3. Weitere sichere Aussagen:**
+
+      - $X \leq 30$ immer, also $P(X > 30) = 0$.
+      - Rechts von einer Stelle ab dem Erwartungswert liegt weniger als die Hälfte der Wahrscheinlichkeit (die Säulen dort summieren sich auf weniger als $0{,}5$).
+
+      **4. Nicht zutreffend:** Teilsummen wie $P(0 \leq X \leq 15)$ sind nicht exakt $1$ – auch sehr kleine Wahrscheinlichkeiten für große $k$ sind positiv.
+
+      **Mit GeoGebra:** Im Wahrscheinlichkeitsrechner „Binomial“ mit $n = 30$ und $p = \frac{[[o.mu]]}{30}$ einstellen – das Diagramm muss mit der Abbildung übereinstimmen. Kumulierte Werte, z. B. `Binomial(30, [[dot(val(o.mu))]] / 30, 15, true)`, zeigen, dass solche Teilsummen knapp unter $1$ bleiben.
+
+      **Ergebnis:** Zwei zutreffende Aussagen sind z. B.
+
+      - [[o.R1]]
+      - [[o.R2]]
+
+      **Typische Fehler:** Säulen, die im Diagramm nicht mehr sichtbar sind, als Wahrscheinlichkeit $0$ ansehen.

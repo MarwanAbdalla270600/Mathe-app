@@ -1,0 +1,25 @@
+id: srdp-ws-binomialkoeffizient-referat
+subtasks:
+  a:
+    hints:
+      - |-
+        $\binom{n}{k} = \frac{n!}{k! \cdot (n-k)!}$. Für kleine $k$ kürzt man zu $\frac{n \cdot (n-1) \cdots}{k!}$ mit $k$ Faktoren im Zähler.
+      - |-
+        Der Binomialkoeffizient zählt Auswahlen **ohne** Reihenfolge. Bei welcher Situation ist die Reihenfolge der Ausgewählten egal?
+      - |-
+        Bei unterschiedlichen Preisen zählt die Reihenfolge – das wären $\frac{[[n]]!}{[[n - k]]!}$ Möglichkeiten.
+    solution: |-
+      **1. Wert berechnen:**
+
+      $$\binom{[[n]]}{[[k]]} = \frac{[[n]]!}{[[k]]! \cdot [[n - k]]!} = [[binom(n, k)]]$$
+
+      **2. Bedeutung:** Gezählt werden Auswahlen von $[[k]]$ aus $[[n]]$ Personen **ohne** Reihenfolge. Das passt, wenn $[[k]]$ [[wer.zw]] gemeinsam ein Referat halten – alle haben dieselbe Rolle.
+
+      **3. Abgrenzung:**
+
+      - $[[k]]$ unterschiedliche Preise: Reihenfolge zählt, $\frac{[[n]]!}{[[n - k]]!} = [[fact(n) / fact(n - k)]]$ Möglichkeiten.
+      - Einteilung **aller** [[wer.pl]] in Gruppen: Das ist eine andere (größere) Anzahl.
+
+      **Ergebnis:** (1) $[[binom(n, k)]]$, (2) $[[k]]$ [[wer.zw]] dieser Gruppe auszuwählen, die gemeinsam ein Referat halten sollen
+
+      **Typische Fehler:** $\binom{n}{k}$ mit $n \cdot k$ oder mit $\frac{n!}{(n-k)!}$ verwechseln.

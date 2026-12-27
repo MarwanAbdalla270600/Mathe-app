@@ -1,0 +1,26 @@
+id: srdp-ws-binomial-p-und-sigma-aus-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Für die Binomialverteilung gilt $\mu = n \cdot p$. Lösen Sie nach $p$ auf.
+      - |-
+        $p = \frac{\mu}{n} = \frac{[[num(n * p)]]}{[[n]]}$.
+      - |-
+        Die Standardabweichung ist $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$ – nicht die Varianz ohne Wurzel.
+    solution: |-
+      **1. Erfolgswahrscheinlichkeit:**
+
+      $$p = \frac{\mu}{n} = \frac{[[num(n * p)]]}{[[n]]} = [[num(p)]]$$
+
+      **2. Varianz:**
+
+      $$\sigma^2 = n \cdot p \cdot (1 - p) = [[n]] \cdot [[num(p)]] \cdot [[num(1 - p)]] = [[num(n * p * (1 - p), 2)]]$$
+
+      **3. Standardabweichung:**
+
+      $$\sigma = \sqrt{[[num(n * p * (1 - p), 2)]]} \approx [[num(sqrt(n * p * (1 - p)), 2)]]$$
+
+      **Ergebnis:** (1) $p = [[num(p)]]$, (2) $\sigma \approx [[num(sqrt(n * p * (1 - p)), 2)]]$
+
+      **Typische Fehler:** Die Varianz statt der Standardabweichung angeben; $\sqrt{n \cdot p}$ rechnen und den Faktor $(1 - p)$ vergessen.

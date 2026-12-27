@@ -1,0 +1,22 @@
+id: srdp-ws-binomialkoeffizienten-symmetrie
+subtasks:
+  a:
+    hints:
+      - |-
+        Wenn man aus $[[n]]$ Elementen $k$ auswählt, legt man gleichzeitig fest, welche $[[n]] - k$ Elemente **nicht** ausgewählt werden.
+      - |-
+        Daraus folgt die Symmetrie $\binom{n}{k} = \binom{n}{n-k}$.
+      - |-
+        Weil $[[v.a]] \neq [[v.b]]$ ist, kann nur die Symmetrie die Gleichheit erklären: $[[v.a]] = [[n]] - [[v.b]]$.
+    solution: |-
+      **1. Symmetrie:** Jede Auswahl von $k$ Elementen entspricht genau einer Auswahl der $n - k$ übrigen Elemente:
+
+      $$\binom{n}{k} = \binom{n}{n - k}$$
+
+      **2. Anwenden:** $\binom{[[n]]}{[[v.a]]} = \binom{[[n]]}{[[v.b]]}$ mit $[[v.a]] < [[v.b]]$. Die Binomialkoeffizienten einer Zeile im Pascal'schen Dreieck steigen bis zur Mitte an und fallen dann symmetrisch ab, daher sind nur symmetrisch liegende Werte gleich.
+
+      **3. Beispiel:** $\binom{[[n]]}{2} = \binom{[[n]]}{[[n - 2]]}$.
+
+      **Ergebnis:** $[[v.a]] = [[n]] - [[v.b]]$
+
+      **Typische Fehler:** Eine „+1“ hinzufügen oder $[[v.b]] - [[n]]$ (negativ!) wählen.
