@@ -1,0 +1,27 @@
+id: srdp-bhs-a-kerze-laenge-gleichung
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Anfangswert der linearen Funktion ist die Länge zu Beginn. Wie viel cm brennt die Kerze pro Minute ab?
+      - |-
+        $k = \frac{[[o.L1]] - [[o.L0]]}{[[o.T]]}$ (negativ, weil die Kerze kürzer wird), $d = [[o.L0]]$.
+      - |-
+        Vollständig abgebrannt heißt $L(t) = 0$: $[[o.L0]] - [[num((o.L0 - o.L1) / o.T, 4)]] \cdot t = 0$.
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{[[o.L1]] - [[o.L0]]}{[[o.T]]} = \frac{-[[o.L0 - o.L1]]}{[[o.T]]} \approx -[[num((o.L0 - o.L1) / o.T, 4)]] \text{ cm/min}$$
+
+      **2. Funktionsgleichung:** $L(t) = [[o.L0]] - [[num((o.L0 - o.L1) / o.T, 4)]] \cdot t$
+
+      **3. Abbrennzeit:**
+      $$L(t) = 0 \ \Rightarrow\ t = \frac{[[o.L0]]}{[[num((o.L0 - o.L1) / o.T, 4)]]} \approx [[num(o.L0 * o.T / (o.L0 - o.L1), 1)]] \text{ min}$$
+
+      **Mit GeoGebra:** `L(t) = [[o.L0]] - [[o.L0 - o.L1]]/[[o.T]] t` eingeben und `Nullstelle(L)` ausführen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Positive Steigung verwenden (die Kerze würde wachsen).
+      - Als Anfangswert die Länge $[[o.L1]]$ nach $[[o.T]]$ Minuten nehmen.
+      - Die Zeit $[[o.T]]$ min als Abbrennzeit angeben – zu diesem Zeitpunkt ist noch $[[o.L1]]$ cm übrig.

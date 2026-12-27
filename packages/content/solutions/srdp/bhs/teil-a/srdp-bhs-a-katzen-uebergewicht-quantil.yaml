@@ -1,0 +1,25 @@
+id: srdp-bhs-a-katzen-uebergewicht-quantil
+subtasks:
+  a:
+    hints:
+      - |-
+        Die schwersten $[[o.qp]]\,\%$ liegen am rechten Rand der Verteilung. Welcher Anteil liegt dann links von der gesuchten Grenze?
+      - |-
+        Gesucht ist $x$ mit $P(X \le x) = [[num(1 - val(o.qp) / 100, 2)]]$. Das zugehörige Quantil der Standardnormalverteilung ist $z \approx [[o.z]]$.
+      - |-
+        $x = \mu + z \cdot \sigma = [[o.mu]] + [[o.z]] \cdot [[o.s]]$
+    solution: |-
+      **1. Ansatz:** $P(X \ge x) = [[num(val(o.qp) / 100, 2)]]$, also $P(X \le x) = [[num(1 - val(o.qp) / 100, 2)]]$.
+
+      **2. Quantil:** $\Phi(z) = [[num(1 - val(o.qp) / 100, 2)]] \Rightarrow z \approx [[o.z]]$
+
+      **3. Zurückrechnen:**
+      $$x = [[o.mu]] + [[o.z]] \cdot [[o.s]] \approx [[num(val(o.mu) + val(o.z) * val(o.s), 2)]] \text{ kg}$$
+
+      **Mit GeoGebra:** `InversNormal([[dot(val(o.mu))]], [[dot(val(o.s))]], [[dot(1 - val(o.qp) / 100)]])` liefert die Grenze direkt.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \le x) = [[num(val(o.qp) / 100, 2)]]$ ansetzen – das liefert die leichtesten $[[o.qp]]\,\%$.
+      - $z \cdot \sigma$ vom Mittelwert abziehen statt addieren.

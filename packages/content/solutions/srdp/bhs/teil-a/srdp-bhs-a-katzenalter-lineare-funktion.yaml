@@ -1,0 +1,27 @@
+id: srdp-bhs-a-katzenalter-lineare-funktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine lineare Funktion ist durch zwei Punkte eindeutig festgelegt. Bestimmen Sie zuerst die Steigung.
+      - |-
+        $k = \frac{[[o.K2]] - [[o.K1]]}{[[o.t2]] - [[o.t1]]}$. Danach $d$ aus $[[o.K1]] = k \cdot [[o.t1]] + d$.
+      - |-
+        $k = \frac{[[o.K2 - o.K1]]}{[[o.t2 - o.t1]]} \approx [[num((o.K2 - o.K1) / (o.t2 - o.t1), 3)]]$
+    solution: |-
+      **1. Steigung:**
+      $$k = \frac{[[o.K2]] - [[o.K1]]}{[[o.t2]] - [[o.t1]]} = \frac{[[o.K2 - o.K1]]}{[[o.t2 - o.t1]]} \approx [[num((o.K2 - o.K1) / (o.t2 - o.t1), 3)]]$$
+
+      **2. Achsenabschnitt:**
+      $$d = [[o.K1]] - [[num((o.K2 - o.K1) / (o.t2 - o.t1), 3)]] \cdot [[o.t1]] \approx [[num(o.K1 - (o.K2 - o.K1) / (o.t2 - o.t1) * o.t1, 2)]]$$
+
+      **3. Kontrolle:** $K([[o.t2]]) \approx [[num((o.K2 - o.K1) / (o.t2 - o.t1) * o.t2 + o.K1 - (o.K2 - o.K1) / (o.t2 - o.t1) * o.t1, 1)]]$ ✓
+
+      **Mit GeoGebra:** `Gerade(([[o.t1]], [[o.K1]]), ([[o.t2]], [[o.K2]]))`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Kehrwert $\frac{\Delta t}{\Delta K}$ als Steigung nehmen.
+      - $d = [[o.K1]]$ setzen, obwohl der Punkt nicht bei $t = 0$ liegt.
+      - Eine direkte Proportionalität ($d = 0$) annehmen.

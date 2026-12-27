@@ -1,0 +1,30 @@
+id: srdp-bhs-a-karomuster-polynom-dritten-grades
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Steigungsangabe ist eine Bedingung für die Ableitung $f'$, nicht für $f$ selbst.
+      - |-
+        $f'(x) = 3a \cdot x^2 + 2b \cdot x + c$. Die Bedingung lautet $f'([[o.xb]]) = [[o.m]]$.
+      - |-
+        $3 \cdot ([[o.xb]])^2 = [[num(3 * val(o.xb) ^ 2, 3)]]$ und $2 \cdot ([[o.xb]]) = [[num(2 * val(o.xb), 2)]]$. Für $a$ lösen Sie das ganze Gleichungssystem aus vier Bedingungen mit Technologie.
+    solution: |-
+      **1. Steigungsbedingung:** $f'(x) = 3a x^2 + 2b x + c$, also
+      $$f'([[o.xb]]) = [[num(3 * val(o.xb) ^ 2, 3)]] \cdot a - [[num(abs(2 * val(o.xb)), 2)]] \cdot b + c = [[o.m]]$$
+
+      **2. Gleichungssystem:**
+      - $f(0) = [[o.yc]]$: $d = [[o.yc]]$
+      - $f([[o.xa]]) = 0$: $a \cdot ([[o.xa]])^3 + b \cdot ([[o.xa]])^2 + c \cdot ([[o.xa]]) + d = 0$
+      - $f([[o.xb]]) = [[o.yb]]$: $a \cdot ([[o.xb]])^3 + b \cdot ([[o.xb]])^2 + c \cdot ([[o.xb]]) + d = [[o.yb]]$
+      - $f'([[o.xb]]) = [[o.m]]$ (siehe oben)
+
+      **3. Lösen:** Das lineare Gleichungssystem liefert [[o.g2a]].
+
+      **Mit GeoGebra:** Im CAS `f(x) := a x^3 + b x^2 + c x + d` definieren und `Löse({f([[dot(val(o.xa))]]) = 0, f([[dot(val(o.xb))]]) = [[dot(val(o.yb))]], f(0) = [[dot(val(o.yc))]], f'([[dot(val(o.xb))]]) = [[dot(val(o.m))]]}, {a, b, c, d})` eingeben. Zur Kontrolle den Graphen zeichnen: Er muss durch $A$, $B$, $C$ gehen.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Steigung in $f$ statt in $f'$ einsetzen.
+      - Beim Ableiten $d$ stehen lassen oder die Faktoren $3$ und $2$ vergessen.
+      - Vorzeichenfehler beim Quadrieren und Hoch-drei-Nehmen negativer Zahlen.

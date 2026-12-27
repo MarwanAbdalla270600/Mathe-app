@@ -1,0 +1,68 @@
+id: srdp-bhs-a-kartenspiel-zauber
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie gedanklich ein dreistufiges Baumdiagramm (ohne Zurücklegen). Wie viele Pfade enthalten genau eine Zauber-Karte?
+      - |-
+        Die Zauber-Karte kann als 1., 2. oder 3. Karte kommen – drei Pfade mit derselben Wahrscheinlichkeit.
+      - |-
+        Ein Pfad (Z, D, D): $\frac{[[zz]]}{[[nn]]} \cdot \frac{[[dd]]}{[[nn - 1]]} \cdot \frac{[[dd - 1]]}{[[nn - 2]]}$. Multiplizieren Sie mit $3$.
+    solution: |-
+      **1. Pfade:** ZDD, DZD, DDZ – jeder hat dieselbe Wahrscheinlichkeit (nur die Reihenfolge der Faktoren im Zähler ändert sich).
+
+      **2. Ein Pfad:**
+      $$P(\text{ZDD}) = \frac{[[zz]]}{[[nn]]} \cdot \frac{[[dd]]}{[[nn - 1]]} \cdot \frac{[[dd - 1]]}{[[nn - 2]]}$$
+
+      **3. Summe:**
+      $$P = 3 \cdot \frac{[[zz]]}{[[nn]]} \cdot \frac{[[dd]]}{[[nn - 1]]} \cdot \frac{[[dd - 1]]}{[[nn - 2]]} \approx [[fix(pe, 4)]]$$
+
+      **Mit GeoGebra:** Alternativ hypergeometrisch: `HyperGeometrisch([[nn]], [[zz]], 3, 1, false)`.
+
+      **Ergebnis:** $\approx [[fix(pe, 4)]]$
+
+      **Typische Fehler:**
+      - Den Faktor $3$ vergessen (nur einen Pfad berechnen).
+      - Mit Zurücklegen rechnen (immer durch $[[nn]]$ dividieren).
+  a2:
+    hints:
+      - |-
+        Was beschreibt das Produkt $\frac{[[dd]]}{[[nn]]} \cdot \frac{[[dd - 1]]}{[[nn - 1]]} \cdot \frac{[[dd - 2]]}{[[nn - 2]]}$?
+      - |-
+        Das Produkt ist die Wahrscheinlichkeit, dreimal hintereinander eine Diener-Karte zu ziehen.
+      - |-
+        $1 -$ Wahrscheinlichkeit ist die Wahrscheinlichkeit des Gegenereignisses. Was ist das Gegenteil von „nur Diener-Karten“?
+    solution: |-
+      **1. Produkt deuten:** $\frac{[[dd]]}{[[nn]]} \cdot \frac{[[dd - 1]]}{[[nn - 1]]} \cdot \frac{[[dd - 2]]}{[[nn - 2]]} = P(\text{drei Diener-Karten})$.
+
+      **2. Gegenereignis:** „Nicht nur Diener-Karten“ heißt: mindestens eine Zauber-Karte.
+
+      **Ergebnis:** [[name.a]] zieht mindestens $1$ Zauber-Karte.
+
+      **Typische Fehler:**
+      - Das Produkt selbst („nur Diener-Karten“) ankreuzen.
+      - „Mindestens 1“ mit „genau 1“ verwechseln.
+  b1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm: erste Stufe Strategie, zweite Stufe Gewinn. Welche Pfade führen zu „Gewinn“?
+      - |-
+        Zweite Pfadregel: $[[num(a, 2)]] \cdot p + [[num(1 - a, 2)]] \cdot [[num(d, 2)]] = [[num(w, 4)]]$.
+      - |-
+        Nach $p$ umformen: $p = \frac{[[num(w, 4)]] - [[num(1 - a, 2)]] \cdot [[num(d, 2)]]}{[[num(a, 2)]]}$.
+    solution: |-
+      **1. Gleichung aus den Pfadregeln:**
+      $$[[num(a, 2)]] \cdot p + [[num(1 - a, 2)]] \cdot [[num(d, 2)]] = [[num(w, 4)]]$$
+
+      **2. Umformen:**
+      $$[[num(a, 2)]] \cdot p = [[num(w, 4)]] - [[num((1 - a) * d, 4)]] = [[num(w - (1 - a) * d, 4)]]$$
+      $$p = \frac{[[num(w - (1 - a) * d, 4)]]}{[[num(a, 2)]]} \approx [[fix(p, 3)]]$$
+
+      **Mit GeoGebra:** `Löse([[dot(a)]] p + [[dot(1 - a)]] * [[dot(d)]] = [[dot(w)]], p)`
+
+      **Ergebnis:** $p \approx [[fix(p, 3)]]$
+
+      **Typische Fehler:**
+      - Nach dem Subtrahieren nicht durch $[[num(a, 2)]]$ dividieren.
+      - Die Gesamtgewinnwahrscheinlichkeit $[[num(w, 4)]]$ direkt als $p$ nehmen.
+      - $[[num(w, 4)]]$ nur durch $[[num(a, 2)]]$ dividieren, ohne den defensiven Pfad abzuziehen.

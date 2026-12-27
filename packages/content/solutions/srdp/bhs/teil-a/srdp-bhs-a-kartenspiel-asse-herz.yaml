@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kartenspiel-asse-herz
+subtasks:
+  a:
+    hints:
+      - |-
+        Die beiden Teile sind verschiedene Situationen: Elisa zieht ohne Zurücklegen, Marija mit Zurücklegen. Welches Modell passt jeweils?
+      - |-
+        Elisa: Gegenereignis „kein Ass“ $= \frac{[[o.N - o.k]]}{[[o.N]]} \cdot \frac{[[o.N - o.k - 1]]}{[[o.N - 1]]}$. Marija: Binomialverteilung mit $n = [[o.n]]$ und $p = \frac{1}{4}$.
+      - |-
+        Genau 1 Herz: $\binom{[[o.n]]}{1} \cdot \frac{1}{4} \cdot \left(\frac{3}{4}\right)^{[[o.n - 1]]}$.
+    solution: |-
+      **1. Elisa (ohne Zurücklegen):**
+      $$P(\text{mind. 1 Ass}) = 1 - \frac{[[o.N - o.k]]}{[[o.N]]} \cdot \frac{[[o.N - o.k - 1]]}{[[o.N - 1]]} \approx [[num(1 - (o.N - o.k) * (o.N - o.k - 1) / (o.N * (o.N - 1)), 4)]]$$
+
+      **2. Marija (mit Zurücklegen):** Jedes Symbol kommt gleich oft vor, also $P(\text{Herz}) = \frac{1}{4}$, unabhängig bei jedem Zug. $X \sim B([[o.n]];\ 0{,}25)$:
+      $$P(X = 1) = [[o.n]] \cdot 0{,}25 \cdot 0{,}75^{[[o.n - 1]]} \approx [[num(o.n * 0.25 * 0.75 ^ (o.n - 1), 4)]]$$
+
+      **Mit GeoGebra:** `Binomial([[o.n]], 0.25, 1, false)` liefert $P(X = 1)$ direkt.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei Elisa mit Zurücklegen rechnen ($1 - \left(\frac{[[o.N - o.k]]}{[[o.N]]}\right)^2$).
+      - Bei Marija den Faktor $\binom{[[o.n]]}{1} = [[o.n]]$ vergessen (die Herz-Karte kann bei jedem Zug kommen).
