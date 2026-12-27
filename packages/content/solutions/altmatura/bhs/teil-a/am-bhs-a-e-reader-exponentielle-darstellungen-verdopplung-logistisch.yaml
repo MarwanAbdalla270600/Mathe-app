@@ -1,0 +1,38 @@
+id: am-bhs-a-e-reader-exponentielle-darstellungen-verdopplung-logistisch
+subtasks:
+  b1:
+    hints:
+      - |-
+        Jede Basis $q > 0$ lässt sich als Potenz von $e$ schreiben: $q = e^{\ln(q)}$.
+      - |-
+        Prüfen Sie $e^{[[o.k]]}$ bzw. $\ln([[o.q]])$.
+      - |-
+        Verdopplungszeit: $e^{k T_2} = 2$ ⇒ $T_2 = \frac{\ln(2)}{k}$.
+    solution: |-
+      **1. Gleichwertigkeit:** $e^{[[o.k]]} \approx [[num(exp(val(o.k)), 3)]]$, also $e^{[[o.k]] t} = \left(e^{[[o.k]]}\right)^t \approx [[o.q]]^t$.
+
+      **2. Verdopplungszeit:** $T_2 = \frac{\ln(2)}{[[o.k]]} \approx [[num(ln(2) / val(o.k), 3)]]$ Wochen.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.q))]]^t = 2, t)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\ln$ und $e$ verwechseln oder $\frac{\ln(2)}{[[o.q]]}$ rechnen.
+  c1:
+    hints:
+      - |-
+        Was passiert mit $e^{-[[o.r]] t}$ für große $t$?
+      - |-
+        $e^{-[[o.r]] t} \to 0$ ⇒ der Nenner $\to 1$ ⇒ $V(t) \to [[o.G]]$.
+      - |-
+        $V([[o.t]])$: $t = [[o.t]]$ einsetzen.
+    solution: |-
+      **1. Grenzwert:** Für $t \to \infty$ geht $e^{-[[o.r]] t} \to 0$, der Nenner $1 + [[o.A]] e^{-[[o.r]] t} \to 1$, also $V(t) \to [[o.G]]$.
+
+      **2. Wert:** $V([[o.t]]) = \frac{[[o.G]]}{1 + [[o.A]] e^{-[[o.r]] \cdot [[o.t]]}} \approx [[num(val(o.G) / (1 + val(o.A) * exp(-val(o.r) * o.t)), 0)]]$.
+
+      **Mit GeoGebra:** `V(t) = [[dot(val(o.G))]] / (1 + [[o.A]] exp(-[[dot(val(o.r))]] t))`, dann `V([[o.t]])`; mit `Asymptote(V)` sieht man die Sättigungsgrenze.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Glauben, der Nenner werde unendlich groß (dann ginge $V$ gegen 0).

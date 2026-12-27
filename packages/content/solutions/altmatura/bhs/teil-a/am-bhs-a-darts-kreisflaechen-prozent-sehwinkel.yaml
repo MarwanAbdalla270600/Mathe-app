@@ -1,0 +1,36 @@
+id: am-bhs-a-darts-kreisflaechen-prozent-sehwinkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Kreisfläche $A = \frac{d^2 \pi}{4}$.
+      - |-
+        Im Verhältnis kürzen sich $\frac{\pi}{4}$ weg.
+      - |-
+        Anteil $= \left(\frac{d}{D}\right)^2 = \left(\frac{[[o.d]]}{[[o.D]]}\right)^2$.
+    solution: |-
+      **1. Verhältnis:** $\frac{A_{innen}}{A_{außen}} = \frac{d^2 \pi / 4}{D^2 \pi / 4} = \left(\frac{[[o.d]]}{[[o.D]]}\right)^2 \approx [[num((o.d / o.D)^2, 4)]]$.
+
+      **2. Prozent:** $\approx [[num((o.d / o.D)^2 * 100, 1)]] \%$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur das Verhältnis der Durchmesser $\frac{[[o.d]]}{[[o.D]]}$ nehmen (Fläche wächst quadratisch) oder den Ring statt des inneren Kreises berechnen.
+  b1:
+    hints:
+      - |-
+        Skizze von der Seite: Auge, Scheibenmittelpunkt und oberer Rand bilden ein rechtwinkeliges Dreieck.
+      - |-
+        Halber Sehwinkel: $\tan\left(\frac{\alpha}{2}\right) = \frac{D/2}{L}$.
+      - |-
+        Einheiten angleichen: $D = [[o.D]]$ cm $= [[num(o.D / 100, 2)]]$ m.
+    solution: |-
+      **1. Formel:** $\frac{\alpha}{2} = \arctan\left(\frac{D}{2L}\right)$ ⇒ $\alpha = 2 \arctan\left(\frac{D}{2L}\right)$.
+
+      **2. Einsetzen:** $\alpha = 2 \arctan\left(\frac{[[num(o.D / 100, 2)]]}{2 \cdot [[o.L]]}\right) \approx [[num(2 * atand(o.D / 100 / (2 * val(o.L))), 2)]]°$.
+
+      **Mit GeoGebra:** `2 atand([[dot(o.D / 100)]] / (2 * [[dot(val(o.L))]]))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\arctan\left(\frac{D}{L}\right)$ ohne Halbierung oder cm und m mischen.

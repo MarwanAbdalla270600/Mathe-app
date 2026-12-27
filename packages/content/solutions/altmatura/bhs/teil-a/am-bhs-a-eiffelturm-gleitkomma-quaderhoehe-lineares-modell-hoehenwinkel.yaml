@@ -1,0 +1,53 @@
+id: am-bhs-a-eiffelturm-gleitkomma-quaderhoehe-lineares-modell-hoehenwinkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        1 t = $10^3$ kg.
+      - |-
+        Volumen $V = \frac{m}{\varrho}$ in m³.
+      - |-
+        Höhe $= \frac{V}{a^2}$ mit $a = [[o.a]]$ m, dann in cm umrechnen.
+    solution: |-
+      **1. Masse:** [[o.mt]] t $= [[num(val(o.mt) * 1000, 0)]]$ kg (Gleitkommadarstellung: Komma hinter die erste Ziffer, Zehnerpotenz zählen).
+
+      **2. Volumen:** $V = \frac{[[num(val(o.mt) * 1000, 0)]]}{[[num(val(o.rho), 0)]]} \approx [[num(val(o.mt) * 1000 / val(o.rho), 2)]]$ m³.
+
+      **3. Höhe:** $h = \frac{V}{[[o.a]]^2} \approx [[num(val(o.mt) * 1000 / val(o.rho) / o.a^2, 4)]]$ m $\approx [[num(val(o.mt) * 1000 / val(o.rho) / o.a^2 * 100, 1)]]$ cm.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Tonnen nicht umrechnen oder durch $a$ statt $a^2$ dividieren.
+  b1:
+    hints:
+      - |-
+        $b(t) = k \cdot t + d$ mit $d = b(0)$ = Besucherzahl [[o.y0]].
+      - |-
+        $t$ für [[o.y1]]: $[[o.y1 - o.y0]]$.
+      - |-
+        $k = \frac{b([[o.y1 - o.y0]]) - b(0)}{[[o.y1 - o.y0]]}$.
+    solution: |-
+      **1. Achsenabschnitt:** $d = [[num(val(o.B0), 0)]]$.
+
+      **2. Steigung:** $k = \frac{[[num(val(o.B1), 0)]] - [[num(val(o.B0), 0)]]}{[[o.y1 - o.y0]]} \approx [[num((val(o.B1) - val(o.B0)) / (o.y1 - o.y0), 0)]]$ Personen pro Jahr.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Steigung und Achsenabschnitt vertauschen oder die Gesamtzunahme als Steigung nehmen.
+  c1:
+    hints:
+      - |-
+        Skizze: zwei rechtwinkelige Dreiecke mit gemeinsamer Ankathete $d$.
+      - |-
+        Großes Dreieck: $\tan(\alpha) = \frac{H}{d}$; kleines Dreieck (bis zum Fuß der Spitze): $\tan(\alpha - \beta) = \frac{H - h}{d}$.
+      - |-
+        Lösen Sie die passende Gleichung nach der gesuchten Größe auf.
+    solution: |-
+      **Beziehungen:**
+      - $\tan(\alpha) = \frac{H}{d}$ ⇒ $H = d \tan(\alpha)$, $d = \frac{H}{\tan(\alpha)}$,
+      - $\tan(\alpha - \beta) = \frac{H - h}{d}$ ⇒ $H - h = d \tan(\alpha - \beta)$,
+      - Differenz: $h = d \tan(\alpha) - d \tan(\alpha - \beta)$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\tan(\beta) = \frac{h}{d}$ ansetzen – $\beta$ liegt nicht in einem rechtwinkeligen Dreieck mit der Kathete $h$.

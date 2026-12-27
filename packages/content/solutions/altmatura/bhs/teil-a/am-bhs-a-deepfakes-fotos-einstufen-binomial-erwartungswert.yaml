@@ -1,0 +1,32 @@
+id: am-bhs-a-deepfakes-fotos-einstufen-binomial-erwartungswert
+subtasks:
+  a1:
+    hints:
+      - |-
+        $X$ = Anzahl richtig eingestufter Fotos, $X \sim B([[o.n]]; [[o.pd]])$.
+      - |-
+        „Mindestens die Hälfte“ von [[o.n]]: $X \geq [[o.h]]$.
+      - |-
+        $P(X \geq [[o.h]]) = 1 - P(X \leq [[o.h - 1]])$.
+    solution: |-
+      **Modell:** $X \sim B([[o.n]]; [[o.pd]])$, gesucht $P(X \geq [[o.h]])$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(o.p / 100)]], [[o.h - 1]], true)` oder Wahrscheinlichkeitsrechner „Binomial“, rechtsseitig ab [[o.h]].
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $P(X > [[o.h]])$ oder $1 - P(X \leq [[o.h]])$ berechnen.
+  a2:
+    hints:
+      - |-
+        Binomialverteilung mit $n = [[o.N]]$.
+      - |-
+        $E(X) = n \cdot p$.
+      - |-
+        $[[o.N]] \cdot [[o.pd]]$.
+    solution: |-
+      **Rechnung:** $E(X) = [[o.N]] \cdot [[o.pd]] = [[num(o.N * o.p / 100, 2)]]$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Mit der Gegenwahrscheinlichkeit $1 - [[o.pd]]$ rechnen.
