@@ -1,0 +1,24 @@
+id: srdp-bhs-a-wanderung-mittlere-geschwindigkeit-abschnitte
+subtasks:
+  a:
+    hints:
+      - |-
+        Die mittlere Geschwindigkeit ist **nicht** der Mittelwert der beiden Geschwindigkeiten. Wie ist sie definiert?
+      - |-
+        $\bar v = \frac{\text{Gesamtweg}}{\text{Gesamtzeit}}$. Zeiten in Stunden: [[o.t1]] $= [[num((o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]]$ h, [[o.T]] $= [[num((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5), 2)]]$ h.
+      - |-
+        Wege: $[[o.v1]] \cdot [[num((o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]]$ km und $[[o.v2]] \cdot [[num((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5) - (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]]$ km.
+    solution: |-
+      **1. Zeiten in Stunden:** $t_1 = [[num((o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]]$ h, $T = [[num((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5), 2)]]$ h, zweiter Abschnitt $T - t_1 = [[num((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5) - (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]]$ h
+
+      **2. Wege:**
+      $$s_1 = [[o.v1]] \cdot [[num((o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]] = [[num(val(o.v1) * (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 3)]] \text{ km}, \qquad s_2 = [[o.v2]] \cdot [[num((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5) - (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 2)]] = [[num(val(o.v2) * ((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5) - (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5)), 3)]] \text{ km}$$
+
+      **3. Mittlere Geschwindigkeit:**
+      $$\bar v = \frac{[[num(val(o.v1) * (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5), 3)]] + [[num(val(o.v2) * ((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5) - (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5)), 3)]]}{[[num((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5), 2)]]} \approx [[num((val(o.v1) * (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5) + val(o.v2) * ((o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5) - (o.t1 == '1 h' ? 1 : o.t1 == '1 h 15 min' ? 1.25 : o.t1 == '2 h' ? 2 : o.t1 == '0 h 45 min' ? 0.75 : 1.5))) / (o.T == '3 h 30 min' ? 3.5 : o.T == '4 h' ? 4 : o.T == '3 h 45 min' ? 3.75 : o.T == '3 h' ? 3 : 4.5), 2)]] \text{ km/h}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert $\frac{[[o.v1]] + [[o.v2]]}{2}$ der Geschwindigkeiten nehmen.
+      - Minuten als Dezimalstellen lesen ($15$ min $\neq 0{,}15$ h).

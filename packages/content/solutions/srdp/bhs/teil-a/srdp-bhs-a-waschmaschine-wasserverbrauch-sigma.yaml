@@ -1,0 +1,23 @@
+id: srdp-bhs-a-waschmaschine-wasserverbrauch-sigma
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Intervall $\lbrack [[o.a]];\ [[o.b]] \rbrack$ liegt nicht symmetrisch um $\mu = [[o.mu]]$. Kann man $\sigma$ dann mit einem einzigen $z$-Wert bestimmen?
+      - |-
+        Nein – man braucht die Gleichung $P([[o.a]] \le X \le [[o.b]]) = [[num(val(o.cp) / 100, 2)]]$ mit $\sigma$ als Unbekannter.
+      - |-
+        Mit Technologie lösen, z. B. `NLöse(Normal([[o.mu]], s, [[o.b]], true) - Normal([[o.mu]], s, [[o.a]], true) = [[dot(val(o.cp) / 100)]], s = 5)`.
+    solution: |-
+      **1. Gleichung:**
+      $$\Phi\left(\frac{[[o.b]] - [[o.mu]]}{\sigma}\right) - \Phi\left(\frac{[[o.a]] - [[o.mu]]}{\sigma}\right) = [[num(val(o.cp) / 100, 2)]]$$
+
+      **2. Lösen:** Weil das Intervall asymmetrisch ist ($[[o.mu - o.a]]$ L nach links, $[[o.b - o.mu]]$ L nach rechts), lässt sich die Gleichung nicht elementar umformen; sie wird numerisch gelöst.
+
+      **Mit GeoGebra:** `NLöse(Normal([[o.mu]], s, [[o.b]], true) - Normal([[o.mu]], s, [[o.a]], true) = [[dot(val(o.cp) / 100)]], s = 5)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - So tun, als wäre das Intervall symmetrisch, und mit nur einem $z$-Wert rechnen.
+      - $[[o.cp]]$ statt $[[num(val(o.cp) / 100, 2)]]$ einsetzen.

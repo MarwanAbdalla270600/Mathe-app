@@ -1,0 +1,22 @@
+id: srdp-bhs-a-wasserpark-verschiebung
+subtasks:
+  a:
+    hints:
+      - |-
+        Wenn man einen Graphen nach rechts verschiebt: Wird im Funktionsterm $x$ durch $x + s$ oder durch $x - s$ ersetzt?
+      - |-
+        Verschiebung um $[[o.s]]$ nach rechts: $g(x) = f(x - [[o.s]])$ (der Wert, den $f$ bei $0$ hat, erscheint bei $g$ an der Stelle $[[o.s]]$).
+      - |-
+        $f(x) = a x^2 + [[o.H]]$ mit $f([[o.w]]) = 0$: $a \cdot [[o.w]]^2 + [[o.H]] = 0$.
+    solution: |-
+      **1. Verschiebung:** $g(x) = f(x - [[o.s]])$ – Probe: $g([[o.s]]) = f(0) = [[o.H]]$, der Hochpunkt liegt also bei $x = [[o.s]]$.
+
+      **2. Funktion $f$:** Scheitel $(0 \mid [[o.H]])$ → $f(x) = a x^2 + [[o.H]]$; Nullstelle $[[o.w]]$:
+      $$a \cdot [[num(val(o.w)^2, 2)]] + [[o.H]] = 0 \Rightarrow a = -\frac{[[o.H]]}{[[num(val(o.w)^2, 2)]]} \approx [[num(-val(o.H) / val(o.w)^2, 3)]]$$
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $f(x + [[o.s]])$ wählen – das verschiebt nach **links**.
+      - $f(x) + [[o.s]]$ wählen – das verschiebt nach **oben**.
+      - Durch $[[o.w]]$ statt durch $[[o.w]]^2$ dividieren.

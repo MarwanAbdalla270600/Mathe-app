@@ -1,0 +1,23 @@
+id: srdp-bhs-a-walnuesse-holzvolumen-zunahme
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben ist die Änderungsrate $V'$. Was sagt ihr Vorzeichen über $V$ aus – und was bedeutet ein Hochpunkt von $V'$ für $V$?
+      - |-
+        $V'(t) > 0$ für alle $t \ge 0$ → $V$ steigt. Hochpunkt von $V'$ → Wendestelle von $V$ (kein Maximum). Zunahme $= \int_{[[o.t1]]}^{[[o.t2]]} V'(t)\,\mathrm{d}t$.
+      - |-
+        Stammfunktion: $\int \frac{[[o.c]] t}{t^2 + [[o.tH * o.tH]]}\,\mathrm{d}t = \frac{[[o.c]]}{2} \ln(t^2 + [[o.tH * o.tH]])$.
+    solution: |-
+      **1. Monotonie:** Für $t \ge 0$ sind beide Summanden von $V'$ nicht negativ und $[[o.d]] > 0$, also $V'(t) > 0$ – $V$ ist **monoton steigend**. Der Hochpunkt von $V'$ bei $t = [[o.tH]]$ ist eine Wendestelle von $V$ (dort ist $V$ positiv → negativ gekrümmt, kein Maximum).
+
+      **2. Zunahme von $t = [[o.t1]]$ bis $t = [[o.t2]]$:**
+      $$\int_{[[o.t1]]}^{[[o.t2]]} V'(t)\,\mathrm{d}t = \frac{[[o.c]]}{2} \ln\left(\frac{[[o.t2 * o.t2 + o.tH * o.tH]]}{[[o.t1 * o.t1 + o.tH * o.tH]]}\right) + [[o.d]] \cdot [[o.t2 - o.t1]] \approx [[num(o.c / 2 * ln((o.t2 * o.t2 + o.tH * o.tH) / (o.t1 * o.t1 + o.tH * o.tH)) + o.d * (o.t2 - o.t1), 0)]] \text{ m}^3$$
+
+      **Mit GeoGebra:** `V1(t) = [[o.c]] t / (t^2 + [[o.tH * o.tH]]) + [[o.d]]`, dann `Integral(V1, [[o.t1]], [[o.t2]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Hochpunkt von $V'$ als Maximum von $V$ deuten.
+      - Das Integral als Volumen zum Zeitpunkt $[[o.t2]]$ („auf") statt als Zunahme („um") lesen.

@@ -1,0 +1,25 @@
+id: srdp-bhs-a-wanderung-polynom-geringste-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist $s'(t)$. Wo hat eine Funktion ihr Minimum – und welche Funktion muss man hier untersuchen?
+      - |-
+        $s'(t) = [[num(3 * val(o.a3), 2)]] t^2 - [[num(2 * val(o.a2), 2)]] t + [[o.a1]]$ ist eine nach oben offene Parabel; ihr Minimum liegt bei $s''(t) = 0$.
+      - |-
+        Für (2): $s'(t) = [[o.vt]]$ lösen; zwischen den beiden Lösungen ist $s'(t) \le [[o.vt]]$.
+    solution: |-
+      **1. Geringste Geschwindigkeit:**
+      $$s''(t) = [[num(6 * val(o.a3), 2)]] t - [[num(2 * val(o.a2), 2)]] = 0 \Rightarrow t = \frac{[[num(2 * val(o.a2), 2)]]}{[[num(6 * val(o.a3), 2)]]} \approx [[num(val(o.a2) / (3 * val(o.a3)), 2)]] \text{ h}$$
+
+      **2. Geschwindigkeit höchstens $[[o.vt]]$ km/h:**
+      $$[[num(3 * val(o.a3), 2)]] t^2 - [[num(2 * val(o.a2), 2)]] t + [[num(val(o.a1) - val(o.vt), 2)]] = 0 \Rightarrow t_1 \approx [[num((2 * val(o.a2) - sqrt(4 * val(o.a2)^2 - 12 * val(o.a3) * (val(o.a1) - val(o.vt)))) / (6 * val(o.a3)), 2)]], \quad t_2 \approx [[num((2 * val(o.a2) + sqrt(4 * val(o.a2)^2 - 12 * val(o.a3) * (val(o.a1) - val(o.vt)))) / (6 * val(o.a3)), 2)]]$$
+      Dazwischen liegt die Parabel $s'$ unter der Geraden $y = [[o.vt]]$.
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.a3))]] t^3 - [[dot(val(o.a2))]] t^2 + [[dot(val(o.a1))]] t`, dann `Extremum(s')` und `Löse(s'(t) <= [[dot(val(o.vt))]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $s'(t) = 0$ lösen (die Wanderin bleibt nie stehen).
+      - Die Intervalle außerhalb der Lösungen wählen (dort ist sie schneller als $[[o.vt]]$ km/h).

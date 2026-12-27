@@ -1,0 +1,25 @@
+id: srdp-bhs-a-walnuss-laenge-schalendicke
+subtasks:
+  a:
+    hints:
+      - |-
+        $g$ enthält nur gerade Potenzen. Welche Substitution macht daraus eine quadratische Gleichung?
+      - |-
+        $u = x^2$: $-[[o.p]] u^2 - [[o.q]] u + [[o.top]] = 0$. Nur die positive Lösung für $u$ ist brauchbar; dann $x = \pm\sqrt{u}$, $L = 2\sqrt{u}$.
+      - |-
+        Für (2): $h(0) = a$ liegt um die Schalendicke $[[o.th]]$ mm $= [[num(val(o.th) / 10, 2)]]$ cm unter $g(0) = [[o.top]]$.
+    solution: |-
+      **1. Nullstellen von $g$** (Substitution $u = x^2$):
+      $$-[[o.p]] u^2 - [[o.q]] u + [[o.top]] = 0 \Rightarrow u = \frac{-[[o.q]] + \sqrt{[[o.q]]^2 + 4 \cdot [[o.p]] \cdot [[o.top]]}}{2 \cdot [[o.p]]} \approx [[num((-val(o.q) + sqrt(val(o.q)^2 + 4 * val(o.p) * val(o.top))) / (2 * val(o.p)), 4)]]$$
+      $$x = \pm\sqrt{u} \approx \pm [[num(sqrt((-val(o.q) + sqrt(val(o.q)^2 + 4 * val(o.p) * val(o.top))) / (2 * val(o.p))), 3)]] \Rightarrow L \approx [[num(2 * sqrt((-val(o.q) + sqrt(val(o.q)^2 + 4 * val(o.p) * val(o.top))) / (2 * val(o.p))), 3)]] \text{ cm}$$
+
+      **2. Parameter $a$:** Schalendicke bei $x = 0$: $g(0) - h(0) = [[o.top]] - a = [[num(val(o.th) / 10, 2)]]$ cm $\Rightarrow a = [[num(val(o.top) - val(o.th) / 10, 2)]]$
+
+      **Mit GeoGebra:** `Nullstelle(-[[dot(val(o.p))]] x^4 - [[dot(val(o.q))]] x^2 + [[dot(val(o.top))]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur eine Nullstelle (halbe Länge) angeben.
+      - Millimeter nicht in Zentimeter umrechnen.
+      - Die Schalendicke addieren statt abziehen.
