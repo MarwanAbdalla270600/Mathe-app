@@ -1,0 +1,24 @@
+id: srdp-bhs-a-radioaktiver-zerfall-halbwertszeit-lambda
+subtasks:
+  a:
+    hints:
+      - |-
+        $N([[o.T]]) = \frac{N_0}{2}$: Was passiert nach $[[o.T]]$ [[o.u]] mit der Anzahl der Atome?
+      - |-
+        Die Zeit, nach der nur noch die Hälfte vorhanden ist, heißt Halbwertszeit. Für $\lambda$: $N_0 \cdot e^{-\lambda \cdot [[o.T]]} = \frac{N_0}{2}$.
+      - |-
+        Durch $N_0$ dividieren und logarithmieren: $-\lambda \cdot [[o.T]] = \ln(0{,}5) = -\ln 2$.
+    solution: |-
+      **1. Deutung:** Nach $[[o.T]]$ [[o.u]] ist nur noch die Hälfte der Atome vorhanden – $[[o.T]]$ ist die Halbwertszeit von [[o.name]] in [[o.u]].
+
+      **2. Parameter $\lambda$:**
+      $$e^{-\lambda \cdot [[o.T]]} = \frac{1}{2} \ \Rightarrow\ -\lambda \cdot [[o.T]] = -\ln 2 \ \Rightarrow\ \lambda = \frac{\ln 2}{[[o.T]]} \approx [[num(ln(2) / val(o.T), 5)]]$$
+
+      **Mit GeoGebra:** `NLöse(exp(-λ * [[dot(val(o.T))]]) = 0.5, λ)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\lambda = \frac{[[o.T]]}{\ln 2}$ (Bruch umgedreht).
+      - $\lambda = \frac{1}{2 \cdot [[o.T]]}$ – das wäre lineare Abnahme.
+      - Die Halbwertszeit als Zeit deuten, nach der alle Atome zerfallen sind.

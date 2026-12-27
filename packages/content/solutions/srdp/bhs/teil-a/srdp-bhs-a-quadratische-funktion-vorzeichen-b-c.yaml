@@ -1,0 +1,26 @@
+id: srdp-bhs-a-quadratische-funktion-vorzeichen-b-c
+subtasks:
+  a:
+    hints:
+      - |-
+        $B$ ist ein Extrempunkt **auf** der $x$-Achse – also der Scheitelpunkt. Welche Form der Funktionsgleichung bietet sich an?
+      - |-
+        Scheitelpunktform: $f(x) = \frac{1}{4} \cdot (x - [[o.xB]])^2 + 0$. Multiplizieren Sie aus.
+      - |-
+        Vergleichen Sie mit $\frac{1}{4} x^2 + b x + c$: $c = f(0)$ und $b$ ist der Koeffizient von $x$.
+    solution: |-
+      **1. Scheitelpunktform:** Der Scheitel ist $B = ([[o.xB]] \mid 0)$, daher
+      $$f(x) = \frac{1}{4} \cdot (x - [[o.xB]])^2$$
+
+      **2. Ausmultiplizieren:**
+      $$f(x) = \frac{1}{4} \cdot (x^2 - [[num(2 * val(o.xB), 2)]] x + [[num(val(o.xB)^2, 4)]]) = \frac{1}{4} x^2 - [[num(val(o.xB) / 2, 2)]] x + [[num(val(o.xB)^2 / 4, 4)]]$$
+
+      **3. Koeffizienten:** $c = [[num(val(o.xB)^2 / 4, 4)]] > 0$ (Schnittpunkt mit der positiven senkrechten Achse) und $b = -[[num(val(o.xB) / 2, 2)]] < 0$. Allgemein: Scheitel bei $x_S = -\frac{b}{2a} > 0$ mit $a > 0$ erzwingt $b < 0$.
+
+      **Mit GeoGebra:** `Ausmultiplizieren(1/4 (x - [[dot(val(o.xB))]])^2)`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $b$ falsch bestimmen (Scheitel rechts $\Rightarrow$ $b < 0$ bei $a > 0$).
+      - Beim Ausmultiplizieren den Faktor $\frac{1}{4}$ nur auf $x^2$ anwenden ($b = -[[num(val(o.xB), 2)]]$ statt $-[[num(val(o.xB) / 2, 2)]]$).

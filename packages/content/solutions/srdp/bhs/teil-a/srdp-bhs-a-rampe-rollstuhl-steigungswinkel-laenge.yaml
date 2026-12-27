@@ -1,0 +1,25 @@
+id: srdp-bhs-a-rampe-rollstuhl-steigungswinkel-laenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Steigung von $[[o.p]]\,\%$ bedeutet: $[[o.p]]$ cm Höhe auf $100$ cm **waagrechte** Strecke. Welche Winkelfunktion gehört zu Höhe und waagrechter Strecke?
+      - |-
+        $\tan(\alpha) = \frac{[[o.p]]}{100}$. Der Weg auf der Rampe ist die schräge Seite (Hypotenuse).
+      - |-
+        $\sin(\alpha) = \frac{\text{Höhe}}{\text{Rampenlänge}}$, also Rampenlänge $= \frac{[[num(o.hc / 100, 2)]] \text{ m}}{\sin(\alpha)}$.
+    solution: |-
+      **1. Steigungswinkel:**
+      $$\tan(\alpha) = \frac{[[o.p]]}{100} = [[num(val(o.p) / 100, 2)]] \ \Rightarrow\ \alpha = \arctan([[num(val(o.p) / 100, 2)]]) \approx [[num(atand(val(o.p) / 100), 2)]]°$$
+
+      **2. Rampenlänge:** Höhenunterschied $[[o.hc]]$ cm $= [[num(o.hc / 100, 2)]]$ m ist die Gegenkathete, die Rampe die Hypotenuse:
+      $$s = \frac{[[num(o.hc / 100, 2)]]}{\sin([[num(atand(val(o.p) / 100), 2)]]°)} \approx [[num(o.hc / 100 / sind(atand(val(o.p) / 100)), 2)]] \text{ m}$$
+
+      **Mit GeoGebra:** `atan([[dot(val(o.p) / 100)]]) / °` und `[[dot(o.hc / 100)]] / sin(atan([[dot(val(o.p) / 100)]]))`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.p]]\,\%$ als Winkel $[[o.p]]°$ deuten.
+      - Die waagrechte Strecke $\frac{[[num(o.hc / 100, 2)]]}{\tan(\alpha)} \approx [[num(o.hc / val(o.p), 2)]]$ m statt der Rampenlänge berechnen (der Unterschied ist klein).
+      - cm nicht in m umrechnen.

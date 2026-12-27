@@ -1,0 +1,25 @@
+id: srdp-bhs-a-rasenmaehroboter-phasen-geschwindigkeit-weg
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Geschwindigkeit ist eine Stammfunktion der Beschleunigung. Was folgt aus konstanter Beschleunigung, was aus Beschleunigung $0$?
+      - |-
+        Phase 1: $v(t) = [[o.a0]] \cdot t$ (Start bei $0$). Am Ende von Phase 1: $v([[o.T1]]) = [[o.a0]] \cdot [[o.T1]]$. Phase 2: Diese Geschwindigkeit bleibt erhalten.
+      - |-
+        Weg in Phase 2 $=$ konstante Geschwindigkeit $\cdot$ Dauer $([[o.T2]] - [[o.T1]])$ s.
+    solution: |-
+      **1. Phase 1:** Konstante Beschleunigung $[[o.a0]]$ m/s², $v(0) = 0$:
+      $$v(t) = [[o.a0]] \cdot t \quad (\text{linear}), \qquad v([[o.T1]]) = [[o.a0]] \cdot [[o.T1]] = [[num(val(o.a0) * val(o.T1), 3)]] \text{ m/s}$$
+
+      **2. Phase 2:** Beschleunigung $0$ heißt: Die Geschwindigkeit ändert sich nicht – sie bleibt konstant $[[num(val(o.a0) * val(o.T1), 3)]]$ m/s (kein Stillstand!).
+
+      **3. Weg in Phase 2:**
+      $$s = [[num(val(o.a0) * val(o.T1), 3)]] \cdot ([[o.T2]] - [[o.T1]]) = [[num(val(o.a0) * val(o.T1), 3)]] \cdot [[num(o.T2 - val(o.T1), 1)]] = [[num(val(o.a0) * val(o.T1) * (o.T2 - val(o.T1)), 2)]] \text{ m}$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Beschleunigung $0$ mit Geschwindigkeit $0$ verwechseln.
+      - Für den Weg die ganze Zeit $[[o.T2]]$ s statt der Dauer von Phase 2 verwenden.
+      - Die Geschwindigkeit quadratisch ansetzen (das wäre der Weg in Phase 1).

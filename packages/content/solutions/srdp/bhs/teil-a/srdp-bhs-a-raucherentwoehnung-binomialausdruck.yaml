@@ -1,0 +1,24 @@
+id: srdp-bhs-a-raucherentwoehnung-binomialausdruck
+subtasks:
+  a:
+    hints:
+      - |-
+        $X$ … Anzahl der Raucher mit erfolgreicher Kur. Welche Verteilung hat $X$, und was ist die Trefferwahrscheinlichkeit?
+      - |-
+        $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$. Gesucht: $P(X = [[o.k]])$.
+      - |-
+        $P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$: $p$ gehört zu den $[[o.k]]$ Erfolgen, $1 - p$ zu den $[[o.n - o.k]]$ Misserfolgen.
+    solution: |-
+      **1. Modell:** $[[o.n]]$ unabhängige Versuche, Erfolgswahrscheinlichkeit $p = [[num(val(o.pp) / 100, 2)]]$: $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$.
+
+      **2. Formel:**
+      $$P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} \cdot [[num(val(o.pp) / 100, 2)]]^{[[o.k]]} \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n - o.k]]}$$
+      - $\binom{[[o.n]]}{[[o.k]]}$: Anzahl der Möglichkeiten, welche $[[o.k]]$ Raucher erfolgreich sind
+      - $[[num(val(o.pp) / 100, 2)]]^{[[o.k]]}$: $[[o.k]]$ Erfolge
+      - $[[num(1 - val(o.pp) / 100, 2)]]^{[[o.n - o.k]]}$: $[[o.n - o.k]]$ Misserfolge
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Erfolgs- und Misserfolgswahrscheinlichkeit vertauschen.
+      - $1 - \ldots$ davorsetzen (das wäre „nicht genau $[[o.k]]$").

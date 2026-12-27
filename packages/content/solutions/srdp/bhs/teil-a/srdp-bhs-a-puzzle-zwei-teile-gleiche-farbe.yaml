@@ -1,0 +1,43 @@
+id: srdp-bhs-a-puzzle-zwei-teile-gleiche-farbe
+subtasks:
+  a:
+    hints:
+      - |-
+        „Dieselbe Farbe" heißt: beide gelb **oder** beide blau **oder** beide rot **oder** beide grün. Es wird ohne Zurücklegen gezogen.
+      - |-
+        Beide gelb: $\frac{[[o.a]]}{[[o.N]]} \cdot \frac{[[o.a - 1]]}{[[o.N - 1]]}$. Analog für die anderen Farben.
+      - |-
+        Die vier Pfadwahrscheinlichkeiten addieren: $\frac{[[o.a]] \cdot [[o.a - 1]] + [[o.b]] \cdot [[o.b - 1]] + [[o.c]] \cdot [[o.c - 1]] + [[o.d]] \cdot [[o.d - 1]]}{[[o.N]] \cdot [[o.N - 1]]}$
+    solution: |-
+      **1. Pfade im Baumdiagramm** (ohne Zurücklegen):
+      - beide gelb: $\frac{[[o.a]]}{[[o.N]]} \cdot \frac{[[o.a - 1]]}{[[o.N - 1]]}$
+      - beide blau: $\frac{[[o.b]]}{[[o.N]]} \cdot \frac{[[o.b - 1]]}{[[o.N - 1]]}$
+      - beide rot: $\frac{[[o.c]]}{[[o.N]]} \cdot \frac{[[o.c - 1]]}{[[o.N - 1]]}$
+      - beide grün: $\frac{[[o.d]]}{[[o.N]]} \cdot \frac{[[o.d - 1]]}{[[o.N - 1]]}$
+
+      **2. Summe:**
+      $$P = \frac{[[o.a * (o.a - 1)]] + [[o.b * (o.b - 1)]] + [[o.c * (o.c - 1)]] + [[o.d * (o.d - 1)]]}{[[o.N * (o.N - 1)]]} = \frac{[[o.a * (o.a - 1) + o.b * (o.b - 1) + o.c * (o.c - 1) + o.d * (o.d - 1)]]}{[[o.N * (o.N - 1)]]} \approx [[num(100 * (o.a * (o.a - 1) + o.b * (o.b - 1) + o.c * (o.c - 1) + o.d * (o.d - 1)) / (o.N * (o.N - 1)), 2)]]\,\%$$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen ($\frac{n_i}{[[o.N]]} \cdot \frac{n_i}{[[o.N]]}$).
+      - Nur eine Farbe berücksichtigen oder die Gegenwahrscheinlichkeit angeben.
+  b:
+    hints:
+      - |-
+        Deuten Sie zuerst das Produkt $[[o1.fr]]$: Welches Ereignis beschreibt es?
+      - |-
+        Es ist die Wahrscheinlichkeit, dass alle $[[o1.k]]$ entnommenen Teile blau sind (die Anzahl der blauen Teile sinkt jedes Mal um $1$).
+      - |-
+        $1 - P(\text{alle blau})$ ist die Wahrscheinlichkeit des Gegenereignisses. Was ist das Gegenteil von „alle blau"?
+    solution: |-
+      **1. Produkt:** $[[o1.fr]]$: Das erste Teil ist blau ($\frac{[[o1.b]]}{[[o1.N]]}$), das zweite auch (ein blaues weniger) usw. – also $P(\text{alle } [[o1.k]] \text{ Teile blau})$.
+
+      **2. Gegenereignis:** $1 - P(\text{alle blau})$ = Wahrscheinlichkeit, dass **nicht alle** blau sind, d. h. mindestens eines nicht blau ist.
+
+      **Ergebnis:** Es ist die Wahrscheinlichkeit, [[o1.A]]
+
+      **Typische Fehler:**
+      - Das Gegenereignis von „alle blau" für „keines blau" halten.
+      - „Mindestens eines nicht blau" mit „genau eines nicht blau" verwechseln.
