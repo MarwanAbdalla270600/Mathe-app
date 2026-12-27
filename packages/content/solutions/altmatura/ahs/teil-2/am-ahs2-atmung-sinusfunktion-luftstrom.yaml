@@ -1,0 +1,42 @@
+id: am-ahs2-atmung-sinusfunktion-luftstrom
+subtasks:
+  a1:
+    hints:
+      - |-
+        Für $\sin(\omega t)$ gilt: Periode $P = \frac{2\pi}{\omega}$.
+      - |-
+        Hier ist $\omega = [[o.w]]$.
+      - |-
+        Nach einer Periode wiederholt sich der Luftstrom – was ist in dieser Zeit passiert?
+    solution: |-
+      **1. Periode:**
+
+      $$P = \frac{2\pi}{\omega} = \frac{2\pi}{[[o.w]]} = [[o.P]] \text{ s}$$
+
+      **2. Deutung:** In der ersten Hälfte ($L > 0$) wird eingeatmet, in der zweiten ($L < 0$) ausgeatmet. Eine Periode ist also ein ganzer Atemzyklus.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die halbe Periode $[[o.P2]]$ s (nur Einatmen) angeben; die Amplitude $[[o.A]]$ mit der Periode verwechseln.
+  b1:
+    hints:
+      - |-
+        Im Intervall $[0; [[o.P2]]]$ ist $L(t) \geq 0$ – es wird nur eingeatmet.
+      - |-
+        Stammfunktion: $-\frac{[[o.A]]}{\omega} \cos(\omega t)$.
+      - |-
+        $\int_0^{[[o.P2]]} L(t)\,\mathrm{d}t = \frac{[[o.A]]}{\omega} \cdot (1 - \cos \pi) = \frac{2 \cdot [[o.A]]}{\omega}$.
+    solution: |-
+      **1. Stammfunktion:** $\int L(t)\,\mathrm{d}t = -\frac{[[o.A]]}{\omega} \cos(\omega t)$.
+
+      **2. Grenzen einsetzen:** Bei $t = [[o.P2]]$ (halbe Periode) ist $\omega t = \pi$:
+
+      $$\int_0^{[[o.P2]]} L(t)\,\mathrm{d}t = -\frac{[[o.A]]}{\omega} \cdot (\cos \pi - \cos 0) = \frac{2 \cdot [[o.A]]}{\omega} \approx [[o.V]] \text{ L}$$
+
+      **3. Deutung:** Integral des Luftstroms über die Einatemphase = insgesamt eingeatmetes Luftvolumen.
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.A))]] sin(2pi/[[dot(o.P)]] x), 0, [[dot(val(o.P2))]])` liefert den Wert. Die Deutung als Volumen (L) statt als Luftstrom (L/s) müssen Sie selbst treffen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Über eine ganze Periode integrieren (Ergebnis $0$); das Ergebnis in L/s angeben.

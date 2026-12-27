@@ -1,0 +1,102 @@
+id: am-ahs2-ansteigende-strasse
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Differenzenquotient in $\lbrack 0; 60 \rbrack$ ist $\frac{h(60) - h(0)}{60 - 0}$.
+      - |-
+        $h(0) = 0$ und $h(60) = [[o.H]]$ (Punkt $B$).
+      - |-
+        Einheit: Meter Höhe pro Meter waagrecht – das ist eine mittlere, keine momentane Steigung.
+    solution: |-
+      **1. Differenzenquotient:**
+
+      $$\frac{h(60) - h(0)}{60} = \frac{[[o.H]] - 0}{60} \approx [[o.dq]]$$
+
+      **2. Deutung:** Im Mittel steigt die Straße pro Meter in waagrechter Richtung um rund $[[o.dq]]$ m, also etwa $[[o.cm]]$ cm.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Wert als Steigung in einem bestimmten Punkt deuten (das wäre die Ableitung); durch $[[o.H]]$ statt durch $60$ teilen.
+  a2:
+    hints:
+      - |-
+        An einer Wendestelle hat $h'$ (die Steigung) ein lokales Extremum. Muss es ein Maximum sein?
+      - |-
+        Denken Sie an $f(x) = x^3$: Wendestelle bei $x = 0$. Wie groß ist $f'(0)$ im Vergleich zu $f'(x)$ daneben?
+      - |-
+        Ob Maximum oder Minimum der Steigung, hängt vom Vorzeichen des Leitkoeffizienten ab.
+    solution: |-
+      **1. Wendestelle und Steigung:** An einer Wendestelle gilt $h''(x_W) = 0$ mit Vorzeichenwechsel – $h'$ hat dort ein lokales Extremum.
+
+      **2. Gegenbeispiel:** $f(x) = x^3$ ist streng monoton steigend und hat bei $x = 0$ eine Wendestelle mit $f'(0) = 0$. Dort ist die Steigung **minimal**, nicht maximal.
+
+      **3. Allgemein:** Bei positivem Leitkoeffizienten ist die Steigung an der Wendestelle minimal, bei negativem maximal. Die Aussage trifft also nicht sicher zu.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Wendestelle automatisch mit „steilste Stelle“ gleichsetzen.
+  b1:
+    hints:
+      - |-
+        Konstante Steigung bedeutet: $h_1$ ist eine lineare Funktion durch $A = (0 \mid 0)$ und $B = (60 \mid [[o.H]])$.
+      - |-
+        $k = \frac{[[o.H]]}{60}$, also $h_1(x) = k \cdot x$.
+      - |-
+        Für den Steigungswinkel gilt $\tan \alpha = k$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.H]] - 0}{60 - 0} = [[o.kf]]$.
+
+      **2. Gleichung:** $h_1(x) = [[o.kf]] x$ (durch den Ursprung, weil $A = (0 \mid 0)$).
+
+      **3. Winkel:**
+
+      $$\tan \alpha = [[o.kf]] \quad\Rightarrow\quad \alpha \approx [[o.al]]°$$
+
+      **Mit GeoGebra:** `atand([[o.H]] / 60)` liefert den Winkel in Grad.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $\sin \alpha = k$ verwenden (die Straßenlänge ist nicht 60 m); den Taschenrechner im Bogenmaß lassen.
+  c1:
+    hints:
+      - |-
+        Die Fahrt endet, wenn das Auto die Höhe von $B$ erreicht: $g(t) = [[o.H]]$.
+      - |-
+        $[[o.p]] t^2 + [[o.qt]] = [[o.H]]$ ist eine quadratische Gleichung.
+      - |-
+        Nur die positive Lösung ist sinnvoll.
+    solution: |-
+      **1. Gleichung:**
+
+      $$[[o.p]] t^2 + [[o.qt]] = [[o.H]]$$
+
+      **2. Auf Nullform bringen und lösen** (z. B. mit der Lösungsformel); nur $t > 0$ ist sinnvoll:
+
+      $$t \approx [[o.T]] \text{ s}$$
+
+      **Mit GeoGebra:** `Löse([[o.p]] t^2 + [[o.qt]] = [[o.H]], t)` im CAS – die negative Lösung verwerfen. Achtung: $\frac{a}{b}$ als `a/b` eingeben.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Die negative Lösung angeben; $g(t) = 60$ setzen (60 m ist die waagrechte Entfernung, nicht die Höhe).
+  c2:
+    hints:
+      - |-
+        Die momentane Änderungsrate der Höhe ist $g'(t)$.
+      - |-
+        $g'(t) = [[o.p2]] t + [[o.q]]$ ist steigend – der größte Wert tritt am Ende der Fahrt auf.
+      - |-
+        Berechnen Sie $g'([[o.T]])$ und vergleichen Sie mit $[[o.th]]$ m/s.
+    solution: |-
+      **1. Ableitung:** $g'(t) = [[o.p2]] t + [[o.q]]$.
+
+      **2. Größter Wert:** $g'$ ist streng monoton steigend, also maximal bei $t = [[o.T]]$:
+
+      $$g'([[o.T]]) \approx [[o.gm]] \text{ m/s}$$
+
+      **3. Vergleich** mit der Grenze $[[o.th]]$ m/s.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $g$ statt $g'$ mit der Grenze vergleichen; $g'$ am Anfang der Fahrt auswerten.

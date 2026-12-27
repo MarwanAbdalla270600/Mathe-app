@@ -1,0 +1,64 @@
+id: am-ahs2-atemstromstaerke
+subtasks:
+  a2:
+    hints:
+      - |-
+        Das Luftvolumen in der Lunge nimmt zu, solange $f > 0$ (Einatmen), und ab, solange $f < 0$ (Ausatmen).
+      - |-
+        Minimal ist es am Ende der Ausatmungsphase – das ist das Ende einer ganzen Periode von $f$.
+      - |-
+        Periode: $T = \frac{2\pi}{[[o.k]]}$.
+    solution: |-
+      **1. Volumen und Atemstromstärke:** $f$ ist die Änderungsrate des Volumens. Das Volumen ist minimal, wenn $f$ von negativ nach positiv wechselt.
+
+      **2. Vorzeichen von $f$:** $f(t) = [[o.A]] \sin([[o.k]] t) > 0$ für $0 < [[o.k]] t < \pi$ (Einatmen), $< 0$ für $\pi < [[o.k]] t < 2\pi$ (Ausatmen).
+
+      **3. Erstes Minimum** bei $[[o.k]] t = 2\pi$:
+
+      $$t_2 = \frac{2\pi}{[[o.k]]} \approx [[o.t2]] \text{ s}$$
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.A))]] sin([[dot(val(o.k))]] t)` zeichnen; die zweite positive Nullstelle (`Nullstelle(f, 0.1, 10)`) mit Vorzeichenwechsel von $-$ nach $+$ ist $t_2$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Minimum von $f$ statt das Minimum des Volumens suchen ($f$ ist minimal bei $\frac{3\pi}{2 \cdot [[o.k]]}$, mitten in der Ausatmung).
+  b1:
+    hints:
+      - |-
+        Das Integral einer Änderungsrate ist die Gesamtänderung der Größe.
+      - |-
+        $\int_0^{[[o.tb]]} f(t)\,\mathrm{d}t$ ist die in den ersten [[o.tbT]] s eingeatmete Luftmenge.
+      - |-
+        Dazu kommt das Anfangsvolumen $[[o.V0]]$ L.
+    solution: |-
+      **1. Integral deuten:** $\int_0^{[[o.tb]]} f(t)\,\mathrm{d}t$ ist die Volumenänderung im Zeitraum $[0; [[o.tb]]]$.
+
+      **2. Plus Anfangswert:** $[[o.V0]]$ L waren zu Beginn in der Lunge. Die Summe ist das Volumen zum Zeitpunkt $t = [[o.tb]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das Ergebnis als eingeatmete Menge deuten (dafür dürfte $[[o.V0]]$ nicht addiert werden) oder als Atemstromstärke.
+  b2:
+    hints:
+      - |-
+        $V$ ist eine Stammfunktion von $f$, weil $f$ die Änderungsrate des eingeatmeten Volumens ist.
+      - |-
+        Eine Stammfunktion von $\sin([[o.k]] t)$ ist $-\frac{1}{[[o.k]]} \cos([[o.k]] t)$.
+      - |-
+        Bestimmen Sie die Integrationskonstante aus $V(0) = 0$.
+    solution: |-
+      **1. Stammfunktion:**
+
+      $$V(t) = -\frac{[[o.A]]}{[[o.k]]} \cos([[o.k]] t) + C = -[[o.Ak]] \cos([[o.k]] t) + C$$
+
+      **2. Anfangsbedingung:** $V(0) = -[[o.Ak]] \cdot \cos 0 + C = -[[o.Ak]] + C = 0 \Rightarrow C = [[o.Ak]]$.
+
+      **3. Ergebnis:**
+
+      $$V(t) = -[[o.Ak]] \cos([[o.k]] t) + [[o.Ak]]$$
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.A))]] sin([[dot(val(o.k))]] x), 0, t)` im CAS liefert $V(t)$ direkt.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Beim Integrieren nicht durch $[[o.k]]$ teilen; die Konstante vergessen (dann ist $V(0) \neq 0$).

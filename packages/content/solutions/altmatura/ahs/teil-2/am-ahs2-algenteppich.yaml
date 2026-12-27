@@ -1,0 +1,128 @@
+id: am-ahs2-algenteppich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei exponentiellem Wachstum ist der Quotient aufeinanderfolgender Werte (ungefähr) konstant.
+      - |-
+        Berechnen Sie z. B. $\frac{A(1)}{A(0)}$ und $\frac{A(2)}{A(1)}$ – das ist der Wachstumsfaktor $q$.
+      - |-
+        $A(t) = A(0) \cdot q^t$ mit $A(0) = [[o.A0]]$.
+    solution: |-
+      **1. Quotienten:** $\frac{A(1)}{A(0)} \approx \frac{A(2)}{A(1)} \approx \ldots \approx [[o.q]]$ – konstanter Faktor, also exponentielles Wachstum.
+
+      **2. Wachstumsrate:** Faktor $[[o.q]]$ entspricht einer Zunahme um $[[o.pp]]\,\%$ pro Woche.
+
+      **3. Funktionsgleichung:**
+
+      $$A(t) = [[o.A0]] \cdot [[o.q]]^t$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Lineares Modell wählen (Differenzen sind nicht konstant); Basis und Anfangswert vertauschen.
+  a2:
+    hints:
+      - |-
+        Rechnen Sie Woche für Woche: Bestand vor der Ernte → $[[o.h]]$ m² abziehen → mit $[[o.q]]$ multiplizieren.
+      - |-
+        Start: Ende der 5. Woche mit $A(5) \approx [[o.A5]]$ m².
+      - |-
+        Es kann so lange geerntet werden, wie der Bestand vor der Ernte mindestens $[[o.h]]$ m² beträgt.
+    solution: |-
+      **1. Rekursion:** $A_{\text{neu}} = (A_{\text{alt}} - [[o.h]]) \cdot [[o.q]]$.
+
+      **2. Bestände vor den Ernten:** [[o.seq]] (in m²).
+
+      **3. Abbruch:** Sobald der Bestand unter $[[o.h]]$ m² fällt, ist keine volle Ernte mehr möglich.
+
+      **Mit GeoGebra:** In der Tabellenansicht A1 = [[dot(val(o.A5))]], A2 = `(A1 - [[o.h]]) * [[dot(val(o.q))]]` und nach unten ziehen – so sieht man schnell, wann der Bestand zu klein wird.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Erst multiplizieren, dann ernten (falsche Reihenfolge); die erste Ernte am Ende der 5. Woche nicht mitzählen.
+  b1:
+    hints:
+      - |-
+        Gesucht ist die mittlere Änderungsrate (Differenzenquotient) im Intervall $[2; 4]$.
+      - |-
+        $\frac{A(4) - A(2)}{4 - 2}$.
+      - |-
+        Werte aus der Tabelle: $A(2) = [[o.A2]]$, $A(4) = [[o.A4]]$.
+    solution: |-
+      **1. Differenzenquotient:**
+
+      $$\frac{A(4) - A(2)}{4 - 2} = \frac{[[o.A4]] - [[o.A2]]}{2} = [[o.dq]] \text{ m}^2 \text{ pro Woche}$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Nicht durch $2$ Wochen teilen; den Quotienten $\frac{A(4)}{A(2)}$ bilden.
+  b2:
+    hints:
+      - |-
+        $w(A) = k \cdot A \cdot ([[o.S]] - A)$ ist eine nach unten offene Parabel in $A$ mit Nullstellen $0$ und $[[o.S]]$.
+      - |-
+        Der Scheitel einer Parabel liegt in der Mitte zwischen den Nullstellen.
+      - |-
+        Alternativ: $w'(A) = k \cdot ([[o.S]] - 2A) = 0$.
+    solution: |-
+      **1. Ableitung nach $A$:**
+
+      $$w(A) = k \cdot ([[o.S]] A - A^2) \quad\Rightarrow\quad w'(A) = k \cdot ([[o.S]] - 2A)$$
+
+      **2. Nullsetzen:** $[[o.S]] - 2A = 0 \Rightarrow A_1 = [[o.S2]]$ m².
+
+      **3. Maximum:** $w''(A) = -2k < 0$, also Maximum. Anschaulich: Die Wachstumsgeschwindigkeit ist am größten, wenn der Teich halb bedeckt ist.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Maximalfläche $[[o.S]]$ angeben (dort ist $w = 0$).
+  c1:
+    hints:
+      - |-
+        Setzen Sie $t = 5$ und $A_2(5) = [[o.A5]]$ ein.
+      - |-
+        Umformen: $1 + [[o.cc]] \cdot e^{-[[o.S5]] k} = \frac{[[o.S]]}{[[o.A5]]}$.
+      - |-
+        Isolieren Sie $e^{-[[o.S5]] k}$, logarithmieren Sie und lösen Sie nach $k$.
+    solution: |-
+      **1. Einsetzen:**
+
+      $$[[o.A5]] = \frac{[[o.S]]}{1 + [[o.cc]] \cdot e^{-[[o.S5]] k}}$$
+
+      **2. Umformen:**
+
+      $$e^{-[[o.S5]] k} = \frac{\frac{[[o.S]]}{[[o.A5]]} - 1}{[[o.cc]]}$$
+
+      **3. Logarithmieren:**
+
+      $$k = -\frac{1}{[[o.S5]]} \cdot \ln\left(\frac{\frac{[[o.S]]}{[[o.A5]]} - 1}{[[o.cc]]}\right) \approx [[o.kv]]$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.A5))]] = [[o.S]] / (1 + [[dot(val(o.cc))]] exp(-[[o.S5]] k)), k)` im CAS. Achten Sie darauf, dass im Exponenten $[[o.S]] \cdot k \cdot 5 = [[o.S5]] k$ steht.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Den Faktor $[[o.S]]$ im Exponenten vergessen.
+  c2:
+    hints:
+      - |-
+        $[[o.g]]\,\%$ der Teichfläche sind $[[o.gS]]$ m².
+      - |-
+        Lösen Sie $\frac{[[o.S]]}{1 + [[o.cc]] \cdot e^{-[[o.S]] k t}} = [[o.gS]]$ mit dem $k$ aus c1.
+      - |-
+        Umformen wie in c1, dann nach $t$ statt nach $k$ auflösen.
+    solution: |-
+      **1. Zielwert:** $\frac{[[o.g]]}{100} \cdot [[o.S]] = [[o.gS]]$ m².
+
+      **2. Gleichung:**
+
+      $$[[o.gS]] = \frac{[[o.S]]}{1 + [[o.cc]] \cdot e^{-[[o.S]] \cdot k \cdot t}}$$
+
+      **3. Lösen** (mit $k \approx [[o.kv]]$):
+
+      $$t = -\frac{1}{[[o.S]] k} \ln\left(\frac{\frac{[[o.S]]}{[[o.gS]]} - 1}{[[o.cc]]}\right) \approx [[o.tg]] \text{ Wochen}$$
+
+      **Mit GeoGebra:** Funktion `A2(t) = [[o.S]] / (1 + [[dot(val(o.cc))]] exp(-[[o.S]] * [[dot(val(o.kv))]] t))` eingeben und `Schneide(A2, y = [[dot(val(o.gS))]])` – die $x$-Koordinate ist der gesuchte Zeitpunkt.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $[[o.g]]$ statt $[[o.gS]]$ m² einsetzen; mit gerundetem $k$ zu ungenau rechnen.

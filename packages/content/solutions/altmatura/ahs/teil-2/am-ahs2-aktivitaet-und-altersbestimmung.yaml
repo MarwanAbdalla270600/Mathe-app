@@ -1,0 +1,109 @@
+id: am-ahs2-aktivitaet-und-altersbestimmung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Aktivität ist der Betrag der Ableitung: $A(t) = |N'(t)|$. Leiten Sie $N(t) = N_0 \cdot e^{-\lambda t}$ ab.
+      - |-
+        $N'(t) = -\lambda N_0 e^{-\lambda t}$, also $A(t) = \lambda N_0 e^{-\lambda t}$ und bei $t = 0$: $A_0 = \lambda \cdot N_0$.
+      - |-
+        $N_0 = \frac{A_0}{\lambda} = \frac{[[o.A0]]}{[[o.lam]]}$.
+    solution: |-
+      **1. Aktivität als Ableitung:**
+
+      $$N'(t) = -\lambda \cdot N_0 \cdot e^{-\lambda t} \quad\Rightarrow\quad A(t) = |N'(t)| = \lambda \cdot N_0 \cdot e^{-\lambda t}$$
+
+      **2. Bei $t = 0$:** $A_0 = \lambda \cdot N_0$.
+
+      **3. Nach $N_0$ lösen:**
+
+      $$N_0 = \frac{A_0}{\lambda} = \frac{[[o.A0]]}{[[o.lam]]} \approx [[o.N0]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $A_0 \cdot \lambda$ statt $\frac{A_0}{\lambda}$ rechnen – Plausibilität: Bei einer winzigen Zerfallskonstante braucht man sehr viele Kerne für eine messbare Aktivität.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie die Anfangsaktivität des Holzes: $A_0 = [[o.m]] \cdot 0{,}267$ Bq.
+      - |-
+        Ansatz: $[[o.A]] = A_0 \cdot e^{-1{,}21 \cdot 10^{-4} \cdot t}$.
+      - |-
+        Durch $A_0$ dividieren, logarithmieren: $t = -\frac{\ln\left(\frac{[[o.A]]}{A_0}\right)}{1{,}21 \cdot 10^{-4}}$.
+    solution: |-
+      **1. Anfangsaktivität:** $A_0 = [[o.m]] \cdot 0{,}267 = [[o.A0c]]$ Bq.
+
+      **2. Gleichung:**
+
+      $$[[o.A]] = [[o.A0c]] \cdot e^{-1{,}21 \cdot 10^{-4} \cdot t}$$
+
+      **3. Lösen:**
+
+      $$t = -\frac{\ln\left(\frac{[[o.A]]}{[[o.A0c]]}\right)}{1{,}21 \cdot 10^{-4}} \approx [[o.t]] \text{ Jahre}$$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.A))]] = [[dot(val(o.A0c))]] * exp(-0.000121 t), t)` im CAS liefert $t$ direkt. Wichtig: Die Anfangsaktivität muss zuerst auf die Masse $[[o.m]]$ g hochgerechnet werden – sonst ist das Ergebnis falsch.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Mit $0{,}267$ Bq statt mit $[[o.A0c]]$ Bq als Anfangswert rechnen.
+  b2:
+    hints:
+      - |-
+        Nach einer Halbwertszeit ist genau die Hälfte der Kerne zerfallen. Berechnen Sie die Halbwertszeit von C-14.
+      - |-
+        $\tau = \frac{\ln 2}{\lambda} = \frac{\ln 2}{1{,}21 \cdot 10^{-4}} \approx 5728$ Jahre.
+      - |-
+        Vergleichen Sie das Alter aus b1 ($\approx [[o.t]]$ Jahre) mit $\tau$.
+    solution: |-
+      **1. Halbwertszeit:**
+
+      $$\tau = \frac{\ln 2}{1{,}21 \cdot 10^{-4}} \approx 5728 \text{ Jahre}$$
+
+      **2. Vergleich:** Das Holz ist etwa $[[o.t]]$ Jahre alt.
+
+      - Alter $< \tau$: weniger als die Hälfte der Kerne ist zerfallen.
+      - Alter $> \tau$: mehr als die Hälfte ist zerfallen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Glauben, man brauche $N_0$ – entscheidend ist nur das Verhältnis von Alter und Halbwertszeit.
+  c1:
+    hints:
+      - |-
+        Die Halbwertszeit $\tau$ ist die Zeit, nach der $N(\tau) = \frac{N_0}{2}$ gilt.
+      - |-
+        Setzen Sie ein: $N_0 \cdot 0{,}5^{\frac{\tau}{c}} = N_0 \cdot 0{,}5$.
+      - |-
+        Die Exponenten müssen gleich sein: $\frac{\tau}{c} = 1$.
+    solution: |-
+      **1. Bedingung für die Halbwertszeit:** $N(\tau) = \frac{N_0}{2} = N_0 \cdot 0{,}5^1$.
+
+      **2. Einsetzen:**
+
+      $$N_0 \cdot 0{,}5^{\frac{\tau}{c}} = N_0 \cdot 0{,}5^{1} \quad\Rightarrow\quad \frac{\tau}{c} = 1 \quad\Rightarrow\quad c = \tau$$
+
+      **3. Deutung:** In der Darstellung mit Basis $0{,}5$ steht die Halbwertszeit direkt im Nenner des Exponenten.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $c = \frac{1}{\tau}$ – das verwechselt die Darstellung mit $e^{-\lambda t}$, wo $\lambda = \frac{\ln 2}{\tau}$ gilt.
+  c2:
+    hints:
+      - |-
+        Nach c1 ist $c$ die Halbwertszeit. Was bedeutet $c_{\text{neu}} = [[o.cn]] \cdot c$ für die Halbwertszeit?
+      - |-
+        Beide Graphen starten bei $t = 0$ im Punkt $(0 \mid N_0)$.
+      - |-
+        Größere Halbwertszeit ⇒ langsamerer Zerfall ⇒ Graph liegt höher; kleinere ⇒ schneller ⇒ tiefer.
+    solution: |-
+      **1. Startwert:** $N_{\text{neu}}(0) = N_0 \cdot 0{,}5^0 = N_0$ – gleicher Startpunkt.
+
+      **2. Halbwertszeit:** $c_{\text{neu}} = [[o.cn]] \cdot c$. Ist der Faktor größer als $1$, wird die Halbwertszeit länger, der Zerfall langsamer. Ist er kleiner als $1$, wird sie kürzer, der Zerfall schneller.
+
+      **3. Lage für $t > 0$:** Langsamerer Zerfall ⇒ Graph oberhalb von $N$; schnellerer ⇒ unterhalb.
+
+      **Mit GeoGebra:** `N(t) = 0.5^(t/1)` und `M(t) = 0.5^(t/[[dot(val(o.cn))]])` (mit $N_0 = 1$, $c = 1$) gemeinsam zeichnen – man sieht sofort, welcher Graph schneller fällt.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Größeres $c$ mit schnellerem Zerfall verwechseln.
