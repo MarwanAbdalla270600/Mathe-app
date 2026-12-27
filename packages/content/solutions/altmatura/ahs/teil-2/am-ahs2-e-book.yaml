@@ -1,0 +1,102 @@
+id: am-ahs2-e-book
+subtasks:
+  a1:
+    hints:
+      - |-
+        Umsatz pro Nutzer = Umsatz : Nutzerzahl, jeweils für 2015 und 2020.
+      - |-
+        Absolute Änderung = neu − alt; relative Änderung = (neu − alt) : alt.
+      - |-
+        2015: $\frac{[[o.U0]]}{[[o.N0]]}$, 2020: Umsatz 2020 durch Nutzer 2020.
+    solution: |-
+      **1. Umsatz pro Nutzer:** 2015: [[o.u0]] €, 2020: [[o.u5]] €.
+
+      **2. Absolute Änderung:** Differenz der beiden Werte.
+
+      **3. Relative Änderung:** absolute Änderung durch den Wert von 2015.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Gesamtumsatz statt des Umsatzes pro Nutzer vergleichen; durch den Wert von 2020 dividieren.
+  a2:
+    hints:
+      - |-
+        Differenzenquotient = absolute Änderung : Länge des Zeitraums.
+      - |-
+        Von 2015 bis 2020 sind es 5 Jahre.
+      - |-
+        Die absolute Änderung kennen Sie aus a1.
+    solution: |-
+      **Differenzenquotient:** (Umsatz pro Nutzer 2020 − Umsatz pro Nutzer 2015) : 5, also ([[o.u5]] € − [[o.u0]] €) : 5 Jahre.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Durch 6 (Anzahl der Spalten) statt durch 5 Jahre teilen.
+  b1:
+    hints:
+      - |-
+        [[o.g]] % Wachstum pro Jahr ⇒ Faktor $[[o.q]]$.
+      - |-
+        Von 2015 bis 2017 sind es 2 Jahre.
+      - |-
+        $[[o.U0]] \cdot [[o.q]]^2$.
+    solution: |-
+      **Exponentielles Wachstum über 2 Jahre:**
+
+      $$[[o.U0]] \cdot [[o.q]]^2 \approx [[o.U2]] \text{ Mio. €}$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $2 \cdot [[o.g]]$ % aufschlagen (lineares statt exponentielles Wachstum).
+  b2:
+    hints:
+      - |-
+        Lineares Modell: Jedes Jahr kommt derselbe Betrag $a$ dazu.
+      - |-
+        $a = \frac{U_{2020} - U_{2015}}{5}$.
+      - |-
+        $U_{2015} = [[o.U0]]$, $U_{2020} = [[o.U5]]$.
+    solution: |-
+      **Durchschnittliche absolute Zunahme:**
+
+      $$a = \frac{[[o.U5]] - [[o.U0]]}{5} = [[o.av]] \text{ Mio. € pro Jahr}$$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Durch 6 teilen.
+  c1:
+    hints:
+      - |-
+        Anteil der Nutzer in Deutschland 2015: $\frac{[[o.N0]]}{82{,}18}$.
+      - |-
+        Gleicher Anteil in Österreich.
+      - |-
+        Anteil mal 8,58 Mio.
+    solution: |-
+      **1. Anteil in Deutschland:** $\frac{[[o.N0]]}{82{,}18}$.
+
+      **2. Übertragen:**
+
+      $$\frac{[[o.N0]]}{82{,}18} \cdot 8{,}58 \approx [[o.at]] \text{ Mio.}$$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Durch 8,58 teilen statt zu multiplizieren.
+  c2:
+    hints:
+      - |-
+        $X \sim B([[o.n]]; [[o.pp / 100]])$. Gesucht: $P(X \geq [[o.k]])$.
+      - |-
+        Gegenereignis: $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k1]])$.
+      - |-
+        Kumulierte Binomialwahrscheinlichkeit mit Technologie.
+    solution: |-
+      **1. Modell:** $X \sim B(n = [[o.n]],\ p = [[o.pp / 100]])$.
+
+      **2. Gegenereignis:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[o.k1]]) \approx [[o.Pv]]$.
+
+      **Mit GeoGebra:** `1 - Binomial([[o.n]], [[dot(o.pp / 100)]], [[o.k1]], true)` oder im Wahrscheinlichkeitsrechner den rechtsseitigen Bereich ab $[[o.k]]$ markieren. Verständnis: Vergleichen Sie $[[o.k]]$ mit dem Erwartungswert $\mu = n \cdot p = [[num(o.n * o.pp / 100, 2)]]$ – so können Sie abschätzen, ob das Ergebnis plausibel groß oder klein ist.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $1 - P(X \leq [[o.k]])$ rechnen (schließt $[[o.k]]$ fälschlich aus).

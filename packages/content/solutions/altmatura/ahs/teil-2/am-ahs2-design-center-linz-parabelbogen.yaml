@@ -1,0 +1,76 @@
+id: am-ahs2-design-center-linz-parabelbogen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Scheitel auf der $y$-Achse in Höhe [[o.H]] ⇒ $f(x) = a x^2 + [[o.H]]$.
+      - |-
+        Die Bogenenden liegen bei $x = \pm [[o.S2]]$ (halbe Spannweite) auf der $x$-Achse.
+      - |-
+        $f([[o.S2]]) = 0$ ⇒ $a \cdot [[o.S22]] + [[o.H]] = 0$.
+    solution: |-
+      **1. Ansatz:** symmetrisch zur $y$-Achse, Scheitel $(0 \mid [[o.H]])$: $f(x) = a x^2 + [[o.H]]$.
+
+      **2. Nullstelle bei halber Spannweite:** $f([[o.S2]]) = 0$:
+
+      $$a \cdot [[o.S2]]^2 + [[o.H]] = 0 \quad\Rightarrow\quad a = -\frac{[[o.H]]}{[[o.S22]]}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Die ganze Spannweite $[[o.S]]$ als Nullstelle verwenden; positives $a$ (nach oben offene Parabel).
+  a2:
+    hints:
+      - |-
+        $2 \cdot \int_0^{[[o.S2]]} f(x)\,\mathrm{d}x$ ist die Fläche unter dem ganzen Parabelbogen – der Querschnitt der Halle.
+      - |-
+        Querschnittsfläche mal Länge ergibt ein Volumen.
+      - |-
+        Die Fläche unter einem Parabelbogen ist $\frac{2}{3}$ des umschriebenen Rechtecks.
+    solution: |-
+      **1. Querschnitt:** $2 \int_0^{[[o.S2]]} f(x)\,\mathrm{d}x = \frac{2}{3} \cdot [[o.S]] \cdot [[o.H]]$ m².
+
+      **2. Volumen:** Querschnitt mal Länge $[[o.L]]$ m:
+
+      $$[[o.L]] \cdot \frac{2}{3} \cdot [[o.S]] \cdot [[o.H]] = [[o.Vol]] \text{ m}^3$$
+
+      **Mit GeoGebra:** `[[o.L]] * 2 * Integral(f, 0, [[o.S2]])` mit der Funktion aus a1.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Das Integral als Grundfläche deuten; den Faktor 2 übersehen (nur halber Bogen).
+  b1:
+    hints:
+      - |-
+        Jährlicher Anstieg um [[o.ip]] % ⇒ Faktor $[[o.f]]$ pro Jahr.
+      - |-
+        Nach $n$ Jahren: $K_n = K_0 \cdot [[o.f]]^n$.
+      - |-
+        $[[o.K]] \cdot [[o.f]]^{[[o.n]]}$.
+    solution: |-
+      **Exponentielles Wachstum:**
+
+      $$K_{[[o.n]]} = [[o.K]] \cdot [[o.f]]^{[[o.n]]} \approx [[o.Kn]] \text{ Mio. €}$$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Linear rechnen ($[[o.n]]$ mal [[o.ip]] % dazu); Faktor $0{,}035$ statt $1{,}035$.
+  b2:
+    hints:
+      - |-
+        Aufeinanderfolgende prozentuelle Änderungen werden über ihre Faktoren multipliziert.
+      - |-
+        Gesamtfaktor: $1{,}032 \cdot 1{,}023 \cdot 1{,}021 \cdot 1{,}019 \cdot 1{,}011$.
+      - |-
+        Der mittlere jährliche Faktor ist die 5. Wurzel davon (geometrisches Mittel).
+    solution: |-
+      **1. Gesamtfaktor:** $1{,}032 \cdot 1{,}023 \cdot 1{,}021 \cdot 1{,}019 \cdot 1{,}011$.
+
+      **2. Geometrisches Mittel:**
+
+      $$\sqrt[5]{1{,}032 \cdot 1{,}023 \cdot 1{,}021 \cdot 1{,}019 \cdot 1{,}011} \approx 1{,}02118$$
+
+      also durchschnittlich rund $2{,}12\,\%$ pro Jahr.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Das arithmetische Mittel der Prozentsätze bilden – das ignoriert den Zinseszinseffekt.

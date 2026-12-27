@@ -1,0 +1,110 @@
+id: am-ahs2-dichtefunktion-sinus
+subtasks:
+  a1:
+    hints:
+      - |-
+        $F(0) = P(X \le 0) = \int_{-\infty}^0 f(x)\,\mathrm{d}x$. Was ist $f$ links von 0?
+      - |-
+        $F(c) = P(X \le c)$. Welche Werte kann $X$ überhaupt annehmen?
+      - |-
+        Rechts von $c$ ist $f = 0$, die gesamte Wahrscheinlichkeitsmasse liegt in $[0; c]$.
+    solution: |-
+      **1. $F(0)$:** Für $x < 0$ ist $f(x) = 0$ ⇒ $F(0) = 0$.
+
+      **2. $F(c)$:** Da $f(x) = 0$ für $x > c$, liegt die gesamte Fläche $1$ unter $f$ im Intervall $[0; c]$ ⇒ $F(c) = 1$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $F(c) = 1$ mit $f(c) = 0$ begründen – ein einzelner Funktionswert sagt nichts über die Fläche.
+  a2:
+    hints:
+      - |-
+        $F' = f$, also $F'' = f'$.
+      - |-
+        Linkskrümmung von $F$ ⇔ $f$ steigt; Rechtskrümmung ⇔ $f$ fällt.
+      - |-
+        Wo hat $k \sin([[o.w]]x)$ im Intervall $[0; c]$ sein Maximum?
+    solution: |-
+      **1. Zusammenhang:** $F'' = f'$.
+
+      **2. Verlauf von $f$:** Der Sinusbogen steigt von $0$ bis zur Mitte $\frac{c}{2}$ und fällt danach bis $c$.
+
+      **3. Krümmung von $F$:** bis $\frac{c}{2}$ ist $F'' > 0$ (linksgekrümmt), danach $F'' < 0$ (rechtsgekrümmt); bei $\frac{c}{2}$ liegt die Wendestelle.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Krümmung von $f$ statt der von $F$ angeben.
+  b1:
+    hints:
+      - |-
+        Für jede Dichtefunktion ist die Gesamtfläche 1.
+      - |-
+        $\int_0^{c} k \sin([[o.w]]x)\,\mathrm{d}x = 1$.
+      - |-
+        Stammfunktion: $-\frac{k}{[[o.wn]]}\cos([[o.w]]x)$; $\cos$ wechselt von $1$ auf $-1$.
+    solution: |-
+      **1. Normierung:** $\int_0^{[[o.c]]} k \sin([[o.w]]x)\,\mathrm{d}x = 1$.
+
+      **2. Integral:**
+
+      $$\left[-\frac{k}{[[o.wn]]}\cos([[o.w]]x)\right]_0^{[[o.c]]} = -\frac{k}{[[o.wn]]}(-1 - 1) = k \cdot \frac{2}{[[o.wn]]}$$
+
+      **3. Auflösen:** $k \cdot \frac{2}{[[o.wn]]} = 1$ ⇒ $k = [[o.k]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $k = 1$ setzen; den inneren Faktor $[[o.wn]]$ beim Integrieren vergessen.
+  b2:
+    hints:
+      - |-
+        $F(x) = \int_0^x f(t)\,\mathrm{d}t$ für $x \in [0; c]$.
+      - |-
+        Stammfunktion von $[[o.k]] \sin([[o.w]]t)$: $-\frac{1}{2}\cos([[o.w]]t)$ (wegen $k = \frac{[[o.wn]]}{2}$).
+      - |-
+        Untere Grenze einsetzen: $\cos(0) = 1$.
+    solution: |-
+      **1. Integral von 0 bis $x$:**
+
+      $$F(x) = \left[-\frac{1}{2}\cos([[o.w]]t)\right]_0^{x} = -\frac{1}{2}\cos([[o.w]]x) + \frac{1}{2}$$
+
+      **2. Kontrolle:** $F(0) = 0$, $F(c) = \frac{1}{2} + \frac{1}{2} = 1$ ✓.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** Die Konstante $\frac{1}{2}$ vergessen (dann wäre $F(0) \neq 0$).
+  c1:
+    hints:
+      - |-
+        $P(X \le c - a)$ ist die Wahrscheinlichkeit, höchstens $c - a$ zu erhalten.
+      - |-
+        $1 - P(A) = P(\text{Gegenereignis})$.
+      - |-
+        Das Gegenereignis von $X \le c - a$ ist $X > c - a$.
+    solution: |-
+      **Gegenereignis:** $1 - P(X \le c - a) = P(X > c - a)$.
+
+      $E$: $X$ nimmt einen Wert größer als $c - a$ an.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $X < c - a$ oder $X \ge a$ angeben.
+  c2:
+    hints:
+      - |-
+        Die Dichte ist symmetrisch zu $\frac{c}{2}$: $P(X < a) = P(X > c - a)$.
+      - |-
+        $P(a \le X \le c - a) = 1 - 2 \cdot F(a)$.
+      - |-
+        $F(a) = \frac{1}{2} - \frac{1}{2}\cos([[o.w]] \cdot a)$ mit $a = [[o.a]]$.
+    solution: |-
+      **1. Symmetrie:** $P(a \le X \le c - a) = 1 - P(X < a) - P(X > c - a) = 1 - 2F(a)$.
+
+      **2. Einsetzen:**
+
+      $$1 - 2\left(\frac{1}{2} - \frac{1}{2}\cos([[o.wa]])\right) = \cos([[o.wa]]) \approx [[o.P]]$$
+
+      **Mit GeoGebra:** $F$ aus b2 eingeben und `F([[o.c]] - a) - F(a)` mit dem gegebenen $a$ berechnen (Bogenmaß!) – das bestätigt den Symmetrie-Trick.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** Grad statt Bogenmaß; nur $1 - F(a)$ rechnen.
