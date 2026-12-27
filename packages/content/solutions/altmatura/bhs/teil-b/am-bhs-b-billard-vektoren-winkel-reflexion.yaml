@@ -1,0 +1,62 @@
+id: am-bhs-b-billard-vektoren-winkel-reflexion
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\overrightarrow{SC} = C - S$. Wie erhält man daraus $S$?
+      - |-
+        $S = C - \overrightarrow{SC}$, koordinatenweise.
+      - |-
+        Streckenlänge $= |\overrightarrow{SC}| = \sqrt{x^2 + y^2}$.
+    solution: |-
+      **1. Startpunkt:** $S = C - \overrightarrow{SC}$, also $[[o.C]]$ minus $[[o.sc]]$ (koordinatenweise).
+
+      **2. Strecke:** $|\overrightarrow{SC}| = \sqrt{x^2 + y^2}$ mit den Koordinaten von $\overrightarrow{SC}$.
+
+      **Mit GeoGebra:** `C = [[o.C]]` (mit Komma statt `\mid`), `v = Vektor(...)`, dann `C - v` und `Länge(v)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $C + \overrightarrow{SC}$ rechnen (Punkt außerhalb des Tisches).
+      - Die Strecke als Summe der Koordinaten berechnen.
+  a2:
+    hints:
+      - |-
+        Winkel zwischen zwei Vektoren über das Skalarprodukt.
+      - |-
+        $\cos(\alpha) = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}$.
+      - |-
+        Ein negatives Skalarprodukt bedeutet einen stumpfen Winkel.
+    solution: |-
+      **1. Skalarprodukt:** $\vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2$ mit $\vec{a} = [[o.va]]$, $\vec{b} = [[o.vb]]$.
+
+      **2. Beträge:** $|\vec{a}| = \sqrt{a_1^2 + a_2^2}$, $|\vec{b}| = \sqrt{b_1^2 + b_2^2}$.
+
+      **3. Winkel:** $\alpha = \arccos\left(\frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}\right)$
+
+      **Mit GeoGebra:** `Winkel(Vektor((a1, a2)), Vektor((b1, b2)))` mit den Koordinaten – Achtung: GeoGebra misst gegen den Uhrzeigersinn, ein Ergebnis über $180°$ ist durch $360° - \ldots$ zu ersetzen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den spitzen Ergänzungswinkel angeben, obwohl das Skalarprodukt negativ ist.
+      - Den Taschenrechner im Bogenmaß verwenden.
+  b1:
+    hints:
+      - |-
+        Beim Abprallen an einem Rand ändert sich nur die Bewegungskomponente quer zum Rand.
+      - |-
+        Linker/rechter Rand: senkrecht zur $x$-Achse → die $x$-Komponente wechselt das Vorzeichen. Oberer/unterer Rand: die $y$-Komponente.
+      - |-
+        Rückwärts gedacht: $\vec{c}$ entsteht aus $\vec{d}$, indem man genau diese Komponente umdreht.
+    solution: |-
+      **1. Reflexion am [[o.rand]] Rand:** [[o.rand == 'linken' || o.rand == 'rechten' ? 'Der Rand ist senkrecht; die $x$-Komponente wechselt das Vorzeichen, die $y$-Komponente bleibt.' : 'Der Rand ist waagrecht; die $y$-Komponente wechselt das Vorzeichen, die $x$-Komponente bleibt.']]
+
+      **2. Vektor $\vec{c}$:** [[o.rand == 'linken' || o.rand == 'rechten' ? '$\vec{c} = \begin{pmatrix} -d_1 \\ d_2 \end{pmatrix}$' : '$\vec{c} = \begin{pmatrix} d_1 \\ -d_2 \end{pmatrix}$']] (Probe: $|\vec{c}| = |\vec{d}|$)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Beide Komponenten umdrehen (das wäre eine Umkehr der Richtung).
+      - Die Koordinaten vertauschen.

@@ -1,0 +1,84 @@
+id: am-bhs-b-bauteile-grenzkosten-betriebsminimum-gewinn-pro-stueck-erloesfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Übersetzen Sie die Begriffe: Stückkosten $\overline{K}(x) = \frac{K(x)}{x}$, Grenzkosten $K'(x)$, Kostenkehre: Wendestelle von $K$.
+      - |-
+        Achten Sie auf die Einheiten: Stückkosten in GE/ME, Gesamtkosten in GE.
+      - |-
+        Stückkosten $15$ GE/ME bei $10$ ME bedeuten $K(10) = 150$ GE.
+    solution: |-
+      **1. Aussage:** „[[o.stmt]]“
+
+      **2. Übersetzung:**
+      - Kostenkehre bei $10$: $K''(10) = 0$
+      - Grenzkosten bei $10$: $K'(10) = \ldots$
+      - Stückkosten bei $10$: $\frac{K(10)}{10} = \ldots$, also $K(10) = 10 \cdot \ldots$
+      - Schnitt von $K'$ und $\overline{K}$ bei $10$: $\frac{K(10)}{10} = K'(10)$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Stückkosten mit Gesamtkosten gleichsetzen ($K(10) = 15$).
+      - Kostenkehre und Grenzkosten verwechseln.
+  b1:
+    hints:
+      - |-
+        Grenzkosten $= K'(x)$. Lösen Sie die Ungleichung $K'(x) \leq [[o.c]]$.
+      - |-
+        Betriebsminimum: Minimum der variablen Stückkosten $\overline{K_v}(x) = \frac{K(x) - K(0)}{x}$.
+      - |-
+        $\overline{K_v}$ ist hier quadratisch – Scheitelstelle über $\overline{K_v}'(x) = 0$.
+    solution: |-
+      **1. Grenzkosten:** $K(x) = [[o.K]]$; $K'(x) \leq [[o.c]]$ ist eine quadratische Ungleichung. Sie gilt zwischen $0$ und der positiven Nullstelle von $K'(x) - [[o.c]]$.
+
+      **2. Betriebsminimum:** $\overline{K_v}(x) = \frac{K(x) - K(0)}{x}$ (quadratisch) → Minimum über $\overline{K_v}'(x) = 0$.
+
+      **Mit GeoGebra:** `K(x) = [[o.K]]`, `Löse(K'(x) <= [[o.c]], x)` und `Extremum((K(x) - K(0))/x, 1, [[o.xm]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Minimum der gesamten Stückkosten (Betriebsoptimum) statt der variablen Stückkosten nehmen.
+      - $K(x) \leq [[o.c]]$ statt $K'(x) \leq [[o.c]]$ lösen.
+  b3:
+    hints:
+      - |-
+        Erlös $=$ Gewinn $+$ Kosten.
+      - |-
+        Gewinnmaximale Menge über $G'(x) = 0$; dann den Gewinn in GE berechnen.
+      - |-
+        Umrechnen: GE → Euro ($\cdot [[o.eu]]$), ME → Stück ($\cdot [[num(val(o.st))]]$); Gewinn pro Stück $= \frac{\text{Gewinn in €}}{\text{Stückzahl}}$.
+    solution: |-
+      **1. Erlösfunktion:** $E(x) = G(x) + K(x) = ([[o.G]]) + ([[o.K]])$ zusammenfassen.
+
+      **2. Gewinnmaximum:** $G(x) = [[o.G]]$ ist quadratisch → $G'(x) = 0$ liefert die gewinnmaximale Menge $x_G$, dazu $G(x_G)$ in GE.
+
+      **3. Pro Stück:** $\frac{G(x_G) \cdot [[o.eu]]}{x_G \cdot [[num(val(o.st))]]}$ €.
+
+      **Mit GeoGebra:** `G(x) = [[o.G]]`, `Extremum(G)`, dann `y(A) * [[o.eu]] / (x(A) * [[num(val(o.st))]])`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $E = G - K$ rechnen.
+      - Beim Umrechnen GE und ME nicht beide berücksichtigen.
+  d1:
+    hints:
+      - |-
+        Setzen Sie den bekannten Punkt $([[o.x0]] \mid [[o.p0]])$ in die Preisfunktion ein.
+      - |-
+        $[[o.p0]] = p_H - [[o.m]] \cdot [[o.x0]]$.
+      - |-
+        Die Steigung $-[[o.m]]$ ist die Preisänderung pro zusätzlicher ME.
+    solution: |-
+      **1. Höchstpreis:** $p_H = [[o.p0]] + [[o.m]] \cdot [[o.x0]] = [[o.p0 + o.m * o.x0]]$ GE/ME
+
+      **2. Steigung:** $-[[o.m]]$: Pro zusätzlich nachgefragter ME sinkt der Preis um $[[o.m]]$ GE/ME.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $[[o.m]] \cdot [[o.x0]]$ vom Preis abziehen statt dazuzählen.
+      - Die Steigung als Preis pro ME deuten.

@@ -1,0 +1,87 @@
+id: am-bhs-b-beton-rohstoffbedarf-kapitalwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zementbedarf $=$ Bedarf pro ME $\cdot$ Anzahl ME, für beide Sorten addiert.
+      - |-
+        $[[o.z1]] \cdot [[o.nl]] + [[o.z2]] \cdot [[o.nf]]$.
+      - |-
+        In $R$ stehen die Rohstoffe in den Zeilen, die Betonsorten in den Spalten ($3 \times 2$).
+    solution: |-
+      **1. Zement:** $[[o.z1]] \cdot [[o.nl]] + [[o.z2]] \cdot [[o.nf]] = [[o.z1 * o.nl + o.z2 * o.nf]]$ kg
+
+      **2. Matrix:** Spalte 1 Leichtbeton, Spalte 2 Fundamentbeton; Zeilen Wasser, Zement, Gesteinskörner:
+      $$R = [[o.R]]$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die transponierte $2 \times 3$-Matrix angeben.
+      - Die Mengen den falschen Sorten zuordnen.
+  a2:
+    hints:
+      - |-
+        Rohstoffbedarf $=$ Bedarfsmatrix mal Mengenvektor.
+      - |-
+        $R \cdot \begin{pmatrix} [[o.bl]] \\ [[o.bf]] \end{pmatrix}$.
+      - |-
+        Jede Zeile: Bedarf Leichtbeton $\cdot [[o.bl]]$ $+$ Bedarf Fundamentbeton $\cdot [[o.bf]]$.
+    solution: |-
+      **1. Ansatz:** $R \cdot \begin{pmatrix} [[o.bl]] \\ [[o.bf]] \end{pmatrix}$
+
+      **2. Zeilenweise:**
+      - Wasser: $[[o.w1]] \cdot [[o.bl]] + [[o.w2]] \cdot [[o.bf]] = [[o.w1 * o.bl + o.w2 * o.bf]]$ L
+      - Zement: $[[o.z1]] \cdot [[o.bl]] + [[o.z2]] \cdot [[o.bf]] = [[o.z1 * o.bl + o.z2 * o.bf]]$ kg
+      - Gesteinskörner: $[[o.g1]] \cdot [[o.bl]] + [[o.g2]] \cdot [[o.bf]] = [[o.g1 * o.bl + o.g2 * o.bf]]$ L
+
+      **Mit GeoGebra:** `{{[[o.w1]], [[o.w2]]}, {[[o.z1]], [[o.z2]]}, {[[o.g1]], [[o.g2]]}} * {{[[o.bl]]}, {[[o.bf]]}}`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Mengenvektor von links multiplizieren (Formate passen nicht).
+      - Die Mengen vertauschen.
+  a3:
+    hints:
+      - |-
+        Nur die Wasserzeile von $R$ wird gebraucht.
+      - |-
+        $[[o.w1]] \cdot [[o.ul]] + [[o.w2]] \cdot a = [[o.wb]]$.
+      - |-
+        $a = \frac{[[o.wb]] - [[o.w1 * o.ul]]}{[[o.w2]]}$.
+    solution: |-
+      **1. Gleichung:** $[[o.w1]] \cdot [[o.ul]] + [[o.w2]] \cdot a = [[o.wb]]$
+
+      **2. Lösen:** $[[o.w2]] \cdot a = [[o.wb - o.w1 * o.ul]] \Rightarrow a = [[num((o.wb - o.w1 * o.ul) / o.w2, 2)]]$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Die Zementzeile statt der Wasserzeile verwenden.
+      - $[[o.wb]]$ direkt durch $[[o.w2]]$ dividieren.
+  b1:
+    hints:
+      - |-
+        Kapitalwert $=$ Barwert aller Rückflüsse minus Anschaffungskosten.
+      - |-
+        Jährliche Einnahmen: nachschüssige Rente über $[[o.n]]$ Jahre. Wartung in den Jahren $2$, $4$, $6$ abzinsen; Liquidationserlös im Jahr $[[o.n]]$.
+      - |-
+        $q = [[o.q]]$; Barwert einer Zahlung $Z$ im Jahr $t$: $\frac{Z}{q^t}$.
+    solution: |-
+      **1. Rückflüsse:**
+      - Einnahmen [[o.Et]] in den Jahren $1$ bis $[[o.n]]$ (nachschüssige Rente)
+      - Wartung −[[o.Wt]] in den Jahren $2$, $4$, $6$
+      - Liquidationserlös [[o.Lt]] im Jahr $[[o.n]]$
+
+      **2. Kapitalwert:**
+      $$C_0 = -I_0 + E \cdot \frac{1 - q^{-[[o.n]]}}{q - 1} - W \cdot \left(q^{-2} + q^{-4} + q^{-6}\right) + L \cdot q^{-[[o.n]]}$$
+      mit $q = [[o.q]]$ ergibt das $C_0 \approx$ [[o.C0t]].
+
+      **Mit GeoGebra:** `-I0 + Summe(E / [[dot(val(o.q))]]^t, t, 1, [[o.n]]) - W (1/[[dot(val(o.q))]]^2 + 1/[[dot(val(o.q))]]^4 + 1/[[dot(val(o.q))]]^6) + L / [[dot(val(o.q))]]^[[o.n]]` mit den gegebenen Beträgen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Wartungskosten jedes Jahr ansetzen.
+      - Den Liquidationserlös nicht abzinsen.

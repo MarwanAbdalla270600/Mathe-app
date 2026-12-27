@@ -1,0 +1,84 @@
+id: am-bhs-b-betonrohre-preisfunktion-kostenfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lineare Preisfunktion durch $(0 \mid [[o.hp]])$ und $([[num(val(o.smt))]] \mid 0)$.
+      - |-
+        Steigung: $-\frac{[[o.hp]]}{[[num(val(o.smt))]]} = -[[o.k]]$, also $p(x) = [[o.hp]] - [[o.k]] x$.
+      - |-
+        $p(x) = [[o.p]]$ nach $x$ lösen.
+    solution: |-
+      **1. Preisfunktion:** $p(x) = [[o.hp]] - \frac{[[o.hp]]}{[[num(val(o.smt))]]} x = [[o.hp]] - [[o.k]] x$
+
+      **2. Nachfrage bei € $[[o.p]]$:**
+      $$[[o.hp]] - [[o.k]] x = [[o.p]] \Rightarrow x = \frac{[[o.hp - o.p]]}{[[o.k]]} = [[num((o.hp - o.p) / val(o.k))]] \text{ Stück}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Sättigungsmenge proportional aufteilen, ohne die Gerade aufzustellen.
+      - $p([[o.p]])$ berechnen statt $p(x) = [[o.p]]$ zu lösen.
+  b1:
+    hints:
+      - |-
+        Was ist am Break-even-Point null, was im Gewinnmaximum?
+      - |-
+        Break-even-Point: Gewinn $= 0$. Gewinnmaximum: waagrechte Tangente.
+      - |-
+        $G([[o.b]]) = 0$ bzw. $G'([[o.b]]) = 0$.
+    solution: |-
+      **1. Break-even-Point:** Der Gewinn ist null → $G([[o.b]]) = 0$.
+
+      **2. Gewinnmaximum:** notwendige Bedingung → $G'([[o.b]]) = 0$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die beiden Bedingungen vertauschen.
+      - $G''([[o.b]]) = 0$ ansetzen (das wäre eine Wendestelle).
+  c1:
+    hints:
+      - |-
+        Vier Unbekannte, vier Angaben. Fixkosten liefern $d$ direkt.
+      - |-
+        $d = [[o.F]]$; $K([[o.x1]]) = [[o.K1]]$; $K'([[o.x2]]) = [[o.G2]]$; $K([[o.x3]]) = [[o.S3]] \cdot [[o.x3]] = [[o.S3 * o.x3]]$.
+      - |-
+        $K'(x) = 3 a x^2 + 2 b x + c$. Das Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Gleichungen:**
+      - $d = [[o.F]]$
+      - $[[o.x1^3]] a + [[o.x1^2]] b + [[o.x1]] c + [[o.F]] = [[o.K1]]$
+      - $[[3 * o.x2^2]] a + [[2 * o.x2]] b + c = [[o.G2]]$
+      - $[[o.x3^3]] a + [[o.x3^2]] b + [[o.x3]] c + [[o.F]] = [[o.S3 * o.x3]]$ (Stückkosten mal Menge)
+
+      **2. Lösung:** $a \approx [[o.a]]$, $b \approx [[o.bb]]$, $c \approx [[o.c]]$, $d = [[o.F]]$
+
+      **Mit GeoGebra:** `Löse({[[o.x1^3]]a + [[o.x1^2]]b + [[o.x1]]c = [[o.K1 - o.F]], [[3 * o.x2^2]]a + [[2 * o.x2]]b + c = [[o.G2]], [[o.x3^3]]a + [[o.x3^2]]b + [[o.x3]]c = [[o.S3 * o.x3 - o.F]]}, {a, b, c})`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $K([[o.x3]]) = [[o.S3]]$ setzen (Stückkosten sind nicht Gesamtkosten).
+      - Bei $K'$ die Fixkosten mitnehmen.
+  d1:
+    hints:
+      - |-
+        $[[o.pp]]\,\%$ liegen unter $[[o.xd]]$ mm: $P(X < [[o.xd]]) = [[num(o.pp / 100, 2)]]$.
+      - |-
+        Standardisieren: $\frac{[[o.xd]] - [[o.mu]]}{\sigma} = z$ mit $\Phi(z) = [[num(o.pp / 100, 2)]]$.
+      - |-
+        $z$ ist negativ (die Grenze liegt unter $\mu$); $\sigma = \frac{[[o.xd]] - [[o.mu]]}{z}$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[num(o.pp / 100, 2)]] \Rightarrow z \approx [[num((val(o.xd) - o.mu) / val(o.sg), 3)]]$
+
+      **2. Standardabweichung:**
+      $$\sigma = \frac{[[o.xd]] - [[o.mu]]}{z} = \frac{[[num(val(o.xd) - o.mu, 1)]]}{[[num((val(o.xd) - o.mu) / val(o.sg), 3)]]} \approx [[o.sg]] \text{ mm}$$
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(o.pp / 100)]])` liefert $z$; oder `NLöse(Normal([[o.mu]], s, [[dot(val(o.xd))]]) = [[dot(o.pp / 100)]], s = 1)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Ein positives $z$ verwenden (negatives $\sigma$).
+      - $\sigma = [[o.mu]] - [[o.xd]]$ setzen.

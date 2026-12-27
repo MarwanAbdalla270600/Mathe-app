@@ -1,0 +1,58 @@
+id: am-bhs-b-bienenwaben-bildungsgesetz-honigmasse-saeulendiagramm
+subtasks:
+  a:
+    hints:
+      - |-
+        Arithmetische Folge: gleichbleibende Differenz $d$ zwischen aufeinanderfolgenden Gliedern.
+      - |-
+        $a_1 = 6$, $d = 6$. Rekursiv: nächstes Glied $=$ voriges $+ 6$.
+      - |-
+        Explizit: $a_n = a_1 + (n - 1) \cdot d$.
+    solution: |-
+      **1. Rekursiv:** $a_{n+1} = a_n + 6$ (bzw. $a_n = a_{n-1} + 6$) mit $a_1 = 6$
+
+      **2. Explizit:** $a_n = 6 + (n - 1) \cdot 6 = 6 n$
+
+      **Ergebnis:** (1) [[o.ag1a]], (2) [[o.ag2a]]
+
+      **Typische Fehler:**
+      - Multiplikativ statt additiv (geometrische statt arithmetische Folge).
+      - Mit $a_1 = 1$ (Anfangszelle) beginnen – der 1. Ring hat $6$ Zellen.
+  c:
+    hints:
+      - |-
+        Wie viele Zellen sind auf $[[o.A]]$ dm²?
+      - |-
+        $[[o.N]] \cdot [[o.A]]$ Zellen, jede mit $[[num(val(o.vol), 2)]]$ ml.
+      - |-
+        Masse $=$ Volumen $\cdot 1{,}4$ g/ml.
+    solution: |-
+      **1. Zellen:** $[[o.N]] \cdot [[o.A]] = [[o.N * o.A]]$
+
+      **2. Volumen:** $[[o.N * o.A]] \cdot [[num(val(o.vol), 2)]] = [[num(o.N * o.A * val(o.vol), 1)]]$ ml
+
+      **3. Masse:** $[[num(o.N * o.A * val(o.vol), 1)]] \cdot 1{,}4 = [[num(o.N * o.A * val(o.vol) * 1.4, 1)]]$ g
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Durch die Dichte dividieren statt zu multiplizieren.
+      - Die Fläche $[[o.A]]$ dm² vergessen.
+  d:
+    hints:
+      - |-
+        Wo beginnt die senkrechte Achse?
+      - |-
+        Die Säulenhöhen beginnen bei [[o.y0]], nicht bei $0$.
+      - |-
+        Gilt das Verhältnis der Säulenhöhen dann noch für die Anzahlen?
+    solution: |-
+      **1. Abgeschnittene Achse:** Die senkrechte Achse beginnt bei [[o.y0]].
+
+      **2. Folgerung:** Die sichtbare Säulenhöhe entspricht nur dem Teil über [[o.y0]]. Das Verhältnis der Säulenhöhen ist daher nicht das Verhältnis der Anzahlen – der tatsächliche Faktor ist viel kleiner als $[[o.f]]$.
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Mit der Anzahl der Jahre zwischen den Werten argumentieren.
+      - Annehmen, Säulendiagramme seien grundsätzlich ungeeignet.

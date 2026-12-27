@@ -1,0 +1,65 @@
+id: am-bhs-b-baumkronenpfad-gefaelle-einhuellende-polynom-4-grades
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gefälle in Prozent $=$ Höhenunterschied pro $100$ m horizontaler Entfernung.
+      - |-
+        Höhenunterschied $= \frac{[[o.p]]}{100} \cdot [[o.L]]$.
+      - |-
+        $\tan(\alpha) = \frac{[[o.p]]}{100}$.
+    solution: |-
+      **1. Höhenunterschied:** $\frac{[[o.p]]}{100} \cdot [[o.L]] = [[num(o.p * o.L / 100, 1)]]$ m
+
+      **2. Neigungswinkel:** $\tan(\alpha) = [[num(o.p / 100, 2)]] \Rightarrow \alpha = \arctan([[num(o.p / 100, 2)]]) \approx [[num(atand(o.p / 100), 2)]]°$
+
+      **Mit GeoGebra:** `arctan([[dot(o.p / 100)]])` liefert den Winkel (in Grad einstellen bzw. `/°`).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $[[o.p]]\,\%$ direkt als Winkel $[[o.p]]°$ deuten.
+      - $\sin$ statt $\tan$ verwenden (das Gefälle bezieht sich auf die horizontale Entfernung).
+  b1:
+    hints:
+      - |-
+        $c$ ist der Funktionswert bei $t = 0$.
+      - |-
+        $c = [[o.c]]$; dann $[[o.c]] \cdot a^{[[o.t1]]} = [[o.y1]]$.
+      - |-
+        $a = \sqrt[ [[o.t1]] ]{\frac{[[o.y1]]}{[[o.c]]}}$. Wann fällt eine Exponentialfunktion?
+    solution: |-
+      **1. Startwert:** $f(0) = c = [[o.c]]$
+
+      **2. Basis:**
+      $$a^{[[o.t1]]} = \frac{[[o.y1]]}{[[o.c]]} = [[num(val(o.y1) / val(o.c), 4)]] \Rightarrow a = \sqrt[ [[o.t1]] ]{[[num(val(o.y1) / val(o.c), 4)]]} \approx [[num((val(o.y1) / val(o.c))^(1 / o.t1), 3)]]$$
+
+      **3. Begründung:** Die Auslenkung nimmt ab, also fällt die Einhüllende. Mit $c > 0$ ist $c \cdot a^t$ genau für $0 < a < 1$ fallend.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.c]]}{[[o.y1]]}$ statt $\frac{[[o.y1]]}{[[o.c]]}$ verwenden ($a > 1$).
+      - Die Begründung über $c < 1$ führen – $c$ bestimmt nur den Startwert.
+  c1:
+    hints:
+      - |-
+        $5$ Koeffizienten brauchen $5$ Gleichungen. Zählen Sie die Angaben.
+      - |-
+        $h(0) = 0$, $h([[o.L2]]) = 0$, $h([[o.x1]]) = [[o.y1h]]$, $h([[o.xm]]) = [[o.H]]$ …
+      - |-
+        … und die fünfte aus dem Maximum: $h'([[o.xm]]) = 0$.
+    solution: |-
+      **1. Punkte:**
+      - $h(0) = 0 \Rightarrow e = 0$
+      - $h([[o.L2]]) = 0$, $h([[o.x1]]) = [[o.y1h]]$, $h([[o.xm]]) = [[o.H]]$
+
+      **2. Maximum:** $h'([[o.xm]]) = 0$ mit $h'(x) = 4 a x^3 + 3 b x^2 + 2 c x + d$
+
+      **Mit GeoGebra:** Lösen im CAS mit `Löse({h(0) = 0, h([[o.L2]]) = 0, h([[o.x1]]) = [[o.y1h]], h([[o.xm]]) = [[o.H]], h'([[o.xm]]) = 0}, {a, b, c, d, e})` nach Definition `h(x) := a x^4 + b x^3 + c x^2 + d x + e`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Für das Maximum nur $h([[o.xm]]) = [[o.H]]$ ansetzen (dann fehlt eine Gleichung).
+      - $h''([[o.xm]]) = 0$ statt $h'([[o.xm]]) = 0$ verwenden.
