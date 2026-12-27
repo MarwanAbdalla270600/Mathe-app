@@ -1,0 +1,24 @@
+id: srdp-bhs-a-elektroauto-beschleunigungszeit-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Funktion liefert m/s – rechnen Sie die Geschwindigkeiten in km/h zuerst um (durch $3{,}6$).
+      - |-
+        Lösen Sie $[[o.vm]] \cdot (1 - e^{-[[o.k]] t}) = v$ nach $t$: $t = -\frac{\ln\left(1 - \frac{v}{[[o.vm]]}\right)}{[[o.k]]}$. Die gesuchte Dauer ist die Differenz der beiden Zeitpunkte.
+      - |-
+        Fläche unter $v$: Einheit m/s $\cdot$ s $=$ m – das ist ein Weg.
+    solution: |-
+      **1. Umrechnen:** $[[o.k1]]$ km/h $\approx [[num(o.k1 / 3.6, 3)]]$ m/s, $[[o.k2]]$ km/h $\approx [[num(o.k2 / 3.6, 3)]]$ m/s.
+
+      **2. Zeitpunkte:** $t_1 = -\frac{\ln\left(1 - \frac{[[num(o.k1 / 3.6, 3)]]}{[[o.vm]]}\right)}{[[o.k]]} \approx [[num(-ln(1 - o.k1 / 3.6 / o.vm) / val(o.k), 2)]]$ s und $t_2 = -\frac{\ln\left(1 - \frac{[[num(o.k2 / 3.6, 3)]]}{[[o.vm]]}\right)}{[[o.k]]} \approx [[num(-ln(1 - o.k2 / 3.6 / o.vm) / val(o.k), 2)]]$ s.
+
+      **3. Dauer:** $t_2 - t_1 \approx [[num(-ln(1 - o.k2 / 3.6 / o.vm) / val(o.k) + ln(1 - o.k1 / 3.6 / o.vm) / val(o.k), 2)]]$ s.
+
+      **4. Fläche:** $\int_0^{[[o.T]]} v(t)\,\mathrm{d}t \approx [[num(o.vm * (o.T - (1 - exp(-val(o.k) * o.T)) / val(o.k)), 1)]]$ – wegen m/s $\cdot$ s ist das der zurückgelegte Weg in m.
+
+      **Mit GeoGebra:** `v(t) = [[o.vm]] (1 - exp(-[[dot(val(o.k))]] t))`, `NLöse(v(t) = [[o.k2]] / 3.6) - NLöse(v(t) = [[o.k1]] / 3.6)` (bzw. beide Lösungen einzeln) und `Integral(v, 0, [[o.T]])`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** km/h nicht in m/s umrechnen; nur die Zeit bis $[[o.k2]]$ km/h angeben (ab $0$ statt ab $[[o.k1]]$ km/h); die Fläche als Geschwindigkeit deuten.

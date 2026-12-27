@@ -1,0 +1,22 @@
+id: srdp-bhs-a-elfmeter-genau-verwandelt
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesucht ist eine Wahrscheinlichkeit für „genau $k$ Erfolge“ einer Binomialverteilung.
+      - |-
+        $X \sim B(n = [[o.n]];\ p = [[num(val(o.pp) / 100, 2)]])$, $P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} \cdot p^{[[o.k]]} \cdot (1 - p)^{[[o.n - o.k]]}$.
+      - |-
+        $\binom{[[o.n]]}{[[o.k]]} = [[binom(o.n, o.k)]]$.
+    solution: |-
+      **1. Modell:** $X$ … Anzahl der verwandelten Elfmeter, $X \sim B([[o.n]];\ [[num(val(o.pp) / 100, 2)]])$.
+
+      **2. Formel:** $P(X = [[o.k]]) = \binom{[[o.n]]}{[[o.k]]} \cdot [[num(val(o.pp) / 100, 2)]]^{[[o.k]]} \cdot [[num(1 - val(o.pp) / 100, 2)]]^{[[o.n - o.k]]}$.
+
+      **3. Berechnung:** $= [[binom(o.n, o.k)]] \cdot [[num((val(o.pp) / 100) ^ o.k, 4)]] \cdot [[num((1 - val(o.pp) / 100) ^ (o.n - o.k), 4)]] \approx [[num(100 * binom(o.n, o.k) * (val(o.pp) / 100) ^ o.k * (1 - val(o.pp) / 100) ^ (o.n - o.k), 2)]]\,\%$.
+
+      **Mit GeoGebra:** `Binomial([[o.n]], [[dot(val(o.pp) / 100)]], [[o.k]], false)` oder im Wahrscheinlichkeitsrechner $P(X = [[o.k]])$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Den Binomialkoeffizienten vergessen; $P(X \leq [[o.k]])$ (kumuliert) statt $P(X = [[o.k]])$ berechnen.

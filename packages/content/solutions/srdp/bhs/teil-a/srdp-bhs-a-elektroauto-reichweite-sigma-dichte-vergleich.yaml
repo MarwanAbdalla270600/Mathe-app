@@ -1,0 +1,22 @@
+id: srdp-bhs-a-elektroauto-reichweite-sigma-dichte-vergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Aus $P(X \geq [[o.b]]) = [[num(val(o.qp) / 100, 2)]]$ lässt sich über die Standardisierung $\sigma$ bestimmen.
+      - |-
+        $P(X < [[o.b]]) = [[num(1 - val(o.qp) / 100, 2)]]$ ⇒ $\frac{[[o.b]] - [[o.mu]]}{\sigma} = z$ mit $\Phi(z) = [[num(1 - val(o.qp) / 100, 2)]]$.
+      - |-
+        $z \approx [[val(o.qp) == 20 ? "0{,}8416" : val(o.qp) == 10 ? "1{,}2816" : val(o.qp) == 15 ? "1{,}0364" : "1{,}6449"]]$. Für B: Größeres $\mu$ verschiebt die Glockenkurve, größeres $\sigma$ macht sie breiter und flacher.
+    solution: |-
+      **1. Ansatz:** $P(X \geq [[o.b]]) = [[num(val(o.qp) / 100, 2)]]$ ⇒ $\Phi\left(\frac{[[o.b]] - [[o.mu]]}{\sigma}\right) = [[num(1 - val(o.qp) / 100, 2)]]$.
+
+      **2. Quantil:** $z \approx [[val(o.qp) == 20 ? "0{,}8416" : val(o.qp) == 10 ? "1{,}2816" : val(o.qp) == 15 ? "1{,}0364" : "1{,}6449"]]$ ⇒ $\sigma = \frac{[[o.b - o.mu]]}{z} \approx [[num((o.b - o.mu) / (val(o.qp) == 20 ? 0.8416 : val(o.qp) == 10 ? 1.2816 : val(o.qp) == 15 ? 1.0364 : 1.6449), 2)]]$ km.
+
+      **3. Vergleich der Dichtefunktionen:** Der Hochpunkt liegt bei $x = \mu$ und hat die Höhe $\frac{1}{\sigma \sqrt{2\pi}}$. Größeres $\mu$ ⇒ Hochpunkt weiter rechts; größeres $\sigma$ ⇒ Hochpunkt niedriger (die Fläche bleibt $1$, die Kurve wird breiter).
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(1 - val(o.qp) / 100)]])` liefert $z$; alternativ `Löse(1 - Normal([[o.mu]], s, [[o.b]]) = [[dot(val(o.qp) / 100)]], s)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Das Quantil zu $[[num(val(o.qp) / 100, 2)]]$ statt zu $[[num(1 - val(o.qp) / 100, 2)]]$ verwenden (negatives $z$); annehmen, ein größeres $\sigma$ mache die Kurve höher.

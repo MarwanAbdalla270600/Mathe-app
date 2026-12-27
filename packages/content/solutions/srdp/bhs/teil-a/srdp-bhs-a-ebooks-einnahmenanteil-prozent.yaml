@@ -1,0 +1,20 @@
+id: srdp-bhs-a-ebooks-einnahmenanteil-prozent
+subtasks:
+  a:
+    hints:
+      - |-
+        Gefragt ist der Anteil an den Einnahmen, nicht an der Stückzahl.
+      - |-
+        Einnahmen E-Books: $[[o.n2]] \cdot [[o.p2]]$; Gesamteinnahmen: $[[o.n1]] \cdot [[o.p1]] + [[o.n2]] \cdot [[o.p2]]$.
+      - |-
+        Anteil $= \frac{[[num(o.n2 * val(o.p2), 2)]]}{[[num(o.n1 * val(o.p1) + o.n2 * val(o.p2), 2)]]}$, dann mal $100$.
+    solution: |-
+      **1. Einnahmen E-Books:** $[[o.n2]] \cdot [[o.p2]] = [[num(o.n2 * val(o.p2), 2)]]$ €.
+
+      **2. Einnahmen gebunden:** $[[o.n1]] \cdot [[o.p1]] = [[num(o.n1 * val(o.p1), 2)]]$ €.
+
+      **3. Anteil:** $\frac{[[num(o.n2 * val(o.p2), 2)]]}{[[num(o.n1 * val(o.p1), 2)]] + [[num(o.n2 * val(o.p2), 2)]]} \approx [[num(o.n2 * val(o.p2) / (o.n1 * val(o.p1) + o.n2 * val(o.p2)), 4)]] \approx [[num(100 * o.n2 * val(o.p2) / (o.n1 * val(o.p1) + o.n2 * val(o.p2)), 2)]]\,\%$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:** Durch die Einnahmen aus den gebundenen Büchern statt durch die Gesamteinnahmen dividieren; den Anteil an der Stückzahl ($\frac{[[o.n2]]}{[[o.n1 + o.n2]]}$) angeben.

@@ -1,0 +1,20 @@
+id: srdp-bhs-a-elektrofahrrad-schritthoehe
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Gleichung einer Geraden durch zwei Punkte: zuerst die Steigung, dann den Achsenabschnitt bestimmen.
+      - |-
+        $k_2 = \frac{[[o.y2]] - [[o.y1]]}{215 - 165}$, $d_2 = [[o.y1]] - 165 \cdot k_2$. Parallel heißt: gleiche Steigung $k_1 = k_2 = k_3$.
+      - |-
+        Gleicher senkrechter Abstand: $|d_1 - d_2| = |d_3 - d_2|$. Prüfen Sie, welche Aussage aus diesen Bedingungen **nicht** folgt.
+    solution: |-
+      **1. Steigung:** $k_2 = \frac{[[o.y2]] - [[o.y1]]}{50} = [[num((o.y2 - o.y1) / 50, 3)]]$.
+
+      **2. Achsenabschnitt:** $d_2 = [[o.y1]] - 165 \cdot [[num((o.y2 - o.y1) / 50, 3)]] = [[num(o.y1 - 165 * (o.y2 - o.y1) / 50, 2)]]$, also $f_2(x) = [[num((o.y2 - o.y1) / 50, 3)]] \cdot x + [[num(o.y1 - 165 * (o.y2 - o.y1) / 50, 2)]]$.
+
+      **3. Eigenschaften:** Parallel ⇒ $k_1 = k_2 = k_3$, also $\frac{k_1}{k_3} = 1$. Gleicher Abstand ⇒ $|d_1 - d_2| = |d_3 - d_2|$. Da $k_1 = k_2$, aber $d_1 \neq d_2$, ist $\frac{d_1}{k_1} = \frac{d_2}{k_2}$ falsch.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Kehrwert der Steigung verwenden ($\frac{50}{[[o.y2 - o.y1]]}$); den $y$-Wert $[[o.y1]]$ als Achsenabschnitt nehmen; bei (2) eine zutreffende Aussage wählen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-eisstand-portionen
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Informationen ergeben zwei Gleichungen: die Gesamtzahl der Eiskugeln und die Gesamteinnahmen.
+      - |-
+        Kugeln: Eine Mini-Portion hat $1$ Kugel, eine Normal-Portion $[[o.k]]$ Kugeln ⇒ $x + [[o.k]] \cdot y = [[o.Kg]]$. Einnahmen: $[[o.pm]] \cdot x + [[o.pn]] \cdot y = [[o.E]]$.
+      - |-
+        Lösen Sie die erste Gleichung nach $x$ auf ($x = [[o.Kg]] - [[o.k]] y$) und setzen Sie in die zweite ein.
+    solution: |-
+      **1. Gleichungssystem:**
+      - Kugeln: $x + [[o.k]] \cdot y = [[o.Kg]]$
+      - Einnahmen: $[[o.pm]] \cdot x + [[o.pn]] \cdot y = [[o.E]]$
+
+      **2. Einsetzen:** $x = [[o.Kg]] - [[o.k]] y$ ⇒ $[[o.pm]] \cdot ([[o.Kg]] - [[o.k]] y) + [[o.pn]] \cdot y = [[o.E]]$ ⇒ $[[num(val(o.pn) - o.k * val(o.pm), 2)]] \cdot y = [[num(val(o.E) - val(o.pm) * o.Kg, 2)]]$.
+
+      **3. Lösung:** $y = [[num((val(o.E) - val(o.pm) * o.Kg) / (val(o.pn) - o.k * val(o.pm)), 0)]]$, $x = [[o.Kg]] - [[o.k]] \cdot [[num((val(o.E) - val(o.pm) * o.Kg) / (val(o.pn) - o.k * val(o.pm)), 0)]] = [[num(o.Kg - o.k * (val(o.E) - val(o.pm) * o.Kg) / (val(o.pn) - o.k * val(o.pm)), 0)]]$.
+
+      **Mit GeoGebra:** `Löse({x + [[o.k]] y = [[o.Kg]], [[dot(val(o.pm))]] x + [[dot(val(o.pn))]] y = [[dot(val(o.E))]]}, {x, y})`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Portionen statt Kugeln zählen ($x + y = [[o.Kg]]$); Einnahmen und Kugelzahl auf den rechten Seiten vertauschen; $x$ und $y$ in der Lösung vertauschen.

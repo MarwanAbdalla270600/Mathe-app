@@ -1,0 +1,22 @@
+id: srdp-bhs-a-e-bikes-wegdifferenz-stammfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Der zurückgelegte Weg ist die Fläche unter dem Geschwindigkeitsgraphen. Die Wegdifferenz ist also die Fläche zwischen den beiden Graphen.
+      - |-
+        Wegdifferenz $= \int_0^{20} (v_1(t) - v_2(t))\,\mathrm{d}t$. Für $s_1$: Stammfunktion von $v_1(t) = [[o.r1]] - [[o.r1]] \cdot e^{-[[o.k1]] t}$ bilden.
+      - |-
+        Eine Stammfunktion von $e^{-k t}$ ist $-\frac{1}{k} e^{-k t}$. Die Integrationskonstante folgt aus $s_1(0) = 0$.
+    solution: |-
+      **1. Wegdifferenz:** $\int_0^{20} v_1(t)\,\mathrm{d}t \approx [[num(o.r1 * (20 - (1 - exp(-20 * val(o.k1))) / val(o.k1)), 1)]]$ m und $\int_0^{20} v_2(t)\,\mathrm{d}t \approx [[num(val(o.r2) * (20 - (1 - exp(-20 * val(o.k2))) / val(o.k2)), 1)]]$ m. Differenz $\approx [[num(o.r1 * (20 - (1 - exp(-20 * val(o.k1))) / val(o.k1)) - val(o.r2) * (20 - (1 - exp(-20 * val(o.k2))) / val(o.k2)), 1)]]$ m.
+
+      **2. Stammfunktion:** $s_1(t) = [[o.r1]] \cdot t + \frac{[[o.r1]]}{[[o.k1]]} \cdot e^{-[[o.k1]] \cdot t} + C$ mit $\frac{[[o.r1]]}{[[o.k1]]} \approx [[num(o.r1 / val(o.k1), 2)]]$.
+
+      **3. Konstante:** $s_1(0) = [[num(o.r1 / val(o.k1), 2)]] + C = 0$ ⇒ $C = -[[num(o.r1 / val(o.k1), 2)]]$, also $s_1(t) = [[o.r1]] \cdot t + [[num(o.r1 / val(o.k1), 2)]] \cdot e^{-[[o.k1]] \cdot t} - [[num(o.r1 / val(o.k1), 2)]]$.
+
+      **Mit GeoGebra:** `v1(t) = [[o.r1]] (1 - exp(-[[dot(val(o.k1))]] t))`, `v2(t) = [[dot(val(o.r2))]] (1 - exp(-[[dot(val(o.k2))]] t))`, dann `Integral(v1 - v2, 0, 20)`. Zur Kontrolle von $s_1$: `Integral(v1, 0, x)` bzw. `Stammfunktion(v1)`.
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:** Die Geschwindigkeitsdifferenz $v_1(20) - v_2(20)$ statt der Fläche berechnen; bei der Stammfunktion durch $-k$ falsch dividieren (Vorzeichenfehler) oder $C$ vergessen.
