@@ -1,0 +1,21 @@
+id: srdp-an-preisunterschied-relativ
+subtasks:
+  a:
+    hints:
+      - |-
+        „Um wie viel teurer als …“: Der Bezugswert steht nach dem „als“.
+      - |-
+        Bezugswert ist der Preis [[ctx.o]], also $[[ctx.b]]$.
+      - |-
+        Relativer Unterschied = Differenz durch Bezugswert. Diese Formel lässt sich auch als Quotient minus $1$ schreiben.
+    solution: |-
+      **1. Bezugswert:** Verglichen wird mit dem Preis [[ctx.o]], also $[[ctx.b]]$.
+
+      **2. Formel:**
+      $$[[ctx.h]] = \frac{[[ctx.a]] - [[ctx.b]]}{[[ctx.b]]} = \frac{[[ctx.a]]}{[[ctx.b]]} - 1$$
+
+      **3. Abgrenzung:** $\frac{[[ctx.a]] - [[ctx.b]]}{[[ctx.a]]}$ gäbe an, um wie viel das Produkt [[ctx.o]] billiger ist (bezogen auf $[[ctx.a]]$); $\frac{[[ctx.a]]}{[[ctx.b]]}$ ist das Preisverhältnis, nicht der Unterschied.
+
+      **Ergebnis:** $[[ctx.h]] = \frac{[[ctx.a]] - [[ctx.b]]}{[[ctx.b]]}$ (gleichwertig: $[[ctx.h]] = \frac{[[ctx.a]]}{[[ctx.b]]} - 1$)
+
+      **Typische Fehler:** Durch den falschen Preis dividieren; die absolute Differenz angeben.

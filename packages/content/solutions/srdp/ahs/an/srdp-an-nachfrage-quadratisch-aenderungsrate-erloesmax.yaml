@@ -1,0 +1,24 @@
+id: srdp-an-nachfrage-quadratisch-aenderungsrate-erloesmax
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie zuerst $x_0 = 0$ und $x_n$, die positive Nullstelle von $p_N$.
+      - |-
+        (1): $\frac{p_N(x_n) - p_N(0)}{x_n - 0} = \frac{0 - p_N(0)}{x_n}$. (2): $E(x) = x \cdot p_N(x)$ ableiten und $E'(x) = 0$ setzen.
+      - |-
+        Für $p_N(x) = a - bx^2$: $x_n = \sqrt{\frac{a}{b}}$, $E(x) = ax - bx^3$, $E'(x) = a - 3bx^2 = 0 \Rightarrow x_E = \sqrt{\frac{a}{3b}}$.
+    solution: |-
+      **1. Nullstelle:** $p_N(x) = [[o.pN]] = 0$ liefert die positive Nullstelle $x_n$; außerdem $x_0 = 0$.
+
+      **2. Lücke (1) – mittlere Änderungsrate:**
+      $$\frac{p_N(x_n) - p_N(0)}{x_n - 0} = \frac{0 - p_N(0)}{x_n}$$
+      Ergebnis: [[o.g1a]].
+
+      **3. Lücke (2) – Erlösmaximum:** $E(x) = x \cdot ([[o.pN]])$ ausmultiplizieren, ableiten und $E'(x) = 0$ lösen (positive Lösung). Ergebnis: [[o.g2a]].
+
+      **Mit GeoGebra:** `p(x) = …` (Preisfunktion aus der Angabe) eingeben; `Nullstelle(p)` liefert $x_n$, `(p(xn) - p(0)) / xn` die mittlere Änderungsrate. Mit `E(x) = x * p(x)` und `Extremum(E, 0, xn)` erhalten Sie die erlösmaximierende Menge. Wichtig: $x_E$ ist nicht die Nullstelle von $p_N'$ und auch nicht die Mitte von $[0; x_n]$.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:** Den Preis $p_N$ statt des Erlöses maximieren; die mittlere Änderungsrate mit $p_N(0)$ statt mit $-p_N(0)$ ansetzen.
