@@ -1,0 +1,72 @@
+id: am-ahs2-bungee-jumping
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zum Zeitpunkt $t = 0$ ist Sabine auf der Plattform: $h(0) = [[o.h0]]$.
+      - |-
+        $e^0 = 1$ und $\cos(0) = 1$.
+      - |-
+        $h(0) = a \cdot (1 + 1) = 2a$.
+    solution: |-
+      **Ansatz:** $h(0) = a \cdot (e^0 \cdot \cos(0) + 1) = 2a = [[o.h0]]$ ⇒ $a = [[o.a]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $\cos(0) = 0$ setzen und $a = [[o.h0]]$ erhalten.
+  a2:
+    hints:
+      - |-
+        Lösen Sie $h(t) = [[o.H]]$ – es gibt mehrere Lösungen, weil Sabine auf und ab schwingt.
+      - |-
+        Zwischen aufeinanderfolgenden Lösungen ist $h$ abwechselnd über und unter [[o.H]] m. Bei $t = 0$ ist sie darüber.
+      - |-
+        Addieren Sie die Längen aller Intervalle, in denen $h(t) > [[o.H]]$ gilt.
+    solution: |-
+      **1. Schnittstellen** von $h$ mit der Geraden $y = [[o.H]]$ bestimmen.
+
+      **2. Intervalle mit $h(t) > [[o.H]]$:** [[o.iv]].
+
+      **3. Gesamtdauer:** Summe der Intervalllängen $d \approx [[o.dv]]$ s.
+
+      **Mit GeoGebra:** `h(t) = [[o.a]] (exp(-[[dot(val(o.k))]] t) cos(pi t / [[o.q]]) + 1)` eingeben, dann `Schneide(h, y = [[o.H]], 0, 60)`. Im Graphen erkennt man, über welchen Abschnitten $h$ oberhalb der Geraden liegt – und dass spätere Schwingungen wegen der Dämpfung nicht mehr so hoch kommen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Nur das erste Intervall nehmen; zwischen erster und letzter Schnittstelle die gesamte Zeit zählen.
+  a3:
+    hints:
+      - |-
+        Tiefster Punkt = erstes lokales Minimum von $h$; dann folgt das nächste lokale Maximum.
+      - |-
+        Extremstellen: $h'(t) = 0$ – hier mit Technologie.
+      - |-
+        Differenz der beiden Funktionswerte bilden.
+    solution: |-
+      **1. Minimum:** $t \approx [[o.tmin]]$ s, $h \approx [[o.hmin]]$ m.
+
+      **2. Folgendes Maximum:** $t \approx [[o.tmax]]$ s, $h \approx [[o.hmax]]$ m.
+
+      **3. Hubhöhe:** $[[o.hmax]] - [[o.hmin]]$ m.
+
+      **Mit GeoGebra:** `Extremum(h, 0, 20)` liefert die Hoch- und Tiefpunkte der ersten Schwingungen; die beiden passenden auswählen.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:** Die Höhe des Maximums statt der Differenz angeben; die Absprunghöhe $[[o.h0]]$ als Maximum verwenden.
+  a4:
+    hints:
+      - |-
+        Die vertikale Geschwindigkeit ist $h'$; beim Fallen ist $h' < 0$.
+      - |-
+        Wo $h'$ einen Extremwert hat, gilt $h'' = 0$ (Wendestelle von $h$).
+      - |-
+        Die Fallgeschwindigkeit ist der Betrag der (negativen) Geschwindigkeit.
+    solution: |-
+      **1. Lücke (1):** Maximale Fallgeschwindigkeit ⇔ Extremum von $h'$ ⇔ $h''(t_1) = 0$.
+
+      **2. Lücke (2):** Beim Fallen ist $h'(t_1) < 0$; die Fallgeschwindigkeit als positive Größe ist $|h'(t_1)|$.
+
+      **Ergebnis:** (1) [[o.a4g1a]], (2) [[o.a4g2a]]
+
+      **Typische Fehler:** $h'(t_1) = 0$ ansetzen (dort ist die Geschwindigkeit null, nicht maximal); $h(t_1)$ als Geschwindigkeit nehmen.

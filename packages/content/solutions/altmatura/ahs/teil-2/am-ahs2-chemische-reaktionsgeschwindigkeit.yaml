@@ -1,0 +1,72 @@
+id: am-ahs2-chemische-reaktionsgeschwindigkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Durchschnittliche Reaktionsgeschwindigkeit = Differenzenquotient.
+      - |-
+        $\frac{c_B([[o.t2]]) - c_B([[o.t1]])}{[[o.t2]] - [[o.t1]]}$.
+      - |-
+        $c_B(t) = [[o.c0]] - [[o.c0]] e^{[[o.k]] t}$.
+    solution: |-
+      **1. Funktionswerte:** $c_B([[o.t1]]) = [[o.c0]] - [[o.c0]] e^{[[o.k]] \cdot [[o.t1]]}$, $c_B([[o.t2]]) = [[o.c0]] - [[o.c0]] e^{[[o.k]] \cdot [[o.t2]]}$.
+
+      **2. Differenzenquotient:**
+
+      $$\frac{c_B([[o.t2]]) - c_B([[o.t1]])}{[[o.dt]]} \approx [[o.r]] \text{ mol/(L·min)}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Mit $c_A$ rechnen (ergibt das negative Vorzeichen); nicht durch die Zeitdifferenz teilen.
+  a2:
+    hints:
+      - |-
+        $c_A'$ und $c_B'$ sind momentane Änderungsraten.
+      - |-
+        $c_A' < 0$, $c_B' > 0$ – gleiche Beträge.
+      - |-
+        Aus jedem zerfallenden Molekül $A$ entsteht genau ein Molekül $B$.
+    solution: |-
+      **Deutung:** Die momentane Abnahme der Konzentration von $A$ ist zu jedem Zeitpunkt genauso groß wie die momentane Zunahme der Konzentration von $B$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:** Die Gleichung auf die Konzentrationen selbst beziehen (dann wäre $c_A = c_B$).
+  b1:
+    hints:
+      - |-
+        Berechnen Sie $c_A(0)$.
+      - |-
+        $A$ wird verbraucht – steigt oder fällt $c_A$?
+      - |-
+        $e^{kt}$ fällt genau dann, wenn $k < 0$.
+    solution: |-
+      **1. $c_A(0) = [[o.c0]] \cdot e^0 = [[o.c0]]$** ⇒ $c_0$ ist die Anfangskonzentration von $A$.
+
+      **2. Vorzeichen:** $A$ zerfällt, $c_A$ ist streng monoton fallend ⇒ $k < 0$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $c_0$ als Endkonzentration deuten.
+  b2:
+    hints:
+      - |-
+        Halbierung: $c_A(\tau) = \frac{c_0}{2}$.
+      - |-
+        $e^{[[o.k]] \tau} = 0{,}5$.
+      - |-
+        $\tau = \frac{\ln(0{,}5)}{[[o.k]]} = \frac{\ln 2}{[[o.ka]]}$.
+    solution: |-
+      **1. Ansatz:** $[[o.c0]] \cdot e^{[[o.k]] \tau} = \frac{[[o.c0]]}{2}$ ⇒ $e^{[[o.k]] \tau} = 0{,}5$.
+
+      **2. Logarithmieren:**
+
+      $$\tau = \frac{\ln(0{,}5)}{[[o.k]]} = \frac{\ln 2}{[[o.ka]]} \approx [[o.tau]] \text{ min}$$
+
+      Die Halbwertszeit ist unabhängig von $c_0$.
+
+      **Mit GeoGebra:** `Löse(exp([[dot(val(o.k))]] t) = 0.5, t)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:** $\tau = \frac{0{,}5}{[[o.ka]]}$; Vorzeichen von $k$ vergessen (negative Zeit).
