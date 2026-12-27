@@ -1,0 +1,22 @@
+id: am-ahs1-taeglicher-prozentsatz-aus-gesamtverlust
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei konstantem Prozentsatz wird in jeder Zeiteinheit mit demselben Faktor $a$ multipliziert. Was passiert nach $[[o.n]]$ Zeiteinheiten?
+      - |-
+        Nach $[[o.n]]$ Schritten ist mit $a^{[[o.n]]}$ multipliziert worden. Aus der Gesamtänderung ergibt sich dieser Gesamtfaktor; $a$ erhalten Sie mit der $[[o.n]]$-ten Wurzel.
+      - |-
+        $a = [[o.root]] \approx [[o.a]]$. Der Prozentsatz ist der Unterschied von $a$ zu $1$.
+    solution: |-
+      **1. Gesamtfaktor:** Innerhalb von $[[o.n]]$ [[o.unit]] [[o.res]]. Daraus ergibt sich der Faktor für den ganzen Zeitraum (z. B. $+60\,\%$ ⇒ $1{,}6$, $-30\,\%$ ⇒ $0{,}7$).
+
+      **2. Faktor pro Zeiteinheit:** Es gilt $a^{[[o.n]]} = \text{Gesamtfaktor}$, also
+
+      $$a = [[o.root]] \approx [[o.a]]$$
+
+      **3. Prozentsatz:** $|a - 1| = [[num(abs(val(o.a) - 1), 4)]]$, das sind $[[num(abs(val(o.a) - 1)*100, 2)]]\,\%$ pro Zeiteinheit.
+
+      **Ergebnis:** [[o.a1A]]
+
+      Typische Fehler: Gesamtprozentsatz einfach durch $[[o.n]]$ dividieren (das ignoriert den Zinseszinseffekt), oder den Faktor $a$ selbst als Prozentsatz angeben (z. B. $[[num(val(o.a)*100, 2)]]\,\%$).

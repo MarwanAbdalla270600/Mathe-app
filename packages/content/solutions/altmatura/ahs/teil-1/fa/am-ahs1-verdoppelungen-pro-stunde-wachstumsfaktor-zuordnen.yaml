@@ -1,0 +1,20 @@
+id: am-ahs1-verdoppelungen-pro-stunde-wachstumsfaktor-zuordnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Basis $b$ ist der Faktor, mit dem die Anzahl in **einer Stunde** multipliziert wird.
+      - |-
+        Verdoppelt sich die Anzahl $k$-mal pro Stunde, wird sie in einer Stunde $k$-mal mit $2$ multipliziert: $b = 2^k$.
+      - |-
+        Verdoppelt sie sich nur alle $m$ Stunden, gilt $b^m = 2$, also $b = \sqrt[m]{2}$ (z. B. alle 2 Stunden: $b = \sqrt{2}$).
+    solution: |-
+      **1. Bedeutung von $b$:** $N(t + 1) = N(t) \cdot b$ – $b$ ist der Wachstumsfaktor pro Stunde.
+
+      **2. Mehrere Verdopplungen pro Stunde:** $k$ Verdopplungen in einer Stunde ⇒ $b = \underbrace{2 \cdot 2 \cdots 2}_{k} = 2^k$, also $1$-mal: $2$, $2$-mal: $4$, $3$-mal: $8$, $4$-mal: $16$, $5$-mal: $32$.
+
+      **3. Verdopplung seltener als stündlich:** Alle $m$ Stunden ⇒ $b^m = 2$ ⇒ $b = \sqrt[m]{2}$.
+
+      **Zuordnung in dieser Variante:** [[o.sol]]
+
+      Typischer Fehler: $b = 2k$ statt $b = 2^k$ (z. B. $6$ statt $8$ bei drei Verdopplungen).
