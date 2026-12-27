@@ -1,0 +1,30 @@
+id: am-bhs-a-trinkwasser-durchfluss-pro-sekunde-ph-logarithmus
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wie viele Sekunden hat ein Tag?
+      - |-
+        $24 \cdot 60 \cdot 60 = 86\,400$ s.
+      - |-
+        $\frac{[[num(val(o.Q), 0)]]}{86\,400}$.
+    solution: |-
+      **Rechnung:** $\frac{[[num(val(o.Q), 0)]]\,\text{m}^3}{86\,400\,\text{s}} \approx [[num(val(o.Q) / 86400, 2)]]$ m³/s.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Nur durch 3600 (Sekunden pro Stunde) oder durch 24 dividieren.
+  b1:
+    hints:
+      - |-
+        $\mathrm{pH} = -\log_{10}(a)$ ⇒ $a = 10^{-\mathrm{pH}}$.
+      - |-
+        $10^{-[[num(val(o.ph), 1)]]} = \frac{1}{10^{[[num(val(o.ph), 1)]]}}$.
+      - |-
+        $10^{[[num(val(o.ph), 1)]]} = 10^{\frac{[[num(2 * val(o.ph), 0)]]}{2}} = \sqrt{10^{[[num(2 * val(o.ph), 0)]]}}$.
+    solution: |-
+      **Umformung:** $a = 10^{-[[num(val(o.ph), 1)]]} = \frac{1}{10^{[[num(2 * val(o.ph), 0)]] / 2}} = \frac{1}{\sqrt{10^{[[num(2 * val(o.ph), 0)]]}}}$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** Das Minus im Exponenten vergessen oder die Wurzel aus $10^{[[num(2 * val(o.ph) - 1, 0)]]}$ bzw. $10^{[[num(val(o.ph) - 0.5, 0)]]}$ ziehen.

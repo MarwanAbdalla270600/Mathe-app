@@ -1,0 +1,44 @@
+id: am-bhs-a-unter-wasser-druck-schallgeschwindigkeit-prozent-verkleinerung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lineares Modell: Startwert 1 bar, Zunahme 0,1 bar pro m.
+      - |-
+        $p(x) = 1 + 0{,}1 x$.
+      - |-
+        $1 + 0{,}1 x = [[num(val(o.p), 1)]]$ lösen.
+    solution: |-
+      **Rechnung:** $1 + 0{,}1 x = [[num(val(o.p), 1)]]$ ⇒ $x = \frac{[[num(val(o.p) - 1, 1)]]}{0{,}1} = [[num((val(o.p) - 1) * 10, 1)]]$ m.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Den Anfangsdruck von 1 bar vergessen ($x = [[num(val(o.p) * 10, 0)]]$ m).
+  c1:
+    hints:
+      - |-
+        $v = \frac{s}{t}$.
+      - |-
+        $t = [[num(val(o.t), 2)]]$ ms $= [[num(val(o.t) / 1000, 5)]]$ s.
+      - |-
+        $\frac{[[num(val(o.s), 2)]]}{[[num(val(o.t) / 1000, 5)]]}$.
+    solution: |-
+      **Rechnung:** $v = \frac{[[num(val(o.s), 2)]]\,\text{m}}{[[num(val(o.t), 2)]] \cdot 10^{-3}\,\text{s}} = [[num(val(o.s) / val(o.t) * 1000, 0)]]$ m/s.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** Millisekunden nicht in Sekunden umrechnen.
+  d1:
+    hints:
+      - |-
+        „Um [[o.ftxt]] größer“: wahrgenommen $= (1 + q) \cdot$ tatsächlich.
+      - |-
+        Tatsächlich $= \frac{1}{1 + q} \cdot$ wahrgenommen.
+      - |-
+        Prozentuelle Abnahme bezogen auf die wahrgenommene Größe: $1 - \frac{1}{1 + q} = \frac{q}{1 + q}$.
+    solution: |-
+      **Rechnung:** Mit $q = [[o.ftxt == "die Hälfte" ? "\\frac{1}{2}" : (o.ftxt == "ein Drittel" ? "\\frac{1}{3}" : (o.ftxt == "ein Viertel" ? "\\frac{1}{4}" : "\\frac{1}{5}"))]]$: $\frac{q}{1 + q} = [[o.ftxt == "die Hälfte" ? "\\frac{1}{3}" : (o.ftxt == "ein Drittel" ? "\\frac{1}{4}" : (o.ftxt == "ein Viertel" ? "\\frac{1}{5}" : "\\frac{1}{6}"))]] \approx [[num(100 / (o.ftxt == "die Hälfte" ? 3 : (o.ftxt == "ein Drittel" ? 4 : (o.ftxt == "ein Viertel" ? 5 : 6))), 1)]]\,\%$.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:** Einfach $q$ als Prozentsatz angeben – die Bezugsgröße ist jetzt die (größere) wahrgenommene Größe.

@@ -1,0 +1,44 @@
+id: am-bhs-a-u-bahn-fahrstrecke-grundwert-rolltreppe-steigung
+subtasks:
+  a1:
+    hints:
+      - |-
+        [[o.u]] km sind [[o.p]] % – gesucht ist der Grundwert.
+      - |-
+        $G = \frac{W}{p}$.
+      - |-
+        $G = \frac{[[num(val(o.u), 1)]]}{[[num(val(o.p) / 100, 3)]]}$.
+    solution: |-
+      **Rechnung:** $G = \frac{[[num(val(o.u), 1)]]}{[[num(val(o.p) / 100, 3)]]} \approx [[num(val(o.u) / (val(o.p) / 100), 2)]]$ km.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** $[[num(val(o.u), 1)]] \cdot [[num(val(o.p) / 100, 3)]]$ rechnen.
+  c1:
+    hints:
+      - |-
+        Steigung = Höhenunterschied : horizontale Entfernung.
+      - |-
+        Das ist $\tan(\alpha)$.
+      - |-
+        $\tan([[num(val(o.al), 1)]]°) \cdot 100\,\%$.
+    solution: |-
+      **Rechnung:** $\tan([[num(val(o.al), 1)]]°) \approx [[num(tand(val(o.al)), 4)]]$ ⇒ Steigung rund $[[num(100 * tand(val(o.al)), 1)]]\,\%$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:** $\sin(\alpha)$ statt $\tan(\alpha)$ verwenden.
+  c2:
+    hints:
+      - |-
+        Die Länge der Rolltreppe ist die Hypotenuse.
+      - |-
+        Höhenunterschied ist die Gegenkathete.
+      - |-
+        $\sin(\alpha) = \frac{[[num(val(o.h), 1)]]}{[[o.L]]}$.
+    solution: |-
+      **Rechnung:** $\alpha = \arcsin\left(\frac{[[num(val(o.h), 1)]]}{[[o.L]]}\right) \approx [[num(asind(val(o.h) / o.L), 1)]]°$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:** $\arctan$ verwenden (die Länge ist keine horizontale Strecke) oder den Komplementärwinkel angeben.

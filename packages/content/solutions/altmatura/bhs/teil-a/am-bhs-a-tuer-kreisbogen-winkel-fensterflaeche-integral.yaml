@@ -1,0 +1,30 @@
+id: am-bhs-a-tuer-kreisbogen-winkel-fensterflaeche-integral
+subtasks:
+  a1:
+    hints:
+      - |-
+        Formel für die Bogenlänge eines Kreissektors.
+      - |-
+        $b = \frac{r \pi \alpha}{180°}$.
+      - |-
+        $\alpha = \frac{180° \cdot b}{r \pi}$.
+    solution: |-
+      **Rechnung:** $\alpha = \frac{180° \cdot [[o.b]]}{[[o.r]] \cdot \pi} \approx [[num(180 * o.b / (o.r * pi), 1)]]°$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:** Das Ergebnis im Bogenmaß ($\frac{b}{r} \approx [[num(o.b / o.r, 2)]]$) als Grad angeben.
+  b1:
+    hints:
+      - |-
+        Türfläche ohne Fenster = Rechteck minus Fenster.
+      - |-
+        Rechteck: Breite $2[[o.B]]$, Höhe $h_1$.
+      - |-
+        Fenster: zwischen $f$ (oben) und $y = h_2$ (unten) von $-[[o.A]]$ bis $[[o.A]]$.
+    solution: |-
+      **Formel:** $A = 2 [[o.B]] h_1 - \int_{-[[o.A]]}^{[[o.A]]} (f(x) - h_2)\,\mathrm{d}x$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:** $h_2 - f(x)$ integrieren (negatives Vorzeichen) oder die Grenzen der Tür ($\pm [[o.B]]$) für das Fenster verwenden.
