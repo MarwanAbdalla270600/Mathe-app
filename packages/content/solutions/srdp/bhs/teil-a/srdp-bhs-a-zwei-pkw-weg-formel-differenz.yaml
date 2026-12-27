@@ -1,0 +1,25 @@
+id: srdp-bhs-a-zwei-pkw-weg-formel-differenz
+subtasks:
+  a:
+    hints:
+      - |-
+        Teilen Sie die Fahrt von $A$ in zwei Abschnitte: Beschleunigen bis $t = [[o.T6]]$, danach gleichförmig.
+      - |-
+        Nach $t = [[o.T6]]$: Weg $=$ $[[o.vm]]$ m/s $\cdot$ Dauer $(t_1 - [[o.T6]])$. Für $B$: $\int_0^{[[o.T]]} [[o.cB]] \cdot t^2\,\mathrm{d}t$.
+      - |-
+        $\int_0^{[[o.T]]} [[o.cB]] t^2\,\mathrm{d}t = [[o.cB]] \cdot \frac{[[o.T]]^3}{3}$.
+    solution: |-
+      **1. Weg von $A$:** $d = [[o.S6]] + [[o.vm]] \cdot (t_1 - [[o.T6]])$; für $t_1 = [[o.T]]$: $[[o.S6]] + [[o.vm]] \cdot [[o.T - o.T6]] = [[o.S6 + o.vm * (o.T - o.T6)]]$ m.
+
+      **2. Weg von $B$:**
+      $$\int_0^{[[o.T]]} [[o.cB]] \cdot t^2\,\mathrm{d}t = [[o.cB]] \cdot \frac{[[o.T]]^3}{3} \approx [[num(val(o.cB) * o.T^3 / 3, 2)]] \text{ m}$$
+
+      **3. Differenz:** $[[o.S6 + o.vm * (o.T - o.T6)]] - [[num(val(o.cB) * o.T^3 / 3, 2)]] \approx [[num(o.S6 + o.vm * (o.T - o.T6) - val(o.cB) * o.T^3 / 3, 2)]]$ m
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.cB))]] t^2, 0, [[o.T]])`
+
+      **Ergebnis:** (1) [[o.g1a]], (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $d = [[o.vm]] \cdot t_1$ – der Weg während des Beschleunigens ist nicht $[[o.vm]] \cdot [[o.T6]]$.
+      - Für $B$ die Geschwindigkeit $v_3([[o.T]])$ statt des Integrals nehmen.

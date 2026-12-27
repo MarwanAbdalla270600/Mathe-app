@@ -1,0 +1,69 @@
+id: am-bhs-b-abfindung-quartalsraten-restzahlung-letzte-tilgungszeile
+subtasks:
+  c1:
+    hints:
+      - |-
+        $\sqrt[4]{[[o.q]]}$ ist der Faktor, der viermal hintereinander angewendet den Jahresfaktor $[[o.q]]$ ergibt.
+      - |-
+        $(1 + i_4)^4 = 1 + i$: Der Quartalszinssatz $i_4$ ist zum Jahreszinssatz äquivalent.
+      - |-
+        $[[o.i4]]$ ist ein Zinssatz als Dezimalzahl, also $[[o.i4]] \cdot 100\,\%$.
+    solution: |-
+      **1. Deutung:** $\sqrt[4]{[[o.q]]} - 1 = i_4$ erfüllt $(1 + i_4)^4 = [[o.q]]$ – viermal pro Jahr mit $i_4$ verzinst ergibt dasselbe wie einmal mit $[[num(val(o.i))]]\,\%$.
+
+      **2. Wert:** $i_4 \approx [[o.i4]] = [[num(val(o.i4) * 100, 4)]]\,\%$ pro Quartal.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Ergebnis als Eurobetrag deuten.
+      - Den Quartalszinssatz mit dem effektiven Jahreszinssatz verwechseln.
+  c2:
+    hints:
+      - |-
+        Die erste Rate ist erst nach $1$ Jahr (Quartal $4$) fällig. Zinsen Sie die Abfindung zuerst bis Quartal $3$ auf – dann beginnt eine nachschüssige Rente.
+      - |-
+        $[[num(val(o.P))]] \cdot (1 + i_4)^3 = [[num(val(o.r))]] \cdot \frac{1 - (1 + i_4)^{-n}}{i_4}$ nach $n$ lösen und abrunden.
+      - |-
+        Restzahlung: Restschuld nach der letzten vollen Rate ein Quartal aufzinsen.
+    solution: |-
+      **1. Quartalszinssatz:** $i_4 = \sqrt[4]{[[o.q]]} - 1 \approx [[num((val(o.q)^(1 / 4) - 1), 6)]]$
+
+      **2. Wert zum Quartal 3:** $[[num(val(o.P))]] \cdot (1 + i_4)^3 \approx [[num((val(o.P) * val(o.q)^(3 / 4)), 2)]]$ €
+
+      **3. Anzahl der Raten:**
+      $$[[num((val(o.P) * val(o.q)^(3 / 4)), 2)]] = [[num(val(o.r))]] \cdot \frac{1 - (1 + i_4)^{-n}}{i_4} \Rightarrow n = \frac{-\ln\left(1 - \frac{[[num((val(o.P) * val(o.q)^(3 / 4)), 2)]] \cdot i_4}{[[num(val(o.r))]]}\right)}{\ln(1 + i_4)} \approx [[num((ln(1 / (1 - (val(o.P) * val(o.q)^(3 / 4)) * (val(o.q)^(1 / 4) - 1) / val(o.r))) / ln(1 + (val(o.q)^(1 / 4) - 1))), 2)]]$$
+      → $[[floor((ln(1 / (1 - (val(o.P) * val(o.q)^(3 / 4)) * (val(o.q)^(1 / 4) - 1) / val(o.r))) / ln(1 + (val(o.q)^(1 / 4) - 1))))]]$ volle Raten.
+
+      **4. Restzahlung:** Restschuld nach der letzten vollen Rate, ein Quartal aufgezinst:
+      $$\left([[num((val(o.P) * val(o.q)^(3 / 4)), 2)]] \cdot (1 + i_4)^{[[floor((ln(1 / (1 - (val(o.P) * val(o.q)^(3 / 4)) * (val(o.q)^(1 / 4) - 1) / val(o.r))) / ln(1 + (val(o.q)^(1 / 4) - 1))))]]} - [[num(val(o.r))]] \cdot \frac{(1 + i_4)^{[[floor((ln(1 / (1 - (val(o.P) * val(o.q)^(3 / 4)) * (val(o.q)^(1 / 4) - 1) / val(o.r))) / ln(1 + (val(o.q)^(1 / 4) - 1))))]]} - 1}{i_4}\right) \cdot (1 + i_4) \approx [[num((((val(o.P) * val(o.q)^(3 / 4)) * (1 + (val(o.q)^(1 / 4) - 1))^floor((ln(1 / (1 - (val(o.P) * val(o.q)^(3 / 4)) * (val(o.q)^(1 / 4) - 1) / val(o.r))) / ln(1 + (val(o.q)^(1 / 4) - 1)))) - val(o.r) * ((1 + (val(o.q)^(1 / 4) - 1))^floor((ln(1 / (1 - (val(o.P) * val(o.q)^(3 / 4)) * (val(o.q)^(1 / 4) - 1) / val(o.r))) / ln(1 + (val(o.q)^(1 / 4) - 1)))) - 1) / (val(o.q)^(1 / 4) - 1)) * (1 + (val(o.q)^(1 / 4) - 1))), 2)]] \text{ €}$$
+
+      **Mit GeoGebra:** `i4 = 1.02^(1/4) - 1` (mit dem gegebenen Jahreszinssatz), dann `NLöse([[dot(val(o.P))]] (1 + i4)^3 = [[dot(val(o.r))]] (1 - (1 + i4)^(-n)) / i4, n)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Die erste Rate schon nach einem Quartal annehmen (Abfindung nicht auf Quartal 3 aufzinsen).
+      - Die Restschuld nicht noch ein Quartal aufzinsen.
+  d:
+    hints:
+      - |-
+        Aus der vorletzten Zeile lässt sich der Zinssatz bestimmen: Der Zinsanteil bezieht sich auf die Restschuld des Vorjahres.
+      - |-
+        Restschuld des Vorjahres $= [[num(val(o.Rs), 2)]] + [[num(val(o.Tg), 2)]]$; $i = \frac{[[num(val(o.Z), 2)]]}{[[num(val(o.Rs), 2)]] + [[num(val(o.Tg), 2)]]}$.
+      - |-
+        In der letzten Zeile wird die ganze Restschuld $[[num(val(o.Rs), 2)]]$ € getilgt; Zinsanteil $= [[num(val(o.Rs), 2)]] \cdot i$.
+    solution: |-
+      **1. Zinssatz:**
+      $$i = \frac{[[num(val(o.Z), 2)]]}{[[num(val(o.Rs), 2)]] + [[num(val(o.Tg), 2)]]} = \frac{[[num(val(o.Z), 2)]]}{[[num(val(o.Rs) + val(o.Tg), 2)]]} \approx [[num(val(o.Z) / (val(o.Rs) + val(o.Tg)), 4)]]$$
+
+      **2. Letzte Zeile:**
+      - Zinsanteil: $[[num(val(o.Rs), 2)]] \cdot [[num(val(o.Z) / (val(o.Rs) + val(o.Tg)), 4)]] \approx [[num(val(o.Rs) * val(o.Z) / (val(o.Rs) + val(o.Tg)), 2)]]$ €
+      - Tilgungsanteil: die gesamte Restschuld $[[num(val(o.Rs), 2)]]$ €
+      - Annuität: Zinsanteil $+$ Tilgungsanteil $\approx [[num(val(o.Rs) * (1 + val(o.Z) / (val(o.Rs) + val(o.Tg))), 2)]]$ €
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Den Zinsanteil der vorletzten Zeile übernehmen.
+      - Die bisherige Annuität $[[num(val(o.A), 2)]]$ € auch in der letzten Zeile ansetzen (die letzte Zahlung ist kleiner).

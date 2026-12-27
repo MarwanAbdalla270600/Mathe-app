@@ -1,0 +1,62 @@
+id: am-bhs-b-almhuette-tilgungsplanzeile-restschuld-formel-vorschuessig-nachschuessig
+subtasks:
+  b2:
+    hints:
+      - |-
+        Eine Tilgungsplanzeile: Zinsanteil, Tilgungsanteil, Annuität, Restschuld. Womit beginnt man?
+      - |-
+        Zinsanteil $=$ Restschuld zu Beginn $\cdot$ Monatszinssatz $= [[num(val(o.K))]] \cdot [[num(val(o.i) / 100, 4)]]$.
+      - |-
+        Tilgungsanteil $=$ Annuität $-$ Zinsanteil; neue Restschuld $=$ alte Restschuld $-$ Tilgungsanteil.
+    solution: |-
+      **1. Zinsanteil:** $[[num(val(o.K))]] \cdot [[num(val(o.i) / 100, 4)]] = [[num(val(o.K) * val(o.i) / 100, 2)]]$ €
+
+      **2. Tilgungsanteil:** $[[num(val(o.A))]] - [[num(val(o.K) * val(o.i) / 100, 2)]] = [[num(val(o.A) - val(o.K) * val(o.i) / 100, 2)]]$ €
+
+      **3. Restschuld:** $[[num(val(o.K))]] - [[num(val(o.A) - val(o.K) * val(o.i) / 100, 2)]] = [[num(val(o.K) - val(o.A) + val(o.K) * val(o.i) / 100, 2)]]$ €
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Zinssatz nicht durch $100$ dividieren (oder ihn als Jahreszinssatz durch $12$ teilen).
+      - Die ganze Annuität von der Restschuld abziehen.
+  c1:
+    hints:
+      - |-
+        Nur der Tilgungsanteil verringert die Restschuld.
+      - |-
+        Tilgungsanteil $=$ Annuität $-$ Zinsanteil $= A - [[o.Z]]$.
+      - |-
+        $K_1 = K_0 - \text{Tilgungsanteil}$.
+    solution: |-
+      **1. Tilgungsanteil:** $T_1 = A - [[o.Z]]$
+
+      **2. Restschuld:** $K_1 = [[num(val(o.K))]] - (A - [[o.Z]])$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die ganze Annuität abziehen ($K_1 = [[num(val(o.K))]] - A$) – der Zinsanteil tilgt nichts.
+      - Den Zinsanteil addieren statt im Tilgungsanteil zu berücksichtigen.
+  d1:
+    hints:
+      - |-
+        Äquivalenzprinzip: Der Kreditbetrag zum Zeitpunkt $0$ ist gleich dem Barwert aller Raten.
+      - |-
+        Endwert der Rente: $R \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$ mit $q = 1 + \frac{[[num(val(o.iq))]]}{100}$. Auf welchen Zeitpunkt bezieht er sich?
+      - |-
+        Nachschüssig: Endwert liegt bei Quartal $[[o.n]]$ → durch $q^{[[o.n]]}$ abzinsen. Vorschüssig: Endwert liegt bei Quartal $[[o.n - 1]]$ → durch $q^{[[o.n - 1]]}$ abzinsen.
+    solution: |-
+      **1. Endwert:** $R \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$ ist der Wert aller $[[o.n]]$ Raten zum Zeitpunkt der letzten Rate.
+
+      **2. Zeitpunkt der letzten Rate:** Bei [[o.art]] Raten (erste Rate [[o.when]]) ist das bei nachschüssig Quartal $[[o.n]]$, bei vorschüssig Quartal $[[o.n - 1]]$.
+
+      **3. Abzinsen auf $0$:** Kredit $=$ Endwert $\cdot \frac{1}{q^{\text{Zeitpunkt der letzten Rate}}}$.
+
+      **Mit GeoGebra:** Kontrolle mit `R = [[num(val(o.K))]] / Summe(1/[[dot(1 + val(o.iq) / 100)]]^k, k, a, b)` – für nachschüssig $a = 1$, $b = [[o.n]]$; für vorschüssig $a = 0$, $b = [[o.n - 1]]$.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Endwert direkt mit dem Kreditbetrag gleichsetzen (ohne Abzinsen).
+      - Vor- und nachschüssig verwechseln – der Unterschied ist genau ein Faktor $q$.

@@ -1,0 +1,87 @@
+id: am-bhs-b-angry-birds-tangente-polynom-bedingungen-abstand-flaeche
+subtasks:
+  b1:
+    hints:
+      - |-
+        Eine Tangente braucht Steigung und Berührpunkt: $g'([[o.x0]])$ und $g([[o.x0]])$.
+      - |-
+        $g'(x) = -2 \cdot [[o.ga]] \cdot x + [[o.gb]]$.
+      - |-
+        $t(x) = g'([[o.x0]]) \cdot (x - [[o.x0]]) + g([[o.x0]])$ ausmultiplizieren.
+    solution: |-
+      **1. Berührpunkt:** $g([[o.x0]]) = -[[o.ga]] \cdot [[o.x0]]^2 + [[o.gb]] \cdot [[o.x0]] + [[o.gc]] = [[num(-val(o.ga) * o.x0^2 + val(o.gb) * o.x0 + val(o.gc), 2)]]$
+
+      **2. Steigung:** $g'([[o.x0]]) = -2 \cdot [[o.ga]] \cdot [[o.x0]] + [[o.gb]] = [[num(-2 * val(o.ga) * o.x0 + val(o.gb), 2)]]$
+
+      **3. Tangente:**
+      $$t(x) = [[num(-2 * val(o.ga) * o.x0 + val(o.gb), 2)]] \cdot (x - [[o.x0]]) + [[num(-val(o.ga) * o.x0^2 + val(o.gb) * o.x0 + val(o.gc), 2)]]$$
+
+      **Mit GeoGebra:** `g(x) = -[[dot(val(o.ga))]] x^2 + [[dot(val(o.gb))]] x + [[dot(val(o.gc))]]`, dann `Tangente([[o.x0]], g)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $g([[o.x0]])$ als Steigung verwenden.
+      - Beim Ausmultiplizieren $- [[o.x0]] \cdot k$ vergessen.
+  c1:
+    hints:
+      - |-
+        $4$ Koeffizienten brauchen $4$ Bedingungen. Welche liefert der Hochpunkt?
+      - |-
+        $p(0) = [[o.d]]$, $p([[o.ax]]) = [[o.ay]]$, $p([[o.bx]]) = [[o.by]]$ und $p'([[o.ax]]) = 0$ (waagrechte Tangente im Hochpunkt).
+      - |-
+        $p'(x) = 3 a x^2 + 2 b x + c$; bei $x = [[o.ax]]$: $[[3 * o.ax^2]] a + [[2 * o.ax]] b + c = 0$.
+    solution: |-
+      **1. Schnittpunkt mit der senkrechten Achse:** $p(0) = d = [[o.d]]$
+
+      **2. Punkte:**
+      - $p([[o.ax]]) = [[o.ax^3]] a + [[o.ax^2]] b + [[o.ax]] c + d = [[o.ay]]$
+      - $p([[o.bx]]) = [[o.bx^3]] a + [[o.bx^2]] b + [[o.bx]] c + d = [[o.by]]$
+
+      **3. Hochpunkt:** $p'([[o.ax]]) = [[3 * o.ax^2]] a + [[2 * o.ax]] b + c = 0$
+
+      **Mit GeoGebra:** Zur Kontrolle `Löse({d = [[o.d]], [[o.ax^3]]a + [[o.ax^2]]b + [[o.ax]]c + d = [[o.ay]], [[o.bx^3]]a + [[o.bx^2]]b + [[o.bx]]c + d = [[o.by]], [[3 * o.ax^2]]a + [[2 * o.ax]]b + c = 0}, {a, b, c, d})`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Für den Hochpunkt $p([[o.ax]]) = 0$ oder $p'([[o.ax]]) = [[o.ay]]$ ansetzen.
+      - $p'$ an der Stelle $[[o.bx]]$ statt $[[o.ax]]$ auswerten.
+  d1:
+    hints:
+      - |-
+        Abstand zweier Punkte: Satz von Pythagoras. Liegt $P$ auf der Bahn? Funktionswert prüfen.
+      - |-
+        $\text{Abstand} = \sqrt{[[o.px]]^2 + [[o.py]]^2}$.
+      - |-
+        $h([[o.px]]) = [[o.px]]^3 - [[o.h2]] \cdot [[o.px]]^2 + [[o.h1]] \cdot [[o.px]] + [[o.h0]]$ mit $[[o.py]]$ vergleichen.
+    solution: |-
+      **1. Abstand:** $\sqrt{[[o.px]]^2 + [[o.py]]^2} = \sqrt{[[o.px^2 + o.py^2]]} \approx [[num(sqrt(o.px^2 + o.py^2), 2)]]$ LE
+
+      **2. Punktprobe:** $h([[o.px]]) = [[o.px^3]] - [[o.h2 * o.px^2]] + [[o.h1 * o.px]] + [[o.h0]] = [[o.px^3 - o.h2 * o.px^2 + o.h1 * o.px + o.h0]]$ → [[o.px^3 - o.h2 * o.px^2 + o.h1 * o.px + o.h0 == o.py ? 'gleich $y_P$: $P$ liegt auf der Flugbahn.' : 'ungleich $y_P$: $P$ liegt nicht auf der Flugbahn.']]
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $[[o.px]] + [[o.py]]$ als Abstand nehmen.
+      - Die Punktprobe mit $h'$ statt $h$ durchführen.
+  e1:
+    hints:
+      - |-
+        Welche Einheit hat das Produkt aus Geschwindigkeit und Zeit?
+      - |-
+        Fläche unter dem $v$-$t$-Graphen $= \int_{[[o.t1]]}^{[[o.t2]]} v(t)\,\mathrm{d}t$.
+      - |-
+        $\frac{\text{LE}}{\text{s}} \cdot \text{s} = \text{LE}$ – ein Weg.
+    solution: |-
+      **1. Fläche als Integral:** $\int_{[[o.t1]]}^{[[o.t2]]} v(t)\,\mathrm{d}t$
+
+      **2. Einheit:** Geschwindigkeit $\cdot$ Zeit $=$ Weg.
+
+      **3. Deutung:** der im Zeitintervall $\lbrack [[o.t1]];\ [[o.t2]] \rbrack$ zurückgelegte Weg.
+
+      **Ergebnis:** [[o.e1A]]
+
+      **Typische Fehler:**
+      - Die Fläche als Geschwindigkeitsänderung deuten (das wäre die Fläche unter dem Beschleunigungsgraphen).
+      - Sie als mittlere Geschwindigkeit deuten (dafür noch durch die Zeitdauer dividieren).

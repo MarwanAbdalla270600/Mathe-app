@@ -1,0 +1,44 @@
+id: am-bhs-b-aktienfonds-mittlere-prozentuelle-aenderung-geometrisches-mittel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Prozentuelle Änderungen wirken multiplikativ: Jede Änderung um $p\,\%$ ist ein Faktor $1 + \frac{p}{100}$.
+      - |-
+        Gesucht ist ein mittlerer Faktor $q$ mit $q^3 = \left(1 + \frac{p_1}{100}\right)\left(1 + \frac{p_2}{100}\right)\left(1 + \frac{p_3}{100}\right)$.
+      - |-
+        Mittlere Änderung $= q - 1$ (geometrisches Mittel der Faktoren minus $1$).
+    solution: |-
+      **1. Gesamtfaktor:** $\left(1 + \frac{p_1}{100}\right) \cdot \left(1 + \frac{p_2}{100}\right) \cdot \left(1 + \frac{p_3}{100}\right)$
+
+      **2. Mittlerer Faktor:** dritte Wurzel daraus (geometrisches Mittel).
+
+      **3. Mittlere Änderung:** mittlerer Faktor minus $1$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel der Prozentsätze verwenden – es stimmt nur näherungsweise.
+      - Die Wurzel vergessen (das ergibt die Gesamtänderung über $3$ Jahre).
+  b2:
+    hints:
+      - |-
+        Setzen Sie die Werte in die Formel mit dem geometrischen Mittel ein.
+      - |-
+        Faktoren: $[[num(1 + val(o.p1) / 100, 3)]]$, $[[num(1 + val(o.p2) / 100, 3)]]$, $[[num(1 + val(o.p3) / 100, 3)]]$.
+      - |-
+        $\sqrt[3]{\text{Produkt}} - 1$, dann mal $100\,\%$.
+    solution: |-
+      **1. Produkt der Faktoren:**
+      $$[[num(1 + val(o.p1) / 100, 3)]] \cdot [[num(1 + val(o.p2) / 100, 3)]] \cdot [[num(1 + val(o.p3) / 100, 3)]] \approx [[num((1 + val(o.p1) / 100) * (1 + val(o.p2) / 100) * (1 + val(o.p3) / 100), 5)]]$$
+
+      **2. Geometrisches Mittel:**
+      $$\sqrt[3]{[[num((1 + val(o.p1) / 100) * (1 + val(o.p2) / 100) * (1 + val(o.p3) / 100), 5)]]} - 1 \approx [[num(((1 + val(o.p1) / 100) * (1 + val(o.p2) / 100) * (1 + val(o.p3) / 100))^(1 / 3) - 1, 5)]] \approx [[num(100 * (((1 + val(o.p1) / 100) * (1 + val(o.p2) / 100) * (1 + val(o.p3) / 100))^(1 / 3) - 1), 2)]]\,\%$$
+
+      **Mit GeoGebra:** `(([[dot(1 + val(o.p1) / 100)]]) ([[dot(1 + val(o.p2) / 100)]]) ([[dot(1 + val(o.p3) / 100)]]))^(1/3) - 1`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.p1]] + [[o.p2]] + [[o.p3]]}{3}$ rechnen (arithmetisches Mittel).
+      - Das Ergebnis nicht in Prozent umrechnen.

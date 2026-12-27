@@ -1,0 +1,58 @@
+id: am-bhs-b-alkoholfreie-cocktails-ungleichung-interpretation-zielfunktion
+subtasks:
+  a2:
+    hints:
+      - |-
+        Welche Anzahl soll größer sein – die von [[o.c1]] ($x$) oder die von [[o.c2]] ($y$)?
+      - |-
+        „$x$ ist mindestens das $[[num(val(o.f))]]$-Fache von $y$.“
+      - |-
+        Test mit Zahlen: $y = 10$ → $x$ muss mindestens $[[num(10 * val(o.f))]]$ sein.
+    solution: |-
+      **1. Übersetzen:** „mindestens [[o.fw]] so viele [[o.c1]] wie [[o.c2]]“ → $x$ ist mindestens $[[num(val(o.f))]] \cdot y$.
+
+      **2. Ungleichung:** $x \geq [[num(val(o.f))]] \cdot y$
+
+      **3. Probe:** Für $y = 10$ muss $x \geq [[num(10 * val(o.f))]]$ sein – passt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Faktor auf die falsche Seite schreiben ($y \geq [[num(val(o.f))]] \cdot x$).
+      - Die Summe $x + y$ statt des Verhältnisses betrachten.
+  b2:
+    hints:
+      - |-
+        Wofür steht die Variable $x$?
+      - |-
+        $x$ … Anzahl der Cocktails Targa 911.
+      - |-
+        „$\geq$“ heißt „mindestens“.
+    solution: |-
+      **1. Variable:** $x$ ist die Anzahl der Cocktails Targa 911.
+
+      **2. Ungleichung:** $x \geq [[o.m]]$ → Es werden **mindestens** $[[o.m]]$ Cocktails Targa 911 zubereitet.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - „mindestens“ mit „höchstens“ verwechseln.
+      - Die Bedingung auf die Gesamtzahl $x + y$ beziehen.
+  c1:
+    hints:
+      - |-
+        Setzen Sie die Kosten einer Augustsüße auf $1$ (eine Einheit).
+      - |-
+        Ein Goldener Oktober kostet um $[[o.p]]\,\%$ mehr, also $1 + \frac{[[o.p]]}{100} = [[num(1 + o.p / 100, 2)]]$ Einheiten.
+      - |-
+        Gesamtkosten $=$ Anzahl $\cdot$ Stückkosten, für beide Sorten addiert.
+    solution: |-
+      **1. Stückkosten:** Augustsüße $1$, Goldener Oktober $[[num(1 + o.p / 100, 2)]]$ (um $[[o.p]]\,\%$ mehr).
+
+      **2. Zielfunktion:** $Z(x, y) = 1 \cdot x + [[num(1 + o.p / 100, 2)]] \cdot y$ (bis auf den positiven Faktor der tatsächlichen Stückkosten).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $[[num(o.p / 100, 2)]] \cdot y$ statt $[[num(1 + o.p / 100, 2)]] \cdot y$ schreiben.
+      - Den Aufschlag der falschen Sorte zuordnen.

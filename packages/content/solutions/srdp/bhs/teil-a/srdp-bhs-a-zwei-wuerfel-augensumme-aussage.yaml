@@ -1,0 +1,28 @@
+id: srdp-bhs-a-zwei-wuerfel-augensumme-aussage
+subtasks:
+  a:
+    hints:
+      - |-
+        Es gibt $6 \cdot 6 = 36$ gleich wahrscheinliche Augenpaare. Zählen Sie für jede Augensumme die günstigen Paare.
+      - |-
+        Augensumme $k$: für $k \leq 7$ genau $k - 1$ Paare, für $k \geq 7$ genau $13 - k$ Paare.
+      - |-
+        Die Verteilung ist symmetrisch um $7$: $P(X = k) = P(X = 14 - k)$. Achten Sie bei Gegenereignissen auf $<$ und $\leq$.
+    solution: |-
+      **1. Verteilung:**
+
+      | $k$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+      |---|---|---|---|---|---|---|---|---|---|---|---|
+      | Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+      $P(X = k) = \frac{\text{Paare}}{36}$
+
+      **2. Eigenschaften:** Symmetrie $P(X = k) = P(X = 14 - k)$; das Maximum liegt bei $k = 7$ mit $\frac{6}{36}$; $P(X \geq k) = 1 - P(X < k) = 1 - P(X \leq k - 1)$.
+
+      **3. Aussagen prüfen:** Jede Aussage mit der Tabelle vergleichen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X = 7) = \frac{7}{36}$ – es gibt nur $6$ Paare mit Summe $7$.
+      - Symmetrie falsch anwenden: $3$ gehört zu $11$, nicht zu $10$.
