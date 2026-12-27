@@ -1,0 +1,25 @@
+id: srdp-fa-anzahl-null-extrem-wendestellen-moeglich
+subtasks:
+  a:
+    hints:
+      - |-
+        Welche Grade haben $[[L]]'$ und $[[L]]''$? Was folgt daraus für die Höchstanzahlen?
+      - |-
+        $[[L]]'$ hat Grad $3$ ⇒ $1$ oder $3$ lokale Extremstellen (ungerade, weil die Funktionswerte an beiden Enden in dieselbe Richtung gehen). $[[L]]''$ hat Grad $2$ ⇒ $0$ oder $2$ Wendestellen. Höchstens $4$ Nullstellen.
+      - |-
+        Zusätzlich: Bei $3$ Extremstellen muss es genau $2$ Wendestellen geben (zwischen Hoch- und Tiefpunkten ändert sich die Krümmung). Prüfen Sie jede Kombination.
+    solution: |-
+      **1. Nullstellen:** Grad $4$ ⇒ höchstens $4$ reelle Nullstellen (also nie $5$).
+
+      **2. Extremstellen:** $[[L]]'$ ist kubisch. Da die Funktionswerte für $x \to \pm\infty$ in dieselbe Richtung gehen, ist die Anzahl der lokalen Extremstellen **ungerade**: $1$ oder $3$ (nie $2$).
+
+      **3. Wendestellen:** $[[L]]''$ ist quadratisch ⇒ $0$ oder $2$ Wendestellen (nie $1$). Hat $[[L]]$ drei Extremstellen, liegen dazwischen zwingend $2$ Wendestellen.
+
+      **4. Beispiele:**
+
+      - $x^4 + 1$: $0$ Nullstellen, $1$ Extremstelle, $0$ Wendestellen
+      - $x^4 - 1$: $2$ Nullstellen, $1$ Extremstelle, $0$ Wendestellen
+      - $(x^2 - 1)(x^2 - 4)$: $4$ Nullstellen, $3$ Extremstellen, $2$ Wendestellen
+      - $(x^2 - 1)(x^2 - 4) + 2$: $2$ Nullstellen, $3$ Extremstellen, $2$ Wendestellen
+
+      **Ergebnis:** Zutreffend sind genau die Kombinationen mit höchstens $4$ Nullstellen, $1$ oder $3$ Extremstellen und passender Wendestellenanzahl ($0$ oder $2$, bei $3$ Extremstellen genau $2$).

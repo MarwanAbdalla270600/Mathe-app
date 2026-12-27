@@ -1,0 +1,26 @@
+id: srdp-fa-baumhoehe-anfangswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei exponentiellem Wachstum wird die Höhe in gleich langen Zeitabschnitten immer mit demselben Faktor multipliziert. Welcher Faktor gehört zu [[dt]] Jahren?
+      - |-
+        In [[dt]] Jahren: Faktor $\frac{[[num(h2)]]}{[[num(h1)]]}$. Pro Jahr: $a = \left(\frac{[[num(h2)]]}{[[num(h1)]]}\right)^{\frac{1}{[[dt]]}}$.
+      - |-
+        Von $t = [[t1]]$ zurück zu $t = 0$ muss man [[t1]]-mal durch $a$ dividieren: $h_0 = \frac{[[num(h1)]]}{a^{[[t1]]}}$.
+    solution: |-
+      **1. Ansatz:** $h(t) = h_0 \cdot a^t$.
+
+      **2. Jährlicher Faktor:** Aus $h([[t1 + dt]]) : h([[t1]]) = a^{[[dt]]}$:
+
+      $$a^{[[dt]]} = \frac{[[num(h2)]]}{[[num(h1)]]} \quad\Rightarrow\quad a = \left(\frac{[[num(h2)]]}{[[num(h1)]]}\right)^{\frac{1}{[[dt]]}} \approx [[num((h2/h1)^(1/dt), 4)]]$$
+
+      **3. Anfangshöhe:** Aus $h([[t1]]) = h_0 \cdot a^{[[t1]]} = [[num(h1)]]$:
+
+      $$h_0 = \frac{[[num(h1)]]}{a^{[[t1]]}} = [[num(h1)]] \cdot \left(\frac{[[num(h1)]]}{[[num(h2)]]}\right)^{\frac{[[t1]]}{[[dt]]}} \approx [[fix(h0, 2)]] \text{ m}$$
+
+      **Mit GeoGebra:** `Löse({h0*a^[[t1]] = [[dot(h1)]], h0*a^[[t1 + dt]] = [[dot(h2)]]}, {h0, a})` liefert $h_0$ und $a$ auf einmal. Alternativ `TrendExp` bzw. `TrendExp2` mit den Punkten `([[t1]], [[dot(h1)]])` und `([[t1 + dt]], [[dot(h2)]])`.
+
+      **Ergebnis:** $h_0 \approx [[fix(h0, 2)]]$ m
+
+      Typische Fehler: linear zurückrechnen, oder den Faktor für [[dt]] Jahre wie einen Jahresfaktor behandeln.

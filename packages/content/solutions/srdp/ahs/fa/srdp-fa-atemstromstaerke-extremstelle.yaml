@@ -1,0 +1,22 @@
+id: srdp-fa-atemstromstaerke-extremstelle
+subtasks:
+  a:
+    hints:
+      - |-
+        Wann ist $f(t) > 0$ (Einatmen) und wann $f(t) < 0$ (Ausatmen)? Denken Sie an den Verlauf von $\sin$ zwischen $0$ und $2\pi$.
+      - |-
+        $\sin(u) < 0$ für $\pi < u < 2\pi$. Mit $u = [[o.k]] \cdot t$ liegt die Ausatmungsphase zwischen $t = \frac{\pi}{[[o.k]]}$ und $t = \frac{2\pi}{[[o.k]]}$.
+      - |-
+        In dieser Phase hat $\sin(u)$ sein Minimum bei $u = \frac{3\pi}{2}$. Lösen Sie $[[o.k]] \cdot t_1 = \frac{3\pi}{2}$.
+    solution: |-
+      **1. Phasen:** $f(t) = [[o.Am]] \cdot \sin([[o.k]] \cdot t)$ ist negativ, wenn $\pi < [[o.k]] \cdot t < 2\pi$ – das ist die Ausatmungsphase des ersten Zyklus.
+
+      **2. Extremstelle:** In diesem Bereich erreicht der Sinus sein Minimum $-1$ bei $[[o.k]] \cdot t = \frac{3\pi}{2}$:
+
+      $$t_1 = \frac{3\pi}{2 \cdot [[o.k]]} \approx [[num(3*3.14159265/(2*val(o.k)), 2)]] \text{ s}$$
+
+      **Mit GeoGebra (zur Kontrolle):** $f(t) = [[o.Am]] \cdot \sin([[o.k]] \cdot t)$ eingeben und mit `Extremum(f, 0, 2*pi/[[dot(val(o.k))]])` die Extrempunkte im ersten Zyklus anzeigen lassen. Der Tiefpunkt (negativer Funktionswert) liefert $t_1$. Wichtig ist das Verständnis, welcher der beiden Extrempunkte zur Ausatmungsphase gehört.
+
+      **Ergebnis:** [[o.A]]
+
+      Typische Fehler: das Maximum der Einatmungsphase ($[[o.k]] \cdot t = \frac{\pi}{2}$) nehmen oder Nullstellen ($\pi$, $2\pi$) mit Extremstellen verwechseln.

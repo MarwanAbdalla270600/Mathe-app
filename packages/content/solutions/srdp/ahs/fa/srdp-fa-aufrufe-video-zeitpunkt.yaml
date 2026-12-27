@@ -1,0 +1,24 @@
+id: srdp-fa-aufrufe-video-zeitpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Bestimmen Sie aus der Tabelle den Wachstumsfaktor pro Stunde: Durch welche Zahl muss man einen Wert teilen, um den vorherigen zu erhalten?
+      - |-
+        Der Faktor ist $\frac{[[num(a0 * q)]]}{[[a0]]} = [[num(q)]]$. Modell: $N(t) = [[a0]] \cdot [[num(q)]]^t$.
+      - |-
+        Lösen Sie $[[a0]] \cdot [[num(q)]]^{t_1} = [[yn]]$ durch Logarithmieren.
+    solution: |-
+      **1. Modell aufstellen:** Startwert $N(0) = [[a0]]$, Faktor pro Stunde $q = \frac{[[num(a0 * q)]]}{[[a0]]} = [[num(q)]]$:
+
+      $$N(t) = [[a0]] \cdot [[num(q)]]^t$$
+
+      **2. Gleichung lösen:** Gesucht ist $t_1$ mit $N(t_1) = [[yn]]$:
+
+      $$[[num(q)]]^{t_1} = \frac{[[yn]]}{[[a0]]} \quad\Rightarrow\quad t_1 = \frac{\ln\left(\frac{[[yn]]}{[[a0]]}\right)}{\ln([[num(q)]])} \approx [[num(ln(yn/a0)/ln(q), 2)]]$$
+
+      **Mit GeoGebra:** `Löse([[a0]]*[[dot(q)]]^t = [[yn]])` bzw. `NLöse(...)` liefert $t_1$ direkt. Alternativ $N(t)$ zeichnen und mit der Geraden $y = [[yn]]$ schneiden.
+
+      **Ergebnis:** $t_1 \approx [[n]]$ h
+
+      Typische Fehler: linear rechnen (Zuwachs der ersten Stunde als konstant annehmen) oder $\frac{\ln([[yn]])}{\ln([[num(q)]])}$ ohne Division durch den Startwert.
