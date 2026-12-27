@@ -1,0 +1,24 @@
+id: am-ahs1-lagerbestand-preisvektor-terme-zuordnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Überlegen Sie, was $B - C$ komponentenweise bedeutet: Bestand am Anfang minus Bestand am Ende.
+      - |-
+        $B - C$ ist der Vektor der verkauften Stückzahlen. Das Skalarprodukt mit dem Preisvektor $P$ (Stückpreis mal Stückzahl, summiert) ergibt einen Geldbetrag in Euro.
+      - |-
+        „Durchschnittlich pro Tag“ bedeutet: durch die Anzahl der Öffnungstage $[[o.d]]$ dividieren, also mit $\frac{1}{[[o.d]]}$ multiplizieren.
+    solution: |-
+      **1. Bausteine deuten:**
+
+      - $B - C$: verkaufte Stückzahl jedes Artikels (Vektor)
+      - $\frac{1}{[[o.d]]} \cdot (B - C)$: durchschnittlich pro Tag verkaufte Stückzahlen (Vektor)
+      - $P \cdot B$ bzw. $P \cdot C$: Verkaufswert des Lagerbestands am Anfang bzw. am Ende (Zahl, in Euro)
+      - $P \cdot (B - C)$: Gesamteinnahmen in dieser Woche (Zahl, in Euro)
+      - $\frac{1}{[[o.d]]} \cdot P \cdot (B - C)$: durchschnittliche Tageseinnahmen
+
+      **2. Typ prüfen:** Ist nach einem Geldbetrag gefragt, muss der Term ein Skalarprodukt mit $P$ enthalten. Bei Stückzahlen pro Artikel bleibt das Ergebnis ein Vektor.
+
+      **Zuordnung in dieser Variante:** [[o.sol]]
+
+      **Typische Fehler:** $C - B$ statt $B - C$ verwenden (negative Verkaufszahlen) oder Anfangs- und Endbestand verwechseln.
