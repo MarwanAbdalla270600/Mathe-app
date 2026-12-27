@@ -1,0 +1,27 @@
+id: am-ahs1-konstante-prozentuelle-aenderung-gleichungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Konstante prozentuelle Änderung: Die Änderung pro Zeiteinheit ist ein fester **Anteil** des aktuellen Bestands, also $\pm k \cdot N(t)$.
+      - |-
+        Zunahme um den Anteil $k$: $N(t + 1) = N(t) \cdot (1 + k)$. Abnahme: $N(t + 1) = N(t) \cdot (1 - k)$. Daraus folgt $N(t) = N(0) \cdot (1 \pm k)^t$.
+      - |-
+        Gleichungen mit „$+ k$“ oder „$- k$“ ohne $N(t)$ beschreiben eine konstante **absolute** Änderung (linear) und scheiden aus.
+    solution: |-
+      **Modell:** [[o.ctx]] Pro [[o.u]] ändert sich [[o.what]] um den festen Anteil $k$ des aktuellen Werts.
+
+      **Gleichwertige richtige Formen** (Zunahme: $+$, Abnahme: $-$):
+
+      - Änderung: $N(t + 1) - N(t) = \pm k \cdot N(t)$
+      - Rekursiv: $N(t + 1) = N(t) \cdot (1 \pm k)$, also $\frac{N(t + 1)}{N(t)} = 1 \pm k$
+      - Explizit: $N(t) = N(0) \cdot (1 \pm k)^t$
+
+      **Typische falsche Formen:**
+
+      - $N(t + 1) = N(t) \pm k$ oder $N(t + 1) - N(t) = \pm k$: konstanter Betrag (linear).
+      - $N(t + 1) = k \cdot N(t)$ bzw. $N(0) \cdot k^t$: Wegen $k < 1$ wäre das eine Abnahme auf den Anteil $k$, nicht um $k$.
+      - $N(0) \cdot (1 + k \cdot t)$: lineares Wachstum (einfache Verzinsung).
+      - Falsches Vorzeichen (Zunahme statt Abnahme oder umgekehrt).
+
+      **Ergebnis:** [[o.a1R1]] und [[o.a1R2]]

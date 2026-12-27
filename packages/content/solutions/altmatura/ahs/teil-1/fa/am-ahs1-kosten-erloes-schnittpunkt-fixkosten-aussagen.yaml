@@ -1,0 +1,28 @@
+id: am-ahs1-kosten-erloes-schnittpunkt-fixkosten-aussagen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Erlösfunktion geht durch den Ursprung ($0$ verkauft → $0$ Euro). Aus dem Schnittpunkt $([[o.x0]] \mid [[o.E0]])$ folgt der Verkaufspreis pro Stück.
+      - |-
+        Die Kostenfunktion geht durch $(0 \mid [[o.F]])$ und $([[o.x0]] \mid [[o.E0]])$. Ihre Steigung sind die variablen Kosten pro Stück.
+      - |-
+        Gewinn $= E(x) - K(x)$. Berechnen Sie ihn für die genannte Stückzahl.
+    solution: |-
+      **1. Verkaufspreis:** $E(x) = p \cdot x$ mit $E([[o.x0]]) = [[o.E0]]$:
+
+      $$p = \frac{[[o.E0]]}{[[o.x0]]} = [[val(o.E0) / o.x0]] \text{ Euro pro Stück}$$
+
+      **2. Kostenfunktion:** Fixkosten $K(0) = [[o.F]]$ Euro. Variable Kosten pro Stück (Steigung):
+
+      $$k = \frac{[[o.E0]] - [[o.F]]}{[[o.x0]]} = [[(val(o.E0) - val(o.F)) / o.x0]] \text{ Euro}$$
+
+      Also $K(x) = [[(val(o.E0) - val(o.F)) / o.x0]] \cdot x + [[o.F]]$ und $E(x) = [[val(o.E0) / o.x0]] \cdot x$.
+
+      **3. Gewinn:** $G(x) = E(x) - K(x) = [[(val(o.F)) / o.x0]] \cdot x - [[o.F]]$. Bei $x = [[2 * o.x0]]$ Stück:
+
+      $$G([[2 * o.x0]]) = [[val(o.F) / o.x0]] \cdot [[2 * o.x0]] - [[o.F]] = [[num(val(o.F))]] \text{ Euro}$$
+
+      (Im Schnittpunkt bei $x = [[o.x0]]$ ist der Gewinn $0$ – die Gewinnschwelle.)
+
+      **Ergebnis:** [[o.a1R1]] und [[o.a1R2]]

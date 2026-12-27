@@ -1,0 +1,22 @@
+id: am-ahs1-kapital-anfangswert-aus-tabelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei gleichem Prozentsatz pro Jahr ist der Faktor zwischen zwei Tabellenwerten mit gleichem zeitlichen Abstand immer gleich.
+      - |-
+        Berechnen Sie den Faktor für [[o.n]] Jahre: $q = \frac{\text{Wert im Jahr } [[o.n2]]}{\text{Wert im Jahr } [[o.n]]}$.
+      - |-
+        Von Jahr $0$ bis Jahr [[o.n]] wächst das Kapital mit demselben Faktor $q$. Also $K_0 = \frac{\text{Wert im Jahr } [[o.n]]}{q}$.
+    solution: |-
+      **1. Faktor für [[o.n]] Jahre:** Die Tabellenwerte liegen jeweils [[o.n]] Jahre auseinander:
+
+      $$q = \frac{[[num(val(o.K2), 2)]]}{[[num(val(o.K1), 2)]]} \approx [[o.fq]] \qquad \left(\text{ebenso } \frac{[[num(val(o.K3), 2)]]}{[[num(val(o.K2), 2)]]} \approx [[o.fq]]\right)$$
+
+      **2. Zurückrechnen auf Jahr 0:** Von Jahr $0$ bis Jahr [[o.n]] wächst das Kapital ebenfalls mit $q$:
+
+      $$K_0 = \frac{[[num(val(o.K1), 2)]]}{[[o.fq]]} \approx [[o.K0]] \text{ Euro}$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      (Der jährliche Faktor wäre $\sqrt[ [[o.n]] ]{[[o.fq]]} \approx [[num(val(o.fq) ^ (1 / o.n), 4)]]$ – er wird für $K_0$ aber gar nicht gebraucht.)

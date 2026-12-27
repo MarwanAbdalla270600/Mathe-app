@@ -1,0 +1,22 @@
+id: am-ahs1-jahreszinssatz-aus-gesamtzunahme
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Zunahme um insgesamt $[[o.g]]\,\%$ heißt: $K_{[[o.n]]} = K_0 \cdot (1 + [[num(val(o.g) / 100, 4)]])$. Welcher Faktor gehört zu $[[o.n]]$ Jahren?
+      - |-
+        $(1 + i)^{[[o.n]]} = [[o.f]]$. Ziehen Sie die $[[o.n]]$-te Wurzel.
+      - |-
+        Achtung: $[[o.g]]\,\% : [[o.n]]$ ist **nicht** der Zinssatz – das würde den Zinseszins ignorieren.
+    solution: |-
+      **1. Gesamtfaktor:** Eine Zunahme um $[[o.g]]\,\%$ entspricht dem Faktor $[[o.f]]$:
+
+      $$K_0 \cdot (1 + i)^{[[o.n]]} = K_0 \cdot [[o.f]] \quad \Longrightarrow \quad (1 + i)^{[[o.n]]} = [[o.f]]$$
+
+      **2. Wurzel ziehen:**
+
+      $$1 + i = \sqrt[ [[o.n]] ]{[[o.f]]} \approx [[num(1 + val(o.ip), 4)]] \quad \Longrightarrow \quad i \approx [[o.ip]] = [[num(val(o.ip) * 100, 2)]]\,\%$$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Warum nicht $\frac{[[o.g]]\,\%}{[[o.n]]} \approx [[num(val(o.g) / o.n, 2)]]\,\%$?** Weil die Zinsen jedes Jahr mitverzinst werden. Der echte Zinssatz ist deshalb etwas kleiner als der Durchschnitt.
