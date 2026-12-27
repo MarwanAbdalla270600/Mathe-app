@@ -1,0 +1,23 @@
+id: srdp-an-flaechen-quadratische-funktion-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Wo liegt die nach oben offene Parabel unterhalb der $x$-Achse? Dort ist das Integral negativ und braucht für den Flächeninhalt ein Minus.
+      - |-
+        Zwischen $[[z1]]$ und $[[z2]]$ ist $f < 0$, außerhalb $f > 0$. Teilen Sie jedes Intervall an den Nullstellen.
+      - |-
+        Die Parabel ist symmetrisch zur Minimumstelle $[[num(m)]]$: Die Fläche von $[[z1]]$ bis $[[z2]]$ ist doppelt so groß wie die von $[[num(m)]]$ bis $[[z2]]$.
+    solution: |-
+      **1. Vorzeichen:** $f < 0$ auf $([[z1]]; [[z2]])$, $f > 0$ links von $[[z1]]$ und rechts von $[[z2]]$.
+
+      **2. Die vier Flächen:**
+
+      - $[\,[[num(m)]]; [[R]]\,]$: unter der Achse bis $[[z2]]$, darüber ab $[[z2]]$: $-\int_{[[num(m)]]}^{[[z2]]} f + \int_{[[z2]]}^{[[R]]} f$
+      - $[\,[[L]]; [[z2]]\,]$: über der Achse bis $[[z1]]$, darunter bis $[[z2]]$: $\int_{[[L]]}^{[[z1]]} f - \int_{[[z1]]}^{[[z2]]} f$
+      - $[\,[[z1]]; [[z2]]\,]$: ganz unter der Achse; mit der Symmetrie: $-2 \cdot \int_{[[num(m)]]}^{[[z2]]} f$
+      - $[\,[[num(m)]]; [[z2]]\,]$: unter der Achse: $-\int_{[[num(m)]]}^{[[z2]]} f$
+
+      **Ergebnis:** Jede Fläche erhält den in Schritt 2 angegebenen Ausdruck.
+
+      **Typische Fehler:** Das Minus bei Flächen unterhalb der Achse vergessen; über eine Nullstelle hinweg in einem Stück integrieren.

@@ -1,0 +1,20 @@
+id: srdp-an-flaeche-zwischen-graphen-stammfunktionen
+subtasks:
+  a:
+    hints:
+      - |-
+        Fläche zwischen zwei Graphen: Integral von „obere Funktion − untere Funktion“.
+      - |-
+        $A = \int_0^{[[s]]} \big(g(x) - f(x)\big)\,\mathrm{d}x = \int_0^{[[s]]} g(x)\,\mathrm{d}x - \int_0^{[[s]]} f(x)\,\mathrm{d}x$.
+      - |-
+        Jedes Integral mit dem Hauptsatz: $\int_0^{[[s]]} g = G([[s]]) - G(0)$ und $\int_0^{[[s]]} f = F([[s]]) - F(0)$.
+    solution: |-
+      **1. Ansatz:** Da $g$ oberhalb von $f$ verläuft:
+      $$A = \int_0^{[[s]]} \big(g(x) - f(x)\big)\,\mathrm{d}x = \big(G([[s]]) - G(0)\big) - \big(F([[s]]) - F(0)\big)$$
+
+      **2. Einsetzen:**
+      $$A = \big([[num(Gs)]] - ([[G0]])\big) - \big([[num(Fs)]] - ([[F0]])\big) = [[num(dG)]] - [[num(dF)]] = [[num(dG - dF)]]$$
+
+      **Ergebnis:** $A = [[num(dG - dF)]]$
+
+      **Typische Fehler:** Nur $G([[s]]) - F([[s]])$ rechnen und die Werte an der Stelle $0$ vergessen; obere und untere Funktion vertauschen.
