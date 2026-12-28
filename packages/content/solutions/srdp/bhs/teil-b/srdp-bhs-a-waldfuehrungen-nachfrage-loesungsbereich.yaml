@@ -1,0 +1,24 @@
+id: srdp-bhs-a-waldfuehrungen-nachfrage-loesungsbereich
+subtasks:
+  a:
+    hints:
+      - |-
+        Gerade durch $(0 \mid [[o.p0]])$ und $([[o.xS]] \mid 0)$: $p_N(x) = [[o.p0]] - \frac{[[o.p0]]}{[[o.xS]]} x$.
+      - |-
+        $p_N(x) = [[o.P]]$ nach $x$ lösen.
+      - |-
+        Mit $y = [[o.y0]]$ alle Ungleichungen prüfen: $x \leq [[o.Xm]]$ und $x \leq [[o.T]] - [[o.y0]]$ (außerdem $y \leq [[o.Ym]]$).
+    solution: |-
+      **1. Preisfunktion:** $p_N(x) = [[o.p0]] - [[num(val(o.p0)/o.xS,4)]] \cdot x$
+
+      **2. Nachfrage:** $[[o.p0]] - [[num(val(o.p0)/o.xS,4)]] x = [[o.P]]$ ⇒ $x = \frac{[[num(val(o.p0)-val(o.P),2)]]}{[[num(val(o.p0)/o.xS,4)]]} = [[num(o.xS*(1-val(o.P)/val(o.p0)),2)]]$ Stück
+
+      **3. Einschränkung bei $y = [[o.y0]]$:** $x \leq [[o.Xm]]$ und $x \leq [[o.T]] - [[o.y0]] = [[o.T - o.y0]]$ ⇒ höchstens $[[min(o.Xm, o.T-o.y0)]]$ Jugendkarten
+
+      **4. Vergleich:** $[[num(o.xS*(1-val(o.P)/val(o.p0)),2)]] [[o.xS*(1-val(o.P)/val(o.p0)) <= min(o.Xm, o.T-o.y0) && o.y0 <= o.Ym ? '\leq' : '>']] [[min(o.Xm, o.T-o.y0)]]$ ⇒ die Nachfrage kann [[o.xS*(1-val(o.P)/val(o.p0)) <= min(o.Xm, o.T-o.y0) && o.y0 <= o.Ym ? 'erfüllt' : 'nicht erfüllt']] werden.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur $x + y \leq [[o.T]]$ prüfen und $x \leq [[o.Xm]]$ übersehen (oder umgekehrt).
+      - $p_N([[o.P]])$ statt $p_N(x) = [[o.P]]$ berechnen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-wandbilder-breite-laenge-folgen
+subtasks:
+  a:
+    hints:
+      - |-
+        Von $b_2$ bis $b_5$ sind es $3$ Schritte: $d = \frac{b_5 - b_2}{3}$.
+      - |-
+        $b_1 = b_2 - d$, $b_3 = b_2 + d$, $b_4 = b_2 + 2d$.
+      - |-
+        $\ell_n = \frac{3}{2} b_n$ ⇒ die Längen bilden eine arithmetische Folge mit Differenz $\frac{3}{2} d$.
+    solution: |-
+      **1. Differenz:** $d = \frac{[[o.b5]] - [[o.b2]]}{3} = [[num((o.b5-o.b2)/3,2)]]$ cm
+
+      **2. Breiten:** $b_1 = [[num(o.b2-(o.b5-o.b2)/3,2)]]$, $b_3 = [[num(o.b2+(o.b5-o.b2)/3,2)]]$, $b_4 = [[num(o.b2+2*(o.b5-o.b2)/3,2)]]$
+
+      **3. Längen:** $\ell_1 = \frac{3}{2} \cdot [[num(o.b2-(o.b5-o.b2)/3,2)]] = [[num(1.5*(o.b2-(o.b5-o.b2)/3),2)]]$, Differenz $\frac{3}{2} \cdot [[num((o.b5-o.b2)/3,2)]] = [[num((o.b5-o.b2)/2,2)]]$
+
+      **4. Rekursiv:** $\ell_{n+1} = \ell_n + [[num((o.b5-o.b2)/2,2)]]$ mit $\ell_1 = [[num(1.5*(o.b2-(o.b5-o.b2)/3),2)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $4$ statt durch $3$ dividieren (Index-Abstand $5 - 2 = 3$).
+      - Für die Längen dieselbe Differenz $d$ verwenden.

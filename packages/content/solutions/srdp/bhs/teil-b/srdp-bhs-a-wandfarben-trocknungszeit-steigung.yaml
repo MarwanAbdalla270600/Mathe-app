@@ -1,0 +1,24 @@
+id: srdp-bhs-a-wandfarben-trocknungszeit-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $g(T) = k \cdot T + d$ durchführen.
+      - |-
+        Die Steigung hat die Einheit „Stunden pro °C“.
+      - |-
+        Negative Steigung ⇒ Trocknungszeit sinkt bei steigender Temperatur.
+    solution: |-
+      **1. Regression:** $g(T) \approx [[num(((0 - 0.0665024630541872*val(o.y0) - 0.029556650246305417*val(o.y1) - 0.0049261083743842365*val(o.y2) + 0.019704433497536946*val(o.y3) + 0.0812807881773399*val(o.y4))),4)]] \cdot T [[((1.5566502463054188*val(o.y0) + 0.8029556650246306*val(o.y1) + 0.30049261083743845*val(o.y2) - 0.2019704433497537*val(o.y3) - 1.458128078817734*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((1.5566502463054188*val(o.y0) + 0.8029556650246306*val(o.y1) + 0.30049261083743845*val(o.y2) - 0.2019704433497537*val(o.y3) - 1.458128078817734*val(o.y4)))),3)]]$
+
+      **2. Steigung deuten:** $k \approx [[num(((0 - 0.0665024630541872*val(o.y0) - 0.029556650246305417*val(o.y1) - 0.0049261083743842365*val(o.y2) + 0.019704433497536946*val(o.y3) + 0.0812807881773399*val(o.y4))),3)]]$ h/°C ⇒ pro Grad Celsius mehr sinkt die Trocknungszeit gemäß Modell um ca. $[[num(-((0 - 0.0665024630541872*val(o.y0) - 0.029556650246305417*val(o.y1) - 0.0049261083743842365*val(o.y2) + 0.019704433497536946*val(o.y3) + 0.0812807881773399*val(o.y4))),3)]]$ h.
+
+      **3. Abgrenzung:** $d \approx [[num(((1.5566502463054188*val(o.y0) + 0.8029556650246306*val(o.y1) + 0.30049261083743845*val(o.y2) - 0.2019704433497537*val(o.y3) - 1.458128078817734*val(o.y4))),2)]]$ wäre die Trocknungszeit bei $0$ °C (weit außerhalb der Messwerte).
+
+      **Mit GeoGebra:** `g = TrendPoly({(15, [[dot(val(o.y0))]]), (18, [[dot(val(o.y1))]]), (20, [[dot(val(o.y2))]]), (22, [[dot(val(o.y3))]]), (27, [[dot(val(o.y4))]])}, 1)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Ursache und Wirkung vertauschen („pro Stunde sinkt die Temperatur …“).
+      - Den Achsenabschnitt als Steigung deuten.
