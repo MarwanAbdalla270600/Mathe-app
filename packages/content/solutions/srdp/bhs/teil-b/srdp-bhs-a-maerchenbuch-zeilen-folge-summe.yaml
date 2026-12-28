@@ -1,0 +1,22 @@
+id: srdp-bhs-a-maerchenbuch-zeilen-folge-summe
+subtasks:
+  a:
+    hints:
+      - |-
+        Arithmetische Folge: $a_n = [[o.a1]] + (n - 1) \cdot [[o.d]]$.
+      - |-
+        $a_n = [[o.z]]$ setzen: Gibt es eine natürliche Zahl $n$?
+      - |-
+        Für die Summe zuerst $a_{[[o.n]]}$ berechnen, dann $s_{[[o.n]]} = \frac{[[o.n]]}{2} \cdot (a_1 + a_{[[o.n]]})$.
+    solution: |-
+      **1. Prüfen:** $[[o.a1]] + (n - 1) \cdot [[o.d]] = [[o.z]]$ ⇒ $n - 1 = \frac{[[o.z - o.a1]]}{[[o.d]]} = [[num((o.z-o.a1)/o.d,2)]]$ ⇒ [[abs((o.z-o.a1)/o.d - floor((o.z-o.a1)/o.d)) < 0.0000001 && o.z >= o.a1 ? 'ganzzahlig, also gibt es genau ein Märchen mit dieser Zeilenanzahl ($n = ' + num((o.z-o.a1)/o.d+1,0) + '$)' : 'keine natürliche Zahl, also gibt es kein solches Märchen']].
+
+      **2. Letztes Glied:** $a_{[[o.n]]} = [[o.a1]] + [[o.n - 1]] \cdot [[o.d]] = [[o.a1 + (o.n-1)*o.d]]$
+
+      **3. Summe:** $s_{[[o.n]]} = \frac{[[o.n]]}{2} \cdot ([[o.a1]] + [[o.a1 + (o.n-1)*o.d]]) = [[o.n*(2*o.a1+(o.n-1)*o.d)/2]]$ Zeilen
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a_n = a_1 + n \cdot d$ verwenden (ein Glied zu viel).
+      - Für die Summe $a_{[[o.n]]}$ statt $s_{[[o.n]]}$ angeben.

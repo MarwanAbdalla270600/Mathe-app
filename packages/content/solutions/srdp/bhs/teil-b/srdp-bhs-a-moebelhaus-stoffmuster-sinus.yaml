@@ -1,0 +1,24 @@
+id: srdp-bhs-a-moebelhaus-stoffmuster-sinus
+subtasks:
+  a:
+    hints:
+      - |-
+        Verschiebung nach oben um $[[o.k]]$: nur den konstanten Summanden erhöhen.
+      - |-
+        $h(0) = a \cdot \sin(0) + b = b$.
+      - |-
+        $h\left(\frac{\pi}{2}\right) = a \cdot 1 + b = [[o.yB]]$.
+    solution: |-
+      **1. Funktion $g$:** $g(x) = f(x) + [[o.k]] = \sin(x) + [[o.c0]] + [[o.k]] = \sin(x) + [[num(val(o.c0)+val(o.k),2)]]$
+
+      **2. Koeffizient $b$:** $h(0) = b = [[o.yA]]$
+
+      **3. Koeffizient $a$:** $a + [[o.yA]] = [[o.yB]]$ ⇒ $a = [[num(val(o.yB)-val(o.yA),2)]]$
+
+      **Mit GeoGebra:** `h(x) = a sin(x) + b` mit Schiebereglern bzw. `Löse({b = [[dot(val(o.yA))]], a + b = [[dot(val(o.yB))]]}, {a, b})`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Verschiebung im Argument schreiben: $\sin(x + [[o.k]])$ ist eine horizontale Verschiebung.
+      - $a = [[o.yB]]$ setzen und $b$ nicht abziehen.

@@ -1,0 +1,28 @@
+id: srdp-bhs-a-malbedarf-grenzkosten-graph-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        $K'(x) > 0$ für alle $x$ ⇒ $K$ ist streng monoton steigend. Wo ist $K$ dann am kleinsten?
+      - |-
+        Das Minimum von $K'$ (Scheitel bei $[[o.xv]]$ ME) ist die Wendestelle von $K$, also die Kostenkehre.
+      - |-
+        Fläche unter $K'$ von $[[o.x1]]$ bis $[[o.x2]]$ $= K([[o.x2]]) - K([[o.x1]])$, also der Kostenzuwachs.
+    solution: |-
+      **1. Monotonie:** $K' \geq [[o.yv]] > 0$ ⇒ $K$ steigt überall ⇒ die Gesamtkosten sind bei $0$ ME minimal (nicht beim Scheitel).
+
+      **2. Kostenkehre:** $K'$ hat bei $x = [[o.xv]]$ ein Minimum ⇒ $K''([[o.xv]]) = 0$ mit Vorzeichenwechsel ⇒ Kostenkehre bei $[[o.xv]]$ ME.
+
+      **3. Parabel:** $K'(x) = a \cdot (x - [[o.xv]])^2 + [[o.yv]]$ mit $K'(0) = [[o.y0]]$ ⇒ $a = \frac{[[o.y0 - o.yv]]}{[[o.xv^2]]} \approx [[num((o.y0-o.yv)/o.xv^2,5)]]$
+
+      **4. Fläche:** $\int_{[[o.x1]]}^{[[o.x2]]} K'(x)\,\mathrm{d}x = \frac{a}{3}\left[(x - [[o.xv]])^3\right]_{[[o.x1]]}^{[[o.x2]]} + [[o.yv]] \cdot [[o.x2 - o.x1]] \approx [[num((o.y0-o.yv)/o.xv^2/3*((o.x2-o.xv)^3-(o.x1-o.xv)^3)+o.yv*(o.x2-o.x1),0)]]$ GE. Das ist der Kostenzuwachs $K([[o.x2]]) - K([[o.x1]])$.
+
+      **5. Nicht ablesbar:** Fixkosten $K(0)$ (Integrationskonstante) und Durchschnittskosten sind aus $K'$ allein nicht bestimmbar.
+
+      **Mit GeoGebra:** `Kp(x) = [[o.Kp]]`, `Integral(Kp, [[o.x1]], [[o.x2]])`
+
+      **Ergebnis:** Zutreffend sind die angebotenen Aussagen aus [[o.R1]], [[o.R2]], [[o.R3]].
+
+      **Typische Fehler:**
+      - Das Minimum der Grenzkosten mit dem Minimum der Gesamtkosten verwechseln.
+      - $K'(0) = [[o.y0]]$ für die Fixkosten halten.

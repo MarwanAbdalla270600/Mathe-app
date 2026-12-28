@@ -1,0 +1,24 @@
+id: srdp-bhs-a-maeuse-junge-geometrische-folge
+subtasks:
+  a:
+    hints:
+      - |-
+        Konstanter Faktor $q = [[o.q]]$ ⇒ geometrische Folge.
+      - |-
+        Explizit: $a_n = a_1 \cdot q^{n-1}$.
+      - |-
+        $[[o.a1]] \cdot [[o.q]]^{n-1} \geq [[o.N]]$ logarithmieren und auf die nächste ganze Zahl aufrunden.
+    solution: |-
+      **1. Explizites Gesetz:** $a_n = [[o.a1]] \cdot [[o.q]]^{n-1}$
+
+      **2. Ungleichung:** $[[o.q]]^{n-1} \geq \frac{[[o.N]]}{[[o.a1]]} = [[num(o.N/o.a1,2)]]$ ⇒ $n - 1 \geq \frac{\ln([[num(o.N/o.a1,2)]])}{\ln([[o.q]])} \approx [[num(ln(o.N/o.a1)/ln(o.q),3)]]$
+
+      **3. Aufrunden:** $n \geq [[num(1+ln(o.N/o.a1)/ln(o.q),3)]]$ ⇒ $n = [[ceil(1+ln(o.N/o.a1)/ln(o.q)-0.0000001)]]$ (Probe: $a_{[[ceil(1+ln(o.N/o.a1)/ln(o.q)-0.0000001)]]} = [[o.a1*o.q^(ceil(1+ln(o.N/o.a1)/ln(o.q)-0.0000001)-1)]]$)
+
+      **Mit GeoGebra:** `Folge([[o.a1]] * [[o.q]]^(n - 1), n, 1, 8)` und den ersten Wert $\geq [[o.N]]$ suchen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a_n = [[o.a1]] \cdot [[o.q]]^n$ (Exponent um 1 zu groß).
+      - Den Logarithmus-Wert abrunden statt aufrunden.
