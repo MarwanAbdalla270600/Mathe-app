@@ -1,0 +1,22 @@
+id: srdp-bhs-b-schokoriegel-spielmuenzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Baumdiagramm mit zwei Stufen ohne Zurücklegen: beim 2. Zug sind nur noch $[[o.k+o.m-1]]$ Riegel in der Schale.
+      - |-
+        Mögliche Endstände: $4 \cdot [[o.c]]$ (zweimal Kokos), $[[o.c]]$ (einmal Kokos), $[[o.c]] : 4$ (keinmal Kokos).
+      - |-
+        $E(X) = \sum x_i \cdot P(X = x_i)$.
+    solution: |-
+      **1. Genau $[[o.c]]$ Münzen** (K, N oder N, K): $P = 2 \cdot \frac{[[o.k]]}{[[o.k+o.m]]} \cdot \frac{[[o.m]]}{[[o.k+o.m-1]]} \approx [[num((2*o.k*o.m/((o.k+o.m)*((o.k+o.m)-1))),4)]]$
+
+      **2. Weitere Wahrscheinlichkeiten:** $P(X = [[4*o.c]]) = \frac{[[o.k]]}{[[o.k+o.m]]} \cdot \frac{[[o.k-1]]}{[[o.k+o.m-1]]} \approx [[num((o.k*(o.k-1)/((o.k+o.m)*((o.k+o.m)-1))),4)]]$; $P(X = [[num(o.c/4,2)]]) = \frac{[[o.m]]}{[[o.k+o.m]]} \cdot \frac{[[o.m-1]]}{[[o.k+o.m-1]]} \approx [[num((o.m*(o.m-1)/((o.k+o.m)*((o.k+o.m)-1))),4)]]$
+
+      **3. Erwartungswert:** $E(X) = [[4*o.c]] \cdot [[num((o.k*(o.k-1)/((o.k+o.m)*((o.k+o.m)-1))),4)]] + [[o.c]] \cdot [[num((2*o.k*o.m/((o.k+o.m)*((o.k+o.m)-1))),4)]] + [[num(o.c/4,2)]] \cdot [[num((o.m*(o.m-1)/((o.k+o.m)*((o.k+o.m)-1))),4)]] \approx [[num(4*o.c*(o.k*(o.k-1)/((o.k+o.m)*((o.k+o.m)-1)))+o.c*(2*o.k*o.m/((o.k+o.m)*((o.k+o.m)-1)))+o.c/4*(o.m*(o.m-1)/((o.k+o.m)*((o.k+o.m)-1))),2)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen (beim 2. Zug wieder $[[o.k+o.m]]$ Riegel).
+      - Nur einen der beiden Pfade für „genau $[[o.c]]$“ zählen.

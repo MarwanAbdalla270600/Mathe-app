@@ -1,0 +1,24 @@
+id: srdp-bhs-b-seminarpruefungen-vierfeldertafel
+subtasks:
+  a:
+    hints:
+      - |-
+        In jeder Zeile und jeder Spalte müssen sich die Felder zur Summe ergänzen.
+      - |-
+        weiblich/positiv $=$ positiv gesamt $-$ männlich/positiv; männlich/negativ $=$ männlich gesamt $-$ männlich/positiv.
+      - |-
+        Bedingte Wahrscheinlichkeit: $P(\text{männlich} \mid \text{negativ}) = \frac{P(\text{männlich} \cap \text{negativ})}{P(\text{negativ})}$.
+    solution: |-
+      **1. weiblich/positiv:** $[[o.pos]] - [[o.mp]] = [[num(val(o.pos)-val(o.mp),2)]]$
+
+      **2. männlich/negativ:** $[[o.m]] - [[o.mp]] = [[num(val(o.m)-val(o.mp),2)]]$
+
+      **3. weiblich/negativ:** $[[o.neg]] - [[num(val(o.m)-val(o.mp),2)]] = [[num(val(o.neg)-val(o.m)+val(o.mp),2)]]$ (Kontrolle: $[[o.w]] - [[num(val(o.pos)-val(o.mp),2)]] = [[num(val(o.w)-val(o.pos)+val(o.mp),2)]]$)
+
+      **4. Bedingte Wahrscheinlichkeit:** $P(\text{männlich} \mid \text{negativ}) = \frac{[[num(val(o.m)-val(o.mp),2)]]}{[[o.neg]]} \approx [[num((val(o.m)-val(o.mp))/val(o.neg),4)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $1$ statt durch $P(\text{negativ}) = [[o.neg]]$ dividieren (das wäre $P(\text{männlich} \cap \text{negativ})$).
+      - Durch $P(\text{männlich}) = [[o.m]]$ dividieren (das wäre $P(\text{negativ} \mid \text{männlich})$).

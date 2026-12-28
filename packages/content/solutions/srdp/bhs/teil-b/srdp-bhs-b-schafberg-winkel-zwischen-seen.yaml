@@ -1,0 +1,22 @@
+id: srdp-bhs-b-schafberg-winkel-zwischen-seen
+subtasks:
+  a:
+    hints:
+      - |-
+        Im Dreieck $SMA$ sind alle drei Seiten bekannt – dafür gibt es den Kosinussatz.
+      - |-
+        Der Winkel $\alpha$ bei $S$ liegt der Seite $\overline{MA}$ gegenüber.
+      - |-
+        $\cos(\alpha) = \frac{\overline{SM}^2 + \overline{SA}^2 - \overline{MA}^2}{2 \cdot \overline{SM} \cdot \overline{SA}}$
+    solution: |-
+      **1. Kosinussatz:** $\cos(\alpha) = \frac{[[o.sm]]^2 + [[o.sa]]^2 - [[o.ma]]^2}{2 \cdot [[o.sm]] \cdot [[o.sa]]} \approx [[num((val(o.sm)^2+val(o.sa)^2-val(o.ma)^2)/(2*val(o.sm)*val(o.sa)),4)]]$
+
+      **2. Winkel:** $\alpha = \arccos([[num((val(o.sm)^2+val(o.sa)^2-val(o.ma)^2)/(2*val(o.sm)*val(o.sa)),4)]]) \approx [[num(acosd((val(o.sm)^2+val(o.sa)^2-val(o.ma)^2)/(2*val(o.sm)*val(o.sa))),2)]]^\circ$
+
+      *GeoGebra:* Dreieck mit `Vieleck` aus den drei Seitenlängen konstruieren und `Winkel` messen – oder direkt `acos(([[dot(val(o.sm))]]^2 + [[dot(val(o.sa))]]^2 - [[dot(val(o.ma))]]^2) / (2 * [[dot(val(o.sm))]] * [[dot(val(o.sa))]]))` (Ergebnis in Grad einstellen).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die falsche Seite subtrahieren (Winkel bei $M$ oder $A$ statt bei $S$).
+      - Den Taschenrechner im Bogenmaß lassen.

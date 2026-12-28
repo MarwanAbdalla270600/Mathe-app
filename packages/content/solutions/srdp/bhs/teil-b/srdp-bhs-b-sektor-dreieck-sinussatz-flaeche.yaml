@@ -1,0 +1,22 @@
+id: srdp-bhs-b-sektor-dreieck-sinussatz-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Winkelsumme: Der dritte Winkel (am linken Ende der Grundseite) ist $180^\circ - [[o.t]]^\circ - [[o.ga]]^\circ$ und liegt $x$ gegenüber.
+      - |-
+        Sinussatz: $\frac{x}{\sin(\text{dritter Winkel})} = \frac{[[o.s]]}{\sin([[o.t]]^\circ)}$.
+      - |-
+        Fläche aus zwei Seiten und eingeschlossenem Winkel: $A = \frac{1}{2} \cdot [[o.s]] \cdot x \cdot \sin([[o.ga]]^\circ)$.
+    solution: |-
+      **1. Dritter Winkel:** $180^\circ - [[o.t]]^\circ - [[o.ga]]^\circ = [[num(180-val(o.t)-val(o.ga),2)]]^\circ$
+
+      **2. Sinussatz:** $x = \frac{[[o.s]] \cdot \sin([[num(180-val(o.t)-val(o.ga),2)]]^\circ)}{\sin([[o.t]]^\circ)} \approx [[num((val(o.s)*sind(180-val(o.t)-val(o.ga))/sind(val(o.t))),2)]]$ m
+
+      **3. Fläche:** $A = \frac{1}{2} \cdot [[o.s]] \cdot [[num((val(o.s)*sind(180-val(o.t)-val(o.ga))/sind(val(o.t))),3)]] \cdot \sin([[o.ga]]^\circ) \approx [[num(0.5*val(o.s)*(val(o.s)*sind(180-val(o.t)-val(o.ga))/sind(val(o.t)))*sind(val(o.ga)),3)]]$ m²
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Im Sinussatz $x$ dem Winkel $[[o.ga]]^\circ$ zuordnen (der liegt nicht gegenüber von $x$).
+      - Für die Fläche nicht den eingeschlossenen Winkel verwenden.

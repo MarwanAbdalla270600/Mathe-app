@@ -1,0 +1,42 @@
+id: srdp-bhs-b-schachfigur-sinus-rotationsvolumen
+subtasks:
+  a:
+    hints:
+      - |-
+        Volumen bei Rotation um die $x$-Achse: $V = \pi \cdot \int_0^{[[o.ubt]]} (f(x))^2 \, \mathrm{d}x$.
+      - |-
+        Quadrieren: $(f(x))^2 = [[o.k]]^2 \sin^2(x) - 2 \cdot [[o.k]] \cdot [[o.c]] \cdot \sin(x) + [[o.c]]^2$.
+      - |-
+        Mit Technologie integrieren – oder händisch mit $\int \sin^2(x) \, \mathrm{d}x = \frac{x}{2} - \frac{\sin(2x)}{4}$.
+    solution: |-
+      **1. Ansatz:** $V = \pi \cdot \int_0^{[[o.ubt]]} (-[[o.k]] \cdot \sin(x) + [[o.c]])^2 \, \mathrm{d}x$
+
+      **2. Stammfunktion des Integranden:** $[[o.c]]^2 x + 2 \cdot [[o.k]] \cdot [[o.c]] \cos(x) + [[o.k]]^2 \left(\frac{x}{2} - \frac{\sin(2x)}{4}\right)$
+
+      **3. Einsetzen:** Integral $\approx [[num((pi*(val(o.c)^2*(o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)) - 2*val(o.c)*val(o.k)*(1-cos((o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)))) + val(o.k)^2*((o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2))/2 - sin(2*(o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)))/4)))/pi,3)]]$, also $V \approx [[num((pi*(val(o.c)^2*(o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)) - 2*val(o.c)*val(o.k)*(1-cos((o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)))) + val(o.k)^2*((o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2))/2 - sin(2*(o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)))/4)))/pi,3)]] \cdot \pi \approx [[num((pi*(val(o.c)^2*(o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)) - 2*val(o.c)*val(o.k)*(1-cos((o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)))) + val(o.k)^2*((o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2))/2 - sin(2*(o.ubt == '2\pi' ? 2*pi : (o.ubt == '\pi' ? pi : 3*pi/2)))/4))),2)]]$ VE
+
+      *GeoGebra:* `f(x) = -[[dot(val(o.k))]] sin(x) + [[dot(val(o.c))]]`, dann `pi * Integral(f^2, 0, [[o.ubt == '2\pi' ? '2pi' : (o.ubt == '\pi' ? 'pi' : '3pi/2')]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\pi \cdot \left(\int f(x) \, \mathrm{d}x\right)^2$ statt $\pi \cdot \int f^2(x) \, \mathrm{d}x$ rechnen.
+      - Den Faktor $\pi$ vergessen.
+  b:
+    hints:
+      - |-
+        Die zweite Guldin'sche Regel lautet $V = A \cdot 2\pi \cdot R$.
+      - |-
+        Beide Größen sind gegeben: $A = [[o1.A0]]$ cm², $R = [[o1.Rr]]$ cm.
+      - |-
+        Einsetzen und mit $2\pi$ multiplizieren.
+    solution: |-
+      **1. Einsetzen:** $V = [[o1.A0]] \cdot 2\pi \cdot [[o1.Rr]]$
+
+      **2. Berechnen:** $V = [[num(2*val(o1.A0)*val(o1.Rr),2)]] \cdot \pi \approx [[num(2*pi*val(o1.A0)*val(o1.Rr),1)]]$ cm³
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Den Faktor $2$ vergessen ($V = A \cdot \pi \cdot R$).
+      - $R$ als Durchmesser deuten und halbieren.
