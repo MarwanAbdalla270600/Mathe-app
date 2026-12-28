@@ -1,0 +1,42 @@
+id: am-bhs-b-kleiderstaender-durchschnittskosten-preisuntergrenzen-lueckentext
+subtasks:
+  b2:
+    hints:
+      - |-
+        Durchschnittskosten (Stückkosten): $\bar{K}(x) = \frac{K(x)}{x}$.
+      - |-
+        $\bar{K}(x) = [[o.a]] x^2 - [[o.b]] x + [[o.c]] + \frac{[[o.F]]}{x}$.
+      - |-
+        Setzen Sie $x = [[o.x]]$ ein.
+    solution: |-
+      **1. Stückkostenfunktion:** $\bar{K}(x) = [[o.a]] x^2 - [[o.b]] x + [[o.c]] + \frac{[[o.F]]}{x}$
+
+      **2. Einsetzen:** $\bar{K}([[o.x]]) = [[num(val(o.a) * val(o.x) ^ 2, 2)]] - [[num(val(o.b) * val(o.x), 2)]] + [[o.c]] + [[num(val(o.F) / val(o.x), 2)]] \approx [[num((val(o.a) * val(o.x) ^ 2 - val(o.b) * val(o.x) + val(o.c) + val(o.F) / val(o.x)), 2)]]$ GE/ME
+
+      **Mit GeoGebra:** `K(x) = [[dot(val(o.a))]] x^3 - [[dot(val(o.b))]] x^2 + [[o.c]] x + [[o.F]]`, dann `K([[o.x]]) / [[o.x]]`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten weglassen (das wären die variablen Stückkosten).
+      - $K'([[o.x]])$ (Grenzkosten) statt $\frac{K([[o.x]])}{[[o.x]]}$ berechnen.
+  c1:
+    hints:
+      - |-
+        Betriebsminimum = Minimumstelle der variablen Stückkosten; Betriebsoptimum = Minimumstelle der Stückkosten.
+      - |-
+        Der Minimalwert der variablen Stückkosten ist die kurzfristige Preisuntergrenze.
+      - |-
+        Der Minimalwert der (gesamten) Stückkosten ist die langfristige Preisuntergrenze.
+    solution: |-
+      **1. Zuordnung:** Die Stelle [[o.wo]] gehört zu einer bestimmten Stückkostenfunktion:
+      - Betriebsminimum ↔ variable Durchschnittskosten ↔ kurzfristige Preisuntergrenze
+      - Betriebsoptimum ↔ Durchschnittskosten ↔ langfristige Preisuntergrenze
+
+      **2. Einsetzen:** Den Funktionswert an dieser Stelle berechnen ergibt die zugehörige Preisuntergrenze.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Kurz- und langfristige Preisuntergrenze vertauschen.
+      - Die Stelle in die Gesamtkostenfunktion einsetzen.

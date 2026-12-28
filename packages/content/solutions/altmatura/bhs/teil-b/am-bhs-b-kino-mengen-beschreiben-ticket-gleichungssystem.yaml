@@ -1,0 +1,62 @@
+id: am-bhs-b-kino-mengen-beschreiben-ticket-gleichungssystem
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\setminus$ bedeutet „ohne“, $\cup$ bedeutet „oder“.
+      - |-
+        Übersetzen Sie zuerst den Klammerausdruck, dann die äußere Operation.
+      - |-
+        Zeichnen Sie ein Venn-Diagramm mit drei Kreisen und schraffieren Sie die Menge.
+    solution: |-
+      **1. Übersetzen:** Lesen Sie $[[o.set]]$ von innen nach außen.
+
+      **2. Venn-Diagramm:** Den entsprechenden Bereich markieren und in Worte fassen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\cap$ und $\cup$ verwechseln.
+      - Bei $\setminus$ die abgezogene Menge mitzählen.
+  c1:
+    hints:
+      - |-
+        Drei Unbekannte $x, y, z$ → drei Gleichungen: Gesamtanzahl, Einnahmen, Verhältnis.
+      - |-
+        Einnahmen: Preis mal Anzahl für jeden Saal addieren.
+      - |-
+        „[[o.pc]] % mehr als“ heißt: $z = [[num((1 + val(o.pc) / 100), 2)]] \cdot x$.
+    solution: |-
+      **1. Anzahl:** $x + y + z = [[o.N]]$
+
+      **2. Einnahmen:** $[[num(val(o.pX), 2)]] x + [[num(val(o.pY), 2)]] y + [[num(val(o.pZ), 2)]] z = [[num(val(o.E), 2)]]$
+
+      **3. Verhältnis:** $z = (1 + [[num(val(o.pc) / 100, 2)]]) \cdot x = [[num((1 + val(o.pc) / 100), 2)]] \cdot x$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $z = [[num(val(o.pc) / 100, 2)]] \cdot x$ oder $x = [[num((1 + val(o.pc) / 100), 2)]] \cdot z$ ansetzen.
+      - Die Preise den falschen Sälen zuordnen.
+  c2:
+    hints:
+      - |-
+        Setzen Sie $z = [[num((1 + val(o.pc) / 100), 2)]] x$ in die anderen Gleichungen ein.
+      - |-
+        Aus der ersten Gleichung: $y = [[o.N]] - [[num(1 + (1 + val(o.pc) / 100), 2)]] x$.
+      - |-
+        Einsetzen in die Einnahmengleichung ergibt eine Gleichung nur in $x$.
+    solution: |-
+      **1. Einsetzen:** $y = [[o.N]] - [[num(1 + (1 + val(o.pc) / 100), 2)]] x$, $z = [[num((1 + val(o.pc) / 100), 2)]] x$
+
+      **2. Einnahmengleichung:** $[[num(val(o.pX), 2)]] x + [[num(val(o.pY), 2)]] ([[o.N]] - [[num(1 + (1 + val(o.pc) / 100), 2)]] x) + [[num(val(o.pZ), 2)]] \cdot [[num((1 + val(o.pc) / 100), 2)]] x = [[num(val(o.E), 2)]]$
+
+      **3. Lösung:** $x = [[num(((val(o.E) - val(o.pY) * val(o.N)) / (val(o.pX) - val(o.pY) * (1 + (1 + val(o.pc) / 100)) + val(o.pZ) * (1 + val(o.pc) / 100))), 0)]]$, $y = [[num(val(o.N) - (1 + (1 + val(o.pc) / 100)) * ((val(o.E) - val(o.pY) * val(o.N)) / (val(o.pX) - val(o.pY) * (1 + (1 + val(o.pc) / 100)) + val(o.pZ) * (1 + val(o.pc) / 100))), 0)]]$, $z = [[num((1 + val(o.pc) / 100) * ((val(o.E) - val(o.pY) * val(o.N)) / (val(o.pX) - val(o.pY) * (1 + (1 + val(o.pc) / 100)) + val(o.pZ) * (1 + val(o.pc) / 100))), 0)]]$
+
+      **Mit GeoGebra:** im CAS `Löse({x + y + z = [[o.N]], [[dot(val(o.pX))]] x + [[dot(val(o.pY))]] y + [[dot(val(o.pZ))]] z = [[dot(val(o.E))]], z = [[dot((1 + val(o.pc) / 100))]] x}, {x, y, z})`
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Rundungsfehler durch frühes Runden – die Lösung muss ganzzahlig sein.
+      - Ergebnisse nicht mit der Gesamtzahl [[o.N]] kontrollieren.

@@ -1,0 +1,85 @@
+id: am-bhs-b-klettern-dreiecksflaeche-vektoren-kreisdiagramm-energie
+subtasks:
+  a1:
+    hints:
+      - |-
+        Fläche eines Dreiecks aus zwei Seiten und eingeschlossenem Winkel: $A = \frac{1}{2} \cdot b \cdot c \cdot \sin(\beta)$.
+      - |-
+        Für $f$ setzen Sie in den Cosinussatz ein: $f^2 = [[o.c]]^2 + [[o.b]]^2 - 2 \cdot [[o.c]] \cdot [[o.b]] \cdot \cos([[o.be]]°)$.
+      - |-
+        Da $\beta > 90°$ ist $\cos(\beta) < 0$ – $f$ wird also länger als bei einem rechten Winkel.
+    solution: |-
+      **1. Fläche:** $A = \frac{b \cdot c \cdot \sin(\beta)}{2}$
+
+      **2. Cosinussatz:** $f^2 = [[o.c]]^2 + [[o.b]]^2 - 2 \cdot [[o.c]] \cdot [[o.b]] \cdot \cos([[o.be]]°) \approx [[num(sqrt(val(o.b) ^ 2 + val(o.c) ^ 2 - 2 * val(o.b) * val(o.c) * cosd(val(o.be))) ^ 2, 2)]]$
+
+      **3. Wurzel:** $f \approx [[num(sqrt(val(o.b) ^ 2 + val(o.c) ^ 2 - 2 * val(o.b) * val(o.c) * cosd(val(o.be))), 2)]]$ m
+
+      **Mit GeoGebra:** `sqrt([[dot(val(o.c))]]^2 + [[dot(val(o.b))]]^2 - 2*[[dot(val(o.c))]]*[[dot(val(o.b))]] cos([[o.be]]°))`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\cos$ statt $\sin$ in der Flächenformel.
+      - Gradmaß/Bogenmaß verwechseln.
+  b1:
+    hints:
+      - |-
+        $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$ für $\overrightarrow{QR} = [[o.qr]]$.
+      - |-
+        $\overrightarrow{PS}$ ist die Summe der drei Teilvektoren (Vektorkette).
+      - |-
+        Komponentenweise addieren: x-Koordinaten zusammen, y-Koordinaten zusammen.
+    solution: |-
+      **1. Betrag:** $|\overrightarrow{QR}| = \sqrt{q_x^2 + q_y^2}$ mit den Koordinaten von $[[o.qr]]$
+
+      **2. Vektorkette:** $\overrightarrow{PS} = [[o.pq]] + [[o.qr]] + [[o.rs]]$ (komponentenweise addieren)
+
+      **Mit GeoGebra:** `Länge(Vektor((…)))` bzw. die drei Vektoren als `u`, `v`, `w` definieren und `u + v + w` berechnen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Beträge der Teilvektoren addieren statt der Vektoren.
+      - Beim Betrag die Wurzel vergessen.
+  c1:
+    hints:
+      - |-
+        Gesamtzahl der Unfälle: $[[o.u1]] + [[o.u2]] + [[o.u3]] = [[(val(o.u1) + val(o.u2) + val(o.u3))]]$.
+      - |-
+        Mittelpunktswinkel $= \frac{\text{Anzahl}}{[[(val(o.u1) + val(o.u2) + val(o.u3))]]} \cdot 360°$.
+      - |-
+        Kontrolle: Die drei Winkel ergeben zusammen $360°$.
+    solution: |-
+      **1. Gesamt:** $[[(val(o.u1) + val(o.u2) + val(o.u3))]]$ Unfälle
+
+      **2. Winkel:**
+      - Seilklettern: $\frac{[[o.u1]]}{[[(val(o.u1) + val(o.u2) + val(o.u3))]]} \cdot 360° \approx [[num(360 * val(o.u1) / (val(o.u1) + val(o.u2) + val(o.u3)), 1)]]°$
+      - Bouldern: $\frac{[[o.u2]]}{[[(val(o.u1) + val(o.u2) + val(o.u3))]]} \cdot 360° \approx [[num(360 * val(o.u2) / (val(o.u1) + val(o.u2) + val(o.u3)), 1)]]°$
+      - Sonstige: $\frac{[[o.u3]]}{[[(val(o.u1) + val(o.u2) + val(o.u3))]]} \cdot 360° \approx [[num(360 * val(o.u3) / (val(o.u1) + val(o.u2) + val(o.u3)), 1)]]°$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Prozentwerte als Winkel angeben.
+      - Durch die Anzahl der Kategorien statt durch die Gesamtzahl dividieren.
+  d1:
+    hints:
+      - |-
+        Gesamtmenge: $[[o.tage]] \cdot [[num(val(o.L))]]$ L, und $1$ L $= 1000$ cm³.
+      - |-
+        Energie in cal, dann durch $1000$ in kcal umrechnen.
+      - |-
+        Verbrauch beim Klettern: $\frac{[[o.kc]]}{[[o.mi]]}$ kcal pro Minute.
+    solution: |-
+      **1. Menge:** $[[o.tage]] \cdot [[num(val(o.L))]] = [[num(val(o.tage) * val(o.L))]]$ L $= [[num(val(o.tage) * val(o.L) * 1000, 0)]]$ cm³
+
+      **2. Energie:** $[[num(val(o.tage) * val(o.L) * 1000, 0)]] \cdot [[o.cal]]$ cal $= [[num((val(o.tage) * val(o.L) * val(o.cal)), 0)]]$ kcal
+
+      **3. Kletterzeit:** $[[num((val(o.tage) * val(o.L) * val(o.cal)), 0)]] : \frac{[[o.kc]]}{[[o.mi]]} \approx [[num((val(o.tage) * val(o.L) * val(o.cal)) * val(o.mi) / val(o.kc), 1)]]$ min $\approx [[num((val(o.tage) * val(o.L) * val(o.cal)) * val(o.mi) / val(o.kc) / 60, 2)]]$ h
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - cal und kcal verwechseln (Faktor 1000).
+      - Minuten nicht in Stunden umrechnen.

@@ -1,0 +1,62 @@
+id: am-bhs-b-kinderspielhaus-fuenfeck-winkel-rutsche-gleichungssystem-dreiecksflaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Seiten und der eingeschlossene Winkel sind bekannt → zuerst die dritte Seite $z$ mit dem Cosinussatz.
+      - |-
+        $z^2 = [[o.c]]^2 + [[o.d]]^2 - 2 \cdot [[o.c]] \cdot [[o.d]] \cdot \cos([[o.de]]°)$.
+      - |-
+        Dann Sinussatz: $\frac{\sin \varphi_1}{[[o.c]]} = \frac{\sin([[o.de]]°)}{z}$.
+    solution: |-
+      **1. Cosinussatz:** $z = \sqrt{[[o.c]]^2 + [[o.d]]^2 - 2 \cdot [[o.c]] \cdot [[o.d]] \cdot \cos([[o.de]]°)} \approx [[num(sqrt(val(o.c) ^ 2 + val(o.d) ^ 2 - 2 * val(o.c) * val(o.d) * cosd(val(o.de))), 2)]]$ cm
+
+      **2. Sinussatz:** $\sin \varphi_1 = \frac{[[o.c]] \cdot \sin([[o.de]]°)}{[[num(sqrt(val(o.c) ^ 2 + val(o.d) ^ 2 - 2 * val(o.c) * val(o.d) * cosd(val(o.de))), 2)]]} \approx [[num(val(o.c) * sind(val(o.de)) / sqrt(val(o.c) ^ 2 + val(o.d) ^ 2 - 2 * val(o.c) * val(o.d) * cosd(val(o.de))), 4)]]$
+
+      **3. Winkel:** $\varphi_1 \approx [[num(asind(val(o.c) * sind(val(o.de)) / sqrt(val(o.c) ^ 2 + val(o.d) ^ 2 - 2 * val(o.c) * val(o.d) * cosd(val(o.de)))), 2)]]°$ (spitz, da $c < z$)
+
+      **Mit GeoGebra:** Dreieck mit `Polygon` konstruieren oder `asin([[o.c]] sin([[o.de]]°) / sqrt([[o.c]]^2 + [[o.d]]^2 - 2*[[o.c]]*[[o.d]] cos([[o.de]]°)))` eingeben.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Direkt den Sinussatz ohne $z$ anwenden (der gegenüberliegende Winkel von $z$ ist ja bekannt, $z$ aber nicht).
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  b1:
+    hints:
+      - |-
+        Jede Angabe liefert eine Bedingung: Punkt → Funktionswert, waagrechte Tangente → $f' = 0$, Wendestelle → $f'' = 0$.
+      - |-
+        $T$ liegt unterhalb der $x$-Achse: $f([[o.xt]]) = -[[o.yt]]$.
+      - |-
+        Ein Polynom 4. Grades hat 5 Koeffizienten → 5 Gleichungen.
+    solution: |-
+      **1. Punkte:** $f([[o.xh]]) = 0$, $f([[o.xt]]) = -[[o.yt]]$
+
+      **2. Waagrechte Tangenten:** $f'([[o.xh]]) = 0$, $f'([[o.xt]]) = 0$
+
+      **3. Wendestelle:** $f''([[o.xw]]) = 0$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $x$- und $y$-Koordinate vertauschen.
+      - Das Vorzeichen von $-[[o.yt]]$ vergessen.
+  c2:
+    hints:
+      - |-
+        Flächenformel eines Dreiecks: $\frac{1}{2} \cdot \text{Grundlinie} \cdot \text{Höhe}$.
+      - |-
+        Die Höhe auf $a_2$ ist $h = b \cdot \sin(\gamma)$.
+      - |-
+        Einsetzen ergibt die trigonometrische Flächenformel.
+    solution: |-
+      **1. Höhe:** $h = b \cdot \sin(\gamma)$
+
+      **2. Fläche:** $A_2 = \frac{1}{2} \cdot a_2 \cdot h = \frac{1}{2} \cdot a_2 \cdot b \cdot \sin(\gamma)$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $\cos(\gamma)$ statt $\sin(\gamma)$ verwenden.
+      - Den Faktor $\frac{1}{2}$ vergessen.

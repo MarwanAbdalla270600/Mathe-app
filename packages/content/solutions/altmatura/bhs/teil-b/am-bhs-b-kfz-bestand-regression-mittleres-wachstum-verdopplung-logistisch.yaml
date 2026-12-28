@@ -1,0 +1,102 @@
+id: am-bhs-b-kfz-bestand-regression-mittleres-wachstum-verdopplung-logistisch
+subtasks:
+  a1:
+    hints:
+      - |-
+        Rechnen Sie die Jahre in $t$-Werte um: $t = \text{Jahr} - [[o.j0]]$, also $t = 0, 5, 10, 15, 20$.
+      - |-
+        Die lineare Regression (Methode der kleinsten Quadrate) liefert $K(t) = k \cdot t + d$ – mit Technologie.
+      - |-
+        Achtung: Die Regressionsgerade geht im Allgemeinen nicht genau durch den ersten Datenpunkt.
+    solution: |-
+      **1. Daten:** $t$-Werte $0, 5, 10, 15, 20$ mit den Beständen aus der Tabelle ([[o.tab]]).
+
+      **2. Regression:** Methode der kleinsten Quadrate mit Technologie.
+
+      **Mit GeoGebra:** In der Tabelle zwei Spalten ($t$ und Bestand) eingeben, markieren, „Zweidimensionale Regressionsanalyse“ → Linear; oder `TrendPoly({(0, …), (5, …), …}, 1)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Jahreszahlen statt $t$ verwenden (dann ist der Achsenabschnitt völlig anders).
+      - Die Gerade durch zwei Datenpunkte statt der Regressionsgerade berechnen.
+  a2:
+    hints:
+      - |-
+        Die Steigung hat die Einheit „Millionen Kfz pro Jahr“.
+      - |-
+        Lösen Sie $K(t) = [[num(val(o.Z))]]$ nach $t$ auf: $t = \frac{[[num(val(o.Z))]] - d}{k}$.
+      - |-
+        $t$ zählt ab Ende [[o.j0]].
+    solution: |-
+      **1. Steigung:** jährliche Zunahme in Millionen Kfz (mal $1\,000\,000$ ergibt die Stückzahl).
+
+      **2. Gleichung:** $k \cdot t + d = [[num(val(o.Z))]]$ ⇒ $t = \frac{[[num(val(o.Z))]] - d}{k}$ mit $k$ und $d$ aus a1
+
+      **Mit GeoGebra:** `Löse(K(t) = [[dot(val(o.Z))]], t)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Steigung als prozentuelle Zunahme deuten.
+      - Das Ergebnis als Jahreszahl lesen statt als Jahre nach [[o.j0]].
+  b1:
+    hints:
+      - |-
+        $\frac{[[o.yE]]}{[[o.yA]]}$ ist der Wachstumsfaktor über [[o.T]] Jahre.
+      - |-
+        Die [[o.T]]-te Wurzel liefert den mittleren jährlichen Wachstumsfaktor.
+      - |-
+        Minus 1 ergibt die mittlere jährliche relative Zunahme.
+    solution: |-
+      **1. Gesamtfaktor:** $\frac{[[o.yE]]}{[[o.yA]]}$ über [[o.T]] Jahre
+
+      **2. Jährlicher Faktor:** $q = \sqrt[ [[o.T]] ]{\frac{[[o.yE]]}{[[o.yA]]}} \approx [[o.q]]$
+
+      **3. Deutung:** $q - 1 \approx [[o.r]] = [[num(100 * val(o.r), 1)]] \%$ mittlere Zunahme pro Jahr
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Wert als Gesamtzunahme über [[o.T]] Jahre deuten.
+      - Die Zunahme in Millionen Stück statt in Prozent angeben.
+  b2:
+    hints:
+      - |-
+        $[[o.q]]^t$ ist der Wachstumsfaktor nach $t$ Jahren.
+      - |-
+        $[[o.q]]^t = 2$ bedeutet: Der Bestand hat sich verdoppelt.
+      - |-
+        Logarithmieren: $t = \frac{\ln 2}{\ln [[o.q]]}$.
+    solution: |-
+      **1. Ansatz:** $K_0 \cdot [[o.q]]^t = 2 K_0$ ⇒ $[[o.q]]^t = 2$
+
+      **2. Lösen:** $t = \frac{\ln 2}{\ln [[o.q]]} \approx [[o.td]]$
+
+      **3. Deutung:** Verdopplungszeit in Jahren bei gleichbleibendem mittlerem Wachstum.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Zahl als Jahreszahl deuten.
+      - Verdopplung mit Erreichen eines bestimmten Bestands verwechseln.
+  d:
+    hints:
+      - |-
+        Was passiert mit $e^{-[[o.k]] t}$ für $t \to \infty$?
+      - |-
+        $e^{-[[o.k]] t} \to 0$, also geht der Nenner gegen $[[o.n1]]$.
+      - |-
+        Grenzwert $= \frac{[[o.zl]]}{[[o.n1]]}$.
+    solution: |-
+      **1. Exponentialterm:** $e^{-[[o.k]] t} \to 0$ für $t \to \infty$
+
+      **2. Nenner:** $[[o.n1]] + [[o.n2]] \cdot e^{-[[o.k]] t} \to [[o.n1]]$
+
+      **3. Grenzwert:** $K_L(t) \to \frac{[[o.zl]]}{[[o.n1]]} = [[num(val(o.zl) / val(o.n1), 2)]]$ Millionen
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.zl]]}{[[o.n1]] + [[o.n2]]}$ angeben (das ist der Anfangswert).
+      - Annehmen, dass der Bestand unbegrenzt wächst.

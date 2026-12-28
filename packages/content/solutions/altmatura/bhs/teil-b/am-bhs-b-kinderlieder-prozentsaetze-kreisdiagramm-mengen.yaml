@@ -1,0 +1,76 @@
+id: am-bhs-b-kinderlieder-prozentsaetze-kreisdiagramm-mengen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Teilen Sie die [[o.N]] Kinder auf: beide, genau eines, keines.
+      - |-
+        Genau eines $= [[o.N]] - [[o.ab]] - [[o.k]]$.
+      - |-
+        Prozent $= \frac{\text{Anzahl}}{[[o.N]]} \cdot 100$.
+    solution: |-
+      **1. Genau eines:** $[[o.N]] - [[o.ab]] - [[o.k]] = [[val(o.N) - val(o.ab) - val(o.k)]]$ Kinder
+
+      **2. Anteile:** genau eines: $\frac{[[val(o.N) - val(o.ab) - val(o.k)]]}{[[o.N]]} \approx [[num(100 * (val(o.N) - val(o.ab) - val(o.k)) / val(o.N), 2)]] \%$; beide: $\frac{[[o.ab]]}{[[o.N]]} \approx [[num(100 * val(o.ab) / val(o.N), 2)]] \%$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Kinder, die keines kennen, nicht abziehen.
+      - „Genau eines“ mit „mindestens eines“ verwechseln.
+  b2:
+    hints:
+      - |-
+        Der Sektor ist proportional zum Anteil: Winkel $= \text{Anteil} \cdot 360°$.
+      - |-
+        Anteil „genau eines“: $\frac{[[val(o.N) - val(o.ab) - val(o.k)]]}{[[o.N]]}$.
+      - |-
+        Runden Sie erst am Ende.
+    solution: |-
+      **1. Anteil:** $\frac{[[val(o.N) - val(o.ab) - val(o.k)]]}{[[o.N]]}$
+
+      **2. Winkel:** $\frac{[[val(o.N) - val(o.ab) - val(o.k)]]}{[[o.N]]} \cdot 360° \approx [[num(360 * (val(o.N) - val(o.ab) - val(o.k)) / val(o.N), 1)]]°$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Mit $100$ statt $360$ multiplizieren.
+      - Den Prozentwert direkt als Gradzahl verwenden.
+  c2:
+    hints:
+      - |-
+        $A \cup B$: kennt mindestens ein Lied; $A \cap B$: kennt beide.
+      - |-
+        Die Differenz enthält genau die Kinder, die genau ein Lied kennen.
+      - |-
+        $|A \cup B| = [[o.N]] - [[o.k]]$.
+    solution: |-
+      **1. Vereinigung:** $|A \cup B| = [[o.N]] - [[o.k]] = [[val(o.N) - val(o.k)]]$
+
+      **2. Durchschnitt:** $|A \cap B| = [[o.ab]]$
+
+      **3. Differenz:** $[[val(o.N) - val(o.k)]] - [[o.ab]] = [[val(o.N) - val(o.k) - val(o.ab)]]$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $|A| - |A \cap B|$ rechnen (nur die Kinder, die nur *[[o.A]]* kennen).
+      - Die Kinder, die keines kennen, mitzählen.
+  c3:
+    hints:
+      - |-
+        $T = A \cap B$: Diese Kinder kennen beide Lieder.
+      - |-
+        Prüfen Sie jede Aussage: Liegt jedes Kind aus $T$ in der angegebenen Menge?
+      - |-
+        $G \setminus B$ enthält nur Kinder, die *[[o.B]]* **nicht** kennen.
+    solution: |-
+      **1. Beschreibung:** $T = A \cap B$, also $T \subseteq A$, $T \subseteq B$, $T \subseteq A \cup B$, $T \subseteq G$.
+
+      **2. Prüfen:** Kinder in $T$ kennen *[[o.B]]* – sie liegen also nicht in $G \setminus B$.
+
+      Nicht zutreffend ist: [[o.c3A]]
+
+      **Typische Fehler:**
+      - $G \setminus B$ als „alle außer den Kindern in $T$“ lesen.
+      - Eine zutreffende Teilmengenbeziehung als falsch markieren.
