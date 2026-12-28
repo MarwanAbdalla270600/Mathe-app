@@ -1,0 +1,24 @@
+id: srdp-bhs-b-grundstueck-diagonale-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Kosinussatz im ersten Dreieck: $d^2 = [[o.p]]^2 + [[o.q]]^2 - 2 \cdot [[o.p]] \cdot [[o.q]] \cdot \cos([[o.g]]^\circ)$.
+      - |-
+        Erstes Dreieck: $A_1 = \frac{1}{2} \cdot [[o.p]] \cdot [[o.q]] \cdot \sin([[o.g]]^\circ)$.
+      - |-
+        Zweites Dreieck (drei Seiten bekannt): Heron'sche Formel $A_2 = \sqrt{s(s - a)(s - b)(s - c)}$ mit $s = \frac{a + b + c}{2}$, oder zuerst einen Winkel mit dem Kosinussatz.
+    solution: |-
+      **1. Diagonale:** $d = \sqrt{[[o.p]]^2 + [[o.q]]^2 - 2 \cdot [[o.p]] \cdot [[o.q]] \cdot \cos([[o.g]]^\circ)} \approx [[num(sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)),1)]]$ m
+
+      **2. Erstes Dreieck:** $A_1 = \frac{1}{2} \cdot [[o.p]] \cdot [[o.q]] \cdot \sin([[o.g]]^\circ) \approx [[num(0.5*o.p*o.q*sind(o.g),1)]]$ m²
+
+      **3. Zweites Dreieck:** $s = \frac{[[o.s]] + [[o.t]] + [[num(sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)),2)]]}{2} \approx [[num(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2),2)]]$, $A_2 = \sqrt{s(s - [[o.s]])(s - [[o.t]])(s - d)} \approx [[num(sqrt(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)*(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)-o.s)*(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)-o.t)*(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)-sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))),1)]]$ m²
+
+      **4. Gesamt:** $A \approx [[num(0.5*o.p*o.q*sind(o.g)+sqrt(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)*(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)-o.s)*(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)-o.t)*(((o.s+o.t+sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))/2)-sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)))),0)]]$ m²
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Im zweiten Dreieck den Winkel $[[o.g]]^\circ$ verwenden, der dort nicht vorkommt.
+      - Mit der gerundeten Diagonale weiterrechnen.

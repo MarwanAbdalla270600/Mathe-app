@@ -1,0 +1,20 @@
+id: srdp-bhs-b-halstuch-winkel-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Kosinussatz mit $f = [[o.k]] \cdot e$: $f^2 = e^2 + e^2 - 2e^2 \cos(\varphi)$.
+      - |-
+        $e^2$ kürzt sich: $\cos(\varphi) = \frac{2 - [[o.k]]^2}{2}$.
+      - |-
+        Flächeninhalt: $A = \frac{1}{2} \cdot e \cdot e \cdot \sin(\varphi)$.
+    solution: |-
+      **1. Winkel:** $\cos(\varphi) = \frac{2 - [[o.k]]^2}{2} \approx [[num((2-val(o.k)^2)/2,4)]]$ ⇒ $\varphi \approx [[num(acosd((2-val(o.k)^2)/2),2)]]°$, [[abs(acosd((2-val(o.k)^2)/2)-90) < 0.05 ? 'also rechtwinkelig' : 'also nicht rechtwinkelig']]
+
+      **2. Fläche:** $A = \frac{1}{2} \cdot [[o.e]]^2 \cdot \sin([[num(acosd((2-val(o.k)^2)/2),2)]]°) \approx [[num(0.5*o.e^2*sind(acosd((2-val(o.k)^2)/2)),1)]]$ cm²
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $f$ und $e$ im Kosinussatz vertauschen.
+      - $A = e^2 \cdot \sin(\varphi)$ ohne den Faktor $\frac{1}{2}$.

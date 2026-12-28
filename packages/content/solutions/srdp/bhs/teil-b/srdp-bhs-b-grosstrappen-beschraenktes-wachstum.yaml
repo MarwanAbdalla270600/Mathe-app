@@ -1,0 +1,24 @@
+id: srdp-bhs-b-grosstrappen-beschraenktes-wachstum
+subtasks:
+  a:
+    hints:
+      - |-
+        $c = G - y(0) = [[o.Gm]] - [[o.y0]]$.
+      - |-
+        $y(5) = [[o.y5]]$ einsetzen: $\mathrm{e}^{5\lambda} = \frac{[[o.Gm]] - [[o.y5]]}{c}$ ⇒ $\lambda = \frac{1}{5} \ln(\ldots)$.
+      - |-
+        Zum Schluss $y([[o.t]])$ berechnen.
+    solution: |-
+      **1. Konstante:** $c = [[o.Gm]] - [[o.y0]] = [[o.Gm-o.y0]]$
+
+      **2. Wachstumsparameter:** $\mathrm{e}^{5\lambda} = \frac{[[o.Gm-o.y5]]}{[[o.Gm-o.y0]]}$ ⇒ $\lambda = \frac{1}{5} \ln\left(\frac{[[o.Gm-o.y5]]}{[[o.Gm-o.y0]]}\right) \approx [[num(ln((o.Gm-o.y5)/(o.Gm-o.y0))/5,5)]]$
+
+      **3. Prognose:** $y([[o.t]]) = [[o.Gm]] - [[o.Gm-o.y0]] \cdot \mathrm{e}^{[[num(ln((o.Gm-o.y5)/(o.Gm-o.y0))/5,5)]] \cdot [[o.t]]} \approx [[num(o.Gm-(o.Gm-o.y0)*exp(ln((o.Gm-o.y5)/(o.Gm-o.y0))/5*o.t),0)]]$ Tiere
+
+      **Mit GeoGebra:** `y(t) = [[o.Gm]] - [[o.Gm-o.y0]] ((([[o.Gm-o.y5]]) / [[o.Gm-o.y0]])^(t / 5))`, dann `y([[o.t]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $c = [[o.y0]]$ statt $c = G - y(0)$ setzen.
+      - $\lambda$ positiv ansetzen (der Abstand zur Obergrenze nimmt ab).

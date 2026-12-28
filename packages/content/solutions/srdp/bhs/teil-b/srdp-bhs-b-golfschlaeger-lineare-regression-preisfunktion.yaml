@@ -1,0 +1,48 @@
+id: srdp-bhs-b-golfschlaeger-lineare-regression-preisfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Lineare Regression: $x$-Werte = verkaufte Stück, $y$-Werte = Preis.
+      - |-
+        Die Methode der kleinsten Quadrate liefert $a = \frac{n \sum x_i y_i - \sum x_i \sum y_i}{n \sum x_i^2 - (\sum x_i)^2}$ und $b = \bar y - a \bar x$.
+      - |-
+        In der Praxis: Werte in die Tabellenansicht eintragen und mit Technologie die Regressionsgerade bestimmen.
+    solution: |-
+      **1. Summen ($n = 4$):** $\sum x_i = [[(o.x0+o.x1+o.x2+o.x3)]]$, $\sum y_i = [[(o.y0+o.y1+o.y2+o.y3)]]$, $\sum x_i^2 = [[dot((o.x0^2+o.x1^2+o.x2^2+o.x3^2))]]$, $\sum x_i y_i = [[dot((o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3))]]$
+
+      **2. Steigung:** $a = \frac{4 \cdot [[dot((o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3))]] - [[(o.x0+o.x1+o.x2+o.x3)]] \cdot [[(o.y0+o.y1+o.y2+o.y3)]]}{4 \cdot [[dot((o.x0^2+o.x1^2+o.x2^2+o.x3^2))]] - [[(o.x0+o.x1+o.x2+o.x3)]]^2} \approx [[num(((4*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3)-(o.x0+o.x1+o.x2+o.x3)*(o.y0+o.y1+o.y2+o.y3))/(4*(o.x0^2+o.x1^2+o.x2^2+o.x3^2)-(o.x0+o.x1+o.x2+o.x3)^2)),4)]]$
+
+      **3. Achsenabschnitt:** $b = \frac{[[(o.y0+o.y1+o.y2+o.y3)]]}{4} - ([[num(((4*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3)-(o.x0+o.x1+o.x2+o.x3)*(o.y0+o.y1+o.y2+o.y3))/(4*(o.x0^2+o.x1^2+o.x2^2+o.x3^2)-(o.x0+o.x1+o.x2+o.x3)^2)),4)]]) \cdot \frac{[[(o.x0+o.x1+o.x2+o.x3)]]}{4} \approx [[num((((o.y0+o.y1+o.y2+o.y3)-((4*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3)-(o.x0+o.x1+o.x2+o.x3)*(o.y0+o.y1+o.y2+o.y3))/(4*(o.x0^2+o.x1^2+o.x2^2+o.x3^2)-(o.x0+o.x1+o.x2+o.x3)^2))*(o.x0+o.x1+o.x2+o.x3))/4),2)]]$
+
+      **Mit GeoGebra:** `TrendPoly({([[o.x0]], [[o.y0]]), ([[o.x1]], [[o.y1]]), ([[o.x2]], [[o.y2]]), ([[o.x3]], [[o.y3]])}, 1)` oder Tabellenansicht → Zweivariablen-Regressionsanalyse → linear.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $x$- und $y$-Werte vertauschen.
+      - Eine Gerade durch nur zwei Tabellenpunkte legen statt zu regressieren.
+  b:
+    hints:
+      - |-
+        Gewinnmaximum: $G'(x) = 0$.
+      - |-
+        $G'(x) = -3 \cdot [[o1.g3]] x^2 - 2 \cdot [[o1.g2]] x + [[o1.g1]]$; nur die positive Lösung ist sinnvoll.
+      - |-
+        Cournot'scher Punkt: $C = (x_C \mid p_N(x_C))$ mit dem **Preis**, nicht dem Gewinn.
+    solution: |-
+      **1. Ableitung:** $G'(x) = -[[num(3*val(o1.g3),5)]] x^2 - [[num(2*val(o1.g2),2)]] x + [[o1.g1]] = 0$
+
+      **2. Lösen:** $x_C = \frac{-[[num(2*val(o1.g2),2)]] + \sqrt{[[num(2*val(o1.g2),2)]]^2 + 4 \cdot [[num(3*val(o1.g3),5)]] \cdot [[o1.g1]]}}{2 \cdot [[num(3*val(o1.g3),5)]]} \approx [[num(((-val(o1.g2)+sqrt(val(o1.g2)^2+3*val(o1.g3)*o1.g1))/(3*val(o1.g3))),1)]]$ Stück
+
+      **3. Preis:** $p_N([[num(((-val(o1.g2)+sqrt(val(o1.g2)^2+3*val(o1.g3)*o1.g1))/(3*val(o1.g3))),1)]]) = -[[o1.m]] \cdot [[num(((-val(o1.g2)+sqrt(val(o1.g2)^2+3*val(o1.g3)*o1.g1))/(3*val(o1.g3))),1)]] + [[o1.h]] \approx [[num(o1.h-val(o1.m)*((-val(o1.g2)+sqrt(val(o1.g2)^2+3*val(o1.g3)*o1.g1))/(3*val(o1.g3))),2)]]$ €/Stück
+
+      **4. Cournot'scher Punkt:** $C \approx ([[num(((-val(o1.g2)+sqrt(val(o1.g2)^2+3*val(o1.g3)*o1.g1))/(3*val(o1.g3))),1)]] \mid [[num(o1.h-val(o1.m)*((-val(o1.g2)+sqrt(val(o1.g2)^2+3*val(o1.g3)*o1.g1))/(3*val(o1.g3))),2)]])$
+
+      **Mit GeoGebra:** `G(x) = -[[dot(val(o1.g3))]] x^3 - [[dot(val(o1.g2))]] x^2 + [[o1.g1]] x - Fixkosten`, `Extremum(G, 0, 1000)`, dann `p(x(A))`.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Den maximalen Gewinn statt des Preises als $y$-Koordinate angeben.
+      - Die Nullstelle von $p_N$ verwenden.

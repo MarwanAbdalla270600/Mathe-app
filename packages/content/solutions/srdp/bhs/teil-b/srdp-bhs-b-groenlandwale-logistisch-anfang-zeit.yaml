@@ -1,0 +1,24 @@
+id: srdp-bhs-b-groenlandwale-logistisch-anfang-zeit
+subtasks:
+  a:
+    hints:
+      - |-
+        $t = 0$: $\mathrm{e}^0 = 1$, also $N(0) = \frac{[[o.Gm]]}{1 + \frac{[[o.z]]}{[[o.nn]]}}$.
+      - |-
+        Für (2): $N(t) = [[o.Xn]]$ setzen und den Bruch umformen: $1 + \frac{[[o.z]]}{[[o.nn]]} \mathrm{e}^{-[[o.k]] t} = \frac{[[o.Gm]]}{[[o.Xn]]}$.
+      - |-
+        Isolieren und logarithmieren: $t = -\frac{1}{[[o.k]]} \ln\left(\left(\frac{[[o.Gm]]}{[[o.Xn]]} - 1\right) \cdot \frac{[[o.nn]]}{[[o.z]]}\right)$.
+    solution: |-
+      **1. Anfangsbestand:** $N(0) = \frac{[[o.Gm]]}{1 + \frac{[[o.z]]}{[[o.nn]]}} = [[num(val(o.Gm)/(1+o.z/o.nn),0)]]$ Wale
+
+      **2. Gleichung:** $\frac{[[o.z]]}{[[o.nn]]} \cdot \mathrm{e}^{-[[o.k]] t} = \frac{[[o.Gm]]}{[[o.Xn]]} - 1 \approx [[num(val(o.Gm)/val(o.Xn)-1,4)]]$
+
+      **3. Logarithmieren:** $t = -\frac{1}{[[o.k]]} \cdot \ln\left([[num(val(o.Gm)/val(o.Xn)-1,4)]] \cdot \frac{[[o.nn]]}{[[o.z]]}\right) \approx [[num(-ln((val(o.Gm)/val(o.Xn)-1)*o.nn/o.z)/val(o.k),1)]]$ Jahre
+
+      **Mit GeoGebra:** `N(t) = [[dot(val(o.Gm))]] / (1 + [[o.z]] / [[o.nn]] * exp(-[[dot(val(o.k))]] t))`, dann `Schneide(N, y = [[dot(val(o.Xn))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für $N(0)$ die Kapazität $[[o.Gm]]$ angeben.
+      - Beim Umformen den Kehrwert vergessen ($\frac{[[o.Gm]]}{[[o.Xn]]}$ statt $\frac{[[o.Xn]]}{[[o.Gm]]}$).
