@@ -1,0 +1,23 @@
+id: srdp-bhs-b-wuerfelspiel-zweiter-wurf-verteilung
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Wege zum Ergebnis $v$: Der 1. Wurf ist $v \geq [[o.t]]$ und wird behalten, **oder** der 1. Wurf ist kleiner als $[[o.t]]$ (Wahrscheinlichkeit $\frac{[[o.t-1]]}{[[o.n]]}$) und der 2. Wurf ist $v$.
+      - |-
+        $v \geq [[o.t]]$: $P(X = v) = \frac{1}{[[o.n]]} + \frac{[[o.t-1]]}{[[o.n]]} \cdot \frac{1}{[[o.n]]}$; $v < [[o.t]]$: $P(X = v) = \frac{[[o.t-1]]}{[[o.n]]} \cdot \frac{1}{[[o.n]]}$.
+      - |-
+        $E(X) = \sum v \cdot P(X = v)$ – oder: $E = P(\text{behalten}) \cdot \text{Mittel der behaltenen} + P(\text{neu}) \cdot \frac{[[o.n]] + 1}{2}$.
+    solution: |-
+      **1. $P(X \geq [[o.k]])$:** behalten (1. Wurf $\geq [[max(o.k,o.t)]]$): $\frac{[[max(0,o.n-max(o.k,o.t)+1)]]}{[[o.n]]}$; neu gewürfelt und 2. Wurf $\geq [[o.k]]$: $\frac{[[o.t-1]]}{[[o.n]]} \cdot \frac{[[o.n-o.k+1]]}{[[o.n]]}$
+
+      **2. Summe:** $P(X \geq [[o.k]]) = \frac{[[max(0,o.n-max(o.k,o.t)+1)]]}{[[o.n]]} + \frac{[[(o.t-1)*(o.n-o.k+1)]]}{[[o.n^2]]} \approx [[num((max(0,o.n-max(o.k,o.t)+1)/o.n+(o.t-1)*(o.n-o.k+1)/o.n^2),4)]]$
+
+      **3. Erwartungswert:** behaltene Würfe $[[o.t]]$ bis $[[o.n]]$ je mit $\frac{1}{[[o.n]]}$, dazu mit $\frac{[[o.t-1]]}{[[o.n]]}$ ein neuer Wurf mit Mittelwert $\frac{[[o.n+1]]}{2}$:
+      $E(X) = \frac{[[o.t]] + \dots + [[o.n]]}{[[o.n]]} + \frac{[[o.t-1]]}{[[o.n]]} \cdot \frac{[[o.n+1]]}{2} = \frac{[[(o.n+o.t)*(o.n-o.t+1)/2]]}{[[o.n]]} + \frac{[[(o.t-1)*(o.n+1)]]}{[[2*o.n]]} \approx [[num(((o.n+o.t)*(o.n-o.t+1)/(2*o.n)+(o.t-1)*(o.n+1)/(2*o.n)),3)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den zweiten Weg (Neuwurf) übersehen und nur $P(\text{1. Wurf} \geq [[o.k]])$ berechnen.
+      - Den Erwartungswert eines einzelnen Wurfs $\frac{[[o.n+1]]}{2}$ angeben.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-wohnungsrenovierung-quartalszins-monatsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        „Nominell $[[o.nom]]\,\%$, quartalsmäßige Verzinsung“: Quartalszinssatz $i_4 = \frac{[[o.nom]]\,\%}{4} = [[num(val(o.nom)/4,3)]]\,\%$.
+      - |-
+        Äquivalenter Monatszinssatz: $(1 + i_{12})^3 = 1 + i_4$.
+      - |-
+        Rate aus dem Barwert: $K = R \cdot \frac{1 - (1 + i_{12})^{-[[12*o.n]]}}{i_{12}}$.
+    solution: |-
+      **1. Quartalszinssatz:** $i_4 = [[num(val(o.nom)/4,3)]]\,\%$
+
+      **2. Monatszinssatz:** $i_{12} = \sqrt[3]{[[num(1+val(o.nom)/400,4)]]} - 1 \approx [[num(100*((1+val(o.nom)/400)^(1/3)-1),4)]]\,\%$
+
+      **3. Rate:** $R = \frac{[[num(val(o.K),0)]] \cdot i_{12}}{1 - (1 + i_{12})^{-[[12*o.n]]}} \approx [[num((val(o.K)*((1+val(o.nom)/400)^(1/3)-1)/(1-(1+((1+val(o.nom)/400)^(1/3)-1))^(-12*o.n))),2)]]$ €
+
+      *GeoGebra:* `i = [[dot(1+val(o.nom)/400,4)]]^(1/3) - 1`, dann `Löse([[num(val(o.K),0)]] = R (1 - (1 + i)^(-[[12*o.n]]))/i, R)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $i_{12} = \frac{[[o.nom]]\,\%}{12}$ (relativer statt äquivalenter Monatszinssatz).
+      - Mit $[[o.n]]$ statt $[[12*o.n]]$ Raten rechnen.

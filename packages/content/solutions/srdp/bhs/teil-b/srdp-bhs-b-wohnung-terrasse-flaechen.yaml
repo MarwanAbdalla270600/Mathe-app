@@ -1,0 +1,22 @@
+id: srdp-bhs-b-wohnung-terrasse-flaechen
+subtasks:
+  a:
+    hints:
+      - |-
+        Parallelogramm: $A = a \cdot b \cdot \sin(\text{Innenwinkel})$ – spitzer und stumpfer Winkel haben denselben Sinus.
+      - |-
+        Gleichschenkeliges Dreieck mit Basiswinkeln $[[o.al]]^\circ$: $\gamma = 180^\circ - 2 \cdot [[o.al]]^\circ$.
+      - |-
+        Terrasse: $A_T = \frac{1}{2} \cdot b \cdot b \cdot \sin(\gamma)$.
+    solution: |-
+      **1. Wohnung:** $A_W = [[o.a]] \cdot [[o.b]] \cdot \sin([[o.al]]^\circ) \approx [[num(o.a*o.b*sind(o.al),2)]]$ m²
+
+      **2. Winkel $\gamma$:** $180^\circ - 2 \cdot [[o.al]]^\circ = [[180-2*o.al]]^\circ$
+
+      **3. Terrasse:** $A_T = \frac{1}{2} \cdot [[o.b]]^2 \cdot \sin([[180-2*o.al]]^\circ) \approx [[num(0.5*o.b^2*sind(180-2*o.al),2)]]$ m²
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Beim Parallelogramm den Faktor $\frac{1}{2}$ verwenden (das wäre ein Dreieck).
+      - $\gamma = 180^\circ - [[o.al]]^\circ$ statt $180^\circ - 2 \cdot [[o.al]]^\circ$.
