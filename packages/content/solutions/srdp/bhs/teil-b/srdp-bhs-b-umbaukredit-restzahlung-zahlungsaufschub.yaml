@@ -1,0 +1,26 @@
+id: srdp-bhs-b-umbaukredit-restzahlung-zahlungsaufschub
+subtasks:
+  a:
+    hints:
+      - |-
+        Bezugszeitpunkt für die Restzahlung: $6$ Jahre nach Auszahlung.
+      - |-
+        Restzahlung $=$ $[[o.K]] \cdot q^6$ minus Endwert der $5$ Raten, die bis $t = 6$ noch $1$ Jahr verzinst werden.
+      - |-
+        Aufschub: $[[o.K]] \cdot q_{12}^n > [[o.T]]$ mit Logarithmus lösen und auf ganze Monate **aufrunden**.
+    solution: |-
+      **1. Kredit aufzinsen:** $[[o.K]] \cdot [[num((1+val(o.i)/100),3)]]^6 \approx [[num(val(o.K)*(1+val(o.i)/100)^6,2)]]$ €
+
+      **2. Raten aufzinsen:** $[[o.R]] \cdot \frac{[[num((1+val(o.i)/100),3)]]^5 - 1}{[[num((1+val(o.i)/100)-1,3)]]} \cdot [[num((1+val(o.i)/100),3)]] \approx [[num(val(o.R)*((1+val(o.i)/100)^5-1)/((1+val(o.i)/100)-1)*(1+val(o.i)/100),2)]]$ €
+
+      **3. Restzahlung:** $\approx [[num((val(o.K)*(1+val(o.i)/100)^6-val(o.R)*((1+val(o.i)/100)^5-1)/((1+val(o.i)/100)-1)*(1+val(o.i)/100)),2)]]$ €
+
+      **4. Zahlungsaufschub:** $n > \frac{\ln([[o.T]] / [[o.K]])}{\ln([[num((1+val(o.im)/100),5)]])} \approx [[num((ln(val(o.T)/val(o.K))/ln((1+val(o.im)/100))),2)]]$ ⇒ nach $[[ceil((ln(val(o.T)/val(o.K))/ln((1+val(o.im)/100))))]]$ Monaten
+
+      *GeoGebra:* `Löse([[val(o.K)]] * [[dot((1+val(o.im)/100),5)]]^n = [[val(o.T)]], n)` und aufrunden.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Raten bis $t = 5$ statt bis $t = 6$ aufzinsen.
+      - $n$ abrunden – dann ist $[[o.T]]$ noch nicht überschritten.

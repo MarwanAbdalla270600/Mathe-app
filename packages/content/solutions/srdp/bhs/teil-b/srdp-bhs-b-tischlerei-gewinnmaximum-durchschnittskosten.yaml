@@ -1,0 +1,24 @@
+id: srdp-bhs-b-tischlerei-gewinnmaximum-durchschnittskosten
+subtasks:
+  a:
+    hints:
+      - |-
+        Erlös $E(x) = p(x) \cdot x = -[[o.m]] x^2 + [[o.h]] x$; Gewinn $G(x) = E(x) - K(x)$.
+      - |-
+        $G'(x) = 0$ ist eine quadratische Gleichung – nur die positive Lösung ist sinnvoll.
+      - |-
+        Durchschnittskosten: $\overline{K}(x) = \frac{K(x)}{x} = \frac{x^2}{[[o.k]]} - x + [[o.c]] + \frac{[[o.F]]}{x}$ an der gewinnmaximalen Stelle.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = -\frac{x^3}{[[o.k]]} - [[num(val(o.m)-1,2)]] x^2 + [[o.h-o.c]] x - [[o.F]]$
+
+      **2. Ableitung null setzen:** $G'(x) = -\frac{3x^2}{[[o.k]]} - [[num(2*(val(o.m)-1),2)]] x + [[o.h-o.c]] = 0$ ⇒ $x_0 \approx [[num(((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k)),2)]]$ ME (die negative Lösung entfällt)
+
+      **3. Durchschnittskosten:** $\overline{K}([[num(((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k)),2)]]) = \frac{[[num(((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k)),2)]]^2}{[[o.k]]} - [[num(((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k)),2)]] + [[o.c]] + \frac{[[o.F]]}{[[num(((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k)),2)]]} \approx [[num(((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k))^2/o.k-((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k))+o.c+val(o.F)/((-2*(val(o.m)-1)+sqrt(4*(val(o.m)-1)^2+12*(o.h-o.c)/o.k))/(6/o.k)),2)]]$ GE/ME
+
+      *GeoGebra:* `G(x) = (-[[dot(val(o.m))]] x + [[o.h]]) x - (x^3/[[o.k]] - x^2 + [[o.c]] x + [[dot(val(o.F),0)]])`, `Extremum(G, 0, 500)`; danach `K(x0)/x0`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Erlös als $p(x)$ statt $p(x) \cdot x$ ansetzen.
+      - Statt der Durchschnittskosten den Preis $p(x_0)$ angeben.

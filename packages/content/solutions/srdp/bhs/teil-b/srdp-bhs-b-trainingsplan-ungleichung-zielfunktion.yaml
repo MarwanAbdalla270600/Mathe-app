@@ -1,0 +1,24 @@
+id: srdp-bhs-b-trainingsplan-ungleichung-zielfunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        „$x$ ist mindestens [[o.k]] so lang wie $y$“: $x$ steht allein auf der „größeren“ Seite.
+      - |-
+        Energiebedarf: $[[o.a]] \cdot x + [[o.b]] \cdot y$ kcal.
+      - |-
+        $y = [[o.y0]]$ einsetzen, Gleichung $= [[o.tot]]$ nach $x$ lösen.
+    solution: |-
+      **1. Bedingung:** $x \geq [[((o.k == '3-mal' ? 3 : (o.k == '4-mal' ? 4 : (o.k == '5-mal' ? 5 : 2))))]] \cdot y$
+
+      **2. Gleichung:** $[[o.a]] \cdot x + [[o.b]] \cdot [[o.y0]] = [[o.tot]]$ ⇒ $[[o.a]] \cdot x = [[o.tot-o.b*o.y0]]$
+
+      **3. Lösung:** $x = \frac{[[o.tot-o.b*o.y0]]}{[[o.a]]} = [[num((o.tot-o.b*o.y0)/o.a,2)]]$ km
+
+      **4. Kontrolle:** $[[num((o.tot-o.b*o.y0)/o.a,2)]] [[(o.tot-o.b*o.y0)/o.a >= ((o.k == '3-mal' ? 3 : (o.k == '4-mal' ? 4 : (o.k == '5-mal' ? 5 : 2))))*o.y0 ? '\geq' : '<']] [[((o.k == '3-mal' ? 3 : (o.k == '4-mal' ? 4 : (o.k == '5-mal' ? 5 : 2))))]] \cdot [[o.y0]] = [[((o.k == '3-mal' ? 3 : (o.k == '4-mal' ? 4 : (o.k == '5-mal' ? 5 : 2))))*o.y0]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $y \geq [[((o.k == '3-mal' ? 3 : (o.k == '4-mal' ? 4 : (o.k == '5-mal' ? 5 : 2))))]] \cdot x$ schreiben (Rollen vertauscht).
+      - Die kcal-Werte für geringe und hohe Intensität vertauschen.

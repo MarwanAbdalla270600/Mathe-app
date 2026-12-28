@@ -1,0 +1,46 @@
+id: srdp-bhs-b-traktoren-gewinnmaximum-cournot
+subtasks:
+  a:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x)$; das Maximum liegt bei $G'(x) = 0$.
+      - |-
+        $G'(x) = -[[num(2*o.e,2)]] x + [[o.f]] - (3 \cdot [[o.a3]] x^2 - 2 \cdot [[o.a2]] x + [[o.a1]])$ – quadratische Gleichung, positive Lösung.
+      - |-
+        Preis-Absatz-Funktion $p(x) = \frac{E(x)}{x} = -[[o.e]] x + [[o.f]]$; Cournot'scher Preis $= p(x_{max})$.
+    solution: |-
+      **1. Ableitung:** $G'(x) = -[[num(3*val(o.a3),4)]] x^2 - [[num(2*o.e-2*val(o.a2),4)]] x + [[o.f-o.a1]]$
+
+      **2. Nullsetzen:** $x_{max} \approx [[num(((-(2*o.e-2*val(o.a2))+sqrt((2*o.e-2*val(o.a2))^2+12*val(o.a3)*(o.f-o.a1)))/(6*val(o.a3))),1)]]$ Stück (die negative Lösung entfällt)
+
+      **3. Cournot'scher Preis:** $p([[num(((-(2*o.e-2*val(o.a2))+sqrt((2*o.e-2*val(o.a2))^2+12*val(o.a3)*(o.f-o.a1)))/(6*val(o.a3))),1)]]) = -[[o.e]] \cdot [[num(((-(2*o.e-2*val(o.a2))+sqrt((2*o.e-2*val(o.a2))^2+12*val(o.a3)*(o.f-o.a1)))/(6*val(o.a3))),2)]] + [[o.f]] \approx [[num(o.f-o.e*((-(2*o.e-2*val(o.a2))+sqrt((2*o.e-2*val(o.a2))^2+12*val(o.a3)*(o.f-o.a1)))/(6*val(o.a3))),1)]]$ €
+
+      *GeoGebra:* `G(x) = -[[o.e]] x^2 + [[o.f]] x - ([[dot(val(o.a3))]] x^3 - [[dot(val(o.a2))]] x^2 + [[o.a1]] x + 70000)`, `Extremum(G, 0, 1000)`; dann `[[o.f]] - [[o.e]] x(A)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Erlös maximieren ($E'(x) = 0$) statt den Gewinn.
+      - Als Cournot'schen Preis den Gewinn oder die Grenzkosten angeben.
+  b:
+    hints:
+      - |-
+        Betriebsoptimum $=$ Minimumstelle der Stückkostenfunktion $\overline{K}$.
+      - |-
+        $\overline{K}'(x) = 2 \cdot [[o1.a3]] \cdot x - [[o1.a2]] - \frac{[[o1.Ft]]}{x^2} = 0$.
+      - |-
+        Mit $x^2$ multiplizieren ergibt eine Gleichung 3. Grades – mit Technologie lösen.
+    solution: |-
+      **1. Ableitung:** $\overline{K}'(x) = [[num(2*val(o1.a3),4)]] x - [[o1.a2]] - \frac{[[o1.Ft]]}{x^2}$
+
+      **2. Gleichung:** $[[num(2*val(o1.a3),4)]] x^3 - [[o1.a2]] x^2 - [[o1.Ft]] = 0$
+
+      **3. Lösung:** einzige positive Lösung $x \approx [[num((cbrt(-(2*(-val(o1.a2)/(2*val(o1.a3)))^3/27+(-o1.F/(2*val(o1.a3))))/2+sqrt(((2*(-val(o1.a2)/(2*val(o1.a3)))^3/27+(-o1.F/(2*val(o1.a3))))^2/4+(-(-val(o1.a2)/(2*val(o1.a3)))^2/3)^3/27)))+cbrt(-(2*(-val(o1.a2)/(2*val(o1.a3)))^3/27+(-o1.F/(2*val(o1.a3))))/2-sqrt(((2*(-val(o1.a2)/(2*val(o1.a3)))^3/27+(-o1.F/(2*val(o1.a3))))^2/4+(-(-val(o1.a2)/(2*val(o1.a3)))^2/3)^3/27)))-(-val(o1.a2)/(2*val(o1.a3)))/3),1)]]$ Stück (Minimum, da $\overline{K}''(x) > 0$)
+
+      *GeoGebra:* `Kq(x) = [[dot(val(o1.a3))]] x^2 - [[dot(val(o1.a2))]] x + [[o1.a1]] + [[o1.F]]/x`, dann `Extremum(Kq, 1, 1000)`.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o1.Ft]]}{x}$ falsch ableiten (Vorzeichen bzw. $x^2$ im Nenner).
+      - Die Gesamtkostenfunktion statt der Stückkosten minimieren.

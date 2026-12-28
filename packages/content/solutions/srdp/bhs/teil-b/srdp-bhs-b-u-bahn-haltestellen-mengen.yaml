@@ -1,0 +1,22 @@
+id: srdp-bhs-b-u-bahn-haltestellen-mengen
+subtasks:
+  a:
+    hints:
+      - |-
+        Zuerst klären, zu welchen Linien jede Haltestelle gehört: Umsteigestellen sind Praterstern (U1, U2), Schwedenplatz (U1, U4) und Schottenring (U2, U4).
+      - |-
+        Für (1): Liegt [[o.k]] in genau einer Linie, ist der Bereich „diese Linie ohne die beiden anderen“.
+      - |-
+        Für (2): $[[o.e2]]$ – $\cap$ „und“, $\cup$ „oder“, $\setminus$ „aber nicht“; Klammer zuerst.
+    solution: |-
+      **1. Zuordnung:** nur U1: Kaisermühlen-VIC, Donauinsel, Vorgartenstraße, Nestroyplatz; nur U2: Schottentor, Taborstraße, Messe-Prater, Krieau; nur U4: Friedensbrücke, Roßauer Lände; $U1 \cap U2$: Praterstern; $U1 \cap U4$: Schwedenplatz; $U2 \cap U4$: Schottenring. Keine Haltestelle liegt in allen drei Linien.
+
+      **2. Haltestelle [[o.k]]:** gehört zu [[((o.k == 'Kaisermühlen-VIC' ? 'U1' : (o.k == 'Donauinsel' ? 'U1' : (o.k == 'Vorgartenstraße' ? 'U1' : (o.k == 'Nestroyplatz' ? 'U1' : (o.k == 'Praterstern' ? 'U1 und U2' : (o.k == 'Schwedenplatz' ? 'U1 und U4' : (o.k == 'Schottentor' ? 'U2' : (o.k == 'Taborstraße' ? 'U2' : (o.k == 'Messe-Prater' ? 'U2' : (o.k == 'Krieau' ? 'U2' : (o.k == 'Schottenring' ? 'U2 und U4' : (o.k == 'Friedensbrücke' ? 'U4' : 'U4')))))))))))))]] – der passende Bereich im Venn-Diagramm.
+
+      **3. Menge $[[o.e2]]$:** die Haltestellen der Zuordnung auswählen, die die Bedingung erfüllen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Umsteigestellen nur einer Linie zuordnen.
+      - $\setminus$ mit $\cap$ verwechseln.
