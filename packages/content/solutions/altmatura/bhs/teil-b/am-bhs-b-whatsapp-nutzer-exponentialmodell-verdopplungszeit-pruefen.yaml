@@ -1,0 +1,46 @@
+id: am-bhs-b-whatsapp-nutzer-exponentialmodell-verdopplungszeit-pruefen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ansatz $A(t) = [[o.n0d]] \cdot a^t$; [[o.y2]] entspricht $t = 2$.
+      - |-
+        $[[o.n0d]] \cdot a^2 = [[o.n2d]]$ ⇒ $a = \sqrt{\frac{[[o.n2d]]}{[[o.n0d]]}}$.
+      - |-
+        Verdopplungszeit: $a^t = 2$ ⇒ $t = \frac{\ln(2)}{\ln(a)}$.
+    solution: |-
+      **1. Ansatz:** $A(0) = [[o.n0d]]$, $A(2) = [[o.n0d]] \cdot a^2 = [[o.n2d]]$
+
+      **2. Faktor:** $a = \sqrt{\frac{[[o.n2d]]}{[[o.n0d]]}} \approx [[num(sqrt(val(o.n2d)/val(o.n0d)),4)]]$ ⇒ $A(t) = [[o.n0d]] \cdot [[num(sqrt(val(o.n2d)/val(o.n0d)),4)]]^t$
+
+      **3. Verdopplungszeit:** $t_2 = \frac{\ln(2)}{\ln([[num(sqrt(val(o.n2d)/val(o.n0d)),4)]])} \approx [[num(ln(2)/ln(sqrt(val(o.n2d)/val(o.n0d))),2)]]$ Jahre
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.n0d))]]*a^2 = [[dot(val(o.n2d))]], a)` (positive Lösung), dann `ln(2)/ln(a)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Quotienten $\frac{[[o.n2d]]}{[[o.n0d]]}$ als jährlichen Faktor nehmen (das ist der Faktor für 2 Jahre).
+      - Die Verdopplungszeit als $\frac{2}{a}$ berechnen.
+  a2:
+    hints:
+      - |-
+        [[o.y1]] entspricht $t = 1$: Berechnen Sie $A(1)$.
+      - |-
+        $A(1) = [[o.n0d]] \cdot [[num(sqrt(val(o.n2d)/val(o.n0d)),4)]]$.
+      - |-
+        Vergleichen Sie mit $[[num(val(o.n1),2)]]$ Millionen: Ist die Abweichung höchstens 1 Million?
+    solution: |-
+      **1. Modellwert:** $A(1) = [[o.n0d]] \cdot [[num(sqrt(val(o.n2d)/val(o.n0d)),4)]] \approx [[num(sqrt(val(o.n0d)*val(o.n2d)),2)]]$ Millionen
+
+      **2. Abweichung:** $|[[num(sqrt(val(o.n0d)*val(o.n2d)),2)]] - [[num(val(o.n1),2)]]| \approx [[num(abs(sqrt(val(o.n0d)*val(o.n2d))-val(o.n1)),2)]]$ Millionen
+
+      **3. Urteil:** [[abs(sqrt(val(o.n0d)*val(o.n2d))-val(o.n1)) <= 1 ? 'Höchstens 1 Million ⇒ das Modell gibt den Wert gut wieder.' : 'Mehr als 1 Million ⇒ das Modell gibt den Wert nicht gut wieder.']]
+
+      **Mit GeoGebra:** `A(t) = [[dot(val(o.n0d))]]*sqrt([[dot(val(o.n2d))]]/[[dot(val(o.n0d))]])^t`, dann `A(1)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $A(1)$ als Mittelwert $\frac{[[o.n0d]] + [[o.n2d]]}{2}$ (linear) berechnen.
+      - Die Toleranz falsch anwenden (relativ statt absolut).

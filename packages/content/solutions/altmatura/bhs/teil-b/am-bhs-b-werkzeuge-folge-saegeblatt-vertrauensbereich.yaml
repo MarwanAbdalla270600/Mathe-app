@@ -1,0 +1,130 @@
+id: am-bhs-b-werkzeuge-folge-saegeblatt-vertrauensbereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Kurz : lang $= [[o.p]] : [[o.q]]$ ⇒ jeder Schlüssel ist $\frac{[[o.q]]}{[[o.p]]}$-mal so lang wie der vorige.
+      - |-
+        Geometrische Folge: $\ell_n = \ell_1 \cdot \left(\frac{[[o.q]]}{[[o.p]]}\right)^{n-1}$.
+      - |-
+        Für den 6. Schlüssel ist der Exponent 5.
+    solution: |-
+      **1. Quotient:** $q = \frac{[[o.q]]}{[[o.p]]} = [[num(o.q/o.p,4)]]$
+
+      **2. Folge:** $\ell_6 = [[o.l1]] \cdot [[num(o.q/o.p,4)]]^5$
+
+      **3. Wert:** $\ell_6 \approx [[num(o.l1*(o.q/o.p)^5,2)]]$ cm
+
+      **Mit GeoGebra:** `[[o.l1]]*([[o.q]]/[[o.p]])^5` oder `Folge([[o.l1]]*([[o.q]]/[[o.p]])^(n-1), n, 1, 6)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Exponent 6 statt 5 verwenden.
+      - Den Quotienten umdrehen ($\frac{[[o.p]]}{[[o.q]]}$) – dann werden die Schlüssel kürzer.
+  b1:
+    hints:
+      - |-
+        $\varphi$ liegt zwischen $b$ und $s$, also gegenüber von $a$.
+      - |-
+        Cosinussatz nach $\cos(\varphi)$ umformen: $\cos(\varphi) = \frac{b^2 + s^2 - a^2}{2bs}$.
+      - |-
+        Ist der Cosinus negativ, ist der Winkel stumpf.
+    solution: |-
+      **1. Formel:** $\cos(\varphi) = \frac{[[o.b]]^2 + [[o.s]]^2 - [[o.a]]^2}{2 \cdot [[o.b]] \cdot [[o.s]]}$
+
+      **2. Einsetzen:** $\cos(\varphi) = \frac{[[num(val(o.b)^2+val(o.s)^2-val(o.a)^2,2)]]}{[[num(2*val(o.b)*val(o.s),2)]]} \approx [[num((val(o.b)^2+val(o.s)^2-val(o.a)^2)/(2*val(o.b)*val(o.s)),4)]]$
+
+      **3. Winkel:** $\varphi \approx [[num(acosd((val(o.b)^2+val(o.s)^2-val(o.a)^2)/(2*val(o.b)*val(o.s))),2)]]°$
+
+      **Mit GeoGebra:** `acos(([[dot(val(o.b))]]^2 + [[dot(val(o.s))]]^2 - [[dot(val(o.a))]]^2)/(2*[[dot(val(o.b))]]*[[dot(val(o.s))]]))/°`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die falsche Seite gegenüber $\varphi$ wählen.
+      - Bei negativem Cosinus den spitzen Nebenwinkel angeben.
+  b2:
+    hints:
+      - |-
+        Sinussatz: $\frac{a}{\sin \varphi} = \frac{b}{\sin \varepsilon}$ – prüfen Sie, welche Aussage daraus folgt.
+      - |-
+        Die Höhe $h$ auf $s$ ist eine Kathete im rechtwinkeligen Teildreieck: $h = b \cdot \sin(\varphi)$.
+      - |-
+        $h$ ist keine Dreiecksseite und kommt im Sinussatz nicht vor.
+    solution: |-
+      **1. Sinussatz:** $\frac{a}{\sin \varphi} = \frac{b}{\sin \varepsilon}$ ⇔ $\frac{a}{b} = \frac{\sin \varphi}{\sin \varepsilon}$ ✓
+
+      **2. Cosinussatz:** Der dritte Winkel ist $180° - \varepsilon - \varphi$ und liegt $s$ gegenüber ✓
+
+      **3. Fläche:** $\frac{s \cdot b \cdot \sin \varphi}{2} = \frac{s \cdot h}{2}$, weil $h = b \sin \varphi$ ✓
+
+      **4. Falsche Aussage:** $\frac{h}{\sin \varepsilon} = \frac{a}{\sin \varphi}$ würde $h = b$ bedeuten – stimmt im Allgemeinen nicht.
+
+      **Ergebnis:** Nicht zutreffend ist [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Höhe wie eine Seite in den Sinussatz einsetzen.
+      - Übersehen, dass nach der **nicht** zutreffenden Aussage gefragt ist.
+  c1:
+    hints:
+      - |-
+        Die Dichte der Stichprobenmittelwerte hat Wendepunkte bei $\mu \pm \sigma_{\bar{X}}$.
+      - |-
+        $\sigma_{\bar{X}} = [[o.wr]] - [[o.mu]] = [[o.dd]]$ g.
+      - |-
+        $\frac{[[o.sg]]}{\sqrt{n}} = [[o.dd]]$ nach $n$ lösen.
+    solution: |-
+      **1. Wendepunkte:** $\mu \pm \sigma_{\bar{X}}$ ⇒ $\sigma_{\bar{X}} = \frac{[[o.wr]] - [[o.wl]]}{2} = [[o.dd]]$ g
+
+      **2. Gleichung:** $\frac{[[o.sg]]}{\sqrt{n}} = [[o.dd]]$ ⇒ $\sqrt{n} = [[num(o.sg/o.dd,2)]]$
+
+      **3. Umfang:** $n = [[num(o.sg/o.dd,2)]]^2 = [[num((o.sg/o.dd)^2,0)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\sqrt{n} = [[num(o.sg/o.dd,2)]]$ schon für $n$ halten.
+      - Den Abstand zwischen den Wendepunkten ($[[o.wr - o.wl]]$ g) als $\sigma_{\bar{X}}$ nehmen.
+  c2:
+    hints:
+      - |-
+        Berechnen Sie $\bar{x}$ und die Stichprobenstandardabweichung $s$ (mit $n - 1 = [[o.df]]$).
+      - |-
+        $\sigma$ unbekannt ⇒ $t$-Quantil: $t_{[[o.df]];\ 0{,}975} = [[o.tq]]$.
+      - |-
+        Bereich: $\bar{x} \pm [[o.tq]] \cdot \frac{s}{\sqrt{[[o.df + 1]]}}$.
+    solution: |-
+      **1. Kennzahlen:** $\bar{x} = [[o.xq]]$ g, $s \approx [[o.sd]]$ g ($n = [[o.df + 1]]$)
+
+      **2. Halbe Breite:** $[[o.tq]] \cdot \frac{[[o.sd]]}{\sqrt{[[o.df + 1]]}} \approx [[num(val(o.tq)*val(o.sd)/sqrt(o.df+1),3)]]$ g
+
+      **3. Vertrauensbereich:** $\lbrack [[o.xq]] - [[num(val(o.tq)*val(o.sd)/sqrt(o.df+1),3)]];\ [[o.xq]] + [[num(val(o.tq)*val(o.sd)/sqrt(o.df+1),3)]] \rbrack \approx \lbrack [[num(val(o.xq)-val(o.tq)*val(o.sd)/sqrt(o.df+1),2)]];\ [[num(val(o.xq)+val(o.tq)*val(o.sd)/sqrt(o.df+1),2)]] \rbrack$ g
+
+      **Mit GeoGebra:** Daten mit Dezimalpunkt als Liste `l = {…}` eingeben, dann `TMittelwertSchätzer(l, 0.95)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Mit $z = 1{,}96$ statt dem $t$-Quantil rechnen.
+      - $s$ mit $n$ statt $n - 1$ berechnen.
+  d1:
+    hints:
+      - |-
+        $F(t) = P(X \leq t)$ – die Wahrscheinlichkeit, höchstens $t$ Stunden zu halten.
+      - |-
+        $1 - F([[o.T]])$ ist die Gegenwahrscheinlichkeit.
+      - |-
+        Gegenereignis von „höchstens [[o.T]] Stunden“ ist „länger als [[o.T]] Stunden“.
+    solution: |-
+      **1. Bedeutung von $F$:** $F([[o.T]]) = P(X \leq [[o.T]])$
+
+      **2. Gegenwahrscheinlichkeit:** $1 - F([[o.T]]) = P(X > [[o.T]])$
+
+      **3. Im Kontext:** Eine zufällig ausgewählte Maschine hält **länger** als [[o.T]] Betriebsstunden.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $1 - F$ mit $F$ verwechseln („höchstens“).
+      - Die Wahrscheinlichkeit für eine einzelne Maschine mit einer Aussage über die mittlere Lebensdauer verwechseln.

@@ -1,0 +1,86 @@
+id: am-bhs-b-widerstaende-normalverteilung-komplex
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Stichprobenmittelwert ist normalverteilt mit $\mu$ und $\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        Für [[o.lv]] % (zweiseitig): $z = [[o.z]]$.
+      - |-
+        Bereich: $\mu \pm z \cdot \frac{\sigma}{\sqrt{n}}$.
+    solution: |-
+      **1. Standardfehler:** $\sigma_{\bar{X}} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}} = [[num(val(o.sg)/sqrt(o.n),3)]]$ Ω
+
+      **2. Quantil:** $\Phi(z) = [[num((1+o.lv/100)/2,3)]]$ ⇒ $z \approx [[o.z]]$
+
+      **3. Bereich:** $[[o.mu]] \pm [[o.z]] \cdot [[num(val(o.sg)/sqrt(o.n),3)]]$ ⇒ $\lbrack [[num(o.mu-val(o.z)*val(o.sg)/sqrt(o.n),2)]];\ [[num(o.mu+val(o.z)*val(o.sg)/sqrt(o.n),2)]] \rbrack$ Ω
+
+      **Mit GeoGebra:** `InversNormal([[dot((1-o.lv/100)/2)]], [[o.mu]], [[dot(val(o.sg))]]/sqrt([[o.n]]))` und `InversNormal([[dot((1+o.lv/100)/2)]], [[o.mu]], [[dot(val(o.sg))]]/sqrt([[o.n]]))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden.
+      - Durch $n$ statt $\sqrt{n}$ dividieren.
+  b1:
+    hints:
+      - |-
+        Standardisieren: $z = \frac{[[o.x0]] - [[o.m2]]}{[[o.s2]]}$.
+      - |-
+        $P(X \leq [[o.x0]]) = \Phi(z)$.
+      - |-
+        Eine Wahrscheinlichkeit liegt immer zwischen 0 und 1.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.x0]] - [[o.m2]]}{[[o.s2]]} \approx [[num((o.x0-o.m2)/o.s2,4)]]$
+
+      **2. Verteilungsfunktion:** $P(X \leq [[o.x0]]) = \Phi([[num((o.x0-o.m2)/o.s2,4)]]) \approx [[o.P]]$
+
+      **Mit GeoGebra:** `Normal([[o.m2]], [[o.s2]], [[o.x0]])` oder im Wahrscheinlichkeitsrechner (Normalverteilung, links begrenzt).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Gegenwahrscheinlichkeit $P(X > [[o.x0]])$ angeben.
+      - Den $z$-Wert selbst als Wahrscheinlichkeit nehmen.
+  c1:
+    hints:
+      - |-
+        $\frac{1}{j\omega C} = \frac{-j}{\omega C}$, weil $\frac{1}{j} = -j$.
+      - |-
+        $Z = R + j\left(\omega L - \frac{1}{\omega C}\right)$ ist reell, wenn der Imaginärteil 0 ist.
+      - |-
+        $\omega L = \frac{1}{\omega C}$ ⇒ $\omega = \frac{1}{\sqrt{LC}}$; $C$ in Farad umrechnen ($1\,\mu\text{F} = 10^{-6}$ F).
+    solution: |-
+      **1. Umformen:** $Z = R + j\omega L - \frac{j}{\omega C} = R + j\left(\omega L - \frac{1}{\omega C}\right)$
+
+      **2. Bedingung:** $\omega L = \frac{1}{\omega C}$ ⇒ $\omega^2 = \frac{1}{LC}$
+
+      **3. Einsetzen:** $\omega = \frac{1}{\sqrt{[[o.L]] \cdot [[o.C]] \cdot 10^{-6}}} \approx [[num(1/sqrt(val(o.L)*o.C*0.000001),1)]]$ s⁻¹
+
+      **Mit GeoGebra:** `1/sqrt([[dot(val(o.L))]]*[[o.C]]*10^(-6))`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - µF nicht in F umrechnen.
+      - Die Frequenz $f = \frac{\omega}{2\pi}$ statt der Kreisfrequenz $\omega$ angeben.
+  d1:
+    hints:
+      - |-
+        $z^* = a - bj$ (konjugiert komplex).
+      - |-
+        Ausmultiplizieren: $(a + bj)(a - bj)$ ist eine binomische Formel.
+      - |-
+        $j^2 = -1$.
+    solution: |-
+      **1. Konjugierte:** $z^* = a - bj$
+
+      **2. Produkt:** $(a + bj)(a - bj) = a^2 - (bj)^2 = a^2 - b^2 j^2$
+
+      **3. $j^2 = -1$:** $a^2 - b^2 \cdot (-1) = a^2 + b^2$ – reell (und $\geq 0$)
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $j^2 = 1$ setzen und $a^2 - b^2$ erhalten.
+      - Mit $z$ statt $z^*$ multiplizieren ($z^2$ hat einen Imaginärteil $2abj$).

@@ -1,0 +1,44 @@
+id: am-bhs-b-werkzeug-grenzerloes-grenzkosten-packungsmasse-sigma
+subtasks:
+  a4:
+    hints:
+      - |-
+        Gewinn $G = E - K$ ⇒ $G'(x) = E'(x) - K'(x)$.
+      - |-
+        Die Bedingung $[[o.cond]]$ sagt etwas über das Vorzeichen von $G'(x_0)$.
+      - |-
+        $G' > 0$: Gewinn steigt; $G' < 0$: Gewinn fällt; $G' = 0$ im Gewinnbereich: Gewinnmaximum.
+    solution: |-
+      **1. Grenzgewinn:** $G'(x_0) = E'(x_0) - K'(x_0)$
+
+      **2. Bedingung:** $[[o.cond]]$ ⇒ [[o.cond == "E'(x_0) > K'(x_0)" ? "$G'(x_0) > 0$" : o.cond == "E'(x_0) < K'(x_0)" ? "$G'(x_0) < 0$" : "$G'(x_0) = 0$"]]
+
+      **3. Deutung:** [[o.cond == "E'(x_0) > K'(x_0)" ? 'Der Gewinn steigt an dieser Stelle – eine zusätzliche Einheit bringt mehr Erlös als Kosten.' : o.cond == "E'(x_0) < K'(x_0)" ? 'Der Gewinn fällt an dieser Stelle – eine zusätzliche Einheit kostet mehr, als sie einbringt.' : 'Grenzerlös = Grenzkosten: Bei ertragsgesetzlichem Verlauf liegt im Gewinnbereich hier das Gewinnmaximum.']]
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - Funktionswerte ($E > K$, also Gewinn) mit Ableitungen (Grenzerlös, Grenzkosten) verwechseln.
+      - Das Vorzeichen von $G'$ falsch deuten.
+  b2:
+    hints:
+      - |-
+        $P(\mu - [[num(val(o.d),2)]] \leq X \leq \mu + [[num(val(o.d),2)]]) = [[num(o.p/100,2)]]$ ⇒ $2\Phi(z) - 1 = [[num(o.p/100,2)]]$.
+      - |-
+        $\Phi(z) = [[num((1+o.p/100)/2,3)]]$ ⇒ $z \approx [[num((o.p == 80 ? 1.28155 : o.p == 85 ? 1.43953 : o.p == 90 ? 1.64485 : 1.95996),4)]]$.
+      - |-
+        $z = \frac{[[num(val(o.d),2)]]}{\sigma}$ ⇒ $\sigma = \frac{[[num(val(o.d),2)]]}{z}$.
+    solution: |-
+      **1. Ansatz:** $2\Phi(z) - 1 = [[num(o.p/100,2)]]$ ⇒ $\Phi(z) = [[num((1+o.p/100)/2,3)]]$
+
+      **2. Quantil:** $z \approx [[num((o.p == 80 ? 1.28155 : o.p == 85 ? 1.43953 : o.p == 90 ? 1.64485 : 1.95996),4)]]$
+
+      **3. Standardabweichung:** $\sigma = \frac{[[num(val(o.d),2)]]}{[[num((o.p == 80 ? 1.28155 : o.p == 85 ? 1.43953 : o.p == 90 ? 1.64485 : 1.95996),4)]]} \approx [[num(val(o.d)/(o.p == 80 ? 1.28155 : o.p == 85 ? 1.43953 : o.p == 90 ? 1.64485 : 1.95996),4)]]$ kg
+
+      **Mit GeoGebra:** `[[dot(val(o.d))]]/InversNormal([[dot((1+o.p/100)/2)]], 0, 1)`; Probe: `Normal([[o.mu]], s, [[dot(o.mu+val(o.d))]]) - Normal([[o.mu]], s, [[dot(o.mu-val(o.d))]])` $\approx [[num(o.p/100,2)]]$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[num(o.p/100,2)]]$ statt zu $[[num((1+o.p/100)/2,3)]]$ verwenden.
+      - $z \cdot \delta$ statt $\frac{\delta}{z}$ rechnen.

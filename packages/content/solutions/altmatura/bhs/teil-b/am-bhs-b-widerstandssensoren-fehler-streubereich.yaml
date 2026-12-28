@@ -1,0 +1,68 @@
+id: am-bhs-b-widerstandssensoren-fehler-streubereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Berechnen Sie $R([[o.T]])$ mit der gegebenen Formel.
+      - |-
+        Relativer Fehler: $\frac{|R(T) - R_{\text{tats}}|}{R_{\text{tats}}}$.
+      - |-
+        Als Prozent angeben.
+    solution: |-
+      **1. Modellwert:** $R([[o.T]]) = [[o.R0]] \cdot (1 + 0{,}003850 \cdot [[o.T]] - 5{,}775 \cdot 10^{-7} \cdot [[o.T]]^2) \approx [[num(o.R0*(1+0.00385*o.T-0.0000005775*o.T^2),2)]]$ Ω
+
+      **2. Absoluter Fehler:** $|[[num(o.R0*(1+0.00385*o.T-0.0000005775*o.T^2),2)]] - [[o.Rt]]| \approx [[num(abs(o.R0*(1+0.00385*o.T-0.0000005775*o.T^2)-o.Rt),2)]]$ Ω
+
+      **3. Relativer Fehler:** $\frac{[[num(abs(o.R0*(1+0.00385*o.T-0.0000005775*o.T^2)-o.Rt),2)]]}{[[o.Rt]]} \approx [[num(100*abs(o.R0*(1+0.00385*o.T-0.0000005775*o.T^2)-o.Rt)/o.Rt,2)]]\,\%$
+
+      **Mit GeoGebra:** `R(T) = [[o.R0]] (1 + 0.00385 T - 5.775*10^(-7) T^2)`, dann `abs(R([[o.T]]) - [[o.Rt]])/[[o.Rt]]`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Durch den Modellwert statt durch den tatsächlichen Wert dividieren.
+      - Den absoluten Fehler (in Ω) als Prozentangabe deuten.
+  b1:
+    hints:
+      - |-
+        $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}}$.
+      - |-
+        Für [[o.pp]] % (zweiseitig) ist $z = [[o.z]]$.
+      - |-
+        Bereich: $\mu \pm z \cdot \sigma_{\bar{x}}$.
+    solution: |-
+      **1. Standardfehler:** $\sigma_{\bar{x}} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}} = [[num(val(o.sg)/sqrt(o.n),4)]]$ Ω
+
+      **2. Quantil:** $\Phi(z) = [[num((1+o.pp/100)/2,3)]]$ ⇒ $z \approx [[o.z]]$
+
+      **3. Bereich:** $[[o.mu]] \pm [[o.z]] \cdot [[num(val(o.sg)/sqrt(o.n),4)]]$ ⇒ $\lbrack [[num(o.mu-val(o.z)*val(o.sg)/sqrt(o.n),2)]];\ [[num(o.mu+val(o.z)*val(o.sg)/sqrt(o.n),2)]] \rbrack$ Ω
+
+      **Mit GeoGebra:** `InversNormal([[dot((1+o.pp/100)/2)]], [[o.mu]], [[dot(val(o.sg))]]/sqrt([[o.n]]))` liefert die obere Grenze.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\sigma_{\bar{x}}$ verwenden.
+      - Das einseitige Quantil nehmen.
+  b2:
+    hints:
+      - |-
+        Größeres $n$ ⇒ $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$ wird kleiner.
+      - |-
+        Kleinere Standardabweichung ⇒ Glockenkurve schmaler; die Fläche bleibt 1 ⇒ höher.
+      - |-
+        Der Erwartungswert der Stichprobenmittel bleibt $\mu$.
+    solution: |-
+      **1. Streuung:** $n > [[o.n]]$ ⇒ $\sigma_{\bar{x}} < \frac{[[o.sg]]}{\sqrt{[[o.n]]}}$
+
+      **2. Form:** kleinere Streuung ⇒ schmalere Kurve; Gesamtfläche 1 ⇒ höheres Maximum
+
+      **3. Lage:** Maximum weiterhin bei $\mu = [[o.mu]]$ Ω
+
+      **Mit GeoGebra:** Schieberegler `n`, dann `Normal([[o.mu]], [[dot(val(o.sg))]]/sqrt(n), x, false)` zeichnen und $n$ vergrößern.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Annehmen, die Kurve werde breiter.
+      - Eine Verschiebung des Maximums erwarten.

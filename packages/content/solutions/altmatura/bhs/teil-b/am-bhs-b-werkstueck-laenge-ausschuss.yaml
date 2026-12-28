@@ -1,0 +1,66 @@
+id: am-bhs-b-werkstueck-laenge-ausschuss
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Stichprobenmittelwerte sind normalverteilt mit $\mu_{\bar{X}} = \mu$ und $\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        Für [[o.pp]] % (zweiseitig) ist $z \approx [[num((o.pp == 99 ? 2.5758 : o.pp == 95 ? 1.96 : 1.6449),3)]]$.
+      - |-
+        Bereich: $\mu \pm z \cdot \sigma_{\bar{X}}$.
+    solution: |-
+      **1. Parameter:** $\mu_{\bar{X}} = [[o.mu]]$ mm, $\sigma_{\bar{X}} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.sg)/sqrt(o.n),4)]]$ mm
+
+      **2. Quantil:** $\Phi(z) = [[num((1+o.pp/100)/2,3)]]$ ⇒ $z \approx [[num((o.pp == 99 ? 2.5758 : o.pp == 95 ? 1.96 : 1.6449),3)]]$
+
+      **3. Bereich:** $[[o.mu]] \pm [[num((o.pp == 99 ? 2.5758 : o.pp == 95 ? 1.96 : 1.6449),3)]] \cdot [[num(val(o.sg)/sqrt(o.n),4)]]$ ⇒ $\lbrack [[num(val(o.mu)-(o.pp == 99 ? 2.5758 : o.pp == 95 ? 1.96 : 1.6449)*val(o.sg)/sqrt(o.n),3)]];\ [[num(val(o.mu)+(o.pp == 99 ? 2.5758 : o.pp == 95 ? 1.96 : 1.6449)*val(o.sg)/sqrt(o.n),3)]] \rbrack$ mm
+
+      **Mit GeoGebra:** `InversNormal([[dot((1+o.pp/100)/2)]], [[dot(val(o.mu))]], [[dot(val(o.sg))]]/sqrt([[o.n]]))` liefert die obere Grenze, `InversNormal([[dot((1-o.pp/100)/2)]], …)` die untere.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden – der Bereich wird viel zu breit.
+      - Das einseitige Quantil verwenden.
+  a2:
+    hints:
+      - |-
+        Die Breite des Bereichs ist $2z \cdot \frac{\sigma}{\sqrt{n}}$, also proportional zu $\frac{1}{\sqrt{n}}$.
+      - |-
+        Soll sich die Breite [[o.cw == 'drittelt' ? 'dritteln' : 'halbieren']], muss $\sqrt{n}$ [[o.cw == 'drittelt' ? 'dreimal' : 'doppelt']] so groß werden.
+      - |-
+        $n$ selbst wächst dann mit dem Quadrat dieses Faktors.
+    solution: |-
+      **1. Zusammenhang:** Breite $= 2z \cdot \frac{\sigma}{\sqrt{n}} \sim \frac{1}{\sqrt{n}}$
+
+      **2. Faktor:** Breite [[o.cw]] ⇒ $\sqrt{n}$ muss mit [[o.cw == 'drittelt' ? '3' : '2']] multipliziert werden
+
+      **3. Stichprobenumfang:** $n$ wird mit [[o.cw == 'drittelt' ? '$3^2 = 9$' : '$2^2 = 4$']] multipliziert ⇒ $n$ wird [[o.fw]].
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $n$ nur um denselben Faktor wie die Breite ändern (Wurzel vergessen).
+      - Die Richtung verwechseln: schmaler heißt **größeres** $n$.
+  b1:
+    hints:
+      - |-
+        Ausschuss: $P(|X - \mu| > [[o.tol]]) = 2 \cdot P(X > \mu + [[o.tol]])$.
+      - |-
+        Standardisiert: $z = \frac{[[o.tol]]}{[[o.sg]]} = [[num(val(o.tol)/val(o.sg),2)]]$, Ausschuss $= 2 \cdot (1 - \Phi(z))$.
+      - |-
+        Für $[[o.aq]]\,\%$ Ausschuss: $\Phi(z) = 1 - \frac{[[o.aq]]}{200}$, dann $\sigma = \frac{[[o.tol]]}{z}$.
+    solution: |-
+      **1. Ausschuss bei $\sigma = [[o.sg]]$:** $z = \frac{[[o.tol]]}{[[o.sg]]} = [[num(val(o.tol)/val(o.sg),2)]]$ ⇒ $P = 2 \cdot (1 - \Phi([[num(val(o.tol)/val(o.sg),2)]])) \approx [[o.P]]\,\%$
+
+      **2. Neues $\sigma$:** $\Phi(z) = [[num(1-o.aq/200,3)]]$ ⇒ $z \approx [[num((o.aq == 1 ? 2.5758 : o.aq == 2 ? 2.3263 : o.aq == 3 ? 2.1701 : 1.96),4)]]$
+
+      **3. Auflösen:** $\sigma = \frac{[[o.tol]]}{[[num((o.aq == 1 ? 2.5758 : o.aq == 2 ? 2.3263 : o.aq == 3 ? 2.1701 : 1.96),4)]]} \approx [[num(val(o.tol)/(o.aq == 1 ? 2.5758 : o.aq == 2 ? 2.3263 : o.aq == 3 ? 2.1701 : 1.96),3)]]$ mm
+
+      **Mit GeoGebra:** `2*(1 - Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.mu)+val(o.tol))]]))` für den Ausschuss; `[[dot(val(o.tol))]]/InversNormal([[dot(1-o.aq/200)]], 0, 1)` für $\sigma$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur eine Seite zählen (halber Ausschuss).
+      - Für $\sigma$ das Quantil zu $1 - [[num(o.aq/100,2)]]$ statt zu $1 - \frac{[[num(o.aq/100,2)]]}{2}$ verwenden.
