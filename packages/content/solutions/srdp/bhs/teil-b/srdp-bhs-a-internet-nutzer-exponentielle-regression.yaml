@@ -1,0 +1,24 @@
+id: srdp-bhs-a-internet-nutzer-exponentielle-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Jahre seit Ende 1995 | Nutzer) eingeben und exponentielle Regression wählen.
+      - |-
+        Ergebnis $f(t) = a \cdot b^t$.
+      - |-
+        $a = f(0)$: Wert zum Zeitpunkt $t = 0$, also Ende 1995.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num(exp((0.8*ln(val(o.y0)) + 0.5*ln(val(o.y1)) + 0.2*ln(val(o.y2)) - 0.1*ln(val(o.y3)) - 0.4*ln(val(o.y4)))),3)]] \cdot [[num(exp((0 - 0.2*ln(val(o.y0)) - 0.1*ln(val(o.y1)) + 0.1*ln(val(o.y3)) + 0.2*ln(val(o.y4)))),3)]]^t$ (Technologie passt $\ln f$ linear an)
+
+      **2. Bedeutung von $a$:** $f(0) = a \approx [[num(exp((0.8*ln(val(o.y0)) + 0.5*ln(val(o.y1)) + 0.2*ln(val(o.y2)) - 0.1*ln(val(o.y3)) - 0.4*ln(val(o.y4)))),2)]]$ ⇒ Ende 1995 gab es gemäß Modell ca. $[[num(exp((0.8*ln(val(o.y0)) + 0.5*ln(val(o.y1)) + 0.2*ln(val(o.y2)) - 0.1*ln(val(o.y3)) - 0.4*ln(val(o.y4)))),2)]]$ Millionen Nutzer/innen.
+
+      **3. Zum Vergleich:** $b \approx [[num(exp((0 - 0.2*ln(val(o.y0)) - 0.1*ln(val(o.y1)) + 0.1*ln(val(o.y3)) + 0.2*ln(val(o.y4)))),3)]]$ ist der jährliche Wachstumsfaktor (nicht $a$).
+
+      **Mit GeoGebra:** `f = TrendExp2({(1, [[o.y0]]), (2, [[o.y1]]), (3, [[o.y2]]), (4, [[o.y3]]), (5, [[o.y4]])})`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a$ als jährliche Zunahme oder als Wachstumsfaktor deuten.
+      - Lineare statt exponentieller Regression verwenden.

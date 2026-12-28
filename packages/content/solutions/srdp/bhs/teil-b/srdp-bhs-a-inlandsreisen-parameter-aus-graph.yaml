@@ -1,0 +1,26 @@
+id: srdp-bhs-a-inlandsreisen-parameter-aus-graph
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $t \to \infty$ gilt $e^{-\lambda t} \to 0$ ⇒ $b = [[o.b]]$.
+      - |-
+        $f(0) = a + b = [[o.f0]]$ ⇒ $a = [[o.f0 - o.b]]$.
+      - |-
+        Punkt $P$: $[[o.f0 - o.b]] \cdot e^{-[[o.tp]]\lambda} + [[o.b]] = [[o.yp]]$ nach $\lambda$ lösen.
+    solution: |-
+      **1. Grenzwert:** $b = [[o.b]]$
+
+      **2. Startwert:** $a = [[o.f0]] - [[o.b]] = [[o.f0 - o.b]]$
+
+      **3. Punkt einsetzen:** $e^{-[[o.tp]]\lambda} = \frac{[[o.yp]] - [[o.b]]}{[[o.f0 - o.b]]} = \frac{[[o.yp - o.b]]}{[[o.f0 - o.b]]}$
+
+      **4. Lösen:** $\lambda = -\frac{1}{[[o.tp]]} \ln\left(\frac{[[o.yp - o.b]]}{[[o.f0 - o.b]]}\right) \approx [[num(-ln((o.yp-o.b)/(o.f0-o.b))/val(o.tp),4)]]$
+
+      **Mit GeoGebra:** `Löse([[o.f0 - o.b]] exp(-k*[[dot(val(o.tp))]]) + [[o.b]] = [[o.yp]], k)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a = [[o.f0]]$ setzen und $b$ vergessen.
+      - $a$ und $b$ vertauschen.

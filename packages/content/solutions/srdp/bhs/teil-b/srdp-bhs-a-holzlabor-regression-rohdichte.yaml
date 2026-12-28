@@ -1,0 +1,24 @@
+id: srdp-bhs-a-holzlabor-regression-rohdichte
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Rohdichte | Schallgeschwindigkeit) eingeben und lineare Regression durchführen.
+      - |-
+        $f(x) = k \cdot x + d$ mit $k < 0$.
+      - |-
+        Für Lücke (2): $f(x) = [[o.P]]$ nach $x$ lösen.
+    solution: |-
+      **1. Regression:** $f(x) \approx [[num((0 - 0.003401360544217687*val(o.y0) - 0.0015873015873015873*val(o.y1) + 0.0011337868480725624*val(o.y2) + 0.003854875283446712*val(o.y3)),3)]] \cdot x + [[num((2.2312925170068025*val(o.y0) + 1.1746031746031746*val(o.y1) - 0.41043083900226757*val(o.y2) - 1.9954648526077097*val(o.y3)),0)]]$
+
+      **2. Gleichung:** $[[num((0 - 0.003401360544217687*val(o.y0) - 0.0015873015873015873*val(o.y1) + 0.0011337868480725624*val(o.y2) + 0.003854875283446712*val(o.y3)),3)]] \cdot x + [[num((2.2312925170068025*val(o.y0) + 1.1746031746031746*val(o.y1) - 0.41043083900226757*val(o.y2) - 1.9954648526077097*val(o.y3)),0)]] = [[o.P]]$
+
+      **3. Lösen:** $x = \frac{[[o.P]] - [[num((2.2312925170068025*val(o.y0) + 1.1746031746031746*val(o.y1) - 0.41043083900226757*val(o.y2) - 1.9954648526077097*val(o.y3)),0)]]}{[[num((0 - 0.003401360544217687*val(o.y0) - 0.0015873015873015873*val(o.y1) + 0.0011337868480725624*val(o.y2) + 0.003854875283446712*val(o.y3)),3)]]} \approx [[num((val(o.P)-(2.2312925170068025*val(o.y0) + 1.1746031746031746*val(o.y1) - 0.41043083900226757*val(o.y2) - 1.9954648526077097*val(o.y3)))/(0 - 0.003401360544217687*val(o.y0) - 0.0015873015873015873*val(o.y1) + 0.0011337868480725624*val(o.y2) + 0.003854875283446712*val(o.y3)),0)]]$ kg/m³
+
+      **Mit GeoGebra:** `f = TrendPoly({(470, [[o.y0]]), (530, [[o.y1]]), (620, [[o.y2]]), (710, [[o.y3]])}, 1)`, dann `Löse(f(x) = [[o.P]], x)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $f([[o.P]])$ berechnen statt $f(x) = [[o.P]]$ zu lösen.
+      - Das negative Vorzeichen der Steigung verlieren.

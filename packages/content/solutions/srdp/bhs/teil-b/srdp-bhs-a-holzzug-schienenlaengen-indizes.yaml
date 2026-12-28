@@ -1,0 +1,24 @@
+id: srdp-bhs-a-holzzug-schienenlaengen-indizes
+subtasks:
+  a:
+    hints:
+      - |-
+        Explizite Formel: $a_n = [[o.a1]] + (n - 1) \cdot [[o.d]]$.
+      - |-
+        Nach $n$ lösen: $n = \frac{a_n - [[o.a1]]}{[[o.d]]} + 1$.
+      - |-
+        Für jede angebotene Länge einzeln einsetzen.
+    solution: |-
+      **1. Formel:** $n = \frac{a_n - [[o.a1]]}{[[o.d]]} + 1$
+
+      **2. Einsetzen:**
+      - $[[o.v1]]$ mm: $n = \frac{[[o.v1 - o.a1]]}{[[o.d]]} + 1 = [[(o.v1-o.a1)/o.d + 1]]$
+      - $[[o.v2]]$ mm: $n = \frac{[[o.v2 - o.a1]]}{[[o.d]]} + 1 = [[(o.v2-o.a1)/o.d + 1]]$
+      - $[[o.v3]]$ mm: $n = \frac{[[o.v3 - o.a1]]}{[[o.d]]} + 1 = [[(o.v3-o.a1)/o.d + 1]]$
+      - $[[o.v4]]$ mm: $n = \frac{[[o.v4 - o.a1]]}{[[o.d]]} + 1 = [[(o.v4-o.a1)/o.d + 1]]$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das „$+ 1$“ vergessen (Index um 1 zu klein).
+      - $\frac{a_n}{[[o.d]]}$ ohne Abzug von $a_1$ rechnen.

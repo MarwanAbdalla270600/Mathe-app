@@ -1,0 +1,24 @@
+id: srdp-bhs-a-heissgetraenk-kostenkehre-gewinnbereich
+subtasks:
+  a:
+    hints:
+      - |-
+        Kostenkehre = Wendestelle: $K_2''(x) = \frac{6x}{[[o.A]]} - \frac{2}{[[o.B]]} = 0$.
+      - |-
+        Gewinn $G(x) = [[o.p]] \cdot x - K_2(x)$.
+      - |-
+        Gewinnbereich: zwischen den beiden positiven Nullstellen von $G$ (mit Technologie).
+    solution: |-
+      **1. Kostenkehre:** $\frac{6x}{[[o.A]]} = \frac{2}{[[o.B]]}$ ⇒ $x = \frac{2 \cdot [[o.A]]}{6 \cdot [[o.B]]} = \frac{[[o.A]]}{3 \cdot [[o.B]]} \approx [[num(val(o.A)/(3*val(o.B)),1)]]$ ME
+
+      **2. Gewinnfunktion:** $G(x) = [[o.p]] x - \left(\frac{x^3}{[[o.A]]} - \frac{x^2}{[[o.B]]} + [[o.c]] x + [[o.F]]\right)$
+
+      **3. Gewinnbereich:** $G(x) = 0$ numerisch lösen; die beiden positiven Nullstellen (auf ganze ME gerundet) begrenzen den Bereich mit $G(x) \geq 0$.
+
+      **Mit GeoGebra:** `K(x) = x^3/[[dot(val(o.A))]] - x^2/[[dot(val(o.B))]] + [[dot(val(o.c))]] x + [[o.F]]`, `G(x) = [[dot(val(o.p))]] x - K(x)`, dann `Wendepunkt(K)` und `Nullstelle(G)` (Fensterausschnitt groß genug wählen).
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für die Kostenkehre $K_2'(x) = 0$ lösen.
+      - Den Gewinnbereich bei 0 beginnen lassen (Fixkosten verursachen anfangs Verlust).

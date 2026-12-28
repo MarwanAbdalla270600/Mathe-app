@@ -1,0 +1,24 @@
+id: srdp-bhs-a-heizung-raumtemperatur-lambda
+subtasks:
+  a:
+    hints:
+      - |-
+        15 Uhr entspricht $t = 0$: $T(0) = [[o.S]] - [[o.A]] \cdot e^0$.
+      - |-
+        16 Uhr entspricht $t = 1$: $[[o.S]] - [[o.A]] \cdot e^{-\lambda} = [[o.y]]$.
+      - |-
+        $e^{-\lambda} = \frac{[[o.S - o.y]]}{[[o.A]]}$ ⇒ logarithmieren.
+    solution: |-
+      **1. Anfangstemperatur:** $T(0) = [[o.S]] - [[o.A]] = [[o.S - o.A]]$ °C
+
+      **2. Gleichung bei $t = 1$:** $e^{-\lambda} = \frac{[[o.S]] - [[o.y]]}{[[o.A]]} = \frac{[[o.S - o.y]]}{[[o.A]]}$
+
+      **3. Parameter:** $\lambda = -\ln\left(\frac{[[o.S - o.y]]}{[[o.A]]}\right) \approx [[num(-ln((o.S-o.y)/o.A),3)]]$
+
+      **Mit GeoGebra:** `Löse([[o.S]] - [[o.A]] exp(-k) = [[o.y]], k)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für 16 Uhr $t = 16$ einsetzen.
+      - $T(0) = [[o.S]]$ angeben (das ist der Grenzwert).
