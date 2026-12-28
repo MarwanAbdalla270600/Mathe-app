@@ -1,0 +1,62 @@
+id: am-bhs-b-hallgrimskirkja-wechselkurs-geometrische-folge
+subtasks:
+  a1:
+    hints:
+      - |-
+        Einnahmen in ISK: Preis · Anzahl.
+      - |-
+        Umrechnen: durch [[o.k]] dividieren (1 Euro = [[o.k]] ISK).
+      - |-
+        In Millionen: durch $10^6$ dividieren.
+    solution: |-
+      **1. Einnahmen in ISK:** $[[val(o.pr)]] \cdot [[val(o.n)]] = [[num(val(o.pr) * val(o.n), 0)]]$ ISK
+
+      **2. In Euro:** $\frac{[[num(val(o.pr) * val(o.n), 0)]]}{[[o.k]]} \approx [[num(val(o.pr) * val(o.n) / o.k, 0)]]$ €
+
+      **3. In Millionen:** $\approx [[num(val(o.pr) * val(o.n) / o.k / 1000000, 2)]]$ Millionen Euro
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit dem Wechselkurs multiplizieren statt dividieren.
+      - Die Umrechnung in Millionen vergessen.
+  b1:
+    hints:
+      - |-
+        Geometrische Folge: $a_{32} = a_1 \cdot q^{31}$.
+      - |-
+        $q = \sqrt[31]{\frac{[[o.h32]]}{[[o.h1]]}}$.
+      - |-
+        Höhe des [[o.m]]. Pfeilers: $a_{[[o.m]]} = [[o.h1]] \cdot q^{[[o.m - 1]]}$.
+    solution: |-
+      **1. Quotient:** $q = \sqrt[31]{\frac{[[o.h32]]}{[[o.h1]]}} \approx [[num((o.h32 / o.h1) ^ (1 / 31), 4)]]$
+
+      **2. Rekursiv:** $a_{n+1} = a_n \cdot [[num((o.h32 / o.h1) ^ (1 / 31), 4)]]$, $a_1 = [[o.h1]]$
+
+      **3. [[o.m]]. Pfeiler:** $a_{[[o.m]]} = [[o.h1]] \cdot q^{[[o.m - 1]]} \approx [[num(o.h1 * (o.h32 / o.h1) ^ ((o.m - 1) / 31), 2)]]$ m
+
+      **Mit GeoGebra:** `q = ([[o.h32]]/[[o.h1]])^(1/31)`, dann `[[o.h1]] q^[[o.m - 1]]`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die 32. statt der 31. Wurzel ziehen.
+      - Den Exponenten $[[o.m]]$ statt $[[o.m - 1]]$ verwenden.
+  b2:
+    hints:
+      - |-
+        Links beginnt die Zählung beim niedrigsten Pfeiler – also dort, wo rechts die Folge endet.
+      - |-
+        $b_1$ entspricht $a_{32}$.
+      - |-
+        Wird die Folge rückwärts durchlaufen, wird aus dem Faktor $q_a$ der Kehrwert.
+    solution: |-
+      **1. Startwert:** $b_1 = a_{32}$ (niedrigster Pfeiler)
+
+      **2. Quotient:** Rückwärts durchlaufen: $q_b = \frac{1}{q_a} > 1$ (monoton steigend)
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $q_b = q_a$ annehmen.
+      - $b_1 = a_1$ setzen.

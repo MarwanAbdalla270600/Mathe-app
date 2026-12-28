@@ -1,0 +1,78 @@
+id: am-bhs-b-handyproduktion-matrizen-bedarf-gozinto-gesamtbedarf
+subtasks:
+  a1:
+    hints:
+      - |-
+        Rohstoffe → Mikrochips → Handys: die Matrizen in dieser Reihenfolge multiplizieren.
+      - |-
+        $A = R \cdot S$ (Zeilen: Rohstoffe, Spalten: Handys).
+      - |-
+        Element $a_{ij}$ = Zeile $i$ von $R$ mal Spalte $j$ von $S$.
+    solution: |-
+      **1. Produkt:** $A = R \cdot S = [[o.R]] \cdot [[o.S]]$
+
+      **2. Elementweise:** $a_{11} = r_{11} s_{11} + r_{12} s_{21}$ usw.
+
+      **Mit GeoGebra:** Matrizen als `R = {{…},{…}}`, `S = {{…},{…}}` eingeben und `R * S` berechnen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $S \cdot R$ statt $R \cdot S$ rechnen.
+      - Elementweise multiplizieren.
+  a2:
+    hints:
+      - |-
+        Bedarf an $R_1$ für $H_1$ = 1. Zeile von $R$ mal 1. Spalte von $S$.
+      - |-
+        Neue Spalte: $\begin{pmatrix} [[o.s11]] \\ x \end{pmatrix}$.
+      - |-
+        $r_{11} \cdot [[o.s11]] + r_{12} \cdot x = [[o.t]]$ nach $x$ lösen.
+    solution: |-
+      **1. Gleichung:** $r_{11} \cdot [[o.s11]] + r_{12} \cdot x = [[o.t]]$ mit der ersten Zeile von $R = [[o.R]]$
+
+      **2. Lösen:** $x = \frac{[[o.t]] - r_{11} \cdot [[o.s11]]}{r_{12}}$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die zweite Zeile von $R$ verwenden.
+      - Spalte und Zeile verwechseln.
+  b:
+    hints:
+      - |-
+        $S$: Mikrochips je Handy; $\vec{x}$: Handys pro Tag → $S \cdot \vec{x}$: Mikrochips pro Tag.
+      - |-
+        Formate: $(1 \times 2)(2 \times 2)(2 \times 2)(2 \times 1)$.
+      - |-
+        Ergebnis ist eine Zahl ($1 \times 1$): die täglichen Rohstoffkosten.
+    solution: |-
+      **1. $S \cdot \vec{x}$:** täglicher Bedarf an $M_1$ und $M_2$
+
+      **2. Format:** $(1 \times 2) \cdot (2 \times 2) \cdot (2 \times 2) \cdot (2 \times 1) = (1 \times 1)$ – Rohstoffkosten pro Tag
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - $S \cdot \vec{x}$ als Rohstoffbedarf deuten (dafür fehlt $R$).
+      - Ein $2 \times 1$-Format erwarten.
+  c:
+    hints:
+      - |-
+        Gesamtbedarf = direkter Bedarf + Bedarf über die Mikrochips.
+      - |-
+        Über die Mikrochips: $a_{11}$ aus $A = R \cdot S$.
+      - |-
+        Direkt: [[o.d]] ME.
+    solution: |-
+      **1. Indirekt:** $a_{11} = r_{11} s_{11} + r_{12} s_{21}$ (aus $R \cdot S$)
+
+      **2. Direkt:** $[[o.d]]$ ME
+
+      **3. Gesamt:** $a_{11} + [[o.d]]$
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Den direkten Bedarf vergessen.
+      - Den direkten Bedarf mit $S$ multiplizieren.

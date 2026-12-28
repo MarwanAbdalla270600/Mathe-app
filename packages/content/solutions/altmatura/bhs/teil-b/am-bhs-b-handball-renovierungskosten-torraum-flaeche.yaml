@@ -1,0 +1,60 @@
+id: am-bhs-b-handball-renovierungskosten-torraum-flaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bande = Umfang des Rechtecks: $2 \cdot x + 2 \cdot 2x = 6x$.
+      - |-
+        Boden = Fläche: $x \cdot 2x = 2x^2$.
+      - |-
+        $K = [[num(val(o.kf))]] \cdot 2x^2 + [[num(val(o.kb))]] \cdot 6x + [[val(o.F)]]$.
+    solution: |-
+      **1. Bande:** $6x$ m → $[[num(val(o.kb))]] \cdot 6x = [[num(6 * val(o.kb))]] x$
+
+      **2. Boden:** $2x^2$ m² → $[[num(val(o.kf))]] \cdot 2x^2 = [[num(2 * val(o.kf))]] x^2$
+
+      **3. Gesamt:** $K = [[num(2 * val(o.kf))]] x^2 + [[num(6 * val(o.kb))]] x + [[val(o.F)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Umfang als $3x$ statt $6x$ berechnen.
+      - Die Fläche als $x^2$ statt $2x^2$ ansetzen.
+  a2:
+    hints:
+      - |-
+        Setzen Sie $x = [[o.x]]$ in die Kostenformel ein.
+      - |-
+        $[[num(2 * val(o.kf))]] \cdot [[o.x]]^2 + [[num(6 * val(o.kb))]] \cdot [[o.x]] + [[val(o.F)]]$.
+      - |-
+        Erst potenzieren, dann multiplizieren, dann addieren.
+    solution: |-
+      **1. Einsetzen:** $K = [[num(2 * val(o.kf))]] \cdot [[o.x * o.x]] + [[num(6 * val(o.kb))]] \cdot [[o.x]] + [[val(o.F)]]$
+
+      **2. Berechnen:** $K = [[num(2 * val(o.kf) * o.x ^ 2 + 6 * val(o.kb) * o.x + val(o.F), 2)]]$ €
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $[[o.x]]^2$ als $2 \cdot [[o.x]]$ rechnen.
+      - Die Fixkosten vergessen.
+  b1:
+    hints:
+      - |-
+        Der Torraum besteht aus einem Rechteck und zwei Viertelkreisen.
+      - |-
+        Rechteck: $a \cdot r$; zwei Viertelkreise ergeben zusammen einen Halbkreis.
+      - |-
+        Halbkreisfläche: $\frac{r^2 \pi}{2}$.
+    solution: |-
+      **1. Rechteck:** $A_1 = r \cdot a$
+
+      **2. Zwei Viertelkreise:** $A_2 = 2 \cdot \frac{r^2 \pi}{4} = \frac{r^2 \pi}{2}$
+
+      **3. Gesamt:** $A = r \cdot a + \frac{r^2 \pi}{2}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Zwei Viertelkreise als ganzen Kreis zählen.
+      - Den Umfang $2r\pi$ statt der Fläche verwenden.

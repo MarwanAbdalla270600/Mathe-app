@@ -1,0 +1,40 @@
+id: am-bhs-b-gummibaerchen-baumdiagramm-ohne-zuruecklegen-binomial
+subtasks:
+  a1:
+    hints:
+      - |-
+        Erster Zug: $P(\text{[[o.farbe]]}) = \frac{[[o.k]]}{[[o.N]]}$.
+      - |-
+        Ein [[o.farbe2]] Gummibärchen wird gegessen – danach fehlt es in der Packung.
+      - |-
+        Zweiter Zug: $\frac{[[o.k - 1]]}{[[o.N - 1]]}$; Pfadregel: multiplizieren.
+    solution: |-
+      **1. Erster Zug:** $\frac{[[o.k]]}{[[o.N]]}$
+
+      **2. Zweiter Zug (eines weniger):** $\frac{[[o.k - 1]]}{[[o.N - 1]]}$
+
+      **3. Pfadregel:** $\frac{[[o.k]]}{[[o.N]]} \cdot \frac{[[o.k - 1]]}{[[o.N - 1]]} \approx [[num(o.k * (o.k - 1) / (o.N * (o.N - 1)), 4)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Wie mit Zurücklegen rechnen ($\left(\frac{[[o.k]]}{[[o.N]]}\right)^2$).
+      - Die Wahrscheinlichkeiten addieren statt multiplizieren.
+  b1:
+    hints:
+      - |-
+        Voraussetzungen der Binomialverteilung: gleiche Erfolgswahrscheinlichkeit bei jedem Versuch, unabhängige Versuche.
+      - |-
+        Was passiert mit der Packung, wenn ein andersfarbiges Gummibärchen gegessen wird?
+      - |-
+        Der Anteil der weißen Gummibärchen ändert sich von Zug zu Zug.
+    solution: |-
+      **1. Voraussetzung:** Konstante Erfolgswahrscheinlichkeit $p$ bei allen [[o.n]] Zügen.
+
+      **2. Verletzung:** Andersfarbige werden gegessen → die Packung wird kleiner, der Anteil weißer steigt → $p$ ändert sich (und hängt von den vorigen Zügen ab).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Meinen, das Zurücklegen der weißen reiche für die Binomialverteilung.
+      - Die Anzahl der Züge als Problem sehen.

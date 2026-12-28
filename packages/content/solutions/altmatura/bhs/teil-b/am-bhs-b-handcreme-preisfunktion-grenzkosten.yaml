@@ -1,0 +1,60 @@
+id: am-bhs-b-handcreme-preisfunktion-grenzkosten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Punkte der Preisfunktion: $([[o.x1]] \mid [[num(val(o.p1))]])$ und $([[o.x2]] \mid [[num(val(o.p2))]])$.
+      - |-
+        Steigung $k = \frac{[[num(val(o.p2))]] - [[num(val(o.p1))]]}{[[o.x2]] - [[o.x1]]}$.
+      - |-
+        Sättigungsmenge: $p_N(x) = 0$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.p2))]] - [[num(val(o.p1))]]}{[[o.x2 - o.x1]]} = [[num((val(o.p2) - val(o.p1)) / (o.x2 - o.x1), 5)]]$
+
+      **2. Achsenabschnitt:** $d = [[num(val(o.p1))]] + [[num((val(o.p1) - val(o.p2)) / (o.x2 - o.x1), 5)]] \cdot [[o.x1]] = [[num(val(o.p1) + (val(o.p1) - val(o.p2)) / (o.x2 - o.x1) * o.x1, 2)]]$
+
+      **3. Sättigungsmenge:** $p_N(x) = 0 \Rightarrow x = \frac{[[o.d]]}{[[o.k]]} = [[o.xs]]$ ME
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Steigung als $\frac{\Delta x}{\Delta p}$ berechnen.
+      - Die Sättigungsmenge mit dem Höchstpreis verwechseln.
+  a2:
+    hints:
+      - |-
+        $E(x) = x \cdot p_N(x)$.
+      - |-
+        $E(x) = 0$ für $x = 0$ oder $p_N(x) = 0$.
+      - |-
+        Die positive Nullstelle von $E$ ist also die Sättigungsmenge.
+    solution: |-
+      **1. Nullstellen von $E$:** $x \cdot p_N(x) = 0 \Leftrightarrow x = 0 \lor p_N(x) = 0$
+
+      **2. Folgerung:** Die positive Nullstelle von $E$ muss bei der Sättigungsmenge [[o.xs]] ME liegen – liegt sie deutlich links davon, passt $E$ nicht zu $p_N$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Mit der Höhe des Maximums argumentieren (die ist aus der Skizze nicht genau ablesbar).
+      - Die Nullstelle von $E$ mit dem Erlösmaximum verwechseln.
+  c1:
+    hints:
+      - |-
+        $K$ ist eine Stammfunktion von $K'$: $K(x) = [[o.q]] x^3 + \frac{b}{2} x^2 + [[o.c0]] x + [[o.F]]$.
+      - |-
+        Setzen Sie $K([[o.x0]]) = [[o.K0]]$ ein.
+      - |-
+        Nach $b$ auflösen.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[o.q]] x^3 + \frac{b}{2} x^2 + [[o.c0]] x + [[o.F]]$
+
+      **2. Bedingung:** $[[o.q]] \cdot [[o.x0]]^3 + \frac{b}{2} \cdot [[o.x0 * o.x0]] + [[o.c0 * o.x0]] + [[o.F]] = [[o.K0]]$
+
+      **3. Lösen:** $[[num(o.x0 ^ 2 / 2, 0)]] b = [[o.K0]] - [[num(val(o.q) * o.x0 ^ 3 + o.c0 * o.x0 + o.F, 2)]] \Rightarrow b = [[num((val(o.K0) - val(o.q) * o.x0 ^ 3 - o.c0 * o.x0 - o.F) * 2 / o.x0 ^ 2, 4)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ bei $\frac{b}{2} x^2$ vergessen.
+      - Die Fixkosten nicht berücksichtigen.

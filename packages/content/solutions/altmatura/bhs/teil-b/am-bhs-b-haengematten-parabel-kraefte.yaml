@@ -1,0 +1,60 @@
+id: am-bhs-b-haengematten-parabel-kraefte
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Scheitel ist der tiefste Punkt: $c = [[o.hB]]$.
+      - |-
+        Die Befestigungspunkte liegen bei $x = \pm\frac{[[o.sp]]}{2} = \pm [[num(val(o.sp) / 2, 2)]]$.
+      - |-
+        $a \cdot [[num(val(o.sp) / 2, 2)]]^2 + [[o.hB]] = [[o.hA]]$.
+    solution: |-
+      **1. Ansatz:** $h(x) = a x^2 + [[o.hB]]$
+
+      **2. Befestigungspunkt:** $h([[num(val(o.sp) / 2, 2)]]) = [[o.hA]]$
+
+      **3. Lösen:** $a = \frac{[[o.hA]] - [[o.hB]]}{[[num(val(o.sp) / 2, 2)]]^2} = \frac{[[num(val(o.hA) - val(o.hB), 2)]]}{[[num((val(o.sp) / 2) ^ 2, 2)]]} \approx [[num((val(o.hA) - val(o.hB)) / (val(o.sp) / 2) ^ 2, 4)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die volle Spannweite $[[o.sp]]$ statt der Hälfte einsetzen.
+      - $c = 0$ wählen.
+  b1:
+    hints:
+      - |-
+        Im Kräftedreieck gilt der Sinussatz.
+      - |-
+        Der Winkel gegenüber $F$ ist $180° - [[o.a1]]° - [[o.a2]]° = [[o.g]]°$.
+      - |-
+        $\frac{|F_1|}{\sin([[o.a2]]°)} = \frac{[[o.F]]}{\sin([[o.g]]°)}$.
+    solution: |-
+      **1. Dritter Winkel:** $180° - [[o.a1]]° - [[o.a2]]° = [[o.g]]°$
+
+      **2. Sinussatz:** $|F_1| = \frac{[[o.F]] \cdot \sin([[o.a2]]°)}{\sin([[o.g]]°)} \approx [[num(o.F * sind(o.a2) / sind(o.g), 0)]]$ N
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den falschen Winkel (gegenüber $F_2$) verwenden.
+      - Den Cosinussatz mit unpassenden Größen ansetzen.
+  c1:
+    hints:
+      - |-
+        Gesucht ist $\mu$ mit $P(X < [[o.xg]]) = [[num(o.pm / 1000, 3)]]$.
+      - |-
+        $\frac{[[o.xg]] - \mu}{[[o.sg]]} = z$ mit $z = \Phi^{-1}([[num(o.pm / 1000, 3)]]) \approx [[o.z]]$.
+      - |-
+        $\mu = [[o.xg]] - z \cdot [[o.sg]]$.
+    solution: |-
+      **1. Quantil:** $z = \Phi^{-1}([[num(o.pm / 1000, 3)]]) \approx [[o.z]]$
+
+      **2. Umformen:** $\mu = [[o.xg]] - ([[o.z]]) \cdot [[o.sg]] \approx [[num(o.xg - val(o.z) * o.sg, 1)]]$ N
+
+      **Mit GeoGebra:** `[[o.xg]] - InversNormal(0, 1, [[dot(o.pm / 1000)]]) * [[o.sg]]`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Promille als Prozent lesen.
+      - $\mu = x + z\sigma$ rechnen und das negative Vorzeichen von $z$ übersehen.
