@@ -1,0 +1,82 @@
+id: am-bhs-b-faesser-rotationsvolumen-zylinder-behauptung-laengenabschaetzung
+subtasks:
+  b1:
+    hints:
+      - |-
+        Rotationsvolumen um die $x$-Achse: $V = \pi \int_a^b f(x)^2\,dx$.
+      - |-
+        $f(x)^2 = \left([[o.R]] - \frac{x^2}{[[o.k]]}\right)^2$; Grenzen $-[[o.h2]]$ und $[[o.h2]]$.
+      - |-
+        Wegen der Symmetrie: $V = 2\pi \int_0^{[[o.h2]]} f(x)^2\,dx$.
+    solution: |-
+      **1. Ansatz:** $V = \pi \int_{-[[o.h2]]}^{[[o.h2]]} \left(-\frac{1}{[[o.k]]} x^2 + [[o.R]]\right)^2 dx$
+
+      **2. Ausmultiplizieren:** $f(x)^2 = \frac{x^4}{[[o.k * o.k]]} - \frac{[[num(2 * val(o.R))]]}{[[o.k]]} x^2 + [[num(val(o.R) ^ 2, 2)]]$
+
+      **3. Integrieren:** $V = 2\pi \left(\frac{[[o.h2]]^5}{5 \cdot [[o.k * o.k]]} - \frac{[[num(2 * val(o.R))]] \cdot [[o.h2]]^3}{3 \cdot [[o.k]]} + [[num(val(o.R) ^ 2, 2)]] \cdot [[o.h2]]\right) \approx [[num(2 * pi * (val(o.h2) ^ 5 / (5 * o.k ^ 2) - 2 * val(o.R) * val(o.h2) ^ 3 / (3 * o.k) + val(o.R) ^ 2 * val(o.h2)), 2)]]$ dm³
+
+      **Mit GeoGebra:** `f(x) = -1/[[o.k]] x^2 + [[dot(val(o.R))]]`, dann `pi * Integral(f^2, -[[dot(val(o.h2))]], [[dot(val(o.h2))]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\pi \int f(x)\,dx$ ohne Quadrat rechnen.
+      - Nur von 0 bis $[[o.h2]]$ integrieren und nicht verdoppeln.
+  b2:
+    hints:
+      - |-
+        $r = f([[o.h2]])$ ist der Radius an Boden und Deckel; $h = 2 \cdot [[o.h2]]$.
+      - |-
+        $r = [[o.R]] - \frac{[[o.h2]]^2}{[[o.k]]} = [[num(val(o.R) - val(o.h2) ^ 2 / o.k, 2)]]$ dm.
+      - |-
+        Zylindervolumen $\pi \cdot \left(\frac{r + R}{2}\right)^2 \cdot h$ mit dem Fassvolumen vergleichen.
+    solution: |-
+      **1. Randradius:** $r = f([[o.h2]]) = [[num(val(o.R) - val(o.h2) ^ 2 / o.k, 2)]]$ dm, $h = [[num(2 * val(o.h2))]]$ dm
+
+      **2. Mittlerer Radius:** $\frac{r + R}{2} = [[num((2 * val(o.R) - val(o.h2) ^ 2 / o.k) / 2, 3)]]$ dm
+
+      **3. Zylinder:** $V_Z = \pi \cdot [[num((2 * val(o.R) - val(o.h2) ^ 2 / o.k) / 2, 3)]]^2 \cdot [[num(2 * val(o.h2))]] \approx [[num(pi * ((2 * val(o.R) - val(o.h2) ^ 2 / o.k) / 2) ^ 2 * 2 * val(o.h2), 2)]]$ dm³
+
+      **4. Vergleich:** Das Fass ist bauchig gewölbt (Parabel liegt über der Verbindungsgeraden) – sein Volumen ist größer.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Für $h$ nur $[[o.h2]]$ dm statt $[[num(2 * val(o.h2))]]$ dm verwenden.
+      - Gerundete Werte vorschnell als „gleich“ werten.
+  c1:
+    hints:
+      - |-
+        Beide Strecken sind gleich lang (Symmetrie).
+      - |-
+        Jede Strecke ist die Hypotenuse eines rechtwinkeligen Dreiecks mit den Katheten $\frac{h}{2}$ (waagrecht) und $R - r$ (senkrecht).
+      - |-
+        Pythagoras, dann verdoppeln.
+    solution: |-
+      **1. Eine Strecke:** $\sqrt{\left(\frac{h}{2}\right)^2 + (R - r)^2}$
+
+      **2. Gesamt:** $L_1 = 2 \cdot \sqrt{\left(\frac{h}{2}\right)^2 + (R - r)^2}$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $h$ statt $\frac{h}{2}$ als Kathete verwenden.
+      - $R + r$ statt $R - r$ einsetzen.
+  c2:
+    hints:
+      - |-
+        $\frac{L_1}{L} - 1$ ist der relative Fehler der Abschätzung bezogen auf $L$.
+      - |-
+        Ein negativer Wert bedeutet $L_1 < L$.
+      - |-
+        $[[o.e]] = [[num(100 * val(o.e), 1)]] \%$.
+    solution: |-
+      **1. Umformen:** $\frac{L_1}{L} = 1 + ([[o.e]]) = [[num(1 + val(o.e), 3)]]$
+
+      **2. Deutung:** $L_1$ beträgt $[[num(100 * (1 + val(o.e)), 1)]] \%$ von $L$ – die Abschätzung ist um $[[num(-100 * val(o.e), 1)]] \%$ zu kurz (Streckenzug ist kürzer als der Bogen).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen ignorieren und „länger“ angeben.
+      - Den Wert als absolute Längendifferenz in dm deuten.

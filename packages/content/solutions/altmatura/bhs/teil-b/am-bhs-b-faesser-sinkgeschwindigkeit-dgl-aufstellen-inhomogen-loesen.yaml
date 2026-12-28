@@ -1,0 +1,40 @@
+id: am-bhs-b-faesser-sinkgeschwindigkeit-dgl-aufstellen-inhomogen-loesen
+subtasks:
+  a1:
+    hints:
+      - |-
+        „Momentane Änderungsrate der Sinkgeschwindigkeit“ ist $\frac{dv_S}{dt}$.
+      - |-
+        „Differenz zwischen Endgeschwindigkeit und aktueller Geschwindigkeit“ ist $S - v_S$.
+      - |-
+        Direkt proportional: $\frac{dv_S}{dt} = k \cdot (\ldots)$.
+    solution: |-
+      **1. Übersetzen:** Änderungsrate $\frac{dv_S}{dt}$, Differenz $S - v_S$
+
+      **2. Proportionalität:** $\frac{dv_S}{dt} = k \cdot (S - v_S)$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Klammer vergessen ($k \cdot S - v_S$).
+      - Indirekte statt direkter Proportionalität ansetzen.
+  b2:
+    hints:
+      - |-
+        Allgemeine Lösung = homogene Lösung + partikuläre Lösung.
+      - |-
+        Ansatz für die rechte Seite (Konstante): $v_p = A$ konstant, also $v_p' = 0$.
+      - |-
+        $0 + [[o.k]] \cdot A = [[o.c]] \Rightarrow A = \frac{[[o.c]]}{[[o.k]]}$.
+    solution: |-
+      **1. Partikuläre Lösung:** $v_p = A$ einsetzen: $[[o.k]] \cdot A = [[o.c]] \Rightarrow A = [[num(val(o.c) / val(o.k), 3)]]$
+
+      **2. Allgemeine Lösung:** $v(t) = C \cdot e^{-[[o.k]] t} + [[num(val(o.c) / val(o.k), 3)]]$
+
+      **Mit GeoGebra:** `LöseDgl(y' + [[dot(val(o.k))]] y = [[dot(val(o.c))]])`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $v_p = [[o.c]]$ (ohne Division durch $[[o.k]]$) verwenden.
+      - Homogene und partikuläre Lösung multiplizieren statt addieren.

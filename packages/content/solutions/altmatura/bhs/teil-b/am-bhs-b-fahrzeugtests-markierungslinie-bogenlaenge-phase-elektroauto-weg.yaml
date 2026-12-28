@@ -1,0 +1,64 @@
+id: am-bhs-b-fahrzeugtests-markierungslinie-bogenlaenge-phase-elektroauto-weg
+subtasks:
+  a2:
+    hints:
+      - |-
+        Bogenlänge: $L = \int_a^b \sqrt{1 + f'(x)^2}\,dx$.
+      - |-
+        $f'(x) = \frac{\pi}{[[o.p]]} \cdot \sin\left(\frac{\pi}{[[o.p]]} x\right)$.
+      - |-
+        Der Integrand stimmt genau mit $\sqrt{1 + f'(x)^2}$ überein.
+    solution: |-
+      **1. Ableitung:** $f'(x) = \frac{\pi}{[[o.p]]} \sin\left(\frac{\pi}{[[o.p]]} x\right)$
+
+      **2. Vergleich:** Der Ausdruck ist $\int_{[[o.x1]]}^{[[o.x2]]} \sqrt{1 + f'(x)^2}\,dx$ – die Bogenlänge.
+
+      **Mit GeoGebra:** `Länge(f, [[o.x1]], [[o.x2]])` berechnet die Bogenlänge direkt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Ausdruck für eine Fläche $\int f(x)\,dx$ halten.
+      - Die Bogenlänge mit dem waagrechten Abstand $[[o.x2 - o.x1]]$ m verwechseln.
+  a3:
+    hints:
+      - |-
+        Eine Verschiebung um $\frac{\pi}{2}$ wandelt Sinus in Kosinus um.
+      - |-
+        $\sin\left(u - \frac{\pi}{2}\right) = -\cos(u)$.
+      - |-
+        Setzen Sie $u = \frac{\pi}{[[o.p]]} x$.
+    solution: |-
+      **1. Identität:** $\sin\left(u - \frac{\pi}{2}\right) = \sin u \cos\frac{\pi}{2} - \cos u \sin\frac{\pi}{2} = -\cos u$
+
+      **2. Anwenden:** $-\cos\left(\frac{\pi}{[[o.p]]} x\right) = \sin\left(\frac{\pi}{[[o.p]]} x - \frac{\pi}{2}\right)$
+
+      **Mit GeoGebra:** Beide Funktionen zeichnen – die Graphen sind deckungsgleich.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $c = +\frac{\pi}{2}$ wählen (das ergibt $+\cos$).
+      - $c = \pi$ wählen (das ergibt $-\sin$).
+  b2:
+    hints:
+      - |-
+        Die Fläche unter dem Geschwindigkeit-Zeit-Graphen ist der zurückgelegte Weg.
+      - |-
+        $\int_0^{[[o.T]]} [[o.vm]] (1 - e^{-[[o.k]] t})\,dt = [[o.vm]] \left[t + \frac{e^{-[[o.k]] t}}{[[o.k]]}\right]_0^{[[o.T]]}$.
+      - |-
+        Obere minus untere Grenze einsetzen.
+    solution: |-
+      **1. Stammfunktion:** $\int [[o.vm]] (1 - e^{-[[o.k]] t})\,dt = [[o.vm]] \left(t + \frac{e^{-[[o.k]] t}}{[[o.k]]}\right)$
+
+      **2. Einsetzen:** $[[o.vm]] \left([[o.T]] + \frac{e^{-[[num(val(o.k) * o.T, 4)]]} - 1}{[[o.k]]}\right) \approx [[num(o.vm * (o.T + (exp(-val(o.k) * o.T) - 1) / val(o.k)), 1)]]$ m
+
+      **3. Deutung:** Weg, den das Auto in den ersten [[o.T]] Sekunden zurücklegt.
+
+      **Mit GeoGebra:** `Integral([[o.vm]] (1 - exp(-[[dot(val(o.k))]] t)), 0, [[o.T]])`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die untere Grenze ($\frac{1}{[[o.k]]}$) vergessen.
+      - Die Fläche als Beschleunigung deuten.

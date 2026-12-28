@@ -1,0 +1,40 @@
+id: am-bhs-b-esszimmer-sparziel-einzahlung-barwert-monatsraten
+subtasks:
+  a2:
+    hints:
+      - |-
+        Zinsen Sie beide Einzahlungen bis heute auf: Ihre Summe ergibt den Kontostand.
+      - |-
+        € [[o.B1]] liegt [[o.n1]] Jahre, $X$ liegt [[o.n2]] Jahr(e) auf dem Konto.
+      - |-
+        $[[val(o.B1)]] \cdot (1 + i)^{[[o.n1]]} + X \cdot (1 + i)^{[[o.n2]]} = [[val(o.Z)]]$ nach $X$ lösen.
+    solution: |-
+      **1. Endwertgleichung:** $[[val(o.B1)]] \cdot (1 + i)^{[[o.n1]]} + X \cdot (1 + i)^{[[o.n2]]} = [[val(o.Z)]]$
+
+      **2. Umformen:** $X \cdot (1 + i)^{[[o.n2]]} = [[val(o.Z)]] - [[val(o.B1)]] \cdot (1 + i)^{[[o.n1]]}$
+
+      **3. Dividieren:** $X = \frac{[[val(o.Z)]] - [[val(o.B1)]] \cdot (1 + i)^{[[o.n1]]}}{(1 + i)^{[[o.n2]]}}$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die erste Einzahlung nicht aufzinsen.
+      - Die Laufzeiten der beiden Einzahlungen vertauschen.
+  b3:
+    hints:
+      - |-
+        Der Verkaufspreis ist der Barwert aller Raten zum Kaufzeitpunkt.
+      - |-
+        Nachschüssig: Die erste Rate fällt nach 1 Monat an, die letzte nach [[o.n]] Monaten.
+      - |-
+        Jede Rate wird mit $q_{12}^k$ abgezinst ($k$ = Monat der Zahlung).
+    solution: |-
+      **1. Prinzip:** $W$ = Summe der abgezinsten Raten
+
+      **2. Zeitpunkte:** Raten am Ende der Monate $1, 2, \ldots, [[o.n]]$ → Abzinsungsfaktoren $q_{12}^{-1}, \ldots, q_{12}^{-[[o.n]]}$
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Die Raten aufzinsen statt abzinsen.
+      - Die erste Rate nicht abzinsen (das wäre vorschüssig).

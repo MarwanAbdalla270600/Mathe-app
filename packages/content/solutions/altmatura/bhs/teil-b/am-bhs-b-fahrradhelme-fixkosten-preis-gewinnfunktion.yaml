@@ -1,0 +1,66 @@
+id: am-bhs-b-fahrradhelme-fixkosten-preis-gewinnfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Kostenfunktion ist eine Stammfunktion der Grenzkostenfunktion: $K(x) = \int K'(x)\,dx + F$.
+      - |-
+        $K(x) = \frac{[[o.a]]}{3} x^3 - \frac{[[o.b]]}{2} x^2 + [[o.c]] x + F$.
+      - |-
+        $K([[o.x0]]) = [[o.K0]]$ einsetzen und nach $F$ lösen.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[num(val(o.a) / 3, 6)]] x^3 - [[num(val(o.b) / 2, 3)]] x^2 + [[o.c]] x + F$
+
+      **2. Bedingung:** $K([[o.x0]]) = [[num(val(o.a) / 3 * o.x0 ^ 3 - val(o.b) / 2 * o.x0 ^ 2 + o.c * o.x0, 1)]] + F = [[o.K0]]$
+
+      **3. Fixkosten:** $F = [[o.K0]] - [[num(val(o.a) / 3 * o.x0 ^ 3 - val(o.b) / 2 * o.x0 ^ 2 + o.c * o.x0, 1)]] \approx [[num(o.K0 - (val(o.a) / 3 * o.x0 ^ 3 - val(o.b) / 2 * o.x0 ^ 2 + o.c * o.x0), 1)]]$ GE
+
+      **Mit GeoGebra:** `K(x) = Integral([[dot(val(o.a))]] x^2 - [[dot(val(o.b))]] x + [[o.c]]) + F` und `Löse(K([[o.x0]]) = [[o.K0]], F)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $K'([[o.x0]])$ statt $K([[o.x0]])$ verwenden.
+      - Die Integrationskonstante weglassen.
+  b1:
+    hints:
+      - |-
+        $E(x) = p(x) \cdot x$.
+      - |-
+        Dividiert man den Erlös durch die Menge, erhält man den Preis pro Stück.
+      - |-
+        Einheit: GE geteilt durch ME.
+    solution: |-
+      **1. Umformen:** $\frac{E(x)}{x} = p(x)$ – Erlös pro verkaufter Mengeneinheit
+
+      **2. Einheit:** $\frac{\text{GE}}{\text{ME}}$; also $p([[o.xe]]) = [[o.pe]]$ GE/ME
+
+      **Ergebnis:** (1) [[o.b1g1a]], (2) [[o.b1g2a]]
+
+      **Typische Fehler:**
+      - Den Durchschnittserlös mit dem Grenzerlös $E'(x)$ verwechseln.
+      - Die Einheit GE angeben.
+  c1:
+    hints:
+      - |-
+        Drei Bedingungen: $G(0) = -[[o.F2]]$, $G([[o.xb]]) = 0$, $G'([[o.xm]]) = 0$.
+      - |-
+        Aus $G'([[o.xm]]) = 2a \cdot [[o.xm]] + b = 0$ folgt $b = -[[2 * o.xm]] a$.
+      - |-
+        In $G([[o.xb]]) = 0$ einsetzen und nach $a$ lösen.
+    solution: |-
+      **1. Fixkosten:** $c = G(0) = -[[o.F2]]$
+
+      **2. Maximum:** $2a \cdot [[o.xm]] + b = 0 \Rightarrow b = -[[2 * o.xm]] a$
+
+      **3. Break-even:** $a \cdot [[o.xb ^ 2]] - [[2 * o.xm]] a \cdot [[o.xb]] - [[o.F2]] = 0 \Rightarrow a = \frac{[[o.F2]]}{[[o.xb ^ 2 - 2 * o.xm * o.xb]]} \approx [[num(o.F2 / (o.xb ^ 2 - 2 * o.xm * o.xb), 6)]]$
+
+      **4. Damit:** $b = -[[2 * o.xm]] a \approx [[num(-2 * o.xm * o.F2 / (o.xb ^ 2 - 2 * o.xm * o.xb), 4)]]$
+
+      **Mit GeoGebra:** CAS: `Löse({c = -[[o.F2]], a*[[o.xb]]^2 + b*[[o.xb]] + c = 0, 2a*[[o.xm]] + b = 0}, {a, b, c})`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $c = +[[o.F2]]$ ansetzen (Fixkosten verringern den Gewinn).
+      - $G([[o.xm]]) = 0$ statt $G'([[o.xm]]) = 0$ verwenden.
