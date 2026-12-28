@@ -1,0 +1,24 @@
+id: srdp-bhs-b-kreditkonditionen-vorschuessige-monatsraten
+subtasks:
+  a:
+    hints:
+      - |-
+        Äquivalenter Monatszinssatz: $i_{12} = (1 + [[num(val(o.i)/100,4)]])^{\frac{1}{12}} - 1$.
+      - |-
+        Vorschüssig: Barwert $= R \cdot q_{12} \cdot \frac{1 - q_{12}^{-n}}{i_{12}}$ mit $n = [[12*o.n]]$ Raten.
+      - |-
+        Nach $R$ umformen.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = [[num(1+val(o.i)/100,4)]]^{\frac{1}{12}} - 1 \approx [[num(((1+val(o.i)/100)^(1/12)-1),7)]]$
+
+      **2. Barwertgleichung:** [[o.K]] $= R \cdot [[num(1+((1+val(o.i)/100)^(1/12)-1),7)]] \cdot \frac{1 - [[num(1+((1+val(o.i)/100)^(1/12)-1),7)]]^{-[[12*o.n]]}}{[[num(((1+val(o.i)/100)^(1/12)-1),7)]]}$
+
+      **3. Rate:** $R = \frac{[[dot(val(o.K))]] \cdot [[num(((1+val(o.i)/100)^(1/12)-1),7)]]}{[[num(1+((1+val(o.i)/100)^(1/12)-1),7)]] \cdot (1 - [[num(1+((1+val(o.i)/100)^(1/12)-1),7)]]^{-[[12*o.n]]})} \approx [[num(val(o.K)*((1+val(o.i)/100)^(1/12)-1)/((1+((1+val(o.i)/100)^(1/12)-1))*(1-(1+((1+val(o.i)/100)^(1/12)-1))^(-12*o.n))),2)]]$ €
+
+      **Mit GeoGebra:** `Rate([[dot(((1+val(o.i)/100)^(1/12)-1),8)]], [[12*o.n]], -[[dot(val(o.K))]], 0, 1)` (letztes Argument $1$ = vorschüssig).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nachschüssig rechnen (Faktor $q_{12}$ fehlt).
+      - $i_{12} = \frac{[[o.i]]\,\%}{12}$ (relativer statt äquivalenter Zinssatz).

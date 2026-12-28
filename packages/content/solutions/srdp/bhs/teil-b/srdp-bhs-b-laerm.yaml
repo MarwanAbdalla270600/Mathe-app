@@ -1,0 +1,62 @@
+id: srdp-bhs-b-laerm
+subtasks:
+  a1:
+    hints:
+      - |-
+        $N \cap S$: alle Personen, die in beiden Kreisen $N$ und $S$ liegen.
+      - |-
+        Das sind zwei Felder: „nur $N$ und $S$“ und das Mittelfeld aller drei Mengen.
+      - |-
+        „$\setminus B$“ entfernt das Mittelfeld.
+    solution: |-
+      **1. $N \cap S$:** $[[ns]] + [[nsb]] = [[ns + nsb]]$ Personen
+
+      **2. Ohne $B$:** Das Mittelfeld $[[nsb]]$ liegt auch in $B$ und fällt weg.
+
+      **3. Ergebnis:** $[[ns]]$ Personen
+
+      **Ergebnis:** $[[ns]]$
+
+      **Typische Fehler:**
+      - Das Mittelfeld mitzählen ($[[ns + nsb]]$).
+      - $(N \cup S) \setminus B$ statt $(N \cap S) \setminus B$ bestimmen.
+  a2:
+    hints:
+      - |-
+        „sowohl Baustellen als auch Straßenverkehr“ $= S \cap B$.
+      - |-
+        Welche Felder liegen in beiden Kreisen $S$ und $B$?
+      - |-
+        Auch das Mittelfeld (alle drei Lärmquellen) gehört zu $S \cap B$.
+    solution: |-
+      **1. Felder von $S \cap B$:** „nur $S$ und $B$“ ($[[sb]]$) und Mittelfeld ($[[nsb]]$)
+
+      **2. Summe:** $[[sb]] + [[nsb]] = [[sb + nsb]]$
+
+      **3. Fehler der Behauptung:** Sie übersieht die $[[nsb]]$ Personen im Durchschnitt aller drei Mengen.
+
+      **Ergebnis:** Auch die $[[nsb]]$ Personen im Durchschnitt aller drei Mengen werden durch beide Lärmquellen gestört – insgesamt sind es $[[sb + nsb]]$.
+
+      **Typische Fehler:**
+      - Nur das Feld „$S$ und $B$, nicht $N$“ betrachten.
+      - $S \cup B$ mit $S \cap B$ verwechseln.
+  a3:
+    hints:
+      - |-
+        „nur $N$“: in $N$, aber weder in $S$ noch in $B$.
+      - |-
+        Günstige: $[[n]]$ Personen; mögliche: alle $[[tot]]$ Befragten (auch „keine“).
+      - |-
+        Laplace: $P = \frac{\text{günstig}}{\text{möglich}}$, dann kürzen.
+    solution: |-
+      **1. Günstig:** $[[n]]$
+
+      **2. Möglich:** $[[tot]]$
+
+      **3. Wahrscheinlichkeit:** $P = \frac{[[n]]}{[[tot]]} = [[frac(n, tot)]]$
+
+      **Ergebnis:** $[[frac(n, tot)]]$
+
+      **Typische Fehler:**
+      - Alle Personen in $N$ zählen statt nur „nur $N$“.
+      - Die Personen ohne Lärmstörung im Nenner weglassen.

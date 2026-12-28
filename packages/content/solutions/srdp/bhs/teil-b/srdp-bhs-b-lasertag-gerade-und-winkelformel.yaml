@@ -1,0 +1,24 @@
+id: srdp-bhs-b-lasertag-gerade-und-winkelformel
+subtasks:
+  a:
+    hints:
+      - |-
+        Parameterdarstellung: $g: X = A + t \cdot \overrightarrow{AB}$.
+      - |-
+        $\overrightarrow{AB} = B - A$ komponentenweise.
+      - |-
+        Kosinussatz: Der Winkel zwischen $x$ und $y$ liegt der Seite $z$ gegenüber: $z^2 = x^2 + y^2 - 2xy\cos(\alpha)$.
+    solution: |-
+      **1. Richtungsvektor:** $\overrightarrow{AB} = \begin{pmatrix} [[o.bx]] - [[o.ax]] \\ [[o.by]] - [[o.ay]] \\ [[o.bz]] - [[o.az]] \end{pmatrix} = \begin{pmatrix} [[o.bx-o.ax]] \\ [[o.by-o.ay]] \\ [[o.bz-o.az]] \end{pmatrix}$
+
+      **2. Gerade:** $g: X = \begin{pmatrix} [[o.ax]] \\ [[o.ay]] \\ [[o.az]] \end{pmatrix} + t \cdot \begin{pmatrix} [[o.bx-o.ax]] \\ [[o.by-o.ay]] \\ [[o.bz-o.az]] \end{pmatrix}$
+
+      **3. Winkel:** $z^2 = x^2 + y^2 - 2xy\cos(\alpha)$ ⇒ $\alpha = \arccos\left(\frac{x^2 + y^2 - z^2}{2 \cdot x \cdot y}\right)$
+
+      **Mit GeoGebra:** `A = ([[o.ax]], [[o.ay]], [[o.az]])`, `B = ([[o.bx]], [[o.by]], [[o.bz]])`, `Gerade(A, B)` im 3D-Grafikfenster.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $A - B$ als Richtungsvektor oder $B - A$ als Aufpunkt verwenden.
+      - Im Kosinussatz die gegenüberliegende Seite falsch wählen.

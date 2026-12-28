@@ -1,0 +1,26 @@
+id: srdp-bhs-b-laermschutzwand-konfidenzintervall-sigma-bekannt
+subtasks:
+  a:
+    hints:
+      - |-
+        $\sigma$ bekannt ⇒ Normalverteilung: $\bar x \pm z \cdot \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        $\Phi(z) = 0{,}5 + \frac{[[o.g]]}{200} = [[num(0.5+o.g/200,3)]]$ ⇒ $z \approx [[num((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829))),4)]]$.
+      - |-
+        Liegt $4\,000$ im Intervall, ist die Angabe mit der Stichprobe verträglich.
+    solution: |-
+      **1. Quantil:** $z \approx [[num((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829))),4)]]$
+
+      **2. Halbe Breite:** $[[num((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829))),4)]] \cdot \frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)),3)]]$ mm
+
+      **3. Intervall:** $\lbrack [[o.xb]] - [[num(((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)),3)]];\, [[o.xb]] + [[num(((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)),3)]] \rbrack \approx \lbrack [[num(val(o.xb)-((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)),2)]];\, [[num(val(o.xb)+((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)),2)]] \rbrack$
+
+      **4. Beurteilung:** [[4000 >= val(o.xb)-((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)) && 4000 <= val(o.xb)+((o.g == 90 ? 1.644854 : (o.g == 95 ? 1.959964 : (o.g == 98 ? 2.326348 : 2.575829)))*val(o.sg)/sqrt(o.n)) ? '$4\,000$ liegt im Intervall ⇒ verträglich.' : '$4\,000$ liegt nicht im Intervall ⇒ nicht verträglich.']]
+
+      **Mit GeoGebra:** `KonfidenzintervallMittelwert([[dot(val(o.xb))]], [[dot(val(o.sg))]], [[o.n]], [[dot(o.g/100)]])` oder Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Mittelwerts“.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $n$ statt durch $\sqrt{n}$ teilen.
+      - Die $t$-Verteilung verwenden, obwohl $\sigma$ bekannt ist.
