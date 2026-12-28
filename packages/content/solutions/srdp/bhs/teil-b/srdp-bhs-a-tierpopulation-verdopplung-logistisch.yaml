@@ -1,0 +1,26 @@
+id: srdp-bhs-a-tierpopulation-verdopplung-logistisch
+subtasks:
+  a:
+    hints:
+      - |-
+        $N(0) = \frac{[[o.Gm]]}{1 + [[o.c]]} = [[num(o.Gm/(1+o.c),2)]]$.
+      - |-
+        $N(t) = 2 \cdot N(0)$ ⇒ $1 + [[o.c]] e^{-[[o.k]] t} = \frac{1 + [[o.c]]}{2}$.
+      - |-
+        $e^{-[[o.k]] t} = \frac{[[o.c]] - 1}{2 \cdot [[o.c]]}$, dann logarithmieren.
+    solution: |-
+      **1. Startwert:** $N(0) = \frac{[[o.Gm]]}{[[1 + o.c]]} = [[num(o.Gm/(1+o.c),2)]]$
+
+      **2. Gleichung:** $\frac{[[o.Gm]]}{1 + [[o.c]] e^{-[[o.k]] t}} = [[num(2*o.Gm/(1+o.c),2)]]$ ⇒ $1 + [[o.c]] e^{-[[o.k]] t} = [[num((1+o.c)/2,2)]]$
+
+      **3. Umformen:** $e^{-[[o.k]] t} = \frac{[[o.c - 1]]}{[[2*o.c]]} \approx [[num((o.c-1)/(2*o.c),4)]]$
+
+      **4. Lösen:** $t_v = -\frac{1}{[[o.k]]} \ln([[num((o.c-1)/(2*o.c),4)]]) \approx [[num(-ln((o.c-1)/(2*o.c))/val(o.k),2)]]$ Wochen
+
+      **Mit GeoGebra:** `N(t) = [[o.Gm]] / (1 + [[o.c]] exp(-[[dot(val(o.k))]] t))`, `Löse(N(t) = 2 N(0), t)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $N(t) = 2$ statt $N(t) = 2 \cdot N(0)$ lösen.
+      - $N(t) = \frac{[[o.Gm]]}{2}$ (halbe Sättigung) mit der Verdopplung verwechseln.

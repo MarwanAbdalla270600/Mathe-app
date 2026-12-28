@@ -1,0 +1,22 @@
+id: srdp-bhs-a-videoplattform-aufrufe-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine exponentielle Regression $N_1(t) = a \cdot b^t$ durchführen.
+      - |-
+        $b$ ist der Wachstumsfaktor pro Minute.
+      - |-
+        $N_1(40)$ berechnen (Extrapolation über die Messdaten hinaus).
+    solution: |-
+      **1. Regression:** $N_1(t) \approx [[num(exp(((0.6666666666666666*ln(val(o.y0)) + 0.4666666666666667*ln(val(o.y1)) + 0.26666666666666666*ln(val(o.y2)) + 0.06666666666666667*ln(val(o.y3)) - 0.13333333333333333*ln(val(o.y4)) - 0.3333333333333333*ln(val(o.y5))))),2)]] \cdot [[num(exp(((0 - 0.02857142857142857*ln(val(o.y0)) - 0.017142857142857144*ln(val(o.y1)) - 0.005714285714285714*ln(val(o.y2)) + 0.005714285714285714*ln(val(o.y3)) + 0.017142857142857144*ln(val(o.y4)) + 0.02857142857142857*ln(val(o.y5))))),4)]]^t$ (Technologie passt $\ln N_1$ linear an)
+
+      **2. Prognose:** $N_1(40) \approx [[num(exp(((0.6666666666666666*ln(val(o.y0)) + 0.4666666666666667*ln(val(o.y1)) + 0.26666666666666666*ln(val(o.y2)) + 0.06666666666666667*ln(val(o.y3)) - 0.13333333333333333*ln(val(o.y4)) - 0.3333333333333333*ln(val(o.y5))))),2)]] \cdot [[num(exp(((0 - 0.02857142857142857*ln(val(o.y0)) - 0.017142857142857144*ln(val(o.y1)) - 0.005714285714285714*ln(val(o.y2)) + 0.005714285714285714*ln(val(o.y3)) + 0.017142857142857144*ln(val(o.y4)) + 0.02857142857142857*ln(val(o.y5))))),4)]]^{40} \approx [[num(exp(((0.6666666666666666*ln(val(o.y0)) + 0.4666666666666667*ln(val(o.y1)) + 0.26666666666666666*ln(val(o.y2)) + 0.06666666666666667*ln(val(o.y3)) - 0.13333333333333333*ln(val(o.y4)) - 0.3333333333333333*ln(val(o.y5))))+40*((0 - 0.02857142857142857*ln(val(o.y0)) - 0.017142857142857144*ln(val(o.y1)) - 0.005714285714285714*ln(val(o.y2)) + 0.005714285714285714*ln(val(o.y3)) + 0.017142857142857144*ln(val(o.y4)) + 0.02857142857142857*ln(val(o.y5))))),0)]]$ Aufrufe
+
+      **Mit GeoGebra:** `N1 = TrendExp2({(5, [[dot(val(o.y0))]]), (10, [[dot(val(o.y1))]]), (15, [[dot(val(o.y2))]]), (20, [[dot(val(o.y3))]]), (25, [[dot(val(o.y4))]]), (30, [[dot(val(o.y5))]])})`, dann `N1(40)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare statt exponentieller Regression wählen.
+      - Mit stark gerundetem $b$ rechnen (der Exponent $40$ verstärkt Rundungsfehler).

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-vektorrennen-streckenlaenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Endpunkt von $\vec{v}_1$: $(0 \mid 4) + \vec{v}_1$.
+      - |-
+        $\vec{v}_2$ = $P$ minus diesen Endpunkt.
+      - |-
+        Streckenlänge = $|\vec{v}_1| + |\vec{v}_2| + |\vec{v}_3|$ mit $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$.
+    solution: |-
+      **1. Zwischenpunkt:** $(0 \mid 4) + \vec{v}_1 = ([[((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2)))]] \mid [[4+((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0)))]])$
+
+      **2. Vektor $\vec{v}_2$:** $[[o.P]] - ([[((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2)))]] \mid [[4+((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0)))]]) = \begin{pmatrix} [[((o.P == '(3 \mid 2)' ? 3 : (o.P == '(3 \mid 3)' ? 3 : (o.P == '(4 \mid 3)' ? 4 : 5))))-((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2)))]] \\ [[((o.P == '(3 \mid 2)' ? 2 : (o.P == '(3 \mid 3)' ? 3 : (o.P == '(4 \mid 3)' ? 3 : 4))))-4-((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0)))]] \end{pmatrix}$
+
+      **3. Längen:** $|\vec{v}_1| \approx [[num(sqrt(((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2)))^2+((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0)))^2),3)]]$, $|\vec{v}_2| \approx [[num(sqrt((((o.P == '(3 \mid 2)' ? 3 : (o.P == '(3 \mid 3)' ? 3 : (o.P == '(4 \mid 3)' ? 4 : 5))))-((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2))))^2+(((o.P == '(3 \mid 2)' ? 2 : (o.P == '(3 \mid 3)' ? 3 : (o.P == '(4 \mid 3)' ? 3 : 4))))-4-((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0))))^2),3)]]$, $|\vec{v}_3| \approx [[num(sqrt(((o.v3 == '\begin{pmatrix} 3 \\ -2 \end{pmatrix}' ? 3 : (o.v3 == '\begin{pmatrix} 4 \\ 1 \end{pmatrix}' ? 4 : (o.v3 == '\begin{pmatrix} 5 \\ -1 \end{pmatrix}' ? 5 : 6))))^2+((o.v3 == '\begin{pmatrix} 3 \\ -2 \end{pmatrix}' ? -2 : (o.v3 == '\begin{pmatrix} 4 \\ 1 \end{pmatrix}' ? 1 : (o.v3 == '\begin{pmatrix} 5 \\ -1 \end{pmatrix}' ? -1 : 0))))^2),3)]]$
+
+      **4. Summe:** $s \approx [[num(sqrt(((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2)))^2+((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0)))^2)+sqrt((((o.P == '(3 \mid 2)' ? 3 : (o.P == '(3 \mid 3)' ? 3 : (o.P == '(4 \mid 3)' ? 4 : 5))))-((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 1 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 2))))^2+(((o.P == '(3 \mid 2)' ? 2 : (o.P == '(3 \mid 3)' ? 3 : (o.P == '(4 \mid 3)' ? 3 : 4))))-4-((o.v1 == '\begin{pmatrix} 1 \\ 0 \end{pmatrix}' ? 0 : (o.v1 == '\begin{pmatrix} 1 \\ 1 \end{pmatrix}' ? 1 : 0))))^2)+sqrt(((o.v3 == '\begin{pmatrix} 3 \\ -2 \end{pmatrix}' ? 3 : (o.v3 == '\begin{pmatrix} 4 \\ 1 \end{pmatrix}' ? 4 : (o.v3 == '\begin{pmatrix} 5 \\ -1 \end{pmatrix}' ? 5 : 6))))^2+((o.v3 == '\begin{pmatrix} 3 \\ -2 \end{pmatrix}' ? -2 : (o.v3 == '\begin{pmatrix} 4 \\ 1 \end{pmatrix}' ? 1 : (o.v3 == '\begin{pmatrix} 5 \\ -1 \end{pmatrix}' ? -1 : 0))))^2),2)]]$ cm
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\vec{v}_2 = P - (0 \mid 4)$ (den Weg über $\vec{v}_1$ vergessen).
+      - Die Vektoren erst addieren und dann den Betrag nehmen (das ist der direkte Abstand, nicht die Weglänge).
