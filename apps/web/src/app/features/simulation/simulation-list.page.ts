@@ -40,16 +40,17 @@ import { CustomExam, type CustomExamRequest } from './custom-exam';
 
     <div class="mt-6 grid gap-4 md:grid-cols-3">
       @for (b of fixed(); track b.id) {
-        <mmp-card [heading]="b.title" [level]="2">
+        <!-- Spalte als Flexbox: Starten-Buttons stehen in allen Karten auf derselben Höhe -->
+        <mmp-card class="flex! flex-col" [heading]="b.title" [level]="2">
           <p class="text-sm text-fg-muted">{{ b.description }}</p>
-          <ul class="mt-2 text-sm">
+          <ul class="mt-2 mb-4 text-sm">
             @for (p of b.parts; track p.id) {
               <li>{{ p.label }}: {{ 'simList.tasks' | t: { count: p.count } }}</li>
             }
           </ul>
           <button
             mmpButton
-            class="mt-4"
+            class="mt-auto self-start"
             (click)="confirm.set({ blueprint: b, minutes: b.durationMinutes })"
           >
             {{ 'simList.start' | t }}
