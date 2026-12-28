@@ -1,0 +1,22 @@
+id: srdp-bhs-b-allergien-kindergarten-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        Alle $[[o.N]]$ Kinder verteilen sich auf die sieben Bereiche des Venn-Diagramms.
+      - |-
+        Fehlender Bereich = Gesamtzahl minus Summe der bekannten Bereiche.
+      - |-
+        $L \setminus (T \cup P)$: in $L$, aber weder in $T$ noch in $P$.
+    solution: |-
+      **1. Bekannte Bereiche:** $[[o.l]] + [[o.lt]] + [[o.t]] + [[o.a]] + [[o.tp]] + [[o.p]] = [[o.l+o.lt+o.t+o.a+o.tp+o.p]]$
+
+      **2. Fehlender Bereich:** $[[o.N]] - [[o.l+o.lt+o.t+o.a+o.tp+o.p]] = [[o.N-(o.l+o.lt+o.t+o.a+o.tp+o.p)]]$ Kinder in $(L \cap P) \setminus T$
+
+      **3. Deutung:** $L \setminus (T \cup P)$ = Kinder mit Lebensmittelallergie, aber ohne Tierhaar- und ohne Pollenallergie, also *nur* mit Lebensmittelallergie ($[[o.l]]$ Kinder).
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Bereich $L \cap T \cap P$ doppelt zählen.
+      - $L \setminus (T \cup P)$ als „Lebensmittel-, aber keine Tierhaarallergie“ deuten (Pollen vergessen).

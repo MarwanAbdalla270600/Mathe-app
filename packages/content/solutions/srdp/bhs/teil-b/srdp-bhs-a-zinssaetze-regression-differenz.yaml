@@ -1,0 +1,24 @@
+id: srdp-bhs-a-zinssaetze-regression-differenz
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare (Konsumkredit | Immobilienkredit) eingeben und eine lineare Regression $f(x) = k \cdot x + d$ durchführen.
+      - |-
+        Modellwert für 2005: $f(4{,}89)$.
+      - |-
+        Differenz: $|[[o.P]] - f(4{,}89)|$ in Prozentpunkten.
+    solution: |-
+      **1. Regression:** $f(x) \approx [[num(((0.3362824348121274*val(o.y0) + 0.36810727091422146*val(o.y1) + 0.03394649184223368*val(o.y2) - 0.3055184265801031*val(o.y3) - 0.4328177709884794*val(o.y4))),3)]] \cdot x [[((0 - 1.8163494791335157*val(o.y0) - 2.007171196401672*val(o.y1) - 0.0035431650860331403*val(o.y2) + 2.0318884857742985*val(o.y3) + 2.7951753548469225*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((0 - 1.8163494791335157*val(o.y0) - 2.007171196401672*val(o.y1) - 0.0035431650860331403*val(o.y2) + 2.0318884857742985*val(o.y3) + 2.7951753548469225*val(o.y4)))),3)]]$
+
+      **2. Modellwert:** $f(4{,}89) \approx [[num(4.89*((0.3362824348121274*val(o.y0) + 0.36810727091422146*val(o.y1) + 0.03394649184223368*val(o.y2) - 0.3055184265801031*val(o.y3) - 0.4328177709884794*val(o.y4)))+((0 - 1.8163494791335157*val(o.y0) - 2.007171196401672*val(o.y1) - 0.0035431650860331403*val(o.y2) + 2.0318884857742985*val(o.y3) + 2.7951753548469225*val(o.y4))),2)]]$ % p. a.
+
+      **3. Differenz:** $|[[o.P]] - [[num(4.89*((0.3362824348121274*val(o.y0) + 0.36810727091422146*val(o.y1) + 0.03394649184223368*val(o.y2) - 0.3055184265801031*val(o.y3) - 0.4328177709884794*val(o.y4)))+((0 - 1.8163494791335157*val(o.y0) - 2.007171196401672*val(o.y1) - 0.0035431650860331403*val(o.y2) + 2.0318884857742985*val(o.y3) + 2.7951753548469225*val(o.y4))),2)]]| \approx [[num(abs(val(o.P)-4.89*((0.3362824348121274*val(o.y0) + 0.36810727091422146*val(o.y1) + 0.03394649184223368*val(o.y2) - 0.3055184265801031*val(o.y3) - 0.4328177709884794*val(o.y4)))-((0 - 1.8163494791335157*val(o.y0) - 2.007171196401672*val(o.y1) - 0.0035431650860331403*val(o.y2) + 2.0318884857742985*val(o.y3) + 2.7951753548469225*val(o.y4)))),2)]]$ Prozentpunkte
+
+      **Mit GeoGebra:** `f = TrendPoly({(6.63, [[dot(val(o.y0))]]), (6.69, [[dot(val(o.y1))]]), (6.06, [[dot(val(o.y2))]]), (5.42, [[dot(val(o.y3))]]), (5.18, [[dot(val(o.y4))]])}, 1)`, dann `abs([[dot(val(o.P))]] - f(4.89))`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $x$ und $y$ vertauschen (Regression von $x$ auf $y$).
+      - Die Differenz in Prozent statt in Prozentpunkten angeben.

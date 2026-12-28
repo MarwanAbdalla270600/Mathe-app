@@ -1,0 +1,26 @@
+id: srdp-bhs-b-abfindung-zinssatz-quartalsraten
+subtasks:
+  a:
+    hints:
+      - |-
+        Andreas: Barwert aller Zahlungen zum Übernahmezeitpunkt = $[[o.P]]$; Gleichung in $q = 1 + i$ mit Technologie lösen.
+      - |-
+        Christian: äquivalenter Quartalszinsfaktor $q_4 = 1{,}02^{\frac{1}{4}}$; die erste Rate ist am Ende des 4. Quartals fällig.
+      - |-
+        Barwert von $n$ Raten: $[[o.Rq]] \cdot \frac{1 - q_4^{-n}}{q_4 - 1} \cdot q_4^{-3} \leq [[o.P]]$ ⇒ größtes ganzes $n$.
+    solution: |-
+      **1. Andreas:** $[[o.P]] = \frac{[[o.z1]]}{q^3} + \frac{[[o.z2]]}{q^6} + \frac{[[o.z3]]}{q^9}$ numerisch lösen ⇒ $i = q - 1$ (in Prozent, gerundet).
+
+      **2. Quartalszinsfaktor:** $q_4 = 1{,}02^{\frac{1}{4}} \approx [[num((1.02^0.25),6)]]$
+
+      **3. Ungleichung:** $q_4^{-n} \geq 1 - \frac{[[o.P]] \cdot (q_4 - 1) \cdot q_4^3}{[[o.Rq]]} \approx [[num(1-val(o.P)*((1.02^0.25)-1)*(1.02^0.25)^3/val(o.Rq),4)]]$ ⇒ $n \leq [[num((-ln(1-val(o.P)*((1.02^0.25)-1)*(1.02^0.25)^3/val(o.Rq))/ln((1.02^0.25))),2)]]$
+
+      **4. Volle Raten:** $n = [[floor((-ln(1-val(o.P)*((1.02^0.25)-1)*(1.02^0.25)^3/val(o.Rq))/ln((1.02^0.25))))]]$; der Rest wird mit der Restzahlung ausgeglichen.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.P))]] = [[dot(val(o.z1))]]/q^3 + [[dot(val(o.z2))]]/q^6 + [[dot(val(o.z3))]]/q^9, q = 1.03)` und `Löse([[dot(val(o.Rq))]] (1 - 1.02^(-n/4)) / (1.02^(1/4) - 1) * 1.02^(-3/4) = [[dot(val(o.P))]], n)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Jahreszinssatz $2\,\%$ einfach durch $4$ teilen (nicht äquivalent).
+      - Die erste Rate schon am Ende des 1. Quartals ansetzen (Faktor $q_4^{-3}$ vergessen).

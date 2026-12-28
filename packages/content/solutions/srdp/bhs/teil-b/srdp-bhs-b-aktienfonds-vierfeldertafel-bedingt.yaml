@@ -1,0 +1,20 @@
+id: srdp-bhs-b-aktienfonds-vierfeldertafel-bedingt
+subtasks:
+  a:
+    hints:
+      - |-
+        Bedingung $E$: nur die Spalte $E$ betrachten.
+      - |-
+        $P(G \mid E) = \frac{P(G \cap E)}{P(E)}$.
+      - |-
+        $P(G \cap E) = p_1$, $P(E) = p_1 + p_3$.
+    solution: |-
+      **1. Formel:** $P(G \mid E) = \frac{p_1}{p_1 + p_3}$
+
+      **2. Einsetzen:** $\frac{[[o.p1]]}{[[o.p1]] + [[o.p3]]} = \frac{[[o.p1]]}{[[num(val(o.p1)+val(o.p3),2)]]} \approx [[num(val(o.p1)/(val(o.p1)+val(o.p3)),4)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch die Zeilensumme $p_1 + p_2$ dividieren (das wäre $P(E \mid G)$).
+      - $P(G \cap E) = p_1$ direkt als bedingte Wahrscheinlichkeit angeben.

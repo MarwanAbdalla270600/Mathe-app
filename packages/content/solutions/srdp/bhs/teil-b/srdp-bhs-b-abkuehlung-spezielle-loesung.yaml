@@ -1,0 +1,26 @@
+id: srdp-bhs-b-abkuehlung-spezielle-loesung
+subtasks:
+  a:
+    hints:
+      - |-
+        Abkühlung ⇒ $\frac{dT}{dt} < 0$ bei $T - T_U > 0$ ⇒ $k = -[[o.k]]$.
+      - |-
+        Trennen der Variablen: $\int \frac{dT}{T - T_U} = \int k\,dt$ ⇒ $T(t) = T_U + C \cdot e^{kt}$.
+      - |-
+        Anfangsbedingung $T(0) = [[o.T0]]$ ⇒ $C = [[o.T0]] - [[o.Tu]]$.
+    solution: |-
+      **1. Vorzeichen:** $k = -[[o.k]]$ (Temperatur sinkt)
+
+      **2. Allgemeine Lösung:** $\ln|T - T_U| = kt + c_1$ ⇒ $T(t) = [[o.Tu]] + C \cdot e^{-[[o.k]] t}$
+
+      **3. Anfangsbedingung:** $[[o.T0]] = [[o.Tu]] + C$ ⇒ $C = [[o.T0 - o.Tu]]$
+
+      **4. Spezielle Lösung:** $T(t) = [[o.Tu]] + [[o.T0 - o.Tu]] \cdot e^{-[[o.k]] t}$
+
+      **Mit GeoGebra:** `LöseODE(-[[dot(val(o.k))]] (y - [[o.Tu]]), (0, [[o.T0]]))`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Positives $k$ verwenden (Temperatur würde steigen).
+      - $C = [[o.T0]]$ statt $C = T(0) - T_U$ setzen.
