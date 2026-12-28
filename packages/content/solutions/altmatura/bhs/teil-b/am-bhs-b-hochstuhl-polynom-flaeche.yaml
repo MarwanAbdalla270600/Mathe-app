@@ -1,0 +1,46 @@
+id: am-bhs-b-hochstuhl-polynom-flaeche
+subtasks:
+  b1:
+    hints:
+      - |-
+        $f(0) = c = [[o.q]]$.
+      - |-
+        Waagrechte Tangente: $f'([[o.p]]) = 4a \cdot [[o.p]]^3 + 2b \cdot [[o.p]] = 0 \Rightarrow b = -2a \cdot [[o.p]]^2$.
+      - |-
+        In $f([[o.p]]) = [[o.y]]$ einsetzen und nach $a$ lösen.
+    solution: |-
+      **1. Konstante:** $c = [[o.q]]$
+
+      **2. Tangente:** $b = -2a \cdot [[o.p * o.p]]$
+
+      **3. Punkt $P$:** $a \cdot [[o.p]]^4 - 2a \cdot [[o.p]]^4 + [[o.q]] = [[o.y]] \Rightarrow a = \frac{[[o.q - o.y]]}{[[o.p]]^4} \approx [[num((o.q - o.y) / o.p ^ 4, 7)]]$
+
+      **4. Damit:** $b = -2a \cdot [[o.p * o.p]] \approx [[num(-2 * (o.q - o.y) / o.p ^ 2, 4)]]$
+
+      **Mit GeoGebra:** CAS: `Löse({a*[[o.p]]^4 + b*[[o.p]]^2 + [[o.q]] = [[o.y]], 4a*[[o.p]]^3 + 2b*[[o.p]] = 0}, {a, b})`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $f([[o.p]]) = 0$ statt $f'([[o.p]]) = 0$ für die waagrechte Tangente.
+      - Das Vorzeichen von $b$ vertauschen.
+  b2:
+    hints:
+      - |-
+        Obere und untere Begrenzung liegen symmetrisch zur $x$-Achse.
+      - |-
+        $A = 2 \int_{-[[o.p]]}^{[[o.p]]} f(x)\,dx = 4 \int_0^{[[o.p]]} f(x)\,dx$.
+      - |-
+        Stammfunktion: $\frac{a}{5} x^5 + \frac{b}{3} x^3 + [[o.q]] x$.
+    solution: |-
+      **1. Ansatz:** $A = 4 \int_0^{[[o.p]]} (a x^4 + b x^2 + [[o.q]])\,dx$
+
+      **2. Integrieren:** $A = 4 \left(\frac{a}{5} [[o.p]]^5 + \frac{b}{3} [[o.p]]^3 + [[o.q]] \cdot [[o.p]]\right) \approx [[num(4 * ((o.q - o.y) / o.p ^ 4 * o.p ^ 5 / 5 - 2 * (o.q - o.y) / o.p ^ 2 * o.p ^ 3 / 3 + o.q * o.p), 1)]]$ cm²
+
+      **Mit GeoGebra:** `2 Integral(f, -[[o.p]], [[o.p]])`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Nur die obere Hälfte berechnen.
+      - Nur von 0 bis $[[o.p]]$ integrieren und den Faktor 4 vergessen.

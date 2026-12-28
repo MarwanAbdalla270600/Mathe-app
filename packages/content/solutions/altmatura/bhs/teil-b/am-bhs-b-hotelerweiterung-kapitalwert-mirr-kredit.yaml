@@ -1,0 +1,80 @@
+id: am-bhs-b-hotelerweiterung-kapitalwert-mirr-kredit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Einnahmen = Zimmer · Nächtigungen · Preis.
+      - |-
+        $[[o.z]] \cdot [[o.nn]] \cdot [[o.pr]]$ €.
+      - |-
+        Ausgaben: $[[o.p1 + o.p2 + o.p3]] \%$ der Einnahmen.
+    solution: |-
+      **1. Einnahmen:** $[[o.z]] \cdot [[o.nn]] \cdot [[o.pr]] = [[num(o.z * o.nn * o.pr, 2)]]$ €
+
+      **2. Ausgaben:** $([[o.p1]] + [[o.p2]] + [[o.p3]]) \% = [[o.p1 + o.p2 + o.p3]] \%$ davon $= [[num(o.z * o.nn * o.pr * (o.p1 + o.p2 + o.p3) / 100, 2)]]$ €
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur pro Zimmer rechnen.
+      - Den Gewinn statt der Ausgaben angeben.
+  b1:
+    hints:
+      - |-
+        Bei 0 % wird nicht abgezinst: $C_0 = -I + 20 R$.
+      - |-
+        $I =$ [[o.It]], $C_0 =$ [[o.C0t]].
+      - |-
+        $R = \frac{C_0 + I}{20}$.
+    solution: |-
+      **1. Ansatz:** $C_0 = -I + 20 \cdot R$
+
+      **2. Umformen:** $R = \frac{C_0 + I}{20}$ mit $C_0 =$ [[o.C0t]] und $I =$ [[o.It]]
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Investitionssumme nicht addieren.
+      - Durch 20 nicht dividieren.
+  c1:
+    hints:
+      - |-
+        Alle Rückflüsse werden zu [[o.iw]] % bis zum Ende von Jahr 20 aufgezinst.
+      - |-
+        Endwert: $E = R \cdot \frac{q^{20} - 1}{q - 1}$, $q = 1 + [[num(val(o.iw) / 100, 3)]]$.
+      - |-
+        $i_{mod} = \sqrt[20]{\frac{E}{I}} - 1$; mit [[o.iw]] % vergleichen.
+    solution: |-
+      **1. Endwert:** $E = R \cdot \frac{[[num(1 + val(o.iw) / 100, 3)]]^{20} - 1}{[[num(val(o.iw) / 100, 3)]]}$ mit $R =$ [[o.Rct]]
+
+      **2. MIRR:** $i_{mod} = \sqrt[20]{\frac{E}{I}} - 1 \approx [[o.im]] \%$ mit $I =$ [[o.It]]
+
+      **3. Beurteilung:** $i_{mod}$ im Vergleich zu [[o.iw]] % – [[o.verd]]
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die 20. Wurzel vergessen.
+      - Mit dem Barwert statt dem Endwert rechnen.
+  d1:
+    hints:
+      - |-
+        Semesterraten: $n = 2 \cdot [[o.ny]] = [[2 * o.ny]]$ Raten.
+      - |-
+        Barwertgleichung: Kredit $= R \cdot \frac{q_2^{[[2 * o.ny]]} - 1}{q_2 - 1} \cdot \frac{1}{q_2^{[[2 * o.ny]]}}$.
+      - |-
+        $q_2$ mit Technologie bestimmen; effektiver Jahreszinssatz $i = q_2^2 - 1$.
+    solution: |-
+      **1. Gleichung:** Kredit [[o.Kt]] $= R \cdot \frac{q_2^{[[2 * o.ny]]} - 1}{q_2 - 1} \cdot \frac{1}{q_2^{[[2 * o.ny]]}}$ mit $R =$ [[o.SRt]]
+
+      **2. Lösen:** $q_2$ numerisch bestimmen.
+
+      **3. Jahreszinssatz:** $i = q_2^2 - 1 \approx [[o.ie]] \%$
+
+      **Mit GeoGebra:** `NLöse(K = R (q^[[2 * o.ny]] - 1)/(q - 1) / q^[[2 * o.ny]], q = 1.02)` mit den Zahlenwerten, dann `q^2 - 1`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Semesterzinssatz verdoppeln statt $q_2^2 - 1$.
+      - $[[o.ny]]$ statt $[[2 * o.ny]]$ Raten ansetzen.

@@ -1,0 +1,60 @@
+id: am-bhs-b-heizung-raumtemperatur-dgl-homogen-parameter-grenzwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ausmultiplizieren: $\frac{dT}{dt} = a b - a T$.
+      - |-
+        Der Summand ohne $T$ ($a b$) ist das Störglied.
+      - |-
+        Homogene Gleichung: Störglied weglassen.
+    solution: |-
+      **1. Umformen:** $\frac{dT}{dt} = -a T + a b$
+
+      **2. Homogene Gleichung:** $\frac{dT}{dt} = -a \cdot T$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Term mit $T$ weglassen statt des Störglieds.
+      - Das Vorzeichen von $a T$ ändern.
+  a2:
+    hints:
+      - |-
+        Die homogene Lösung ist $T_h(t) = C e^{-a t}$.
+      - |-
+        Vergleich: $-a t = -\frac{t}{[[o.k]]}$.
+      - |-
+        Für $t \to \infty$ gilt $\frac{dT}{dt} \to 0$, also $T \to b$.
+    solution: |-
+      **1. Exponentenvergleich:** $a = \frac{1}{[[o.k]]}$
+
+      **2. Bedeutung von $b$:** Im Gleichgewicht ist $\frac{dT}{dt} = 0 \Rightarrow T = b$ – die Temperatur, der sich der Raum langfristig nähert.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $a = [[o.k]]$ statt $\frac{1}{[[o.k]]}$.
+      - $b$ als Anfangstemperatur deuten.
+  a3:
+    hints:
+      - |-
+        Allgemeine Lösung: $T(t) = b + C e^{-t/[[o.k]]}$.
+      - |-
+        Grenzwert: $b = [[o.b]]$.
+      - |-
+        $T(0) = [[o.b]] + C = [[o.T0]] \Rightarrow C = [[o.T0 - o.b]]$.
+    solution: |-
+      **1. Ansatz:** $T(t) = [[o.b]] + C e^{-t/[[o.k]]}$
+
+      **2. Anfangswert:** $C = [[o.T0]] - [[o.b]] = [[o.T0 - o.b]]$
+
+      **3. Lösung:** $T(t) = [[o.b]] - [[o.b - o.T0]] \cdot e^{-t/[[o.k]]}$
+
+      **Mit GeoGebra:** `LöseDgl(y' = 1/[[o.k]] ([[o.b]] - y), (0, [[o.T0]]))`
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $C = [[o.T0]]$ setzen.
+      - Das Vorzeichen von $C$ vertauschen.

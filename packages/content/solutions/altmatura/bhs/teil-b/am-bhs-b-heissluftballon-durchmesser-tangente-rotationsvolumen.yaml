@@ -1,0 +1,68 @@
+id: am-bhs-b-heissluftballon-durchmesser-tangente-rotationsvolumen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Der größte Radius ist das Maximum von $f_2$; die Wurzel ist maximal, wenn der Radikand maximal ist.
+      - |-
+        $-x^2 + [[o.b]] x - [[o.c]]$ hat den Scheitel bei $x = \frac{[[o.b]]}{2}$.
+      - |-
+        Durchmesser $= 2 \cdot f_2(x_{max})$.
+    solution: |-
+      **1. Maximumstelle:** $x = \frac{[[o.b]]}{2} = [[num(val(o.b) / 2, 2)]]$
+
+      **2. Radius:** $f_2([[num(val(o.b) / 2, 2)]]) = [[o.k]] \cdot \sqrt{[[num(val(o.b) ^ 2 / 4 - val(o.c), 4)]]} \approx [[num(val(o.k) * sqrt(val(o.b) ^ 2 / 4 - val(o.c)), 2)]]$ m
+
+      **3. Durchmesser:** $D \approx [[num(2 * val(o.k) * sqrt(val(o.b) ^ 2 / 4 - val(o.c)), 2)]]$ m
+
+      **Mit GeoGebra:** `f2(x) = [[dot(val(o.k))]] sqrt(-x^2 + [[dot(val(o.b))]] x - [[dot(val(o.c))]])`, `Extremum(f2, [[dot(val(o.xP))]], [[dot(val(o.x2))]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Radius statt des Durchmessers angeben.
+      - Das Maximum von $f_2$ an einer Randstelle suchen.
+  b2:
+    hints:
+      - |-
+        Tangente: $f_1(x) = f_2'([[o.xP]]) \cdot (x - [[o.xP]]) + f_2([[o.xP]])$.
+      - |-
+        Kettenregel: $f_2'(x) = [[o.k]] \cdot \frac{-2x + [[o.b]]}{2\sqrt{-x^2 + [[o.b]] x - [[o.c]]}}$.
+      - |-
+        Werte bei $x = [[o.xP]]$ einsetzen.
+    solution: |-
+      **1. Punkt:** $f_2([[o.xP]]) \approx [[num((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))), 3)]]$
+
+      **2. Steigung:** $f_2'([[o.xP]]) \approx [[num((val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))), 4)]]$
+
+      **3. Tangente:** $f_1(x) \approx [[num((val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))), 4)]] \cdot (x - [[o.xP]]) + [[num((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))), 3)]] \approx [[num((val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))), 4)]] x + [[num(((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))) - (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP)), 3)]]$
+
+      **Mit GeoGebra:** `Tangente([[dot(val(o.xP))]], f2)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die innere Ableitung des Radikanden vergessen.
+      - Die Tangente durch den Ursprung legen.
+  b3:
+    hints:
+      - |-
+        Zwei Rotationskörper: Kegelstumpf ($f_1$) und Ballonkörper ($f_2$).
+      - |-
+        $V = \pi \int_0^{[[o.xP]]} f_1(x)^2\,dx + \pi \int_{[[o.xP]]}^{[[o.x2]]} f_2(x)^2\,dx$.
+      - |-
+        $f_2(x)^2 = [[num(val(o.k) ^ 2, 4)]] \cdot (-x^2 + [[o.b]] x - [[o.c]])$ – ohne Wurzel leicht integrierbar.
+    solution: |-
+      **1. Unterer Teil:** $V_1 = \pi \int_0^{[[o.xP]]} f_1(x)^2\,dx \approx [[num((pi * (((val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP) + ((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))) - (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP))) ^ 3 - ((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))) - (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP)) ^ 3) / (3 * (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))))), 1)]]$ m³
+
+      **2. Oberer Teil:** $V_2 = \pi \cdot [[num(val(o.k) ^ 2, 4)]] \int_{[[o.xP]]}^{[[o.x2]]} (-x^2 + [[o.b]] x - [[o.c]])\,dx \approx [[num((pi * val(o.k) ^ 2 * ((-val(o.x2) ^ 3 / 3 + val(o.b) * val(o.x2) ^ 2 / 2 - val(o.c) * val(o.x2)) - (-val(o.xP) ^ 3 / 3 + val(o.b) * val(o.xP) ^ 2 / 2 - val(o.c) * val(o.xP)))), 1)]]$ m³
+
+      **3. Gesamt:** $V \approx [[num((pi * (((val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP) + ((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))) - (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP))) ^ 3 - ((val(o.k) * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c)))) - (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))) * val(o.xP)) ^ 3) / (3 * (val(o.k) * (val(o.b) - 2 * val(o.xP)) / (2 * sqrt((-val(o.xP) ^ 2 + val(o.b) * val(o.xP) - val(o.c))))))) + (pi * val(o.k) ^ 2 * ((-val(o.x2) ^ 3 / 3 + val(o.b) * val(o.x2) ^ 2 / 2 - val(o.c) * val(o.x2)) - (-val(o.xP) ^ 3 / 3 + val(o.b) * val(o.xP) ^ 2 / 2 - val(o.c) * val(o.xP)))), 1)]]$ m³
+
+      **Mit GeoGebra:** `pi Integral(f1^2, 0, [[dot(val(o.xP))]]) + pi Integral(f2^2, [[dot(val(o.xP))]], [[dot(val(o.x2))]])`
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Nur den Ballonkörper $f_2$ berücksichtigen.
+      - $f$ statt $f^2$ integrieren.
