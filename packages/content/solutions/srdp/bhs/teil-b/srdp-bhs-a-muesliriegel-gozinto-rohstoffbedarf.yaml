@@ -1,0 +1,26 @@
+id: srdp-bhs-a-muesliriegel-gozinto-rohstoffbedarf
+subtasks:
+  a:
+    hints:
+      - |-
+        Stückzahlvektor der Packung: $([[o.z1]], [[o.z2]], [[o.z3]])$.
+      - |-
+        Bedarf eines Rohstoffs = Zeile der Tabelle · Stückzahlvektor.
+      - |-
+        Für alle vier Rohstoffe auf einmal: Bedarfsmatrix · Stückzahlvektor.
+    solution: |-
+      **1. Haferflocken:** $[[o.h1]] \cdot [[o.z1]] + [[o.h2]] \cdot [[o.z2]] + [[o.h3]] \cdot [[o.z3]] = [[o.h1*o.z1+o.h2*o.z2+o.h3*o.z3]]$ g
+
+      **2. Früchte:** $5 \cdot [[o.z1]] + 20 \cdot [[o.z2]] + 0 \cdot [[o.z3]] = [[5*o.z1+20*o.z2]]$ g
+
+      **3. Nüsse:** $5 \cdot [[o.z1]] + 10 \cdot [[o.z2]] + 10 \cdot [[o.z3]] = [[5*o.z1+10*o.z2+10*o.z3]]$ g
+
+      **4. Schokolade:** $5 \cdot [[o.z1]] + 0 \cdot [[o.z2]] + 20 \cdot [[o.z3]] = [[5*o.z1+20*o.z3]]$ g
+
+      **Mit GeoGebra:** `{{[[o.h1]], [[o.h2]], [[o.h3]]}, {5, 20, 0}, {5, 10, 10}, {5, 0, 20}} * {{[[o.z1]]}, {[[o.z2]]}, {[[o.z3]]}}`
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Spalte statt Zeile der Tabelle verwenden.
+      - Den Bedarf für einen einzelnen Riegel statt für die ganze Packung angeben.

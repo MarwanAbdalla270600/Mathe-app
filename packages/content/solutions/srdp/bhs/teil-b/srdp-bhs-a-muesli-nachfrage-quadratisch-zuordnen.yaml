@@ -1,0 +1,28 @@
+id: srdp-bhs-a-muesli-nachfrage-quadratisch-zuordnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Bedingungen: $p_N([[o.xS]]) = 0$ und $p_N([[o.x1]]) = [[o.p1]]$.
+      - |-
+        Das ergibt ein lineares Gleichungssystem für $a$ und $b$.
+      - |-
+        Danach $p_N(x) = [[o.P]]$ lösen (Lösung zwischen $0$ und $[[o.xS]]$) und $p_N([[o.x2]])$ berechnen.
+    solution: |-
+      **1. Gleichungssystem:**
+      - $[[o.xS^2]] a + [[o.xS]] b + [[o.p0]] = 0$
+      - $[[o.x1^2]] a + [[o.x1]] b + [[o.p0]] = [[o.p1]]$
+
+      **2. Lösen:** $a \approx [[num(((-o.p0*o.x1-(o.p1-o.p0)*o.xS)/(o.xS*o.x1*(o.xS-o.x1))),6)]]$, $b \approx [[num(((o.xS^2*(o.p1-o.p0)+o.x1^2*o.p0)/(o.xS*o.x1*(o.xS-o.x1))),4)]]$
+
+      **3. Nachfrage bei $[[o.P]]$ €:** $p_N(x) = [[o.P]]$ ⇒ $x \approx [[num(2*(o.p0-o.P)/(-(((o.xS^2*(o.p1-o.p0)+o.x1^2*o.p0)/(o.xS*o.x1*(o.xS-o.x1))))+sqrt((((o.xS^2*(o.p1-o.p0)+o.x1^2*o.p0)/(o.xS*o.x1*(o.xS-o.x1))))^2-4*(((-o.p0*o.x1-(o.p1-o.p0)*o.xS)/(o.xS*o.x1*(o.xS-o.x1))))*(o.p0-o.P))),1)]]$ Packungen (die Lösung im Bereich $0 \leq x \leq [[o.xS]]$)
+
+      **4. Preis bei $[[o.x2]]$ Packungen:** $p_N([[o.x2]]) \approx [[num((((-o.p0*o.x1-(o.p1-o.p0)*o.xS)/(o.xS*o.x1*(o.xS-o.x1))))*o.x2^2+(((o.xS^2*(o.p1-o.p0)+o.x1^2*o.p0)/(o.xS*o.x1*(o.xS-o.x1))))*o.x2+o.p0,1)]]$ €
+
+      **Mit GeoGebra:** `Löse({[[o.xS^2]] a + [[o.xS]] b + [[o.p0]] = 0, [[o.x1^2]] a + [[o.x1]] b + [[o.p0]] = [[o.p1]]}, {a, b})`, dann `p(x) = a x^2 + b x + [[o.p0]]`, `Löse(p(x) = [[o.P]], x)` und `p([[o.x2]])`.
+
+      **Ergebnis:** [[o.l1]] → [[o.r1]]; [[o.l2]] → [[o.r2]]; [[o.l3]] → [[o.r3]]; [[o.l4]] → [[o.r4]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $a$ verwechseln.
+      - Bei $p_N(x) = [[o.P]]$ die Lösung außerhalb von $[0; [[o.xS]]]$ nehmen.

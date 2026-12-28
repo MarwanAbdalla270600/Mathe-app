@@ -1,0 +1,26 @@
+id: srdp-bhs-a-motorboot-beschleunigung-mittlere-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Beschleunigung $a(t) = v_B'(t) = [[o.vm]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$.
+      - |-
+        Pro Sekunde wird $a$ mit $e^{-[[o.k]]}$ multipliziert ⇒ Abnahme um $1 - e^{-[[o.k]]}$.
+      - |-
+        Mittlere Geschwindigkeit $\bar v = \frac{1}{[[o.T]]} \int_0^{[[o.T]]} v_B(t)\,\mathrm{d}t$.
+    solution: |-
+      **1. Beschleunigung:** $v_B'(t) = [[num(o.vm*val(o.k),2)]] \cdot e^{-[[o.k]] t}$
+
+      **2. Prozentuelle Abnahme:** Faktor $e^{-[[o.k]]} \approx [[num(exp(-val(o.k)),4)]]$ ⇒ Abnahme um $1 - [[num(exp(-val(o.k)),4)]] \approx [[num((1-exp(-val(o.k)))*100,2)]]$ % pro Sekunde
+
+      **3. Integral:** $\int_0^{[[o.T]]} v_B(t)\,\mathrm{d}t = [[o.vm]] \cdot \left([[o.T]] - \frac{1 - e^{-[[o.k]] \cdot [[o.T]]}}{[[o.k]]}\right) \approx [[num(o.vm*(o.T-(1-exp(-val(o.k)*o.T))/val(o.k)),1)]]$ m
+
+      **4. Mittelwert:** $\bar v \approx \frac{[[num(o.vm*(o.T-(1-exp(-val(o.k)*o.T))/val(o.k)),1)]]}{[[o.T]]} \approx [[num(o.vm*(1-(1-exp(-val(o.k)*o.T))/(val(o.k)*o.T)),2)]]$ m/s
+
+      **Mit GeoGebra:** `v(t) = [[o.vm]] (1 - exp(-[[dot(val(o.k))]] t))`, `a(t) = v'(t)`, `1 - a(1)/a(0)` und `Integral(v, 0, [[o.T]]) / [[o.T]]`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.k]] = [[num(val(o.k)*100,0)]]$ % als Abnahme angeben (gilt nur näherungsweise).
+      - Den Mittelwert der Geschwindigkeiten $\frac{v_B(0) + v_B([[o.T]])}{2}$ statt des Integralmittels bilden.

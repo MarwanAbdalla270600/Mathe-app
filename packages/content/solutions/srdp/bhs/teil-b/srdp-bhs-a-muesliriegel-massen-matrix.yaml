@@ -1,0 +1,24 @@
+id: srdp-bhs-a-muesliriegel-massen-matrix
+subtasks:
+  a:
+    hints:
+      - |-
+        Die 6er-Probierpackung $E_1$ ist die erste Spalte von $\mathbf{P}$: je $2$ Riegel jeder Sorte.
+      - |-
+        Für alle Packungen: Spalten von $\mathbf{P}$ als Zeilen ⇒ $\mathbf{P}^\top \cdot \vec{x} = \vec{m}$.
+      - |-
+        Beidseitig von links mit $(\mathbf{P}^\top)^{-1}$ multiplizieren.
+    solution: |-
+      **1. Gleichung für $E_1$:** $2 x_1 + 2 x_2 + 2 x_3 = [[o.m1]]$
+
+      **2. Matrixgleichung:** $\mathbf{P}^\top \cdot \vec{x} = \vec{m}$ mit $\mathbf{P}^\top = \begin{pmatrix} 2 & 2 & 2 \\ 2 & 4 & 6 \\ 10 & 4 & 4 \end{pmatrix}$
+
+      **3. Lösung:** $\vec{x} = (\mathbf{P}^\top)^{-1} \cdot \vec{m}$; konkret ergibt sich $x_1 = [[num(-val(o.m1)/3+val(o.m3)/6,1)]]$ g, $x_2 = [[num(13*val(o.m1)/6-val(o.m2)/2-val(o.m3)/3,1)]]$ g, $x_3 = [[num(-4*val(o.m1)/3+val(o.m2)/2+val(o.m3)/6,1)]]$ g.
+
+      **Mit GeoGebra:** `P = {{2, 2, 10}, {2, 4, 4}, {2, 6, 4}}`, `m = {{[[o.m1]]}, {[[o.m2]]}, {[[o.m3]]}}`, `Inverse(Transponiere(P)) * m`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die erste Zeile von $\mathbf{P}$ (eine Sorte) statt der ersten Spalte (eine Packung) verwenden.
+      - $\mathbf{P}^{-1}$ statt $(\mathbf{P}^\top)^{-1}$ verwenden.

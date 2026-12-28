@@ -1,0 +1,22 @@
+id: srdp-bhs-a-muenzspiel-gewinnwahrscheinlichkeit-runde
+subtasks:
+  a:
+    hints:
+      - |-
+        Eine Runde ohne Gewinn: alle $[[o.n]]$ Personen werfen Zahl ⇒ $\left(\frac{1}{2}\right)^{[[o.n]]}$.
+      - |-
+        Gewinn in Runde $[[o.k]]$: zuerst $[[o.k - 1]]$ Runden ohne Gewinn.
+      - |-
+        In Runde $[[o.k]]$ werfen alle vor [[o.nm]] Zahl, dann [[o.nm]] Kopf.
+    solution: |-
+      **1. Vorige Runden:** $\left(\frac{1}{2}\right)^{[[o.n]] \cdot [[o.k - 1]]} = \left(\frac{1}{2}\right)^{[[o.n*(o.k-1)]]}$
+
+      **2. Runde $[[o.k]]$:** [[o.nm]] wirft als $[[(o.nm == 'Agnes' ? 1 : (o.nm == 'Bettina' ? 2 : (o.nm == 'Celina' ? 3 : 4)))]]$. Person ⇒ $[[(o.nm == 'Agnes' ? 1 : (o.nm == 'Bettina' ? 2 : (o.nm == 'Celina' ? 3 : 4))) - 1]]$-mal Zahl, dann Kopf: $\left(\frac{1}{2}\right)^{[[(o.nm == 'Agnes' ? 1 : (o.nm == 'Bettina' ? 2 : (o.nm == 'Celina' ? 3 : 4)))]]}$
+
+      **3. Gesamt (Multiplikationsregel):** $P = \left(\frac{1}{2}\right)^{[[o.n*(o.k-1)]] + [[(o.nm == 'Agnes' ? 1 : (o.nm == 'Bettina' ? 2 : (o.nm == 'Celina' ? 3 : 4)))]]} = \frac{1}{2^{[[o.n*(o.k-1)+(o.nm == 'Agnes' ? 1 : (o.nm == 'Bettina' ? 2 : (o.nm == 'Celina' ? 3 : 4)))]]}} = \frac{1}{[[2^(o.n*(o.k-1)+(o.nm == 'Agnes' ? 1 : (o.nm == 'Bettina' ? 2 : (o.nm == 'Celina' ? 3 : 4))))]]}$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die Runde $[[o.k]]$ betrachten und die vorigen Runden vergessen.
+      - Pro Runde nur einen Wurf zählen statt $[[o.n]]$.
