@@ -1,0 +1,38 @@
+id: am-bhs-b-woelfe-kreisdiagramm-winkel-promille-schafe
+subtasks:
+  c1:
+    hints:
+      - |-
+        Anteil der Ablehnung: $100\,\% - [[o.pos]]\,\% - [[o.neu]]\,\%$.
+      - |-
+        Der ganze Kreis hat $360°$; $1\,\%$ entspricht $3{,}6°$.
+      - |-
+        $\alpha = \text{Anteil} \cdot 360°$.
+    solution: |-
+      **1. Ablehnung:** $100 - [[o.pos]] - [[o.neu]] = [[100 - o.pos - o.neu]]\,\%$
+
+      **2. Winkel:** $\alpha = [[num((100-o.pos-o.neu)/100,2)]] \cdot 360° = [[num((100-o.pos-o.neu)*3.6,1)]]°$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Winkel des Sektors „positiv“ ($[[num(o.pos*3.6,1)]]°$) berechnen.
+      - Den Anteil mit $100°$ statt $360°$ multiplizieren.
+  c2:
+    hints:
+      - |-
+        Anteil $= \frac{\text{Teil}}{\text{Ganzes}} = \frac{[[o.r]]}{[[o.N]]}$.
+      - |-
+        Promille: Anteil $\cdot 1000$.
+      - |-
+        Kontrolle: Ein kleiner Anteil ergibt einen Wert deutlich unter 10 ‰.
+    solution: |-
+      **1. Anteil:** $\frac{[[o.r]]}{[[o.N]]} = [[num(o.r/val(o.N),6)]]$
+
+      **2. Promille:** $[[num(o.r/val(o.N),6)]] \cdot 1000 \approx [[num(1000*o.r/val(o.N),2)]]$ ‰
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Mit 100 (Prozent) statt 1000 multiplizieren.
+      - Den Bruch umdrehen.

@@ -1,0 +1,88 @@
+id: am-bhs-b-wlan-regression-korrelation-vektorpunkt-downloadmenge
+subtasks:
+  a1:
+    hints:
+      - |-
+        Schauen Sie in der Tabelle: Was passiert mit der Rate, wenn die Entfernung wächst?
+      - |-
+        Fallender Zusammenhang ⇒ Regressionsgerade mit negativer Steigung.
+      - |-
+        Das Vorzeichen von $r$ stimmt mit dem der Steigung überein.
+    solution: |-
+      **1. Tendenz:** Mit wachsender Entfernung sinkt die Rate (gegensinniger Zusammenhang).
+
+      **2. Regressionsgerade:** negative Steigung $k < 0$
+
+      **3. Korrelation:** $r$ hat dasselbe Vorzeichen wie $k$ ⇒ $r < 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Aus „alle Werte positiv“ auf $r > 0$ schließen.
+      - Stärke ($|r|$) und Richtung (Vorzeichen) vermischen.
+  a2:
+    hints:
+      - |-
+        Lineare Regression: $y = k \cdot x + d$ mit Technologie.
+      - |-
+        $k$ hat die Einheit Mbit/s pro m.
+      - |-
+        Negative Steigung ⇒ Abnahme um $|k|$ Mbit/s pro Meter.
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Regression:** mit Technologie $y = k \cdot x + d$
+
+      **3. Steigung deuten:** $k < 0$: pro zusätzlichem Meter sinkt die Rate um $|k|$ Mbit/s (absolut, nicht in Prozent).
+
+      **Mit GeoGebra:** `l = {(…, …), …}` mit den Punkten der Tabelle, dann `TrendPoly(l, 1)`; oder Tabellenansicht → „Zweivariablen-Regressionsanalyse“ → Linear.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den ersten Messwert als $d$ übernehmen.
+      - Die Steigung als prozentuelle Änderung deuten.
+  c2:
+    hints:
+      - |-
+        $\overrightarrow{P_1P_2} = P_2 - P_1 = \begin{pmatrix} [[o.p2x - o.p1x]] \\ [[o.p2y - o.p1y]] \end{pmatrix}$.
+      - |-
+        $\frac{1}{3}$ davon: $\begin{pmatrix} [[num((o.p2x-o.p1x)/3,2)]] \\ [[num((o.p2y-o.p1y)/3,2)]] \end{pmatrix}$.
+      - |-
+        Von $P_2$ abziehen.
+    solution: |-
+      **1. Verbindungsvektor:** $\overrightarrow{P_1P_2} = \begin{pmatrix} [[o.p2x]] - [[o.p1x]] \\ [[o.p2y]] - [[o.p1y]] \end{pmatrix} = \begin{pmatrix} [[o.p2x - o.p1x]] \\ [[o.p2y - o.p1y]] \end{pmatrix}$
+
+      **2. Drittel:** $\frac{1}{3} \cdot \overrightarrow{P_1P_2} = \begin{pmatrix} [[num((o.p2x-o.p1x)/3,2)]] \\ [[num((o.p2y-o.p1y)/3,2)]] \end{pmatrix}$
+
+      **3. Punkt:** $P_3 = ([[o.p2x]] - [[num((o.p2x-o.p1x)/3,2)]] \mid [[o.p2y]] - [[num((o.p2y-o.p1y)/3,2)]]) = ([[num(o.p2x-(o.p2x-o.p1x)/3,2)]] \mid [[num(o.p2y-(o.p2y-o.p1y)/3,2)]])$ – liegt auf der Strecke, ein Drittel vor $P_2$.
+
+      **Mit GeoGebra:** `P1 = ([[o.p1x]], [[o.p1y]])`, `P2 = ([[o.p2x]], [[o.p2y]])`, `P3 = P2 - 1/3 (P2 - P1)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $\overrightarrow{P_1P_2}$ als $P_1 - P_2$ berechnen.
+      - Das Drittel addieren statt abziehen.
+  d:
+    hints:
+      - |-
+        $f'(t) = [[o.G]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$ – Vorzeichen prüfen.
+      - |-
+        Datenmenge = Integral der Rate: $\int_0^{[[o.T]]} ([[o.F]] - [[o.G]] e^{-[[o.k]] t})\,dt$.
+      - |-
+        Stammfunktion: $[[o.F]] t + \frac{[[o.G]]}{[[o.k]]} e^{-[[o.k]] t}$.
+    solution: |-
+      **1. Ableitung:** $f'(t) = -[[o.G]] \cdot (-[[o.k]]) \cdot e^{-[[o.k]] t} = [[num(o.G*val(o.k),2)]] \cdot e^{-[[o.k]] t} > 0$, da $e^{x} > 0$ ⇒ streng monoton steigend
+
+      **2. Stammfunktion:** $F(t) = [[o.F]] t + \frac{[[o.G]]}{[[o.k]]} e^{-[[o.k]] t} = [[o.F]] t + [[num(o.G/val(o.k),2)]] e^{-[[o.k]] t}$
+
+      **3. Integral:** $F([[o.T]]) - F(0) = [[o.F*o.T]] + [[num(o.G/val(o.k),2)]] e^{-[[num(val(o.k)*o.T,2)]]} - [[num(o.G/val(o.k),2)]] \approx [[num(o.F*o.T-o.G/val(o.k)*(1-exp(-val(o.k)*o.T)),1)]]$ Mbit
+
+      **Mit GeoGebra:** `f(t) = [[o.F]] - [[o.G]] exp(-[[dot(val(o.k))]] t)`, dann `Integral(f, 0, [[o.T]])`.
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Beim Ableiten das Vorzeichen der inneren Ableitung $-[[o.k]]$ übersehen.
+      - Die Rate $f([[o.T]])$ statt des Integrals als Datenmenge angeben.

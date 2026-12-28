@@ -1,0 +1,62 @@
+id: am-bhs-b-windraeder-geometrisch-nicht-ganzzahlig-arithmetisch-rekursiv-teilmenge
+subtasks:
+  a1:
+    hints:
+      - |-
+        Geometrische Folge: Quotient aufeinanderfolgender Glieder ist konstant.
+      - |-
+        $q = \frac{f_2}{f_1} = \frac{[[o.f2]]}{[[o.f1]]}$.
+      - |-
+        $f_3 = f_2 \cdot q$ – prüfen Sie, ob das eine ganze Zahl (sinnvolle Blattzahl) ist.
+    solution: |-
+      **1. Quotient:** $q = \frac{[[o.f2]]}{[[o.f1]]} = [[num(o.f2/o.f1,4)]]$
+
+      **2. Drittes Glied:** $f_3 = [[o.f2]] \cdot [[num(o.f2/o.f1,4)]] = [[num(o.f2^2/o.f1,2)]]$
+
+      **3. Deutung:** [[o.f2^2/o.f1 == floor(o.f2^2/o.f1) ? 'ganzzahlig – als Rotorblattzahl möglich.' : 'nicht ganzzahlig – als Anzahl von Rotorblättern nicht möglich.']]
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Differenz statt des Quotienten verwenden (arithmetisch).
+      - $q = \frac{f_1}{f_2}$ setzen.
+  a2:
+    hints:
+      - |-
+        Arithmetische Folge: konstante Differenz $d = f_2 - f_1$.
+      - |-
+        $d = [[o.f2]] - [[o.f1]] = [[o.f2 - o.f1]]$.
+      - |-
+        Rekursiv: $f_{n+1} = f_n + d$ mit Startwert $f_1$.
+    solution: |-
+      **1. Differenz:** $d = [[o.f2]] - [[o.f1]] = [[o.f2 - o.f1]]$
+
+      **2. Rekursion:** $f_{n+1} = f_n + [[o.f2 - o.f1]]$
+
+      **3. Startwert:** $f_1 = [[o.f1]]$ (ohne Startwert ist die Folge nicht festgelegt)
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die explizite Formel $f_n = f_1 + (n - 1) d$ statt der rekursiven wählen.
+      - Den falschen Startwert $f_1 = [[o.f2]]$ angeben.
+  c1:
+    hints:
+      - |-
+        $A \subseteq B$: Jedes Element von $A$ ist auch Element von $B$ (nicht umgekehrt!).
+      - |-
+        $A \cap B = \emptyset$: $A$ und $B$ haben kein gemeinsames Element.
+      - |-
+        Übersetzen Sie die Mengen in die Windrad-Eigenschaften.
+    solution: |-
+      **1. Beziehung:** $[[o.rel]]$
+
+      **2. Übersetzung:** [[o.rel == 'M \subseteq V' ? 'Jedes Element von $M$ liegt in $V$: Jedes Windrad, das Mehl mahlt, hat genau 4 Rotorblätter.' : o.rel == 'D \cap V = \emptyset' ? 'Kein Windrad liegt in beiden Mengen – trivial, da niemand zugleich genau 3 und genau 4 Rotorblätter hat.' : o.rel == 'S \subseteq D' ? 'Jedes Element von $S$ liegt in $D$: Jedes Windrad, das Strom erzeugt, hat genau 3 Rotorblätter.' : 'Kein Windrad gehört zu beiden Mengen: Kein Windrad, das Mehl mahlt, erzeugt auch Strom.']]
+
+      **3. Achtung:** Bei $\subseteq$ gilt die Umkehrung im Allgemeinen nicht.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Teilmenge und Obermenge vertauschen.
+      - $\cap = \emptyset$ als „alle“ statt „keines“ lesen.

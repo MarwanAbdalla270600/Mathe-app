@@ -1,0 +1,64 @@
+id: am-bhs-b-wiener-oeffis-relative-aenderung-regression-prognose-haltestellen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im Zähler steht die absolute Änderung $[[o.y3]] - [[o.y0]]$ (in Millionen).
+      - |-
+        Division durch den Ausgangswert $[[o.y0]]$ ergibt die relative Änderung.
+      - |-
+        $[[o.rel]]$ entspricht $[[num(100*val(o.rel),0)]]\,\%$ – über den **gesamten** Zeitraum.
+    solution: |-
+      **1. Absolute Änderung:** $[[o.y3]] - [[o.y0]] = [[num(val(o.y3)-val(o.y0),1)]]$ Millionen
+
+      **2. Relative Änderung:** $\frac{[[num(val(o.y3)-val(o.y0),1)]]}{[[o.y0]]} \approx [[o.rel]] = [[num(100*val(o.rel),0)]]\,\%$
+
+      **3. Deutung:** [[val(o.rel) > 0 ? 'Positiv ⇒ Zunahme' : 'Negativ ⇒ Abnahme']] um rund $[[num(100*abs(val(o.rel)),0)]]\,\%$ vom ersten bis zum letzten Jahr der Tabelle (nicht pro Jahr).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die relative Änderung als jährliche Änderung deuten.
+      - $[[o.rel]]$ als absolute Zahl in Millionen lesen.
+  a2:
+    hints:
+      - |-
+        Wandeln Sie die Jahre in $t$-Werte um: $t = \text{Jahr} - [[o.j0]]$.
+      - |-
+        Lineare Regression mit Technologie ergibt $f(t) = k \cdot t + d$.
+      - |-
+        Prognose für [[o.jp]]: $t = [[o.tp]]$ einsetzen.
+    solution: |-
+      **1. Daten:** [[o.tab]] ⇒ Punkte $(t \mid y)$ mit $t = \text{Jahr} - [[o.j0]]$
+
+      **2. Regression:** mit Technologie $f(t) = k \cdot t + d$ bestimmen
+
+      **3. Prognose:** $f([[o.tp]]) = k \cdot [[o.tp]] + d$
+
+      **Mit GeoGebra:** Punkte in der Tabellenansicht eingeben (Spalte A: $t$, Spalte B: Fahrgäste), markieren → „Zweivariablen-Regressionsanalyse“ → Modell „Linear“; oder `f = TrendPoly(Liste, 1)` und dann `f([[o.tp]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Jahreszahlen selbst statt $t$ verwenden – dann stimmt $d$ nicht.
+      - Für [[o.jp]] den Wert $t = [[o.jp]]$ einsetzen.
+  b:
+    hints:
+      - |-
+        Alle [[o.n]] Haltestellen sind gleich wahrscheinlich (Laplace).
+      - |-
+        Günstige Fälle: die [[o.m]] Haltestellen an mehr als einer Linie.
+      - |-
+        $P = \frac{\text{günstig}}{\text{möglich}}$.
+    solution: |-
+      **1. Mögliche Fälle:** [[o.n]] Haltestellen
+
+      **2. Günstige Fälle:** [[o.m]]
+
+      **3. Wahrscheinlichkeit:** $P = \frac{[[o.m]]}{[[o.n]]} \approx [[num(o.m/o.n,3)]]$
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Haltestellen an mehreren Linien mehrfach zählen.
+      - Das Gegenereignis berechnen.

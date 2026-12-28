@@ -1,0 +1,44 @@
+id: am-bhs-b-windmuehle-hoehe-fluegelspitze-sinusfunktion-parameter
+subtasks:
+  c1:
+    hints:
+      - |-
+        Zeichnen Sie ein rechtwinkeliges Dreieck mit Hypotenuse $\overline{MP} = [[o.L]]$ m.
+      - |-
+        Der Höhenunterschied von $P$ zu $M$ ist die Gegenkathete: $[[o.L]] \cdot \sin([[o.w]]°)$.
+      - |-
+        Dazu kommt die Höhe von $M$: $[[o.H]]$ m.
+    solution: |-
+      **1. Höhenunterschied:** $\Delta h = [[o.L]] \cdot \sin([[o.w]]°) \approx [[num(val(o.L)*sind(o.w),2)]]$ m
+
+      **2. Höhe von $P$:** $h = [[o.H]] + [[num(val(o.L)*sind(o.w),2)]] \approx [[num(o.H+val(o.L)*sind(o.w),2)]]$ m
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\cos$ statt $\sin$ verwenden (das wäre die waagrechte Entfernung).
+      - Die Höhe des Drehpunkts vergessen.
+  c2:
+    hints:
+      - |-
+        Amplitude $a$ = Flügellänge, Verschiebung $c$ = Höhe des Drehpunkts.
+      - |-
+        Eine Umdrehung dauert [[o.T]] s ⇒ $\omega = \frac{2\pi}{[[o.T]]}$.
+      - |-
+        $\varphi$ ist der Startwinkel $[[o.w]]°$ im Bogenmaß.
+    solution: |-
+      **1. Amplitude:** $a = [[o.L]]$ (größte Abweichung von der Höhe des Drehpunkts)
+
+      **2. Mittellage:** $c = [[o.H]]$
+
+      **3. Kreisfrequenz:** $\omega = \frac{2\pi}{[[o.T]]} \approx [[num(2*pi/o.T,4)]]$ s⁻¹
+
+      **4. Phase:** $\varphi = [[o.w]]° \cdot \frac{\pi}{180°} \approx [[num(o.w*pi/180,4)]]$ (Probe: $h(0) = [[o.L]] \sin(\varphi) + [[o.H]]$ ist die Höhe aus c1)
+
+      **Mit GeoGebra:** `h(t) = [[dot(val(o.L))]] sin(2pi/[[o.T]] t + [[o.w]]°) + [[o.H]]` zeichnen und $h(0)$ prüfen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $\omega = \frac{[[o.T]]}{2\pi}$ (Kehrwert) oder $\omega = [[o.T]]$ setzen.
+      - $\varphi$ in Grad ($[[o.w]]$) statt im Bogenmaß angeben.
