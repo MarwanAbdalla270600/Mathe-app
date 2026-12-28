@@ -1,0 +1,84 @@
+id: am-bhs-b-tischlerei-aequivalente-gleichungen-tilgungsplan-restzahlung-monatszins
+subtasks:
+  b1:
+    hints:
+      - |-
+        Beide Gleichungen haben denselben Barwert $S$ und denselben Teil $B_1 \cdot q^{-[[o.m1]]}$.
+      - |-
+        Also gilt $B_2 \cdot q^{-[[o.m2]]} = B_3 \cdot q^{-[[o.m3]]}$.
+      - |-
+        $B_3$ wird nach [[o.m3]] Monaten gezahlt, $B_2$ nach [[o.m2]] Monaten.
+    solution: |-
+      **1. Gleichsetzen:** $B_2 \cdot q^{-[[o.m2]]} = B_3 \cdot q^{-[[o.m3]]}$
+
+      **2. Auflösen:** $B_3 = B_2 \cdot q^{[[o.m3]] - [[o.m2]]} = B_2 \cdot q^{-[[o.m2 - o.m3]]}$
+
+      **3. Vergleich:** $q > 1$ ⇒ $q^{-[[o.m2 - o.m3]]} < 1$ ⇒ $B_3 < B_2$ (frühere Zahlung, weniger Zinsen)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Annehmen, eine frühere Zahlung müsse größer sein.
+      - Das Vorzeichen des Exponenten verwechseln.
+  b2:
+    hints:
+      - |-
+        Äquivalenzumformung: beide Seiten mit derselben Potenz $q^k$ multiplizieren.
+      - |-
+        Dann gilt $S \cdot q^k = B_1 \cdot q^{k - [[o.m1]]} + B_2 \cdot q^{k - [[o.m2]]}$.
+      - |-
+        Prüfen Sie bei jeder Option, ob beide Exponenten rechts um genau $k$ verschoben sind.
+    solution: |-
+      **1. Regel:** $S \cdot q^k = B_1 \cdot q^{k - [[o.m1]]} + B_2 \cdot q^{k - [[o.m2]]}$ für jedes $k$
+
+      **2. Prüfen:** Bei jeder Option $k$ links ablesen und die Exponenten rechts kontrollieren: Bei $B_1$ muss $k - [[o.m1]]$, bei $B_2$ muss $k - [[o.m2]]$ stehen.
+
+      **3. Nicht äquivalent:** Die Gleichung, bei der ein Exponent nicht passt.
+
+      **Ergebnis:** Nicht äquivalent ist [[o.b2A]]
+
+      **Typische Fehler:**
+      - Nur eine Seite bzw. nur einen Summanden mit $q^k$ multiplizieren.
+      - $q^{k - [[o.m1]]}$ mit $q^{k + [[o.m1]]}$ verwechseln.
+  c1:
+    hints:
+      - |-
+        Zinsanteil im 1. Semester: $[[o.K]] \cdot [[num(val(o.i)/100, 3)]]$.
+      - |-
+        Tilgungsanteil = Rate − Zinsanteil; Restschuld = Kredit − Tilgungsanteil.
+      - |-
+        Restschuld nach [[o.n]] Raten: $K \cdot q^{[[o.n]]} - A \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$; Restzahlung = diese Restschuld $\cdot q$.
+    solution: |-
+      **1. Semester 1:** Zinsanteil $[[num(val(o.K), 0)]] \cdot [[num(val(o.i)/100, 3)]] = [[num(val(o.K)*val(o.i)/100, 2)]]$ €; Tilgungsanteil $[[num(val(o.A), 0)]] - [[num(val(o.K)*val(o.i)/100, 2)]] = [[num(val(o.A) - val(o.K)*val(o.i)/100, 2)]]$ €; Restschuld $[[num(val(o.K) - val(o.A) + val(o.K)*val(o.i)/100, 2)]]$ €
+
+      **2. Restschuld nach [[o.n]] Semestern:** $q = [[num(1 + val(o.i)/100, 3)]]$; $K_{[[o.n]]} = [[num(val(o.K), 0)]] \cdot q^{[[o.n]]} - [[num(val(o.A), 0)]] \cdot \frac{q^{[[o.n]]} - 1}{q - 1} \approx [[num((val(o.K)*(1 + val(o.i)/100)^o.n - val(o.A)*((1 + val(o.i)/100)^o.n - 1)/(val(o.i)/100)), 2)]]$ €
+
+      **3. Restzahlung:** $[[num((val(o.K)*(1 + val(o.i)/100)^o.n - val(o.A)*((1 + val(o.i)/100)^o.n - 1)/(val(o.i)/100)), 2)]] \cdot [[num(1 + val(o.i)/100, 3)]] \approx [[num((val(o.K)*(1 + val(o.i)/100)^o.n - val(o.A)*((1 + val(o.i)/100)^o.n - 1)/(val(o.i)/100))*(1 + val(o.i)/100), 2)]]$ € (kleine Rundungsdifferenzen zum zeilenweise gerundeten Tilgungsplan möglich)
+
+      **Mit GeoGebra:** Tilgungsplan in der Tabellenansicht zeilenweise aufbauen (Zinsen $= K \cdot [[dot(val(o.i)/100)]]$, Tilgung $= [[dot(val(o.A))]] -$ Zinsen) oder die Formel direkt berechnen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Restschuld nach [[o.n]] Semestern ohne die Verzinsung bis zur Restzahlung angeben.
+      - Zins- und Tilgungsanteil vertauschen.
+  c3:
+    hints:
+      - |-
+        $[[o.q]]$ ist der Aufzinsungsfaktor für ein Semester ($[[num(val(o.i), 1)]] \%$).
+      - |-
+        Ein Semester hat 6 Monate: $q_{12}^6 = [[o.q]]$.
+      - |-
+        $\sqrt[6]{[[o.q]]} - 1$ ist also ein Monatszinssatz.
+    solution: |-
+      **1. Ansatz:** $(1 + i_{12})^6 = 1 + i_2 = [[o.q]]$
+
+      **2. Auflösen:** $i_{12} = \sqrt[6]{[[o.q]]} - 1 \approx [[o.r]] = [[num(100*val(o.r), 3)]] \%$
+
+      **3. Deutung:** äquivalenter Monatszinssatz zum Semesterzinssatz von $[[num(val(o.i), 1)]] \%$
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Den Semesterzinssatz einfach durch 6 dividieren (das wäre ein relativer, kein äquivalenter Zinssatz).
+      - Das Ergebnis als Jahreszinssatz deuten.

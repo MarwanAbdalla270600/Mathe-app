@@ -1,0 +1,44 @@
+id: am-bhs-b-thermosflasche-fuellvolumen-fuellhoehe-teetemperatur-lambda
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bis $x = [[o.L]]$ ist die Flasche ein Zylinder mit Radius $[[o.r]]$ cm.
+      - |-
+        $V_1 = \pi \cdot [[o.r]]^2 \cdot [[o.L]]$.
+      - |-
+        Für $z$: $V_1 + \pi \int_{[[o.L]]}^{z} g(x)^2\,dx = [[o.V]]$ mit Technologie nach $z$ lösen.
+    solution: |-
+      **1. Zylinder:** $V_1 = \pi \cdot [[o.r]]^2 \cdot [[o.L]] \approx [[num(pi*val(o.r)^2*o.L, 1)]]$ cm³
+
+      **2. Restvolumen:** $[[o.V]] - [[num(pi*val(o.r)^2*o.L, 1)]] \approx [[num(o.V - pi*val(o.r)^2*o.L, 1)]]$ cm³ muss im gekrümmten Teil liegen.
+
+      **3. Gleichung:** $\pi \int_{[[o.L]]}^{z} \left(-[[o.k]] (x - [[o.L]])^2 + [[o.r]]\right)^2 dx = [[num(o.V - pi*val(o.r)^2*o.L, 1)]]$ ⇒ mit Technologie $z$ bestimmen.
+
+      **Mit GeoGebra:** `g(x) = -[[dot(val(o.k))]] (x - [[o.L]])^2 + [[dot(val(o.r))]]`, dann im CAS `NLöse(π Integral(g^2, [[o.L]], z) = [[dot(floor((o.V - pi*val(o.r)^2*o.L)*10 + 0.5)/10)]], z = [[o.L + 2]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $g$ nicht quadrieren oder den Faktor $\pi$ vergessen.
+      - Das gesamte Volumen $[[o.V]]$ statt des Restvolumens ab $x = [[o.L]]$ ansetzen.
+  b1:
+    hints:
+      - |-
+        Für $t \to \infty$ gilt $e^{-\lambda t} \to 0$ ⇒ $T \to [[o.Tu]]$.
+      - |-
+        $[[o.Tu]] + [[o.d]] \cdot e^{-[[o.t1]] \lambda} = [[o.T1]]$.
+      - |-
+        $e^{-[[o.t1]] \lambda} = \frac{[[o.T1 - o.Tu]]}{[[o.d]]}$, dann logarithmieren.
+    solution: |-
+      **1. Langfristig:** $T(t) \to [[o.Tu]]$ °C (Umgebungstemperatur)
+
+      **2. Bedingung:** $[[o.Tu]] + [[o.d]] \cdot e^{-[[o.t1]] \lambda} = [[o.T1]]$ ⇒ $e^{-[[o.t1]] \lambda} = \frac{[[o.T1 - o.Tu]]}{[[o.d]]}$
+
+      **3. Lösen:** $\lambda = -\frac{1}{[[o.t1]]} \ln\left(\frac{[[o.T1 - o.Tu]]}{[[o.d]]}\right) \approx [[num(-ln((o.T1 - o.Tu)/o.d)/o.t1, 4)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Anfangstemperatur $[[o.Tu + o.d]]$ °C als Grenzwert angeben.
+      - Mit $\frac{[[o.T1]]}{[[o.d]]}$ statt $\frac{[[o.T1 - o.Tu]]}{[[o.d]]}$ rechnen.

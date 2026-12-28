@@ -1,0 +1,46 @@
+id: am-bhs-b-thermometer-beschraenktes-modell-deuten-piepton-aenderungsrate
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wegen $0 < [[o.q]] < 1$ gilt $[[o.q]]^t \to 0$ für $t \to \infty$.
+      - |-
+        Dann geht $f(t) \to [[o.c]]$.
+      - |-
+        Die Anzeige nähert sich der tatsächlichen Wassertemperatur an.
+    solution: |-
+      **1. Grenzwert:** $[[o.q]]^t \to 0$ ⇒ $f(t) = [[o.c]] - [[o.d]] \cdot [[o.q]]^t \to [[o.c]]$
+
+      **2. Deutung:** Die Anzeige nähert sich langfristig $[[o.c]]$ °C – das ist die tatsächliche Wassertemperatur.
+
+      **3. Abgrenzung:** Der Anfangswert ist $f(0) = [[o.c]] - [[o.d]] = [[num(val(o.c) - val(o.d), 1)]]$ °C.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $[[o.c]]$ als Anfangstemperatur deuten.
+      - $[[o.c]]$ als Änderungsrate deuten.
+  a2:
+    hints:
+      - |-
+        Die momentane Änderungsrate ist $f'(t) = -[[o.d]] \cdot \ln([[o.q]]) \cdot [[o.q]]^t$ (positiv, weil $\ln([[o.q]]) < 0$).
+      - |-
+        Lösen Sie $f'(t) = [[o.g]]$.
+      - |-
+        $[[o.q]]^t = \frac{[[o.g]]}{-[[o.d]] \cdot \ln([[o.q]])}$, dann logarithmieren.
+    solution: |-
+      **1. Ableitung:** $f'(t) = -[[o.d]] \cdot \ln([[o.q]]) \cdot [[o.q]]^t \approx [[num(-val(o.d)*ln(val(o.q)), 4)]] \cdot [[o.q]]^t$
+
+      **2. Gleichung:** $[[num(-val(o.d)*ln(val(o.q)), 4)]] \cdot [[o.q]]^t = [[o.g]]$ ⇒ $[[o.q]]^t \approx [[num(val(o.g)/(-val(o.d)*ln(val(o.q))), 5)]]$
+
+      **3. Logarithmieren:** $t = \frac{\ln([[num(val(o.g)/(-val(o.d)*ln(val(o.q))), 5)]])}{\ln([[o.q]])} \approx [[num((ln(val(o.g)/(-val(o.d)*ln(val(o.q))))/ln(val(o.q))), 1)]]$ s
+
+      **4. Kontrolle:** $f'$ ist fallend ⇒ ab diesem Zeitpunkt bleibt die Rate unter $[[o.g]]$ °C/s.
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.c))]] - [[dot(val(o.d))]] [[dot(val(o.q))]]^t`, dann `Schneide(f', y = [[dot(val(o.g))]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $f(t) = [[o.g]]$ statt $f'(t) = [[o.g]]$ lösen.
+      - Den Faktor $\ln([[o.q]])$ beim Ableiten vergessen.

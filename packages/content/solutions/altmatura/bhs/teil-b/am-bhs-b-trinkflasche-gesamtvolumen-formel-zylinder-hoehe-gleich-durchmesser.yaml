@@ -1,0 +1,44 @@
+id: am-bhs-b-trinkflasche-gesamtvolumen-formel-zylinder-hoehe-gleich-durchmesser
+subtasks:
+  a2:
+    hints:
+      - |-
+        Die Flasche besteht aus drei Teilen: Zylinder, gekrümmter Teil, Zylinder.
+      - |-
+        Zylinder: $r^2 \pi h$; Rotationskörper: $\pi \int g(x)^2\,dx$.
+      - |-
+        Höhen: $[[o.x1]]$ cm bzw. $[[o.L]] - [[o.x2]] = [[o.L - o.x2]]$ cm.
+    solution: |-
+      **1. Unterer Zylinder:** $[[o.r1]]^2 \cdot \pi \cdot [[o.x1]]$
+
+      **2. Gekrümmter Teil:** $\pi \cdot \int_{[[o.x1]]}^{[[o.x2]]} (g(x))^2\,dx$
+
+      **3. Oberer Zylinder:** $[[o.r2]]^2 \cdot \pi \cdot [[o.L - o.x2]]$ (Höhe $[[o.L]] - [[o.x2]]$)
+
+      **4. Summe:** $V = [[o.r1]]^2 \cdot \pi \cdot [[o.x1]] + \pi \int_{[[o.x1]]}^{[[o.x2]]} (g(x))^2\,dx + [[o.r2]]^2 \cdot \pi \cdot [[o.L - o.x2]]$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Beim oberen Zylinder die ganze Höhe $[[o.L]]$ statt $[[o.L - o.x2]]$ verwenden.
+      - $g(x)$ im Integral nicht quadrieren.
+  c1:
+    hints:
+      - |-
+        1 ml = 1 cm³; Zylindervolumen $V = r^2 \pi h$ mit $r = \frac{D}{2}$, $h = D$.
+      - |-
+        $\pi \cdot \frac{D^2}{4} \cdot D = \frac{\pi D^3}{4} = [[o.W]]$.
+      - |-
+        $D = \sqrt[3]{\frac{4 \cdot [[o.W]]}{\pi}}$.
+    solution: |-
+      **1. Ansatz:** $\pi \cdot \left(\frac{D}{2}\right)^2 \cdot D = \frac{\pi}{4} D^3 = [[o.W]]$
+
+      **2. Umformen:** $D^3 = \frac{4 \cdot [[o.W]]}{\pi} \approx [[num(4*o.W/pi, 2)]]$
+
+      **3. Kubikwurzel:** $D \approx [[num((4*o.W/pi)^(1/3), 2)]]$ cm
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $D$ statt $\frac{D}{2}$ als Radius einsetzen.
+      - Die Quadratwurzel statt der Kubikwurzel ziehen.
