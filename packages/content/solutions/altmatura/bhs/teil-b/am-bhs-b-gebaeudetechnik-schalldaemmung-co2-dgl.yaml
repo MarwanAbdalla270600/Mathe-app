@@ -1,0 +1,66 @@
+id: am-bhs-b-gebaeudetechnik-schalldaemmung-co2-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vier Unbekannte brauchen vier Bedingungen.
+      - |-
+        $T(0) = d$; Punkte $([[o.tw]] \mid [[o.Tw]])$ und $([[o.te]] \mid [[o.Te]])$ liegen auf dem Graphen.
+      - |-
+        Wendepunkt: $T''([[o.tw]]) = 6a \cdot [[o.tw]] + 2b = 0$.
+    solution: |-
+      **1. Startwert:** $T(0) = d = [[o.T0]]$
+
+      **2. Punkte:** $T([[o.tw]]) = [[o.Tw]]$, $T([[o.te]]) = [[o.Te]]$
+
+      **3. Wendepunkt:** $T''([[o.tw]]) = 0 \Rightarrow 6a \cdot [[o.tw]] + 2b = 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Für den Wendepunkt $T'([[o.tw]]) = 0$ ansetzen.
+      - Die Wendepunktbedingung $6a t + 2b$ mit $3a t^2 + 2bt + c$ verwechseln.
+  b1:
+    hints:
+      - |-
+        Setzen Sie $R_{Ges} = [[o.Rg]]$ und dividieren Sie durch $-10$.
+      - |-
+        $10^{-[[o.Rg / 10]]} = f_F \cdot 10^{-[[o.RF / 10]]} + (1 - f_F) \cdot 10^{-[[o.RZ / 10]]}$ – linear in $f_F$.
+      - |-
+        Fensterfläche $= f_F \cdot [[o.W]]$ m².
+    solution: |-
+      **1. Logarithmus auflösen:** $10^{-[[o.Rg / 10]]} = f_F \cdot 10^{-[[o.RF / 10]]} + (1 - f_F) \cdot 10^{-[[o.RZ / 10]]}$
+
+      **2. Nach $f_F$:** $f_F = \frac{10^{-[[o.Rg / 10]]} - 10^{-[[o.RZ / 10]]}}{10^{-[[o.RF / 10]]} - 10^{-[[o.RZ / 10]]}} \approx [[num((10 ^ (-o.Rg / 10) - 10 ^ (-o.RZ / 10)) / (10 ^ (-o.RF / 10) - 10 ^ (-o.RZ / 10)), 4)]]$
+
+      **3. Fläche:** $[[num((10 ^ (-o.Rg / 10) - 10 ^ (-o.RZ / 10)) / (10 ^ (-o.RF / 10) - 10 ^ (-o.RZ / 10)), 4)]] \cdot [[o.W]] \approx [[num(o.W * (10 ^ (-o.Rg / 10) - 10 ^ (-o.RZ / 10)) / (10 ^ (-o.RF / 10) - 10 ^ (-o.RZ / 10)), 2)]]$ m²
+
+      **Mit GeoGebra:** `NLöse(-10 lg(f 10^(-[[o.RF]]/10) + (1 - f) 10^(-[[o.RZ]]/10)) = [[o.Rg]], f)`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Minuszeichen vor $10 \lg$ übersehen.
+      - $f_F$ als Fläche angeben, ohne mit $[[o.W]]$ m² zu multiplizieren.
+  c1:
+    hints:
+      - |-
+        CO₂-Volumen am Anfang: $V(0) = [[o.c0]] \% \cdot [[o.VR]]$ m³.
+      - |-
+        Lösung der DGL: $V(t) = C e^{-t/[[o.k]]} + [[o.r]] \cdot [[o.k]]$.
+      - |-
+        Halbiert: $V(t) = \frac{V(0)}{2}$ nach $t$ lösen.
+    solution: |-
+      **1. Anfangswert:** $V(0) = [[num(val(o.c0) / 100, 4)]] \cdot [[o.VR]] = [[o.V0]]$ m³
+
+      **2. Lösung:** stationärer Wert $[[o.r]] \cdot [[o.k]] = [[o.Vs]]$, $C = [[o.V0]] - [[o.Vs]] = [[o.C]]$, also $V(t) = [[o.C]] e^{-t/[[o.k]]} + [[o.Vs]]$
+
+      **3. Halbierung:** $[[o.C]] e^{-t/[[o.k]]} + [[o.Vs]] = [[num(val(o.V0) / 2, 4)]] \Rightarrow t = -[[o.k]] \ln\left(\frac{[[num(val(o.V0) / 2 - val(o.Vs), 4)]]}{[[o.C]]}\right) \approx [[num(-o.k * ln((val(o.V0) / 2 - val(o.Vs)) / val(o.C)), 2)]]$ min
+
+      **Mit GeoGebra:** `LöseDgl(y' = [[dot(val(o.r))]] - y/[[o.k]], (0, [[dot(val(o.V0))]]))`, dann `NLöse(f(t) = [[dot(val(o.V0) / 2)]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Prozentsatz nicht durch 100 dividieren.
+      - Den stationären Anteil $[[o.Vs]]$ vergessen.

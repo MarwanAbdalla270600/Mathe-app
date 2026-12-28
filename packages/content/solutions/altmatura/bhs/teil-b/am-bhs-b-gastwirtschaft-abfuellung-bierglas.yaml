@@ -1,0 +1,64 @@
+id: am-bhs-b-gastwirtschaft-abfuellung-bierglas
+subtasks:
+  a1:
+    hints:
+      - |-
+        Stichprobenmittelwerte sind normalverteilt mit $\mu = [[o.mu]]$ und $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        $\sigma_{\bar{x}} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.sg) / sqrt(o.n), 4)]]$.
+      - |-
+        Für [[o.pp]] % (zweiseitig) ist $z \approx [[(o.pp == 90 ? '1{,}645' : (o.pp == 95 ? '1{,}96' : '2{,}576'))]]$.
+    solution: |-
+      **1. Standardabweichung der Mittelwerte:** $\frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.sg) / sqrt(o.n), 4)]]$ ml
+
+      **2. Quantil:** $z \approx [[(o.pp == 90 ? '1{,}645' : (o.pp == 95 ? '1{,}96' : '2{,}576'))]]$
+
+      **3. Bereich:** $[[o.mu]] \pm [[(o.pp == 90 ? '1{,}645' : (o.pp == 95 ? '1{,}96' : '2{,}576'))]] \cdot [[num(val(o.sg) / sqrt(o.n), 4)]] \approx [[o.mu]] \pm [[num((o.pp == 90 ? 1.645 : (o.pp == 95 ? 1.96 : 2.576)) * val(o.sg) / sqrt(o.n), 2)]]$ ml
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[dot(val(o.sg))]]/sqrt([[o.n]]), [[(o.pp == 90 ? '0.95' : (o.pp == 95 ? '0.975' : '0.995'))]])` liefert die obere Grenze.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden.
+      - Das einseitige Quantil nehmen.
+  a2:
+    hints:
+      - |-
+        $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$ – wie ändert sie sich, wenn $n$ kleiner wird?
+      - |-
+        Die Fläche unter jeder Dichtefunktion ist 1.
+      - |-
+        Breitere Kurve bei gleicher Fläche → niedrigeres Maximum.
+    solution: |-
+      **1. Streuung:** $\frac{\sigma}{\sqrt{[[o.n2]]}} > \frac{\sigma}{\sqrt{[[o.n]]}}$ – für $n = [[o.n2]]$ ist die Standardabweichung größer.
+
+      **2. Form:** Die Fläche bleibt 1, also wird die Kurve breiter und flacher (Maximum $\frac{1}{\sigma_{\bar{x}}\sqrt{2\pi}}$ sinkt).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Einen anderen Erwartungswert vermuten (der bleibt $\mu$).
+      - Annehmen, die Fläche unter der Kurve ändere sich.
+  b1:
+    hints:
+      - |-
+        Der kleinste Innendurchmesser gehört zum lokalen Minimum von $g$: $g'(x) = 0$.
+      - |-
+        $g'(x) = -0{,}00324 x^2 + 0{,}092 x - 0{,}4367$; Durchmesser $= 2 \cdot g(x_{min})$.
+      - |-
+        Volumen: $V = \pi \int_2^{25} g(x)^2\,dx$ (cm³ → L).
+    solution: |-
+      **1. Minimum:** $g'(x) = 0 \Rightarrow x \approx [[o.xm]]$ cm (Vorzeichenwechsel von − nach +)
+
+      **2. Durchmesser:** $d = 2 \cdot g([[o.xm]]) \approx [[o.dm]]$ cm
+
+      **3. Volumen:** $V = \pi \int_2^{25} g(x)^2\,dx \approx 679$ cm³ $\approx [[o.VL]]$ L
+
+      **Mit GeoGebra:** `g(x) = -0.00108x^3 + 0.046x^2 - 0.4367x + 3`, `Extremum(g, 2, 15)`, dann `pi Integral(g^2, 2, 25)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Radius statt des Durchmessers angeben.
+      - Beim Volumen $g$ statt $g^2$ integrieren.

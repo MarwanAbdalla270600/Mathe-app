@@ -1,0 +1,62 @@
+id: am-bhs-b-gewaechshaus-parabeln-bogenlaenge
+subtasks:
+  a1:
+    hints:
+      - |-
+        Verschiebung nach rechts um $c$: $x$ durch $x - c$ ersetzen.
+      - |-
+        Verschiebung nach unten um $e$: $-e$ addieren.
+      - |-
+        Hier $c = [[o.w]]$, $e = [[o.dy]]$.
+    solution: |-
+      **1. Rechts:** $f(x - [[o.w]])$
+
+      **2. Unten:** $f(x - [[o.w]]) - [[o.dy]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $x + [[o.w]]$ schreiben (das verschiebt nach links).
+      - Die beiden Verschiebungen vertauschen.
+  a2:
+    hints:
+      - |-
+        Steigung der Tangente: $f'([[o.w]]) = -2 \cdot [[o.k]] \cdot [[o.w]]$.
+      - |-
+        Neigungswinkel: $\arctan|f'([[o.w]])|$.
+      - |-
+        Der stumpfe Winkel mit der Waagrechten ist $180°$ minus dem Neigungswinkel.
+    solution: |-
+      **1. Steigung:** $f'([[o.w]]) = -2 \cdot [[o.k]] \cdot [[o.w]] \approx [[o.fd]]$
+
+      **2. Neigungswinkel:** $\arctan([[num(-val(o.fd), 4)]]) \approx [[num(atand(-val(o.fd)), 2)]]°$
+
+      **3. Stumpfer Winkel:** $\alpha = 180° - [[num(atand(-val(o.fd)), 2)]]° \approx [[num(180 - atand(-val(o.fd)), 2)]]°$
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.H))]] - [[dot(val(o.k))]] x^2`, `t = Tangente([[dot(val(o.w))]], f)`, dann `Winkel(t, y = 0)` bzw. $180°$ minus diesem Wert.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den spitzen Winkel angeben.
+      - $\arctan$ im Bogenmaß rechnen.
+  a3:
+    hints:
+      - |-
+        Umfang = Bodenlinie + Länge aller 6 Parabelbögen.
+      - |-
+        Bogenlänge eines Stücks: $L = \int_0^{[[o.w]]} \sqrt{1 + f'(x)^2}\,dx$ mit $f'(x) = -[[num(2 * val(o.k), 4)]] x$.
+      - |-
+        $U = [[o.base]] + 6 L$.
+    solution: |-
+      **1. Bogenlänge:** $L = \int_0^{[[o.w]]} \sqrt{1 + ([[num(2 * val(o.k), 4)]] x)^2}\,dx \approx [[o.L]]$ m
+
+      **2. Umfang:** $U = [[o.base]] + 6 \cdot [[o.L]] \approx [[o.U]]$ m
+
+      **Mit GeoGebra:** `Länge(f, 0, [[dot(val(o.w))]])` liefert $L$.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Die Bodenlinie vergessen.
+      - Die waagrechte Breite $[[o.w]]$ m statt der Bogenlänge verwenden.

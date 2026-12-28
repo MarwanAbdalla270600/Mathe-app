@@ -1,0 +1,66 @@
+id: am-bhs-b-getraenke-lineare-nachfrage-maximaler-erloes-kostenverlauf-flasche-fuellhoehe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Punkte der Preisfunktion: $([[val(o.x0)]] \mid [[num(val(o.p0))]])$ und $([[val(o.x0) + o.dx]] \mid [[num(val(o.p0) - val(o.dp))]])$.
+      - |-
+        Steigung $k = -\frac{[[num(val(o.dp))]]}{[[o.dx]]}$; dann $p_N(x) = k x + d$.
+      - |-
+        $E(x) = x \cdot p_N(x)$ ist eine nach unten geöffnete Parabel – Maximum im Scheitel.
+    solution: |-
+      **1. Steigung:** $k = -\frac{[[num(val(o.dp))]]}{[[o.dx]]} = -[[num(val(o.dp) / o.dx, 5)]]$
+
+      **2. Achsenabschnitt:** $d = [[num(val(o.p0))]] + [[num(val(o.dp) / o.dx, 5)]] \cdot [[val(o.x0)]] = [[num(val(o.p0) + val(o.dp) / o.dx * val(o.x0), 2)]]$
+
+      **3. Erlös:** $E(x) = -[[num(val(o.dp) / o.dx, 5)]] x^2 + [[num(val(o.p0) + val(o.dp) / o.dx * val(o.x0), 2)]] x$; Scheitel bei $x = [[num((val(o.p0) + val(o.dp) / o.dx * val(o.x0)) / (2 * val(o.dp) / o.dx), 0)]]$
+
+      **4. Maximum:** $E_{max} \approx [[num((val(o.p0) + val(o.dp) / o.dx * val(o.x0)) ^ 2 / (4 * val(o.dp) / o.dx), 0)]]$ €
+
+      **Mit GeoGebra:** `p(x) = -[[dot(val(o.dp) / o.dx)]] x + [[dot(val(o.p0) + val(o.dp) / o.dx * val(o.x0))]]`, dann `Extremum(x p(x))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Eine positive Steigung verwenden.
+      - Den Erlös beim aktuellen Preis statt beim Maximum angeben.
+  b1:
+    hints:
+      - |-
+        $K$ ist streng monoton steigend, wenn $K'(x) > 0$ für alle $x \geq 0$ gilt.
+      - |-
+        Prüfen Sie die Diskriminante von $K'(x)$ (quadratisch).
+      - |-
+        $\bar{K}(x) = \frac{K(x)}{x}$: Wegen der Fixkosten geht $\bar{K}(x) \to \infty$ für $x \to 0^+$.
+    solution: |-
+      **1. Monotonie:** $K'(x)$ ist eine nach oben geöffnete Parabel ohne Nullstellen (Diskriminante negativ) → $K'(x) > 0$, $K$ streng monoton steigend.
+
+      **2. Stückkosten:** $\bar{K}(x) = \frac{K(x)}{x}$ enthält $\frac{2000}{x}$ → senkrechte Asymptote $x = 0$ ($y$-Achse).
+
+      **Mit GeoGebra:** Kostenfunktion eingeben (Dezimalpunkt!), `NullStellen(K')` liefert keine Lösung; `K(x)/x` zeichnen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Aus der Kostenkehre auf fallende Kosten schließen.
+      - Bei $\bar{K}$ eine waagrechte statt einer senkrechten Asymptote annehmen.
+  c2:
+    hints:
+      - |-
+        Füllvolumen bis zur Höhe $h$: $V(h) = \pi \int_0^h f(x)^2\,dx$ (in cm³ = ml).
+      - |-
+        Gleichung $\pi \int_0^h f(x)^2\,dx = [[o.Vz]]$ aufstellen.
+      - |-
+        Nach $h$ lösen – das geht nur mit Technologie (numerisch).
+    solution: |-
+      **1. Ansatz:** $\pi \int_0^h \left([[o.f]]\right)^2 dx = [[o.Vz]]$
+
+      **2. Lösen:** Stammfunktion bilden oder direkt numerisch lösen; nur die Lösung mit $0 \leq h \leq 16$ ist sinnvoll.
+
+      **Mit GeoGebra:** `f(x) = …` eingeben, `V(h) = pi Integral(f^2, 0, h)`, dann `NLöse(V(h) = [[o.Vz]], h = 10)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $f$ statt $f^2$ integrieren.
+      - ml und Liter verwechseln (1 ml = 1 cm³).

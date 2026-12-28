@@ -1,0 +1,60 @@
+id: am-bhs-b-grazbach-dreieckiger-platz-cosinussatz-flaeche-winkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Cosinussatz für die Seite $a$: $a^2 = b^2 + c^2 - 2bc\cos(\alpha)$.
+      - |-
+        Nach $\cos(\alpha)$ umformen.
+      - |-
+        Dann $\arccos$ anwenden.
+    solution: |-
+      **1. Cosinussatz:** $a^2 = b^2 + c^2 - 2bc \cos(\alpha)$
+
+      **2. Umformen:** $\cos(\alpha) = \frac{b^2 + c^2 - a^2}{2bc}$
+
+      **3. Winkel:** $\alpha = \arccos\left(\frac{b^2 + c^2 - a^2}{2bc}\right)$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Faktor 2 im Nenner vergessen.
+      - Das Vorzeichen von $a^2$ falsch übernehmen.
+  a2:
+    hints:
+      - |-
+        Flächenformel: $A = \frac{1}{2} \cdot b \cdot c \cdot \sin(\alpha)$ mit dem eingeschlossenen Winkel.
+      - |-
+        $\alpha$ liegt zwischen $b$ und $c$.
+      - |-
+        Das Ergebnis hat die Einheit m².
+    solution: |-
+      **1. Formel:** $A = \frac{b \cdot c \cdot \sin(\alpha)}{2}$ – zwei Seiten und der eingeschlossene Winkel
+
+      **2. Wert:** $\frac{[[o.c]] \cdot [[o.b]] \cdot \sin([[o.al]]°)}{2} \approx [[o.A]]$ m²
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Ausdruck für eine Seitenlänge halten.
+      - Die Einheit m statt m² angeben.
+  a3:
+    hints:
+      - |-
+        Berechnen Sie zuerst $a$ mit dem Cosinussatz.
+      - |-
+        $a^2 = [[o.b]]^2 + [[o.c]]^2 - 2 \cdot [[o.b]] \cdot [[o.c]] \cdot \cos([[o.al]]°)$.
+      - |-
+        Dann Sinussatz: $\sin(\beta) = \frac{b \cdot \sin(\alpha)}{a}$ ($\beta$ ist spitz, weil $b$ nicht die längste Seite ist).
+    solution: |-
+      **1. Seite $a$:** $a = \sqrt{[[o.b]]^2 + [[o.c]]^2 - 2 \cdot [[o.b]] \cdot [[o.c]] \cdot \cos([[o.al]]°)} \approx [[num(sqrt(val(o.b) ^ 2 + val(o.c) ^ 2 - 2 * val(o.b) * val(o.c) * cosd(val(o.al))), 2)]]$ m
+
+      **2. Sinussatz:** $\sin(\beta) = \frac{[[o.b]] \cdot \sin([[o.al]]°)}{a} \approx [[num(val(o.b) * sind(val(o.al)) / sqrt(val(o.b) ^ 2 + val(o.c) ^ 2 - 2 * val(o.b) * val(o.c) * cosd(val(o.al))), 4)]]$
+
+      **3. Winkel:** $\beta \approx [[num(asind(val(o.b) * sind(val(o.al)) / sqrt(val(o.b) ^ 2 + val(o.c) ^ 2 - 2 * val(o.b) * val(o.c) * cosd(val(o.al)))), 2)]]°$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den Sinussatz ohne vorher berechnetes $a$ anwenden.
+      - Beim Sinussatz die stumpfe Lösung wählen.
