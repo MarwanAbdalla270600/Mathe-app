@@ -1,0 +1,86 @@
+id: am-bhs-b-koerpermasse-stichprobe-vertrauensbereich-polynom-diskriminante
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\bar{x} = \frac{1}{[[o.n]]} \sum x_i$.
+      - |-
+        Bei der Stichprobenstandardabweichung wird durch $n - 1 = [[val(o.n) - 1]]$ dividiert, nicht durch $n$.
+      - |-
+        Mit Technologie geht das am schnellsten (Liste eingeben).
+    solution: |-
+      **1. Mittelwert:** Summe der [[o.n]] Werte durch [[o.n]].
+
+      **2. Standardabweichung:** $s_{n-1} = \sqrt{\frac{1}{[[val(o.n) - 1]]} \sum (x_i - \bar{x})^2}$
+
+      **Mit GeoGebra:** `L = {[[o.smp]]}` (Dezimalpunkte statt Kommas!), dann `Mittelwert(L)` und `Stichprobenstandardabweichung(L)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Durch $n$ statt $n - 1$ dividieren (`Standardabweichung` statt `Stichprobenstandardabweichung`).
+      - Beim Eingeben Dezimalkommas mit Trennkommas verwechseln.
+  a2:
+    hints:
+      - |-
+        $\sigma$ ist unbekannt → $t$-Verteilung mit $[[val(o.m) - 1]]$ Freiheitsgraden.
+      - |-
+        $t_{[[val(o.m) - 1]];\,0{,}975} \approx [[num((val(o.m) == 8 ? 2.3646 : val(o.m) == 9 ? 2.3060 : val(o.m) == 10 ? 2.2622 : 2.2010), 4)]]$.
+      - |-
+        Vertrauensbereich: $\bar{x} \pm t \cdot \frac{s}{\sqrt{[[o.m]]}}$.
+    solution: |-
+      **1. Quantil:** $t_{[[val(o.m) - 1]];\,0{,}975} \approx [[num((val(o.m) == 8 ? 2.3646 : val(o.m) == 9 ? 2.3060 : val(o.m) == 10 ? 2.2622 : 2.2010), 4)]]$
+
+      **2. Halbe Breite:** $[[num((val(o.m) == 8 ? 2.3646 : val(o.m) == 9 ? 2.3060 : val(o.m) == 10 ? 2.2622 : 2.2010), 4)]] \cdot \frac{[[o.s]]}{\sqrt{[[o.m]]}} \approx [[num((val(o.m) == 8 ? 2.3646 : val(o.m) == 9 ? 2.3060 : val(o.m) == 10 ? 2.2622 : 2.2010) * val(o.s) / sqrt(val(o.m)), 3)]]$
+
+      **3. Bereich:** $\lbrack [[num(val(o.xb) - (val(o.m) == 8 ? 2.3646 : val(o.m) == 9 ? 2.3060 : val(o.m) == 10 ? 2.2622 : 2.2010) * val(o.s) / sqrt(val(o.m)), 2)]];\ [[num(val(o.xb) + (val(o.m) == 8 ? 2.3646 : val(o.m) == 9 ? 2.3060 : val(o.m) == 10 ? 2.2622 : 2.2010) * val(o.s) / sqrt(val(o.m)), 2)]] \rbrack$ cm
+
+      **Mit GeoGebra:** `InversTVerteilung([[val(o.m) - 1]], 0.975)` für das Quantil, oder Wahrscheinlichkeitsrechner → Statistik → T-Schätzung eines Mittelwerts.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Das $z$-Quantil $1{,}96$ verwenden, obwohl $\sigma$ unbekannt ist.
+      - $[[o.m]]$ statt $[[val(o.m) - 1]]$ Freiheitsgrade nehmen.
+  c2:
+    hints:
+      - |-
+        Vier Punkte $(10 \mid \ldots)$, $(12 \mid \ldots)$, $(14 \mid \ldots)$, $(16 \mid \ldots)$ → vier Gleichungen.
+      - |-
+        Zum Beispiel: $1000a + 100b + 10c + d = $ erster Wert.
+      - |-
+        Lösen Sie das lineare Gleichungssystem mit Technologie.
+    solution: |-
+      **1. Punkte:** $t = 10, 12, 14, 16$ mit den Medianwerten [[o.f]]
+
+      **2. Gleichungen:** $f(10) = 1000a + 100b + 10c + d$, $f(12) = 1728a + 144b + 12c + d$, $f(14) = 2744a + 196b + 14c + d$, $f(16) = 4096a + 256b + 16c + d$ – jeweils gleich dem Wert aus der Angabe.
+
+      **3. Lösen:** 4×4-Gleichungssystem mit Technologie.
+
+      **Mit GeoGebra:** `Polynom({(10, …), (12, …), (14, …), (16, …)})` liefert das Interpolationspolynom direkt.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Werte den falschen Altersstufen zuordnen.
+      - Eine Regression statt Interpolation verwenden (bei 4 Punkten ident, aber Rundung beachten).
+  c3:
+    hints:
+      - |-
+        $h$ hat Grad 3, also ist $h'$ eine quadratische Funktion.
+      - |-
+        Zwei Extremstellen ↔ $h'(x) = 0$ hat zwei verschiedene Lösungen (mit Vorzeichenwechsel).
+      - |-
+        Eine quadratische Gleichung hat genau dann zwei verschiedene reelle Lösungen, wenn die Diskriminante positiv ist.
+    solution: |-
+      **1. Ableitung:** $h'(x) = 3ax^2 + 2bx + c$ – quadratisch
+
+      **2. Extremstellen:** Nullstellen von $h'$ mit Vorzeichenwechsel; zwei Extremstellen ⇒ zwei verschiedene Nullstellen
+
+      **3. Diskriminante:** $D > 0$
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - $D = 0$ wählen (dann gibt es einen Sattelpunkt, keine Extremstelle).
+      - Die Diskriminante von $h$ statt von $h'$ betrachten.

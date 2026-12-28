@@ -1,0 +1,62 @@
+id: am-bhs-b-komplexe-zahlen-polarform-konjugiert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Euler: $e^{j\varphi} = \cos \varphi + j \sin \varphi$.
+      - |-
+        Hier ist $\varphi = -\frac{\pi}{2}$, also $-90°$.
+      - |-
+        $\cos(-\frac{\pi}{2}) = 0$, $\sin(-\frac{\pi}{2}) = -1$.
+    solution: |-
+      **1. Euler:** $z_1 = [[o.r]] \cdot \left(\cos(-\tfrac{\pi}{2}) + j \sin(-\tfrac{\pi}{2})\right)$
+
+      **2. Einsetzen:** $= [[o.r]] \cdot (0 - j) = [[o.z1]]$
+
+      **Mit GeoGebra:** `[[o.r]] * exp(-ί * pi / 2)` (ί mit Alt+i) liefert die kartesische Form.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen des Winkels übersehen und $[[val(o.r)]]j$ angeben.
+      - Real- und Imaginärteil vertauschen.
+  a2:
+    hints:
+      - |-
+        $|z| = \sqrt{a^2 + b^2}$ mit $a = [[o.re]]$.
+      - |-
+        $[[o.R]]^2 = ([[o.re]])^2 + b^2$ nach $b$ auflösen.
+      - |-
+        Die Gleichung hat zwei Lösungen für $b$ (positiv und negativ).
+    solution: |-
+      **1. Ansatz:** $[[o.R]]^2 = ([[o.re]])^2 + b^2$
+
+      **2. Lösen:** $b^2 = [[val(o.R) ^ 2]] - [[val(o.re) ^ 2]] = [[val(o.R) ^ 2 - val(o.re) ^ 2]]$ ⇒ $b = \pm [[o.im]]$
+
+      **3. Zahlen:** $z = [[o.re]] \pm [[o.im]] j$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur eine der beiden Lösungen angeben.
+      - $b = [[o.R]] - |[[o.re]]|$ rechnen.
+  b1:
+    hints:
+      - |-
+        Multiplizieren Sie aus: $(a + bj)(a - bj)$.
+      - |-
+        Das ist die dritte binomische Formel: $a^2 - (bj)^2$.
+      - |-
+        $j^2 = -1$.
+    solution: |-
+      **1. Binomische Formel:** $z \cdot z^* = [[o.a]]^2 - ([[o.b]] j)^2$
+
+      **2. $j^2 = -1$:** $= [[val(o.a) ^ 2]] + [[val(o.b) ^ 2]] = [[o.p]]$
+
+      **3. Bemerkung:** $z \cdot z^* = |z|^2$ ist immer reell.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $j^2 = 1$ verwenden und $[[val(o.a) ^ 2 - val(o.b) ^ 2]]$ erhalten.
+      - Einen imaginären Rest stehen lassen.

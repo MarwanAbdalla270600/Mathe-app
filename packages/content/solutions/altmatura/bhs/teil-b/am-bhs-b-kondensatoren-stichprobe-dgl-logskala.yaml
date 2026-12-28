@@ -1,0 +1,84 @@
+id: am-bhs-b-kondensatoren-stichprobe-dgl-logskala
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Dichte von $\bar{X}$ hat Wendepunkte bei $\mu \pm \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        $\frac{\sigma}{\sqrt{n}} = [[o.wr]] - [[o.mu]] = [[val(o.wr) - val(o.mu)]]$ ⇒ $n = \left(\frac{[[o.sg]]}{[[val(o.wr) - val(o.mu)]]}\right)^2$.
+      - |-
+        Dann $P([[o.lo]] \le \bar{X} \le [[o.hi]])$ mit $\sigma_{\bar{X}} = [[val(o.wr) - val(o.mu)]]$ berechnen und von 1 abziehen.
+    solution: |-
+      **1. Standardfehler:** $\frac{\sigma}{\sqrt{n}} = [[val(o.wr) - val(o.mu)]]$ ⇒ $n = \left(\frac{[[o.sg]]}{[[val(o.wr) - val(o.mu)]]}\right)^2 = [[o.n]]$
+
+      **2. Wahrscheinlichkeit:** $\bar{X} \sim N([[o.mu]]; [[val(o.wr) - val(o.mu)]])$, $P([[o.lo]] \le \bar{X} \le [[o.hi]]) \approx [[num(1 - val(o.P), 4)]]$
+
+      **3. Gegenwahrscheinlichkeit:** $1 - [[num(1 - val(o.P), 4)]] = [[o.P]]$
+
+      **Mit GeoGebra:** `1 - (Normal([[dot(val(o.mu))]], [[dot(val(o.wr) - val(o.mu))]], [[dot(val(o.hi))]], true) - Normal([[dot(val(o.mu))]], [[dot(val(o.wr) - val(o.mu))]], [[dot(val(o.lo))]], true))`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden.
+      - $n = \frac{\sigma}{[[val(o.wr) - val(o.mu)]]}$ (ohne Quadrat).
+  b1:
+    hints:
+      - |-
+        $\sigma$ unbekannt → $t$-Verteilung mit $[[o.df]]$ Freiheitsgraden.
+      - |-
+        $t_{[[o.df]];\,0{,}975} = [[o.tq]]$.
+      - |-
+        $\bar{x} \pm [[o.tq]] \cdot \frac{[[o.s]]}{\sqrt{[[o.m]]}}$.
+    solution: |-
+      **1. Halbe Breite:** $[[o.tq]] \cdot \frac{[[o.s]]}{\sqrt{[[o.m]]}} \approx [[num(val(o.tq) * val(o.s) / sqrt(val(o.m)), 2)]]$
+
+      **2. Bereich:** $\lbrack [[o.xq]] - [[num(val(o.tq) * val(o.s) / sqrt(val(o.m)), 2)]];\ [[o.xq]] + [[num(val(o.tq) * val(o.s) / sqrt(val(o.m)), 2)]] \rbrack = \lbrack [[o.clo]];\ [[o.chi]] \rbrack$ nF
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → T-Schätzung eines Mittelwerts mit $\bar{x} = [[o.xq]]$, $s = [[o.s]]$, $n = [[o.m]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das $z$-Quantil $1{,}96$ verwenden.
+      - Nicht durch $\sqrt{[[o.m]]}$ dividieren.
+  c1:
+    hints:
+      - |-
+        „Momentane Änderungsrate der Spannung“ ist $\frac{du}{dt}$.
+      - |-
+        „Differenz zwischen $U_0$ und $u$“ ist $U_0 - u$.
+      - |-
+        „Direkt proportional mit Faktor $k$“: links $=$ $k \cdot$ rechts.
+    solution: |-
+      **1. Linke Seite:** $\frac{du}{dt}$
+
+      **2. Rechte Seite:** $k \cdot (U_0 - u)$
+
+      **3. Kontrolle:** Für $u < U_0$ ist $\frac{du}{dt} > 0$ – die Spannung steigt beim Aufladen ✓
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $u - U_0$ statt $U_0 - u$ (dann würde $u$ fallen).
+      - $u$ statt $\frac{du}{dt}$ auf die linke Seite schreiben.
+  d1:
+    hints:
+      - |-
+        Eine Gerade im ordinatenlogarithmischen System bedeutet: $u(t) = u_0 \cdot b^t$.
+      - |-
+        $u(0) = [[o.u0]]$ liefert $u_0$.
+      - |-
+        $u([[o.t2]]) = [[o.u2]]$: $b^{[[o.t2]]} = \frac{[[o.u2]]}{[[o.u0]]}$.
+    solution: |-
+      **1. Ansatz:** $u(t) = [[o.u0]] \cdot b^t$
+
+      **2. Zweiter Punkt:** $[[o.u0]] \cdot b^{[[o.t2]]} = [[o.u2]]$ ⇒ $b = \sqrt[ [[o.t2]] ]{\frac{[[o.u2]]}{[[o.u0]]}} \approx [[num((val(o.u2) / val(o.u0)) ^ (1 / val(o.t2)), 4)]]$
+
+      **3. Funktion:** $u(t) = [[o.u0]] \cdot [[o.b]]^t$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Eine lineare Funktion ansetzen (die $y$-Achse ist logarithmisch!).
+      - $\frac{[[o.u0]]}{[[o.u2]]}$ statt $\frac{[[o.u2]]}{[[o.u0]]}$ verwenden.

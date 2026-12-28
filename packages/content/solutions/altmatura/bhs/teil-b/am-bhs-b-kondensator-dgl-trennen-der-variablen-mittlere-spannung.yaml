@@ -1,0 +1,64 @@
+id: am-bhs-b-kondensator-dgl-trennen-der-variablen-mittlere-spannung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Umformen: $\frac{du}{dt} = \frac{U_0 - u}{\tau}$.
+      - |-
+        Trennen der Variablen: $\int \frac{du}{U_0 - u} = \int \frac{dt}{\tau}$.
+      - |-
+        Links ergibt sich $-\ln|U_0 - u|$; nach $u$ auflösen.
+    solution: |-
+      **1. Trennen:** $\frac{du}{U_0 - u} = \frac{dt}{\tau}$
+
+      **2. Integrieren:** $-\ln|U_0 - u| = \frac{t}{\tau} + C_1$
+
+      **3. Auflösen:** $U_0 - u = C \cdot e^{-\frac{t}{\tau}}$ ⇒ $u(t) = U_0 - C \cdot e^{-\frac{t}{\tau}}$
+
+      **Mit GeoGebra:** `LöseODE(τ u' + u = U, u, t)` im CAS (mit Variablen).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Minus bei $\int \frac{du}{U_0 - u}$ vergessen.
+      - $e^{-\tau t}$ statt $e^{-\frac{t}{\tau}}$ schreiben.
+  a2:
+    hints:
+      - |-
+        Allgemeine Lösung: $u(t) = [[o.U]] - C \cdot e^{-\frac{t}{[[o.tau]]}}$.
+      - |-
+        $u(0) = 0$: $[[o.U]] - C \cdot e^0 = 0$.
+      - |-
+        Daraus $C = [[o.U]]$; herausheben.
+    solution: |-
+      **1. Einsetzen:** $u(0) = [[o.U]] - C = 0$ ⇒ $C = [[o.U]]$
+
+      **2. Spezielle Lösung:** $u(t) = [[o.U]] - [[o.U]] e^{-\frac{t}{[[o.tau]]}} = [[o.U]] \cdot \left(1 - e^{-\frac{t}{[[o.tau]]}}\right)$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $C = 0$ setzen.
+      - $\frac{1}{\tau}$ statt $\tau$ in den Exponenten schreiben.
+  d2:
+    hints:
+      - |-
+        Fläche = Rechteck: $\int_0^{[[o.t1]]} u(t)\,dt = [[o.t1]] \cdot a$.
+      - |-
+        $a$ ist der Mittelwert von $u$ im Intervall $\lbrack 0; [[o.t1]] \rbrack$.
+      - |-
+        Stammfunktion: $[[o.U]] \cdot \left(t + [[o.tau]] e^{-\frac{t}{[[o.tau]]}}\right)$.
+    solution: |-
+      **1. Integral:** $\int_0^{[[o.t1]]} [[o.U]] (1 - e^{-\frac{t}{[[o.tau]]}})\,dt = [[o.U]] \cdot \left([[o.t1]] - [[o.tau]] \cdot (1 - e^{-\frac{[[o.t1]]}{[[o.tau]]}})\right) \approx [[num(val(o.U) * (val(o.t1) - val(o.tau) * (1 - exp(-val(o.t1) / val(o.tau)))), 2)]]$
+
+      **2. Mittelwert:** $a = \frac{1}{[[o.t1]]} \cdot [[num(val(o.U) * (val(o.t1) - val(o.tau) * (1 - exp(-val(o.t1) / val(o.tau)))), 2)]] \approx [[num(val(o.U) * (1 - val(o.tau) / val(o.t1) * (1 - exp(-val(o.t1) / val(o.tau)))), 2)]]$ V
+
+      **3. Deutung:** mittlere Kondensatorspannung im Zeitintervall von 0 bis [[o.t1]] s
+
+      **Mit GeoGebra:** `Integral([[o.U]] (1 - exp(-t/[[dot(val(o.tau))]])), 0, [[o.t1]]) / [[o.t1]]`
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:**
+      - Das Integral nicht durch $[[o.t1]]$ dividieren.
+      - $a$ als Spannung zum Zeitpunkt $t = [[o.t1]]$ deuten.

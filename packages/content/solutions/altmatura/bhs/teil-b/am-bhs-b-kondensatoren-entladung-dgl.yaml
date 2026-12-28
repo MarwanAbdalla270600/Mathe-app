@@ -1,0 +1,86 @@
+id: am-bhs-b-kondensatoren-entladung-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Tangente: $y = u_C'([[o.tau]]) \cdot (t - [[o.tau]]) + u_C([[o.tau]])$.
+      - |-
+        $u_C([[o.tau]]) = [[o.U]] e^{-1}$, $u_C'(t) = -\frac{[[o.U]]}{[[o.tau]]} e^{-t/[[o.tau]]}$.
+      - |-
+        Nullstelle der Tangente: $y = 0$ setzen.
+    solution: |-
+      **1. Punkt:** $u_C([[o.tau]]) = [[o.U]] \cdot e^{-1} \approx [[num(val(o.U) * exp(-1), 3)]]$
+
+      **2. Steigung:** $u_C'([[o.tau]]) = -\frac{[[o.U]]}{[[o.tau]]} e^{-1} \approx [[o.kt]]$
+
+      **3. Tangente:** $y = [[o.kt]] \cdot (t - [[o.tau]]) + [[num(val(o.U) * exp(-1), 3)]] = [[o.kt]] t + [[o.dt]]$
+
+      **4. Nullstelle:** $t = \frac{[[o.dt]]}{[[num(-val(o.kt), 3)]]} = [[o.t2]]$ ms (allgemein $2\tau$)
+
+      **Mit GeoGebra:** `Tangente([[o.tau]], u)` und `Nullstelle(…)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den inneren Faktor $-\frac{1}{[[o.tau]]}$ beim Ableiten vergessen.
+      - Die Tangente bei $t = 0$ statt bei $t = [[o.tau]]$ aufstellen.
+  b1:
+    hints:
+      - |-
+        Stammfunktion von $\frac{U_0}{R} e^{-\frac{t}{RC}}$: $-U_0 C \cdot e^{-\frac{t}{RC}}$.
+      - |-
+        Grenzen $0$ und $\tau = RC$ einsetzen: $q = U_0 C (1 - e^{-1})$.
+      - |-
+        mF in F umrechnen: $[[o.Cm]]$ mF $= [[num(val(o.Cm) / 1000, 4)]]$ F.
+    solution: |-
+      **1. Integral:** $q(\tau) = \left[-U_0 C e^{-\frac{t}{RC}}\right]_0^{RC} = U_0 C (1 - e^{-1})$
+
+      **2. Einsetzen:** $q = [[o.U0]] \cdot [[num(val(o.Cm) / 1000, 4)]] \cdot (1 - e^{-1}) \approx [[o.q]]$ C
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - mF nicht in F umrechnen (Ergebnis 1000-mal zu groß).
+      - $U_0 C$ ohne den Faktor $1 - e^{-1}$ angeben (das wäre die gesamte Ladung).
+  c1:
+    hints:
+      - |-
+        $\arg\left(\frac{1}{w}\right) = -\arg(w)$.
+      - |-
+        Nenner $1 + j \cdot [[o.wrc]]$: Realteil $1$, Imaginärteil $[[o.wrc]]$.
+      - |-
+        $\arg(1 + j \cdot [[o.wrc]]) = \arctan([[o.wrc]])$.
+    solution: |-
+      **1. Nenner:** $\arg(1 + [[o.wrc]] j) = \arctan\left(\frac{[[o.wrc]]}{1}\right) \approx [[num(atand(val(o.wrc)), 2)]]°$
+
+      **2. Kehrwert:** $\varphi = -\arctan([[o.wrc]]) \approx [[o.ph]]°$
+
+      **Mit GeoGebra:** `arg(1 / (1 + [[dot(val(o.wrc))]] ί))` (in Grad).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen vergessen.
+      - Den Winkel im Bogenmaß angeben.
+  d1:
+    hints:
+      - |-
+        Allgemeine Lösung: $u_C(t) = [[o.Ue]] - K e^{-t/[[o.tau]]}$.
+      - |-
+        Anfangsbedingung $u_C(0) = 2$: $[[o.Ue]] - K = 2$.
+      - |-
+        Daraus $K = [[val(o.Ue) - 2]]$.
+    solution: |-
+      **1. Allgemeine Lösung:** $u_C(t) = [[o.Ue]] - K \cdot e^{-t/[[o.tau]]}$ (stationär $[[o.Ue]]$ V plus homogene Lösung)
+
+      **2. Anfangswert:** $u_C(0) = [[o.Ue]] - K = 2$ ⇒ $K = [[o.Kd]]$
+
+      **3. Spezielle Lösung:** $u_C(t) = [[o.Ue]] - [[o.Kd]] \cdot e^{-t/[[o.tau]]}$
+
+      **Mit GeoGebra:** `LöseODE(u' + u/[[o.tau]] = [[o.Ue]]/[[o.tau]], (0, 2))` im CAS.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $K = 2$ setzen.
+      - Das Vorzeichen von $K$ falsch übernehmen.

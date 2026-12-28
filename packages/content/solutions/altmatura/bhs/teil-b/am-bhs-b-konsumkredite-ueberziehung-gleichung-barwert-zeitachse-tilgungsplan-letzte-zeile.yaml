@@ -1,0 +1,64 @@
+id: am-bhs-b-konsumkredite-ueberziehung-gleichung-barwert-zeitachse-tilgungsplan-letzte-zeile
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bezugszeitpunkt: nach 2 Monaten. Alle Beträge dorthin aufzinsen.
+      - |-
+        Die Schuld $-[[o.S]]$ wird 2 Monate verzinst, die erste Einzahlung 1 Monat, die zweite gar nicht.
+      - |-
+        Die Summe ist der Kontostand [[o.End]].
+    solution: |-
+      **1. Schuld:** $-[[num(val(o.S), 0)]] \cdot (1 + i_{12})^2$
+
+      **2. Einzahlungen:** $[[num(val(o.E), 0)]] \cdot (1 + i_{12})$ (nach 1 Monat) und $[[num(val(o.E), 0)]]$ (nach 2 Monaten)
+
+      **3. Gleichung:** $-[[num(val(o.S), 0)]] (1 + i_{12})^2 + [[num(val(o.E), 0)]] (1 + i_{12}) + [[num(val(o.E), 0)]] = [[num(val(o.End), 2)]]$
+
+      **Mit GeoGebra:** `NLöse(-[[num(val(o.S), 0)]] (1 + i)^2 + [[num(val(o.E), 0)]] (1 + i) + [[num(val(o.E), 0)]] = [[dot(val(o.End))]], i = 0.01)` liefert $i_{12}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die zweite Einzahlung auch aufzinsen.
+      - Die Schuld nur einen Monat verzinsen.
+  c1:
+    hints:
+      - |-
+        Zeitachse in Quartalen zeichnen: Wann ist die erste, wann die letzte Rate fällig?
+      - |-
+        Endwert der [[o.n]] Raten zum Zeitpunkt der letzten Rate: $R \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$ mit $q = 1 + \frac{[[num(val(o.iq))]]}{100}$.
+      - |-
+        Dann um so viele Quartale abzinsen, wie die letzte Rate nach dem Kauf liegt.
+    solution: |-
+      **1. Zeitpunkte:** erste Rate [[o.when]] nach dem Kauf, danach vierteljährlich – insgesamt [[o.n]] Raten.
+
+      **2. Endwert:** $[[num(val(o.R), 0)]] \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$ zum Zeitpunkt der letzten Rate
+
+      **3. Abzinsen:** mit $q^{-k}$, $k$ = Quartal der letzten Rate (erste Rate nach $m$ Quartalen ⇒ $k = m + [[val(o.n) - 1]]$)
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Mit $q^{-[[o.n]]}$ abzinsen, obwohl die erste Rate nicht nach genau einem Quartal fällig ist.
+      - Den Endwert mit dem Barwert verwechseln.
+  c2:
+    hints:
+      - |-
+        Zinsanteil = Restschuld vom Jahresbeginn · $i$.
+      - |-
+        Im letzten Jahr wird die ganze Restschuld getilgt: Tilgungsanteil = € [[o.K3]].
+      - |-
+        Annuität = Zinsanteil + Tilgungsanteil; Restschuld danach 0.
+    solution: |-
+      **1. Zinsanteil:** $[[num(val(o.K3), 2)]] \cdot [[num(val(o.i) / 100, 3)]] \approx [[num(val(o.K3) * val(o.i) / 100, 2)]]$ €
+
+      **2. Tilgungsanteil:** $[[num(val(o.K3), 2)]]$ € (gesamte Restschuld)
+
+      **3. Annuität:** $[[num(val(o.K3) * val(o.i) / 100, 2)]] + [[num(val(o.K3), 2)]] = [[num(val(o.K3) * (1 + val(o.i) / 100), 2)]]$ €; Restschuld $0$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Zinsen von der Annuität statt von der Restschuld berechnen.
+      - Den Zinsanteil als Tilgung verbuchen.
