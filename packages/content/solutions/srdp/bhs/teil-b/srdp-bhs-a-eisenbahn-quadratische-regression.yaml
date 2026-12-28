@@ -1,0 +1,24 @@
+id: srdp-bhs-a-eisenbahn-quadratische-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Jahre ab 1850 | Länge) eingeben und quadratische Regression wählen.
+      - |-
+        $f(t) = a t^2 + b t + c$.
+      - |-
+        Für Lücke (2): $f(t) = [[o.P]]$ lösen; die positive Lösung ist gesucht.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num((0.0025*val(o.y0) - 0.0025*val(o.y1) - 0.0025*val(o.y2) + 0.0025*val(o.y3)),1)]] t^2 + [[num((0 - 0.105*val(o.y0) + 0.065*val(o.y1) + 0.085*val(o.y2) - 0.045*val(o.y3)),0)]] t + [[num((0.95*val(o.y0) + 0.15*val(o.y1) - 0.15*val(o.y2) + 0.05*val(o.y3)),0)]]$
+
+      **2. Gleichung:** $[[num((0.0025*val(o.y0) - 0.0025*val(o.y1) - 0.0025*val(o.y2) + 0.0025*val(o.y3)),1)]] t^2 + [[num((0 - 0.105*val(o.y0) + 0.065*val(o.y1) + 0.085*val(o.y2) - 0.045*val(o.y3)),0)]] t + [[num((0.95*val(o.y0) + 0.15*val(o.y1) - 0.15*val(o.y2) + 0.05*val(o.y3)),0)]] = [[o.P]]$
+
+      **3. Lösen:** positive Lösung $t \approx [[num(((-(0 - 0.105*val(o.y0) + 0.065*val(o.y1) + 0.085*val(o.y2) - 0.045*val(o.y3))+sqrt((0 - 0.105*val(o.y0) + 0.065*val(o.y1) + 0.085*val(o.y2) - 0.045*val(o.y3))^2-4*(0.0025*val(o.y0) - 0.0025*val(o.y1) - 0.0025*val(o.y2) + 0.0025*val(o.y3))*((0.95*val(o.y0) + 0.15*val(o.y1) - 0.15*val(o.y2) + 0.05*val(o.y3))-val(o.P))))/(2*(0.0025*val(o.y0) - 0.0025*val(o.y1) - 0.0025*val(o.y2) + 0.0025*val(o.y3)))),1)]]$ Jahre nach Beginn 1850
+
+      **Mit GeoGebra:** `f = TrendPoly({(0, [[o.y0]]), (10, [[o.y1]]), (20, [[o.y2]]), (30, [[o.y3]])}, 2)`, dann `Löse(f(t) = [[o.P]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den 10-fachen Umfang falsch berechnen ($10 \cdot 2 \cdot 6378 \cdot \pi \approx [[o.P]]$ km).
+      - Die negative Lösung der quadratischen Gleichung nehmen.

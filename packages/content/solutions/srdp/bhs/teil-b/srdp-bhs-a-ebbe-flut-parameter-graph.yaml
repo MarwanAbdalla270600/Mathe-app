@@ -1,0 +1,26 @@
+id: srdp-bhs-a-ebbe-flut-parameter-graph
+subtasks:
+  a:
+    hints:
+      - |-
+        Tiefstwert 0 m, Höchstwert $[[o.H]]$ m ⇒ Mittellage $A = \frac{0 + [[o.H]]}{2}$, Amplitude $B = \frac{[[o.H]] - 0}{2}$.
+      - |-
+        Eine Periode dauert $[[o.T]]$ h ⇒ $\omega = \frac{2\pi}{[[o.T]]}$.
+      - |-
+        Bei $t = 0$ Niedrigwasser ⇒ $\sin(\varphi) = -1$ ⇒ $\varphi = -\frac{\pi}{2}$.
+    solution: |-
+      **1. Mittellage und Amplitude:** $A = B = \frac{[[o.H]]}{2} = [[num(o.H/2,1)]]$
+
+      **2. Kreisfrequenz:** $\omega = \frac{2\pi}{[[o.T]]} \approx [[num(2*pi/val(o.T),4)]]$
+
+      **3. Phase:** $h(0) = A + B\sin(\varphi) = 0$ ⇒ $\sin(\varphi) = -1$ ⇒ $\varphi = -\frac{\pi}{2}$
+
+      **4. Auswahl:** Die zutreffenden Aussagen sind die zwei angebotenen unter $A = B$, $\omega = \frac{2\pi}{T}$, $\varphi = -\frac{\pi}{2}$.
+
+      **Mit GeoGebra:** `h(t) = [[dot(o.H/2)]] + [[dot(o.H/2)]] sin(2pi/[[dot(val(o.T))]] t - pi/2)` zeichnen und mit der Abbildung vergleichen.
+
+      **Ergebnis:** Zutreffend sind die angebotenen Aussagen aus [[o.R1]], [[o.R2]], [[o.R3]].
+
+      **Typische Fehler:**
+      - Als Mittellage den Höchstwert $[[o.H]]$ nehmen.
+      - $\omega = \frac{\pi}{T}$ oder $\omega = T$ wählen.

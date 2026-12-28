@@ -1,0 +1,26 @@
+id: srdp-bhs-a-elektroauto-beschleunigungszeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Umrechnen: $[[o.v1]]$ km/h $= \frac{[[o.v1]]}{3{,}6}$ m/s, $[[o.v2]]$ km/h $= \frac{[[o.v2]]}{3{,}6}$ m/s.
+      - |-
+        $v(t) = w$ ⇒ $1 - e^{-[[o.k]] t} = \frac{w}{[[o.vm]]}$ ⇒ $t = -\frac{\ln\left(1 - \frac{w}{[[o.vm]]}\right)}{[[o.k]]}$.
+      - |-
+        Gesucht ist die Differenz der beiden Zeitpunkte.
+    solution: |-
+      **1. Umrechnen:** $\frac{[[o.v1]]}{3{,}6} \approx [[num(o.v1/3.6,3)]]$ m/s, $\frac{[[o.v2]]}{3{,}6} \approx [[num(o.v2/3.6,3)]]$ m/s
+
+      **2. Erster Zeitpunkt:** $t_1 = -\frac{\ln\left(1 - \frac{[[num(o.v1/3.6,3)]]}{[[o.vm]]}\right)}{[[o.k]]} \approx [[num((-ln(1-o.v1/3.6/o.vm)/val(o.k)),3)]]$ s
+
+      **3. Zweiter Zeitpunkt:** $t_2 = -\frac{\ln\left(1 - \frac{[[num(o.v2/3.6,3)]]}{[[o.vm]]}\right)}{[[o.k]]} \approx [[num((-ln(1-o.v2/3.6/o.vm)/val(o.k)),3)]]$ s
+
+      **4. Differenz:** $t_2 - t_1 \approx [[num((-ln(1-o.v2/3.6/o.vm)/val(o.k))-(-ln(1-o.v1/3.6/o.vm)/val(o.k)),2)]]$ s
+
+      **Mit GeoGebra:** `v(t) = [[o.vm]] (1 - exp(-[[dot(val(o.k))]] t))`, dann `Löse(v(t) = [[o.v2]]/3.6, t) - Löse(v(t) = [[o.v1]]/3.6, t)` bzw. beide Zeitpunkte einzeln.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Geschwindigkeiten in km/h einsetzen.
+      - Nur $t_2$ statt der Differenz angeben.

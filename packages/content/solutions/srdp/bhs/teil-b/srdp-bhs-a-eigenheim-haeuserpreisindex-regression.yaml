@@ -1,0 +1,22 @@
+id: srdp-bhs-a-eigenheim-haeuserpreisindex-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Jahre ab 2010 | Index) eingeben und exponentielle Regression wählen.
+      - |-
+        Ergebnis $H(t) = c \cdot a^t$.
+      - |-
+        $a = 1 + \frac{p}{100}$: Der Faktor $a$ beschreibt die prozentuelle Änderung pro Jahr.
+    solution: |-
+      **1. Regression:** $H(t) \approx [[num(exp((0.4411764705882353*ln(val(o.y0)) + 0.38235294117647056*ln(val(o.y1)) + 0.2647058823529412*ln(val(o.y2)) + 0.08823529411764706*ln(val(o.y3)) - 0.029411764705882353*ln(val(o.y4)) - 0.14705882352941177*ln(val(o.y5)))),2)]] \cdot [[num(exp((0 - 0.058823529411764705*ln(val(o.y0)) - 0.046218487394957986*ln(val(o.y1)) - 0.02100840336134454*ln(val(o.y2)) + 0.01680672268907563*ln(val(o.y3)) + 0.04201680672268908*ln(val(o.y4)) + 0.06722689075630252*ln(val(o.y5)))),4)]]^t$ (Technologie passt $\ln H$ linear an)
+
+      **2. Deutung von $a$:** $a \approx [[num(exp((0 - 0.058823529411764705*ln(val(o.y0)) - 0.046218487394957986*ln(val(o.y1)) - 0.02100840336134454*ln(val(o.y2)) + 0.01680672268907563*ln(val(o.y3)) + 0.04201680672268908*ln(val(o.y4)) + 0.06722689075630252*ln(val(o.y5)))),4)]] = 1 + [[num(exp((0 - 0.058823529411764705*ln(val(o.y0)) - 0.046218487394957986*ln(val(o.y1)) - 0.02100840336134454*ln(val(o.y2)) + 0.01680672268907563*ln(val(o.y3)) + 0.04201680672268908*ln(val(o.y4)) + 0.06722689075630252*ln(val(o.y5))))-1,4)]]$ ⇒ jährliche Zunahme um ca. $[[num(100*(exp((0 - 0.058823529411764705*ln(val(o.y0)) - 0.046218487394957986*ln(val(o.y1)) - 0.02100840336134454*ln(val(o.y2)) + 0.01680672268907563*ln(val(o.y3)) + 0.04201680672268908*ln(val(o.y4)) + 0.06722689075630252*ln(val(o.y5))))-1),1)]]\,\%$
+
+      **Mit GeoGebra:** `l = {(0, [[dot(val(o.y0))]]), (1, [[dot(val(o.y1))]]), (3, [[dot(val(o.y2))]]), (6, [[dot(val(o.y3))]]), (8, [[dot(val(o.y4))]]), (10, [[dot(val(o.y5))]])}`, dann `TrendExp2(l)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a$ als Zunahme in Indexpunkten deuten.
+      - $a - 1$ nicht in Prozent umrechnen ($1{,}06$ heißt $6\,\%$, nicht $1{,}06\,\%$).
