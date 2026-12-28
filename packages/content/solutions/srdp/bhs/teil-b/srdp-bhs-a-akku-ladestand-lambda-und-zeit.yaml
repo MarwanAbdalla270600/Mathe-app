@@ -1,0 +1,24 @@
+id: srdp-bhs-a-akku-ladestand-lambda-und-zeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Setzen Sie $A([[o.t1]]) = [[o.y1]]$ an: $100 - [[o.A]] \cdot e^{-\lambda \cdot [[o.t1]]} = [[o.y1]]$.
+      - |-
+        Umformen: $e^{-[[o.t1]]\lambda} = \frac{[[100 - o.y1]]}{[[o.A]]}$, dann logarithmieren.
+      - |-
+        Für Lücke (2): $A(t) = [[o.y2]]$ mit dem gefundenen $\lambda$ nach $t$ lösen.
+    solution: |-
+      **1. Ansatz für $\lambda$:** $[[o.A]] \cdot e^{-[[o.t1]]\lambda} = 100 - [[o.y1]] = [[100 - o.y1]]$ ⇒ $e^{-[[o.t1]]\lambda} = \frac{[[100 - o.y1]]}{[[o.A]]}$
+
+      **2. Logarithmieren:** $\lambda = -\frac{1}{[[o.t1]]} \cdot \ln\left(\frac{[[100 - o.y1]]}{[[o.A]]}\right) \approx [[num((-ln((100-o.y1)/o.A)/o.t1),4)]]$
+
+      **3. Zeit für $[[o.y2]]\,\%$:** $e^{-\lambda t} = \frac{[[100 - o.y2]]}{[[o.A]]}$ ⇒ $t = -\frac{\ln\left(\frac{[[100 - o.y2]]}{[[o.A]]}\right)}{[[num((-ln((100-o.y1)/o.A)/o.t1),4)]]} \approx [[num(-ln((100-o.y2)/o.A)/(-ln((100-o.y1)/o.A)/o.t1),2)]]$ h
+
+      **Mit GeoGebra:** `Löse(100 - [[o.A]] exp(-k*[[o.t1]]) = [[o.y1]], k)`, dann `A(t) = 100 - [[o.A]] exp(-k t)` und `Löse(A(t) = [[o.y2]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.y1]]}{[[o.A]]}$ statt $\frac{100 - [[o.y1]]}{[[o.A]]}$ logarithmieren.
+      - Das Minus vor dem Logarithmus vergessen (negatives $\lambda$).

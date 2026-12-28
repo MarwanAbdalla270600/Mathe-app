@@ -1,0 +1,24 @@
+id: srdp-bhs-a-attersee-vektor-laenge
+subtasks:
+  a:
+    hints:
+      - |-
+        $\overrightarrow{NW}$ hat die Richtung von $\vec{v}$ und die Länge $[[o.d]]$.
+      - |-
+        Einheitsvektor: $\vec{v}_0 = \frac{\vec{v}}{|\vec{v}|}$.
+      - |-
+        $\overrightarrow{NW} = [[o.d]] \cdot \vec{v}_0 = \frac{[[o.d]]}{|\vec{v}|} \cdot \vec{v}$.
+    solution: |-
+      **1. Länge von $\vec{v}$:** $|\vec{v}| = [[(o.v == '\begin{pmatrix} 3 \\ 2 \end{pmatrix}' ? '\sqrt{3^2 + 2^2} = \sqrt{13}' : o.v == '\begin{pmatrix} 3 \\ 1 \end{pmatrix}' ? '\sqrt{3^2 + 1^2} = \sqrt{10}' : o.v == '\begin{pmatrix} 4 \\ 3 \end{pmatrix}' ? '\sqrt{4^2 + 3^2} = 5' : o.v == '\begin{pmatrix} 5 \\ 2 \end{pmatrix}' ? '\sqrt{5^2 + 2^2} = \sqrt{29}' : '\sqrt{2^2 + 1^2} = \sqrt{5}')]] \approx [[num((o.v == '\begin{pmatrix} 3 \\ 2 \end{pmatrix}' ? sqrt(13) : o.v == '\begin{pmatrix} 3 \\ 1 \end{pmatrix}' ? sqrt(10) : o.v == '\begin{pmatrix} 4 \\ 3 \end{pmatrix}' ? 5 : o.v == '\begin{pmatrix} 5 \\ 2 \end{pmatrix}' ? sqrt(29) : sqrt(5)),3)]]$
+
+      **2. Faktor:** $\frac{[[o.d]]}{[[num((o.v == '\begin{pmatrix} 3 \\ 2 \end{pmatrix}' ? sqrt(13) : o.v == '\begin{pmatrix} 3 \\ 1 \end{pmatrix}' ? sqrt(10) : o.v == '\begin{pmatrix} 4 \\ 3 \end{pmatrix}' ? 5 : o.v == '\begin{pmatrix} 5 \\ 2 \end{pmatrix}' ? sqrt(29) : sqrt(5)),3)]]} \approx [[num(val(o.d)/(o.v == '\begin{pmatrix} 3 \\ 2 \end{pmatrix}' ? sqrt(13) : o.v == '\begin{pmatrix} 3 \\ 1 \end{pmatrix}' ? sqrt(10) : o.v == '\begin{pmatrix} 4 \\ 3 \end{pmatrix}' ? 5 : o.v == '\begin{pmatrix} 5 \\ 2 \end{pmatrix}' ? sqrt(29) : sqrt(5)),3)]]$
+
+      **3. Vektor:** $\overrightarrow{NW} = [[num(val(o.d)/(o.v == '\begin{pmatrix} 3 \\ 2 \end{pmatrix}' ? sqrt(13) : o.v == '\begin{pmatrix} 3 \\ 1 \end{pmatrix}' ? sqrt(10) : o.v == '\begin{pmatrix} 4 \\ 3 \end{pmatrix}' ? 5 : o.v == '\begin{pmatrix} 5 \\ 2 \end{pmatrix}' ? sqrt(29) : sqrt(5)),3)]] \cdot [[o.v]]$ (Länge $[[o.d]]$ km, Richtung von $\vec{v}$)
+
+      **Mit GeoGebra:** `v = Vektor((…, …))` mit den Koordinaten von $\vec{v}$, dann `[[dot(val(o.d))]]*EinheitsVektor(v)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\vec{v}$ mit $[[o.d]]$ multiplizieren, ohne vorher zu normieren.
+      - Durch $[[o.d]]$ statt durch $|\vec{v}|$ dividieren.

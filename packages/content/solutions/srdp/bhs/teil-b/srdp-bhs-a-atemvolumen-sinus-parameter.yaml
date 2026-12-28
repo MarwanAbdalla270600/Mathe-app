@@ -1,0 +1,24 @@
+id: srdp-bhs-a-atemvolumen-sinus-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Mittellage ist 3 L, das Minimum $[[o.vmin]]$ L ⇒ Amplitude $A = 3 - [[o.vmin]]$.
+      - |-
+        Vom Minimum zum Maximum vergeht eine halbe Periode: $\frac{T}{2} = [[o.tm]]$ s ⇒ $\omega = \frac{2\pi}{T}$.
+      - |-
+        Bei $t = 0$ ist $V$ minimal ⇒ $\sin(\varphi) = -1$.
+    solution: |-
+      **1. Amplitude:** $A = 3 - [[o.vmin]] = [[num(3-val(o.vmin),2)]]$
+
+      **2. Periode:** $T = 2 \cdot [[o.tm]] = [[num(2*val(o.tm),1)]]$ s ⇒ $\omega = \frac{2\pi}{[[num(2*val(o.tm),1)]]} = \frac{\pi}{[[o.tm]]} \approx [[num(pi/val(o.tm),3)]]$
+
+      **3. Phase:** $V(0) = 3 + A\sin(\varphi)$ minimal ⇒ $\sin(\varphi) = -1$ ⇒ $\varphi = -\frac{\pi}{2}$ (im Bereich $-\pi < \varphi \leq \pi$)
+
+      **Mit GeoGebra:** `V(t) = 3 + [[dot(3-val(o.vmin))]] sin(pi/[[dot(val(o.tm))]] t - pi/2)` zeichnen und prüfen: Minimum bei $t = 0$, Maximum bei $t = [[o.tm]]$.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Zeit vom Minimum zum Maximum als ganze Periode nehmen ($\omega$ doppelt so groß).
+      - $\varphi = +\frac{\pi}{2}$ wählen – dann startet die Kurve im Maximum.
