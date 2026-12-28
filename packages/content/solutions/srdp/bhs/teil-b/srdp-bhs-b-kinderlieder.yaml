@@ -1,0 +1,42 @@
+id: srdp-bhs-b-kinderlieder
+subtasks:
+  a1:
+    hints:
+      - |-
+        Beide Lieder kennen $[[b]]$ von $[[nn]]$ Kindern.
+      - |-
+        Zwei verschiedene Kinder: ohne Zurücklegen, beim zweiten Kind sind es $[[nn - 1]]$ Kinder und noch $[[b - 1]]$ günstige.
+      - |-
+        Die beiden Wahrscheinlichkeiten multiplizieren und kürzen.
+    solution: |-
+      **1. Erstes Kind:** $\frac{[[b]]}{[[nn]]}$
+
+      **2. Zweites Kind:** $\frac{[[b - 1]]}{[[nn - 1]]}$
+
+      **3. Produkt:** $P = \frac{[[b]]}{[[nn]]} \cdot \frac{[[b - 1]]}{[[nn - 1]]} = \frac{[[b * (b - 1)]]}{[[nn * (nn - 1)]]} = [[frac(b * (b - 1), nn * (nn - 1))]]$
+
+      **Ergebnis:** $[[frac(b * (b - 1), nn * (nn - 1))]]$
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen: $\left(\frac{[[b]]}{[[nn]]}\right)^2$.
+      - Die $[[a]]$ Kinder verwenden, die nur *[[lied.x]]* (eventuell auch beide) kennen.
+  a2:
+    hints:
+      - |-
+        $[[c]]$ ist die Anzahl der Kinder, die keines der beiden Lieder kennen.
+      - |-
+        Der erste Faktor: das erste Kind stammt aus dieser Gruppe; der zweite: auch das zweite (eines weniger, ohne Zurücklegen).
+      - |-
+        Es gibt nur einen Pfad und keinen Faktor $2$.
+    solution: |-
+      **1. Erster Faktor:** $\frac{[[c]]}{[[nn]]}$ = erstes Kind kennt keines der Lieder.
+
+      **2. Zweiter Faktor:** $\frac{[[c - 1]]}{[[nn - 1]]}$ = auch das zweite Kind kennt keines (eines dieser Kinder ist schon gewählt).
+
+      **3. Ereignis:** Beide ausgewählten Kinder kennen keines der beiden Lieder.
+
+      **Ergebnis:** Beide ausgewählten Kinder kennen keines der beiden Lieder.
+
+      **Typische Fehler:**
+      - „mindestens eines“ wählen (dafür bräuchte man das Gegenereignis).
+      - „genau eines“ wählen (dafür bräuchte man zwei Pfade).

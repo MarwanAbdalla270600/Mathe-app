@@ -1,0 +1,22 @@
+id: srdp-bhs-b-kondensator-entladung-parameter-dgl
+subtasks:
+  a:
+    hints:
+      - |-
+        $u_0 = [[o.u0]]$, dann $[[o.u1]] = [[o.u0]] \cdot e^{-\lambda \cdot [[o.t1]]}$.
+      - |-
+        Durch $[[o.u0]]$ dividieren und logarithmieren: $\lambda = \frac{\ln\left(\frac{[[o.u0]]}{[[o.u1]]}\right)}{[[o.t1]]}$.
+      - |-
+        Exponentielle Abnahme: Die Änderungsrate ist proportional zum aktuellen Wert.
+    solution: |-
+      **1. Gleichung:** $e^{-[[o.t1]] \lambda} = \frac{[[o.u1]]}{[[o.u0]]} \approx [[num(val(o.u1)/o.u0,4)]]$
+
+      **2. Logarithmieren:** $\lambda = -\frac{\ln([[num(val(o.u1)/o.u0,4)]])}{[[o.t1]]} \approx [[num(ln(o.u0/val(o.u1))/o.t1,4)]]$
+
+      **3. Differenzialgleichung:** $u_C'(t) = -\lambda \cdot u_0 e^{-\lambda t} = -\lambda \cdot u_C(t)$, also $\frac{du_C}{dt} = -k \cdot u_C(t)$ mit $k = \lambda$.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das Minus beim Logarithmieren verlieren (negatives $\lambda$).
+      - $\frac{du_C}{dt} = -k$ wählen (das wäre lineare Abnahme).

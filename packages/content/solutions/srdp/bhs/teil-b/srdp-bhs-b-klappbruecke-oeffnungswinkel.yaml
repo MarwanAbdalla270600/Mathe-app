@@ -1,0 +1,22 @@
+id: srdp-bhs-b-klappbruecke-oeffnungswinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Skizze: Arm vom Gelenk aus unter dem Winkel $\alpha$ hochgeklappt; das Schiff fährt mittig.
+      - |-
+        Höhe der Schiffsoberkante über dem Gelenk: $[[o.hs]] - [[o.hj]] = [[o.hs-o.hj]]$ m. Horizontaler Platz vom Gelenk bis zur Sicherheitsgrenze: $\frac{[[o.Lm]]}{2} - \frac{[[o.bs]]}{2} - [[o.d]]$ m.
+      - |-
+        Im rechtwinkeligen Dreieck: $\tan(\alpha) = \frac{\text{Höhe}}{\text{horizontaler Abstand}}$.
+    solution: |-
+      **1. Höhe:** $[[o.hs]] - [[o.hj]] = [[o.hs-o.hj]]$ m
+
+      **2. Horizontal:** $[[num(o.Lm/2,1)]] - [[num(o.bs/2,1)]] - [[o.d]] = [[num(o.Lm/2-o.bs/2-val(o.d),2)]]$ m
+
+      **3. Winkel:** $\tan(\alpha) = \frac{[[o.hs-o.hj]]}{[[num(o.Lm/2-o.bs/2-val(o.d),2)]]}$ ⇒ $\alpha \approx [[num(atand((o.hs-o.hj)/(o.Lm/2-o.bs/2-val(o.d))),1)]]^\circ$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Schiffshöhe statt der Höhe über dem Gelenk verwenden.
+      - Die halbe Schiffsbreite oder den Sicherheitsabstand nicht abziehen.
