@@ -1,0 +1,22 @@
+id: srdp-bhs-a-streaming-logistisch-parameter-c
+subtasks:
+  a:
+    hints:
+      - |-
+        $f(0) = \frac{[[o.Gm]]}{1 + c} = [[o.N0]]$.
+      - |-
+        Stärkstes Wachstum (Wendepunkt) bei $f(t) = \frac{[[o.Gm]]}{2}$ ⇒ $c \cdot e^{-[[o.lam]] t} = 1$.
+      - |-
+        $t = \frac{\ln(c)}{[[o.lam]]}$.
+    solution: |-
+      **1. Parameter $c$:** $1 + c = \frac{[[o.Gm]]}{[[o.N0]]} = [[num(o.Gm/o.N0,3)]]$ ⇒ $c = [[num(o.Gm/o.N0-1,3)]]$
+
+      **2. Wendestelle:** $c \cdot e^{-[[o.lam]] t} = 1$ ⇒ $t = \frac{\ln([[num(o.Gm/o.N0-1,3)]])}{[[o.lam]]} \approx [[num(ln(o.Gm/o.N0-1)/val(o.lam),1)]]$ Monate
+
+      **Mit GeoGebra:** `f(t) = [[o.Gm]] / (1 + [[dot(o.Gm/o.N0-1)]] exp(-[[dot(val(o.lam))]] t))` – `Wendepunkt(f)` bestätigt die Stelle.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $c = \frac{[[o.Gm]]}{[[o.N0]]}$ (die $1$ nicht abziehen).
+      - Das stärkste Wachstum beim Erreichen der Sättigungsgrenze vermuten.

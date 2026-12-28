@@ -1,0 +1,24 @@
+id: srdp-bhs-a-tee-abkuehlung-zeitkonstante
+subtasks:
+  a:
+    hints:
+      - |-
+        $\vartheta(t) = [[o.TA - o.TU]] \cdot e^{-kt} + [[o.TU]]$.
+      - |-
+        $\vartheta([[o.t1]]) = [[o.y1]]$ ⇒ $e^{-[[o.t1]] k} = \frac{[[o.y1]] - [[o.TU]]}{[[o.TA - o.TU]]}$.
+      - |-
+        Mit dem gefundenen $k$ dann $\vartheta([[o.t2]])$ berechnen.
+    solution: |-
+      **1. Umformen:** $e^{-[[o.t1]] k} = \frac{[[num(val(o.y1)-o.TU,1)]]}{[[o.TA - o.TU]]} \approx [[num((val(o.y1)-o.TU)/(o.TA-o.TU),4)]]$
+
+      **2. Zeitkonstante:** $k = -\frac{1}{[[o.t1]]} \ln([[num((val(o.y1)-o.TU)/(o.TA-o.TU),4)]]) \approx [[num(-ln((val(o.y1)-o.TU)/(o.TA-o.TU))/o.t1,4)]]$ min⁻¹
+
+      **3. Temperatur nach $[[o.t2]]$ min:** $\vartheta([[o.t2]]) = [[o.TA - o.TU]] \cdot e^{-[[num(-ln((val(o.y1)-o.TU)/(o.TA-o.TU))/o.t1,4)]] \cdot [[o.t2]]} + [[o.TU]] \approx [[num((o.TA-o.TU)*((val(o.y1)-o.TU)/(o.TA-o.TU))^(o.t2/o.t1)+o.TU,1)]]$ °C
+
+      **Mit GeoGebra:** `k = NLöse([[o.TA - o.TU]] exp(-[[o.t1]] x) + [[o.TU]] = [[dot(val(o.y1))]], x)`, dann `T(t) = [[o.TA - o.TU]] exp(-x(k) t) + [[o.TU]]` und `T([[o.t2]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Umgebungstemperatur nicht abziehen.
+      - $\vartheta([[o.t2]])$ ohne den Summanden $[[o.TU]]$ angeben.

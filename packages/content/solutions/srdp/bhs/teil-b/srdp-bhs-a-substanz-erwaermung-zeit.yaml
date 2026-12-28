@@ -1,0 +1,24 @@
+id: srdp-bhs-a-substanz-erwaermung-zeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Einsetzen: $[[o.T2]] - [[o.T2 - o.T1]] \cdot [[o.q]]^t = [[o.y]]$.
+      - |-
+        $[[o.q]]^t = \frac{[[o.T2 - o.y]]}{[[o.T2 - o.T1]]}$.
+      - |-
+        Logarithmieren: $t = \frac{\ln(\ldots)}{\ln([[o.q]])}$.
+    solution: |-
+      **1. Einsetzen:** $T(t) = [[o.T2]] - [[o.T2 - o.T1]] \cdot [[o.q]]^t$
+
+      **2. Umformen:** $[[o.q]]^t = \frac{[[o.T2 - o.y]]}{[[o.T2 - o.T1]]} \approx [[num((o.T2-o.y)/(o.T2-o.T1),4)]]$
+
+      **3. Logarithmieren:** $t = \frac{\ln([[num((o.T2-o.y)/(o.T2-o.T1),4)]])}{\ln([[o.q]])} \approx [[num(ln((o.T2-o.y)/(o.T2-o.T1))/ln(val(o.q)),1)]]$ min
+
+      **Mit GeoGebra:** `Löse([[o.T2]] - [[o.T2 - o.T1]] * [[dot(val(o.q))]]^t = [[o.y]], t)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $T_1$ und $T_2$ vertauschen.
+      - $\frac{[[o.y]]}{[[o.T2]]}$ statt $\frac{[[o.T2]] - [[o.y]]}{[[o.T2]] - [[o.T1]]}$ logarithmieren.
