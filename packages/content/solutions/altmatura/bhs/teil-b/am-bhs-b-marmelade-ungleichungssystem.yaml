@@ -1,0 +1,64 @@
+id: am-bhs-b-marmelade-ungleichungssystem
+subtasks:
+  a1:
+    hints:
+      - |-
+        Einheiten angleichen: $[[o.E]]$ kg $= [[num(val(o.E) * 1000, 0)]]$ g usw.
+      - |-
+        Erdbeeren: $[[o.e1]] x + [[o.e2]] y \le [[num(val(o.E) * 1000, 0)]]$.
+      - |-
+        Himbeeren und Heidelbeeren kommen nur in Mehrfruchtmarmelade vor; „mindestens [[o.xm]]“ → $x \ge [[o.xm]]$.
+    solution: |-
+      **1. Erdbeeren:** $[[o.e1]] x + [[o.e2]] y \le [[num(val(o.E) * 1000, 0)]]$
+
+      **2. Himbeeren:** $[[o.h2]] y \le [[num(val(o.H) * 1000, 0)]]$
+
+      **3. Heidelbeeren:** $[[o.b2]] y \le [[num(val(o.B) * 1000, 0)]]$
+
+      **4. Mindestmenge:** $x \ge [[o.xm]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - kg und g nicht angleichen.
+      - $\ge$ statt $\le$ bei den Vorräten.
+  b1:
+    hints:
+      - |-
+        Beide Ungleichungen enthalten nur $y$.
+      - |-
+        $y$ ist die Anzahl der Gläser Mehrfruchtmarmelade.
+      - |-
+        $\ge$ ↔ mindestens, $\le$ ↔ höchstens.
+    solution: |-
+      **1. Variable:** $y$ = Gläser Mehrfruchtmarmelade
+
+      **2. Deutung:** mindestens [[o.yl]] und höchstens [[o.yu]] Gläser Mehrfruchtmarmelade
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Ungleichungen auf Erdbeermarmelade beziehen.
+      - Mindest- und Höchstwert vertauschen.
+  c1:
+    hints:
+      - |-
+        Bei linearer Optimierung liegt das Optimum in einem Eckpunkt: [[o.ecken]].
+      - |-
+        $Z = [[o.c1]] x + [[o.c2]] y$ in jedem Eckpunkt berechnen.
+      - |-
+        Dann dasselbe für $Z_1 = [[o.c1]] x + [[o.c3]] y$.
+    solution: |-
+      **1. Eckpunkte:** [[o.ecken]]
+
+      **2. Kosten $Z$:** in allen Eckpunkten auswerten, kleinsten Wert suchen.
+
+      **3. Neue Kosten $Z_1$:** ebenso – durch den anderen Koeffizienten von $y$ kann ein anderer Eckpunkt günstiger werden.
+
+      **Mit GeoGebra:** Ungleichungen eingeben, Zielgerade `[[dot(val(o.c1))]] x + [[dot(val(o.c2))]] y = k` mit Schieberegler $k$ verschieben.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Eckpunkt mit maximalen Kosten wählen.
+      - Nur einen Teil der Eckpunkte prüfen.

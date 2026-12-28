@@ -1,0 +1,42 @@
+id: am-bhs-b-maedchen-koerpergroesse-zuwachs-korrelation-masse
+subtasks:
+  b1:
+    hints:
+      - |-
+        Das [[o.j]]. Lebensjahr reicht vom [[o.j1]]. bis zum [[o.j]]. Geburtstag.
+      - |-
+        Absoluter Zuwachs: $[[o.g2]] - [[o.g1]]$.
+      - |-
+        Wird die Differenz durch den Ausgangswert dividiert, erhält man die relative Änderung.
+    solution: |-
+      **1. Absoluter Zuwachs:** $[[o.g2]] - [[o.g1]] = [[num(val(o.g2) - val(o.g1), 1)]]$ cm
+
+      **2. Quotient:** $\frac{[[o.g2]] - [[o.g1]]}{[[o.g1]]} \approx [[num((val(o.g2) - val(o.g1)) / val(o.g1), 4)]]$ – relative Zunahme der Körpergröße im [[o.j]]. Lebensjahr ($\approx [[num(100 * (val(o.g2) - val(o.g1)) / val(o.g1), 1)]] \%$).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das [[o.j]]. Lebensjahr als Alter [[o.j]] bis [[val(o.j) + 1]] lesen.
+      - Die relative mit der absoluten Zunahme verwechseln.
+  c1:
+    hints:
+      - |-
+        $x$ … Körpergröße, $y$ … Masse; alle 6 Wertepaare verwenden.
+      - |-
+        Korrelationskoeffizient $r$ mit Technologie berechnen.
+      - |-
+        $|r|$ nahe 1 ⇒ starker linearer Zusammenhang; Vorzeichen gibt die Richtung an.
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Berechnung:** $r$ mit Technologie
+
+      **3. Deutung:** $r$ nahe $+1$ ⇒ sehr starker positiver linearer Zusammenhang zwischen Größe und Masse.
+
+      **Mit GeoGebra:** Listen `G = {…}`, `M = {…}` anlegen, dann `KorrelationsKoeffizient(G, M)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Alter statt der Größe als $x$ verwenden.
+      - Starke Korrelation als Kausalität deuten.

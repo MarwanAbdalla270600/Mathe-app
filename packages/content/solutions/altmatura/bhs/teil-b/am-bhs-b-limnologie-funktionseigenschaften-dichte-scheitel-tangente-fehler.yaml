@@ -1,0 +1,80 @@
+id: am-bhs-b-limnologie-funktionseigenschaften-dichte-scheitel-tangente-fehler
+subtasks:
+  b1:
+    hints:
+      - |-
+        $g(x) = a - \frac{a}{b} x$ ist eine lineare Funktion.
+      - |-
+        Prüfen Sie: $g(0)$, $g(b)$, Monotonie (Steigung $-\frac{a}{b} < 0$) und Werte für $0 < x < b$.
+      - |-
+        Eine lineare Funktion ist überall definiert – hat sie eine Polstelle?
+    solution: |-
+      **1. Umformen:** $g(x) = a - \frac{a}{b} x$ – lineare Funktion mit Steigung $-\frac{a}{b} < 0$
+
+      **2. Eigenschaften:** $g(0) = a$, $g(b) = 0$, streng monoton fallend, für $0 < x < b$ gilt $0 < g(x) < a$.
+
+      **3. Polstelle:** Lineare Funktionen haben keine Polstellen.
+
+      **Nicht zutreffend ist:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das $\frac{x}{b}$ als Bruch mit $x$ im Nenner lesen.
+      - Das Vorzeichen der Steigung übersehen.
+  c1:
+    hints:
+      - |-
+        $\varrho(T) = a - b (T - 4)^2$ ist in Scheitelform $a \cdot (x - x_S)^2 + y_S$.
+      - |-
+        Scheitel: $T = 4$, $\varrho(4) = a$.
+      - |-
+        $-b (T - 4)^2 \le 0$ – der Wert $a$ wird nie überschritten.
+    solution: |-
+      **1. Scheitel:** $S = (4 \mid a)$
+
+      **2. Art:** Wegen $b > 0$ ist $-b (T - 4)^2 \le 0$, also $\varrho(T) \le a$ – nach unten offene Parabel, Hochpunkt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $S = (-4 \mid a)$ ablesen (Vorzeichen in der Klammer).
+      - Koordinaten vertauschen.
+  c2:
+    hints:
+      - |-
+        Tangente mit Steigung $[[o.m]]$: Stelle mit $\varrho'(T) = [[o.m]]$.
+      - |-
+        $\varrho'(T) = -2 \cdot [[o.b]] \cdot (T - 4)$.
+      - |-
+        $d = \varrho(T_0) - [[o.m]] \cdot T_0$.
+    solution: |-
+      **1. Stelle:** $-2 \cdot [[o.b]] \cdot (T - 4) = [[o.m]]$ ⇒ $T_0 = 4 - \frac{[[o.m]]}{2 \cdot [[o.b]]} \approx [[num((4 - val(o.m) / (2 * val(o.b))), 4)]]$
+
+      **2. Funktionswert:** $\varrho(T_0) \approx [[num((val(o.a) - val(o.m) ^ 2 / (4 * val(o.b))), 4)]]$
+
+      **3. Achsenabschnitt:** $d = [[num((val(o.a) - val(o.m) ^ 2 / (4 * val(o.b))), 4)]] - [[o.m]] \cdot [[num((4 - val(o.m) / (2 * val(o.b))), 4)]] \approx [[num((val(o.a) - val(o.m) ^ 2 / (4 * val(o.b))) - val(o.m) * (4 - val(o.m) / (2 * val(o.b))), 4)]]$
+
+      **Mit GeoGebra:** `r(T) = [[dot(val(o.a))]] - [[dot(val(o.b))]] (T - 4)^2`, `Löse(r'(T) = [[dot(val(o.m))]])`, dann `Tangente(…, r)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $\varrho(T_0)$ direkt als $d$ angeben.
+      - Beim Ableiten den Faktor 2 vergessen.
+  c3:
+    hints:
+      - |-
+        Modellwert: $\varrho([[o.T]]) = [[o.a]] - [[o.b]] \cdot ([[o.T]] - 4)^2$.
+      - |-
+        $([[o.T]] - 4)^2 = [[(val(o.T) - 4) ^ 2]]$.
+      - |-
+        Absoluter Fehler $= |\text{Modellwert} - \text{Tabellenwert}|$.
+    solution: |-
+      **1. Modellwert:** $\varrho([[o.T]]) = [[o.a]] - [[o.b]] \cdot [[(val(o.T) - 4) ^ 2]] = [[num(val(o.a) - val(o.b) * (val(o.T) - 4) ^ 2, 4)]]$
+
+      **2. Fehler:** $|[[num(val(o.a) - val(o.b) * (val(o.T) - 4) ^ 2, 4)]] - [[num(val(o.tab), 4)]]| \approx [[num(abs(val(o.a) - val(o.b) * (val(o.T) - 4) ^ 2 - val(o.tab)), 4)]]$ kg/m³
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Den relativen statt des absoluten Fehlers berechnen.
+      - $(T - 4)^2$ ohne Quadrat rechnen.

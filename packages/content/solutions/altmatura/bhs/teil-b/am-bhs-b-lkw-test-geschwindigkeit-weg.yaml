@@ -1,0 +1,78 @@
+id: am-bhs-b-lkw-test-geschwindigkeit-weg
+subtasks:
+  a1:
+    hints:
+      - |-
+        Weg = Fläche unter dem $v$-$t$-Graphen.
+      - |-
+        Dreieck bis $t = [[o.t1]]$: $\frac{[[o.t1]] \cdot [[o.v1]]}{2}$.
+      - |-
+        Rechteck von $[[o.t1]]$ bis $10$: $[[o.v1]] \cdot [[o.r]]$.
+    solution: |-
+      **1. Beschleunigungsphase:** $\frac{[[o.t1]] \cdot [[o.v1]]}{2} = [[val(o.t1) * val(o.v1) / 2]]$ m
+
+      **2. Konstante Phase:** $[[o.v1]] \cdot [[o.r]] = [[val(o.v1) * val(o.r)]]$ m
+
+      **3. Summe:** $[[o.s10]]$ m
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $[[o.v1]] \cdot 10$ rechnen (als ob von Anfang an mit $[[o.v1]]$ m/s gefahren).
+      - Das Dreieck nicht halbieren.
+  a2:
+    hints:
+      - |-
+        Beschleunigung = Steigung des $v$-$t$-Graphen.
+      - |-
+        Im ersten Intervall: $\frac{[[o.v1]]}{[[o.t1]]}$.
+      - |-
+        Bei konstanter Geschwindigkeit ist die Beschleunigung 0.
+    solution: |-
+      **1. Erste Phase:** $a = \frac{[[o.v1]]}{[[o.t1]]} \approx [[o.acc]]$ m/s²
+
+      **2. Zweite Phase:** $v$ konstant ⇒ $a = 0$ m/s²
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Geschwindigkeit $[[o.v1]]$ als Beschleunigung angeben.
+      - $\frac{[[o.v1]]}{10}$ rechnen.
+  b1:
+    hints:
+      - |-
+        $s'(t)$ ist die Geschwindigkeit, $s''(t)$ die Beschleunigung.
+      - |-
+        An der Wendestelle wechselt $s''$ das Vorzeichen.
+      - |-
+        Vorher $s'' > 0$ (schneller werden), nachher $s'' < 0$ (bremsen).
+    solution: |-
+      **1. Deutung:** $s'$ = Geschwindigkeit; Wendestelle = Extremstelle von $s'$.
+
+      **2. Vorzeichenwechsel:** $s''$ wechselt von $+$ zu $-$: Die Geschwindigkeit wächst bis dorthin und nimmt danach ab.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Wendestelle mit dem maximalen Weg verwechseln.
+      - Annehmen, dass dort die Geschwindigkeit 0 ist.
+  b2:
+    hints:
+      - |-
+        $s''(t) = -[[o.A]] \cdot [[o.k]]^2 \cdot \sin([[o.k]] t - [[o.ph]]) = 0$.
+      - |-
+        Erste Nullstelle: $[[o.k]] t - [[o.ph]] = 0$.
+      - |-
+        $s'(t) = [[o.A]] \cdot [[o.k]] \cdot \cos([[o.k]] t - [[o.ph]])$ – bei der Wendestelle ist $\cos(0) = 1$.
+    solution: |-
+      **1. Wendestelle:** $[[o.k]] t - [[o.ph]] = 0$ ⇒ $t = \frac{[[o.ph]]}{[[o.k]]} = [[o.tw]]$ s
+
+      **2. Geschwindigkeit:** $s'([[o.tw]]) = [[o.A]] \cdot [[o.k]] \cdot \cos(0) = [[o.vmax]]$ m/s
+
+      **Mit GeoGebra:** `s(t) = [[o.A]] sin([[dot(val(o.k))]] t - [[dot(val(o.ph))]]) + [[o.A]]`, `Wendepunkt(s)` bzw. `Löse(s''(t) = 0, t)` und `s'(…)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner in Grad statt im Bogenmaß rechnen lassen.
+      - Den inneren Faktor $[[o.k]]$ beim Ableiten vergessen.
