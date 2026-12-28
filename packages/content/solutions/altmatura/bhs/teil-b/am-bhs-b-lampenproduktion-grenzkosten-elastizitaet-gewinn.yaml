@@ -1,0 +1,64 @@
+id: am-bhs-b-lampenproduktion-grenzkosten-elastizitaet-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        $K(x) = \int K'(x)\,dx = \frac{[[o.m]]}{2} x^2 + [[o.c0]] x + F$.
+      - |-
+        Im Betriebsoptimum schneidet die Grenzkostenkurve die Stückkostenkurve: $\bar{K}([[o.xo]]) = K'([[o.xo]])$.
+      - |-
+        $[[o.h]] \cdot [[o.xo]] + [[o.c0]] + \frac{F}{[[o.xo]]} = [[o.m]] \cdot [[o.xo]] + [[o.c0]]$.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[o.h]] x^2 + [[o.c0]] x + F$
+
+      **2. Betriebsoptimum:** $\bar{K}([[o.xo]]) = K'([[o.xo]])$ ⇒ $[[num(val(o.h) * val(o.xo), 2)]] + [[o.c0]] + \frac{F}{[[o.xo]]} = [[num(val(o.m) * val(o.xo), 2)]] + [[o.c0]]$
+
+      **3. Fixkosten:** $\frac{F}{[[o.xo]]} = [[num(val(o.h) * val(o.xo), 2)]]$ ⇒ $F = [[o.F]]$ GE
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Integrationskonstante weglassen.
+      - $K'(x_{opt}) = 0$ setzen.
+  b1:
+    hints:
+      - |-
+        Steigung: $\frac{[[o.p2]] - [[o.p1]]}{[[o.x2]] - [[o.x1]]}$.
+      - |-
+        Achsenabschnitt durch Einsetzen eines Punktes.
+      - |-
+        Elastizität $[[o.el]]$: Bei $1 \%$ Preisänderung ändert sich die Menge um rund $[[num(-val(o.el), 1)]] \%$ in die Gegenrichtung.
+    solution: |-
+      **1. Steigung:** $\frac{[[o.p2]] - [[o.p1]]}{[[o.x2]] - [[o.x1]]} = -[[o.a]]$
+
+      **2. Achsenabschnitt:** $[[o.p1]] = -[[o.a]] \cdot [[o.x1]] + b$ ⇒ $b = [[o.b]]$; $p(x) = -[[o.a]] x + [[o.b]]$
+
+      **3. Elastizität:** $\varepsilon = [[o.el]]$ bei $p = [[o.pe]]$: Preissenkung um $10 \%$ ⇒ Absatz steigt um rund $10 \cdot [[num(-val(o.el), 1)]] = [[o.zu]] \%$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Menge und Preis vertauschen.
+      - Die Elastizität als absolute Mengenänderung deuten.
+  c1:
+    hints:
+      - |-
+        $G(x) = [[o.pv]] x - ([[o.ka]] x^2 + [[o.kb]] x + [[o.kc]])$.
+      - |-
+        Gewinngrenzen: $G(x) = 0$; Maximum: $G'(x) = 0$.
+      - |-
+        Wegen der Symmetrie der Parabel liegt das Maximum genau in der Mitte der Gewinngrenzen.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = -[[o.ka]] x^2 + [[num(val(o.pv) - val(o.kb), 2)]] x - [[o.kc]]$
+
+      **2. Gewinngrenzen:** $x = \frac{[[num(val(o.pv) - val(o.kb), 2)]] \mp \sqrt{[[num((val(o.pv) - val(o.kb)) ^ 2, 2)]] - 4 \cdot [[o.ka]] \cdot [[o.kc]]}}{2 \cdot [[o.ka]]}$ ⇒ $[[num((val(o.pv) - val(o.kb) - (sqrt((val(o.pv) - val(o.kb)) ^ 2 - 4 * val(o.ka) * val(o.kc)))) / (2 * val(o.ka)), 2)]]$ und $[[num((val(o.pv) - val(o.kb) + (sqrt((val(o.pv) - val(o.kb)) ^ 2 - 4 * val(o.ka) * val(o.kc)))) / (2 * val(o.ka)), 2)]]$ ME
+
+      **3. Maximum:** $x = [[num((val(o.pv) - val(o.kb)) / (2 * val(o.ka)), 2)]]$, $G_{max} = [[num((val(o.pv) - val(o.kb)) ^ 2 / (4 * val(o.ka)) - val(o.kc), 2)]]$ GE
+
+      **Mit GeoGebra:** `G(x) = [[o.pv]] x - ([[dot(val(o.ka))]] x^2 + [[dot(val(o.kb))]] x + [[dot(val(o.kc))]])`, `Nullstelle(G)`, `Extremum(G)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten vergessen.
+      - Die Stelle des Maximums statt des Gewinns angeben.

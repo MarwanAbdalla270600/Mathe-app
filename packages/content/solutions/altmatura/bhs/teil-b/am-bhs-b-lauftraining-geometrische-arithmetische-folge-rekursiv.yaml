@@ -1,0 +1,56 @@
+id: am-bhs-b-lauftraining-geometrische-arithmetische-folge-rekursiv
+subtasks:
+  a1:
+    hints:
+      - |-
+        Geometrische Folge: konstanter Quotient $\frac{a_{n+1}}{a_n}$.
+      - |-
+        Berechnen Sie $\frac{[[o.a2]]}{[[o.a1]]}$ und $\frac{[[o.a3]]}{[[o.a2]]}$.
+      - |-
+        Sind beide gleich, ist die Folge (in den ersten Gliedern) geometrisch.
+    solution: |-
+      **1. Quotienten:** $\frac{[[o.a2]]}{[[o.a1]]} = [[num(val(o.a2) / val(o.a1), 3)]]$, $\frac{[[o.a3]]}{[[o.a2]]} = [[num(val(o.a3) / val(o.a2), 3)]]$
+
+      **2. Schluss:** Konstanter Quotient $q = [[num(val(o.a2) / val(o.a1), 3)]]$ ⇒ geometrische Folge.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Differenzen statt Quotienten vergleichen.
+      - Aus „wächst“ allein auf eine geometrische Folge schließen.
+  a2:
+    hints:
+      - |-
+        Rekursiv: Wie entsteht $a_{n+1}$ aus $a_n$?
+      - |-
+        Bei einer geometrischen Folge: $a_{n+1} = a_n \cdot q$.
+      - |-
+        Startwert $a_1 = [[o.a1]]$ nicht vergessen.
+    solution: |-
+      **1. Quotient:** $q = [[num(val(o.a2) / val(o.a1), 3)]]$
+
+      **2. Rekursion:** $a_{n+1} = a_n \cdot [[num(val(o.a2) / val(o.a1), 3)]]$ mit $a_1 = [[o.a1]]$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Startwert weglassen.
+      - Eine explizite statt einer rekursiven Darstellung wählen.
+  a3:
+    hints:
+      - |-
+        Beate: Differenzen $[[o.b2]] - [[o.a1]]$ und $[[o.b3]] - [[o.b2]]$.
+      - |-
+        Konstante Differenz $d$ ⇒ arithmetische Folge.
+      - |-
+        Rekursiv: $b_{n+1} = b_n + d$ mit $b_1 = [[o.a1]]$.
+    solution: |-
+      **1. Differenz:** $d = [[o.b2]] - [[o.a1]] = [[num(val(o.b2) - val(o.a1), 2)]]$ (ebenso $[[o.b3]] - [[o.b2]]$)
+
+      **2. Rekursion:** $b_{n+1} = b_n + [[num(val(o.b2) - val(o.a1), 2)]]$ mit $b_1 = [[o.a1]]$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Mit $d$ multiplizieren statt zu addieren.
+      - Den falschen Startwert verwenden.

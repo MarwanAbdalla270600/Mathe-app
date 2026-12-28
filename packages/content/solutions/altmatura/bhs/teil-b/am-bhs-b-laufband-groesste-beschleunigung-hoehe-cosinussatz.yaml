@@ -1,0 +1,42 @@
+id: am-bhs-b-laufband-groesste-beschleunigung-hoehe-cosinussatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Beschleunigung ist die Steigung von $v(t)$.
+      - |-
+        Nur steigende Abschnitte haben positive Beschleunigung: Abschnitt 1 und 5.
+      - |-
+        Abschnitt 1: $\frac{[[o.va]]}{1}$; Abschnitt 5: $\frac{[[o.vc]] - [[o.vb]]}{2}$ (in m/min²).
+    solution: |-
+      **1. Steigungen:** Abschnitt 1: $[[o.va]]$ m/min²; Abschnitt 5: $\frac{[[val(o.vc) - val(o.vb)]]}{2} = [[(val(o.vc) - val(o.vb)) / 2]]$ m/min²
+
+      **2. Übrige Abschnitte:** konstant (0) oder fallend (negativ).
+
+      **3. Vergleich:** größte Beschleunigung in Abschnitt [[val(o.va) > (val(o.vc) - val(o.vb)) / 2 ? 1 : 5]]
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den größten Geschwindigkeitszuwachs ohne Bezug auf die Dauer wählen.
+      - Den Abschnitt mit der größten Geschwindigkeit wählen.
+  c2:
+    hints:
+      - |-
+        Zwei Seiten und der eingeschlossene Winkel sind gegeben → Cosinussatz.
+      - |-
+        $\overline{AC}^2 = [[o.m]]^2 + [[o.ab]]^2 - 2 \cdot [[o.m]] \cdot [[o.ab]] \cdot \cos([[o.al]]°)$.
+      - |-
+        Wurzel ziehen.
+    solution: |-
+      **1. Cosinussatz:** $\overline{AC}^2 = [[o.m]]^2 + [[o.ab]]^2 - 2 \cdot [[o.m]] \cdot [[o.ab]] \cdot \cos([[o.al]]°) \approx [[num(sqrt(val(o.m) ^ 2 + val(o.ab) ^ 2 - 2 * val(o.m) * val(o.ab) * cosd(val(o.al))) ^ 2, 1)]]$
+
+      **2. Wurzel:** $\overline{AC} \approx [[num(sqrt(val(o.m) ^ 2 + val(o.ab) ^ 2 - 2 * val(o.m) * val(o.ab) * cosd(val(o.al))), 1)]]$ cm
+
+      **Mit GeoGebra:** `sqrt([[o.m]]^2 + [[o.ab]]^2 - 2*[[o.m]]*[[o.ab]] cos([[o.al]]°))`
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Bogenmaß lassen.
+      - Das Minus vor $2 \cdot m \cdot \overline{AB} \cos\alpha$ als Plus rechnen.

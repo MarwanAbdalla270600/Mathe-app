@@ -1,0 +1,58 @@
+id: am-bhs-b-laerm-schallpegel-logarithmus-entfernung-umformfehler
+subtasks:
+  b2:
+    hints:
+      - |-
+        Setzen Sie $L(r) = [[o.Lz]]$: $[[o.Lz]] = [[o.L0]] - 20 \cdot \lg(r)$.
+      - |-
+        $\lg(r) = \frac{[[o.L0]] - [[o.Lz]]}{20} = [[num((val(o.L0) - val(o.Lz)) / 20, 2)]]$.
+      - |-
+        $\lg$ umkehren: $r = 10^{\lg(r)}$.
+    solution: |-
+      **1. Umformen:** $20 \cdot \lg(r) = [[o.L0]] - [[o.Lz]] = [[val(o.L0) - val(o.Lz)]]$ ⇒ $\lg(r) = [[num((val(o.L0) - val(o.Lz)) / 20, 2)]]$
+
+      **2. Potenzieren:** $r = 10^{[[num((val(o.L0) - val(o.Lz)) / 20, 2)]]} \approx [[num(10 ^ ((val(o.L0) - val(o.Lz)) / 20), 1)]]$ m
+
+      **Mit GeoGebra:** `NLöse([[o.L0]] - 20 lg(r) = [[o.Lz]], r = 10)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Mit $e$ statt mit $10$ potenzieren.
+      - Das Vorzeichen beim Umformen verlieren.
+  b3:
+    hints:
+      - |-
+        Berechnen Sie $L([[o.r1]])$ und $L([[o.r2]])$ einzeln.
+      - |-
+        Doppelte Entfernung: $\lg(2r) = \lg 2 + \lg r$ – der Pegel sinkt also um $20 \cdot \lg 2 \approx 6$ dB.
+      - |-
+        Ist $L([[o.r2]])$ die Hälfte von $L([[o.r1]])$?
+    solution: |-
+      **1. Werte:** $L([[o.r1]]) = [[o.L0]] - 20 \lg([[o.r1]]) \approx [[num((val(o.L0) - 20 * log(val(o.r1))), 0)]]$ dB, $L([[o.r2]]) \approx [[num((val(o.L0) - 20 * log(val(o.r2))), 0)]]$ dB
+
+      **2. Unterschied:** $20 \cdot \lg\frac{[[o.r2]]}{[[o.r1]]} = 20 \lg 2 \approx 6$ dB – keine Halbierung.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass $\lg$ proportional zu $r$ ist.
+      - $\lg(20) = 2 \cdot \lg(10)$ annehmen.
+  b4:
+    hints:
+      - |-
+        $\lg$ ist der Logarithmus zur Basis 10.
+      - |-
+        Umkehrung von $\lg(r) = y$ ist $r = 10^y$.
+      - |-
+        $e^y$ wäre die Umkehrung von $\ln$.
+    solution: |-
+      **1. Erster Schritt:** $\frac{L - [[o.L0]]}{-20} = \lg(r)$ ist richtig.
+
+      **2. Fehler:** Für $\lg$ muss man mit der Basis $10$ potenzieren, nicht mit $e$: $r = 10^{\frac{L - [[o.L0]]}{-20}}$.
+
+      **Ergebnis:** [[o.b4A]]
+
+      **Typische Fehler:**
+      - $\lg$ und $\ln$ verwechseln.
+      - Einen Fehler im (richtigen) ersten Schritt suchen.

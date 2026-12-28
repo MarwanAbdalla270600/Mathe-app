@@ -1,0 +1,62 @@
+id: am-bhs-b-lampenproduktion-kosten-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        Stammfunktion: $K(x) = [[o.al2]] x^2 + [[o.be]] x + C$.
+      - |-
+        Im Betriebsoptimum gilt $\bar{K}([[o.xo]]) = K'([[o.xo]])$.
+      - |-
+        $K'([[o.xo]]) = [[o.Kd]]$; dann $[[o.al2]] \cdot [[o.xo]] + [[o.be]] + \frac{C}{[[o.xo]]} = [[o.Kd]]$.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[o.al2]] x^2 + [[o.be]] x + C$
+
+      **2. Grenzkosten:** $K'([[o.xo]]) = [[o.al]] \cdot [[o.xo]] + [[o.be]] = [[o.Kd]]$
+
+      **3. Gleichsetzen:** $[[num(val(o.al2) * val(o.xo), 2)]] + [[o.be]] + \frac{C}{[[o.xo]]} = [[o.Kd]]$ ⇒ $C = [[o.C]]$ GE
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $K'(x_{opt}) = 0$ setzen.
+      - Bei der Stammfunktion $\frac{[[o.al]]}{2}$ vergessen.
+  b1:
+    hints:
+      - |-
+        $G(x) = [[o.p]] x - K(x) = -[[o.ka]] x^2 + [[val(o.p) - val(o.kb)]] x - [[o.kc]]$.
+      - |-
+        Nullstellen mit der Lösungsformel.
+      - |-
+        Scheitel (Mitte der Nullstellen) = Gewinnmaximum.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = -[[o.ka]] x^2 + [[val(o.p) - val(o.kb)]] x - [[o.kc]]$
+
+      **2. Gewinngrenzen:** $x \approx [[num((val(o.p) - val(o.kb) - (sqrt((val(o.p) - val(o.kb)) ^ 2 - 4 * val(o.ka) * val(o.kc)))) / (2 * val(o.ka)), 2)]]$ und $x \approx [[num((val(o.p) - val(o.kb) + (sqrt((val(o.p) - val(o.kb)) ^ 2 - 4 * val(o.ka) * val(o.kc)))) / (2 * val(o.ka)), 2)]]$ ME
+
+      **3. Maximum:** $x = [[o.xm]]$, $G([[o.xm]]) = [[o.Gm]]$ GE
+
+      **Mit GeoGebra:** `Nullstelle(G)` und `Extremum(G)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Fixkosten vergessen.
+      - Den Erlös statt des Gewinns maximieren.
+  c1:
+    hints:
+      - |-
+        $G'(x) = 2ax + b$, $G''(x) = 2a$.
+      - |-
+        Maximum, wenn $G''(x_0) < 0$.
+      - |-
+        Geometrisch: Die Parabel ist nach unten geöffnet.
+    solution: |-
+      **1. Zweite Ableitung:** $G''(x) = 2a$
+
+      **2. Kriterium:** $G''(x_0) < 0$ ⇔ $a < 0$ – nach unten offene Parabel, Scheitel ist Hochpunkt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $b < 0$ als Bedingung wählen.
+      - Maximum und Minimum vertauschen ($a > 0$).
