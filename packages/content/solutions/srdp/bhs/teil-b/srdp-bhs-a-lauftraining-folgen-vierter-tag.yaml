@@ -1,0 +1,22 @@
+id: srdp-bhs-a-lauftraining-folgen-vierter-tag
+subtasks:
+  a:
+    hints:
+      - |-
+        Anna: Quotient $q = \frac{[[o.s2]]}{[[o.s1]]}$; Beate: Differenz $d = [[o.b2]] - [[o.s1]]$.
+      - |-
+        4. Tag: Anna $a_3 \cdot q$, Beate $b_3 + d$.
+      - |-
+        Clara: $[[o.c0]] + [[o.cd]] \cdot n = [[o.L]]$ nach $n$ lösen.
+    solution: |-
+      **1. Anna (geometrisch):** $q = \frac{[[o.s2]]}{[[o.s1]]} = [[num(val(o.s2)/val(o.s1),4)]]$ ⇒ $a_4 = [[o.s3]] \cdot [[num(val(o.s2)/val(o.s1),4)]] = [[num(val(o.s3)*val(o.s2)/val(o.s1),4)]]$ km
+
+      **2. Beate (arithmetisch):** $d = [[o.b2]] - [[o.s1]] = [[num(val(o.b2)-val(o.s1),3)]]$ ⇒ $b_4 = [[o.b3]] + [[num(val(o.b2)-val(o.s1),3)]] = [[num(val(o.b3)+val(o.b2)-val(o.s1),3)]]$ km
+
+      **3. Clara:** $n = \frac{[[o.L]] - [[o.c0]]}{[[o.cd]]} = [[num((o.L-val(o.c0))/val(o.cd),2)]]$ ⇒ am $[[ceil((o.L-val(o.c0))/val(o.cd)-0.000001)]]$. Trainingstag
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei Anna die Differenz statt des Quotienten fortsetzen.
+      - Bei Clara $n = [[o.L]] \cdot [[o.cd]]$ o. Ä. rechnen, ohne $[[o.c0]]$ abzuziehen.

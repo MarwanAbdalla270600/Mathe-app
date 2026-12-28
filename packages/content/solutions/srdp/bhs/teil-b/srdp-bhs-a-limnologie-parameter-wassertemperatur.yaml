@@ -1,0 +1,24 @@
+id: srdp-bhs-a-limnologie-parameter-wassertemperatur
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $x \to \infty$ soll $T_F \to 4$ gehen ⇒ $e^{cx} \to 0$, also $c < 0$ und $a = 4$.
+      - |-
+        Oberfläche: $T_F(0) = a + b = [[o.T0]]$ ⇒ $b$.
+      - |-
+        $T_F([[o.x1]]) = [[o.y1]]$ nach $c$ lösen.
+    solution: |-
+      **1. Asymptote:** $a = 4$
+
+      **2. Oberfläche:** $b = [[o.T0]] - 4 = [[o.T0 - 4]]$
+
+      **3. Parameter $c$:** $4 + [[o.T0 - 4]] \cdot e^{[[o.x1]]c} = [[o.y1]]$ ⇒ $e^{[[o.x1]]c} = \frac{[[num(val(o.y1)-4,2)]]}{[[o.T0 - 4]]}$ ⇒ $c = \frac{1}{[[o.x1]]} \ln\left(\frac{[[num(val(o.y1)-4,2)]]}{[[o.T0 - 4]]}\right) \approx [[num(ln((val(o.y1)-4)/(o.T0-4))/o.x1,4)]]$
+
+      **Mit GeoGebra:** `Löse(4 + [[o.T0 - 4]] exp([[o.x1]] c) = [[dot(val(o.y1))]], c)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $a = [[o.T0]]$ setzen (Oberflächen- statt Grenztemperatur).
+      - Positives $c$ angeben (dann würde die Temperatur unbeschränkt wachsen).

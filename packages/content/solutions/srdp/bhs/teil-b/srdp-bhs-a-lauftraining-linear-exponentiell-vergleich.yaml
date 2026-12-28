@@ -1,0 +1,24 @@
+id: srdp-bhs-a-lauftraining-linear-exponentiell-vergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Sabine steigert jede Woche um denselben Betrag: $[[o.s1]] - 2 = [[o.ds]]$ km.
+      - |-
+        Tobias: $T(t) = 2 \cdot [[num(1+o.p/100,2)]]^t$.
+      - |-
+        $T(t) \geq s(t)$ mit Technologie lösen und die erste ganze Woche nehmen.
+    solution: |-
+      **1. Sabine (linear):** $s(t) = 2 + [[o.ds]] \cdot t$ (Probe: $s(2) = [[o.s2]]$ ✓)
+
+      **2. Tobias (exponentiell):** $T(t) = 2 \cdot [[num(1+o.p/100,2)]]^t$
+
+      **3. Vergleich:** Gleichung $2 \cdot [[num(1+o.p/100,2)]]^t = 2 + [[o.ds]] \cdot t$ numerisch lösen (positive Lösung $t > 0$) und auf die nächste ganze Woche aufrunden; vorher ist $T(t) < s(t)$, danach wächst $T$ schneller.
+
+      **Mit GeoGebra:** `s(x) = 2 + [[dot(val(o.ds))]] x`, `T(x) = 2 * [[dot(1+o.p/100)]]^x`, `Schneide(s, T)` (den Schnittpunkt mit $x > 0$ nehmen) und mit einer Wertetabelle bestätigen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für Sabine eine geometrische Folge ansetzen.
+      - Den Schnittpunkt abrunden (in dieser Woche läuft Tobias noch weniger).

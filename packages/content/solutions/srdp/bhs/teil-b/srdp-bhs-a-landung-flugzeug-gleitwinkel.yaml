@@ -1,0 +1,24 @@
+id: srdp-bhs-a-landung-flugzeug-gleitwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Richtungsvektor = Zielpunkt $P$ minus Startpunkt $(0 \mid 0 \mid [[o.h]])$.
+      - |-
+        Das Dreieck aus Startpunkt, $O$ und $P$ ist bei $O$ rechtwinkelig: Gegenkathete $[[o.h]]$, Ankathete $|\overrightarrow{OP}|$.
+      - |-
+        $\tan(\gamma) = \frac{[[o.h]]}{|\overrightarrow{OP}|}$.
+    solution: |-
+      **1. Richtungsvektor:** $\vec{b} = \begin{pmatrix} [[o.px]] \\ [[o.py]] \\ 0 \end{pmatrix} - \begin{pmatrix} 0 \\ 0 \\ [[o.h]] \end{pmatrix} = \begin{pmatrix} [[o.px]] \\ [[o.py]] \\ -[[o.h]] \end{pmatrix}$
+
+      **2. Bodenstrecke:** $|\overrightarrow{OP}| = \sqrt{[[o.px]]^2 + [[o.py]]^2} \approx [[num(sqrt(o.px^2+o.py^2),1)]]$ m
+
+      **3. Winkel:** $\tan(\gamma) = \frac{[[o.h]]}{[[num(sqrt(o.px^2+o.py^2),1)]]}$ ⇒ $\gamma \approx [[num(atand(o.h/sqrt(o.px^2+o.py^2)),2)]]°$
+
+      **Mit GeoGebra:** `atand([[o.h]] / sqrt([[o.px]]^2 + [[o.py]]^2))`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Startpunkt minus Zielpunkt rechnen (Flugzeug würde steigen).
+      - Den Komplementärwinkel (zur Senkrechten) angeben.

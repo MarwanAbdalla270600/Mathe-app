@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kuechengeraet-lambda-berechnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Einsetzen: $[[o.S]] \cdot \left(1 - e^{-[[o.t1]]\lambda}\right) = [[o.n1]]$.
+      - |-
+        Durch $[[o.S]]$ dividieren und die Exponentialfunktion isolieren.
+      - |-
+        Logarithmieren und durch $-[[o.t1]]$ dividieren.
+    solution: |-
+      **1. Isolieren:** $e^{-[[o.t1]]\lambda} = 1 - \frac{[[o.n1]]}{[[o.S]]} = [[num(1-o.n1/o.S,4)]]$
+
+      **2. Logarithmieren:** $-[[o.t1]]\lambda = \ln([[num(1-o.n1/o.S,4)]]) \approx [[num(ln(1-o.n1/o.S),4)]]$
+
+      **3. Auflösen:** $\lambda \approx [[num(-ln(1-o.n1/o.S)/o.t1,4)]]$
+
+      **Mit GeoGebra:** `LöseN([[o.S]] (1 - exp(-[[o.t1]] k)) = [[o.n1]], k, 0.1)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.n1]]}{[[o.S]]}$ statt $1 - \frac{[[o.n1]]}{[[o.S]]}$ logarithmieren.
+      - Nur durch $[[o.t1]]$ dividieren und das Vorzeichen verlieren.
