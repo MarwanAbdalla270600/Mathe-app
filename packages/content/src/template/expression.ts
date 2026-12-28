@@ -378,6 +378,8 @@ export const FUNCTIONS: Readonly<Record<string, Fn>> = {
   },
   /** Zahl mit Dezimalpunkt für Funktionsterme in Abbildungen: `dot(-2.5)` → `-2.5` */
   dot: (x, d) => String(roundTo(num(x, 'dot'), d === undefined ? 6 : num(d, 'dot'))),
+  /** Zahlenliste für GeoGebra-Eingaben: Dezimalkomma → Punkt, `gg('37,5, 39')` → `37.5, 39` */
+  gg: (x) => String(x).replace(/(\d)(?:\{,\}|,)(?=\d)/g, '$1.'),
   /** Geldbetrag im Fließtext mit zwei Nachkommastellen: `eur(1.8)` → `1,80` */
   eur: (x) => formatNumber(num(x, 'eur'), 2, false, true),
   /** Gekürztes Vielfaches von π: `pifrac(2, 6)` → `\frac{\pi}{3}`, `pifrac(4, 1)` → `4\pi` */

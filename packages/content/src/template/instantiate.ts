@@ -140,6 +140,36 @@ const arrangeResponse = (r: MutableResponse, rng: Rng): boolean => {
 };
 
 /**
+ * Code-Spans (`…`, z. B. GeoGebra-Eingaben) müssen eintippbar bleiben: Zahlen aus `num()`/Feldern
+ * kommen mit LaTeX-Tausendertrennern (`12\,000`) bzw. `{,}`, Terme aus Feldern als LaTeX
+ * (`\frac{1}{2} \cdot x`) – beides in GeoGebra-Schreibweise umsetzen.
+ */
+export const cleanCodeSpans = (text: string): string =>
+  text.replace(/`[^`\n]+`/g, (code) => {
+    let c = code
+      .replace(/(\d)\\[,;!]\s?(?=\d)/g, '$1')
+      .replace(/(\d)\{,\}(?=\d)/g, '$1.')
+      .replace(/\s*\\cdot\s*/g, ' * ')
+      .replace(/\\left|\\right/g, '')
+      .replace(/\\pi\b/g, 'pi');
+    // \frac{a}{b} → (a)/(b), von innen nach außen
+    for (let prev = ''; prev !== c;) {
+      prev = c;
+      c = c.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)');
+    }
+    return c;
+  });
+
+const cleanTask = (task: Task): Task => ({
+  ...task,
+  subtasks: task.subtasks.map((s) => ({
+    ...s,
+    hints: s.hints.map(cleanCodeSpans),
+    ...(s.solution === undefined ? {} : { solution: cleanCodeSpans(s.solution) }),
+  })),
+});
+
+/**
  * Erzeugt aus einer Vorlage die Variante zum `seed` (deterministisch, ADR-0020): Parameter ziehen,
  * Bedingungen prüfen, Platzhalter ersetzen, Optionen ziehen und mischen. Varianten, in denen zwei
  * Antwortmöglichkeiten gleich aussehen, werden verworfen.
@@ -156,7 +186,7 @@ export const instantiateTask = (template: TaskTemplate, seed: number): Task => {
       if (!constraints.every((c) => isTruthy(evaluate(c, scope)))) continue;
       const task = interpolate(body, scope) as Task;
       if (task.subtasks.every((s) => arrangeResponse(s.response as MutableResponse, rng)))
-        return task;
+        return cleanTask(task);
     } catch (error) {
       // Rechenfehler einer Variante (z. B. Division durch 0) → nächste Variante
       if (!(error instanceof ExpressionError)) throw error;

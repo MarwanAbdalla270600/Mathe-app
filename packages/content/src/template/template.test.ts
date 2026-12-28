@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TaskTemplateSchema } from '../task-schema.js';
 import { evaluate, formatNumber } from './expression.js';
-import { instantiateTask, TemplateError } from './instantiate.js';
+import { cleanCodeSpans, instantiateTask, TemplateError } from './instantiate.js';
 import { variantSeed } from './random.js';
 
 describe('Ausdrücke', () => {
@@ -211,5 +211,18 @@ describe('val – formatierte Zahlen aus Variantenfeldern', () => {
   });
   it('wirft bei Text', () => {
     expect(() => evaluate('val(x)', { x: 'abc' })).toThrow();
+  });
+});
+
+describe('cleanCodeSpans – GeoGebra-Eingaben eintippbar', () => {
+  it('entfernt LaTeX-Tausendertrenner und setzt Dezimalpunkt nur in Code-Spans', () => {
+    expect(cleanCodeSpans('$9\\,227\\,465$ und `Löse(x = 9\\,227\\,465, x)`')).toBe(
+      '$9\\,227\\,465$ und `Löse(x = 9227465, x)`',
+    );
+    expect(cleanCodeSpans('`f(x) = 2{,}5 x + 12\\,000`')).toBe('`f(x) = 2.5 x + 12000`');
+    expect(cleanCodeSpans('`Punkt (0,0)` bleibt')).toBe('`Punkt (0,0)` bleibt');
+    expect(cleanCodeSpans('`P(x) = 4 \\cdot \\frac{x-\\frac{1}{2}}{10}`')).toBe(
+      '`P(x) = 4 * (x-(1)/(2))/(10)`',
+    );
   });
 });
