@@ -1,0 +1,24 @@
+id: srdp-bhs-b-geldboerse-zwei-muenzen-ziehen
+subtasks:
+  a:
+    hints:
+      - |-
+        $X = 3$ bedeutet: eine Ein-Euro- und eine Zwei-Euro-Münze, in zwei möglichen Reihenfolgen.
+      - |-
+        Ohne Zurücklegen: Beim zweiten Zug sind nur noch $[[o.a+o.b-1]]$ Münzen in der Geldbörse.
+      - |-
+        Mögliche Werte von $X$: $2$, $3$, $4$. $E(X) = \sum x \cdot P(X = x)$.
+    solution: |-
+      **1. $P(X = 3)$:** $2 \cdot \frac{[[o.a]]}{[[o.a+o.b]]} \cdot \frac{[[o.b]]}{[[o.a+o.b-1]]} = \frac{[[2*o.a*o.b]]}{[[(o.a+o.b)*(o.a+o.b-1)]]} \approx [[num(2*o.a*o.b/((o.a+o.b)*(o.a+o.b-1)),4)]]$
+
+      **2. Weitere Werte:** $P(X = 2) = \frac{[[o.a*(o.a-1)]]}{[[(o.a+o.b)*(o.a+o.b-1)]]}$, $P(X = 4) = \frac{[[o.b*(o.b-1)]]}{[[(o.a+o.b)*(o.a+o.b-1)]]}$
+
+      **3. Erwartungswert:** $E(X) = 2 \cdot \frac{[[o.a*(o.a-1)]]}{[[(o.a+o.b)*(o.a+o.b-1)]]} + 3 \cdot \frac{[[2*o.a*o.b]]}{[[(o.a+o.b)*(o.a+o.b-1)]]} + 4 \cdot \frac{[[o.b*(o.b-1)]]}{[[(o.a+o.b)*(o.a+o.b-1)]]} \approx [[num(2*(o.a+2*o.b)/(o.a+o.b),2)]]$ €
+
+      **Kontrolle:** Jede gezogene Münze ist im Mittel $\frac{[[o.a]] \cdot 1 + [[o.b]] \cdot 2}{[[o.a+o.b]]}$ € wert, zwei Münzen also $[[num(2*(o.a+2*o.b)/(o.a+o.b),2)]]$ €.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur eine Reihenfolge berücksichtigen (Faktor $2$ fehlt).
+      - Mit Zurücklegen rechnen.

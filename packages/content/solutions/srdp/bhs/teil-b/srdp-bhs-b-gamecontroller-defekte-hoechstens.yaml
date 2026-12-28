@@ -1,0 +1,24 @@
+id: srdp-bhs-b-gamecontroller-defekte-hoechstens
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesucht ist $P(X \leq [[o.x]])$: die Fläche links von $[[o.x]]$ unter der Glockenkurve.
+      - |-
+        Standardisieren: $z = \frac{[[o.x]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P(X \leq [[o.x]]) = \Phi(z)$ aus der Tabelle oder direkt mit Technologie.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.x]] - [[o.mu]]}{[[o.sg]]} \approx [[num((o.x-o.mu)/val(o.sg),4)]]$
+
+      **2. Wahrscheinlichkeit:** $P(X \leq [[o.x]]) = \Phi([[num((o.x-o.mu)/val(o.sg),4)]])$
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(val(o.sg))]], [[o.x]], true)` oder im Wahrscheinlichkeitsrechner „Normal“, links begrenzt bis $[[o.x]]$.
+
+      **Kontrolle:** [[o.x > o.mu ? '$' + o.x + ' > \mu$ ⇒ Ergebnis über $50\,\%$.' : '$' + o.x + ' < \mu$ ⇒ Ergebnis unter $50\,\%$.']]
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $P(X \geq [[o.x]])$ statt $P(X \leq [[o.x]])$ berechnen.
+      - Die Varianz statt der Standardabweichung eingeben.

@@ -1,0 +1,22 @@
+id: srdp-bhs-b-gluecksspielautomat-drei-raeder
+subtasks:
+  a:
+    hints:
+      - |-
+        $X = 1$: genau ein Rad zeigt $1$ – drei Pfade (1. Rad, 2. Rad oder 3. Rad).
+      - |-
+        Pfad „nur 1. Rad“: $[[o.a]] \cdot (1 - [[o.b]]) \cdot (1 - [[o.c]])$; analog für die anderen.
+      - |-
+        Gewinn: $P(X = 3) \cdot [[o.G1]] + P(X = 0) \cdot [[o.G0]] - (1 - P(X = 3) - P(X = 0)) \cdot 1$.
+    solution: |-
+      **1. $P(X = 1)$:** $[[o.a]] \cdot (1 - [[o.b]]) \cdot (1 - [[o.c]]) + (1 - [[o.a]]) \cdot [[o.b]] \cdot (1 - [[o.c]]) + (1 - [[o.a]]) \cdot (1 - [[o.b]]) \cdot [[o.c]] \approx [[num(val(o.a)*(1-val(o.b))*(1-val(o.c))+(1-val(o.a))*val(o.b)*(1-val(o.c))+(1-val(o.a))*(1-val(o.b))*val(o.c),4)]]$
+
+      **2. Extremfälle:** $P(X = 3) = [[o.a]] \cdot [[o.b]] \cdot [[o.c]] \approx [[num(val(o.a)*val(o.b)*val(o.c),4)]]$, $P(X = 0) = (1 - [[o.a]])(1 - [[o.b]])(1 - [[o.c]]) \approx [[num((1-val(o.a))*(1-val(o.b))*(1-val(o.c)),4)]]$
+
+      **3. Erwartungswert:** $[[num(val(o.a)*val(o.b)*val(o.c),4)]] \cdot [[o.G1]] + [[num((1-val(o.a))*(1-val(o.b))*(1-val(o.c)),4)]] \cdot [[o.G0]] - [[num(1-val(o.a)*val(o.b)*val(o.c)-(1-val(o.a))*(1-val(o.b))*(1-val(o.c)),4)]] \cdot 1 \approx [[num(o.G1*val(o.a)*val(o.b)*val(o.c)+o.G0*(1-val(o.a))*(1-val(o.b))*(1-val(o.c))-(1-val(o.a)*val(o.b)*val(o.c)-(1-val(o.a))*(1-val(o.b))*(1-val(o.c))),2)]]$ €
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur einen der drei Pfade für $X = 1$ berechnen.
+      - Den Verlust von € $1$ nicht negativ einrechnen.

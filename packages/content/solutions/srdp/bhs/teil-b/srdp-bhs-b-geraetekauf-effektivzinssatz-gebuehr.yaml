@@ -1,0 +1,24 @@
+id: srdp-bhs-b-geraetekauf-effektivzinssatz-gebuehr
+subtasks:
+  a:
+    hints:
+      - |-
+        Tatsächlich ausbezahlt wird nur der Kreditbetrag abzüglich $[[o.f]]\,\%$ Gebühr.
+      - |-
+        Barwertgleichung: Auszahlung $=$ Rate $\cdot \frac{1 - (1 + i_{12})^{-[[o.n]]}}{i_{12}}$; nach $i_{12}$ mit Technologie lösen.
+      - |-
+        Effektiver Jahreszinssatz: $i = (1 + i_{12})^{12} - 1$.
+    solution: |-
+      **1. Auszahlung:** [[o.K]] $\cdot \left(1 - \frac{[[o.f]]}{100}\right)$
+
+      **2. Gleichung:** [[o.K]] $\cdot \left(1 - \frac{[[o.f]]}{100}\right) =$ [[o.Rm]] $\cdot \frac{1 - (1 + i_{12})^{-[[o.n]]}}{i_{12}}$
+
+      **3. Lösen:** Monatszinssatz $i_{12}$ numerisch bestimmen, dann $i = (1 + i_{12})^{12} - 1$.
+
+      **Mit GeoGebra:** Im CAS `NLöse(Auszahlung = Rate * (1 - (1 + x)^(-[[o.n]])) / x, x = 0.01)` mit den Zahlen der Angabe, danach `(1 + x)^12 - 1`. Alternativ mit dem Finanzrechner (`Zinssatz`).
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den vollen Kreditbetrag statt der Auszahlung als Barwert verwenden.
+      - Den Monatszinssatz mit $12$ multiplizieren statt $(1 + i_{12})^{12} - 1$ zu rechnen.
