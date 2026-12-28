@@ -1,0 +1,42 @@
+id: am-bhs-b-schwimmbad-chlorkonzentration-foerderstrom-formel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Volumen: $[[o.l]] \cdot [[o.w]] \cdot [[o.h]]$ m³; $1$ m³ $= 1000$ L.
+      - |-
+        $[[num(val(o.m), 1)]]$ kg $= [[num(val(o.m), 1)]] \cdot 10^9$ µg.
+      - |-
+        Konzentration $= \frac{\text{Masse}}{\text{Volumen}}$ in µg/L, mit 500 bis 1200 vergleichen.
+    solution: |-
+      **1. Volumen:** $[[o.l]] \cdot [[o.w]] \cdot [[o.h]] = [[num((val(o.l) * val(o.w) * val(o.h)), 1)]]$ m³ $= [[num(1000 * (val(o.l) * val(o.w) * val(o.h)), 0)]]$ L
+
+      **2. Masse:** $[[num(val(o.m), 1)]] \cdot 10^9$ µg
+
+      **3. Konzentration:** $\frac{[[num(val(o.m), 1)]] \cdot 10^9}{[[num(1000 * (val(o.l) * val(o.w) * val(o.h)), 0)]]} \approx [[num((val(o.m) * 10 ^ 6 / (val(o.l) * val(o.w) * val(o.h))), 0)]]$ µg/L ⇒ [[(val(o.m) * 10 ^ 6 / (val(o.l) * val(o.w) * val(o.h))) >= 500 && (val(o.m) * 10 ^ 6 / (val(o.l) * val(o.w) * val(o.h))) <= 1200 ? 'liegt im erlaubten Bereich' : 'liegt nicht im erlaubten Bereich']]
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - m³ nicht in Liter umrechnen (Faktor 1000).
+      - kg in µg mit $10^6$ statt $10^9$ umrechnen.
+  b2:
+    hints:
+      - |-
+        $\frac{A}{f \cdot b}$ wächst mit $A$ und fällt, wenn $f$ oder $b$ wachsen.
+      - |-
+        $3n$ wächst mit $n$.
+      - |-
+        Wegen der Summe ist $Q$ zu keiner Größe (indirekt) proportional.
+    solution: |-
+      **1. Erster Summand:** $\frac{A}{f b}$: größer bei größerem $A$, kleiner bei größerem $f$ oder $b$
+
+      **2. Zweiter Summand:** $3n$: größer bei größerem $n$
+
+      **3. Proportionalität:** Wegen „$+ 3n$“ verdoppelt oder halbiert sich $Q$ nicht einfach mit einer Größe.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $Q$ als indirekt proportional zu $f$ ansehen.
+      - Die Wirkung von $b$ (im Nenner) umdrehen.

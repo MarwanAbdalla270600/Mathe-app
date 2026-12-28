@@ -1,0 +1,64 @@
+id: am-bhs-b-sedimente-sinkgeschwindigkeit-dgl-gleichgewicht-loesung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Beschleunigung $= \frac{dv}{dt}$.
+      - |-
+        $[[o.a]] - [[o.b]] v = 0$.
+      - |-
+        Nach $v$ lösen.
+    solution: |-
+      **1. Bedingung:** $\frac{dv}{dt} = 0$
+
+      **2. Gleichung:** $[[o.a]] - [[o.b]] v = 0$
+
+      **3. Lösung:** $v = \frac{[[o.a]]}{[[o.b]]} \approx [[num(val(o.a) / val(o.b), 4)]]$ m/s
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $v = \frac{[[o.b]]}{[[o.a]]}$ rechnen.
+      - $v = 0$ einsetzen.
+  a2:
+    hints:
+      - |-
+        Variablen trennen: $\frac{dv}{[[o.a]] - [[o.b]] v} = dt$.
+      - |-
+        $-\frac{1}{[[o.b]]} \ln|[[o.a]] - [[o.b]] v| = t + c$.
+      - |-
+        Nach $v$ auflösen.
+    solution: |-
+      **1. Trennen:** $\int \frac{dv}{[[o.a]] - [[o.b]] v} = \int dt$
+
+      **2. Integrieren:** $\ln|[[o.a]] - [[o.b]] v| = -[[o.b]] t + c_1$
+
+      **3. Auflösen:** $v(t) = \frac{[[o.a]]}{[[o.b]]} + C e^{-[[o.b]] t} = [[num(val(o.a) / val(o.b), 4)]] + C e^{-[[o.b]] t}$
+
+      **Mit GeoGebra:** `LöseDgl(v' = [[o.a]] - [[o.b]] v)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $e^{+[[o.b]] t}$ schreiben.
+      - Den konstanten Summanden $\frac{[[o.a]]}{[[o.b]]}$ vergessen.
+  a3:
+    hints:
+      - |-
+        Allgemeine Lösung: $v(t) = [[num(val(o.a) / val(o.b), 4)]] + C e^{-[[o.b]] t}$.
+      - |-
+        $t = 0$: $v(0) = [[num(val(o.a) / val(o.b), 4)]] + C = [[o.v0]]$.
+      - |-
+        $C = [[o.v0]] - [[num(val(o.a) / val(o.b), 4)]]$.
+    solution: |-
+      **1. Einsetzen:** $[[num(val(o.a) / val(o.b), 4)]] + C = [[o.v0]]$
+
+      **2. Konstante:** $C = [[num(val(o.v0) - val(o.a) / val(o.b), 4)]]$
+
+      **3. Spezielle Lösung:** $v(t) = [[num(val(o.a) / val(o.b), 4)]] [[val(o.v0) - val(o.a) / val(o.b) < 0 ? '-' : '+']] [[num(abs(val(o.v0) - val(o.a) / val(o.b)), 4)]] \cdot e^{-[[o.b]] t}$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $C = [[o.v0]]$ setzen.
+      - Das Vorzeichen von $C$ falsch übernehmen.

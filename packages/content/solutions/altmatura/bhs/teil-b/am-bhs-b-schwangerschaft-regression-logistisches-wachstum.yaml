@@ -1,0 +1,46 @@
+id: am-bhs-b-schwangerschaft-regression-logistisches-wachstum
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Wertepaare (Woche | SSL) in eine Tabelle eingeben.
+      - |-
+        Lineare Regression: $L(w) = k \cdot w + d$ mit Technologie bestimmen.
+      - |-
+        Die Steigung $k$ hat die Einheit cm pro Woche.
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Regression:** $L(w) \approx [[o.k]] \cdot w - [[o.d]]$
+
+      **3. Deutung:** $k \approx [[o.k]]$: Die SSL nimmt pro Woche durchschnittlich um rund $[[o.k]]$ cm zu.
+
+      **Mit GeoGebra:** Werte in die Tabellenansicht eingeben, Liste von Punkten erzeugen und `TrendPoly(Liste, 1)` bzw. die Zweivariablen-Regressionsanalyse (linear) verwenden.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Achsen vertauschen (Woche in Abhängigkeit von der SSL).
+      - Den Achsenabschnitt als Wachstum pro Woche deuten.
+  b1:
+    hints:
+      - |-
+        $t = [[o.t0]]$ einsetzen.
+      - |-
+        Die Zunahme ist am größten an der Wendestelle; beim logistischen Wachstum ist dort $m = \frac{[[o.M]]}{2}$.
+      - |-
+        $[[o.c]] \cdot e^{-[[o.k2]] t} = 1$ ⇒ $t = \frac{\ln [[o.c]]}{[[o.k2]]}$.
+    solution: |-
+      **1. Einsetzen:** $m([[o.t0]]) = \frac{[[o.M]]}{1 + [[o.c]] \cdot e^{-[[num(val(o.k2) * val(o.t0), 2)]]}} \approx [[num(val(o.M) / (1 + val(o.c) * exp(-val(o.k2) * val(o.t0))), 0)]]$ g
+
+      **2. Wendestelle:** $[[o.c]] \cdot e^{-[[o.k2]] t} = 1$
+
+      **3. Lösen:** $t = \frac{\ln [[o.c]]}{[[o.k2]]} \approx [[num(ln(val(o.c)) / val(o.k2), 1)]]$ Wochen
+
+      **Mit GeoGebra:** `m(t) = [[o.M]] / (1 + [[o.c]] exp(-[[dot(val(o.k2))]] t))`, dann `m([[o.t0]])` und `Wendepunkt(m)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Maximum von $m$ statt von $m'$ suchen.
+      - $e^{-k t}$ mit positivem Exponenten rechnen.

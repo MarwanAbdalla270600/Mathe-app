@@ -1,0 +1,66 @@
+id: am-bhs-b-seevolumen-dgl-zunahme-spezielle-loesung-regenrate
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zunahme bedeutet $\frac{dV}{dt} > 0$.
+      - |-
+        $[[o.k]] \cdot ([[o.M]] - V) > 0$ mit $[[o.k]] > 0$.
+      - |-
+        Also $[[o.M]] - V > 0$.
+    solution: |-
+      **1. Bedingung:** $\frac{dV}{dt} = [[o.k]] ([[o.M]] - V) > 0$
+
+      **2. Umformen:** $[[o.M]] - V > 0$ ⇔ $V < [[o.M]]$
+
+      **3. Mit $V > 0$:** $0 < V < [[o.M]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Ungleichheitszeichen umdrehen.
+      - Die Voraussetzung $V > 0$ vergessen.
+  a2:
+    hints:
+      - |-
+        Allgemeine Lösung: $V(t) = [[o.M]] - C e^{-[[o.k]] t}$.
+      - |-
+        $V(0) = [[o.M]] - C = [[o.V0]]$.
+      - |-
+        $C = [[val(o.M) - val(o.V0)]]$.
+    solution: |-
+      **1. Allgemeine Lösung:** $V(t) = [[o.M]] - C e^{-[[o.k]] t}$
+
+      **2. Anfangswert:** $[[o.M]] - C = [[o.V0]]$ ⇒ $C = [[val(o.M) - val(o.V0)]]$
+
+      **3. Spezielle Lösung:** $V(t) = [[o.M]] - [[val(o.M) - val(o.V0)]] e^{-[[o.k]] t}$
+
+      **Mit GeoGebra:** `LöseDgl(V' = [[dot(val(o.k))]] ([[o.M]] - V), (0, [[o.V0]]))`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $C = [[o.V0]]$ oder $C = [[val(o.M) + val(o.V0)]]$.
+      - $k \cdot M$ als Exponentfaktor nehmen.
+  b1:
+    hints:
+      - |-
+        Ungleichung $[[o.c]] t e^{-[[o.l]] t} \geq [[o.g]]$.
+      - |-
+        Die Gleichung $h'(t) = [[o.g]]$ hat zwei Lösungen (Graph steigt, dann fällt er).
+      - |-
+        Lösungen numerisch bestimmen; dazwischen liegt das Intervall.
+    solution: |-
+      **1. Gleichung:** $[[o.c]] t e^{-[[o.l]] t} = [[o.g]]$
+
+      **2. Verlauf:** Maximum bei $t = \frac{1}{[[o.l]]} \approx [[num(1 / val(o.l), 2)]]$ min mit $h' \approx [[num(val(o.c) / val(o.l) * exp(-1), 2)]]$ mm/min — die Rate liegt um das Maximum herum über $[[o.g]]$.
+
+      **3. Lösungen:** numerisch $t_1$ und $t_2$ bestimmen ⇒ Intervall $\lbrack t_1; t_2 \rbrack$
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.c))]] t exp(-[[dot(val(o.l))]] t) = [[dot(val(o.g))]], t = 1)` und `NLöse(…, t = 8)`, oder `Schneide(f, y = [[dot(val(o.g))]], 0, 15)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur eine Lösung angeben.
+      - Den Wasserstand $h$ statt der Änderungsrate $h'$ betrachten.

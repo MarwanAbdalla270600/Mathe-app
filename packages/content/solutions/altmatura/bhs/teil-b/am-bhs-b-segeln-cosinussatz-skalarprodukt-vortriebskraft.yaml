@@ -1,0 +1,84 @@
+id: am-bhs-b-segeln-cosinussatz-skalarprodukt-vortriebskraft
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\overline{BP}$ liegt dem Winkel $\alpha$ gegenüber.
+      - |-
+        Cosinussatz: $\overline{BP}^2 = \overline{PA}^2 + \overline{AB}^2 - 2 \cdot \overline{PA} \cdot \overline{AB} \cdot \cos \alpha$.
+      - |-
+        Dauer $= \frac{\text{Gesamtstrecke}}{\text{Geschwindigkeit}}$.
+    solution: |-
+      **1. Cosinussatz:** $\overline{BP}^2 = [[o.pa]]^2 + [[o.ab]]^2 - 2 \cdot [[o.pa]] \cdot [[o.ab]] \cdot \cos [[o.al]]° \approx [[num((val(o.pa) ^ 2 + val(o.ab) ^ 2 - 2 * val(o.pa) * val(o.ab) * cosd(val(o.al))), 3)]]$
+
+      **2. Seite:** $\overline{BP} \approx [[num(sqrt((val(o.pa) ^ 2 + val(o.ab) ^ 2 - 2 * val(o.pa) * val(o.ab) * cosd(val(o.al)))), 2)]]$ NM
+
+      **3. Dauer:** $\frac{[[o.pa]] + [[o.ab]] + [[num(sqrt((val(o.pa) ^ 2 + val(o.ab) ^ 2 - 2 * val(o.pa) * val(o.ab) * cosd(val(o.al)))), 2)]]}{[[num(val(o.v), 1)]]} \approx [[num((val(o.pa) + val(o.ab) + sqrt((val(o.pa) ^ 2 + val(o.ab) ^ 2 - 2 * val(o.pa) * val(o.ab) * cosd(val(o.al))))) / val(o.v), 2)]]$ h
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur $\overline{BP}$ statt der ganzen Runde durch die Geschwindigkeit teilen.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  a2:
+    hints:
+      - |-
+        Sinussatz: $\frac{\overline{BP}}{\sin \alpha} = \frac{\overline{PA}}{\sin \beta}$.
+      - |-
+        $\overline{BP}$ liegt $\alpha$ gegenüber, $\overline{PA}$ liegt $\beta$ gegenüber.
+      - |-
+        Nach $\overline{BP}$ umformen.
+    solution: |-
+      **1. Gegenüberliegende Paare:** $\overline{BP} \leftrightarrow \alpha$, $\overline{PA} \leftrightarrow \beta$
+
+      **2. Sinussatz:** $\frac{\overline{BP}}{\sin \alpha} = \frac{\overline{PA}}{\sin \beta}$
+
+      **3. Umformen:** $\overline{BP} = \frac{\overline{PA} \cdot \sin \alpha}{\sin \beta}$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\alpha$ und $\beta$ im Bruch vertauschen.
+      - Den Cosinussatz mit zu wenig bekannten Seiten verwenden.
+  b1:
+    hints:
+      - |-
+        $\vec{c} \cdot \vec{d} = c_x d_x + c_y d_y$.
+      - |-
+        Skalarprodukt $> 0$: spitzer Winkel; $= 0$: rechter Winkel; $< 0$: stumpfer Winkel.
+      - |-
+        Gemeint ist der Winkel zwischen den beiden Kursrichtungen.
+    solution: |-
+      **1. Vektoren:** $\vec{c} = [[o.c]]$, $\vec{d} = [[o.d]]$
+
+      **2. Skalarprodukt:** $\vec{c} \cdot \vec{d} = c_x d_x + c_y d_y = [[o.sp]]$
+
+      **3. Deutung:** [[o.geo]]
+
+      **Mit GeoGebra:** `c * d` für zwei Vektoren liefert das Skalarprodukt, `Winkel(c, d)` den Winkel.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Komponenten über Kreuz multiplizieren.
+      - Ein negatives Skalarprodukt als „spitz“ deuten.
+  c1:
+    hints:
+      - |-
+        Nach $A$ umformen: $A = \frac{4 F_V}{\rho v_W^2}$.
+      - |-
+        $\rho = 1{,}225$, $v_W = [[o.vw]]$, $F_V = [[o.F]]$.
+      - |-
+        $F_V \sim v_W^2$: Faktor quadrieren.
+    solution: |-
+      **1. Umformen:** $A = \frac{4 \cdot [[o.F]]}{1{,}225 \cdot [[o.vw]]^2}$
+
+      **2. Fläche:** $A \approx [[num(4 * val(o.F) / (1.225 * val(o.vw) ^ 2), 2)]]$ m²
+
+      **3. Änderung:** $v_W$ [[o.chg]] ⇒ $v_W^2$ und damit $F_V$ [[o.fac]]
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Faktor 4 vergessen.
+      - Linear statt quadratisch schließen.
