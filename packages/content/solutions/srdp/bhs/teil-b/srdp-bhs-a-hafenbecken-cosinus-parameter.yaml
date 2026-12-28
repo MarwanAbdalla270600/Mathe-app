@@ -1,0 +1,24 @@
+id: srdp-bhs-a-hafenbecken-cosinus-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        $a$ ist die Mittellage: $a = \frac{[[o.lo]] + [[o.hi]]}{2}$.
+      - |-
+        Bei $t = 0$ ist $\cos(0) = 1$ ⇒ $f(0) = a + b$.
+      - |-
+        $f(0)$ ist der niedrigste Wasserstand ⇒ $b$ negativ.
+    solution: |-
+      **1. Mittellage:** $a = \frac{[[o.lo]] + [[o.hi]]}{2} = [[num((val(o.lo)+val(o.hi))/2,2)]]$
+
+      **2. Bedingung bei $t = 0$:** $a + b = [[o.lo]]$
+
+      **3. Lösen:** $b = [[o.lo]] - [[num((val(o.lo)+val(o.hi))/2,2)]] = [[num((val(o.lo)-val(o.hi))/2,2)]]$
+
+      **Mit GeoGebra:** `f(t) = [[dot((val(o.lo)+val(o.hi))/2)]] + ([[dot((val(o.lo)-val(o.hi))/2)]]) cos([[dot(val(o.w))]] t)` zeichnen: Tiefpunkt bei $t = 0$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $b$ positiv wählen – dann wäre bei $t = 0$ Hochwasser.
+      - $a = [[o.lo]]$ (Tiefstwert) statt der Mittellage setzen.

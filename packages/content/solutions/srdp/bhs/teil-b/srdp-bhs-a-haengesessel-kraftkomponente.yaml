@@ -1,0 +1,24 @@
+id: srdp-bhs-a-haengesessel-kraftkomponente
+subtasks:
+  a:
+    hints:
+      - |-
+        $|\vec{F}_a|^2 = [[o.fx]]^2 + a_y^2 = [[o.F]]^2$.
+      - |-
+        $a_y^2 = [[o.F^2 - o.fx^2]]$; wegen $a_y < 0$ die negative Wurzel nehmen.
+      - |-
+        $\cos(\alpha) = \frac{[[o.fx]]}{[[o.F]]}$ (Skalarprodukt mit $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$).
+    solution: |-
+      **1. Betrag:** $[[o.fx]]^2 + a_y^2 = [[o.F]]^2$ ⇒ $a_y^2 = [[o.F^2]] - [[o.fx^2]] = [[o.F^2 - o.fx^2]]$
+
+      **2. Vorzeichen:** $a_y = -\sqrt{[[o.F^2 - o.fx^2]]} \approx [[num(-sqrt(o.F^2-o.fx^2),2)]]$
+
+      **3. Winkel:** $\cos(\alpha) = \frac{[[o.fx]]}{[[o.F]]} = [[num(o.fx/o.F,4)]]$ ⇒ $\alpha \approx [[num(acosd(o.fx/o.F),1)]]°$
+
+      **Mit GeoGebra:** `Löse([[o.fx]]^2 + y^2 = [[o.F]]^2, y)` (negative Lösung), `Winkel((1, 0), ([[o.fx]], [[dot(-sqrt(o.F^2-o.fx^2))]]))` liefert ggf. $360° - \alpha$.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die positive Wurzel nehmen, obwohl $a_y < 0$ gilt.
+      - $\sin$ statt $\cos$ verwenden (liefert $90° - \alpha$).
