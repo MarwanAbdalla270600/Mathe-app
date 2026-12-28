@@ -1,0 +1,66 @@
+id: am-bhs-b-kuechengeraete-wurzelfunktion-rotation-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        $B$ einsetzen: $[[o.yb]] = [[o.y0]] + a \sqrt{[[o.xb]] - [[o.x0]]}$ ⇒ $a$.
+      - |-
+        Rotation um die $y$-Achse: $V = \pi \int x^2 \, dy$. Dazu $f$ nach $x$ umkehren: $x = \frac{(y - [[o.y0]])^2}{a^2} + [[o.x0]]$.
+      - |-
+        Integrationsgrenzen in $y$: von $[[o.y0]]$ bis $[[o.yb]]$.
+    solution: |-
+      **1. Parameter:** $a = \frac{[[val(o.yb) - val(o.y0)]]}{\sqrt{[[val(o.xb) - val(o.x0)]]}} \approx [[num((val(o.yb) - val(o.y0)) / sqrt(val(o.xb) - val(o.x0)), 3)]]$, also $a^2 = [[num(((val(o.yb) - val(o.y0)) ^ 2 / (val(o.xb) - val(o.x0))), 3)]]$
+
+      **2. Umkehrfunktion:** $x = \frac{(y - [[o.y0]])^2}{[[num(((val(o.yb) - val(o.y0)) ^ 2 / (val(o.xb) - val(o.x0))), 3)]]} + [[o.x0]]$
+
+      **3. Volumen:** $V = \pi \int_{[[o.y0]]}^{[[o.yb]]} \left(\frac{(y - [[o.y0]])^2}{[[num(((val(o.yb) - val(o.y0)) ^ 2 / (val(o.xb) - val(o.x0))), 3)]]} + [[o.x0]]\right)^2 dy \approx [[num((pi * ((val(o.yb) - val(o.y0)) ^ 5 / (5 * ((val(o.yb) - val(o.y0)) ^ 2 / (val(o.xb) - val(o.x0))) ^ 2) + 2 * val(o.x0) * (val(o.yb) - val(o.y0)) ^ 3 / (3 * ((val(o.yb) - val(o.y0)) ^ 2 / (val(o.xb) - val(o.x0)))) + val(o.x0) ^ 2 * (val(o.yb) - val(o.y0)))), 1)]]$ cm³
+
+      **Mit GeoGebra:** `pi * Integral(((y - [[o.y0]])^2 / [[dot(((val(o.yb) - val(o.y0)) ^ 2 / (val(o.xb) - val(o.x0))))]] + [[o.x0]])^2, [[o.y0]], [[o.yb]])`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Um die $x$-Achse rotieren ($\pi \int f^2 \, dx$).
+      - Bei $x^2$ das „$+ [[o.x0]]$“ vor dem Quadrieren vergessen.
+  a2:
+    hints:
+      - |-
+        Verschiebung nach links um $c$: $x$ durch $x + c$ ersetzen.
+      - |-
+        Verschiebung nach oben um $d$: $+ d$ zur Funktion addieren.
+      - |-
+        Also $g(x) = b\sqrt{x + [[o.gx]]} + [[o.gy]]$.
+    solution: |-
+      **1. Links um [[o.gx]]:** $b\sqrt{x + [[o.gx]]}$
+
+      **2. Oben um [[o.gy]]:** $g(x) = b\sqrt{x + [[o.gx]]} + [[o.gy]]$
+
+      **Kontrolle:** Der Startpunkt $(0 \mid 0)$ von $g_1$ wandert nach $(-[[o.gx]] \mid [[o.gy]])$ ✓
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $x - [[o.gx]]$ schreiben (das wäre nach rechts).
+      - Die Verschiebung nach oben unter die Wurzel schreiben.
+  b1:
+    hints:
+      - |-
+        „Proportional zur Differenz zu [[o.TG]] °C“: $\frac{dT}{dt} = k \cdot ([[o.TG]] - T)$.
+      - |-
+        Lösung: $T(t) = [[o.TG]] - C e^{-kt}$ mit $C = [[o.TG]] - [[o.T0]] = [[val(o.TG) - val(o.T0)]]$.
+      - |-
+        $T([[o.t1]]) = [[o.T1]]$ einsetzen und mit $\ln$ nach $k$ auflösen.
+    solution: |-
+      **1. DGL:** $\frac{dT}{dt} = k \cdot ([[o.TG]] - T)$
+
+      **2. Lösung:** $T(t) = [[o.TG]] - [[val(o.TG) - val(o.T0)]] \cdot e^{-kt}$
+
+      **3. $k$:** $[[o.T1]] = [[o.TG]] - [[val(o.TG) - val(o.T0)]] e^{-[[o.t1]] k}$ ⇒ $e^{-[[o.t1]] k} = \frac{[[val(o.TG) - val(o.T1)]]}{[[val(o.TG) - val(o.T0)]]}$ ⇒ $k = -\frac{1}{[[o.t1]]} \ln\frac{[[val(o.TG) - val(o.T1)]]}{[[val(o.TG) - val(o.T0)]]} \approx [[num(-ln((val(o.TG) - val(o.T1)) / (val(o.TG) - val(o.T0))) / val(o.t1), 4)]]$ min⁻¹
+
+      **Mit GeoGebra:** `LöseODE(T' = k ([[o.TG]] - T), (0, [[o.T0]]))`, dann `NLöse(… = [[o.T1]], k)` mit $t = [[o.t1]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $T - [[o.TG]]$ statt $[[o.TG]] - T$ schreiben (mit $k > 0$ würde $T$ dann wegstreben).
+      - $C = [[o.T0]]$ statt $[[val(o.TG) - val(o.T0)]]$ setzen.

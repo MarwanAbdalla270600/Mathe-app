@@ -1,0 +1,78 @@
+id: am-bhs-b-kunstvolle-becher-verschiebung-kegelstumpf-rotationsvolumen-einheiten
+subtasks:
+  a4:
+    hints:
+      - |-
+        Vertikale Verschiebung um $k$: $f(x) + k$.
+      - |-
+        $[[o.fa]] x^2 - [[o.fb]] x + [[o.fc]] + k$.
+      - |-
+        Welcher Koeffizient enthält das $k$?
+    solution: |-
+      **1. Verschieben:** $f(x) + k = [[o.fa]] x^2 - [[o.fb]] x + ([[o.fc]] + k)$
+
+      **2. Vergleich:** Nur das konstante Glied ändert sich.
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - Vertikale mit horizontaler Verschiebung ($f(x - k)$) verwechseln – dann ändern sich $b$ und $c$.
+      - Annehmen, dass sich alle Koeffizienten ändern.
+  b:
+    hints:
+      - |-
+        Rotation um die $x$-Achse: $V = \pi \int_{x_1}^{x_2} g(x)^2 \, dx$.
+      - |-
+        Die Radien sind $[[val(o.d1) / 2]]$ dm und $[[val(o.d2) / 2]]$ dm. Bei welchen $x$ nimmt $g$ diese Werte an?
+      - |-
+        $[[o.m]] x + [[o.n]] = r$ ⇒ $x = \frac{r - [[o.n]]}{[[o.m]]}$.
+    solution: |-
+      **1. Grenzen:** $g(x_1) = [[val(o.d1) / 2]]$ ⇒ $x_1 = [[num((val(o.d1) / 2 - val(o.n)) / val(o.m), 2)]]$; $g(x_2) = [[val(o.d2) / 2]]$ ⇒ $x_2 = [[num((val(o.d2) / 2 - val(o.n)) / val(o.m), 2)]]$
+
+      **2. Kontrolle:** $x_2 - x_1 = [[o.h]]$ dm = Höhe ✓
+
+      **3. Formel:** $V = \pi \int_{x_1}^{x_2} (g(x))^2\,dx$
+
+      **Mit GeoGebra:** `pi * Integral(([[dot(val(o.m))]] x + [[dot(val(o.n))]])^2, [[num((val(o.d1) / 2 - val(o.n)) / val(o.m), 2)]], [[num((val(o.d2) / 2 - val(o.n)) / val(o.m), 2)]])` liefert den Zahlenwert.
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Durchmesser statt Radien verwenden.
+      - $g(x)$ nicht quadrieren.
+  c1:
+    hints:
+      - |-
+        $1$ g $= 10^{-3}$ kg, $1$ cm³ $= 10^{-6}$ m³.
+      - |-
+        $1 \frac{\text{g}}{\text{cm}^3} = \frac{10^{-3}}{10^{-6}} \frac{\text{kg}}{\text{m}^3} = 1000 \frac{\text{kg}}{\text{m}^3}$.
+      - |-
+        Mit 1000 multiplizieren.
+    solution: |-
+      **1. Umrechnungsfaktor:** $1$ g/cm³ $= 1000$ kg/m³
+
+      **2. Einsetzen:** $[[num(val(o.rho))]] \cdot 1000 = [[num(val(o.rho) * 1000, 0)]]$ kg/m³
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Durch 1000 dividieren.
+      - cm³ in m³ mit Faktor $100$ statt $10^6$ umrechnen.
+  c2:
+    hints:
+      - |-
+        Alles in dieselbe Einheit bringen: $10^{-10}$ m $= 0{,}1$ nm.
+      - |-
+        Magnesium: $[[o.rm]] \cdot 10^{-10}$ m $= [[num(val(o.rm) / 10, 3)]]$ nm.
+      - |-
+        Dann $[[num(val(o.dr))]]$ nm abziehen.
+    solution: |-
+      **1. Umrechnen:** $[[o.rm]] \cdot 10^{-10}$ m $= [[o.rm]] \cdot 0{,}1$ nm $= [[num(val(o.rm) / 10, 3)]]$ nm
+
+      **2. Subtrahieren:** $[[num(val(o.rm) / 10, 3)]] - [[num(val(o.dr))]] = [[num(val(o.rm) / 10 - val(o.dr), 3)]]$ nm
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - nm direkt von der Zahl vor $10^{-10}$ abziehen, ohne umzurechnen.
+      - $1$ nm $= 10^{-10}$ m annehmen.

@@ -1,0 +1,60 @@
+id: am-bhs-b-kugelstoss-geschwindigkeitsvektor-abwurfwinkel-flugbahn
+subtasks:
+  b1:
+    hints:
+      - |-
+        Ein Einheitsvektor mit dem Winkel $\alpha$ zur Waagrechten ist $\begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix}$.
+      - |-
+        Die waagrechte Komponente ist die Ankathete, die senkrechte die Gegenkathete.
+      - |-
+        Mit der Länge $|\vec{v}_M|$ multiplizieren.
+    solution: |-
+      **1. Komponenten:** $v_x = |\vec{v}_M| \cos\alpha$, $v_y = |\vec{v}_M| \sin\alpha$
+
+      **2. Vektor:** $\vec{v}_M = |\vec{v}_M| \cdot \begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sin$ und $\cos$ vertauschen.
+      - $\tan\alpha$ als Komponente verwenden.
+  b2:
+    hints:
+      - |-
+        Der Geschwindigkeitsvektor zeigt in Richtung der Bahntangente.
+      - |-
+        Die Steigung der Tangente bei $x = 0$ ist $h'(0)$.
+      - |-
+        $h'(x) = 2ax + b$, also $h'(0) = b$, und Steigung $= \tan\alpha$.
+    solution: |-
+      **1. Tangente:** $\vec{v}_M$ liegt auf der Tangente an $h$ in $x = 0$.
+
+      **2. Steigung:** $h'(0) = 2a \cdot 0 + b = b$
+
+      **3. Winkel:** Steigung $= \tan\alpha$ ⇒ $\tan\alpha = b$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $\tan\alpha = h(0) = c$ setzen.
+      - Die Steigung mit dem Winkel selbst gleichsetzen.
+  b3:
+    hints:
+      - |-
+        $\alpha = \arctan(h'(0)) = \arctan([[o.b]])$.
+      - |-
+        Weite: positive Nullstelle von $h$.
+      - |-
+        $-[[o.a]] x^2 + [[o.b]] x + [[o.c]] = 0$ mit der Lösungsformel lösen.
+    solution: |-
+      **1. Winkel:** $\alpha = \arctan([[o.b]]) \approx [[num(atand(val(o.b)), 1)]]°$
+
+      **2. Nullstelle:** $x = \frac{[[o.b]] + \sqrt{[[o.b]]^2 + 4 \cdot [[o.a]] \cdot [[o.c]]}}{2 \cdot [[o.a]]} \approx [[num((val(o.b) + sqrt(val(o.b) ^ 2 + 4 * val(o.a) * val(o.c))) / (2 * val(o.a)), 2)]]$ m
+
+      **Mit GeoGebra:** `Nullstelle(-[[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x + [[dot(val(o.c))]])` und `atan([[dot(val(o.b))]]) / °`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Die negative Nullstelle nehmen.
+      - Den Winkel im Bogenmaß angeben.

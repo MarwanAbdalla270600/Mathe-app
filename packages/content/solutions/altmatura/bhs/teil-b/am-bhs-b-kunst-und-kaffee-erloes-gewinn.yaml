@@ -1,0 +1,80 @@
+id: am-bhs-b-kunst-und-kaffee-erloes-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        Sättigungsmenge: Bei welcher Menge ist der Preis 0?
+      - |-
+        $-[[o.s]] x + [[o.h]] = 0$.
+      - |-
+        $x = \frac{[[o.h]]}{[[o.s]]}$.
+    solution: |-
+      **1. Ansatz:** $p(x) = 0$ ⇒ $[[o.s]] x = [[o.h]]$
+
+      **2. Lösen:** $x = \frac{[[o.h]]}{[[o.s]]} = [[o.xs]]$ Besucher/innen
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Höchstpreis $[[o.h]]$ angeben.
+      - $[[o.h]] \cdot [[o.s]]$ rechnen.
+  b1:
+    hints:
+      - |-
+        Die Steigung $-[[o.s]]$ sagt: pro zusätzlicher Person sinkt der Preis um € $[[o.s]]$.
+      - |-
+        Für [[o.n]] Personen mehr: [[o.n]]-mal so viel.
+      - |-
+        $[[o.n]] \cdot [[o.s]]$.
+    solution: |-
+      **1. Steigung:** $\Delta p = -[[o.s]] \cdot \Delta x$
+
+      **2. Einsetzen:** $[[o.n]] \cdot [[o.s]] = [[o.dp]]$ € pro Person
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.n]]}{[[o.s]]}$ rechnen.
+      - Den neuen Preis statt der Preissenkung angeben.
+  c1:
+    hints:
+      - |-
+        $E(x) = (-[[o.s]] x + [[o.h]]) \cdot x = -[[o.s]] x^2 + [[o.h]] x$.
+      - |-
+        Scheitel: $E'(x) = 0$ bzw. Mitte zwischen den Nullstellen $0$ und $[[o.xs]]$.
+      - |-
+        Die $x$-Koordinate ist eine Besucherzahl, die $y$-Koordinate ein Erlös.
+    solution: |-
+      **1. Erlös:** $E(x) = -[[o.s]] x^2 + [[o.h]] x$
+
+      **2. Scheitel:** $x = \frac{[[o.h]]}{2 \cdot [[o.s]]} = [[o.xE]]$, $E([[o.xE]]) = [[o.EM]]$
+
+      **3. Deutung:** Bei $[[o.xE]]$ Besucher/innen ist der Erlös maximal; der maximale Erlös beträgt $[[o.EM]]$ €.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Scheitel der Erlösfunktion als Gewinnmaximum deuten.
+      - $E$ mit $p$ verwechseln.
+  c2:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x)$.
+      - |-
+        $G(x) = -[[o.gs]] x^2 + [[o.gl]] x - [[o.kc]]$.
+      - |-
+        $G'(x) = 0$, dann in $G$ einsetzen.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = -[[o.s]] x^2 + [[o.h]] x - ([[o.ka]] x^2 + [[o.kb]] x + [[o.kc]]) = -[[o.gs]] x^2 + [[o.gl]] x - [[o.kc]]$
+
+      **2. Maximum:** $G'(x) = -[[num(2 * (val(o.s) + val(o.ka)), 2)]] x + [[o.gl]] = 0$ ⇒ $x = [[o.xG]]$
+
+      **3. Maximaler Gewinn:** $G([[o.xG]]) \approx [[num((val(o.h) - val(o.kb)) ^ 2 / (4 * (val(o.s) + val(o.ka))) - val(o.kc), 2)]]$ €
+
+      **Mit GeoGebra:** `Extremum(-[[dot(val(o.gs))]] x^2 + [[o.gl]] x - [[o.kc]])`
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten $[[o.kc]]$ vergessen.
+      - Die Stelle $[[o.xG]]$ statt des Gewinns angeben.

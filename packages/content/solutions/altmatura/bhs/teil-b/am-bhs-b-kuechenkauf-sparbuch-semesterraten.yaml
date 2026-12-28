@@ -1,0 +1,86 @@
+id: am-bhs-b-kuechenkauf-sparbuch-semesterraten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jede Einzahlung wird bis heute aufgezinst: vor [[o.t1]], vor [[o.t2]] und vor 1 Jahr.
+      - |-
+        $[[o.E]] \cdot (q^{[[o.t1]]} + q^{[[o.t2]]} + q) = [[o.K]]$ – numerisch nach $q$ lösen.
+      - |-
+        KESt $25 \%$: Der Zinssatz nach KESt ist $75 \%$ des Zinssatzes vor KESt, also $i_{vor} = \frac{i}{0{,}75}$.
+    solution: |-
+      **1. Gleichung:** $[[o.E]] \cdot (q^{[[o.t1]]} + q^{[[o.t2]]} + q) = [[o.K]]$
+
+      **2. Lösen:** $q \approx [[num(1 + val(o.i) / 100, 5)]]$, also $i \approx [[o.i]] \%$ (nach KESt)
+
+      **3. Vor KESt:** $\frac{[[o.i]] \%}{0{,}75} \approx [[o.iv]] \%$
+
+      **Mit GeoGebra:** `NLöse([[num(val(o.E), 0)]] (q^[[o.t1]] + q^[[o.t2]] + q) = [[num(val(o.K), 0)]], q = 1.02)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Zinssatz vor KESt mit $\cdot 1{,}25$ statt $: 0{,}75$ berechnen.
+      - Die Einzahlung vor 1 Jahr nicht verzinsen.
+  b1:
+    hints:
+      - |-
+        Äquivalenter Semesterzinssatz: $i_2 = \sqrt{1 + [[num(val(o.ib) / 100, 3)]]} - 1$.
+      - |-
+        Im 1. Semester werden nur Zinsen bezahlt – die Restschuld bleibt € [[o.St]].
+      - |-
+        Semester 2: Zinsen = Restschuld · $i_2$, Tilgung = Rate − Zinsen.
+    solution: |-
+      **1. Semesterzinssatz:** $i_2 = \sqrt{1 + [[num(val(o.ib) / 100, 3)]]} - 1 \approx [[o.i2]] \%$
+
+      **2. Zinsanteil:** $[[num(val(o.St), 0)]] \cdot [[num((sqrt(1 + val(o.ib) / 100) - 1), 6)]] \approx [[num(val(o.St) * (sqrt(1 + val(o.ib) / 100) - 1), 2)]]$ €
+
+      **3. Tilgung:** $[[num(val(o.Rt), 0)]] - [[num(val(o.St) * (sqrt(1 + val(o.ib) / 100) - 1), 2)]] = [[num(val(o.Rt) - val(o.St) * (sqrt(1 + val(o.ib) / 100) - 1), 2)]]$ €
+
+      **4. Restschuld:** $[[num(val(o.St), 0)]] - [[num(val(o.Rt) - val(o.St) * (sqrt(1 + val(o.ib) / 100) - 1), 2)]] = [[num(val(o.St) - val(o.Rt) + val(o.St) * (sqrt(1 + val(o.ib) / 100) - 1), 2)]]$ €
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den halben Jahreszinssatz verwenden.
+      - Annehmen, dass im 1. Semester schon getilgt wurde.
+  b2:
+    hints:
+      - |-
+        Rate = Zinsanteil + Tilgungsanteil.
+      - |-
+        Der Zinsanteil hängt nur von der Restschuld ab, nicht von der Rate.
+      - |-
+        Wird die Rate verdoppelt, fließt der ganze Zuwachs in die Tilgung.
+    solution: |-
+      **1. Zusammenhang:** Tilgung = Rate − Zinsen
+
+      **2. Zinsen:** bleiben bei gleicher Restschuld gleich ($[[o.Z]]$ €)
+
+      **3. Folge:** Bei doppelter Rate steigt die Tilgung um die volle zusätzliche Rate – also auf mehr als das Doppelte.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass sich auch der Zinsanteil verdoppelt.
+      - Tilgung und Rate gleichsetzen.
+  c1:
+    hints:
+      - |-
+        Restschuld = aufgezinster Kredit minus aufgezinste Raten.
+      - |-
+        Kredit nach $t$ Jahren: $[[o.S]] \cdot (1 + i)^t$.
+      - |-
+        Endwert von $t$ nachschüssigen Raten: $[[o.C]] \cdot \frac{(1 + i)^t - 1}{i}$.
+    solution: |-
+      **1. Kredit aufzinsen:** $[[o.S]] (1 + i)^t$
+
+      **2. Raten:** Endwert $[[o.C]] \cdot \frac{(1 + i)^t - 1}{i}$
+
+      **3. Restschuld:** $S = [[o.S]] (1 + i)^t - [[o.C]] \cdot \frac{(1 + i)^t - 1}{i}$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Barwert statt des Endwerts der Raten abziehen.
+      - Die Raten nicht verzinsen ($t \cdot [[o.C]]$).

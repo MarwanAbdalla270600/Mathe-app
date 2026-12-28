@@ -1,0 +1,66 @@
+id: am-bhs-b-lackproduktion-kostenkehre-regression
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vier Bedingungen → vier Gleichungen für $a, b, c, d$.
+      - |-
+        $K(0) = d = [[o.F]]$; Kostenkehre: $K''([[o.xk]]) = 6a \cdot [[o.xk]] + 2b = 0$.
+      - |-
+        $K([[o.xk]]) = [[o.Kk]]$ und Grenzkosten $K'([[o.xk]]) = [[o.Gk]]$.
+    solution: |-
+      **1. Gleichungen:**
+      - $d = [[o.F]]$
+      - $[[6 * val(o.xk)]] a + 2b = 0$
+      - $[[val(o.xk) ^ 3]] a + [[val(o.xk) ^ 2]] b + [[o.xk]] c + [[o.F]] = [[o.Kk]]$
+      - $[[3 * val(o.xk) ^ 2]] a + [[2 * val(o.xk)]] b + c = [[o.Gk]]$
+
+      **2. Lösen:** $a = [[o.a]]$, $b = [[o.b]]$, $c = [[o.c]]$, $d = [[o.F]]$
+
+      **Mit GeoGebra:** im CAS `Löse({…}, {a, b, c})`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Grenzkosten mit Gesamtkosten verwechseln.
+      - Die Kostenkehre mit $K'(x) = 0$ statt $K''(x) = 0$ ansetzen.
+  c1:
+    hints:
+      - |-
+        Lineare Regression für die Wertepaare (Menge | Preis).
+      - |-
+        $E(x) = x \cdot p_N(x) = k x^2 + d x$ ist eine nach unten offene Parabel.
+      - |-
+        Maximum im Scheitel: $x = -\frac{d}{2k}$.
+    solution: |-
+      **1. Regression:** $p_N(x) \approx [[o.k]] x + [[o.d]]$
+
+      **2. Erlös:** $E(x) = [[o.k]] x^2 + [[o.d]] x$
+
+      **3. Maximum:** $x = \frac{[[o.d]]}{2 \cdot [[num(-val(o.k), 3)]]} \approx [[num(-val(o.d) / (2 * val(o.k)), 2)]]$, $E_{max} \approx [[o.Em]]$ GE
+
+      **Mit GeoGebra:** `p = TrendPoly({…}, 1)` (Punkte aus der Tabelle), dann `Extremum(x p(x))`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Menge und Preis vertauschen.
+      - Den Erlös an einem Datenpunkt statt im Scheitel berechnen.
+  d1:
+    hints:
+      - |-
+        $G(0)$: kein Erlös, aber Fixkosten → $G(0) = -$Fixkosten.
+      - |-
+        $G(0) = -[[o.g0]]$.
+      - |-
+        Höhere Fixkosten verkleinern das konstante Glied.
+    solution: |-
+      **1. Fixkosten:** $G(0) = -[[o.g0]]$ ⇒ Fixkosten $[[o.g0]]$ GE
+
+      **2. Steigende Fixkosten:** nur das konstante Glied wird kleiner ⇒ Graph wird parallel nach unten verschoben.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Koeffizienten von $x$ als Fixkosten deuten.
+      - Annehmen, der Graph wird gestaucht.
