@@ -1,0 +1,42 @@
+id: srdp-bhs-b-medikament-rohstoffbedarf-pro-einheit
+subtasks:
+  a:
+    hints:
+      - |-
+        Rohstoffmatrix $A$ (Zeilen $R_1, R_2, R_3$; Spalten $Z_1, Z_2$) und Bedarfsvektor $\vec b = \begin{pmatrix} [[o.b1]] \\ [[o.b2]] \end{pmatrix}$ für $1$ ME $E$.
+      - |-
+        $A = \begin{pmatrix} [[o.a11]] & [[o.a12]] \\ [[o.a21]] & 0 \\ [[o.a31]] & [[o.a32]] \end{pmatrix}$; fehlende Pfeile im Gozinto-Graphen sind Nullen.
+      - |-
+        $A \cdot \vec b$ zeilenweise berechnen.
+    solution: |-
+      **1. $R_1$:** $[[o.a11]] \cdot [[o.b1]] + [[o.a12]] \cdot [[o.b2]] = [[o.a11*o.b1+o.a12*o.b2]]$
+
+      **2. $R_2$:** $[[o.a21]] \cdot [[o.b1]] + 0 \cdot [[o.b2]] = [[o.a21*o.b1]]$
+
+      **3. $R_3$:** $[[o.a31]] \cdot [[o.b1]] + [[o.a32]] \cdot [[o.b2]] = [[o.a31*o.b1+o.a32*o.b2]]$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur eine Stufe berücksichtigen (Rohstoffe pro Zwischenprodukt addieren).
+      - Die Null für $R_2$ in $Z_2$ übersehen.
+  b:
+    hints:
+      - |-
+        Rohstoffbedarf für $1$ ME $E$: $A \cdot \vec b$ wie oben.
+      - |-
+        Für $[[o1.m]]$ ME mit $[[o1.m]]$ multiplizieren.
+      - |-
+        Restbestand = Lagerbestand − Bedarf.
+    solution: |-
+      **1. Bedarf pro ME:** $R_1$: $[[o1.a11*o1.b1+o1.a12*o1.b2]]$, $R_2$: $[[o1.a21*o1.b1]]$, $R_3$: $[[o1.a31*o1.b1+o1.a32*o1.b2]]$
+
+      **2. Bedarf für $[[o1.m]]$ ME:** $R_1$: $[[dot(o1.m*(o1.a11*o1.b1+o1.a12*o1.b2))]]$, $R_2$: $[[dot(o1.m*o1.a21*o1.b1)]]$, $R_3$: $[[dot(o1.m*(o1.a31*o1.b1+o1.a32*o1.b2))]]$
+
+      **3. Restbestand:** $R_1$: $[[num(val(o1.s1)-o1.m*(o1.a11*o1.b1+o1.a12*o1.b2),0)]]$ ME, $R_2$: $[[num(val(o1.s2)-o1.m*o1.a21*o1.b1,0)]]$ ME, $R_3$: $[[num(val(o1.s3)-o1.m*(o1.a31*o1.b1+o1.a32*o1.b2),0)]]$ ME
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Den Bedarf statt des Restbestands angeben.
+      - Den Bedarf nicht mit $[[o1.m]]$ multiplizieren.

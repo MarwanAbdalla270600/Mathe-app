@@ -1,0 +1,22 @@
+id: srdp-bhs-b-miststreuer-streuwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Wegen der Symmetrie die Hälfte betrachten: Verbreiterung pro Seite $\frac{[[o.b2]] - [[o.b1]]}{2}$.
+      - |-
+        Rechtwinkeliges Dreieck: Gegenkathete = halbe Verbreiterung, Ankathete = Wurfweite $[[o.L]]$ m.
+      - |-
+        $\tan\left(\frac{\alpha}{2}\right) = \frac{\text{halbe Verbreiterung}}{[[o.L]]}$, danach verdoppeln.
+    solution: |-
+      **1. Halbe Verbreiterung:** $\frac{[[o.b2]] - [[o.b1]]}{2} = [[num((val(o.b2)-val(o.b1))/2,2)]]$ m
+
+      **2. Halber Winkel:** $\tan\left(\frac{\alpha}{2}\right) = \frac{[[num((val(o.b2)-val(o.b1))/2,2)]]}{[[o.L]]} \approx [[num((val(o.b2)-val(o.b1))/2/val(o.L),4)]]$ ⇒ $\frac{\alpha}{2} \approx [[num(atand((val(o.b2)-val(o.b1))/2/val(o.L)),2)]]^\circ$
+
+      **3. Winkel:** $\alpha \approx [[num(2*atand((val(o.b2)-val(o.b1))/2/val(o.L)),1)]]^\circ$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den halben Winkel als Ergebnis angeben.
+      - Die volle Verbreiterung statt der halben verwenden.

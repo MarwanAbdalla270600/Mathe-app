@@ -1,0 +1,24 @@
+id: srdp-bhs-b-moore-transistoren-logachse
+subtasks:
+  a:
+    hints:
+      - |-
+        Gerade im halblogarithmischen Diagramm ⇒ Exponentialfunktion; $y_0 = [[o.y0]]$.
+      - |-
+        $\frac{[[o.y1]]}{[[o.y0]]} = \mathrm{e}^{\lambda \cdot [[o.t1]]}$ ⇒ $\lambda = \frac{\ln\left(\frac{[[o.y1]]}{[[o.y0]]}\right)}{[[o.t1]]}$.
+      - |-
+        $y$ ist in Tausend angegeben: $[[o.Yt]]$ Transistoren entsprechen $y = [[o.Y]]$.
+    solution: |-
+      **1. Parameter:** $\lambda = \frac{\ln([[dot(val(o.y1)/o.y0)]])}{[[o.t1]]} \approx [[num((ln(val(o.y1)/o.y0)/o.t1),4)]]$
+
+      **2. Ansatz:** $[[o.Y]] = [[o.y0]] \cdot \mathrm{e}^{[[num((ln(val(o.y1)/o.y0)/o.t1),4)]] t}$
+
+      **3. Zeit:** $t = \frac{\ln\left(\frac{[[o.Y]]}{[[o.y0]]}\right)}{[[num((ln(val(o.y1)/o.y0)/o.t1),4)]]} \approx [[num(ln(val(o.Y)/o.y0)/(ln(val(o.y1)/o.y0)/o.t1),1)]]$ Jahre
+
+      **Mit GeoGebra:** `y(t) = [[o.y0]] exp([[dot((ln(val(o.y1)/o.y0)/o.t1),6)]] t)`, dann `Schneide(y, [[dot(val(o.Y))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.Yt]]$ statt $[[o.Y]]$ einsetzen (Einheit Tausend übersehen).
+      - $\lg$ statt $\ln$ verwenden.
