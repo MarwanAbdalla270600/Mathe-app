@@ -1,0 +1,24 @@
+id: srdp-bhs-a-epidemie-logistisch-parameter-zeitpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        $I([[o.t1]]) = [[o.n1]]$: $\frac{[[o.Gm]]}{1 + b \cdot e^{-[[o.k]] \cdot [[o.t1]]}} = [[o.n1]]$.
+      - |-
+        Umformen: $1 + b \cdot e^{-[[num(val(o.k)*o.t1,1)]]} = \frac{[[o.Gm]]}{[[o.n1]]}$ ⇒ $b = \left(\frac{[[o.Gm]]}{[[o.n1]]} - 1\right) \cdot e^{[[num(val(o.k)*o.t1,1)]]}$.
+      - |-
+        Für Lücke (2): $I(t) = [[o.y]]$ analog nach $t$ lösen.
+    solution: |-
+      **1. Parameter $b$:** $b = \left(\frac{[[o.Gm]]}{[[o.n1]]} - 1\right) \cdot e^{[[num(val(o.k)*o.t1,1)]]} = [[num(o.Gm/o.n1-1,3)]] \cdot e^{[[num(val(o.k)*o.t1,1)]]} \approx [[num(((o.Gm/o.n1-1)*exp(val(o.k)*o.t1)),0)]]$
+
+      **2. Gleichung:** $\frac{[[o.Gm]]}{1 + b e^{-[[o.k]] t}} = [[o.y]]$ ⇒ $e^{-[[o.k]] t} = \frac{\frac{[[o.Gm]]}{[[o.y]]} - 1}{b} \approx [[num((o.Gm/o.y-1)/((o.Gm/o.n1-1)*exp(val(o.k)*o.t1)),9)]]$
+
+      **3. Zeitpunkt:** $t = -\frac{1}{[[o.k]]} \ln\left([[num((o.Gm/o.y-1)/((o.Gm/o.n1-1)*exp(val(o.k)*o.t1)),9)]]\right) \approx [[num(-ln((o.Gm/o.y-1)/((o.Gm/o.n1-1)*exp(val(o.k)*o.t1)))/val(o.k),1)]]$ Tage
+
+      **Mit GeoGebra:** `Löse([[o.Gm]]/(1 + b exp(-[[dot(val(o.k))]]*[[o.t1]])) = [[o.n1]], b)`, dann `I(t) = [[o.Gm]]/(1 + b exp(-[[dot(val(o.k))]] t))` und `Löse(I(t) = [[o.y]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Beim Umformen die „$- 1$“ vergessen.
+      - $e^{-[[num(val(o.k)*o.t1,1)]]}$ statt $e^{+[[num(val(o.k)*o.t1,1)]]}$ multiplizieren (liefert ein winziges $b$).

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-erneuerbare-energie-regression-steigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Jahre ab 2008 | TJ) eingeben und lineare Regression durchführen.
+      - |-
+        $f(t) = k \cdot t + d$.
+      - |-
+        Die Steigung hat die Einheit TJ pro Jahr.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num((0 - 0.08333333333333333*val(o.y0) - 0.05952380952380952*val(o.y1) - 0.03571428571428571*val(o.y2) - 0.011904761904761904*val(o.y3) + 0.011904761904761904*val(o.y4) + 0.03571428571428571*val(o.y5) + 0.05952380952380952*val(o.y6) + 0.08333333333333333*val(o.y7)),0)]] \cdot t + [[num((0.4166666666666667*val(o.y0) + 0.3333333333333333*val(o.y1) + 0.25*val(o.y2) + 0.16666666666666666*val(o.y3) + 0.08333333333333333*val(o.y4) - 0.08333333333333333*val(o.y6) - 0.16666666666666666*val(o.y7)),0)]]$
+
+      **2. Einheit der Steigung:** $\frac{\text{TJ}}{\text{Jahr}}$
+
+      **3. Deutung:** Die Energieproduktion nimmt gemäß Modell pro Jahr um ca. $[[num((0 - 0.08333333333333333*val(o.y0) - 0.05952380952380952*val(o.y1) - 0.03571428571428571*val(o.y2) - 0.011904761904761904*val(o.y3) + 0.011904761904761904*val(o.y4) + 0.03571428571428571*val(o.y5) + 0.05952380952380952*val(o.y6) + 0.08333333333333333*val(o.y7)),0)]]$ TJ zu (absolut, nicht in Prozent).
+
+      **Mit GeoGebra:** `f = TrendPoly({(0, [[o.y0]]), (1, [[o.y1]]), (2, [[o.y2]]), (3, [[o.y3]]), (4, [[o.y4]]), (5, [[o.y5]]), (6, [[o.y6]]), (7, [[o.y7]])}, 1)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Die Steigung als prozentuelle Zunahme deuten.
