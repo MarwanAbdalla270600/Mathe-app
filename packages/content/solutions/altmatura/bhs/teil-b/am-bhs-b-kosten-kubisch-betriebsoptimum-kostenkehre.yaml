@@ -1,0 +1,64 @@
+id: am-bhs-b-kosten-kubisch-betriebsoptimum-kostenkehre
+subtasks:
+  a1:
+    hints:
+      - |-
+        Stückkosten: $\bar{K}(x) = \frac{K(x)}{x} = ax^2 + bx + c + \frac{d}{x}$.
+      - |-
+        Betriebsoptimum = Minimumstelle von $\bar{K}$: $\bar{K}'([[o.xo]]) = 0$ mit $\bar{K}'(x) = 2ax + b - \frac{d}{x^2}$.
+      - |-
+        Langfristige Preisuntergrenze = Minimalwert: $\bar{K}([[o.xo]]) = [[o.lpu]]$.
+    solution: |-
+      **1. Stückkosten:** $\bar{K}(x) = ax^2 + bx + c + \frac{d}{x}$, $\bar{K}'(x) = 2ax + b - \frac{d}{x^2}$
+
+      **2. Betriebsoptimum:** $\bar{K}'([[o.xo]]) = [[2 * val(o.xo)]]a + b - \frac{d}{[[val(o.xo) ^ 2]]} = 0$
+
+      **3. LPU:** $\bar{K}([[o.xo]]) = [[val(o.xo) ^ 2]]a + [[o.xo]]b + c + \frac{d}{[[o.xo]]} = [[o.lpu]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $K'([[o.xo]]) = 0$ statt $\bar{K}'([[o.xo]]) = 0$ ansetzen.
+      - $K([[o.xo]]) = [[o.lpu]]$ statt der Stückkosten verwenden.
+  b1:
+    hints:
+      - |-
+        Die Steigung der Geraden vom Ursprung zu $(x \mid K(x))$ ist $\frac{K(x)}{x} = \bar{K}(x)$.
+      - |-
+        Die Tangente durch den Ursprung hat die kleinstmögliche solche Steigung.
+      - |-
+        Minimum der Stückkosten: Betriebsoptimum (Stelle) und langfristige Preisuntergrenze (Wert).
+    solution: |-
+      **1. Ursprungsgerade:** Steigung $= \frac{K(x)}{x} = \bar{K}(x)$
+
+      **2. Tangente:** berührt dort, wo diese Steigung minimal ist ⇒ $x$-Koordinate von $T$ = Betriebsoptimum
+
+      **3. Steigung:** $\bar{K}(x_{opt})$ = langfristige Preisuntergrenze
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mit dem Betriebsminimum verwechseln (das gehört zu den variablen Kosten, Gerade durch $(0 \mid F)$).
+      - Die Steigung als Grenzkosten ohne Bezug zu den Stückkosten deuten.
+  c1:
+    hints:
+      - |-
+        Kostenkehre = Wendestelle: $K''(x) = 0$.
+      - |-
+        $K''(x) = [[num(6 * val(o.p), 2)]] x - [[num(2 * val(o.q), 2)]]$.
+      - |-
+        Degressiv: $K''(x) < 0$, also links der Kostenkehre.
+    solution: |-
+      **1. Ableitungen:** $K'(x) = [[num(3 * val(o.p), 2)]] x^2 - [[num(2 * val(o.q), 2)]] x + [[o.r]]$, $K''(x) = [[num(6 * val(o.p), 2)]] x - [[num(2 * val(o.q), 2)]]$
+
+      **2. Kostenkehre:** $x = \frac{[[num(2 * val(o.q), 2)]]}{[[num(6 * val(o.p), 2)]]} = [[num(val(o.q) / (3 * val(o.p)), 2)]]$ ME
+
+      **3. Degressiv:** $K''(x) < 0$ für $0 \le x < [[o.kk]]$
+
+      **Mit GeoGebra:** `Wendepunkt([[dot(val(o.p))]] x^3 - [[dot(val(o.q))]] x^2 + [[dot(val(o.r))]] x + [[dot(val(o.s))]])`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Degressiv und progressiv vertauschen.
+      - $K'(x) = 0$ statt $K''(x) = 0$ lösen.

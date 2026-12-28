@@ -1,0 +1,64 @@
+id: am-bhs-b-konten-vierfeldertafel-unabhaengigkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wie viel Prozent haben mindestens ein Konto? Additionssatz: $P(G \cup S) = P(G) + P(S) - P(G \cap S)$.
+      - |-
+        $[[o.g]] \% + [[o.s]] \% - [[o.gs]] \%$ – die Kunden mit beiden Konten nicht doppelt zählen.
+      - |-
+        „Weder … noch“ ist das Gegenereignis zu $G \cup S$.
+    solution: |-
+      **1. Mindestens ein Konto:** $P(G \cup S) = [[o.g]] \% + [[o.s]] \% - [[o.gs]] \% = [[val(o.g) + val(o.s) - val(o.gs)]] \%$
+
+      **2. Gegenereignis:** $100 \% - [[val(o.g) + val(o.s) - val(o.gs)]] \% = [[o.w]] \%$
+
+      **Kontrolle (Vierfeldertafel):** nur G: $[[val(o.g) - val(o.gs)]] \%$, nur S: $[[val(o.s) - val(o.gs)]] \%$, beide: $[[o.gs]] \%$, keines: $[[o.w]] \%$ – Summe $100 \%$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $P(G \cap S)$ nicht abziehen (Doppelzählung).
+      - $100 \% - [[o.g]] \% - [[o.s]] \%$ rechnen und einen negativen Wert erhalten.
+  a2:
+    hints:
+      - |-
+        $X$ … Anzahl der Kunden ohne Konto unter [[o.n]]: binomialverteilt mit $n = [[o.n]]$, $p = [[o.p]]$.
+      - |-
+        „Mindestens [[o.k]]“ → Gegenereignis: höchstens $[[val(o.k) - 1]]$.
+      - |-
+        $P(X \geq [[o.k]]) = 1 - P(X \leq [[val(o.k) - 1]])$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o.n]]; [[o.p]])$
+
+      **2. Gegenereignis:** $P(X \geq [[o.k]]) = 1 - P(X \leq [[val(o.k) - 1]])$
+
+      **3. Wert:** $P(X = 0) = [[num(1 - val(o.p), 2)]]^{[[o.n]]} \approx [[num(((1 - val(o.p)) ^ val(o.n)), 4)]]$; insgesamt $P(X \geq [[o.k]]) \approx [[num((1 - ((1 - val(o.p)) ^ val(o.n)) - (val(o.k) > 1 ? (val(o.n) * val(o.p) * (1 - val(o.p)) ^ (val(o.n) - 1)) : 0) - (val(o.k) > 2 ? (val(o.n) * (val(o.n) - 1) / 2 * val(o.p) ^ 2 * (1 - val(o.p)) ^ (val(o.n) - 2)) : 0)), 4)]]$
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Binomial, $n = [[o.n]]$, $p = [[dot(val(o.p))]]$, $P([[o.k]] \le X \le [[o.n]])$ bzw. `1 - Binomial([[o.n]], [[dot(val(o.p))]], [[val(o.k) - 1]], true)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $P(X = [[o.k]])$ statt $P(X \geq [[o.k]])$ berechnen.
+      - $1 - P(X \leq [[o.k]])$ rechnen (Grenze falsch).
+  b1:
+    hints:
+      - |-
+        Unabhängigkeit: $P(G \cap S) = P(G) \cdot P(S)$.
+      - |-
+        $P(G) \cdot P(S) = [[num(val(o.g) / 100, 2)]] \cdot [[num(val(o.s) / 100, 2)]]$.
+      - |-
+        Vergleichen Sie mit $P(G \cap S) = [[num(val(o.gs) / 100, 2)]]$.
+    solution: |-
+      **1. Produkt:** $P(G) \cdot P(S) = [[num(val(o.g) / 100, 2)]] \cdot [[num(val(o.s) / 100, 2)]] = [[num(val(o.g) * val(o.s) / 10000, 4)]]$
+
+      **2. Schnitt:** $P(G \cap S) = [[num(val(o.gs) / 100, 2)]]$
+
+      **3. Vergleich:** Stimmen beide überein, sind $G$ und $S$ unabhängig, sonst abhängig.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Unabhängig mit unvereinbar ($P(G \cap S) = 0$) verwechseln.
+      - $P(G) + P(S)$ statt des Produkts vergleichen.

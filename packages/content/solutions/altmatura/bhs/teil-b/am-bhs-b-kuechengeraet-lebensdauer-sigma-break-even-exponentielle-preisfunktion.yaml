@@ -1,0 +1,66 @@
+id: am-bhs-b-kuechengeraet-lebensdauer-sigma-break-even-exponentielle-preisfunktion
+subtasks:
+  b2:
+    hints:
+      - |-
+        $P(X \le [[o.x]]) = [[o.pp]]$ – standardisieren: $\frac{[[o.x]] - [[o.mu]]}{\sigma} = z$.
+      - |-
+        $z = \Phi^{-1}([[o.pp]]) \approx -[[num((val(o.p) == 8 ? 1.40507 : val(o.p) == 10 ? 1.28155 : val(o.p) == 12 ? 1.17499 : 1.03643), 4)]]$.
+      - |-
+        $\sigma = \frac{[[o.x]] - [[o.mu]]}{z}$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[o.pp]] \Rightarrow z \approx -[[num((val(o.p) == 8 ? 1.40507 : val(o.p) == 10 ? 1.28155 : val(o.p) == 12 ? 1.17499 : 1.03643), 4)]]$
+
+      **2. Ansatz:** $\frac{[[o.x]] - [[o.mu]]}{\sigma} = -[[num((val(o.p) == 8 ? 1.40507 : val(o.p) == 10 ? 1.28155 : val(o.p) == 12 ? 1.17499 : 1.03643), 4)]]$
+
+      **3. Lösen:** $\sigma = \frac{[[val(o.mu) - val(o.x)]]}{[[num((val(o.p) == 8 ? 1.40507 : val(o.p) == 10 ? 1.28155 : val(o.p) == 12 ? 1.17499 : 1.03643), 4)]]} \approx [[num((val(o.mu) - val(o.x)) / (val(o.p) == 8 ? 1.40507 : val(o.p) == 10 ? 1.28155 : val(o.p) == 12 ? 1.17499 : 1.03643), 2)]]$ Jahre
+
+      **Mit GeoGebra:** `NLöse(Normal([[o.mu]], s, [[o.x]], true) = [[dot(val(o.pp))]], s = 2)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Das positive Quantil verwenden und ein negatives $\sigma$ erhalten.
+      - $[[o.p]]$ statt $[[o.pp]]$ einsetzen.
+  c1:
+    hints:
+      - |-
+        Berechnen Sie den Erlös bei [[o.x0]] Stück: $E = [[o.p0]] \cdot [[num(val(o.x0), 0)]]$.
+      - |-
+        Vergleichen Sie Erlös und Kosten € [[o.K0]].
+      - |-
+        Anfangs Verlust, bei [[o.x0]] Stück Gewinn → der Break-even liegt davor.
+    solution: |-
+      **1. Erlös:** $[[o.p0]] \cdot [[num(val(o.x0), 0)]] = [[num(val(o.p0) * val(o.x0), 0)]]$ €
+
+      **2. Vergleich:** Kosten $[[num(val(o.K0), 0)]]$ €; $[[num(val(o.p0) * val(o.x0) - val(o.K0), 0)]]$ € Differenz
+
+      **3. Schluss:** Ist der Erlös größer, wurde die Gewinnschwelle schon vor [[o.x0]] Stück überschritten; sonst nicht.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Stückpreis mit Stückkosten pro Einheit verwechseln.
+      - Die Annahme „anfänglicher Verlust“ übersehen.
+  c2:
+    hints:
+      - |-
+        Exponentielle Regression: Daten $(x \mid p)$ eingeben und Modell $a \cdot e^{-\lambda x}$ wählen.
+      - |-
+        Alternativ: lineare Regression für $(x \mid \ln p)$, dann $a = e^{d}$, $\lambda = -k$.
+      - |-
+        Sättigungsmenge wäre eine Nullstelle von $p$ – gibt es die bei einer Exponentialfunktion?
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Regression:** liefert $a$ und $\lambda$.
+
+      **3. Keine Sättigungsmenge:** $e^{-\lambda x} > 0$ für alle $x$, also $p(x) > 0$ – keine Nullstelle.
+
+      **Mit GeoGebra:** `TrendExp({(…), (…), (…), (…)})` liefert $a \cdot e^{bx}$; dann $\lambda = -b$.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - `TrendExp2` ($a \cdot b^x$) verwenden und $b$ mit $\lambda$ gleichsetzen.
+      - Annehmen, dass $p$ für große $x$ negativ wird.

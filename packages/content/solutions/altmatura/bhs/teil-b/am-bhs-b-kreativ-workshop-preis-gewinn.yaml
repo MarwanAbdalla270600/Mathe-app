@@ -1,0 +1,82 @@
+id: am-bhs-b-kreativ-workshop-preis-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lineare Preisfunktion $p(x) = kx + d$ durch die Punkte $([[o.xa]] \mid [[o.pa]])$ und $([[o.xb]] \mid [[o.pb]])$.
+      - |-
+        $k = \frac{[[o.pb]] - [[o.pa]]}{[[o.xb]] - [[o.xa]]}$.
+      - |-
+        $d$ durch Einsetzen eines Punktes.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.pb]] - [[o.pa]]}{[[num(val(o.xb), 0)]] - [[num(val(o.xa), 0)]]} = \frac{[[val(o.pb) - val(o.pa)]]}{[[val(o.xb) - val(o.xa)]]} = [[o.k]]$
+
+      **2. Achsenabschnitt:** $[[o.pa]] = [[o.k]] \cdot [[num(val(o.xa), 0)]] + d$ ⇒ $d = [[o.d]]$
+
+      **Mit GeoGebra:** `Gerade(([[num(val(o.xa), 0)]], [[o.pa]]), ([[num(val(o.xb), 0)]], [[o.pb]]))`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Menge und Preis vertauschen.
+      - Ein falsches Vorzeichen der Steigung (höherer Preis → weniger Nachfrage!).
+  b1:
+    hints:
+      - |-
+        Höchstpreis: Preis, bei dem niemand mehr kauft, also $p(0)$.
+      - |-
+        Sättigungsmenge: Menge beim Preis 0, also $p(x) = 0$.
+      - |-
+        $-[[o.s]] x + [[o.h]] = 0$ nach $x$ lösen.
+    solution: |-
+      **1. Höchstpreis:** $p(0) = [[o.h]]$ €
+
+      **2. Sättigungsmenge:** $x = \frac{[[o.h]]}{[[o.s]]} = [[o.xs]]$ Personen
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Höchstpreis und Sättigungsmenge vertauschen.
+      - $[[o.h]] \cdot [[o.s]]$ statt $\frac{[[o.h]]}{[[o.s]]}$ rechnen.
+  c1:
+    hints:
+      - |-
+        Gewinn: $G(x) = [[o.pr]] x - K(x)$.
+      - |-
+        $G(x) = -[[o.ka]] x^2 + [[o.gb]] x - [[o.kc]]$.
+      - |-
+        Die kleinere Nullstelle ist die Gewinnschwelle; Personen sind ganzzahlig → aufrunden.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = [[o.pr]] x - ([[o.ka]] x^2 + [[o.kb]] x + [[o.kc]]) = -[[o.ka]] x^2 + [[o.gb]] x - [[o.kc]]$
+
+      **2. Nullstellen:** $x = \frac{[[o.gb]] \mp \sqrt{[[o.gb]]^2 - 4 \cdot [[o.ka]] \cdot [[num(val(o.kc), 0)]]}}{2 \cdot [[o.ka]]}$ ⇒ $x_1 \approx [[o.xbe]]$
+
+      **3. Ganzzahlig:** Gewinn ab $[[o.xc]]$ Personen
+
+      **Mit GeoGebra:** `Nullstelle(-[[dot(val(o.ka))]] x^2 + [[o.gb]] x - [[num(val(o.kc), 0)]])`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Abrunden – bei $[[floor(val(o.xbe))]]$ Personen gibt es noch Verlust.
+      - Die obere Gewinngrenze angeben.
+  d1:
+    hints:
+      - |-
+        Höhere Fixkosten: $G(x)$ hat ein größeres $- [[o.kc]]$ – der Graph wird nach unten verschoben.
+      - |-
+        Die Parabel ist nach unten geöffnet. Was passiert mit den Nullstellen bei Verschiebung nach unten?
+      - |-
+        Die Nullstellen rücken näher zum Scheitel zusammen.
+    solution: |-
+      **1. Verschiebung:** Fixkosten wirken nur auf das konstante Glied – $G$ wird nach unten verschoben.
+
+      **2. Nullstellen:** Bei einer nach unten geöffneten Parabel rücken die Nullstellen dabei zusammen.
+
+      **3. Folge:** untere Gewinngrenze steigt, obere sinkt.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Annehmen, beide Grenzen verschieben sich gleich nach rechts.
+      - Annehmen, Fixkosten ändern die Form der Parabel.

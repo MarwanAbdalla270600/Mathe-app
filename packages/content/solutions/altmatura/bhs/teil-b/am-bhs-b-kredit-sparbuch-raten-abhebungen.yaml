@@ -1,0 +1,62 @@
+id: am-bhs-b-kredit-sparbuch-raten-abhebungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Barwert der [[o.n]] nachschüssigen Raten = Kreditbetrag: $[[num(val(o.Bt), 0)]] = R \cdot \frac{q^{[[o.n]]} - 1}{q - 1} \cdot \frac{1}{q^{[[o.n]]}}$.
+      - |-
+        $q = 1 + \frac{[[o.i]]}{100} = [[num((1 + val(o.i) / 100), 3)]]$.
+      - |-
+        Restschuld nach 4 Jahren: Kredit 4 Jahre aufzinsen, minus die 3 bezahlten Raten aufgezinst auf $t = 4$.
+    solution: |-
+      **1. Rate:** $R = [[num(val(o.Bt), 0)]] \cdot \frac{q^{[[o.n]]} \cdot (q - 1)}{q^{[[o.n]]} - 1} \approx [[num((val(o.Bt) * (1 + val(o.i) / 100) ^ val(o.n) * ((1 + val(o.i) / 100) - 1) / ((1 + val(o.i) / 100) ^ val(o.n) - 1)), 2)]]$ €
+
+      **2. Restschuld:** $[[num(val(o.Bt), 0)]] \cdot q^4 - R \cdot \frac{q^3 - 1}{q - 1} \cdot q \approx [[num(val(o.Bt) * (1 + val(o.i) / 100) ^ 4 - (val(o.Bt) * (1 + val(o.i) / 100) ^ val(o.n) * ((1 + val(o.i) / 100) - 1) / ((1 + val(o.i) / 100) ^ val(o.n) - 1)) * ((1 + val(o.i) / 100) ^ 3 - 1) / ((1 + val(o.i) / 100) - 1) * (1 + val(o.i) / 100), 2)]]$ €
+
+      **Mit GeoGebra:** `NLöse([[num(val(o.Bt), 0)]] = R (1 - [[dot((1 + val(o.i) / 100))]]^(-[[o.n]]))/[[dot(val(o.i) / 100)]], R)` bzw. Finanzrechner `Rate([[dot(val(o.i) / 100)]], [[o.n]], -[[num(val(o.Bt), 0)]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Raten bei der Restschuld nur bis $t = 3$ aufzinsen (die 3 Raten wurden bei $t = 1, 2, 3$ bezahlt, Bezug ist $t = 4$).
+      - $R = \frac{[[num(val(o.Bt), 0)]]}{[[o.n]]}$ ohne Zinsen rechnen.
+  b1:
+    hints:
+      - |-
+        Nach einem Jahr ist die Schuld auf $B \cdot (1 + i)$ angewachsen.
+      - |-
+        Die Rate wird am Jahresende bezahlt.
+      - |-
+        Restschuld = verzinste Schuld minus Rate.
+    solution: |-
+      **1. Verzinsen:** $B \cdot (1 + i)$
+
+      **2. Rate abziehen:** $B_1 = B \cdot (1 + i) - R$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $(B - R) \cdot (1 + i)$ (vorschüssig statt nachschüssig).
+      - $B \cdot i - R$ (nur die Zinsen statt der ganzen Schuld).
+  c1:
+    hints:
+      - |-
+        Vorschüssige Einzahlungen: Endwert $E \cdot \frac{q^{[[o.m]]} - 1}{q - 1}$ zum Zeitpunkt der letzten Einzahlung.
+      - |-
+        Weitere [[o.w]] Jahre aufzinsen ergibt das Guthaben $K$ bei der ersten Abhebung.
+      - |-
+        Vorschüssige Rente: $K = [[o.A]] \cdot \frac{1 - q^{-n}}{q - 1} \cdot q$ nach $n$ lösen.
+    solution: |-
+      **1. Guthaben:** $K = [[o.E]] \cdot \frac{[[num((1 + val(o.ic) / 100), 3)]]^{[[o.m]]} - 1}{[[num((1 + val(o.ic) / 100) - 1, 3)]]} \cdot [[num((1 + val(o.ic) / 100), 3)]]^{[[o.w]]} \approx [[num((val(o.E) * ((1 + val(o.ic) / 100) ^ val(o.m) - 1) / ((1 + val(o.ic) / 100) - 1) * (1 + val(o.ic) / 100) ^ val(o.w)), 2)]]$ €
+
+      **2. Abhebungen:** $[[num((val(o.E) * ((1 + val(o.ic) / 100) ^ val(o.m) - 1) / ((1 + val(o.ic) / 100) - 1) * (1 + val(o.ic) / 100) ^ val(o.w)), 2)]] = [[o.A]] \cdot \frac{1 - [[num((1 + val(o.ic) / 100), 3)]]^{-n}}{[[num((1 + val(o.ic) / 100) - 1, 3)]]} \cdot [[num((1 + val(o.ic) / 100), 3)]]$ ⇒ $n \approx [[num(-ln(1 - (val(o.E) * ((1 + val(o.ic) / 100) ^ val(o.m) - 1) / ((1 + val(o.ic) / 100) - 1) * (1 + val(o.ic) / 100) ^ val(o.w)) * ((1 + val(o.ic) / 100) - 1) / (val(o.A) * (1 + val(o.ic) / 100))) / ln((1 + val(o.ic) / 100)), 2)]]$
+
+      **3. Anzahl:** $[[o.nv]]$ Abhebungen (die letzte mit dem Restbetrag)
+
+      **Mit GeoGebra:** `NLöse([[dot((val(o.E) * ((1 + val(o.ic) / 100) ^ val(o.m) - 1) / ((1 + val(o.ic) / 100) - 1) * (1 + val(o.ic) / 100) ^ val(o.w)))]] = [[o.A]] (1 - [[dot((1 + val(o.ic) / 100))]]^(-n))/[[dot((1 + val(o.ic) / 100) - 1)]] * [[dot((1 + val(o.ic) / 100))]], n)` (Zahlenwerte mit Dezimalpunkt).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Wartezeit von [[o.w]] Jahren nicht berücksichtigen.
+      - Nachschüssig statt vorschüssig rechnen.

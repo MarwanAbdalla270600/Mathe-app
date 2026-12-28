@@ -1,0 +1,62 @@
+id: am-bhs-b-kran-parameterintervall-beschleunigung-geschwindigkeitszunahme
+subtasks:
+  b1:
+    hints:
+      - |-
+        Setzen Sie $t = 0$ ein: Welchen Punkt erhalten Sie?
+      - |-
+        Der Aufpunkt ist $[[o.st]]$; mit $t = 1$ bzw. $t = -1$ wandert man um $\overrightarrow{PQ}$ vor bzw. zurück.
+      - |-
+        Die Bewegung [[o.mv]] entspricht einem Parameterintervall zwischen den Werten für $P$ und $Q$.
+    solution: |-
+      **1. Aufpunkt:** $t = 0$ liefert den Punkt $[[o.st]]$.
+
+      **2. Andere Endpunkt:** Wegen $Q = P + \overrightarrow{PQ}$ gehört zu $P$ bzw. $Q$ der Parameter, der sich um 1 vom Aufpunkt-Parameter unterscheidet.
+
+      **3. Intervall:** Alle Parameter zwischen den beiden Werten (geschlossenes Intervall).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Aufpunkt mit $P$ gleichsetzen, obwohl er $[[o.st]]$ ist.
+      - Ein unbeschränktes Intervall (Halbgerade) angeben.
+  d1:
+    hints:
+      - |-
+        Lineare Funktion durch $([[o.t2]] \mid b)$ und $([[o.T]] \mid 0)$.
+      - |-
+        Steigung: $k = \frac{0 - b}{[[o.T]] - [[o.t2]]} = -\frac{b}{[[val(o.T) - val(o.t2)]]}$.
+      - |-
+        Nullstelle bei $t = [[o.T]]$: $a(t) = k \cdot (t - [[o.T]])$.
+    solution: |-
+      **1. Steigung:** $k = -\frac{b}{[[val(o.T) - val(o.t2)]]}$
+
+      **2. Punkt-Steigungs-Form:** $a(t) = -\frac{b}{[[val(o.T) - val(o.t2)]]} \cdot (t - [[o.T]])$
+
+      **3. Ausmultiplizieren:** $a(t) = -\frac{b}{[[val(o.T) - val(o.t2)]]} t + \frac{[[o.T]] b}{[[val(o.T) - val(o.t2)]]}$ (ggf. kürzen)
+
+      **Kontrolle:** $a([[o.t2]]) = b$, $a([[o.T]]) = 0$ ✓
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die Steigung des ansteigenden Abschnitts verwenden.
+      - Das Vorzeichen der Steigung vergessen.
+  d2:
+    hints:
+      - |-
+        Die Geschwindigkeitszunahme ist $\int_0^{[[o.T]]} a(t)\,dt$ – die Fläche unter dem Graphen.
+      - |-
+        Die Fläche ist ein Trapez mit den parallelen Seiten $[[o.T]]$ und $[[val(o.t2) - val(o.t1)]]$ und der Höhe $b$.
+      - |-
+        Durchschnittliche Beschleunigung = Zunahme durch $[[o.T]]$ s.
+    solution: |-
+      **1. Trapez:** $\Delta v = \frac{[[o.T]] + [[val(o.t2) - val(o.t1)]]}{2} \cdot b = [[num((val(o.T) + val(o.t2) - val(o.t1)) / 2, 2)]] b$ m/s
+
+      **2. Durchschnitt:** $\bar{a} = \frac{[[num((val(o.T) + val(o.t2) - val(o.t1)) / 2, 2)]] b}{[[o.T]]} = [[num((val(o.T) + val(o.t2) - val(o.t1)) / 2 / val(o.T), 4)]] b$ m/s²
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:**
+      - Zunahme und Durchschnitt vertauschen.
+      - Mit $b \cdot [[o.T]]$ (Rechteck) rechnen.
