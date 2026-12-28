@@ -1,0 +1,26 @@
+id: srdp-bhs-a-wuerfeltreppe-ebenen-summe
+subtasks:
+  a:
+    hints:
+      - |-
+        Arithmetische Folge mit $a_1 = 3$, $d = 3$ ⇒ $a_n = 3n$.
+      - |-
+        $1{,}5 \cdot (n^2 + n) = [[o.W]]$ ⇔ $n^2 + n - [[num(o.W/1.5,0)]] = 0$.
+      - |-
+        Nur die positive Lösung ist sinnvoll.
+    solution: |-
+      **1. Ebene $[[o.k]]$:** $a_{[[o.k]]} = 3 \cdot [[o.k]] = [[3*o.k]]$ Würfel
+
+      **2. Gleichung:** $n^2 + n - [[num(o.W/1.5,0)]] = 0$
+
+      **3. Lösen:** $n = \frac{-1 + \sqrt{1 + 4 \cdot [[num(o.W/1.5,0)]]}}{2} = [[num(((-1+sqrt(1+8*o.W/3))/2),2)]]$ Ebenen (die zweite Lösung ist negativ)
+
+      **4. Probe:** $s_{[[round(((-1+sqrt(1+8*o.W/3))/2))]]} = 1{,}5 \cdot ([[round(((-1+sqrt(1+8*o.W/3))/2))^2]] + [[round(((-1+sqrt(1+8*o.W/3))/2))]]) = [[1.5*(round(((-1+sqrt(1+8*o.W/3))/2))^2+round(((-1+sqrt(1+8*o.W/3))/2)))]]$ ✓
+
+      **Mit GeoGebra:** `Löse(1.5 (n^2 + n) = [[o.W]], n)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a_{[[o.k]]}$ und $s_{[[o.k]]}$ verwechseln.
+      - Die negative Lösung der quadratischen Gleichung angeben.

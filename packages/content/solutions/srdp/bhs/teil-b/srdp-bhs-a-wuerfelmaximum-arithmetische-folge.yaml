@@ -1,0 +1,22 @@
+id: srdp-bhs-a-wuerfelmaximum-arithmetische-folge
+subtasks:
+  a:
+    hints:
+      - |-
+        Insgesamt gibt es $[[o.m]]^2 = [[o.m2]]$ gleich wahrscheinliche Wurfpaare.
+      - |-
+        Für $X = k$ gibt es $2k - 1$ günstige Paare ⇒ $P(X = k) = \frac{2k - 1}{[[o.m2]]}$.
+      - |-
+        Differenz aufeinanderfolgender Glieder: $\frac{2(k+1) - 1 - (2k - 1)}{[[o.m2]]}$.
+    solution: |-
+      **1. Differenz:** $a_{k+1} - a_k = \frac{2}{[[o.m2]]}$ ⇒ $a_{k+1} = a_k + \frac{2}{[[o.m2]]}$ mit $a_1 = \frac{1}{[[o.m2]]}$
+
+      **2. Explizit:** $a_k = \frac{2k - 1}{[[o.m2]]}$
+
+      **3. Einsetzen:** $P(X = [[o.k]]) = \frac{2 \cdot [[o.k]] - 1}{[[o.m2]]} = \frac{[[2*o.k - 1]]}{[[o.m2]]}$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur die Paare zählen, bei denen *beide* Würfe $k$ zeigen.
+      - Die Differenz $\frac{1}{[[o.m2]]}$ annehmen.

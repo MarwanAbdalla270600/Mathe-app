@@ -1,0 +1,24 @@
+id: srdp-bhs-a-woelfe-exponentielle-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine exponentielle Regression $f(t) = a \cdot b^t$ durchführen.
+      - |-
+        Das Jahr 2019 entspricht $t = 9$.
+      - |-
+        $f(9)$ mit dem tatsächlichen Wert $[[o.P]]$ vergleichen (Differenz).
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num(exp(((0.37777777777777777*ln(val(o.y0)) + 0.3111111111111111*ln(val(o.y1)) + 0.24444444444444444*ln(val(o.y2)) + 0.17777777777777778*ln(val(o.y3)) + 0.1111111111111111*ln(val(o.y4)) + 0.044444444444444446*ln(val(o.y5)) - 0.022222222222222223*ln(val(o.y6)) - 0.08888888888888889*ln(val(o.y7)) - 0.15555555555555556*ln(val(o.y8))))),2)]] \cdot [[num(exp(((0 - 0.06666666666666667*ln(val(o.y0)) - 0.05*ln(val(o.y1)) - 0.03333333333333333*ln(val(o.y2)) - 0.016666666666666666*ln(val(o.y3)) + 0.016666666666666666*ln(val(o.y5)) + 0.03333333333333333*ln(val(o.y6)) + 0.05*ln(val(o.y7)) + 0.06666666666666667*ln(val(o.y8))))),3)]]^t$ (Technologie passt $\ln f$ linear an)
+
+      **2. Modellwert:** $f(9) \approx [[num(exp(((0.37777777777777777*ln(val(o.y0)) + 0.3111111111111111*ln(val(o.y1)) + 0.24444444444444444*ln(val(o.y2)) + 0.17777777777777778*ln(val(o.y3)) + 0.1111111111111111*ln(val(o.y4)) + 0.044444444444444446*ln(val(o.y5)) - 0.022222222222222223*ln(val(o.y6)) - 0.08888888888888889*ln(val(o.y7)) - 0.15555555555555556*ln(val(o.y8))))+9*((0 - 0.06666666666666667*ln(val(o.y0)) - 0.05*ln(val(o.y1)) - 0.03333333333333333*ln(val(o.y2)) - 0.016666666666666666*ln(val(o.y3)) + 0.016666666666666666*ln(val(o.y5)) + 0.03333333333333333*ln(val(o.y6)) + 0.05*ln(val(o.y7)) + 0.06666666666666667*ln(val(o.y8))))),1)]]$ Rudel
+
+      **3. Vergleich:** $[[num(exp(((0.37777777777777777*ln(val(o.y0)) + 0.3111111111111111*ln(val(o.y1)) + 0.24444444444444444*ln(val(o.y2)) + 0.17777777777777778*ln(val(o.y3)) + 0.1111111111111111*ln(val(o.y4)) + 0.044444444444444446*ln(val(o.y5)) - 0.022222222222222223*ln(val(o.y6)) - 0.08888888888888889*ln(val(o.y7)) - 0.15555555555555556*ln(val(o.y8))))+9*((0 - 0.06666666666666667*ln(val(o.y0)) - 0.05*ln(val(o.y1)) - 0.03333333333333333*ln(val(o.y2)) - 0.016666666666666666*ln(val(o.y3)) + 0.016666666666666666*ln(val(o.y5)) + 0.03333333333333333*ln(val(o.y6)) + 0.05*ln(val(o.y7)) + 0.06666666666666667*ln(val(o.y8))))),1)]] - [[o.P]] \approx [[num(exp(((0.37777777777777777*ln(val(o.y0)) + 0.3111111111111111*ln(val(o.y1)) + 0.24444444444444444*ln(val(o.y2)) + 0.17777777777777778*ln(val(o.y3)) + 0.1111111111111111*ln(val(o.y4)) + 0.044444444444444446*ln(val(o.y5)) - 0.022222222222222223*ln(val(o.y6)) - 0.08888888888888889*ln(val(o.y7)) - 0.15555555555555556*ln(val(o.y8))))+9*((0 - 0.06666666666666667*ln(val(o.y0)) - 0.05*ln(val(o.y1)) - 0.03333333333333333*ln(val(o.y2)) - 0.016666666666666666*ln(val(o.y3)) + 0.016666666666666666*ln(val(o.y5)) + 0.03333333333333333*ln(val(o.y6)) + 0.05*ln(val(o.y7)) + 0.06666666666666667*ln(val(o.y8)))))-val(o.P),0)]]$ ⇒ das Modell liefert um ca. $[[num(exp(((0.37777777777777777*ln(val(o.y0)) + 0.3111111111111111*ln(val(o.y1)) + 0.24444444444444444*ln(val(o.y2)) + 0.17777777777777778*ln(val(o.y3)) + 0.1111111111111111*ln(val(o.y4)) + 0.044444444444444446*ln(val(o.y5)) - 0.022222222222222223*ln(val(o.y6)) - 0.08888888888888889*ln(val(o.y7)) - 0.15555555555555556*ln(val(o.y8))))+9*((0 - 0.06666666666666667*ln(val(o.y0)) - 0.05*ln(val(o.y1)) - 0.03333333333333333*ln(val(o.y2)) - 0.016666666666666666*ln(val(o.y3)) + 0.016666666666666666*ln(val(o.y5)) + 0.03333333333333333*ln(val(o.y6)) + 0.05*ln(val(o.y7)) + 0.06666666666666667*ln(val(o.y8)))))-val(o.P),0)]]$ Rudel mehr als tatsächlich nachgewiesen.
+
+      **Mit GeoGebra:** `f = TrendExp2({(0, [[dot(val(o.y0))]]), (1, [[dot(val(o.y1))]]), (2, [[dot(val(o.y2))]]), (3, [[dot(val(o.y3))]]), (4, [[dot(val(o.y4))]]), (5, [[dot(val(o.y5))]]), (6, [[dot(val(o.y6))]]), (7, [[dot(val(o.y7))]]), (8, [[dot(val(o.y8))]])})`, dann `f(9) - [[o.P]]`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für 2019 $t = 19$ einsetzen.
+      - Die Differenz in die falsche Richtung deuten (Modell kleiner statt größer).

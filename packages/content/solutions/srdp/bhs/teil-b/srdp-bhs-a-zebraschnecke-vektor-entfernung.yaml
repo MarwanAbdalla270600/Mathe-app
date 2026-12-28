@@ -1,0 +1,22 @@
+id: srdp-bhs-a-zebraschnecke-vektor-entfernung
+subtasks:
+  a:
+    hints:
+      - |-
+        $\overrightarrow{A_2A_3} = A_3 - A_2$ (Endpunkt minus Anfangspunkt).
+      - |-
+        Kürzester Weg = Länge der Strecke $A_2A_3$.
+      - |-
+        $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$.
+    solution: |-
+      **1. Vektor:** $\overrightarrow{A_2A_3} = [[o.A3]] - [[o.A2]] = \begin{pmatrix} [[((o.A3 == '(4 \mid 1)' ? 4 : (o.A3 == '(5 \mid 1)' ? 5 : (o.A3 == '(5 \mid 3)' ? 5 : (o.A3 == '(6 \mid 2)' ? 6 : (o.A3 == '(6 \mid 5)' ? 6 : 7))))))-((o.A2 == '(1 \mid 6)' ? 1 : (o.A2 == '(2 \mid 4)' ? 2 : (o.A2 == '(2 \mid 6)' ? 2 : (o.A2 == '(3 \mid 5)' ? 3 : 4)))))]] \\ [[((o.A3 == '(4 \mid 1)' ? 1 : (o.A3 == '(5 \mid 1)' ? 1 : (o.A3 == '(5 \mid 3)' ? 3 : (o.A3 == '(6 \mid 2)' ? 2 : (o.A3 == '(6 \mid 5)' ? 5 : 4))))))-((o.A2 == '(1 \mid 6)' ? 6 : (o.A2 == '(2 \mid 4)' ? 4 : (o.A2 == '(2 \mid 6)' ? 6 : (o.A2 == '(3 \mid 5)' ? 5 : 5)))))]] \end{pmatrix}$
+
+      **2. Länge:** $\sqrt{([[((o.A3 == '(4 \mid 1)' ? 4 : (o.A3 == '(5 \mid 1)' ? 5 : (o.A3 == '(5 \mid 3)' ? 5 : (o.A3 == '(6 \mid 2)' ? 6 : (o.A3 == '(6 \mid 5)' ? 6 : 7))))))-((o.A2 == '(1 \mid 6)' ? 1 : (o.A2 == '(2 \mid 4)' ? 2 : (o.A2 == '(2 \mid 6)' ? 2 : (o.A2 == '(3 \mid 5)' ? 3 : 4)))))]])^2 + ([[((o.A3 == '(4 \mid 1)' ? 1 : (o.A3 == '(5 \mid 1)' ? 1 : (o.A3 == '(5 \mid 3)' ? 3 : (o.A3 == '(6 \mid 2)' ? 2 : (o.A3 == '(6 \mid 5)' ? 5 : 4))))))-((o.A2 == '(1 \mid 6)' ? 6 : (o.A2 == '(2 \mid 4)' ? 4 : (o.A2 == '(2 \mid 6)' ? 6 : (o.A2 == '(3 \mid 5)' ? 5 : 5)))))]])^2} = \sqrt{[[(((o.A3 == '(4 \mid 1)' ? 4 : (o.A3 == '(5 \mid 1)' ? 5 : (o.A3 == '(5 \mid 3)' ? 5 : (o.A3 == '(6 \mid 2)' ? 6 : (o.A3 == '(6 \mid 5)' ? 6 : 7))))))-((o.A2 == '(1 \mid 6)' ? 1 : (o.A2 == '(2 \mid 4)' ? 2 : (o.A2 == '(2 \mid 6)' ? 2 : (o.A2 == '(3 \mid 5)' ? 3 : 4))))))^2+(((o.A3 == '(4 \mid 1)' ? 1 : (o.A3 == '(5 \mid 1)' ? 1 : (o.A3 == '(5 \mid 3)' ? 3 : (o.A3 == '(6 \mid 2)' ? 2 : (o.A3 == '(6 \mid 5)' ? 5 : 4))))))-((o.A2 == '(1 \mid 6)' ? 6 : (o.A2 == '(2 \mid 4)' ? 4 : (o.A2 == '(2 \mid 6)' ? 6 : (o.A2 == '(3 \mid 5)' ? 5 : 5))))))^2]]} \approx [[num(sqrt((((o.A3 == '(4 \mid 1)' ? 4 : (o.A3 == '(5 \mid 1)' ? 5 : (o.A3 == '(5 \mid 3)' ? 5 : (o.A3 == '(6 \mid 2)' ? 6 : (o.A3 == '(6 \mid 5)' ? 6 : 7))))))-((o.A2 == '(1 \mid 6)' ? 1 : (o.A2 == '(2 \mid 4)' ? 2 : (o.A2 == '(2 \mid 6)' ? 2 : (o.A2 == '(3 \mid 5)' ? 3 : 4))))))^2+(((o.A3 == '(4 \mid 1)' ? 1 : (o.A3 == '(5 \mid 1)' ? 1 : (o.A3 == '(5 \mid 3)' ? 3 : (o.A3 == '(6 \mid 2)' ? 2 : (o.A3 == '(6 \mid 5)' ? 5 : 4))))))-((o.A2 == '(1 \mid 6)' ? 6 : (o.A2 == '(2 \mid 4)' ? 4 : (o.A2 == '(2 \mid 6)' ? 6 : (o.A2 == '(3 \mid 5)' ? 5 : 5))))))^2),2)]]$ m
+
+      **Mit GeoGebra:** `Länge(Vektor(A_2, A_3))`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $A_2 - A_3$ rechnen (Vektor zeigt in die Gegenrichtung).
+      - Die Beträge der Komponenten einfach addieren.

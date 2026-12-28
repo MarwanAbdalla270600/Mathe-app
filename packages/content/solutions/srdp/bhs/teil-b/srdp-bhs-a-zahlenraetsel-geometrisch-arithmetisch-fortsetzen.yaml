@@ -1,0 +1,22 @@
+id: srdp-bhs-a-zahlenraetsel-geometrisch-arithmetisch-fortsetzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Geometrisch: $q = \frac{[[o.a2]]}{[[o.a1]]}$; jedes Glied mal $q$.
+      - |-
+        Arithmetisch: $d = [[o.a2]] - [[o.a1]]$; jedes Glied plus $d$.
+      - |-
+        Rekursiv: $a_{n+1} = a_n + d$.
+    solution: |-
+      **1. Quotient:** $q = \frac{[[o.a2]]}{[[o.a1]]} = [[num(o.a2/o.a1,4)]]$
+
+      **2. Geometrisch fortgesetzt:** $a_3 = [[o.a2]] \cdot [[num(o.a2/o.a1,4)]] = [[num(o.a2^2/o.a1,2)]]$, $a_4 = [[num(o.a2^3/o.a1^2,2)]]$
+
+      **3. Differenz:** $d = [[o.a2]] - [[o.a1]] = [[o.a2 - o.a1]]$ ⇒ $a_{n+1} = a_n [[o.a2 >= o.a1 ? '+' : '-']] [[abs(o.a2 - o.a1)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei der geometrischen Folge die Differenz statt des Quotienten fortsetzen.
+      - Das Vorzeichen von $d$ verwechseln.
