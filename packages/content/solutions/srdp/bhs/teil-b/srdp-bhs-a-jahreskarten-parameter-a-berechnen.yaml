@@ -1,0 +1,24 @@
+id: srdp-bhs-a-jahreskarten-parameter-a-berechnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Jahr $[[o.yr]]$ entspricht $t = [[o.yr]] - 2011 = [[o.n]]$.
+      - |-
+        Einsetzen: $[[o.S]] - [[o.Am]] \cdot a^{[[o.n]]} = [[o.y]]$.
+      - |-
+        Nach $a^{[[o.n]]}$ umformen, dann die $[[o.n]]$-te Wurzel ziehen.
+    solution: |-
+      **1. Zeitpunkt:** $t = [[o.n]]$
+
+      **2. Umformen:** $[[o.Am]] \cdot a^{[[o.n]]} = [[o.S]] - [[o.y]] = [[o.S - o.y]]$ ⇒ $a^{[[o.n]]} = \frac{[[o.S - o.y]]}{[[o.Am]]} \approx [[num((o.S-o.y)/o.Am,4)]]$
+
+      **3. Wurzel ziehen:** $a = \left([[num((o.S-o.y)/o.Am,4)]]\right)^{\frac{1}{[[o.n]]}} \approx [[num(((o.S-o.y)/o.Am)^(1/o.n),4)]]$ (wegen $0 < a < 1$ nur die positive Lösung)
+
+      **Mit GeoGebra:** `LöseN([[o.S]] - [[o.Am]] a^[[o.n]] = [[o.y]], a, 0.5)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $t = [[o.yr]]$ statt $t = [[o.n]]$ einsetzen.
+      - $[[o.y]]$ direkt durch $[[o.Am]]$ dividieren, ohne vorher von $[[o.S]]$ abzuziehen.

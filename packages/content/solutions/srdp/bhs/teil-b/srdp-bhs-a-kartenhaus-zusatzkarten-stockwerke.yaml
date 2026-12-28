@@ -1,0 +1,26 @@
+id: srdp-bhs-a-kartenhaus-zusatzkarten-stockwerke
+subtasks:
+  a:
+    hints:
+      - |-
+        Beim Erweitern kommt ein neues unterstes Stockwerk dazu: es werden $z_{[[o.k1]]}$ Karten benötigt.
+      - |-
+        $z_n = 2 + (n - 1) \cdot 3$.
+      - |-
+        Kartenvorrat $[[o.sets]] \cdot 32 = [[o.sets*32]]$: größtes $n$ mit $s_n \leq [[o.sets*32]]$.
+    solution: |-
+      **1. Zusätzliche Karten:** $s_{[[o.k1]]} - s_{[[o.k]]} = z_{[[o.k1]]} = 2 + [[o.k]] \cdot 3 = [[2+3*o.k]]$
+
+      **2. Kartenvorrat:** $[[o.sets]] \cdot 32 = [[o.sets*32]]$ Karten
+
+      **3. Ungleichung:** $\frac{3n(n+1)}{2} - n \leq [[o.sets*32]]$ ⇔ $1{,}5 n^2 + 0{,}5 n - [[o.sets*32]] \leq 0$ ⇒ $n \leq [[num((-0.5+sqrt(0.25+6*o.sets*32))/3,2)]]$
+
+      **4. Probe:** $s_{[[floor((-0.5+sqrt(0.25+6*o.sets*32))/3)]]} = [[1.5*floor((-0.5+sqrt(0.25+6*o.sets*32))/3)^2+0.5*floor((-0.5+sqrt(0.25+6*o.sets*32))/3)]] \leq [[o.sets*32]]$, aber $s_{[[floor((-0.5+sqrt(0.25+6*o.sets*32))/3)+1]]} = [[1.5*(floor((-0.5+sqrt(0.25+6*o.sets*32))/3)+1)^2+0.5*(floor((-0.5+sqrt(0.25+6*o.sets*32))/3)+1)]] > [[o.sets*32]]$
+
+      **Mit GeoGebra:** `LöseN(3 n (n + 1) / 2 - n = [[o.sets*32]], n, 5)` und abrunden.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Lösung der Gleichung aufrunden (dann reichen die Karten nicht).
+      - Die Karten des alten Hauses noch einmal mitzählen.

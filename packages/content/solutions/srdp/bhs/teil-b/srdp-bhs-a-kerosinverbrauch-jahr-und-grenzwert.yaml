@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kerosinverbrauch-jahr-und-grenzwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichung $[[o.A]] \cdot [[o.q]]^t + [[o.S]] = [[o.y]]$ aufstellen.
+      - |-
+        Nach $[[o.q]]^t$ umformen und logarithmieren.
+      - |-
+        Für $t \to \infty$ gilt $[[o.q]]^t \to 0$.
+    solution: |-
+      **1. Umformen:** $[[o.q]]^t = \frac{[[o.y]] - [[o.S]]}{[[o.A]]} \approx [[num((val(o.y)-val(o.S))/val(o.A),4)]]$
+
+      **2. Logarithmieren:** $t = \frac{\ln([[num((val(o.y)-val(o.S))/val(o.A),4)]])}{\ln([[o.q]])} \approx [[num(ln((val(o.y)-val(o.S))/val(o.A))/ln(val(o.q)),1)]]$ ⇒ Jahr $1960 + [[num(ln((val(o.y)-val(o.S))/val(o.A))/ln(val(o.q)),1)]]$
+
+      **3. Grenzwert:** Wegen $0 < [[o.q]] < 1$ geht $[[o.A]] \cdot [[o.q]]^t \to 0$, also $f(t) \to [[o.S]]$: Das ist der Wert, dem sich der Verbrauch langfristig annähert.
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.A))]] * [[dot(val(o.q))]]^t + [[dot(val(o.S))]] = [[dot(val(o.y))]], t)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.S]]$ als Verbrauch im Jahr 1960 deuten ($f(0) = [[o.A]] + [[o.S]]$).
+      - $[[o.S]]$ vor dem Logarithmieren nicht abziehen.
