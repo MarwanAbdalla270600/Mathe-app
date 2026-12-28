@@ -1,0 +1,26 @@
+id: srdp-bhs-a-rundpuzzle-summenformel-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        $s_1 = k + \ell = [[o.r1]]$.
+      - |-
+        $s_2 = 4k + 2\ell = [[o.s2]]$.
+      - |-
+        Erste Gleichung mal $2$ abziehen ⇒ $k$.
+    solution: |-
+      **1. Gleichungssystem:** $k + \ell = [[o.r1]]$ und $4k + 2\ell = [[o.s2]]$
+
+      **2. Eliminieren:** $4k + 2\ell - 2(k + \ell) = [[o.s2]] - [[2*o.r1]]$ ⇒ $2k = [[o.s2 - 2*o.r1]]$ ⇒ $k = [[num((o.s2-2*o.r1)/2,1)]]$
+
+      **3. Einsetzen:** $\ell = [[o.r1]] - [[num((o.s2-2*o.r1)/2,1)]] = [[num(o.r1-(o.s2-2*o.r1)/2,1)]]$
+
+      **4. Probe:** $s_3 = 9k + 3\ell = [[num(9*(o.s2-2*o.r1)/2+3*(o.r1-(o.s2-2*o.r1)/2),0)]] = [[o.r1]] + [[o.r2]] + [[o.r3]]$ ✓
+
+      **Mit GeoGebra:** `Löse({k + l = [[o.r1]], 4k + 2l = [[o.s2]]}, {k, l})`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $s_2 = [[o.r2]]$ (nur der zweite Ring statt der Summe) einsetzen.
+      - $k$ und $\ell$ vertauschen.

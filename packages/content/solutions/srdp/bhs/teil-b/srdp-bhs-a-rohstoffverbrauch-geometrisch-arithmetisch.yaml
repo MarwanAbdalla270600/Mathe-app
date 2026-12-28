@@ -1,0 +1,22 @@
+id: srdp-bhs-a-rohstoffverbrauch-geometrisch-arithmetisch
+subtasks:
+  a:
+    hints:
+      - |-
+        Von $n = 1$ bis $n = 41$ sind es $40$ Schritte.
+      - |-
+        Modell $A$ (konstantes prozentuelles Wachstum): geometrische Folge, $[[o.r0]] \cdot q^{40} = [[o.r1]]$.
+      - |-
+        Modell $B$ (konstantes absolutes Wachstum): arithmetische Folge, $[[o.r0]] + 40d = [[o.r1]]$.
+    solution: |-
+      **1. Modell $A$:** $q^{40} = \frac{[[o.r1]]}{[[o.r0]]}$ ⇒ $q = \left(\frac{[[o.r1]]}{[[o.r0]]}\right)^{\frac{1}{40}} \approx [[num((o.r1/o.r0)^(1/40),5)]]$ ⇒ $a_n = [[o.r0]] \cdot [[num((o.r1/o.r0)^(1/40),5)]]^{n-1}$
+
+      **2. Modell $B$:** $d = \frac{[[o.r1]] - [[o.r0]]}{40} = [[num((o.r1-o.r0)/40,3)]]$ ⇒ $b_{n+1} = b_n + [[num((o.r1-o.r0)/40,3)]]$ mit $b_1 = [[o.r0]]$
+
+      **Mit GeoGebra:** `Löse([[o.r0]] q^40 = [[o.r1]], q)` (positive Lösung)
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Mit $41$ statt $40$ Schritten rechnen.
+      - Bei Modell $B$ ein explizites statt eines rekursiven Gesetzes wählen oder mit dem Faktor $q$ arbeiten.
