@@ -1,0 +1,22 @@
+id: srdp-bhs-b-marmelade-ungleichung-gemuesepreis
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.L]]$ L $= [[1000*o.L]]$ ml.
+      - |-
+        $[[o.v1]] x + [[o.v2]] y \leq [[1000*o.L]]$, danach durch den ggT kürzen.
+      - |-
+        Erlös im optimalen Punkt: $[[o.pc]] \cdot [[o.X]] + p \cdot [[o.Y]] = [[o.E]]$ nach $p$ lösen.
+    solution: |-
+      **1. Abfüllmenge:** $[[o.v1]] x + [[o.v2]] y \leq [[1000*o.L]]$ (gekürzt wie im Angebot)
+
+      **2. Gleichung für den Preis:** $[[o.pc]] \cdot [[o.X]] + p \cdot [[o.Y]] = [[o.E]]$ ⇒ $[[num(val(o.pc)*o.X,2)]] + [[o.Y]] p = [[o.E]]$
+
+      **3. Preis:** $p = \frac{[[o.E]] - [[num(val(o.pc)*o.X,2)]]}{[[o.Y]]} \approx [[num((val(o.E)-val(o.pc)*o.X)/o.Y,2)]]$ Euro
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Liter nicht in Milliliter umrechnen.
+      - $X$ und $Y$ im Erlös vertauschen.

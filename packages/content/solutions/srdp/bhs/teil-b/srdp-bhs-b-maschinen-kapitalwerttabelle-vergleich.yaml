@@ -1,0 +1,22 @@
+id: srdp-bhs-b-maschinen-kapitalwerttabelle-vergleich
+subtasks:
+  a:
+    hints:
+      - |-
+        Beim selben Kalkulationszinssatz ist die Maschine mit dem höheren Kapitalwert vorteilhafter.
+      - |-
+        Interner Zinssatz: dort, wo der Kapitalwert von positiv auf negativ wechselt.
+      - |-
+        Jede Aussage an der Tabelle überprüfen (Zinssätze $2\,\%$ bis $10\,\%$).
+    solution: |-
+      **1. Kapitalwerte A:** $[[o.a0]]$, $[[o.a1]]$, $[[o.a2]]$, $[[o.a3]]$, $[[o.a4]]$ (bei $2\,\%$ bis $10\,\%$)
+
+      **2. Kapitalwerte B:** $[[o.b0]]$, $[[o.b1]]$, $[[o.b2]]$, $[[o.b3]]$, $[[o.b4]]$
+
+      **3. Vergleich und Vorzeichenwechsel:** Für jeden Zinssatz die größere Zahl suchen; ein Vorzeichenwechsel zwischen zwei Spalten zeigt, zwischen welchen Zinssätzen der interne Zinssatz liegt. [[val(o.a4) > 0 ? 'Bei A bleiben alle Werte positiv ⇒ interner Zinssatz über $10\,\%$.' : 'A wechselt innerhalb der Tabelle das Vorzeichen.']] [[val(o.b4) > 0 ? 'Bei B bleiben alle Werte positiv ⇒ interner Zinssatz über $10\,\%$.' : 'B wechselt innerhalb der Tabelle das Vorzeichen.']]
+
+      **Ergebnis:** Zutreffend sind die angebotenen Aussagen aus [[o.R1]], [[o.R2]].
+
+      **Typische Fehler:**
+      - Die Maschine mit dem niedrigeren Kapitalwert als vorteilhafter ansehen.
+      - Den internen Zinssatz dort vermuten, wo der Kapitalwert am größten ist.

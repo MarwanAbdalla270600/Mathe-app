@@ -1,0 +1,22 @@
+id: srdp-bhs-b-marktpreis-hoechstpreis-saettigungsmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Höchstpreis = $p_N(0) = [[o.H]]$, Sättigungsmenge = Nullstelle $[[o.S]]$.
+      - |-
+        $p_N(x) = [[o.H]] - \frac{[[o.H]]}{[[o.S]]} x$.
+      - |-
+        Marktgleichgewicht: $[[o.k]] x + [[o.d]] = [[o.H]] - \frac{[[o.H]]}{[[o.S]]} x$; der Marktpreis ist der Preis an dieser Stelle.
+    solution: |-
+      **1. Nachfrage:** $p_N(x) = [[o.H]] - [[num(o.H/o.S,4)]] x$
+
+      **2. Gleichsetzen:** $[[o.k]] x + [[o.d]] = [[o.H]] - [[num(o.H/o.S,4)]] x$ ⇒ $x = \frac{[[o.H-o.d]]}{[[num(val(o.k)+o.H/o.S,4)]]} \approx [[num(((o.H-o.d)/(val(o.k)+o.H/o.S)),2)]]$ ME
+
+      **3. Marktpreis:** $p_A([[num(((o.H-o.d)/(val(o.k)+o.H/o.S)),2)]]) = [[o.k]] \cdot [[num(((o.H-o.d)/(val(o.k)+o.H/o.S)),2)]] + [[o.d]] \approx [[num(val(o.k)*((o.H-o.d)/(val(o.k)+o.H/o.S))+o.d,2)]]$ GE/ME
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gleichgewichtsmenge als Marktpreis angeben.
+      - Höchstpreis und Sättigungsmenge bei der Steigung vertauschen.

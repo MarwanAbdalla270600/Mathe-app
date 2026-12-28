@@ -1,0 +1,46 @@
+id: srdp-bhs-b-marktgleichgewicht-wurzel-angebot
+subtasks:
+  a:
+    hints:
+      - |-
+        Nachfragefunktion durch $(0 \mid [[o.a]])$ und $([[o.s]] \mid 0)$: $p_N(x) = [[o.a]] - \frac{[[o.a]]}{[[o.s]]} x$.
+      - |-
+        Gleichgewicht: $[[o.b]] + [[o.c]] \sqrt{x} = [[o.a]] - \frac{[[o.a]]}{[[o.s]]} x$; mit $u = \sqrt{x}$ wird das eine quadratische Gleichung.
+      - |-
+        Der Gleichgewichtspreis ist $p_A$ (oder $p_N$) an der Gleichgewichtsmenge.
+    solution: |-
+      **1. Nachfrage:** $p_N(x) = [[o.a]] - [[num((o.a/o.s),4)]] x$
+
+      **2. Substitution $u = \sqrt{x}$:** $[[num((o.a/o.s),4)]] u^2 + [[o.c]] u + [[num(val(o.b)-o.a,2)]] = 0$ ⇒ $u = \frac{-[[o.c]] + \sqrt{[[o.c]]^2 + 4 \cdot [[num((o.a/o.s),4)]] \cdot [[num(o.a-val(o.b),2)]]}}{2 \cdot [[num((o.a/o.s),4)]]} \approx [[num(((-val(o.c)+sqrt(val(o.c)^2+4*(o.a/o.s)*(o.a-val(o.b))))/(2*(o.a/o.s))),4)]]$
+
+      **3. Menge:** $x = u^2 \approx [[num(((-val(o.c)+sqrt(val(o.c)^2+4*(o.a/o.s)*(o.a-val(o.b))))/(2*(o.a/o.s)))^2,3)]]$ ME
+
+      **4. Preis:** $p_A([[num(((-val(o.c)+sqrt(val(o.c)^2+4*(o.a/o.s)*(o.a-val(o.b))))/(2*(o.a/o.s)))^2,3)]]) = [[o.b]] + [[o.c]] \cdot [[num(((-val(o.c)+sqrt(val(o.c)^2+4*(o.a/o.s)*(o.a-val(o.b))))/(2*(o.a/o.s))),4)]] \approx [[num(val(o.b)+val(o.c)*((-val(o.c)+sqrt(val(o.c)^2+4*(o.a/o.s)*(o.a-val(o.b))))/(2*(o.a/o.s))),2)]]$ GE/ME
+
+      **Mit GeoGebra:** `pN(x) = [[o.a]] - [[o.a]] / [[o.s]] x`, `pA(x) = [[dot(val(o.b))]] + [[dot(val(o.c))]] sqrt(x)`, dann `Schneide(pN, pA)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gleichgewichtsmenge statt des Preises angeben.
+      - Die Steigung der Nachfragefunktion als $\frac{[[o.s]]}{[[o.a]]}$ ansetzen.
+  b:
+    hints:
+      - |-
+        Nachfrage: $p_N(x) = [[o1.a]] - \frac{[[o1.a]]}{[[o1.s]]} x$ ⇒ nach $x$ umformen: $x = [[o1.s]] \cdot \left(1 - \frac{p}{[[o1.a]]}\right)$.
+      - |-
+        Erlös $E = p \cdot x(p)$ für beide Preise berechnen.
+      - |-
+        Differenz der Erlöse bilden.
+    solution: |-
+      **1. Menge bei $[[o1.p1]]$:** $x_1 = [[o1.s]] \cdot \left(1 - \frac{[[o1.p1]]}{[[o1.a]]}\right) \approx [[num(o1.s*(1-val(o1.p1)/o1.a),3)]]$ ⇒ $E_1 \approx [[num((val(o1.p1)*o1.s*(1-val(o1.p1)/o1.a)),2)]]$ GE
+
+      **2. Menge bei $[[o1.p2]]$:** $x_2 = [[o1.s]] \cdot \left(1 - \frac{[[o1.p2]]}{[[o1.a]]}\right) \approx [[num(o1.s*(1-val(o1.p2)/o1.a),3)]]$ ⇒ $E_2 \approx [[num((val(o1.p2)*o1.s*(1-val(o1.p2)/o1.a)),2)]]$ GE
+
+      **3. Änderung:** $E_2 - E_1 \approx [[num((val(o1.p2)*o1.s*(1-val(o1.p2)/o1.a))-(val(o1.p1)*o1.s*(1-val(o1.p1)/o1.a)),2)]]$ GE ⇒ der Erlös [[(val(o1.p2)*o1.s*(1-val(o1.p2)/o1.a)) > (val(o1.p1)*o1.s*(1-val(o1.p1)/o1.a)) ? 'steigt' : ((val(o1.p2)*o1.s*(1-val(o1.p2)/o1.a)) < (val(o1.p1)*o1.s*(1-val(o1.p1)/o1.a)) ? 'sinkt' : 'bleibt gleich')]].
+
+      **Ergebnis:** (1) [[o1.g1a]]; (2) [[o1.g2a]]
+
+      **Typische Fehler:**
+      - Annehmen, dass eine Preissenkung den Erlös immer senkt.
+      - Den Erlös bei der Sättigungsmenge statt bei den gegebenen Preisen berechnen.
