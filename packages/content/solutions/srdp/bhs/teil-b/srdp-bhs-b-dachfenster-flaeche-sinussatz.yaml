@@ -1,0 +1,22 @@
+id: srdp-bhs-b-dachfenster-flaeche-sinussatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegenüber von $\gamma$ liegt $c = [[o.c]]$ m, gegenüber von $\alpha$ liegt $a = [[o.a]]$ m.
+      - |-
+        Sinussatz: $\sin(\alpha) = \frac{[[o.a]] \cdot \sin([[o.g]]^\circ)}{[[o.c]]}$.
+      - |-
+        $\beta = 180^\circ - \alpha - \gamma$ und $A = \frac{1}{2} \cdot a \cdot c \cdot \sin(\beta)$.
+    solution: |-
+      **1. Sinussatz:** $\sin(\alpha) = \frac{[[o.a]] \cdot \sin([[o.g]]^\circ)}{[[o.c]]} \approx [[num(val(o.a)*sind(o.g)/val(o.c),4)]]$ ⇒ $\alpha \approx [[num(asind(val(o.a)*sind(o.g)/val(o.c)),2)]]^\circ$ (stumpfe Lösung unmöglich, da $a < c$)
+
+      **2. Dritter Winkel:** $\beta \approx 180^\circ - [[num(asind(val(o.a)*sind(o.g)/val(o.c)),2)]]^\circ - [[o.g]]^\circ = [[num(180-o.g-asind(val(o.a)*sind(o.g)/val(o.c)),2)]]^\circ$
+
+      **3. Fläche:** $A = \frac{1}{2} \cdot [[o.a]] \cdot [[o.c]] \cdot \sin([[num(180-o.g-asind(val(o.a)*sind(o.g)/val(o.c)),2)]]^\circ) \approx [[num(0.5*val(o.a)*val(o.c)*sind(180-o.g-asind(val(o.a)*sind(o.g)/val(o.c))),3)]]$ m²
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\frac{1}{2} \cdot a \cdot c \cdot \sin(\gamma)$ rechnen ($\gamma$ liegt nicht zwischen $a$ und $c$).
+      - Mit gerundeten Zwischenwinkeln weiterrechnen.

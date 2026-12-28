@@ -1,0 +1,24 @@
+id: srdp-bhs-b-co2-raumluft-differentialgleichung
+subtasks:
+  a:
+    hints:
+      - |-
+        Änderungsrate = Zufluss − Abfluss (jeweils CO₂-Volumen pro Sekunde).
+      - |-
+        Zufluss: $[[o.q]] \, \text{m}^3/\text{s} \cdot [[o.fr]] \cdot 10^{-6}$ (ppm in Anteil umrechnen).
+      - |-
+        Abfluss: $[[o.q]] \cdot \frac{V}{[[o.vol]]}$, weil die abgesaugte Luft den momentanen CO₂-Anteil $\frac{V}{[[o.vol]]}$ hat.
+    solution: |-
+      **1. Zufluss:** $[[o.q]] \cdot [[o.fr]] \cdot 10^{-6} = [[num(val(o.q)*o.fr/1000000,6)]]$ m³/s
+
+      **2. Abfluss:** $[[o.q]] \cdot \frac{V}{[[o.vol]]} = [[num(val(o.q)/o.vol,6)]] \cdot V$
+
+      **3. Differenzialgleichung:** $\frac{dV}{dt} = [[num(val(o.q)*o.fr/1000000,6)]] - [[num(val(o.q)/o.vol,6)]] \cdot V$
+
+      **Kontrolle:** Gleichgewicht bei $V = \frac{[[num(val(o.q)*o.fr/1000000,6)]]}{[[num(val(o.q)/o.vol,6)]]} = [[num(o.fr*o.vol/1000000,3)]]$ m³, also genau $[[o.fr]]$ ppm wie die Frischluft.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Durchflussrate statt des Anteils $\frac{[[o.q]]}{[[o.vol]]}$ als Abflusskoeffizient nehmen.
+      - ppm nicht mit $10^{-6}$ umrechnen.

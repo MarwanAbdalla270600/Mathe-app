@@ -1,0 +1,22 @@
+id: srdp-bhs-b-cocktails-saft-einschraenkungen
+subtasks:
+  a:
+    hints:
+      - |-
+        Verfügbare Mengen in cl: $[[o.L1]]$ L $= [[o.L1*100]]$ cl Mango, $[[o.L2]]$ L $= [[o.L2*100]]$ cl Maracuja.
+      - |-
+        Verbrauch Mango: $[[o.m1]] x + [[o.m2]] y$; er darf höchstens $[[o.L1*100]]$ sein.
+      - |-
+        Verbrauch Maracuja: $[[o.p1]] x + [[o.p2]] y \leq [[o.L2*100]]$; gegebenenfalls durch einen gemeinsamen Faktor kürzen.
+    solution: |-
+      **1. Mango:** $[[o.m1]] \cdot x + [[o.m2]] \cdot y \leq [[o.L1*100]]$
+
+      **2. Maracuja:** $[[o.p1]] \cdot x + [[o.p2]] \cdot y \leq [[o.L2*100]]$
+
+      **3. Vergleich:** Beide Ungleichungen (eventuell gekürzt) mit den Angeboten vergleichen; „maximal“ bedeutet $\leq$.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Liter nicht in Zentiliter umrechnen.
+      - Die Koeffizienten von $x$ und $y$ vertauschen oder $\geq$ statt $\leq$ verwenden.

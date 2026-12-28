@@ -1,0 +1,46 @@
+id: srdp-bhs-b-computerspiele-erloesmaximum
+subtasks:
+  a:
+    hints:
+      - |-
+        Erlös = Preis · Menge: $E(x) = p(x) \cdot x$.
+      - |-
+        $E(x) = -[[o.a]] x^2 + [[o.b]] x$; Maximum bei $E'(x) = 0$.
+      - |-
+        $E'(x) = -2 \cdot [[o.a]] \cdot x + [[o.b]] = 0$.
+    solution: |-
+      **1. Erlösfunktion:** $E(x) = -[[o.a]] x^2 + [[o.b]] x$
+
+      **2. Ableitung:** $E'(x) = -[[num(2*val(o.a),4)]] x + [[o.b]] = 0$ ⇒ $x = \frac{[[o.b]]}{[[num(2*val(o.a),4)]]} = [[num(o.b/(2*val(o.a)),2)]]$ ME
+
+      **3. Maximaler Erlös:** $E([[num(o.b/(2*val(o.a)),2)]]) = [[num(o.b^2/(4*val(o.a)),2)]]$ GE ($E''(x) < 0$ ⇒ Maximum)
+
+      **Mit GeoGebra:** `E(x) = (-[[dot(val(o.a))]] x + [[o.b]]) x`, dann `Extremum(E)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Nullstelle von $p$ statt des Maximums von $E$ angeben.
+      - $p(x)$ statt $E(x)$ ableiten.
+  b:
+    hints:
+      - |-
+        Die Kostenfunktion ist eine Stammfunktion der Grenzkostenfunktion.
+      - |-
+        Jeden Term einzeln integrieren: $x^2 \to \frac{x^3}{3}$, $x \to \frac{x^2}{2}$, Konstante $\to$ Konstante $\cdot x$.
+      - |-
+        Integrationskonstante = Fixkosten: $K(0) = [[o1.F]]$.
+    solution: |-
+      **1. Integrieren:** $K(x) = \int ([[o1.kp]]) \, dx$; der Koeffizient von $x^2$ wird durch $3$ geteilt, der von $x$ durch $2$.
+
+      **2. Fixkosten:** Konstante $C = [[o1.F]]$ addieren.
+
+      **3. Probe:** $K'(x)$ muss wieder $[[o1.kp]]$ ergeben.
+
+      **Mit GeoGebra:** Grenzkosten als `k(x)` eingeben (Dezimalpunkt statt Komma), dann `K(x) = Integral(k) + [[o1.F]]`.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Koeffizienten beim Integrieren nicht teilen.
+      - Die Fixkosten vergessen oder zur Grenzkostenfunktion addieren.
