@@ -1,0 +1,24 @@
+id: srdp-bhs-b-venturi-duese-parameter-volumen
+subtasks:
+  a:
+    hints:
+      - |-
+        Randbedingungen: $f(0) = [[o.r0]]$ und $f([[o.L]]) = [[o.rL]]$.
+      - |-
+        Quadrieren: $a = [[o.r0]]^2$ und $a - [[o.L]] b = [[o.rL]]^2$.
+      - |-
+        Volumen: $V = \pi \int_0^{[[o.L]]} f^2(x) \, \mathrm{d}x = \pi \int_0^{[[o.L]]} (a - bx) \, \mathrm{d}x$.
+    solution: |-
+      **1. Parameter $a$:** $f(0) = \sqrt{a} = [[o.r0]]$ ⇒ $a = [[num(val(o.r0)^2,4)]]$
+
+      **2. Parameter $b$:** $\sqrt{a - [[o.L]] b} = [[o.rL]]$ ⇒ $b = \frac{[[num(val(o.r0)^2,4)]] - [[num(val(o.rL)^2,4)]]}{[[o.L]]} \approx [[num(((val(o.r0)^2-val(o.rL)^2)/o.L),4)]]$
+
+      **3. Volumen:** $V = \pi \cdot \left(a \cdot [[o.L]] - \frac{b \cdot [[o.L]]^2}{2}\right) \approx [[num(pi*(val(o.r0)^2*o.L-((val(o.r0)^2-val(o.rL)^2)/o.L)*o.L^2/2),1)]]$ mm³
+
+      *GeoGebra:* `f(x) = sqrt([[dot(val(o.r0)^2,4)]] - [[dot(((val(o.r0)^2-val(o.rL)^2)/o.L),4)]] x)`, dann `pi * Integral(f^2, 0, [[o.L]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a = [[o.r0]]$ statt $a = [[o.r0]]^2$ (die Wurzel vergessen).
+      - Im Volumenintegral $f(x)$ statt $f^2(x)$ verwenden.

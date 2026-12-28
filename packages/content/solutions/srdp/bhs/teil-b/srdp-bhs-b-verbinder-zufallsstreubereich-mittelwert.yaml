@@ -1,0 +1,24 @@
+id: srdp-bhs-b-verbinder-zufallsstreubereich-mittelwert
+subtasks:
+  a:
+    hints:
+      - |-
+        Stichprobenmittelwerte streuen weniger als Einzelwerte: Standardabweichung $\frac{\sigma}{\sqrt{n}}$.
+      - |-
+        Symmetrischer $[[o.g]]\,\%$-Zufallsstreubereich: $\mu \pm z \cdot \frac{\sigma}{\sqrt{n}}$ mit $\Phi(z) = [[num(0.5+o.g/200,3)]]$.
+      - |-
+        $z \approx [[num((o.g == 95 ? 1.959964 : 2.575829),3)]]$ einsetzen.
+    solution: |-
+      **1. Standardabweichung der Mittelwerte:** $\frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num((val(o.sg)/sqrt(o.n)),4)]]$ mm
+
+      **2. Quantil:** $\Phi(z) = [[num(0.5+o.g/200,3)]]$ ⇒ $z \approx [[num((o.g == 95 ? 1.959964 : 2.575829),3)]]$
+
+      **3. Grenzen:** $[[o.mu]] \pm [[num((o.g == 95 ? 1.959964 : 2.575829),3)]] \cdot [[num((val(o.sg)/sqrt(o.n)),4)]]$ ⇒ $[ [[num(val(o.mu)-(o.g == 95 ? 1.959964 : 2.575829)*(val(o.sg)/sqrt(o.n)),3)]];\, [[num(val(o.mu)+(o.g == 95 ? 1.959964 : 2.575829)*(val(o.sg)/sqrt(o.n)),3)]] ]$
+
+      *GeoGebra:* `InversNormal([[dot(val(o.mu))]], [[dot(val(o.sg))]]/sqrt([[o.n]]), [[dot((100-o.g)/200,3)]])` und `InversNormal(…, [[dot(0.5+o.g/200,3)]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Mit $\sigma$ statt mit $\frac{\sigma}{\sqrt{n}}$ rechnen (Bereich für Einzelwerte).
+      - Das einseitige Quantil verwenden.

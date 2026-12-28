@@ -1,0 +1,26 @@
+id: srdp-bhs-b-viskositaet-ethanol-arrhenius-gerade
+subtasks:
+  a:
+    hints:
+      - |-
+        Gerade $\lg(\eta) = k \cdot \frac{1}{T} + d$ durch zwei Punkte: Steigung $k = \frac{[[o.y2]] - ([[o.y1]])}{0{,}004 - 0{,}003}$.
+      - |-
+        $d$ durch Einsetzen eines Punktes bestimmen.
+      - |-
+        $\eta = 10^{\lg(\eta)} = 10^{k/T + d} = 10^{d} \cdot 10^{k/T}$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.y2)-val(o.y1),2)]]}{0{,}001} = [[num(((val(o.y2)-val(o.y1))/0.001),0)]]$
+
+      **2. Achsenabschnitt:** $[[o.y1]] = [[num(((val(o.y2)-val(o.y1))/0.001),0)]] \cdot 0{,}003 + d$ ⇒ $d = [[num((val(o.y1)-0.003*((val(o.y2)-val(o.y1))/0.001)),2)]]$
+
+      **3. Gerade:** $\lg(\eta) = [[num(((val(o.y2)-val(o.y1))/0.001),0)]] \cdot \frac{1}{T} [[(val(o.y1)-0.003*((val(o.y2)-val(o.y1))/0.001)) < 0 ? '-' : '+']] [[num(abs((val(o.y1)-0.003*((val(o.y2)-val(o.y1))/0.001))),2)]]$
+
+      **4. Exponentialfunktion:** $\eta(T) = 10^{[[num((val(o.y1)-0.003*((val(o.y2)-val(o.y1))/0.001)),2)]]} \cdot 10^{[[num(((val(o.y2)-val(o.y1))/0.001),0)]]/T}$
+
+      *GeoGebra:* `Gerade((0.003, [[dot(val(o.y1))]]), (0.004, [[dot(val(o.y2))]]))` liefert die Geradengleichung (mit $x = \frac{1}{T}$).
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $1$ statt durch $0{,}001$ dividieren (Steigung $1000$-mal zu klein).
+      - $10^{k/T}$ als $10^{k \cdot T}$ schreiben.

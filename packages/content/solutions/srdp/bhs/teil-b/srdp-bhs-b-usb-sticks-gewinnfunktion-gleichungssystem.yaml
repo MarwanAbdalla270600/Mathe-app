@@ -1,0 +1,68 @@
+id: srdp-bhs-b-usb-sticks-gewinnfunktion-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        $G(0) = c$ – den Wert liest man direkt in der Tabelle ab.
+      - |-
+        $G(10) = [[o.y1]]$ und $G(20) = [[o.y2]]$ einsetzen: $100a + 10b + c = [[o.y1]]$, $400a + 20b + c = [[o.y2]]$.
+      - |-
+        Die erste Gleichung verdoppeln und von der zweiten abziehen – dann fällt $b$ weg.
+    solution: |-
+      **1. Konstante:** $c = G(0) = [[o.c]]$
+
+      **2. Gleichungssystem:** $100a + 10b = [[num(val(o.y1)-val(o.c),4)]]$ und $400a + 20b = [[num(val(o.y2)-val(o.c),4)]]$
+
+      **3. Eliminieren:** $200a = [[num(val(o.y2)-val(o.c),4)]] - 2 \cdot [[num(val(o.y1)-val(o.c),4)]] = [[num(val(o.y2)-2*val(o.y1)+val(o.c),4)]]$ ⇒ $a = [[num(((val(o.y2)-2*val(o.y1)+val(o.c))/200),4)]]$
+
+      **4. Einsetzen:** $10b = [[num(val(o.y1)-val(o.c),4)]] - 100 \cdot ([[num(((val(o.y2)-2*val(o.y1)+val(o.c))/200),4)]])$ ⇒ $b = [[num(((val(o.y1)-val(o.c)-100*((val(o.y2)-2*val(o.y1)+val(o.c))/200))/10),4)]]$
+
+      *GeoGebra:* `TrendPoly({(0, [[dot(val(o.c))]]), (10, [[dot(val(o.y1))]]), (20, [[dot(val(o.y2))]])}, 2)` oder im CAS `Löse({100a + 10b + c = [[dot(val(o.y1))]], 400a + 20b + c = [[dot(val(o.y2))]], c = [[dot(val(o.c))]]}, {a, b, c})`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $c$ übersehen.
+      - $x^2$ beim Einsetzen vergessen ($10a$ statt $100a$).
+  b:
+    hints:
+      - |-
+        Ökonomisch sinnvoll ist der Bereich, in dem der Erlös nicht negativ ist – zwischen den Nullstellen.
+      - |-
+        $E(x) = x \cdot (-[[o1.e]] x + [[o1.f]]) = 0$ liefert $x = 0$ und $x = \frac{[[o1.f]]}{[[o1.e]]}$.
+      - |-
+        Das Maximum der Parabel liegt in der Mitte zwischen den Nullstellen ($E'(x) = 0$).
+    solution: |-
+      **1. Nullstellen:** $x_1 = 0$, $x_2 = \frac{[[o1.f]]}{[[o1.e]]} = [[num(o1.f/val(o1.e),2)]]$ ⇒ $D = [0;\, [[num(o1.f/val(o1.e),2)]]]$
+
+      **2. Maximum:** $E'(x) = -[[num(2*val(o1.e),2)]] x + [[o1.f]] = 0$ ⇒ $x = [[num(o1.f/(2*val(o1.e)),3)]]$
+
+      **3. Maximaler Erlös:** $E([[num(o1.f/(2*val(o1.e)),3)]]) \approx [[num(o1.f^2/(4*val(o1.e)),2)]]$ GE
+
+      *GeoGebra:* `E(x) = -[[dot(val(o1.e))]] x^2 + [[o1.f]] x`, dann `Nullstelle(E)` und `Extremum(E)`.
+
+      **Ergebnis:** (1) [[o1.g1a]]; (2) [[o1.g2a]]
+
+      **Typische Fehler:**
+      - Die Stelle des Maximums statt des maximalen Erlöses angeben.
+      - Den Definitionsbereich nur bis zur Maximumstelle wählen.
+  c:
+    hints:
+      - |-
+        Höchstpreis: Preis bei der Menge $0$, also $p(0) = [[o2.H]]$.
+      - |-
+        Sättigungsmenge: Menge, bei der der Preis $0$ ist, also $p([[o2.S]]) = 0$.
+      - |-
+        Jede Antwortmöglichkeit an den Stellen $0$ und $[[o2.S]]$ überprüfen.
+    solution: |-
+      **1. Höchstpreis:** Alle Funktionen haben die Form $[[o2.H]] - \dots$, also $p(0) = [[o2.H]]$.
+
+      **2. Sättigungsmenge:** Für $p(x) = [[o2.H]] - \frac{x^2}{[[o2.S^2/o2.H]]}$ gilt $p([[o2.S]]) = [[o2.H]] - \frac{[[o2.S^2]]}{[[o2.S^2/o2.H]]} = 0$ ✓.
+
+      **3. Ausschluss:** Bei den anderen Funktionen ist $p([[o2.S]]) \neq 0$.
+
+      **Ergebnis:** [[o2.A]]
+
+      **Typische Fehler:**
+      - Nur den Höchstpreis prüfen – den erfüllen alle Antworten.
+      - $\frac{x^2}{[[o2.S]]}$ für richtig halten, weil die Sättigungsmenge im Nenner steht.

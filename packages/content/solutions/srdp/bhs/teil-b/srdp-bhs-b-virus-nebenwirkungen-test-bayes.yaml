@@ -1,0 +1,24 @@
+id: srdp-bhs-b-virus-nebenwirkungen-test-bayes
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens eine Nebenwirkung“: $K \cup S$ – die Personen mit beiden Symptomen dürfen nicht doppelt gezählt werden.
+      - |-
+        Baumdiagramm für den Test: 1. Stufe Virusträger ($[[o.pv]]\,\%$) / gesund, 2. Stufe Test positiv / negativ.
+      - |-
+        $P(\text{gesund} \mid \text{positiv}) = \frac{P(\text{gesund und positiv})}{P(\text{positiv})}$.
+    solution: |-
+      **1. Additionssatz:** $P(K \cup S) = [[o.k]]\,\% + [[o.s]]\,\% - [[o.b]]\,\% = [[num(val(o.k)+val(o.s)-val(o.b),2)]]\,\%$
+
+      **2. Gesund und positiv:** $[[num(1-(o.pv/100),2)]] \cdot [[num((o.fp/100),2)]] = [[num((1-(o.pv/100))*(o.fp/100),4)]]$
+
+      **3. Positiv insgesamt:** $[[num((1-(o.pv/100))*(o.fp/100),4)]] + [[num((o.pv/100),2)]] \cdot [[num((o.se/100),2)]] = [[num(((1-(o.pv/100))*(o.fp/100)+(o.pv/100)*(o.se/100)),4)]]$
+
+      **4. Bayes:** $\frac{[[num((1-(o.pv/100))*(o.fp/100),4)]]}{[[num(((1-(o.pv/100))*(o.fp/100)+(o.pv/100)*(o.se/100)),4)]]} \approx [[num(100*(1-(o.pv/100))*(o.fp/100)/((1-(o.pv/100))*(o.fp/100)+(o.pv/100)*(o.se/100)),2)]]\,\%$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.k]]\,\% + [[o.s]]\,\%$ ohne Abzug von $P(K \cap S)$.
+      - Die Fehlerquote $[[o.fp]]\,\%$ schon für das Ergebnis halten (das ist $P(\text{positiv} \mid \text{gesund})$).
