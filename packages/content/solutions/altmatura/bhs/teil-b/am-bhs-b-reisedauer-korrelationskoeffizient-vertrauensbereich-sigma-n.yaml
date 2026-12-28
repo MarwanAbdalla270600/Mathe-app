@@ -1,0 +1,44 @@
+id: am-bhs-b-reisedauer-korrelationskoeffizient-vertrauensbereich-sigma-n
+subtasks:
+  a3:
+    hints:
+      - |-
+        Den Korrelationskoeffizienten mit Technologie aus den Wertepaaren berechnen.
+      - |-
+        Das Vorzeichen von $r$ zeigt die Richtung (fallend/steigend), $|r|$ die Stärke.
+      - |-
+        $|r|$ nahe 1 ⇒ starker linearer Zusammenhang, lineares Modell geeignet.
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Berechnen:** $r$ mit Technologie bestimmen.
+
+      **3. Deuten:** $r < 0$: die Reisedauer nimmt ab; $|r|$ nahe 1: starker linearer Zusammenhang ⇒ $g$ ist geeignet.
+
+      **Mit GeoGebra:** Punkte als Liste `L = {(1999, …), …}` eingeben, dann `KorrelationsKoeffizient(L)`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Ein negatives $r$ als „ungeeignet“ deuten.
+      - $r$ mit dem Bestimmtheitsmaß $r^2$ verwechseln.
+  c1:
+    hints:
+      - |-
+        Halbe Breite des Bereichs: $\frac{[[o.hi]] - [[o.lo]]}{2}$.
+      - |-
+        $[[o.z]] \cdot \frac{\sigma}{\sqrt{n}} = [[num((val(o.hi) - val(o.lo)) / 2, 2)]]$.
+      - |-
+        Prüfen Sie, bei welcher Kombination $\frac{\sigma}{\sqrt{n}}$ den passenden Wert hat.
+    solution: |-
+      **1. Halbe Breite:** $\frac{[[o.hi]] - [[o.lo]]}{2} = [[num((val(o.hi) - val(o.lo)) / 2, 2)]]$
+
+      **2. Standardfehler:** $\frac{\sigma}{\sqrt{n}} = \frac{[[num((val(o.hi) - val(o.lo)) / 2, 2)]]}{[[o.z]]} = [[num((val(o.hi) - val(o.lo)) / (2 * val(o.z)), 2)]]$
+
+      **3. Prüfen:** Jede Antwortkombination einsetzen und $\frac{\sigma}{\sqrt{n}}$ vergleichen.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die volle statt der halben Breite verwenden.
+      - $\frac{\sigma}{n}$ statt $\frac{\sigma}{\sqrt{n}}$ rechnen.

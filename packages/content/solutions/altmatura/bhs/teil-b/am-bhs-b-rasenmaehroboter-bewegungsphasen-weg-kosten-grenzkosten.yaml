@@ -1,0 +1,64 @@
+id: am-bhs-b-rasenmaehroboter-bewegungsphasen-weg-kosten-grenzkosten
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die Geschwindigkeit ist eine Stammfunktion der Beschleunigung.
+      - |-
+        Phase 1: konstante Beschleunigung $[[o.a]]$ ⇒ $v(t) = [[o.a]] t + v_0$ mit $v_0 = 0$.
+      - |-
+        Phase 2: Beschleunigung $0$ ⇒ die Geschwindigkeit bleibt konstant auf $v([[o.t1]])$.
+    solution: |-
+      **1. Phase 1:** $v(t) = \int [[o.a]]\,dt = [[o.a]] t$ (linear, $v(0) = 0$)
+
+      **2. Übergang:** $v([[o.t1]]) = [[o.a]] \cdot [[o.t1]] = [[num(val(o.a) * val(o.t1), 2)]]$ m/s
+
+      **3. Phase 2:** $v(t) = [[num(val(o.a) * val(o.t1), 2)]]$ (konstant, nicht $0$)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Beschleunigung $0$ mit Geschwindigkeit $0$ verwechseln.
+      - Phase 1 quadratisch ansetzen (das wäre der Weg).
+  b2:
+    hints:
+      - |-
+        In Phase 2 ist die Geschwindigkeit konstant $v([[o.t1]])$.
+      - |-
+        Dauer von Phase 2: $[[o.t2]] - [[o.t1]]$ s.
+      - |-
+        Weg $=$ Geschwindigkeit $\cdot$ Zeit (bzw. Integral der Geschwindigkeit).
+    solution: |-
+      **1. Geschwindigkeit:** $v = [[num(val(o.a) * val(o.t1), 2)]]$ m/s
+
+      **2. Dauer:** $[[o.t2]] - [[o.t1]] = [[val(o.t2) - val(o.t1)]]$ s
+
+      **3. Weg:** $s = [[num(val(o.a) * val(o.t1), 2)]] \cdot [[val(o.t2) - val(o.t1)]] \approx [[num(val(o.a) * val(o.t1) * (val(o.t2) - val(o.t1)), 2)]]$ m
+
+      **Mit GeoGebra:** `Integral([[dot(val(o.a) * val(o.t1))]], [[dot(val(o.t1))]], [[o.t2]])`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Mit $[[o.t2]]$ s statt mit der Dauer $[[val(o.t2) - val(o.t1)]]$ s rechnen.
+      - Den Weg aus Phase 1 mitzählen.
+  c1:
+    hints:
+      - |-
+        $K'(x) = 3a x^2 + 2b x + c$ ist eine nach oben offene Parabel ($a > 0$).
+      - |-
+        Streng monoton steigend heißt $K'(x) > 0$.
+      - |-
+        Der Scheitel von $K'$ liegt an der Wendestelle von $K$.
+    solution: |-
+      **1. Grenzkosten:** $K'$ ist quadratisch mit $3a > 0$ (nach oben offen).
+
+      **2. Monotonie:** $K$ streng monoton steigend ⇒ $K'(x) > 0$, also hat $K'$ keine Nullstelle im Definitionsbereich.
+
+      **3. Krümmung:** Das Minimum von $K'$ liegt dort, wo $K''(x) = 0$, also an der Wendestelle von $K$; $K(0) = d > 0$ sind die Fixkosten.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Annehmen, $K'$ sei ebenfalls monoton steigend.
+      - Extremstellen von $K$ und $K'$ verwechseln.

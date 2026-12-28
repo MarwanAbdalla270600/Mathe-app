@@ -1,0 +1,66 @@
+id: am-bhs-b-reisebus-kapitalwert-annuitaet-restbetrag
+subtasks:
+  a3:
+    hints:
+      - |-
+        Jährlicher Rückfluss: Einnahmen $-$ Ausgaben $= [[num(val(o.Ein) - val(o.Aus), 0)]]$ €.
+      - |-
+        Barwert der Rückflüsse (nachschüssige Rente) plus abgezinster Restwert.
+      - |-
+        Kapitalwert $=$ Barwerte $-$ Anschaffungskosten.
+    solution: |-
+      **1. Rückfluss:** $[[num(val(o.Ein), 0)]] - [[num(val(o.Aus), 0)]] = [[num(val(o.Ein) - val(o.Aus), 0)]]$ € pro Jahr, $q = [[num((1 + val(o.i) / 100), 3)]]$
+
+      **2. Barwerte:** $[[num(val(o.Ein) - val(o.Aus), 0)]] \cdot \frac{1 - q^{-[[o.n]]}}{q - 1} \approx [[num((val(o.Ein) - val(o.Aus)) * (1 - (1 + val(o.i) / 100) ^ (-val(o.n))) / ((1 + val(o.i) / 100) - 1), 2)]]$; Restwert $\frac{[[num(val(o.RW), 0)]]}{q^{[[o.n]]}} \approx [[num(val(o.RW) * (1 + val(o.i) / 100) ^ (-val(o.n)), 2)]]$
+
+      **3. Kapitalwert:** $C_0 \approx [[num((val(o.Ein) - val(o.Aus)) * (1 - (1 + val(o.i) / 100) ^ (-val(o.n))) / ((1 + val(o.i) / 100) - 1) + val(o.RW) * (1 + val(o.i) / 100) ^ (-val(o.n)) - val(o.A0), 2)]]$ €
+
+      **Mit GeoGebra:** `-[[dot(val(o.A0))]] + Summe([[dot(val(o.Ein) - val(o.Aus))]] / [[dot((1 + val(o.i) / 100))]]^k, k, 1, [[o.n]]) + [[dot(val(o.RW))]] / [[dot((1 + val(o.i) / 100))]]^[[o.n]]`
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den Restwert nicht abzinsen oder vergessen.
+      - Nur die Einnahmen ohne Ausgaben abzinsen.
+  c1:
+    hints:
+      - |-
+        Jede Annuität besteht aus Zinsanteil und Tilgungsanteil.
+      - |-
+        $A = Z_3 + T_3$.
+      - |-
+        Kontrolle: $Z_3 = [[num(val(o.R2), 2)]] \cdot [[num((1 + val(o.ik) / 100) - 1, 3)]]$.
+    solution: |-
+      **1. Zusammensetzung:** $A = Z + T$
+
+      **2. Einsetzen:** $A = [[num(val(o.Z3), 2)]] + [[num(val(o.T3), 2)]] = [[num((val(o.Z3) + val(o.T3)), 2)]]$ €
+
+      **3. Kontrolle:** $Z_3 = [[num(val(o.R2), 2)]] \cdot [[num((1 + val(o.ik) / 100) - 1, 3)]] = [[num(val(o.R2) * ((1 + val(o.ik) / 100) - 1), 2)]]$ ✓
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Nur den Tilgungsanteil als Annuität ansehen.
+      - Die Restschuld mit der Annuität verwechseln.
+  c2:
+    hints:
+      - |-
+        Ab Ende Jahr 2 ist die Restschuld $K_2 = [[num(val(o.R2), 2)]]$ €.
+      - |-
+        Nach $m$ weiteren Vollraten: $K = K_2 q^m - A \cdot \frac{q^m - 1}{q - 1}$.
+      - |-
+        Die letzte Restschuld wird ein Jahr später mit Zinsen bezahlt: Rest $\cdot\ q$.
+    solution: |-
+      **1. Anzahl Vollraten ab Jahr 3:** $q^m = \frac{A}{A - K_2 (q - 1)}$ ⇒ $m \approx [[num(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100)), 2)]]$ ⇒ $[[floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100)))]]$ Vollraten
+
+      **2. Restschuld danach:** $K = [[num(val(o.R2), 2)]] \cdot [[num((1 + val(o.ik) / 100), 3)]]^{[[floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100)))]]} - [[num((val(o.Z3) + val(o.T3)), 2)]] \cdot \frac{[[num((1 + val(o.ik) / 100), 3)]]^{[[floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100)))]]} - 1}{[[num((1 + val(o.ik) / 100) - 1, 3)]]} \approx [[num(val(o.R2) * (1 + val(o.ik) / 100) ^ floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100))) - (val(o.Z3) + val(o.T3)) * ((1 + val(o.ik) / 100) ^ floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100))) - 1) / ((1 + val(o.ik) / 100) - 1), 2)]]$ €
+
+      **3. Restzahlung (ein Jahr später):** $\approx [[num((val(o.R2) * (1 + val(o.ik) / 100) ^ floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100))) - (val(o.Z3) + val(o.T3)) * ((1 + val(o.ik) / 100) ^ floor(ln((val(o.Z3) + val(o.T3)) / ((val(o.Z3) + val(o.T3)) - val(o.R2) * ((1 + val(o.ik) / 100) - 1))) / ln((1 + val(o.ik) / 100))) - 1) / ((1 + val(o.ik) / 100) - 1)) * (1 + val(o.ik) / 100), 2)]]$ € (kleine Rundungsdifferenzen zum zeilenweise gerundeten Tilgungsplan möglich)
+
+      **Mit GeoGebra:** Tilgungsplan in der Tabelle fortsetzen oder `NLöse([[dot(val(o.R2))]] q^m = [[dot((val(o.Z3) + val(o.T3)))]] (q^m - 1) / (q - 1), m)` mit `q = [[dot((1 + val(o.ik) / 100))]]`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Die Restschuld ohne Zinsen als Restzahlung angeben.
+      - Die Vollraten ab Jahr 1 statt ab Jahr 3 zählen.

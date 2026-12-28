@@ -1,0 +1,44 @@
+id: am-bhs-b-regenschirm-schnur-cosinussatz-rechter-winkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Schnurabschnitte sind $\overline{AC} = [[o.a]]$ cm und $\overline{BC} = [[o.S]] - [[o.a]] = [[val(o.S) - val(o.a)]]$ cm.
+      - |-
+        Der Winkel bei $C$ liegt zwischen diesen beiden Seiten.
+      - |-
+        Cosinussatz: $\overline{AB}^2 = \overline{AC}^2 + \overline{BC}^2 - 2 \cdot \overline{AC} \cdot \overline{BC} \cdot \cos \gamma$.
+    solution: |-
+      **1. Seiten:** $\overline{AC} = [[o.a]]$, $\overline{BC} = [[val(o.S) - val(o.a)]]$, $\gamma = [[o.g]]°$
+
+      **2. Cosinussatz:** $\overline{AB}^2 = [[o.a]]^2 + [[val(o.S) - val(o.a)]]^2 - 2 \cdot [[o.a]] \cdot [[val(o.S) - val(o.a)]] \cdot \cos [[o.g]]° \approx [[num((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))), 2)]]$
+
+      **3. Wurzel:** $\overline{AB} \approx [[num(sqrt((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g)))), 2)]]$ cm
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Beide Schnurstücke gleich lang ($[[val(o.S) / 2]]$ cm) annehmen.
+      - Bei $\cos [[o.g]]°$ das Vorzeichen falsch behandeln.
+  a2:
+    hints:
+      - |-
+        Mit rechtem Winkel bei $C$ gilt der Satz des Pythagoras.
+      - |-
+        $x^2 + ([[o.S]] - x)^2 = \overline{AB}^2 \approx [[num((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))), 2)]]$.
+      - |-
+        Quadratische Gleichung lösen: zwei Lösungen.
+    solution: |-
+      **1. Gleichung:** $x^2 + ([[o.S]] - x)^2 = [[num((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))), 2)]]$
+
+      **2. Ausmultiplizieren:** $2x^2 - [[2 * val(o.S)]] x + [[val(o.S) ^ 2]] - [[num((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))), 2)]] = 0$
+
+      **3. Lösungen:** $x = \frac{[[o.S]] \pm \sqrt{2 \cdot [[num((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))), 2)]] - [[val(o.S) ^ 2]]}}{2}$ ⇒ $x \approx [[num((val(o.S) - sqrt(2 * (val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))) - val(o.S) ^ 2)) / 2, 2)]]$ cm oder $x \approx [[num((val(o.S) + sqrt(2 * (val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))) - val(o.S) ^ 2)) / 2, 2)]]$ cm
+
+      **Mit GeoGebra:** `Löse(x^2 + ([[o.S]] - x)^2 = [[dot((val(o.a) ^ 2 + (val(o.S) - val(o.a)) ^ 2 - 2 * val(o.a) * (val(o.S) - val(o.a)) * cosd(val(o.g))))]], x)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur eine Lösung angeben (beide Enden können näher am Haken sein).
+      - $x^2 + [[o.S]]^2$ statt $x^2 + ([[o.S]] - x)^2$ ansetzen.

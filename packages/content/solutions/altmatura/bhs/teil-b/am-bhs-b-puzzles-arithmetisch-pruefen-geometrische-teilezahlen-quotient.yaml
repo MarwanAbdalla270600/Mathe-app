@@ -1,0 +1,62 @@
+id: am-bhs-b-puzzles-arithmetisch-pruefen-geometrische-teilezahlen-quotient
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine arithmetische Folge hat eine konstante Differenz $d = r_{n+1} - r_n$.
+      - |-
+        Bilden Sie alle Differenzen aufeinanderfolgender Glieder: $r_2 - r_1$, $r_3 - r_2$, …
+      - |-
+        Wo ändert sich die Differenz zum ersten Mal?
+    solution: |-
+      **1. Werte:** [[o.tab]]
+
+      **2. Differenzen:** $r_2 - r_1$, $r_3 - r_2$, … der Reihe nach berechnen.
+
+      **3. Ende der arithmetischen Folge:** Solange die Differenz gleich bleibt, ist die Folge arithmetisch; beim ersten abweichenden Wert endet sie.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur „wachsende Folge“ als Kriterium nehmen.
+      - Das letzte Glied mit konstanter Differenz falsch zählen (um eins verschoben).
+  b1:
+    hints:
+      - |-
+        Das [[o.k]]. Glied: $b_{[[o.k]]} = [[o.b1]] \cdot q^{[[o.k1]]}$.
+      - |-
+        $q^{[[o.k1]]} = \frac{[[o.bk]]}{[[o.b1]]}$.
+      - |-
+        Wurzel ziehen; $q$ muss positiv sein.
+    solution: |-
+      **1. Ansatz:** $[[o.b1]] \cdot q^{[[o.k1]]} = [[o.bk]]$
+
+      **2. Umformen:** $q^{[[o.k1]]} = \frac{[[o.bk]]}{[[o.b1]]} \approx [[num(val(o.bk) / val(o.b1), 4)]]$
+
+      **3. Wurzel:** $q = \sqrt[ [[o.k1]] ]{[[num(val(o.bk) / val(o.b1), 4)]]} \approx [[num(((val(o.bk) / val(o.b1)) ^ (1 / val(o.k1))), 4)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $q^{[[o.k]]}$ statt $q^{[[o.k1]]}$ ansetzen.
+      - Durch $[[o.k1]]$ dividieren statt die Wurzel zu ziehen.
+  b2:
+    hints:
+      - |-
+        Alle Teilezahlen werden mit demselben Faktor ([[o.f]]) multipliziert.
+      - |-
+        Der Quotient einer geometrischen Folge ändert sich dadurch nicht.
+      - |-
+        Nur das Anfangsglied ändert sich: $c_1 = [[(o.f == 'doppelt' ? 2 : 3)]] \cdot [[o.b1]]$.
+    solution: |-
+      **1. Anfangsglied:** $c_1 = [[(o.f == 'doppelt' ? 2 : 3)]] \cdot [[o.b1]] = [[(o.f == 'doppelt' ? 2 : 3) * val(o.b1)]]$
+
+      **2. Quotient:** unverändert $q \approx [[num(((val(o.bk) / val(o.b1)) ^ (1 / val(o.k1))), 4)]]$, denn $\frac{c_{n+1}}{c_n} = \frac{[[(o.f == 'doppelt' ? 2 : 3)]] b_{n+1}}{[[(o.f == 'doppelt' ? 2 : 3)]] b_n} = q$
+
+      **3. Bildungsgesetz:** $c_n = [[(o.f == 'doppelt' ? 2 : 3) * val(o.b1)]] \cdot [[num(((val(o.bk) / val(o.b1)) ^ (1 / val(o.k1))), 4)]]^{n-1}$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Quotienten ebenfalls vervielfachen.
+      - Den Faktor zum Quotienten addieren.

@@ -1,0 +1,106 @@
+id: am-bhs-b-reha-infusion-dgl-stichprobe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Variablen trennen: $\frac{dm}{a - k m} = dt$.
+      - |-
+        Allgemeine Lösung: $m(t) = \frac{a}{k} - C e^{-kt}$.
+      - |-
+        $m(0) = 0$ ⇒ $C = \frac{a}{k}$.
+    solution: |-
+      **1. Trennen:** $\int \frac{dm}{a - k m} = \int dt$ ⇒ $-\frac{1}{k} \ln|a - k m| = t + c$
+
+      **2. Auflösen:** $m(t) = \frac{a}{k} - C e^{-kt}$
+
+      **3. Anfangsbedingung:** $0 = \frac{a}{k} - C$ ⇒ $m(t) = \frac{a}{k}\left(1 - e^{-kt}\right)$
+
+      **Probe:** $m'(t) = a e^{-kt}$ und $a - k m(t) = a - a(1 - e^{-kt}) = a e^{-kt}$ ✓
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{k}$ vergessen.
+      - Die Lösung ohne „$1 -$“ (abnehmend) wählen.
+  a2:
+    hints:
+      - |-
+        $m(t) = \frac{[[o.a]]}{[[o.k]]}\left(1 - e^{-[[o.k]] t}\right)$.
+      - |-
+        $t = [[o.t1]]$ einsetzen.
+      - |-
+        Für $t \to \infty$ geht $e^{-kt} \to 0$.
+    solution: |-
+      **1. Grenzwert:** $\frac{a}{k} = \frac{[[o.a]]}{[[o.k]]} = [[num(val(o.a) / val(o.k), 1)]]$ mg
+
+      **2. Einsetzen:** $m([[o.t1]]) = [[num(val(o.a) / val(o.k), 1)]] \cdot \left(1 - e^{-[[num(val(o.k) * val(o.t1), 2)]]}\right) \approx [[num(val(o.a) / val(o.k) * (1 - exp(-val(o.k) * val(o.t1))), 2)]]$ mg
+
+      **Mit GeoGebra:** `LöseDgl(m' = [[dot(val(o.a))]] - [[dot(val(o.k))]] m, (0, 0))`, dann `m([[o.t1]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Als langfristigen Wert $a$ statt $\frac{a}{k}$ angeben.
+      - $e^{-k t}$ mit positivem Exponenten rechnen.
+  a3:
+    hints:
+      - |-
+        Der Ausdruck ist der Integralmittelwert von $m$ auf $\lbrack t_1; t_2 \rbrack$.
+      - |-
+        Er gibt den durchschnittlichen Funktionswert an.
+      - |-
+        Einheit: mg (wie $m$).
+    solution: |-
+      **1. Begriff:** Integralmittelwert = mittlere Wirkstoffmenge
+
+      **2. Deutung:** Zwischen $t_1$ und $t_2$ befinden sich durchschnittlich [[o.mv]] mg Wirkstoff im Körper.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Als mittlere Änderungsrate (mg/min) deuten.
+      - Als insgesamt zugeführte Menge deuten.
+  b1:
+    hints:
+      - |-
+        Wendepunkte der Dichte von $\bar{X}$: $\mu \pm \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        $\frac{[[o.sg]]}{\sqrt{n}} = \frac{[[num(val(o.wr), 2)]] - [[num(val(o.wl), 2)]]}{2} = [[num((val(o.wr) - val(o.wl)) / 2, 2)]]$.
+      - |-
+        Dann $P([[o.lo]] \leq \bar{X} \leq [[o.hi]])$ mit $\sigma_{\bar{X}} = [[num((val(o.wr) - val(o.wl)) / 2, 2)]]$ berechnen.
+    solution: |-
+      **1. Standardfehler:** $\frac{\sigma}{\sqrt{n}} = [[num((val(o.wr) - val(o.wl)) / 2, 2)]]$
+
+      **2. Stichprobenumfang:** $\sqrt{n} = \frac{[[o.sg]]}{[[num((val(o.wr) - val(o.wl)) / 2, 2)]]}$ ⇒ $n = [[num((2 * val(o.sg) / (val(o.wr) - val(o.wl))) ^ 2, 0)]]$
+
+      **3. Wahrscheinlichkeit:** $1 - P([[o.lo]] \leq \bar{X} \leq [[o.hi]]) \approx [[o.P]]$
+
+      **Mit GeoGebra:** `1 - (Normal([[o.mu]], [[dot((val(o.wr) - val(o.wl)) / 2)]], [[dot(val(o.hi))]], true) - Normal([[o.mu]], [[dot((val(o.wr) - val(o.wl)) / 2)]], [[dot(val(o.lo))]], true))`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mit $\sigma = [[o.sg]]$ statt $\frac{\sigma}{\sqrt{n}}$ rechnen.
+      - Die Gegenwahrscheinlichkeit vergessen.
+  b2:
+    hints:
+      - |-
+        $\sigma$ ist unbekannt ⇒ $t$-Verteilung mit $[[o.m]] - 1 = [[o.df]]$ Freiheitsgraden.
+      - |-
+        $t_{[[o.df]];0{,}995} = [[o.tq]]$.
+      - |-
+        $\bar{x} \pm t \cdot \frac{s}{\sqrt{n}}$.
+    solution: |-
+      **1. Quantil:** $t_{[[o.df]];0{,}995} \approx [[o.tq]]$
+
+      **2. Halbe Breite:** $[[o.tq]] \cdot \frac{[[o.s]]}{\sqrt{[[o.m]]}} \approx [[num(val(o.tq) * val(o.s) / sqrt(val(o.m)), 3)]]$
+
+      **3. Bereich:** $[[o.xq]] \pm [[num(val(o.tq) * val(o.s) / sqrt(val(o.m)), 3)]]$ ⇒ $\lbrack [[num(val(o.xq) - val(o.tq) * val(o.s) / sqrt(val(o.m)), 2)]]; [[num(val(o.xq) + val(o.tq) * val(o.s) / sqrt(val(o.m)), 2)]] \rbrack$ ml
+
+      **Mit GeoGebra:** `TIntervallKonfidenz([[o.xq]], [[dot(val(o.s))]], [[o.m]], 0.99)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Das Normalverteilungsquantil $2{,}576$ verwenden.
+      - Durch $\sqrt{[[o.df]]}$ statt $\sqrt{[[o.m]]}$ dividieren.
