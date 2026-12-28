@@ -1,0 +1,66 @@
+id: am-bhs-b-staedtebausimulation-winkelformel-einheitsvektor-winkel-zwischen-vektoren
+subtasks:
+  a1:
+    hints:
+      - |-
+        Welche Seite liegt dem Winkel $\varphi$ gegenüber?
+      - |-
+        $\varphi$ liegt zwischen $a$ und $e$ ⇒ gegenüber liegt $b$.
+      - |-
+        Cosinussatz $b^2 = a^2 + e^2 - 2ae\cos(\varphi)$ nach $\varphi$ umformen.
+    solution: |-
+      **1. Cosinussatz:** $b^2 = a^2 + e^2 - 2 a e \cos(\varphi)$
+
+      **2. Umformen:** $\cos(\varphi) = \frac{a^2 + e^2 - b^2}{2 \cdot a \cdot e}$
+
+      **3. Winkel:** $\varphi = \arccos\left(\frac{a^2 + e^2 - b^2}{2 \cdot a \cdot e}\right)$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die falsche Seite als Gegenseite verwenden.
+      - $\arctan$ verwenden – das geht nur im rechtwinkeligen Dreieck.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie die Länge von $\vec a = [[o.a]]$.
+      - |-
+        $|\vec a| = \sqrt{a_x^2 + a_y^2}$.
+      - |-
+        Jede Koordinate durch $|\vec a|$ dividieren.
+    solution: |-
+      **1. Länge:** $|\vec a| = \sqrt{a_x^2 + a_y^2}$ für $\vec a = [[o.a]]$
+
+      **2. Einheitsvektor:** $\vec a_0 = \frac{1}{|\vec a|} \cdot \vec a$ – beide Koordinaten durch $|\vec a|$ dividieren.
+
+      **3. Kontrolle:** $|\vec a_0| = 1$ und $\vec a_0$ zeigt in dieselbe Richtung wie $\vec a$.
+
+      **Mit GeoGebra:** `EinheitsVektor(Vektor((…, …)))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Durch die Summe der Koordinaten statt durch die Länge dividieren.
+      - Die Koordinaten vertauschen.
+  b3:
+    hints:
+      - |-
+        Winkel zwischen zwei Vektoren: $\cos(\alpha) = \frac{\vec b \cdot \vec c}{|\vec b| \cdot |\vec c|}$.
+      - |-
+        Berechnen Sie das Skalarprodukt $b_x c_x + b_y c_y$ und die beiden Längen.
+      - |-
+        $\alpha = \arccos(\dots)$ im Gradmaß.
+    solution: |-
+      **1. Skalarprodukt:** $\vec b \cdot \vec c = b_x c_x + b_y c_y$ mit $\vec b = [[o.b]]$, $\vec c = [[o.c]]$
+
+      **2. Längen:** $|\vec b| = \sqrt{b_x^2 + b_y^2}$, $|\vec c| = \sqrt{c_x^2 + c_y^2}$
+
+      **3. Winkel:** $\alpha = \arccos\left(\frac{\vec b \cdot \vec c}{|\vec b| \cdot |\vec c|}\right)$
+
+      **Mit GeoGebra:** `Winkel(Vektor((…, …)), Vektor((…, …)))` – Achtung: GeoGebra misst gegen den Uhrzeigersinn; bei Werten über 180° den Ergänzungswinkel auf 360° nehmen.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Bogenmaß verwenden.
+      - Das Skalarprodukt nicht durch das Produkt der Längen dividieren.

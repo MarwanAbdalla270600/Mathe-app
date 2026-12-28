@@ -1,0 +1,68 @@
+id: am-bhs-b-staatsausgaben-regression-geometrisches-mittel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Übertragen Sie die Werte als Punkte $(t \mid y)$ mit $t = 0$ für [[o.y0]].
+      - |-
+        Lineare Regression mit Technologie liefert $f(t) = k t + d$ und $r$.
+      - |-
+        [[o.yp]] entspricht $t = [[o.tp]]$.
+    solution: |-
+      **1. Daten:** [[o.tab]] ⇒ Punkte $(0 \mid \dots), (1 \mid \dots), \dots$
+
+      **2. Regression:** $f(t) \approx [[o.k]] t + [[o.d]]$, Korrelationskoeffizient $r \approx [[o.r]]$ (sehr starker linearer Zusammenhang)
+
+      **3. Prognose:** $f([[o.tp]]) = [[o.k]] \cdot [[o.tp]] + [[o.d]] \approx [[num(val(o.k)*o.tp + val(o.d), 1)]]$ Mrd. Euro
+
+      **Mit GeoGebra:** Werte in der Tabellenansicht eingeben, Zweivariablen-Regressionsanalyse → „Linear“; oder `L = {(0, …), (1, …), …}`, `f = TrendPoly(L, 1)`, `KorrelationsKoeffizient(L)`, dann `f([[o.tp]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Jahreszahlen statt $t$-Werten verwenden – dann ändert sich $d$ völlig.
+      - Steigung und Achsenabschnitt vertauschen.
+  b1:
+    hints:
+      - |-
+        Prozentuelle Änderungen werden über Faktoren multipliziert.
+      - |-
+        $+3{,}5 \%$ ↔ Faktor $1{,}035$; $-5 \%$ ↔ Faktor $0{,}95$.
+      - |-
+        Mittlerer Faktor $= \sqrt[4]{\text{Produkt}}$; dann $- 1$.
+    solution: |-
+      **1. Faktoren:** [[o.ch]] ↔ $[[o.ch == '+2 %, +3 %, -1,5 %, +9,5 %' ? '1{,}02 \cdot 1{,}03 \cdot 0{,}985 \cdot 1{,}095' : o.ch == '+4,5 %, -3,2 %, +7,8 %, +2,1 %' ? '1{,}045 \cdot 0{,}968 \cdot 1{,}078 \cdot 1{,}021' : o.ch == '+6 %, +10 %, +8,1 %, -11,1 %' ? '1{,}06 \cdot 1{,}1 \cdot 1{,}081 \cdot 0{,}889' : o.ch == '+8 %, +6,5 %, -9 %, +4 %' ? '1{,}08 \cdot 1{,}065 \cdot 0{,}91 \cdot 1{,}04' : o.ch == '-5 %, +12 %, +3,5 %, +6 %' ? '0{,}95 \cdot 1{,}12 \cdot 1{,}035 \cdot 1{,}06' : '…']]$
+
+      **2. Produkt:** $\approx [[num(o.ch == '+2 %, +3 %, -1,5 %, +9,5 %' ? 1.13315089 : o.ch == '+4,5 %, -3,2 %, +7,8 %, +2,1 %' ? 1.11336138 : o.ch == '+6 %, +10 %, +8,1 %, -11,1 %' ? 1.12053649 : o.ch == '+8 %, +6,5 %, -9 %, +4 %' ? 1.08854928 : o.ch == '-5 %, +12 %, +3,5 %, +6 %' ? 1.16731440 : 1, 4)]]$
+
+      **3. Geometrisches Mittel:** $\sqrt[4]{[[num(o.ch == '+2 %, +3 %, -1,5 %, +9,5 %' ? 1.13315089 : o.ch == '+4,5 %, -3,2 %, +7,8 %, +2,1 %' ? 1.11336138 : o.ch == '+6 %, +10 %, +8,1 %, -11,1 %' ? 1.12053649 : o.ch == '+8 %, +6,5 %, -9 %, +4 %' ? 1.08854928 : o.ch == '-5 %, +12 %, +3,5 %, +6 %' ? 1.16731440 : 1, 4)]]} \approx [[num((o.ch == '+2 %, +3 %, -1,5 %, +9,5 %' ? 1.13315089 : o.ch == '+4,5 %, -3,2 %, +7,8 %, +2,1 %' ? 1.11336138 : o.ch == '+6 %, +10 %, +8,1 %, -11,1 %' ? 1.12053649 : o.ch == '+8 %, +6,5 %, -9 %, +4 %' ? 1.08854928 : o.ch == '-5 %, +12 %, +3,5 %, +6 %' ? 1.16731440 : 1)^(1/4), 4)]]$
+
+      **4. Prozent:** mittlere Änderung $\approx [[o.gm]] \%$ pro Jahr
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel der Prozentsätze bilden.
+      - Bei negativen Änderungen den Faktor $1{,}05$ statt $0{,}95$ verwenden.
+  c1:
+    hints:
+      - |-
+        Das Maximum einer nach unten offenen Parabel liegt bei $V'(t) = 0$.
+      - |-
+        $V'(t) = -[[num(2*val(o.a), 4)]] t + [[o.b]]$.
+      - |-
+        Das Integral einer Rate (Mrd. Euro pro Jahr) über die Zeit ergibt eine Gesamtsumme.
+    solution: |-
+      **1. Ableitung:** $V'(t) = -[[num(2*val(o.a), 4)]] t + [[o.b]] = 0$ ⇒ $t = \frac{[[o.b]]}{[[num(2*val(o.a), 4)]]} \approx [[o.tm]]$
+
+      **2. Integral:** $\int_0^{[[o.T]]} V(t)\,dt \approx [[num(-val(o.a)*o.T^3/3 + val(o.b)*o.T^2/2 + val(o.c)*o.T, 2)]]$
+
+      **3. Deutung:** $V$ gibt das jährliche Vermögenseinkommen an ⇒ das Integral summiert näherungsweise die Vermögenseinkommen über [[o.T]] Jahre (in Mrd. Euro).
+
+      **Mit GeoGebra:** `V(t) = -[[dot(val(o.a))]] t^2 + [[dot(val(o.b))]] t + [[dot(val(o.c))]]`, `Extremum(V)` und `Integral(V, 0, [[o.T]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Integral als Durchschnittswert deuten (dafür müsste durch [[o.T]] dividiert werden).
+      - Das Integral als Änderung von $V$ deuten – das wäre $V([[o.T]]) - V(0)$.

@@ -1,0 +1,84 @@
+id: am-bhs-b-sport-gesundheit-golf-slackline
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Ball landet, wenn $h(t) = 0$ gilt (und $t \neq 0$).
+      - |-
+        Heben Sie $t$ heraus: $t \cdot \left(v_0 \sin(\alpha) - \frac{g}{2} t\right) = 0$.
+      - |-
+        $t = \frac{2 v_0 \sin(\alpha)}{g}$.
+    solution: |-
+      **1. Ansatz:** $h(t) = [[o.v0]] \cdot \sin([[o.al]]°) \cdot t - \frac{9{,}81}{2} t^2 = 0$
+
+      **2. Herausheben:** $t \cdot \left([[num(o.v0*sind(o.al), 3)]] - 4{,}905 \, t\right) = 0$ ⇒ $t = 0$ (Abschlag) oder
+
+      **3. Landezeit:** $t = \frac{2 \cdot [[o.v0]] \cdot \sin([[o.al]]°)}{9{,}81} \approx [[num(2*o.v0*sind(o.al)/9.81, 2)]]$ s
+
+      **Mit GeoGebra:** `h(t) = [[o.v0]] sin([[o.al]]°) t - 9.81/2 t^2`, dann `Nullstelle(h)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Zeit bis zum höchsten Punkt (halbe Flugzeit) angeben.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  a2:
+    hints:
+      - |-
+        In $w = \frac{v_0^2}{g} \sin(2\alpha)$ ist bei konstantem $\alpha$ alles außer $v_0^2$ konstant.
+      - |-
+        Wird $v_0$ mit dem Faktor $k$ multipliziert, so wird $v_0^2$ mit $k^2$ multipliziert.
+      - |-
+        Bestimmen Sie den Faktor $k$ aus „[[o.kw]]“.
+    solution: |-
+      **1. Proportionalität:** $w = \underbrace{\frac{\sin(2\alpha)}{g}}_{\text{konstant}} \cdot v_0^2$ ⇒ $w \sim v_0^2$
+
+      **2. Faktor:** $v_0$ wird [[o.kw]] ⇒ $v_0^2$ und damit $w$ werden mit dem Quadrat dieses Faktors multipliziert.
+
+      **3. Folgerung:** Die Schlagweite wird [[o.k2w]].
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Lineare Proportionalität annehmen ($w$ ändert sich wie $v_0$).
+      - Den Faktor verdoppeln statt quadrieren.
+  b1:
+    hints:
+      - |-
+        Nur der Term $-[[o.c1]] x \cdot y$ hängt vom Alter ab.
+      - |-
+        In $[[o.dj]]$ Jahren ändert sich $V_m$ um $-[[o.c1]] \cdot [[o.dj]] \cdot [[o.y]]$ cm³.
+      - |-
+        $1000$ cm³ $= 1$ L.
+    solution: |-
+      **1. Änderung:** $\Delta V_m = [[o.c1]] \cdot \Delta x \cdot y = [[o.c1]] \cdot [[o.dj]] \cdot [[o.y]] = [[num(val(o.c1)*o.dj*o.y, 1)]]$ cm³
+
+      **2. Umrechnen:** $[[num(val(o.c1)*o.dj*o.y, 1)]]$ cm³ $= [[num(val(o.c1)*o.dj*o.y/1000, 4)]]$ L
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den konstanten Term $[[o.c0]]$ mitrechnen – er fällt bei der Differenz weg.
+      - cm³ falsch in L umrechnen (Faktor 1000).
+  c1:
+    hints:
+      - |-
+        Im Kräftedreieck liegen $F_G$, $F_1$ und $F_2$ als Seiten; die Winkel ergeben sich aus $\alpha$ und $\beta$.
+      - |-
+        Der Winkel gegenüber von $F_G$ ist $180° - [[o.a]]° - [[o.b]]° = [[o.gm]]°$.
+      - |-
+        Sinussatz: $\frac{F_2}{\sin(\alpha)} = \frac{F_G}{\sin([[o.gm]]°)}$.
+    solution: |-
+      **1. Kräftedreieck:** Winkel gegenüber $F_G$: $\gamma = 180° - [[o.a]]° - [[o.b]]° = [[o.gm]]°$; gegenüber $F_2$ liegt $\alpha = [[o.a]]°$.
+
+      **2. Sinussatz:** $F_2 = \frac{F_G \cdot \sin([[o.a]]°)}{\sin([[o.gm]]°)} = \frac{[[o.FG]] \cdot [[num(sind(o.a), 4)]]}{[[num(sind(o.gm), 4)]]}$
+
+      **3. Ergebnis:** $F_2 \approx [[num(val(o.FG)*sind(o.a)/sind(o.gm), 0)]]$ N
+
+      **Mit GeoGebra:** `[[dot(val(o.FG))]] sin([[o.a]]°) / sin([[o.gm]]°)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Winkel $\alpha$ und $\beta$ vertauschen (liefert $F_1$).
+      - Den Winkel gegenüber $F_G$ als $\alpha + \beta$ statt $180° - \alpha - \beta$ verwenden.

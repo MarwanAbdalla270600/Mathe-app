@@ -1,0 +1,65 @@
+id: am-bhs-b-stadtbibliothek-verlaengerungen-venn-exponentielle-regression
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm mit zwei Stufen (1. und 2. Frist).
+      - |-
+        $P(X = 1)$: zuerst verlängert, dann nicht; $P(X = 2)$: zweimal verlängert.
+      - |-
+        $E(X) = 0 \cdot P(X = 0) + 1 \cdot P(X = 1) + 2 \cdot P(X = 2)$.
+    solution: |-
+      **1. Pfade:**
+      - $P(X = 0) = 1 - [[num(o.p1/100, 2)]] = [[num(1 - o.p1/100, 2)]]$
+      - $P(X = 1) = [[num(o.p1/100, 2)]] \cdot [[num(1 - o.p2/100, 2)]] = [[num(o.p1/100*(1 - o.p2/100), 4)]]$
+      - $P(X = 2) = [[num(o.p1/100, 2)]] \cdot [[num(o.p2/100, 2)]] = [[num(o.p1*o.p2/10000, 4)]]$
+
+      **2. Kontrolle:** Die Summe ist 1.
+
+      **3. Erwartungswert:** $E(X) = 1 \cdot [[num(o.p1/100*(1 - o.p2/100), 4)]] + 2 \cdot [[num(o.p1*o.p2/10000, 4)]] = [[num(o.p1/100*(1 + o.p2/100), 4)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Für $P(X = 1)$ nur $[[num(o.p1/100, 2)]]$ nehmen und die Nicht-Verlängerung am Ende vergessen.
+      - Die bedingte Wahrscheinlichkeit $[[num(o.p2/100, 2)]]$ direkt als $P(X = 2)$ verwenden.
+  b1:
+    hints:
+      - |-
+        „und“/„sowohl … als auch“ ↔ Durchschnitt $\cap$; „oder“ ↔ Vereinigung $\cup$.
+      - |-
+        „aber keine …“ ↔ Differenzmenge $\setminus$.
+      - |-
+        „nur“ bedeutet: in dieser Menge, aber in keiner der beiden anderen.
+    solution: |-
+      **1. [[o.p1n]]** entlehnt [[o.p1d]] ⇒ [[o.p1d == 'nur Bücher.' ? 'in $B$, aber weder in $D$ noch in $S$' : o.p1d == 'Bücher und DVDs, aber keine Spiele.' ? 'im Durchschnitt $B \cap D$, ohne $S$' : o.p1d == 'DVDs oder Bücher, aber keine Spiele.' ? 'in der Vereinigung $D \cup B$, ohne $S$' : o.p1d == 'Spiele, aber keine DVDs und keine Bücher.' ? 'in $S$, aber weder in $D$ noch in $B$' : o.p1d == 'alle drei Arten von Medien.' ? 'im Durchschnitt aller drei Mengen' : o.p1d == 'sowohl Bücher als auch Spiele, aber keine DVDs.' ? 'im Durchschnitt $B \cap S$, ohne $D$' : '…']]: $[[o.p1d == 'nur Bücher.' ? 'B \setminus (D \cup S)' : o.p1d == 'Bücher und DVDs, aber keine Spiele.' ? '(B \cap D) \setminus S' : o.p1d == 'DVDs oder Bücher, aber keine Spiele.' ? '(D \cup B) \setminus S' : o.p1d == 'Spiele, aber keine DVDs und keine Bücher.' ? 'S \setminus (D \cup B)' : o.p1d == 'alle drei Arten von Medien.' ? 'B \cap D \cap S' : o.p1d == 'sowohl Bücher als auch Spiele, aber keine DVDs.' ? '(B \cap S) \setminus D' : '…']]$
+
+      **2. [[o.p2n]]** entlehnt [[o.p2d]] ⇒ [[o.p2d == 'nur Bücher.' ? 'in $B$, aber weder in $D$ noch in $S$' : o.p2d == 'Bücher und DVDs, aber keine Spiele.' ? 'im Durchschnitt $B \cap D$, ohne $S$' : o.p2d == 'DVDs oder Bücher, aber keine Spiele.' ? 'in der Vereinigung $D \cup B$, ohne $S$' : o.p2d == 'Spiele, aber keine DVDs und keine Bücher.' ? 'in $S$, aber weder in $D$ noch in $B$' : o.p2d == 'alle drei Arten von Medien.' ? 'im Durchschnitt aller drei Mengen' : o.p2d == 'sowohl Bücher als auch Spiele, aber keine DVDs.' ? 'im Durchschnitt $B \cap S$, ohne $D$' : '…']]: $[[o.p2d == 'nur Bücher.' ? 'B \setminus (D \cup S)' : o.p2d == 'Bücher und DVDs, aber keine Spiele.' ? '(B \cap D) \setminus S' : o.p2d == 'DVDs oder Bücher, aber keine Spiele.' ? '(D \cup B) \setminus S' : o.p2d == 'Spiele, aber keine DVDs und keine Bücher.' ? 'S \setminus (D \cup B)' : o.p2d == 'alle drei Arten von Medien.' ? 'B \cap D \cap S' : o.p2d == 'sowohl Bücher als auch Spiele, aber keine DVDs.' ? '(B \cap S) \setminus D' : '…']]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - „oder“ als Durchschnitt statt als Vereinigung übersetzen.
+      - Bei „aber keine …“ die Differenzmenge vergessen.
+  c1:
+    hints:
+      - |-
+        Übertragen Sie die Daten mit $t = 0$ für [[o.y0]] in die Tabelle.
+      - |-
+        Exponentielle Regression: Modell $f(t) = a \cdot b^t$.
+      - |-
+        $r > 0$ bedeutet: steigender linearer Zusammenhang.
+    solution: |-
+      **1. Daten:** [[o.tab]] ⇒ Punkte $(0 \mid \dots), (1 \mid \dots), \dots, (4 \mid \dots)$
+
+      **2. Exponentielle Regression:** mit Technologie $f(t) = a \cdot b^t$ ermitteln.
+
+      **3. Korrelation:** Bei $r > 0$ hat die Regressionsgerade eine positive Steigung – die Einnahmen steigen im Mittel pro Jahr.
+
+      **Mit GeoGebra:** `L = {(0, …), (1, …), …}`, dann `TrendExp2(L)` – liefert direkt $a \cdot b^t$ (`TrendExp` liefert $a \cdot e^{kt}$).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Lineare statt exponentielle Regression rechnen.
+      - Jahreszahlen statt $t$-Werten verwenden.

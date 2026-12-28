@@ -1,0 +1,68 @@
+id: am-bhs-b-spirometrie-ausatmen-parabel-verschieben-einheit-druckabfall
+subtasks:
+  b1:
+    hints:
+      - |-
+        Bestimmen Sie Scheitel und Nullstellen von $Q_{\text{ein}}$: Scheitel $([[o.m]] \mid [[o.H]])$, Nullstellen bei $0$ und $[[o.T]]$.
+      - |-
+        Spiegeln an der $t$-Achse ändert das Vorzeichen: $-Q_{\text{ein}}$ hat den Scheitel $([[o.m]] \mid -[[o.H]])$.
+      - |-
+        Damit die Nullstelle $t = [[o.T]]$ gemeinsam bleibt, muss um $[[o.T]]$ nach rechts verschoben werden.
+    solution: |-
+      **1. Spiegeln:** $-Q_{\text{ein}}(t) = [[o.k]] \cdot \left(t - [[o.m]]\right)^2 - [[o.H]]$ (Nullstellen weiterhin bei $0$ und $[[o.T]]$)
+
+      **2. Verschieben:** Die linke Nullstelle $0$ soll nach $[[o.T]]$ wandern ⇒ Verschiebung um $[[o.T]]$ nach rechts, also $t \to t - [[o.T]]$.
+
+      **3. Neuer Scheitel:** $t_S = [[num(val(o.T)/2, 2)]] + [[o.T]] = [[num(1.5*val(o.T), 2)]]$
+
+      **4. Ergebnis:** $Q_{\text{aus}}(t) = [[o.k]] \cdot \left(t - [[num(1.5*val(o.T), 2)]]\right)^2 - [[o.H]]$; Kontrolle: $Q_{\text{aus}}([[o.T]]) = [[o.k]] \cdot [[num(val(o.T)/2, 2)]]^2 - [[o.H]] \approx 0 = Q_{\text{ein}}([[o.T]])$
+
+      **Mit GeoGebra:** `Qe(t) = -[[dot(val(o.H))]] / ([[dot(val(o.T))]] / 2)^2 (t - [[dot(val(o.T))]] / 2)^2 + [[dot(val(o.H))]]` zeichnen, dann `Qa(t) = -Qe(t - [[dot(val(o.T))]])` – beide Graphen treffen sich bei $t = [[o.T]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur spiegeln oder nur verschieben – die Parabel muss nach unten offen **und** nach rechts verschoben sein.
+      - Nach links verschieben ($t + [[o.T]]$) oder den Scheitel bei $[[num(val(o.T)/2, 2)]]$ belassen.
+  c1:
+    hints:
+      - |-
+        Formen Sie die Formel nach $k$ um: $k = \frac{r^4 \cdot \Delta p}{Q \cdot \ell}$.
+      - |-
+        Setzen Sie die Einheiten ein: $r$, $\ell$ in dm, $\Delta p$ in Pa, $Q$ in L/s $=$ dm³/s.
+      - |-
+        Kürzen Sie die dm-Potenzen.
+    solution: |-
+      **1. Umformen:** $k = \frac{r^4 \cdot \Delta p}{Q \cdot \ell}$
+
+      **2. Einheiten einsetzen:** $\frac{\mathrm{dm}^4 \cdot \mathrm{Pa}}{\frac{\mathrm{dm}^3}{\mathrm{s}} \cdot \mathrm{dm}} = \frac{\mathrm{dm}^4 \cdot \mathrm{Pa} \cdot \mathrm{s}}{\mathrm{dm}^4}$
+
+      **3. Kürzen:** $= \mathrm{Pa} \cdot \mathrm{s}$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Liter nicht in dm³ umrechnen, sodass sich die Längeneinheiten nicht kürzen.
+      - Beim Doppelbruch die Sekunde in den Nenner statt in den Zähler schreiben.
+  c2:
+    hints:
+      - |-
+        Formen Sie nach $\Delta p$ um: $\Delta p = \frac{Q \cdot k \cdot \ell}{r^4}$.
+      - |-
+        Neuer Radius: $r_{\text{neu}} = [[num(1 - o.p/100, 2)]] \cdot r$.
+      - |-
+        $\Delta p$ ändert sich um den Faktor $\frac{1}{[[num(1 - o.p/100, 2)]]^4}$.
+    solution: |-
+      **1. Umformen:** $\Delta p = \frac{Q \cdot k \cdot \ell}{r^4}$ ⇒ $\Delta p \sim \frac{1}{r^4}$
+
+      **2. Neuer Radius:** $r_{\text{neu}} = (1 - [[num(o.p/100, 2)]]) \cdot r = [[num(1 - o.p/100, 2)]] \cdot r$
+
+      **3. Faktor:** $\frac{\Delta p_{\text{neu}}}{\Delta p} = \frac{1}{[[num(1 - o.p/100, 2)]]^4} \approx \frac{1}{[[num((1 - o.p/100)^4, 4)]]} \approx [[num(1/(1 - o.p/100)^4, 4)]]$
+
+      **4. Prozent:** $\Delta p$ wird um rund $[[num(100*(1/(1 - o.p/100)^4 - 1), 1)]] \%$ größer.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Mit $(1 + [[num(o.p/100, 2)]])^4$ statt $\frac{1}{(1 - [[num(o.p/100, 2)]])^4}$ rechnen.
+      - Die vierte Potenz vergessen und $[[o.p]] \cdot 4 = [[4*o.p]] \%$ annehmen.

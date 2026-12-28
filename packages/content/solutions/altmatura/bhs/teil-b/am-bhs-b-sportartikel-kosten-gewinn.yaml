@@ -1,0 +1,110 @@
+id: am-bhs-b-sportartikel-kosten-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x) = [[o.p]] x - ([[o.kv]] x + [[o.F]])$.
+      - |-
+        $G$ ist linear mit positiver Steigung $[[o.p - o.kv]]$ ⇒ streng monoton steigend.
+      - |-
+        Das Maximum liegt am rechten Rand des Definitionsbereichs, also bei der Kapazitätsgrenze.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = [[o.p]] x - [[o.kv]] x - [[o.F]] = [[o.p - o.kv]] x - [[o.F]]$
+
+      **2. Monotonie:** Steigung $[[o.p - o.kv]] > 0$ ⇒ $G$ steigt auf $\lbrack 0; [[o.cap]] \rbrack$ streng monoton.
+
+      **3. Randmaximum:** $G([[o.cap]]) = [[o.p - o.kv]] \cdot [[o.cap]] - [[o.F]] = [[(o.p - o.kv)*o.cap - o.F]]$ GE
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $G'(x) = 0$ ansetzen – eine lineare Funktion hat kein lokales Extremum.
+      - Den Erlös $E([[o.cap]])$ oder den Deckungsbeitrag ohne Fixkosten angeben.
+  b1:
+    hints:
+      - |-
+        Fixkosten bedeuten $K(0) = d$.
+      - |-
+        Die Kostenkehre ist die Wendestelle von $K$ ⇒ Bedingung mit $K''$.
+      - |-
+        Die beiden Punkte liefern je eine Gleichung $K(x) = y$.
+    solution: |-
+      **1. Fixkosten:** $K(0) = [[o.d]]$
+
+      **2. Kostenkehre:** Wendestelle ⇒ $K''([[o.w]]) = 0$
+
+      **3. Punkte:** $K([[o.w]]) = [[o.Kw]]$ und $K([[o.x2]]) = [[o.K2]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $K'([[o.w]]) = 0$ ansetzen – das wäre eine waagrechte Tangente, keine Wendestelle.
+      - $K([[o.d]]) = 0$ statt $K(0) = [[o.d]]$ schreiben.
+  b2:
+    hints:
+      - |-
+        $K''(x) = 6 a x + 2 b$; aus $K''([[o.w]]) = 0$ folgt $b = -3 \cdot [[o.w]] \cdot a$.
+      - |-
+        Setzen Sie $d = [[o.d]]$ und die beiden Punkte ein ⇒ 2 Gleichungen für $a$ und $c$.
+      - |-
+        Lösen Sie das System mit Technologie.
+    solution: |-
+      **1. Gleichungssystem:**
+      - $d = [[o.d]]$
+      - $6 \cdot [[o.w]] \cdot a + 2 b = 0$
+      - $[[o.w^3]] a + [[o.w^2]] b + [[o.w]] c + [[o.d]] = [[o.Kw]]$
+      - $[[o.x2^3]] a + [[o.x2^2]] b + [[o.x2]] c + [[o.d]] = [[o.K2]]$
+
+      **2. Lösung:** $a = [[o.a]]$, $b = [[o.b]]$, $c = [[o.c]]$
+
+      **3. Kontrolle:** $6 \cdot [[o.w]] \cdot [[o.a]] + 2 \cdot ([[o.b]]) = [[num(6*o.w*val(o.a) + 2*val(o.b), 2)]]$ ✓
+
+      **Mit GeoGebra:** Im CAS `Löse({6*[[o.w]] a + 2 b = 0, [[o.w^3]] a + [[o.w^2]] b + [[o.w]] c + [[o.d]] = [[dot(val(o.Kw))]], [[o.x2^3]] a + [[o.x2^2]] b + [[o.x2]] c + [[o.d]] = [[dot(val(o.K2))]]}, {a, b, c})`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Ein Vorzeichen bei $b$ übersehen (ertragsgesetzliche Kosten: $b < 0$).
+      - Die Fixkosten $d$ in den Punktgleichungen vergessen.
+  c1:
+    hints:
+      - |-
+        Die Kostenfunktion ist eine Stammfunktion der Grenzkosten.
+      - |-
+        $\int ([[o.ga]] x^2 - [[o.gb]] x + [[o.gc]])\,dx = \frac{[[o.ga]]}{3} x^3 - \frac{[[o.gb]]}{2} x^2 + [[o.gc]] x + C$.
+      - |-
+        Die Integrationskonstante $C$ sind die Fixkosten.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[o.ka]] x^3 - [[o.kb]] x^2 + [[o.gc]] x + C$
+
+      **2. Fixkosten:** $K(0) = C = [[o.F3]]$
+
+      **3. Kostenfunktion:** $K(x) = [[o.ka]] x^3 - [[o.kb]] x^2 + [[o.gc]] x + [[o.F3]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Ableiten statt integrieren.
+      - Beim Integrieren nicht durch den neuen Exponenten dividieren.
+  c2:
+    hints:
+      - |-
+        Das Betriebsoptimum ist die Stelle minimaler Stückkosten $\overline{K}(x) = \frac{K(x)}{x}$.
+      - |-
+        $\overline{K}(x) = [[o.ka]] x^2 - [[o.kb]] x + [[o.gc]] + \frac{[[o.F3]]}{x}$.
+      - |-
+        $\overline{K}'(x) = [[num(2*val(o.ka), 2)]] x - [[o.kb]] - \frac{[[o.F3]]}{x^2} = 0$ mit Technologie lösen.
+    solution: |-
+      **1. Stückkosten:** $\overline{K}(x) = [[o.ka]] x^2 - [[o.kb]] x + [[o.gc]] + \frac{[[o.F3]]}{x}$
+
+      **2. Ableitung:** $\overline{K}'(x) = [[num(2*val(o.ka), 2)]] x - [[o.kb]] - \frac{[[o.F3]]}{x^2}$
+
+      **3. Nullsetzen:** $[[num(2*val(o.ka), 2)]] x^3 - [[o.kb]] x^2 - [[o.F3]] = 0$ ⇒ $x \approx [[o.xo]]$ ME (einzige positive Lösung, Minimum)
+
+      **Mit GeoGebra:** `Kq(x) = ([[dot(val(o.ka))]] x^3 - [[dot(val(o.kb))]] x^2 + [[o.gc]] x + [[o.F3]]) / x`, dann `Extremum(Kq, 1, 100)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das Minimum der Grenzkosten $K'$ (Kostenkehre bei $x = [[num(val(o.gb)/(2*val(o.ga)), 1)]]$) verwenden.
+      - Die Fixkosten beim Dividieren durch $x$ vergessen.
