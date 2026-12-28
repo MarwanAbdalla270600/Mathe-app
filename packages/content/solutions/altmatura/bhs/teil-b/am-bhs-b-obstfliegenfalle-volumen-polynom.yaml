@@ -1,0 +1,44 @@
+id: am-bhs-b-obstfliegenfalle-volumen-polynom
+subtasks:
+  a1:
+    hints:
+      - |-
+        Das Volumen bis zur Höhe $h$ ist $\pi \int_0^h f(x)^2\,dx$.
+      - |-
+        Gleichung: $\pi \int_0^h f(x)^2\,dx = [[o.Vf]]$.
+      - |-
+        Diese Gleichung ist nur numerisch lösbar: GeoGebra verwenden.
+    solution: |-
+      **1. Ansatz:** $V(h) = \pi \int_0^h \left(1 + [[o.A]] (x + 0{,}5) e^{-\frac{2x + 1}{4}}\right)^2 dx$
+
+      **2. Gleichung:** $V(h) = [[o.Vf]]$
+
+      **3. Lösen (numerisch):** $h \approx [[o.h]]$ cm
+
+      **Mit GeoGebra:** `f(x) = 1 + [[dot(val(o.A))]] (x + 0.5) exp(-(2x + 1) / 4)`, dann `NLöse(pi * Integral(f^2, 0, h) = [[o.Vf]], h = 3)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $f(x)$ statt $f(x)^2$ integrieren.
+      - Den Faktor $\pi$ vergessen.
+  b1:
+    hints:
+      - |-
+        Ein Polynom 5. Grades $p(x) = a x^5 + b x^4 + c x^3 + d x^2 + e x + f$ hat 6 Koeffizienten.
+      - |-
+        Jeder Extrempunkt liefert zwei Bedingungen: Funktionswert und $p' = 0$.
+      - |-
+        Zwei Extrempunkte ⇒ 4 Gleichungen.
+    solution: |-
+      **1. Unbekannte:** 6 Koeffizienten $a, b, c, d, e, f$
+
+      **2. Gleichungen:** $p([[o.x1]]) = [[o.y1]]$, $p'([[o.x1]]) = 0$, $p([[o.x2]]) = [[o.y2]]$, $p'([[o.x2]]) = 0$ — also 4
+
+      **3. Folgerung:** 4 Gleichungen für 6 Unbekannte ⇒ unendlich viele Lösungen, $p$ ist nicht eindeutig.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur 5 Koeffizienten zählen (das Absolutglied vergessen).
+      - Die Bedingung $p' = 0$ übersehen.

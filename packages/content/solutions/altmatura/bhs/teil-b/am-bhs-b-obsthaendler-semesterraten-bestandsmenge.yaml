@@ -1,0 +1,88 @@
+id: am-bhs-b-obsthaendler-semesterraten-bestandsmenge
+subtasks:
+  a1:
+    hints:
+      - |-
+        In Semestern rechnen: $q = 1 + \frac{[[o.isem]]}{100} = [[num((1 + val(o.isem) / 100), 3)]]$.
+      - |-
+        Zahlungen nach 2 Semestern (Jahr 1), 6 Semestern (Jahr 3) und 6 Raten ab Semester 8.
+      - |-
+        Alle Zahlungen auf den Zeitpunkt $0$ abzinsen und dem Kredit gleichsetzen.
+    solution: |-
+      **1. Äquivalenzgleichung (Zeitpunkt 0):** $[[o.S]] = [[o.P1]] q^{-2} + [[o.P3]] q^{-6} + R \cdot \frac{1 - q^{-6}}{q - 1} \cdot q^{-7}$
+
+      **2. Barwerte:** $[[o.P1]] \cdot [[num((1 + val(o.isem) / 100), 3)]]^{-2} + [[o.P3]] \cdot [[num((1 + val(o.isem) / 100), 3)]]^{-6} \approx [[num(val(o.P1t) * (1 + val(o.isem) / 100) ^ (-2) + val(o.P3t) * (1 + val(o.isem) / 100) ^ (-6), 2)]]$
+
+      **3. Rate:** $R = \frac{[[o.S]] - [[num(val(o.P1t) * (1 + val(o.isem) / 100) ^ (-2) + val(o.P3t) * (1 + val(o.isem) / 100) ^ (-6), 2)]]}{\frac{1 - q^{-6}}{q - 1} \cdot q^{-7}} \approx [[num((val(o.St) - val(o.P1t) * (1 + val(o.isem) / 100) ^ (-2) - val(o.P3t) * (1 + val(o.isem) / 100) ^ (-6)) / ((1 - (1 + val(o.isem) / 100) ^ (-6)) / ((1 + val(o.isem) / 100) - 1) * (1 + val(o.isem) / 100) ^ (-7)), 2)]]$ €
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.St))]] = [[dot(val(o.P1t))]] / q^2 + [[dot(val(o.P3t))]] / q^6 + R (1 - q^(-6)) / (q - 1) / q^7, R)` mit `q = [[dot((1 + val(o.isem) / 100))]]`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die erste Rate am Ende des 4. Jahres ist Semester 8: der Rentenbarwert steht bei Semester 7, also $q^{-7}$ (nicht $q^{-8}$).
+      - In Jahren statt in Semestern rechnen.
+  b1:
+    hints:
+      - |-
+        Endwert der nachschüssigen Monatsrente: $[[o.M]] \cdot \frac{q_{12}^{24} - 1}{q_{12} - 1} = [[o.S]]$.
+      - |-
+        Diese Gleichung lässt sich nur numerisch nach $q_{12}$ lösen.
+      - |-
+        Effektiver Jahreszinssatz: $i = q_{12}^{12} - 1$.
+    solution: |-
+      **1. Gleichung:** $[[o.M]] \cdot \frac{q_{12}^{24} - 1}{q_{12} - 1} = [[o.S]]$
+
+      **2. Numerisch lösen:** $q_{12}$ bestimmen, dann $i = q_{12}^{12} - 1 \approx [[o.ie]] \%$
+
+      **3. Vorschüssig:** Jede Rate wird einen Monat länger verzinst, daher genügt ein niedrigerer Zinssatz.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.Mt))]] (q^24 - 1) / (q - 1) = [[dot(val(o.St))]], q = 1.002)`, dann `q^12 - 1`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Monatszinssatz mit 12 multiplizieren statt $q_{12}^{12} - 1$ zu rechnen.
+      - Annehmen, dass vorschüssig ein höherer Zinssatz nötig ist.
+  c1:
+    hints:
+      - |-
+        $\frac{p - c}{p} = \frac{[[o.p]] - [[o.c]]}{[[o.p]]} = [[o.pr]]$.
+      - |-
+        Gesucht ist das $[[o.pr]]$-Quantil der Normalverteilung.
+      - |-
+        $\Phi(z) = [[o.pr]]$ ⇒ $z \approx [[num((o.pr == '0{,}6' ? 0.25335 : o.pr == '0{,}625' ? 0.31864 : 0.67449), 4)]]$; $q = \mu + z \sigma$.
+    solution: |-
+      **1. Wahrscheinlichkeit:** $P(X \leq q) = \frac{[[o.p]] - [[o.c]]}{[[o.p]]} = [[o.pr]]$
+
+      **2. Quantil:** $z \approx [[num((o.pr == '0{,}6' ? 0.25335 : o.pr == '0{,}625' ? 0.31864 : 0.67449), 4)]]$
+
+      **3. Bestandsmenge:** $q = [[o.mu]] + [[num((o.pr == '0{,}6' ? 0.25335 : o.pr == '0{,}625' ? 0.31864 : 0.67449), 4)]] \cdot [[o.sg]] \approx [[num(val(o.mu) + (o.pr == '0{,}6' ? 0.25335 : o.pr == '0{,}625' ? 0.31864 : 0.67449) * val(o.sg), 2)]]$ ME
+
+      **Mit GeoGebra:** `InversNormal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.pr))]])`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\frac{c}{p}$ statt $\frac{p - c}{p}$ verwenden.
+      - $z$ und $\sigma$ addieren statt multiplizieren.
+  c2:
+    hints:
+      - |-
+        $\frac{p - c}{p} = 1 - \frac{c}{p}$.
+      - |-
+        Der Wert hängt nur vom Verhältnis $\frac{c}{p}$ ab.
+      - |-
+        Was passiert mit $\frac{c}{p}$, wenn beide mit demselben Faktor multipliziert werden?
+    solution: |-
+      **1. Umformen:** $\frac{p - c}{p} = 1 - \frac{c}{p}$
+
+      **2. Verdoppeln:** $\frac{2p - 2c}{2p} = \frac{2(p - c)}{2p} = \frac{p - c}{p}$ (Kürzen)
+
+      **3. Folgerung:** Werden $p$ und $c$ mit demselben Faktor multipliziert, bleibt der Wert gleich.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass sich der Bruch verdoppelt.
+      - Nur Zähler oder nur Nenner verändern.

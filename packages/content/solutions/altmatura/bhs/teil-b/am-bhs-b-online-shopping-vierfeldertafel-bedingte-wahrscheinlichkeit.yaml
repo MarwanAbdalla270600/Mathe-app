@@ -1,0 +1,48 @@
+id: am-bhs-b-online-shopping-vierfeldertafel-bedingte-wahrscheinlichkeit
+subtasks:
+  c1:
+    hints:
+      - |-
+        Vierfeldertafel mit Zeilen männlich/weiblich und Spalten Online-Shopper/kein Online-Shopper.
+      - |-
+        Männlich, kein Online-Shopper: $[[o.m]] - [[o.mo]] = [[val(o.m) - val(o.mo)]]$ %.
+      - |-
+        Kein Online-Shopper insgesamt: $100 - [[o.o]] = [[100 - val(o.o)]]$ %.
+    solution: |-
+      **1. Nicht-Shopper gesamt:** $100 - [[o.o]] = [[100 - val(o.o)]]$ %
+
+      **2. Davon männlich:** $[[o.m]] - [[o.mo]] = [[val(o.m) - val(o.mo)]]$ %
+
+      **3. Weiblich, kein Shopper:** $[[100 - val(o.o)]] - [[val(o.m) - val(o.mo)]] = [[100 - val(o.o) - val(o.m) + val(o.mo)]]$ %
+
+      | | Shopper | kein Shopper | Summe |
+      |---|---|---|---|
+      | männlich | [[o.mo]] | [[val(o.m) - val(o.mo)]] | [[o.m]] |
+      | weiblich | [[val(o.o) - val(o.mo)]] | [[100 - val(o.o) - val(o.m) + val(o.mo)]] | [[100 - val(o.m)]] |
+      | Summe | [[o.o]] | [[100 - val(o.o)]] | 100 |
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $100 - [[o.o]] - [[o.m]]$ rechnen und den Durchschnitt doppelt abziehen.
+      - Die weiblichen Online-Shopper statt der Nicht-Shopperinnen angeben.
+  c2:
+    hints:
+      - |-
+        Die Bedingung „männlich“ schränkt die Grundmenge auf [[o.m]] % ein.
+      - |-
+        $P(O \mid M) = \frac{P(O \cap M)}{P(M)}$.
+      - |-
+        $\frac{[[o.mo]]}{[[o.m]]}$.
+    solution: |-
+      **1. Formel:** $P(O \mid M) = \frac{P(O \cap M)}{P(M)}$
+
+      **2. Einsetzen:** $\frac{[[num(val(o.mo) / 100, 2)]]}{[[num(val(o.m) / 100, 2)]]} \approx [[num(val(o.mo) / val(o.m), 4)]]$
+
+      **3. Prozent:** $\approx [[num(100 * val(o.mo) / val(o.m), 2)]] \%$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Durch den Anteil der Online-Shopper ($[[o.o]]$ %) dividieren — das wäre $P(M \mid O)$.
+      - Einfach $[[o.mo]]$ % angeben.

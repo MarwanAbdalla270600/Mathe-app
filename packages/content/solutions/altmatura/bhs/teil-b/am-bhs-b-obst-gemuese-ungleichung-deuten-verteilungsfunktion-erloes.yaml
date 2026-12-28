@@ -1,0 +1,40 @@
+id: am-bhs-b-obst-gemuese-ungleichung-deuten-verteilungsfunktion-erloes
+subtasks:
+  a2:
+    hints:
+      - |-
+        $x$ … Anzahl kleiner Gläser, $y$ … Anzahl großer Gläser.
+      - |-
+        Ein Faktor vor einer Variablen bedeutet „…-mal so viele“, nicht „… mehr“.
+      - |-
+        $\geq$ heißt „mindestens“, $\leq$ heißt „höchstens“.
+    solution: |-
+      **1. Variablen:** $x$ = kleine Gläser, $y$ = große Gläser
+
+      **2. Lesen:** $[[o.ineq]]$ — links steht die Anzahl, die mit dem Vielfachen der anderen Anzahl verglichen wird.
+
+      **3. In Worte:** Die links stehende Glasgröße ist [[o.ineq == 'y \geq 2 \cdot x' || o.ineq == 'y \geq 4 \cdot x' ? 'mindestens' : 'höchstens']] so oft vorhanden wie das angegebene Vielfache der anderen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - „…-mal so viele“ mit „… mehr“ verwechseln.
+      - Kleine und große Gläser vertauschen.
+  c1:
+    hints:
+      - |-
+        Die Verteilungsfunktion gibt $F(x) = P(X \leq x)$ an.
+      - |-
+        $F([[o.e]]) = [[o.F]]$ bedeutet $P(X \leq [[o.e]]) = [[o.F]]$.
+      - |-
+        Gegenereignis: $P(X \geq [[o.e]]) = 1 - [[o.F]]$ (bei stetigen Verteilungen ist $P(X = [[o.e]]) = 0$).
+    solution: |-
+      **1. Bedeutung:** $P(X \leq [[o.e]]) = [[o.F]]$: Mit [[num(100 * val(o.F), 0)]] % ist der Erlös höchstens [[o.e]] Euro.
+
+      **2. Gegenereignis:** $P(X \geq [[o.e]]) = 1 - [[o.F]] = [[num(1 - val(o.F), 2)]]$, also [[num(100 - 100 * val(o.F), 0)]] % für mindestens [[o.e]] Euro.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $F$ als Wahrscheinlichkeit für „mindestens“ lesen.
+      - $F([[o.e]])$ als Dichtewert deuten.

@@ -1,0 +1,108 @@
+id: am-bhs-b-parfum-grenzkosten-gewinnbereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Progressiver Kostenverlauf: die Kostenkurve ist linksgekrümmt, $K''(x) > 0$.
+      - |-
+        $K''(x)$ ist die Ableitung der Grenzkostenfunktion $K'(x)$.
+      - |-
+        $K''(x) = [[o.p2]] x - [[o.q]]$.
+    solution: |-
+      **1. Ableiten:** $K''(x) = [[o.p2]] x - [[o.q]]$
+
+      **2. Ungleichung:** $[[o.p2]] x - [[o.q]] > 0$ ⇒ $x > \frac{[[o.q]]}{[[o.p2]]} = [[o.xk]]$
+
+      **3. Deutung:** Ab der Kostenkehre bei $[[o.xk]]$ ME steigen die Kosten progressiv.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $K'(x) > 0$ statt $K''(x) > 0$ verwenden.
+      - Das Ungleichheitszeichen umdrehen (degressiv statt progressiv).
+  a2:
+    hints:
+      - |-
+        $K'$ ist eine nach oben offene Parabel; sie ist überall positiv, wenn sie keine Nullstelle hat.
+      - |-
+        Keine Nullstelle ⇔ Diskriminante $< 0$.
+      - |-
+        $D = [[o.q]]^2 - 4 \cdot [[o.p]] \cdot c$.
+    solution: |-
+      **1. Bedingung:** $K'(x) = [[o.p]] x^2 - [[o.q]] x + c$ hat keine Nullstelle
+
+      **2. Diskriminante:** $[[o.q]]^2 - 4 \cdot [[o.p]] \cdot c < 0$ ⇒ $[[num(val(o.q) ^ 2, 2)]] < [[num(4 * val(o.p), 2)]] c$
+
+      **3. Lösen:** $c > \frac{[[num(val(o.q) ^ 2, 2)]]}{[[num(4 * val(o.p), 2)]]} = [[o.cmin]]$
+
+      **Alternative:** Minimum von $K'$ bei $x = [[o.xk]]$ muss positiv sein: $K'([[o.xk]]) > 0$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Diskriminante $> 0$ fordern.
+      - Den Faktor $4$ vergessen.
+  a3:
+    hints:
+      - |-
+        $K(x)$ ist eine Stammfunktion von $K'(x)$.
+      - |-
+        $\int x^2\,dx = \frac{x^3}{3}$, $\int x\,dx = \frac{x^2}{2}$.
+      - |-
+        Die Integrationskonstante sind die Fixkosten: $K(0) = [[o.F]]$.
+    solution: |-
+      **1. Integrieren:** $K(x) = \frac{[[o.p]]}{3} x^3 - \frac{[[o.q]]}{2} x^2 + [[o.c]] x + C$
+
+      **2. Koeffizienten:** $\frac{[[o.p]]}{3} = [[o.k3]]$, $\frac{[[o.q]]}{2} = [[o.k2]]$
+
+      **3. Fixkosten:** $C = K(0) = [[o.F]]$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Die Koeffizienten nicht durch 3 bzw. 2 dividieren.
+      - Die Fixkosten vergessen.
+  b1:
+    hints:
+      - |-
+        Erlös: $E(x) = [[o.P]] x$.
+      - |-
+        Gewinnbereich: $G(x) = E(x) - K(x) \geq 0$.
+      - |-
+        Die Gewinngrenzen sind die Nullstellen von $G$ (kubisch: mit Technologie).
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = [[o.P]] x - ([[o.k3]] x^3 - [[o.k2]] x^2 + [[o.c]] x + [[o.F]])$
+
+      **2. Nullstellen:** $G(x) = 0$ ⇒ $x \approx [[o.x1]]$ und $x \approx [[o.x2]]$ (die negative Lösung entfällt)
+
+      **3. Bereich:** Gewinn zwischen den Nullstellen.
+
+      **Mit GeoGebra:** `G(x) = [[o.P]] x - ([[dot(val(o.k3))]] x^3 - [[dot(val(o.k2))]] x^2 + [[dot(val(o.c))]] x + [[o.F]])`, dann `Nullstelle(G)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $K(x) = 0$ statt $E(x) = K(x)$ lösen.
+      - Die negative Nullstelle in den Bereich aufnehmen.
+  c1:
+    hints:
+      - |-
+        Durchschnittlicher Gewinn: $\bar{G}(x) = \frac{G(x)}{x}$.
+      - |-
+        Maximaler Gewinn: $G'(x) = -[[num(3 * val(o.g3), 2)]] x^2 + [[num(2 * val(o.g2), 2)]] x - [[o.g1]] = 0$.
+      - |-
+        Die größere Lösung ist das Maximum.
+    solution: |-
+      **1. Durchschnittsgewinn:** $\frac{G([[o.xa]])}{[[o.xa]]} = \frac{[[num((-val(o.g3) * val(o.xa) ^ 3 + val(o.g2) * val(o.xa) ^ 2 - val(o.g1) * val(o.xa) - val(o.g0)), 2)]]}{[[o.xa]]} \approx [[num((-val(o.g3) * val(o.xa) ^ 3 + val(o.g2) * val(o.xa) ^ 2 - val(o.g1) * val(o.xa) - val(o.g0)) / val(o.xa), 2)]]$ GE/ME
+
+      **2. Extremstelle:** $G'(x) = 0$ ⇒ $x \approx [[num(((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 - 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))), 2)]]$ ME
+
+      **3. Maximum:** $G([[num(((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 - 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))), 2)]]) \approx [[num((-val(o.g3) * ((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 - 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))) ^ 3 + val(o.g2) * ((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 - 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))) ^ 2 - val(o.g1) * ((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 - 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))) - val(o.g0)), 1)]]$ GE
+
+      **Mit GeoGebra:** `G(x) = -[[dot(val(o.g3))]] x^3 + [[dot(val(o.g2))]] x^2 - [[dot(val(o.g1))]] x - [[o.g0]]`, dann `Extremum(G, 0, 100)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die kleinere Lösung von $G' = 0$ (Minimum) nehmen.
+      - $G'(x)$ statt $\frac{G(x)}{x}$ als Durchschnittsgewinn berechnen.
