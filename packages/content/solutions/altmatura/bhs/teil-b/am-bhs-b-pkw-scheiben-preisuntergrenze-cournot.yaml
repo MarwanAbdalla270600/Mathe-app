@@ -1,0 +1,64 @@
+id: am-bhs-b-pkw-scheiben-preisuntergrenze-cournot
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die langfristige Preisuntergrenze ist das Minimum der Stückkosten (Betriebsoptimum).
+      - |-
+        $\overline{K}(x) = [[o.k3]] x^2 - [[o.k2]] x + [[o.k1]] + \frac{[[o.F]]}{x}$.
+      - |-
+        $\overline{K}'(x) = 0$ führt auf eine Gleichung 3. Grades: Technologie verwenden.
+    solution: |-
+      **1. Stückkosten:** $\overline{K}(x) = [[o.k3]] x^2 - [[o.k2]] x + [[o.k1]] + \frac{[[o.F]]}{x}$
+
+      **2. Ableitung null:** $\overline{K}'(x) = [[num(2 * val(o.k3), 3)]] x - [[o.k2]] - \frac{[[o.F]]}{x^2} = 0$ ⇒ $x_{opt} \approx [[o.xo]]$ ME
+
+      **3. Minimum:** $\overline{K}([[o.xo]]) \approx [[num(val(o.k3) * val(o.xo) ^ 2 - val(o.k2) * val(o.xo) + val(o.k1) + val(o.F) / val(o.xo), 2)]]$ GE/ME
+
+      **Mit GeoGebra:** `KS(x) = ([[dot(val(o.k3))]] x^3 - [[dot(val(o.k2))]] x^2 + [[o.k1]] x + [[o.F]]) / x`, dann `Extremum(KS, 1, 200)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Minimum der variablen Stückkosten berechnen (das ist die kurzfristige Preisuntergrenze).
+      - Die Stelle $x_{opt}$ statt des Funktionswerts angeben.
+  b2:
+    hints:
+      - |-
+        Höchstpreis: Preis bei Nachfrage $0$, also $p_N(0)$.
+      - |-
+        Gewinn: $G(x) = x \cdot p_N(x) - K_v(x) - [[o.F]]$.
+      - |-
+        Cournot: $G'(x) = 0$, dann den Preis $p_N(x_C)$ berechnen.
+    solution: |-
+      **1. Höchstpreis:** $p_N(0) = [[o.b]]$ GE/ME
+
+      **2. Grenzgewinn:** $G'(x) = -[[num(3 * val(o.k3), 3)]] x^2 + [[num((2 * val(o.k2) - 2 * val(o.a)), 2)]] x + [[val(o.b) - val(o.k1)]] = 0$ ⇒ $x_C \approx [[num((((2 * val(o.k2) - 2 * val(o.a)) + sqrt((2 * val(o.k2) - 2 * val(o.a)) ^ 2 + 12 * val(o.k3) * (val(o.b) - val(o.k1)))) / (6 * val(o.k3))), 2)]]$ ME
+
+      **3. Cournot-Preis:** $p_C = -[[o.a]] \cdot [[num((((2 * val(o.k2) - 2 * val(o.a)) + sqrt((2 * val(o.k2) - 2 * val(o.a)) ^ 2 + 12 * val(o.k3) * (val(o.b) - val(o.k1)))) / (6 * val(o.k3))), 2)]] + [[o.b]] \approx [[num(val(o.b) - val(o.a) * (((2 * val(o.k2) - 2 * val(o.a)) + sqrt((2 * val(o.k2) - 2 * val(o.a)) ^ 2 + 12 * val(o.k3) * (val(o.b) - val(o.k1)))) / (6 * val(o.k3))), 2)]]$ GE/ME
+
+      **Mit GeoGebra:** `G(x) = x (-[[dot(val(o.a))]] x + [[o.b]]) - ([[dot(val(o.k3))]] x^3 - [[dot(val(o.k2))]] x^2 + [[o.k1]] x + [[o.F]])`, `Extremum(G, 0, 200)`, dann den Preis einsetzen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Als Cournot-Preis die Menge $x_C$ angeben.
+      - Die Sättigungsmenge $\frac{[[o.b]]}{[[o.a]]}$ als Höchstpreis angeben.
+  b3:
+    hints:
+      - |-
+        $\overline{K}$, $K'$ und $\overline{K}_v$ sind Größen pro Mengeneinheit.
+      - |-
+        Die Fixkosten sind ein Gesamtbetrag in GE.
+      - |-
+        Ablesbar sind z. B. Betriebsminimum, Betriebsoptimum und die Preisuntergrenzen.
+    solution: |-
+      **1. Ablesbar:** Betriebsoptimum (Minimum von $\overline{K}$), Betriebsminimum (Minimum von $\overline{K}_v$), langfristige und kurzfristige Preisuntergrenze
+
+      **2. Nicht direkt ablesbar:** die Fixkosten — sie sind ein Gesamtbetrag, nur der Abstand $\overline{K}(x) - \overline{K}_v(x) = \frac{F}{x}$ ist sichtbar.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Annehmen, das Betriebsoptimum sei nicht ablesbar.
+      - Den Abstand der Kurven direkt als Fixkosten deuten.

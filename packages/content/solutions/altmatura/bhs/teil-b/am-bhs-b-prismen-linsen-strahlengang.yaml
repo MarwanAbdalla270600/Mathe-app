@@ -1,0 +1,86 @@
+id: am-bhs-b-prismen-linsen-strahlengang
+subtasks:
+  a1:
+    hints:
+      - |-
+        $t = \frac{s}{v}$.
+      - |-
+        Einheiten angleichen: $[[o.L]]$ cm $= [[o.Lm]]$ m.
+      - |-
+        Gleitkommadarstellung: Zehnerpotenzen getrennt rechnen.
+    solution: |-
+      **1. Umrechnen:** $s = [[o.L]]$ cm $= [[o.Lm]]$ m
+
+      **2. Formel:** $t = \frac{[[o.Lm]]}{[[o.vm]]}$
+
+      **3. Ergebnis:** $t \approx [[o.t]]$ s
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit $[[o.L]]$ statt $[[o.Lm]]$ m rechnen (Faktor 100).
+      - $v$ durch $s$ dividieren.
+  b1:
+    hints:
+      - |-
+        $z = \frac{a}{\tan \beta}$ direkt berechnen.
+      - |-
+        $\varepsilon = 180° - \beta - (180° - 2\gamma) = 2\gamma - \beta$.
+      - |-
+        Sinussatz für $y$, dann alle drei Strecken addieren.
+    solution: |-
+      **1. Strecke $z$:** $z = \frac{[[o.a]]}{\tan [[o.be]]°} \approx [[num(val(o.a) / tand(val(o.be)), 3)]]$ cm
+
+      **2. Winkel:** $\varepsilon = 2 \cdot [[o.ga]]° - [[o.be]]° = [[2 * val(o.ga) - val(o.be)]]°$
+
+      **3. Strecke $y$:** $y = \frac{[[o.x]] \cdot \sin [[2 * val(o.ga) - val(o.be)]]°}{\sin [[o.be]]°} \approx [[num(val(o.x) * sind(2 * val(o.ga) - val(o.be)) / sind(val(o.be)), 3)]]$ cm
+
+      **4. Summe:** $x + y + z \approx [[num(val(o.x) + val(o.x) * sind(2 * val(o.ga) - val(o.be)) / sind(val(o.be)) + val(o.a) / tand(val(o.be)), 2)]]$ cm
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $z = a \cdot \tan \beta$ rechnen.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  c1:
+    hints:
+      - |-
+        $\frac{B}{G} = \frac{b}{g}$ mit $b = \frac{g f}{g - f}$ ergibt $\frac{B}{G} = \frac{f}{g - f}$.
+      - |-
+        $g = [[o.kk]] f$ einsetzen, $f$ kürzen.
+      - |-
+        Ist der Quotient größer, gleich oder kleiner als 1?
+    solution: |-
+      **1. Vereinfachen:** $\frac{B}{G} = \frac{f}{g - f}$
+
+      **2. Einsetzen:** $\frac{f}{[[o.kk]] f - f} = \frac{1}{[[o.kk]] - 1} \approx [[num(1 / (val(o.kk) - 1), 2)]]$
+
+      **3. Vergleich:** $\frac{B}{G}$ [[val(o.kk) < 2 ? '$> 1$ ⇒ Bild größer als Gegenstand' : val(o.kk) == 2 ? '$= 1$ ⇒ Bild gleich groß' : '$< 1$ ⇒ Bild kleiner als Gegenstand']]
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $f$ nicht kürzen und mit konkreten Zahlen raten.
+      - $\frac{B}{G} = \frac{g}{b}$ verwenden.
+  d1:
+    hints:
+      - |-
+        Gesucht: $P([[num(val(o.mu) - val(o.tol), 2)]] \leq X \leq [[num(val(o.mu) + val(o.tol), 2)]])$.
+      - |-
+        Standardisieren: $z = \frac{[[o.tol]]}{[[o.sg]]} = [[num(val(o.tol) / val(o.sg), 2)]]$.
+      - |-
+        $P = 2 \Phi(z) - 1$.
+    solution: |-
+      **1. Intervall:** $\lbrack [[num(val(o.mu) - val(o.tol), 2)]]; [[num(val(o.mu) + val(o.tol), 2)]] \rbrack$ mm
+
+      **2. Standardisieren:** $z = \frac{[[o.tol]]}{[[o.sg]]} = [[num(val(o.tol) / val(o.sg), 2)]]$
+
+      **3. Wahrscheinlichkeit:** $P = 2 \Phi([[num(val(o.tol) / val(o.sg), 2)]]) - 1 \approx [[o.P]]$
+
+      **Mit GeoGebra:** `Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.mu) + val(o.tol))]], true) - Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.mu) - val(o.tol))]], true)`
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Nur $\Phi(z)$ statt $2\Phi(z) - 1$ angeben.
+      - Die Toleranz als Varianz deuten.

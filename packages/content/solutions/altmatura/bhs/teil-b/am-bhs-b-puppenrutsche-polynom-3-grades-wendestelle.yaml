@@ -1,0 +1,64 @@
+id: am-bhs-b-puppenrutsche-polynom-3-grades-wendestelle
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Punkte liefern zwei Gleichungen: $f(0) = [[o.y0]]$, $f([[o.L]]) = [[o.yL]]$.
+      - |-
+        Horizontale Tangente heißt Steigung $0$: $f'(x) = 0$.
+      - |-
+        Insgesamt 4 Gleichungen für 4 Koeffizienten.
+    solution: |-
+      **1. Punkte:** $f(0) = [[o.y0]]$, $f([[o.L]]) = [[o.yL]]$
+
+      **2. Tangenten:** $f'(0) = 0$, $f'([[o.L]]) = 0$
+
+      **Mit GeoGebra:** Die Koeffizienten direkt mit `Löse({d = [[o.y0]], a*[[o.L]]^3 + b*[[o.L]]^2 + c*[[o.L]] + d = [[o.yL]], c = 0, 3a*[[o.L]]^2 + 2b*[[o.L]] + c = 0}, {a, b, c, d})` berechnen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $f'' = 0$ statt $f' = 0$ für eine horizontale Tangente.
+      - $x$- und $y$-Wert eines Punkts vertauschen.
+  b1:
+    hints:
+      - |-
+        Am steilsten ist die Rutsche dort, wo $|g'|$ am größten ist.
+      - |-
+        Das ist an der Wendestelle: $g''(x) = 0$.
+      - |-
+        $g''(x) = \frac{1}{[[o.k]]} (6x - [[2 * val(o.b3)]])$.
+    solution: |-
+      **1. Ableitungen:** $g'(x) = \frac{1}{[[o.k]]} (3x^2 - [[2 * val(o.b3)]] x)$, $g''(x) = \frac{1}{[[o.k]]} (6x - [[2 * val(o.b3)]])$
+
+      **2. Wendestelle:** $6x - [[2 * val(o.b3)]] = 0$ ⇒ $x = [[num(val(o.b3) / 3, 2)]]$
+
+      **3. Kontrolle:** Liegt in $\lbrack 0; [[o.L2]] \rbrack$; an den Rändern ist $g'(0) = 0$ bzw. betragsmäßig kleiner.
+
+      **Mit GeoGebra:** `Wendepunkt(g)`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $g'(x) = 0$ lösen (das liefert Extremstellen, nicht die steilste Stelle).
+      - Den Faktor $\frac{1}{[[o.k]]}$ für die Lage der Wendestelle für wichtig halten.
+  b2:
+    hints:
+      - |-
+        Extremstellen sind Nullstellen von $f'$.
+      - |-
+        Die Ableitung eines Polynoms 3. Grades ist ein Polynom 2. Grades.
+      - |-
+        Wie viele Nullstellen hat eine quadratische Funktion höchstens?
+    solution: |-
+      **1. Notwendige Bedingung:** Extremstelle ⇒ $f'(x) = 0$
+
+      **2. Grad:** $f'$ ist ein Polynom 2. Grades.
+
+      **3. Folgerung:** Höchstens 2 Nullstellen von $f'$ ⇒ höchstens 2 Extrempunkte.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Mit der Anzahl der Nullstellen von $f$ (höchstens 3) argumentieren.
+      - $f''$ statt $f'$ betrachten.

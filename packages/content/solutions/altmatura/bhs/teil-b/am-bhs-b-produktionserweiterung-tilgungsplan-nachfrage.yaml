@@ -1,0 +1,60 @@
+id: am-bhs-b-produktionserweiterung-tilgungsplan-nachfrage
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im rechtwinkeligen Dreieck: $\tan \alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{b - a}{x}$.
+      - |-
+        $x = \frac{b - a}{\tan \alpha}$.
+      - |-
+        Fläche: $A = \frac{(b - a) \cdot x}{2}$.
+    solution: |-
+      **1. Ankathete:** $x = \frac{[[o.ba]]}{\tan [[o.al]]°} \approx [[num(val(o.ba) / tand(val(o.al)), 2)]]$ m
+
+      **2. Fläche:** $A = \frac{(b - a)^2}{2 \tan \alpha} = \frac{[[val(o.ba) ^ 2]]}{2 \tan [[o.al]]°} \approx [[num(val(o.ba) ^ 2 / (2 * tand(val(o.al))), 1)]]$ m²
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\tan \alpha$ in den Zähler schreiben (Gegen- und Ankathete vertauscht).
+      - Den Faktor $\frac{1}{2}$ vergessen.
+  b1:
+    hints:
+      - |-
+        Restschuld am Ende des Vorjahres $=$ Restschuld $+$ Tilgungsanteil.
+      - |-
+        $i' = \frac{\text{Zinsanteil}}{\text{Restschuld des Vorjahres}}$.
+      - |-
+        Im letzten Jahr wird die Restschuld samt Zinsen bezahlt: $R \cdot (1 + i')$.
+    solution: |-
+      **1. Restschuld Vorjahr:** Restschuld [[o.Rn]] $+$ Tilgungsanteil [[o.Tg]]
+
+      **2. Zinssatz:** Zinsanteil [[o.Z]] durch diese Restschuld ⇒ $i' \approx [[o.ip]] \%$
+
+      **3. Letzte Annuität:** [[o.Rn]] $\cdot\ [[num(1 + val(o.ip) / 100, 3)]]$ ⇒ [[o.La]]
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Zinsanteil durch die Restschuld am Jahresende dividieren.
+      - Als letzte Annuität die volle Annuität [[o.Ann]] angeben.
+  c1:
+    hints:
+      - |-
+        Die Nachfragegerade geht durch $([[o.xe]] \mid [[o.pe]])$ und $([[o.xm]] \mid 0)$.
+      - |-
+        Steigung $k = \frac{0 - [[o.pe]]}{[[o.xm]] - [[o.xe]]}$.
+      - |-
+        Punktelastizität: $\varepsilon = \frac{1}{p_N'(x)} \cdot \frac{p}{x}$.
+    solution: |-
+      **1. Steigung:** $\frac{-[[o.pe]]}{[[val(o.xm) - val(o.xe)]]} \approx -[[num(val(o.pe) / (val(o.xm) - val(o.xe)), 2)]]$
+
+      **2. Funktion:** $p_N(x) = -[[num(val(o.pe) / (val(o.xm) - val(o.xe)), 2)]] x + [[num(val(o.pe) * val(o.xm) / (val(o.xm) - val(o.xe)), 2)]]$
+
+      **3. Elastizität:** $\varepsilon = \frac{1}{-[[num(val(o.pe) / (val(o.xm) - val(o.xe)), 2)]]} \cdot \frac{[[o.pe]]}{[[o.xe]]} \approx [[num(-(val(o.xm) - val(o.xe)) / val(o.pe) * val(o.pe) / val(o.xe), 2)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\varepsilon = p_N'(x) \cdot \frac{p}{x}$ (Kehrwert vergessen).
+      - $\frac{x}{p}$ statt $\frac{p}{x}$ verwenden.

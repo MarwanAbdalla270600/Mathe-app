@@ -1,0 +1,64 @@
+id: am-bhs-b-puddingmischungen-gozinto-bedarf-gesamtbedarfsvektor
+subtasks:
+  a1:
+    hints:
+      - |-
+        Anteil: $\frac{[[num(val(o.s1), 2)]]}{[[num(val(o.s1), 2)]] + [[num(val(o.v1), 2)]]}$.
+      - |-
+        Becher: $M_1 = [[o.k1]] \cdot [[o.nk]] + [[o.g1]] \cdot [[o.ng]]$, analog $M_2$.
+      - |-
+        Dann Schokolade- und Vanillepudding aus den Bechern berechnen.
+    solution: |-
+      **1. Anteil:** $\frac{[[num(val(o.s1), 2)]]}{[[num(val(o.s1) + val(o.v1), 2)]]} \approx [[num(100 * val(o.s1) / (val(o.s1) + val(o.v1)), 1)]] \%$
+
+      **2. Becher:** $M_1 = [[o.k1]] \cdot [[o.nk]] + [[o.g1]] \cdot [[o.ng]] = [[(val(o.k1) * val(o.nk) + val(o.g1) * val(o.ng))]]$, $M_2 = [[o.k2]] \cdot [[o.nk]] + [[o.g2]] \cdot [[o.ng]] = [[(val(o.k2) * val(o.nk) + val(o.g2) * val(o.ng))]]$
+
+      **3. Pudding:** $S = [[num(val(o.s1), 2)]] \cdot [[(val(o.k1) * val(o.nk) + val(o.g1) * val(o.ng))]] + [[num(val(o.s2), 2)]] \cdot [[(val(o.k2) * val(o.nk) + val(o.g2) * val(o.ng))]] = [[num(val(o.s1) * (val(o.k1) * val(o.nk) + val(o.g1) * val(o.ng)) + val(o.s2) * (val(o.k2) * val(o.nk) + val(o.g2) * val(o.ng)), 0)]]$ L, $V = [[num(val(o.v1), 2)]] \cdot [[(val(o.k1) * val(o.nk) + val(o.g1) * val(o.ng))]] + [[num(val(o.v2), 2)]] \cdot [[(val(o.k2) * val(o.nk) + val(o.g2) * val(o.ng))]] = [[num(val(o.v1) * (val(o.k1) * val(o.nk) + val(o.g1) * val(o.ng)) + val(o.v2) * (val(o.k2) * val(o.nk) + val(o.g2) * val(o.ng)), 0)]]$ L
+
+      **Mit GeoGebra:** `{{[[dot(val(o.s1))]], [[dot(val(o.s2))]]}, {[[dot(val(o.v1))]], [[dot(val(o.v2))]]}} * {{[[o.k1]], [[o.g1]]}, {[[o.k2]], [[o.g2]]}} * {{[[o.nk]]}, {[[o.ng]]}}`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Anteil als $\frac{S}{V}$ statt $\frac{S}{S + V}$ berechnen.
+      - Die Matrizen in falscher Reihenfolge multiplizieren.
+  b1:
+    hints:
+      - |-
+        Reihenfolge der Einträge: $S, V, M_1, M_2, K, G$.
+      - |-
+        Der Eintrag [[o.e]] steht an der Stelle von $M_1$.
+      - |-
+        $S$ wird nicht weiterverarbeitet zu etwas, das wieder $S$ braucht: eine zusätzliche Nachfrage nach $S$ erhöht nur den $S$-Eintrag.
+    solution: |-
+      **1. Eintrag [[o.e]]:** Gesamtbedarf an Bechern $M_1$ (für Klein- und Großpackungen)
+
+      **2. Zusatznachfrage:** [[o.add]] L reiner Schokoladepudding werden direkt verkauft, nicht verarbeitet.
+
+      **3. Wirkung:** Nur der erste Eintrag ($S$) steigt um [[o.add]], alle anderen bleiben gleich.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass sich auch die Mischsorten oder Packungen ändern.
+      - Den Eintrag [[o.e]] als Litermenge deuten.
+  c1:
+    hints:
+      - |-
+        Die Verflechtungsmatrix hat für jedes Produkt eine Zeile und eine Spalte.
+      - |-
+        Anzahl Produkte: $[[o.a]] + [[o.b]] + [[o.c]]$.
+      - |-
+        Elemente einer $n \times n$-Matrix: $n^2$.
+    solution: |-
+      **1. Produkte:** $n = [[o.a]] + [[o.b]] + [[o.c]] = [[val(o.a) + val(o.b) + val(o.c)]]$
+
+      **2. Zeilen:** $[[val(o.a) + val(o.b) + val(o.c)]]$
+
+      **3. Elemente:** $[[val(o.a) + val(o.b) + val(o.c)]]^2 = [[(val(o.a) + val(o.b) + val(o.c)) ^ 2]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Nur die Zwischen- und Endprodukte zählen.
+      - $2n$ statt $n^2$ Elemente angeben.
