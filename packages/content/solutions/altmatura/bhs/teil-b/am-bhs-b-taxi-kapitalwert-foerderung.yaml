@@ -1,0 +1,48 @@
+id: am-bhs-b-taxi-kapitalwert-foerderung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Förderung pro Jahr: $[[o.f]] \%$ von [[o.It]].
+      - |-
+        Rückfluss im Jahr $k$: $R_k = \text{Einnahmen} - \text{Ausgaben} + \text{Förderung}$.
+      - |-
+        $C_0 = -I + \frac{R_1}{q} + \frac{R_2}{q^2} + \frac{R_3}{q^3}$ mit $q = 1 + \frac{[[num(val(o.i), 1)]]}{100}$.
+    solution: |-
+      **1. Förderung:** jährlich $[[o.f]] \%$ des Anschaffungswerts [[o.It]]
+
+      **2. Rückflüsse:** Ausgaben / Einnahmen laut Tabelle ([[o.tab]]) ⇒ $R_k = \text{Einnahmen}_k - \text{Ausgaben}_k + \text{Förderung}$
+
+      **3. Abzinsen:** $q = [[num(1 + val(o.i)/100, 3)]]$; $C_0 = -I + \frac{R_1}{q} + \frac{R_2}{q^2} + \frac{R_3}{q^3}$
+
+      **4. Ergebnis:** $C_0 \approx$ [[o.C0]]
+
+      **Mit GeoGebra:** `-I + R1/[[dot(1 + val(o.i)/100)]] + R2/[[dot(1 + val(o.i)/100)]]^2 + R3/[[dot(1 + val(o.i)/100)]]^3` mit den eigenen Zahlen, oder `Summe(Folge(R(k) / [[dot(1 + val(o.i)/100)]]^k, k, 1, 3))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Förderung vergessen oder nur einmal berücksichtigen.
+      - Die Rückflüsse nicht abzinsen.
+  b1:
+    hints:
+      - |-
+        Der interne Zinssatz ist die Nullstelle der Kapitalwertfunktion $C_0(i)$.
+      - |-
+        $-I + \frac{R_1}{q} + \frac{R_2}{q^2} + \frac{R_3}{q^3} = 0$ mit Technologie nach $q$ lösen.
+      - |-
+        Ein kleinerer Anschaffungswert hebt die Kapitalwertkurve an.
+    solution: |-
+      **1. Ansatz:** $C_0(q) = -I + \frac{R_1}{q} + \frac{R_2}{q^2} + \frac{R_3}{q^3} = 0$
+
+      **2. Lösen:** mit Technologie ⇒ $i_{int} \approx [[o.irr]] \%$
+
+      **3. Kleinerer Anschaffungswert:** Die Kurve verschiebt sich nach oben, die (fallende) Kurve schneidet die Achse weiter rechts ⇒ $i_{int}$ wird größer.
+
+      **Mit GeoGebra:** Im CAS `NLöse(-I + R1/q + R2/q^2 + R3/q^3 = 0, q = 1.2)` mit den eigenen Werten.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den internen Zinssatz mit dem kalkulatorischen Zinssatz $[[num(val(o.i), 1)]] \%$ verwechseln.
+      - Die Richtung der Verschiebung umdrehen.

@@ -1,0 +1,106 @@
+id: am-bhs-b-temperaturregelung-dgl-gedaempfte-schwingung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Trennen der Variablen: alle $T$ auf eine Seite, alle $t$ auf die andere.
+      - |-
+        $\int \frac{dT}{K - T} = \int \lambda\,dt$ ⇒ $-\ln|K - T| = \lambda t + c$.
+      - |-
+        Nach $T$ auflösen; $e^{-c}$ wird zur Konstanten $C$.
+    solution: |-
+      **1. Trennen:** $\frac{dT}{K - T} = \lambda\,dt$
+
+      **2. Integrieren:** $-\ln|K - T| = \lambda t + c$ ⇒ $|K - T| = e^{-c} \cdot e^{-\lambda t}$
+
+      **3. Auflösen:** $T - K = C \cdot e^{-\lambda t}$ ⇒ $T(t) = K + C \cdot e^{-\lambda t}$
+
+      **Mit GeoGebra:** `LöseODE(λ (K - y))` im CAS zur Kontrolle.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Minus aus der inneren Ableitung von $\ln|K - T|$ vergessen ⇒ falsches Vorzeichen im Exponenten.
+      - Die Konstante $K$ weglassen.
+  a2:
+    hints:
+      - |-
+        Für $t \to \infty$ gilt $T \to K$, also $K = [[o.K]]$.
+      - |-
+        $T(0) = K + C$ ⇒ $C = [[o.T0]] - [[o.K]]$.
+      - |-
+        $[[o.K]] + [[o.T0 - o.K]] \cdot e^{-\lambda \cdot [[o.t1]]} = [[o.T1]]$ nach $\lambda$ lösen.
+    solution: |-
+      **1. Konstante:** $C = T(0) - K = [[o.T0]] - [[o.K]] = [[o.T0 - o.K]]$
+
+      **2. Bedingung:** $[[o.K]] + [[o.T0 - o.K]] \cdot e^{-[[o.t1]] \lambda} = [[o.T1]]$ ⇒ $e^{-[[o.t1]] \lambda} = \frac{[[o.T1 - o.K]]}{[[o.T0 - o.K]]}$
+
+      **3. Logarithmieren:** $\lambda = -\frac{1}{[[o.t1]]} \ln\left(\frac{[[o.T1 - o.K]]}{[[o.T0 - o.K]]}\right) \approx [[num(-ln((o.T1 - o.K)/(o.T0 - o.K))/o.t1, 4)]]$ min⁻¹
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $C = T(0) = [[o.T0]]$ setzen.
+      - Das Vorzeichen von $\lambda$ falsch bestimmen (Abkühlung ⇒ $\lambda > 0$ mit $e^{-\lambda t}$).
+  b1:
+    hints:
+      - |-
+        Maximum ⇒ $T'(t) = 0$.
+      - |-
+        $T'(t) = [[o.A]] e^{-[[o.d]] t}\left([[o.d]] \cos([[o.w]] t) + [[o.w]] \sin([[o.w]] t)\right) = 0$ ⇒ $\tan([[o.w]] t) = -\frac{[[o.d]]}{[[o.w]]}$.
+      - |-
+        Die erste positive Lösung mit $T'' < 0$ liegt bei $[[o.w]] t = \pi - \arctan\left(\frac{[[o.d]]}{[[o.w]]}\right)$ (Bogenmaß!).
+    solution: |-
+      **1. Ableitung:** $T'(t) = [[o.A]] e^{-[[o.d]] t}\left([[o.d]] \cos([[o.w]] t) + [[o.w]] \sin([[o.w]] t)\right)$
+
+      **2. Nullsetzen:** $e^{\dots} > 0$ ⇒ $\tan([[o.w]] t) = -\frac{[[o.d]]}{[[o.w]]} = [[num(-val(o.d)/val(o.w), 4)]]$
+
+      **3. Erste Maximumstelle:** $[[o.w]] t = \pi - \arctan([[num(val(o.d)/val(o.w), 4)]]) \approx [[num(pi - atand(val(o.d)/val(o.w))*pi/180, 4)]]$ ⇒ $t_m \approx [[num((pi - atand(val(o.d)/val(o.w))*pi/180)/val(o.w), 2)]]$ min
+
+      **Mit GeoGebra:** `T(t) = 60 - [[o.A]] exp(-[[dot(val(o.d))]] t) cos([[dot(val(o.w))]] t)` (der Wert von $a$ ändert die Lage nicht), dann `Extremum(T, 1, 60)` – im Bogenmaß rechnen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Im Gradmaß rechnen.
+      - Die Lösung $t = \frac{1}{[[o.w]]} \arctan(\dots) < 0$ bzw. das erste Minimum statt des Maximums nehmen.
+  b2:
+    hints:
+      - |-
+        Setzen Sie $t = [[o.t2]]$ und $T = [[num(val(o.Tv), 1)]]$ ein.
+      - |-
+        $[[num(val(o.Tv), 1)]] = a - [[o.A]] e^{-[[o.d]] \cdot [[o.t2]]} \cos([[o.w]] \cdot [[o.t2]])$.
+      - |-
+        Bogenmaß: $\cos([[num(val(o.w)*o.t2, 2)]])$.
+    solution: |-
+      **1. Einsetzen:** $[[num(val(o.Tv), 1)]] = a - [[o.A]] \cdot e^{-[[num(val(o.d)*o.t2, 2)]]} \cdot \cos([[num(val(o.w)*o.t2, 2)]])$
+
+      **2. Zahlenwert:** $[[o.A]] \cdot [[num(exp(-val(o.d)*o.t2), 4)]] \cdot [[num(cosd(val(o.w)*o.t2*180/pi), 4)]] \approx [[num(o.A*exp(-val(o.d)*o.t2)*cosd(val(o.w)*o.t2*180/pi), 3)]]$
+
+      **3. Auflösen:** $a = [[num(val(o.Tv), 1)]] + [[num(o.A*exp(-val(o.d)*o.t2)*cosd(val(o.w)*o.t2*180/pi), 3)]] \approx [[num((val(o.Tv) + o.A*exp(-val(o.d)*o.t2)*cosd(val(o.w)*o.t2*180/pi)), 2)]]$ °C
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.Tv))]] = a - [[o.A]] exp(-[[dot(val(o.d))]]*[[o.t2]]) cos([[dot(val(o.w))]]*[[o.t2]]), a)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $\cos$ im Gradmaß auswerten.
+      - Das Minuszeichen beim Auflösen nach $a$ übersehen.
+  b3:
+    hints:
+      - |-
+        $\frac{1}{b - a} \int_a^b f(t)\,dt$ ist der Mittelwert einer Funktion auf $\lbrack a; b \rbrack$.
+      - |-
+        Hier: mittlere Temperatur im Intervall $\lbrack 0; t_1 \rbrack$.
+      - |-
+        Einheit: °C (nicht °C pro Minute).
+    solution: |-
+      **1. Integralmittelwert:** $\overline{T} = \frac{1}{t_1} \int_0^{t_1} T(t)\,dt$
+
+      **2. Deutung:** mittlere (durchschnittliche) Temperatur im Zeitraum $\lbrack 0; t_1 \rbrack$, hier $\approx [[o.mvm]]$ °C
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert als Temperatur zum Zeitpunkt $t_1$ deuten.
+      - Als mittlere Änderungsrate (°C/min) deuten.

@@ -1,0 +1,40 @@
+id: am-bhs-b-teleskoplader-vektorkoordinate-aus-laenge-verlaengerung-teleskoparm
+subtasks:
+  a2:
+    hints:
+      - |-
+        Betrag eines Vektors: $|\overrightarrow{PQ}| = \sqrt{v^2 + [[o.w]]^2}$.
+      - |-
+        $v^2 + [[o.w]]^2 = [[o.L]]^2$ ⇒ $v^2 = [[num(val(o.L)^2 - val(o.w)^2, 4)]]$.
+      - |-
+        Zwei Lösungen – die Bedingung [[o.sgn]] wählt eine aus.
+    solution: |-
+      **1. Ansatz:** $\sqrt{v^2 + [[o.w]]^2} = [[o.L]]$ ⇒ $v^2 = [[o.L]]^2 - [[o.w]]^2 = [[num(val(o.L)^2 - val(o.w)^2, 4)]]$
+
+      **2. Lösungen:** $v = \pm [[num(sqrt(val(o.L)^2 - val(o.w)^2), 3)]]$
+
+      **3. Auswahl:** wegen [[o.sgn]] gilt $v = [[o.sgn == '$v < 0$' ? '-' : '']][[num(sqrt(val(o.L)^2 - val(o.w)^2), 3)]]$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Wurzel vergessen ($v = [[num(val(o.L)^2 - val(o.w)^2, 4)]]$).
+      - Das Vorzeichen nicht an die Bedingung [[o.sgn]] anpassen.
+  a3:
+    hints:
+      - |-
+        Der Arm geht von $A$ aus; seine Richtung und Länge beschreibt $\overrightarrow{AQ}$.
+      - |-
+        Verlängerung um $[[o.p]] \%$ ⇒ neuer Armvektor $[[num(1 + o.p/100, 2)]] \cdot \overrightarrow{AQ}$.
+      - |-
+        Ortsvektor: $\overrightarrow{OR} = \overrightarrow{OA} + \text{Armvektor}$.
+    solution: |-
+      **1. Armvektor:** $\overrightarrow{AR} = \left(1 + \frac{[[o.p]]}{100}\right) \cdot \overrightarrow{AQ} = [[num(1 + o.p/100, 2)]] \cdot \overrightarrow{AQ}$
+
+      **2. Ortsvektor:** $\overrightarrow{OR} = \overrightarrow{OA} + \overrightarrow{AR} = \overrightarrow{OA} + [[num(1 + o.p/100, 2)]] \cdot \overrightarrow{AQ}$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den Ortsvektor $\overrightarrow{OQ}$ statt des Armvektors $\overrightarrow{AQ}$ strecken – der Arm beginnt bei $A$, nicht im Ursprung.
+      - Mit $[[o.p]]$ oder $[[num(1 - o.p/100, 2)]]$ statt $[[num(1 + o.p/100, 2)]]$ multiplizieren.

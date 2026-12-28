@@ -1,0 +1,66 @@
+id: am-bhs-b-superhelden-filme-mengen-nicht-leer-erwartungswert-zwei-filme
+subtasks:
+  a3:
+    hints:
+      - |-
+        Notieren Sie für jede der [[o.N]] Figuren, in welchen der Mengen $C$, $R$, $A$ sie liegt.
+      - |-
+        $C$ = {[[o.Cm]]}, $R$ = {[[o.Rm]]}, $A$ = {[[o.Am]]}.
+      - |-
+        Eine Menge ist nicht leer, wenn mindestens eine Figur alle ihre Bedingungen erfüllt.
+    solution: |-
+      **1. Mengen:** $C$ = {[[o.Cm]]}; $R$ = {[[o.Rm]]}; $A$ = {[[o.Am]]}
+
+      **2. Prüfen:** Für jede Option die Bedingung („in … und in …“, „in …, aber nicht in …“) Figur für Figur testen.
+
+      **3. Ergebnis:** Nur bei [[o.a3A]] findet sich mindestens eine passende Figur.
+
+      **Mit GeoGebra:** Mengen als Listen eingeben, z. B. `C = {"…"}`, dann `Schnittmenge(C, R)` bzw. `Entferne(…)` – meist ist es aber schneller, die Mengen per Hand zu prüfen.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $\cap$ (in beiden) und $\cup$ (in mindestens einer) verwechseln.
+      - Bei der Differenzmenge $X \setminus Y$ die Elemente von $Y$ nicht entfernen.
+  c2:
+    hints:
+      - |-
+        $P(X = x) = \frac{\text{Anzahl der Filme mit } x \text{ Sternen}}{[[o.n]]}$.
+      - |-
+        $E(X) = \sum x \cdot P(X = x)$.
+      - |-
+        Kontrolle: Die Häufigkeiten summieren sich zu [[o.n]].
+    solution: |-
+      **1. Häufigkeiten:** [[o.tab]] (insgesamt [[o.n]] Filme)
+
+      **2. Wahrscheinlichkeiten:** jeweils Anzahl durch [[o.n]] dividieren.
+
+      **3. Erwartungswert:** $E(X) = \frac{1}{[[o.n]]} \sum (\text{Sterne} \cdot \text{Anzahl})$ – also der arithmetische Mittelwert aller Bewertungen.
+
+      **Mit GeoGebra:** `Summe({3, 3.5, 4, 4.5} * {…}) / [[o.n]]` mit den Anzahlen aus der Tabelle.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert der Sternestufen ohne Gewichtung bilden.
+      - Durch die Anzahl der Stufen statt durch [[o.n]] dividieren.
+  c3:
+    hints:
+      - |-
+        Zählen Sie die Filme mit mindestens $[[num(val(o.s), 1)]]$ Sternen: $k$.
+      - |-
+        Ohne Zurücklegen: $P = \frac{k}{[[o.n]]} \cdot \frac{k - 1}{[[o.n - 1]]}$.
+      - |-
+        Alternativ: $\frac{\binom{k}{2}}{\binom{[[o.n]]}{2}}$.
+    solution: |-
+      **1. Günstige Filme:** $k$ = Anzahl der Filme mit mindestens $[[num(val(o.s), 1)]]$ Sternen (aus der Tabelle addieren)
+
+      **2. Pfadregel:** $P = \frac{k}{[[o.n]]} \cdot \frac{k - 1}{[[o.n - 1]]}$ (beim zweiten Zug ist ein passender Film weniger und ein Film insgesamt weniger da)
+
+      **3. Gleichwertig:** $P = \frac{\binom{k}{2}}{\binom{[[o.n]]}{2}}$
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen: $\left(\frac{k}{[[o.n]]}\right)^2$.
+      - „mindestens $[[num(val(o.s), 1)]]$“ ohne die Filme mit genau $[[num(val(o.s), 1)]]$ Sternen zählen.

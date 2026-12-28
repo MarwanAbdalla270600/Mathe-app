@@ -1,0 +1,65 @@
+id: am-bhs-b-swimmingpool-sparen-zinssatz-ablesen-zeitwerte-tilgungsplan-annuitaet
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Aufzinsungsfaktor ist $q = 1 + i$.
+      - |-
+        $q = [[o.q]]$ ⇒ $i = [[num(val(o.q) - 1, 4)]] = [[num(100*(val(o.q) - 1), 2)]] \%$.
+      - |-
+        $Z$ herausheben: $Z \cdot (1 + q^{[[o.e1]]} + q^{[[o.e2]]} + q^{[[o.e3]]}) = [[o.Sm]]$.
+    solution: |-
+      **1. Zinssatz:** $q = [[o.q]] = 1 + i$ ⇒ $i = [[num(100*(val(o.q) - 1), 2)]] \%$
+
+      **2. Herausheben:** $Z \cdot (1 + [[o.q]]^{[[o.e1]]} + [[o.q]]^{[[o.e2]]} + [[o.q]]^{[[o.e3]]}) = [[o.Sm]]$
+
+      **3. Klammer:** $1 + [[o.q]]^{[[o.e1]]} + [[o.q]]^{[[o.e2]]} + [[o.q]]^{[[o.e3]]} \approx [[num(1 + val(o.q)^o.e1 + val(o.q)^o.e2 + val(o.q)^o.e3, 5)]]$
+
+      **4. Betrag:** $Z = \frac{[[o.Sm]]}{[[num(1 + val(o.q)^o.e1 + val(o.q)^o.e2 + val(o.q)^o.e3, 5)]]} \approx [[num(val(o.Sm)/(1 + val(o.q)^o.e1 + val(o.q)^o.e2 + val(o.q)^o.e3), 2)]]$ €
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Aufzinsungsfaktor $[[o.q]]$ als Zinssatz in Prozent angeben.
+      - $Z$ nicht herausheben und den Gesamtbetrag durch 4 dividieren.
+  b1:
+    hints:
+      - |-
+        Bezugszeitpunkt ist $t = [[o.t]]$.
+      - |-
+        Zahlungen vor $[[o.t]]$ werden aufgezinst ($\cdot q^{[[o.t]] - t}$), Zahlungen danach abgezinst ($: q^{t - [[o.t]]}$).
+      - |-
+        Eine Zahlung genau zum Zeitpunkt $[[o.t]]$ bleibt unverändert.
+    solution: |-
+      **1. Zeitachse:** Einzahlungen bei $t =$ [[o.ts]], Bezugszeitpunkt $[[o.t]]$
+
+      **2. Regel:** Wert einer Zahlung bei $t$ zum Zeitpunkt $[[o.t]]$: $X \cdot q^{[[o.t]] - t}$ (bei $t > [[o.t]]$ ist der Exponent negativ ⇒ $\frac{X}{q^{t - [[o.t]]}}$)
+
+      **3. Summe:** alle vier Werte addieren
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Alle Zahlungen auf den letzten Zeitpunkt aufzinsen.
+      - Bei späteren Zahlungen aufzinsen statt abzinsen.
+  d1:
+    hints:
+      - |-
+        Tilgungsanteil = Abnahme der Restschuld von einem Monat zum nächsten.
+      - |-
+        In welchem Monat bleibt die Restschuld gleich?
+      - |-
+        Annuität = Zinsanteil + Tilgungsanteil; Zinsanteil = Restschuld des Vormonats $\cdot i_{12}$.
+    solution: |-
+      **1. Restschulden:** Monat [[o.m2]]: € [[o.K2]], Monat [[o.m3]]: € [[o.K2]] ⇒ keine Abnahme ⇒ Tilgungsanteil null in Monat [[o.m3]] (es werden nur Zinsen bezahlt).
+
+      **2. Annuität in Monat [[o.m4]]:**
+      - Zinsanteil $= K_{[[o.m3]]} \cdot i_{12}$
+      - Tilgungsanteil $= K_{[[o.m3]]} - K_{[[o.m4]]}$
+      - $A_{[[o.m4]]} = K_{[[o.m3]]} \cdot i_{12} + (K_{[[o.m3]]} - K_{[[o.m4]]})$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Tilgungsanteil subtrahieren statt addieren.
+      - Den Monat mit erstmaligem Erreichen der Restschuld (Monat [[o.m2]]) nennen.

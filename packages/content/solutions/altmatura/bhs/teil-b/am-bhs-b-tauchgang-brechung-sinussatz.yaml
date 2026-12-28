@@ -1,0 +1,60 @@
+id: am-bhs-b-tauchgang-brechung-sinussatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Aus $\sin\alpha : \sin\beta = 1{,}49 : 1{,}33$ folgt $\sin\beta = \frac{1{,}33}{1{,}49} \cdot \sin\alpha$.
+      - |-
+        $\sin\beta = \frac{1{,}33}{1{,}49} \cdot \sin([[o.al]]°) \approx [[num(1.33/1.49*sind(o.al), 4)]]$.
+      - |-
+        Im rechtwinkeligen Dreieck ist $d$ die Ankathete zu $\beta$: $s = \frac{d}{\cos\beta}$.
+    solution: |-
+      **1. Brechung:** $\sin\beta = \frac{1{,}33}{1{,}49} \cdot \sin([[o.al]]°) \approx [[num(1.33/1.49*sind(o.al), 4)]]$ ⇒ $\beta \approx [[num(asind(1.33/1.49*sind(o.al)), 1)]]°$
+
+      **2. Weg im Glas:** $s = \frac{[[o.d]]}{\cos([[num(asind(1.33/1.49*sind(o.al)), 1)]]°)} \approx [[num(val(o.d)/cosd(asind(1.33/1.49*sind(o.al))), 2)]]$ mm
+
+      **Mit GeoGebra:** `β = asind(1.33/1.49 sin([[o.al]]°))` bzw. `asin(…)` und `[[dot(val(o.d))]] / cos(β)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Verhältnis umdrehen ($\sin\beta = \frac{1{,}49}{1{,}33} \sin\alpha$).
+      - $s = d \cdot \cos\beta$ statt $\frac{d}{\cos\beta}$.
+  b1:
+    hints:
+      - |-
+        Sinussatz: $\frac{\sin\delta}{s'} = \frac{\sin\gamma}{s}$.
+      - |-
+        $\sin\delta = \frac{[[o.s2]] \cdot \sin([[o.ga]]°)}{[[o.s1]]}$ hat zwei Lösungen – laut Angabe ist $\delta$ stumpf.
+      - |-
+        Der dritte Winkel $\varepsilon = 180° - \gamma - \delta$ liegt zwischen $s$ und $s'$; dann Cosinussatz für $m$.
+    solution: |-
+      **1. Sinussatz:** $\sin\delta = \frac{[[o.s2]] \cdot \sin([[o.ga]]°)}{[[o.s1]]} \approx [[num(val(o.s2)*sind(o.ga)/val(o.s1), 4)]]$ ⇒ spitze Lösung $\approx [[num(asind(val(o.s2)*sind(o.ga)/val(o.s1)), 2)]]°$, stumpfe Lösung $\delta \approx [[num(180 - asind(val(o.s2)*sind(o.ga)/val(o.s1)), 2)]]°$
+
+      **2. Dritter Winkel:** $\varepsilon = 180° - [[o.ga]]° - [[num(180 - asind(val(o.s2)*sind(o.ga)/val(o.s1)), 2)]]° \approx [[num(asind(val(o.s2)*sind(o.ga)/val(o.s1)) - o.ga, 2)]]°$
+
+      **3. Cosinussatz:** $m^2 = [[o.s1]]^2 + [[o.s2]]^2 - 2 \cdot [[o.s1]] \cdot [[o.s2]] \cdot \cos(\varepsilon)$ ⇒ $m \approx [[num(sqrt(val(o.s1)^2 + val(o.s2)^2 - 2*val(o.s1)*val(o.s2)*cosd(asind(val(o.s2)*sind(o.ga)/val(o.s1)) - o.ga)), 2)]]$ mm
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die spitze Lösung des Sinussatzes nehmen, obwohl $\delta$ stumpf ist.
+      - Im Cosinussatz $\gamma$ oder $\delta$ statt des eingeschlossenen Winkels $\varepsilon$ verwenden.
+  c1:
+    hints:
+      - |-
+        Im Tiefe-Zeit-Diagramm ist die Steigung die Geschwindigkeit des Auf- bzw. Abtauchens.
+      - |-
+        Waagrechter Abschnitt ⇒ Steigung null.
+      - |-
+        Was bedeutet „keine Tiefenänderung“?
+    solution: |-
+      **1. Steigung:** Waagrecht ⇒ Änderungsrate der Tiefe ist null.
+
+      **2. Deutung:** Der Taucher bleibt eine Zeit lang in gleicher Tiefe (z. B. Dekompressionsstopp).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Waagrecht mit „konstanter Geschwindigkeit ungleich null“ verwechseln (das wäre eine schräge Gerade).
+      - Funktionswert (Tiefe) und Steigung verwechseln.
