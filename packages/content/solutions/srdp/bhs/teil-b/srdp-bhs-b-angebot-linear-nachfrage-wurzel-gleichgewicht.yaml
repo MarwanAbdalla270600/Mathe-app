@@ -1,0 +1,26 @@
+id: srdp-bhs-b-angebot-linear-nachfrage-wurzel-gleichgewicht
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichgewicht: $[[o.c]] + x = \sqrt{[[o.Dd]] - x - x^2}$.
+      - |-
+        Quadrieren: $([[o.c]] + x)^2 = [[o.Dd]] - x - x^2$.
+      - |-
+        Quadratische Gleichung $2x^2 + [[2*o.c + 1]] x + [[o.c^2 - o.Dd]] = 0$ lösen; nur die positive Lösung.
+    solution: |-
+      **1. Quadrieren:** $[[o.c^2]] + [[2*o.c]] x + x^2 = [[o.Dd]] - x - x^2$
+
+      **2. Umformen:** $2x^2 + [[2*o.c + 1]] x - [[o.Dd - o.c^2]] = 0$
+
+      **3. Lösen:** $x = \frac{-[[2*o.c + 1]] + \sqrt{[[(2*o.c+1)^2]] + [[8*(o.Dd-o.c^2)]]}}{4} = [[num((-(2*o.c+1)+sqrt((2*o.c+1)^2+8*(o.Dd-o.c^2)))/4,2)]]$ ME
+
+      **4. Gleichgewichtspreis:** $p_A([[num((-(2*o.c+1)+sqrt((2*o.c+1)^2+8*(o.Dd-o.c^2)))/4,2)]]) = [[num(o.c+(-(2*o.c+1)+sqrt((2*o.c+1)^2+8*(o.Dd-o.c^2)))/4,2)]]$ GE/ME (Probe in $p_N$ ✓)
+
+      **Mit GeoGebra:** `Schneide([[o.c]] + x, sqrt([[o.Dd]] - x - x^2))`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gleichgewichtsmenge statt des Preises angeben.
+      - Beim Quadrieren $([[o.c]] + x)^2 = [[o.c^2]] + x^2$ rechnen (Mischterm vergessen).

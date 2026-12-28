@@ -1,0 +1,24 @@
+id: srdp-bhs-b-ansparplan-rate-ohne-und-mit-zinsen
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei $0\,\%$ ist $q = 1$: Alle Zahlungen werden einfach addiert ($[[o.k]]$ Raten plus $[[o.A]]$).
+      - |-
+        Sonst $q = [[o.q]]$ einsetzen.
+      - |-
+        Nach $R$ auflösen: $R = \frac{[[o.T]] - [[o.A]] \cdot q^2}{\frac{q^{[[o.k]]} - 1}{q - 1} \cdot q^{[[o.e]]}}$.
+    solution: |-
+      **1. Ohne Zinsen:** $[[o.k]] R + [[o.A]] = [[o.T]]$ ⇒ $R = \frac{[[num(val(o.T)-val(o.A),0)]]}{[[o.k]]} = [[num((val(o.T)-val(o.A))/o.k,2)]]$ €
+
+      **2. Mit Zinsen:** Rentenendwertfaktor $\frac{[[o.q]]^{[[o.k]]} - 1}{[[o.q]] - 1} \cdot [[o.q]]^{[[o.e]]} \approx [[num(((val(o.q))^o.k-1)/(val(o.q)-1)*val(o.q)^o.e,5)]]$, $[[o.A]] \cdot [[o.q]]^2 \approx [[num(val(o.A)*val(o.q)^2,2)]]$
+
+      **3. Rate:** $R = \frac{[[o.T]] - [[num(val(o.A)*val(o.q)^2,2)]]}{[[num(((val(o.q))^o.k-1)/(val(o.q)-1)*val(o.q)^o.e,5)]]} \approx [[num((val(o.T)-val(o.A)*val(o.q)^2)/(((val(o.q))^o.k-1)/(val(o.q)-1)*val(o.q)^o.e),2)]]$ €
+
+      **Mit GeoGebra:** `Löse(R ([[dot(val(o.q))]]^[[o.k]] - 1) / ([[dot(val(o.q))]] - 1) * [[dot(val(o.q))]]^[[o.e]] + [[dot(val(o.A))]] * [[dot(val(o.q))]]^2 = [[dot(val(o.T))]], R)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei $0\,\%$ den Bruch $\frac{q^{[[o.k]]} - 1}{q - 1}$ direkt einsetzen ($\frac{0}{0}$); richtig ist der Grenzwert $[[o.k]]$.
+      - Die Einmalzahlung $[[o.A]]$ nicht abziehen.

@@ -1,0 +1,44 @@
+id: srdp-bhs-b-angebot-quadratisch-gleichgewichtspreis
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichgewicht: $\frac{x^2}{[[o.k]]} + [[o.b]] = -[[o.a]] x + [[o.m]]$.
+      - |-
+        Mit $[[o.k]]$ multiplizieren: $x^2 + [[num(val(o.a)*o.k,2)]] x - [[num((o.m-val(o.b))*o.k,2)]] = 0$.
+      - |-
+        Positive Lösung in $p_N$ einsetzen.
+    solution: |-
+      **1. Gleichung:** $x^2 + [[num(val(o.a)*o.k,2)]] x - [[num((o.m-val(o.b))*o.k,2)]] = 0$
+
+      **2. Lösen:** $x = \frac{-[[num(val(o.a)*o.k,2)]] + \sqrt{[[num((val(o.a)*o.k)^2,2)]] + [[num(4*(o.m-val(o.b))*o.k,2)]]}}{2} \approx [[num(((-val(o.a)+sqrt(val(o.a)^2-4*(val(o.b)-o.m)/o.k))*o.k/2),3)]]$ ME
+
+      **3. Gleichgewichtspreis:** $p_N([[num(((-val(o.a)+sqrt(val(o.a)^2-4*(val(o.b)-o.m)/o.k))*o.k/2),3)]]) = -[[o.a]] \cdot [[num(((-val(o.a)+sqrt(val(o.a)^2-4*(val(o.b)-o.m)/o.k))*o.k/2),3)]] + [[o.m]] \approx [[num(o.m-val(o.a)*((-val(o.a)+sqrt(val(o.a)^2-4*(val(o.b)-o.m)/o.k))*o.k/2),2)]]$ GE/ME
+
+      **Mit GeoGebra:** `Schneide(x^2/[[o.k]] + [[dot(val(o.b))]], -[[dot(val(o.a))]] x + [[o.m]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die negative Lösung verwenden.
+      - Die Gleichgewichtsmenge statt des Preises ankreuzen.
+  b:
+    hints:
+      - |-
+        Was bedeutet $p_A(0)$?
+      - |-
+        $p_A(0) = [[o1.b]]$: Bei diesem Preis wird noch nichts angeboten.
+      - |-
+        $p_A$ steigt ⇒ erst für Preise über $[[o1.b]]$ GE/ME ist die Angebotsmenge positiv.
+    solution: |-
+      **1. Startwert:** $p_A(0) = \frac{0}{[[o1.k]]} + [[o1.b]] = [[o1.b]]$ GE/ME
+
+      **2. Deutung:** Die Angebotsfunktion ist für $x > 0$ streng monoton steigend ⇒ erst ab einem Preis von mehr als $[[o1.b]]$ GE/ME wird das Produkt angeboten (Mindestangebotspreis).
+
+      **3. Abgrenzung:** Die Nachfragefunktion liefert den Höchstpreis $p_N(0) = [[o1.m]]$ GE/ME; das ist keine Aussage über die Anbieter.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - $[[o1.b]]$ als Höchstpreis der Anbieter deuten.
+      - Angebots- und Nachfragefunktion verwechseln.

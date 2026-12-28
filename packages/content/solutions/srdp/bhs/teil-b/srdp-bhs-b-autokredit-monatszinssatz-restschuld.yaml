@@ -1,0 +1,26 @@
+id: srdp-bhs-b-autokredit-monatszinssatz-restschuld
+subtasks:
+  a:
+    hints:
+      - |-
+        Barwert aller $[[12*o.yrs]]$ nachschüssigen Monatsraten = Kreditbetrag $[[o.K]]$.
+      - |-
+        $[[o.K]] = [[o.R]] \cdot \frac{q_{12}^{[[12*o.yrs]]} - 1}{q_{12} - 1} \cdot \frac{1}{q_{12}^{[[12*o.yrs]]}}$ mit Technologie nach $q_{12}$ lösen.
+      - |-
+        Restschuld nach $[[o.m]]$ Raten: $[[o.K]] \cdot q_{12}^{[[o.m]]} - [[o.R]] \cdot \frac{q_{12}^{[[o.m]]} - 1}{q_{12} - 1}$.
+    solution: |-
+      **1. Gleichung:** $[[o.K]] = [[o.R]] \cdot \frac{1 - q_{12}^{-[[12*o.yrs]]}}{q_{12} - 1}$ (Laufzeit $[[o.yrs]] \cdot 12 = [[12*o.yrs]]$ Monate)
+
+      **2. Monatszinssatz:** numerisch lösen ⇒ $i_{12} = q_{12} - 1$ (in Prozent)
+
+      **3. Restschuld:** aufgezinster Kredit minus Endwert der bezahlten Raten: $[[o.K]] \cdot q_{12}^{[[o.m]]} - [[o.R]] \cdot \frac{q_{12}^{[[o.m]]} - 1}{q_{12} - 1}$
+
+      **4. Kontrolle:** Die Restschuld muss gleich dem Barwert der restlichen $[[12*o.yrs - o.m]]$ Raten sein.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.K))]] = [[o.R]] (1 - x^(-[[12*o.yrs]])) / (x - 1), x = 1.003)` liefert $q_{12}$; damit die Restschuld-Formel auswerten (bzw. den Finanzrechner verwenden).
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Jahre statt der Monate als Laufzeit verwenden.
+      - Für die Restschuld nur die bezahlten Raten vom Kredit abziehen (ohne Zinsen).

@@ -1,0 +1,22 @@
+id: srdp-bhs-b-alpha-zerfall-doppeltlogarithmisch
+subtasks:
+  a:
+    hints:
+      - |-
+        Gerade im doppeltlogarithmischen Diagramm: $\lg(\lambda) = k \cdot \lg(s) + d$.
+      - |-
+        Steigung aus den zwei Punkten: $k = \frac{[[o.y2]] - ([[o.y1]])}{0{,}6 - 0{,}4}$.
+      - |-
+        Entlogarithmieren: $\lambda = 10^{k \lg(s) + d} = 10^d \cdot s^k$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.y2 - o.y1]]}{0{,}2} = [[o.k]]$
+
+      **2. Achsenabschnitt:** $d = [[o.y2]] - [[o.k]] \cdot 0{,}6 = [[num(o.y2-0.6*o.k,1)]]$
+
+      **3. Entlogarithmieren:** $\lambda = 10^{[[num(o.y2-0.6*o.k,1)]]} \cdot 10^{[[o.k]] \lg(s)} = 10^{[[num(o.y2-0.6*o.k,1)]]} \cdot s^{[[o.k]]}$ (Potenzfunktion)
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $k$ und $d$ vertauschen.
+      - $10^{k \cdot s + d}$ schreiben (das $\lg$ vor $s$ vergessen).
