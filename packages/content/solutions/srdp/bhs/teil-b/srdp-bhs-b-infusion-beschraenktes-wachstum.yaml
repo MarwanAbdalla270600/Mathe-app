@@ -1,0 +1,24 @@
+id: srdp-bhs-b-infusion-beschraenktes-wachstum
+subtasks:
+  a:
+    hints:
+      - |-
+        Variablen trennen: $\frac{dy}{y - [[o.S]]} = -[[o.k]] \, dt$.
+      - |-
+        Integrieren: $y(t) = [[o.S]] + C \cdot e^{-[[o.k]] t}$.
+      - |-
+        $y(0) = 0$ ⇒ $C = -[[o.S]]$; danach $t = [[o.t]]$ einsetzen.
+    solution: |-
+      **1. Allgemeine Lösung:** $\ln|y - [[o.S]]| = -[[o.k]] t + C_1$ ⇒ $y(t) = [[o.S]] + C \cdot e^{-[[o.k]] t}$
+
+      **2. Anfangsbedingung:** $0 = [[o.S]] + C$ ⇒ $y(t) = [[o.S]] \cdot (1 - e^{-[[o.k]] t})$
+
+      **3. Einsetzen:** $y([[o.t]]) = [[o.S]] \cdot (1 - e^{-[[num(val(o.k)*o.t,3)]]}) \approx [[num(o.S*(1-exp(-val(o.k)*o.t)),2)]]$ mg/L
+
+      **Mit GeoGebra:** `LöseODE(-[[dot(val(o.k))]] (y - [[o.S]]), (0, 0))`, dann den Funktionswert an der Stelle $[[o.t]]$.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $y(t) = [[o.S]] \cdot e^{-[[o.k]] t}$ (Anfangswert $[[o.S]]$ statt $0$).
+      - Den Sättigungswert $[[o.S]]$ als Ergebnis angeben.

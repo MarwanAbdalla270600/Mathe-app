@@ -1,0 +1,24 @@
+id: srdp-bhs-b-huettenkredit-semesterzins-annuitaet
+subtasks:
+  a:
+    hints:
+      - |-
+        Äquivalenter Jahreszinssatz zum Semesterzinssatz: $i = (1 + i_2)^2 - 1$.
+      - |-
+        Annuität bei $48$ Monatsraten: $A = K \cdot \frac{q^{48} \cdot (q - 1)}{q^{48} - 1}$ mit $q = 1 + [[o.im]]$.
+      - |-
+        Im Monat $1$ fallen Zinsen $K \cdot i_{12}$ an; der Rest der Zahlung von € $[[o.P]]$ ist Tilgung.
+    solution: |-
+      **1. Jahreszinssatz:** $i = (1 + [[num((val(o.s)/100),4)]])^2 - 1 \approx [[num(100*((1+(val(o.s)/100))^2-1),2)]]\,\%$
+
+      **2. Annuität:** $q = [[num(1+(val(o.im)/100),4)]]$, $A = [[o.K]] \cdot \frac{[[num(1+(val(o.im)/100),4)]]^{48} \cdot [[num((val(o.im)/100),4)]]}{[[num(1+(val(o.im)/100),4)]]^{48} - 1} \approx [[num(val(o.K)*(1+(val(o.im)/100))^48*(val(o.im)/100)/((1+(val(o.im)/100))^48-1),2)]]$ €
+
+      **3. Tilgungsanteil Monat 1:** Zinsen $[[o.K]] \cdot [[num((val(o.im)/100),4)]] = [[num(val(o.K)*(val(o.im)/100),2)]]$ €, Tilgung $[[o.P]] - [[num(val(o.K)*(val(o.im)/100),2)]] = [[num(o.P-val(o.K)*(val(o.im)/100),2)]]$ €
+
+      **Mit GeoGebra:** `Rate([[dot((val(o.im)/100))]], 48, -[[dot(val(o.K))]])` liefert die Annuität.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Semesterzinssatz verdoppeln statt $(1 + i_2)^2 - 1$ zu rechnen.
+      - Die Zinsen statt der Tilgung als Tilgungsanteil angeben.

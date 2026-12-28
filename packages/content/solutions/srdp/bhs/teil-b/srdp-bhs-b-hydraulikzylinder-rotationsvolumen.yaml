@@ -1,0 +1,26 @@
+id: srdp-bhs-b-hydraulikzylinder-rotationsvolumen
+subtasks:
+  a:
+    hints:
+      - |-
+        Rotationsvolumen um die $x$-Achse: $V = \pi \cdot \int_0^{x_N} (f(x))^2 \, \mathrm{d}x$.
+      - |-
+        Nullstelle: $\frac{1}{[[o.p]] x + [[o.q]]} = [[o.s]]$ ⇒ $x_N \approx [[num(((1/val(o.s)-val(o.q))/val(o.p)),3)]]$.
+      - |-
+        Das Integral am besten mit Technologie berechnen (oder $(f(x))^2$ ausmultiplizieren und gliedweise integrieren).
+    solution: |-
+      **1. Nullstelle:** $[[o.p]] x_N + [[o.q]] = \frac{1}{[[o.s]]}$ ⇒ $x_N \approx [[num(((1/val(o.s)-val(o.q))/val(o.p)),3)]]$
+
+      **2. Quadrat:** $(f(x))^2 = \frac{1}{([[o.p]] x + [[o.q]])^2} - \frac{2 \cdot [[o.s]]}{[[o.p]] x + [[o.q]]} + [[o.s]]^2$
+
+      **3. Stammfunktion:** $-\frac{1}{[[o.p]] \cdot ([[o.p]] x + [[o.q]])} - \frac{2 \cdot [[o.s]]}{[[o.p]]} \ln([[o.p]] x + [[o.q]]) + [[num(val(o.s)^2,2)]] x$
+
+      **4. Volumen:** $V = \pi \cdot \left\lbrack \ldots \right\rbrack_0^{[[num(((1/val(o.s)-val(o.q))/val(o.p)),3)]]} \approx [[num(pi*((-1/(val(o.p)*(val(o.p)*((1/val(o.s)-val(o.q))/val(o.p))+val(o.q)))-2*val(o.s)/val(o.p)*ln(val(o.p)*((1/val(o.s)-val(o.q))/val(o.p))+val(o.q))+val(o.s)^2*((1/val(o.s)-val(o.q))/val(o.p)))-(-1/(val(o.p)*(val(o.p)*0+val(o.q)))-2*val(o.s)/val(o.p)*ln(val(o.p)*0+val(o.q))+val(o.s)^2*0)),2)]]$ VE
+
+      **Mit GeoGebra:** `f(x) = 1 / ([[dot(val(o.p))]] x + [[dot(val(o.q))]]) - [[dot(val(o.s))]]`, `xN = Nullstelle(f)`, dann `pi Integral(f^2, 0, xN)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\pi \int f(x) \, \mathrm{d}x$ ohne Quadrat rechnen.
+      - Rotation um die $y$-Achse statt um die $x$-Achse.

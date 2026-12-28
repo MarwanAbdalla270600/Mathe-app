@@ -298,7 +298,7 @@ export const parseFormatted = (v: Value): number => {
   if (typeof v === 'number') return v;
   if (typeof v !== 'string')
     throw new ExpressionError(`val: Zahl erwartet, erhalten ${JSON.stringify(v)}`);
-  let s = v.replace(/\$/g, '').replace(/\\[,;!]|\s|~/g, '');
+  let s = v.replace(/\$|€|\\?%/g, '').replace(/\\[,;!]|\s|~/g, '');
   const neg = s.startsWith('-');
   if (neg) s = s.slice(1);
   const frac = /^\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}$/.exec(s);

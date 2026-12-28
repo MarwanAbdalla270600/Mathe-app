@@ -1,0 +1,31 @@
+id: srdp-bhs-b-hustensaft-maximaler-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        Einschränkungen: $0{,}05 x + 0{,}1 y \leq [[o.L]]$, $x \leq [[o.Xm]]$, $y \leq [[o.Ym]]$, $x, y \geq 0$.
+      - |-
+        Eckpunkte: Schnittpunkte der Abfüllgeraden mit $y = [[o.Ym]]$ und mit $x = [[o.Xm]]$.
+      - |-
+        $E(x, y) = [[o.p1]] x + [[o.p2]] y$ in allen Eckpunkten auswerten.
+    solution: |-
+      **1. Eckpunkte:**
+      - $y = [[o.Ym]]$ in $0{,}05 x + 0{,}1 y = [[o.L]]$: $x = [[num(min(o.Xm,max(0,20*o.L-2*o.Ym)),0)]]$ ⇒ $([[num(min(o.Xm,max(0,20*o.L-2*o.Ym)),0)]] \mid [[o.Ym]])$
+      - $x = [[o.Xm]]$: $y = [[num(min(o.Ym,max(0,10*o.L-0.5*o.Xm)),0)]]$ ⇒ $([[o.Xm]] \mid [[num(min(o.Ym,max(0,10*o.L-0.5*o.Xm)),0)]])$
+      - außerdem $(0 \mid [[o.Ym]])$ und $([[o.Xm]] \mid 0)$
+
+      **2. Erlöse:**
+      - $E(0, [[o.Ym]]) = [[num((val(o.p1)*(0)+val(o.p2)*(o.Ym)),2)]]$
+      - $E([[num(min(o.Xm,max(0,20*o.L-2*o.Ym)),0)]], [[o.Ym]]) = [[num((val(o.p1)*(min(o.Xm,max(0,20*o.L-2*o.Ym)))+val(o.p2)*(o.Ym)),2)]]$
+      - $E([[o.Xm]], [[num(min(o.Ym,max(0,10*o.L-0.5*o.Xm)),0)]]) = [[num((val(o.p1)*(o.Xm)+val(o.p2)*(min(o.Ym,max(0,10*o.L-0.5*o.Xm)))),2)]]$
+      - $E([[o.Xm]], 0) = [[num((val(o.p1)*(o.Xm)+val(o.p2)*(0)),2)]]$
+
+      **3. Maximum:** € $[[num(max(max((val(o.p1)*(0)+val(o.p2)*(o.Ym)),(val(o.p1)*(min(o.Xm,max(0,20*o.L-2*o.Ym)))+val(o.p2)*(o.Ym))),max((val(o.p1)*(o.Xm)+val(o.p2)*(min(o.Ym,max(0,10*o.L-0.5*o.Xm)))),(val(o.p1)*(o.Xm)+val(o.p2)*(0)))),2)]]$
+
+      **Mit GeoGebra:** Ungleichungen zeichnen, Eckpunkte mit `Schneide` bestimmen, `E(x, y) = [[dot(val(o.p1))]] x + [[dot(val(o.p2))]] y` auswerten.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Abfüllmenge in ml statt in Litern ansetzen.
+      - Den Punkt $([[o.Xm]] \mid [[o.Ym]])$ verwenden, der die Abfüllmenge überschreitet.

@@ -203,6 +203,8 @@ describe('val – formatierte Zahlen aus Variantenfeldern', () => {
     ['-\\frac{8}{3}', -8 / 3],
     ['$2$', 2],
     ['10\\,000', 10000],
+    ['€ $12\\,000$', 12000],
+    ['3{,}5\\,\\%', 3.5],
     [7, 7],
   ])('%s', (input, expected) => {
     expect(evaluate('val(x)', { x: input })).toBeCloseTo(expected);

@@ -1,0 +1,26 @@
+id: srdp-bhs-b-infrarotheizung-viereck-flaeche-umfang
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Diagonale $\overline{AC}$ teilt das Viereck in die Dreiecke $ABC$ und $ACD$.
+      - |-
+        Dreieck $ABC$: Kosinussatz mit $\beta$ liefert $\overline{AC}$. Dreieck $ACD$: Sinussatz liefert den Winkel bei $C$ (gegenüber von $d$).
+      - |-
+        Dann den Winkel bei $A$ im Dreieck $ACD$ und $c$ mit dem Sinussatz; Flächen mit $\frac{1}{2} \cdot \text{Seite} \cdot \text{Seite} \cdot \sin(\text{Zwischenwinkel})$.
+    solution: |-
+      **1. Diagonale:** $\overline{AC} = \sqrt{[[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[o.be]]^\circ)} \approx [[num(sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be)),2)]]$ cm
+
+      **2. Winkel bei $C$ (Dreieck $ACD$):** $\sin(\gamma_2) = \frac{[[o.d]] \cdot \sin([[o.de]]^\circ)}{[[num(sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be)),2)]]}$ ⇒ $\gamma_2 \approx [[num(asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))),2)]]^\circ$; Winkel bei $A$: $180^\circ - [[o.de]]^\circ - [[num(asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))),2)]]^\circ \approx [[num(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))),2)]]^\circ$
+
+      **3. Seite $c$:** $c = \frac{[[num(sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be)),2)]] \cdot \sin([[num(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))),2)]]^\circ)}{\sin([[o.de]]^\circ)} \approx [[num((sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))*sind(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))))/sind(val(o.de))),2)]]$ cm
+
+      **4. Fläche:** $\frac{1}{2} \cdot [[o.a]] \cdot [[o.b]] \cdot \sin([[o.be]]^\circ) + \frac{1}{2} \cdot [[o.d]] \cdot [[num((sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))*sind(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))))/sind(val(o.de))),2)]] \cdot \sin([[o.de]]^\circ) \approx [[num(0.5*val(o.a)*val(o.b)*sind(o.be)+0.5*val(o.d)*(sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))*sind(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))))/sind(val(o.de)))*sind(val(o.de)),0)]]$ cm²
+
+      **5. Umfang:** $[[o.a]] + [[o.b]] + [[num((sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))*sind(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))))/sind(val(o.de))),2)]] + [[o.d]] \approx [[num(val(o.a)+val(o.b)+(sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))*sind(180-val(o.de)-asind(val(o.d)*sind(val(o.de))/sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be))))/sind(val(o.de)))+val(o.d),1)]]$ cm
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Im Dreieck $ACD$ den Winkel bei $C$ und bei $A$ verwechseln.
+      - Die Seite $c$ beim Umfang vergessen.

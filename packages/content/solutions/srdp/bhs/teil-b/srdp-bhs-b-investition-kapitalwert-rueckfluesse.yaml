@@ -1,0 +1,42 @@
+id: srdp-bhs-b-investition-kapitalwert-rueckfluesse
+subtasks:
+  a:
+    hints:
+      - |-
+        Kapitalwert: alle Zahlungen auf den Zeitpunkt $0$ abzinsen.
+      - |-
+        Rückfluss im Jahr $k$ durch $q^k$ dividieren, $q = 1 + \frac{[[o.i]]}{100}$.
+      - |-
+        Die Anschaffungsauszahlung wird nicht abgezinst und abgezogen.
+    solution: |-
+      **1. Barwerte:** $\frac{[[num(val(o.r1),0)]]}{[[num((1+val(o.i)/100),2)]]} + \frac{[[num(val(o.r2),0)]]}{[[num((1+val(o.i)/100),2)]]^2} + \frac{[[num(val(o.r3),0)]]}{[[num((1+val(o.i)/100),2)]]^3} + \frac{[[num(val(o.r4),0)]]}{[[num((1+val(o.i)/100),2)]]^4} \approx [[num(val(o.r1)/(1+val(o.i)/100)+val(o.r2)/(1+val(o.i)/100)^2+val(o.r3)/(1+val(o.i)/100)^3+val(o.r4)/(1+val(o.i)/100)^4,0)]]$
+
+      **2. Kapitalwert:** $C_0 = -[[num(val(o.Ak),0)]] + [[num(val(o.r1)/(1+val(o.i)/100)+val(o.r2)/(1+val(o.i)/100)^2+val(o.r3)/(1+val(o.i)/100)^3+val(o.r4)/(1+val(o.i)/100)^4,0)]] \approx [[num(-val(o.Ak)+val(o.r1)/(1+val(o.i)/100)+val(o.r2)/(1+val(o.i)/100)^2+val(o.r3)/(1+val(o.i)/100)^3+val(o.r4)/(1+val(o.i)/100)^4,0)]]$ €
+
+      **3. Deutung:** [[-val(o.Ak)+val(o.r1)/(1+val(o.i)/100)+val(o.r2)/(1+val(o.i)/100)^2+val(o.r3)/(1+val(o.i)/100)^3+val(o.r4)/(1+val(o.i)/100)^4 < 0 ? 'Negativer Kapitalwert: Die Investition ist beim Kalkulationszinssatz nicht vorteilhaft.' : 'Positiver Kapitalwert: Die Investition ist vorteilhaft.']]
+
+      **Mit GeoGebra:** `-[[dot(val(o.Ak))]] + Summe({[[dot(val(o.r1))]], [[dot(val(o.r2))]], [[dot(val(o.r3))]], [[dot(val(o.r4))]]} / [[dot((1+val(o.i)/100))]]^{1, 2, 3, 4})`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Alle Rückflüsse mit demselben Faktor abzinsen.
+      - Aufzinsen statt abzinsen.
+  b:
+    hints:
+      - |-
+        Alle Rückflüsse auf das Ende von Jahr $4$ aufzinsen (Wiederveranlagungszinssatz $[[o1.rr]]\,\%$).
+      - |-
+        Endwert $= R_1 q^3 + R_2 q^2 + R_3 q + R_4$ mit $q = 1 + \frac{[[o1.rr]]}{100}$.
+      - |-
+        MI(1+val(o1.rr)/100) aus $A \cdot (1 + \text{MI(1+val(o1.rr)/100)})^4 = \text{Endwert}$.
+    solution: |-
+      **1. Endwert:** $[[num(val(o1.r1),0)]] \cdot [[num((1+val(o1.rr)/100),3)]]^3 + [[num(val(o1.r2),0)]] \cdot [[num((1+val(o1.rr)/100),3)]]^2 + [[num(val(o1.r3),0)]] \cdot [[num((1+val(o1.rr)/100),3)]] + [[num(val(o1.r4),0)]] \approx [[num((val(o1.r1)*(1+val(o1.rr)/100)^3+val(o1.r2)*(1+val(o1.rr)/100)^2+val(o1.r3)*(1+val(o1.rr)/100)+val(o1.r4)),2)]]$ €
+
+      **2. MI(1+val(o1.rr)/100):** $\sqrt[4]{\frac{[[num((val(o1.r1)*(1+val(o1.rr)/100)^3+val(o1.r2)*(1+val(o1.rr)/100)^2+val(o1.r3)*(1+val(o1.rr)/100)+val(o1.r4)),2)]]}{[[num(val(o1.Ak),0)]]}} - 1 \approx [[num(100*(((val(o1.r1)*(1+val(o1.rr)/100)^3+val(o1.r2)*(1+val(o1.rr)/100)^2+val(o1.r3)*(1+val(o1.rr)/100)+val(o1.r4))/val(o1.Ak))^(1/4)-1),2)]]\,\%$
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Rückflüsse abzinsen statt aufzinsen.
+      - Die vierte Wurzel vergessen (Gesamt- statt Jahresrendite).
