@@ -1,0 +1,24 @@
+id: srdp-bhs-a-ferienwohnung-kosten-geometrisch-arithmetisch
+subtasks:
+  a:
+    hints:
+      - |-
+        Rosenhof: geometrische Folge mit $q = 1 - \frac{[[o.p]]}{100} = [[num(1-o.p/100,2)]]$, also $a_n = [[o.c1]] \cdot q^{n-1}$.
+      - |-
+        Bergschlössl: arithmetische Folge $b_n = [[o.b1]] - (n - 1) \cdot [[o.db]]$.
+      - |-
+        Mindestens $[[o.pr]]\,\%$ billiger: $b_n \leq [[num(1-o.pr/100,2)]] \cdot [[o.b1]] = [[num((1-o.pr/100)*o.b1,0)]]$.
+    solution: |-
+      **1. Rosenhof, Woche [[o.k]]:** $a_{[[o.k]]} = [[o.c1]] \cdot [[num(1-o.p/100,2)]]^{[[o.k - 1]]} \approx [[num(o.c1*(1-o.p/100)^(o.k-1),2)]]$ Euro
+
+      **2. Bergschlössl, Bedingung:** $[[o.b1]] - (n - 1) \cdot [[o.db]] \leq [[num((1-o.pr/100)*o.b1,0)]]$ ⇒ $(n - 1) \cdot [[o.db]] \geq [[num(o.pr/100*o.b1,0)]]$ ⇒ $n - 1 \geq [[num(o.pr/100*o.b1/o.db,2)]]$
+
+      **3. Kleinste Woche:** $n = [[(ceil(o.pr/100*o.b1/o.db-0.000001)+1)]]$
+
+      **Mit GeoGebra:** `Folge([[o.c1]]*[[dot(1-o.p/100)]]^(n-1), n, 1, 10)` und `Folge([[o.b1]] - (n-1)*[[o.db]], n, 1, 15)` in der Tabelle ansehen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Exponenten $[[o.k]]$ statt $[[o.k - 1]]$ verwenden.
+      - Bei $n - 1 \geq \ldots$ das „$+1$“ für die Wochennummer vergessen.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-federung-mountainbike-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Masse | Druck) eingeben und lineare Regression durchführen.
+      - |-
+        Interpolation zwischen 80 kg und 90 kg: $p_I = [[o.y2]] + \frac{82 - 80}{90 - 80} \cdot ([[o.y3]] - [[o.y2]])$.
+      - |-
+        Differenz: $|p(82) - p_I|$.
+    solution: |-
+      **1. Regression:** $p(m) \approx [[num((0 - 0.019672131147540985*val(o.y0) - 0.007377049180327869*val(o.y1) + 0.000819672131147541*val(o.y2) + 0.009016393442622951*val(o.y3) + 0.01721311475409836*val(o.y4)),3)]] \cdot m [[val((1.7540983606557377*val(o.y0) + 0.7827868852459017*val(o.y1) + 0.13524590163934427*val(o.y2) - 0.5122950819672131*val(o.y3) - 1.1598360655737705*val(o.y4))) < 0 ? '-' : '+']] [[num(abs((1.7540983606557377*val(o.y0) + 0.7827868852459017*val(o.y1) + 0.13524590163934427*val(o.y2) - 0.5122950819672131*val(o.y3) - 1.1598360655737705*val(o.y4))),2)]]$
+
+      **2. Modellwert:** $p(82) \approx [[num(82*(0 - 0.019672131147540985*val(o.y0) - 0.007377049180327869*val(o.y1) + 0.000819672131147541*val(o.y2) + 0.009016393442622951*val(o.y3) + 0.01721311475409836*val(o.y4))+(1.7540983606557377*val(o.y0) + 0.7827868852459017*val(o.y1) + 0.13524590163934427*val(o.y2) - 0.5122950819672131*val(o.y3) - 1.1598360655737705*val(o.y4)),2)]]$ psi
+
+      **3. Interpolation:** $p_I = [[o.y2]] + 0{,}2 \cdot ([[o.y3]] - [[o.y2]]) = [[num((val(o.y2)+0.2*(val(o.y3)-val(o.y2))),1)]]$ psi
+
+      **4. Differenz:** $|[[num(82*(0 - 0.019672131147540985*val(o.y0) - 0.007377049180327869*val(o.y1) + 0.000819672131147541*val(o.y2) + 0.009016393442622951*val(o.y3) + 0.01721311475409836*val(o.y4))+(1.7540983606557377*val(o.y0) + 0.7827868852459017*val(o.y1) + 0.13524590163934427*val(o.y2) - 0.5122950819672131*val(o.y3) - 1.1598360655737705*val(o.y4)),2)]] - [[num((val(o.y2)+0.2*(val(o.y3)-val(o.y2))),1)]]| \approx [[num(abs(82*(0 - 0.019672131147540985*val(o.y0) - 0.007377049180327869*val(o.y1) + 0.000819672131147541*val(o.y2) + 0.009016393442622951*val(o.y3) + 0.01721311475409836*val(o.y4))+(1.7540983606557377*val(o.y0) + 0.7827868852459017*val(o.y1) + 0.13524590163934427*val(o.y2) - 0.5122950819672131*val(o.y3) - 1.1598360655737705*val(o.y4))-(val(o.y2)+0.2*(val(o.y3)-val(o.y2)))),1)]]$ psi
+
+      **Mit GeoGebra:** `p = TrendPoly({(55, [[o.y0]]), (70, [[o.y1]]), (80, [[o.y2]]), (90, [[o.y3]]), (100, [[o.y4]])}, 1)`, dann `abs(p(82) - [[dot((val(o.y2)+0.2*(val(o.y3)-val(o.y2))))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei der Interpolation den Anteil $\frac{2}{10}$ falsch ansetzen.
+      - Steigung und Achsenabschnitt vertauschen.

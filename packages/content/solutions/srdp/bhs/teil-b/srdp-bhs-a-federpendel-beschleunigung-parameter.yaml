@@ -1,0 +1,24 @@
+id: srdp-bhs-a-federpendel-beschleunigung-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Amplitude = größter Betrag der Beschleunigung: $A = [[o.Am]]$.
+      - |-
+        $\omega = \frac{2\pi}{T} = \frac{2\pi}{[[o.T]]}$.
+      - |-
+        Ein Sinus, der im Ursprung fallend beginnt: $\sin(z + \pi) = -\sin(z)$ ⇒ $\varphi = \pi$.
+    solution: |-
+      **1. Amplitude:** $A = [[o.Am]]$ m/s²
+
+      **2. Kreisfrequenz:** $\omega = \frac{2\pi}{[[o.T]]} = \frac{\pi}{[[num(o.T/2,1)]]} \approx [[num(2*pi/o.T,4)]]$
+
+      **3. Phase:** $a(0) = 0$ und fallend ⇒ $a(t) = -[[o.Am]] \sin(\omega t) = [[o.Am]] \sin(\omega t + \pi)$ ⇒ $\varphi = \pi$
+
+      **Mit GeoGebra:** `a(t) = [[dot(val(o.Am))]] sin(2pi/[[o.T]] t + pi)` zeichnen und mit der Abbildung vergleichen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\omega = \frac{\pi}{T}$ verwenden.
+      - $\varphi = 0$ wählen – dann würde der Graph im Ursprung steigen.

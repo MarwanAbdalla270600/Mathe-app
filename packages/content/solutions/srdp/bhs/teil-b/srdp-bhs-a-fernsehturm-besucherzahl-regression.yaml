@@ -1,0 +1,24 @@
+id: srdp-bhs-a-fernsehturm-besucherzahl-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Jahre ab 2007 | Besucher) eingeben und lineare Regression durchführen.
+      - |-
+        2025 entspricht $t = 18$.
+      - |-
+        Prognose: $f(18)$.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num((0 - 0.06578947368421052*val(o.y0) - 0.039473684210526314*val(o.y1) - 0.013157894736842105*val(o.y2) + 0.05263157894736842*val(o.y3) + 0.06578947368421052*val(o.y4)),0)]] \cdot t + [[num((0.5289473684210526*val(o.y0) + 0.3973684210526316*val(o.y1) + 0.2657894736842105*val(o.y2) - 0.06315789473684211*val(o.y3) - 0.12894736842105264*val(o.y4)),0)]]$
+
+      **2. Zeitpunkt:** $t = 2025 - 2007 = 18$
+
+      **3. Prognose:** $f(18) \approx [[num(18*(0 - 0.06578947368421052*val(o.y0) - 0.039473684210526314*val(o.y1) - 0.013157894736842105*val(o.y2) + 0.05263157894736842*val(o.y3) + 0.06578947368421052*val(o.y4))+(0.5289473684210526*val(o.y0) + 0.3973684210526316*val(o.y1) + 0.2657894736842105*val(o.y2) - 0.06315789473684211*val(o.y3) - 0.12894736842105264*val(o.y4)),0)]]$ Besucher/innen
+
+      **Mit GeoGebra:** `f = TrendPoly({(0, [[o.y0]]), (2, [[o.y1]]), (4, [[o.y2]]), (9, [[o.y3]]), (10, [[o.y4]])}, 1)`, dann `f(18)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $t = 2025$ oder $t = 17$ einsetzen.
+      - Mit gerundeten Koeffizienten zu grob rechnen.
