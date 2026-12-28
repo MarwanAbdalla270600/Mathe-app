@@ -1,0 +1,22 @@
+id: srdp-bhs-a-schlosspark-schilf-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $h(t) = k \cdot t + d$ durchführen.
+      - |-
+        $h(20)$ berechnen.
+      - |-
+        Achtung: $20$ Wochen liegt weit außerhalb der Messdaten (Extrapolation).
+    solution: |-
+      **1. Regression:** $h(t) \approx [[num(((0 - 0.14285714285714285*val(o.y0) - 0.08571428571428572*val(o.y1) - 0.02857142857142857*val(o.y2) + 0.02857142857142857*val(o.y3) + 0.08571428571428572*val(o.y4) + 0.14285714285714285*val(o.y5))),3)]] \cdot t [[((0.6666666666666666*val(o.y0) + 0.4666666666666667*val(o.y1) + 0.26666666666666666*val(o.y2) + 0.06666666666666667*val(o.y3) - 0.13333333333333333*val(o.y4) - 0.3333333333333333*val(o.y5))) < 0 ? '-' : '+']] [[num(abs(((0.6666666666666666*val(o.y0) + 0.4666666666666667*val(o.y1) + 0.26666666666666666*val(o.y2) + 0.06666666666666667*val(o.y3) - 0.13333333333333333*val(o.y4) - 0.3333333333333333*val(o.y5)))),2)]]$
+
+      **2. Prognose:** $h(20) \approx [[num(((0 - 0.14285714285714285*val(o.y0) - 0.08571428571428572*val(o.y1) - 0.02857142857142857*val(o.y2) + 0.02857142857142857*val(o.y3) + 0.08571428571428572*val(o.y4) + 0.14285714285714285*val(o.y5))),3)]] \cdot 20 [[((0.6666666666666666*val(o.y0) + 0.4666666666666667*val(o.y1) + 0.26666666666666666*val(o.y2) + 0.06666666666666667*val(o.y3) - 0.13333333333333333*val(o.y4) - 0.3333333333333333*val(o.y5))) < 0 ? '-' : '+']] [[num(abs(((0.6666666666666666*val(o.y0) + 0.4666666666666667*val(o.y1) + 0.26666666666666666*val(o.y2) + 0.06666666666666667*val(o.y3) - 0.13333333333333333*val(o.y4) - 0.3333333333333333*val(o.y5)))),2)]] \approx [[num(20*((0 - 0.14285714285714285*val(o.y0) - 0.08571428571428572*val(o.y1) - 0.02857142857142857*val(o.y2) + 0.02857142857142857*val(o.y3) + 0.08571428571428572*val(o.y4) + 0.14285714285714285*val(o.y5)))+((0.6666666666666666*val(o.y0) + 0.4666666666666667*val(o.y1) + 0.26666666666666666*val(o.y2) + 0.06666666666666667*val(o.y3) - 0.13333333333333333*val(o.y4) - 0.3333333333333333*val(o.y5))),1)]]$ cm
+
+      **Mit GeoGebra:** `h = TrendPoly({(1, [[dot(val(o.y0))]]), (2, [[dot(val(o.y1))]]), (3, [[dot(val(o.y2))]]), (4, [[dot(val(o.y3))]]), (5, [[dot(val(o.y4))]]), (6, [[dot(val(o.y5))]])}, 1)`, dann `h(20)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Mit gerundeten Koeffizienten stark abweichende Werte erhalten (möglichst genau weiterrechnen).

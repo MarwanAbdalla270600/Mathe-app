@@ -1,0 +1,22 @@
+id: srdp-bhs-a-schlafdauer-fernsehzeit-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben (auch doppelte $x$-Werte) und eine lineare Regression $f(x) = k \cdot x + d$ durchführen.
+      - |-
+        Die Steigung ist negativ: mehr Schlaf, weniger Fernsehen.
+      - |-
+        $f(7{,}5)$ berechnen.
+    solution: |-
+      **1. Regression:** $f(x) \approx [[num(((0 - 0.14285714285714285*val(o.y0) - 0.07857142857142857*val(o.y1) - 0.07857142857142857*val(o.y2) - 0.014285714285714285*val(o.y3) - 0.014285714285714285*val(o.y4) + 0.05*val(o.y5) + 0.05*val(o.y6) + 0.11428571428571428*val(o.y7) + 0.11428571428571428*val(o.y8))),4)]] \cdot x [[((1.2857142857142858*val(o.y0) + 0.7571428571428571*val(o.y1) + 0.7571428571428571*val(o.y2) + 0.22857142857142856*val(o.y3) + 0.22857142857142856*val(o.y4) - 0.3*val(o.y5) - 0.3*val(o.y6) - 0.8285714285714286*val(o.y7) - 0.8285714285714286*val(o.y8))) < 0 ? '-' : '+']] [[num(abs(((1.2857142857142858*val(o.y0) + 0.7571428571428571*val(o.y1) + 0.7571428571428571*val(o.y2) + 0.22857142857142856*val(o.y3) + 0.22857142857142856*val(o.y4) - 0.3*val(o.y5) - 0.3*val(o.y6) - 0.8285714285714286*val(o.y7) - 0.8285714285714286*val(o.y8)))),3)]]$
+
+      **2. Modellwert:** $f(7{,}5) \approx [[num(((0 - 0.14285714285714285*val(o.y0) - 0.07857142857142857*val(o.y1) - 0.07857142857142857*val(o.y2) - 0.014285714285714285*val(o.y3) - 0.014285714285714285*val(o.y4) + 0.05*val(o.y5) + 0.05*val(o.y6) + 0.11428571428571428*val(o.y7) + 0.11428571428571428*val(o.y8))),4)]] \cdot 7{,}5 [[((1.2857142857142858*val(o.y0) + 0.7571428571428571*val(o.y1) + 0.7571428571428571*val(o.y2) + 0.22857142857142856*val(o.y3) + 0.22857142857142856*val(o.y4) - 0.3*val(o.y5) - 0.3*val(o.y6) - 0.8285714285714286*val(o.y7) - 0.8285714285714286*val(o.y8))) < 0 ? '-' : '+']] [[num(abs(((1.2857142857142858*val(o.y0) + 0.7571428571428571*val(o.y1) + 0.7571428571428571*val(o.y2) + 0.22857142857142856*val(o.y3) + 0.22857142857142856*val(o.y4) - 0.3*val(o.y5) - 0.3*val(o.y6) - 0.8285714285714286*val(o.y7) - 0.8285714285714286*val(o.y8)))),3)]] \approx [[num(7.5*((0 - 0.14285714285714285*val(o.y0) - 0.07857142857142857*val(o.y1) - 0.07857142857142857*val(o.y2) - 0.014285714285714285*val(o.y3) - 0.014285714285714285*val(o.y4) + 0.05*val(o.y5) + 0.05*val(o.y6) + 0.11428571428571428*val(o.y7) + 0.11428571428571428*val(o.y8)))+((1.2857142857142858*val(o.y0) + 0.7571428571428571*val(o.y1) + 0.7571428571428571*val(o.y2) + 0.22857142857142856*val(o.y3) + 0.22857142857142856*val(o.y4) - 0.3*val(o.y5) - 0.3*val(o.y6) - 0.8285714285714286*val(o.y7) - 0.8285714285714286*val(o.y8))),2)]]$ h
+
+      **Mit GeoGebra:** `f = TrendPoly({(6, [[dot(val(o.y0))]]), (7, [[dot(val(o.y1))]]), (7, [[dot(val(o.y2))]]), (8, [[dot(val(o.y3))]]), (8, [[dot(val(o.y4))]]), (9, [[dot(val(o.y5))]]), (9, [[dot(val(o.y6))]]), (10, [[dot(val(o.y7))]]), (10, [[dot(val(o.y8))]])}, 1)`, dann `f(7.5)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Doppelte $x$-Werte nur einmal eingeben (verändert die Regression).
+      - Steigung und Achsenabschnitt vertauschen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-schleimpilz-zeitpunkt-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichung $[[o.S]] - [[o.Am]] \cdot e^{-[[o.k]] t} = [[o.y]]$ aufstellen.
+      - |-
+        Die Exponentialfunktion isolieren: $e^{-[[o.k]] t} = \frac{[[o.S]] - [[o.y]]}{[[o.Am]]}$.
+      - |-
+        Logarithmieren und durch $-[[o.k]]$ dividieren.
+    solution: |-
+      **1. Isolieren:** $e^{-[[o.k]] t} = \frac{[[o.S - o.y]]}{[[o.Am]]} \approx [[num((o.S-o.y)/o.Am,4)]]$
+
+      **2. Logarithmieren:** $-[[o.k]] t = \ln([[num((o.S-o.y)/o.Am,4)]]) \approx [[num(ln((o.S-o.y)/o.Am),4)]]$
+
+      **3. Lösen:** $t \approx [[num(-ln((o.S-o.y)/o.Am)/val(o.k),2)]]$ h
+
+      **Mit GeoGebra:** `Löse([[o.S]] - [[o.Am]] exp(-[[dot(val(o.k))]] t) = [[o.y]], t)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.y]]}{[[o.Am]]}$ statt $\frac{[[o.S]] - [[o.y]]}{[[o.Am]]}$ logarithmieren.
+      - Das Minuszeichen beim Dividieren verlieren (negative Zeit).

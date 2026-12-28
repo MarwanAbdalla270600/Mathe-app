@@ -1,0 +1,28 @@
+id: srdp-bhs-a-schlosspark-labyrinth-weglaenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Jeder Vektor = Endpunkt minus Anfangspunkt; $\vec{b}$ führt von $[[o.B1]]$ nach $[[o.B2]]$.
+      - |-
+        Länge eines Vektors: $\left|\begin{pmatrix} x \\ y \end{pmatrix}\right| = \sqrt{x^2 + y^2}$.
+      - |-
+        Weglänge = Summe der Längen aller Teilvektoren (nicht die Länge von $\overrightarrow{AP}$).
+    solution: |-
+      **1. Teilvektoren:**
+      - $\vec{a} = [[o.B1]] - [[o.A]]$
+      - $\vec{b} = [[o.B2]] - [[o.B1]]$
+      - $\vec{c} = [[o.B3]] - [[o.B2]]$
+      - $\vec{d} = [[o.P]] - [[o.B3]]$
+
+      **2. Längen:** jeweils $\sqrt{x^2 + y^2}$ der Komponenten berechnen.
+
+      **3. Weglänge:** $|\vec{a}| + |\vec{b}| + |\vec{c}| + |\vec{d}|$ (der direkte Abstand $|\overrightarrow{AP}|$ ist kürzer und nicht gefragt).
+
+      **Mit GeoGebra:** Punkte `A`, `B1`, `B2`, `B3`, `P` eingeben, dann `Länge(Polygonzug(A, B1, B2, B3, P))`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\vec{b}$ als Anfangs- minus Endpunkt berechnen (Vorzeichen falsch).
+      - Nur den Abstand von $A$ nach $P$ berechnen.
