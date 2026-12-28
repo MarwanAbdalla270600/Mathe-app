@@ -1,0 +1,24 @@
+id: srdp-bhs-a-thermosflasche-grenztemperatur-lambda
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $t \to \infty$ gilt $e^{-\lambda t} \to 0$.
+      - |-
+        $T([[o.t1]]) = [[o.y1]]$ ⇒ $e^{-[[o.t1]]\lambda} = \frac{[[o.y1]] - [[o.Tu]]}{[[o.Am]]}$.
+      - |-
+        Logarithmieren und durch $-[[o.t1]]$ dividieren.
+    solution: |-
+      **1. Grenzwert:** $T(t) \to [[o.Tu]] + 0 = [[o.Tu]]$ °C
+
+      **2. Umformen:** $e^{-[[o.t1]]\lambda} = \frac{[[o.y1 - o.Tu]]}{[[o.Am]]} \approx [[num((o.y1-o.Tu)/o.Am,4)]]$
+
+      **3. Parameter:** $\lambda = -\frac{1}{[[o.t1]]} \ln([[num((o.y1-o.Tu)/o.Am,4)]]) \approx [[num(-ln((o.y1-o.Tu)/o.Am)/o.t1,4)]]$
+
+      **Mit GeoGebra:** `Löse([[o.Tu]] + [[o.Am]] exp(-[[o.t1]] k) = [[o.y1]], k)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Als Grenzwert die Anfangstemperatur $[[o.Tu + o.Am]]$ °C angeben.
+      - $[[o.Tu]]$ vor dem Logarithmieren nicht abziehen.

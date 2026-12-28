@@ -1,0 +1,26 @@
+id: srdp-bhs-a-theater-sitzreihen-summe
+subtasks:
+  a:
+    hints:
+      - |-
+        Arithmetische Folge: $a_n = [[o.a1]] + (n - 1) \cdot [[o.d]]$.
+      - |-
+        Summe: $s_n = \frac{n}{2} \cdot \left(2 \cdot [[o.a1]] + (n - 1) \cdot [[o.d]]\right) = [[o.T]]$.
+      - |-
+        Quadratische Gleichung in $n$; nur die positive Lösung ist sinnvoll.
+    solution: |-
+      **1. Bildungsgesetz:** $a_n = [[o.a1]] + (n - 1) \cdot [[o.d]]$
+
+      **2. Gleichung:** $\frac{n}{2} \cdot \left([[2*o.a1]] + (n - 1) \cdot [[o.d]]\right) = [[o.T]]$ ⇔ $[[num(o.d/2,1)]] n^2 + [[num(o.a1-o.d/2,1)]] n - [[o.T]] = 0$
+
+      **3. Lösen:** positive Lösung $n = [[num(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d),2)]]$ ⇒ $[[round(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d))]]$ Sitzreihen
+
+      **4. Probe:** $s_{[[round(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d))]]} = \frac{[[round(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d))]]}{2} \cdot ([[2*o.a1]] + [[round(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d))-1]] \cdot [[o.d]]) = [[round(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d))*(2*o.a1+(round(((-(o.a1-o.d/2)+sqrt((o.a1-o.d/2)^2+2*o.d*o.T))/o.d))-1)*o.d)/2]]$ ✓
+
+      **Mit GeoGebra:** `Löse(n/2 (2*[[o.a1]] + (n - 1) [[o.d]]) = [[o.T]], n)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a_n = [[o.T]]$ statt $s_n = [[o.T]]$ lösen.
+      - $a_n = [[o.a1]] + n \cdot [[o.d]]$ verwenden.

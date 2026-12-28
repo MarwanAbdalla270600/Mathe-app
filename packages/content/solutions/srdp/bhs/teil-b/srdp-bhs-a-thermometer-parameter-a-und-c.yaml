@@ -1,0 +1,24 @@
+id: srdp-bhs-a-thermometer-parameter-a-und-c
+subtasks:
+  a:
+    hints:
+      - |-
+        $g(0) = c - a = [[o.T0]]$.
+      - |-
+        $g([[o.t1]]) = c - a \cdot e^{-[[o.lam]] \cdot [[o.t1]]} = [[o.T1]]$.
+      - |-
+        Erste von zweiter Gleichung abziehen ⇒ $a \cdot \left(1 - e^{-[[o.lam]] \cdot [[o.t1]]}\right) = [[num(val(o.T1)-val(o.T0),2)]]$.
+    solution: |-
+      **1. Exponentialterm:** $e^{-[[o.lam]] \cdot [[o.t1]]} \approx [[num(exp(-val(o.lam)*o.t1),4)]]$
+
+      **2. Parameter $a$:** $a = \frac{[[num(val(o.T1)-val(o.T0),2)]]}{1 - [[num(exp(-val(o.lam)*o.t1),4)]]} \approx [[num((val(o.T1)-val(o.T0))/(1-exp(-val(o.lam)*o.t1)),2)]]$
+
+      **3. Parameter $c$:** $c = [[o.T0]] + a \approx [[num(val(o.T0)+(val(o.T1)-val(o.T0))/(1-exp(-val(o.lam)*o.t1)),2)]]$
+
+      **Mit GeoGebra:** `Löse({c - a = [[dot(val(o.T0))]], c - a exp(-[[dot(val(o.lam))]] * [[o.t1]]) = [[dot(val(o.T1))]]}, {a, c})`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $c = [[o.T1]]$ setzen (das ist nur ein Zwischenwert, nicht die Grenztemperatur).
+      - $a$ und $c$ vertauschen.

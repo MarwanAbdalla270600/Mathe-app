@@ -1,0 +1,24 @@
+id: srdp-bhs-a-thermosflasche-anfangstemperatur-sigma
+subtasks:
+  a:
+    hints:
+      - |-
+        $T(0) = [[o.Tu]] + [[o.Am]] \cdot [[o.q]]^0$ und $[[o.q]]^0 = 1$.
+      - |-
+        $P(X < [[o.x0]]) = [[o.p]]\,\%$ ⇒ $z$-Wert mit $\Phi(z) = [[num(val(o.p)/100,2)]]$ bestimmen.
+      - |-
+        $z = \frac{[[o.x0]] - [[o.mu]]}{\sigma}$ nach $\sigma$ lösen.
+    solution: |-
+      **1. Anfangstemperatur:** $T(0) = [[o.Tu]] + [[o.Am]] = [[o.Tu + o.Am]]$ °C
+
+      **2. Quantil:** $\Phi(z) = [[num(val(o.p)/100,2)]]$ ⇒ $z \approx [[num((o.p == '3' ? -1.88079 : (o.p == '4' ? -1.75069 : -1.64485)),4)]]$
+
+      **3. Standardabweichung:** $\sigma = \frac{[[o.x0]] - [[o.mu]]}{[[num((o.p == '3' ? -1.88079 : (o.p == '4' ? -1.75069 : -1.64485)),4)]]} \approx [[num((o.x0-o.mu)/(o.p == '3' ? -1.88079 : (o.p == '4' ? -1.75069 : -1.64485)),2)]]$ °C
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(val(o.p)/100)]])` liefert $z$; oder direkt `Löse(Normal([[o.mu]], s, [[o.x0]], true) = [[dot(val(o.p)/100)]], s)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den positiven $z$-Wert verwenden (die Grenze liegt unter dem Erwartungswert).
+      - $T(0) = [[o.Am]]$ angeben.

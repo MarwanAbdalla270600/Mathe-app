@@ -1,0 +1,28 @@
+id: srdp-bhs-a-tennissocken-marktgleichgewicht-ueberhang
+subtasks:
+  a:
+    hints:
+      - |-
+        Marktgleichgewicht: $p_N(x) = p_A(x)$.
+      - |-
+        Die Gleichgewichtsmenge in $p_N$ (oder $p_A$) einsetzen ⇒ Gleichgewichtspreis.
+      - |-
+        Beim Preis $[[o.P]]$: Nachfragemenge aus $p_N(x) = [[o.P]]$, Angebotsmenge aus $p_A(x) = [[o.P]]$, dann Differenz.
+    solution: |-
+      **1. Gleichgewichtsmenge:** $[[o.c]] - [[o.s]] x = [[o.e0]] + [[o.m]] x$ ⇒ $x = \frac{[[o.c - o.e0]]}{[[num(val(o.s)+val(o.m),3)]]} \approx [[num((o.c-o.e0)/(val(o.s)+val(o.m)),1)]]$ Stück
+
+      **2. Gleichgewichtspreis:** $p_N([[num((o.c-o.e0)/(val(o.s)+val(o.m)),1)]]) \approx [[num(o.c-val(o.s)*(o.c-o.e0)/(val(o.s)+val(o.m)),2)]]$ €/Stück
+
+      **3. Nachfrage bei $[[o.P]]$ €:** $x_N = \frac{[[o.c]] - [[o.P]]}{[[o.s]]} = [[num((o.c-o.P)/val(o.s),1)]]$ Stück
+
+      **4. Angebot bei $[[o.P]]$ €:** $x_A = \frac{[[o.P]] - [[o.e0]]}{[[o.m]]} = [[num((o.P-o.e0)/val(o.m),1)]]$ Stück
+
+      **5. Überhang:** $x_N - x_A = [[num((o.c-o.P)/val(o.s)-(o.P-o.e0)/val(o.m),0)]]$ Stück
+
+      **Mit GeoGebra:** `pN(x) = [[o.c]] - [[dot(val(o.s))]] x`, `pA(x) = [[o.e0]] + [[dot(val(o.m))]] x`, `Schneide(pN, pA)` und `Löse(pN(x) = [[o.P]], x)` sowie `Löse(pA(x) = [[o.P]], x)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Gleichgewichtsmenge statt des Gleichgewichtspreises angeben.
+      - Die Differenz der Preise statt der Mengen bilden.

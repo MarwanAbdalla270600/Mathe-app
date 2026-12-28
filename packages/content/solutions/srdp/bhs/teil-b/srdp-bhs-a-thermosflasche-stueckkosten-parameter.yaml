@@ -1,0 +1,22 @@
+id: srdp-bhs-a-thermosflasche-stueckkosten-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        $\overline{K}(x) = \frac{K(x)}{x} = \frac{k x + d}{x} = k + \frac{d}{x}$.
+      - |-
+        Koeffizientenvergleich mit $\frac{[[o.d]]}{x} + [[o.k]]$.
+      - |-
+        $K([[o.x0]]) = k \cdot [[o.x0]] + d$.
+    solution: |-
+      **1. Vergleich:** $k + \frac{d}{x} = [[o.k]] + \frac{[[o.d]]}{x}$ ⇒ $k = [[o.k]]$ GE/ME (variable Stückkosten), $d = [[o.d]]$ GE (Fixkosten)
+
+      **2. Kosten:** $K([[o.x0]]) = [[o.k]] \cdot [[o.x0]] + [[o.d]] = [[num(val(o.k)*o.x0+o.d,2)]]$ GE
+
+      **3. Kontrolle:** $\overline{K}([[o.x0]]) \cdot [[o.x0]] = \left(\frac{[[o.d]]}{[[o.x0]]} + [[o.k]]\right) \cdot [[o.x0]] = [[num(val(o.k)*o.x0+o.d,2)]]$ ✓
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $k$ und $d$ vertauschen.
+      - $\overline{K}([[o.x0]])$ (Stückkosten) statt $K([[o.x0]])$ (Gesamtkosten) angeben.
