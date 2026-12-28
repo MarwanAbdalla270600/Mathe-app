@@ -1,0 +1,70 @@
+id: am-bhs-b-spiele-spielfiguren-stapel-arithmetisch-geometrisch-verlorene-teile-erwartungswert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bestimmen Sie die Differenz $d = a_2 - a_1$ (und prüfen Sie $a_3 - a_2$).
+      - |-
+        $d = [[num(val(o.h2), 1)]] - [[num(val(o.h1), 1)]] = [[num(val(o.h2) - val(o.h1), 1)]]$
+      - |-
+        $a_{[[o.n]]} = a_1 + ([[o.n]] - 1) \cdot d$.
+    solution: |-
+      **1. Differenz:** $d = [[num(val(o.h2), 1)]] - [[num(val(o.h1), 1)]] = [[num(val(o.h3), 1)]] - [[num(val(o.h2), 1)]] = [[num(val(o.h2) - val(o.h1), 1)]]$ cm
+
+      **2. Bildungsgesetz:** $a_n = [[num(val(o.h1), 1)]] + [[num(val(o.h2) - val(o.h1), 1)]] \cdot (n - 1)$
+
+      **3. Höhe:** $a_{[[o.n]]} = [[num(val(o.h1), 1)]] + [[num(val(o.h2) - val(o.h1), 1)]] \cdot [[o.n - 1]] = [[num(val(o.h1) + (o.n - 1)*(val(o.h2) - val(o.h1)), 1)]]$ cm
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit $n$ statt $n - 1$ multiplizieren (eine Figur zu viel).
+      - $a_1$ und $d$ vertauschen.
+  a3:
+    hints:
+      - |-
+        Der Quotient der geometrischen Folge ist $q = \frac{b_2}{b_1} = \frac{a_2}{a_1}$.
+      - |-
+        $q = \frac{[[num(val(o.h2), 1)]]}{[[num(val(o.h1), 1)]]} \approx [[num(val(o.h2)/val(o.h1), 4)]]$
+      - |-
+        $b_{[[o.n]]} = a_1 \cdot q^{[[o.n - 1]]}$; vergleichen Sie mit $a_{[[o.n]]}$.
+    solution: |-
+      **1. Quotient:** $q = \frac{[[num(val(o.h2), 1)]]}{[[num(val(o.h1), 1)]]} \approx [[num(val(o.h2)/val(o.h1), 4)]]$
+
+      **2. Geometrisch:** $b_{[[o.n]]} = [[num(val(o.h1), 1)]] \cdot q^{[[o.n - 1]]} \approx [[num(val(o.h1)*(val(o.h2)/val(o.h1))^(o.n - 1), 2)]]$ cm
+
+      **3. Arithmetisch:** $a_{[[o.n]]} = [[num(val(o.h1) + (o.n - 1)*(val(o.h2) - val(o.h1)), 1)]]$ cm
+
+      **4. Vergleich:** Wegen $q > 1$ wächst $(b_n)$ immer schneller ⇒ die geometrische Berechnung liefert den größeren Wert (unrealistisch für einen Stapel).
+
+      **Mit GeoGebra:** `Folge([[dot(val(o.h1))]]*([[dot(val(o.h2))]]/[[dot(val(o.h1))]])^(n-1), n, 1, [[o.n]])` zeigt alle Glieder.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $q = a_2 - a_1$ (Differenz statt Quotient) verwenden.
+      - Den Exponenten $n$ statt $n - 1$ verwenden.
+  b2:
+    hints:
+      - |-
+        Die Summe aller Wahrscheinlichkeiten einer Verteilung ist 1.
+      - |-
+        $P(X = [[o.miss]]) = 1 - $ (Summe der drei gegebenen Wahrscheinlichkeiten).
+      - |-
+        $E(X) = 0 \cdot P(X = 0) + 1 \cdot P(X = 1) + 2 \cdot P(X = 2) + 3 \cdot P(X = 3)$.
+    solution: |-
+      **1. Gegeben:** [[o.tab]]
+
+      **2. Fehlender Wert:** $P(X = [[o.miss]]) = 1 - $ (Summe der übrigen drei Wahrscheinlichkeiten)
+
+      **3. Erwartungswert:** $E(X) = \sum_{k=0}^{3} k \cdot P(X = k)$ – der Summand für $k = 0$ fällt weg.
+
+      **4. Ergebnis einsetzen:** [[o.b2A]]
+
+      **Mit GeoGebra:** Im CAS `1 - (…)` für den fehlenden Wert und `Summe({0,1,2,3} * {P0, P1, P2, P3})` für $E(X)$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Erwartungswert als Mittelwert der Wahrscheinlichkeiten berechnen.
+      - Den fehlenden Wert nicht in $E(X)$ einbeziehen.

@@ -1,0 +1,70 @@
+id: am-bhs-b-spam-exponentialmodell-vierfeldertafel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vergleichen Sie $[[o.b]]^t$ mit $e^{k t} = (e^k)^t$.
+      - |-
+        Aus $e^k = [[o.b]]$ folgt $k = \ln([[o.b]])$.
+      - |-
+        Der Quotient $\frac{S(t_2) - S(t_1)}{S(t_1)}$ ist eine relative Änderung zwischen zwei Zeitpunkten – kein Wert pro Jahr.
+    solution: |-
+      **1. Basis umschreiben:** $[[o.b]]^t = e^{k t}$ ⇔ $e^k = [[o.b]]$ ⇒ $k = \ln([[o.b]]) \approx [[num(ln(val(o.b)), 3)]]$
+
+      **2. Zeitpunkte:** $t = [[o.t1]]$ ↔ Beginn [[o.y1]], $t = [[o.t2]]$ ↔ Beginn [[o.y2]]
+
+      **3. Relative Änderung:** $S([[o.t1]]) \approx [[num(o.A*val(o.b)^o.t1 + o.c, 2)]]$, $S([[o.t2]]) \approx [[num(o.A*val(o.b)^o.t2 + o.c, 2)]]$ ⇒ $\frac{S([[o.t2]]) - S([[o.t1]])}{S([[o.t1]])} \approx [[o.rel]]$
+
+      **4. Deutung:** Von Beginn [[o.y1]] bis Beginn [[o.y2]] nimmt die Anzahl der täglich versendeten Spam-Mails um rund [[o.relp]] % ab.
+
+      **Mit GeoGebra:** `S(t) = [[o.A]] * [[dot(val(o.b))]]^t + [[o.c]]`, dann `(S([[o.t2]]) - S([[o.t1]])) / S([[o.t1]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die relative Änderung über mehrere Jahre als jährliche Änderung deuten.
+      - $k = \lg([[o.b]])$ oder $k = [[o.b]] - 1$ verwenden.
+  b1:
+    hints:
+      - |-
+        Legen Sie eine Vierfeldertafel mit den Ereignissen $S$/$\overline{S}$ und $K$/$\overline{K}$ an.
+      - |-
+        $P(K) = P(S \cap K) + P(\overline{S} \cap K)$.
+      - |-
+        $\frac{P(S \cap K)}{P(K)}$ ist die Definition einer bedingten Wahrscheinlichkeit.
+    solution: |-
+      **1. Gegeben:** $P(S) = [[num(o.ps/100, 2)]]$, $P(K) = [[o.pk2]]$, $P(S \cap K) = [[o.psk2]]$
+
+      **2. Vierfeldertafel:** $P(\overline{S} \cap K) = P(K) - P(S \cap K) = [[o.pk2]] - [[o.psk2]] = [[o.pnk]]$
+
+      **3. Quotient:** $\frac{[[o.psk2]]}{[[o.pk2]]} = \frac{P(S \cap K)}{P(K)} = P(S \mid K) \approx [[num(val(o.psk2)/val(o.pk2), 3)]]$ – die Wahrscheinlichkeit, dass ein E-Mail, das „Konto“ enthält, Spam ist.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $P(S \mid K)$ mit $P(K \mid S) = \frac{P(S \cap K)}{P(S)}$ verwechseln.
+      - $P(\overline{S} \cap K)$ als $P(S) - P(S \cap K)$ berechnen.
+  c1:
+    hints:
+      - |-
+        Prozentuelle Änderungen hintereinander werden multipliziert, nicht addiert.
+      - |-
+        Wandeln Sie jede Änderung in einen Faktor um, z. B. $+10 \%$ ↔ $1{,}10$, $-20 \%$ ↔ $0{,}80$.
+      - |-
+        Mittlerer Faktor $= \sqrt[4]{\text{Produkt der Faktoren}}$.
+    solution: |-
+      **1. Faktoren:** [[o.ch]] ↔ $[[o.ch == '+10 %, +15 %, -20 %, -30 %' ? '1{,}10 \cdot 1{,}15 \cdot 0{,}80 \cdot 0{,}70' : o.ch == '+12 %, -5 %, +25 %, -35 %' ? '1{,}12 \cdot 0{,}95 \cdot 1{,}25 \cdot 0{,}65' : o.ch == '+3 %, +18 %, +22 %, -45 %' ? '1{,}03 \cdot 1{,}18 \cdot 1{,}22 \cdot 0{,}55' : o.ch == '+5 %, +20 %, +25 %, -50 %' ? '1{,}05 \cdot 1{,}20 \cdot 1{,}25 \cdot 0{,}50' : o.ch == '+8 %, +30 %, -10 %, -40 %' ? '1{,}08 \cdot 1{,}30 \cdot 0{,}90 \cdot 0{,}60' : '…']]$
+
+      **2. Produkt:** $\approx [[num(o.ch == '+10 %, +15 %, -20 %, -30 %' ? 0.708400 : o.ch == '+12 %, -5 %, +25 %, -35 %' ? 0.864500 : o.ch == '+3 %, +18 %, +22 %, -45 %' ? 0.815533 : o.ch == '+5 %, +20 %, +25 %, -50 %' ? 0.787500 : o.ch == '+8 %, +30 %, -10 %, -40 %' ? 0.758160 : 1, 4)]]$
+
+      **3. Geometrisches Mittel:** $\sqrt[4]{[[num(o.ch == '+10 %, +15 %, -20 %, -30 %' ? 0.708400 : o.ch == '+12 %, -5 %, +25 %, -35 %' ? 0.864500 : o.ch == '+3 %, +18 %, +22 %, -45 %' ? 0.815533 : o.ch == '+5 %, +20 %, +25 %, -50 %' ? 0.787500 : o.ch == '+8 %, +30 %, -10 %, -40 %' ? 0.758160 : 1, 4)]]} \approx [[num((o.ch == '+10 %, +15 %, -20 %, -30 %' ? 0.708400 : o.ch == '+12 %, -5 %, +25 %, -35 %' ? 0.864500 : o.ch == '+3 %, +18 %, +22 %, -45 %' ? 0.815533 : o.ch == '+5 %, +20 %, +25 %, -50 %' ? 0.787500 : o.ch == '+8 %, +30 %, -10 %, -40 %' ? 0.758160 : 1)^(1/4), 4)]]$
+
+      **4. Prozent:** $[[num((o.ch == '+10 %, +15 %, -20 %, -30 %' ? 0.708400 : o.ch == '+12 %, -5 %, +25 %, -35 %' ? 0.864500 : o.ch == '+3 %, +18 %, +22 %, -45 %' ? 0.815533 : o.ch == '+5 %, +20 %, +25 %, -50 %' ? 0.787500 : o.ch == '+8 %, +30 %, -10 %, -40 %' ? 0.758160 : 1)^(1/4), 4)]] - 1 \approx [[o.gm]] \%$ pro Quartal
+
+      **Mit GeoGebra:** `(1.1*1.15*0.8*0.7)^(1/4) - 1` (mit den eigenen Faktoren).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel der Prozentsätze bilden.
+      - Den mittleren Faktor (z. B. $[[num((o.ch == '+10 %, +15 %, -20 %, -30 %' ? 0.708400 : o.ch == '+12 %, -5 %, +25 %, -35 %' ? 0.864500 : o.ch == '+3 %, +18 %, +22 %, -45 %' ? 0.815533 : o.ch == '+5 %, +20 %, +25 %, -50 %' ? 0.787500 : o.ch == '+8 %, +30 %, -10 %, -40 %' ? 0.758160 : 1)^(1/4), 4)]]$) direkt als Prozentsatz angeben.

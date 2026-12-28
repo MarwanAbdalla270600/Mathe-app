@@ -1,0 +1,68 @@
+id: am-bhs-b-spargel-feldumfang-bogenlaenge-spargeldamm-trapez
+subtasks:
+  a2:
+    hints:
+      - |-
+        $\int \sqrt{1 + f'(x)^2}\,dx$ ist die Formel für die Bogenlänge eines Graphen.
+      - |-
+        $f([[o.u]])$ und $f([[o.v]])$ sind die Längen der senkrechten Randstrecken, $[[o.v]] - [[o.u]]$ ist die Länge auf der $x$-Achse.
+      - |-
+        Was ergibt die Summe aller Randstücke?
+    solution: |-
+      **1. Oberer Rand:** $\int_{[[o.u]]}^{[[o.v]]} \sqrt{1 + f'(x)^2}\,dx$ = Bogenlänge des Graphen von $f$
+
+      **2. Seitliche Ränder:** $f([[o.u]])$ und $f([[o.v]])$ = Längen der senkrechten Strecken
+
+      **3. Unterer Rand:** $[[o.v]] - [[o.u]]$ = Strecke auf der $x$-Achse
+
+      **4. Summe:** alle vier Randstücke ⇒ Umfang des Feldes
+
+      **Mit GeoGebra:** `Länge(f, [[o.u]], [[o.v]])` liefert die Bogenlänge direkt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Term mit dem Flächeninhalt $\int f(x)\,dx$ verwechseln.
+      - Nur die Bogenlänge als Ergebnis deuten und die geraden Stücke übersehen.
+  b1:
+    hints:
+      - |-
+        Die Diagonale $w$ bildet mit der Grundseite $a$ und dem Schenkel $b$ ein Dreieck.
+      - |-
+        Der Winkel zwischen $a$ und $b$ ist der Basiswinkel $\alpha = [[o.al]]°$.
+      - |-
+        Cosinussatz: $w^2 = a^2 + b^2 - 2ab\cos(\alpha)$.
+    solution: |-
+      **1. Dreieck:** Seiten $a = [[o.a]]$ cm, $b = [[o.b]]$ cm, eingeschlossener Winkel $\alpha = [[o.al]]°$
+
+      **2. Cosinussatz:** $w^2 = [[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[o.al]]°) \approx [[num(o.a^2 + o.b^2 - 2*o.a*o.b*cosd(o.al), 1)]]$
+
+      **3. Wurzel:** $w \approx [[num(sqrt(o.a^2 + o.b^2 - 2*o.a*o.b*cosd(o.al)), 2)]]$ cm
+
+      **Mit GeoGebra:** `sqrt([[o.a]]^2 + [[o.b]]^2 - 2*[[o.a]]*[[o.b]]*cos([[o.al]]°))`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Bogenmaß statt im Gradmaß verwenden.
+      - Das Vorzeichen vor $2ab\cos(\alpha)$ falsch setzen.
+  b3:
+    hints:
+      - |-
+        Wie lautet die Flächenformel eines Trapezes?
+      - |-
+        $A = \frac{(a + c) \cdot h}{2}$ mit der Höhe $h$.
+      - |-
+        Im rechtwinkeligen Dreieck am Schenkel gilt $h = b \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Trapezfläche:** $A = \frac{1}{2} \cdot (a + c) \cdot h$
+
+      **2. Höhe:** $\sin(\alpha) = \frac{h}{b}$ ⇒ $h = b \cdot \sin(\alpha) = [[o.b]] \cdot \sin([[o.al]]°) \approx [[num(o.b*sind(o.al), 2)]]$ cm
+
+      **3. Einsetzen:** $\frac{1}{2} \cdot (a + c) \cdot b \cdot \sin(\alpha) = A$ ⇒ Flächeninhalt des Querschnitts (in cm²)
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Das Ergebnis als Volumen deuten – ohne Länge des Damms ist es eine Fläche.
+      - $b \cdot \sin(\alpha)$ für die Länge des Schenkels halten.

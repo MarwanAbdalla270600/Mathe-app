@@ -1,0 +1,92 @@
+id: am-bhs-b-sparbuecher-rente-zinssatz-zeitachse
+subtasks:
+  a1:
+    hints:
+      - |-
+        Das Guthaben nach $n$ nachschüssigen Einzahlungen ist der Endwert einer Rente.
+      - |-
+        $E_n = [[o.R]] \cdot \frac{q^n - 1}{q - 1}$ mit $q = [[o.q]]$.
+      - |-
+        Lösen Sie $E_n = [[o.S]]$ nach $n$ und runden Sie auf die nächste ganze Zahl **auf**.
+    solution: |-
+      **1. Ansatz:** $[[o.R]] \cdot \frac{[[o.q]]^n - 1}{[[num(val(o.q) - 1, 4)]]} = [[o.S]]$
+
+      **2. Umformen:** $[[o.q]]^n = 1 + \frac{[[o.S]] \cdot [[num(val(o.q) - 1, 4)]]}{[[o.R]]} \approx [[num(1 + o.S*(val(o.q) - 1)/o.R, 4)]]$
+
+      **3. Logarithmieren:** $n = \frac{\ln([[num(1 + o.S*(val(o.q) - 1)/o.R, 4)]])}{\ln([[o.q]])} \approx [[num(ln(1 + o.S*(val(o.q) - 1)/o.R)/ln(val(o.q)), 2)]]$
+
+      **4. Aufrunden:** Erst mit der [[o.n]]. Einzahlung wird der Betrag überschritten.
+
+      **Mit GeoGebra:** `Löse([[o.R]] ((1+[[dot(val(o.it))]]/100)^n - 1)/([[dot(val(o.it))]]/100) = [[o.S]], n)` im CAS oder im Finanzrechner.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Abrunden – mit der kleineren Zahl wird der Betrag noch nicht erreicht.
+      - Den Monatszinssatz [[o.it]] % als Jahreszinssatz behandeln oder umgekehrt.
+  a2:
+    hints:
+      - |-
+        $X$ ist der Endwert der [[o.N]] Einzahlungen, unmittelbar nach der letzten.
+      - |-
+        Die gleichwertige Einmalzahlung erhält man durch Abzinsen von $X$ um $[[o.NM]]$ Monate.
+      - |-
+        $Y = \frac{X}{q^{[[o.NM]]}}$.
+    solution: |-
+      **1. Endwert:** $X = [[o.R]] \cdot \frac{[[o.q]]^{[[o.N]]} - 1}{[[num(val(o.q) - 1, 4)]]} \approx [[num(o.R*(val(o.q)^o.N - 1)/(val(o.q) - 1), 2)]]$ €
+
+      **2. Abzinsen:** Zwischen der [[o.M]]. und der [[o.N]]. Einzahlung liegen $[[o.NM]]$ Monate.
+
+      **3. Gleichwertige Einzahlung:** $Y = \frac{X}{[[o.q]]^{[[o.NM]]}} \approx [[num(o.R*(val(o.q)^o.N - 1)/(val(o.q) - 1)/val(o.q)^o.NM, 2)]]$ €
+
+      **Mit GeoGebra:** `X = [[o.R]] (([[dot(val(o.q))]])^[[o.N]] - 1)/([[dot(val(o.q))]] - 1)` und `X / [[dot(val(o.q))]]^[[o.NM]]`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Um $[[o.M]]$ statt um $[[o.NM]]$ Monate abzinsen.
+      - Zinsen ignorieren und einfach $[[o.N]] \cdot [[o.R]]$ rechnen.
+  c1:
+    hints:
+      - |-
+        Der Barwert aller Abhebungen muss gleich der Einlage [[o.Bt]] sein.
+      - |-
+        Barwert einer nachschüssigen Rente: $B = A \cdot \frac{q^n - 1}{q - 1} \cdot \frac{1}{q^n}$.
+      - |-
+        Diese Gleichung ist nach $q$ nicht elementar lösbar ⇒ Technologie verwenden.
+    solution: |-
+      **1. Ansatz:** $[[o.B]] = [[o.A]] \cdot \frac{q^{[[o.ny]]} - 1}{q - 1} \cdot \frac{1}{q^{[[o.ny]]}}$
+
+      **2. Lösen mit Technologie:** $q \approx [[num(1 + val(o.ic)/100, 4)]]$
+
+      **3. Zinssatz:** $i = q - 1 \approx [[o.ic]] \%$
+
+      **Kontrolle:** $[[o.A]] \cdot \frac{[[num(1 + val(o.ic)/100, 4)]]^{[[o.ny]]} - 1}{[[num(val(o.ic)/100, 4)]]} \cdot \frac{1}{[[num(1 + val(o.ic)/100, 4)]]^{[[o.ny]]}} \approx [[num(o.A*((1 + val(o.ic)/100)^o.ny - 1)/(val(o.ic)/100)/(1 + val(o.ic)/100)^o.ny, 0)]]$
+
+      **Mit GeoGebra:** Im CAS `NLöse([[o.B]] = [[o.A]] (q^[[o.ny]] - 1)/(q - 1) / q^[[o.ny]], q = 1.05)` oder den Finanzrechner (Zinssatz gesucht) verwenden.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Zinsen ignorieren: $\frac{[[o.ny]] \cdot [[o.A]] - [[o.B]]}{[[o.B]]}$ ist kein Jahreszinssatz.
+      - Die Gleichung mit dem Endwert statt mit dem Barwert aufstellen.
+  d1:
+    hints:
+      - |-
+        Zeichnen Sie eine Zeitachse von 0 bis [[o.te]] und markieren Sie die Einzahlungen bei [[o.ts]].
+      - |-
+        Jede Zahlung zum Zeitpunkt $t$ wird bis [[o.te]] um $[[o.te]] - t$ Jahre aufgezinst: $R \cdot q^{[[o.te]] - t}$.
+      - |-
+        Addieren Sie die aufgezinsten Werte.
+    solution: |-
+      **1. Zeitachse:** Einzahlungen bei $t =$ [[o.ts]], Bezugszeitpunkt $t = [[o.te]]$
+
+      **2. Aufzinsen:** Jede Zahlung wird mit $q^{[[o.te]] - t}$ multipliziert.
+
+      **3. Summe:** $E = [[o.Ef]]$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Exponenten $t$ statt $[[o.te]] - t$ verwenden.
+      - Eine Zahlung zum Bezugszeitpunkt trotzdem aufzinsen (sie hat den Faktor $q^0 = 1$).

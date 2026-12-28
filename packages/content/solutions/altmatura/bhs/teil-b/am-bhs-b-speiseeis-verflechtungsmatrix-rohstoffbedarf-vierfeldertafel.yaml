@@ -1,0 +1,82 @@
+id: am-bhs-b-speiseeis-verflechtungsmatrix-rohstoffbedarf-vierfeldertafel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Früchtebecher besteht aus $[[o.e11]]$ Portionen Schokoladeeis und $[[o.e21]]$ Portion(en) Vanilleeis.
+      - |-
+        Rohstoffbedarf je Früchtebecher $= [[o.e11]] \cdot \vec z_1 + [[o.e21]] \cdot \vec z_2$.
+      - |-
+        Das entspricht der ersten Spalte von $V = A \cdot B$.
+    solution: |-
+      **1. Matrizen:** $A$ (6 × 2) enthält die Rezepte $\vec z_1 = [[o.z1]]$ und $\vec z_2 = [[o.z2]]$ als Spalten; $B = \begin{pmatrix} [[o.e11]] & [[o.e12]] \\ [[o.e21]] & [[o.e22]] \end{pmatrix}$
+
+      **2. Erste Spalte von $V$:** $[[o.e11]] \cdot \vec z_1 + [[o.e21]] \cdot \vec z_2$ – komponentenweise rechnen.
+
+      **Mit GeoGebra:** `A = {{…},{…},…}` (6 Zeilen, 2 Spalten) und `B = {{[[o.e11]], [[o.e12]]}, {[[o.e21]], [[o.e22]]}}` eingeben, dann `A * B`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $B \cdot A$ statt $A \cdot B$ rechnen (Formate passen dann nicht).
+      - Nur $\vec z_1 + \vec z_2$ addieren und die Portionsanzahlen vergessen.
+  a2:
+    hints:
+      - |-
+        Der Bedarfsvektor für die Nachspeisen ist $\vec n = \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$.
+      - |-
+        Rohstoffbedarf $= V \cdot \vec n$.
+      - |-
+        Das ist $[[o.n1]] \cdot$ (Spalte $E_1$) $+ [[o.n2]] \cdot$ (Spalte $E_2$).
+    solution: |-
+      **1. Spalten von $V$:** $\vec v_1 = [[o.e11]] \vec z_1 + [[o.e21]] \vec z_2$, $\vec v_2 = [[o.e12]] \vec z_1 + [[o.e22]] \vec z_2$
+
+      **2. Bedarf:** $V \cdot \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix} = [[o.n1]] \cdot \vec v_1 + [[o.n2]] \cdot \vec v_2$
+
+      **3. Zusammengefasst:** $= [[o.n1*o.e11 + o.n2*o.e12]] \cdot \vec z_1 + [[o.n1*o.e21 + o.n2*o.e22]] \cdot \vec z_2$ (Portionen Schokolade- bzw. Vanilleeis)
+
+      **Mit GeoGebra:** `A * B * {{[[o.n1]]}, {[[o.n2]]}}`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Mit $A \cdot \vec n$ rechnen – $\vec n$ zählt Nachspeisen, nicht Eisportionen.
+      - Die Reihenfolge $\vec n \cdot V$ wählen (nicht definiert).
+  c:
+    hints:
+      - |-
+        Bestimmen Sie die Formate: $\vec p^{\,T}$ ist $1 \times 6$, $V$ ist $6 \times 2$.
+      - |-
+        Das Produkt hat das Format $1 \times 2$.
+      - |-
+        Preis je Gramm mal Gramm je Nachspeise, summiert über alle Rohstoffe, ergibt …
+    solution: |-
+      **1. Formate:** $(1 \times 6) \cdot (6 \times 2) = 1 \times 2$
+
+      **2. Eintrag $j$:** $\sum_i p_i \cdot v_{ij}$ = Preis/g · g je Nachspeise $E_j$, über alle Rohstoffe summiert
+
+      **3. Deutung:** Rohstoffkosten für je eine Nachspeise $E_1$ bzw. $E_2$
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - $V$ mit $A$ verwechseln – $\vec p^{\,T} \cdot A$ liefert die Kosten je Eisportion.
+      - Das Format als $2 \times 1$ angeben (Zeilenvektor mal Matrix ergibt einen Zeilenvektor).
+  d:
+    hints:
+      - |-
+        $A$ und $B$ sind genau dann unabhängig, wenn $P(A \cap B) = P(A) \cdot P(B)$.
+      - |-
+        Rechnen Sie in Dezimalzahlen: $P(A) = [[num(val(o.pa)/100, 2)]]$, $P(B) = [[num(val(o.pb)/100, 2)]]$.
+      - |-
+        Vergleichen Sie das Produkt mit $P(A \cap B) = [[num(val(o.pab)/100, 4)]]$.
+    solution: |-
+      **1. Produkt:** $P(A) \cdot P(B) = [[num(val(o.pa)/100, 2)]] \cdot [[num(val(o.pb)/100, 2)]] = [[num(val(o.pa)*val(o.pb)/10000, 4)]] = [[num(val(o.pa)*val(o.pb)/100, 2)]] \%$
+
+      **2. Vergleich:** $P(A \cap B) = [[num(val(o.pab), 2)]] \%$ ⇒ [[abs(val(o.pa)*val(o.pb)/100 - val(o.pab)) < 0.0001 ? 'gleich, also unabhängig' : 'verschieden, also abhängig']].
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Die Summe $P(A) + P(B)$ statt des Produkts vergleichen.
+      - Aus $P(A \cap B) \neq 0$ auf Abhängigkeit schließen (das betrifft Unvereinbarkeit).
