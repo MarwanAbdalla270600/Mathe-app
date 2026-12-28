@@ -1,0 +1,78 @@
+id: am-bhs-b-fairtrade-umsatz-regression
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ordnen Sie den Jahren 2007 bis 2013 die Werte $t = 0, 1, \ldots, 6$ zu.
+      - |-
+        Lineare Regression mit Technologie liefert $f(t) = k \cdot t + d$.
+      - |-
+        Für [[o.Y]] ist $t = [[o.Y]] - 2007 = [[o.tY]]$.
+    solution: |-
+      **1. Daten:** Punkte $(0 \mid 53), (1 \mid 65), \ldots, (6 \mid 130)$
+
+      **2. Regression:** $f(t) \approx 12{,}25 t + 50{,}96$
+
+      **3. Prognose:** $f([[o.tY]]) \approx 12{,}25 \cdot [[o.tY]] + 50{,}96 \approx [[o.fY]]$ Mio. Euro
+
+      **Mit GeoGebra:** `f = TrendPoly({(0,53), (1,65), (2,72), (3,87), (4,100), (5,107), (6,130)}, 1)`, dann `f([[o.tY]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Jahreszahl [[o.Y]] statt $t = [[o.tY]]$ einsetzen.
+      - $t = 0$ für 2010 statt 2007 wählen.
+  a2:
+    hints:
+      - |-
+        Der Korrelationskoeffizient misst die Stärke eines **linearen** Zusammenhangs.
+      - |-
+        Werte nahe 1: starker positiver, nahe −1: starker negativer, nahe 0: kein linearer Zusammenhang.
+      - |-
+        $r$ ist kein Prozentsatz von Datenpunkten.
+    solution: |-
+      **1. Einordnung:** $r \approx 0{,}991$ liegt sehr nahe bei 1.
+
+      **2. Folgerung:** Starker positiver linearer Zusammenhang – das lineare Modell beschreibt die Daten gut.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $r$ als Anteil der Punkte auf der Geraden deuten.
+      - Aus $r$ allein auf Kausalität schließen.
+  b1:
+    hints:
+      - |-
+        In $f(t) = k \cdot t + d$ ist $k$ die Steigung.
+      - |-
+        Die Steigung gibt an, um wie viel sich $f$ pro Jahr ändert.
+      - |-
+        Einheit: Mio. Euro pro Jahr.
+    solution: |-
+      **1. Steigung:** $k = [[o.k]]$ – Änderung von $f(t)$, wenn $t$ um 1 zunimmt.
+
+      **2. Deutung:** Der jährliche Gesamtumsatz wächst laut Modell um $[[o.k]]$ Mio. Euro pro Jahr.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $[[o.k]]$ als Umsatz im Jahr [[o.y0]] deuten (das ist $d = [[o.d]]$).
+      - Die Steigung als prozentuelles Wachstum lesen.
+  c1:
+    hints:
+      - |-
+        Der Gesamtumsatz 2012 beträgt laut Tabelle 107 Mio. Euro.
+      - |-
+        Anteil $= \frac{\text{Teil}}{\text{Ganzes}}$.
+      - |-
+        $\frac{[[o.s]]}{107}$ in Prozent umrechnen.
+    solution: |-
+      **1. Anteil:** $\frac{[[o.s]]}{107} \approx [[num(o.s / 107, 4)]]$
+
+      **2. Prozent:** $\approx [[o.pc]] \%$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Durch den Umsatz eines anderen Jahres dividieren.
+      - $\frac{107}{[[o.s]]}$ berechnen.

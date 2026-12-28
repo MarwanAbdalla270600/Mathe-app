@@ -1,0 +1,56 @@
+id: am-bhs-b-ferienwohnungen-folgenart-bildungsgesetze-rekursionen-zuordnen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Prozentuelle Abnahme: Jedes Glied ist ein fester Anteil des vorigen.
+      - |-
+        Konstanter Quotient $q = 1 - [[o.pr]] \% = [[num(1 - o.pr / 100, 2)]]$ → geometrische Folge.
+      - |-
+        $a_n = a_1 \cdot q^{n - 1}$.
+    solution: |-
+      **1. Folgenart:** $\frac{a_{n+1}}{a_n} = [[num(1 - o.pr / 100, 2)]]$ konstant → geometrische Folge
+
+      **2. Bildungsgesetz:** $a_n = [[val(o.r1)]] \cdot [[num(1 - o.pr / 100, 2)]]^{n - 1}$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Eine arithmetische Folge ansetzen (konstante Abnahme in Euro).
+      - Den Exponenten $n$ statt $n - 1$ verwenden.
+  b1:
+    hints:
+      - |-
+        Beide Angebote sind arithmetische Folgen (konstante Differenz).
+      - |-
+        Zwischen $a_m$ und $a_{m+k}$ liegen $k$ Schritte: $a_{m+k} = a_m - k \cdot d$.
+      - |-
+        Prüfen Sie bei jeder Rekursion den Indexabstand und multiplizieren Sie mit der wöchentlichen Differenz.
+    solution: |-
+      **1. Bergschlössl:** $d = [[o.d1]]$ € pro Woche, z. B. von $n - 1$ bis $n + 2$ sind 3 Schritte: Abnahme um $3 \cdot [[o.d1]] = [[3 * o.d1]]$ €
+
+      **2. Seeblick:** $d = [[o.d2]]$ € pro Woche, von $n$ bis $n + 2$ sind 2 Schritte: das frühere Glied ist um $2 \cdot [[o.d2]] = [[2 * o.d2]]$ € größer
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Anzahl der Schritte falsch zählen.
+      - Das Vorzeichen verdrehen (frühere Wochen sind teurer).
+  b2:
+    hints:
+      - |-
+        Arithmetische Folge: $a_n = a_1 + (n - 1) \cdot d$.
+      - |-
+        $a_1 = [[val(o.g1)]]$, $d = -[[o.d1]]$.
+      - |-
+        Kontrolle: $a_2 = [[val(o.g1) - o.d1]]$.
+    solution: |-
+      **1. Ansatz:** $d_n = [[val(o.g1)]] + (n - 1) \cdot (-[[o.d1]])$
+
+      **2. Vereinfacht:** $d_n = [[val(o.g1)]] - [[o.d1]] \cdot (n - 1)$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $n$ statt $n - 1$ verwenden.
+      - $+[[o.d1]]$ statt $-[[o.d1]]$ ansetzen.

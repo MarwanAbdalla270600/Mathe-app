@@ -1,0 +1,60 @@
+id: am-bhs-b-federpendel-integral-periode-maximale-steigung-gedaempft
+subtasks:
+  b1:
+    hints:
+      - |-
+        Über eine volle Periode heben sich positive und negative Flächen von $\sin$ auf.
+      - |-
+        Periode von $\sin(\omega t + \varphi)$: $T = \frac{2\pi}{\omega}$.
+      - |-
+        $t_2 = t_1 + T$.
+    solution: |-
+      **1. Periode:** $T = \frac{2\pi}{\omega}$
+
+      **2. Integral:** $\int_{t_1}^{t_1 + T} A \sin(\omega t + \varphi)\,dt = -\frac{A}{\omega}\left[\cos(\omega t + \varphi)\right]_{t_1}^{t_1 + T} = 0$, weil $\cos$ $2\pi$-periodisch ist.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Eine halbe Periode $\frac{\pi}{\omega}$ wählen (dort ist das Integral im Allgemeinen nicht 0).
+      - Die Periode als $2\pi$ ohne Division durch $\omega$ angeben.
+  b2:
+    hints:
+      - |-
+        Die Steigung von $v$ ist $v'(t) = A \omega \cos(\omega t + \varphi)$.
+      - |-
+        $|\cos(\ldots)| \leq 1$.
+      - |-
+        Maximale Steigung $= A \cdot \omega = [[o.A]] \cdot [[o.w]]$.
+    solution: |-
+      **1. Ableitung:** $v'(t) = [[o.A]] \cdot [[o.w]] \cdot \cos([[o.w]] t + \varphi)$
+
+      **2. Abschätzung:** $|\cos| \leq 1 \Rightarrow v'(t) \leq [[o.A]] \cdot [[o.w]] = [[num(val(o.A) * val(o.w), 3)]]$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\omega$ (innere Ableitung) vergessen.
+      - $A$ durch $\omega$ dividieren.
+  c:
+    hints:
+      - |-
+        $|f(t)| > [[num(val(o.c))]]$ heißt $f(t) > [[num(val(o.c))]]$ oder $f(t) < -[[num(val(o.c))]]$.
+      - |-
+        Zeichnen Sie $f$ sowie $y = [[num(val(o.c))]]$ und $y = -[[num(val(o.c))]]$.
+      - |-
+        Die Schnittstellen begrenzen die gesuchten Intervalle; wegen der Dämpfung gibt es nur wenige.
+    solution: |-
+      **1. Bedingung:** $|e^{-[[o.k]] t} \sin([[o.om]] t)| > [[num(val(o.c))]]$
+
+      **2. Schnittstellen:** $f(t) = \pm [[num(val(o.c))]]$ mit Technologie lösen; zwischen je zwei aufeinanderfolgenden Schnittstellen liegt $|f|$ darüber.
+
+      **3. Dämpfung:** Wegen $e^{-[[o.k]] t} \to 0$ wird die Schranke nach einiger Zeit nie mehr überschritten.
+
+      **Mit GeoGebra:** `f(t) = exp(-[[dot(val(o.k))]] t) sin([[dot(val(o.om))]] t)`, dann `Schneide(f, y = [[dot(val(o.c))]], 0, 20)` und `Schneide(f, y = -[[dot(val(o.c))]], 0, 20)`.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Nur die Intervalle mit $f(t) > [[num(val(o.c))]]$ angeben und den negativen Bereich vergessen.
+      - Im Gradmaß rechnen.

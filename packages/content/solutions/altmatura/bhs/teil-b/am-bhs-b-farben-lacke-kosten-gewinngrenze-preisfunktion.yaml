@@ -1,0 +1,100 @@
+id: am-bhs-b-farben-lacke-kosten-gewinngrenze-preisfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine ertragsgesetzliche Kostenfunktion ist streng monoton steigend, hat $K(0) \geq 0$ und eine Kostenkehre im positiven Bereich.
+      - |-
+        Bedeutung der Koeffizienten: $a$ – Verhalten für große $x$; $d = K(0)$ – Fixkosten; $c = K'(0)$ – Grenzkosten bei 0; Kehre bei $x = -\frac{b}{3a}$.
+      - |-
+        Ordnen Sie der Bedingung aus Lücke (1) die passende Folge zu.
+    solution: |-
+      **1. Zusammenhänge:**
+      - $a < 0$: $K(x) \to -\infty$, Kosten würden für große Mengen fallen
+      - $b > 0$ (bei $a > 0$): Kehre $-\frac{b}{3a} < 0$, also keine Kostenkehre im positiven Bereich
+      - $c < 0$: $K'(0) = c < 0$, Grenzkosten bei 0 negativ
+      - $d < 0$: $K(0) = d < 0$, negative Fixkosten
+
+      **Ergebnis:** (1) [[o.a1g1a]], (2) [[o.a1g2a]]
+
+      **Typische Fehler:**
+      - $c$ mit den Fixkosten verwechseln.
+      - Bei $b > 0$ übersehen, dass die Kehre negativ wird.
+  b1:
+    hints:
+      - |-
+        Höhere Fixkosten senken den Gewinn bei jeder Menge um denselben Betrag.
+      - |-
+        $G_1(x) = -[[o.g3]] x^3 + [[o.g2]] x^2 + [[o.g1]] x - [[o.F + o.dF]]$.
+      - |-
+        Die untere Gewinngrenze ist die kleinste positive Nullstelle von $G_1$.
+    solution: |-
+      **1. Neue Gewinnfunktion:** $G_1(x) = G(x) - [[o.dF]] = -[[o.g3]] x^3 + [[o.g2]] x^2 + [[o.g1]] x - [[o.F + o.dF]]$
+
+      **2. Nullstellen:** $G_1(x) = 0$ mit Technologie lösen; die kleinste positive Lösung ist $x \approx [[o.xu]]$ ME.
+
+      **Mit GeoGebra:** `G1(x) = -[[dot(val(o.g3))]] x^3 + [[dot(val(o.g2))]] x^2 + [[dot(val(o.g1))]] x - [[o.F + o.dF]]`, dann `NullStellen(G1)` bzw. `NLöse(G1(x) = 0, x = 20)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten addieren statt abziehen.
+      - Die obere Gewinngrenze angeben.
+  c1:
+    hints:
+      - |-
+        Höchstpreis: $p(0) = [[o.P]]$ – das ist der Achsenabschnitt.
+      - |-
+        Steigung: $k = \frac{[[o.p0]] - [[o.P]]}{[[o.x0]] - 0}$.
+      - |-
+        Sättigungsmenge: $p(x) = 0$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[o.p0]] - [[o.P]]}{[[o.x0]]} = [[num((o.p0 - o.P) / o.x0, 3)]]$
+
+      **2. Funktion:** $p(x) = [[num((o.p0 - o.P) / o.x0, 3)]] x + [[o.P]]$
+
+      **3. Sättigungsmenge:** $p(x) = 0 \Rightarrow x = \frac{[[o.P]]}{[[num((o.P - o.p0) / o.x0, 3)]]} = [[num(o.P * o.x0 / (o.P - o.p0), 1)]]$ L
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Steigung als $\frac{[[o.x0]]}{[[o.P]] - [[o.p0]]}$ (Kehrwert) berechnen.
+      - Das negative Vorzeichen der Steigung vergessen.
+  c2:
+    hints:
+      - |-
+        Die Steigung einer linearen Funktion ist die Änderung von $p$, wenn $x$ um 1 zunimmt.
+      - |-
+        $x$ in Litern, $p$ in €/L.
+      - |-
+        Negative Steigung: Mehr Absatz ist nur mit niedrigerem Preis möglich.
+    solution: |-
+      **1. Bedeutung:** $p(x + 1) - p(x) = -[[o.k]]$
+
+      **2. Deutung:** Damit ein Liter mehr abgesetzt wird, muss der Preis um [[o.kt]] €/L sinken.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Die Einheit € statt €/L verwenden.
+      - Die Steigung als Absatzänderung pro Euro deuten.
+  d1:
+    hints:
+      - |-
+        Grundbedarf für $A$ m²: $[[o.r]] \cdot A$ Liter.
+      - |-
+        Erhöhung um [[o.u]] %: Faktor $[[o.fu]]$; um weitere [[o.v]] %: Faktor $[[o.fv]]$.
+      - |-
+        Aufeinanderfolgende prozentuelle Änderungen werden multipliziert, nicht addiert.
+    solution: |-
+      **1. Grundmenge:** $[[o.r]] \cdot A$
+
+      **2. Zwei Erhöhungen:** $M = [[o.r]] \cdot [[o.fu]] \cdot [[o.fv]] \cdot A$
+
+      **3. Zusammengefasst:** $M \approx [[o.m]] \cdot A$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die Prozentsätze addieren ($[[o.u + o.v]] \%$).
+      - Nur eine der beiden Erhöhungen berücksichtigen.

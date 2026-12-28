@@ -1,0 +1,44 @@
+id: am-bhs-b-federkonstante-zufallsstreubereich-stichprobenmittel-pruefen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Stichprobenmittelwerte sind normalverteilt mit $\mu = [[o.mu]]$ und $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        $\sigma_{\bar{x}} = \frac{[[o.s]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.s) / sqrt(o.n), 4)]]$.
+      - |-
+        Für [[o.g]] % gilt $z \approx [[o.g == 95 ? '1{,}96' : '2{,}576']]$; Bereich $\mu \pm z \cdot \sigma_{\bar{x}}$.
+    solution: |-
+      **1. Standardabweichung des Mittelwerts:** $\frac{[[o.s]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.s) / sqrt(o.n), 4)]]$
+
+      **2. Quantil:** $z \approx [[o.g == 95 ? '1{,}96' : '2{,}576']]$ (zweiseitig, [[o.g]] %)
+
+      **3. Bereich:** $[[o.mu]] \pm [[num((o.g == 95 ? 1.96 : 2.576) * val(o.s) / sqrt(o.n), 2)]]$
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[dot(val(o.s))]]/sqrt([[o.n]]), [[o.g == 95 ? '0.025' : '0.005']])` und `InversNormal([[o.mu]], [[dot(val(o.s))]]/sqrt([[o.n]]), [[o.g == 95 ? '0.975' : '0.995']])`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden (Bereich für Einzelwerte).
+      - Das einseitige Quantil nehmen.
+  b2:
+    hints:
+      - |-
+        Berechnen Sie das arithmetische Mittel der [[o.n]] Werte.
+      - |-
+        Summe der Werte durch [[o.n]] dividieren.
+      - |-
+        Vergleichen Sie $\bar{x}$ mit den Grenzen des Bereichs aus der vorigen Teilaufgabe.
+    solution: |-
+      **1. Mittelwert:** $\bar{x} = \frac{\text{Summe der Werte}}{[[o.n]]}$ aus [[o.smp]]
+
+      **2. Vergleich:** Liegt $\bar{x}$ zwischen den Grenzen des Zufallsstreubereichs, ist die Stichprobe unauffällig; sonst deutet sie auf eine Abweichung hin.
+
+      **Mit GeoGebra:** `Mittelwert({…})` mit den Werten der Stichprobe (Dezimalpunkt!).
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Median statt des Mittelwerts verwenden.
+      - Einzelwerte statt des Mittelwerts mit dem Bereich vergleichen.

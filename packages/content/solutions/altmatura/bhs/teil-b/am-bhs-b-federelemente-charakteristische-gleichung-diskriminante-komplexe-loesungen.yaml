@@ -1,0 +1,44 @@
+id: am-bhs-b-federelemente-charakteristische-gleichung-diskriminante-komplexe-loesungen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lösungsformel: $\lambda_{1,2} = -\frac{b}{2} \pm \sqrt{\frac{b^2}{4} - d}$.
+      - |-
+        Die Art der Lösungen hängt vom Vorzeichen des Radikanden (Diskriminante) ab.
+      - |-
+        Negativer Radikand → zwei konjugiert komplexe Lösungen.
+    solution: |-
+      **1. Diskriminante:** $D = \frac{b^2}{4} - d$
+
+      **2. Fälle:** $D > 0$: zwei reelle Lösungen; $D = 0$: eine (doppelte) reelle Lösung; $D < 0$: zwei konjugiert komplexe Lösungen
+
+      **3. Gesuchter Fall:** [[o.kind]]
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\frac{b^2}{4}$ und $b^2$ verwechseln.
+      - Die Ungleichung umgekehrt lesen.
+  a2:
+    hints:
+      - |-
+        $\lambda_{1,2} = -\frac{[[o.b]]}{2} \pm \sqrt{\frac{[[o.b]]^2}{4} - [[o.d]]}$.
+      - |-
+        Radikand: $[[o.b * o.b / 4]] - [[o.d]] = [[o.b * o.b / 4 - o.d]]$.
+      - |-
+        $\sqrt{-k} = i \sqrt{k}$.
+    solution: |-
+      **1. Einsetzen:** $\lambda_{1,2} = -[[num(o.b / 2, 2)]] \pm \sqrt{[[num(o.b * o.b / 4, 2)]] - [[o.d]]}$
+
+      **2. Radikand:** $[[num(o.b * o.b / 4 - o.d, 2)]] < 0$
+
+      **3. Komplexe Wurzel:** $\sqrt{[[num(o.b * o.b / 4 - o.d, 2)]]} = [[num(sqrt(o.d - o.b * o.b / 4), 3)]] i$
+
+      **Mit GeoGebra:** CAS: `KomplexeLöse(x^2 + [[o.b]] x + [[o.d]] = 0)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Das $i$ weglassen (reelle Lösungen angeben).
+      - Das Vorzeichen von $-\frac{b}{2}$ verlieren.
