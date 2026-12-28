@@ -1,0 +1,22 @@
+id: srdp-bhs-b-punschstand-dachstrecke-winkel
+subtasks:
+  a:
+    hints:
+      - |-
+        $x$ ist die Hypotenuse eines rechtwinkeligen Dreiecks: Katheten $[[o.w]]$ m und $[[o.hl]] - [[o.hr]]$ m.
+      - |-
+        Dachdreieck: Seiten $[[o.p]]$, $[[o.q]]$ und $x$; $\alpha$ liegt $x$ gegenüber.
+      - |-
+        Kosinussatz: $\cos(\alpha) = \frac{[[o.p]]^2 + [[o.q]]^2 - x^2}{2 \cdot [[o.p]] \cdot [[o.q]]}$.
+    solution: |-
+      **1. Strecke:** $x = \sqrt{[[o.w]]^2 + [[num(val(o.hl)-val(o.hr),2)]]^2} \approx [[num(sqrt(val(o.w)^2+(val(o.hl)-val(o.hr))^2),3)]]$ m
+
+      **2. Kosinussatz:** $\cos(\alpha) = \frac{[[o.p]]^2 + [[o.q]]^2 - [[num(sqrt(val(o.w)^2+(val(o.hl)-val(o.hr))^2),3)]]^2}{2 \cdot [[o.p]] \cdot [[o.q]]} \approx [[num((val(o.p)^2+val(o.q)^2-sqrt(val(o.w)^2+(val(o.hl)-val(o.hr))^2)^2)/(2*val(o.p)*val(o.q)),4)]]$
+
+      **3. Winkel:** $\alpha \approx [[num(acosd((val(o.p)^2+val(o.q)^2-sqrt(val(o.w)^2+(val(o.hl)-val(o.hr))^2)^2)/(2*val(o.p)*val(o.q))),2)]]°$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Höhendifferenz vergessen ($x = [[o.w]]$ m).
+      - Mit gerundetem $x$ weiterrechnen.

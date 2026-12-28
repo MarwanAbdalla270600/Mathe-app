@@ -1,0 +1,22 @@
+id: srdp-bhs-b-produktpalette-kredit-monatsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Äquivalenter Monatszinssatz: $i_{12} = \sqrt[12]{1 + [[num(val(o.i)/100,3)]]} - 1$.
+      - |-
+        Barwert der $[[12*o.n]]$ nachschüssigen Raten = Kreditbetrag.
+      - |-
+        $R = \frac{K \cdot i_{12}}{1 - (1 + i_{12})^{-[[12*o.n]]}}$.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} \approx [[num(((1+val(o.i)/100)^(1/12)-1),7)]]$
+
+      **2. Rate:** $R = \frac{[[num(val(o.K),0)]] \cdot [[num(((1+val(o.i)/100)^(1/12)-1),7)]]}{1 - [[num(1+((1+val(o.i)/100)^(1/12)-1),7)]]^{-[[12*o.n]]}} \approx [[num(val(o.K)*((1+val(o.i)/100)^(1/12)-1)/(1-(1+((1+val(o.i)/100)^(1/12)-1))^(-12*o.n)),2)]]$ €
+
+      **Mit GeoGebra:** `Rate([[dot(((1+val(o.i)/100)^(1/12)-1),8)]], [[12*o.n]], -[[dot(val(o.K))]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $i_{12} = \frac{[[o.i]]\,\%}{12}$ verwenden.
+      - Vorschüssig statt nachschüssig rechnen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-porzellan-masse-behauptung-pruefen
+subtasks:
+  a:
+    hints:
+      - |-
+        Masse: $[[o.mt]] x + [[o.mv]] y \leq [[o.M]]$; mit $100$ multiplizieren und kürzen.
+      - |-
+        Bedarf für die Behauptung: $[[o.mt]] \cdot [[o.X]] + [[o.mv]] \cdot [[o.Y]]$ kg.
+      - |-
+        Die Behauptung stimmt nur, wenn der Bedarf höchstens $[[o.M2]]$ kg ist **und** die Höchstzahlen eingehalten werden.
+    solution: |-
+      **1. Einschränkung:** $[[num(100*val(o.mt),0)]] x + [[num(100*val(o.mv),0)]] y \leq [[100*o.M]]$, gekürzt wie im Angebot
+
+      **2. Bedarf:** $[[o.mt]] \cdot [[o.X]] + [[o.mv]] \cdot [[o.Y]] = [[num((val(o.mt)*o.X+val(o.mv)*o.Y),2)]]$ kg [[(val(o.mt)*o.X+val(o.mv)*o.Y) <= o.M2 ? '$\leq$' : '$>$']] $[[o.M2]]$ kg
+
+      **3. Höchstzahlen:** $[[o.X]]$ [[o.X <= o.xm ? '$\leq$' : '$>$']] $[[o.xm]]$ Tassen, $[[o.Y]]$ [[o.Y <= o.ym ? '$\leq$' : '$>$']] $[[o.ym]]$ Vasen
+
+      **4. Urteil:** Die Behauptung ist [[(val(o.mt)*o.X+val(o.mv)*o.Y) <= o.M2 && o.X <= o.xm && o.Y <= o.ym ? 'richtig' : 'falsch']].
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur die Masse prüfen und die Höchstzahlen vergessen.
+      - Die Massen pro Stück vertauschen.

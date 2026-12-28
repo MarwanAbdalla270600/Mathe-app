@@ -1,0 +1,49 @@
+id: srdp-bhs-b-produktion-kostenfunktion-aus-tabelle
+subtasks:
+  a:
+    hints:
+      - |-
+        Fixkosten $= K(0) = d = [[o.F]]$.
+      - |-
+        Tabellenwerte einsetzen: $8a + 4b + 2c + [[o.F]] = [[o.y1]]$, $125a + 25b + 5c + [[o.F]] = [[o.y2]]$, $729a + 81b + 9c + [[o.F]] = [[o.y3]]$.
+      - |-
+        Lineares Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Gleichungssystem:**
+      - $8a + 4b + 2c = [[num(val(o.y1)-o.F,2)]]$
+      - $125a + 25b + 5c = [[num(val(o.y2)-o.F,2)]]$
+      - $729a + 81b + 9c = [[num(val(o.y3)-o.F,2)]]$
+
+      **2. Lösung:** $a \approx [[num((((val(o.y1)-o.F)/2)/21-((val(o.y2)-o.F)/5)/12+((val(o.y3)-o.F)/9)/28),4)]]$, $b \approx [[num((-(14*((val(o.y1)-o.F)/2)/21-11*((val(o.y2)-o.F)/5)/12+7*((val(o.y3)-o.F)/9)/28)),4)]]$, $c \approx [[num((45*((val(o.y1)-o.F)/2)/21-18*((val(o.y2)-o.F)/5)/12+10*((val(o.y3)-o.F)/9)/28),4)]]$
+
+      **3. Kostenfunktion:** $K(x) \approx [[num((((val(o.y1)-o.F)/2)/21-((val(o.y2)-o.F)/5)/12+((val(o.y3)-o.F)/9)/28),4)]] x^3 [[(-(14*((val(o.y1)-o.F)/2)/21-11*((val(o.y2)-o.F)/5)/12+7*((val(o.y3)-o.F)/9)/28)) < 0 ? '-' : '+']] [[num(abs((-(14*((val(o.y1)-o.F)/2)/21-11*((val(o.y2)-o.F)/5)/12+7*((val(o.y3)-o.F)/9)/28))),4)]] x^2 [[(45*((val(o.y1)-o.F)/2)/21-18*((val(o.y2)-o.F)/5)/12+10*((val(o.y3)-o.F)/9)/28) < 0 ? '-' : '+']] [[num(abs((45*((val(o.y1)-o.F)/2)/21-18*((val(o.y2)-o.F)/5)/12+10*((val(o.y3)-o.F)/9)/28)),4)]] x + [[o.F]]$
+
+      **Mit GeoGebra:** `TrendPoly` passt hier nicht (Fixkosten vorgegeben); stattdessen im CAS `Löse({8a + 4b + 2c = [[dot(val(o.y1)-o.F)]], 125a + 25b + 5c = [[dot(val(o.y2)-o.F)]], 729a + 81b + 9c = [[dot(val(o.y3)-o.F)]]}, {a, b, c})`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten nicht abziehen.
+      - Eine quadratische statt kubische Funktion ansetzen.
+  b:
+    hints:
+      - |-
+        Gewinn $G(x) = E(x) - K(x) = -x^3 + [[o1.k]] x^2 + ([[o1.p]] - [[o1.c]]) x - [[o1.F]]$.
+      - |-
+        $G'(x) = -3x^2 + [[num(2*val(o1.k),2)]] x + [[o1.p - o1.c]] = 0$; nur die positive Lösung ist sinnvoll.
+      - |-
+        Maximalen Gewinn durch Einsetzen in $G$ berechnen.
+    solution: |-
+      **1. Ableitung:** $G'(x) = -3x^2 + [[num(2*val(o1.k),2)]] x + [[o1.p - o1.c]] = 0$
+
+      **2. Gewinnmaximale Menge:** $x = \frac{[[num(2*val(o1.k),2)]] + \sqrt{[[num(2*val(o1.k),2)]]^2 + 12 \cdot [[o1.p - o1.c]]}}{6} \approx [[num(((2*val(o1.k)+sqrt(4*val(o1.k)^2+12*(o1.p-o1.c)))/6),3)]]$ ME
+
+      **3. Maximaler Gewinn:** $G([[num(((2*val(o1.k)+sqrt(4*val(o1.k)^2+12*(o1.p-o1.c)))/6),3)]]) \approx [[num((-((2*val(o1.k)+sqrt(4*val(o1.k)^2+12*(o1.p-o1.c)))/6)^3+val(o1.k)*((2*val(o1.k)+sqrt(4*val(o1.k)^2+12*(o1.p-o1.c)))/6)^2+(o1.p-o1.c)*((2*val(o1.k)+sqrt(4*val(o1.k)^2+12*(o1.p-o1.c)))/6)-o1.F),2)]]$ GE
+
+      **Mit GeoGebra:** `G(x) = [[o1.p]] x - (x^3 - [[dot(val(o1.k))]] x^2 + [[o1.c]] x + [[o1.F]])`, dann `Extremum(G, 0, 50)`.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten im Gewinn vergessen.
+      - Die gewinnmaximale Menge statt des Gewinns angeben.

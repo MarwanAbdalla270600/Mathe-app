@@ -1,0 +1,24 @@
+id: srdp-bhs-b-prisma-grundflaeche-mehrdeutig
+subtasks:
+  a:
+    hints:
+      - |-
+        Sinussatz: $\sin(\gamma) = \frac{[[o.c]] \cdot \sin([[o.al]]^\circ)}{[[o.a]]}$ – zwei Lösungen $\gamma_1$ (spitz) und $\gamma_2 = 180^\circ - \gamma_1$.
+      - |-
+        Für jedes $\gamma$ den dritten Winkel $\beta = 180^\circ - \alpha - \gamma$ berechnen.
+      - |-
+        Fläche: $A = \frac{1}{2} \cdot a \cdot c \cdot \sin(\beta)$ ($\beta$ liegt zwischen $a$ und $c$).
+    solution: |-
+      **1. Sinussatz:** $\sin(\gamma) = \frac{[[o.c]] \cdot \sin([[o.al]]^\circ)}{[[o.a]]} \approx [[num(o.c*sind(o.al)/val(o.a),4)]]$ ⇒ $\gamma_1 \approx [[num(180-(180-asind(o.c*sind(o.al)/val(o.a))),2)]]^\circ$, $\gamma_2 \approx [[num((180-asind(o.c*sind(o.al)/val(o.a))),2)]]^\circ$
+
+      **2. Dritter Winkel (stumpfes $\gamma$):** $\beta = 180^\circ - [[o.al]]^\circ - [[num((180-asind(o.c*sind(o.al)/val(o.a))),2)]]^\circ \approx [[num(180-o.al-(180-asind(o.c*sind(o.al)/val(o.a))),2)]]^\circ$
+
+      **3. Fläche:** $A = \frac{1}{2} \cdot [[o.a]] \cdot [[o.c]] \cdot \sin([[num(180-o.al-(180-asind(o.c*sind(o.al)/val(o.a))),2)]]^\circ) \approx [[num(0.5*val(o.a)*o.c*sind(180-o.al-(180-asind(o.c*sind(o.al)/val(o.a)))),2)]]$ cm²
+
+      **Kontrolle:** Mit dem spitzen $\gamma_1$ wäre $\beta \approx [[num((180-asind(o.c*sind(o.al)/val(o.a)))-o.al,2)]]^\circ$[[(180-asind(o.c*sind(o.al)/val(o.a)))-o.al > 90 ? ' – stumpf, daher ist das stumpfe $\gamma_2$ zu nehmen' : '']].
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die spitze Lösung des Sinussatzes verwenden.
+      - Den Winkel $\alpha$ in der Flächenformel einsetzen (liegt nicht zwischen $a$ und $c$).
