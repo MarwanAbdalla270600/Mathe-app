@@ -1,0 +1,22 @@
+id: srdp-bhs-b-vogelhaeuschen-bedingungen
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens [[o.kw]] *Rustikal* wie *Modern*“: $x$ ist mindestens das Vielfache von $y$.
+      - |-
+        $x \geq [[((o.kw == '1,5-mal so viele' ? '1{,}5' : (o.kw == '2,5-mal so viele' ? '2{,}5' : (o.kw == 'doppelt so viele' ? '2' : '3'))))]] \cdot y$ – alles auf eine Seite bringen und bei Dezimalzahlen mit $2$ multiplizieren.
+      - |-
+        Zeit: $[[o.t1]] x + [[o.t2]] y \leq [[o.H]]$; mit $2$ multiplizieren und durch gemeinsame Teiler kürzen.
+    solution: |-
+      **1. Erste Bedingung:** $x \geq [[((o.kw == '1,5-mal so viele' ? '1{,}5' : (o.kw == '2,5-mal so viele' ? '2{,}5' : (o.kw == 'doppelt so viele' ? '2' : '3'))))]] \cdot y$ ⇔ $[[((o.kw == '1,5-mal so viele' ? '2 x - 3 y' : (o.kw == '2,5-mal so viele' ? '2 x - 5 y' : (o.kw == 'doppelt so viele' ? 'x - 2 y' : 'x - 3 y'))))]] \geq 0$
+
+      **2. Zeitbedingung:** $[[o.t1]] x + [[o.t2]] y \leq [[o.H]]$
+
+      **3. Mit $2$ multiplizieren:** $[[num(2*val(o.t1),0)]] x + [[num(2*val(o.t2),0)]] y \leq [[2*o.H]]$; kürzen durch $[[gcd(gcd(2*val(o.t1),2*val(o.t2)),2*o.H)]]$: $[[num(2*val(o.t1)/gcd(gcd(2*val(o.t1),2*val(o.t2)),2*o.H),0)]] x + [[num(2*val(o.t2)/gcd(gcd(2*val(o.t1),2*val(o.t2)),2*o.H),0)]] y \leq [[num(2*o.H/gcd(gcd(2*val(o.t1),2*val(o.t2)),2*o.H),0)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $y \geq [[((o.kw == '1,5-mal so viele' ? '1{,}5' : (o.kw == '2,5-mal so viele' ? '2{,}5' : (o.kw == 'doppelt so viele' ? '2' : '3'))))]] \cdot x$ schreiben (Rollen von *Rustikal* und *Modern* vertauscht).
+      - Beim Multiplizieren die rechte Seite $[[o.H]]$ vergessen.

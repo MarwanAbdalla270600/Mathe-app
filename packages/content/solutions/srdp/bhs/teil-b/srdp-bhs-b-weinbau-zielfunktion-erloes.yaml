@@ -1,0 +1,44 @@
+id: srdp-bhs-b-weinbau-zielfunktion-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        Erlös pro Hektar $=$ Liter pro Hektar $\cdot$ Preis pro Liter.
+      - |-
+        Sorte A: $[[o.wA]] \cdot [[o.pA]]$; Sorte B: $[[o.wB]] \cdot [[o.pB]]$.
+      - |-
+        Zielfunktion: $E(x, y) = (\text{Erlös/ha A}) \cdot x + (\text{Erlös/ha B}) \cdot y$; die Fläche $[[o.S]]$ ha ist eine Nebenbedingung.
+    solution: |-
+      **1. Sorte A:** $[[o.wA]] \cdot [[o.pA]] = [[num(o.wA*val(o.pA),2)]]$ € pro ha
+
+      **2. Sorte B:** $[[o.wB]] \cdot [[o.pB]] = [[num(o.wB*val(o.pB),2)]]$ € pro ha
+
+      **3. Zielfunktion:** $E(x, y) = [[num(o.wA*val(o.pA),2)]] \cdot x + [[num(o.wB*val(o.pB),2)]] \cdot y$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die Weinmengen als Koeffizienten verwenden (Preis vergessen).
+      - Die Fläche $[[o.S]]$ ha in die Zielfunktion einbauen.
+  b:
+    hints:
+      - |-
+        Lösungsbereich zeichnen: jede Ungleichung als Randgerade, dazu $x \geq 0$, $y \geq 0$.
+      - |-
+        Die Eckpunkte des Lösungsbereichs sind Schnittpunkte je zweier Randgeraden (bzw. mit den Achsen) – nur die, die alle Ungleichungen erfüllen.
+      - |-
+        Die Zielfunktion in jedem Eckpunkt auswerten; der größte Wert ist das Maximum.
+    solution: |-
+      **1. Randgeraden:** Jede Ungleichung als Gleichung schreiben und zeichnen; der Lösungsbereich liegt jeweils unterhalb bzw. links der Geraden ($\leq$).
+
+      **2. Eckpunkte:** Schnittpunkte benachbarter Randgeraden durch Gleichsetzen bestimmen, dazu die Achsenabschnitte.
+
+      **3. Zielfunktion:** $E(x, y) = [[o1.a]] x + [[o1.b]] y$ in jedem Eckpunkt auswerten und vergleichen (alternativ: Niveaulinie $[[o1.a]] x + [[o1.b]] y = 0$ parallel verschieben, bis sie den Bereich zuletzt berührt).
+
+      *GeoGebra:* Alle Ungleichungen mit `&&` verknüpft eingeben, z. B. `x >= 0 && y >= 0 && …`; Eckpunkte mit `Schneide(Gerade1, Gerade2)`. Die Zielfunktion als Gerade `[[o1.a]] x + [[o1.b]] y = 0` eingeben und mit einem Schieberegler `k` als `[[o1.a]] x + [[o1.b]] y = k` verschieben.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Einen Schnittpunkt verwenden, der eine andere Ungleichung verletzt (liegt außerhalb des Bereichs).
+      - Nur die Achsenpunkte prüfen und den inneren Eckpunkt übersehen.

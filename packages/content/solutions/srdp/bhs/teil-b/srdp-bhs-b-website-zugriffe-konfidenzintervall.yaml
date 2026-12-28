@@ -1,0 +1,24 @@
+id: srdp-bhs-b-website-zugriffe-konfidenzintervall
+subtasks:
+  a:
+    hints:
+      - |-
+        $\sigma$ ist unbekannt und wird durch die Stichprobenstandardabweichung $s$ geschätzt – dann verwendet man die $t$-Verteilung.
+      - |-
+        $\bar x$ und $s$ (mit Nenner $n - 1 = 9$) aus den $10$ Werten berechnen.
+      - |-
+        $\bar x \pm t_{9;\,0{,}975} \cdot \frac{s}{\sqrt{10}}$ mit $t_{9;\,0{,}975} \approx 2{,}262$.
+    solution: |-
+      **1. Mittelwert:** $\bar x = [[num(((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10),1)]]$
+
+      **2. Standardabweichung:** $s \approx [[num(sqrt(((o.x0-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x1-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x2-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x3-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x4-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x5-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x6-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x7-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x8-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x9-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2)/9),2)]]$
+
+      **3. Intervall:** $[[num(((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10),1)]] \pm 2{,}262 \cdot \frac{[[num(sqrt(((o.x0-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x1-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x2-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x3-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x4-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x5-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x6-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x7-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x8-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x9-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2)/9),2)]]}{\sqrt{10}}$ ⇒ $[ [[num(((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10)-2.262157*sqrt(((o.x0-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x1-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x2-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x3-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x4-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x5-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x6-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x7-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x8-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x9-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2)/9)/sqrt(10),0)]];\, [[num(((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10)+2.262157*sqrt(((o.x0-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x1-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x2-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x3-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x4-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x5-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x6-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x7-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x8-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2+(o.x9-((o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)/10))^2)/9)/sqrt(10),0)]] ]$
+
+      *GeoGebra:* `Liste = {[[o.x0]], [[o.x1]], [[o.x2]], [[o.x3]], [[o.x4]], [[o.x5]], [[o.x6]], [[o.x7]], [[o.x8]], [[o.x9]]}`, dann `KonfidenzintervallMittelwert(Liste, 0.95)` – oder `Mittelwert(Liste)` und `Stichprobenstandardabweichung(Liste)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Mit $z = 1{,}96$ statt mit $t_{9;\,0{,}975}$ rechnen (Intervall zu schmal).
+      - $s$ mit Nenner $n$ statt $n - 1$ berechnen.
