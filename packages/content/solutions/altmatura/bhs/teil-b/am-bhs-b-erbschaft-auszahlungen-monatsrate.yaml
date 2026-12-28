@@ -1,0 +1,66 @@
+id: am-bhs-b-erbschaft-auszahlungen-monatsrate
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im Nenner steht der Aufzinsungsfaktor $q = 1 + i$.
+      - |-
+        $q = [[o.q]] \Rightarrow i = [[o.p]] \%$.
+      - |-
+        Heben Sie $Z$ heraus: $Z \cdot \left(\frac{1}{q^{[[o.t2]]}} + \frac{1}{q^{[[o.t3]]}}\right) = [[o.S]] - \frac{[[o.A]]}{q}$.
+    solution: |-
+      **1. Zinssatz:** $q = [[o.q]] \Rightarrow i = [[o.p]] \%$
+
+      **2. Umformen:** $Z = \frac{[[o.S]] - \frac{[[o.A]]}{[[o.q]]}}{[[o.q]]^{-[[o.t2]]} + [[o.q]]^{-[[o.t3]]}}$
+
+      **3. Berechnen:** Zähler $\approx [[num(val(o.S) - val(o.A) / val(o.q), 2)]]$, Nenner $\approx [[num(val(o.q) ^ (-o.t2) + val(o.q) ^ (-o.t3), 5)]]$, $Z \approx [[num((val(o.S) - val(o.A) / val(o.q)) / (val(o.q) ^ (-o.t2) + val(o.q) ^ (-o.t3)), 2)]]$ €
+
+      **Mit GeoGebra:** `NLöse([[val(o.S)]] = [[val(o.A)]]/[[dot(val(o.q))]] + Z/[[dot(val(o.q))]]^[[o.t2]] + Z/[[dot(val(o.q))]]^[[o.t3]], Z)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $i = [[o.q]] \%$ angeben.
+      - $Z$ nur einmal berücksichtigen.
+  b1:
+    hints:
+      - |-
+        Äquivalenter Monatszinssatz: $i_{12} = \sqrt[12]{1 + [[num(val(o.ib) / 100, 3)]]} - 1$.
+      - |-
+        Kapital = Barwert der [[o.m]] Raten + Barwert des Restguthabens.
+      - |-
+        $[[o.K]] = R \cdot \frac{1 - q_{12}^{-[[o.m]]}}{q_{12} - 1} + [[o.Rest]] \cdot q_{12}^{-[[o.m]]}$ nach $R$ lösen.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = \sqrt[12]{[[num(1 + val(o.ib) / 100, 3)]]} - 1 \approx [[num(100 * ((1 + val(o.ib) / 100) ^ (1 / 12) - 1), 4)]] \%$
+
+      **2. Ansatz:** $[[o.K]] = R \cdot \frac{1 - q_{12}^{-[[o.m]]}}{q_{12} - 1} + [[o.Rest]] \cdot q_{12}^{-[[o.m]]}$
+
+      **3. Rate:** $R = \frac{([[o.K]] - [[o.Rest]] \cdot q_{12}^{-[[o.m]]}) \cdot (q_{12} - 1)}{1 - q_{12}^{-[[o.m]]}} \approx [[num((val(o.K) - val(o.Rest) * (1 + val(o.ib) / 100) ^ (-o.m / 12)) * ((1 + val(o.ib) / 100) ^ (1 / 12) - 1) / (1 - (1 + val(o.ib) / 100) ^ (-o.m / 12)), 2)]]$ €
+
+      **4. Plausibilität:** Ohne Zinsen wären es $[[o.naiv]]$ € – mehr ist möglich, weil das Restguthaben verzinst wird.
+
+      **Mit GeoGebra:** `q = (1 + [[dot(val(o.ib) / 100)]])^(1/12)`, dann `NLöse([[val(o.K)]] = R (1 - q^(-[[o.m]]))/(q - 1) + [[val(o.Rest)]] q^(-[[o.m]]), R)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $i_{12} = \frac{[[o.ib]] \%}{12}$ verwenden (relativer statt äquivalenter Zinssatz).
+      - Das Restguthaben nicht abzinsen.
+  c1:
+    hints:
+      - |-
+        Der Barwert einer Zahlung ist umso kleiner, je später sie erfolgt.
+      - |-
+        Alle Varianten zahlen insgesamt € [[o.Gt]] aus – entscheidend ist nur der Zeitpunkt.
+      - |-
+        Wählen Sie die Variante, bei der das meiste Geld am frühesten fließt.
+    solution: |-
+      **1. Prinzip:** Barwert $= \sum \frac{Z_k}{q^{t_k}}$ – bei $q > 1$ verliert jede Zahlung durch Aufschub an Wert.
+
+      **2. Vergleich:** Bei gleicher Gesamtsumme hat die Variante mit den frühesten Zahlungen den größten Barwert.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Summe der Zahlungen vergleichen (sie ist bei allen gleich).
+      - Annehmen, spätere Zahlungen seien wegen der Zinsen mehr wert.

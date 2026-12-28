@@ -1,0 +1,60 @@
+id: am-bhs-b-em-strahlung-dgl-kreuzprodukt
+subtasks:
+  a1:
+    hints:
+      - |-
+        Schreiben Sie die Gleichung als $\frac{dE}{dx} = -[[o.k]] \cdot \left(E - \frac{[[o.S]]}{[[o.k]]}\right)$.
+      - |-
+        Trennen der Variablen: $\int \frac{dE}{E - [[o.Sk]]} = \int -[[o.k]]\,dx$.
+      - |-
+        Für große $x$ geht $e^{-[[o.k]] x}$ gegen 0.
+    solution: |-
+      **1. Umformen:** $\frac{dE}{dx} = -[[o.k]] \cdot (E - [[o.Sk]])$, denn $\frac{[[o.S]]}{[[o.k]]} = [[o.Sk]]$
+
+      **2. Trennen und integrieren:** $\ln|E - [[o.Sk]]| = -[[o.k]] x + C_1 \Rightarrow E(x) = C \cdot e^{-[[o.k]] x} + [[o.Sk]]$
+
+      **3. Grenzwert:** $e^{-[[o.k]] x} \to 0 \Rightarrow E \to [[o.Sk]]$
+
+      **Mit GeoGebra:** `LöseDgl(y' = -[[dot(val(o.k))]] y + [[o.S]])` liefert die allgemeine Lösung.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Störterm $[[o.S]]$ direkt als Grenzwert nehmen (statt $\frac{[[o.S]]}{[[o.k]]}$).
+      - Das Vorzeichen im Exponenten verlieren.
+  b1:
+    hints:
+      - |-
+        Wächst $\lambda$, so wird $\frac{[[o.c]]}{\lambda^4}$ immer kleiner.
+      - |-
+        $e^{-\frac{[[o.c]]}{\lambda^4}} \to e^0 = 1$, also $A(\lambda) \to 0$.
+      - |-
+        Für den Funktionswert $\lambda = [[o.l]]$ einsetzen.
+    solution: |-
+      **1. Grenzverhalten:** $\frac{[[o.c]]}{\lambda^4} \to 0 \Rightarrow e^{-\frac{[[o.c]]}{\lambda^4}} \to 1 \Rightarrow A(\lambda) \to 0$
+
+      **2. Funktionswert:** $[[o.l]]^4 = [[num(val(o.l) ^ 4, 4)]]$, $A([[o.l]]) = 1 - e^{-[[num(val(o.c) / val(o.l) ^ 4, 4)]]} \approx [[num(1 - exp(-val(o.c) / val(o.l) ^ 4), 4)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $e^{-\frac{c}{\lambda^4}}$ statt $1 - e^{-\frac{c}{\lambda^4}}$ berechnen.
+      - $A \to 1$ annehmen, weil $e^0 = 1$ ist.
+  c1:
+    hints:
+      - |-
+        Das Kreuzprodukt $\vec{E} \times \vec{B}$ steht normal auf $\vec{E}$ und auf $\vec{B}$.
+      - |-
+        Vertauscht man die Faktoren, ändert sich das Vorzeichen: $\vec{B} \times \vec{E} = -(\vec{E} \times \vec{B})$.
+      - |-
+        Multiplizieren Sie $\vec{S} = k (\vec{E} \times \vec{B})$ mit $-1$.
+    solution: |-
+      **1. Winkel:** $\vec{S}$ ist ein Vielfaches von $\vec{E} \times \vec{B}$ und steht daher normal auf $\vec{B}$: $90°$.
+
+      **2. Äquivalenz:** $-\vec{S} = -k (\vec{E} \times \vec{B}) = k (\vec{B} \times \vec{E})$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Kreuzprodukt als kommutativ behandeln.
+      - Einen Winkel von $0°$ annehmen.

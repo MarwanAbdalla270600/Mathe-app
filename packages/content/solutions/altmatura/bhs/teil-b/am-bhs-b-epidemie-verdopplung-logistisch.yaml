@@ -1,0 +1,62 @@
+id: am-bhs-b-epidemie-verdopplung-logistisch
+subtasks:
+  a1:
+    hints:
+      - |-
+        Verdopplung alle $T$ Tage: $N(t) = N_0 \cdot 2^{\frac{t}{T}}$.
+      - |-
+        $N_0 = 1$ (erster Fall bei $t = 0$), $T = [[o.T]]$.
+      - |-
+        Was begrenzt die Anzahl der Infizierten in einem Land?
+    solution: |-
+      **1. Modell:** $N(t) = 1 \cdot 2^{\frac{t}{[[o.T]]}}$ – Kontrolle: $N([[o.T]]) = 2$
+
+      **2. Grenzen:** Exponentialfunktionen wachsen unbeschränkt, die Bevölkerung ist aber endlich (und Genesene/Immune fallen weg).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $2^{[[o.T]] t}$ statt $2^{\frac{t}{[[o.T]]}}$ schreiben.
+      - Lineares Wachstum ansetzen.
+  b1:
+    hints:
+      - |-
+        Setzen Sie $I([[o.t1]]) = [[val(o.I1)]]$ ein und lösen Sie nach $b$.
+      - |-
+        $1 + b \cdot e^{-[[num(val(o.k) * o.t1, 2)]]} = \frac{[[val(o.Kt)]]}{[[val(o.I1)]]}$.
+      - |-
+        Danach $I(t) = [[val(o.I2)]]$ nach $t$ lösen (Logarithmus).
+    solution: |-
+      **1. Parameter $b$:** $b = \left(\frac{[[val(o.Kt)]]}{[[val(o.I1)]]} - 1\right) \cdot e^{[[num(val(o.k) * o.t1, 2)]]} \approx [[num((val(o.Kt) / val(o.I1) - 1) * exp(val(o.k) * o.t1), 1)]]$
+
+      **2. Zeitpunkt:** $\frac{[[val(o.Kt)]]}{1 + b e^{-[[o.k]] t}} = [[val(o.I2)]] \Rightarrow e^{-[[o.k]] t} = \frac{[[val(o.Kt)]] / [[val(o.I2)]] - 1}{b}$
+
+      **3. Logarithmieren:** $t = -\frac{1}{[[o.k]]} \ln\left(\frac{[[num(val(o.Kt) / val(o.I2) - 1, 4)]]}{b}\right) \approx [[num(-ln((val(o.Kt) / val(o.I2) - 1) / ((val(o.Kt) / val(o.I1) - 1) * exp(val(o.k) * o.t1))) / val(o.k), 1)]]$ Tage
+
+      **Mit GeoGebra:** `NLöse([[val(o.Kt)]] / (1 + b exp(-[[dot(val(o.k))]]*[[o.t1]])) = [[val(o.I1)]], b)`, danach `I(t) = [[val(o.Kt)]] / (1 + b exp(-[[dot(val(o.k))]] t))` und `NLöse(I(t) = [[val(o.I2)]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Beim Umformen den Kehrwert vergessen ($\frac{K}{I} - 1$, nicht $\frac{I}{K} - 1$).
+      - Die Zeit auf ganze Tage abrunden, obwohl „erstmals mehr als“ gefragt ist.
+  c1:
+    hints:
+      - |-
+        $I(t)$ ist die Gesamtzahl der bis zum Zeitpunkt $t$ Infizierten (kumuliert).
+      - |-
+        Die Neuinfektionen pro Tag entsprechen der Änderungsrate $I'(t)$.
+      - |-
+        Maximum von $I'$ ⇔ $I''(t) = 0$ (Wendestelle von $I$).
+    solution: |-
+      **1. Bedeutung:** $I([[o.tq]])$ = Anzahl aller Personen, die bis zum Tag [[o.tq]] infiziert wurden.
+
+      **2. Neuinfektionen:** $I'(t)$; deren Maximum liegt dort, wo $I''(t) = 0$ ist – an der Wendestelle von $I$ (bei logistischem Wachstum bei $\frac{K}{2}$).
+
+      **Mit GeoGebra:** `Wendepunkt(I)` liefert den Zeitpunkt direkt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $I([[o.tq]])$ als Neuinfektionen an diesem Tag deuten.
+      - $I'(t) = 0$ lösen (das liefert keinen Zeitpunkt).

@@ -1,0 +1,58 @@
+id: am-bhs-b-erneuerbare-energie-kreissektor-saeulendiagramm-windgeschwindigkeit-ln
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der ganze Kreis entspricht 100 % bzw. $360°$.
+      - |-
+        Winkel $= \frac{[[num(val(o.p))]]}{100} \cdot 360°$.
+      - |-
+        1 % entspricht $3{,}6°$.
+    solution: |-
+      **1. Ansatz:** $\varphi = [[num(val(o.p) / 100, 3)]] \cdot 360°$
+
+      **2. Berechnen:** $\varphi \approx [[num(val(o.p) * 3.6, 1)]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Prozentsatz direkt als Winkel nehmen.
+      - Den Winkel des restlichen Sektors berechnen.
+  c1:
+    hints:
+      - |-
+        Prüfen Sie, wo die senkrechte Achse beginnt.
+      - |-
+        Beginnt sie bei [[o.y0]] TJ, zeigen die Säulen nur den Teil über diesem Wert.
+      - |-
+        Nur bei einer Achse ab 0 sind Säulenhöhen proportional zu den Werten.
+    solution: |-
+      **1. Achse:** Die Achse beginnt bei [[o.y0]] TJ, nicht bei 0.
+
+      **2. Folgerung:** Doppelte Säulenhöhe bedeutet nur doppelten Überschuss über [[o.y0]] TJ, nicht doppelte Energiemenge.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den zeitlichen Abstand der Jahre für entscheidend halten.
+      - Die Aussage für richtig halten, weil die Säulen tatsächlich doppelt so hoch sind.
+  d2:
+    hints:
+      - |-
+        Setzen Sie $v(h) = [[o.v]]$: $[[o.k]] \cdot \ln(h) = [[o.v]]$.
+      - |-
+        $\ln(h) = \frac{[[o.v]]}{[[o.k]]}$.
+      - |-
+        Umkehrung des Logarithmus: $h = e^{\frac{[[o.v]]}{[[o.k]]}}$.
+    solution: |-
+      **1. Gleichung:** $[[o.k]] \cdot \ln(h) = [[o.v]] \Rightarrow \ln(h) = \frac{[[o.v]]}{[[o.k]]} \approx [[num(o.v / val(o.k), 4)]]$
+
+      **2. Lösen:** $h = e^{[[num(o.v / val(o.k), 4)]]} \approx [[num(exp(o.v / val(o.k)), 1)]]$ m
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.k))]] ln(h) = [[o.v]], h)`
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:**
+      - $h = \ln\left(\frac{[[o.v]]}{[[o.k]]}\right)$ rechnen.
+      - $\log_{10}$ statt $\ln$ verwenden.

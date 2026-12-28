@@ -1,0 +1,60 @@
+id: am-bhs-b-energieverbrauch-trend-sinus-minimum-schwelle-trapez
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wegen des steigenden Trends $[[o.m]] \cdot t$ liegen die Minima von $E$ immer höher.
+      - |-
+        Gesucht ist die letzte Stelle, an der $E(t) = [[num(val(o.S))]]$ gilt – danach bleibt $E$ darüber.
+      - |-
+        Zeichnen Sie $E$ und $y = [[num(val(o.S))]]$ mit Technologie und lesen Sie den letzten Schnittpunkt ab.
+    solution: |-
+      **1. Idee:** $E(t) = [[o.c]] + [[o.m]] t + [[o.A]] \sin(\ldots)$ schwankt um eine steigende Gerade; die Tiefpunkte steigen.
+
+      **2. Schwelle:** Ab dem ersten Tiefpunkt über $[[num(val(o.S))]]$ wird die Schwelle nie mehr unterschritten – maßgeblich ist der letzte Schnittpunkt mit $y = [[num(val(o.S))]]$.
+
+      **Mit GeoGebra:** `E(t) = Wenn(0 <= t <= 1825, [[dot(val(o.c))]] + [[dot(val(o.m))]] t + [[dot(val(o.A))]] sin(2 pi t / 365 + pi/2))`, dann `Schneide(E, y = [[dot(val(o.S))]], 0, 1825)` und den größten $t$-Wert nehmen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den ersten Schnittpunkt nehmen (danach sinkt $E$ wieder darunter).
+      - Die Schwingung ignorieren und nur $[[o.c]] + [[o.m]] t = [[num(val(o.S))]]$ lösen.
+  a2:
+    hints:
+      - |-
+        Minimumstelle: $E'(t) = 0$ mit Vorzeichenwechsel von − nach +.
+      - |-
+        $E'(t) = [[o.m]] + [[o.A]] \cdot \frac{2\pi}{365} \cos\left(\frac{2\pi t}{365} + \frac{\pi}{2}\right)$.
+      - |-
+        Lösen Sie mit Technologie im Intervall $[400; 700]$.
+    solution: |-
+      **1. Ableitung:** $E'(t) = [[o.m]] + [[o.A]] \cdot \frac{2\pi}{365} \cos\left(\frac{2\pi t}{365} + \frac{\pi}{2}\right)$
+
+      **2. Bedingung:** $E'(t) = 0$ im Intervall $[400; 700]$ lösen; die Lösung mit $E'' > 0$ ist die Minimumstelle.
+
+      **Mit GeoGebra:** `Extremum(E, 400, 700)` liefert den Tiefpunkt direkt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Trend vernachlässigen und $t = 547{,}5$ (Minimum des Sinusterms) angeben.
+      - Im Gradmaß rechnen.
+  b:
+    hints:
+      - |-
+        $\frac{E(t_1) + E(t_2)}{2}$ ist der mittlere Tagesverbrauch zwischen den Tagen.
+      - |-
+        Multipliziert mit der Anzahl der Tage ergibt sich ein Gesamtverbrauch.
+      - |-
+        Geometrisch: Trapezfläche unter dem Graphen – Näherung für $\int_{[[o.t1]]}^{[[o.t2]]} E(t)\,dt$.
+    solution: |-
+      **1. Trapezformel:** $\frac{E([[o.t1]]) + E([[o.t2]])}{2} \cdot [[o.dt]] \approx \int_{[[o.t1]]}^{[[o.t2]]} E(t)\,dt$
+
+      **2. Einheit:** GWh/Tag · Tage = GWh – also eine Energiemenge im Zeitraum von Tag [[o.t1]] bis Tag [[o.t2]].
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Den Ausdruck als mittleren Verbrauch pro Tag deuten (dafür fehlt die Division durch [[o.dt]]).
+      - Die Einheit GWh/Tag beibehalten.
