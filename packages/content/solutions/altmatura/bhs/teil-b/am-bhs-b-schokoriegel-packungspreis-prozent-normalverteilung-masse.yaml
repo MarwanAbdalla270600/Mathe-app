@@ -1,0 +1,82 @@
+id: am-bhs-b-schokoriegel-packungspreis-prozent-normalverteilung-masse
+subtasks:
+  a:
+    hints:
+      - |-
+        Stückpreise vergleichen, nicht Packungspreise.
+      - |-
+        Alt: $\frac{[[num(val(o.p1), 2)]]}{[[o.n1]]}$, neu: $\frac{[[num(val(o.p2), 2)]]}{[[o.n2]]}$.
+      - |-
+        Relative Änderung: $\frac{\text{neu}}{\text{alt}} - 1$.
+    solution: |-
+      **1. Stückpreis alt:** $\frac{[[num(val(o.p1), 2)]]}{[[o.n1]]} \approx [[num(val(o.p1) / val(o.n1), 4)]]$ €
+
+      **2. Stückpreis neu:** $\frac{[[num(val(o.p2), 2)]]}{[[o.n2]]} \approx [[num(val(o.p2) / val(o.n2), 4)]]$ €
+
+      **3. Zunahme:** $\frac{[[num(val(o.p2) / val(o.n2), 4)]]}{[[num(val(o.p1) / val(o.n1), 4)]]} - 1 \approx [[num(100 * (val(o.p2) / val(o.n2) / (val(o.p1) / val(o.n1)) - 1), 1)]] \%$
+
+      **Ergebnis:** [[o.aA]]
+
+      **Typische Fehler:**
+      - Die Packungspreise direkt vergleichen.
+      - Auf den neuen statt auf den alten Preis beziehen.
+  b1:
+    hints:
+      - |-
+        Das Maximum der Glockenkurve liegt bei $\mu$.
+      - |-
+        Die Wendestellen liegen bei $\mu \pm \sigma$.
+      - |-
+        $\mu = [[o.mu]]$, $\sigma = [[o.sg]]$.
+    solution: |-
+      **1. Maximum:** bei $\mu = [[o.mu]]$ g
+
+      **2. Wendestellen:** $[[o.mu]] - [[o.sg]] = [[num(val(o.mu) - val(o.sg), 2)]]$ g und $[[o.mu]] + [[o.sg]] = [[num(val(o.mu) + val(o.sg), 2)]]$ g
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Wendestellen bei $\mu \pm 2\sigma$ annehmen.
+      - Wendestellen bei $\mu \pm \frac{\sigma}{2}$ annehmen.
+  b2:
+    hints:
+      - |-
+        Gesucht: $P(X < [[o.g]])$.
+      - |-
+        $z = \frac{[[o.g]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P = \Phi(z)$ mit Technologie.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.g]] - [[o.mu]]}{[[o.sg]]} \approx [[num((val(o.g) - val(o.mu)) / val(o.sg), 2)]]$
+
+      **2. Wahrscheinlichkeit:** $P(X < [[o.g]]) = \Phi([[num((val(o.g) - val(o.mu)) / val(o.sg), 2)]])$
+
+      **Mit GeoGebra:** `Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[o.g]], true)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $1 - \Phi(z)$ rechnen (das wäre „mehr als“).
+      - Das Vorzeichen von $z$ falsch bestimmen.
+  b3:
+    hints:
+      - |-
+        Zu den schwersten [[o.q]] % gehören: $P(X \geq m) = [[o.qd]]$.
+      - |-
+        $\Phi(z) = [[num(1 - val(o.qd), 2)]]$ ⇒ $z \approx [[num((val(o.q) == 10 ? 1.28155 : val(o.q) == 15 ? 1.03643 : val(o.q) == 20 ? 0.84162 : 0.67449), 4)]]$.
+      - |-
+        $m = \mu + z \cdot \sigma$.
+    solution: |-
+      **1. Ansatz:** $P(X \leq m) = [[num(1 - val(o.qd), 2)]]$
+
+      **2. Quantil:** $z \approx [[num((val(o.q) == 10 ? 1.28155 : val(o.q) == 15 ? 1.03643 : val(o.q) == 20 ? 0.84162 : 0.67449), 4)]]$
+
+      **3. Masse:** $m = [[o.mu]] + [[num((val(o.q) == 10 ? 1.28155 : val(o.q) == 15 ? 1.03643 : val(o.q) == 20 ? 0.84162 : 0.67449), 4)]] \cdot [[o.sg]] \approx [[num(val(o.mu) + (val(o.q) == 10 ? 1.28155 : val(o.q) == 15 ? 1.03643 : val(o.q) == 20 ? 0.84162 : 0.67449) * val(o.sg), 2)]]$ g
+
+      **Mit GeoGebra:** `InversNormal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(1 - val(o.qd))]])`
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $\Phi(z) = [[o.qd]]$ verwenden (leichteste statt schwerste).
+      - $z$ und $\sigma$ addieren statt multiplizieren.

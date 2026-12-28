@@ -1,0 +1,44 @@
+id: am-bhs-b-schulklassen-koerpergroesse-konfidenzintervall-stichprobenumfang
+subtasks:
+  b1:
+    hints:
+      - |-
+        Zuerst den Stichprobenmittelwert $\bar{x}$ der [[o.n]] Messwerte berechnen.
+      - |-
+        $\sigma$ ist bekannt ⇒ Normalverteilungsquantil $z \approx [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583), 4)]]$.
+      - |-
+        Halbe Breite: $z \cdot \frac{[[o.s]]}{\sqrt{[[o.n]]}}$.
+    solution: |-
+      **1. Mittelwert:** $\bar{x} = \frac{1}{[[o.n]]} \cdot (\text{Summe der Messwerte})$
+
+      **2. Halbe Breite:** $[[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583), 4)]] \cdot \frac{[[o.s]]}{\sqrt{[[o.n]]}} \approx [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.s) / sqrt(val(o.n)), 2)]]$
+
+      **3. Intervall:** $\lbrack \bar{x} - [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.s) / sqrt(val(o.n)), 2)]]; \bar{x} + [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.s) / sqrt(val(o.n)), 2)]] \rbrack$
+
+      **Mit GeoGebra:** `m = Mittelwert({[[o.data]]})`, dann `m - [[dot((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583))]] * [[o.s]] / sqrt([[o.n]])` und `m + [[dot((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583))]] * [[o.s]] / sqrt([[o.n]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das $t$-Quantil verwenden, obwohl $\sigma$ bekannt ist.
+      - Durch $n$ statt durch $\sqrt{n}$ dividieren.
+  b2:
+    hints:
+      - |-
+        Die Breite ist proportional zu $\frac{1}{\sqrt{n}}$.
+      - |-
+        $n$ wird [[o.f]] so groß ⇒ $\sqrt{n}$ wird $[[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5)]]$-mal so groß.
+      - |-
+        Die Breite wird durch $[[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5)]]$ dividiert.
+    solution: |-
+      **1. Zusammenhang:** Breite $= 2 z \frac{\sigma}{\sqrt{n}} \sim \frac{1}{\sqrt{n}}$
+
+      **2. Faktor:** $\sqrt{[[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5) ^ 2]]} = [[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5)]]$
+
+      **3. Folgerung:** Das Intervall ist nur noch $\frac{1}{[[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5)]]}$ so breit.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Breite durch [[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5) ^ 2]] statt durch $[[(o.f == '4-mal' ? 2 : o.f == '9-mal' ? 3 : o.f == '16-mal' ? 4 : 5)]]$ teilen.
+      - Annehmen, die Breite bleibe gleich.

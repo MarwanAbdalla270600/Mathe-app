@@ -1,0 +1,62 @@
+id: am-bhs-b-schlosspark-blumenbeet-cosinussatz-kosten-polynom-4-punkte
+subtasks:
+  a1:
+    hints:
+      - |-
+        Winkel an der Spitze: $\gamma = 180° - 2 \cdot [[o.w]]° = [[(180 - 2 * val(o.w))]]°$.
+      - |-
+        Die Basis liegt $\gamma$ gegenüber.
+      - |-
+        Cosinussatz: $s^2 = 2 \cdot [[o.L]]^2 - 2 \cdot [[o.L]]^2 \cos \gamma$.
+    solution: |-
+      **1. Spitzenwinkel:** $\gamma = 180° - 2 \cdot [[o.w]]° = [[(180 - 2 * val(o.w))]]°$
+
+      **2. Cosinussatz:** $s^2 = [[o.L]]^2 + [[o.L]]^2 - 2 \cdot [[o.L]]^2 \cdot \cos [[(180 - 2 * val(o.w))]]° \approx [[num(2 * val(o.L) ^ 2 * (1 - cosd((180 - 2 * val(o.w)))), 2)]]$
+
+      **3. Basis:** $s \approx [[num(sqrt(2 * val(o.L) ^ 2 * (1 - cosd((180 - 2 * val(o.w))))), 2)]]$ m
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Basiswinkel statt des Spitzenwinkels einsetzen.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  a2:
+    hints:
+      - |-
+        Fläche aus zwei Seiten und eingeschlossenem Winkel: $A = \frac{1}{2} \cdot [[o.L]]^2 \cdot \sin \gamma$.
+      - |-
+        $\gamma = [[(180 - 2 * val(o.w))]]°$.
+      - |-
+        Kosten $=$ Fläche $\cdot$ € [[o.pr]].
+    solution: |-
+      **1. Fläche:** $A = \frac{1}{2} \cdot [[o.L]]^2 \cdot \sin [[(180 - 2 * val(o.w))]]° \approx [[num(val(o.L) ^ 2 * sind((180 - 2 * val(o.w))) / 2, 3)]]$ m²
+
+      **2. Kosten:** $[[num(val(o.L) ^ 2 * sind((180 - 2 * val(o.w))) / 2, 3)]] \cdot [[num(val(o.pr), 2)]] \approx [[num(val(o.L) ^ 2 * sind((180 - 2 * val(o.w))) / 2 * val(o.pr), 2)]]$ €
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ vergessen.
+      - $\sin$ des Basiswinkels verwenden.
+  b2:
+    hints:
+      - |-
+        Jeder Punkt $(x_i \mid y_i)$ liefert eine Gleichung $a x_i^3 + b x_i^2 + c x_i + d = y_i$.
+      - |-
+        4 Punkte ⇒ 4 Gleichungen für 4 Unbekannte.
+      - |-
+        Das System mit Technologie lösen.
+    solution: |-
+      **1. Punkte:** [[o.pts]]
+
+      **2. Gleichungssystem:** für jeden Punkt $a x^3 + b x^2 + c x + d = y$ aufstellen
+
+      **3. Lösen:** mit Technologie
+
+      **Mit GeoGebra:** `Polynom({(x1, y1), (x2, y2), (x3, y3), (x4, y4)})` mit den vier Punkten liefert direkt $f$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $x$- und $y$-Koordinaten vertauschen.
+      - Ein quadratisches statt eines kubischen Polynoms ansetzen.

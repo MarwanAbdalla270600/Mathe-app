@@ -1,0 +1,64 @@
+id: am-bhs-b-schlafdauer-mittelwert-normalverteilung-verschiebung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jede Schlafdauer kommt mehrfach vor: mit ihrer Anzahl gewichten.
+      - |-
+        $\bar{x} = \frac{\sum x_i \cdot n_i}{[[o.N]]}$.
+      - |-
+        Kontrolle: Die Anzahlen ergeben zusammen [[o.N]].
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Produkte:** $x_i \cdot n_i$ für jede Schlafdauer bilden und summieren.
+
+      **3. Mittelwert:** Summe durch $[[o.N]]$ dividieren.
+
+      **Mit GeoGebra:** `Mittelwert({6, 7, 8, 9, 10}, {Anzahlen})` — zweite Liste = Häufigkeiten.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert der Schlafdauern $6$ bis $10$ ohne Gewichtung bilden ($8$ h).
+      - Durch die Anzahl der Kategorien statt durch [[o.N]] dividieren.
+  b1:
+    hints:
+      - |-
+        Gesucht: $P([[o.lo]] \leq X \leq [[o.hi]])$.
+      - |-
+        Standardisieren: $z_1 = \frac{[[o.lo]] - [[o.mu]]}{[[o.sg]]}$, $z_2 = \frac{[[o.hi]] - [[o.mu]]}{[[o.sg]]}$.
+      - |-
+        $P = \Phi(z_2) - \Phi(z_1)$.
+    solution: |-
+      **1. Standardisieren:** $z_1 = \frac{[[o.lo]] - [[o.mu]]}{[[o.sg]]} \approx [[num((val(o.lo) - val(o.mu)) / val(o.sg), 2)]]$, $z_2 = \frac{[[o.hi]] - [[o.mu]]}{[[o.sg]]} \approx [[num((val(o.hi) - val(o.mu)) / val(o.sg), 2)]]$
+
+      **2. Wahrscheinlichkeit:** $P = \Phi([[num((val(o.hi) - val(o.mu)) / val(o.sg), 2)]]) - \Phi([[num((val(o.lo) - val(o.mu)) / val(o.sg), 2)]])$
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[o.sg]], [[o.hi]], true) - Normal([[o.mu]], [[o.sg]], [[o.lo]], true)` (oder im Wahrscheinlichkeitsrechner).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur $\Phi(z_2)$ angeben.
+      - Mit der Varianz statt der Standardabweichung standardisieren.
+  c2:
+    hints:
+      - |-
+        $\mu$ bestimmt die Lage des Maximums, $\sigma$ Breite und Höhe.
+      - |-
+        $\sigma$ bleibt gleich ⇒ Form und Höhe bleiben gleich.
+      - |-
+        Verschiebung um $[[o.m2]] - [[o.m1]] = [[val(o.m2) - val(o.m1)]]$ min.
+    solution: |-
+      **1. Gleiches $\sigma$:** gleiche Form, gleiche Höhe
+
+      **2. Größeres $\mu$:** Maximum wandert von $[[o.m1]]$ nach $[[o.m2]]$
+
+      **3. Folgerung:** Verschiebung um $[[val(o.m2) - val(o.m1)]]$ min nach rechts
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, der Graph werde schmäler oder höher.
+      - Nach links verschieben.

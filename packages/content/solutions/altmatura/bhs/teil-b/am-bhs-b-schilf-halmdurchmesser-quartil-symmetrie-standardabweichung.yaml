@@ -1,0 +1,44 @@
+id: am-bhs-b-schilf-halmdurchmesser-quartil-symmetrie-standardabweichung
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die Dichtefunktion der Normalverteilung ist symmetrisch zu $\mu = [[o.mu]]$.
+      - |-
+        Abstand von [[o.a]] zu $\mu$: $[[num(val(o.a) - val(o.mu), 2)]]$; Abstand von [[o.lo]] zu $\mu$: ebenfalls $[[num(val(o.mu) - val(o.lo), 2)]]$.
+      - |-
+        Symmetrische Randflächen sind gleich groß.
+    solution: |-
+      **1. Lage:** [[o.lo]] und [[o.a]] liegen symmetrisch zu $\mu = [[o.mu]]$ (je $[[num(val(o.a) - val(o.mu), 2)]]$ mm Abstand).
+
+      **2. Symmetrie:** $P(X < [[num(val(o.lo), 2)]]) = P(X > [[num(val(o.a), 2)]])$
+
+      **3. Folgerung:** [[o.frac]] der Halme ist dünner als [[o.lo]] mm.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Gegenwahrscheinlichkeit $1 - p$ nehmen.
+      - Annehmen, alle Werte unter $\mu$ hätten zusammen diese Wahrscheinlichkeit.
+  b2:
+    hints:
+      - |-
+        $P(X > [[num(val(o.a), 2)]]) = [[num((o.frac == 'Ein Fünftel' ? 0.2 : o.frac == 'Ein Viertel' ? 0.25 : o.frac == 'Ein Zehntel' ? 0.1 : 0.05), 2)]]$ ⇒ $P(X \leq [[num(val(o.a), 2)]]) = [[num(1 - (o.frac == 'Ein Fünftel' ? 0.2 : o.frac == 'Ein Viertel' ? 0.25 : o.frac == 'Ein Zehntel' ? 0.1 : 0.05), 2)]]$.
+      - |-
+        $z$-Wert: $\Phi(z) = [[num(1 - (o.frac == 'Ein Fünftel' ? 0.2 : o.frac == 'Ein Viertel' ? 0.25 : o.frac == 'Ein Zehntel' ? 0.1 : 0.05), 2)]]$ ⇒ $z \approx [[num((o.frac == 'Ein Fünftel' ? 0.84162 : o.frac == 'Ein Viertel' ? 0.67449 : o.frac == 'Ein Zehntel' ? 1.28155 : 1.64485), 4)]]$.
+      - |-
+        $\frac{[[num(val(o.a), 2)]] - [[o.mu]]}{\sigma} = z$ nach $\sigma$ lösen.
+    solution: |-
+      **1. Ansatz:** $P(X \leq [[num(val(o.a), 2)]]) = [[num(1 - (o.frac == 'Ein Fünftel' ? 0.2 : o.frac == 'Ein Viertel' ? 0.25 : o.frac == 'Ein Zehntel' ? 0.1 : 0.05), 2)]]$
+
+      **2. Quantil:** $z \approx [[num((o.frac == 'Ein Fünftel' ? 0.84162 : o.frac == 'Ein Viertel' ? 0.67449 : o.frac == 'Ein Zehntel' ? 1.28155 : 1.64485), 4)]]$
+
+      **3. Standardabweichung:** $\sigma = \frac{[[num(val(o.a), 2)]] - [[o.mu]]}{[[num((o.frac == 'Ein Fünftel' ? 0.84162 : o.frac == 'Ein Viertel' ? 0.67449 : o.frac == 'Ein Zehntel' ? 1.28155 : 1.64485), 4)]]} \approx [[num((val(o.a) - val(o.mu)) / (o.frac == 'Ein Fünftel' ? 0.84162 : o.frac == 'Ein Viertel' ? 0.67449 : o.frac == 'Ein Zehntel' ? 1.28155 : 1.64485), 2)]]$ mm
+
+      **Mit GeoGebra:** `NLöse(1 - Normal([[dot(val(o.mu))]], s, [[dot(val(o.a))]], true) = [[dot((o.frac == 'Ein Fünftel' ? 0.2 : o.frac == 'Ein Viertel' ? 0.25 : o.frac == 'Ein Zehntel' ? 0.1 : 0.05))]], s = 0.5)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Mit $\Phi(z) = [[num((o.frac == 'Ein Fünftel' ? 0.2 : o.frac == 'Ein Viertel' ? 0.25 : o.frac == 'Ein Zehntel' ? 0.1 : 0.05), 2)]]$ rechnen (falsche Seite, negatives $\sigma$).
+      - Den Abstand $[[num(val(o.a) - val(o.mu), 2)]]$ direkt als $\sigma$ nehmen.

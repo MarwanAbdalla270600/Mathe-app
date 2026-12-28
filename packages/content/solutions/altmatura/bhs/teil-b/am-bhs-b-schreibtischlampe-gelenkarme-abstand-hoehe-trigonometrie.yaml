@@ -1,0 +1,44 @@
+id: am-bhs-b-schreibtischlampe-gelenkarme-abstand-hoehe-trigonometrie
+subtasks:
+  b2:
+    hints:
+      - |-
+        Das Dreieck $A$, Gelenk, $L$ hat die Seiten $a$, $b$ und den eingeschlossenen Winkel $\beta$.
+      - |-
+        Cosinussatz: $\overline{AL}^2 = a^2 + b^2 - 2ab \cos \beta$.
+      - |-
+        $a = [[o.a]]$, $b = [[o.b]]$, $\beta = [[o.be]]°$.
+    solution: |-
+      **1. Cosinussatz:** $\overline{AL}^2 = [[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos [[o.be]]°$
+
+      **2. Rechnen:** $\overline{AL}^2 \approx [[num(val(o.a) ^ 2 + val(o.b) ^ 2 - 2 * val(o.a) * val(o.b) * cosd(val(o.be)), 2)]]$
+
+      **3. Wurzel:** $\overline{AL} \approx [[num(sqrt(val(o.a) ^ 2 + val(o.b) ^ 2 - 2 * val(o.a) * val(o.b) * cosd(val(o.be))), 2)]]$ cm
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Winkel $\alpha$ statt $\beta$ verwenden.
+      - Die Armlängen einfach addieren.
+  b3:
+    hints:
+      - |-
+        Höhe des Gelenks: $a \cdot \sin \alpha$.
+      - |-
+        Arm $b$ ist um $\alpha + \beta - 180° = [[val(o.al) + val(o.be) - 180]]°$ gegen die Waagrechte geneigt (nach oben).
+      - |-
+        $h = a \sin \alpha + b \sin(\alpha + \beta - 180°)$.
+    solution: |-
+      **1. Gelenk:** $[[o.a]] \cdot \sin [[o.al]]° \approx [[num(val(o.a) * sind(val(o.al)), 2)]]$ cm
+
+      **2. Arm $b$:** $[[o.b]] \cdot \sin [[val(o.al) + val(o.be) - 180]]° \approx [[num(val(o.b) * sind(val(o.al) + val(o.be) - 180), 2)]]$ cm
+
+      **3. Höhe:** $h \approx [[num(val(o.a) * sind(val(o.al)) + val(o.b) * sind(val(o.al) + val(o.be) - 180), 2)]]$ cm
+
+      **Mit GeoGebra:** Punkte konstruieren: `G = (0, 0) + [[o.a]] (cos([[o.al]]°), sin([[o.al]]°))`, `L = G + [[o.b]] (cos([[val(o.al) + val(o.be) - 180]]°), sin([[val(o.al) + val(o.be) - 180]]°))`, dann `y(L)`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Den Höhenanteil von Arm $b$ abziehen (er zeigt nach oben).
+      - Mit $\cos$ statt $\sin$ die Höhe berechnen.
