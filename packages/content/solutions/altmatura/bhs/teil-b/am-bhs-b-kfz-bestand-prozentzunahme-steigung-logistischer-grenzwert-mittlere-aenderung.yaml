@@ -1,0 +1,80 @@
+id: am-bhs-b-kfz-bestand-prozentzunahme-steigung-logistischer-grenzwert-mittlere-aenderung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\frac{\text{neu} - \text{alt}}{\text{alt}}$ ist die relative Änderung.
+      - |-
+        $[[o.r]] = [[num(100 * val(o.r), 1)]] \%$.
+      - |-
+        Die Änderung bezieht sich auf den gesamten Zeitraum Ende [[o.y1]] bis Ende [[o.y2]], nicht auf ein Jahr.
+    solution: |-
+      **1. Relative Änderung:** $\frac{[[o.B2]] - [[o.B1]]}{[[o.B1]]} \approx [[o.r]] = [[num(100 * val(o.r), 1)]] \%$
+
+      **2. Deutung:** Der Bestand ist von Ende [[o.y1]] bis Ende [[o.y2]] um rund $[[num(100 * val(o.r), 1)]] \%$ gestiegen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die relative Änderung als absolute Änderung (Millionen Stück) deuten.
+      - Die Gesamtänderung als jährliche Änderung lesen.
+  a3:
+    hints:
+      - |-
+        Die Steigung $k$ gibt die Änderung von $K$ pro Jahr an.
+      - |-
+        Einheit: Millionen Stück pro Jahr.
+      - |-
+        $[[o.k]]$ Millionen $= [[num(val(o.k) * 1000000, 0)]]$ Stück.
+    solution: |-
+      **1. Steigung:** $k = [[o.k]]$ Millionen Stück pro Jahr
+
+      **2. Umrechnen:** $[[o.k]] \cdot 1\,000\,000 = [[num(val(o.k) * 1000000, 0)]]$ Stück
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Die Steigung als Prozentsatz deuten.
+      - Den Achsenabschnitt $[[o.d]]$ mit der Steigung verwechseln.
+  b2:
+    hints:
+      - |-
+        Für $0 < d < 1$ gilt $d^t \to 0$ für $t \to \infty$.
+      - |-
+        Damit geht der Nenner $b + c \cdot d^t \to b$.
+      - |-
+        Der Zähler $a$ bleibt konstant.
+    solution: |-
+      **1. Grenzwert der Potenz:** $\lim_{t \to \infty} d^t = 0$ wegen $0 < d < 1$
+
+      **2. Nenner:** $b + c \cdot d^t \to b$
+
+      **3. Funktion:** $f(t) \to \frac{a}{b}$ (Sättigungswert)
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $d^t \to \infty$ annehmen.
+      - $\frac{a}{b + c}$ angeben (das ist $f(0)$).
+  c1:
+    hints:
+      - |-
+        Prozentuelle Änderungen werden über Wachstumsfaktoren gemittelt: $+35 \%$ ↔ Faktor $1{,}35$.
+      - |-
+        Mittlerer Faktor = geometrisches Mittel: $\sqrt[4]{q_1 \cdot q_2 \cdot q_3 \cdot q_4}$.
+      - |-
+        Vorjahreswert: Der letzte Wert $E$ entstand durch Multiplikation mit dem letzten Faktor – also umgekehrt dividieren.
+    solution: |-
+      **1. Faktoren:** aus [[o.ch]] die Faktoren $1 + \frac{p}{100}$ bilden.
+
+      **2. Geometrisches Mittel:** $\bar{q} = \sqrt[4]{q_1 q_2 q_3 q_4}$, mittlere Änderung $= \bar{q} - 1$ in Prozent.
+
+      **3. Vorjahr:** $E = X \cdot q_4$ ⇒ $X = \frac{E}{q_4}$
+
+      **Mit GeoGebra:** `(q1 q2 q3 q4)^(1/4) - 1` mit den Zahlenwerten.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel der Prozentsätze bilden.
+      - $X = E \cdot (1 - p_4)$ rechnen statt durch den Faktor zu dividieren.

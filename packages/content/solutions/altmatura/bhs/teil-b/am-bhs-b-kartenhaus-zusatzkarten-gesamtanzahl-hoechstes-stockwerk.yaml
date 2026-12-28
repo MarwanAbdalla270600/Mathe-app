@@ -1,0 +1,64 @@
+id: am-bhs-b-kartenhaus-zusatzkarten-gesamtanzahl-hoechstes-stockwerk
+subtasks:
+  a3:
+    hints:
+      - |-
+        Zusätzliche Karten = Karten für [[o.n2]] Stockwerke minus Karten für [[o.n1]] Stockwerke.
+      - |-
+        Berechnen Sie $s_{[[o.n2]]}$ und $s_{[[o.n1]]}$ mit der Formel.
+      - |-
+        Kontrolle: Die neue unterste Reihe braucht $2 \cdot [[o.n2]]$ schräge und $[[o.n1]]$ waagrechte Karten.
+    solution: |-
+      **1. Gesamtkarten:** $s_{[[o.n2]]} = [[(3 * val(o.n2) * (val(o.n2) + 1) / 2 - val(o.n2))]]$, $s_{[[o.n1]]} = [[(3 * val(o.n1) * (val(o.n1) + 1) / 2 - val(o.n1))]]$
+
+      **2. Differenz:** $[[(3 * val(o.n2) * (val(o.n2) + 1) / 2 - val(o.n2))]] - [[(3 * val(o.n1) * (val(o.n1) + 1) / 2 - val(o.n1))]] = [[(3 * val(o.n2) * (val(o.n2) + 1) / 2 - val(o.n2)) - (3 * val(o.n1) * (val(o.n1) + 1) / 2 - val(o.n1))]]$
+
+      **Kontrolle:** $2 \cdot [[o.n2]] + [[o.n1]] = [[2 * val(o.n2) + val(o.n1)]]$ ✓
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Nur die schrägen Karten der neuen Reihe zählen.
+      - $s_{[[o.n2]]}$ statt der Differenz angeben.
+  b1:
+    hints:
+      - |-
+        Setzen Sie $n = [[o.m]]$ in $s_n = \frac{3n(n + 1)}{2} - n$ ein.
+      - |-
+        Zuerst $n(n + 1) = [[val(o.m) * (val(o.m) + 1)]]$ berechnen.
+      - |-
+        Vergessen Sie das $- n$ am Ende nicht.
+    solution: |-
+      **1. Einsetzen:** $s_{[[o.m]]} = \frac{3 \cdot [[o.m]] \cdot [[val(o.m) + 1]]}{2} - [[o.m]]$
+
+      **2. Rechnen:** $= [[3 * val(o.m) * (val(o.m) + 1) / 2]] - [[o.m]] = [[(3 * val(o.m) * (val(o.m) + 1) / 2 - val(o.m))]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das $- n$ weglassen ($[[3 * val(o.m) * (val(o.m) + 1) / 2]]$).
+      - Durch 2 nur einen Faktor teilen und dann falsch multiplizieren.
+  b2:
+    hints:
+      - |-
+        Verfügbare Karten: $[[o.k]] \cdot [[o.c]] = [[o.K]]$.
+      - |-
+        Ungleichung: $\frac{3n(n + 1)}{2} - n \leq [[o.K]]$ ⇔ $3n^2 + n - [[2 * val(o.K)]] \leq 0$.
+      - |-
+        Positive Lösung der quadratischen Gleichung berechnen und auf eine ganze Zahl abrunden.
+    solution: |-
+      **1. Karten:** $[[o.k]] \cdot [[o.c]] = [[o.K]]$
+
+      **2. Gleichung:** $3n^2 + n - [[2 * val(o.K)]] = 0$ ⇒ $n = \frac{-1 + \sqrt{1 + [[24 * val(o.K)]]}}{6} \approx [[num((-1 + sqrt(1 + 24 * val(o.K))) / 6, 2)]]$
+
+      **3. Abrunden:** höchstens $[[floor((-1 + sqrt(1 + 24 * val(o.K))) / 6)]]$ Stockwerke
+
+      **Kontrolle:** $s_{[[floor((-1 + sqrt(1 + 24 * val(o.K))) / 6)]]} = [[(3 * floor((-1 + sqrt(1 + 24 * val(o.K))) / 6) * (floor((-1 + sqrt(1 + 24 * val(o.K))) / 6) + 1) / 2 - floor((-1 + sqrt(1 + 24 * val(o.K))) / 6))]] \leq [[o.K]]$
+
+      **Mit GeoGebra:** `Löse(3n(n+1)/2 - n = [[o.K]], n)` und die positive Lösung abrunden.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Aufrunden – dafür reichen die Karten nicht.
+      - Nur die Karten eines Sets ([[o.c]]) verwenden.

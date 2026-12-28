@@ -1,0 +1,67 @@
+id: am-bhs-b-kalt-warm-saettigung-tangente-differentialgleichung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Für $t \to \infty$ geht $e^{-\frac{t}{[[o.tau]]}} \to 0$.
+      - |-
+        Damit gilt $T(t) \to a + [[o.T0]]$ – das muss [[o.Tm]] sein.
+      - |-
+        $\frac{1}{b} \int_0^b T(t)\,\mathrm{d}t$ ist der Mittelwert der Funktion auf $[0; b]$.
+    solution: |-
+      **1. Grenzwert:** $\lim_{t \to \infty} T(t) = a + [[o.T0]] = [[o.Tm]]$ ⇒ $a = [[val(o.Tm) - val(o.T0)]]$
+
+      **2. Deutung:** Integral durch Intervalllänge = mittlerer Funktionswert. Die mittlere Temperatur in den ersten $b$ Minuten beträgt $[[o.mw]]$ °C.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $a = [[o.Tm]]$ setzen und den Anfangswert $[[o.T0]]$ übersehen.
+      - Den Mittelwert der Funktion mit der mittleren Änderungsrate verwechseln.
+  b1:
+    hints:
+      - |-
+        Tangente bei $t = 0$: $y = T'(0) \cdot t + T(0)$.
+      - |-
+        $T(0) = [[val(o.TU) + val(o.A)]]$, $T'(t) = -\frac{[[o.A]]}{[[o.ta2]]} e^{-\frac{t}{[[o.ta2]]}}$, also $T'(0) = -[[num(val(o.A) / val(o.ta2), 4)]]$.
+      - |-
+        Die Tangente liegt unter dem Graphen (Linkskrümmung); lösen Sie $T(t) - y(t) = 2$ mit Technologie.
+    solution: |-
+      **1. Punkt:** $T(0) = [[o.TU]] + [[o.A]] = [[val(o.TU) + val(o.A)]]$
+
+      **2. Steigung:** $T'(0) = -\frac{[[o.A]]}{[[o.ta2]]} \approx -[[num(val(o.A) / val(o.ta2), 4)]]$
+
+      **3. Tangente:** $y = [[val(o.TU) + val(o.A)]] - [[num(val(o.A) / val(o.ta2), 4)]] \cdot t$
+
+      **4. Abweichung:** $T(t) - y(t)$ wächst mit $t$; $T(t) - y(t) = 2$ liefert die obere Grenze des Intervalls.
+
+      **Mit GeoGebra:** `T(t) = [[o.TU]] + [[o.A]] exp(-t/[[o.ta2]])`, `y = Tangente(0, T)`, dann `NLöse(T(t) - y(t) = 2, t = 10)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{[[o.ta2]]}$ beim Ableiten vergessen.
+      - $|T - y| = 2$ für negative $t$ mitzählen (es gilt $t \geq 0$).
+  c1:
+    hints:
+      - |-
+        Beim Abkühlen ist $\frac{\mathrm{d}T}{\mathrm{d}t} < 0$, gleichzeitig ist $T - T_U > 0$.
+      - |-
+        Daraus folgt das Vorzeichen von $k$.
+      - |-
+        Trennen der Variablen: $\ln|T - T_U| = k t + C$, dann $T(0) = T_0$ einsetzen.
+    solution: |-
+      **1. Vorzeichen:** $\frac{\mathrm{d}T}{\mathrm{d}t} < 0$ und $T - T_U > 0$ ⇒ $k < 0$
+
+      **2. Trennen der Variablen:** $\int \frac{\mathrm{d}T}{T - T_U} = \int k \,\mathrm{d}t$ ⇒ $\ln(T - T_U) = k t + C$
+
+      **3. Auflösen:** $T(t) = T_U + C_1 \cdot e^{k t}$; aus $T(0) = T_0$ folgt $C_1 = T_0 - T_U$:
+      $T(t) = T_U + (T_0 - T_U) \cdot e^{k t}$
+
+      **Mit GeoGebra:** `LöseODE(T' = k (T - U), (0, T0))` im CAS.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $k > 0$ annehmen (das wäre ein Wegstreben von $T_U$).
+      - $C_1 = T_0$ statt $T_0 - T_U$ setzen.

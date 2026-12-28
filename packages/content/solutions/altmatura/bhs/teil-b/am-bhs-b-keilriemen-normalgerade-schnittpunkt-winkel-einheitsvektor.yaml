@@ -1,0 +1,86 @@
+id: am-bhs-b-keilriemen-normalgerade-schnittpunkt-winkel-einheitsvektor
+subtasks:
+  a1:
+    hints:
+      - |-
+        Berechnen Sie $\overrightarrow{AP} = P - A$.
+      - |-
+        Ein Normalvektor zu $\begin{pmatrix} x \\ y \end{pmatrix}$ ist $\begin{pmatrix} -y \\ x \end{pmatrix}$.
+      - |-
+        Die Gerade $b$ geht durch $P$ und hat diesen Normalvektor als Richtungsvektor (Vielfache sind auch richtig).
+    solution: |-
+      **1. Richtung von $AP$:** $\overrightarrow{AP} = P - A$ mit $P = ([[o.P]])$, $A = ([[o.A]])$
+
+      **2. Normalvektor:** Koordinaten vertauschen und ein Vorzeichen ändern.
+
+      **3. Gerade:** $b\colon X = P + s \cdot \vec{n}$ – Kontrolle: $\vec{n} \cdot \overrightarrow{AP} = 0$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\overrightarrow{AP}$ selbst als Richtungsvektor nehmen.
+      - Als Aufpunkt $A$ statt $P$ verwenden.
+  a2:
+    hints:
+      - |-
+        Gleichsetzen: $[[o.R]] + t \cdot [[o.d]] = P + s \cdot \vec{n}$.
+      - |-
+        Das ergibt zwei Gleichungen (x- und y-Koordinate) mit den Unbekannten $s$ und $t$.
+      - |-
+        Den gefundenen Parameter in eine der Geradengleichungen einsetzen.
+    solution: |-
+      **1. Gleichsetzen:** $[[o.R]] + t \cdot [[o.d]] = P + s \cdot \vec{n}$ (mit $b$ aus a1)
+
+      **2. Gleichungssystem:** x- und y-Koordinate liefern 2 lineare Gleichungen in $s$, $t$.
+
+      **3. Einsetzen:** $t$ in $a$ (oder $s$ in $b$) einsetzen ergibt $S$.
+
+      **Mit GeoGebra:** Geraden mit `Gerade(Punkt, Vektor)` eingeben und `Schneide(a, b)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Für beide Geraden denselben Parameter verwenden.
+      - Den Parameterwert statt der Koordinaten angeben.
+  a3:
+    hints:
+      - |-
+        Der Winkel zwischen zwei Geraden ist der Winkel zwischen ihren Richtungsvektoren.
+      - |-
+        $\cos\alpha = \frac{|\vec{d}_a \cdot \vec{d}_b|}{|\vec{d}_a| \cdot |\vec{d}_b|}$ – der Betrag im Zähler liefert den spitzen Winkel.
+      - |-
+        $\vec{d}_a = [[o.d]]$, $\vec{d}_b$ = Richtungsvektor aus a1.
+    solution: |-
+      **1. Skalarprodukt:** $\vec{d}_a \cdot \vec{d}_b$ komponentenweise berechnen.
+
+      **2. Längen:** $|\vec{d}_a|$ und $|\vec{d}_b|$ mit Pythagoras.
+
+      **3. Winkel:** $\alpha = \arccos\left(\frac{|\vec{d}_a \cdot \vec{d}_b|}{|\vec{d}_a| \cdot |\vec{d}_b|}\right)$
+
+      **Mit GeoGebra:** `Winkel(a, b)` – liefert ggf. den stumpfen Winkel, dann $180° - $ Ergebnis.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den stumpfen Winkel angeben (Betrag vergessen).
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  a4:
+    hints:
+      - |-
+        Ein Einheitsvektor hat die Länge 1 und dieselbe Richtung.
+      - |-
+        $|\vec v| = \sqrt{v_x^2 + v_y^2}$.
+      - |-
+        $\vec v_0 = \frac{1}{|\vec v|} \cdot \vec v$.
+    solution: |-
+      **1. Länge:** $|\vec v|$ für $\vec v = [[o.v]]$ berechnen (z. B. $\sqrt{5^2 + 12^2} = 13$).
+
+      **2. Normieren:** jede Koordinate durch $|\vec v|$ dividieren.
+
+      **Mit GeoGebra:** `EinheitsVektor(v)`
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - Mit $|\vec v|$ multiplizieren statt dividieren.
+      - Einen Normalvektor statt eines Einheitsvektors angeben.

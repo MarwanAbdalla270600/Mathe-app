@@ -1,0 +1,48 @@
+id: am-bhs-b-kerosinverbrauch-symmetrisches-intervall-konfidenzintervall
+subtasks:
+  b1:
+    hints:
+      - |-
+        Symmetrisches Intervall: $\lbrack \mu - z\sigma;\ \mu + z\sigma \rbrack$.
+      - |-
+        $z$ aus $\Phi(z) = \frac{1 + [[num(val(o.p) / 100, 2)]]}{2} = [[num((1 + val(o.p) / 100) / 2, 3)]]$.
+      - |-
+        $z \approx [[num((val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583), 4)]]$; dann $z \cdot [[o.sg]]$ zu $\mu$ addieren bzw. abziehen.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[num((1 + val(o.p) / 100) / 2, 3)]] \Rightarrow z \approx [[num((val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583), 4)]]$
+
+      **2. Halbe Breite:** $z \cdot \sigma = [[num((val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583), 4)]] \cdot [[o.sg]] \approx [[num((val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583) * val(o.sg), 1)]]$
+
+      **3. Intervall:** $\lbrack [[o.mu]] - [[num((val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583) * val(o.sg), 1)]];\ [[o.mu]] + [[num((val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583) * val(o.sg), 1)]] \rbrack = \lbrack [[num(val(o.mu) - (val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583) * val(o.sg), 1)]];\ [[num(val(o.mu) + (val(o.p) == 80 ? 1.28155 : val(o.p) == 90 ? 1.64485 : val(o.p) == 95 ? 1.95996 : 2.57583) * val(o.sg), 1)]] \rbrack$
+
+      **Mit GeoGebra:** `InversNormal([[o.mu]], [[o.sg]], [[dot((1 - val(o.p) / 100) / 2)]])` und `InversNormal([[o.mu]], [[o.sg]], [[dot((1 + val(o.p) / 100) / 2)]])`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[num(val(o.p) / 100, 2)]]$ statt zu $[[num((1 + val(o.p) / 100) / 2, 3)]]$ verwenden.
+      - Durch $\sqrt{n}$ dividieren – hier geht es um einen einzelnen Flug.
+  b2:
+    hints:
+      - |-
+        Berechnen Sie den Stichprobenmittelwert $\bar{x}$ der 10 Messwerte.
+      - |-
+        Da $\sigma = [[o.sg]]$ bekannt ist: $\bar{x} \pm z \cdot \frac{\sigma}{\sqrt{10}}$ mit $\Phi(z) = [[num((1 + val(o.g) / 100) / 2, 3)]]$.
+      - |-
+        $z \approx [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583), 4)]]$, halbe Breite $\approx [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.sg) / sqrt(10), 1)]]$.
+    solution: |-
+      **1. Mittelwert:** $\bar{x} = \frac{1}{10} \cdot (\text{Summe der Messwerte})$
+
+      **2. Quantil:** $z \approx [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583), 4)]]$ (zweiseitig, $[[o.g]] \%$)
+
+      **3. Halbe Breite:** $z \cdot \frac{[[o.sg]]}{\sqrt{10}} \approx [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.sg) / sqrt(10), 1)]]$
+
+      **4. Intervall:** $\lbrack \bar{x} - [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.sg) / sqrt(10), 1)]];\ \bar{x} + [[num((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583) * val(o.sg) / sqrt(10), 1)]] \rbrack$
+
+      **Mit GeoGebra:** `x = Mittelwert({[[o.smp]]})`, dann `x ± [[dot((val(o.g) == 90 ? 1.64485 : val(o.g) == 95 ? 1.95996 : 2.57583))]] * [[o.sg]] / sqrt(10)` – oder Wahrscheinlichkeitsrechner → Statistik → Z-Schätzung eines Mittelwerts.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die $t$-Verteilung verwenden, obwohl $\sigma$ bekannt ist.
+      - Nicht durch $\sqrt{10}$ dividieren.

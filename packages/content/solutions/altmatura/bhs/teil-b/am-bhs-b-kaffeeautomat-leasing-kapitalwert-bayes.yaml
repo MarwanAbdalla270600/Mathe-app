@@ -1,0 +1,86 @@
+id: am-bhs-b-kaffeeautomat-leasing-kapitalwert-bayes
+subtasks:
+  a1:
+    hints:
+      - |-
+        Äquivalenzprinzip: Der Kaufpreis [[o.Kt]] muss gleich dem Barwert aller Leasingzahlungen sein.
+      - |-
+        Barwert = Anzahlung + Barwert der [[o.n]] nachschüssigen Monatsraten + abgezinster Restwert.
+      - |-
+        Die Gleichung nach $q_{12}$ numerisch lösen, dann $i = q_{12}^{12} - 1$.
+    solution: |-
+      **1. Ansatz:** $[[o.K]] = [[o.A]] + [[o.R]] \cdot \frac{q_{12}^{[[o.n]]} - 1}{q_{12} - 1} \cdot \frac{1}{q_{12}^{[[o.n]]}} + \frac{[[o.RW]]}{q_{12}^{[[o.n]]}}$
+
+      **2. Lösen:** numerisch nach $q_{12}$ (Lösung $> 1$).
+
+      **3. Jahreszinssatz:** $i = q_{12}^{12} - 1 \approx [[o.ie]] \%$
+
+      **Mit GeoGebra:** `q = NLöse([[o.K]] = [[o.A]] + [[o.R]] (x^[[o.n]] - 1)/(x - 1)/x^[[o.n]] + [[o.RW]]/x^[[o.n]], x = 1.01)`, dann `q^12 - 1`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Restwert vergessen oder nicht abzinsen.
+      - Den Monatszinssatz mit 12 multiplizieren (nomineller statt effektiver Zinssatz).
+  b1:
+    hints:
+      - |-
+        Jährlicher Rückfluss = Verkaufserlös − Wareneinsatz − Wartung.
+      - |-
+        Deckungsbeitrag pro Becher: $[[o.vp]] - [[o.wc]] = [[val(o.vp) - val(o.wc)]]$ Cent.
+      - |-
+        $C_0 = -[[o.K]] + \sum_{k=1}^{4} \frac{R_k}{[[num(1 + val(o.ik) / 100, 4)]]^k}$ – im 4. Jahr kommt der Verkaufserlös dazu.
+    solution: |-
+      **1. Einnahmen − Wareneinsatz:** $[[o.cups]] \cdot [[o.days]] \cdot [[num((val(o.vp) - val(o.wc)) / 100, 2)]] = [[num(val(o.cups) * val(o.days) * (val(o.vp) - val(o.wc)) / 100, 2)]]$ € pro Jahr
+
+      **2. Rückfluss:** abzüglich Wartung [[o.Wt]] ergibt [[o.CFt]] pro Jahr; im 4. Jahr zusätzlich [[o.RWt]].
+
+      **3. Kapitalwert:** $C_0 = -[[o.K]] + R \cdot \frac{q^4 - 1}{q - 1} \cdot \frac{1}{q^4} + \frac{[[o.RW]]}{q^4}$ mit $q = 1 + \frac{[[num(val(o.ik))]]}{100}$, also $C_0 \approx$ [[o.C0t]]
+
+      **Mit GeoGebra:** `Barwert([[dot(val(o.ik) / 100)]], 4, -R, -[[o.RW]]) - [[o.K]]` bzw. die Summe der abgezinsten Rückflüsse direkt eingeben.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Cent und Euro verwechseln.
+      - Den Verkaufserlös im 4. Jahr vergessen oder die Anschaffung nicht abziehen.
+  c1:
+    hints:
+      - |-
+        Gesucht ist $P(N \mid K)$ – die Bedingung „Kaffee getrunken“ steht hinten.
+      - |-
+        Baumdiagramm: $P(N) = \frac{[[o.d1]]}{[[o.dT]]}$, $P(K \mid N) = [[num(val(o.pa) / 100, 2)]]$, $P(K \mid \bar{N}) = [[num(val(o.pb) / 100, 2)]]$.
+      - |-
+        Bayes: $P(N \mid K) = \frac{P(N) \cdot P(K \mid N)}{P(K)}$, wobei $P(K)$ beide Pfade zu „Kaffee“ summiert.
+    solution: |-
+      **1. Pfad N–K:** $\frac{[[o.d1]]}{[[o.dT]]} \cdot [[num(val(o.pa) / 100, 2)]] = [[num(val(o.d1) / val(o.dT) * val(o.pa) / 100, 4)]]$
+
+      **2. Totale Wahrscheinlichkeit:** $P(K) = [[num(val(o.d1) / val(o.dT) * val(o.pa) / 100, 4)]] + \frac{[[o.d0]]}{[[o.dT]]} \cdot [[num(val(o.pb) / 100, 2)]] = [[num((val(o.d1) * val(o.pa) + val(o.d0) * val(o.pb)) / val(o.dT) / 100, 4)]]$
+
+      **3. Bayes:** $P(N \mid K) = \frac{[[num(val(o.d1) / val(o.dT) * val(o.pa) / 100, 4)]]}{[[num((val(o.d1) * val(o.pa) + val(o.d0) * val(o.pb)) / val(o.dT) / 100, 4)]]} \approx [[num((val(o.d1) * val(o.pa) / (val(o.d1) * val(o.pa) + val(o.d0) * val(o.pb))), 4)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $P(K \mid N) = [[num(val(o.pa) / 100, 2)]]$ als Ergebnis angeben (Bedingung vertauscht).
+      - Nur den Pfad mit Nachmittagsunterricht als $P(K)$ verwenden.
+  c2:
+    hints:
+      - |-
+        $\frac{[[o.d0]]}{[[o.dT]]}$ ist der Anteil der Tage ohne Nachmittagsunterricht.
+      - |-
+        $[[o.qb]] = 1 - [[num(val(o.pb) / 100, 2)]]$ ist die Gegenwahrscheinlichkeit zu „Kaffee“ an diesen Tagen.
+      - |-
+        Das Produkt entlang eines Pfads ist die Wahrscheinlichkeit für das „und“-Ereignis.
+    solution: |-
+      **1. Erster Faktor:** $P(\bar{N}) = \frac{[[o.d0]]}{[[o.dT]]}$ – kein Nachmittagsunterricht
+
+      **2. Zweiter Faktor:** $P(\bar{K} \mid \bar{N}) = 1 - [[num(val(o.pb) / 100, 2)]] = [[o.qb]]$ – kein Kaffee
+
+      **3. Pfadregel:** Produkt = $P(\bar{N} \cap \bar{K})$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das Produkt als bedingte Wahrscheinlichkeit deuten.
+      - $[[o.qb]]$ als Wahrscheinlichkeit für „Kaffee“ lesen.
