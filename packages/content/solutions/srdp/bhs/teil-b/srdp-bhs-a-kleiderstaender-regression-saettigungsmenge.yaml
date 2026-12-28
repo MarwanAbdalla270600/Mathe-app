@@ -1,0 +1,22 @@
+id: srdp-bhs-a-kleiderstaender-regression-saettigungsmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $p_N(x) = k \cdot x + d$ durchführen.
+      - |-
+        Sättigungsmenge: Nullstelle der Preisfunktion, $p_N(x) = 0$.
+      - |-
+        $x = -\frac{d}{k}$.
+    solution: |-
+      **1. Regression:** $p_N(x) \approx [[num(((0 - 0.019230769230769232*val(o.y0) - 0.0038461538461538464*val(o.y1) + 0.0038461538461538464*val(o.y2) + 0.019230769230769232*val(o.y3))),3)]] \cdot x [[((1.5*val(o.y0) + 0.5*val(o.y1) - 1.0*val(o.y3))) < 0 ? '-' : '+']] [[num(abs(((1.5*val(o.y0) + 0.5*val(o.y1) - 1.0*val(o.y3)))),2)]]$
+
+      **2. Sättigungsmenge:** $p_N(x) = 0$ ⇒ $x = \frac{[[num(((1.5*val(o.y0) + 0.5*val(o.y1) - 1.0*val(o.y3))),2)]]}{[[num(-((0 - 0.019230769230769232*val(o.y0) - 0.0038461538461538464*val(o.y1) + 0.0038461538461538464*val(o.y2) + 0.019230769230769232*val(o.y3))),3)]]} \approx [[num(-((1.5*val(o.y0) + 0.5*val(o.y1) - 1.0*val(o.y3)))/((0 - 0.019230769230769232*val(o.y0) - 0.0038461538461538464*val(o.y1) + 0.0038461538461538464*val(o.y2) + 0.019230769230769232*val(o.y3))),1)]]$ ME
+
+      **Mit GeoGebra:** `p = TrendPoly({(40, [[dot(val(o.y0))]]), (60, [[dot(val(o.y1))]]), (70, [[dot(val(o.y2))]]), (90, [[dot(val(o.y3))]])}, 1)`, dann `Nullstelle(p)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Höchstpreis-Stelle $p_N(0)$ mit der Sättigungsmenge verwechseln.
+      - Steigung und Achsenabschnitt vertauschen.

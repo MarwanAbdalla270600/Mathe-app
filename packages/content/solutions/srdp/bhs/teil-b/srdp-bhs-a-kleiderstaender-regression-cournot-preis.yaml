@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kleiderstaender-regression-cournot-preis
+subtasks:
+  a:
+    hints:
+      - |-
+        Cournot'scher Punkt: Gewinnmaximum ⇒ $G'(x) = 0$.
+      - |-
+        $G'(x) = -0{,}003 x^2 - 0{,}04 x + [[o.c1]]$; positive Lösung nehmen.
+      - |-
+        Lineare Regression für $p_N$ und die Menge einsetzen.
+    solution: |-
+      **1. Gewinnmaximum:** $-0{,}003 x^2 - 0{,}04 x + [[o.c1]] = 0$ ⇒ $x = [[o.xc]]$ ME (positive Lösung; $G''([[o.xc]]) < 0$ ✓)
+
+      **2. Regression:** $p_N(x) \approx [[num(((0 - 0.019230769230769232*val(o.y1) - 0.0038461538461538464*val(o.y2) + 0.0038461538461538464*val(o.y3) + 0.019230769230769232*val(o.y4))),3)]] \cdot x [[((1.5*val(o.y1) + 0.5*val(o.y2) - 1.0*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((1.5*val(o.y1) + 0.5*val(o.y2) - 1.0*val(o.y4)))),2)]]$
+
+      **3. Cournot'scher Preis:** $p_N([[o.xc]]) \approx [[num(((0 - 0.019230769230769232*val(o.y1) - 0.0038461538461538464*val(o.y2) + 0.0038461538461538464*val(o.y3) + 0.019230769230769232*val(o.y4)))*o.xc+((1.5*val(o.y1) + 0.5*val(o.y2) - 1.0*val(o.y4))),2)]]$ GE/ME
+
+      **Mit GeoGebra:** `G(x) = -0.001 x^3 - 0.02 x^2 + [[dot(val(o.c1))]] x - 200`, `Extremum(G, 0, 200)`, `p = TrendPoly({(40, [[o.y1]]), (60, [[o.y2]]), (70, [[o.y3]]), (90, [[o.y4]])}, 1)`, dann `p([[o.xc]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Gewinn $G([[o.xc]])$ statt des Preises angeben.
+      - $G(x) = 0$ (Gewinngrenzen) statt $G'(x) = 0$ lösen.

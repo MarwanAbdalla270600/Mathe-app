@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kfz-bestand-beschraenktes-modell
+subtasks:
+  a:
+    hints:
+      - |-
+        $K_B(0) = [[o.S]] - b = [[o.y0]]$ ⇒ $b$.
+      - |-
+        $K_B(20) = [[o.y1]]$ ⇒ $e^{-20\lambda} = \frac{[[o.S]] - [[o.y1]]}{b}$, logarithmieren.
+      - |-
+        Ende $[[o.yr]]$ entspricht $t = [[o.yr - 1992]]$.
+    solution: |-
+      **1. Parameter $b$:** $b = [[o.S]] - [[o.y0]] = [[num(o.S-val(o.y0),1)]]$
+
+      **2. Parameter $\lambda$:** $e^{-20\lambda} = \frac{[[num(o.S-val(o.y1),1)]]}{[[num(o.S-val(o.y0),1)]]}$ ⇒ $\lambda = -\frac{1}{20} \ln\left(\frac{[[num(o.S-val(o.y1),1)]]}{[[num(o.S-val(o.y0),1)]]}\right) \approx [[num(-ln((o.S-val(o.y1))/(o.S-val(o.y0)))/20,4)]]$
+
+      **3. Prognose:** $K_B([[o.yr - 1992]]) = [[o.S]] - [[num(o.S-val(o.y0),1)]] \cdot e^{-[[num(-ln((o.S-val(o.y1))/(o.S-val(o.y0)))/20,4)]] \cdot [[o.yr - 1992]]} \approx [[num(o.S-(o.S-val(o.y0))*((o.S-val(o.y1))/(o.S-val(o.y0)))^((o.yr-1992)/20),2)]]$ Millionen
+
+      **Mit GeoGebra:** `Löse({[[o.S]] - b = [[dot(val(o.y0))]], [[o.S]] - b exp(-20 k) = [[dot(val(o.y1))]]}, {b, k})`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $b = [[o.y0]]$ setzen (das ist der Startwert, nicht der Abstand zur Schranke).
+      - Für das Jahr $[[o.yr]]$ den Wert $t = [[o.yr]]$ einsetzen.
