@@ -1,0 +1,60 @@
+id: am-bhs-b-leihwagen-vierfeldertafel-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        „Mindestens 1 nicht verliehen“ ist das Gegenereignis zu „beide verliehen“.
+      - |-
+        $P(\text{genau 1}) = P(A \cap \overline{B}) + P(\overline{A} \cap B)$.
+      - |-
+        $P(A \cap \overline{B}) = P(A) - P(A \cap B)$.
+    solution: |-
+      **1. Mindestens 1 nicht:** $1 - P(A \cap B) = 1 - [[o.pAB]] = [[o.q1]]$
+
+      **2. Genau 1:** $([[o.pA]] - [[o.pAB]]) + ([[o.pB]] - [[o.pAB]]) = [[num(val(o.pA) - val(o.pAB), 2)]] + [[num(val(o.pB) - val(o.pAB), 2)]] = [[o.q2]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - „Mindestens 1 nicht“ mit „keines“ verwechseln.
+      - Bei „genau 1“ den Schnitt nicht abziehen.
+  b1:
+    hints:
+      - |-
+        Unabhängig ⇔ $P(A \cap B) = P(A) \cdot P(B)$.
+      - |-
+        $P(A) \cdot P(B) = [[o.pA]] \cdot [[o.pB]] = [[num(val(o.pA) * val(o.pB), 4)]]$.
+      - |-
+        $\frac{P(A \cap B)}{P(B)} = P(A \mid B)$.
+    solution: |-
+      **1. Produkt:** $[[o.pA]] \cdot [[o.pB]] = [[num(val(o.pA) * val(o.pB), 4)]] \ne [[o.pAB]]$ ⇒ abhängig
+
+      **2. Quotient:** $\frac{[[o.pAB]]}{[[o.pB]]} = P(A \mid B) \approx [[o.cond]]$: Wahrscheinlichkeit, dass Modell 1 verliehen ist, wenn Modell 2 verliehen ist.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $P(A \mid B)$ mit $P(B \mid A)$ verwechseln.
+      - Unabhängigkeit mit Unvereinbarkeit verwechseln.
+  c1:
+    hints:
+      - |-
+        Symmetrisches Intervall um $\mu = [[o.mu]]$ mit Wahrscheinlichkeit $[[o.g]] \%$ ⇒ $P(X \le [[o.hi]]) = [[o.up]]$.
+      - |-
+        $z = \Phi^{-1}([[o.up]]) \approx [[num((val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 4)]]$.
+      - |-
+        Kleineres $\sigma$: Kurve schmäler; die Fläche bleibt 1, also wird sie höher.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[o.up]] \Rightarrow z \approx [[num((val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 4)]]$
+
+      **2. Standardabweichung:** $\sigma = \frac{[[o.hi]] - [[o.mu]]}{[[num((val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 4)]]} \approx [[num((val(o.hi) - val(o.mu)) / (val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 2)]]$
+
+      **3. Kleineres $\sigma$:** schmälere, höhere Glockenkurve (Fläche bleibt 1)
+
+      **Mit GeoGebra:** `NLöse(Normal([[dot(val(o.mu))]], s, [[dot(val(o.hi))]], true) = [[dot(val(o.up))]], s = 1)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[num(val(o.g) / 100, 2)]]$ statt zu $[[o.up]]$ verwenden.
+      - Annehmen, dass die Kurve bei kleinerem $\sigma$ flacher wird.

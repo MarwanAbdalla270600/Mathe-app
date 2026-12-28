@@ -1,0 +1,42 @@
+id: am-bhs-b-leistungsdiagnostik-laktat-sauerstoff
+subtasks:
+  a1:
+    hints:
+      - |-
+        Steigungswinkel 45° ⇔ $f'(x) = \tan 45° = 1$.
+      - |-
+        $f'(x) = [[o.c]] \cdot [[o.k]] \cdot e^{[[o.k]] x} = [[o.ck]] \cdot e^{[[o.k]] x}$.
+      - |-
+        $e^{[[o.k]] x} = \frac{1}{[[o.ck]]}$ mit $\ln$ lösen.
+    solution: |-
+      **1. Bedingung:** $f'(x) = [[o.ck]] \cdot e^{[[o.k]] x} = 1$
+
+      **2. Lösen:** $x = \frac{\ln\left(\frac{1}{[[o.ck]]}\right)}{[[o.k]]} \approx [[num(ln(1 / val(o.ck)) / val(o.k), 2)]]$ km/h
+
+      **3. Konzentration:** $f([[o.x]]) = [[o.c]] \cdot e^{[[o.k]] \cdot [[o.x]]} + [[o.d]] \approx [[num(1 / val(o.k) + val(o.d), 2)]]$ mmol/L
+
+      **Mit GeoGebra:** `NLöse(f'(x) = 1)` und dann `f(…)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $f'(x) = 45$ setzen.
+      - Den inneren Faktor $[[o.k]]$ beim Ableiten vergessen.
+  b1:
+    hints:
+      - |-
+        Das Defizit ist der Sauerstoff, der im Vergleich zum Bedarf $s_{Arbeit}$ fehlt.
+      - |-
+        Fläche zwischen $y = s_{Arbeit}$ (oben) und dem Graphen von $s$ (unten) im Intervall $\lbrack t_1; t_2 \rbrack$.
+      - |-
+        Einheit: L/min mal min.
+    solution: |-
+      **1. Fläche:** $D = \int_{t_1}^{t_2} \left(s_{Arbeit} - s(t)\right)\mathrm{d}t$
+
+      **2. Einheit:** $\frac{\text{L}}{\text{min}} \cdot \text{min} = \text{L}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $s(t) - s_{Arbeit}$ integrieren (negatives Ergebnis).
+      - Die Einheit L/min angeben.

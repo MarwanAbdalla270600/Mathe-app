@@ -1,0 +1,44 @@
+id: am-bhs-b-lebensmittelautomat-hoechste-produktanzahl-kombination-doppelt-so-viele
+subtasks:
+  b1:
+    hints:
+      - |-
+        Maximiert wird $Z = x + y$.
+      - |-
+        Die Bedingung $x + y \leq [[o.S]]$ begrenzt direkt – aber auch $x \leq [[o.X]]$ und $y \leq [[o.Y]]$ zusammen.
+      - |-
+        Prüfen Sie, ob $x + y = [[o.S]]$ mit $x \leq [[o.X]]$, $y \leq [[o.Y]]$ überhaupt erreichbar ist.
+    solution: |-
+      **1. Obergrenzen:** $x + y \leq [[o.S]]$ und $x + y \leq [[o.X]] + [[o.Y]] = [[val(o.X) + val(o.Y)]]$
+
+      **2. Maximum:** $\min([[o.S]]; [[val(o.X) + val(o.Y)]]) = [[val(o.S) < val(o.X) + val(o.Y) ? val(o.S) : val(o.X) + val(o.Y)]]$
+
+      **3. Kontrolle:** Ein Eckpunkt des Lösungsbereichs erreicht diesen Wert und erfüllt $x + [[o.m]] y \geq [[o.M]]$.
+
+      **Mit GeoGebra:** Ungleichungen eingeben, Lösungsbereich zeichnen und die Zielgerade $x + y = c$ parallel verschieben.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Einfach $[[o.S]]$ angeben, ohne $x \leq [[o.X]]$, $y \leq [[o.Y]]$ zu prüfen.
+      - $[[o.X]] + [[o.Y]]$ angeben, obwohl $[[o.S]]$ kleiner ist.
+  b2:
+    hints:
+      - |-
+        „Doppelt so viele Getränke wie Snacks“: $x = 2y$.
+      - |-
+        Setzen Sie jede Kombination in alle Ungleichungen ein.
+      - |-
+        Besonders kritisch: $x \leq [[o.X]]$, $y \leq [[o.Y]]$ und $x + [[o.m]] y \geq [[o.M]]$.
+    solution: |-
+      **1. Bedingung:** $x = 2y$ – nur Kombinationen mit genau doppelt so vielen Getränken kommen in Frage.
+
+      **2. Prüfen:** $x \leq [[o.X]]$, $y \leq [[o.Y]]$, $x + y \leq [[o.S]]$, $x + [[o.m]] y \geq [[o.M]]$ einsetzen.
+
+      **3. Auswahl:** Die einzige Kombination, die alle Bedingungen erfüllt.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $y = 2x$ ansetzen.
+      - Die Mindestbedingung $x + [[o.m]] y \geq [[o.M]]$ nicht prüfen.

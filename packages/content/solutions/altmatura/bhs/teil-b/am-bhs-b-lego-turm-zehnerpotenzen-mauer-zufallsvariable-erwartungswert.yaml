@@ -1,0 +1,78 @@
+id: am-bhs-b-lego-turm-zehnerpotenzen-mauer-zufallsvariable-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Höhe eines Steins = Gesamthöhe : Anzahl der Steine.
+      - |-
+        [[o.D]] km in cm: $1$ km $= 100\,000$ cm.
+      - |-
+        $[[o.N]]$ Milliarden $= [[o.N]] \cdot 10^9$.
+    solution: |-
+      **1. Umrechnen:** [[o.D]] km $= [[num(val(o.D) * 100000, 0)]]$ cm
+
+      **2. Dividieren:** $\frac{[[num(val(o.D) * 100000, 0)]]}{[[o.N]] \cdot 10^9} \approx [[val(o.D) * 100000 / (val(o.N) * 1000000000) >= 1 ? num(val(o.D) * 100000 / (val(o.N) * 1000000000), 2) : num(val(o.D) * 100000 / (val(o.N) * 1000000000), 3)]]$ cm
+
+      **Ergebnis:** [[o.aA]]
+
+      **Typische Fehler:**
+      - km in cm mit Faktor $1000$ umrechnen.
+      - Milliarde als $10^6$ verwenden.
+  b:
+    hints:
+      - |-
+        $[[num(val(o.W))]]$ Milliarden $= [[num(val(o.W))]] \cdot 10^9$.
+      - |-
+        Kommaverschiebung um eine Stelle nach links ↔ Exponent um 1 größer.
+      - |-
+        Prüfen Sie jede Darstellung: Ergibt sie $[[num(val(o.W) * 1000000000, 0)]]$?
+    solution: |-
+      **1. Grundform:** $[[num(val(o.W))]] \cdot 10^9 = [[num(val(o.W) * 1000000000, 0)]]$
+
+      **2. Vergleich:** Jede Option umrechnen – bei einer passt der Exponent nicht zur Mantisse.
+
+      **Nicht zutreffend ist:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Die Richtung der Kommaverschiebung verwechseln.
+      - Milliarde als $10^{12}$ (englisch „billion“ vs. Billion) verwechseln.
+  c1:
+    hints:
+      - |-
+        Zeichnen Sie ein Baumdiagramm: Bei jedem Zug wird ein Stein mit [[o.p]] oder [[o.q]] Noppen gezogen (ohne Zurücklegen).
+      - |-
+        Ein Pfad endet, sobald die Noppensumme mindestens [[o.thr]] erreicht.
+      - |-
+        Addieren Sie die Wahrscheinlichkeiten aller Pfade mit Summe genau [[o.x]].
+    solution: |-
+      **1. Ausgangslage:** [[o.a]] Steine mit [[o.p]] Noppen, [[o.b]] Steine mit [[o.q]] Noppen; insgesamt [[val(o.a) + val(o.b)]] Steine.
+
+      **2. Baumdiagramm:** Pfade bis zum Erreichen von mindestens [[o.thr]] Noppen; Wahrscheinlichkeiten ändern sich nach jedem Zug (ohne Zurücklegen).
+
+      **3. Summe genau [[o.x]]:** Pfadwahrscheinlichkeiten (Produktregel) dieser Pfade addieren (Summenregel).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen.
+      - Pfade weiterführen, obwohl die Mauer schon fertig ist.
+  c2:
+    hints:
+      - |-
+        Aus dem Baumdiagramm: Bei jedem Pfad die Anzahl der Züge $Y$ ablesen.
+      - |-
+        Wahrscheinlichkeitsverteilung von $Y$ aufstellen (Summe der Wahrscheinlichkeiten = 1).
+      - |-
+        $E(Y) = \sum y_i \cdot P(Y = y_i)$.
+    solution: |-
+      **1. Werte von $Y$:** mögliche Anzahlen der Züge aus dem Baumdiagramm
+
+      **2. Verteilung:** $P(Y = y_i)$ durch Addition der zugehörigen Pfade
+
+      **3. Erwartungswert:** $E(Y) = \sum y_i \cdot P(Y = y_i)$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Erwartungswert der Noppenanzahl statt der Züge berechnen.
+      - Die Verteilung nicht auf Summe 1 kontrollieren.
