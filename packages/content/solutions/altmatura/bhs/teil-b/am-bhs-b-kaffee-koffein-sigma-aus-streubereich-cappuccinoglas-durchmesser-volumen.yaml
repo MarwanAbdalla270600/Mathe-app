@@ -1,0 +1,64 @@
+id: am-bhs-b-kaffee-koffein-sigma-aus-streubereich-cappuccinoglas-durchmesser-volumen
+subtasks:
+  a2:
+    hints:
+      - |-
+        Der Erwartungswert liegt in der Mitte des Streubereichs: $\mu = \frac{[[o.lo]] + [[o.hi]]}{2}$.
+      - |-
+        Die halbe Breite des Bereichs ist $z \cdot \sigma$ mit $\Phi(z) = \frac{1 + [[o.gg]]}{2}$.
+      - |-
+        $z \approx [[num((val(o.g) == 60 ? 0.84162 : val(o.g) == 70 ? 1.03643 : val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 4)]]$, also $\sigma = \frac{\text{halbe Breite}}{z}$.
+    solution: |-
+      **1. Mitte:** $\mu = \frac{[[o.lo]] + [[o.hi]]}{2} = [[(val(o.lo) + val(o.hi)) / 2]]$ mg/L
+
+      **2. Quantil:** $\Phi(z) = [[num((1 + val(o.gg)) / 2, 3)]]$ ⇒ $z \approx [[num((val(o.g) == 60 ? 0.84162 : val(o.g) == 70 ? 1.03643 : val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 4)]]$
+
+      **3. Standardabweichung:** $\sigma = \frac{[[(val(o.hi) - val(o.lo)) / 2]]}{[[num((val(o.g) == 60 ? 0.84162 : val(o.g) == 70 ? 1.03643 : val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 4)]]} \approx [[num((val(o.hi) - val(o.lo)) / 2 / (val(o.g) == 60 ? 0.84162 : val(o.g) == 70 ? 1.03643 : val(o.g) == 80 ? 1.28155 : val(o.g) == 90 ? 1.64485 : 1.95996), 2)]]$ mg/L
+
+      **Mit GeoGebra:** `NLöse(Normal([[(val(o.lo) + val(o.hi)) / 2]], s, [[o.hi]], true) - Normal([[(val(o.lo) + val(o.hi)) / 2]], s, [[o.lo]], true) = [[dot(val(o.gg))]], s = 50)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die ganze Breite statt der halben durch $z$ dividieren.
+      - Das Quantil zu $[[o.gg]]$ statt zu $\frac{1 + [[o.gg]]}{2}$ verwenden.
+  d1:
+    hints:
+      - |-
+        Der größte Radius ist der größte Funktionswert von $f$ (Hochpunkt der Parabel).
+      - |-
+        $f'(x) = -[[num(2 * val(o.p), 2)]] x + [[o.q]] = 0$.
+      - |-
+        Der Durchmesser ist das Doppelte des maximalen Radius.
+    solution: |-
+      **1. Hochstelle:** $f'(x) = 0$ ⇒ $x = \frac{[[o.q]]}{2 \cdot [[o.p]]} = [[num(val(o.q) / (2 * val(o.p)), 2)]]$ cm
+
+      **2. Radius:** $f([[num(val(o.q) / (2 * val(o.p)), 2)]]) = [[o.r]] + \frac{[[o.q]]^2}{4 \cdot [[o.p]]} \approx [[num(val(o.r) + val(o.q) ^ 2 / (4 * val(o.p)), 2)]]$ cm
+
+      **3. Durchmesser:** $d = 2 \cdot f_{\max} \approx [[num(2 * (val(o.r) + val(o.q) ^ 2 / (4 * val(o.p))), 2)]]$ cm
+
+      **Mit GeoGebra:** `Extremum(-[[dot(val(o.p))]] x^2 + [[dot(val(o.q))]] x + [[dot(val(o.r))]])`, die $y$-Koordinate verdoppeln.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Radius statt des Durchmessers angeben.
+      - Die $x$-Koordinate des Hochpunkts statt des Funktionswerts verwenden.
+  d2:
+    hints:
+      - |-
+        Bei Rotation um die $x$-Achse entstehen Kreisscheiben mit Radius $g(x)$.
+      - |-
+        Eine Scheibe hat das Volumen $\pi \cdot g(x)^2 \cdot dx$.
+      - |-
+        Aufsummieren von $a$ bis $b$ ergibt das Integral.
+    solution: |-
+      **1. Scheibenmethode:** Querschnitt bei $x$ ist ein Kreis mit Fläche $\pi \cdot g(x)^2$.
+
+      **2. Volumen:** $V = \pi \int_a^b g(x)^2 \, dx$
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:**
+      - $g(x)$ nicht quadrieren.
+      - Die Formel für Rotation um die $y$-Achse verwenden.

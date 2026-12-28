@@ -1,0 +1,68 @@
+id: am-bhs-b-kaeseproduktion-grenzkosten-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        $K$ ist eine Stammfunktion von $K'$: $K(x) = \frac{[[o.k2]]}{3} x^3 - \frac{[[o.k1]]}{2} x^2 + [[o.k0]] x + C$.
+      - |-
+        $C$ aus $K([[o.x5]]) = [[o.K5]]$ bestimmen.
+      - |-
+        Kostenkehre = Wendestelle: $K''(x) = 0$, also $K'$ hat dort sein Minimum.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[o.c3]] x^3 - [[o.c2]] x^2 + [[o.k0]] x + C$
+
+      **2. Fixkosten:** $K([[o.x5]]) = [[o.K5]]$ ⇒ $C = [[o.K5]] - ([[o.c3]] \cdot [[o.x5]]^3 - [[o.c2]] \cdot [[o.x5]]^2 + [[o.k0]] \cdot [[o.x5]]) = [[o.C]]$
+
+      **3. Kostenkehre:** $K''(x) = 2 \cdot [[o.k2]] x - [[o.k1]] = 0$ ⇒ $x = \frac{[[o.k1]]}{2 \cdot [[o.k2]]} \approx [[o.xk]]$ kg
+
+      **Mit GeoGebra:** `K(x) = Integral([[dot(val(o.k2))]] x^2 - [[dot(val(o.k1))]] x + [[o.k0]])`, dann `C` aus `Löse(K([[o.x5]]) + c = [[o.K5]], c)`, Kostenkehre mit `Wendepunkt(K)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Integrationskonstante vergessen.
+      - Kostenkehre mit $K'(x) = 0$ statt $K''(x) = 0$ suchen.
+  a2:
+    hints:
+      - |-
+        Der Ausdruck ist ein Differenzenquotient.
+      - |-
+        Zähler: Kostenänderung in €, Nenner: Mengenänderung in kg.
+      - |-
+        Einheit des Ergebnisses: € pro kg – im Intervall $\lbrack [[o.x5]]; [[o.xb]] \rbrack$.
+    solution: |-
+      **1. Differenzenquotient:** mittlere Änderungsrate von $K$ im Intervall $\lbrack [[o.x5]]; [[o.xb]] \rbrack$
+
+      **2. Einheit:** €/kg
+
+      **3. Deutung:** Bei einer Erhöhung der Produktion von [[o.x5]] kg auf [[o.xb]] kg steigen die Kosten im Mittel um € $[[o.dq]]$ pro zusätzlichem kg.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Mit den Grenzkosten an einer Stelle (Differentialquotient) verwechseln.
+      - Mit den Durchschnittskosten $\frac{K(x)}{x}$ verwechseln.
+  c1:
+    hints:
+      - |-
+        Jede Bedingung liefert eine lineare Gleichung in $a, b, c, d$.
+      - |-
+        Der Hochpunkt liefert zwei Gleichungen: $G([[o.g3]]) = [[o.G3]]$ und $G'([[o.g3]]) = 0$.
+      - |-
+        Lösen Sie das $4 \times 4$-Gleichungssystem mit Technologie.
+    solution: |-
+      **1. Gleichungen:**
+      - $G([[o.g1]]) = [[o.G1]]$: $[[val(o.g1) ^ 3]] a + [[val(o.g1) ^ 2]] b + [[o.g1]] c + d = [[o.G1]]$
+      - $G([[o.g2]]) = [[o.G2]]$: $[[val(o.g2) ^ 3]] a + [[val(o.g2) ^ 2]] b + [[o.g2]] c + d = [[o.G2]]$
+      - $G([[o.g3]]) = [[o.G3]]$: $[[val(o.g3) ^ 3]] a + [[val(o.g3) ^ 2]] b + [[o.g3]] c + d = [[o.G3]]$
+      - $G'([[o.g3]]) = 0$: $[[3 * val(o.g3) ^ 2]] a + [[2 * val(o.g3)]] b + c = 0$
+
+      **2. Lösen:** $a \approx [[o.a]]$, $b \approx [[o.b]]$, $c \approx [[o.c]]$, $d \approx [[o.dd]]$
+
+      **Mit GeoGebra:** im CAS `Löse({…4 Gleichungen…}, {a, b, c, d})`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Bedingung $G'([[o.g3]]) = 0$ vergessen und nur drei Gleichungen aufstellen.
+      - Beim Ableiten $G'(x) = 3ax^2 + 2bx + c$ das $d$ mitnehmen.

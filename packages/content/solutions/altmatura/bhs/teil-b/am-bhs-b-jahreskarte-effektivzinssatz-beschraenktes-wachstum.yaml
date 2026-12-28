@@ -1,0 +1,66 @@
+id: am-bhs-b-jahreskarte-effektivzinssatz-beschraenktes-wachstum
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vorschüssige Raten: die erste Rate wird sofort gezahlt. Der Barwert aller Raten muss € [[o.B]] sein.
+      - |-
+        $[[o.B]] = [[o.r]] \cdot \frac{q_{12}^{12} - 1}{q_{12} - 1} \cdot \frac{1}{q_{12}^{11}}$ – diese Gleichung nur numerisch lösbar.
+      - |-
+        Aus dem Monatsaufzinsungsfaktor folgt der effektive Jahreszinssatz $i = q_{12}^{12} - 1$.
+    solution: |-
+      **1. Ansatz (vorschüssig, Barwert):** $[[o.B]] = [[o.r]] \cdot \frac{q_{12}^{12} - 1}{q_{12} - 1} \cdot \frac{1}{q_{12}^{11}}$
+
+      **2. Lösen:** numerisch nach $q_{12}$ auflösen (Lösung mit $q_{12} > 1$).
+
+      **3. Jahreszinssatz:** $i = q_{12}^{12} - 1$
+
+      **Mit GeoGebra:** `q = NLöse([[o.B]] = [[o.r]] (x^12 - 1)/(x - 1) / x^11, x = 1.01)`, danach `q^12 - 1`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nachschüssig rechnen (Faktor $\frac{1}{q^{12}}$ statt $\frac{1}{q^{11}}$).
+      - Den Monatszinssatz mit 12 multiplizieren statt $q_{12}^{12} - 1$ zu berechnen.
+  b1:
+    hints:
+      - |-
+        Der Achsenabschnitt auf der vertikalen Achse ist $N(0)$.
+      - |-
+        Setzen Sie $t = 0$ ein. Was ist $a^0$?
+      - |-
+        $a^0 = 1$ für jedes $a > 0$ – damit fällt $a$ heraus.
+    solution: |-
+      **1. Einsetzen:** $N(0) = [[o.Sm]] - [[o.Dm]] \cdot a^0$
+
+      **2. Potenzregel:** $a^0 = 1$, also $N(0) = [[o.Sm]] - [[o.Dm]] = [[num(val(o.Sm) - val(o.Dm), 0)]]$ – unabhängig von $a$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $a^0 = 0$ annehmen.
+      - Die Sättigungsgrenze mit dem Achsenabschnitt verwechseln.
+  b2:
+    hints:
+      - |-
+        Das Jahr [[o.j1]] entspricht $t = [[o.t1]]$. Setzen Sie $N([[o.t1]]) = [[o.N1]]$ an.
+      - |-
+        Umformen: $a^{[[o.t1]]} = \frac{[[o.Sm]] - [[o.N1]]}{[[o.Dm]]}$, dann die $[[o.t1]]$-te Wurzel ziehen.
+      - |-
+        Für $t \to \infty$ geht $a^t \to 0$ – was bleibt von $N(t)$ übrig?
+    solution: |-
+      **1. Ansatz:** $[[o.N1]] = [[o.Sm]] - [[o.Dm]] \cdot a^{[[o.t1]]}$
+
+      **2. Umformen:** $a^{[[o.t1]]} = \frac{[[num(val(o.Sm) - val(o.N1), 0)]]}{[[o.Dm]]} \approx [[num((val(o.Sm) - val(o.N1)) / val(o.Dm), 4)]]$
+
+      **3. Wurzel:** $a = \sqrt[ [[o.t1]] ]{[[num((val(o.Sm) - val(o.N1)) / val(o.Dm), 4)]]} \approx [[num(((val(o.Sm) - val(o.N1)) / val(o.Dm)) ^ (1 / val(o.t1)), 4)]]$
+
+      **4. Deutung:** Wegen $0 < a < 1$ gilt $a^t \to 0$, also $N(t) \to [[o.Sm]]$: langfristige Obergrenze (Sättigungswert) der jährlich verkauften Karten.
+
+      **Mit GeoGebra:** `NLöse([[o.N1]] = [[o.Sm]] - [[o.Dm]] a^[[o.t1]], a)` (Zahlen ohne Tausenderpunkte eingeben).
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $t = [[o.j1]]$ statt $t = [[o.t1]]$ einsetzen.
+      - Die Zahl [[o.S]] als Anfangswert deuten.

@@ -1,0 +1,66 @@
+id: am-bhs-b-james-bond-venn-bereich-hypergeometrisch-erwartungswert-autos
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gehen Sie die drei Eigenschaften einzeln durch: Oscar ($O$), Österreich ($S$), Sportwagen ($A$).
+      - |-
+        Eigenschaften, die zutreffen, werden geschnitten ($\cap$); Eigenschaften, die nicht zutreffen, werden abgezogen ($\setminus$).
+      - |-
+        „weder … noch …“ bedeutet: nicht in der Vereinigung der beiden Mengen.
+    solution: |-
+      **1. Beschreibung zerlegen:** Der Film [[o.desc]].
+
+      **2. Übersetzen:** Zutreffende Mengen bilden die Ausgangsmenge, die Vereinigung der nicht zutreffenden Mengen wird abgezogen.
+
+      **3. Kontrolle im Venn-Diagramm:** Genau ein Teilbereich (der nur zur zutreffenden Menge gehört) wird markiert.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\cap$ und $\cup$ verwechseln.
+      - Bei „weder … noch“ nur eine der beiden Mengen abziehen.
+  c1:
+    hints:
+      - |-
+        „Mindestens einer“ → Gegenereignis: In keinem der [[o.m]] Filme spielt er die Hauptrolle.
+      - |-
+        Ohne Zurücklegen: $P(\text{keiner}) = \frac{[[val(o.N) - val(o.k)]]}{[[o.N]]} \cdot \frac{[[val(o.N) - val(o.k) - 1]]}{[[val(o.N) - 1]]} \cdot \ldots$ ([[o.m]] Faktoren).
+      - |-
+        Alternativ hypergeometrisch: $P(\text{keiner}) = \frac{\binom{[[val(o.N) - val(o.k)]]}{[[o.m]]}}{\binom{[[o.N]]}{[[o.m]]}}$.
+    solution: |-
+      **1. Gegenereignis:** $P(X \geq 1) = 1 - P(X = 0)$
+
+      **2. Ohne Zurücklegen:** $P(X = 0) = \frac{\binom{[[val(o.N) - val(o.k)]]}{[[o.m]]}}{\binom{[[o.N]]}{[[o.m]]}} \approx [[num(((val(o.N) - val(o.k)) / val(o.N) * (val(o.N) - val(o.k) - 1) / (val(o.N) - 1) * (val(o.m) > 2 ? (val(o.N) - val(o.k) - 2) / (val(o.N) - 2) : 1) * (val(o.m) > 3 ? (val(o.N) - val(o.k) - 3) / (val(o.N) - 3) : 1)), 4)]]$
+
+      **3. Ergebnis:** $P(X \geq 1) \approx 1 - [[num(((val(o.N) - val(o.k)) / val(o.N) * (val(o.N) - val(o.k) - 1) / (val(o.N) - 1) * (val(o.m) > 2 ? (val(o.N) - val(o.k) - 2) / (val(o.N) - 2) : 1) * (val(o.m) > 3 ? (val(o.N) - val(o.k) - 3) / (val(o.N) - 3) : 1)), 4)]] = [[num(100 * (1 - ((val(o.N) - val(o.k)) / val(o.N) * (val(o.N) - val(o.k) - 1) / (val(o.N) - 1) * (val(o.m) > 2 ? (val(o.N) - val(o.k) - 2) / (val(o.N) - 2) : 1) * (val(o.m) > 3 ? (val(o.N) - val(o.k) - 3) / (val(o.N) - 3) : 1))), 2)]] \%$
+
+      **Mit GeoGebra:** `1 - Hypergeometrisch([[o.N]], [[o.k]], [[o.m]], 0, false)` im Wahrscheinlichkeitsrechner (Hypergeometrische Verteilung).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen (Binomialverteilung) rechnen.
+      - $P(X = 1)$ statt $P(X \geq 1)$ berechnen.
+  c2:
+    hints:
+      - |-
+        Aus der Tabelle: $P(X = x_i) = \frac{\text{Anzahl der Filme mit } x_i \text{ Autos}}{[[o.N]]}$.
+      - |-
+        $E(X) = \sum x_i \cdot P(X = x_i)$.
+      - |-
+        Einfacher: Gesamtzahl aller Autos in allen Filmen berechnen und durch [[o.N]] dividieren.
+    solution: |-
+      **1. Verteilung:** [[o.tab]] – jeweils durch [[o.N]] dividieren.
+
+      **2. Erwartungswert:** $E(X) = \frac{1}{[[o.N]]} \cdot \sum (\text{Anzahl der Autos} \cdot \text{Anzahl der Filme})$
+
+      **3. Kontrolle:** Die Summe aller Filmanzahlen muss [[o.N]] sein.
+
+      **Mit GeoGebra:** `Summe({x-Werte} {Anzahlen}) / [[o.N]]` bzw. Listen `L1 = {1, 2, …}`, `L2 = {…}`, dann `Summe(L1 L2) / [[o.N]]`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert der $x$-Werte ohne Gewichtung berechnen.
+      - Durch die Anzahl der Zeilen statt durch [[o.N]] dividieren.

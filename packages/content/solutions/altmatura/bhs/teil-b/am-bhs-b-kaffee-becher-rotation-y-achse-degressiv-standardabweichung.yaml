@@ -1,0 +1,70 @@
+id: am-bhs-b-kaffee-becher-rotation-y-achse-degressiv-standardabweichung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bei Rotation um die $y$-Achse gilt $V = \pi \int x^2 \, dy$ – man braucht $x^2$ als Funktion von $y$.
+      - |-
+        Aus $y = [[o.k]] x^4 + [[o.y0]]$ folgt $x^2 = \sqrt{\frac{y - [[o.y0]]}{[[o.k]]}}$.
+      - |-
+        Integrationsgrenzen in $y$: vom Boden $y = [[o.y0]]$ bis zum Rand $y = [[o.H]]$.
+    solution: |-
+      **1. Umkehren:** $x^4 = \frac{y - [[o.y0]]}{[[o.k]]}$ ⇒ $x^2 = \sqrt{\frac{y - [[o.y0]]}{[[o.k]]}}$
+
+      **2. Volumen:** $V = \pi \int_{[[o.y0]]}^{[[o.H]]} \sqrt{\frac{y - [[o.y0]]}{[[o.k]]}}\, dy = \pi \cdot \frac{2}{3} \cdot \frac{([[o.H]] - [[o.y0]])^{3/2}}{\sqrt{[[o.k]]}}$
+
+      **3. Zahlenwert:** $V \approx [[num(pi * 2 / 3 * (val(o.H) - val(o.y0)) ^ 1.5 / sqrt(val(o.k)), 1)]]$ cm³
+
+      **Mit GeoGebra:** `pi * Integral(sqrt((y - [[dot(val(o.y0))]]) / [[dot(val(o.k))]]), [[dot(val(o.y0))]], [[dot(val(o.H))]])`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Formel für Rotation um die $x$-Achse ($\pi \int y^2\,dx$) verwenden.
+      - Von $0$ statt von $[[o.y0]]$ integrieren.
+  b2:
+    hints:
+      - |-
+        Kostenkehre: Wendestelle von $K$, also $K''(x) = 0$.
+      - |-
+        $K''(x) = [[6 * val(o.a)]] x - [[2 * val(o.b)]]$.
+      - |-
+        Degressiv heißt $K''(x) < 0$ (Kosten steigen immer langsamer) – das gilt links der Kostenkehre.
+    solution: |-
+      **1. Ableitungen:** $K'(x) = [[3 * val(o.a)]] x^2 - [[2 * val(o.b)]] x + [[o.c]]$, $K''(x) = [[6 * val(o.a)]] x - [[2 * val(o.b)]]$
+
+      **2. Kostenkehre:** $K''(x) = 0$ ⇒ $x = \frac{[[2 * val(o.b)]]}{[[6 * val(o.a)]]} = [[num(val(o.b) / (3 * val(o.a)), 2)]]$ ME
+
+      **3. Monotonie:** $K'$ hat bei der Kostenkehre sein Minimum $K'([[num(val(o.b) / (3 * val(o.a)), 2)]]) = [[num(val(o.c) - val(o.b) ^ 2 / (3 * val(o.a)), 2)]] > 0$ ⇒ $K$ ist überall steigend.
+
+      **4. Degressiv:** $K''(x) < 0$ für $x < [[num(val(o.b) / (3 * val(o.a)), 2)]]$ ⇒ Intervall $\lbrack 0; [[num(val(o.b) / (3 * val(o.a)), 2)]] \lbrack$
+
+      **Mit GeoGebra:** `Wendepunkt(K)` und `Minimum(K', 0, 20)` zur Kontrolle.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Degressiv und progressiv verwechseln (Intervall rechts der Kehre).
+      - Nicht prüfen, ob $K$ im Intervall auch steigend ist.
+  c4:
+    hints:
+      - |-
+        $P(X < [[o.lo]]) = [[o.pp]]$. Standardisieren Sie: $z = \frac{[[o.lo]] - [[o.mu]]}{\sigma}$.
+      - |-
+        Das zugehörige Quantil ist $z_{[[o.pp]]} = \Phi^{-1}([[o.pp]]) \approx -[[num((val(o.p) == 3 ? 1.88079 : val(o.p) == 4 ? 1.75069 : val(o.p) == 5.2 ? 1.62576 : 1.51410), 4)]]$.
+      - |-
+        $\sigma = \frac{[[o.lo]] - [[o.mu]]}{z_{[[o.pp]]}}$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[o.pp]] \Rightarrow z \approx -[[num((val(o.p) == 3 ? 1.88079 : val(o.p) == 4 ? 1.75069 : val(o.p) == 5.2 ? 1.62576 : 1.51410), 4)]]$
+
+      **2. Ansatz:** $\frac{[[o.lo]] - [[o.mu]]}{\sigma} = -[[num((val(o.p) == 3 ? 1.88079 : val(o.p) == 4 ? 1.75069 : val(o.p) == 5.2 ? 1.62576 : 1.51410), 4)]]$
+
+      **3. Lösen:** $\sigma = \frac{[[val(o.mu) - val(o.lo)]]}{[[num((val(o.p) == 3 ? 1.88079 : val(o.p) == 4 ? 1.75069 : val(o.p) == 5.2 ? 1.62576 : 1.51410), 4)]]} \approx [[num((val(o.mu) - val(o.lo)) / (val(o.p) == 3 ? 1.88079 : val(o.p) == 4 ? 1.75069 : val(o.p) == 5.2 ? 1.62576 : 1.51410), 2)]]$ g
+
+      **Mit GeoGebra:** `NLöse(Normal([[o.mu]], s, [[o.lo]], true) = [[dot(val(o.pp))]], s = 5)` oder `([[o.lo]] - [[o.mu]]) / InversNormal(0, 1, [[dot(val(o.pp))]])`.
+
+      **Ergebnis:** [[o.c4A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $1 - [[o.pp]]$ mit falschem Vorzeichen verwenden und ein negatives $\sigma$ erhalten.
+      - $[[num(val(o.p))]]$ statt $[[o.pp]]$ als Wahrscheinlichkeit einsetzen.

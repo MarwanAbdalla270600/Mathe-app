@@ -1,0 +1,78 @@
+id: am-bhs-b-induktion-leiterschleife-sinus-kreuzprodukt
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die graue Fläche ist die Projektion des Rechtecks: eine Seite bleibt $a$, die andere wird verkürzt.
+      - |-
+        Im rechtwinkeligen Dreieck mit Hypotenuse $b$ und Winkel $\alpha$ ist die Ankathete $b \cdot \cos(\alpha)$.
+      - |-
+        Für $\cos(\omega t)$ gilt $T = \frac{2\pi}{\omega}$ – wird $\omega$ größer, wird $T$ kleiner.
+    solution: |-
+      **1. Projektion:** Die projizierte Seite ist $b \cdot \cos(\alpha)$, also $F = a \cdot b \cdot \cos(\alpha)$.
+
+      **2. Periodendauer:** $T = \frac{2\pi}{\omega}$ – $T$ ist indirekt proportional zu $\omega$. Wenn man $\omega$ [[o.ft]], hat $A_g$ [[o.per]].
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sin(\alpha)$ statt $\cos(\alpha)$ verwenden (Gegen- und Ankathete verwechselt).
+      - Annehmen, dass sich die Periodendauer mit $\omega$ gleichsinnig ändert.
+  a2:
+    hints:
+      - |-
+        Leiten Sie $A_g(t) = [[o.A]] \cdot \cos([[o.w]] t)$ nach $t$ ab.
+      - |-
+        Kettenregel: $(\cos(\omega t))' = -\omega \cdot \sin(\omega t)$.
+      - |-
+        Das Minus aus der Ableitung und das Minus in $U_{ind} = -k \cdot A_g'$ heben sich auf.
+    solution: |-
+      **1. Ableitung:** $A_g'(t) = -[[o.A]] \cdot [[o.w]] \cdot \sin([[o.w]] t) = -[[o.U]] \cdot \sin([[o.w]] t)$
+
+      **2. Einsetzen:** $U_{ind}(t) = -k \cdot \left(-[[o.U]] \sin([[o.w]] t)\right) = [[o.U]] \cdot k \cdot \sin([[o.w]] t)$
+
+      **Mit GeoGebra:** `Ableitung([[dot(val(o.A))]] cos([[o.w]] t), t)` zur Kontrolle.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den inneren Faktor $\omega = [[o.w]]$ vergessen (Kettenregel).
+      - Das Vorzeichen falsch behandeln und einen negativen Vorfaktor erhalten.
+  b1:
+    hints:
+      - |-
+        Welche geometrische Eigenschaft hat das Kreuzprodukt $\vec{v} \times \vec{B}$?
+      - |-
+        $\vec{v} \times \vec{B}$ steht normal auf $\vec{v}$ und normal auf $\vec{B}$.
+      - |-
+        Die Multiplikation mit dem Skalar $q$ ändert die Richtung höchstens auf die Gegenrichtung – der Winkel zu den Ausgangsvektoren bleibt $90°$.
+    solution: |-
+      **1. Kreuzprodukt:** $\vec{v} \times \vec{B}$ ist ein Normalvektor auf die von $\vec{v}$ und $\vec{B}$ aufgespannte Ebene.
+
+      **2. Skalar:** $\vec{F} = q \cdot (\vec{v} \times \vec{B})$ ist dazu parallel, also ebenfalls normal auf $\vec{v}$ und $\vec{B}$.
+
+      **Kontrolle:** $\vec{F} \cdot \vec{v} = 0$ und $\vec{F} \cdot \vec{B} = 0$.
+
+      **Ergebnis:** (1) [[o.b1g1a]], (2) [[o.b1g2a]]
+
+      **Typische Fehler:**
+      - Den Winkel zwischen $\vec{v}$ und $\vec{B}$ mit dem Winkel zu $\vec{F}$ verwechseln.
+      - Annehmen, dass $\vec{F}$ in Richtung von $\vec{v}$ zeigt.
+  c1:
+    hints:
+      - |-
+        Eine volle Periode $T$ entspricht einer Phasenverschiebung von $2\pi$.
+      - |-
+        Eine Verschiebung um $\frac{T}{[[o.m]]}$ entspricht dem $[[o.m]]$-ten Teil von $2\pi$.
+      - |-
+        $+\varphi$ im Argument verschiebt den Graphen nach links.
+    solution: |-
+      **1. Zusammenhang:** Verschiebung um $\Delta t$ ↔ Phase $\varphi = \omega \cdot \Delta t = \frac{2\pi}{T} \cdot \Delta t$
+
+      **2. Einsetzen:** $\varphi = \frac{2\pi}{T} \cdot \frac{T}{[[o.m]]} = \frac{2\pi}{[[o.m]]} = [[o.ph]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\varphi = \frac{\pi}{[[o.m]]}$ rechnen (halbe Periode statt ganzer).
+      - Links- und Rechtsverschiebung verwechseln und $2\pi - \varphi$ angeben.
