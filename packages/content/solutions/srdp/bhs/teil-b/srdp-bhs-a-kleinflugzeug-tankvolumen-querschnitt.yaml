@@ -1,0 +1,29 @@
+id: srdp-bhs-a-kleinflugzeug-tankvolumen-querschnitt
+subtasks:
+  a:
+    hints:
+      - |-
+        Fläche zwischen zwei Kurven: „obere minus untere Begrenzung“.
+      - |-
+        Oben wechselt die Begrenzung bei $x = 0{,}2$ von $f_1$ zu $f_2$ ⇒ das obere Integral aufteilen.
+      - |-
+        $g$ liegt unter der $x$-Achse, daher wird $\int g\,\mathrm{d}x$ abgezogen. Danach $V = A \cdot L$ und $1$ m³ $= 1000$ L.
+    solution: |-
+      **1. Ansatz:** $A = \int_{[[o.x1]]}^{0{,}2} f_1(x)\,\mathrm{d}x + \int_{0{,}2}^{[[o.x2]]} f_2(x)\,\mathrm{d}x - \int_{[[o.x1]]}^{[[o.x2]]} g(x)\,\mathrm{d}x$
+
+      **2. Teilintegrale (Technologie):**
+      - $\int_{[[o.x1]]}^{0{,}2} f_1\,\mathrm{d}x \approx [[num(((50/12*(0.2)^4-10/3*(0.2)^3+14/15*(0.2)^2)-(50/12*(val(o.x1))^4-10/3*(val(o.x1))^3+14/15*(val(o.x1))^2)),5)]]$
+      - $\int_{0{,}2}^{[[o.x2]]} f_2\,\mathrm{d}x \approx [[num(((2/15*((val(o.x2))-(val(o.x2))^2/2))-(2/15*((0.2)-(0.2)^2/2))),5)]]$
+      - $\int_{[[o.x1]]}^{[[o.x2]]} g\,\mathrm{d}x \approx [[num(((0.051/5*(val(o.x2))^5-0.142/4*(val(o.x2))^4+0.176/3*(val(o.x2))^3+0.063/2*(val(o.x2))^2-0.148*2/3*(val(o.x2))^1.5)-(0.051/5*(val(o.x1))^5-0.142/4*(val(o.x1))^4+0.176/3*(val(o.x1))^3+0.063/2*(val(o.x1))^2-0.148*2/3*(val(o.x1))^1.5)),5)]]$ (negativ, da unter der Achse)
+
+      **3. Fläche:** $A \approx [[num((((50/12*(0.2)^4-10/3*(0.2)^3+14/15*(0.2)^2)-(50/12*(val(o.x1))^4-10/3*(val(o.x1))^3+14/15*(val(o.x1))^2))+((2/15*((val(o.x2))-(val(o.x2))^2/2))-(2/15*((0.2)-(0.2)^2/2)))-((0.051/5*(val(o.x2))^5-0.142/4*(val(o.x2))^4+0.176/3*(val(o.x2))^3+0.063/2*(val(o.x2))^2-0.148*2/3*(val(o.x2))^1.5)-(0.051/5*(val(o.x1))^5-0.142/4*(val(o.x1))^4+0.176/3*(val(o.x1))^3+0.063/2*(val(o.x1))^2-0.148*2/3*(val(o.x1))^1.5))),5)]]$ m²
+
+      **4. Volumen:** $V = A \cdot [[o.L]] \approx [[num((((50/12*(0.2)^4-10/3*(0.2)^3+14/15*(0.2)^2)-(50/12*(val(o.x1))^4-10/3*(val(o.x1))^3+14/15*(val(o.x1))^2))+((2/15*((val(o.x2))-(val(o.x2))^2/2))-(2/15*((0.2)-(0.2)^2/2)))-((0.051/5*(val(o.x2))^5-0.142/4*(val(o.x2))^4+0.176/3*(val(o.x2))^3+0.063/2*(val(o.x2))^2-0.148*2/3*(val(o.x2))^1.5)-(0.051/5*(val(o.x1))^5-0.142/4*(val(o.x1))^4+0.176/3*(val(o.x1))^3+0.063/2*(val(o.x1))^2-0.148*2/3*(val(o.x1))^1.5)))*val(o.L),4)]]$ m³ $\approx [[num((((50/12*(0.2)^4-10/3*(0.2)^3+14/15*(0.2)^2)-(50/12*(val(o.x1))^4-10/3*(val(o.x1))^3+14/15*(val(o.x1))^2))+((2/15*((val(o.x2))-(val(o.x2))^2/2))-(2/15*((0.2)-(0.2)^2/2)))-((0.051/5*(val(o.x2))^5-0.142/4*(val(o.x2))^4+0.176/3*(val(o.x2))^3+0.063/2*(val(o.x2))^2-0.148*2/3*(val(o.x2))^1.5)-(0.051/5*(val(o.x1))^5-0.142/4*(val(o.x1))^4+0.176/3*(val(o.x1))^3+0.063/2*(val(o.x1))^2-0.148*2/3*(val(o.x1))^1.5)))*val(o.L)*1000,0)]]$ L
+
+      **Mit GeoGebra:** `f1(x) = 50/3 x^3 - 10x^2 + 28/15 x`, `f2(x) = 2/15 (1 - x)`, `g(x) = 0.051x^4 - 0.142x^3 + 0.176x^2 + 0.063x - 0.148 sqrt(x)`, dann `Integral(f1, [[dot(val(o.x1))]], 0.2) + Integral(f2, 0.2, [[dot(val(o.x2))]]) - Integral(g, [[dot(val(o.x1))]], [[dot(val(o.x2))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\int g\,\mathrm{d}x$ addieren statt subtrahieren (Fläche unter der Achse wird negativ gezählt).
+      - $f_1 + f_2$ über das ganze Intervall integrieren statt abschnittsweise.

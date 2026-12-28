@@ -1,0 +1,22 @@
+id: srdp-bhs-a-knistersocken-nachfragefunktion
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Gerade geht durch $(0 \mid [[o.pm]])$ (Höchstpreis) und $([[o.S]] \mid 0)$ (Sättigungsmenge).
+      - |-
+        Steigung $k = \frac{0 - [[o.pm]]}{[[o.S]] - 0}$.
+      - |-
+        Für Lücke (2): $p_N(x) = [[o.p]]$ nach $x$ lösen.
+    solution: |-
+      **1. Steigung:** $k = -\frac{[[o.pm]]}{[[o.S]]} = [[num(-o.pm/o.S,4)]]$
+
+      **2. Preisfunktion:** $p_N(x) = [[num(-o.pm/o.S,4)]] \cdot x + [[o.pm]]$
+
+      **3. Menge:** $[[num(-o.pm/o.S,4)]] \cdot x + [[o.pm]] = [[o.p]]$ ⇒ $x = \frac{[[o.pm]] - [[o.p]]}{[[num(o.pm/o.S,4)]]} = [[num((o.pm-val(o.p))*o.S/o.pm,0)]]$ Paare
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Steigung als $\frac{[[o.S]]}{[[o.pm]]}$ (Kehrwert) berechnen.
+      - Positive Steigung verwenden (Nachfrage sinkt mit steigendem Preis).

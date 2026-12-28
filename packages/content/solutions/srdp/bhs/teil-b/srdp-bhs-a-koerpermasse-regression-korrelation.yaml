@@ -1,0 +1,24 @@
+id: srdp-bhs-a-koerpermasse-regression-korrelation
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $g(x) = k \cdot x + d$ durchführen.
+      - |-
+        Den Korrelationskoeffizienten $r$ liefert die Technologie mit.
+      - |-
+        Vorzeichen von $r$ = Vorzeichen der Steigung; $|r|$ nahe 1 bedeutet starken linearen Zusammenhang.
+    solution: |-
+      **1. Regression:** $g(x) \approx [[num(((0 - 0.005747126436781609*val(o.y1) + 0.005747126436781609*val(o.y2) - 0.034482758620689655*val(o.y3) - 0.011494252873563218*val(o.y4) + 0.028735632183908046*val(o.y5) - 0.040229885057471264*val(o.y6) + 0.017241379310344827*val(o.y7) + 0.040229885057471264*val(o.y8))),5)]] \cdot x [[((0.1111111111111111*val(o.y0) + 1.0593869731800767*val(o.y1) - 0.8371647509578544*val(o.y2) + 5.800766283524904*val(o.y3) + 2.007662835249042*val(o.y4) - 4.630268199233717*val(o.y5) + 6.74904214559387*val(o.y6) - 2.7337164750957856*val(o.y7) - 6.526819923371647*val(o.y8))) < 0 ? '-' : '+']] [[num(abs(((0.1111111111111111*val(o.y0) + 1.0593869731800767*val(o.y1) - 0.8371647509578544*val(o.y2) + 5.800766283524904*val(o.y3) + 2.007662835249042*val(o.y4) - 4.630268199233717*val(o.y5) + 6.74904214559387*val(o.y6) - 2.7337164750957856*val(o.y7) - 6.526819923371647*val(o.y8)))),2)]]$
+
+      **2. Korrelation:** $r \approx [[num((((0 - 0.005747126436781609*val(o.y1) + 0.005747126436781609*val(o.y2) - 0.034482758620689655*val(o.y3) - 0.011494252873563218*val(o.y4) + 0.028735632183908046*val(o.y5) - 0.040229885057471264*val(o.y6) + 0.017241379310344827*val(o.y7) + 0.040229885057471264*val(o.y8)))*sqrt(174.0/(val(o.y0)^2+val(o.y1)^2+val(o.y2)^2+val(o.y3)^2+val(o.y4)^2+val(o.y5)^2+val(o.y6)^2+val(o.y7)^2+val(o.y8)^2-(val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5)+val(o.y6)+val(o.y7)+val(o.y8))^2/9))),3)]]$
+
+      **3. Deutung:** $r > 0$ passt zur positiven Steigung (größere Mädchen haben tendenziell längere Oberarme); $|r|$ nahe 1 ⇒ starker linearer Zusammenhang.
+
+      **Mit GeoGebra:** `l = {(165, [[dot(val(o.y0))]]), (164, [[dot(val(o.y1))]]), (166, [[dot(val(o.y2))]]), (159, [[dot(val(o.y3))]]), (163, [[dot(val(o.y4))]]), (170, [[dot(val(o.y5))]]), (158, [[dot(val(o.y6))]]), (168, [[dot(val(o.y7))]]), (172, [[dot(val(o.y8))]])}`, `g = TrendPoly(l, 1)`, `KorrelationsKoeffizient(l)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - $r$ negativ angeben, obwohl die Steigung positiv ist.

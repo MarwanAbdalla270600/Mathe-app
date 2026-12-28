@@ -1,0 +1,24 @@
+id: srdp-bhs-a-kondensator-zeitkonstante
+subtasks:
+  a:
+    hints:
+      - |-
+        Einsetzen: $[[o.u1]] = [[o.U0]] \cdot \left(1 - e^{-\frac{[[o.t1]]}{\tau}}\right)$.
+      - |-
+        Durch $[[o.U0]]$ dividieren und $e^{-\frac{[[o.t1]]}{\tau}}$ isolieren.
+      - |-
+        Logarithmieren und nach $\tau$ auflösen.
+    solution: |-
+      **1. Isolieren:** $e^{-\frac{[[o.t1]]}{\tau}} = 1 - \frac{[[o.u1]]}{[[o.U0]]} \approx [[num(1-val(o.u1)/o.U0,4)]]$
+
+      **2. Logarithmieren:** $-\frac{[[o.t1]]}{\tau} = \ln([[num(1-val(o.u1)/o.U0,4)]]) \approx [[num(ln(1-val(o.u1)/o.U0),4)]]$
+
+      **3. Auflösen:** $\tau = -\frac{[[o.t1]]}{[[num(ln(1-val(o.u1)/o.U0),4)]]} \approx [[num(-val(o.t1)/ln(1-val(o.u1)/o.U0),4)]]$ s
+
+      **Mit GeoGebra:** `LöseN([[o.U0]] (1 - exp(-[[dot(val(o.t1))]] / T)) = [[dot(val(o.u1))]], T, 0.1)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\ln\left(\frac{[[o.u1]]}{[[o.U0]]}\right)$ statt $\ln\left(1 - \frac{[[o.u1]]}{[[o.U0]]}\right)$ verwenden.
+      - Das Minuszeichen beim Auflösen verlieren (negative Zeitkonstante).
