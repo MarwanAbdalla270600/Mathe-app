@@ -1,0 +1,84 @@
+id: am-bhs-b-fischzucht-stichprobe-logskala-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Wendepunkte der Glockenkurve liegen bei $\mu \pm \sigma_{\bar{x}}$.
+      - |-
+        $\sigma_{\bar{x}} = [[o.mu]] - [[num(val(o.wl))]] = [[o.d]]$; standardisieren Sie die Grenze $[[o.lo]]$: $z = \frac{[[o.lo]] - [[o.mu]]}{[[o.d]]}$.
+      - |-
+        $\sigma = \sigma_{\bar{x}} \cdot \sqrt{n}$.
+    solution: |-
+      **1. Standardabweichung der Mittelwerte:** $\sigma_{\bar{x}} = [[o.d]]$ g
+
+      **2. Wahrscheinlichkeit:** $P([[o.lo]] \le \bar{X} \le [[o.mu]]) = \Phi(0) - \Phi([[num((val(o.lo) - o.mu) / val(o.d), 2)]]) \approx [[o.P]]$
+
+      **3. Grundgesamtheit:** $\sigma = [[o.d]] \cdot \sqrt{[[o.n]]} = [[o.sg]]$ g
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(val(o.d))]], [[o.mu]]) - Normal([[o.mu]], [[dot(val(o.d))]], [[dot(val(o.lo))]])`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sigma = \frac{\sigma_{\bar{x}}}{\sqrt{n}}$ rechnen.
+      - Die Wendestelle als $\mu \pm 2\sigma$ deuten.
+  b1:
+    hints:
+      - |-
+        $\sigma$ ist unbekannt, geschätzt durch $s$: $t$-Verteilung mit $[[o.df]]$ Freiheitsgraden.
+      - |-
+        $\bar{x} \pm t \cdot \frac{s}{\sqrt{n}}$ mit $t = [[o.tq]]$.
+      - |-
+        $\frac{[[o.s]]}{\sqrt{[[o.m]]}} \approx [[num(val(o.s) / sqrt(o.m), 3)]]$.
+    solution: |-
+      **1. Standardfehler:** $\frac{[[o.s]]}{\sqrt{[[o.m]]}} \approx [[num(val(o.s) / sqrt(o.m), 3)]]$
+
+      **2. Halbe Breite:** $[[o.tq]] \cdot [[num(val(o.s) / sqrt(o.m), 3)]] \approx [[num(val(o.tq) * val(o.s) / sqrt(o.m), 2)]]$
+
+      **3. Intervall:** $[[o.xq]] \pm [[num(val(o.tq) * val(o.s) / sqrt(o.m), 2)]] \Rightarrow \lbrack [[o.clo]]; [[o.chi]] \rbrack$ g
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „T-Schätzung eines Mittelwerts“ mit $\bar{x} = [[o.xq]]$, $s = [[dot(val(o.s))]]$, $n = [[o.m]]$, Niveau 0.9.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mit $z = 1{,}645$ statt dem $t$-Quantil rechnen.
+      - $[[o.m]]$ statt $[[o.df]]$ Freiheitsgrade verwenden.
+  c1:
+    hints:
+      - |-
+        Eine Gerade im ordinatenlogarithmischen Koordinatensystem gehört zu einer Exponentialfunktion $m(t) = m_0 \cdot b^t$.
+      - |-
+        $m(0) = [[o.m0]]$; aus $m(30) = [[o.m30]]$ folgt $b^{30} = \frac{[[o.m30]]}{[[o.m0]]}$.
+      - |-
+        $b = \sqrt[30]{\frac{[[o.m30]]}{[[o.m0]]}}$.
+    solution: |-
+      **1. Ansatz:** $m(t) = [[o.m0]] \cdot b^t$
+
+      **2. Zweiter Punkt:** $b^{30} = \frac{[[o.m30]]}{[[o.m0]]} \Rightarrow b = \sqrt[30]{[[num(o.m30 / o.m0, 4)]]} \approx [[num((o.m30 / o.m0) ^ (1 / 30), 4)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Eine lineare Funktion ansetzen.
+      - $b$ als $\frac{[[o.m30]]}{[[o.m0]]}$ ohne Wurzel angeben.
+  d1:
+    hints:
+      - |-
+        „Momentane Änderungsrate proportional zur Differenz $G - f$“: $\frac{df}{dt} = k \cdot (G - f)$.
+      - |-
+        Kontrolle: $f'(t) = [[o.A]] k e^{-k t}$ und $G - f = [[o.A]] e^{-k t}$.
+      - |-
+        $f(0) = [[o.G]] - [[o.A]]$.
+    solution: |-
+      **1. Differenzialgleichung:** $\frac{df}{dt} = k \cdot ([[o.G]] - f)$
+
+      **2. Probe:** $f'(t) = [[o.A]] k e^{-k t} = k \cdot ([[o.G]] - f(t))$ ✓
+
+      **3. Anfangswert:** $f(0) = [[o.G]] - [[o.A]] = [[o.f0]]$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $\frac{df}{dt} = k \cdot f$ (unbegrenztes Wachstum) wählen.
+      - $f(0) = [[o.G]]$ setzen.

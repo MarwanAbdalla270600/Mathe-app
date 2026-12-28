@@ -1,0 +1,76 @@
+id: am-bhs-b-fertigbetonelement-dreieck-kosten
+subtasks:
+  a1:
+    hints:
+      - |-
+        Drücken Sie $b$ und $c$ durch $a$ aus.
+      - |-
+        $a + (a + [[o.dd]]) + [[num(val(o.mm))]] a = [[o.P]]$.
+      - |-
+        $[[num(2 + val(o.mm))]] a = [[o.P - o.dd]]$.
+    solution: |-
+      **1. Gleichung:** $a + (a + [[o.dd]]) + [[num(val(o.mm))]] a = [[o.P]] \Rightarrow [[num(2 + val(o.mm))]] a = [[o.P - o.dd]]$
+
+      **2. Seite $a$:** $a = \frac{[[o.P - o.dd]]}{[[num(2 + val(o.mm))]]} \approx [[o.a]]$ cm
+
+      **3. Übrige Seiten:** $b = a + [[o.dd]] \approx [[o.b]]$ cm, $c = [[num(val(o.mm))]] a \approx [[o.c]]$ cm
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $b = a - [[o.dd]]$ ansetzen.
+      - Die Gleichung nur mit zwei Seiten aufstellen.
+  a2:
+    hints:
+      - |-
+        Der größte Winkel liegt der längsten Seite $c$ gegenüber.
+      - |-
+        Cosinussatz: $\cos(\gamma) = \frac{a^2 + b^2 - c^2}{2ab}$.
+      - |-
+        Ein negativer Kosinus bedeutet einen stumpfen Winkel.
+    solution: |-
+      **1. Cosinussatz:** $\cos(\gamma) = \frac{[[o.a]]^2 + [[o.b]]^2 - [[o.c]]^2}{2 \cdot [[o.a]] \cdot [[o.b]]} \approx [[num((val(o.a) ^ 2 + val(o.b) ^ 2 - val(o.c) ^ 2) / (2 * val(o.a) * val(o.b)), 4)]]$
+
+      **2. Winkel:** $\gamma \approx [[num(acosd((val(o.a) ^ 2 + val(o.b) ^ 2 - val(o.c) ^ 2) / (2 * val(o.a) * val(o.b))), 2)]]°$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Winkel gegenüber der kürzesten Seite berechnen.
+      - Bei negativem Kosinus den Nebenwinkel angeben.
+  b1:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x)$; die Fixkosten sind der konstante Summand von $K$.
+      - |-
+        Ändern sich nur die Fixkosten, ändert sich $G$ um eine Konstante.
+      - |-
+        Eine Konstante fällt beim Ableiten weg – $G'(x)$ bleibt gleich.
+    solution: |-
+      **1. Wirkung:** Andere Fixkosten verschieben den Graphen von $G$ nur senkrecht.
+
+      **2. Ableitung:** $G'(x)$ enthält die Fixkosten nicht – die Lösung von $G'(x) = 0$ bleibt gleich.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass sich mit dem Gewinn auch die gewinnmaximale Menge ändert.
+      - Den Gewinnbereich (der sich ändert) mit der Maximumstelle verwechseln.
+  c1:
+    hints:
+      - |-
+        An der unteren Gewinngrenze gilt $E(x) = K(x)$.
+      - |-
+        $E(x) = p \cdot x$, also $p \cdot [[o.xg]] = K([[o.xg]])$.
+      - |-
+        $p = \frac{K([[o.xg]])}{[[o.xg]]}$ – die Stückkosten an dieser Stelle.
+    solution: |-
+      **1. Kosten:** $K([[o.xg]]) = [[o.k3]] \cdot [[o.xg]]^3 - [[o.k2]] \cdot [[o.xg]]^2 + [[o.k1]] \cdot [[o.xg]] + [[o.k0]] \approx [[num(val(o.k3) * val(o.xg) ^ 3 - val(o.k2) * val(o.xg) ^ 2 + val(o.k1) * val(o.xg) + val(o.k0), 4)]]$
+
+      **2. Preis:** $p = \frac{K([[o.xg]])}{[[o.xg]]} \approx [[num((val(o.k3) * val(o.xg) ^ 3 - val(o.k2) * val(o.xg) ^ 2 + val(o.k1) * val(o.xg) + val(o.k0)) / val(o.xg), 3)]]$ GE/ME
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $K'([[o.xg]])$ (Grenzkosten) statt der Stückkosten verwenden.
+      - Die Fixkosten $[[o.k0]]$ vergessen.

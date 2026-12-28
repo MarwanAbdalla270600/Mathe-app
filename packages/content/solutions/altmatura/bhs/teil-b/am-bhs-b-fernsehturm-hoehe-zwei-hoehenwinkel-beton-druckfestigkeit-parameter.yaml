@@ -1,0 +1,46 @@
+id: am-bhs-b-fernsehturm-hoehe-zwei-hoehenwinkel-beton-druckfestigkeit-parameter
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: Die beiden Beobachtungspunkte $A$, $B$ und die Turmspitze $S$ bilden ein schiefwinkeliges Dreieck mit $\overline{AB} = [[o.d]]$ m.
+      - |-
+        Winkel im Dreieck $ABS$: bei $A$ $\gamma$, bei $B$ $180° - \delta$, bei $S$ also $\delta - \gamma$.
+      - |-
+        Sinussatz liefert $\overline{AS}$; dann ist die Höhe $h = \overline{AS} \cdot \sin(\gamma)$.
+    solution: |-
+      **1. Winkel bei der Spitze:** $\delta - \gamma = [[num(val(o.dl) - val(o.g), 1)]]°$
+
+      **2. Sinussatz:** $\overline{AS} = \frac{[[o.d]] \cdot \sin([[num(180 - val(o.dl), 1)]]°)}{\sin([[num(val(o.dl) - val(o.g), 1)]]°)} \approx [[num(o.d * sind(val(o.dl)) / sind(val(o.dl) - val(o.g)), 2)]]$ m
+
+      **3. Höhe:** $h = \overline{AS} \cdot \sin([[o.g]]°) \approx [[num(o.d * sind(val(o.dl)) * sind(val(o.g)) / sind(val(o.dl) - val(o.g)), 1)]]$ m
+
+      **Mit GeoGebra:** `[[o.d]] sin([[dot(val(o.dl))]]°) sin([[dot(val(o.g))]]°) / sin([[dot(val(o.dl) - val(o.g))]]°)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Im Dreieck mit $\delta$ statt $180° - \delta$ rechnen.
+      - Den Taschenrechner im Bogenmaß lassen.
+  b2:
+    hints:
+      - |-
+        Setzen Sie $R([[o.t]]) = [[o.R]]$ ein.
+      - |-
+        $c^{[[o.t]]} = \frac{[[o.a]] - [[o.R]]}{[[o.a]]}$.
+      - |-
+        Für $0 < c < 1$ gilt $c^t \to 0$ für $t \to \infty$.
+    solution: |-
+      **1. Umformen:** $c^{[[o.t]]} = \frac{[[o.a]] - [[o.R]]}{[[o.a]]} \approx [[num((val(o.a) - val(o.R)) / val(o.a), 4)]]$
+
+      **2. Wurzel ziehen:** $c = \sqrt[ [[o.t]] ]{[[num((val(o.a) - val(o.R)) / val(o.a), 4)]]} \approx [[num(((val(o.a) - val(o.R)) / val(o.a)) ^ (1 / o.t), 4)]]$
+
+      **3. Grenzwert:** $0 < c < 1 \Rightarrow c^t \to 0 \Rightarrow R(t) \to [[o.a]] - 0 = [[o.a]]$
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.a))]] - [[dot(val(o.a))]] c^[[o.t]] = [[dot(val(o.R))]], c)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Durch $[[o.t]]$ dividieren statt die $[[o.t]]$-te Wurzel zu ziehen.
+      - Den Grenzwert mit $R(0)$ begründen.

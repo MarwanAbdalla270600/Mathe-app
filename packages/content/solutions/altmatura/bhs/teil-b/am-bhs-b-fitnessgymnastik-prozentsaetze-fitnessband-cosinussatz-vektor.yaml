@@ -1,0 +1,64 @@
+id: am-bhs-b-fitnessgymnastik-prozentsaetze-fitnessband-cosinussatz-vektor
+subtasks:
+  a4:
+    hints:
+      - |-
+        Berechnen Sie die drei Prozentsätze einzeln.
+      - |-
+        $w = \frac{[[o.nw]]}{[[o.W]]}$, $m = \frac{[[o.nm]]}{[[o.Mm]]}$, $k = \frac{[[o.nw + o.nm]]}{[[o.W + o.Mm]]}$.
+      - |-
+        Vergleichen Sie die Werte über Quotienten.
+    solution: |-
+      **1. Weiblich:** $w = \frac{[[o.nw]]}{[[o.W]]} = [[num(100 * o.nw / o.W, 2)]] \%$
+
+      **2. Männlich:** $m = \frac{[[o.nm]]}{[[o.Mm]]} = [[num(100 * o.nm / o.Mm, 2)]] \%$
+
+      **3. Alle:** $k = \frac{[[o.nw + o.nm]]}{[[o.W + o.Mm]]} = [[num(100 * (o.nw + o.nm) / (o.W + o.Mm), 2)]] \%$
+
+      **4. Vergleich:** $\frac{m}{w} = [[num((o.nm / o.Mm) / (o.nw / o.W), 3)]]$, $\frac{k}{w} = [[num(((o.nw + o.nm) / (o.W + o.Mm)) / (o.nw / o.W), 3)]]$, $\frac{k}{m} = [[num(((o.nw + o.nm) / (o.W + o.Mm)) / (o.nm / o.Mm), 3)]]$
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - $k$ als Mittelwert von $w$ und $m$ berechnen.
+      - Die Neuen auf alle Personen statt auf die jeweilige Gruppe beziehen.
+  b:
+    hints:
+      - |-
+        Das Band ist die dritte Seite eines Dreiecks aus Körper ($s$) und Arm ($a$).
+      - |-
+        Der eingeschlossene Winkel ist $90° + [[o.al]]° = [[90 + o.al]]°$.
+      - |-
+        Cosinussatz: $x^2 = a^2 + s^2 - 2as\cos([[90 + o.al]]°)$.
+    solution: |-
+      **1. Cosinussatz:** $x^2 = [[o.a]]^2 + [[o.s]]^2 - 2 \cdot [[o.a]] \cdot [[o.s]] \cdot \cos([[90 + o.al]]°)$
+
+      **2. Berechnen:** $\cos([[90 + o.al]]°) \approx [[num(cosd(90 + o.al), 4)]]$, $x^2 \approx [[num(val(o.a) ^ 2 + val(o.s) ^ 2 - 2 * val(o.a) * val(o.s) * cosd(90 + o.al), 4)]]$
+
+      **3. Länge:** $x \approx [[num(sqrt(val(o.a) ^ 2 + val(o.s) ^ 2 - 2 * val(o.a) * val(o.s) * cosd(90 + o.al)), 2)]]$ m
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Mit $\alpha$ statt $90° + \alpha$ rechnen.
+      - Pythagoras anwenden, obwohl der Winkel nicht $90°$ ist.
+  c:
+    hints:
+      - |-
+        Der Winkel mit der $y$-Achse: Gegenkathete $b_x$, Ankathete $b_y$.
+      - |-
+        $\tan(\varphi) = \frac{[[o.bx]]}{[[o.by]]}$.
+      - |-
+        $|\vec{b}| = \sqrt{[[o.bx]]^2 + [[o.by]]^2}$ – in cm umrechnen.
+    solution: |-
+      **1. Winkel:** $\varphi = \arctan\left(\frac{[[o.bx]]}{[[o.by]]}\right) \approx [[num(atand(val(o.bx) / val(o.by)), 1)]]°$
+
+      **2. Länge:** $|\vec{b}| = \sqrt{[[o.bx]]^2 + [[o.by]]^2} \approx [[num(sqrt(val(o.bx) ^ 2 + val(o.by) ^ 2), 3)]]$ m $\approx [[num(100 * sqrt(val(o.bx) ^ 2 + val(o.by) ^ 2), 0)]]$ cm
+
+      **Mit GeoGebra:** `b = Vektor(([[dot(val(o.bx))]], [[dot(val(o.by))]]))`, `Winkel(b, Vektor((0, 1)))` und `Länge(b)`.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Den Winkel zur $x$-Achse angeben.
+      - $|\vec{b}| = b_x + b_y$ rechnen.

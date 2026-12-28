@@ -1,0 +1,80 @@
+id: am-bhs-b-flugbahnen-gewehr-parabel-parameter-maximale-schussweite
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Mündung liegt im Ursprung: $f(0) = c$.
+      - |-
+        Der Lauf ist waagrecht: Steigung beim Abschuss $f'(0) = b$.
+      - |-
+        Das Projektil fällt ab: Der Graph ist negativ gekrümmt, $f''(x) = 2a$.
+    solution: |-
+      **1. Startpunkt:** $f(0) = 0 \Rightarrow c = 0$
+
+      **2. Waagrechter Abschuss:** $f'(0) = 0 \Rightarrow b = 0$
+
+      **3. Krümmung:** Bahn nach unten gekrümmt $\Rightarrow f''(x) = 2a < 0 \Rightarrow a < 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $b = 0$ mit dem Startpunkt begründen.
+      - $a < 0$ mit „die Höhe ist negativ“ begründen statt mit der Krümmung.
+  a2:
+    hints:
+      - |-
+        Mit $b = c = 0$ ist $f(x) = a x^2$.
+      - |-
+        [[o.dc]] cm tiefer bedeutet $f([[o.D]]) = -[[o.dm]]$ (in m).
+      - |-
+        $a = \frac{-[[o.dm]]}{[[o.D]]^2}$.
+    solution: |-
+      **1. Ansatz:** $a \cdot [[o.D]]^2 = -[[o.dm]]$
+
+      **2. Lösen:** $a = -\frac{[[o.dm]]}{[[o.D * o.D]]} \approx [[num(-val(o.dm) / o.D ^ 2 * 1000000, 3)]] \cdot 10^{-6}$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Zentimeter nicht in Meter umrechnen.
+      - Das negative Vorzeichen vergessen.
+  c1:
+    hints:
+      - |-
+        $2 \sin(\alpha) \cos(\alpha) = \sin(2\alpha)$, also $x(\alpha) = \frac{v^2}{g} \sin(2\alpha)$.
+      - |-
+        $\sin(2\alpha)$ ist maximal 1, und zwar für $2\alpha = 90°$.
+      - |-
+        $x_{max} = \frac{[[o.v]]^2}{9{,}81}$.
+    solution: |-
+      **1. Umformen:** $x(\alpha) = \frac{[[o.v]]^2}{9{,}81} \cdot \sin(2\alpha)$
+
+      **2. Maximum:** $\sin(2\alpha) = 1 \Rightarrow \alpha = 45°$
+
+      **3. Schussweite:** $x(45°) = \frac{[[o.v * o.v]]}{9{,}81} \approx [[num(o.v ^ 2 / 9.81, 1)]]$ m
+
+      **Mit GeoGebra:** `x(a) = 2*[[o.v]]^2/9.81 sin(a°) cos(a°)` und `Extremum(x, 1, 89)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Faktor 2 doppelt verwenden ($\frac{2v^2}{g}$ bei $\sin(2\alpha)$).
+      - $\alpha = 90°$ wählen.
+  c2:
+    hints:
+      - |-
+        Hinreichende Bedingung für ein Maximum: $x'(\alpha_0) = 0$ und $x''(\alpha_0) < 0$.
+      - |-
+        $x''(\alpha) = -\frac{4 v^2}{g} \sin(2\alpha)$.
+      - |-
+        Bei $45°$ ist $\sin(90°) = 1$.
+    solution: |-
+      **1. Zweite Ableitung:** $x''(\alpha) = -\frac{4 \cdot [[o.v]]^2}{9{,}81} \sin(2\alpha) \approx -[[num(4 * o.v ^ 2 / 9.81, 1)]] \cdot \sin(2\alpha)$
+
+      **2. Einsetzen:** $x''(45°) \approx -[[num(4 * o.v ^ 2 / 9.81, 1)]] \cdot 1 < 0$ → Maximum
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Aus $x''(45°) < 0$ auf ein Minimum schließen.
+      - Nur $x'(45°) = 0$ prüfen.
