@@ -1,0 +1,24 @@
+id: srdp-bhs-a-avengers-regression-korrelation
+subtasks:
+  a:
+    hints:
+      - |-
+        Geben Sie die 6 Punkte $(t \mid \text{Einnahmen})$ in die Technologie ein.
+      - |-
+        Lineare Regression: $f(t) = k \cdot t + d$; die Technologie zeigt meist auch $r$ an.
+      - |-
+        Positiver Trend ⇒ $r > 0$; $|r|$ nahe 1 nur bei starkem linearem Zusammenhang.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num((0 - 0.14285714285714285*val(o.y0) - 0.14285714285714285*val(o.y1) + 0.07142857142857142*val(o.y3) + 0.07142857142857142*val(o.y4) + 0.14285714285714285*val(o.y5)),1)]] \cdot t + [[num((0.4523809523809524*val(o.y0) + 0.4523809523809524*val(o.y1) + 0.16666666666666666*val(o.y2) + 0.023809523809523808*val(o.y3) + 0.023809523809523808*val(o.y4) - 0.11904761904761904*val(o.y5)),1)]]$
+
+      **2. Korrelationskoeffizient:** $r = \frac{s_{ty}}{s_t \cdot s_y} \approx [[num((((0-2.0)*(val(o.y0)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(0-2.0)*(val(o.y1)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(2-2.0)*(val(o.y2)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(3-2.0)*(val(o.y3)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(3-2.0)*(val(o.y4)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(4-2.0)*(val(o.y5)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6)))/sqrt(14.0*((val(o.y0)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y1)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y2)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y3)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y4)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y5)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2))),3)]]$
+
+      **3. Deutung:** $r > 0$ (steigende Einnahmen), aber [[abs((((0-2.0)*(val(o.y0)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(0-2.0)*(val(o.y1)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(2-2.0)*(val(o.y2)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(3-2.0)*(val(o.y3)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(3-2.0)*(val(o.y4)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))+(4-2.0)*(val(o.y5)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6)))/sqrt(14.0*((val(o.y0)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y1)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y2)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y3)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y4)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2+(val(o.y5)-((val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5))/6))^2)))) < 0.7 ? 'nur mäßig stark' : 'stark']] – der Ausreißer bei $t = 4$ beeinflusst das Ergebnis stark.
+
+      **Mit GeoGebra:** `l = {(0, [[dot(val(o.y0))]]), (0, [[dot(val(o.y1))]]), (2, [[dot(val(o.y2))]]), (3, [[dot(val(o.y3))]]), (3, [[dot(val(o.y4))]]), (4, [[dot(val(o.y5))]])}`, dann `TrendPoly(l, 1)` und `KorrelationsKoeffizient(l)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Das Bestimmtheitsmaß $r^2$ als $r$ angeben.

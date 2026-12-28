@@ -1,0 +1,26 @@
+id: srdp-bhs-a-baumumfang-exponentiell-und-logistisch
+subtasks:
+  a:
+    hints:
+      - |-
+        $f(25) = a \cdot b^{25} = [[o.u1]]$ und $f(50) = a \cdot b^{50} = [[o.u2]]$.
+      - |-
+        Dividieren: $b^{25} = \frac{[[o.u2]]}{[[o.u1]]}$ ⇒ $b = \left(\frac{[[o.u2]]}{[[o.u1]]}\right)^{\frac{1}{25}}$.
+      - |-
+        Für $t \to \infty$: $e^{-0{,}05t} \to 0$ ⇒ $u(t) \to [[o.Gm]]$.
+    solution: |-
+      **1. Quotient:** $b^{25} = \frac{[[o.u2]]}{[[o.u1]]} \approx [[num(val(o.u2)/val(o.u1),4)]]$
+
+      **2. Basis:** $b = [[num(val(o.u2)/val(o.u1),4)]]^{\frac{1}{25}} \approx [[num((val(o.u2)/val(o.u1))^(1/25),4)]]$
+
+      **3. Anfangswert:** $a = \frac{[[o.u1]]}{b^{25}} = \frac{[[o.u1]]^2}{[[o.u2]]} \approx [[num(val(o.u1)^2/val(o.u2),3)]]$
+
+      **4. Grenzwert:** $u(t) = \frac{[[o.Gm]]}{1 + 26{,}65 \cdot e^{-0{,}05t}} \to \frac{[[o.Gm]]}{1} = [[o.Gm]]$ m
+
+      **Mit GeoGebra:** CAS: `Löse({a*b^25 = [[dot(val(o.u1))]], a*b^50 = [[dot(val(o.u2))]]}, {a, b})` (positive Lösung); `Grenzwert([[dot(val(o.Gm))]]/(1 + 26.65 exp(-0.05 t)), ∞)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a = [[o.u1]]$ setzen, obwohl $[[o.u1]]$ der Wert bei $t = 25$ ist.
+      - Den Grenzwert halbieren ($\frac{[[o.Gm]]}{2}$ ist der Wert an der Wendestelle).

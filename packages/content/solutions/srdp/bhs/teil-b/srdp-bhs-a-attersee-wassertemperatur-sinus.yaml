@@ -1,0 +1,26 @@
+id: srdp-bhs-a-attersee-wassertemperatur-sinus
+subtasks:
+  a:
+    hints:
+      - |-
+        Vom Maximum zum nächsten Minimum vergeht eine halbe Periode: $\frac{T}{2} = [[o.half]]$ Tage.
+      - |-
+        $b = \frac{2\pi}{T}$.
+      - |-
+        Amplitude $a = \frac{\text{max} - \text{min}}{2}$, Mittellage $d = \frac{\text{max} + \text{min}}{2}$.
+    solution: |-
+      **1. Periode:** $T = 2 \cdot [[o.half]] = [[2*o.half]]$ Tage
+
+      **2. Parameter $b$:** $b = \frac{2\pi}{[[2*o.half]]} = \frac{\pi}{[[o.half]]}$
+
+      **3. Amplitude:** $a = \frac{[[o.hi]] - [[o.lo]]}{2} = [[num((o.hi-o.lo)/2,1)]]$ °C
+
+      **4. Mittelwert:** $d = \frac{[[o.hi]] + [[o.lo]]}{2} = [[num((o.hi+o.lo)/2,1)]]$ °C
+
+      **Mit GeoGebra:** `f(t) = [[dot((o.hi-o.lo)/2)]] sin(pi/[[o.half]] t) + [[dot((o.hi+o.lo)/2)]]` zeichnen und Abstand Hoch-/Tiefpunkt mit `Extremum(f, 0, [[4*o.half]])` prüfen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Abstand Maximum–Minimum als ganze Periode nehmen ($b$ halb so groß).
+      - Die Schwankungsbreite $[[o.hi - o.lo]]$ °C als Amplitude angeben.

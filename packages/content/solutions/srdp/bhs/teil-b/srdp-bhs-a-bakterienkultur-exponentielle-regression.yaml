@@ -1,0 +1,24 @@
+id: srdp-bhs-a-bakterienkultur-exponentielle-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Geben Sie die Punkte (Zeit | Anzahl) ein und wählen Sie exponentielle Regression.
+      - |-
+        Ergebnis in der Form $N(t) = a \cdot b^t$ (bzw. $a \cdot e^{kt}$ mit $b = e^k$).
+      - |-
+        Für Lücke (2): $N(t) = [[o.P]]$ nach $t$ lösen, $t = \frac{\ln([[o.P]] / a)}{\ln(b)}$.
+    solution: |-
+      **1. Regression:** $N(t) \approx [[num(exp((0.509090909090909*ln(val(o.y0)) + 0.41818181818181815*ln(val(o.y1)) + 0.32727272727272727*ln(val(o.y2)) + 0.23636363636363636*ln(val(o.y3)) + 0.14545454545454545*ln(val(o.y4)) + 0.05454545454545454*ln(val(o.y5)) - 0.03636363636363636*ln(val(o.y6)) - 0.12727272727272726*ln(val(o.y7)) - 0.21818181818181817*ln(val(o.y8)) - 0.3090909090909091*ln(val(o.y9)))),2)]] \cdot [[num(exp((0 - 0.01090909090909091*ln(val(o.y0)) - 0.008484848484848486*ln(val(o.y1)) - 0.006060606060606061*ln(val(o.y2)) - 0.0036363636363636364*ln(val(o.y3)) - 0.0012121212121212121*ln(val(o.y4)) + 0.0012121212121212121*ln(val(o.y5)) + 0.0036363636363636364*ln(val(o.y6)) + 0.006060606060606061*ln(val(o.y7)) + 0.008484848484848486*ln(val(o.y8)) + 0.01090909090909091*ln(val(o.y9)))),4)]]^t$ (Technologie passt $\ln N$ linear an)
+
+      **2. Gleichung:** $[[num(exp((0.509090909090909*ln(val(o.y0)) + 0.41818181818181815*ln(val(o.y1)) + 0.32727272727272727*ln(val(o.y2)) + 0.23636363636363636*ln(val(o.y3)) + 0.14545454545454545*ln(val(o.y4)) + 0.05454545454545454*ln(val(o.y5)) - 0.03636363636363636*ln(val(o.y6)) - 0.12727272727272726*ln(val(o.y7)) - 0.21818181818181817*ln(val(o.y8)) - 0.3090909090909091*ln(val(o.y9)))),2)]] \cdot [[num(exp((0 - 0.01090909090909091*ln(val(o.y0)) - 0.008484848484848486*ln(val(o.y1)) - 0.006060606060606061*ln(val(o.y2)) - 0.0036363636363636364*ln(val(o.y3)) - 0.0012121212121212121*ln(val(o.y4)) + 0.0012121212121212121*ln(val(o.y5)) + 0.0036363636363636364*ln(val(o.y6)) + 0.006060606060606061*ln(val(o.y7)) + 0.008484848484848486*ln(val(o.y8)) + 0.01090909090909091*ln(val(o.y9)))),4)]]^t = [[o.P]]$
+
+      **3. Lösen:** $t = \frac{\ln\left(\frac{[[o.P]]}{[[num(exp((0.509090909090909*ln(val(o.y0)) + 0.41818181818181815*ln(val(o.y1)) + 0.32727272727272727*ln(val(o.y2)) + 0.23636363636363636*ln(val(o.y3)) + 0.14545454545454545*ln(val(o.y4)) + 0.05454545454545454*ln(val(o.y5)) - 0.03636363636363636*ln(val(o.y6)) - 0.12727272727272726*ln(val(o.y7)) - 0.21818181818181817*ln(val(o.y8)) - 0.3090909090909091*ln(val(o.y9)))),2)]]}\right)}{\ln([[num(exp((0 - 0.01090909090909091*ln(val(o.y0)) - 0.008484848484848486*ln(val(o.y1)) - 0.006060606060606061*ln(val(o.y2)) - 0.0036363636363636364*ln(val(o.y3)) - 0.0012121212121212121*ln(val(o.y4)) + 0.0012121212121212121*ln(val(o.y5)) + 0.0036363636363636364*ln(val(o.y6)) + 0.006060606060606061*ln(val(o.y7)) + 0.008484848484848486*ln(val(o.y8)) + 0.01090909090909091*ln(val(o.y9)))),4)]])} \approx [[num((ln(val(o.P))-(0.509090909090909*ln(val(o.y0)) + 0.41818181818181815*ln(val(o.y1)) + 0.32727272727272727*ln(val(o.y2)) + 0.23636363636363636*ln(val(o.y3)) + 0.14545454545454545*ln(val(o.y4)) + 0.05454545454545454*ln(val(o.y5)) - 0.03636363636363636*ln(val(o.y6)) - 0.12727272727272726*ln(val(o.y7)) - 0.21818181818181817*ln(val(o.y8)) - 0.3090909090909091*ln(val(o.y9))))/(0 - 0.01090909090909091*ln(val(o.y0)) - 0.008484848484848486*ln(val(o.y1)) - 0.006060606060606061*ln(val(o.y2)) - 0.0036363636363636364*ln(val(o.y3)) - 0.0012121212121212121*ln(val(o.y4)) + 0.0012121212121212121*ln(val(o.y5)) + 0.0036363636363636364*ln(val(o.y6)) + 0.006060606060606061*ln(val(o.y7)) + 0.008484848484848486*ln(val(o.y8)) + 0.01090909090909091*ln(val(o.y9))),1)]]$ min
+
+      **Mit GeoGebra:** `l = {(15, [[o.y0]]), (20, [[o.y1]]), …, (60, [[o.y9]])}` mit allen Wertepaaren, `N = TrendExp2(l)` (Form $a \cdot b^x$), dann `Löse(N(t) = [[o.P]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare statt exponentieller Regression verwenden.
+      - Beim Lösen den Logarithmus falsch anwenden (z. B. $\frac{[[o.P]]}{a}$ durch $b$ dividieren).
