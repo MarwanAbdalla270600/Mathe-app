@@ -1,0 +1,28 @@
+id: srdp-bhs-b-weinhandel-maximaler-gewinn
+subtasks:
+  a:
+    hints:
+      - |-
+        Nebenbedingungen: $x \leq [[o.Xm]]$, $y \leq [[o.Ym]]$, $x + y \leq [[o.S]]$, $x \geq 0$, $y \geq 0$.
+      - |-
+        Eckpunkte des Lösungsbereichs: $(0 \mid 0)$, $([[o.Xm]] \mid 0)$, $([[o.Xm]] \mid [[o.S-o.Xm]])$, $([[o.S-o.Ym]] \mid [[o.Ym]])$, $(0 \mid [[o.Ym]])$.
+      - |-
+        $G(x, y) = [[o.a]] x + [[o.b]] y$ in jedem Eckpunkt berechnen.
+    solution: |-
+      **1. Eckpunkte:** Schnitt von $x = [[o.Xm]]$ mit $x + y = [[o.S]]$ ergibt $([[o.Xm]] \mid [[o.S-o.Xm]])$; Schnitt von $y = [[o.Ym]]$ mit $x + y = [[o.S]]$ ergibt $([[o.S-o.Ym]] \mid [[o.Ym]])$.
+
+      **2. Gewinn in den Eckpunkten:**
+      - $G([[o.Xm]], 0) = [[fix(val(o.a)*o.Xm,2)]]$
+      - $G([[o.Xm]], [[o.S-o.Xm]]) = [[fix(val(o.a)*o.Xm+val(o.b)*(o.S-o.Xm),2)]]$
+      - $G([[o.S-o.Ym]], [[o.Ym]]) = [[fix(val(o.a)*(o.S-o.Ym)+val(o.b)*o.Ym,2)]]$
+      - $G(0, [[o.Ym]]) = [[fix(val(o.b)*o.Ym,2)]]$
+
+      **3. Maximum:** der größte Wert – die Weinsorte mit dem höheren Stückgewinn wird so weit wie möglich ausgeschöpft.
+
+      *GeoGebra:* `x <= [[o.Xm]] && y <= [[o.Ym]] && x + y <= [[o.S]] && x >= 0 && y >= 0` zeichnen, Eckpunkte mit `Schneide` bestimmen und `G(x, y) = [[dot(val(o.a))]] x + [[dot(val(o.b))]] y` auswerten.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die Achsenpunkte prüfen und die Eckpunkte auf $x + y = [[o.S]]$ übersehen.
+      - Die Kapazität $[[o.S]]$ ignorieren und $([[o.Xm]] \mid [[o.Ym]])$ wählen.
