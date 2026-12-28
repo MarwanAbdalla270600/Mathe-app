@@ -1,0 +1,26 @@
+id: srdp-bhs-b-stallbau-fehlender-betrag
+subtasks:
+  a:
+    hints:
+      - |-
+        Alles auf heute beziehen: Endwert der Sparraten plus aufgezinstes Sparbuch ergibt das vorhandene Kapital.
+      - |-
+        Vorschüssige Jahresraten: $E = R \cdot q \cdot \frac{q^{[[o.n]]} - 1}{q - 1}$ mit $q = [[num((1+val(o.ij)/100),3)]]$; Sparbuch: $K_0 \cdot [[num((1+val(o.i0)/100),3)]]^{[[o.m]]}$.
+      - |-
+        Fehlender Betrag $= 375\,000 -$ vorhandenes Kapital.
+    solution: |-
+      **1. Endwert der Raten:** $[[num(val(o.Rj),0)]] \cdot [[num((1+val(o.ij)/100),3)]] \cdot \frac{[[num((1+val(o.ij)/100),3)]]^{[[o.n]]} - 1}{[[num((1+val(o.ij)/100)-1,3)]]} \approx [[num((val(o.Rj)*(1+val(o.ij)/100)*((1+val(o.ij)/100)^o.n-1)/((1+val(o.ij)/100)-1)),2)]]$ €
+
+      **2. Sparbuch:** $[[num(val(o.K0),0)]] \cdot [[num((1+val(o.i0)/100),3)]]^{[[o.m]]} \approx [[num((val(o.K0)*(1+val(o.i0)/100)^o.m),2)]]$ €
+
+      **3. Vorhanden:** $[[num((val(o.Rj)*(1+val(o.ij)/100)*((1+val(o.ij)/100)^o.n-1)/((1+val(o.ij)/100)-1)),2)]] + [[num((val(o.K0)*(1+val(o.i0)/100)^o.m),2)]] \approx [[num((val(o.Rj)*(1+val(o.ij)/100)*((1+val(o.ij)/100)^o.n-1)/((1+val(o.ij)/100)-1))+(val(o.K0)*(1+val(o.i0)/100)^o.m),2)]]$ €
+
+      **4. Fehlender Betrag:** $375\,000 - [[num((val(o.Rj)*(1+val(o.ij)/100)*((1+val(o.ij)/100)^o.n-1)/((1+val(o.ij)/100)-1))+(val(o.K0)*(1+val(o.i0)/100)^o.m),2)]] \approx [[num(375000-(val(o.Rj)*(1+val(o.ij)/100)*((1+val(o.ij)/100)^o.n-1)/((1+val(o.ij)/100)-1))-(val(o.K0)*(1+val(o.i0)/100)^o.m),2)]]$ €
+
+      *GeoGebra:* `375000 - ([[num(val(o.Rj),0)]] * [[dot((1+val(o.ij)/100),3)]] * ([[dot((1+val(o.ij)/100),3)]]^[[o.n]] - 1)/[[dot((1+val(o.ij)/100)-1,3)]] + [[num(val(o.K0),0)]] * [[dot((1+val(o.i0)/100),3)]]^[[o.m]])`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nachschüssig rechnen (Faktor $q$ vergessen).
+      - Das Sparbuch mit dem Zinssatz der Raten verzinsen.

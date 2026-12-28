@@ -1,0 +1,26 @@
+id: srdp-bhs-b-startkapital-endwert-zahlungsstrom
+subtasks:
+  a:
+    hints:
+      - |-
+        Bezugszeitpunkt: Ende des 10. Jahres. Jede Zahlung wird bis dorthin aufgezinst.
+      - |-
+        Beginn des 1. Jahres → $10$ Jahre; Beginn des 4. Jahres → $7$ Jahre; Monatsraten ab Beginn des 8. Jahres → $36$ vorschüssige Raten.
+      - |-
+        Für die Monatsraten den äquivalenten Monatsfaktor $q_{12} = \sqrt[12]{[[num((1+val(o.i)/100),3)]]}$ verwenden.
+    solution: |-
+      **1. Erste Einmalzahlung:** $[[num(val(o.A1),0)]] \cdot [[num((1+val(o.i)/100),3)]]^{10} \approx [[num((val(o.A1)*(1+val(o.i)/100)^10),2)]]$ €
+
+      **2. Zweite Einmalzahlung:** $[[num(val(o.A2),0)]] \cdot [[num((1+val(o.i)/100),3)]]^{7} \approx [[num((val(o.A2)*(1+val(o.i)/100)^7),2)]]$ €
+
+      **3. Monatsraten:** $q_{12} = \sqrt[12]{[[num((1+val(o.i)/100),3)]]} \approx [[num(((1+val(o.i)/100)^(1/12)),6)]]$; $[[num(val(o.Rm),0)]] \cdot q_{12} \cdot \frac{q_{12}^{36} - 1}{q_{12} - 1} \approx [[num((val(o.Rm)*((1+val(o.i)/100)^(1/12))*(((1+val(o.i)/100)^(1/12))^36-1)/(((1+val(o.i)/100)^(1/12))-1)),2)]]$ €
+
+      **4. Endwert:** $[[num((val(o.A1)*(1+val(o.i)/100)^10),2)]] + [[num((val(o.A2)*(1+val(o.i)/100)^7),2)]] + [[num((val(o.Rm)*((1+val(o.i)/100)^(1/12))*(((1+val(o.i)/100)^(1/12))^36-1)/(((1+val(o.i)/100)^(1/12))-1)),2)]] \approx [[num((val(o.A1)*(1+val(o.i)/100)^10)+(val(o.A2)*(1+val(o.i)/100)^7)+(val(o.Rm)*((1+val(o.i)/100)^(1/12))*(((1+val(o.i)/100)^(1/12))^36-1)/(((1+val(o.i)/100)^(1/12))-1)),2)]]$ €
+
+      *GeoGebra:* `q = [[dot((1+val(o.i)/100),3)]]`, `p = q^(1/12)`, dann `[[num(val(o.A1),0)]] q^10 + [[num(val(o.A2),0)]] q^7 + [[num(val(o.Rm),0)]] p (p^36 - 1)/(p - 1)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Zahlung zu Beginn des 4. Jahres nur $6$ Jahre aufzinsen.
+      - Die Monatsraten nachschüssig rechnen (Faktor $q_{12}$ vergessen).

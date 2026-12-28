@@ -1,0 +1,24 @@
+id: srdp-bhs-b-suessigkeiten-kugeln-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        $S$ enthält alle, denen Schokolade-Kugeln schmecken: „nur Schokolade“ **und** „beide“.
+      - |-
+        Analog $K$; $S \cap K$ sind genau die Personen mit „beide“.
+      - |-
+        Mengenoperationen: $K \setminus S$ (nur Kaffee), $S \setminus K$ (nur Schokolade), $S \cap K$ (beide), $G \setminus (S \cup K)$ (keine).
+    solution: |-
+      **1. $S$:** $[[o.ns]] + [[o.nb]] = [[o.ns+o.nb]]$
+
+      **2. $K$:** $[[o.nk]] + [[o.nb]] = [[o.nk+o.nb]]$
+
+      **3. $S \cap K$:** $[[o.nb]]$
+
+      **4. Gesuchte Menge** („[[o.q]]“): [[o.q == 'nur Kaffee-Kugeln' ? 'in $K$, aber nicht in $S$ ⇒ $K \setminus S$' : (o.q == 'nur Schokolade-Kugeln' ? 'in $S$, aber nicht in $K$ ⇒ $S \setminus K$' : (o.q == 'beide Kugeln' ? 'in $S$ und in $K$ ⇒ $S \cap K$' : 'weder in $S$ noch in $K$ ⇒ $G \setminus (S \cup K)$'))]]
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $|S| = [[o.ns]]$ angeben und „beide“ vergessen.
+      - $K \setminus S$ und $S \setminus K$ verwechseln.

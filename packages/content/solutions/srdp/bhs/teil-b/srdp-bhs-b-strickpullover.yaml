@@ -1,0 +1,40 @@
+id: srdp-bhs-b-strickpullover
+subtasks:
+  c1:
+    hints:
+      - |-
+        $X$ kann nur die Werte $[[w]]$, $[[w + 1]]$ und $[[w + 2]]$ annehmen.
+      - |-
+        Die Summe aller Wahrscheinlichkeiten einer Zufallsvariablen ist $1$.
+      - |-
+        $P(X = [[w + 2]]) = 1 - P(X = [[w]]) - P(X = [[w + 1]])$.
+    solution: |-
+      **1. Ansatz:** $P(X = [[w]]) + P(X = [[w + 1]]) + P(X = [[w + 2]]) = 1$
+
+      **2. Einsetzen:** $P(X = [[w + 2]]) = 1 - [[num(p3, 2)]] - [[num(p4, 2)]] = [[num(p5, 2)]]$
+
+      **Ergebnis:** $[[num(p5, 2)]]$
+
+      **Typische Fehler:**
+      - Die beiden bekannten Wahrscheinlichkeiten addieren, statt auf $1$ zu ergänzen.
+      - Nur eine der beiden Wahrscheinlichkeiten von $1$ abziehen.
+  c2:
+    hints:
+      - |-
+        Erwartungswert: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und addieren.
+      - |-
+        Die Werte sind $[[w]]$, $[[w + 1]]$, $[[w + 2]]$ Wochen; $P(X = [[w + 2]]) = [[num(p5, 2)]]$.
+      - |-
+        Nicht noch zusätzlich durch die Anzahl der Werte dividieren.
+    solution: |-
+      **1. Formel:** $E(X) = \sum x_i \cdot P(X = x_i)$
+
+      **2. Einsetzen:** $E(X) = [[w]] \cdot [[num(p3, 2)]] + [[w + 1]] \cdot [[num(p4, 2)]] + [[w + 2]] \cdot [[num(p5, 2)]]$
+
+      **3. Berechnen:** $E(X) = [[num(w * p3, 2)]] + [[num((w + 1) * p4, 2)]] + [[num((w + 2) * p5, 2)]] = [[num(ew, 2)]]$ Wochen
+
+      **Ergebnis:** $E(X) = [[num(ew, 2)]]$ Wochen
+
+      **Typische Fehler:**
+      - Den ungewichteten Mittelwert $[[w + 1]]$ nehmen.
+      - Den dritten Summanden vergessen oder am Ende durch $3$ dividieren.

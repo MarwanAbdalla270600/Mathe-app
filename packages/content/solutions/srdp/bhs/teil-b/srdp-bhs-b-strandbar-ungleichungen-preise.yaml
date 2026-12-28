@@ -1,0 +1,26 @@
+id: srdp-bhs-b-strandbar-ungleichungen-preise
+subtasks:
+  a:
+    hints:
+      - |-
+        Je Ressource eine Ungleichung: Vanilleeis (Kugeln pro Dessert) und Obers (je $1$ Portion).
+      - |-
+        „Um $[[o.pct]]\,\%$ höher“: $p_2 = [[num(1+o.pct/100,2)]] \cdot p_1$.
+      - |-
+        In die Erlösgleichung $[[o.n1]] \cdot p_1 + [[o.n2]] \cdot p_2 = [[o.E]]$ einsetzen und nach $p_1$ lösen.
+    solution: |-
+      **1. Vanilleeis:** $2x + [[o.k2]]y \leq [[o.K]]$
+
+      **2. Obers:** $x + y \leq [[o.O]]$
+
+      **3. Erlösgleichung:** $[[o.n1]] \cdot p_1 + [[o.n2]] \cdot [[num(1+o.pct/100,2)]] \cdot p_1 = [[o.E]]$ ⇒ $[[num(o.n1+o.n2*(1+o.pct/100),2)]] \cdot p_1 = [[o.E]]$
+
+      **4. Preise:** $p_1 = [[fix((val(o.E)/(o.n1+o.n2*(1+o.pct/100))),2)]]$ €, $p_2 = [[num(1+o.pct/100,2)]] \cdot [[fix((val(o.E)/(o.n1+o.n2*(1+o.pct/100))),2)]] \approx [[fix((val(o.E)/(o.n1+o.n2*(1+o.pct/100)))*(1+o.pct/100),2)]]$ €
+
+      *GeoGebra (CAS):* `Löse({[[o.n1]] a + [[o.n2]] b = [[dot(val(o.E),2)]], b = [[dot(1+o.pct/100,2)]] a}, {a, b})`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Kugelzahlen von Eiskaffee und Bananensplit vertauschen.
+      - $\geq$ statt $\leq$ verwenden – die Vorräte sind Obergrenzen.
