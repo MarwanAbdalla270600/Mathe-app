@@ -1,0 +1,22 @@
+id: srdp-bhs-a-riesenrad-sinus-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Durchmesser = höchster minus tiefster Punkt.
+      - |-
+        $c$ = Höhe der Radachse = Mittelwert aus tiefstem und höchstem Punkt; $A$ = Radius.
+      - |-
+        Eine Umdrehung = eine Periode: $\omega = \frac{2\pi}{T}$.
+    solution: |-
+      **1. Durchmesser:** $[[o.hi]] - [[o.lo]] = [[o.hi - o.lo]]$ m ⇒ $A = [[num((o.hi-o.lo)/2,1)]]$ m
+
+      **2. Mittellage:** $c = \frac{[[o.hi]] + [[o.lo]]}{2} = [[num((o.hi+o.lo)/2,1)]]$ m
+
+      **3. Kreisfrequenz:** $\omega = \frac{2\pi}{[[o.T]]} \approx [[num(2*pi/o.T,4)]]$ pro min
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $c$ = Radius statt Achsenhöhe setzen.
+      - $\omega = \frac{T}{2\pi}$ (Kehrwert) verwenden.

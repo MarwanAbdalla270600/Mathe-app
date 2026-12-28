@@ -1,0 +1,24 @@
+id: srdp-bhs-a-reisedauer-regression-absoluter-fehler
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $g(t) = k \cdot t + d$ durchführen.
+      - |-
+        Das Jahr 2019 entspricht $t = 20$.
+      - |-
+        Absoluter Fehler: $|g(20) - [[o.P]]|$.
+    solution: |-
+      **1. Regression:** $g(t) \approx [[num(((0 - 0.05*val(o.y0) - 0.025*val(o.y1) + 0.025*val(o.y3) + 0.05*val(o.y4))),4)]] \cdot t [[((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4)))),2)]]$
+
+      **2. Modellwert:** $g(20) \approx [[num(20*((0 - 0.05*val(o.y0) - 0.025*val(o.y1) + 0.025*val(o.y3) + 0.05*val(o.y4)))+((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4))),2)]]$ Tage
+
+      **3. Fehler:** $|[[num(20*((0 - 0.05*val(o.y0) - 0.025*val(o.y1) + 0.025*val(o.y3) + 0.05*val(o.y4)))+((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4))),2)]] - [[o.P]]| \approx [[num(abs(20*((0 - 0.05*val(o.y0) - 0.025*val(o.y1) + 0.025*val(o.y3) + 0.05*val(o.y4)))+((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4)))-val(o.P)),2)]]$ Tage
+
+      **Mit GeoGebra:** `g = TrendPoly({(0, [[dot(val(o.y0))]]), (4, [[dot(val(o.y1))]]), (8, [[dot(val(o.y2))]]), (12, [[dot(val(o.y3))]]), (16, [[dot(val(o.y4))]])}, 1)`, dann `abs(g(20) - [[dot(val(o.P))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Für 2019 $t = 19$ einsetzen.
+      - Den relativen statt des absoluten Fehlers angeben.

@@ -1,0 +1,26 @@
+id: srdp-bhs-a-radarboxen-folge-binomial
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.N]]$ Boxen ⇒ $[[o.N - 1]]$ gleich lange Abstände; die erste Box steht bei $0$ km.
+      - |-
+        $a_n = 0 + (n - 1) \cdot d$ mit $d = \frac{[[o.L]]}{[[o.N - 1]]}$.
+      - |-
+        „Nicht erkannt“ hat die Wahrscheinlichkeit $1 - [[o.p]]$; Binomialverteilung mit $n = [[o.N]]$, $k = 2$.
+    solution: |-
+      **1. Abstand:** $d = \frac{[[o.L]]}{[[o.N - 1]]} \approx [[num(o.L/(o.N-1),4)]]$ km
+
+      **2. Bildungsgesetz:** $a_n = 0 + (n - 1) \cdot [[num(o.L/(o.N-1),4)]]$
+
+      **3. Binomialverteilung:** $X$ … Anzahl nicht erkannter Boxen, $X \sim B([[o.N]]; [[num(1-val(o.p),2)]])$
+
+      **4. Wahrscheinlichkeit:** $P(X = 2) = \binom{[[o.N]]}{2} \cdot [[num(1-val(o.p),2)]]^2 \cdot [[o.p]]^{[[o.N - 2]]} = [[o.N*(o.N-1)/2]] \cdot [[num((1-val(o.p))^2,4)]] \cdot [[num(val(o.p)^(o.N-2),4)]] \approx [[num(o.N*(o.N-1)/2*(1-val(o.p))^2*val(o.p)^(o.N-2)*100,2)]]$ %
+
+      **Mit GeoGebra:** `Binomial([[o.N]], [[dot(1-val(o.p))]], 2, false)` bzw. im Wahrscheinlichkeitsrechner.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $d = \frac{[[o.L]]}{[[o.N]]}$ (durch die Anzahl der Boxen statt der Abstände teilen).
+      - Den Binomialkoeffizienten $\binom{[[o.N]]}{2}$ vergessen.
