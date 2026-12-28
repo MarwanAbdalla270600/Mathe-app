@@ -1,0 +1,26 @@
+id: srdp-bhs-a-punschstand-stueckkosten-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        $\overline{K}(x) = \frac{K(x)}{x}$ ⇒ $K(x) = x \cdot \overline{K}(x)$.
+      - |-
+        Aus $A$: $K([[o.x1]]) = [[o.x1]] \cdot [[o.k1]]$, aus $B$: $K([[o.x2]]) = [[o.x2]] \cdot [[o.k2]]$.
+      - |-
+        Gleichungen voneinander abziehen ⇒ $v$; dann $F$ einsetzen.
+    solution: |-
+      **1. Gesamtkosten:** $K([[o.x1]]) = [[o.x1]] \cdot [[o.k1]] = [[num(o.x1*o.k1n,1)]]$, $K([[o.x2]]) = [[o.x2]] \cdot [[o.k2]] = [[num(o.x2*o.k2n,1)]]$
+
+      **2. Gleichungssystem:** $F + [[o.x1]] v = [[num(o.x1*o.k1n,1)]]$ und $F + [[o.x2]] v = [[num(o.x2*o.k2n,1)]]$
+
+      **3. Subtrahieren:** $[[o.x2 - o.x1]] v = [[num(o.x2*o.k2n-o.x1*o.k1n,1)]]$ ⇒ $v = [[num((o.x2*o.k2n-o.x1*o.k1n)/(o.x2-o.x1),2)]]$
+
+      **4. Einsetzen:** $F = [[num(o.x1*o.k1n,1)]] - [[o.x1]] \cdot [[num((o.x2*o.k2n-o.x1*o.k1n)/(o.x2-o.x1),2)]] = [[num(o.x1*o.k1n-o.x1*(o.x2*o.k2n-o.x1*o.k1n)/(o.x2-o.x1),1)]]$
+
+      **Mit GeoGebra:** `Löse({F + [[o.x1]] v = [[dot(o.x1*o.k1n)]], F + [[o.x2]] v = [[dot(o.x2*o.k2n)]]}, {F, v})`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Stückkosten direkt mit $K(x)$ gleichsetzen ($F + [[o.x1]] v = [[o.k1]]$).
+      - Die Fixkosten durch $x$ teilen, aber $v$ nicht (Form von $\overline{K}$ falsch).

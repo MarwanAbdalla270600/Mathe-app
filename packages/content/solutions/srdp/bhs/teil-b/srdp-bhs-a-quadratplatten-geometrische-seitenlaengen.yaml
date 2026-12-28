@@ -1,0 +1,22 @@
+id: srdp-bhs-a-quadratplatten-geometrische-seitenlaengen
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Seite des kleineren Quadrats verbindet zwei benachbarte Seitenmitten des größeren.
+      - |-
+        Pythagoras mit den Katheten $\frac{s_n}{2}$: $s_{n+1} = \frac{s_n}{\sqrt{2}}$.
+      - |-
+        $s_n = [[o.L]] \cdot \left(\frac{1}{\sqrt{2}}\right)^{n-1}$ mit $n = [[o.k]]$.
+    solution: |-
+      **1. Quotient:** $s_{n+1} = \sqrt{\left(\frac{s_n}{2}\right)^2 + \left(\frac{s_n}{2}\right)^2} = \frac{s_n}{\sqrt{2}}$ ⇒ $q = \frac{1}{\sqrt{2}} \approx 0{,}7071$
+
+      **2. Explizit:** $s_n = [[o.L]] \cdot \left(\frac{1}{\sqrt{2}}\right)^{n-1}$
+
+      **3. Einsetzen:** $s_{[[o.k]]} = [[o.L]] \cdot \left(\frac{1}{\sqrt{2}}\right)^{[[o.k - 1]]} \approx [[num(o.L*(1/sqrt(2))^(o.k-1),2)]]$ cm
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $q = \frac{1}{2}$ annehmen (Seite halbiert statt durch $\sqrt{2}$ geteilt).
+      - Exponent $n$ statt $n - 1$ verwenden.

@@ -1,0 +1,24 @@
+id: srdp-bhs-a-puzzle-teilezahlen-geometrische-folge
+subtasks:
+  a:
+    hints:
+      - |-
+        $b_5 = [[o.B]] \cdot q^4 = [[o.x]]$.
+      - |-
+        $q^4 = \frac{[[o.x]]}{[[o.B]]}$, dann die 4. Wurzel ziehen.
+      - |-
+        Doppelt so viele Teile: jedes Glied mal $2$ ⇒ nur der Anfangswert verdoppelt sich.
+    solution: |-
+      **1. Gleichung:** $q^4 = \frac{[[o.x]]}{[[o.B]]} \approx [[num(o.x/o.B,5)]]$
+
+      **2. Parameter:** $q = \sqrt[4]{[[num(o.x/o.B,5)]]} \approx [[num((o.x/o.B)^0.25,3)]]$
+
+      **3. Folge $(c_n)$:** $c_n = 2 \cdot b_n = (2 \cdot [[o.B]]) \cdot q^{n-1}$: gleiches $q$, doppelter Anfangswert.
+
+      **Mit GeoGebra:** `Löse([[o.B]] q^4 = [[o.x]], q)` (positive Lösung)
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $q^5$ statt $q^4$ verwenden ($b_5$ hat den Exponenten $5 - 1 = 4$).
+      - Den Faktor $2$ in die Basis schreiben: $(2q)^{n-1}$.
