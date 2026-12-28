@@ -1,0 +1,22 @@
+id: srdp-bhs-b-spielefest-stationen-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        Wer bei beiden Stationen war, ist in $[[o.bw]]$ und in $[[o.ks]]$ enthalten – sonst würde doppelt gezählt.
+      - |-
+        $|BW \cup KS| = [[o.bw]] + [[o.ks]] - [[o.both]]$; der Rest der $[[o.N]]$ Kinder war bei keiner Station.
+      - |-
+        $KS \setminus BW$: Kinder in $KS$, die **nicht** in $BW$ sind.
+    solution: |-
+      **1. Vereinigung:** $|BW \cup KS| = [[o.bw]] + [[o.ks]] - [[o.both]] = [[o.bw+o.ks-o.both]]$
+
+      **2. Keine Station:** $[[o.N]] - [[o.bw+o.ks-o.both]] = [[o.N-o.bw-o.ks+o.both]]$
+
+      **3. Menge $M_1$:** nur Kirschkernspucken: $[[o.ks]] - [[o.both]] = [[o.ks-o.both]]$ Kinder
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $[[o.bw]] + [[o.ks]]$ ohne Abzug des Durchschnitts rechnen.
+      - $KS \setminus BW$ als „alle in $KS$“ lesen.

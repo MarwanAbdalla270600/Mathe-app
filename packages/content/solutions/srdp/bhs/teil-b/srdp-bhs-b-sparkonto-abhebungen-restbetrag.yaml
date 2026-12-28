@@ -1,0 +1,24 @@
+id: srdp-bhs-b-sparkonto-abhebungen-restbetrag
+subtasks:
+  a:
+    hints:
+      - |-
+        Jahreszinssatz, aber monatliche Abhebungen: äquivalenter Monatszinssatz $i_{12} = \sqrt[12]{1 + i} - 1$.
+      - |-
+        Barwertgleichung [[o.K]] $=$ [[o.Rm]] $\cdot \frac{1 - (1 + i_{12})^{-n}}{i_{12}}$ nach $n$ lösen und **abrunden** – nur volle Abhebungen sind möglich.
+      - |-
+        Restbetrag nach $n$ Monaten: Endwert des Kapitals minus Endwert der $n$ Abhebungen.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = \sqrt[12]{[[num(1+val(o.i)/100,3)]]} - 1 \approx [[num(100*((1+val(o.i)/100)^(1/12)-1),5)]]\,\%$
+
+      **2. Laufzeit:** $n = -\frac{\ln\left(1 - \frac{[[num(val(o.K),0)]] \cdot i_{12}}{[[num(val(o.Rm),0)]]}\right)}{\ln(1 + i_{12})} \approx [[num((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rm))/ln(1+((1+val(o.i)/100)^(1/12)-1))),2)]]$ ⇒ $[[floor((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rm))/ln(1+((1+val(o.i)/100)^(1/12)-1))))]]$ volle Abhebungen
+
+      **3. Restbetrag:** $[[num(val(o.K),0)]] \cdot (1 + i_{12})^{[[floor((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rm))/ln(1+((1+val(o.i)/100)^(1/12)-1))))]]} - [[num(val(o.Rm),0)]] \cdot \frac{(1 + i_{12})^{[[floor((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rm))/ln(1+((1+val(o.i)/100)^(1/12)-1))))]]} - 1}{i_{12}} \approx [[num((val(o.K)*(1+((1+val(o.i)/100)^(1/12)-1))^floor((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rm))/ln(1+((1+val(o.i)/100)^(1/12)-1))))-val(o.Rm)*((1+((1+val(o.i)/100)^(1/12)-1))^floor((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rm))/ln(1+((1+val(o.i)/100)^(1/12)-1))))-1)/((1+val(o.i)/100)^(1/12)-1)),2)]]$ €
+
+      *GeoGebra:* `i = [[dot(1+val(o.i)/100,3)]]^(1/12) - 1`, `Löse([[num(val(o.K),0)]] = [[num(val(o.Rm),0)]] (1 - (1 + i)^(-n))/i, n)`; danach mit dem abgerundeten $n$ den Restbetrag berechnen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Aufrunden – die letzte, volle Abhebung wäre dann nicht mehr gedeckt.
+      - Den Restbetrag als Differenz ohne Verzinsung berechnen.

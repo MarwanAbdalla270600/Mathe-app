@@ -1,0 +1,22 @@
+id: srdp-bhs-b-sportgeschaeft-kunden-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        Die drei angegebenen Zahlen sind disjunkte Bereiche im Venn-Diagramm (nur Ski, beide, nur Fitness).
+      - |-
+        Weder noch: $[[o.T]] - [[o.a]] - [[o.b]] - [[o.c]]$.
+      - |-
+        Prozentsatz $=$ Anzahl $:$ Gesamtzahl $\cdot 100\,\%$.
+    solution: |-
+      **1. Weder noch:** $[[o.T]] - [[o.a]] - [[o.b]] - [[o.c]] = [[dot(val(o.T)-val(o.a)-o.b-val(o.c),0)]]$
+
+      **2. Nur Skiausrüstung:** $\frac{[[o.a]]}{[[o.T]]} \approx [[num(100*val(o.a)/val(o.T),2)]]\,\%$
+
+      **3. Beide Abteilungen:** $\frac{[[o.b]]}{[[o.T]]} \approx [[num(100*o.b/val(o.T),2)]]\,\%$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - „Nur Ski“ und „beide“ addieren, wenn nur „nur Ski“ gefragt ist.
+      - Durch die Anzahl der Ski-Kunden statt durch alle $[[o.T]]$ Kunden dividieren.

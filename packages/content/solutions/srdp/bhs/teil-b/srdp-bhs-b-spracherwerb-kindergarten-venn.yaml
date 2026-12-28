@@ -1,0 +1,24 @@
+id: srdp-bhs-b-spracherwerb-kindergarten-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        Venn-Diagramm mit drei Kreisen D, E, T: Bekannt sind „nur D“, „nur D und E“, „alle drei“, „nur E“ und die drei Kreissummen.
+      - |-
+        Kreis D: $[[o.Dt]] - [[o.do]] - [[o.de]] - [[o.a]]$ ergibt „nur D und T“. Analog Kreis E für „nur E und T“.
+      - |-
+        Kreis T liefert „nur T“; „keine Sprache“ $=$ $[[o.N]]$ minus alle sieben Bereiche.
+    solution: |-
+      **1. Nur Deutsch und Türkisch:** $[[o.Dt]] - [[o.do]] - [[o.de]] - [[o.a]] = [[(o.Dt-o.do-o.de-o.a)]]$
+
+      **2. Nur Englisch und Türkisch:** $[[o.Et]] - [[o.eo]] - [[o.de]] - [[o.a]] = [[(o.Et-o.eo-o.de-o.a)]]$
+
+      **3. Nur Türkisch:** $[[o.Tt]] - [[(o.Dt-o.do-o.de-o.a)]] - [[(o.Et-o.eo-o.de-o.a)]] - [[o.a]] = [[(o.Tt-(o.Dt-o.do-o.de-o.a)-(o.Et-o.eo-o.de-o.a)-o.a)]]$
+
+      **4. Keine Sprache:** $[[o.N]] - ([[o.do]] + [[o.de]] + [[o.a]] + [[o.eo]] + [[(o.Dt-o.do-o.de-o.a)]] + [[(o.Et-o.eo-o.de-o.a)]] + [[(o.Tt-(o.Dt-o.do-o.de-o.a)-(o.Et-o.eo-o.de-o.a)-o.a)]]) = [[o.N-o.do-o.de-o.a-o.eo-(o.Dt-o.do-o.de-o.a)-(o.Et-o.eo-o.de-o.a)-(o.Tt-(o.Dt-o.do-o.de-o.a)-(o.Et-o.eo-o.de-o.a)-o.a)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Bereich „alle drei“ beim Abziehen vergessen.
+      - $[[o.N]] - [[o.Dt]] - [[o.Et]] - [[o.Tt]]$ rechnen (Überschneidungen mehrfach abgezogen).

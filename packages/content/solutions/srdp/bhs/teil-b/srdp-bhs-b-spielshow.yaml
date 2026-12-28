@@ -1,0 +1,58 @@
+id: srdp-bhs-b-spielshow
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Wahrscheinlichkeit ist proportional zum Winkel: $P = \frac{\text{Winkel}}{360^\circ}$.
+      - |-
+        Den Winkel von E erhält man aus der Winkelsumme $360^\circ$.
+      - |-
+        $360^\circ - [[wa]]^\circ - [[wb]]^\circ - [[wc]]^\circ - [[wd]]^\circ$, dann durch $360^\circ$ dividieren.
+    solution: |-
+      **1. Winkel von E:** $360^\circ - [[wa]]^\circ - [[wb]]^\circ - [[wc]]^\circ - [[wd]]^\circ = [[we]]^\circ$
+
+      **2. Wahrscheinlichkeit:** $P(E) = \frac{[[we]]}{360} = [[frac(we, 360)]]$
+
+      **Ergebnis:** $[[frac(we, 360)]]$
+
+      **Typische Fehler:**
+      - Alle fünf Sektoren als gleich wahrscheinlich ansehen ($\frac{1}{5}$).
+      - Durch $100$ statt durch $360$ dividieren.
+  a2:
+    hints:
+      - |-
+        $E(X) = \sum x_i \cdot P(X = x_i)$ mit $P = \frac{\text{Winkel}}{360}$.
+      - |-
+        Bei E werden Punkte verloren: $x_E = -[[pe]]$.
+      - |-
+        Alle Produkte „Punkte mal Winkel“ addieren und durch $360$ dividieren.
+    solution: |-
+      **1. Werte und Wahrscheinlichkeiten:** $[[pa]]$ mit $\frac{[[wa]]}{360}$, $[[pb]]$ mit $\frac{[[wb]]}{360}$, $[[pc]]$ mit $\frac{[[wc]]}{360}$, $[[pd]]$ mit $\frac{[[wd]]}{360}$, $-[[pe]]$ mit $\frac{[[we]]}{360}$
+
+      **2. Erwartungswert:** $E(X) = \frac{[[pa]] \cdot [[wa]] + [[pb]] \cdot [[wb]] + [[pc]] \cdot [[wc]] + [[pd]] \cdot [[wd]] - [[pe]] \cdot [[we]]}{360} = \frac{[[pa*wa+pb*wb+pc*wc+pd*wd-pe*we]]}{360} \approx [[fix(ew, 2)]]$
+
+      **Ergebnis:** $E(X) \approx [[fix(ew, 2)]]$
+
+      **Typische Fehler:**
+      - Die verlorenen Punkte positiv zählen.
+      - Den Mittelwert der fünf Punktezahlen ohne Gewichtung bilden.
+  a3:
+    hints:
+      - |-
+        Der Erwartungswert beschreibt kein einzelnes Ergebnis, sondern einen Durchschnitt.
+      - |-
+        Er gilt „auf lange Sicht“, also bei sehr vielen Wiederholungen.
+      - |-
+        Das Vorzeichen von $E(X) \approx [[fix(ew, 2)]]$ entscheidet über Gewinn oder Verlust im Mittel.
+    solution: |-
+      **1. Bedeutung:** $E(X)$ ist der langfristige Mittelwert der Punkte pro Drehung.
+
+      **2. Vorzeichen:** $E(X) \approx [[fix(ew, 2)]]$ [[ew > 0 ? '$> 0$ ⇒ im Mittel Gewinn' : '$< 0$ ⇒ im Mittel Verlust']].
+
+      **3. Ausschluss:** Eine einzelne Drehung liefert immer eine der Punktezahlen $[[pa]]$, $[[pb]]$, $[[pc]]$, $[[pd]]$ oder $-[[pe]]$ – nie „genau“ $E(X)$.
+
+      **Ergebnis:** Bei sehr vielen Drehungen [[ew > 0 ? 'gewinnt' : 'verliert']] man im Mittel etwa $[[fix(abs(ew), 2)]]$ Punkte pro Drehung.
+
+      **Typische Fehler:**
+      - Den Erwartungswert als sicheres Ergebnis jeder Drehung deuten.
+      - Ihn mit dem häufigsten Wert (Modus) oder dem Median verwechseln.

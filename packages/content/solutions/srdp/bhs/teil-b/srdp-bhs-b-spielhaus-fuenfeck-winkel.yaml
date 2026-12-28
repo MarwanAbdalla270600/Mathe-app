@@ -1,0 +1,22 @@
+id: srdp-bhs-b-spielhaus-fuenfeck-winkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Dreieck aus $c$, $d$ und $z$: zwei Seiten und der eingeschlossene Winkel $\delta$ sind bekannt.
+      - |-
+        Kosinussatz für $z$; danach $\varphi_1$ (zwischen $d$ und $z$) – er liegt der Seite $c$ gegenüber.
+      - |-
+        $\cos(\varphi_1) = \frac{d^2 + z^2 - c^2}{2 \cdot d \cdot z}$
+    solution: |-
+      **1. Seite $z$:** $z = \sqrt{[[o.c]]^2 + [[o.d]]^2 - 2 \cdot [[o.c]] \cdot [[o.d]] \cdot \cos([[o.de]]^\circ)} \approx [[num(sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de)),2)]]$ cm
+
+      **2. Winkel:** $\cos(\varphi_1) = \frac{[[o.d]]^2 + [[num(sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de)),2)]]^2 - [[o.c]]^2}{2 \cdot [[o.d]] \cdot [[num(sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de)),2)]]} \approx [[num((o.d^2+sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de))^2-o.c^2)/(2*o.d*sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de))),4)]]$ ⇒ $\varphi_1 \approx [[num(acosd((o.d^2+sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de))^2-o.c^2)/(2*o.d*sqrt(o.c^2+o.d^2-2*o.c*o.d*cosd(o.de)))),2)]]^\circ$
+
+      *GeoGebra:* Dreieck konstruieren (`Strecke` mit fester Länge, `Winkel mit fester Größe`) und $\varphi_1$ mit `Winkel` messen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Winkel gegenüber von $d$ statt von $c$ berechnen.
+      - Den Supplementärwinkel $180^\circ - \varphi_1$ angeben.
