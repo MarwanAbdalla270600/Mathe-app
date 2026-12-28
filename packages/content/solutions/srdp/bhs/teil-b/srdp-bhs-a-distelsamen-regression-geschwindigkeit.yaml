@@ -1,0 +1,24 @@
+id: srdp-bhs-a-distelsamen-regression-geschwindigkeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Zeit | Weg) eingeben und lineare Regression durchführen.
+      - |-
+        $s(t) = k \cdot t + d$.
+      - |-
+        Die Steigung $k$ hat die Einheit cm/s – ihre Bedeutung im Kontext?
+    solution: |-
+      **1. Regression:** $s(t) \approx [[num((0 - 0.158271719038817*val(o.y0) - 0.07162661737523106*val(o.y1) + 0.015018484288354898*val(o.y2) + 0.06122920517560074*val(o.y3) + 0.15365064695009242*val(o.y4)),2)]] \cdot t [[val((0.823590573012939*val(o.y0) + 0.4822088724584104*val(o.y1) + 0.1408271719038817*val(o.y2) - 0.041243068391866915*val(o.y3) - 0.40538354898336415*val(o.y4))) < 0 ? '-' : '+']] [[num(abs((0.823590573012939*val(o.y0) + 0.4822088724584104*val(o.y1) + 0.1408271719038817*val(o.y2) - 0.041243068391866915*val(o.y3) - 0.40538354898336415*val(o.y4))),4)]]$
+
+      **2. Einheit der Steigung:** $\frac{\text{cm}}{\text{s}}$ ⇒ Geschwindigkeit
+
+      **3. Deutung:** In dieser Phase legt der Samen pro Sekunde ca. $[[num((0 - 0.158271719038817*val(o.y0) - 0.07162661737523106*val(o.y1) + 0.015018484288354898*val(o.y2) + 0.06122920517560074*val(o.y3) + 0.15365064695009242*val(o.y4)),1)]]$ cm zurück (konstante Fallgeschwindigkeit).
+
+      **Mit GeoGebra:** `s = TrendPoly({(1.2, [[o.y0]]), (2.7, [[o.y1]]), (4.2, [[o.y2]]), (5, [[o.y3]]), (6.6, [[o.y4]])}, 1)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Die Einheit verdrehen („s pro cm“).

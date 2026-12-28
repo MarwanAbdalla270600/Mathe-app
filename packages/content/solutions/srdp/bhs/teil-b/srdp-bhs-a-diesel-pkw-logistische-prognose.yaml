@@ -1,0 +1,26 @@
+id: srdp-bhs-a-diesel-pkw-logistische-prognose
+subtasks:
+  a:
+    hints:
+      - |-
+        Zeit seit Ende 1970: $t = [[o.yr]] - 1970 = [[o.yr - 1970]]$.
+      - |-
+        In $D(t)$ einsetzen: zuerst $e^{-[[o.k]] \cdot [[o.yr - 1970]]}$.
+      - |-
+        Dann Nenner und Bruch berechnen.
+    solution: |-
+      **1. Zeitpunkt:** $t = [[o.yr - 1970]]$
+
+      **2. Exponentialterm:** $e^{-[[o.k]] \cdot [[o.yr - 1970]]} \approx [[num(exp(-val(o.k)*(o.yr-1970)),5)]]$
+
+      **3. Nenner:** $1 + [[o.c]] \cdot [[num(exp(-val(o.k)*(o.yr-1970)),5)]] \approx [[num(1+o.c*exp(-val(o.k)*(o.yr-1970)),4)]]$
+
+      **4. Bestand:** $D([[o.yr - 1970]]) \approx \frac{[[o.Gm]]}{[[num(1+o.c*exp(-val(o.k)*(o.yr-1970)),4)]]} \approx [[num(val(o.Gm)/(1+o.c*exp(-val(o.k)*(o.yr-1970))),3)]]$ Millionen Stück
+
+      **Mit GeoGebra:** `D(t) = [[dot(val(o.Gm))]]/(1 + [[o.c]] exp(-[[dot(val(o.k))]] t))`, dann `D([[o.yr - 1970]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Jahreszahl $[[o.yr]]$ direkt einsetzen.
+      - $t = [[o.yr - 1971]]$ verwenden (Ende 1970 ist $t = 0$).
