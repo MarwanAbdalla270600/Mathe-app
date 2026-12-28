@@ -1,0 +1,64 @@
+id: am-bhs-b-druckmaschine-rueckfluesse-kapitalwert-mirr
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jährlicher Rückfluss = Einnahmen − Ausgaben (Herstellung und Wartung).
+      - |-
+        Einnahmen: [[o.st]] · [[o.pr]] €; Ausgaben: [[o.st]] · [[o.hk]] € + [[o.Wt]].
+      - |-
+        Bei 0 % ist der Kapitalwert die Summe der 4 Rückflüsse minus Anschaffungskosten.
+    solution: |-
+      **1. Rückfluss pro Jahr:** $R = [[o.st]] \cdot ([[o.pr]] - [[o.hk]])$ € − Wartung = $[[o.st]] \cdot [[o.pr - o.hk]]$ € − [[o.Wt]]
+
+      **2. Summe über 4 Jahre:** $4 \cdot R$ mit den Anschaffungskosten [[o.IAt]] vergleichen.
+
+      **3. Deutung:** Ist die Summe ohne Verzinsung schon kleiner als die Investition, so ist $C_0 < 0$ für jeden Zinssatz $\geq 0$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Wartungskosten vergessen.
+      - Den Verkaufspreis statt des Deckungsbeitrags pro Buch verwenden.
+  b1:
+    hints:
+      - |-
+        Im Nenner steht der Aufzinsungsfaktor $q = 1 + i$.
+      - |-
+        $q = [[o.q]] \Rightarrow i = [[o.iB]] \%$.
+      - |-
+        Berechnen Sie die Summe; $C_0 > 0$ heißt: vorteilhaft.
+    solution: |-
+      **1. Zinssatz:** $q = [[o.q]] \Rightarrow i = [[o.iB]] \%$
+
+      **2. Kapitalwert:** $C_0 = -[[o.IB]] + [[o.R]] \cdot \left(\frac{1}{[[o.q]]} + \frac{1}{[[o.q]]^2} + \frac{1}{[[o.q]]^3}\right) + \frac{[[o.R4]]}{[[o.q]]^4} \approx$ [[o.C0t]]
+
+      **3. Beurteilung:** $C_0 > 0$ – die Investition ist [[o.vb]].
+
+      **Mit GeoGebra:** `-900000 + Summe(260000/1.075^k, k, 1, 3) + 350000/1.075^4`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $i = 1{,}075 \%$ angeben.
+      - Den letzten Rückfluss mit dem Exponenten 3 abzinsen.
+  d1:
+    hints:
+      - |-
+        Beim modifizierten internen Zinssatz werden alle Rückflüsse mit dem Wiederveranlagungszinssatz auf das Ende von Jahr 4 aufgezinst.
+      - |-
+        $E = R \cdot q^3 + R \cdot q^2 + R \cdot q + R_4$ mit $q = 1 + [[num(val(o.iw))]] \%$.
+      - |-
+        $i_{mod} = \sqrt[4]{\frac{E}{I}} - 1$.
+    solution: |-
+      **1. Endwert der Rückflüsse** ($q = [[num(1 + val(o.iw) / 100, 3)]]$): $E = R \cdot (q^3 + q^2 + q) + R_4$ mit $R =$ [[o.RDt]], $R_4 =$ [[o.RD4t]]
+
+      **2. Modifizierter interner Zinssatz:** $i_{mod} = \sqrt[4]{\frac{E}{I}} - 1$ mit $I =$ [[o.IDt]] $\Rightarrow i_{mod} \approx [[o.im]] \%$
+
+      **3. Beurteilung:** $i_{mod}$ liegt über dem Wiederveranlagungszinssatz – [[o.vd]].
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die vierte Wurzel vergessen (Gesamtrendite statt Jahreszinssatz).
+      - Auch $R_4$ aufzinsen, obwohl er am Ende von Jahr 4 anfällt.

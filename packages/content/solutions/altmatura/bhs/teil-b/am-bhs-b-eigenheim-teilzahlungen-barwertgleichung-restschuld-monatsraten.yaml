@@ -1,0 +1,42 @@
+id: am-bhs-b-eigenheim-teilzahlungen-barwertgleichung-restschuld-monatsraten
+subtasks:
+  b1:
+    hints:
+      - |-
+        Vergleichen Sie alle Zahlungen zum Zeitpunkt $t = 0$ (Barwert = Kaufpreis).
+      - |-
+        Eine Zahlung nach $t$ Jahren wird durch $q^t$ dividiert, $q = 1 + i$.
+      - |-
+        Anzahlung: nicht abzinsen; Zahlung nach 1 Jahr: $q^1$; Rest $X$: $q^{[[o.t3]]}$.
+    solution: |-
+      **1. Aufzinsungsfaktor:** $q = 1 + [[num(val(o.i))]] \% = [[num(1 + val(o.i) / 100, 3)]]$
+
+      **2. Barwertgleichung:** $[[val(o.P)]] = [[val(o.Z0)]] + \frac{[[val(o.Z1)]]}{[[num(1 + val(o.i) / 100, 3)]]} + \frac{X}{[[num(1 + val(o.i) / 100, 3)]]^{[[o.t3]]}}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Rest mit dem falschen Exponenten (z. B. $[[o.t3 - 1]]$) abzinsen.
+      - Den Kaufpreis aufzinsen und die Zahlungen nicht – das ist nur zulässig, wenn alle Zahlungen auf denselben Zeitpunkt bezogen werden.
+  b4:
+    hints:
+      - |-
+        Äquivalenter Monatszinssatz: $q_{12} = \sqrt[12]{1 + i}$.
+      - |-
+        Monatsrate aus dem Barwert: $[[val(o.P)]] = R \cdot \frac{1 - q_{12}^{-[[12 * o.n]]}}{q_{12} - 1}$.
+      - |-
+        Restschuld nach [[o.m]] Jahren = Barwert der verbleibenden $[[12 * (o.n - o.m)]]$ Raten.
+    solution: |-
+      **1. Monatszinsfaktor:** $q_{12} = \sqrt[12]{[[num(1 + val(o.i) / 100, 3)]]} \approx [[num((1 + val(o.i) / 100) ^ (1 / 12), 6)]]$
+
+      **2. Monatsrate:** $R = \frac{[[val(o.P)]] \cdot (q_{12} - 1)}{1 - q_{12}^{-[[12 * o.n]]}} \approx [[num(val(o.P) * ((1 + val(o.i) / 100) ^ (1 / 12) - 1) / (1 - (1 + val(o.i) / 100) ^ (-o.n)), 2)]]$ €
+
+      **3. Restschuld:** $S = R \cdot \frac{1 - q_{12}^{-[[12 * (o.n - o.m)]]}}{q_{12} - 1} \approx [[num(val(o.P) * (1 - (1 + val(o.i) / 100) ^ (-(o.n - o.m))) / (1 - (1 + val(o.i) / 100) ^ (-o.n)), 2)]]$ €
+
+      **Mit GeoGebra:** `q = (1 + [[dot(val(o.i) / 100)]])^(1/12)`, `R = [[val(o.P)]] (q - 1) / (1 - q^(-[[12 * o.n]]))`, `R (1 - q^(-[[12 * (o.n - o.m)]])) / (q - 1)`
+
+      **Ergebnis:** [[o.b4A]]
+
+      **Typische Fehler:**
+      - Den Monatszinssatz als $\frac{i}{12}$ berechnen (nicht äquivalent).
+      - Die bereits bezahlten statt der noch offenen Raten abzinsen.

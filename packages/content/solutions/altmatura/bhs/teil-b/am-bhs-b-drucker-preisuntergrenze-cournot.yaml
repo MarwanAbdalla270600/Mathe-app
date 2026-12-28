@@ -1,0 +1,89 @@
+id: am-bhs-b-drucker-preisuntergrenze-cournot
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die langfristige Preisuntergrenze ist das Minimum der Stückkostenfunktion $\overline{K}(x) = \frac{K(x)}{x}$.
+      - |-
+        $\overline{K}(x) = [[o.a3]] x^2 - [[o.a2]] x + [[o.a1]] + \frac{[[o.a0]]}{x}$; setzen Sie $\overline{K}'(x) = 0$.
+      - |-
+        Die Lösung $x$ ist das Betriebsoptimum; setzen Sie es in $\overline{K}$ ein.
+    solution: |-
+      **1. Stückkosten:** $\overline{K}(x) = [[o.a3]] x^2 - [[o.a2]] x + [[o.a1]] + \frac{[[o.a0]]}{x}$
+
+      **2. Ableitung null setzen:** $\overline{K}'(x) = [[2 * o.a3]] x - [[o.a2]] - \frac{[[o.a0]]}{x^2} = 0 \Rightarrow x \approx [[o.xo]]$ ME (Betriebsoptimum)
+
+      **3. Einsetzen:** $\overline{K}([[o.xo]]) \approx [[o.lp]]$ GE/ME
+
+      **Mit GeoGebra:** `K(x) = [[o.a3]] x^3 - [[o.a2]] x^2 + [[o.a1]] x + [[o.a0]]`, dann `Extremum(K(x)/x, 1, 50)` – der $y$-Wert des Tiefpunkts ist die langfristige Preisuntergrenze.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Minimum der variablen Stückkosten berechnen (das wäre die kurzfristige Preisuntergrenze).
+      - Die Menge $x$ statt des Stückkostenwerts angeben.
+  b1:
+    hints:
+      - |-
+        Die Kostenkehre ist die Wendestelle von $K$: $K''(x_0) = 0$. Die Grenzkosten sind $K'(x_0)$.
+      - |-
+        $K'(x) = 3 a x^2 + 2 b x + c$, $K''(x) = 6 a x + 2 b$.
+      - |-
+        Setzen Sie $x_0 = [[o.x0]]$ ein.
+    solution: |-
+      **1. Ableitungen:** $K'(x) = 3 a x^2 + 2 b x + c$, $K''(x) = 6 a x + 2 b$
+
+      **2. Kostenkehre:** $K''([[o.x0]]) = 0 \Rightarrow [[o.e1]] a + 2 b = 0$
+
+      **3. Grenzkosten:** $K'([[o.x0]]) = [[o.g]] \Rightarrow [[o.e2]] a + [[o.e3]] b + c = [[o.g]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Bedingungen vertauschen ($K'$ für die Kehre, $K''$ für die Grenzkosten).
+      - $K([[o.x0]])$ statt $K'([[o.x0]])$ verwenden.
+  c1:
+    hints:
+      - |-
+        Lösungen von $G(x) = 0$ sind die Gewinngrenzen (Gewinnschwelle und -grenze).
+      - |-
+        Lösungen von $G'(x) = 0$ liefern die gewinnmaximale Menge; $G''(x) = 0$ die Stelle des stärksten Gewinnzuwachses (Wendestelle).
+      - |-
+        Achten Sie darauf, ob in Lücke (1) eine Menge oder ein Wert (Preis, Gewinn) gefragt ist: Eine Gleichung in $x$ liefert immer eine Menge.
+    solution: |-
+      **1. Zuordnung:**
+      - $G(x) = 0$: untere bzw. obere Gewinngrenze
+      - $G'(x) = 0$: Absatzmenge mit maximalem Gewinn
+      - $G''(x) = 0$: Absatzmenge, bei der der Gewinn am stärksten zunimmt
+
+      **2. Ausschluss:** Der maximale Gewinn und der Cournot’sche Preis sind keine Lösungen einer Gleichung in $x$, sondern Funktionswerte.
+
+      **Ergebnis:** (1) [[o.c1g1a]], (2) [[o.c1g2a]]
+
+      **Typische Fehler:**
+      - Den maximalen Gewinn mit der gewinnmaximalen Menge verwechseln.
+      - $G'' = 0$ für das Maximum halten.
+  d1:
+    hints:
+      - |-
+        Erlös = Gewinn + Kosten: $E(x) = G(x) + K(x)$, und $E(x) = x \cdot p_N(x)$.
+      - |-
+        Addieren Sie die Terme: Die kubischen Glieder heben sich auf; dividieren Sie dann durch $x$.
+      - |-
+        Cournot’scher Punkt: $G'(x) = 0$ lösen, dann $p_C = p_N(x_C)$.
+    solution: |-
+      **1. Erlösfunktion:** $E(x) = G(x) + K(x) = -[[o.m]] x^2 + [[o.P]] x$
+
+      **2. Preisfunktion:** $p_N(x) = \frac{E(x)}{x} = -[[o.m]] x + [[o.P]]$
+
+      **3. Cournot:** $G'(x) = -3 \cdot [[o.k3]] x^2 + 2 \cdot [[o.gk2]] x [[o.gk1]] = 0 \Rightarrow x_C \approx [[o.xc]]$ ME (positive Lösung mit $G'' < 0$)
+
+      **4. Preis:** $p_C = p_N(x_C) \approx [[o.pc]]$ GE/ME
+
+      **Mit GeoGebra:** `G(x) = -[[dot(val(o.k3))]] x^3 + [[dot(val(o.gk2))]] x^2 [[o.gk1]] x - [[dot(val(o.k0))]]`, dann `Extremum(G, 0, 1000)` und den Preis mit `-[[dot(val(o.m))]] x(A) + [[o.P]]` berechnen.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Den Cournot’schen Preis an der Stelle des Erlösmaximums ablesen.
+      - $K - G$ statt $G + K$ bilden.

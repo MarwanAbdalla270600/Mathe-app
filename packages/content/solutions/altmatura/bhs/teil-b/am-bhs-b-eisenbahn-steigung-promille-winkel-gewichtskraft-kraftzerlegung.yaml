@@ -1,0 +1,40 @@
+id: am-bhs-b-eisenbahn-steigung-promille-winkel-gewichtskraft-kraftzerlegung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Steigung von [[o.pm]] ‰ bedeutet [[o.pm]] m Höhengewinn auf 1000 m waagrechte Strecke.
+      - |-
+        $\tan(\alpha) = \frac{[[o.pm]]}{1000}$.
+      - |-
+        Die Gewichtskraft zeigt senkrecht nach unten, also in negative $y$-Richtung.
+    solution: |-
+      **1. Winkel:** $\alpha = \arctan\left(\frac{[[o.pm]]}{1000}\right) \approx [[num(atand(o.pm / 1000), 3)]]°$
+
+      **2. Vektor:** $\vec F_G = \begin{pmatrix} 0 \\ -[[o.F]] \end{pmatrix}$ (in kN)
+
+      **Mit GeoGebra:** `atand([[o.pm]]/1000)` liefert den Winkel direkt in Grad.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Promille wie Prozent behandeln ($\frac{[[o.pm]]}{100}$).
+      - Die $y$-Komponente positiv ansetzen.
+  a3:
+    hints:
+      - |-
+        $\vec a$ (parallel) und $\vec b$ (normal) stehen aufeinander normal und addieren sich zu $\vec F_G$.
+      - |-
+        Für die Beträge gilt deshalb der Satz des Pythagoras, nicht die Addition.
+      - |-
+        Gesucht ist die Aussage, die **nicht** zutrifft.
+    solution: |-
+      **1. Gültige Beziehungen:** $\vec a + \vec b = \vec F_G$, $\vec a \cdot \vec b = 0$, $|\vec F_G|^2 = |\vec a|^2 + |\vec b|^2$, $|\vec a| = |\vec b| \cdot \tan(\alpha)$
+
+      **2. Falsch:** Beträge addieren sich nur bei gleich gerichteten Vektoren; hier gilt $|\vec a| + |\vec b| > |\vec F_G|$ (Dreiecksungleichung).
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.a3A]]
+
+      **Typische Fehler:**
+      - Vektoraddition und Addition der Beträge gleichsetzen.
+      - $\tan$ und $\cot$ beim Verhältnis $|\vec a| : |\vec b|$ verwechseln.

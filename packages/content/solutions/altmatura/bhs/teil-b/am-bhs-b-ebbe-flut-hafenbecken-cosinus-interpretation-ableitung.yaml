@@ -1,0 +1,60 @@
+id: am-bhs-b-ebbe-flut-hafenbecken-cosinus-interpretation-ableitung
+subtasks:
+  b1:
+    hints:
+      - |-
+        Der Kosinus schwankt zwischen −1 und 1.
+      - |-
+        $H(t)$ liegt daher zwischen $[[o.m]] - [[num(val(o.a))]]$ und $[[o.m]] + [[num(val(o.a))]]$.
+      - |-
+        Die additive Konstante ist der Mittelwert der Schwingung.
+    solution: |-
+      **1. Wertebereich:** $[[o.m]] - [[num(val(o.a))]] \leq H(t) \leq [[o.m]] + [[num(val(o.a))]]$
+
+      **2. Deutung:** $[[o.m]]$ m ist die mittlere Wassertiefe; $[[num(val(o.a))]]$ m ist die Amplitude.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Konstante für die maximale oder minimale Tiefe halten.
+      - Den Wert als $H(0)$ deuten (das ist $[[o.m]] + [[num(val(o.a))]]$).
+  b2:
+    hints:
+      - |-
+        $t$ ist die Zeit in Stunden nach Mitternacht: Minuten durch 60 dividieren.
+      - |-
+        [[o.uhr]] Uhr entspricht $t = $ Stunden $+ \frac{\text{Minuten}}{60}$.
+      - |-
+        Setzen Sie $t$ ein und rechnen Sie im Bogenmaß.
+    solution: |-
+      **1. Zeit umrechnen:** [[o.uhr]] Uhr → $t$ in Dezimalstunden (z. B. 6:30 → $6{,}5$ h)
+
+      **2. Einsetzen:** $H(t) = [[o.m]] + [[num(val(o.a))]] \cdot \cos([[num(val(o.w))]] \cdot t)$ (Bogenmaß!)
+
+      **Mit GeoGebra:** `H(t) = [[dot(val(o.m))]] + [[dot(val(o.a))]] cos([[dot(val(o.w))]] t)` und dann z. B. `H(6.5)` – GeoGebra rechnet trigonometrische Funktionen im Bogenmaß.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - 6:30 als $6{,}3$ h einsetzen.
+      - Den Taschenrechner im Gradmaß rechnen lassen.
+  b3:
+    hints:
+      - |-
+        $H'(t)$ ist die momentane Änderungsrate der Wassertiefe.
+      - |-
+        $H'(t) = 0$ ist die notwendige Bedingung für Extremstellen.
+      - |-
+        Maxima und Minima der Wassertiefe sind Hoch- und Niedrigwasser.
+    solution: |-
+      **1. Ableitung:** $H'(t) = -[[num(val(o.a))]] \cdot [[num(val(o.w))]] \cdot \sin([[num(val(o.w))]] \cdot t)$
+
+      **2. Bedingung:** $H'(t) = 0$ liefert die Extremstellen von $H$ – die Wassertiefe ändert sich momentan nicht.
+
+      **3. Deutung:** Zeitpunkte von Hoch- und Niedrigwasser.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $H'(t) = 0$ mit $H(t) = 0$ verwechseln.
+      - Die Wendestellen (stärkste Änderung) angeben.
