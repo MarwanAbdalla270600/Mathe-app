@@ -1,0 +1,44 @@
+id: am-bhs-b-wagenheber-sinussatz-kraftvektoren
+subtasks:
+  a1:
+    hints:
+      - |-
+        $h$ liegt dem stumpfen Winkel $\alpha$ gegenüber: Cosinussatz $h^2 = u^2 + v^2 - 2uv\cos(\alpha)$.
+      - |-
+        Für $\alpha$: Sinussatz im Teildreieck $\frac{\sin(\alpha)}{[[o.w]]} = \frac{\sin([[o.be]]°)}{[[o.v]]}$.
+      - |-
+        $\sin(\alpha)$ hat zwei Lösungen im Bereich $0°$ bis $180°$ – gesucht ist die stumpfe.
+    solution: |-
+      **1. Cosinussatz:** $h = \sqrt{u^2 + v^2 - 2 u v \cos(\alpha)}$
+
+      **2. Sinussatz:** $\sin(\alpha) = \frac{[[o.w]] \cdot \sin([[o.be]]°)}{[[o.v]]} \approx [[num(o.w*sind(o.be)/o.v, 4)]]$
+
+      **3. Stumpfe Lösung:** $\alpha = 180° - \arcsin([[num(o.w*sind(o.be)/o.v, 4)]]) \approx 180° - [[num(asind(o.w*sind(o.be)/o.v), 2)]]° = [[num(180 - asind(o.w*sind(o.be)/o.v), 2)]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die spitze Lösung $[[num(asind(o.w*sind(o.be)/o.v), 2)]]°$ des Arkussinus übernehmen.
+      - Im Cosinussatz das Vorzeichen falsch setzen.
+  a2:
+    hints:
+      - |-
+        $\vec F_G = \vec F_w + \vec F_v$ ⇒ $\vec F_v = \vec F_G - \vec F_w$.
+      - |-
+        Komponentenweise: $\begin{pmatrix} 0 - ([[o.wx]]) \\ -[[o.g]] - ([[o.wy]]) \end{pmatrix}$.
+      - |-
+        Winkel: $\cos(\gamma) = \frac{\vec F_w \cdot \vec F_v}{|\vec F_w| \cdot |\vec F_v|}$.
+    solution: |-
+      **1. Differenz:** $\vec F_v = \begin{pmatrix} 0 \\ -[[o.g]] \end{pmatrix} - \begin{pmatrix} [[o.wx]] \\ [[o.wy]] \end{pmatrix} = \begin{pmatrix} [[num(-val(o.wx), 2)]] \\ [[num(-val(o.g) - val(o.wy), 2)]] \end{pmatrix}$
+
+      **2. Skalarprodukt:** $\vec F_w \cdot \vec F_v = [[o.wx]] \cdot [[num(-val(o.wx), 2)]] + ([[o.wy]]) \cdot ([[num(-val(o.g) - val(o.wy), 2)]]) = [[num(-val(o.wx)^2 + val(o.wy)*(-val(o.g) - val(o.wy)), 3)]]$
+
+      **3. Winkel:** $\gamma = \arccos\left(\frac{[[num(-val(o.wx)^2 + val(o.wy)*(-val(o.g) - val(o.wy)), 3)]]}{[[num(sqrt(val(o.wx)^2 + val(o.wy)^2), 4)]] \cdot [[num(sqrt(val(o.wx)^2 + (val(o.g) + val(o.wy))^2), 4)]]}\right) \approx [[num(acosd((-val(o.wx)^2 + val(o.wy)*(-val(o.g) - val(o.wy)))/(sqrt(val(o.wx)^2 + val(o.wy)^2)*sqrt(val(o.wx)^2 + (val(o.g) + val(o.wy))^2))), 2)]]°$
+
+      **Mit GeoGebra:** `Fw = Vektor(([[dot(val(o.wx))]], [[dot(val(o.wy))]]))`, `Fv = Vektor((0, -[[dot(val(o.g))]])) - Fw`, dann `Winkel(Fw, Fv)` (ggf. $360° -$ Ergebnis).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\vec F_w - \vec F_G$ statt $\vec F_G - \vec F_w$ rechnen (Gegenvektor).
+      - Den Ergänzungswinkel $180° - \gamma$ angeben.

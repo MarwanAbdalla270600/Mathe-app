@@ -1,0 +1,67 @@
+id: am-bhs-b-waschmittel-saettigung-lambda-kostenfunktion-gewinn-quadratisch
+subtasks:
+  a3:
+    hints:
+      - |-
+        Startwert: $V(0) = a - b$ – hängt nicht von $\lambda$ ab.
+      - |-
+        Grenzwert: $V(x) \to a$ – hängt nicht von $\lambda$ ab.
+      - |-
+        Größeres $\lambda$ ⇒ $e^{-\lambda x}$ fällt schneller ⇒ ?
+    solution: |-
+      **1. Startwert:** $V(0) = a - b \cdot e^0 = a - b$ (unabhängig von $\lambda$)
+
+      **2. Grenzwert:** $e^{-\lambda x} \to 0$ ⇒ $V(x) \to a$ (unabhängig von $\lambda$)
+
+      **3. Einfluss von $\lambda$:** Größeres $\lambda$ ⇒ $e^{-\lambda x}$ geht schneller gegen 0 ⇒ der Graph nähert sich schneller dem Wert $a$.
+
+      **Mit GeoGebra:** Schieberegler für $\lambda$ anlegen und `V(x) = a - b exp(-λ x)` zeichnen.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Annehmen, $\lambda$ verändere den Grenzwert.
+      - Die Richtung umdrehen (größeres $\lambda$ = langsamer).
+  b1:
+    hints:
+      - |-
+        Fixkosten: $d = K(0) = [[o.F]]$.
+      - |-
+        Drei Gleichungen: $K([[o.x1]]) = [[o.k1]]$, $K([[o.x2]]) = [[o.k2]]$, $K([[o.x3]]) = [[o.k3]]$.
+      - |-
+        Lineares Gleichungssystem für $a$, $b$, $c$ mit Technologie lösen.
+    solution: |-
+      **1. Fixkosten:** $d = [[o.F]]$
+
+      **2. Gleichungssystem:**
+      - $[[o.x1^3]] a + [[o.x1^2]] b + [[o.x1]] c + [[o.F]] = [[o.k1]]$
+      - $[[o.x2^3]] a + [[o.x2^2]] b + [[o.x2]] c + [[o.F]] = [[o.k2]]$
+      - $[[o.x3^3]] a + [[o.x3^2]] b + [[o.x3]] c + [[o.F]] = [[o.k3]]$
+
+      **3. Lösen:** mit Technologie
+
+      **Mit GeoGebra:** Im CAS `Löse({[[o.x1^3]] a + [[o.x1^2]] b + [[o.x1]] c + [[o.F]] = [[dot(val(o.k1))]], [[o.x2^3]] a + [[o.x2^2]] b + [[o.x2]] c + [[o.F]] = [[dot(val(o.k2))]], [[o.x3^3]] a + [[o.x3^2]] b + [[o.x3]] c + [[o.F]] = [[dot(val(o.k3))]]}, {a, b, c})`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $d = 0$ setzen und die Fixkosten vergessen.
+      - Ein Vorzeichen bei $b$ verlieren (ertragsgesetzlich ist $b < 0$).
+  c3:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x)$.
+      - |-
+        $E(x) = r x^2 + s x + t$ mit $r \neq 0$, $K(x) = k x + d$.
+      - |-
+        Welcher Term bleibt in der Differenz erhalten?
+    solution: |-
+      **1. Ansatz:** $G(x) = (r x^2 + s x + t) - (k x + d) = r x^2 + (s - k) x + (t - d)$
+
+      **2. Folgerung:** Der quadratische Term $r x^2$ wird durch die lineare Funktion nicht beeinflusst ⇒ $G$ ist quadratisch.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Differenz und Produkt verwechseln.
+      - Mit Schnittpunkten oder Fixkosten argumentieren – das erklärt den Funktionstyp nicht.

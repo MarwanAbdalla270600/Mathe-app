@@ -1,0 +1,142 @@
+id: am-bhs-b-wasser-verbrauchskategorien-overshoot-regression-wassermolekuel
+subtasks:
+  a1:
+    hints:
+      - |-
+        $K_1$ = Duschen/Baden + Körperpflege.
+      - |-
+        $K_4$ = Wäschewaschen + Geschirrspülen + Wohnungsreinigung + Gartenbewässerung.
+      - |-
+        Werte aus der Liste addieren.
+    solution: |-
+      **1. Daten:** [[o.wv]]
+
+      **2. $K_1$:** Duschen/Baden + Körperpflege addieren
+
+      **3. $K_4$:** Wäschewaschen + Geschirrspülen + Wohnungsreinigung + Gartenbewässerung addieren
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Körperpflege bei $K_1$ vergessen.
+      - Die WC-Spülung oder Kochen/Trinken zu $K_4$ zählen.
+  b1:
+    hints:
+      - |-
+        Nötige Reduktion: $[[o.B]] - [[o.G]]$ km³.
+      - |-
+        Bezogen auf den aktuellen Bedarf $[[o.B]]$ km³.
+      - |-
+        $\frac{[[o.B]] - [[o.G]]}{[[o.B]]} \cdot 100 \%$.
+    solution: |-
+      **1. Differenz:** $[[num(val(o.B), 0)]] - [[num(val(o.G), 0)]] = [[num(val(o.B) - val(o.G), 0)]]$ km³
+
+      **2. Relativ:** $\frac{[[num(val(o.B) - val(o.G), 0)]]}{[[num(val(o.B), 0)]]} \approx [[num((val(o.B) - val(o.G))/val(o.B), 4)]]$
+
+      **3. Prozent:** $\approx [[num(100*(val(o.B) - val(o.G))/val(o.B), 2)]] \%$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Auf die Grenze $[[o.G]]$ km³ statt auf den Bedarf beziehen.
+      - Den verbleibenden Anteil statt der Reduktion angeben.
+  b2:
+    hints:
+      - |-
+        Punkte [[o.tab]] in die Tabellenansicht übertragen.
+      - |-
+        Lineare Regression liefert $f(t) = k t + d$.
+      - |-
+        $f(t) = 364$ nach $t$ lösen.
+    solution: |-
+      **1. Regression:** mit Technologie $f(t) = k t + d$ bestimmen.
+
+      **2. Gleichung:** $k t + d = 364$ ⇒ $t = \frac{364 - d}{k}$
+
+      **3. Deutung:** $t$ Jahre nach 1990
+
+      **Mit GeoGebra:** `L = {(0, …), (5, …), …}`, `f = TrendPoly(L, 1)`, `Schneide(f, y = 364)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Das Jahr ($1990 + t$) statt der Zeitspanne $t$ angeben bzw. umgekehrt.
+      - Steigung und Achsenabschnitt vertauschen.
+  b3:
+    hints:
+      - |-
+        $r$ liegt zwischen $-1$ und $1$.
+      - |-
+        $r \approx [[o.r]]$ liegt nahe bei $+1$.
+      - |-
+        Positives Vorzeichen ⇒ steigender Zusammenhang.
+    solution: |-
+      **1. Betrag:** $|r| \approx [[o.r]]$ nahe 1 ⇒ starker linearer Zusammenhang
+
+      **2. Vorzeichen:** positiv ⇒ mit $t$ steigt die Anzahl der Tage im Defizit
+
+      **3. Folgerung:** Die lineare Regressionsfunktion ist ein geeignetes Modell (die Punkte liegen aber nicht alle genau auf der Geraden).
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $r$ als Steigung deuten.
+      - Aus $r \approx 1$ schließen, dass alle Punkte genau auf der Geraden liegen.
+  c1:
+    hints:
+      - |-
+        $1$ nm $= 10^{-9}$ m.
+      - |-
+        $[[o.w]] \cdot 10^{-9}$ m.
+      - |-
+        In Gleitkommadarstellung: Mantisse zwischen 1 und 10.
+    solution: |-
+      **1. Umrechnen:** $[[o.w]]$ nm $= [[o.w]] \cdot 10^{-9}$ m
+
+      **2. Gleitkomma:** $= [[num(val(o.w)*100, 2)]] \cdot 10^{-2} \cdot 10^{-9}$ m $= [[num(val(o.w)*100, 2)]] \cdot 10^{-11}$ m
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Beim Verschieben des Kommas den Exponenten in die falsche Richtung ändern.
+      - $1$ nm $= 10^{-6}$ m (das wäre µm) verwenden.
+  c2:
+    hints:
+      - |-
+        Die Höhe des gleichschenkeligen Dreiecks halbiert den Winkel $[[o.g]]°$ und die Basis $x$.
+      - |-
+        Im halben Dreieck: $\sin\left(\frac{[[o.g]]°}{2}\right) = \frac{x/2}{w}$.
+      - |-
+        $x = 2w \sin([[num(val(o.g)/2, 2)]]°)$.
+    solution: |-
+      **1. Halbes Dreieck:** $\sin([[num(val(o.g)/2, 2)]]°) = \frac{x/2}{[[o.w]]}$
+
+      **2. Auflösen:** $x = 2 \cdot [[o.w]] \cdot \sin([[num(val(o.g)/2, 2)]]°) \approx [[num(2*val(o.w)*sind(val(o.g)/2), 4)]]$ nm
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den ganzen Winkel $[[o.g]]°$ im Sinus verwenden.
+      - Den Faktor 2 vergessen.
+  c3:
+    hints:
+      - |-
+        Basiswinkel: $2\alpha = 180° - [[o.g]]°$.
+      - |-
+        Im halben Dreieck liegt $\alpha$ an der Basis: $\cos(\alpha) = \frac{x/2}{w}$.
+      - |-
+        Prüfen Sie jede Option mit Winkelsumme, Sinus-/Cosinussatz.
+    solution: |-
+      **1. Winkelsumme:** $2\alpha + [[o.g]]° = 180°$ ✓
+
+      **2. Sinussatz:** $\frac{w}{\sin(\alpha)} = \frac{x}{\sin([[o.g]]°)}$ ✓ ($w$ liegt $\alpha$ gegenüber)
+
+      **3. Cosinussatz:** $w^2 = x^2 + w^2 - 2xw\cos(\alpha)$ ✓ (Seite $w$ gegenüber $\alpha$)
+
+      **4. Rechtwinkeliges Teildreieck:** $\alpha$ liegt an der Basis, $\frac{x}{2}$ ist die **Ankathete** ⇒ $\cos(\alpha) = \frac{x}{2w}$, nicht $\sin(\alpha)$.
+
+      **Ergebnis:** Nicht zutreffend ist [[o.c3A]]
+
+      **Typische Fehler:**
+      - Ankathete und Gegenkathete beim Basiswinkel verwechseln.
+      - Im Sinussatz die gegenüberliegenden Seiten falsch zuordnen.

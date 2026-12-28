@@ -1,0 +1,64 @@
+id: am-bhs-b-waschmaschinen-gewinn-eindeutigkeit-kostenfunktion-sigma-asymmetrisch
+subtasks:
+  b1:
+    hints:
+      - |-
+        $G(x) = E(x) - K(x) = [[o.p]] x - (x^3 - [[o.b]] x^2 + [[o.c]] x + [[o.F]])$.
+      - |-
+        Setzen Sie $x = [[o.x]]$ ein.
+      - |-
+        $E([[o.x]]) = [[o.p*o.x]]$; $K([[o.x]])$ einzeln berechnen.
+    solution: |-
+      **1. Erlös:** $E([[o.x]]) = [[o.p]] \cdot [[o.x]] = [[o.p*o.x]]$ €
+
+      **2. Kosten:** $K([[o.x]]) = [[o.x^3]] - [[o.b*o.x^2]] + [[o.c*o.x]] + [[o.F]] = [[o.x^3 - o.b*o.x^2 + o.c*o.x + o.F]]$ €
+
+      **3. Gewinn:** $G([[o.x]]) = [[o.p*o.x]] - [[o.x^3 - o.b*o.x^2 + o.c*o.x + o.F]] = [[o.p*o.x - (o.x^3 - o.b*o.x^2 + o.c*o.x + o.F)]]$ €
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Erlös statt des Gewinns angeben.
+      - Vorzeichenfehler beim Abziehen von $K$.
+  b3:
+    hints:
+      - |-
+        $K_1$ hat 4 Unbekannte: $a$, $b$, $c$, $d$.
+      - |-
+        Jede bekannte Produktionsmenge mit Kosten liefert eine Gleichung.
+      - |-
+        Hier gibt es $[[o.n]]$ Gleichungen.
+    solution: |-
+      **1. Unbekannte:** 4 ($a, b, c, d$)
+
+      **2. Bedingungen:** $[[o.n]]$ Punkte ⇒ $[[o.n]]$ lineare Gleichungen
+
+      **3. Folgerung:** [[o.n == 4 ? 'Gleich viele Gleichungen wie Unbekannte – das System kann (muss aber nicht) eindeutig lösbar sein.' : o.n < 4 ? 'Zu wenige Gleichungen – das System hat unendlich viele Lösungen.' : 'Mehr Gleichungen als Unbekannte – das System ist überbestimmt und im Allgemeinen nicht lösbar.']]
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Annehmen, eine Kostenfunktion müsse quadratisch sein.
+      - Die Anzahl der Unbekannten falsch zählen ($d$ ist auch eine).
+  c1:
+    hints:
+      - |-
+        Gesucht ist $\sigma$ mit $P([[o.lo]] < X < [[o.hi]]) = [[o.PP]]$.
+      - |-
+        Das Intervall ist nicht symmetrisch um $\mu = [[o.mu]]$ – keine einfache Quantilformel.
+      - |-
+        $\Phi\left(\frac{[[o.hi]] - [[o.mu]]}{\sigma}\right) - \Phi\left(\frac{[[o.lo]] - [[o.mu]]}{\sigma}\right) = [[o.PP]]$ mit Technologie lösen.
+    solution: |-
+      **1. Ansatz:** $\Phi\left(\frac{[[o.hi - o.mu]]}{\sigma}\right) - \Phi\left(\frac{[[o.lo - o.mu]]}{\sigma}\right) = [[o.PP]]$
+
+      **2. Lösen mit Technologie:** Die Gleichung ist nicht elementar lösbar ⇒ numerisch.
+
+      **3. Kontrolle:** Mit dem gefundenen $\sigma$ die Wahrscheinlichkeit nachrechnen – sie muss $[[o.P]] \%$ ergeben.
+
+      **Mit GeoGebra:** Im CAS `NLöse(Normal([[o.mu]], s, [[o.hi]]) - Normal([[o.mu]], s, [[o.lo]]) = [[dot(val(o.PP))]], s = 5)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Intervall wie ein symmetrisches behandeln ($\mu \pm z\sigma$).
+      - $\sigma^2$ statt $\sigma$ angeben.

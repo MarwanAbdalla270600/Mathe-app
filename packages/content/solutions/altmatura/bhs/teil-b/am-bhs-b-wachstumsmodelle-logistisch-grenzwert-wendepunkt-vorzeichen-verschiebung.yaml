@@ -1,0 +1,64 @@
+id: am-bhs-b-wachstumsmodelle-logistisch-grenzwert-wendepunkt-vorzeichen-verschiebung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Untersuchen Sie $e^{-[[o.b]] t}$ für $t \to \infty$.
+      - |-
+        $e^{-[[o.b]] t} \to 0$ ⇒ Nenner $1 + [[o.a]] \cdot e^{-[[o.b]] t} \to 1$.
+      - |-
+        Zähler konstant $[[o.c]]$ ⇒ $p(t) \to [[o.c]]$.
+    solution: |-
+      **1. Exponentialterm:** $e^{-[[o.b]] t} = \frac{1}{e^{[[o.b]] t}} \to 0$ für $t \to \infty$
+
+      **2. Nenner:** $1 + [[o.a]] \cdot e^{-[[o.b]] t} \to 1$ (von oben)
+
+      **3. Grenzwert:** $p(t) \to \frac{[[o.c]]}{1} = [[o.c]]$, und zwar von unten (asymptotisch).
+
+      **Mit GeoGebra:** `p(t) = [[o.c]] / (1 + [[o.a]] exp(-[[dot(val(o.b))]] t))` und `Asymptote(p)` zeigt $y = [[o.c]]$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Nenner gegen $1 + [[o.a]]$ gehen lassen (das ist der Wert bei $t = 0$).
+      - $p(0)$ mit dem Grenzwert verwechseln.
+  a2:
+    hints:
+      - |-
+        $p$ ist eine Anzahl ⇒ $p(t) > 0$.
+      - |-
+        $p$ ist streng monoton steigend ⇒ $p'(t) > 0$.
+      - |-
+        An einer Wendestelle gilt $p''(t_W) = 0$.
+    solution: |-
+      **1. Funktionswert:** $p(t_W) = \frac{[[o.c]]}{2} > 0$
+
+      **2. Steigung:** $p$ wächst überall ⇒ $p'(t_W) > 0$ (dort sogar maximal)
+
+      **3. Krümmung:** Wendestelle ⇒ $p''(t_W) = 0$ (Vorzeichenwechsel von $+$ zu $-$)
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $p'(t_W) = 0$ annehmen – das wäre ein Sattel- oder Extrempunkt.
+      - $p''(t_W) > 0$ wählen; das gilt nur links von $t_W$.
+  a4:
+    hints:
+      - |-
+        Verschiebung um $[[o.s]]$ nach rechts: $t$ durch $t - [[o.s]]$ ersetzen.
+      - |-
+        Verschiebung um $d$ nach oben: $+ d$ zum Funktionswert.
+      - |-
+        Beides kombiniert.
+    solution: |-
+      **1. Nach rechts:** $p(t) \to p(t - [[o.s]])$
+
+      **2. Nach oben:** $+ d$
+
+      **3. Ergebnis:** $f(t) = p(t - [[o.s]]) + d$
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - $t + [[o.s]]$ statt $t - [[o.s]]$ (das verschiebt nach links).
+      - $-[[o.s]]$ außerhalb der Funktion ($p(t) - [[o.s]]$ verschiebt nach unten).

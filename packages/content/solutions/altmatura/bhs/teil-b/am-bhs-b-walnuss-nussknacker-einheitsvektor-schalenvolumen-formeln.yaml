@@ -1,0 +1,44 @@
+id: am-bhs-b-walnuss-nussknacker-einheitsvektor-schalenvolumen-formeln
+subtasks:
+  a1:
+    hints:
+      - |-
+        Winkel zwischen zwei Vektoren: $\cos(\alpha) = \frac{\vec F_A \cdot \vec F_B}{|\vec F_A| \cdot |\vec F_B|}$.
+      - |-
+        Einheitsvektor: $\vec e_A = \frac{1}{|\vec F_A|} \cdot \vec F_A$ mit $|\vec F_A| = \sqrt{x^2 + y^2}$.
+      - |-
+        Berechnen Sie $|\vec F_A|$ für $\vec F_A = [[o.FA]]$.
+    solution: |-
+      **1. Winkelformel:** $\alpha = \arccos\left(\frac{\vec F_A \cdot \vec F_B}{|\vec F_A| \cdot |\vec F_B|}\right)$ – ohne Division durch die Längen ist es kein Cosinus.
+
+      **2. Länge:** $|\vec F_A| = \sqrt{x^2 + y^2}$ für $\vec F_A = [[o.FA]]$
+
+      **3. Einheitsvektor:** jede Koordinate durch $|\vec F_A|$ dividieren (Vorzeichen bleiben erhalten).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Durch die Summe der Koordinatenbeträge statt durch die Länge dividieren.
+      - Die Koordinaten vertauschen oder ein Vorzeichen verlieren.
+  b3:
+    hints:
+      - |-
+        Volumen eines Drehkörpers um die $x$-Achse: $\pi \int f(x)^2\,dx$.
+      - |-
+        Gefragt ist [[o.what]]: [[o.what == 'das Volumen der Walnussschale' ? 'Außenkörper minus Hohlraum.' : 'nur der Hohlraum innerhalb der Innenkontur $h$.']]
+      - |-
+        [[o.what == 'das Volumen der Walnussschale' ? 'Achtung: Die Grenzen sind verschieden ($\pm c$ bzw. $\pm b$).' : '$h$ ist gerade ⇒ $\int_{-b}^{b} h(x)^2\,dx = 2 \int_0^b h(x)^2\,dx$.']]
+    solution: |-
+      **1. Außenkörper:** $V_a = \pi \int_{-c}^{c} g(x)^2\,dx$
+
+      **2. Hohlraum (Innenvolumen):** $V_i = \pi \int_{-b}^{b} h(x)^2\,dx = 2\pi \int_0^b h(x)^2\,dx$ (Symmetrie, $h$ gerade)
+
+      **3. Gefragt:** [[o.what]] ⇒ [[o.what == 'das Volumen der Walnussschale' ? '$V = V_a - V_i$' : '$V = V_i$']]
+
+      **Mit GeoGebra:** Für konkrete $g$, $h$: `π Integral(g^2, -c, c) - π Integral(h^2, -b, b)` bzw. `2π Integral(h^2, 0, b)`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $(g - h)^2$ statt $g^2 - h^2$ integrieren.
+      - Die Funktionen nicht quadrieren.
