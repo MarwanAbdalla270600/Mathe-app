@@ -1,0 +1,24 @@
+id: srdp-bhs-a-sprint-geschwindigkeit-parameter-b
+subtasks:
+  a:
+    hints:
+      - |-
+        Einsetzen: $[[o.vm]] \cdot \left(1 - e^{[[o.t]] b}\right) = [[o.vv]]$.
+      - |-
+        $e^{[[o.t]] b} = 1 - \frac{[[o.vv]]}{[[o.vm]]}$.
+      - |-
+        Logarithmieren; $b$ muss negativ sein (Geschwindigkeit nähert sich $[[o.vm]]$ km/h).
+    solution: |-
+      **1. Isolieren:** $e^{[[o.t]] b} = 1 - \frac{[[o.vv]]}{[[o.vm]]} \approx [[num(1-val(o.vv)/val(o.vm),4)]]$
+
+      **2. Logarithmieren:** $[[o.t]] b = \ln([[num(1-val(o.vv)/val(o.vm),4)]]) \approx [[num(ln(1-val(o.vv)/val(o.vm)),3)]]$
+
+      **3. Lösen:** $b \approx [[num(ln(1-val(o.vv)/val(o.vm))/o.t,3)]]$
+
+      **Mit GeoGebra:** `Löse([[dot(val(o.vm))]] (1 - exp([[o.t]] b)) = [[dot(val(o.vv))]], b)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\ln\left(\frac{[[o.vv]]}{[[o.vm]]}\right)$ statt $\ln\left(1 - \frac{[[o.vv]]}{[[o.vm]]}\right)$ berechnen.
+      - Ein positives $b$ angeben (dann würde die Geschwindigkeit negativ).

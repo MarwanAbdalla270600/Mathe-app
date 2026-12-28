@@ -1,0 +1,24 @@
+id: srdp-bhs-a-speiseeis-entnahmetemperatur-schmelzen
+subtasks:
+  a:
+    hints:
+      - |-
+        Entnahme: $t = 0$ ⇒ $e^0 = 1$.
+      - |-
+        Schmelzbeginn: $T(t) = 0$.
+      - |-
+        $[[o.Am]] \cdot e^{-[[o.k]] t} = [[o.S]]$ logarithmieren.
+    solution: |-
+      **1. Entnahmetemperatur:** $T(0) = -[[o.Am]] + [[o.S]] = [[o.S - o.Am]]$ °C
+
+      **2. Gleichung:** $-[[o.Am]] \cdot e^{-[[o.k]] t} + [[o.S]] = 0$ ⇒ $e^{-[[o.k]] t} = \frac{[[o.S]]}{[[o.Am]]} = [[num(o.S/o.Am,4)]]$
+
+      **3. Lösen:** $t = -\frac{1}{[[o.k]]} \ln([[num(o.S/o.Am,4)]]) \approx [[num(-ln(o.S/o.Am)/val(o.k),1)]]$ min
+
+      **Mit GeoGebra:** `Löse(-[[o.Am]] exp(-[[dot(val(o.k))]] t) + [[o.S]] = 0, t)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $T(0) = -[[o.Am]]$ °C (den Summanden $[[o.S]]$ vergessen).
+      - $T(t) = [[o.S]]$ lösen (das ist der Grenzwert, er wird nie erreicht).

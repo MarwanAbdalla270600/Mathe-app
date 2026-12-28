@@ -1,0 +1,24 @@
+id: srdp-bhs-a-spargel-regression-preis
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben (2016 fehlt: $t = 2$ kommt nicht vor) und eine lineare Regression durchführen.
+      - |-
+        $p(t) = [[o.P]]$ setzen.
+      - |-
+        Nach $t$ lösen.
+    solution: |-
+      **1. Regression:** $p(t) \approx [[num(((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y2) + 0.2*val(o.y3))),2)]] \cdot t [[((0.65*val(o.y0) + 0.45*val(o.y1) + 0.05*val(o.y2) - 0.15*val(o.y3))) < 0 ? '-' : '+']] [[num(abs(((0.65*val(o.y0) + 0.45*val(o.y1) + 0.05*val(o.y2) - 0.15*val(o.y3)))),1)]]$
+
+      **2. Gleichung:** $[[num(((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y2) + 0.2*val(o.y3))),2)]] \cdot t [[((0.65*val(o.y0) + 0.45*val(o.y1) + 0.05*val(o.y2) - 0.15*val(o.y3))) < 0 ? '-' : '+']] [[num(abs(((0.65*val(o.y0) + 0.45*val(o.y1) + 0.05*val(o.y2) - 0.15*val(o.y3)))),1)]] = [[o.P]]$
+
+      **3. Lösen:** $t = \frac{[[o.P]] - [[num(((0.65*val(o.y0) + 0.45*val(o.y1) + 0.05*val(o.y2) - 0.15*val(o.y3))),1)]]}{[[num(((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y2) + 0.2*val(o.y3))),2)]]} \approx [[num((val(o.P)-((0.65*val(o.y0) + 0.45*val(o.y1) + 0.05*val(o.y2) - 0.15*val(o.y3))))/((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y2) + 0.2*val(o.y3))),1)]]$ Jahre
+
+      **Mit GeoGebra:** `p = TrendPoly({(0, [[dot(val(o.y0))]]), (1, [[dot(val(o.y1))]]), (3, [[dot(val(o.y2))]]), (4, [[dot(val(o.y3))]])}, 1)`, dann `Löse(p(t) = [[o.P]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Jahre fortlaufend als $0, 1, 2, 3$ eingeben (2016 fehlt in der Tabelle).
+      - $p([[o.P]])$ berechnen statt $p(t) = [[o.P]]$ zu lösen.

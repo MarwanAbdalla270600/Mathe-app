@@ -1,0 +1,22 @@
+id: srdp-bhs-a-spielfiguren-stapelhoehe-arithmetisch
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwischen $a_1$ und $a_6$ liegen $5$ Differenzen.
+      - |-
+        $d = \frac{a_6 - a_1}{5}$.
+      - |-
+        $a_{[[o.k]]} = a_1 + [[o.k - 1]] \cdot d$.
+    solution: |-
+      **1. Differenz:** $d = \frac{[[o.a6]] - [[o.a1]]}{5} = [[num((val(o.a6)-val(o.a1))/5,4)]]$ cm (Höhe, um die jede weitere Figur den Stapel erhöht)
+
+      **2. Bildungsgesetz:** $a_n = [[o.a1]] + (n - 1) \cdot [[num((val(o.a6)-val(o.a1))/5,4)]]$
+
+      **3. Stapel aus $[[o.k]]$ Figuren:** $a_{[[o.k]]} = [[o.a1]] + [[o.k - 1]] \cdot [[num((val(o.a6)-val(o.a1))/5,4)]] = [[num(val(o.a1)+(o.k-1)*(val(o.a6)-val(o.a1))/5,2)]]$ cm
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $6$ statt durch $5$ dividieren.
+      - $[[o.k]] \cdot d$ statt $[[o.k - 1]] \cdot d$ addieren.
