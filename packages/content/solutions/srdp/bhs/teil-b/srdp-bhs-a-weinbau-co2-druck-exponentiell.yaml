@@ -1,0 +1,24 @@
+id: srdp-bhs-a-weinbau-co2-druck-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine exponentielle Regression $p(t) = a \cdot b^t$ durchführen.
+      - |-
+        $p(t) = [[o.P]]$ setzen.
+      - |-
+        $t = \frac{\ln\left(\frac{[[o.P]]}{a}\right)}{\ln(b)}$.
+    solution: |-
+      **1. Regression:** $p(t) \approx [[num(exp(((0.5238095238095238*ln(val(o.y0)) + 0.38095238095238093*ln(val(o.y1)) + 0.23809523809523808*ln(val(o.y2)) + 0.09523809523809523*ln(val(o.y3)) - 0.047619047619047616*ln(val(o.y4)) - 0.19047619047619047*ln(val(o.y5))))),2)]] \cdot [[num(exp(((0 - 0.0014285714285714286*ln(val(o.y0)) - 0.0008571428571428571*ln(val(o.y1)) - 0.00028571428571428574*ln(val(o.y2)) + 0.00028571428571428574*ln(val(o.y3)) + 0.0008571428571428571*ln(val(o.y4)) + 0.0014285714285714286*ln(val(o.y5))))),5)]]^t$ (Technologie passt $\ln p$ linear an)
+
+      **2. Gleichung:** $[[num(exp(((0.5238095238095238*ln(val(o.y0)) + 0.38095238095238093*ln(val(o.y1)) + 0.23809523809523808*ln(val(o.y2)) + 0.09523809523809523*ln(val(o.y3)) - 0.047619047619047616*ln(val(o.y4)) - 0.19047619047619047*ln(val(o.y5))))),2)]] \cdot [[num(exp(((0 - 0.0014285714285714286*ln(val(o.y0)) - 0.0008571428571428571*ln(val(o.y1)) - 0.00028571428571428574*ln(val(o.y2)) + 0.00028571428571428574*ln(val(o.y3)) + 0.0008571428571428571*ln(val(o.y4)) + 0.0014285714285714286*ln(val(o.y5))))),5)]]^t = [[o.P]]$
+
+      **3. Lösen:** $t = \frac{\ln\left(\frac{[[o.P]]}{[[num(exp(((0.5238095238095238*ln(val(o.y0)) + 0.38095238095238093*ln(val(o.y1)) + 0.23809523809523808*ln(val(o.y2)) + 0.09523809523809523*ln(val(o.y3)) - 0.047619047619047616*ln(val(o.y4)) - 0.19047619047619047*ln(val(o.y5))))),2)]]}\right)}{\ln([[num(exp(((0 - 0.0014285714285714286*ln(val(o.y0)) - 0.0008571428571428571*ln(val(o.y1)) - 0.00028571428571428574*ln(val(o.y2)) + 0.00028571428571428574*ln(val(o.y3)) + 0.0008571428571428571*ln(val(o.y4)) + 0.0014285714285714286*ln(val(o.y5))))),5)]])} \approx [[num((ln(val(o.P))-((0.5238095238095238*ln(val(o.y0)) + 0.38095238095238093*ln(val(o.y1)) + 0.23809523809523808*ln(val(o.y2)) + 0.09523809523809523*ln(val(o.y3)) - 0.047619047619047616*ln(val(o.y4)) - 0.19047619047619047*ln(val(o.y5)))))/((0 - 0.0014285714285714286*ln(val(o.y0)) - 0.0008571428571428571*ln(val(o.y1)) - 0.00028571428571428574*ln(val(o.y2)) + 0.00028571428571428574*ln(val(o.y3)) + 0.0008571428571428571*ln(val(o.y4)) + 0.0014285714285714286*ln(val(o.y5)))),0)]]$ s
+
+      **Mit GeoGebra:** `p = TrendExp2({(0, [[dot(val(o.y0))]]), (100, [[dot(val(o.y1))]]), (200, [[dot(val(o.y2))]]), (300, [[dot(val(o.y3))]]), (400, [[dot(val(o.y4))]]), (500, [[dot(val(o.y5))]])})`, dann `Löse(p(t) = [[o.P]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Mit stark gerundetem $b$ rechnen: Bei $b \approx 1$ ändert schon die 4. Nachkommastelle das Ergebnis deutlich.
+      - Lineare statt exponentieller Regression wählen.

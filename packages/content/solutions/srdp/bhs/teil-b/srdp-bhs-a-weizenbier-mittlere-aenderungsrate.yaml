@@ -1,0 +1,22 @@
+id: srdp-bhs-a-weizenbier-mittlere-aenderungsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Mittlere Änderungsrate $= \frac{f([[o.t2]]) - f([[o.t1]])}{[[o.t2]] - [[o.t1]]}$.
+      - |-
+        $f([[o.t1]])$ und $f([[o.t2]])$ mit dem Taschenrechner bzw. der Technologie berechnen.
+      - |-
+        Einheit: mg pro Stunde.
+    solution: |-
+      **1. Funktionswerte:** $f([[o.t1]]) = \frac{[[o.Gm]]}{1 + [[o.c]] e^{-[[o.k]] \cdot [[o.t1]]}} \approx [[num((o.Gm/(1+o.c*exp(-val(o.k)*o.t1))),2)]]$ mg, $f([[o.t2]]) \approx [[num((o.Gm/(1+o.c*exp(-val(o.k)*o.t2))),2)]]$ mg
+
+      **2. Differenzenquotient:** $\frac{[[num((o.Gm/(1+o.c*exp(-val(o.k)*o.t2))),2)]] - [[num((o.Gm/(1+o.c*exp(-val(o.k)*o.t1))),2)]]}{[[o.t2 - o.t1]]} \approx [[num(((o.Gm/(1+o.c*exp(-val(o.k)*o.t2)))-(o.Gm/(1+o.c*exp(-val(o.k)*o.t1))))/(o.t2-o.t1),1)]]$ mg/h
+
+      **Mit GeoGebra:** `f(t) = [[o.Gm]] / (1 + [[o.c]] exp(-[[dot(val(o.k))]] t))`, dann `(f([[o.t2]]) - f([[o.t1]])) / [[o.t2 - o.t1]]`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nicht durch die Intervalllänge $[[o.t2 - o.t1]]$ dividieren.
+      - Die momentane Änderungsrate $f'$ an einer Stelle berechnen.

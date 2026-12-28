@@ -1,0 +1,24 @@
+id: srdp-bhs-a-wirkstoffkonzentration-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine exponentielle Regression $c(t) = a \cdot b^t$ durchführen ($0 < b < 1$).
+      - |-
+        $c(t) = [[o.P]]$ setzen.
+      - |-
+        Logarithmieren und nach $t$ lösen.
+    solution: |-
+      **1. Regression:** $c(t) \approx [[num(exp(((0.5024875621890548*ln(val(o.y0)) + 0.32338308457711445*ln(val(o.y1)) + 0.27860696517412936*ln(val(o.y2)) + 0.14427860696517414*ln(val(o.y3)) - 0.03482587064676617*ln(val(o.y4)) - 0.21393034825870647*ln(val(o.y5))))),4)]] \cdot [[num(exp(((0 - 0.04477611940298507*ln(val(o.y0)) - 0.020895522388059702*ln(val(o.y1)) - 0.014925373134328358*ln(val(o.y2)) + 0.0029850746268656717*ln(val(o.y3)) + 0.026865671641791045*ln(val(o.y4)) + 0.050746268656716415*ln(val(o.y5))))),4)]]^t$ (Technologie passt $\ln c$ linear an)
+
+      **2. Gleichung:** $[[num(exp(((0.5024875621890548*ln(val(o.y0)) + 0.32338308457711445*ln(val(o.y1)) + 0.27860696517412936*ln(val(o.y2)) + 0.14427860696517414*ln(val(o.y3)) - 0.03482587064676617*ln(val(o.y4)) - 0.21393034825870647*ln(val(o.y5))))),4)]] \cdot [[num(exp(((0 - 0.04477611940298507*ln(val(o.y0)) - 0.020895522388059702*ln(val(o.y1)) - 0.014925373134328358*ln(val(o.y2)) + 0.0029850746268656717*ln(val(o.y3)) + 0.026865671641791045*ln(val(o.y4)) + 0.050746268656716415*ln(val(o.y5))))),4)]]^t = [[o.P]]$
+
+      **3. Lösen:** $t = \frac{\ln\left(\frac{[[o.P]]}{[[num(exp(((0.5024875621890548*ln(val(o.y0)) + 0.32338308457711445*ln(val(o.y1)) + 0.27860696517412936*ln(val(o.y2)) + 0.14427860696517414*ln(val(o.y3)) - 0.03482587064676617*ln(val(o.y4)) - 0.21393034825870647*ln(val(o.y5))))),4)]]}\right)}{\ln([[num(exp(((0 - 0.04477611940298507*ln(val(o.y0)) - 0.020895522388059702*ln(val(o.y1)) - 0.014925373134328358*ln(val(o.y2)) + 0.0029850746268656717*ln(val(o.y3)) + 0.026865671641791045*ln(val(o.y4)) + 0.050746268656716415*ln(val(o.y5))))),4)]])} \approx [[num((ln(val(o.P))-((0.5024875621890548*ln(val(o.y0)) + 0.32338308457711445*ln(val(o.y1)) + 0.27860696517412936*ln(val(o.y2)) + 0.14427860696517414*ln(val(o.y3)) - 0.03482587064676617*ln(val(o.y4)) - 0.21393034825870647*ln(val(o.y5)))))/((0 - 0.04477611940298507*ln(val(o.y0)) - 0.020895522388059702*ln(val(o.y1)) - 0.014925373134328358*ln(val(o.y2)) + 0.0029850746268656717*ln(val(o.y3)) + 0.026865671641791045*ln(val(o.y4)) + 0.050746268656716415*ln(val(o.y5)))),1)]]$ h
+
+      **Mit GeoGebra:** `c = TrendExp2({(0, [[dot(val(o.y0))]]), (4, [[dot(val(o.y1))]]), (5, [[dot(val(o.y2))]]), (8, [[dot(val(o.y3))]]), (12, [[dot(val(o.y4))]]), (16, [[dot(val(o.y5))]])})`, dann `Löse(c(t) = [[dot(val(o.P))]], t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare statt exponentieller Regression wählen.
+      - $c([[o.P]])$ berechnen statt $c(t) = [[o.P]]$ zu lösen.
