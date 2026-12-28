@@ -1,0 +1,22 @@
+id: srdp-bhs-b-zweistufig-unbekannte-endproduktmenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Matrixgleichung besteht aus drei Gleichungen, eine pro Rohstoff – jede enthält nur die Unbekannte $x$.
+      - |-
+        Erste Zeile: $c_{11} \cdot [[o.n1]] + c_{12} \cdot x = s_1$.
+      - |-
+        Nach $x$ auflösen; die anderen Zeilen dienen zur Kontrolle (z. B. die dritte mit $s_3 = [[o.s3]]$).
+    solution: |-
+      **1. Erste Zeile:** $c_{11} \cdot [[o.n1]] + c_{12} \cdot x = s_1$ mit den Einträgen aus $C = [[o.MC]]$ und $\vec s = [[o.sv]]$
+
+      **2. Auflösen:** $x = \frac{s_1 - c_{11} \cdot [[o.n1]]}{c_{12}}$
+
+      **3. Kontrolle:** Dritte Zeile: $c_{31} \cdot [[o.n1]] + c_{32} \cdot x = [[o.s3]]$ muss ebenfalls stimmen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Spalten- und Zeileneinträge von $C$ vertauschen.
+      - Eine nicht ganzzahlige Lösung angeben, obwohl alle Zeilen dasselbe exakte $x$ liefern.

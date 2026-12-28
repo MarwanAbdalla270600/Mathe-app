@@ -1,0 +1,64 @@
+id: srdp-bhs-b-zweistufig-rohstoffbedarf-je-eine-einheit
+subtasks:
+  a:
+    hints:
+      - |-
+        Rohstoffbedarf je Endprodukt: $C = A \cdot B$ (Typ $2 \times 3$).
+      - |-
+        Je $1$ ME jedes Endprodukts: $C \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ – das sind die Zeilensummen von $C$.
+      - |-
+        Zeile $i$ von $C$ $=$ Zeile $i$ von $A$ mal die Spalten von $B$.
+    solution: |-
+      **1. Gesamtbedarfsmatrix:** $C = A \cdot B$
+
+      **2. Je eine Einheit:** $C \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ $=$ Zeilensummen von $C$ (Zeile $1$: $R_1$, Zeile $2$: $R_2$)
+
+      *GeoGebra (CAS):* `A := {{...}}`, `B := {{...}}` eingeben, dann `A * B * {{1},{1},{1}}`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die Zeilensummen von $A$ bilden (Zwischenprodukte statt Endprodukte).
+      - $B \cdot A$ rechnen.
+  b:
+    hints:
+      - |-
+        Gesamtkosten $=$ Preise mal Rohstoffmengen: $\vec p \cdot C \cdot \vec n$.
+      - |-
+        Zuerst $C \cdot \vec n$ (Rohstoffbedarf für die Nachfrage, Typ $2 \times 1$).
+      - |-
+        Dann mit $\vec p = ([[o1.p1]] \;\; [[o1.p2]])$ multiplizieren.
+    solution: |-
+      **1. Rohstoffbedarf:** $C \cdot \vec n = C \cdot [[o1.nv]]$ – zwei Zahlen (ME von $R_1$ und $R_2$).
+
+      **2. Kosten:** $[[o1.p1]] \cdot (\text{ME } R_1) + [[o1.p2]] \cdot (\text{ME } R_2)$
+
+      *GeoGebra (CAS):* `{{[[o1.p1]], [[o1.p2]]}} * C * n` mit den eingegebenen Matrizen.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - $\vec p \cdot C$ ohne Nachfragevektor berechnen (Kosten je Endprodukt).
+      - Die Preise mit den falschen Rohstoffen kombinieren.
+  c:
+    hints:
+      - |-
+        Die Matrixgleichung zeilenweise ausschreiben: zwei Gleichungen.
+      - |-
+        $n_3 = 2 n_1$ einsetzen – dann bleiben die Unbekannten $n_1$ und $n_2$.
+      - |-
+        Gleichungssystem lösen, $n_3 = 2 n_1$ berechnen.
+    solution: |-
+      **1. Ausschreiben:** Zeile $1$ von $[[o2.MC]]$ mal $\begin{pmatrix} n_1 \\ n_2 \\ 2n_1 \end{pmatrix}$ $=$ erste Komponente von $[[o2.sv]]$; ebenso Zeile $2$.
+
+      **2. Zusammenfassen:** In jeder Gleichung die Koeffizienten von $n_1$ (1. und 3. Spalte, die 3. doppelt) addieren.
+
+      **3. Lösen:** zwei Gleichungen, zwei Unbekannte (z. B. Eliminationsverfahren); anschließend $n_3 = 2 n_1$.
+
+      *GeoGebra (CAS):* `Löse({...}, {n1, n2})` mit den beiden ausgeschriebenen Gleichungen.
+
+      **Ergebnis:** [[o2.A]]
+
+      **Typische Fehler:**
+      - Die Bedingung $n_3 = 2 n_1$ übersehen und mit drei Unbekannten rechnen.
+      - Die 3. Spalte nicht doppelt zu $n_1$ zählen.

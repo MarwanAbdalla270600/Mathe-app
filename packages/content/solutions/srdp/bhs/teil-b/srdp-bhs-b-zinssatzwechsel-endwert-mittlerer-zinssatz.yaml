@@ -1,0 +1,24 @@
+id: srdp-bhs-b-zinssatzwechsel-endwert-mittlerer-zinssatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Zinseszins: Für jede Phase wird mit dem Aufzinsungsfaktor hoch der Anzahl der Jahre multipliziert.
+      - |-
+        Phasen hintereinander ⇒ Faktoren **multiplizieren**: $E = B \cdot (1 + i_0)^{[[o.a]]} \cdot (1 + i_1)^{[[o.b]]}$.
+      - |-
+        Gleichbleibender Zinssatz: $(1 + i)^{[[o.T]]} = (1 + i_0)^{[[o.a]]} \cdot (1 + i_1)^{[[o.b]]}$ – $[[o.T]]$-te Wurzel ziehen.
+    solution: |-
+      **1. Endwert:** $E = B \cdot (1 + i_0)^{[[o.a]]} \cdot (1 + i_1)^{[[o.b]]}$
+
+      **2. Gesamtfaktor:** $[[num(1+val(o.i0)/100,4)]]^{[[o.a]]} \cdot [[num(1+val(o.i1)/100,4)]]^{[[o.b]]} \approx [[num(((1+val(o.i0)/100)^o.a*(1+val(o.i1)/100)^o.b),6)]]$
+
+      **3. Mittlerer Zinssatz:** $i = [[num(((1+val(o.i0)/100)^o.a*(1+val(o.i1)/100)^o.b),6)]]^{\frac{1}{[[o.T]]}} - 1 \approx [[num(100*(((1+val(o.i0)/100)^o.a*(1+val(o.i1)/100)^o.b)^(1/o.T)-1),3)]]\,\%$
+
+      *GeoGebra:* `Löse((1 + i)^[[o.T]] = [[dot(1+val(o.i0)/100,4)]]^[[o.a]] * [[dot(1+val(o.i1)/100,4)]]^[[o.b]], i)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den gewichteten Mittelwert $\frac{[[o.a]] \cdot i_0 + [[o.b]] \cdot i_1}{[[o.T]]}$ nehmen (vernachlässigt den Zinseszins).
+      - Die Endwerte der beiden Phasen addieren statt die Faktoren zu multiplizieren.

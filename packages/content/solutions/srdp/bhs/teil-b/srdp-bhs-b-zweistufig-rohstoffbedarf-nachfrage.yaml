@@ -1,0 +1,42 @@
+id: srdp-bhs-b-zweistufig-rohstoffbedarf-nachfrage
+subtasks:
+  a:
+    hints:
+      - |-
+        Rohstoffbedarf je Endprodukt: $C = A \cdot B$ (Typ $2 \times 2$).
+      - |-
+        Gesamtbedarf: $C \cdot \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$.
+      - |-
+        Alternativ zuerst $B \cdot \vec n$ (Zwischenprodukte), dann $A \cdot (B \cdot \vec n)$.
+    solution: |-
+      **1. Zwischenprodukte:** $B \cdot \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$ ergibt den Bedarf an $Z_1$, $Z_2$, $Z_3$.
+
+      **2. Rohstoffe:** $A$ mal diesen Vektor ergibt den Bedarf an $R_1$ und $R_2$.
+
+      *GeoGebra (CAS):* `A := …`, `B := …`, dann `A * B * {{[[o.n1]]},{[[o.n2]]}}`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $A \cdot \vec n$ rechnen (Typen passen nicht).
+      - Nur $C = A \cdot B$ berechnen und die Nachfrage vergessen.
+  b:
+    hints:
+      - |-
+        Typ des Produkts: (Zeilen von $B$) $\times$ (Spalten des Vektors) $= 3 \times 1$.
+      - |-
+        Die Zeilen von $B$ gehören zu $Z_1$, $Z_2$, $Z_3$ – das Ergebnis sind Mengen an Zwischenprodukten.
+      - |-
+        Komponente $i$ $=$ Zeile $i$ von $B$ mal $\begin{pmatrix} [[o1.n1]] \\ [[o1.n2]] \end{pmatrix}$.
+    solution: |-
+      **1. Typ:** $(3 \times 2) \cdot (2 \times 1) = 3 \times 1$
+
+      **2. Bedeutung:** benötigte ME von $Z_1$, $Z_2$, $Z_3$ für $[[o1.n1]]$ ME $E_1$ und $[[o1.n2]]$ ME $E_2$
+
+      **3. Berechnung:** jede Zeile von $[[o1.MB]]$ mit $([[o1.n1]], [[o1.n2]])$ multiplizieren und addieren.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Das Ergebnis als Endprodukte deuten.
+      - Einen $1 \times 3$-Vektor angeben.

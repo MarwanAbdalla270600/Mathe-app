@@ -1,0 +1,44 @@
+id: srdp-bhs-b-zahnpasta-preissenkung-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        Erlös $=$ Preis $\cdot$ Absatzmenge.
+      - |-
+        Vorher: $[[o.p1]] \cdot [[o.x1]]$; nachher: $[[o.p2]] \cdot [[o.x2]]$.
+      - |-
+        Die Differenz zeigt, ob der Erlös steigt oder sinkt – und um wie viel.
+    solution: |-
+      **1. Erlös vorher:** $[[o.p1]] \cdot [[o.x1]] = [[num((val(o.p1)*o.x1),2)]]$ €
+
+      **2. Erlös nachher:** $[[o.p2]] \cdot [[o.x2]] = [[num((val(o.p2)*o.x2),2)]]$ €
+
+      **3. Vergleich:** $[[num((val(o.p2)*o.x2),2)]] - [[num((val(o.p1)*o.x1),2)]] = [[num((val(o.p2)*o.x2)-(val(o.p1)*o.x1),2)]]$ € ⇒ der Erlös [[(val(o.p2)*o.x2) > (val(o.p1)*o.x1) ? 'steigt' : ((val(o.p2)*o.x2) < (val(o.p1)*o.x1) ? 'sinkt' : 'bleibt gleich')]]
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Aus der höheren Absatzmenge automatisch auf einen höheren Erlös schließen.
+      - Nur die Preisdifferenz mit einer der Mengen multiplizieren.
+  b:
+    hints:
+      - |-
+        Höchstpreis $=$ Preis bei Menge $0$: $c = p(0) = [[o1.H]]$.
+      - |-
+        $p([[o1.x1]]) = [[o1.p1]]$ und $p([[o1.x2]]) = [[o1.p2]]$ ergeben zwei Gleichungen für $a$ und $b$.
+      - |-
+        Sättigungsmenge: positive Nullstelle von $p$.
+    solution: |-
+      **1. Gleichungssystem:** $[[o1.x1^2]] a + [[o1.x1]] b + [[o1.H]] = [[o1.p1]]$ und $[[o1.x2^2]] a + [[o1.x2]] b + [[o1.H]] = [[o1.p2]]$
+
+      **2. Lösung:** $a \approx [[num(((((val(o1.p1)-val(o1.H))/o1.x1)-((val(o1.p2)-val(o1.H))/o1.x2))/(o1.x1-o1.x2)),9)]]$, $b \approx [[num((((val(o1.p1)-val(o1.H))/o1.x1)-((((val(o1.p1)-val(o1.H))/o1.x1)-((val(o1.p2)-val(o1.H))/o1.x2))/(o1.x1-o1.x2))*o1.x1),6)]]$
+
+      **3. Sättigungsmenge:** $p(x) = 0$ ⇒ positive Lösung $x \approx [[num(((-(((val(o1.p1)-val(o1.H))/o1.x1)-((((val(o1.p1)-val(o1.H))/o1.x1)-((val(o1.p2)-val(o1.H))/o1.x2))/(o1.x1-o1.x2))*o1.x1)-sqrt((((val(o1.p1)-val(o1.H))/o1.x1)-((((val(o1.p1)-val(o1.H))/o1.x1)-((val(o1.p2)-val(o1.H))/o1.x2))/(o1.x1-o1.x2))*o1.x1)^2-4*((((val(o1.p1)-val(o1.H))/o1.x1)-((val(o1.p2)-val(o1.H))/o1.x2))/(o1.x1-o1.x2))*val(o1.H)))/(2*((((val(o1.p1)-val(o1.H))/o1.x1)-((val(o1.p2)-val(o1.H))/o1.x2))/(o1.x1-o1.x2)))),0)]]$ Stück
+
+      *GeoGebra:* `TrendPoly({(0, [[dot(val(o1.H))]]), ([[o1.x1]], [[dot(val(o1.p1))]]), ([[o1.x2]], [[dot(val(o1.p2))]])}, 2)`, dann `Nullstelle(f)`.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Eine lineare statt einer quadratischen Funktion verwenden.
+      - Die negative Nullstelle angeben.

@@ -1,0 +1,22 @@
+id: srdp-bhs-b-zug-entfernung-sinussatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Dreieck aus den beiden Messpunkten und $P$: Seite $s$ (Fahrstrecke), Winkel $\alpha$ beim 1. Messpunkt.
+      - |-
+        Winkelsumme im Dreieck: Der Winkel bei $P$ beträgt $180^\circ - \alpha - \beta = [[180-o.al-o.be]]^\circ$.
+      - |-
+        Sinussatz: $x$ liegt $\alpha$ gegenüber, $s$ dem Winkel bei $P$. Fahrstrecke $s = [[o.v]] \cdot \frac{[[o.t]]}{60}$ km.
+    solution: |-
+      **1. Sinussatz:** $\frac{x}{\sin(\alpha)} = \frac{s}{\sin(180^\circ - \alpha - \beta)}$ ⇒ $x = \frac{s \cdot \sin(\alpha)}{\sin(180^\circ - \alpha - \beta)}$
+
+      **2. Fahrstrecke:** $s = [[o.v]] \cdot \frac{[[o.t]]}{60} = [[num((o.v*o.t/60),3)]]$ km
+
+      **3. Entfernung:** $x = \frac{[[num((o.v*o.t/60),3)]] \cdot \sin([[o.al]]^\circ)}{\sin([[180-o.al-o.be]]^\circ)} \approx [[num((o.v*o.t/60)*sind(o.al)/sind(180-o.al-o.be),2)]]$ km
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Minuten nicht in Stunden umrechnen ($s = [[o.v*o.t]]$ km).
+      - $x$ dem Winkel $\beta$ statt $\alpha$ gegenüberstellen.
