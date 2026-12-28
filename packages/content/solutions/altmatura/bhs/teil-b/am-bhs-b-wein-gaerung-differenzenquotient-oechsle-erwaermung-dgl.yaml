@@ -1,0 +1,110 @@
+id: am-bhs-b-wein-gaerung-differenzenquotient-oechsle-erwaermung-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im Zähler steht eine Änderung des Alkoholgehalts, im Nenner eine Zeitspanne.
+      - |-
+        Ein Quotient „Änderung durch Zeitspanne“ ist ein Differenzenquotient = mittlere Änderungsrate.
+      - |-
+        Wert: $\frac{[[o.p2m]] - [[o.p1m]]}{[[o.d2 - o.d1]]}$ Prozentpunkte pro Tag.
+    solution: |-
+      **1. Zähler:** $[[o.p2m]] - [[o.p1m]] = [[num(val(o.p2m)-val(o.p1m),1)]]$ Prozentpunkte (Zunahme zwischen Tag [[o.d1]] und Tag [[o.d2]])
+
+      **2. Nenner:** $[[o.d2]] - [[o.d1]] = [[o.d2 - o.d1]]$ Tage
+
+      **3. Quotient:** $\frac{[[num(val(o.p2m)-val(o.p1m),1)]]}{[[o.d2 - o.d1]]} \approx [[num((val(o.p2m)-val(o.p1m))/(o.d2-o.d1),2)]]$ Prozentpunkte pro Tag – die **mittlere** Zunahme pro Tag in diesem Zeitraum.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mittlere und momentane Änderungsrate verwechseln.
+      - Nur den Zähler (absolute Zunahme) interpretieren.
+  b1:
+    hints:
+      - |-
+        Ausmultipliziert: $O(K) = aK^2 + bK$ – eine quadratische Funktion.
+      - |-
+        $a > 0$ ⇒ Parabel nach oben offen.
+      - |-
+        Nullstellen aus der Produktform: $K = 0$ oder $aK + b = 0$.
+    solution: |-
+      **1. Typ:** $O(K) = aK^2 + bK$ ⇒ Parabel
+
+      **2. Öffnung:** Koeffizient von $K^2$ ist $a > 0$ ⇒ nach oben offen
+
+      **3. Nullstellen:** $K \cdot (aK + b) = 0$ ⇔ $K = 0$ oder $K = -\frac{b}{a}$ (negativ, da $a, b > 0$)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Beim Auflösen von $aK + b = 0$ das Minus verlieren.
+      - $\frac{a}{b}$ statt $\frac{b}{a}$ schreiben.
+  c1:
+    hints:
+      - |-
+        Änderungsrate der Temperatur: $\frac{dT}{dt}$.
+      - |-
+        Differenz Umgebung minus Wein: $[[o.TU]] - T$.
+      - |-
+        Direkt proportional heißt: mit einem Faktor $k$ multipliziert.
+    solution: |-
+      **1. Linke Seite:** momentane Änderungsrate $\frac{dT}{dt}$
+
+      **2. Rechte Seite:** $k \cdot (T_U - T) = k \cdot ([[o.TU]] - T)$
+
+      **3. Plausibilität:** Solange $T < [[o.TU]]$, ist $\frac{dT}{dt} > 0$ (der Wein erwärmt sich), und die Erwärmung wird langsamer, je näher $T$ an $[[o.TU]]$ °C kommt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die konstante Anfangsdifferenz $[[o.TU]] - [[o.T0]]$ statt $[[o.TU]] - T$ verwenden.
+      - $\frac{dT}{dt} = k \cdot T$ (exponentielles Wachstum) ansetzen.
+  c2:
+    hints:
+      - |-
+        Allgemeine Lösung: $T(t) = [[o.TU]] - C \cdot e^{-kt}$.
+      - |-
+        $T(0) = [[o.T0]]$ ⇒ $C = [[o.TU]] - [[o.T0]] = [[o.TU - o.T0]]$.
+      - |-
+        $T([[o.t1]]) = [[o.T1]]$ ⇒ $e^{-k \cdot [[o.t1]]} = \frac{[[o.TU - o.T1]]}{[[o.TU - o.T0]]}$.
+    solution: |-
+      **1. Ansatz:** $T(t) = [[o.TU]] - C \cdot e^{-kt}$
+
+      **2. Anfangswert:** $[[o.T0]] = [[o.TU]] - C$ ⇒ $C = [[o.TU - o.T0]]$
+
+      **3. Zweiter Messwert:** $[[o.T1]] = [[o.TU]] - [[o.TU - o.T0]] \cdot e^{-k \cdot [[o.t1]]}$ ⇒ $e^{-k \cdot [[o.t1]]} = \frac{[[o.TU - o.T1]]}{[[o.TU - o.T0]]}$
+
+      **4. $k$:** $k = -\frac{\ln\left(\frac{[[o.TU - o.T1]]}{[[o.TU - o.T0]]}\right)}{[[o.t1]]} \approx [[num(-ln((o.TU-o.T1)/(o.TU-o.T0))/o.t1,5)]]$
+
+      **5. Lösung:** $T(t) = [[o.TU]] - [[o.TU - o.T0]] \cdot e^{-[[num(-ln((o.TU-o.T1)/(o.TU-o.T0))/o.t1,5)]] t}$
+
+      **Mit GeoGebra:** `LöseDgl(y' = k*([[o.TU]] - y), x, y)`; oder direkt `Löse([[o.T1]] = [[o.TU]] - [[o.TU - o.T0]] exp(-k*[[o.t1]]), k)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $C = [[o.TU]]$ statt $C = [[o.TU]] - [[o.T0]]$ setzen.
+      - Beim Logarithmieren das Minus vergessen (negatives $k$).
+  c3:
+    hints:
+      - |-
+        Setzen Sie $T(t) = [[o.T2]]$ in die Lösung aus c2 ein.
+      - |-
+        $e^{-kt} = \frac{[[o.TU]] - [[o.T2]]}{[[o.TU - o.T0]]} = \frac{[[o.TU - o.T2]]}{[[o.TU - o.T0]]}$.
+      - |-
+        Logarithmieren und durch $-k$ dividieren.
+    solution: |-
+      **1. Gleichung:** $[[o.T2]] = [[o.TU]] - [[o.TU - o.T0]] \cdot e^{-kt}$
+
+      **2. Umformen:** $e^{-kt} = \frac{[[o.TU - o.T2]]}{[[o.TU - o.T0]]}$
+
+      **3. Lösen:** $t = -\frac{\ln\left(\frac{[[o.TU - o.T2]]}{[[o.TU - o.T0]]}\right)}{[[num(-ln((o.TU-o.T1)/(o.TU-o.T0))/o.t1,5)]]} \approx [[num(ln((o.TU-o.T2)/(o.TU-o.T0))/ln((o.TU-o.T1)/(o.TU-o.T0))*o.t1,1)]]$ min
+
+      **Mit GeoGebra:** `Löse([[o.T2]] = [[o.TU]] - [[o.TU - o.T0]] exp(-k*t), t)` mit dem $k$ aus c2, oder Schnittpunkt von $T$ mit `y = [[o.T2]]`.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Den gerundeten $k$-Wert zu grob runden – das verfälscht $t$.
+      - Lineare Erwärmung annehmen und einfach proportional hochrechnen.

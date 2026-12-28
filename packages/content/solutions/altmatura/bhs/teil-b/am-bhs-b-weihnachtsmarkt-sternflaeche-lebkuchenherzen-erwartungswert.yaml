@@ -1,0 +1,64 @@
+id: am-bhs-b-weihnachtsmarkt-sternflaeche-lebkuchenherzen-erwartungswert
+subtasks:
+  b2:
+    hints:
+      - |-
+        Der Stern besteht aus 10 kongruenten Dreiecken – berechnen Sie zuerst eines.
+      - |-
+        Dreiecksfläche aus zwei Seiten und eingeschlossenem Winkel: $\frac{1}{2} \cdot a \cdot b \cdot \sin(36°)$.
+      - |-
+        Sternfläche $= 10 \cdot$ Dreiecksfläche.
+    solution: |-
+      **1. Ein Dreieck:** $A_\Delta = \frac{1}{2} \cdot [[o.a]] \cdot [[o.b]] \cdot \sin(36°) \approx [[num(0.5*val(o.a)*val(o.b)*sind(36),4)]]$ cm²
+
+      **2. Stern:** $A = 10 \cdot A_\Delta \approx [[num(5*val(o.a)*val(o.b)*sind(36),2)]]$ cm²
+
+      **Mit GeoGebra:** `10 * 1/2 * [[dot(val(o.a))]] * [[dot(val(o.b))]] * sin(36°)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Nur 5 statt 10 Dreiecke zählen (halbe Fläche).
+      - Den Faktor $\frac{1}{2}$ vergessen oder mit $\cos$ statt $\sin$ rechnen.
+  c:
+    hints:
+      - |-
+        Ein Herz ist ein „flacher Körper“: Volumen = Grundfläche · Dicke.
+      - |-
+        $N$ Herzen haben das Volumen $V = N \cdot A \cdot d$.
+      - |-
+        Nach $N$ auflösen.
+    solution: |-
+      **1. Ein Herz:** $V_1 = A \cdot d$
+
+      **2. Alle Herzen:** $V = N \cdot A \cdot d$
+
+      **3. Umformen:** $N = \frac{V}{A \cdot d}$ (Einheiten: $\frac{\text{cm}^3}{\text{cm}^2 \cdot \text{cm}}$ ist dimensionslos ✓)
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Den Bruch umdrehen ($\frac{A \cdot d}{V}$).
+      - Die Dicke addieren statt multiplizieren.
+  d:
+    hints:
+      - |-
+        Die Summe aller Wahrscheinlichkeiten ist 1: $P(4) = 1 - (P(0) + P(1) + P(2) + P(3))$.
+      - |-
+        Erwartungswert: $E = 0 \cdot P(0) + 1 \cdot P(1) + 2 \cdot P(2) + 3 \cdot P(3) + 4 \cdot P(4)$.
+      - |-
+        Der Summand für 0 Gläser fällt weg; vergessen Sie den Summanden $4 \cdot P(4)$ nicht.
+    solution: |-
+      **1. Gegebene Werte:** [[o.tab]]
+
+      **2. Fehlende Wahrscheinlichkeit:** $P(4) = 1 - \big(P(0) + P(1) + P(2) + P(3)\big)$
+
+      **3. Erwartungswert:** $E = 1 \cdot P(1) + 2 \cdot P(2) + 3 \cdot P(3) + 4 \cdot P(4)$
+
+      **Mit GeoGebra:** In der Tabellenansicht Spalte A: 0 bis 4, Spalte B: die Wahrscheinlichkeiten; dann `Summe(A1:A5 * B1:B5)` bzw. `Mittelwert({0,1,2,3,4}, {Wahrscheinlichkeiten})`.
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - $4 \cdot P(4)$ im Erwartungswert weglassen.
+      - Den Erwartungswert als Mittelwert der Anzahlen $\frac{0 + 1 + 2 + 3 + 4}{5} = 2$ berechnen.

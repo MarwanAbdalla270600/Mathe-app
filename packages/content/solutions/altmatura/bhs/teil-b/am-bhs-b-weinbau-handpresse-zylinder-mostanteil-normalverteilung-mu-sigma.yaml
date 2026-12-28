@@ -1,0 +1,66 @@
+id: am-bhs-b-weinbau-handpresse-zylinder-mostanteil-normalverteilung-mu-sigma
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zylindervolumen: $V = r^2 \pi h$.
+      - |-
+        $[[num(val(o.h2),1)]]$ m $= [[num(val(o.h2)*100,0)]]$ cm $= 2 \cdot [[o.h]]$ cm; $[[o.r2]]$ cm $= 2 \cdot [[o.r]]$ cm.
+      - |-
+        $V$ ist proportional zu $h$, aber proportional zu $r^2$.
+    solution: |-
+      **1. Aussage 1:** $h$ verdoppelt ($[[o.h]]$ cm → $[[num(val(o.h2)*100,0)]]$ cm) ⇒ $V' = r^2 \pi \cdot 2h = 2V$ ✓
+
+      **2. Aussage 2:** $r$ verdoppelt ($[[o.r]]$ cm → $[[o.r2]]$ cm) ⇒ $V' = (2r)^2 \pi h = 4V$ ✗
+
+      **3. Fazit:** Nur Aussage 1 stimmt; für das doppelte Volumen müsste der Radius nur um den Faktor $\sqrt{2}$ wachsen ($\approx [[num(o.r*sqrt(2),1)]]$ cm).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Einheiten nicht angleichen (m und cm).
+      - Annehmen, dass doppelter Radius doppeltes Volumen bedeutet.
+  a2:
+    hints:
+      - |-
+        Korbvolumen $V = [[o.r]]^2 \pi \cdot [[o.h]]$ cm³; 1000 cm³ = 1 L.
+      - |-
+        Traubenvolumen $= [[num(val(o.fd),2)]] \cdot V$.
+      - |-
+        Anteil $= \frac{[[o.M]]\text{ L}}{\text{Traubenvolumen in L}}$.
+    solution: |-
+      **1. Korbvolumen:** $V = [[o.r]]^2 \cdot \pi \cdot [[o.h]] \approx [[num(o.r^2*pi*o.h,0)]]$ cm³ $\approx [[num(o.r^2*pi*o.h/1000,2)]]$ L
+
+      **2. Trauben:** $[[num(val(o.fd),2)]] \cdot [[num(o.r^2*pi*o.h/1000,2)]] \approx [[num(val(o.fd)*o.r^2*pi*o.h/1000,2)]]$ L
+
+      **3. Anteil:** $\frac{[[o.M]]}{[[num(val(o.fd)*o.r^2*pi*o.h/1000,2)]]} \approx [[num(o.M/(val(o.fd)*o.r^2*pi*o.h/1000),4)]] \approx [[num(100*o.M/(val(o.fd)*o.r^2*pi*o.h/1000),1)]]\,\%$
+
+      **Mit GeoGebra:** `[[o.M]] / ([[dot(val(o.fd))]] * pi * [[o.r]]^2 * [[o.h]] / 1000)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Auf das ganze Korbvolumen statt auf die [[o.fp]] % Füllung beziehen.
+      - cm³ nicht in Liter umrechnen.
+  c:
+    hints:
+      - |-
+        Das Intervall ist symmetrisch um $\mu$ ⇒ $\mu$ ist die Intervallmitte.
+      - |-
+        Für 95 % gilt: $\mu \pm 1{,}96 \cdot \sigma$.
+      - |-
+        Halbe Intervallbreite $= \frac{[[o.hi]] - [[o.lo]]}{2} = 1{,}96 \cdot \sigma$.
+    solution: |-
+      **1. Erwartungswert:** $\mu = \frac{[[o.lo]] + [[o.hi]]}{2} = [[num((o.lo+o.hi)/2,1)]]$ ml
+
+      **2. Halbe Breite:** $\frac{[[o.hi]] - [[o.lo]]}{2} = [[num((o.hi-o.lo)/2,1)]]$ ml
+
+      **3. Standardabweichung:** $\sigma = \frac{[[num((o.hi-o.lo)/2,1)]]}{1{,}96} \approx [[num((o.hi-o.lo)/2/1.95996,2)]]$ ml
+
+      **Mit GeoGebra:** `InversNormal(0.975, 0, 1)` liefert $1{,}96$; Probe mit `Normal([[num((o.lo+o.hi)/2,1)]], [[dot(floor((o.hi-o.lo)/2/1.95996*100+0.5)/100)]], [[o.hi]]) - Normal([[num((o.lo+o.hi)/2,1)]], [[dot(floor((o.hi-o.lo)/2/1.95996*100+0.5)/100)]], [[o.lo]])` $\approx 0{,}95$.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - $1{,}645$ (einseitiges 95-%-Quantil) statt $1{,}96$ verwenden.
+      - Die ganze statt der halben Intervallbreite durch $1{,}96$ dividieren.

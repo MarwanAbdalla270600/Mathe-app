@@ -1,0 +1,50 @@
+id: am-bhs-b-weizenbier-hefe-logistisch-nicht-zutreffend-konfidenzintervall-t
+subtasks:
+  a2:
+    hints:
+      - |-
+        Zähler $[[o.c]] > 0$ und Nenner $1 + [[o.a]] e^{-[[o.k]] t} > 0$ – kann $f(t) = 0$ werden?
+      - |-
+        Für $t \to \infty$ geht $e^{-[[o.k]] t} \to 0$; der Nenner wird kleiner ⇒ $f$ steigt gegen $[[o.c]]$.
+      - |-
+        Logistische Funktionen haben genau eine Wendestelle bei $t = \frac{\ln([[o.a]])}{[[o.k]]}$.
+    solution: |-
+      **1. Nullstellen:** Bruch mit positivem Zähler und positivem Nenner ⇒ $f(t) > 0$ für alle $t$ ⇒ **keine** Nullstelle
+
+      **2. Monotonie:** Nenner fällt streng ⇒ $f$ steigt streng ✓
+
+      **3. Grenzwert:** $f(t) \to \frac{[[o.c]]}{1} = [[o.c]]$ ✓
+
+      **4. Wendestelle:** $t_W = \frac{\ln([[o.a]])}{[[o.k]]} \approx [[num(ln(o.a)/val(o.k),2)]]$ h – genau eine ✓
+
+      **Mit GeoGebra:** `f(t) = [[o.c]]/(1 + [[o.a]] exp(-[[dot(val(o.k))]] t))`, dann `Nullstelle(f)` (kein Ergebnis) und `Wendepunkt(f)`.
+
+      **Ergebnis:** Nicht zutreffend ist [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Startwert $f(0) = \frac{[[o.c]]}{[[o.a + 1]]}$ mit einer Nullstelle verwechseln.
+      - Übersehen, dass die Frage nach der **nicht** zutreffenden Aussage fragt.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie $\bar{x}$ und die Stichprobenstandardabweichung $s$ (mit $n - 1$).
+      - |-
+        $\sigma$ unbekannt ⇒ $t$-Verteilung mit $[[o.n - 1]]$ Freiheitsgraden; für [[o.g]] % zweiseitig: $t \approx [[num((o.g == 90 ? (o.n == 8 ? 1.8946 : o.n == 9 ? 1.8595 : 1.8331) : (o.n == 8 ? 2.3646 : o.n == 9 ? 2.3060 : 2.2622)),4)]]$.
+      - |-
+        Intervall: $\bar{x} \pm [[num((o.g == 90 ? (o.n == 8 ? 1.8946 : o.n == 9 ? 1.8595 : 1.8331) : (o.n == 8 ? 2.3646 : o.n == 9 ? 2.3060 : 2.2622)),4)]] \cdot \frac{s}{\sqrt{[[o.n]]}}$.
+    solution: |-
+      **1. Daten:** $n = [[o.n]]$ Füllmengen (siehe Angabe)
+
+      **2. Kennzahlen:** $\bar{x} = \frac{\text{Summe}}{[[o.n]]}$, $s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{[[o.n - 1]]}}$
+
+      **3. Quantil:** $t_{[[o.n - 1]];\ [[num((1+o.g/100)/2,3)]]} \approx [[num((o.g == 90 ? (o.n == 8 ? 1.8946 : o.n == 9 ? 1.8595 : 1.8331) : (o.n == 8 ? 2.3646 : o.n == 9 ? 2.3060 : 2.2622)),4)]]$
+
+      **4. Intervall:** $\left\lbrack \bar{x} - [[num((o.g == 90 ? (o.n == 8 ? 1.8946 : o.n == 9 ? 1.8595 : 1.8331) : (o.n == 8 ? 2.3646 : o.n == 9 ? 2.3060 : 2.2622)),4)]] \cdot \frac{s}{\sqrt{[[o.n]]}};\ \bar{x} + [[num((o.g == 90 ? (o.n == 8 ? 1.8946 : o.n == 9 ? 1.8595 : 1.8331) : (o.n == 8 ? 2.3646 : o.n == 9 ? 2.3060 : 2.2622)),4)]] \cdot \frac{s}{\sqrt{[[o.n]]}} \right\rbrack$
+
+      **Mit GeoGebra:** `l = {[[o.data]]}`, dann `TMittelwertSchätzer(l, [[dot(o.g/100)]])` liefert das Intervall direkt (oder einzeln `Mittelwert(l)`, `stdev(l)`, `InversTVerteilung([[o.n - 1]], [[dot((1+o.g/100)/2)]])`).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Normalverteilungsquantil ($1{,}645$ bzw. $1{,}96$) statt des $t$-Quantils verwenden – das Intervall wird zu schmal.
+      - $s$ mit $n$ statt $n - 1$ berechnen oder durch $n$ statt $\sqrt{n}$ dividieren.

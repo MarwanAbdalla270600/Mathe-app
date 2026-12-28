@@ -1,0 +1,64 @@
+id: am-bhs-b-weltbevoelkerung-exponentialmodell-verdopplungszeit-fertilitaet-grenzwert
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wachstum um $[[num(val(o.p),1)]]\,\%$ pro Jahr ⇒ jedes Jahr wird mit demselben Faktor multipliziert.
+      - |-
+        Wachstumsfaktor $a = 1 + \frac{[[num(val(o.p),1)]]}{100} = [[num(1+val(o.p)/100,3)]]$.
+      - |-
+        $N_1(t) = N_0 \cdot a^t$ mit $N_0 = $ [[o.N0]].
+    solution: |-
+      **1. Modelltyp:** gleicher prozentueller Zuwachs ⇒ exponentielles Wachstum
+
+      **2. Faktor:** $a = 1 + \frac{[[num(val(o.p),1)]]}{100} = [[num(1+val(o.p)/100,3)]]$
+
+      **3. Gleichung:** $N_1(t) = N_0 \cdot [[num(1+val(o.p)/100,3)]]^t$ mit dem Startwert [[o.N0]] Milliarden
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $[[num(val(o.p),1)]]^t$ oder $[[num(val(o.p)/100,3)]]^t$ verwenden – die „1 +“ fehlt.
+      - Lineares Wachstum ansetzen.
+  a2:
+    hints:
+      - |-
+        Verdopplung: $N_0 \cdot a^t = 2 N_0$ ⇒ $a^t = 2$.
+      - |-
+        Logarithmieren: $t = \frac{\ln(2)}{\ln(a)}$.
+      - |-
+        $a = [[num(1+val(o.p)/100,3)]]$ einsetzen.
+    solution: |-
+      **1. Ansatz:** $[[num(1+val(o.p)/100,3)]]^t = 2$ (unabhängig vom Startwert)
+
+      **2. Logarithmieren:** $t = \frac{\ln(2)}{\ln([[num(1+val(o.p)/100,3)]])}$
+
+      **3. Wert:** $t \approx [[num(ln(2)/ln(1+val(o.p)/100),1)]]$ Jahre
+
+      **Mit GeoGebra:** `Löse([[dot(1+val(o.p)/100)]]^t = 2, t)` bzw. `ln(2)/ln([[dot(1+val(o.p)/100)]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\frac{2}{[[num(1+val(o.p)/100,3)]]}$ oder $\frac{100}{[[num(val(o.p),1)]]}$ rechnen.
+      - $\ln(2)$ durch $\ln([[num(val(o.p),1)]])$ teilen.
+  c1:
+    hints:
+      - |-
+        Betrachten Sie nur den Term $b \cdot e^{-\lambda t}$.
+      - |-
+        $e^{-\lambda t} = \frac{1}{e^{\lambda t}}$ und $e^{\lambda t} \to \infty$ für $t \to \infty$.
+      - |-
+        Also $b \cdot e^{-\lambda t} \to 0$ und $f(t) \to [[o.c]]$.
+    solution: |-
+      **1. Exponentialterm:** $\lambda > 0$ ⇒ $e^{-\lambda t} = \frac{1}{e^{\lambda t}} \to 0$ für $t \to \infty$
+
+      **2. Produkt:** $b \cdot e^{-\lambda t} \to b \cdot 0 = 0$ (bleibt aber stets positiv)
+
+      **3. Grenzwert:** $f(t) = [[o.c]] + b \cdot e^{-\lambda t} \to [[o.c]]$, von oben, ohne den Wert je zu erreichen
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $e^{-\lambda t} \to 1$ annehmen (das ist der Wert bei $t = 0$).
+      - Meinen, $[[o.c]]$ werde nach endlicher Zeit erreicht.

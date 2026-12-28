@@ -1,0 +1,68 @@
+id: am-bhs-b-werbung-geruecht-logistisch
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $t = [[o.t1]]$ in $N_G(t)$ ein.
+      - |-
+        Zuerst $e^{-[[o.k]] \cdot [[o.t1]]}$ berechnen, dann den Nenner.
+      - |-
+        Auf ganze Studierende runden.
+    solution: |-
+      **1. Exponent:** $e^{-[[o.k]] \cdot [[o.t1]]} = e^{-[[num(val(o.k)*o.t1,2)]]} \approx [[num(exp(-val(o.k)*o.t1),5)]]$
+
+      **2. Nenner:** $1 + [[o.N1]] \cdot [[num(exp(-val(o.k)*o.t1),5)]] \approx [[num(1+o.N1*exp(-val(o.k)*o.t1),3)]]$
+
+      **3. Wert:** $N_G([[o.t1]]) = \frac{[[o.N]]}{[[num(1+o.N1*exp(-val(o.k)*o.t1),3)]]} \approx [[num(o.N/(1+o.N1*exp(-val(o.k)*o.t1)),1)]]$
+
+      **Mit GeoGebra:** `NG(t) = [[o.N]]/(1 + [[o.N1]] exp(-[[dot(val(o.k))]] t))`, dann `NG([[o.t1]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $e^{-kt}$ mit $e^{-k} \cdot t$ verwechseln.
+      - Das Ergebnis der Kampagnenfunktion $N_W$ statt $N_G$ angeben.
+  b1:
+    hints:
+      - |-
+        Gesucht ist $t \geq 1$ mit $N_G(t) = N_W(t)$.
+      - |-
+        Die Gleichung ist algebraisch nicht lösbar – verwenden Sie Technologie.
+      - |-
+        Schnittpunkt der beiden Graphen für $t \geq 1$ bestimmen.
+    solution: |-
+      **1. Gleichung:** $\frac{[[o.N]]}{1 + [[o.N1]] e^{-[[o.k]] t}} = [[o.N]] \cdot (1 - e^{-[[o.m]] t})$
+
+      **2. Vereinfachen:** $[[o.N]]$ kürzen: $\frac{1}{1 + [[o.N1]] e^{-[[o.k]] t}} = 1 - e^{-[[o.m]] t}$
+
+      **3. Numerisch lösen:** $t \approx [[o.ts]]$ Tage (vorher erreicht die Kampagne mehr, danach das Gerücht)
+
+      **Mit GeoGebra:** `NG(t) = [[o.N]]/(1 + [[o.N1]] exp(-[[dot(val(o.k))]] t))`, `NW(t) = [[o.N]] (1 - exp(-[[dot(val(o.m))]] t))`, dann `LöseN(NG(t) = NW(t), t, 1, 30)` oder `Schneide(NG, NW, 1, 30)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Schnittpunkt bei $t \approx 0$ (beide nahe 0) statt den für $t \geq 1$ nehmen.
+      - Die Wendestelle von $N_G$ mit dem Schnittpunkt verwechseln.
+  c1:
+    hints:
+      - |-
+        Ein Maximum von $N_G'$ heißt: $N_G''(t_0) = 0$ mit Vorzeichenwechsel – eine Wendestelle von $N_G$.
+      - |-
+        Bei einer logistischen Funktion liegt die Wendestelle dort, wo der halbe Sättigungswert erreicht ist: $[[o.N1]] e^{-[[o.k]] t_0} = 1$.
+      - |-
+        $t_0 = \frac{\ln([[o.N1]])}{[[o.k]]}$.
+    solution: |-
+      **1. Bedingung:** $N_G'(t_0)$ maximal ⇒ $N_G''(t_0) = 0$ ⇒ Wendepunkt von $N_G$
+
+      **2. Berechnung:** $N_G(t_0) = \frac{[[o.N]]}{2}$ ⇔ $[[o.N1]] e^{-[[o.k]] t_0} = 1$ ⇒ $t_0 = \frac{\ln([[o.N1]])}{[[o.k]]} \approx [[num(ln(o.N1)/val(o.k),2)]]$ Tage
+
+      **3. Bedeutung:** Zu diesem Zeitpunkt verbreitet sich das Gerücht am schnellsten; danach ist $N_G'' < 0$ und die Ausbreitung verlangsamt sich.
+
+      **Mit GeoGebra:** `Wendepunkt(NG)` oder `Extremum(NG')`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Wendepunkt als Hochpunkt deuten („alle wissen es“).
+      - $\ln([[o.N1]])$ durch $2k$ statt durch $k$ dividieren.
