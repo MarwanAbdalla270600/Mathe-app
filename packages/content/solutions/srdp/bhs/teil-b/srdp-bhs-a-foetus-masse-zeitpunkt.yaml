@@ -1,0 +1,24 @@
+id: srdp-bhs-a-foetus-masse-zeitpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichung $m(t) = [[o.y]]$ aufstellen.
+      - |-
+        Mit dem Nenner multiplizieren: $1 + [[o.c]] e^{-[[o.k]] t} = \frac{[[o.Gm]]}{[[o.y]]}$.
+      - |-
+        $e^{-[[o.k]] t}$ isolieren und logarithmieren.
+    solution: |-
+      **1. Umformen:** $[[o.c]] \cdot e^{-[[o.k]] t} = \frac{[[o.Gm]]}{[[o.y]]} - 1 \approx [[num(o.Gm/o.y-1,4)]]$
+
+      **2. Isolieren:** $e^{-[[o.k]] t} \approx \frac{[[num(o.Gm/o.y-1,4)]]}{[[o.c]]} \approx [[num((o.Gm/o.y-1)/o.c,6)]]$
+
+      **3. Logarithmieren:** $t = -\frac{1}{[[o.k]]} \ln([[num((o.Gm/o.y-1)/o.c,6)]]) \approx [[num(-ln((o.Gm/o.y-1)/o.c)/val(o.k),1)]]$ Wochen
+
+      **Mit GeoGebra:** `m(t) = [[o.Gm]]/(1 + [[o.c]] exp(-[[dot(val(o.k))]] t))`, dann `Löse(m(t) = [[o.y]], t)`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die „$-1$“ beim Umformen vergessen.
+      - Das Vorzeichen beim Logarithmieren verlieren (negative Zeit).

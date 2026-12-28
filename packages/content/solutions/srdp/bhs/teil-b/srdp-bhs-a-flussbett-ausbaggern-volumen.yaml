@@ -1,0 +1,26 @@
+id: srdp-bhs-a-flussbett-ausbaggern-volumen
+subtasks:
+  a:
+    hints:
+      - |-
+        $\int_0^{[[o.hB]]} h(x)\,dx$ und $\int_0^{[[o.hb]]} f(x)\,dx$ sind (negative) Flächen der halben Querschnitte.
+      - |-
+        Ihre Differenz (mal 2) ist die zusätzliche Querschnittsfläche; mal Länge $L$ ergibt ein Volumen.
+      - |-
+        Fläche einer Parabel-Mulde: $\frac{2}{3} \cdot \text{Breite} \cdot \text{Tiefe}$.
+    solution: |-
+      **1. Bedeutung:** $2 \cdot |\ldots|$ = auszubaggernde Querschnittsfläche in m²; mal $L = [[o.L]]$ m ⇒ Volumen des auszubaggernden Materials in m³
+
+      **2. Flächen:** neu: $\frac{2}{3} \cdot [[o.B]] \cdot [[o.D]] = [[num(2/3*o.B*val(o.D),1)]]$ m²; alt: $\frac{2}{3} \cdot [[o.b]] \cdot [[o.d]] = [[num(2/3*o.b*val(o.d),1)]]$ m²
+
+      **3. Differenz:** $[[num(2/3*(o.B*val(o.D)-o.b*val(o.d)),1)]]$ m²
+
+      **4. Volumen:** $[[num(2/3*(o.B*val(o.D)-o.b*val(o.d)),1)]] \cdot [[o.L]] \approx [[num(2/3*(o.B*val(o.D)-o.b*val(o.d))*o.L,0)]]$ m³
+
+      **Mit GeoGebra:** `h(x) = [[dot(val(o.D))]]/[[dot(val(o.hB))]]^2 x^2 - [[dot(val(o.D))]]`, `f(x) = [[dot(val(o.d))]]/[[dot(val(o.hb))]]^2 x^2 - [[dot(val(o.d))]]`, dann `2*abs(Integral(h, 0, [[dot(val(o.hB))]]) - Integral(f, 0, [[dot(val(o.hb))]]))*[[o.L]]`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Faktor $L$ übersehen und den Ausdruck als Fläche deuten.
+      - Den Faktor 2 (Symmetrie) vergessen.

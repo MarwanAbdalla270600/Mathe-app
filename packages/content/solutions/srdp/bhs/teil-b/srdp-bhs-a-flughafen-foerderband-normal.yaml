@@ -1,0 +1,24 @@
+id: srdp-bhs-a-flughafen-foerderband-normal
+subtasks:
+  a:
+    hints:
+      - |-
+        $|\vec{v}| = \sqrt{[[o.vx]]^2 + [[o.vy]]^2}$ in m/s; für m/min mit 60 multiplizieren.
+      - |-
+        Normal: $\vec{v} \cdot \vec{w} = 0$.
+      - |-
+        $[[o.vx]] \cdot (-1) + [[o.vy]] \cdot y_w = 0$ nach $y_w$ lösen.
+    solution: |-
+      **1. Betrag:** $|\vec{v}| = \sqrt{[[o.vx]]^2 + [[o.vy]]^2} \approx [[num(sqrt(val(o.vx)^2+val(o.vy)^2),4)]]$ m/s $\approx [[num(60*sqrt(val(o.vx)^2+val(o.vy)^2),1)]]$ m/min
+
+      **2. Skalarprodukt:** $-[[o.vx]] + [[o.vy]] \cdot y_w = 0$
+
+      **3. Lösen:** $y_w = \frac{[[o.vx]]}{[[o.vy]]} \approx [[num(val(o.vx)/val(o.vy),3)]]$
+
+      **Mit GeoGebra:** `v = Vektor(([[dot(val(o.vx))]], [[dot(val(o.vy))]]))`, `60*Länge(v)`; `Löse(v*Vektor((-1, y)) = 0, y)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Umrechnung von m/s in m/min vergessen oder durch 60 dividieren.
+      - Beim Skalarprodukt das Vorzeichen von $-1$ verlieren.

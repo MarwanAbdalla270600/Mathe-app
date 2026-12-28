@@ -1,0 +1,24 @@
+id: srdp-bhs-a-fluessigkeitsbehaelter-loesung-deuten
+subtasks:
+  a:
+    hints:
+      - |-
+        Auf der linken Seite steht ein Funktionswert $F(t)$ – also eine Flüssigkeitsmenge in L.
+      - |-
+        Die Unbekannte $t$ ist die Füllzeit in min.
+      - |-
+        Lösen ergibt den Zeitpunkt, zu dem $[[o.y]]$ L im Behälter sind.
+    solution: |-
+      **1. Bedeutung der Gleichung:** $F(t) = [[o.y]]$ – gesucht ist die Zeit, zu der die Menge $[[o.y]]$ L beträgt.
+
+      **2. Lösen:** $e^{-[[o.lam]] t} = \frac{[[o.S]] - [[o.y]]}{[[o.Am]]} = \frac{[[o.S - o.y]]}{[[o.Am]]}$ ⇒ $t = -\frac{\ln\left(\frac{[[o.S - o.y]]}{[[o.Am]]}\right)}{[[o.lam]]} \approx [[num(-ln((o.S-o.y)/o.Am)/val(o.lam),1)]]$ min
+
+      **3. Deutung:** Nach ca. $[[num(-ln((o.S-o.y)/o.Am)/val(o.lam),0)]]$ min befinden sich $[[o.y]]$ L im Behälter (nicht: zusätzlich zugeflossen).
+
+      **Mit GeoGebra:** `Löse([[o.y]] = [[o.S]] - [[o.Am]] exp(-[[dot(val(o.lam))]] t), t)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Zeit und Menge vertauschen.
+      - $[[o.y]]$ L als Zuwachs statt als Gesamtmenge deuten.
