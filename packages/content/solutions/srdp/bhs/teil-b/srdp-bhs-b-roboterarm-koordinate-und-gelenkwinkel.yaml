@@ -1,0 +1,22 @@
+id: srdp-bhs-b-roboterarm-koordinate-und-gelenkwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Teil $a$: horizontale Komponente $a \cos(\alpha)$. Teil $b$ ist um $\beta$ nach unten abgeknickt: Winkel zur $x$-Achse $\alpha - \beta$.
+      - |-
+        $x_1 = a \cos(\alpha) + b \cos(\alpha - \beta)$.
+      - |-
+        Für $\delta$: Dreieck $O$, Gelenk, $P_2$ mit den Seiten $a$, $b$ und $\overline{OP_2}$; $\delta$ liegt $\overline{OP_2}$ gegenüber.
+    solution: |-
+      **1. Koordinate:** $x_1 = a \cdot \cos(\alpha) + b \cdot \cos(\alpha - \beta)$
+
+      **2. Abstand:** $\overline{OP_2} = \sqrt{[[o.px]]^2 + [[o.py]]^2} = \sqrt{[[o.px^2+o.py^2]]} \approx [[num(sqrt(o.px^2+o.py^2),2)]]$ cm
+
+      **3. Kosinussatz:** $\cos(\delta) = \frac{[[o.a]]^2 + [[o.b]]^2 - [[o.px^2+o.py^2]]}{2 \cdot [[o.a]] \cdot [[o.b]]} \approx [[num((o.a^2+o.b^2-o.px^2-o.py^2)/(2*o.a*o.b),4)]]$ ⇒ $\delta \approx [[num(acosd((o.a^2+o.b^2-o.px^2-o.py^2)/(2*o.a*o.b)),2)]]°$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\alpha + \beta$ statt $\alpha - \beta$ (Knick nach unten).
+      - Im Kosinussatz die gegenüberliegende Seite falsch wählen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-regenschirme-fehler-erwartungswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Zweistufiges Baumdiagramm: Nähte (Fehler / kein Fehler), dann Muster.
+      - |-
+        I. Wahl: kein Fehler; III. Wahl: beide Fehler; II. Wahl: genau ein Fehler – zwei Pfade.
+      - |-
+        $E = [[o.e1]] \cdot P(\text{I}) + [[o.e2]] \cdot P(\text{II}) + [[o.e3]] \cdot P(\text{III})$.
+    solution: |-
+      **1. I. Wahl:** $(1 - [[o.pn]]) \cdot (1 - [[o.pm]]) = [[num(((1-val(o.pn))*(1-val(o.pm))),4)]]$
+
+      **2. II. Wahl:** $[[o.pn]] \cdot (1 - [[o.pm]]) + (1 - [[o.pn]]) \cdot [[o.pm]] = [[num((val(o.pn)*(1-val(o.pm))+(1-val(o.pn))*val(o.pm)),4)]]$
+
+      **3. III. Wahl:** $[[o.pn]] \cdot [[o.pm]] = [[num((val(o.pn)*val(o.pm)),4)]]$
+
+      **4. Erwartungswert:** $[[o.e1]] \cdot [[num(((1-val(o.pn))*(1-val(o.pm))),4)]] + [[o.e2]] \cdot [[num((val(o.pn)*(1-val(o.pm))+(1-val(o.pn))*val(o.pm)),4)]] + [[o.e3]] \cdot [[num((val(o.pn)*val(o.pm)),4)]] \approx [[num(o.e1*((1-val(o.pn))*(1-val(o.pm)))+o.e2*(val(o.pn)*(1-val(o.pm))+(1-val(o.pn))*val(o.pm))+o.e3*(val(o.pn)*val(o.pm)),2)]]$ €
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei II. Wahl nur einen Pfad berücksichtigen.
+      - Die Wahrscheinlichkeiten addieren statt multiplizieren.

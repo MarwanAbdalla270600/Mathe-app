@@ -1,0 +1,20 @@
+id: srdp-bhs-b-roboschiff-bojenabstand-tiefenwinkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Tiefenwinkel: $\tan(\alpha) = \frac{h}{d_1}$ ⇒ horizontale Entfernung $d_1 = \frac{[[o.h]]}{\tan([[o.al]]^\circ)}$; analog $d_2$.
+      - |-
+        $d_1$ und $d_2$ liegen in der Wasserebene und schließen den Horizontalwinkel $[[o.ep]]^\circ$ ein.
+      - |-
+        Kosinussatz für den Abstand der Bojen.
+    solution: |-
+      **1. Entfernungen:** $d_1 = \frac{[[o.h]]}{\tan([[o.al]]^\circ)} \approx [[num((o.h/tand(o.al)),2)]]$ m, $d_2 = \frac{[[o.h]]}{\tan([[o.be]]^\circ)} \approx [[num((o.h/tand(o.be)),2)]]$ m
+
+      **2. Kosinussatz:** $x = \sqrt{[[num((o.h/tand(o.al)),2)]]^2 + [[num((o.h/tand(o.be)),2)]]^2 - 2 \cdot [[num((o.h/tand(o.al)),2)]] \cdot [[num((o.h/tand(o.be)),2)]] \cdot \cos([[o.ep]]^\circ)} \approx [[num(sqrt((o.h/tand(o.al))^2+(o.h/tand(o.be))^2-2*(o.h/tand(o.al))*(o.h/tand(o.be))*cosd(o.ep)),1)]]$ m
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die schrägen Sichtlinien statt der horizontalen Entfernungen verwenden.
+      - $\sin$ statt $\tan$ beim Tiefenwinkel.

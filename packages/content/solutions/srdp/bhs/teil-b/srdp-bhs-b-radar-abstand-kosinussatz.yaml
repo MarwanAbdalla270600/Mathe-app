@@ -1,0 +1,22 @@
+id: srdp-bhs-b-radar-abstand-kosinussatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Dreieck $RAB$: zwei Seiten $a$, $b$ und der eingeschlossene Winkel $\alpha$ sind bekannt.
+      - |-
+        Kosinussatz: $d^2 = [[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[o.al]]^\circ)$.
+      - |-
+        Mindestabstand nach der Halbe-Tacho-Regel: $[[o.v]] : 2 = [[o.v/2]]$ m.
+    solution: |-
+      **1. Kosinussatz:** $d = \sqrt{[[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[o.al]]^\circ)} \approx [[num(sqrt(o.a^2+o.b^2-2*o.a*o.b*cosd(o.al)),1)]]$ m
+
+      **2. Mindestabstand:** $[[o.v/2]]$ m
+
+      **3. Vergleich:** $[[num(sqrt(o.a^2+o.b^2-2*o.a*o.b*cosd(o.al)),1)]]$ m [[sqrt(o.a^2+o.b^2-2*o.a*o.b*cosd(o.al)) >= o.v/2 ? '$\geq$' : '$<$']] $[[o.v/2]]$ m ⇒ Sicherheitsabstand [[sqrt(o.a^2+o.b^2-2*o.a*o.b*cosd(o.al)) >= o.v/2 ? 'eingehalten' : 'nicht eingehalten']]
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $d = b - a$ rechnen (die Autos liegen nicht auf einer Linie mit $R$).
+      - Den Mindestabstand als volle Geschwindigkeit in m ansetzen.
