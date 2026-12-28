@@ -1,0 +1,64 @@
+id: am-bhs-b-piratenschiff-matte-ln-parameter-langbaenke-reckstange-winkel
+subtasks:
+  a1:
+    hints:
+      - |-
+        $A$ liegt auf dem Graphen: $f([[o.xA]]) = [[o.yA]]$.
+      - |-
+        Daraus $a = [[o.yA]] + [[o.c]] \cdot \ln([[num(val(o.xA) + val(o.s), 2)]])$.
+      - |-
+        Dann $f(x_B) = 0$ lösen: $\ln(x_B + [[o.s]]) = \frac{a}{[[o.c]]}$.
+    solution: |-
+      **1. Parameter $a$:** $[[o.yA]] = a - [[o.c]] \ln([[num(val(o.xA) + val(o.s), 2)]])$ ⇒ $a \approx [[num((val(o.yA) + val(o.c) * ln(val(o.xA) + val(o.s))), 3)]]$
+
+      **2. Nullstelle:** $[[num((val(o.yA) + val(o.c) * ln(val(o.xA) + val(o.s))), 3)]] - [[o.c]] \ln(x_B + [[o.s]]) = 0$ ⇒ $x_B + [[o.s]] = e^{[[num((val(o.yA) + val(o.c) * ln(val(o.xA) + val(o.s))) / val(o.c), 4)]]}$
+
+      **3. Ergebnis:** $x_B \approx [[num(exp((val(o.yA) + val(o.c) * ln(val(o.xA) + val(o.s))) / val(o.c)) - val(o.s), 3)]]$ m
+
+      **Mit GeoGebra:** `f(x) = a - [[dot(val(o.c))]] ln(x + [[dot(val(o.s))]])` mit Schieberegler bzw. `NLöse(f([[dot(val(o.xA))]]) = [[dot(val(o.yA))]], a)`, dann `Nullstelle(f)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\ln(x_A) + [[o.s]]$ statt $\ln(x_A + [[o.s]])$ rechnen.
+      - Beim Auflösen $e$ und $\ln$ falsch anwenden.
+  b1:
+    hints:
+      - |-
+        Zeichnen Sie die Senkrechte von der Stange zum Boden (Länge $r$).
+      - |-
+        Jede Bank ist Hypotenuse eines rechtwinkeligen Dreiecks; $r$ ist die Ankathete des Winkels an der Stange.
+      - |-
+        $\cos \alpha_k = \frac{r}{b_k}$; der Gesamtwinkel ist die Summe.
+    solution: |-
+      **1. Teilwinkel:** $\cos \alpha_1 = \frac{r}{b_1}$, $\cos \alpha_2 = \frac{r}{b_2}$
+
+      **2. Summe:** $\alpha = \alpha_1 + \alpha_2$
+
+      **3. Formel:** $\alpha = \arccos\left(\frac{r}{b_1}\right) + \arccos\left(\frac{r}{b_2}\right)$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Sinus statt Cosinus verwenden ($r$ ist Ankathete, nicht Gegenkathete).
+      - Die beiden Teilwinkel subtrahieren.
+  b2:
+    hints:
+      - |-
+        Die beiden Bänke und die Verbindung der Fußpunkte bilden ein Dreieck.
+      - |-
+        Bekannt: zwei Seiten und der eingeschlossene Winkel.
+      - |-
+        Cosinussatz: $d^2 = b_1^2 + b_2^2 - 2 b_1 b_2 \cos \alpha$.
+    solution: |-
+      **1. Cosinussatz:** $d^2 = [[o.b1]]^2 + [[o.b2]]^2 - 2 \cdot [[o.b1]] \cdot [[o.b2]] \cdot \cos [[o.al]]°$
+
+      **2. Rechnen:** $d^2 \approx [[num(val(o.b1) ^ 2 + val(o.b2) ^ 2 - 2 * val(o.b1) * val(o.b2) * cosd(val(o.al)), 3)]]$
+
+      **3. Wurzel:** $d \approx [[num(sqrt(val(o.b1) ^ 2 + val(o.b2) ^ 2 - 2 * val(o.b1) * val(o.b2) * cosd(val(o.al))), 2)]]$ m
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Beim stumpfen Winkel das Vorzeichen von $\cos$ falsch behandeln.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.

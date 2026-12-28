@@ -1,0 +1,86 @@
+id: am-bhs-b-parkgarage-barwert-wartung-auslastung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Betriebskosten bilden eine nachschüssige Jahresrente über [[o.n]] Jahre.
+      - |-
+        Barwert: $B_0 = R \cdot \frac{q^n - 1}{q - 1} \cdot \frac{1}{q^n}$ mit $q = [[num((1 + val(o.i) / 100), 3)]]$.
+      - |-
+        $R = [[num(val(o.B), 0)]]$, $n = [[o.n]]$.
+    solution: |-
+      **1. Aufzinsungsfaktor:** $q = 1 + \frac{[[num(val(o.i), 1)]]}{100} = [[num((1 + val(o.i) / 100), 3)]]$
+
+      **2. Barwert:** $B_0 = [[num(val(o.B), 0)]] \cdot \frac{[[num((1 + val(o.i) / 100), 3)]]^{[[o.n]]} - 1}{[[num((1 + val(o.i) / 100) - 1, 3)]]} \cdot \frac{1}{[[num((1 + val(o.i) / 100), 3)]]^{[[o.n]]}}$
+
+      **3. Ergebnis:** $B_0 \approx [[num(val(o.B) * (1 - (1 + val(o.i) / 100) ^ (-val(o.n))) / ((1 + val(o.i) / 100) - 1), 2)]]$ €
+
+      **Mit GeoGebra:** `BW([[dot(val(o.i) / 100)]], [[o.n]], -[[o.B]])` oder `[[o.B]] * (1 - [[dot((1 + val(o.i) / 100))]]^(-[[o.n]])) / [[dot((1 + val(o.i) / 100) - 1)]]`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur $[[num(val(o.B), 0)]] \cdot [[o.n]]$ rechnen (keine Abzinsung).
+      - Den Endwert statt des Barwerts berechnen.
+  b1:
+    hints:
+      - |-
+        Jede Wartung wird einzeln auf den Zeitpunkt $0$ abgezinst.
+      - |-
+        $B = \frac{W_1}{q^{10}} + \frac{W_2}{q^{20}} + \frac{W_3}{q^{30}}$ mit $q = [[num((1 + val(o.i) / 100), 3)]]$.
+      - |-
+        Nach $W_3$ umformen: $W_3 = \left(B - \frac{W_1}{q^{10}} - \frac{W_2}{q^{20}}\right) \cdot q^{30}$.
+    solution: |-
+      **1. Gleichung:** $B = \frac{W_1}{q^{10}} + \frac{W_2}{q^{20}} + \frac{W_3}{q^{30}}$ mit $B$ = [[o.WBt]], $W_1 = W_2$ = [[o.Wt]]
+
+      **2. Abzinsfaktoren:** $q^{-10} \approx [[num((1 + val(o.i) / 100) ^ (-10), 4)]]$, $q^{-20} \approx [[num((1 + val(o.i) / 100) ^ (-20), 4)]]$, $q^{-30} \approx [[num((1 + val(o.i) / 100) ^ (-30), 4)]]$
+
+      **3. Umformen:** $W_3 = \left(B - W_1 \cdot (q^{-10} + q^{-20})\right) \cdot q^{30}$ ⇒ $W_3 \approx$ [[o.W3t]]
+
+      **Mit GeoGebra:** `NLöse(B = W1 / q^10 + W1 / q^20 + W3 / q^30, W3)` mit den Zahlenwerten und `q = [[dot((1 + val(o.i) / 100))]]`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Barwert von $W_3$ als $W_3$ angeben (nicht wieder aufzinsen).
+      - Alle Wartungen mit demselben Exponenten abzinsen.
+  c1:
+    hints:
+      - |-
+        Volle Auslastung: alle [[o.P]] Plätze vermietet.
+      - |-
+        Einnahmen $=$ Miete $\cdot$ Plätze $\cdot$ Auslastungsgrad.
+      - |-
+        Auslastungsgrad $= \frac{\text{erwartete Einnahmen}}{\text{Einnahmen bei Vollauslastung}}$.
+    solution: |-
+      **1. Vollauslastung:** [[o.Mt]] $\cdot\ [[o.P]]$ pro Monat
+
+      **2. Verhältnis:** erwartete Einnahmen [[o.Et]] durch die Einnahmen bei Vollauslastung
+
+      **3. Auslastung:** $[[o.au]] \%$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Jahres- und Monatswerte mischen.
+      - Den Kehrwert bilden (Auslastung über 100 %).
+  d1:
+    hints:
+      - |-
+        Der Kapitalwert ist die Summe der Barwerte aller Einnahmen minus Anschaffungskosten.
+      - |-
+        Niedrigere Anschaffungskosten erhöhen den Kapitalwert bei jedem Zinssatz um denselben Betrag.
+      - |-
+        Der interne Zinssatz ist die Nullstelle der Kapitalwertfunktion.
+    solution: |-
+      **1. Bei [[o.ix]] %:** Kapitalwert $-$[[o.Cxt]]
+
+      **2. Senkung:** neuer Kapitalwert bei [[o.ix]] %: $-$[[o.Cxt]] $+$ [[o.dt]] $> 0$
+
+      **3. Folgerung:** Die Kapitalwertkurve fällt mit dem Zinssatz; ist sie bei [[o.ix]] % positiv, liegt die Nullstelle (der interne Zinssatz) über [[o.ix]] %.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Annehmen, der interne Zinssatz sinke durch geringere Kosten.
+      - Kapitalwert und internen Zinssatz verwechseln.

@@ -1,0 +1,58 @@
+id: am-bhs-b-pilzkultur-dgl-homogen-loesung-pruefen-anfangswert-mittelwert
+subtasks:
+  b2:
+    hints:
+      - |-
+        Homogen: das Störglied $a$ (ohne $m$) weglassen.
+      - |-
+        Kandidaten prüfen: $m'(t)$ berechnen und mit $a - \lambda m(t)$ vergleichen.
+      - |-
+        Allgemeine Lösung: $m(t) = \frac{a}{\lambda} + C \cdot e^{-\lambda t}$.
+    solution: |-
+      **1. Homogene Gleichung:** $\frac{dm}{dt} = -\lambda \cdot m$
+
+      **2. Einsetzen:** Für $m(t) = [[o.cand]]$ die Ableitung $m'(t)$ bilden und $a - \lambda \cdot m(t)$ ausrechnen.
+
+      **3. Vergleich:** Stimmen beide Seiten für alle $t$ überein, ist $m$ eine Lösung. Alle Lösungen haben die Form $\frac{a}{\lambda} + C e^{-\lambda t}$.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die homogene Gleichung mit $+\lambda m$ schreiben.
+      - Nur die homogene statt der gegebenen Gleichung prüfen.
+  b3:
+    hints:
+      - |-
+        Die Anfangsbedingung ist $m(0)$.
+      - |-
+        $e^0 = 1$.
+      - |-
+        $m(0) = [[o.M]] - [[o.D]]$.
+    solution: |-
+      **1. Einsetzen:** $m(0) = [[o.M]] - [[o.D]] \cdot e^{0}$
+
+      **2. Rechnen:** $m(0) = [[val(o.M) - val(o.D)]]$ µg
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $m(0) = [[o.M]]$ (das ist der Grenzwert für $t \to \infty$).
+      - $e^0 = 0$ setzen.
+  b4:
+    hints:
+      - |-
+        $\frac{1}{t_2 - t_1} \int_{t_1}^{t_2} m(t)\,dt$ ist der Integralmittelwert.
+      - |-
+        Er gibt den durchschnittlichen Funktionswert im Intervall an.
+      - |-
+        Einheit: die von $m$, also µg.
+    solution: |-
+      **1. Begriff:** Integralmittelwert = mittlerer Funktionswert von $m$ auf $\lbrack t_1; t_2 \rbrack$
+
+      **2. Deutung:** Die Masse beträgt im Zeitraum von $t_1$ bis $t_2$ durchschnittlich [[o.avg]] µg.
+
+      **Ergebnis:** [[o.b4A]]
+
+      **Typische Fehler:**
+      - Als mittlere Änderungsrate deuten.
+      - Als Massenzunahme im Zeitraum deuten.

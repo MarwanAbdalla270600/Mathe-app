@@ -1,0 +1,86 @@
+id: am-bhs-b-pensionsvorsorge-rente-zinssatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        In Monaten rechnen: $[[o.n1]]$ Jahre $= [[o.m1]]$ Raten, $q = [[num((1 + val(o.im) / 100), 4)]]$.
+      - |-
+        Vorschüssiger Endwert: $R \cdot q \cdot \frac{q^{[[o.m1]]} - 1}{q - 1}$.
+      - |-
+        Danach $[[o.m2]]$ Monate aufzinsen.
+    solution: |-
+      **1. Endwert der Raten:** $[[o.R]] \cdot [[num((1 + val(o.im) / 100), 4)]] \cdot \frac{[[num((1 + val(o.im) / 100), 4)]]^{[[o.m1]]} - 1}{[[num((1 + val(o.im) / 100) - 1, 4)]]} \approx [[o.E1]]$ €
+
+      **2. Aufzinsen:** $[[o.E1]] \cdot [[num((1 + val(o.im) / 100), 4)]]^{[[o.m2]]} \approx [[num(val(o.R) * (1 + val(o.im) / 100) * ((1 + val(o.im) / 100) ^ val(o.m1) - 1) / ((1 + val(o.im) / 100) - 1) * (1 + val(o.im) / 100) ^ val(o.m2), 2)]]$ €
+
+      **Mit GeoGebra:** `[[o.R]] * [[dot((1 + val(o.im) / 100))]] * ([[dot((1 + val(o.im) / 100))]]^[[o.m1]] - 1) / [[dot((1 + val(o.im) / 100) - 1)]] * [[dot((1 + val(o.im) / 100))]]^[[o.m2]]`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nachschüssig rechnen (Faktor $q$ fehlt).
+      - Die Liegezeit von [[o.n2]] Jahren vergessen.
+  b1:
+    hints:
+      - |-
+        Alle Zahlungen auf das Jahr 40 aufzinsen.
+      - |-
+        Laufzeiten: $40$, $40 - [[o.t1]] = [[o.u1]]$ und $40 - [[o.t2]] = [[o.u2]]$ Jahre.
+      - |-
+        Die Gleichung ist nur numerisch lösbar.
+    solution: |-
+      **1. Gleichung:** $[[o.K]] = [[o.P0]] q^{40} + [[o.P1]] q^{[[o.u1]]} + [[o.P2]] q^{[[o.u2]]}$
+
+      **2. Numerisch lösen:** $q \approx [[num(1 + val(o.ib) / 100, 4)]]$
+
+      **3. Zinssatz:** $i \approx [[o.ib]] \%$
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.Kt))]] = [[dot(val(o.P0t))]] q^40 + [[dot(val(o.P1t))]] q^[[o.u1]] + [[dot(val(o.P2t))]] q^[[o.u2]], q = 1.02)`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Als Exponenten die Einzahlungszeitpunkte $[[o.t1]]$ und $[[o.t2]]$ verwenden.
+      - Die erste Einzahlung nur $39$ Jahre verzinsen.
+  c1:
+    hints:
+      - |-
+        Das Kapital ist der Barwert einer nachschüssigen Rente.
+      - |-
+        $[[num(val(o.Ct), 0)]] = [[num(val(o.Wt), 0)]] \cdot \frac{q^n - 1}{q - 1} \cdot \frac{1}{q^n}$ mit $q = [[num((1 + val(o.ic) / 100), 3)]]$.
+      - |-
+        Nach $n$ lösen und abrunden.
+    solution: |-
+      **1. Gleichung:** $[[num(val(o.Ct), 0)]] = [[num(val(o.Wt), 0)]] \cdot \frac{1 - q^{-n}}{q - 1}$
+
+      **2. Umformen:** $q^{-n} = 1 - \frac{[[num(val(o.Ct), 0)]] \cdot [[num((1 + val(o.ic) / 100) - 1, 3)]]}{[[num(val(o.Wt), 0)]]} \approx [[num(1 - val(o.Ct) * ((1 + val(o.ic) / 100) - 1) / val(o.Wt), 4)]]$
+
+      **3. Logarithmieren:** $n = -\frac{\ln [[num(1 - val(o.Ct) * ((1 + val(o.ic) / 100) - 1) / val(o.Wt), 4)]]}{\ln [[num((1 + val(o.ic) / 100), 3)]]} \approx [[num(-ln(1 - val(o.Ct) * ((1 + val(o.ic) / 100) - 1) / val(o.Wt)) / ln((1 + val(o.ic) / 100)), 2)]]$ ⇒ [[floor(-ln(1 - val(o.Ct) * ((1 + val(o.ic) / 100) - 1) / val(o.Wt)) / ln((1 + val(o.ic) / 100)))]] volle Abhebungen
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.Ct))]] = [[dot(val(o.Wt))]] (1 - [[dot((1 + val(o.ic) / 100))]]^(-n)) / [[dot((1 + val(o.ic) / 100) - 1)]], n)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Aufrunden statt abrunden.
+      - $\frac{[[num(val(o.Ct), 0)]]}{[[num(val(o.Wt), 0)]]}$ ohne Zinsen rechnen.
+  c2:
+    hints:
+      - |-
+        Jährliche Zinsen: $[[num(val(o.Ct), 0)]] \cdot [[num((1 + val(o.ic) / 100) - 1, 3)]]$.
+      - |-
+        Vergleichen Sie mit dem abgehobenen Betrag.
+      - |-
+        Wird nur der Zinsertrag abgehoben, bleibt das Kapital unverändert (ewige Rente).
+    solution: |-
+      **1. Zinsen:** $[[num(val(o.Ct), 0)]] \cdot [[num((1 + val(o.ic) / 100) - 1, 3)]] = [[num(val(o.Ct) * ((1 + val(o.ic) / 100) - 1), 0)]]$ € pro Jahr
+
+      **2. Vergleich:** Abgehoben werden € [[o.Zt]] — genau die Zinsen.
+
+      **3. Folgerung:** Das Kapital von € [[o.Ct]] bleibt immer gleich (ewige Rente).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass das Kapital langsam schrumpft.
+      - Monats- statt Jahreszinsen rechnen.

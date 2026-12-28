@@ -1,0 +1,66 @@
+id: am-bhs-b-pensionskasse-ansparvarianten-monatszinssatz-vorschuessig-vollraten
+subtasks:
+  b1:
+    hints:
+      - |-
+        Je früher Geld eingezahlt wird, desto länger wird es verzinst.
+      - |-
+        Alle Varianten zahlen insgesamt $[[o.N]] R$ ein.
+      - |-
+        Vorschüssig (erste Zahlung sofort) bringt pro Zahlung ein Jahr mehr Zinsen.
+    solution: |-
+      **1. Gesamtbetrag:** gleich hoch ($[[o.N]] R$) in allen Varianten
+
+      **2. Zeitpunkt:** Doppelte Beträge in den ersten [[val(o.N) / 2]] Jahren liegen am längsten auf dem Konto.
+
+      **3. Vorschüssig:** Die erste Zahlung sofort bringt zusätzlich ein Jahr Zinsen.
+
+      **Mit GeoGebra:** Mit z. B. $R = 1$, $q = 1{,}03$ vergleichen: `2 * Summe(1.03^k, k, [[val(o.N) / 2 + 1]], [[o.N]])` gegen `Summe(1.03^k, k, 1, [[o.N]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass alle Varianten wegen gleicher Summe gleich sind.
+      - Die späten doppelten Zahlungen für günstiger halten.
+  c1:
+    hints:
+      - |-
+        Äquivalent heißt: 12 Monate mit $i_{12}$ ergeben dasselbe wie 1 Jahr mit $i$.
+      - |-
+        $(1 + i_{12})^{12} = 1 + i$.
+      - |-
+        $i_{12} = \sqrt[12]{[[num(1 + val(o.i) / 100, 3)]]} - 1$.
+    solution: |-
+      **1. Ansatz:** $(1 + i_{12})^{12} = [[num(1 + val(o.i) / 100, 3)]]$
+
+      **2. Wurzel:** $i_{12} = \sqrt[12]{[[num(1 + val(o.i) / 100, 3)]]} - 1 \approx [[num(((1 + val(o.i) / 100) ^ (1 / 12)) - 1, 6)]]$
+
+      **3. Prozent:** $i_{12} \approx [[num(100 * (((1 + val(o.i) / 100) ^ (1 / 12)) - 1), 4)]] \%$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\frac{[[num(val(o.i), 1)]]}{12}$ rechnen (relativer statt äquivalenter Zinssatz).
+      - Das Ergebnis nicht in Prozent umrechnen.
+  c3:
+    hints:
+      - |-
+        Vorschüssiger Barwert: $K = r \cdot \frac{q^n - 1}{q - 1} \cdot \frac{1}{q^{n-1}}$ mit $q = q_{12}$.
+      - |-
+        $q_{12} = \sqrt[12]{[[num(1 + val(o.i) / 100, 3)]]} \approx [[num(((1 + val(o.i) / 100) ^ (1 / 12)), 6)]]$.
+      - |-
+        Nach $n$ lösen (Logarithmus) und abrunden.
+    solution: |-
+      **1. Gleichung:** $[[num(val(o.K), 0)]] = [[num(val(o.r), 2)]] \cdot \frac{q^n - 1}{q - 1} \cdot \frac{1}{q^{n-1}}$ mit $q \approx [[num(((1 + val(o.i) / 100) ^ (1 / 12)), 6)]]$
+
+      **2. Umformen:** $1 - q^{-n} = \frac{K (q - 1)}{r \cdot q}$ ⇒ $n = -\frac{\ln\left(1 - \frac{K (q - 1)}{r q}\right)}{\ln q} \approx [[num((-ln(1 - val(o.K) * (((1 + val(o.i) / 100) ^ (1 / 12)) - 1) / (val(o.r) * ((1 + val(o.i) / 100) ^ (1 / 12)))) / ln(((1 + val(o.i) / 100) ^ (1 / 12)))), 2)]]$
+
+      **3. Vollraten:** abrunden ⇒ $[[floor((-ln(1 - val(o.K) * (((1 + val(o.i) / 100) ^ (1 / 12)) - 1) / (val(o.r) * ((1 + val(o.i) / 100) ^ (1 / 12)))) / ln(((1 + val(o.i) / 100) ^ (1 / 12)))) + 0.001)]]$
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.K))]] = [[dot(val(o.r))]] * (q^n - 1) / (q - 1) / q^(n - 1), n)` mit `q = [[dot(((1 + val(o.i) / 100) ^ (1 / 12)))]]`.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Die nachschüssige Formel verwenden.
+      - Aufrunden (die letzte Rate wäre keine Vollrate).

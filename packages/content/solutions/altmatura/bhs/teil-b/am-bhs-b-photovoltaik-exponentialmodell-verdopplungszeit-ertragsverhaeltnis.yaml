@@ -1,0 +1,42 @@
+id: am-bhs-b-photovoltaik-exponentialmodell-verdopplungszeit-ertragsverhaeltnis
+subtasks:
+  a1:
+    hints:
+      - |-
+        $a = P(0) = [[num(val(o.P0), 1)]]$.
+      - |-
+        Nach $[[val(o.y1) - val(o.y0)]]$ Jahren: $[[num(val(o.P0), 1)]] \cdot b^{[[val(o.y1) - val(o.y0)]]} = [[o.P1]]$.
+      - |-
+        Verdopplungszeit: $b^{t_2} = 2$ ⇒ $t_2 = \frac{\ln 2}{\ln b}$.
+    solution: |-
+      **1. Anfangswert:** $a = [[num(val(o.P0), 1)]]$
+
+      **2. Basis:** $b = \sqrt[ [[val(o.y1) - val(o.y0)]] ]{\frac{[[o.P1]]}{[[num(val(o.P0), 1)]]}} \approx [[num(((val(o.P1) / val(o.P0)) ^ (1 / (val(o.y1) - val(o.y0)))), 4)]]$
+
+      **3. Verdopplungszeit:** $t_2 = \frac{\ln 2}{\ln [[num(((val(o.P1) / val(o.P0)) ^ (1 / (val(o.y1) - val(o.y0)))), 4)]]} \approx [[num(ln(2) / ln(((val(o.P1) / val(o.P0)) ^ (1 / (val(o.y1) - val(o.y0))))), 2)]]$ Jahre
+
+      **Mit GeoGebra:** `b = ([[o.P1]] / [[dot(val(o.P0))]])^(1 / [[val(o.y1) - val(o.y0)]])`, dann `ln(2) / ln(b)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $b = \frac{[[o.P1]]}{[[num(val(o.P0), 1)]]}$ ohne Wurzel.
+      - Für die Verdopplungszeit $\frac{2}{b}$ oder $\ln b$ allein verwenden.
+  b1:
+    hints:
+      - |-
+        Das Integral der Leistung über die Zeit ist die Energie, also der Tagesertrag.
+      - |-
+        Der Quotient vergleicht den Tagesertrag Süd mit Ost-West.
+      - |-
+        $[[o.r]] = 1 [[val(o.r) < 1 ? '-' : '+']] [[num(abs(1 - val(o.r)), 2)]]$.
+    solution: |-
+      **1. Deutung der Integrale:** $\int_0^{[[o.T]]} f\,dt$ = Tagesertrag Süd, $\int_0^{[[o.T]]} g\,dt$ = Tagesertrag Ost-West
+
+      **2. Quotient:** $[[o.r]]$ ⇒ Süd ist [[num(100 * abs(1 - val(o.r)), 0)]] % [[val(o.r) < 1 ? 'kleiner' : 'größer']] als Ost-West.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Integrale als Leistung (statt Energie) deuten.
+      - Die Richtung des Vergleichs vertauschen.
