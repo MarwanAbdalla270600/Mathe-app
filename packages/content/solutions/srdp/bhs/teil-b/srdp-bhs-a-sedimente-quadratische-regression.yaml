@@ -1,0 +1,22 @@
+id: srdp-bhs-a-sedimente-quadratische-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine quadratische Regression $f(t) = a t^2 + b t + c$ durchführen.
+      - |-
+        Beginn 2010 entspricht $t = 60$.
+      - |-
+        $f(60)$ mit möglichst ungerundeten Koeffizienten berechnen.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num(((0.0007801256917156245*val(o.y0) - 0.0008743653343322261*val(o.y1) - 0.0007411873596987086*val(o.y2) + 1.9056920424008325e-06*val(o.y3) + 0.0008335213102729093*val(o.y4))),7)]] \cdot t^2 [[((0 - 0.05780027386999333*val(o.y0) + 0.03912348917656013*val(o.y1) + 0.040904997144331046*val(o.y2) + 0.008325376590871566*val(o.y3) - 0.030553589041769417*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((0 - 0.05780027386999333*val(o.y0) + 0.03912348917656013*val(o.y1) + 0.040904997144331046*val(o.y2) + 0.008325376590871566*val(o.y3) - 0.030553589041769417*val(o.y4)))),5)]] \cdot t [[((0.9657445966155815*val(o.y0) + 0.1217893959019648*val(o.y1) - 0.1016110164825449*val(o.y2) - 0.05551320180997858*val(o.y3) + 0.06959022577497716*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((0.9657445966155815*val(o.y0) + 0.1217893959019648*val(o.y1) - 0.1016110164825449*val(o.y2) - 0.05551320180997858*val(o.y3) + 0.06959022577497716*val(o.y4)))),2)]]$
+
+      **2. Prognose:** $f(60) \approx [[num(((0.0007801256917156245*val(o.y0) - 0.0008743653343322261*val(o.y1) - 0.0007411873596987086*val(o.y2) + 1.9056920424008325e-06*val(o.y3) + 0.0008335213102729093*val(o.y4)))*3600+((0 - 0.05780027386999333*val(o.y0) + 0.03912348917656013*val(o.y1) + 0.040904997144331046*val(o.y2) + 0.008325376590871566*val(o.y3) - 0.030553589041769417*val(o.y4)))*60+((0.9657445966155815*val(o.y0) + 0.1217893959019648*val(o.y1) - 0.1016110164825449*val(o.y2) - 0.05551320180997858*val(o.y3) + 0.06959022577497716*val(o.y4))),2)]]$ m
+
+      **Mit GeoGebra:** `f = TrendPoly({(0, [[dot(val(o.y0))]]), (20, [[dot(val(o.y1))]]), (35, [[dot(val(o.y2))]]), (45, [[dot(val(o.y3))]]), (52, [[dot(val(o.y4))]])}, 2)`, dann `f(60)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare statt quadratischer Regression wählen.
+      - Mit stark gerundeten Koeffizienten rechnen (bei kleinen $t^2$-Koeffizienten wirkt sich das stark aus).

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-schwarzfahrer-regression-funktionswert
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $f(t) = k \cdot t + d$ durchführen.
+      - |-
+        Die Steigung ist negativ (der Anteil sinkt).
+      - |-
+        $f(6)$ berechnen.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num(((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y3) + 0.2*val(o.y4))),3)]] \cdot t [[((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4)))),2)]]$
+
+      **2. Funktionswert:** $f(6) \approx [[num(((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y3) + 0.2*val(o.y4))),3)]] \cdot 6 [[((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4))) < 0 ? '-' : '+']] [[num(abs(((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4)))),2)]] \approx [[num(6*((0 - 0.2*val(o.y0) - 0.1*val(o.y1) + 0.1*val(o.y3) + 0.2*val(o.y4)))+((0.6*val(o.y0) + 0.4*val(o.y1) + 0.2*val(o.y2) - 0.2*val(o.y4))),2)]]$ %
+
+      **Mit GeoGebra:** `f = TrendPoly({(0, [[dot(val(o.y0))]]), (1, [[dot(val(o.y1))]]), (2, [[dot(val(o.y2))]]), (3, [[dot(val(o.y3))]]), (4, [[dot(val(o.y4))]])}, 1)`, dann `f(6)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Für $t = 6$ das Jahr $2006$ statt $2018$ annehmen.

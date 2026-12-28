@@ -1,0 +1,24 @@
+id: srdp-bhs-a-servomotor-gedaempfte-schwingung
+subtasks:
+  a:
+    hints:
+      - |-
+        $\sin\left([[o.k]] \cdot \frac{\pi}{[[o.k]]}\right) = \sin(\pi) = 0$.
+      - |-
+        Geschwindigkeit $= s'(t)$ mit Produktregel.
+      - |-
+        $s'(t) = 0$ ⇒ $[[o.k]] \cos([[o.k]] t) = [[o.dl]] \sin([[o.k]] t)$ ⇒ $\tan([[o.k]] t) = \frac{[[o.k]]}{[[o.dl]]}$.
+    solution: |-
+      **1. Position:** $s\left(\frac{\pi}{[[o.k]]}\right) = -[[o.c]] \cdot e^{-[[o.dl]] \frac{\pi}{[[o.k]]}} \cdot \sin(\pi) = 0$ ⇒ Bauteil wieder in der Ausgangslage
+
+      **2. Ableitung:** $s'(t) = -[[o.c]] \cdot e^{-[[o.dl]] t} \cdot \left(-[[o.dl]] \sin([[o.k]] t) + [[o.k]] \cos([[o.k]] t)\right)$
+
+      **3. Nullsetzen:** $\tan([[o.k]] t) = \frac{[[o.k]]}{[[o.dl]]} = [[num(o.k/val(o.dl),2)]]$ ⇒ $t = \frac{1}{[[o.k]]} \arctan([[num(o.k/val(o.dl),2)]]) \approx [[num(atand(o.k/val(o.dl))*pi/180/o.k,4)]]$ s (kleinste positive Lösung, Bogenmaß)
+
+      **Mit GeoGebra:** `s(x) = [[o.sx]]`, dann `Extremum(s, 0, 0.5)` – die erste Extremstelle ist die gesuchte Zeit.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Gradmodus verwenden.
+      - Die Nullstelle von $s$ mit der Nullstelle von $s'$ verwechseln.

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-schultertuch-maschen-reihen
+subtasks:
+  a:
+    hints:
+      - |-
+        Von der 1. bis zur 10. Reihe sind es $9$ Differenzen: $[[o.a1]] + 9d = [[o.a10]]$.
+      - |-
+        $a_n = [[o.a1]] + (n - 1) \cdot d$.
+      - |-
+        $a_n = [[o.N]]$ nach $n$ lösen.
+    solution: |-
+      **1. Differenz:** $d = \frac{[[o.a10]] - [[o.a1]]}{9} = [[num((o.a10-o.a1)/9,2)]]$
+
+      **2. Bildungsgesetz:** $a_n = [[o.a1]] + (n - 1) \cdot [[num((o.a10-o.a1)/9,2)]]$
+
+      **3. Anzahl der Reihen:** $[[o.a1]] + (n - 1) \cdot [[num((o.a10-o.a1)/9,2)]] = [[o.N]]$ ⇒ $n - 1 = \frac{[[o.N - o.a1]]}{[[num((o.a10-o.a1)/9,2)]]} = [[num((o.N-o.a1)*9/(o.a10-o.a1),2)]]$ ⇒ $n = [[num((o.N-o.a1)*9/(o.a10-o.a1)+1,2)]]$ Reihen
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $d = \frac{[[o.a10]] - [[o.a1]]}{10}$ (10 statt 9 Schritte).
+      - Das „$+ 1$“ bei der Reihenanzahl vergessen.
