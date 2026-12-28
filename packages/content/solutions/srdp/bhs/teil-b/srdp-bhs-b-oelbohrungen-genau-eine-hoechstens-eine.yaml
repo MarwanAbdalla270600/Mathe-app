@@ -1,0 +1,40 @@
+id: srdp-bhs-b-oelbohrungen-genau-eine-hoechstens-eine
+subtasks:
+  a:
+    hints:
+      - |-
+        „nur in Texas oder nur in Alaska“: zwei Pfade – Texas ja/Alaska nein und Texas nein/Alaska ja.
+      - |-
+        Unabhängigkeit: Wahrscheinlichkeiten entlang eines Pfades multiplizieren.
+      - |-
+        „höchstens einer“: Gegenereignis „in beiden Staaten Öl“.
+    solution: |-
+      **1. Genau einer:** $[[num(o.pT/100,2)]] \cdot [[num(1-o.pA/100,2)]] + [[num(1-o.pT/100,2)]] \cdot [[num(o.pA/100,2)]] = [[num(o.pT/100*(1-o.pA/100)+(1-o.pT/100)*o.pA/100,4)]]$, also $\approx [[num(100*(o.pT/100*(1-o.pA/100)+(1-o.pT/100)*o.pA/100),2)]]\,\%$
+
+      **2. Höchstens einer:** $1 - [[num(o.pT/100,2)]] \cdot [[num(o.pA/100,2)]] = [[num(1-o.pT*o.pA/10000,4)]]$, also $\approx [[num(100-o.pT*o.pA/100,2)]]\,\%$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei (1) nur einen Pfad berechnen.
+      - Bei (2) „kein Öl“ statt „höchstens einmal Öl“ berechnen.
+  b:
+    hints:
+      - |-
+        Vierfeldertafel mit Anteilen: Alaska $[[o1.al]]\,\%$, Texas $[[100 - o1.al]]\,\%$.
+      - |-
+        Alaska und Spanisch: [[o1.t]] von $[[o1.al]]\,\%$; Texas und Spanisch: $[[o1.sp]]\,\%$ minus diesen Anteil.
+      - |-
+        Gesucht ist $P(\text{Spanisch} \mid \text{Texas}) = \frac{P(\text{Texas} \cap \text{Spanisch})}{P(\text{Texas})}$.
+    solution: |-
+      **1. Alaska und Spanisch:** $[[num(((o1.t == 'Ein Drittel' ? 1/3 : (o1.t == 'Ein Sechstel' ? 1/6 : (o1.t == 'Ein Fünftel' ? 1/5 : 1/4)))),4)]] \cdot [[o1.al]]\,\% \approx [[num(((o1.t == 'Ein Drittel' ? 1/3 : (o1.t == 'Ein Sechstel' ? 1/6 : (o1.t == 'Ein Fünftel' ? 1/5 : 1/4))))*o1.al,2)]]\,\%$
+
+      **2. Texas und Spanisch:** $[[o1.sp]]\,\% - [[num(((o1.t == 'Ein Drittel' ? 1/3 : (o1.t == 'Ein Sechstel' ? 1/6 : (o1.t == 'Ein Fünftel' ? 1/5 : 1/4))))*o1.al,2)]]\,\% \approx [[num(o1.sp-((o1.t == 'Ein Drittel' ? 1/3 : (o1.t == 'Ein Sechstel' ? 1/6 : (o1.t == 'Ein Fünftel' ? 1/5 : 1/4))))*o1.al,2)]]\,\%$
+
+      **3. Bedingte Wahrscheinlichkeit:** $\frac{[[num(o1.sp-((o1.t == 'Ein Drittel' ? 1/3 : (o1.t == 'Ein Sechstel' ? 1/6 : (o1.t == 'Ein Fünftel' ? 1/5 : 1/4))))*o1.al,2)]]}{[[100 - o1.al]]} \approx [[num(100*(o1.sp-((o1.t == 'Ein Drittel' ? 1/3 : (o1.t == 'Ein Sechstel' ? 1/6 : (o1.t == 'Ein Fünftel' ? 1/5 : 1/4))))*o1.al)/(100-o1.al),2)]]\,\%$
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Durch alle Arbeiter/innen statt durch den Texas-Anteil teilen.
+      - Den Bruchteil auf alle Arbeiter/innen statt auf Alaska beziehen.

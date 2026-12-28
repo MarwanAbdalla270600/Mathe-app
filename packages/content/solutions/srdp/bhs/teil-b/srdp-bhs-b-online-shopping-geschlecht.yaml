@@ -1,0 +1,20 @@
+id: srdp-bhs-b-online-shopping-geschlecht
+subtasks:
+  a:
+    hints:
+      - |-
+        Vierfeldertafel mit Summe $1$: $P(O) = [[num(o.o/100,2)]]$, $P(M) = [[num(o.m/100,2)]]$, $P(M \cap O) = [[num(o.mo/100,2)]]$.
+      - |-
+        Weiblich und Online-Shopper: Spaltensumme $O$ minus $M \cap O$.
+      - |-
+        $P(O \mid M) = \frac{P(M \cap O)}{P(M)}$.
+    solution: |-
+      **1. Weiblich und Online-Shopper:** $[[num(o.o/100,2)]] - [[num(o.mo/100,2)]] = [[num((o.o-o.mo)/100,2)]]$
+
+      **2. Bedingte Wahrscheinlichkeit:** $P(O \mid M) = \frac{[[num(o.mo/100,2)]]}{[[num(o.m/100,2)]]} \approx [[num(o.mo/o.m,4)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Durch $P(O)$ statt durch $P(M)$ teilen.
+      - Für (1) $P(W) - P(M \cap O)$ rechnen.

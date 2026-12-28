@@ -1,0 +1,26 @@
+id: srdp-bhs-b-muesli-ungleichung-maximaler-erloes
+subtasks:
+  a:
+    hints:
+      - |-
+        $[[o.F]]$ kg $= [[1000*o.F]]$ g.
+      - |-
+        $[[o.f1]] x + [[o.f2]] y \leq [[1000*o.F]]$, dann durch den ggT kürzen.
+      - |-
+        Erlös $Z = [[o.pa]] x + [[o.pb]] y$ in allen Eckpunkten berechnen.
+    solution: |-
+      **1. Fruchtmischung:** $[[o.f1]] x + [[o.f2]] y \leq [[1000*o.F]]$ (gekürzt wie im Angebot)
+
+      **2. Erlöse in den Eckpunkten:**
+      - $Z(0, 40) = [[num((val(o.pa)*0+val(o.pb)*40),2)]]$
+      - $Z(20, 40) = [[num((val(o.pa)*20+val(o.pb)*40),2)]]$
+      - $Z(60, 20) = [[num((val(o.pa)*60+val(o.pb)*20),2)]]$
+      - $Z(70, 0) = [[num((val(o.pa)*70+val(o.pb)*0),2)]]$
+
+      **3. Maximum:** € $[[num(max(max((val(o.pa)*0+val(o.pb)*40),(val(o.pa)*20+val(o.pb)*40)),max((val(o.pa)*60+val(o.pb)*20),(val(o.pa)*70+val(o.pb)*0))),2)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - kg nicht in g umrechnen.
+      - Den Punkt $(70 \mid 40)$ verwenden, der kein Eckpunkt ist.

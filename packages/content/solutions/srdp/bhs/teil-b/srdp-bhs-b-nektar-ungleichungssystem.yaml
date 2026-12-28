@@ -1,0 +1,42 @@
+id: srdp-bhs-b-nektar-ungleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        Kirschsaft: $[[o.p1]]\,\%$ von $x$ plus $[[o.p2]]\,\%$ von $y$, höchstens $[[o.K]]$ hl.
+      - |-
+        Apfelsaft: $[[o.q1]]\,\%$ von $x$ plus $[[o.q2]]\,\%$ von $y$, höchstens $[[o.Am]]$ hl.
+      - |-
+        Prozent als Dezimalzahl schreiben; „maximal“ = $\leq$.
+    solution: |-
+      **1. Kirschsaft:** $[[num(o.p1/100,2)]] x + [[num(o.p2/100,2)]] y \leq [[o.K]]$
+
+      **2. Apfelsaft:** $[[num(o.q1/100,2)]] x + [[num(o.q2/100,2)]] y \leq [[o.Am]]$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Anteile einer Sorte statt einer Saftart in eine Ungleichung schreiben.
+      - Die verfügbaren Mengen vertauschen.
+  b:
+    hints:
+      - |-
+        Zielfunktion: $K(x, y) = [[o1.c1]] x + [[o1.c2]] y$ soll minimal werden.
+      - |-
+        Lösungsbereich liegt oberhalb aller drei Geraden $[[o1.u1]]$ usw. (mit „$=$“ statt „$\geq$“); die Eckpunkte sind Schnittpunkte benachbarter Geraden oder Achsenpunkte.
+      - |-
+        $K$ in allen Eckpunkten auswerten; der kleinste Wert ist das Minimum.
+    solution: |-
+      **1. Geraden:** Achsenabschnittsform ablesen: $\frac{x}{a} + \frac{y}{b} = 1$ schneidet die Achsen bei $(a \mid 0)$ und $(0 \mid b)$.
+
+      **2. Eckpunkte:** Schnittpunkte benachbarter Geraden durch Gleichsetzen bestimmen; dazu die Punkte auf $y = 900$ bzw. $x = 900$, falls der Bereich dort begrenzt ist.
+
+      **3. Kosten:** $K = [[o1.c1]] x + [[o1.c2]] y$ in jedem Eckpunkt berechnen und das Minimum wählen.
+
+      **Mit GeoGebra:** Die drei Ungleichungen und $0 \leq x \leq 900$, $0 \leq y \leq 900$ eingeben, Eckpunkte mit `Schneide` bestimmen und `K(x, y) = [[o1.c1]] x + [[o1.c2]] y` dort auswerten.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Den Lösungsbereich unterhalb der Geraden annehmen ($\geq$ übersehen).
+      - Das Maximum statt des Minimums der Kosten suchen.
