@@ -1,0 +1,42 @@
+id: srdp-bhs-b-kartenhaus-gluecksspiel
+subtasks:
+  c1:
+    hints:
+      - |-
+        $X$ hat zwei Werte: Gewinn $[[w]]$ (Ass) und $[[-l]]$ (kein Ass, Verlust als negativer Gewinn).
+      - |-
+        Es gibt $4$ Asse unter $[[nn]]$ Karten.
+      - |-
+        $P(X = [[w]]) = \frac{4}{[[nn]]}$, $P(X = [[-l]]) = \frac{[[nn - 4]]}{[[nn]]}$, dann kürzen.
+    solution: |-
+      **1. Werte:** $X \in \lbrace [[w]];\, [[-l]] \rbrace$
+
+      **2. Wahrscheinlichkeiten:** $P(X = [[w]]) = \frac{4}{[[nn]]} = [[frac(4, nn)]]$, $P(X = [[-l]]) = \frac{[[nn - 4]]}{[[nn]]} = [[frac(nn - 4, nn)]]$
+
+      **Kontrolle:** $[[frac(4, nn)]] + [[frac(nn - 4, nn)]] = 1$ ✓
+
+      **Ergebnis:** $P(X = [[w]]) = [[frac(4, nn)]]$ und $P(X = [[-l]]) = [[frac(nn - 4, nn)]]$
+
+      **Typische Fehler:**
+      - Den Verlust als positiven Wert $[[l]]$ eintragen.
+      - Wahrscheinlichkeiten vertauschen.
+  c2:
+    hints:
+      - |-
+        $E(X) = \sum x_i \cdot P(X = x_i)$.
+      - |-
+        $E(X) = [[w]] \cdot [[frac(4, nn)]] + ([[-l]]) \cdot [[frac(nn - 4, nn)]]$.
+      - |-
+        Ein negativer Erwartungswert bedeutet einen durchschnittlichen Verlust.
+    solution: |-
+      **1. Einsetzen:** $E(X) = [[w]] \cdot [[frac(4, nn)]] - [[l]] \cdot [[frac(nn - 4, nn)]]$
+
+      **2. Ausrechnen:** $E(X) = [[num(w * 4 / nn, 4)]] - [[num(l * (nn - 4) / nn, 4)]] \approx [[fix(ew, 2)]]$
+
+      **3. Deutung:** Im Mittel [[ew > 0 ? 'gewinnt' : 'verliert']] [[name]] etwa € [[eur(abs(ew))]] pro Spiel.
+
+      **Ergebnis:** $E(X) \approx [[fix(ew, 2)]]$
+
+      **Typische Fehler:**
+      - Den Verlust mit positivem Vorzeichen addieren.
+      - Durch $2$ teilen (Mittelwert der beiden Beträge).

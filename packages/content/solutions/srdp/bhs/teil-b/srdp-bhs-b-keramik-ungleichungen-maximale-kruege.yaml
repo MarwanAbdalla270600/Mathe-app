@@ -1,0 +1,22 @@
+id: srdp-bhs-b-keramik-ungleichungen-maximale-kruege
+subtasks:
+  a:
+    hints:
+      - |-
+        „Mindestens so viele Vasen wie Schüsseln“: $x \geq y$.
+      - |-
+        Ton in Gramm: $[[o.gv]] x + [[o.gs]] y \leq [[o.T]] \cdot 1000$.
+      - |-
+        Möglichst viele Becher: $x = [[o.X]]$ in $x + [[o.k]] y \leq [[o.ck]]$ einsetzen, auch $y \leq [[o.Ym]]$ beachten.
+    solution: |-
+      **1. Vasen und Schüsseln:** $x \geq y$ und $[[o.gv]] x + [[o.gs]] y \leq [[1000*o.T]]$
+
+      **2. Becher maximal:** $x = [[o.X]]$
+
+      **3. Krüge:** $[[o.X]] + [[o.k]] y \leq [[o.ck]]$ ⇒ $y \leq \frac{[[o.ck]] - [[o.X]]}{[[o.k]]} = [[num((o.ck-o.X)/o.k,2)]]$; zusätzlich $y \leq [[o.Ym]]$ ⇒ höchstens $[[min(o.Ym,floor((o.ck-o.X)/o.k))]]$ Krüge
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - kg nicht in g umrechnen.
+      - Nur $y \leq [[o.Ym]]$ verwenden und die gemeinsame Einschränkung übersehen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-jahresumsatz-quadratische-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Quadratische Regression: $E(t) = a t^2 + b t + c$ mit den Wertepaaren $(t \mid E(t))$.
+      - |-
+        Die $t$-Werte sind $1, 5, 9, 13, 17, 21$ – nicht $0$ bis $5$.
+      - |-
+        Mit Technologie (Regressionsmodell „Polynom 2. Grades“) die Koeffizienten bestimmen und mit den Angeboten vergleichen.
+    solution: |-
+      **1. Daten:** Punkte $\lbrace (1 \mid [[o.y0]]), \ldots, (21 \mid [[o.y5]]) \rbrace$ (Komma als Dezimalpunkt).
+
+      **2. Regression:** Die Methode der kleinsten Quadrate liefert $a \approx [[num(((0.005580357142857143*val(o.y0) - 0.0011160714285714285*val(o.y1) - 0.004464285714285714*val(o.y2) - 0.004464285714285714*val(o.y3) - 0.0011160714285714285*val(o.y4) + 0.005580357142857143*val(o.y5))),4)]]$, $b \approx [[num(((0 - 0.15848214285714285*val(o.y0) + 0.003125*val(o.y1) + 0.09107142857142857*val(o.y2) + 0.10535714285714286*val(o.y3) + 0.04598214285714286*val(o.y4) - 0.08705357142857142*val(o.y5))),4)]]$, $c \approx [[num(((0.9743303571428571*val(o.y0) + 0.31941964285714286*val(o.y1) - 0.08660714285714285*val(o.y2) - 0.24375*val(o.y3) - 0.15200892857142856*val(o.y4) + 0.18861607142857142*val(o.y5))),4)]]$.
+
+      **3. Modell:** $E(t) \approx [[num(((0.005580357142857143*val(o.y0) - 0.0011160714285714285*val(o.y1) - 0.004464285714285714*val(o.y2) - 0.004464285714285714*val(o.y3) - 0.0011160714285714285*val(o.y4) + 0.005580357142857143*val(o.y5))),4)]] t^2 [[((0 - 0.15848214285714285*val(o.y0) + 0.003125*val(o.y1) + 0.09107142857142857*val(o.y2) + 0.10535714285714286*val(o.y3) + 0.04598214285714286*val(o.y4) - 0.08705357142857142*val(o.y5))) < 0 ? '-' : '+']] [[num(abs(((0 - 0.15848214285714285*val(o.y0) + 0.003125*val(o.y1) + 0.09107142857142857*val(o.y2) + 0.10535714285714286*val(o.y3) + 0.04598214285714286*val(o.y4) - 0.08705357142857142*val(o.y5)))),4)]] t [[((0.9743303571428571*val(o.y0) + 0.31941964285714286*val(o.y1) - 0.08660714285714285*val(o.y2) - 0.24375*val(o.y3) - 0.15200892857142856*val(o.y4) + 0.18861607142857142*val(o.y5))) < 0 ? '-' : '+']] [[num(abs(((0.9743303571428571*val(o.y0) + 0.31941964285714286*val(o.y1) - 0.08660714285714285*val(o.y2) - 0.24375*val(o.y3) - 0.15200892857142856*val(o.y4) + 0.18861607142857142*val(o.y5)))),4)]]$
+
+      **Mit GeoGebra:** `TrendPoly({(1, [[dot(val(o.y0))]]), (5, [[dot(val(o.y1))]]), (9, [[dot(val(o.y2))]]), (13, [[dot(val(o.y3))]]), (17, [[dot(val(o.y4))]]), (21, [[dot(val(o.y5))]])}, 2)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Lineare statt quadratische Regression verwenden.
+      - Die Jahre als $t = 0, 1, 2, \ldots$ eingeben.

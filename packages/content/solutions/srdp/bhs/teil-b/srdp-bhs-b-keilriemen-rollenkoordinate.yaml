@@ -1,0 +1,22 @@
+id: srdp-bhs-b-keilriemen-rollenkoordinate
+subtasks:
+  a:
+    hints:
+      - |-
+        Abstandsformel: $\overline{BC}^2 = (x_C - x_B)^2 + (y_C - y_B)^2$.
+      - |-
+        Einsetzen: $[[o.BC]]^2 = ([[o.cx]] - [[o.bx]])^2 + (y_C - [[o.by]])^2$.
+      - |-
+        Da $C$ höher liegt als $B$, die positive Wurzel nehmen.
+    solution: |-
+      **1. Horizontaler Abstand:** $[[o.cx]] - [[o.bx]] = [[o.cx-o.bx]]$
+
+      **2. Vertikaler Abstand:** $y_C - [[o.by]] = \sqrt{[[o.BC]]^2 - ([[o.cx-o.bx]])^2} = \sqrt{[[o.BC^2-(o.cx-o.bx)^2]]} \approx [[num(sqrt(o.BC^2-(o.cx-o.bx)^2),2)]]$
+
+      **3. Koordinate:** $y_C \approx [[o.by]] + [[num(sqrt(o.BC^2-(o.cx-o.bx)^2),2)]] = [[num(o.by+sqrt(o.BC^2-(o.cx-o.bx)^2),2)]]$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur den vertikalen Abstand angeben und $y_B$ nicht addieren.
+      - Die negative Wurzel nehmen ($C$ läge dann tiefer als $B$).

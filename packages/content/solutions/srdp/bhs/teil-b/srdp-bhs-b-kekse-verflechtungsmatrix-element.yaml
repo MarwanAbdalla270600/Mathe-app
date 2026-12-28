@@ -1,0 +1,22 @@
+id: srdp-bhs-b-kekse-verflechtungsmatrix-element
+subtasks:
+  a:
+    hints:
+      - |-
+        Der erste Index $i$ gibt die Zeile an (was eingeht), der zweite $j$ die Spalte (wohinein es eingeht).
+      - |-
+        Reihenfolge: $1$ Taler, $2$ Sterne, $3$ Ringe, $4$ $P_1$, $5$ $P_2$, $6$ $P_3$.
+      - |-
+        $a_{ij}$ = Anzahl von $i$ in **einer** Einheit von $j$.
+    solution: |-
+      **1. Indizes:** $a_{[[o.ij]]}$: Zeile $=$ [[((o.ij == '14' ? 'Taler' : (o.ij == '15' ? 'Taler' : (o.ij == '25' ? 'Sterne' : (o.ij == '26' ? 'Sterne' : (o.ij == '34' ? 'Ringe' : 'Ringe'))))))]], Spalte $= [[((o.ij == '14' ? 'P_1' : (o.ij == '15' ? 'P_2' : (o.ij == '25' ? 'P_2' : (o.ij == '26' ? 'P_3' : (o.ij == '34' ? 'P_1' : 'P_3'))))))]]$
+
+      **2. Bedeutung:** $a_{[[o.ij]]}$ gibt an, wie viele [[((o.ij == '14' ? 'Taler' : (o.ij == '15' ? 'Taler' : (o.ij == '25' ? 'Sterne' : (o.ij == '26' ? 'Sterne' : (o.ij == '34' ? 'Ringe' : 'Ringe'))))))]] in einer Packung $[[((o.ij == '14' ? 'P_1' : (o.ij == '15' ? 'P_2' : (o.ij == '25' ? 'P_2' : (o.ij == '26' ? 'P_3' : (o.ij == '34' ? 'P_1' : 'P_3'))))))]]$ enthalten sind.
+
+      **3. Wert aus der Angabe:** Packungsinhalte ablesen: $P_1$: $[[o.t1]]$ Taler, $[[o.g1]]$ Ringe; $P_2$: $[[o.t2]]$ Taler, $[[o.s2]]$ Sterne; $P_3$: $[[o.s3]]$ Sterne, $[[o.g3]]$ Ringe.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Zeile und Spalte vertauschen.
+      - $a_{ij}$ als produzierte Gesamtmenge deuten.

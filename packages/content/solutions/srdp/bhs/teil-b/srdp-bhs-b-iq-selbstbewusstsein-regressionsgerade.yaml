@@ -1,0 +1,26 @@
+id: srdp-bhs-b-iq-selbstbewusstsein-regressionsgerade
+subtasks:
+  a:
+    hints:
+      - |-
+        $x$ … IQ-Punkte, $y$ … Selbstbewusstsein; lineare Regression $y = k \cdot x + d$.
+      - |-
+        $k = \frac{n \sum x_i y_i - \sum x_i \sum y_i}{n \sum x_i^2 - (\sum x_i)^2}$, $d = \bar y - k \bar x$ (in der Praxis mit Technologie).
+      - |-
+        Für (2) den IQ $[[o.iq]]$ in die Regressionsgerade einsetzen.
+    solution: |-
+      **1. Summen ($n = 10$):** $\sum x_i = [[(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)]]$, $\sum y_i = [[(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)]]$, $\sum x_i^2 = [[dot((o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2))]]$, $\sum x_i y_i = [[dot((o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9))]]$
+
+      **2. Steigung:** $k = \frac{10 \cdot [[dot((o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9))]] - [[(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)]] \cdot [[(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)]]}{10 \cdot [[dot((o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2))]] - [[(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)]]^2} \approx [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)),4)]]$
+
+      **3. Achsenabschnitt:** $d = \frac{[[(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)]]}{10} - [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)),4)]] \cdot \frac{[[(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)]]}{10} \approx [[num((((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10),2)]]$
+
+      **4. Prognose:** $y([[o.iq]]) \approx [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)),4)]] \cdot [[o.iq]] [[(((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10) < 0 ? '-' : '+']] [[num(abs((((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10)),2)]] \approx [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*o.iq+(((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10),2)]]$
+
+      **Mit GeoGebra:** Werte in die Tabellenansicht eintragen, markieren → Zweivariablen-Regressionsanalyse → Regressionsmodell „Linear“; dort kann man auch den Wert für $x = [[o.iq]]$ berechnen lassen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $x$ und $y$ vertauschen (Regression von IQ auf Selbstbewusstsein).
+      - Mit stark gerundeter Steigung prognostizieren.
