@@ -1,0 +1,24 @@
+id: srdp-bhs-a-brennofen-temperatur-nach-stunden
+subtasks:
+  a:
+    hints:
+      - |-
+        $T([[o.t1]]) = [[o.y1]]$: $[[o.Tu]] + [[o.Am]] \cdot e^{-k \cdot [[o.t1]]} = [[o.y1]]$.
+      - |-
+        $e^{-[[o.t1]]k} = \frac{[[o.y1 - o.Tu]]}{[[o.Am]]}$ ⇒ logarithmieren.
+      - |-
+        Mit $k$ dann $T([[o.t2]])$ berechnen.
+    solution: |-
+      **1. Ansatz:** $[[o.Am]] \cdot e^{-[[o.t1]]k} = [[o.y1]] - [[o.Tu]] = [[o.y1 - o.Tu]]$
+
+      **2. (-ln((o.y1-o.Tu)/o.Am)/val(o.t1))onstante:** $k = -\frac{1}{[[o.t1]]} \ln\left(\frac{[[o.y1 - o.Tu]]}{[[o.Am]]}\right) \approx [[num((-ln((o.y1-o.Tu)/o.Am)/val(o.t1)),4)]]$
+
+      **3. Temperatur:** $T([[o.t2]]) = [[o.Tu]] + [[o.Am]] \cdot e^{-[[num((-ln((o.y1-o.Tu)/o.Am)/val(o.t1)),4)]] \cdot [[o.t2]]} \approx [[num(o.Tu+o.Am*exp(-(-ln((o.y1-o.Tu)/o.Am)/val(o.t1))*o.t2),1)]]$ °C
+
+      **Mit GeoGebra:** `Löse([[o.Tu]] + [[o.Am]] exp(-k*[[dot(val(o.t1))]]) = [[o.y1]], k)`, dann `[[o.Tu]] + [[o.Am]] exp(-k*[[o.t2]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Umgebungstemperatur $[[o.Tu]]$ °C vor dem Logarithmieren nicht abziehen.
+      - Die Temperatur unter $[[o.Tu]]$ °C sinken lassen – sie nähert sich nur an.

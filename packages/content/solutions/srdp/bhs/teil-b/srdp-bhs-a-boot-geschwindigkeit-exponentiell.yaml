@@ -1,0 +1,22 @@
+id: srdp-bhs-a-boot-geschwindigkeit-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Zeit | Geschwindigkeit) eingeben und exponentielle Regression wählen.
+      - |-
+        Ergebnis $v(t) = a \cdot b^t$ mit $0 < b < 1$ (Abnahme).
+      - |-
+        Schätzwert: $v(5) = a \cdot b^5$.
+    solution: |-
+      **1. Regression:** $v(t) \approx [[num(exp((0.85*ln(val(o.y0)) + 0.45*ln(val(o.y1)) + 0.05*ln(val(o.y2)) - 0.35*ln(val(o.y3)))),3)]] \cdot [[num(exp((0 - 0.05*ln(val(o.y0)) - 0.016666666666666666*ln(val(o.y1)) + 0.016666666666666666*ln(val(o.y2)) + 0.05*ln(val(o.y3)))),4)]]^t$ (Technologie passt $\ln v$ linear an)
+
+      **2. Schätzwert:** $v(5) \approx [[num(exp((0.85*ln(val(o.y0)) + 0.45*ln(val(o.y1)) + 0.05*ln(val(o.y2)) - 0.35*ln(val(o.y3)))),3)]] \cdot [[num(exp((0 - 0.05*ln(val(o.y0)) - 0.016666666666666666*ln(val(o.y1)) + 0.016666666666666666*ln(val(o.y2)) + 0.05*ln(val(o.y3)))),4)]]^5 \approx [[num(exp((0.85*ln(val(o.y0)) + 0.45*ln(val(o.y1)) + 0.05*ln(val(o.y2)) - 0.35*ln(val(o.y3)))+5*(0 - 0.05*ln(val(o.y0)) - 0.016666666666666666*ln(val(o.y1)) + 0.016666666666666666*ln(val(o.y2)) + 0.05*ln(val(o.y3)))),2)]]$ m/s
+
+      **Mit GeoGebra:** `l = {(3, [[dot(val(o.y0))]]), (9, [[dot(val(o.y1))]]), (15, [[dot(val(o.y2))]]), (21, [[dot(val(o.y3))]])}`, `v = TrendExp2(l)`, dann `v(5)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare Regression verwenden (liefert für große $t$ negative Geschwindigkeiten).
+      - Den Wert bei $t = 5$ zwischen zwei Messwerten linear interpolieren.

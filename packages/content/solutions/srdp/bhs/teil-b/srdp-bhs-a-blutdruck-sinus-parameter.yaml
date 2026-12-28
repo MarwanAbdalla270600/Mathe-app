@@ -1,0 +1,24 @@
+id: srdp-bhs-a-blutdruck-sinus-parameter
+subtasks:
+  a:
+    hints:
+      - |-
+        Bei $t = 6$ gilt $\sin\left(\frac{\pi}{12} \cdot 6\right) = \sin\left(\frac{\pi}{2}\right) = 1$.
+      - |-
+        Also $f(6) = a + 135 = [[o.m]]$.
+      - |-
+        Verschiebung nach oben um $[[o.k]]$ ändert nur den konstanten Summanden.
+    solution: |-
+      **1. Minimum bei $t = 6$:** $f(6) = a \cdot 1 + 135 = [[o.m]]$
+
+      **2. Parameter:** $a = [[o.m]] - 135 = [[num(val(o.m)-135,1)]]$ (negativ, weil der Blutdruck zunächst sinkt)
+
+      **3. Verschiebung:** $f_1(t) = f(t) + [[o.k]] = [[num(val(o.m)-135,1)]] \cdot \sin\left(\frac{\pi}{12} t\right) + [[135 + o.k]]$
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.m)-135)]] sin(pi/12 t) + 135` und `f1(t) = f(t) + [[o.k]]` zeichnen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a = [[o.m]]$ setzen (das ist der Funktionswert, nicht die Amplitude).
+      - Die Verschiebung nach oben im Argument ($t + [[o.k]]$) einbauen – das wäre eine Verschiebung nach links.

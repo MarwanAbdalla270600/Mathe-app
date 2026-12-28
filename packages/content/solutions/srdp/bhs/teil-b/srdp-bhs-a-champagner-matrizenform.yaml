@@ -1,0 +1,27 @@
+id: srdp-bhs-a-champagner-matrizenform
+subtasks:
+  a:
+    hints:
+      - |-
+        Jede Zeile gehört zu einem Kunden: Flaschenanzahlen der drei Sorten mal Preise = Rechnungsbetrag.
+      - |-
+        Zeile $A$: $120t + 84r + 36s = [[o.b1]]$; Zeile $B$: $[[o.nB]]t + 60r + 72s = [[o.b2]]$; Zeile $C$: $600t + 420r + 144s = [[o.b3]]$.
+      - |-
+        Matrix (Koeffizienten) $\cdot$ Preisvektor $\begin{pmatrix} t \\ r \\ s \end{pmatrix}$ = Betragsvektor; dann mit Technologie lösen.
+    solution: |-
+      **1. Gleichungen:**
+      - $A$: $120t + 84r + 36s = [[o.b1]]$
+      - $B$: $[[o.nB]]t + 60r + 72s = [[o.b2]]$
+      - $C$: $600t + 420r + 144s = [[o.b3]]$
+
+      **2. Matrizenform:** Zeilen = Kunden, Spalten = Sorten (Tradition, Rosé, Réserve), multipliziert mit $\begin{pmatrix} t \\ r \\ s \end{pmatrix}$
+
+      **3. Lösen:** mit Technologie (oder Gauß-Verfahren) – Probe durch Einsetzen in Zeile $A$.
+
+      **Mit GeoGebra:** CAS: `Löse({120t + 84r + 36s = [[dot(val(o.b1))]], [[o.nB]]t + 60r + 72s = [[dot(val(o.b2))]], 600t + 420r + 144s = [[dot(val(o.b3))]]}, {t, r, s})`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Matrix transponiert aufstellen (Zeilen = Sorten).
+      - Die Zeilen der Kunden $A$ und $B$ vertauschen.
