@@ -1,0 +1,48 @@
+id: srdp-bhs-b-sparbuch-anfangsbetrag-abhebungen
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Anfangsbetrag muss die Abhebungen und den Restbetrag „finanzieren“: Barwert aller Auszahlungen.
+      - |-
+        Monatliche Abhebungen: äquivalenter Monatszinssatz $i_{12} = \sqrt[12]{1 + i} - 1$, $[[12*o.n]]$ nachschüssige Raten.
+      - |-
+        Den Restbetrag um $[[o.n]]$ Jahre abzinsen und addieren.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = \sqrt[12]{[[num(1+val(o.i)/100,4)]]} - 1 \approx [[num(100*((1+val(o.i)/100)^(1/12)-1),5)]]\,\%$
+
+      **2. Barwert der Abhebungen:** [[o.Rm]] $\cdot \frac{1 - (1 + i_{12})^{-[[12*o.n]]}}{i_{12}} \approx [[num((val(o.Rm)*(1-(1+((1+val(o.i)/100)^(1/12)-1))^(-12*o.n))/((1+val(o.i)/100)^(1/12)-1)),2)]]$ €
+
+      **3. Barwert des Restbetrags:** [[o.Rest]] $\cdot [[num(1+val(o.i)/100,4)]]^{-[[o.n]]} \approx [[num((val(o.Rest)*(1+val(o.i)/100)^(-o.n)),2)]]$ €
+
+      **4. Anfangsbetrag:** $[[num((val(o.Rm)*(1-(1+((1+val(o.i)/100)^(1/12)-1))^(-12*o.n))/((1+val(o.i)/100)^(1/12)-1)),2)]] + [[num((val(o.Rest)*(1+val(o.i)/100)^(-o.n)),2)]] \approx [[num((val(o.Rm)*(1-(1+((1+val(o.i)/100)^(1/12)-1))^(-12*o.n))/((1+val(o.i)/100)^(1/12)-1))+(val(o.Rest)*(1+val(o.i)/100)^(-o.n)),2)]]$ €
+
+      *GeoGebra:* `[[num(val(o.Rm),0)]] (1 - (1 + i)^(-[[12*o.n]]))/i + [[num(val(o.Rest),0)]] / [[dot(1+val(o.i)/100,4)]]^[[o.n]]` mit `i = [[dot(1+val(o.i)/100,4)]]^(1/12) - 1`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Restbetrag nicht abzinsen.
+      - Mit dem relativen Monatszinssatz $\frac{[[o.i]]\,\%}{12}$ rechnen.
+  b:
+    hints:
+      - |-
+        Das Guthaben ist der Barwert der $[[o1.n]]$ nachschüssigen Jahresraten.
+      - |-
+        [[o1.K0]] $=$ [[o1.Rj]] $\cdot \frac{1 - (1 + i)^{-[[o1.n]]}}{i}$ – diese Gleichung lässt sich nicht händisch nach $i$ auflösen.
+      - |-
+        Mit Technologie lösen oder die Antwortmöglichkeiten einsetzen und prüfen.
+    solution: |-
+      **1. Ansatz (Barwert):** $[[num(val(o1.K0),0)]] = [[num(val(o1.Rj),0)]] \cdot \frac{1 - (1 + i)^{-[[o1.n]]}}{i}$
+
+      **2. Lösen mit Technologie:** Die Gleichung hat genau eine positive Lösung $i$.
+
+      **3. Kontrolle:** Setzt man diesen Zinssatz ein, ergibt die rechte Seite (bis auf Rundung) € $[[num(val(o1.K0),0)]]$.
+
+      *GeoGebra (CAS):* `NLöse([[num(val(o1.K0),0)]] = [[num(val(o1.Rj),0)]] (1 - (1 + i)^(-[[o1.n]]))/i, i = 0.05)` – das Ergebnis mit $100$ multiplizieren.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Summe der Raten ohne Zinsen mit [[o1.K0]] vergleichen.
+      - Endwert statt Barwert ansetzen.

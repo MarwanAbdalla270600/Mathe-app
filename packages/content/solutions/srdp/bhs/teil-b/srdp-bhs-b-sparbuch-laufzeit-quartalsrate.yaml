@@ -1,0 +1,24 @@
+id: srdp-bhs-b-sparbuch-laufzeit-quartalsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Lorena: $[[o.K0]] \cdot q^n = [[o.T]]$ mit $q = [[num(1+val(o.i)/100,3)]]$ – nach $n$ mit dem Logarithmus auflösen.
+      - |-
+        Mario: $4$ Jahre $=$ $16$ Quartalsraten (Endwert der Rente), danach $2$ Jahre $=$ $8$ Quartale reine Verzinsung.
+      - |-
+        $[[o.Ke]] = R \cdot \frac{q_4^{16} - 1}{q_4 - 1} \cdot q_4^8$ nach $R$ umformen.
+    solution: |-
+      **1. Lorena:** $q^n = \frac{[[o.T]]}{[[o.K0]]}$ ⇒ $n = \frac{\ln([[num(val(o.T)/val(o.K0),5)]])}{\ln([[num(1+val(o.i)/100,3)]])} \approx [[num((ln(val(o.T)/val(o.K0))/ln(1+val(o.i)/100)),2)]]$ Jahre
+
+      **2. Mario, Faktor:** $q_4 = [[num((1+val(o.i4)/100),4)]]$; $\frac{[[num((1+val(o.i4)/100),4)]]^{16} - 1}{[[num((1+val(o.i4)/100)-1,4)]]} \cdot [[num((1+val(o.i4)/100),4)]]^8 \approx [[num(((1+val(o.i4)/100)^16-1)/((1+val(o.i4)/100)-1)*(1+val(o.i4)/100)^8,4)]]$
+
+      **3. Quartalsrate:** $R = \frac{[[o.Ke]]}{[[num(((1+val(o.i4)/100)^16-1)/((1+val(o.i4)/100)-1)*(1+val(o.i4)/100)^8,4)]]} \approx [[num((val(o.Ke)/(((1+val(o.i4)/100)^16-1)/((1+val(o.i4)/100)-1)*(1+val(o.i4)/100)^8)),2)]]$ €
+
+      *GeoGebra:* `Löse([[val(o.K0)]] * [[dot(1+val(o.i)/100,3)]]^n = [[val(o.T)]], n)` und `Löse([[dot(val(o.Ke),2)]] = R ([[dot((1+val(o.i4)/100),4)]]^16 - 1)/[[dot((1+val(o.i4)/100)-1,4)]] * [[dot((1+val(o.i4)/100),4)]]^8, R)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei Mario die $8$ Quartale ohne Einzahlung nicht verzinsen.
+      - $16$ und $8$ als Jahre statt als Quartale einsetzen.

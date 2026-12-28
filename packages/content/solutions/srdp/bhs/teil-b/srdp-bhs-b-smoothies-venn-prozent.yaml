@@ -1,0 +1,22 @@
+id: srdp-bhs-b-smoothies-venn-prozent
+subtasks:
+  a:
+    hints:
+      - |-
+        Alle Schülerinnen, die einen Smoothie verkosten, liegen in $A \cup B$: $[[o.a]] + [[o.b]] + [[o.c]]$.
+      - |-
+        Der Rest der $[[o.N]]$ Schülerinnen verkostet keinen Smoothie; Anteil $=$ Rest $: [[o.N]]$.
+      - |-
+        „Nur eine Sorte“ heißt: in $A$ oder in $B$, aber nicht im Durchschnitt $A \cap B$.
+    solution: |-
+      **1. In $A \cup B$:** $[[o.a]] + [[o.b]] + [[o.c]] = [[o.a+o.b+o.c]]$
+
+      **2. Keinen Smoothie:** $[[o.N]] - [[o.a+o.b+o.c]] = [[o.N-o.a-o.b-o.c]]$, Anteil $\frac{[[o.N-o.a-o.b-o.c]]}{[[o.N]]} \approx [[num(100*(o.N-o.a-o.b-o.c)/o.N,2)]]\,\%$
+
+      **3. Menge $L$:** nur $A$ ($[[o.a]]$) und nur $B$ ($[[o.c]]$), also die Vereinigung ohne den Durchschnitt: $L = (A \cup B) \setminus (A \cap B)$ mit $[[o.a+o.c]]$ Schülerinnen.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $A \cap B$ doppelt zählen ($[[o.a]] + [[o.b]]$ und $[[o.b]] + [[o.c]]$ addieren).
+      - $L = A \cup B$ wählen – dort ist auch $A \cap B$ enthalten.

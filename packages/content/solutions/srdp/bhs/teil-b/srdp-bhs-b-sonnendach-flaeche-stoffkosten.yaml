@@ -1,0 +1,22 @@
+id: srdp-bhs-b-sonnendach-flaeche-stoffkosten
+subtasks:
+  a:
+    hints:
+      - |-
+        Zwei Seiten und der eingeschlossene Winkel sind gegeben – Flächenformel mit Sinus.
+      - |-
+        $A = \frac{1}{2} \cdot [[o.a]] \cdot [[o.b]] \cdot \sin([[o.al]]^\circ)$.
+      - |-
+        Verschnitt: Stoffmenge $= A \cdot [[num(1+o.vs/100,2)]]$; dann mal € $[[o.pr]]$ pro m².
+    solution: |-
+      **1. Fläche:** $A = \frac{1}{2} \cdot [[o.a]] \cdot [[o.b]] \cdot \sin([[o.al]]^\circ) \approx [[num((0.5*val(o.a)*val(o.b)*sind(val(o.al))),2)]]$ m²
+
+      **2. Stoffmenge:** $[[num((0.5*val(o.a)*val(o.b)*sind(val(o.al))),4)]] \cdot [[num(1+o.vs/100,2)]] \approx [[num((0.5*val(o.a)*val(o.b)*sind(val(o.al)))*(1+o.vs/100),3)]]$ m²
+
+      **3. Kosten:** $[[num((0.5*val(o.a)*val(o.b)*sind(val(o.al)))*(1+o.vs/100),3)]] \cdot [[o.pr]] \approx [[num((0.5*val(o.a)*val(o.b)*sind(val(o.al)))*(1+o.vs/100)*val(o.pr),2)]]$ €
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ vergessen (Parallelogramm statt Dreieck).
+      - Den Verschnitt abziehen statt dazuzurechnen.

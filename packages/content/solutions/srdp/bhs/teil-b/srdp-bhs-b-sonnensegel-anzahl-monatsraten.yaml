@@ -1,0 +1,24 @@
+id: srdp-bhs-b-sonnensegel-anzahl-monatsraten
+subtasks:
+  a:
+    hints:
+      - |-
+        Der Zinssatz ist jährlich, die Raten monatlich: zuerst den äquivalenten Monatszinssatz $i_{12} = \sqrt[12]{1 + i} - 1$ bestimmen.
+      - |-
+        Kosten $=$ Barwert der nachschüssigen Monatsrente: [[o.K]] $=$ [[o.Rt]] $\cdot \frac{1 - (1 + i_{12})^{-n}}{i_{12}}$.
+      - |-
+        Nach $(1 + i_{12})^{-n}$ umformen und logarithmieren.
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = \sqrt[12]{1 + \frac{[[o.i]]}{100}} - 1 \approx [[num(100*((1+val(o.i)/100)^(1/12)-1),5)]]\,\%$
+
+      **2. Umformen:** $(1 + i_{12})^{-n} = 1 - \frac{[[num(val(o.K),0)]] \cdot i_{12}}{[[num(val(o.Rt),0)]]} \approx [[num(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rt),5)]]$
+
+      **3. Logarithmieren:** $n = -\frac{\ln([[num(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rt),5)]])}{\ln(1 + i_{12})} \approx [[num((-ln(1-val(o.K)*((1+val(o.i)/100)^(1/12)-1)/val(o.Rt))/ln(1+((1+val(o.i)/100)^(1/12)-1))),2)]]$
+
+      *GeoGebra:* `Löse([[num(val(o.K),0)]] = [[num(val(o.Rt),0)]] (1 - (1 + i)^(-n))/i, n)` mit `i = (1 + [[dot(val(o.i)/100,3)]])^(1/12) - 1`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den relativen Monatszinssatz $\frac{[[o.i]]\,\%}{12}$ statt des äquivalenten verwenden.
+      - Vorschüssig rechnen (zusätzlicher Faktor $1 + i_{12}$).
