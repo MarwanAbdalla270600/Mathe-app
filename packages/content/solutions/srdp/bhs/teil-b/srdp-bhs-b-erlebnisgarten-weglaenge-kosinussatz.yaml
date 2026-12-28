@@ -1,0 +1,40 @@
+id: srdp-bhs-b-erlebnisgarten-weglaenge-kosinussatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben sind zwei Seiten und der eingeschlossene Winkel bei $D$.
+      - |-
+        Kosinussatz: $x^2 = [[o.p]]^2 + [[o.q]]^2 - 2 \cdot [[o.p]] \cdot [[o.q]] \cdot \cos([[o.g]]^\circ)$.
+      - |-
+        Am Ende die Wurzel ziehen.
+    solution: |-
+      **1. Kosinussatz:** $x^2 = [[o.p]]^2 + [[o.q]]^2 - 2 \cdot [[o.p]] \cdot [[o.q]] \cdot \cos([[o.g]]^\circ) \approx [[num(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g),1)]]$
+
+      **2. Wurzel:** $x \approx [[num(sqrt(o.p^2+o.q^2-2*o.p*o.q*cosd(o.g)),1)]]$ m
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Minuszeichen vor $2ab\cos(\gamma)$ vergessen.
+      - Taschenrechner im Bogenmaß statt im Gradmaß.
+  b:
+    hints:
+      - |-
+        Gegenüber vom Winkel bei $C$ liegt $\overline{EB} = [[o1.x]]$ m, gegenüber vom Winkel bei $E$ liegt $\overline{CB} = [[o1.cb]]$ m.
+      - |-
+        Sinussatz: $\sin(\angle E) = \frac{[[o1.cb]] \cdot \sin([[o1.gc]]^\circ)}{[[o1.x]]}$, danach $\angle B = 180^\circ - [[o1.gc]]^\circ - \angle E$.
+      - |-
+        Fläche: $\frac{1}{2} \cdot \overline{EB} \cdot \overline{CB} \cdot \sin(\angle B)$ ($\angle B$ liegt zwischen diesen Seiten).
+    solution: |-
+      **1. Sinussatz:** $\sin(\angle E) = \frac{[[o1.cb]] \cdot \sin([[o1.gc]]^\circ)}{[[o1.x]]} \approx [[num(o1.cb*sind(o1.gc)/o1.x,4)]]$ ⇒ $\angle E \approx [[num(asind(o1.cb*sind(o1.gc)/o1.x),2)]]^\circ$
+
+      **2. Winkel bei B:** $\angle B \approx 180^\circ - [[o1.gc]]^\circ - [[num(asind(o1.cb*sind(o1.gc)/o1.x),2)]]^\circ = [[num(180-o1.gc-asind(o1.cb*sind(o1.gc)/o1.x),2)]]^\circ$
+
+      **3. Fläche:** $A = \frac{1}{2} \cdot [[o1.x]] \cdot [[o1.cb]] \cdot \sin([[num(180-o1.gc-asind(o1.cb*sind(o1.gc)/o1.x),2)]]^\circ) \approx [[num(0.5*o1.x*o1.cb*sind(180-o1.gc-asind(o1.cb*sind(o1.gc)/o1.x)),0)]]$ m²
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Für die Fläche den Winkel bei $C$ verwenden, der nicht zwischen $\overline{EB}$ und $\overline{CB}$ liegt.
+      - Mit gerundeten Winkeln weiterrechnen.

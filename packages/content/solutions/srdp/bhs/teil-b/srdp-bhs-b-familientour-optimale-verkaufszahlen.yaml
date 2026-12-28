@@ -1,0 +1,26 @@
+id: srdp-bhs-b-familientour-optimale-verkaufszahlen
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Maximum einer linearen Zielfunktion liegt in einem Eckpunkt des Lösungsbereichs.
+      - |-
+        Eckpunkte: $(0 \mid 0)$, $(0 \mid 20)$, $(20 \mid 20)$, $(30 \mid 10)$, $(30 \mid 0)$.
+      - |-
+        $Z = [[o.a]] x + [[o.b]] y$ in jedem Eckpunkt berechnen und den größten Wert wählen.
+    solution: |-
+      **1. Eckpunkte einsetzen:**
+      - $Z(0, 20) = [[20*o.b]]$
+      - $Z(20, 20) = [[20*o.a+20*o.b]]$
+      - $Z(30, 10) = [[30*o.a+10*o.b]]$
+      - $Z(30, 0) = [[30*o.a]]$
+
+      **2. Maximum:** € $[[max(max(20*o.b,20*o.a+20*o.b),max(30*o.a+10*o.b,30*o.a))]]$
+
+      **Mit GeoGebra:** Ungleichungen eingeben und die Zielgerade $[[o.a]] x + [[o.b]] y = c$ parallel verschieben, bis sie den Bereich zuletzt berührt.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Punkt $(30 \mid 20)$ verwenden, der $x + y \leq 40$ verletzt.
+      - Nur einen Eckpunkt prüfen.

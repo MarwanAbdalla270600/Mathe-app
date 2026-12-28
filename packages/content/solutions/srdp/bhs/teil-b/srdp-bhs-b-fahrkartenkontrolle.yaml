@@ -1,0 +1,44 @@
+id: srdp-bhs-b-fahrkartenkontrolle
+subtasks:
+  d1:
+    hints:
+      - |-
+        Ziehen ohne Zurücklegen: Beim zweiten Fahrgast sind nur noch $[[v.n]] - 1$ Personen da.
+      - |-
+        Gültige Fahrkarten: $[[v.n]] - [[v.s]]$ Personen. War der erste gültig, bleiben $[[v.n]] - [[v.s]] - 1$ Gültige.
+      - |-
+        War der erste ohne Fahrkarte, bleiben $[[v.s]] - 1$ ohne Fahrkarte.
+    solution: |-
+      **1. Erste Stufe:** $P(\text{gültig}) = \frac{[[v.n]] - [[v.s]]}{[[v.n]]}$, $P(\text{keine}) = \frac{[[v.s]]}{[[v.n]]}$
+
+      **2. „gültig – gültig“:** $\frac{[[v.n]] - [[v.s]] - 1}{[[v.n]] - 1}$ (ein Gültiger weniger)
+
+      **3. „gültig – keine“:** $\frac{[[v.s]]}{[[v.n]] - 1}$ (alle ohne Fahrkarte sind noch da)
+
+      **4. „keine – keine“:** $\frac{[[v.s]] - 1}{[[v.n]] - 1}$
+
+      **Ergebnis:** (1) $\frac{[[v.n]] - [[v.s]] - 1}{[[v.n]] - 1}$; (2) $\frac{[[v.s]]}{[[v.n]] - 1}$; (3) $\frac{[[v.s]] - 1}{[[v.n]] - 1}$
+
+      **Typische Fehler:**
+      - Den Nenner $[[v.n]]$ beibehalten (mit Zurücklegen).
+      - Den Zähler der eigenen Gruppe nicht um $1$ verringern.
+  d2:
+    hints:
+      - |-
+        Baumdiagramm mit zwei Stufen (ohne Zurücklegen) zeichnen.
+      - |-
+        Wahrscheinlichkeiten entlang eines Pfades multiplizieren.
+      - |-
+        Gibt es mehrere passende Pfade, die Pfadwahrscheinlichkeiten addieren (bei „genau 1“ zwei gleich große Pfade).
+    solution: |-
+      **1. Passende Pfade:** [[ev == 1 ? '„keine – gültig“ und „gültig – keine“' : ev == 2 ? '„keine – keine“' : '„gültig – gültig“']]
+
+      **2. Pfadwahrscheinlichkeit:** [[ev == 1 ? "$\frac{" + v.s + "}{" + v.n + "} \cdot \frac{" + v.n + " - " + v.s + "}{" + v.n + " - 1}$, beide Pfade sind gleich wahrscheinlich" : ev == 2 ? "$\frac{" + v.s + "}{" + v.n + "} \cdot \frac{" + v.s + " - 1}{" + v.n + " - 1}$" : "$\frac{" + v.n + " - " + v.s + "}{" + v.n + "} \cdot \frac{" + v.n + " - " + v.s + " - 1}{" + v.n + " - 1}$"]]
+
+      **3. Summe:** [[ev == 1 ? 'Zwei Pfade ⇒ Faktor $2$.' : 'Nur ein Pfad, kein Faktor.']]
+
+      **Ergebnis:** [[ev == 1 ? "$2 \cdot \frac{" + v.s + "}{" + v.n + "} \cdot \frac{" + v.n + " - " + v.s + "}{" + v.n + " - 1}$" : ev == 2 ? "$\frac{" + v.s + "}{" + v.n + "} \cdot \frac{" + v.s + " - 1}{" + v.n + " - 1}$" : "$\frac{" + v.n + " - " + v.s + "}{" + v.n + "} \cdot \frac{" + v.n + " - " + v.s + " - 1}{" + v.n + " - 1}$"]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen (gleicher Nenner auf beiden Stufen).
+      - Bei „genau 1“ nur eine Reihenfolge berücksichtigen.

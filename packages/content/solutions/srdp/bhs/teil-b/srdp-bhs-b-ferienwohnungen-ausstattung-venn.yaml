@@ -1,0 +1,26 @@
+id: srdp-bhs-b-ferienwohnungen-ausstattung-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        Beginnen Sie bei $B$: $(W \cap B) \setminus S = [[o.B]] - [[o.ob]] - [[o.al]] - [[o.bs]]$.
+      - |-
+        Nur $W$: $[[o.W]]$ minus alle anderen Bereiche von $W$; nur $S$: $[[o.Sa]]$ minus alle anderen Bereiche von $S$.
+      - |-
+        Gesamtzahl = Summe aller sieben Bereiche (jede Wohnung hat mindestens eine Ausstattung).
+    solution: |-
+      **1. $(W \cap B) \setminus S$:** $[[o.B]] - [[o.ob]] - [[o.al]] - [[o.bs]] = [[o.B-o.ob-o.al-o.bs]]$
+
+      **2. Nur $W$:** $[[o.W]] - [[o.B-o.ob-o.al-o.bs]] - [[o.al]] - [[o.ws]] = [[o.W-(o.B-o.ob-o.al-o.bs)-o.al-o.ws]]$
+
+      **3. Nur $S$:** $[[o.Sa]] - [[o.al]] - [[o.bs]] - [[o.ws]] = [[o.Sa-o.al-o.bs-o.ws]]$
+
+      **4. Gesamtzahl:** $[[o.W]] + [[o.ob]] + [[o.bs]] + [[o.Sa-o.al-o.bs-o.ws]] = [[o.W+o.ob+o.bs+o.Sa-o.al-o.bs-o.ws]]$ (alle von $W$, dazu die Bereiche außerhalb von $W$)
+
+      **5. Anteil Balkon und Waschmaschine:** $\frac{[[o.B-o.ob-o.al-o.bs]] + [[o.al]]}{[[o.W+o.ob+o.Sa-o.al-o.ws]]} \approx [[num(100*(o.B-o.ob-o.bs)/(o.W+o.ob+o.Sa-o.al-o.ws),2)]]$ %
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Bereich $W \cap B \cap S$ vergessen, obwohl „Sauna egal“ gilt.
+      - Die Gesamtzahl als $[[o.W]] + [[o.B]] + [[o.Sa]]$ berechnen (Mehrfachzählung).
