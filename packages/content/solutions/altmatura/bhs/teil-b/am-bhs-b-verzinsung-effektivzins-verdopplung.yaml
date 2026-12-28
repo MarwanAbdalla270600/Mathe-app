@@ -1,0 +1,60 @@
+id: am-bhs-b-verzinsung-effektivzins-verdopplung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zwei Phasen: $K = K_0 \cdot q_1^{[[o.n1]]} \cdot q_2^{[[o.n2]]}$.
+      - |-
+        $q_1 = 1 + \frac{[[o.p1]]}{100}$, $q_2 = 1 + \frac{[[o.p2]]}{100}$.
+      - |-
+        Konstanter Zinssatz: $(1 + i)^{[[o.N]]} = \frac{K}{K_0}$.
+    solution: |-
+      **1. Endstand:** $K_{[[o.N]]} = [[num(val(o.K0t), 0)]] \cdot [[num(1 + val(o.p1)/100, 3)]]^{[[o.n1]]} \cdot [[num(1 + val(o.p2)/100, 3)]]^{[[o.n2]]} \approx [[num(val(o.K0t)*(1 + val(o.p1)/100)^o.n1*(1 + val(o.p2)/100)^o.n2, 2)]]$ €
+
+      **2. Durchschnittszinssatz:** $i = \sqrt[ [[o.N]] ]{[[num((1 + val(o.p1)/100)^o.n1*(1 + val(o.p2)/100)^o.n2, 5)]]} - 1 \approx [[num(100*(((1 + val(o.p1)/100)^o.n1*(1 + val(o.p2)/100)^o.n2)^(1/o.N) - 1), 3)]] \%$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den gewichteten arithmetischen Mittelwert $\frac{[[o.n1]] \cdot [[o.p1]] + [[o.n2]] \cdot [[o.p2]]}{[[o.N]]} \%$ nehmen.
+      - Mit einfacher statt Zinseszins-Verzinsung rechnen.
+  b1:
+    hints:
+      - |-
+        Verdopplung: $2 K_0 = K_0 (1 + i)^{n_2}$.
+      - |-
+        $(1 + i)^{n_2} = 2$.
+      - |-
+        Logarithmieren: $n_2 \ln(1 + i) = \ln 2$.
+    solution: |-
+      **1. Ansatz:** $(1 + i)^{n_2} = 2$
+
+      **2. Logarithmieren:** $n_2 \cdot \ln(1 + i) = \ln 2$
+
+      **3. Formel:** $n_2 = \frac{\ln 2}{\ln(1 + i)}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Zähler und Nenner vertauschen.
+      - $\ln\left(\frac{2}{1 + i}\right)$ statt des Quotienten der Logarithmen.
+  b2:
+    hints:
+      - |-
+        Exakt: $n_2 = \frac{\ln 2}{\ln(1 + [[o.iv]])}$.
+      - |-
+        Näherung: $\frac{0{,}69}{[[o.iv]]} + 0{,}35$.
+      - |-
+        Vergleichen Sie die beiden Werte.
+    solution: |-
+      **1. Exakt:** $n_2 = \frac{\ln 2}{\ln([[num(1 + val(o.iv), 2)]])} \approx [[num(ln(2)/ln(1 + val(o.iv)), 2)]]$
+
+      **2. Näherung:** $\frac{0{,}69}{[[o.iv]]} + 0{,}35 \approx [[num(0.69/val(o.iv) + 0.35, 2)]]$
+
+      **3. Vergleich:** Abweichung $\approx [[num(abs(ln(2)/ln(1 + val(o.iv)) - 0.69/val(o.iv) - 0.35), 2)]]$ Jahre ⇒ gute Näherung
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $i$ in Prozent ($[[num(100*val(o.iv), 0)]]$) statt als Dezimalzahl einsetzen.
+      - Die $0{,}35$ vergessen.

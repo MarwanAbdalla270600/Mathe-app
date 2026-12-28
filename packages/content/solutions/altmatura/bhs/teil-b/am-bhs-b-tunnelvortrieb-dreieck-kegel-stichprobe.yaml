@@ -1,0 +1,84 @@
+id: am-bhs-b-tunnelvortrieb-dreieck-kegel-stichprobe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die beiden Arme und die Verbindungsstrecke bilden ein Dreieck; $\beta$ liegt zwischen $a$ und $b$.
+      - |-
+        Cosinussatz: $d^2 = a^2 + b^2 - 2ab\cos(\beta)$.
+      - |-
+        $\beta > 90°$ ⇒ $\cos(\beta) < 0$, $d$ wird länger als $\sqrt{a^2 + b^2}$.
+    solution: |-
+      **1. Cosinussatz:** $d^2 = [[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[o.be]]°) \approx [[num(val(o.a)^2 + val(o.b)^2 - 2*val(o.a)*val(o.b)*cosd(o.be), 3)]]$
+
+      **2. Wurzel:** $d \approx [[num(sqrt(val(o.a)^2 + val(o.b)^2 - 2*val(o.a)*val(o.b)*cosd(o.be)), 2)]]$ m
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Minuszeichen vor $2ab\cos(\beta)$ falsch behandeln (bei stumpfem Winkel wird addiert).
+      - Den Satz des Pythagoras verwenden, obwohl kein rechter Winkel vorliegt.
+  b1:
+    hints:
+      - |-
+        Im Querschnitt: $\tan([[o.ph]]°) = \frac{h}{r}$ ⇒ $h = r \tan([[o.ph]]°)$.
+      - |-
+        $V = \frac{1}{3} \pi r^2 h = \frac{1}{3} \pi r^3 \tan([[o.ph]]°)$.
+      - |-
+        Nach $r$ auflösen: $r = \sqrt[3]{\frac{3V}{\pi \tan([[o.ph]]°)}}$.
+    solution: |-
+      **1. Höhe:** $h = r \cdot \tan([[o.ph]]°)$
+
+      **2. Volumen:** $[[o.V]] = \frac{1}{3} \pi r^3 \tan([[o.ph]]°)$
+
+      **3. Auflösen:** $r^3 = \frac{3 \cdot [[o.V]]}{\pi \cdot \tan([[o.ph]]°)} \approx [[num(3*o.V/(pi*tand(o.ph)), 2)]]$ ⇒ $r \approx [[num((3*o.V/(pi*tand(o.ph)))^(1/3), 2)]]$ m
+
+      **Mit GeoGebra:** `Löse(1/3 π r^3 tan([[o.ph]]°) = [[o.V]], r)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sin$ statt $\tan$ für die Höhe verwenden.
+      - Den Faktor $\frac{1}{3}$ im Kegelvolumen vergessen.
+  c1:
+    hints:
+      - |-
+        Für den Stichprobenmittelwert gilt $\sigma_{\bar x} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}}$.
+      - |-
+        Standardisieren: $z = \frac{[[o.hi]] - [[o.mu]]}{\sigma_{\bar x}}$ (das Intervall ist symmetrisch um $\mu$).
+      - |-
+        $P = 2\Phi(z) - 1$ bzw. mit Technologie.
+    solution: |-
+      **1. Standardfehler:** $\sigma_{\bar x} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.sg)/sqrt(o.n), 5)]]$ m
+
+      **2. Standardisieren:** $z = \frac{[[o.hi]] - [[o.mu]]}{[[num(val(o.sg)/sqrt(o.n), 5)]]} \approx [[num((val(o.hi) - o.mu)/(val(o.sg)/sqrt(o.n)), 3)]]$
+
+      **3. Wahrscheinlichkeit:** $P = 2\Phi([[num((val(o.hi) - o.mu)/(val(o.sg)/sqrt(o.n)), 3)]]) - 1 \approx [[o.P]]$
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(val(o.sg))]]/sqrt([[o.n]]), [[dot(val(o.hi))]]) - Normal([[o.mu]], [[dot(val(o.sg))]]/sqrt([[o.n]]), [[dot(val(o.lo))]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden.
+      - Nur $\Phi(z)$ statt $2\Phi(z) - 1$ angeben.
+  c2:
+    hints:
+      - |-
+        Die Wendepunkte der Dichte liegen bei $\mu \pm \sigma_{\bar x}$.
+      - |-
+        $\sigma_{\bar x} = \frac{\sigma}{\sqrt{n}}$ – halbe/geviertelte Standardabweichung braucht ein Vielfaches von $n$.
+      - |-
+        $\frac{\sigma_1}{[[o.kk]]}$ ⇒ $\sqrt{n}$ mal $[[o.kk]]$ ⇒ $n$ mal $[[o.kk2]]$.
+    solution: |-
+      **1. Zusammenhang:** $\sigma_{\bar x} = \frac{\sigma}{\sqrt{n}}$
+
+      **2. Bedingung:** $\frac{\sigma}{\sqrt{n_2}} = \frac{1}{[[o.kk]]} \cdot \frac{\sigma}{\sqrt{[[o.n1]]}}$ ⇒ $\sqrt{n_2} = [[o.kk]] \sqrt{[[o.n1]]}$
+
+      **3. Ergebnis:** $n_2 = [[o.kk]]^2 \cdot [[o.n1]] = [[o.kk2*o.n1]]$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $n_2 = [[o.kk]] \cdot [[o.n1]]$ (Wurzel übersehen).
+      - $n_2 = \frac{[[o.n1]]}{[[o.kk2]]}$ (Richtung umgedreht).

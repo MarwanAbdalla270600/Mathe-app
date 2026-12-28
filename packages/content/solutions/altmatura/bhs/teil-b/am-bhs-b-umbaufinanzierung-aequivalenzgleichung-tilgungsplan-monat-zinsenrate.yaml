@@ -1,0 +1,78 @@
+id: am-bhs-b-umbaufinanzierung-aequivalenzgleichung-tilgungsplan-monat-zinsenrate
+subtasks:
+  a2:
+    hints:
+      - |-
+        Zeitpunkte: Einmalzahlung bei $t = [[o.t1]]$, Raten bei $t = [[o.t1 + o.gap]]$, $[[o.t1 + o.gap + 1]]$, $[[o.t1 + o.gap + 2]]$.
+      - |-
+        Jede Zahlung zum Zeitpunkt $t$ wird mit $q^{-t}$ auf 0 abgezinst.
+      - |-
+        Barwert aller Rückzahlungen = Kredit.
+    solution: |-
+      **1. Zeitachse:** € [[o.B]] bei $t = [[o.t1]]$; je € [[o.R]] bei $t = [[o.t1 + o.gap]], [[o.t1 + o.gap + 1]], [[o.t1 + o.gap + 2]]$
+
+      **2. Abzinsen auf 0:** $\frac{[[num(val(o.B), 0)]]}{q^{[[o.t1]]}} + \frac{[[num(val(o.R), 0)]]}{q^{[[o.t1 + o.gap]]}} + \frac{[[num(val(o.R), 0)]]}{q^{[[o.t1 + o.gap + 1]]}} + \frac{[[num(val(o.R), 0)]]}{q^{[[o.t1 + o.gap + 2]]}}$
+
+      **3. Äquivalenzgleichung:** Summe $= [[num(val(o.K), 0)]]$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die erste Rate bei $t = [[o.gap]]$ statt bei $t = [[o.t1]] + [[o.gap]]$ ansetzen.
+      - Beim Multiplizieren mit $q^n$ einen Exponenten falsch anpassen.
+  c1:
+    hints:
+      - |-
+        Monatszinssatz = Zinsanteil : Restschuld des Vormonats.
+      - |-
+        Restschuld des Vormonats = Restschuld + Tilgungsanteil $= [[num(val(o.Kr), 2)]] + [[num(val(o.Tt), 2)]]$.
+      - |-
+        In Prozent umrechnen.
+    solution: |-
+      **1. Restschuld Vormonat:** $[[num(val(o.Kr), 2)]] + [[num(val(o.Tt), 2)]] = [[num(val(o.Kr) + val(o.Tt), 2)]]$ €
+
+      **2. Zinssatz:** $\frac{[[num(val(o.Z), 2)]]}{[[num(val(o.Kr) + val(o.Tt), 2)]]} \approx [[num(val(o.Z)/(val(o.Kr) + val(o.Tt)), 5)]] = [[num(100*val(o.Z)/(val(o.Kr) + val(o.Tt)), 3)]] \%$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Durch die Restschuld am Monatsende statt durch die des Vormonats dividieren.
+      - Durch die Annuität dividieren.
+  c2:
+    hints:
+      - |-
+        Zinsanteil = Restschuld aus Monat [[o.m]] mal $[[num(val(o.i2), 2)]] \%$.
+      - |-
+        Tilgungsanteil = Annuität − Zinsanteil.
+      - |-
+        Neue Restschuld = alte Restschuld − Tilgungsanteil.
+    solution: |-
+      **1. Zinsanteil:** $[[num(val(o.Kr), 2)]] \cdot [[num(val(o.i2)/100, 4)]] \approx [[num(val(o.Kr)*val(o.i2)/100, 2)]]$ €
+
+      **2. Tilgungsanteil:** $[[num(val(o.A), 2)]] - [[num(val(o.Kr)*val(o.i2)/100, 2)]] = [[num(val(o.A) - val(o.Kr)*val(o.i2)/100, 2)]]$ €
+
+      **3. Restschuld:** $[[num(val(o.Kr), 2)]] - [[num(val(o.A) - val(o.Kr)*val(o.i2)/100, 2)]] \approx [[num(val(o.Kr) - val(o.A) + val(o.Kr)*val(o.i2)/100, 2)]]$ €
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Zins- und Tilgungsanteil vertauschen.
+      - Den alten Zinssatz weiterverwenden.
+  d2:
+    hints:
+      - |-
+        Wenn die Restschuld gleich bleiben soll, darf nichts getilgt werden.
+      - |-
+        Rückzahlung = Zinsen des Monats.
+      - |-
+        $[[num(val(o.K), 0)]] \cdot [[num(val(o.i3)/100, 5)]]$.
+    solution: |-
+      **1. Bedingung:** Tilgungsanteil $= 0$ ⇒ Rate $=$ Zinsanteil
+
+      **2. Rate:** $[[num(val(o.K), 0)]] \cdot [[num(val(o.i3)/100, 5)]] = [[num(val(o.K)*val(o.i3)/100, 2)]]$ €
+
+      **Ergebnis:** [[o.d2A]]
+
+      **Typische Fehler:**
+      - Den Zinssatz nicht durch 100 dividieren.
+      - Mit dem Jahreszinssatz statt dem Monatszinssatz rechnen.

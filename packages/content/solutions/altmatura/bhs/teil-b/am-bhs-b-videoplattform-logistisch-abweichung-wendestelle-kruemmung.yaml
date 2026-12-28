@@ -1,0 +1,42 @@
+id: am-bhs-b-videoplattform-logistisch-abweichung-wendestelle-kruemmung
+subtasks:
+  b2:
+    hints:
+      - |-
+        Berechnen Sie $N_2([[o.t]]) = \frac{[[o.c]]}{1 + [[o.a]] \cdot e^{-[[o.k]] \cdot [[o.t]]}}$.
+      - |-
+        $e^{-[[num(val(o.k)*o.t, 2)]]} \approx [[num(exp(-val(o.k)*o.t), 4)]]$.
+      - |-
+        Abweichung $= |N_2([[o.t]]) - [[o.y]]|$.
+    solution: |-
+      **1. Modellwert:** $N_2([[o.t]]) = \frac{[[o.c]]}{1 + [[o.a]] \cdot [[num(exp(-val(o.k)*o.t), 4)]]} \approx [[num(o.c/(1 + o.a*exp(-val(o.k)*o.t)), 1)]]$
+
+      **2. Abweichung:** $|[[num(o.c/(1 + o.a*exp(-val(o.k)*o.t)), 1)]] - [[o.y]]| \approx [[num(abs(o.c/(1 + o.a*exp(-val(o.k)*o.t)) - o.y), 1)]]$ Aufrufe
+
+      **Mit GeoGebra:** `N(t) = [[o.c]] / (1 + [[o.a]] exp(-[[dot(val(o.k))]] t))`, dann `N([[o.t]]) - [[o.y]]`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $e^{-[[o.k]] t}$ mit $e^{-[[o.k]]} \cdot t$ verwechseln.
+      - Den Messwert als Modellwert angeben.
+  b3:
+    hints:
+      - |-
+        $N_2''(t) = 0$ bei $t \approx [[o.tw]]$: Wendestelle der logistischen Funktion.
+      - |-
+        Davor ist $N_2'' > 0$ (positiv gekrümmt, Steigung nimmt zu), danach $N_2'' < 0$.
+      - |-
+        $N_2$ bleibt überall steigend ($N_2' > 0$).
+    solution: |-
+      **1. Wendestelle:** $t_w = \frac{\ln([[o.a]])}{[[o.k]]} \approx [[num(ln(o.a)/val(o.k), 1)]]$
+
+      **2. Vor $t_w$:** $N_2'' > 0$ ⇒ positiv gekrümmt, die Aufrufe nehmen immer schneller zu.
+
+      **3. Nach $t_w$:** $N_2'' < 0$ ⇒ die Steigung nimmt ab (aber $N_2' > 0$ bleibt, die Anzahl wächst weiter).
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - „Steigung nimmt ab“ mit „Steigung ist negativ“ verwechseln.
+      - Die Krümmung vor und nach der Wendestelle vertauschen.

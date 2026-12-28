@@ -1,0 +1,68 @@
+id: am-bhs-b-verkehrsbetriebe-erloes-preisfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Das Maximum der Parabel $E$ liegt bei $E'(x) = 0$.
+      - |-
+        $E'(x) = -[[num(2*val(o.a), 2)]] x + [[o.b]] = 0$.
+      - |-
+        Preis = Erlös je Stück: $p(x) = \frac{E(x)}{x}$.
+    solution: |-
+      **1. Scheitel:** $E'(x) = -[[num(2*val(o.a), 2)]] x + [[o.b]] = 0$ ⇒ $x = [[num(val(o.b)/(2*val(o.a)), 2)]]$ Mio.
+
+      **2. Maximaler Erlös:** $E([[num(val(o.b)/(2*val(o.a)), 2)]]) = [[num(val(o.b)^2/(4*val(o.a)), 2)]]$ Mio. €
+
+      **3. Preis:** $p = \frac{E}{x} = -[[o.a]] \cdot [[num(val(o.b)/(2*val(o.a)), 2)]] + [[o.b]] = [[num(val(o.b)/2, 2)]]$ €
+
+      **Mit GeoGebra:** `E(x) = -[[dot(val(o.a))]] x^2 + [[dot(val(o.b))]] x`, `Extremum(E)`, dann `E(x(A)) / x(A)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Absatzmenge als Preis angeben.
+      - Den Preis über $E'(x)$ statt über $\frac{E(x)}{x}$ bestimmen.
+  b1:
+    hints:
+      - |-
+        Zwei Punkte $([[o.m1]] \mid [[num(val(o.P1t), 2)]])$ und $([[o.m2]] \mid [[num(val(o.P2t), 2)]])$ der Preisfunktion $p(x) = k x + d$.
+      - |-
+        $k = \frac{[[num(val(o.P2t), 2)]] - [[num(val(o.P1t), 2)]]}{[[o.m2]] - [[o.m1]]}$.
+      - |-
+        Höchstpreis $= p(0) = d$; Sättigungsmenge = Nullstelle von $p$.
+    solution: |-
+      **1. Steigung:** $k = \frac{[[num(val(o.P2t), 2)]] - [[num(val(o.P1t), 2)]]}{[[o.m2]] - [[o.m1]]} = [[num((val(o.P2t) - val(o.P1t))/(o.m2 - o.m1), 3)]]$
+
+      **2. Achsenabschnitt:** $d = [[num(val(o.P1t), 2)]] - ([[num((val(o.P2t) - val(o.P1t))/(o.m2 - o.m1), 3)]]) \cdot [[o.m1]] = [[num(val(o.P1t) - (val(o.P2t) - val(o.P1t))/(o.m2 - o.m1)*o.m1, 2)]]$ ⇒ Höchstpreis $[[num(val(o.P1t) - (val(o.P2t) - val(o.P1t))/(o.m2 - o.m1)*o.m1, 2)]]$ €
+
+      **3. Sättigungsmenge:** $p(x) = 0$ ⇒ $x = \frac{-d}{k} = [[num(-(val(o.P1t) - (val(o.P2t) - val(o.P1t))/(o.m2 - o.m1)*o.m1)/((val(o.P2t) - val(o.P1t))/(o.m2 - o.m1)), 1)]]$ Mio.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Menge und Preis in den Punkten vertauschen.
+      - Höchstpreis und Sättigungsmenge verwechseln.
+  c1:
+    hints:
+      - |-
+        Höchstpreis $= p(0) = c$ ⇒ $c = [[o.c0]]$.
+      - |-
+        $p([[o.cx1]]) = [[o.c1]]$ und $p([[o.cx2]]) = [[o.c2]]$ liefern zwei Gleichungen für $a$ und $b$.
+      - |-
+        Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Konstante:** $c = p(0) = [[o.c0]]$
+
+      **2. Gleichungen:**
+      - $[[o.cx1^2]] a + [[o.cx1]] b + [[o.c0]] = [[o.c1]]$
+      - $[[o.cx2^2]] a + [[o.cx2]] b + [[o.c0]] = [[o.c2]]$
+
+      **3. Lösung:** $a \approx [[num(((val(o.c1) - val(o.c0))*o.cx2 - (val(o.c2) - val(o.c0))*o.cx1)/(o.cx1^2*o.cx2 - o.cx2^2*o.cx1), 5)]]$, $b \approx [[num(((val(o.c2) - val(o.c0))*o.cx1^2 - (val(o.c1) - val(o.c0))*o.cx2^2)/(o.cx1^2*o.cx2 - o.cx2^2*o.cx1), 4)]]$
+
+      **Mit GeoGebra:** Im CAS `Löse({[[o.cx1^2]] a + [[o.cx1]] b + [[dot(val(o.c0))]] = [[dot(val(o.c1))]], [[o.cx2^2]] a + [[o.cx2]] b + [[dot(val(o.c0))]] = [[dot(val(o.c2))]]}, {a, b})`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Höchstpreis als Sättigungsmenge deuten.
+      - Menge und Preis in den Bedingungen vertauschen.

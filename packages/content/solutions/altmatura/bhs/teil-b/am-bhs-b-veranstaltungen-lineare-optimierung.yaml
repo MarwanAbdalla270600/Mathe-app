@@ -1,0 +1,86 @@
+id: am-bhs-b-veranstaltungen-lineare-optimierung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Preis der Stehplatzkarte: $a - [[o.d]]$.
+      - |-
+        Einnahmen: $a \cdot x + (a - [[o.d]]) \cdot y$.
+      - |-
+        „mindestens“ ⇒ $\geq$.
+    solution: |-
+      **1. Einnahmen Sitzplätze:** $a \cdot x$
+
+      **2. Einnahmen Stehplätze:** $(a - [[o.d]]) \cdot y$
+
+      **3. Bedingung:** $a \cdot x + (a - [[o.d]]) \cdot y \geq [[o.M]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $a + [[o.d]]$ statt $a - [[o.d]]$ (weniger!).
+      - $\leq$ statt $\geq$ für „mindestens“.
+  b1:
+    hints:
+      - |-
+        Zielfunktion: $Z(x, y) = [[o.ps]] x + [[o.pt]] y$.
+      - |-
+        Setzen Sie alle vier Eckpunkte [[o.P1]], [[o.P2]], [[o.P3]], [[o.P4]] ein.
+      - |-
+        Der größte Wert ist das Maximum.
+    solution: |-
+      **1. Zielfunktion:** $Z(x, y) = [[o.ps]] x + [[o.pt]] y$
+
+      **2. Eckpunkte einsetzen:** [[o.P1]], [[o.P2]], [[o.P3]], [[o.P4]] – jeweils $[[o.ps]] \cdot x + [[o.pt]] \cdot y$ berechnen.
+
+      **3. Maximum:** [[o.best]] mit $Z = [[o.Zb]]$ Euro
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Eckpunkt mit den meisten Karten insgesamt wählen, ohne die Preise zu gewichten.
+      - Die Preise vertauschen.
+  b2:
+    hints:
+      - |-
+        Sitzplatzpreis $p$; das Maximum soll in [[o.P3]] liegen.
+      - |-
+        Bedingung: $Z([[o.P3]]) \geq Z([[o.P2]])$ (die übrigen Ecken sind dann ebenfalls kleiner).
+      - |-
+        $p \cdot x_3 + [[o.pt]] y_3 \geq p \cdot x_2 + [[o.pt]] y_2$ nach $p$ lösen.
+    solution: |-
+      **1. Ansatz:** $p \cdot x_3 + [[o.pt]] \cdot y_3 \geq p \cdot x_2 + [[o.pt]] \cdot y_2$ mit [[o.P2]] $= (x_2 \mid y_2)$, [[o.P3]] $= (x_3 \mid y_3)$
+
+      **2. Umformen:** $p \cdot (x_3 - x_2) \geq [[o.pt]] \cdot (y_2 - y_3)$ ⇒ $p \geq \frac{[[o.pt]] \cdot (y_2 - y_3)}{x_3 - x_2}$
+
+      **3. Ergebnis:** $p \geq [[num(val(o.pmin), 2)]]$ Euro
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Ungleichung falsch herum aufstellen.
+      - Mit dem bisherigen Sitzplatzpreis $[[o.ps]]$ rechnen.
+  c1:
+    hints:
+      - |-
+        III: „mindestens [[o.kt]] so viele Stehplatz- wie Sitzplatzkarten“ ⇒ $y \geq [[o.k]] x$.
+      - |-
+        Eckpunkte sind Schnittpunkte der Begrenzungsgeraden $x = 0$, $y = [[o.ym]]$, $y = [[o.k]] x$, $x + y = [[o.c]]$.
+      - |-
+        $y = [[o.k]] x$ und $x + y = [[o.c]]$: $x = \frac{[[o.c]]}{[[o.k + 1]]}$.
+    solution: |-
+      **1. Ungleichungen:** $x + y \leq [[o.c]]$, $y \geq [[o.ym]]$, $y \geq [[o.k]] x$, $x \geq 0$
+
+      **2. Schnittpunkte:**
+      - $x = 0$ und $y = [[o.ym]]$: $(0 \mid [[o.ym]])$
+      - $y = [[o.ym]]$ und $y = [[o.k]] x$: $([[num(o.ym/o.k, 2)]] \mid [[o.ym]])$
+      - $y = [[o.k]] x$ und $x + y = [[o.c]]$: $([[num(o.c/(o.k + 1), 2)]] \mid [[num(o.k*o.c/(o.k + 1), 2)]])$
+      - $x = 0$ und $x + y = [[o.c]]$: $(0 \mid [[o.c]])$
+
+      **Mit GeoGebra:** Die Ungleichungen direkt eingeben (`x + y <= [[o.c]]`, `y >= [[o.ym]]`, `y >= [[o.k]] x`, `x >= 0`) – der gemeinsame Bereich wird schraffiert; Eckpunkte mit `Schneide`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - III als $x \geq [[o.k]] y$ übersetzen.
+      - Den Ursprung als Eckpunkt nehmen, obwohl $y \geq [[o.ym]]$ gilt.
