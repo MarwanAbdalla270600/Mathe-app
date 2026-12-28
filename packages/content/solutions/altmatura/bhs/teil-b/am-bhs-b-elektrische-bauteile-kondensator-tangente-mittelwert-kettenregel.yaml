@@ -1,0 +1,64 @@
+id: am-bhs-b-elektrische-bauteile-kondensator-tangente-mittelwert-kettenregel
+subtasks:
+  a:
+    hints:
+      - |-
+        Tangente: $y = u(0) + u'(0) \cdot t$.
+      - |-
+        $u(0) = [[o.U0]]$; $u'(t) = -\frac{[[o.U0]]}{[[o.tau]]} \cdot e^{-t/[[o.tau]]}$ (Kettenregel).
+      - |-
+        $u'(0) = -\frac{[[o.U0]]}{[[o.tau]]}$.
+    solution: |-
+      **1. Punkt:** $u(0) = [[o.U0]] \cdot e^0 = [[o.U0]]$
+
+      **2. Steigung:** $u'(0) = -\frac{[[o.U0]]}{[[o.tau]]} = -[[num(o.U0 / val(o.tau), 2)]]$
+
+      **3. Tangente:** $y = [[o.U0]] - [[num(o.U0 / val(o.tau), 2)]] \cdot t$
+
+      **Mit GeoGebra:** `u(t) = [[o.U0]] exp(-t/[[dot(val(o.tau))]])`, dann `Tangente(0, u)`.
+
+      **Ergebnis:** [[o.aA]]
+
+      **Typische Fehler:**
+      - Die innere Ableitung $-\frac{1}{[[o.tau]]}$ vergessen (Steigung $-[[o.U0]]$).
+      - Steigung und Achsenabschnitt vertauschen.
+  c2:
+    hints:
+      - |-
+        Bestimmen Sie zuerst $t_1$ und $t_2$ aus $u(t) = [[o.U]] \cdot (1 - e^{-t/[[o.ta]]})$.
+      - |-
+        $t = -[[o.ta]] \cdot \ln\left(1 - \frac{u}{[[o.U]]}\right)$.
+      - |-
+        Linearer Mittelwert: $\bar{u} = \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} u(t)\,dt$.
+    solution: |-
+      **1. Zeitpunkte:** $t_1 = -[[o.ta]] \cdot \ln\left(1 - \frac{[[num(val(o.u1))]]}{[[o.U]]}\right) \approx [[num(-val(o.ta) * ln(1 - val(o.u1) / o.U), 4)]]$ s, $t_2 = -[[o.ta]] \cdot \ln\left(1 - \frac{[[num(val(o.u2))]]}{[[o.U]]}\right) \approx [[num(-val(o.ta) * ln(1 - val(o.u2) / o.U), 4)]]$ s
+
+      **2. Integral:** $\int u(t)\,dt = [[o.U]] \cdot t + [[o.U]] \cdot [[o.ta]] \cdot e^{-t/[[o.ta]]}$
+
+      **3. Mittelwert:** $\bar{u} = \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} u(t)\,dt \approx [[num(o.U - val(o.ta) * (val(o.u2) - val(o.u1)) / (val(o.ta) * (ln(1 - val(o.u1) / o.U) - ln(1 - val(o.u2) / o.U))), 2)]]$ V
+
+      **Mit GeoGebra:** `u(t) = [[o.U]] (1 - exp(-t/[[dot(val(o.ta))]]))`, `t1 = NLöse(u(t) = [[dot(val(o.u1))]])`, `t2 = NLöse(u(t) = [[dot(val(o.u2))]])`, dann `Integral(u, t1, t2) / (t2 - t1)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Mittelwert der Randwerte $\frac{u_1 + u_2}{2}$ bilden.
+      - Über $[0; t_2]$ statt über $[t_1; t_2]$ integrieren.
+  c3:
+    hints:
+      - |-
+        Im Exponenten steht $-\frac{t}{[[o.ta]]}$, eine Funktion von $t$.
+      - |-
+        $(e^{g(t)})' = e^{g(t)} \cdot g'(t)$.
+      - |-
+        Richtig wäre $\frac{du}{dt} = \frac{[[o.U]]}{[[o.ta]]} \cdot e^{-t/[[o.ta]]}$.
+    solution: |-
+      **1. Richtige Ableitung:** $u(t) = [[o.U]] - [[o.U]] \cdot e^{-t/[[o.ta]]} \Rightarrow u'(t) = -[[o.U]] \cdot e^{-t/[[o.ta]]} \cdot \left(-\frac{1}{[[o.ta]]}\right) = \frac{[[o.U]]}{[[o.ta]]} \cdot e^{-t/[[o.ta]]}$
+
+      **2. Fehler:** Die innere Ableitung $-\frac{1}{[[o.ta]]}$ fehlt – die Kettenregel wurde missachtet.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Die Summenregel verantwortlich machen (die Konstante [[o.U]] fällt korrekt weg).
+      - Nur das Vorzeichen bemängeln.

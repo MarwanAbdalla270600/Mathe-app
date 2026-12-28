@@ -1,0 +1,60 @@
+id: am-bhs-b-elektrofahrrad-motorleistung-asymptote-parameter-maximum-relativgeschwindigkeit
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wie verhält sich $e^{-ct}$ für $c > 0$ und $t \to \infty$?
+      - |-
+        $e^{-ct} = \frac{1}{e^{ct}} \to 0$.
+      - |-
+        Beide Exponentialterme verschwinden, nur die Konstante bleibt.
+    solution: |-
+      **1. Grenzwert:** $e^{-a t} \to 0$ und $e^{-[[o.k]] t} \to 0$ für $t \to \infty$
+
+      **2. Folgerung:** $\lim_{t \to \infty} P(t) = 0 - 0 + [[o.C]] = [[o.C]]$ (waagrechte Asymptote)
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $e^{-at} \to 1$ annehmen.
+      - Den Startwert $P(0)$ mit dem Grenzwert verwechseln.
+  a2:
+    hints:
+      - |-
+        Setzen Sie $P([[o.t0]]) = [[o.P0]]$ ein: eine Gleichung für $a$.
+      - |-
+        $[[o.A]] \cdot e^{-[[o.t0]] a} - [[o.B]] \cdot e^{-[[num(val(o.k))]] \cdot [[o.t0]]} + [[o.C]] = [[o.P0]]$ – nach $e^{-[[o.t0]] a}$ auflösen und logarithmieren.
+      - |-
+        Maximum: $P'(t) = 0$ lösen (Technologie) und in $P$ einsetzen.
+    solution: |-
+      **1. Gleichung:** $[[o.A]] \cdot e^{-[[o.t0]] a} = [[o.P0]] - [[o.C]] + [[o.B]] \cdot e^{-[[num(val(o.k) * o.t0, 3)]]}$
+
+      **2. Lösen:** $e^{-[[o.t0]] a} = \frac{[[o.P0]] - [[o.C]] + [[o.B]] \cdot e^{-[[num(val(o.k) * o.t0, 3)]]}}{[[o.A]]} \Rightarrow a = -\frac{1}{[[o.t0]]} \ln(\ldots)$
+
+      **3. Maximum:** $P'(t) = -a \cdot [[o.A]] e^{-a t} + [[num(val(o.k))]] \cdot [[o.B]] e^{-[[num(val(o.k))]] t} = 0$ lösen und einsetzen.
+
+      **Mit GeoGebra:** `a = NLöse([[o.A]] exp(-[[o.t0]] x) - [[o.B]] exp(-[[dot(val(o.k))]]*[[o.t0]]) + [[o.C]] = [[o.P0]])`, dann `P(t) = [[o.A]] exp(-a t) - [[o.B]] exp(-[[dot(val(o.k))]] t) + [[o.C]]` und `Extremum(P, 0, 30)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Grenzwert [[o.C]] als maximale Leistung angeben.
+      - Beim Logarithmieren das Vorzeichen von $-[[o.t0]] a$ verlieren.
+  b1:
+    hints:
+      - |-
+        Gegeben ist $\vec{v}_3 = \vec{v}_2 - \vec{v}_1$.
+      - |-
+        Addieren Sie $\vec{v}_1$ und subtrahieren Sie $\vec{v}_3$ auf beiden Seiten.
+      - |-
+        Kontrolle: Einsetzen in die Ausgangsgleichung.
+    solution: |-
+      **1. Umformen:** $\vec{v}_3 = \vec{v}_2 - \vec{v}_1 \;\vert + \vec{v}_1 - \vec{v}_3$
+
+      **2. Ergebnis:** $\vec{v}_1 = \vec{v}_2 - \vec{v}_3$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\vec{v}_1 = \vec{v}_3 - \vec{v}_2$ (Vorzeichen vertauscht).
+      - $\vec{v}_1 = \vec{v}_2 + \vec{v}_3$.

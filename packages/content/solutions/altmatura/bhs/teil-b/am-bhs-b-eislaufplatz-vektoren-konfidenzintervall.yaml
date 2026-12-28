@@ -1,0 +1,102 @@
+id: am-bhs-b-eislaufplatz-vektoren-konfidenzintervall
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wenn $\vec{a} + \vec{b} + \vec{c} = \vec{0}$, führt der Weg zurück zum Ausgangspunkt.
+      - |-
+        $\vec{c} = -(\vec{a} + \vec{b})$.
+      - |-
+        Addieren Sie $\vec{a}$ und $\vec{b}$ komponentenweise und kehren Sie die Vorzeichen um.
+    solution: |-
+      **1. Umformen:** $\vec{c} = -(\vec{a} + \vec{b})$
+
+      **2. Einsetzen:** $\vec{c} = -\left([[o.va]] + [[o.vb]]\right) = [[o.vc]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\vec{a} + \vec{b}$ ohne Vorzeichenwechsel angeben.
+      - Die Komponenten falsch zuordnen.
+  a2:
+    hints:
+      - |-
+        Für eine Strecke bestimmter Länge braucht man den Einheitsvektor der Richtung.
+      - |-
+        $\vec{d}_0 = \frac{\vec{d}}{|\vec{d}|}$, dann $F = E + [[o.L]] \cdot \vec{d}_0$.
+      - |-
+        $|\vec{d}| = \sqrt{d_x^2 + d_y^2}$.
+    solution: |-
+      **1. Länge von $\vec{d}$:** $|\vec{d}| = \left|[[o.vd]]\right|$ (Pythagoras)
+
+      **2. Einheitsvektor:** $\vec{d}_0 = \frac{1}{|\vec{d}|} \cdot [[o.vd]]$
+
+      **3. Punkt:** $F = E + [[o.L]] \cdot \vec{d}_0 = [[o.F]]$
+
+      **Mit GeoGebra:** `E = [[o.E]]`, `d = Vektor(...)`, dann `E + [[o.L]] * EinheitsVektor(d)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $E + [[o.L]] \cdot \vec{d}$ rechnen, ohne zu normieren.
+      - Den Vektor statt des Punkts addieren und $E$ vergessen.
+  a3:
+    hints:
+      - |-
+        Der Ausdruck ist die Winkelformel: $\cos(\varphi) = \frac{\vec{a} \cdot \vec{v}}{|\vec{a}| \cdot |\vec{v}|}$.
+      - |-
+        $\cos(\varphi) = [[o.cv]]$.
+      - |-
+        $\varphi = \arccos([[o.cv]])$ im Gradmaß.
+    solution: |-
+      **1. Ansatz:** $\cos(\varphi) = [[o.cv]]$
+
+      **2. Winkel:** $\varphi = \arccos([[o.cv]]) \approx [[num(acosd(val(o.cv)), 2)]]°$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Im Bogenmaß rechnen.
+      - Bei negativem Kosinus den spitzen Winkel angeben.
+  b1:
+    hints:
+      - |-
+        Die Breite eines Konfidenzintervalls ist proportional zu $\frac{1}{\sqrt{n}}$.
+      - |-
+        Breiten: $b_1 = [[o.h1]] - [[o.l1]]$, $b_2 = [[o.h2]] - [[o.l2]]$.
+      - |-
+        $\frac{n_1}{n_2} = \left(\frac{b_2}{b_1}\right)^2$.
+    solution: |-
+      **1. Breiten:** $b_1 = [[num(val(o.h1) - val(o.l1))]]$ min, $b_2 = [[num(val(o.h2) - val(o.l2))]]$ min
+
+      **2. Zusammenhang:** $b \sim \frac{1}{\sqrt{n}} \Rightarrow \frac{n_1}{n_2} = \left(\frac{b_2}{b_1}\right)^2 = [[num(((val(o.h2) - val(o.l2)) / (val(o.h1) - val(o.l1))) ^ 2, 2)]]$
+
+      **3. Verhältnis:** $n_1 : n_2 = [[o.r]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Wurzel vergessen (Verhältnis der Breiten statt ihrer Quadrate).
+      - Das Verhältnis umdrehen: Das schmälere Intervall gehört zur größeren Stichprobe.
+  b2:
+    hints:
+      - |-
+        $\sigma$ ist bekannt: Konfidenzintervall mit der Normalverteilung.
+      - |-
+        $\bar{x} \pm z \cdot \frac{\sigma}{\sqrt{n}}$ mit $z \approx 1{,}96$.
+      - |-
+        $\frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(o.sg / sqrt(o.n), 3)]]$.
+    solution: |-
+      **1. Standardfehler:** $\frac{\sigma}{\sqrt{n}} = \frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(o.sg / sqrt(o.n), 3)]]$
+
+      **2. Halbe Breite:** $1{,}96 \cdot [[num(o.sg / sqrt(o.n), 3)]] \approx [[num(1.96 * o.sg / sqrt(o.n), 2)]]$
+
+      **3. Intervall:** $[[o.xq]] \pm [[num(1.96 * o.sg / sqrt(o.n), 2)]] \Rightarrow \lbrack [[o.clo]]; [[o.chi]] \rbrack$ min
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „Z-Schätzung eines Mittelwerts“ mit $\bar{x} = [[o.xq]]$, $\sigma = [[o.sg]]$, $n = [[o.n]]$, Niveau 0.95.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Durch $n$ statt durch $\sqrt{n}$ dividieren.
+      - $z = 1{,}645$ (einseitig) verwenden.

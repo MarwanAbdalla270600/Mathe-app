@@ -1,0 +1,63 @@
+id: am-bhs-b-elektrische-ladungen-matrix-zeiger
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bringen Sie jede Gleichung in die Form $\ldots I_1 + \ldots I_2 + \ldots I_3 = \text{Konstante}$.
+      - |-
+        $I_1 + I_2 + I_3 = 0$; $[[o.p]] I_1 - [[o.q]] I_2 = -[[o.r]]$; $[[o.w]] I_2 - [[o.u]] I_3 = -[[o.s]]$.
+      - |-
+        Die Koeffizienten bilden die Zeilen der Matrix (fehlende Variable → 0).
+    solution: |-
+      **1. Umformen:**
+      - $I_1 + I_2 + I_3 = 0$
+      - $[[o.p]] I_1 - [[o.q]] I_2 + 0 \cdot I_3 = -[[o.r]]$
+      - $0 \cdot I_1 + [[o.w]] I_2 - [[o.u]] I_3 = -[[o.s]]$
+
+      **2. Matrixform:** Koeffizienten zeilenweise in $A$, rechte Seiten in $\vec{c}$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Konstanten ohne Vorzeichenwechsel nach rechts bringen.
+      - In der dritten Zeile die Koeffizienten von $I_2$ und $I_3$ vertauschen.
+  b1:
+    hints:
+      - |-
+        Die Phasendifferenz der beiden Ströme ist $[[o.f1]] - (-[[o.f2]]) = [[o.dp]]$ rad.
+      - |-
+        Im Zeigerdreieck (Zeiger hintereinander gesetzt) liegt der Winkel $\alpha = \pi - [[o.dp]]$ gegenüber dem Summenzeiger.
+      - |-
+        Setzen Sie $\alpha$ im Bogenmaß in den Cosinussatz ein.
+    solution: |-
+      **1. Phasendifferenz:** $\Delta\varphi = [[o.f1]] + [[o.f2]] = [[o.dp]]$ rad
+
+      **2. Winkel im Dreieck:** $\alpha = \pi - [[o.dp]] \approx [[o.al]]$ rad
+
+      **3. Cosinussatz:** $A = \sqrt{[[o.A1]]^2 + [[o.A2]]^2 - 2 \cdot [[o.A1]] \cdot [[o.A2]] \cdot \cos([[o.al]])} \approx [[o.A]]$ A
+
+      **Mit GeoGebra:** `sqrt([[o.A1]]^2 + [[o.A2]]^2 - 2*[[o.A1]]*[[o.A2]]*cos(pi - [[dot(val(o.dp))]]))` (Bogenmaß).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Phasendifferenz direkt als $\alpha$ verwenden.
+      - Den Taschenrechner im Gradmaß rechnen lassen.
+  c1:
+    hints:
+      - |-
+        $|\vec{a}|$ und $|\vec{b}|$ sind positiv – das Vorzeichen bestimmt $\cos\varphi$.
+      - |-
+        $\cos\varphi < 0$ für stumpfe Winkel.
+      - |-
+        $|\vec{b}| \cos\varphi$ ist die (vorzeichenbehaftete) Länge der Normalprojektion von $\vec{b}$ auf $\vec{a}$.
+    solution: |-
+      **1. Vorzeichen:** $\vec{a} \cdot \vec{b} < 0 \Leftrightarrow \cos\varphi < 0 \Leftrightarrow 90° < \varphi \le 180°$
+
+      **2. Projektion:** $|\vec{b}| \cos\varphi$ ist die Länge des Schattens von $\vec{b}$ auf der Geraden durch $\vec{a}$ – negativ, wenn er entgegen $\vec{a}$ zeigt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\varphi = 90°$ einschließen (dort ist das Skalarprodukt 0).
+      - Die Projektion von $\vec{a}$ auf $\vec{b}$ angeben.

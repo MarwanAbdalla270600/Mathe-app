@@ -1,0 +1,42 @@
+id: am-bhs-b-elektroautos-reichweite-standardabweichung-dichtefunktionen-vergleich
+subtasks:
+  c1:
+    hints:
+      - |-
+        $P(X \geq [[o.x]]) = [[o.pp]]$, also $P(X < [[o.x]]) = [[num(1 - val(o.pp), 2)]]$.
+      - |-
+        Standardisieren: $\frac{[[o.x]] - [[o.mu]]}{\sigma} = z_{[[num(1 - val(o.pp), 2)]]}$.
+      - |-
+        Das Quantil $z$ liefert die Tabelle oder GeoGebra; dann nach $\sigma$ umformen.
+    solution: |-
+      **1. Ansatz:** $P(X < [[o.x]]) = [[num(1 - val(o.pp), 2)]]$
+
+      **2. Quantil:** $z = \Phi^{-1}([[num(1 - val(o.pp), 2)]])$, mit GeoGebra `InversNormal(0, 1, [[dot(1 - val(o.pp))]])`
+
+      **3. Umformen:** $\sigma = \frac{[[o.x]] - [[o.mu]]}{z} = \frac{[[o.x - o.mu]]}{z}$
+
+      **Mit GeoGebra:** `[[o.x - o.mu]] / InversNormal(0, 1, [[dot(1 - val(o.pp))]])` – oder `Löse(Normal([[o.mu]], s, [[o.x]]) = [[dot(1 - val(o.pp))]], s)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Quantil zu $[[o.pp]]$ statt zu $[[num(1 - val(o.pp), 2)]]$ verwenden (negatives $\sigma$).
+      - $P(X \geq x)$ mit $P(X \leq x)$ verwechseln.
+  c2:
+    hints:
+      - |-
+        $\mu$ bestimmt die Lage des Maximums auf der $x$-Achse.
+      - |-
+        $\sigma$ bestimmt die Breite; die Fläche unter der Kurve ist immer 1.
+      - |-
+        Kleineres $\sigma$ → schmäler und dafür höher; größeres $\sigma$ → breiter und flacher.
+    solution: |-
+      **1. Lage:** Für B sind [[o.cmp]] – das Maximum verschiebt sich entsprechend $\mu$.
+
+      **2. Form:** Weil die Gesamtfläche 1 bleibt, gehört zu kleinerem $\sigma$ ein schmälerer, höherer Graph (Maximum $\frac{1}{\sigma\sqrt{2\pi}}$).
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, die Höhe des Maximums hänge von $\mu$ ab.
+      - Bei kleinerem $\sigma$ einen flacheren Graphen erwarten.
