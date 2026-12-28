@@ -1,0 +1,22 @@
+id: srdp-bhs-b-tangram-winkel-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegeben sind zwei Seiten und ein Winkel, der **nicht** eingeschlossen ist ($\beta$ liegt $b$ gegenüber) – Sinussatz.
+      - |-
+        $\frac{\sin(\gamma)}{[[o.a]]} = \frac{\sin([[o.be]]^\circ)}{[[o.b]]}$ liefert den Winkel $\gamma$ gegenüber von $a$ (spitzwinkelig ⇒ $\gamma < 90^\circ$); dann $\alpha = 180^\circ - \beta - \gamma$.
+      - |-
+        Oberstes Teil: zwei Seiten mit eingeschlossenem Winkel ⇒ $A = \frac{1}{2} \cdot [[o.s1]] \cdot [[o.s2]] \cdot \sin(60^\circ)$.
+    solution: |-
+      **1. Sinussatz:** $\sin(\gamma) = \frac{[[o.a]] \cdot \sin([[o.be]]^\circ)}{[[o.b]]} \approx [[num(val(o.a)*sind(val(o.be))/val(o.b),4)]]$ ⇒ $\gamma \approx [[num(asind(val(o.a)*sind(val(o.be))/val(o.b)),2)]]^\circ$
+
+      **2. Winkelsumme:** $\alpha = 180^\circ - [[o.be]]^\circ - [[num(asind(val(o.a)*sind(val(o.be))/val(o.b)),2)]]^\circ \approx [[num(180-val(o.be)-asind(val(o.a)*sind(val(o.be))/val(o.b)),2)]]^\circ$
+
+      **3. Fläche oberstes Teil:** $A = \frac{1}{2} \cdot [[o.s1]] \cdot [[o.s2]] \cdot \sin(60^\circ) \approx [[num(0.5*val(o.s1)*val(o.s2)*sind(60),2)]]$ cm²
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Winkel $\gamma$ aus dem Sinussatz schon für $\alpha$ halten.
+      - Die stumpfe Lösung $180^\circ - \gamma$ nehmen, obwohl das Dreieck spitzwinkelig ist.

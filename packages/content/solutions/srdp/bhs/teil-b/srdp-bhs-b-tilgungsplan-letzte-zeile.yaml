@@ -1,0 +1,22 @@
+id: srdp-bhs-b-tilgungsplan-letzte-zeile
+subtasks:
+  a:
+    hints:
+      - |-
+        Zinsen im Jahr 13 werden von der Restschuld am Ende von Jahr 12 berechnet: [[o.S12]].
+      - |-
+        Im letzten Jahr ist der Tilgungsanteil genau die gesamte Restschuld.
+      - |-
+        Annuität des letzten Jahres $=$ Zinsanteil $+$ Tilgungsanteil (die reguläre Annuität passt hier nicht mehr).
+    solution: |-
+      **1. Zinsanteil:** $[[num(val(o.S12),2)]] \cdot [[num(val(o.ip)/100,3)]] = [[num((val(o.ip)/100*val(o.S12)),2)]]$ €
+
+      **2. Tilgungsanteil:** $[[num(val(o.S12),2)]]$ € (gesamte Restschuld)
+
+      **3. Annuität:** $[[num((val(o.ip)/100*val(o.S12)),2)]] + [[num(val(o.S12),2)]] = [[num((val(o.ip)/100*val(o.S12))+val(o.S12),2)]]$ €; Restschuld danach $0$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die reguläre Annuität [[o.Ann]] beibehalten (dann wäre zu viel getilgt).
+      - Die Zinsen vom Zinsanteil des Vorjahres übernehmen.

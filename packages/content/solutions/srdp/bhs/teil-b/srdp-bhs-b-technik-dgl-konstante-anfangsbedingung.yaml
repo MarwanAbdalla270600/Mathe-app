@@ -1,0 +1,44 @@
+id: srdp-bhs-b-technik-dgl-konstante-anfangsbedingung
+subtasks:
+  a:
+    hints:
+      - |-
+        Für $t \to \infty$ geht $e^{-[[o.b]] t} \to 0$, also $v \to [[o.vinf]]$ – dort ist $\frac{dv}{dt} = 0$.
+      - |-
+        $0 = a - [[o.b]] \cdot [[o.vinf]]$ liefert $a$ (alternativ: $v(t)$ und $v'(t)$ in die Gleichung einsetzen).
+      - |-
+        Anfangsbedingung: $t = 0$ einsetzen, $e^0 = 1$.
+    solution: |-
+      **1. Ableitung:** $v'(t) = [[num(val(o.b)*val(o.c),2)]] \cdot e^{-[[o.b]] t}$
+
+      **2. Einsetzen:** $[[num(val(o.b)*val(o.c),2)]] e^{-[[o.b]] t} = a - [[o.b]] \cdot ([[o.vinf]] - [[o.c]] e^{-[[o.b]] t}) = a - [[num(val(o.b)*val(o.vinf),2)]] + [[num(val(o.b)*val(o.c),2)]] e^{-[[o.b]] t}$ ⇒ $a = [[num(val(o.b)*val(o.vinf),2)]]$
+
+      **3. Anfangsbedingung:** $v(0) = [[o.vinf]] - [[o.c]] = [[num(val(o.vinf)-val(o.c),2)]]$ m/s
+
+      *GeoGebra (CAS):* `LöseDgl(v' = [[dot(val(o.b)*val(o.vinf),2)]] - [[dot(val(o.b),2)]] v, (0, [[dot(val(o.vinf)-val(o.c),2)]]))` liefert wieder die gegebene Lösung.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $a = [[o.vinf]]$ setzen (den Faktor $[[o.b]]$ vergessen).
+      - $v(0) = [[o.vinf]]$ angeben ($e^0 = 1$, nicht $0$).
+  b:
+    hints:
+      - |-
+        Langfristig stellt sich ein Gleichgewicht ein: $\frac{dm}{dt} = 0$.
+      - |-
+        $[[o1.c]] - [[o1.k]] \cdot m = 0$ nach $m$ lösen.
+      - |-
+        Diese Gleichgewichtslösung ist die waagrechte Asymptote – unabhängig von der Anfangsbedingung.
+    solution: |-
+      **1. Gleichgewicht:** $[[o1.c]] - [[o1.k]] \cdot m = 0$ ⇒ $m = \frac{[[o1.c]]}{[[o1.k]]} \approx [[num(val(o1.c)/val(o1.k),2)]]$
+
+      **2. Begründung:** Die allgemeine Lösung ist $m(t) = \frac{[[o1.c]]}{[[o1.k]]} + C \cdot e^{-[[o1.k]] t}$; der Exponentialterm verschwindet für $t \to \infty$.
+
+      *GeoGebra:* `Richtungsfeld([[dot(val(o1.c),2)]] - [[dot(val(o1.k),2)]] y)` zeigt, dass alle Lösungen zu $y = [[num(val(o1.c)/val(o1.k),2)]]$ streben.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Konstante $[[o1.c]]$ selbst als Grenzwert nehmen.
+      - Annehmen, dass die Masse gegen $0$ geht.

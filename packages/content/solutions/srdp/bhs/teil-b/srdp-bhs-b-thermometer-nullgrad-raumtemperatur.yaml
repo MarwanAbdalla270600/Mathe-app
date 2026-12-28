@@ -1,0 +1,44 @@
+id: srdp-bhs-b-thermometer-nullgrad-raumtemperatur
+subtasks:
+  a:
+    hints:
+      - |-
+        $T(t) = 0$: Ein Produkt ist null, wenn ein Faktor null ist ⇒ $[[o.q]]^t = [[o.c]]$.
+      - |-
+        Logarithmieren: $t = \frac{\ln([[o.c]])}{\ln([[o.q]])}$.
+      - |-
+        Raumtemperatur ist die Temperatur zu Beginn: $T(0)$ mit $[[o.q]]^0 = 1$.
+    solution: |-
+      **1. Nullstelle:** $[[o.q]]^t = [[o.c]]$ ⇒ $t = \frac{\ln([[o.c]])}{\ln([[o.q]])} \approx [[num(ln(val(o.c))/ln(val(o.q)),2)]]$ min
+
+      **2. Raumtemperatur:** $T(0) = [[o.A]] \cdot (1 - [[o.c]]) = [[num(val(o.A)*(1-val(o.c)),2)]]$ °C
+
+      *GeoGebra:* `T(t) = [[o.A]] ([[dot(val(o.q))]]^t - [[dot(val(o.c))]])`, dann `Nullstelle(T)` und `T(0)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $T(0) = [[o.A]]$ angeben (der Faktor $1 - [[o.c]]$ fehlt).
+      - $\ln$ von Zähler und Nenner vertauschen.
+  b:
+    hints:
+      - |-
+        Mit $T_U = 0$: $\frac{dT}{dt} = -k T$ ⇒ $T(t) = T(0) \cdot e^{-kt}$.
+      - |-
+        $[[o1.T1]] = [[o1.T0]] \cdot e^{-k \cdot [[o1.t1]]}$.
+      - |-
+        Logarithmieren: $k = \frac{\ln([[o1.T0]] / [[o1.T1]])}{[[o1.t1]]}$ – $k$ muss positiv sein.
+    solution: |-
+      **1. Lösung der Differenzialgleichung:** $T(t) = [[o1.T0]] \cdot e^{-kt}$
+
+      **2. Bedingung:** $e^{-k \cdot [[o1.t1]]} = \frac{[[o1.T1]]}{[[o1.T0]]}$
+
+      **3. Logarithmieren:** $k = \frac{\ln\left(\frac{[[o1.T0]]}{[[o1.T1]]}\right)}{[[o1.t1]]} \approx [[num(ln(o1.T0/o1.T1)/o1.t1,4)]]$ min⁻¹
+
+      *GeoGebra (CAS):* `Löse([[o1.T1]] = [[o1.T0]] exp(-k*[[o1.t1]]), k)`
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Vorzeichenfehler ⇒ negatives $k$.
+      - $\frac{[[o1.T0]] - [[o1.T1]]}{[[o1.T0]] \cdot [[o1.t1]]}$ als linearen Ansatz rechnen.

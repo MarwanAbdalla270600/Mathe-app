@@ -1,0 +1,24 @@
+id: srdp-bhs-b-tilgungsplan-zinssatz-kredithoehe
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Zinsen im Jahr $[[o.j]]$ werden von der Restschuld am Ende von Jahr $[[o.j-1]]$ berechnet.
+      - |-
+        Restschuld Vorjahr $=$ Restschuld Jahr $[[o.j]]$ $+$ Tilgungsanteil; $i = \frac{\text{Zinsanteil}}{\text{Restschuld Vorjahr}}$.
+      - |-
+        Kredithöhe: Restschuld nach $[[o.j-1]]$ Jahren mit der Restschuldformel zurückrechnen: $K_{[[o.j-1]]} = K_0 \cdot q^{[[o.j-1]]} - A \cdot \frac{q^{[[o.j-1]]} - 1}{q - 1}$.
+    solution: |-
+      **1. Restschuld Ende Jahr $[[o.j-1]]$:** $[[num(val(o.Kj),2)]] + [[num(val(o.T),2)]] = [[num((val(o.Kj)+val(o.T)),2)]]$ €
+
+      **2. Zinssatz:** $i = \frac{[[num(val(o.Z),2)]]}{[[num((val(o.Kj)+val(o.T)),2)]]} \approx [[num(100*(val(o.Z)/(val(o.Kj)+val(o.T))),2)]]\,\%$
+
+      **3. Kredithöhe:** $K_0 = \left([[num((val(o.Kj)+val(o.T)),2)]] + [[num(val(o.A),2)]] \cdot \frac{[[num((1+(val(o.Z)/(val(o.Kj)+val(o.T)))),4)]]^{[[o.j-1]]} - 1}{[[num((1+(val(o.Z)/(val(o.Kj)+val(o.T))))-1,4)]]}\right) : [[num((1+(val(o.Z)/(val(o.Kj)+val(o.T)))),4)]]^{[[o.j-1]]} \approx [[num((((val(o.Kj)+val(o.T))+val(o.A)*((1+(val(o.Z)/(val(o.Kj)+val(o.T))))^(o.j-1)-1)/((1+(val(o.Z)/(val(o.Kj)+val(o.T))))-1))/(1+(val(o.Z)/(val(o.Kj)+val(o.T))))^(o.j-1)),2)]]$ €
+
+      *GeoGebra (CAS):* `Löse([[dot((val(o.Kj)+val(o.T)),2)]] = K [[dot((1+(val(o.Z)/(val(o.Kj)+val(o.T)))),4)]]^[[o.j-1]] - [[dot(val(o.A),2)]] ([[dot((1+(val(o.Z)/(val(o.Kj)+val(o.T)))),4)]]^[[o.j-1]] - 1)/[[dot((1+(val(o.Z)/(val(o.Kj)+val(o.T))))-1,4)]], K)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Zinsanteil durch die Restschuld desselben Jahres dividieren.
+      - Die Restschuld nur abzinsen und die bereits gezahlten Annuitäten vergessen.
