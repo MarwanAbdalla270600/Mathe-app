@@ -1,0 +1,69 @@
+id: am-bhs-b-stromleitung-parabel-seilkraft
+subtasks:
+  a1:
+    hints:
+      - |-
+        Drei Unbekannte ⇒ drei Gleichungen: zwei Punkte und eine Steigung.
+      - |-
+        $f([[o.xA]]) = [[o.yA]]$, $f([[o.xB]]) = [[o.yB]]$, $f'([[o.xA]]) = [[o.kA]]$ mit $f'(x) = 2 a x + b$.
+      - |-
+        Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Gleichungen:**
+      - $[[o.xA^2]] a + ([[o.xA]]) b + c = [[o.yA]]$
+      - $[[o.xB^2]] a + [[o.xB]] b + c = [[o.yB]]$
+      - $2 \cdot ([[o.xA]]) a + b = [[o.kA]]$
+
+      **2. Lösung:** $a \approx [[num(((o.yB - o.yA) - val(o.kA)*(o.xB - o.xA))/(o.xB - o.xA)^2, 4)]]$, $b \approx [[num(val(o.kA) - 2*o.xA*((o.yB - o.yA) - val(o.kA)*(o.xB - o.xA))/(o.xB - o.xA)^2, 4)]]$, $c \approx [[o.c]]$
+
+      **Mit GeoGebra:** Im CAS `Löse({[[o.xA^2]] a + ([[o.xA]]) b + c = [[o.yA]], [[o.xB^2]] a + [[o.xB]] b + c = [[o.yB]], 2 ([[o.xA]]) a + b = [[dot(val(o.kA))]]}, {a, b, c})`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Steigungsbedingung als $f([[o.xA]]) = [[o.kA]]$ aufstellen.
+      - Vorzeichenfehler bei negativen $x$-Werten.
+  b1:
+    hints:
+      - |-
+        Minimum der Parabel: $h'(x) = 0$ – prüfen Sie, ob die Stelle im Intervall $\lbrack [[o.x0]]; [[o.x1]] \rbrack$ liegt.
+      - |-
+        $h'(x) = [[num(2*val(o.h2), 2)]] x - [[o.h1]] = 0$ ⇒ $x = [[num(val(o.h1)/(2*val(o.h2)), 2)]]$.
+      - |-
+        Seil: Im rechtwinkeligen Dreieck ist $h([[o.x1]])$ die Ankathete zum Winkel $[[o.th]]°$ ⇒ $s = \frac{h([[o.x1]])}{\cos([[o.th]]°)}$.
+    solution: |-
+      **1. Scheitel:** $h'(x) = [[num(2*val(o.h2), 2)]] x - [[o.h1]] = 0$ ⇒ $x = [[num((val(o.h1)/(2*val(o.h2))), 2)]]$ [[(val(o.h1)/(2*val(o.h2))) >= o.x0 && (val(o.h1)/(2*val(o.h2))) <= o.x1 ? '(im Intervall)' : '(außerhalb – Minimum am Rand)']]
+
+      **2. Minimum:** $h_{\min} = h([[num(((val(o.h1)/(2*val(o.h2))) < o.x0 ? o.x0 : (val(o.h1)/(2*val(o.h2))) > o.x1 ? o.x1 : (val(o.h1)/(2*val(o.h2)))), 2)]]) \approx [[num((val(o.h2)*(((val(o.h1)/(2*val(o.h2))) < o.x0 ? o.x0 : (val(o.h1)/(2*val(o.h2))) > o.x1 ? o.x1 : (val(o.h1)/(2*val(o.h2)))))^2 - val(o.h1)*(((val(o.h1)/(2*val(o.h2))) < o.x0 ? o.x0 : (val(o.h1)/(2*val(o.h2))) > o.x1 ? o.x1 : (val(o.h1)/(2*val(o.h2))))) + val(o.h0)), 2)]]$ m ⇒ [[(val(o.h2)*(((val(o.h1)/(2*val(o.h2))) < o.x0 ? o.x0 : (val(o.h1)/(2*val(o.h2))) > o.x1 ? o.x1 : (val(o.h1)/(2*val(o.h2)))))^2 - val(o.h1)*(((val(o.h1)/(2*val(o.h2))) < o.x0 ? o.x0 : (val(o.h1)/(2*val(o.h2))) > o.x1 ? o.x1 : (val(o.h1)/(2*val(o.h2))))) + val(o.h0)) >= val(o.hm) ? '$\\geq$' : '$<$']] $[[o.hm]]$ m: [[o.ok]]
+
+      **3. Endpunkt $C$:** $h([[o.x1]]) \approx [[num((val(o.h2)*(o.x1)^2 - val(o.h1)*(o.x1) + val(o.h0)), 2)]]$ m
+
+      **4. Seillänge:** $s = \frac{[[num((val(o.h2)*(o.x1)^2 - val(o.h1)*(o.x1) + val(o.h0)), 2)]]}{\cos([[o.th]]°)} \approx [[num((val(o.h2)*(o.x1)^2 - val(o.h1)*(o.x1) + val(o.h0))/cosd(o.th), 2)]]$ m
+
+      **Mit GeoGebra:** `h(x) = Wenn([[o.x0]] <= x <= [[o.x1]], [[dot(val(o.h2))]] x^2 - [[dot(val(o.h1))]] x + [[dot(val(o.h0))]])`, `Extremum(h, [[o.x0]], [[o.x1]])`, dann `h([[o.x1]]) / cos([[o.th]]°)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sin$ statt $\cos$ verwenden – der Winkel wird zum (senkrechten) Mast gemessen.
+      - Den Scheitel nicht auf Zugehörigkeit zum Intervall prüfen.
+  c1:
+    hints:
+      - |-
+        Zeichnen Sie das Kräftedreieck aus $F$, $F_M$ (Mastrichtung) und $F_S$ (Seilrichtung).
+      - |-
+        Der Winkel gegenüber von $F_S$ ist $90° - [[num(val(o.ph), 1)]]° = [[num(val(o.be), 1)]]°$, der gegenüber von $F$ ist $[[o.th]]°$.
+      - |-
+        Sinussatz: $\frac{F_S}{\sin([[num(val(o.be), 1)]]°)} = \frac{[[o.F]]}{\sin([[o.th]]°)}$.
+    solution: |-
+      **1. Winkel:** gegenüber $F_S$: $90° - [[num(val(o.ph), 1)]]° = [[num(val(o.be), 1)]]°$; gegenüber $F$: $[[o.th]]°$
+
+      **2. Sinussatz:** $F_S = \frac{[[o.F]] \cdot \sin([[num(val(o.be), 1)]]°)}{\sin([[o.th]]°)}$
+
+      **3. Ergebnis:** $F_S \approx [[num(o.F*sind(val(o.be))/sind(o.th), 0)]]$ N
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Winkel $[[num(val(o.ph), 1)]]°$ statt $90° - [[num(val(o.ph), 1)]]°$ verwenden.
+      - Die Kräfte wie Längen addieren statt das Kräftedreieck zu verwenden.

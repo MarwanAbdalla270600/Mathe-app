@@ -1,0 +1,106 @@
+id: am-bhs-b-suesswaren-kostenvergleich-betriebsoptimum
+subtasks:
+  a1:
+    hints:
+      - |-
+        Durchschnittskosten: $\overline{K}(x) = \frac{K(x)}{x}$.
+      - |-
+        Wenn $K_A(x_1) = K_B(x_1)$, was gilt dann für $\frac{K_A(x_1)}{x_1}$ und $\frac{K_B(x_1)}{x_1}$?
+      - |-
+        Über Grenzkosten oder Fixkosten sagt ein einzelner gemeinsamer Funktionswert nichts aus.
+    solution: |-
+      **1. Gleiche Gesamtkosten:** $K_A(x_1) = K_B(x_1)$
+
+      **2. Durch $x_1$ dividieren:** $\frac{K_A(x_1)}{x_1} = \frac{K_B(x_1)}{x_1}$ ⇒ $\overline{K}_A(x_1) = \overline{K}_B(x_1)$
+
+      **3. Abgrenzung:** Die Steigungen (Grenzkosten) im Schnittpunkt können verschieden sein; auch die Fixkosten müssen nicht übereinstimmen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Aus gleichen Funktionswerten auf gleiche Steigungen schließen.
+      - Annehmen, die Kostenfunktionen seien identisch.
+  a2:
+    hints:
+      - |-
+        $K_B(x) = [[o.vb]] x + [[o.fb]]$ ⇒ $K_B'(x) = [[o.vb]]$.
+      - |-
+        $K_A'(x) = [[num(2*val(o.qa), 5)]] x + [[o.qb]]$.
+      - |-
+        Gleichsetzen und nach $x$ lösen.
+    solution: |-
+      **1. Grenzkosten:** $K_A'(x) = 2 \cdot [[o.qa]] x + [[o.qb]] = [[num(2*val(o.qa), 5)]] x + [[o.qb]]$; $K_B'(x) = [[o.vb]]$
+
+      **2. Gleichsetzen:** $[[num(2*val(o.qa), 5)]] x + [[o.qb]] = [[o.vb]]$
+
+      **3. Lösen:** $x = \frac{[[o.vb]] - [[o.qb]]}{[[num(2*val(o.qa), 5)]]} = [[num((val(o.vb) - val(o.qb))/(2*val(o.qa)), 0)]]$ ME
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Kostenfunktionen statt der Grenzkosten gleichsetzen.
+      - Beim Ableiten den Faktor 2 vergessen.
+  b1:
+    hints:
+      - |-
+        Lineare Kosten: $K'(x) = a$ ⇒ $a = [[o.gk]]$.
+      - |-
+        $\overline{K}(x) = a + \frac{b}{x}$.
+      - |-
+        $[[o.gk]] + \frac{b}{[[o.xb]]} = [[o.dk]]$ nach $b$ lösen.
+    solution: |-
+      **1. Grenzkosten:** $a = K'(x) = [[o.gk]]$
+
+      **2. Durchschnittskosten:** $\overline{K}([[o.xb]]) = [[o.gk]] + \frac{b}{[[o.xb]]} = [[o.dk]]$
+
+      **3. Fixkosten:** $b = ([[o.dk]] - [[o.gk]]) \cdot [[o.xb]] = [[num((val(o.dk) - val(o.gk))*o.xb, 2)]]$
+
+      **4. Kostenfunktion:** $K(x) = [[o.gk]] x + [[num((val(o.dk) - val(o.gk))*o.xb, 2)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Durchschnittskosten als Steigung verwenden.
+      - Vergessen, mit $x$ zu multiplizieren.
+  c1:
+    hints:
+      - |-
+        $G(x) = [[o.pe]] x - ([[o.k3]] x^3 - [[o.k2]] x^2 + [[o.k1]] x + [[o.k0]])$.
+      - |-
+        $G'(x) = -[[num(3*val(o.k3), 4)]] x^2 + [[num(2*val(o.k2), 3)]] x + [[num(val(o.pe) - val(o.k1), 2)]] = 0$.
+      - |-
+        Die positive Lösung in $G$ einsetzen.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = -[[o.k3]] x^3 + [[o.k2]] x^2 + [[num(val(o.pe) - val(o.k1), 2)]] x - [[o.k0]]$
+
+      **2. Ableitung:** $G'(x) = -[[num(3*val(o.k3), 4)]] x^2 + [[num(2*val(o.k2), 3)]] x + [[num(val(o.pe) - val(o.k1), 2)]] = 0$ ⇒ $x \approx [[o.xm]]$ ME
+
+      **3. Maximum:** $G([[o.xm]]) \approx [[o.Gm]]$ GE
+
+      **Mit GeoGebra:** `G(x) = [[dot(val(o.pe))]] x - ([[dot(val(o.k3))]] x^3 - [[dot(val(o.k2))]] x^2 + [[dot(val(o.k1))]] x + [[o.k0]])`, dann `Extremum(G, 0, 200)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die gewinnmaximale Menge statt des Gewinns angeben.
+      - Die Fixkosten in $G$ vergessen.
+  c2:
+    hints:
+      - |-
+        $\overline{K}(x) = \frac{K(x)}{x}$ sind die Stückkosten (inkl. Fixkosten).
+      - |-
+        $\overline{K}'(x) = 0$ liefert das Minimum der Stückkosten.
+      - |-
+        Wie heißt die Menge mit minimalen Stückkosten?
+    solution: |-
+      **1. Funktion:** $\overline{K}(x) = \frac{K(x)}{x}$ = Stückkosten
+
+      **2. Bedingung:** $\overline{K}'(x) = 0$ ⇒ Minimum der Stückkosten bei $x \approx [[o.xo]]$ ME
+
+      **3. Begriff:** Betriebsoptimum (langfristige Preisuntergrenze $= \overline{K}([[o.xo]])$)
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Mit dem Betriebsminimum verwechseln (Minimum der **variablen** Stückkosten).
+      - Mit der Kostenkehre ($K'' = 0$) verwechseln.

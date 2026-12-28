@@ -1,0 +1,70 @@
+id: am-bhs-b-stricktuch-vollstaendige-reihen-wollfaden-symmetrisches-intervall
+subtasks:
+  a3:
+    hints:
+      - |-
+        Berechnen Sie die Anzahl der Maschen in [[o.h]] Stunden: Minuten mal Maschen pro Minute.
+      - |-
+        $s_n = [[o.k]] n + n^2 \leq [[num(val(o.h)*60*o.m, 0)]]$.
+      - |-
+        Quadratische Gleichung lösen und auf die nächste ganze Zahl **ab**runden.
+    solution: |-
+      **1. Maschen:** $[[num(val(o.h), 1)]] \cdot 60 \cdot [[o.m]] = [[num(val(o.h)*60*o.m, 0)]]$ Maschen
+
+      **2. Ungleichung:** $n^2 + [[o.k]] n - [[num(val(o.h)*60*o.m, 0)]] \leq 0$
+
+      **3. Lösungsformel:** $n = \frac{-[[o.k]] + \sqrt{[[o.k^2]] + 4 \cdot [[num(val(o.h)*60*o.m, 0)]]}}{2} \approx [[num((-o.k + sqrt(o.k^2 + 4*val(o.h)*60*o.m))/2, 2)]]$
+
+      **4. Abrunden:** $[[floor((-o.k + sqrt(o.k^2 + 4*val(o.h)*60*o.m))/2)]]$ vollständige Reihen
+
+      **Mit GeoGebra:** `Löse([[o.k]] n + n^2 = [[num(val(o.h)*60*o.m, 0)]], n)`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Aufrunden – die letzte Reihe wäre dann nicht vollständig.
+      - Die Stunden nicht in Minuten umrechnen.
+  c1:
+    hints:
+      - |-
+        Symmetrisches Intervall: $\mu \pm z \sigma$ mit $\Phi(z) = \frac{1 + [[num(o.g/100, 2)]]}{2} = [[o.gg]]$.
+      - |-
+        $z = \Phi^{-1}([[o.gg]]) \approx [[num((o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583), 3)]]$.
+      - |-
+        Grenzen $[[o.mu]] \pm [[num((o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583), 3)]] \cdot [[o.s]]$.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[o.gg]]$ ⇒ $z \approx [[num((o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583), 3)]]$
+
+      **2. Halbe Breite:** $[[num((o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583), 3)]] \cdot [[o.s]] \approx [[num((o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583)*val(o.s), 2)]]$ m
+
+      **3. Intervall:** $\lbrack [[num(o.mu - (o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583)*val(o.s), 2)]]; [[num(o.mu + (o.g == 80 ? 1.28155 : o.g == 90 ? 1.64485 : o.g == 95 ? 1.95996 : 2.57583)*val(o.s), 2)]] \rbrack$ m
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner, Normalverteilung $\mu = [[o.mu]]$, $\sigma = [[o.s]]$, symmetrisches Intervall mit $[[num(o.g/100, 2)]]$; oder `InversNormal([[o.mu]], [[dot(val(o.s))]], [[dot(val(o.gg))]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $z = \Phi^{-1}([[num(o.g/100, 2)]])$ (einseitig) verwenden.
+      - Die Breite $2 z \sigma$ als halbe Breite nehmen.
+  c2:
+    hints:
+      - |-
+        Standardisieren Sie $[[o.x]]$ für beide Verteilungen.
+      - |-
+        $z_X = \frac{[[o.x]] - [[o.mu]]}{[[o.s]]}$, $z_Y = \frac{[[o.x]] - [[o.muy]]}{[[o.sy]]}$.
+      - |-
+        $P(X \leq [[o.x]]) = \Phi(z_X)$ und $P(Y \geq [[o.x]]) = 1 - \Phi(z_Y) = \Phi(-z_Y)$.
+    solution: |-
+      **1. Standardisieren:** $z_X = \frac{[[o.x]] - [[o.mu]]}{[[o.s]]} = [[num((val(o.x) - o.mu)/val(o.s), 2)]]$, $z_Y = \frac{[[o.x]] - [[o.muy]]}{[[o.sy]]} = [[num((val(o.x) - val(o.muy))/val(o.sy), 2)]]$
+
+      **2. Wahrscheinlichkeiten:** $P(X \leq [[o.x]]) = \Phi([[num((val(o.x) - o.mu)/val(o.s), 2)]])$, $P(Y \geq [[o.x]]) = \Phi([[num(-(val(o.x) - val(o.muy))/val(o.sy), 2)]])$
+
+      **3. Vergleich:** Gleiche Argumente ⇒ gleiche Wahrscheinlichkeiten (Symmetrie der Normalverteilung).
+
+      **Mit GeoGebra:** `Normal([[o.mu]], [[dot(val(o.s))]], [[dot(val(o.x))]])` und `1 - Normal([[dot(val(o.muy))]], [[dot(val(o.sy))]], [[dot(val(o.x))]])`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Nur die Erwartungswerte vergleichen und die Standardabweichungen ignorieren.
+      - $P(Y \geq x)$ mit $\Phi(z_Y)$ statt $1 - \Phi(z_Y)$ berechnen.

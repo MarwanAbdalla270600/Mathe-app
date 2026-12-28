@@ -1,0 +1,64 @@
+id: am-bhs-b-studienabschluesse-regression-korrelation-prognose-anteil
+subtasks:
+  b1:
+    hints:
+      - |-
+        Übertragen Sie die Daten als Punkte $(t \mid \text{Anzahl})$ mit $t = 0$ für [[o.j0]].
+      - |-
+        Lineare Regression mit Technologie liefert $f(t) = k t + d$.
+      - |-
+        [[o.jp]] entspricht $t = [[o.tp]]$.
+    solution: |-
+      **1. Daten:** [[o.tab]] ⇒ Punkte $(0 \mid \dots), (1 \mid \dots), \dots$
+
+      **2. Regression:** mit Technologie $f(t) = k t + d$ bestimmen.
+
+      **3. Prognose:** $t = [[o.jp]] - [[o.j0]] = [[o.tp]]$ einsetzen ⇒ $f([[o.tp]]) = k \cdot [[o.tp]] + d$
+
+      **Mit GeoGebra:** Tabellenansicht → Zweivariablen-Regressionsanalyse „Linear“, oder `L = {(0, …), …}`, `f = TrendPoly(L, 1)`, `f([[o.tp]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Jahreszahlen statt $t$-Werte verwenden.
+      - $t = [[o.jp]] - [[o.j0]] + 1$ setzen.
+  b2:
+    hints:
+      - |-
+        Der Korrelationskoeffizient misst die Stärke des linearen Zusammenhangs ($-1 \leq r \leq 1$).
+      - |-
+        Berechnen Sie $r$ mit Technologie aus denselben Daten.
+      - |-
+        $|r|$ nahe 1 ⇒ das lineare Modell ist geeignet.
+    solution: |-
+      **1. Berechnung:** $r$ mit Technologie aus den Daten bestimmen.
+
+      **2. Deutung:** $r$ liegt nahe bei $+1$ ⇒ starker positiver linearer Zusammenhang ⇒ das lineare Modell ist geeignet.
+
+      **Mit GeoGebra:** `KorrelationsKoeffizient(L)`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $r^2$ (Bestimmtheitsmaß) mit $r$ verwechseln.
+      - Einen Wert wie $r \approx 0{,}9$ als „kein Zusammenhang“ deuten.
+  c:
+    hints:
+      - |-
+        Ein Anteil ist ein Verhältnis: Anzahl der Frauen : Gesamtzahl.
+      - |-
+        Der Anteil kann steigen, obwohl die Anzahl der Frauen gleich bleibt oder sinkt.
+      - |-
+        Was müsste man zusätzlich wissen?
+    solution: |-
+      **1. Anteil:** $\text{Frauenanteil} = \frac{\text{Anzahl der Frauen}}{\text{Gesamtzahl der Abschlüsse}}$
+
+      **2. Problem:** $[[num(val(o.p1), 1)]] \%$ und $[[num(val(o.p2), 1)]] \%$ beziehen sich auf verschiedene Grundwerte. Sinkt die Gesamtzahl, kann der Anteil steigen, ohne dass mehr Frauen abschließen.
+
+      **3. Folgerung:** Ohne die Grundwerte ist kein Schluss auf die Anzahl möglich.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Anteile wie absolute Zahlen vergleichen.
+      - Prozentpunkte und Prozent verwechseln.

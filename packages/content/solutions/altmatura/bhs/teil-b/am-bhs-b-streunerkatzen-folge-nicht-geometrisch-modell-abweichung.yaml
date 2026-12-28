@@ -1,0 +1,64 @@
+id: am-bhs-b-streunerkatzen-folge-nicht-geometrisch-modell-abweichung
+subtasks:
+  b1:
+    hints:
+      - |-
+        Bei einer geometrischen Folge ist der Quotient $\frac{a_{n+1}}{a_n}$ immer gleich.
+      - |-
+        Berechnen Sie $\frac{a_2}{a_1}$ und $\frac{a_3}{a_2}$ aus der Tabelle.
+      - |-
+        Ein einziger abweichender Quotient genügt als Gegenbeispiel.
+    solution: |-
+      **1. Kriterium:** $(a_n)$ geometrisch ⇔ $\frac{a_{n+1}}{a_n} = q$ für alle $n$
+
+      **2. Quotienten berechnen:** aus [[o.tab]] die Quotienten $\frac{a_2}{a_1}$ und $\frac{a_3}{a_2}$ bilden.
+
+      **3. Vergleich:** Die Quotienten sind verschieden ⇒ keine geometrische Folge.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Differenzen statt Quotienten prüfen (das wäre das Kriterium für arithmetische Folgen).
+      - Das Fehlen von $a_5$ als Begründung nehmen – das sagt nichts über den Folgentyp.
+  b2:
+    hints:
+      - |-
+        $b_n = b_1 \cdot q^{n-1}$, also $b_4 = b_1 \cdot q^3$.
+      - |-
+        $q^3 = \frac{[[o.a4]]}{[[o.a1]]}$.
+      - |-
+        $q = \sqrt[3]{\frac{[[o.a4]]}{[[o.a1]]}}$.
+    solution: |-
+      **1. Ansatz:** $b_4 = b_1 \cdot q^3$ ⇒ $[[o.a4]] = [[o.a1]] \cdot q^3$
+
+      **2. Quotient:** $q^3 = \frac{[[o.a4]]}{[[o.a1]]} \approx [[num(o.a4/o.a1, 3)]]$ ⇒ $q = \sqrt[3]{[[num(o.a4/o.a1, 3)]]} \approx [[num((o.a4/o.a1)^(1/3), 3)]]$
+
+      **3. Bildungsgesetz:** $b_n = [[o.a1]] \cdot [[num((o.a4/o.a1)^(1/3), 3)]]^{n-1}$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $q^4$ statt $q^3$ ansetzen ($b_4$ hat nur 3 Faktoren $q$).
+      - $q = \frac{[[o.a4]]}{[[o.a1]]}$ ohne Wurzel verwenden.
+  b3:
+    hints:
+      - |-
+        Berechnen Sie $b_6 = [[o.a1]] \cdot q^5$.
+      - |-
+        Relative Abweichung $= \frac{|b_6 - a_6|}{a_6}$ mit $a_6$ aus der Tabelle.
+      - |-
+        In Prozent umrechnen.
+    solution: |-
+      **1. Modellwert:** $b_6 = [[o.a1]] \cdot [[num((o.a4/o.a1)^(1/3), 3)]]^5 \approx [[num(o.a1*(o.a4/o.a1)^(5/3), 0)]]$
+
+      **2. Tabellenwert:** $a_6$ aus [[o.tab]]
+
+      **3. Relative Abweichung:** $\frac{|b_6 - a_6|}{a_6} \cdot 100 \%$
+
+      **Mit GeoGebra:** `q = ([[o.a4]] / [[o.a1]])^(1/3)`, `b6 = [[o.a1]] q^5`, dann `abs(b6 - a6) / a6`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Auf $b_6$ statt auf $a_6$ beziehen.
+      - Den gerundeten Quotienten zu grob runden – kleine Abweichungen in $q$ wirken sich in $q^5$ stark aus.
