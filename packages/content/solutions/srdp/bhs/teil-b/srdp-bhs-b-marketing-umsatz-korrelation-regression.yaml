@@ -1,0 +1,24 @@
+id: srdp-bhs-b-marketing-umsatz-korrelation-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        $M$ … unabhängige Variable ($x$), $U$ … abhängige Variable ($y$).
+      - |-
+        $r = \frac{n \sum x_i y_i - \sum x_i \sum y_i}{\sqrt{(n \sum x_i^2 - (\sum x_i)^2)(n \sum y_i^2 - (\sum y_i)^2)}}$ (in der Praxis mit Technologie).
+      - |-
+        Regressionsgerade $U = k \cdot M + d$ mit der Methode der kleinsten Quadrate.
+    solution: |-
+      **1. Summen ($n = 10$):** $\sum M = [[(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)]]$, $\sum U = [[(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)]]$, $\sum M^2 = [[dot((o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2))]]$, $\sum U^2 = [[dot((o.y0^2+o.y1^2+o.y2^2+o.y3^2+o.y4^2+o.y5^2+o.y6^2+o.y7^2+o.y8^2+o.y9^2))]]$, $\sum M U = [[dot((o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9))]]$
+
+      **2. Korrelationskoeffizient:** $r \approx [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/sqrt((10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)*(10*(o.y0^2+o.y1^2+o.y2^2+o.y3^2+o.y4^2+o.y5^2+o.y6^2+o.y7^2+o.y8^2+o.y9^2)-(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)^2))),3)]]$ – ein [[((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/sqrt((10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)*(10*(o.y0^2+o.y1^2+o.y2^2+o.y3^2+o.y4^2+o.y5^2+o.y6^2+o.y7^2+o.y8^2+o.y9^2)-(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)^2))) > 0 ? 'starker positiver' : 'negativer']] linearer Zusammenhang.
+
+      **3. Regressionsgerade:** $k \approx [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)),3)]]$, $d \approx [[num((((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10),2)]]$ ⇒ $U \approx [[num(((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2)),3)]] \cdot M [[(((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10) < 0 ? '-' : '+']] [[num(abs((((o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9)-((10*(o.x0*o.y0+o.x1*o.y1+o.x2*o.y2+o.x3*o.y3+o.x4*o.y4+o.x5*o.y5+o.x6*o.y6+o.x7*o.y7+o.x8*o.y8+o.x9*o.y9)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)*(o.y0+o.y1+o.y2+o.y3+o.y4+o.y5+o.y6+o.y7+o.y8+o.y9))/(10*(o.x0^2+o.x1^2+o.x2^2+o.x3^2+o.x4^2+o.x5^2+o.x6^2+o.x7^2+o.x8^2+o.x9^2)-(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9)^2))*(o.x0+o.x1+o.x2+o.x3+o.x4+o.x5+o.x6+o.x7+o.x8+o.x9))/10)),2)]]$
+
+      **Mit GeoGebra:** Tabellenansicht → beide Spalten markieren → Zweivariablen-Regressionsanalyse → „Linear“; $r$ steht in der Statistik-Übersicht (oder `Korrelationskoeffizient(…)`).
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $M$ und $U$ vertauschen (liefert die Umkehrregression).
+      - Bestimmtheitsmaß $r^2$ mit $r$ verwechseln.

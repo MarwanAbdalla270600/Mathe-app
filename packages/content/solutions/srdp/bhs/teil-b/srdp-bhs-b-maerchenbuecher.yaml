@@ -1,0 +1,38 @@
+id: srdp-bhs-b-maerchenbuecher
+subtasks:
+  c1:
+    hints:
+      - |-
+        „Mindestens 2“ heißt $2$ oder $3$ Bücher.
+      - |-
+        Günstig: $[[n2]] + [[n3]]$ Kinder; möglich: $[[nn]]$ Kinder.
+      - |-
+        Bruch kürzen.
+    solution: |-
+      **1. Günstig:** $[[n2]] + [[n3]] = [[n2 + n3]]$
+
+      **2. Wahrscheinlichkeit:** $P(X \geq 2) = \frac{[[n2 + n3]]}{[[nn]]} = [[frac(n2 + n3, nn)]]$
+
+      **Ergebnis:** $[[frac(n2 + n3, nn)]]$
+
+      **Typische Fehler:**
+      - Nur $X = 2$ zählen.
+      - $1 - P(X = 3)$ statt $1 - P(X = 1)$ rechnen.
+  c2:
+    hints:
+      - |-
+        $E(X) = 1 \cdot P(X = 1) + 2 \cdot P(X = 2) + 3 \cdot P(X = 3)$.
+      - |-
+        $P(X = k) = \frac{\text{Anzahl}}{[[nn]]}$.
+      - |-
+        Gewichtete Summe durch $[[nn]]$ teilen.
+    solution: |-
+      **1. Gewichtete Summe:** $1 \cdot [[n1]] + 2 \cdot [[n2]] + 3 \cdot [[n3]] = [[n1 + 2 * n2 + 3 * n3]]$
+
+      **2. Erwartungswert:** $E(X) = \frac{[[n1 + 2 * n2 + 3 * n3]]}{[[nn]]} \approx [[fix(ew, 3)]]$
+
+      **Ergebnis:** $E(X) \approx [[fix(ew, 3)]]$
+
+      **Typische Fehler:**
+      - Durch $3$ statt durch $[[nn]]$ teilen.
+      - Die Anzahlen ohne Gewichtung addieren.

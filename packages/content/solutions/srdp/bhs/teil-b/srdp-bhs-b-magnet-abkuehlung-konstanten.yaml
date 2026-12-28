@@ -1,0 +1,22 @@
+id: srdp-bhs-b-magnet-abkuehlung-konstanten
+subtasks:
+  a:
+    hints:
+      - |-
+        $T(0) = T_U + C = [[o.Tc]]$.
+      - |-
+        $T([[o.t1]]) = [[o.Tu]] + C \cdot e^{-k \cdot [[o.t1]]} = [[o.T1]]$.
+      - |-
+        Nach $e^{-k \cdot [[o.t1]]}$ umformen und logarithmieren.
+    solution: |-
+      **1. Konstante:** $C = [[o.Tc]] - [[o.Tu]] = [[o.Tc-o.Tu]]$
+
+      **2. Gleichung:** $e^{-[[o.t1]] k} = \frac{[[o.T1]] - [[o.Tu]]}{[[o.Tc-o.Tu]]} = \frac{[[o.T1-o.Tu]]}{[[o.Tc-o.Tu]]}$
+
+      **3. Faktor:** $k = -\frac{1}{[[o.t1]]} \ln\left(\frac{[[o.T1-o.Tu]]}{[[o.Tc-o.Tu]]}\right) \approx [[num(-ln((o.T1-o.Tu)/(o.Tc-o.Tu))/o.t1,4)]]$ min⁻¹
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $C = [[o.Tc]]$ (Umgebungstemperatur nicht abgezogen).
+      - Die Umgebungstemperatur bei $T([[o.t1]])$ nicht abziehen.

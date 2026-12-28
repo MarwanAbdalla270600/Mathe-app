@@ -1,0 +1,26 @@
+id: srdp-bhs-b-luftdruck-spezielle-loesung-zwei-messungen
+subtasks:
+  a:
+    hints:
+      - |-
+        Einsetzen: $[[o.p1]] = C \cdot e^{-k \cdot [[o.h1]]}$ und $[[o.p2]] = C \cdot e^{-k \cdot [[o.h2]]}$.
+      - |-
+        Gleichungen dividieren: $\frac{[[o.p1]]}{[[o.p2]]} = e^{k \cdot ([[o.h2]] - [[o.h1]])}$ – $C$ fällt weg.
+      - |-
+        Logarithmieren liefert $k$; danach $C$ aus einer Gleichung.
+    solution: |-
+      **1. Division:** $\frac{[[o.p1]]}{[[o.p2]]} = e^{[[o.h2-o.h1]] k}$
+
+      **2. Parameter $k$:** $k = \frac{\ln\left(\frac{[[o.p1]]}{[[o.p2]]}\right)}{[[o.h2-o.h1]]} \approx [[num((ln(o.p1/o.p2)/(o.h2-o.h1)),7)]]$
+
+      **3. Konstante:** $C = [[o.p1]] \cdot e^{[[num((ln(o.p1/o.p2)/(o.h2-o.h1)),7)]] \cdot [[o.h1]]} \approx [[num(o.p1*exp((ln(o.p1/o.p2)/(o.h2-o.h1))*o.h1),1)]]$
+
+      **4. Lösung:** $p(h) \approx [[num(o.p1*exp((ln(o.p1/o.p2)/(o.h2-o.h1))*o.h1),1)]] \cdot e^{-[[num((ln(o.p1/o.p2)/(o.h2-o.h1)),7)]] \cdot h}$
+
+      **Mit GeoGebra:** Im CAS `Löse({[[o.p1]] = C exp(-k [[o.h1]]), [[o.p2]] = C exp(-k [[o.h2]])}, {C, k})`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $C = [[o.p1]]$ setzen (das wäre der Druck bei $h = 0$, nicht bei $[[o.h1]]$ m).
+      - Beim Logarithmieren das Vorzeichen von $k$ verlieren.

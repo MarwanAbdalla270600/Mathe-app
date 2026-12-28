@@ -1,0 +1,22 @@
+id: srdp-bhs-b-luftfeuchtigkeit-exponentialmodell-logachse
+subtasks:
+  a:
+    hints:
+      - |-
+        $F_0 = [[o.F0]]$; $[[o.FT]] = [[o.F0]] \cdot \mathrm{e}^{k \cdot [[o.T]]}$.
+      - |-
+        $k = \frac{\ln\left(\frac{[[o.FT]]}{[[o.F0]]}\right)}{[[o.T]]}$.
+      - |-
+        $\lg(F(\vartheta)) = \lg(F_0) + k \cdot \lg(\mathrm{e}) \cdot \vartheta$ ist eine lineare Funktion von $\vartheta$.
+    solution: |-
+      **1. Parameter:** $k = \frac{\ln([[num(val(o.FT)/val(o.F0),4)]])}{[[o.T]]} \approx [[num((ln(val(o.FT)/val(o.F0))/o.T),4)]]$
+
+      **2. Logarithmische Achse:** $\lg(F(\vartheta)) = \lg([[o.F0]]) + [[num((ln(val(o.FT)/val(o.F0))/o.T),4)]] \cdot \lg(\mathrm{e}) \cdot \vartheta$
+
+      **3. Steigung:** $k \cdot \lg(\mathrm{e}) \approx [[num((ln(val(o.FT)/val(o.F0))/o.T),4)]] \cdot 0{,}4343 \approx [[num((ln(val(o.FT)/val(o.F0))/o.T)*0.4342945,4)]]$ – im halblogarithmischen Diagramm eine Gerade.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\lg$ statt $\ln$ zur Berechnung von $k$ verwenden.
+      - Annehmen, der Graph bleibe gekrümmt.
