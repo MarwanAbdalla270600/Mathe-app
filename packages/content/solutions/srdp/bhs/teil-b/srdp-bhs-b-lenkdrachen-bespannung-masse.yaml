@@ -1,0 +1,22 @@
+id: srdp-bhs-b-lenkdrachen-bespannung-masse
+subtasks:
+  a:
+    hints:
+      - |-
+        Ein Dreieck: $A = \frac{1}{2} \cdot [[o.L]] \cdot [[o.s]] \cdot \sin([[o.w]]°)$; die Bespannung besteht aus zwei solchen Dreiecken.
+      - |-
+        Umrechnen: $1$ m² $= 10^6$ mm².
+      - |-
+        Masse = Masse der Stangen usw. + Fläche in m² · $[[o.mn]]$ g/m².
+    solution: |-
+      **1. Fläche:** $A = 2 \cdot \frac{1}{2} \cdot [[o.L]] \cdot [[o.s]] \cdot \sin([[o.w]]°) \approx [[num(o.L*o.s*sind(o.w),0)]]$ mm² $\approx [[num(o.L*o.s*sind(o.w)/1000000,4)]]$ m²
+
+      **2. Nylon:** $[[num(o.L*o.s*sind(o.w)/1000000,4)]] \cdot [[o.mn]] \approx [[num(o.L*o.s*sind(o.w)/1000000*o.mn,2)]]$ g
+
+      **3. Gesamtmasse:** $[[o.mr]] + [[num(o.L*o.s*sind(o.w)/1000000*o.mn,2)]] \approx [[num(o.mr+o.L*o.s*sind(o.w)/1000000*o.mn,1)]]$ g
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nur ein Dreieck berechnen.
+      - mm² mit $1\,000$ statt mit $10^6$ in m² umrechnen.

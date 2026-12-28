@@ -1,0 +1,48 @@
+id: srdp-bhs-b-linienbus-weg-beschleunigung
+subtasks:
+  a:
+    hints:
+      - |-
+        Weg = Fläche unter dem $v$-$t$-Graphen: Rechteck, Trapez, Rechteck.
+      - |-
+        Abschnitte: $0$ bis $[[o.t1]]$ s, $[[o.t1]]$ bis $[[o.t2]]$ s, $[[o.t2]]$ bis $20$ s.
+      - |-
+        Beschleunigung = Steigung im mittleren Abschnitt.
+    solution: |-
+      **1. Rechteck:** $[[o.v1]] \cdot [[o.t1]] = [[o.v1*o.t1]]$ m
+
+      **2. Trapez:** $\frac{[[o.v1]] + [[o.v2]]}{2} \cdot [[o.t2-o.t1]] = [[num((o.v1+o.v2)/2*(o.t2-o.t1),1)]]$ m
+
+      **3. Rechteck:** $[[o.v2]] \cdot [[20-o.t2]] = [[o.v2*(20-o.t2)]]$ m
+
+      **4. Gesamtweg:** $[[num((o.v1*o.t1+(o.v1+o.v2)/2*(o.t2-o.t1)+o.v2*(20-o.t2)),1)]]$ m
+
+      **5. Beschleunigung:** $a = \frac{[[o.v2]] - [[o.v1]]}{[[o.t2]] - [[o.t1]]} = \frac{[[o.v2-o.v1]]}{[[o.t2-o.t1]]} \approx [[num((o.v2-o.v1)/(o.t2-o.t1),2)]]$ m/s²
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Im mittleren Abschnitt nur $[[o.v1]]$ oder nur $[[o.v2]]$ statt des Mittelwerts verwenden.
+      - Die Beschleunigung als $\frac{[[o.v2]]}{[[o.t2]]}$ berechnen.
+  b:
+    hints:
+      - |-
+        „Graph verläuft durch $P_1$ und $P_2$“: $v([[o1.t1]]) = [[o1.v1]]$ und $v([[o1.t2]]) = [[o1.v2]]$.
+      - |-
+        „Beschleunigung null“: Beschleunigung ist $v'$, also $v'([[o1.t1]]) = 0$ und $v'([[o1.t2]]) = 0$.
+      - |-
+        $v''$ wäre die Änderung der Beschleunigung – sie kommt in der Angabe nicht vor.
+    solution: |-
+      **1. Punktbedingungen:** $v([[o1.t1]]) = [[o1.v1]]$, $v([[o1.t2]]) = [[o1.v2]]$
+
+      **2. Beschleunigungsbedingungen:** $v'([[o1.t1]]) = 0$, $v'([[o1.t2]]) = 0$
+
+      **3. Auswahl:** Unter den Angeboten die Gleichungen suchen, die mit diesen vier Bedingungen übereinstimmen.
+
+      **Mit GeoGebra:** `Löse({v([[o1.t1]]) = [[o1.v1]], v([[o1.t2]]) = [[o1.v2]], v'([[o1.t1]]) = 0, v'([[o1.t2]]) = 0}, {a, b, c, d})` mit `v(t) = a t^3 + b t^2 + c t + d` im CAS.
+
+      **Ergebnis:** Zutreffend sind die angebotenen Aussagen aus [[o1.R1]], [[o1.R2]].
+
+      **Typische Fehler:**
+      - Beschleunigung null als $v''(t) = 0$ deuten.
+      - Geschwindigkeitswerte und Zeitpunkte vertauschen.
