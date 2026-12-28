@@ -1,0 +1,64 @@
+id: am-bhs-b-sauna-dgl-trennen-der-variablen-normalverteilung-kuebel-rotation-y-achse
+subtasks:
+  a1:
+    hints:
+      - |-
+        Variablen trennen: $\frac{dT}{T - [[o.Tm]]} = k\,dt$.
+      - |-
+        $\ln|T - [[o.Tm]]| = kt + c_1$ ⇒ $T = [[o.Tm]] + C e^{kt}$.
+      - |-
+        $T(0) = [[o.T0]]$ einsetzen: $C = [[o.T0]] - [[o.Tm]]$.
+    solution: |-
+      **1. Trennen:** $\int \frac{dT}{T - [[o.Tm]]} = \int k\,dt$
+
+      **2. Allgemeine Lösung:** $T(t) = [[o.Tm]] + C e^{kt}$
+
+      **3. Spezielle Lösung:** $[[o.T0]] = [[o.Tm]] + C$ ⇒ $C = [[val(o.T0) - val(o.Tm)]]$ ⇒ $T(t) = [[o.Tm]] - [[val(o.Tm) - val(o.T0)]] e^{kt}$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Konstante additiv statt als Faktor schreiben ($e^{kt} + C$).
+      - $C = [[o.T0]]$ statt $[[o.T0]] - [[o.Tm]]$.
+  c1:
+    hints:
+      - |-
+        $\mu = \frac{[[o.lo]] + [[o.hi]]}{2} = [[num((val(o.lo) + val(o.hi)) / 2, 1)]]$, $\sigma = \frac{[[o.hi]] - [[o.lo]]}{2} = [[num((val(o.hi) - val(o.lo)) / 2, 1)]]$.
+      - |-
+        Gleich große Wahrscheinlichkeiten gibt es für Intervalle, die symmetrisch zu $\mu$ liegen.
+      - |-
+        Prüfen Sie jede Aussage auf Symmetrie zu $\mu = [[num((val(o.lo) + val(o.hi)) / 2, 1)]]$.
+    solution: |-
+      **1. Parameter:** $\mu = [[num((val(o.lo) + val(o.hi)) / 2, 1)]]$ min, $\sigma = [[num((val(o.hi) - val(o.lo)) / 2, 1)]]$ min
+
+      **2. Symmetrie:** $P(a \leq X \leq b) = P(2\mu - b \leq X \leq 2\mu - a)$
+
+      **3. Prüfen:** Die nicht zutreffende Aussage vergleicht zwei Intervalle, die **nicht** symmetrisch zu $[[num((val(o.lo) + val(o.hi)) / 2, 1)]]$ liegen.
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.c1A]]
+
+      **Typische Fehler:**
+      - Gleich lange Intervalle automatisch für gleich wahrscheinlich halten.
+      - $\mu$ falsch aus dem Intervall bestimmen.
+  d1:
+    hints:
+      - |-
+        Rotation um die $y$-Achse: $V = \pi \int x^2\,dy$.
+      - |-
+        Nach $x$ auflösen: $x = \frac{y + [[o.d]]}{[[o.k]]}$.
+      - |-
+        Grenzen: vom Boden $y = 0$ bis zur Höhe $y = [[o.h]]$.
+    solution: |-
+      **1. Umkehrfunktion:** $x = \frac{y + [[o.d]]}{[[o.k]]}$
+
+      **2. Formel:** $V = \pi \int_0^{[[o.h]]} \left(\frac{y + [[o.d]]}{[[o.k]]}\right)^2 dy$
+
+      **3. Wert:** $V \approx [[num(pi / val(o.k) ^ 2 * ((val(o.h) + val(o.d)) ^ 3 - val(o.d) ^ 3) / 3, 2)]]$ dm³
+
+      **Mit GeoGebra:** `pi * Integral(((y + [[dot(val(o.d))]]) / [[o.k]])^2, y, 0, [[dot(val(o.h))]])` bzw. mit `x` als Variable.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Nach $x$ integrieren ($\pi \int y^2\,dx$, das wäre Rotation um die $x$-Achse).
+      - Die Klammer nicht quadrieren.

@@ -1,0 +1,66 @@
+id: am-bhs-b-sammelkarten-wahrscheinlichkeit-kostenvektor
+subtasks:
+  a1:
+    hints:
+      - |-
+        Insgesamt gibt es $[[o.s11]] + [[o.s12]] = [[o.tot]]$ Einzelbilder, davon $[[o.s11]]$ aus dem kleinen Säckchen.
+      - |-
+        Zwei beschädigte Bilder: Ziehen ohne Zurücklegen.
+      - |-
+        $P = \frac{[[o.s11]]}{[[o.tot]]} \cdot \frac{[[o.s11m]]}{[[o.totm]]}$.
+    solution: |-
+      **1. Erstes Bild:** $\frac{[[o.s11]]}{[[o.tot]]}$
+
+      **2. Zweites Bild:** $\frac{[[o.s11m]]}{[[o.totm]]}$ (eines weniger)
+
+      **3. Produkt:** $P \approx [[num(val(o.s11) * val(o.s11m) / (val(o.tot) * val(o.totm)), 4)]]$
+
+      **Mit GeoGebra:** `Hypergeometrisch([[o.tot]], [[o.s11]], 2, 2, false)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen ($\left(\frac{[[o.s11]]}{[[o.tot]]}\right)^2$).
+      - Alle Karten statt nur der Einzelbilder als Grundmenge nehmen.
+  a2:
+    hints:
+      - |-
+        Karten im kleinen Säckchen: $[[o.s11]] + [[o.s21]]$.
+      - |-
+        Karten im großen Säckchen: $[[o.s12]] + [[o.s22]] + [[o.s32]] + [[o.s42]]$.
+      - |-
+        Differenz bilden.
+    solution: |-
+      **1. Klein:** $[[o.s11]] + [[o.s21]] = [[val(o.s11) + val(o.s21)]]$
+
+      **2. Groß:** $[[o.s12]] + [[o.s22]] + [[o.s32]] + [[o.s42]] = [[val(o.s12) + val(o.s22) + val(o.s32) + val(o.s42)]]$
+
+      **3. Differenz:** $[[val(o.s12) + val(o.s22) + val(o.s32) + val(o.s42) - val(o.s11) - val(o.s21)]]$ Karten
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur die Einzelbilder vergleichen.
+      - Die Sorten K3 und K4 vergessen.
+  c1:
+    hints:
+      - |-
+        Matrix $A$: Zeilen = Kartensorten, Spalten = Säckchen.
+      - |-
+        $\vec{c}^T \cdot A$ liefert pro Säckchen die Summe „Kosten je Karte mal Anzahl“.
+      - |-
+        Kleines Säckchen: $[[o.c1]] \cdot [[o.s11]] + [[o.c2]] \cdot [[o.s21]]$.
+    solution: |-
+      **1. Klein:** $[[o.c1]] \cdot [[o.s11]] + [[o.c2]] \cdot [[o.s21]] = [[val(o.c1) * val(o.s11) + val(o.c2) * val(o.s21)]]$
+
+      **2. Groß:** $[[o.c1]] \cdot [[o.s12]] + [[o.c2]] \cdot [[o.s22]] + [[o.c3]] \cdot [[o.s32]] + [[o.c4]] \cdot [[o.s42]] = [[val(o.c1) * val(o.s12) + val(o.c2) * val(o.s22) + val(o.c3) * val(o.s32) + val(o.c4) * val(o.s42)]]$
+
+      **3. Zeilenvektor:** $([[val(o.c1) * val(o.s11) + val(o.c2) * val(o.s21)]] \; [[val(o.c1) * val(o.s12) + val(o.c2) * val(o.s22) + val(o.c3) * val(o.s32) + val(o.c4) * val(o.s42)]])$ Cent
+
+      **Mit GeoGebra:** `{{[[o.c1]], [[o.c2]], [[o.c3]], [[o.c4]]}} * {{[[o.s11]], [[o.s12]]}, {[[o.s21]], [[o.s22]]}, {0, [[o.s32]]}, {0, [[o.s42]]}}`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Reihenfolge der Säckchen vertauschen.
+      - $A \cdot \vec{c}$ rechnen (Dimensionen passen nicht).

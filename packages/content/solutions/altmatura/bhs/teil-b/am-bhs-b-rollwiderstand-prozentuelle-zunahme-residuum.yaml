@@ -1,0 +1,42 @@
+id: am-bhs-b-rollwiderstand-prozentuelle-zunahme-residuum
+subtasks:
+  c1:
+    hints:
+      - |-
+        Beide Werte mit der Regressionsfunktion berechnen.
+      - |-
+        Relative Änderung: $\frac{c([[o.v2]]) - c([[o.v1]])}{c([[o.v1]])}$.
+      - |-
+        In Prozent umrechnen.
+    solution: |-
+      **1. Werte:** $c([[o.v1]]) = [[num((val(o.k) * val(o.v1) + val(o.d)), 5)]]$, $c([[o.v2]]) = [[num((val(o.k) * val(o.v2) + val(o.d)), 5)]]$
+
+      **2. Relative Änderung:** $\frac{[[num((val(o.k) * val(o.v2) + val(o.d)), 5)]]}{[[num((val(o.k) * val(o.v1) + val(o.d)), 5)]]} - 1 \approx [[num((val(o.k) * val(o.v2) + val(o.d)) / (val(o.k) * val(o.v1) + val(o.d)) - 1, 4)]]$
+
+      **3. Prozent:** um rund $[[num(100 * ((val(o.k) * val(o.v2) + val(o.d)) / (val(o.k) * val(o.v1) + val(o.d)) - 1), 2)]] \%$ größer
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Quotienten ohne „$- 1$“ als Zunahme angeben.
+      - Die absolute Differenz als Prozentsatz deuten.
+  c2:
+    hints:
+      - |-
+        Residuum: Funktionswert minus Messwert.
+      - |-
+        $y_M = c([[o.vm]]) - ([[o.res]])$.
+      - |-
+        Ist $y_M$ größer als $c([[o.vm]])$, liegt $M$ oberhalb der Geraden.
+    solution: |-
+      **1. Funktionswert:** $c([[o.vm]]) = [[num((val(o.k) * val(o.vm) + val(o.d)), 5)]]$
+
+      **2. Messwert:** $y_M = [[num((val(o.k) * val(o.vm) + val(o.d)), 5)]] - ([[o.res]]) = [[num((val(o.k) * val(o.vm) + val(o.d)) - val(o.res), 5)]]$
+
+      **3. Lage:** $y_M$ [[val(o.res) < 0 ? '$>$' : '$<$']] $c([[o.vm]])$ ⇒ $M$ liegt [[val(o.res) < 0 ? 'oberhalb' : 'unterhalb']] der Regressionsgeraden
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das Residuum addieren statt subtrahieren.
+      - Aus einem negativen Residuum „unterhalb“ folgern.

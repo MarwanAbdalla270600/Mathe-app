@@ -1,0 +1,84 @@
+id: am-bhs-b-scharniere-grenzkosten-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        Grenzkosten linear: $K'(x) = m x + [[o.k0]]$.
+      - |-
+        Steigung: $m = \frac{[[o.ka]] - [[o.k0]]}{[[o.xa]]}$.
+      - |-
+        $K(x) = \int K'(x)\,dx$, Integrationskonstante = Fixkosten.
+    solution: |-
+      **1. Steigung:** $m = \frac{[[o.ka]] - [[o.k0]]}{[[o.xa]]} = [[num((val(o.ka) - val(o.k0)) / val(o.xa), 2)]]$
+
+      **2. Grenzkosten:** $K'(x) = [[num((val(o.ka) - val(o.k0)) / val(o.xa), 2)]] x + [[o.k0]]$
+
+      **3. Kosten:** $K(x) = [[num((val(o.ka) - val(o.k0)) / val(o.xa) / 2, 2)]] x^2 + [[o.k0]] x + [[o.F]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Beim Integrieren nicht durch $2$ dividieren.
+      - Die Fixkosten vergessen.
+  a2:
+    hints:
+      - |-
+        $E'(x) = 0$ ist die notwendige Bedingung für ein Extremum von $E$.
+      - |-
+        $-[[o.e1]] x + [[o.e0]] = 0$ ⇒ $x = [[o.xn]]$.
+      - |-
+        $E'' = -[[o.e1]] < 0$ ⇒ Maximum.
+    solution: |-
+      **1. Nullstelle:** $-[[o.e1]] x + [[o.e0]] = 0$ ⇒ $x = \frac{[[o.e0]]}{[[o.e1]]} = [[o.xn]]$
+
+      **2. Art:** $E''(x) = -[[o.e1]] < 0$ ⇒ Maximum
+
+      **3. Deutung:** Bei [[o.xn]] ME ist der Erlös maximal.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nullstelle von $E'$ als Nullstelle von $E$ deuten.
+      - Erlös mit Gewinn verwechseln.
+  b1:
+    hints:
+      - |-
+        $\overline{K}$ sind die Durchschnittskosten (Stückkosten).
+      - |-
+        $\overline{K}'(x) = 0$ liefert ihr Minimum.
+      - |-
+        Wie heißt die Menge mit minimalen Stückkosten?
+    solution: |-
+      **1. Bedingung:** $\overline{K}'(x) = [[o.c1]] - \frac{[[o.cF]]}{x^2} = 0$ ⇒ $x = \sqrt{\frac{[[o.cF]]}{[[o.c1]]}} = [[o.xo]]$
+
+      **2. Art:** $\overline{K}''(x) = \frac{[[2 * val(o.cF)]]}{x^3} > 0$ ⇒ Minimum
+
+      **3. Begriff:** Menge mit minimalen Durchschnittskosten = Betriebsoptimum
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mit dem Betriebsminimum (Minimum der variablen Stückkosten) verwechseln.
+      - Mit der Kostenkehre verwechseln.
+  d1:
+    hints:
+      - |-
+        Gewinngrenzen sind die Nullstellen von $G$; die untere ist die kleinere positive.
+      - |-
+        Maximum: $G'(x) = -[[num(3 * val(o.g3), 2)]] x^2 + [[num(2 * val(o.g2), 2)]] x + [[o.g1]] = 0$.
+      - |-
+        Die positive Lösung einsetzen.
+    solution: |-
+      **1. Untere Gewinngrenze:** $G(x) = 0$ ⇒ $x_u \approx [[o.u]]$ ME (numerisch)
+
+      **2. Extremstelle:** $G'(x) = 0$ ⇒ $x \approx [[num(((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 + 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))), 2)]]$ ME
+
+      **3. Maximaler Gewinn:** $G([[num(((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 + 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))), 2)]]) \approx [[num(-val(o.g3) * ((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 + 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))) ^ 3 + val(o.g2) * ((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 + 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))) ^ 2 + val(o.g1) * ((2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 + 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3))) - val(o.g0), 2)]]$ GE
+
+      **Mit GeoGebra:** `G(x) = -[[dot(val(o.g3))]] x^3 + [[dot(val(o.g2))]] x^2 + [[dot(val(o.g1))]] x - [[o.g0]]`, dann `Nullstelle(G)` und `Extremum(G, 0, 50)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die negative Lösung von $G' = 0$ verwenden.
+      - Die Stelle des Maximums als maximalen Gewinn angeben.

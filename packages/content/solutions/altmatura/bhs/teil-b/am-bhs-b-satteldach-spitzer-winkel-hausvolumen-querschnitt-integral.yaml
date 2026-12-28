@@ -1,0 +1,84 @@
+id: am-bhs-b-satteldach-spitzer-winkel-hausvolumen-querschnitt-integral
+subtasks:
+  a2:
+    hints:
+      - |-
+        Die Winkelsumme im Dreieck beträgt $180°$.
+      - |-
+        $\gamma \approx [[o.g]]° > 90°$.
+      - |-
+        Für die beiden anderen Winkel bleiben zusammen nur $[[180 - val(o.g)]]°$.
+    solution: |-
+      **1. Winkelsumme:** $\alpha + \beta + \gamma = 180°$
+
+      **2. Rest:** $\alpha + \beta = 180° - [[o.g]]° = [[180 - val(o.g)]]° < 90°$
+
+      **3. Folgerung:** Ein Dreieck hat höchstens einen stumpfen Winkel ⇒ $\alpha$ ist spitz.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Mit Gleichschenkeligkeit argumentieren.
+      - Mit dem Vorzeichen des Sinus argumentieren ($\sin$ ist auch für stumpfe Winkel positiv).
+  a3:
+    hints:
+      - |-
+        Der Querschnitt besteht aus einem Trapez (Wände) und einem Dreieck (Dach).
+      - |-
+        Trapez: $d \cdot \frac{h_1 + h_2}{2}$; Dreieck aus $m$, $n$ und $\gamma$: $\frac{1}{2} m n \sin \gamma$.
+      - |-
+        Volumen eines Prismas: Querschnitt $\cdot$ Länge $b$.
+    solution: |-
+      **1. Trapez:** $A_T = d \cdot \frac{h_1 + h_2}{2}$
+
+      **2. Dreieck:** $A_D = \frac{1}{2} m n \sin \gamma$
+
+      **3. Volumen:** $V = b \cdot (A_T + A_D)$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Beim Dreieck $\cos \gamma$ statt $\sin \gamma$ verwenden.
+      - Das Trapez als Rechteck $d \cdot h_1$ rechnen.
+  b3:
+    hints:
+      - |-
+        $f(x) = a x^2 + b x + c$ mit $c = f(0) = [[o.y0]]$.
+      - |-
+        Zwei weitere Gleichungen aus $B$ und $C$ liefern $a$ und $b$.
+      - |-
+        $Q_{\text{neu}} = \int_0^{[[o.x2]]} f(x)\,dx$.
+    solution: |-
+      **1. Gleichungssystem:** $c = [[o.y0]]$, $[[val(o.x1) ^ 2]] a + [[o.x1]] b + [[o.y0]] = [[o.y1]]$, $[[val(o.x2) ^ 2]] a + [[o.x2]] b + [[o.y0]] = [[o.y2]]$
+
+      **2. Lösung:** $a \approx [[num((((val(o.y2) - val(o.y0)) / val(o.x2) - (val(o.y1) - val(o.y0)) / val(o.x1)) / (val(o.x2) - val(o.x1))), 4)]]$, $b \approx [[num(((val(o.y1) - val(o.y0)) / val(o.x1) - (((val(o.y2) - val(o.y0)) / val(o.x2) - (val(o.y1) - val(o.y0)) / val(o.x1)) / (val(o.x2) - val(o.x1))) * val(o.x1)), 4)]]$
+
+      **3. Integral:** $Q_{\text{neu}} = \int_0^{[[o.x2]]} f(x)\,dx \approx [[num((((val(o.y2) - val(o.y0)) / val(o.x2) - (val(o.y1) - val(o.y0)) / val(o.x1)) / (val(o.x2) - val(o.x1))) * val(o.x2) ^ 3 / 3 + ((val(o.y1) - val(o.y0)) / val(o.x1) - (((val(o.y2) - val(o.y0)) / val(o.x2) - (val(o.y1) - val(o.y0)) / val(o.x1)) / (val(o.x2) - val(o.x1))) * val(o.x1)) * val(o.x2) ^ 2 / 2 + val(o.y0) * val(o.x2), 2)]]$ m²
+
+      **Mit GeoGebra:** `f = Polynom({(0, [[dot(val(o.y0))]]), ([[o.x1]], [[dot(val(o.y1))]]), ([[o.x2]], [[dot(val(o.y2))]])})`, dann `Integral(f, 0, [[o.x2]])`.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Das Integral nur bis $x = [[o.x1]]$ berechnen.
+      - Beim Aufstellen $x$ und $f(x)$ vertauschen.
+  b4:
+    hints:
+      - |-
+        $\frac{Q_{\text{neu}} - Q_{\text{alt}}}{Q_{\text{alt}}}$ ist die relative Änderung.
+      - |-
+        $[[o.r]] = [[num(100 * val(o.r), 1)]] \%$.
+      - |-
+        Negatives Vorzeichen: Abnahme; positives: Zunahme.
+    solution: |-
+      **1. Begriff:** relative Änderung von $Q_{\text{alt}}$ zu $Q_{\text{neu}}$
+
+      **2. Prozent:** $[[o.r]] = [[num(100 * val(o.r), 1)]] \%$
+
+      **3. Deutung:** Die neue Querschnittsfläche ist um rund $[[num(100 * abs(val(o.r)), 1)]] \%$ [[val(o.r) < 0 ? 'kleiner' : 'größer']] als die alte.
+
+      **Ergebnis:** [[o.b4A]]
+
+      **Typische Fehler:**
+      - Den Bezugswert vertauschen (auf $Q_{\text{neu}}$ beziehen).
+      - Das Vorzeichen falsch deuten.

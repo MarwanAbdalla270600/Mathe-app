@@ -1,0 +1,42 @@
+id: am-bhs-b-sandfang-sinkgeschwindigkeit-dgl-grenzwert-monotonie
+subtasks:
+  c1:
+    hints:
+      - |-
+        Variablen trennen: $\frac{dv}{g - k v} = dt$.
+      - |-
+        Integrieren: $-\frac{1}{k} \ln|g - k v| = t + c_1$.
+      - |-
+        Für $t \to \infty$ geht $e^{-kt} \to 0$.
+    solution: |-
+      **1. Trennen und integrieren:** $-\frac{1}{k} \ln|g - k v| = t + c_1$
+
+      **2. Auflösen:** $g - k v = \tilde{C} e^{-kt}$ ⇒ $v(t) = \frac{g}{k} + C e^{-kt}$
+
+      **3. Grenzwert:** $v_E = \lim_{t \to \infty} v(t) = \frac{g}{k}$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $e^{+kt}$ statt $e^{-kt}$ (die Lösung würde wachsen).
+      - $v_E = g$ statt $\frac{g}{k}$.
+  c3:
+    hints:
+      - |-
+        $v(0) = \frac{g}{k} + C$ ⇒ $C = v(0) - \frac{g}{k}$.
+      - |-
+        $a(t) = v'(t) = -k C e^{-kt}$.
+      - |-
+        Liegt $v(0)$ über oder unter $\frac{g}{k}$? Davon hängt das Vorzeichen von $C$ ab.
+    solution: |-
+      **1. Konstante:** $C = [[o.v0]] - \frac{g}{k}$
+
+      **2. Fälle:** $C > 0$ (Start über $v_E$): $v$ fällt, $a = -kCe^{-kt} < 0$ steigt gegen $0$. $C < 0$ (Start unter $v_E$): $v$ steigt, $a > 0$ fällt gegen $0$.
+
+      **3. Hier:** $v(0) = [[o.v0]]$ mit $\frac{g}{k}$ vergleichen und den passenden Fall wählen.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Annehmen, $v$ und $a$ hätten dasselbe Monotonieverhalten.
+      - Das Vorzeichen von $C$ falsch bestimmen.
