@@ -1,0 +1,46 @@
+id: am-bhs-b-foerderband-verschiebung-gesamtlaenge-bogenlaenge
+subtasks:
+  c1:
+    hints:
+      - |-
+        $h_1$ beginnt in $R = ([[o.xR]] \mid [[o.y1]])$, $h$ beginnt in $P = (0 \mid [[o.y0]])$.
+      - |-
+        Verschiebung um $[[o.xR]]$ nach rechts: $h(x - [[o.xR]])$.
+      - |-
+        Verschiebung um $[[o.y1]] - [[o.y0]] = [[o.H]]$ nach oben: $+ [[o.H]]$.
+    solution: |-
+      **1. Waagrecht:** von $x = 0$ nach $x = [[o.xR]]$ → $x$ durch $x - [[o.xR]]$ ersetzen
+
+      **2. Senkrecht:** von $[[o.y0]]$ auf $[[o.y1]]$ → $+[[o.H]]$
+
+      **3. Gleichung:** $h_1(x) = h(x - [[o.xR]]) + [[o.H]]$
+
+      **Mit GeoGebra:** `h1(x) = h(x - [[o.xR]]) + [[dot(val(o.H))]]` zeichnen und prüfen, ob der Graph in $R$ beginnt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $h(x + [[o.xR]])$ schreiben (Verschiebung nach links).
+      - Nur um die Länge $[[o.w]]$ des waagrechten Stücks verschieben.
+  c2:
+    hints:
+      - |-
+        Das Band besteht aus zwei gleich langen gekrümmten Stücken und einem waagrechten Stück von [[o.w]] m.
+      - |-
+        Bogenlänge: $\int_0^{[[o.L]]} \sqrt{1 + h'(x)^2}\,dx$.
+      - |-
+        Gesamtlänge $= 2 \cdot$ Bogenlänge $+ [[o.w]]$.
+    solution: |-
+      **1. Ableitung:** $h'(x) = [[o.H]] \cdot \left(\frac{6x}{[[o.L * o.L]]} - \frac{6x^2}{[[o.L * o.L * o.L]]}\right)$
+
+      **2. Bogenlänge:** $s = \int_0^{[[o.L]]} \sqrt{1 + h'(x)^2}\,dx$ (mit Technologie)
+
+      **3. Gesamt:** $2s + [[o.w]]$
+
+      **Mit GeoGebra:** `h(x) = [[dot(val(o.y0))]] + [[dot(val(o.H))]] (3 (x/[[o.L]])^2 - 2 (x/[[o.L]])^3)`, dann `2 Länge(h, 0, [[o.L]]) + [[o.w]]`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das waagrechte Stück vergessen.
+      - Nur die waagrechte Ausdehnung $[[o.L]]$ m statt der Bogenlänge verwenden.

@@ -1,0 +1,42 @@
+id: am-bhs-b-foerderband-sinussatz-stumpfer-winkel-schuettkegel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Sinussatz: $\sin(\beta) = \frac{b \cdot \sin(\alpha)}{a}$.
+      - |-
+        $\arcsin$ liefert nur den spitzen Winkel $\beta_1$.
+      - |-
+        Der stumpfe Winkel ist $\beta_2 = 180° - \beta_1$.
+    solution: |-
+      **1. Sinussatz:** $\sin(\beta) = \frac{[[o.b]] \cdot \sin([[o.al]]°)}{[[o.a]]} \approx [[num(val(o.b) * sind(o.al) / val(o.a), 4)]]$
+
+      **2. Spitzer Winkel:** $\beta_1 = \arcsin([[num(val(o.b) * sind(o.al) / val(o.a), 4)]]) \approx [[num(asind(val(o.b) * sind(o.al) / val(o.a)), 1)]]°$
+
+      **3. Stumpfer Winkel:** $\beta_2 = 180° - \beta_1 \approx [[num(180 - asind(val(o.b) * sind(o.al) / val(o.a)), 1)]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den spitzen Winkel angeben, obwohl $\beta$ stumpf ist.
+      - $\frac{a \sin(\alpha)}{b}$ (Seiten vertauscht) verwenden.
+  b1:
+    hints:
+      - |-
+        Im Achsenschnitt bilden Höhe $h$, Radius $r$ und Mantellinie ein rechtwinkeliges Dreieck.
+      - |-
+        $\tan(\delta) = \frac{h}{r} \Rightarrow r = \frac{h}{\tan(\delta)}$.
+      - |-
+        $A = r^2 \pi$; $V = \frac{A h}{3}$ – wie ändert sich $r$, wenn $\delta$ wächst?
+    solution: |-
+      **1. Radius:** $r = \frac{h}{\tan(\delta)}$
+
+      **2. Grundfläche:** $A = \left(\frac{h}{\tan(\delta)}\right)^2 \cdot \pi$
+
+      **3. Änderung:** Größeres $\delta$ → größeres $\tan(\delta)$ → kleineres $r$ → kleineres $A$ und damit kleineres $V = \frac{A h}{3}$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sin$ statt $\tan$ verwenden ($\frac{h}{\sin\delta}$ ist die Mantellinie).
+      - Annehmen, ein steilerer Kegel habe bei gleicher Höhe mehr Volumen.

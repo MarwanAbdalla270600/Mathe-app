@@ -1,0 +1,62 @@
+id: am-bhs-b-forstwirtschaft-baumhoehe-dgl-aenderungsmasse-baumstamm-volumen
+subtasks:
+  a1:
+    hints:
+      - |-
+        Berechnen Sie $h'(t)$ und $[[o.k]] \cdot ([[o.H]] - h(t))$ und vergleichen Sie.
+      - |-
+        $h'(t) = [[o.c]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$ und $[[o.H]] - h(t) = [[o.c]] e^{-[[o.k]] t}$.
+      - |-
+        Anfangsbedingung: $h(0) = [[o.H]] - [[o.c]]$.
+    solution: |-
+      **1. Ableitung:** $h'(t) = [[o.c]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$
+
+      **2. Einsetzen:** $[[o.k]] \cdot ([[o.H]] - h(t)) = [[o.k]] \cdot [[o.c]] e^{-[[o.k]] t} = h'(t)$ ✓ – $h$ ist eine Lösung.
+
+      **3. Anfangswert:** $h(0) = [[o.H]] - [[o.c]] = [[num(o.H - val(o.c), 1)]]$ m
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Beim Ableiten ein falsches Vorzeichen erhalten ($-\cdot - = +$).
+      - $h(0) = [[o.H]]$ annehmen.
+  b1:
+    hints:
+      - |-
+        $d(t_2) - d(t_1)$: absolute Änderung.
+      - |-
+        Division durch $t_2 - t_1$: mittlere Änderungsrate (pro Jahr).
+      - |-
+        Division durch $d(t_1)$: relative Änderung.
+    solution: |-
+      **1. Ausdruck:** $[[o.expr]]$
+
+      **2. Zuordnung:** Differenz → absolute Änderung; Differenz durch Zeitspanne → mittlere Änderungsrate; Differenz durch Anfangswert → relative Änderung.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Mittlere Änderungsrate und relative Änderung verwechseln.
+      - Die momentane Änderungsrate angeben (dafür bräuchte man $d'$).
+  c1:
+    hints:
+      - |-
+        Rotationsvolumen: $V = \pi \int_0^{[[o.xp]]} f(x)^2\,dx$.
+      - |-
+        $\frac{1}{[[o.xp]]} \int_0^{[[o.xp]]} f(x)\,dx$ ist der mittlere Radius.
+      - |-
+        Der doppelte mittlere Radius ist der mittlere Durchmesser.
+    solution: |-
+      **1. Volumen:** $V = \pi \int_0^{[[o.xp]]} \left(\frac{(x - [[o.xp]])^2}{[[o.q]]} + [[o.r]]\right)^2 dx \approx [[num(pi * (o.xp ^ 5 / (5 * o.q ^ 2) + 2 * val(o.r) * o.xp ^ 3 / (3 * o.q) + val(o.r) ^ 2 * o.xp), 2)]]$ m³
+
+      **2. Mittelwert:** $\frac{1}{[[o.xp]]} \int_0^{[[o.xp]]} f(x)\,dx = \frac{[[o.xp * o.xp]]}{3 \cdot [[o.q]]} + [[o.r]] \approx [[num(o.xp ^ 2 / (3 * o.q) + val(o.r), 3)]]$ m (mittlerer Radius)
+
+      **3. Deutung:** $\frac{2}{[[o.xp]]} \int_0^{[[o.xp]]} f(x)\,dx \approx [[num(2 * (o.xp ^ 2 / (3 * o.q) + val(o.r)), 2)]]$ m ist der mittlere Durchmesser.
+
+      **Mit GeoGebra:** `f(x) = 1/[[o.q]] (x - [[o.xp]])^2 + [[dot(val(o.r))]]`, `pi Integral(f^2, 0, [[o.xp]])` und `2/[[o.xp]] Integral(f, 0, [[o.xp]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\pi \int f(x)\,dx$ ohne Quadrat rechnen.
+      - Den Ausdruck als mittleren Radius deuten (Faktor 2 übersehen).

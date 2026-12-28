@@ -1,0 +1,42 @@
+id: am-bhs-b-flugzeuge-tankfuellungen-treibstoffvorrat-seitenwind-resultierende
+subtasks:
+  a3:
+    hints:
+      - |-
+        Querschnittsfläche = Fläche zwischen oberer und unterer Begrenzung von $x_1$ bis $x_2$.
+      - |-
+        Oben gilt bis $x = 0{,}2$ die Funktion $f_1$, danach $f_2$ – das Integral aufteilen.
+      - |-
+        Volumen eines Tanks $= A \cdot L$ (in m³, mal 1000 für Liter); pro Befüllung braucht man zwei Tanks.
+    solution: |-
+      **1. Fläche:** $A = \int_{[[o.x1]]}^{0{,}2} (f_1(x) - g(x))\,dx + \int_{0{,}2}^{[[o.x2]]} (f_2(x) - g(x))\,dx$
+
+      **2. Volumen eines Tanks:** $V = A \cdot [[o.L]]$ m³ $= 1000 \cdot A \cdot [[o.L]]$ L
+
+      **3. Anzahl:** $n = \frac{[[o.Vv]]}{2 V}$, abgerundet (nur vollständige Befüllungen)
+
+      **Mit GeoGebra:** `f1(x) = 50/3 x^3 - 10x^2 + 28/15 x`, `f2(x) = 2/15 (1 - x)`, `g(x) = 0.051x^4 - 0.142x^3 + 0.176x^2 + 0.063x - 0.148 sqrt(x)`, dann `A = Integral(f1 - g, [[dot(val(o.x1))]], 0.2) + Integral(f2 - g, 0.2, [[dot(val(o.x2))]])` und `Abrunden([[val(o.Vv)]] / (2 * 1000 * A * [[dot(val(o.L))]]))`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Nur einen Tank pro Befüllung rechnen.
+      - Aufrunden statt abrunden.
+  c1:
+    hints:
+      - |-
+        Setzen Sie die Vektoren aneinander: Im Dreieck aus $\vec{v}_E$, $\vec{v}_{\text{Wind}}$ und $\vec{v}_{\text{Res}}$ liegt $v_{\text{Res}}$ dem Winkel $180° - \alpha$ gegenüber.
+      - |-
+        Cosinussatz: $v_{\text{Res}}^2 = v_E^2 + v_{\text{Wind}}^2 - 2 v_E v_{\text{Wind}} \cos(180° - \alpha)$.
+      - |-
+        $\cos(180° - \alpha) = -\cos(\alpha)$.
+    solution: |-
+      **1. Cosinussatz:** $v_{\text{Res}}^2 = v_E^2 + v_{\text{Wind}}^2 - 2 v_E v_{\text{Wind}} \cos(180° - \alpha)$
+
+      **2. Umformen:** $-\cos(180° - \alpha) = \cos(\alpha)$, also $v_{\text{Res}} = \sqrt{v_E^2 + v_{\text{Wind}}^2 + 2 v_E v_{\text{Wind}} \cos(\alpha)}$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Winkel $\alpha$ statt $180° - \alpha$ in den Cosinussatz einsetzen (Vorzeichenfehler).
+      - Die Beträge einfach addieren.

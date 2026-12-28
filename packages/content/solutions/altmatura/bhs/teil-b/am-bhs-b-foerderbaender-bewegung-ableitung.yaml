@@ -1,0 +1,78 @@
+id: am-bhs-b-foerderbaender-bewegung-ableitung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $s'(t)$ ist die Geschwindigkeit des Werkstücks.
+      - |-
+        $s'(t) = -[[o.al4]] e^{-4t} + [[o.be]] e^{-t}$ (Kettenregel).
+      - |-
+        Setzen Sie $t = 0$ ein: $e^0 = 1$.
+    solution: |-
+      **1. Ableitung:** $s'(t) = -4 \cdot [[o.al]] e^{-4t} + [[o.be]] e^{-t} = -[[o.al4]] e^{-4t} + [[o.be]] e^{-t}$
+
+      **2. Start:** $s'(0) = -[[o.al4]] + [[o.be]] = [[o.v0]]$ m/s – die Anfangsgeschwindigkeit (negativ: Bewegung auf den Bezugspunkt zu)
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $s(0)$ (Anfangsposition) berechnen.
+      - Den Faktor $-4$ der inneren Ableitung vergessen.
+  a2:
+    hints:
+      - |-
+        Beschleunigung $= s''(t)$; setzen Sie $s''(t) = 0$.
+      - |-
+        $[[o.al16]] e^{-4t} = [[o.be]] e^{-t} \Rightarrow e^{3t} = \frac{[[o.al16]]}{[[o.be]]}$.
+      - |-
+        $t = \frac{1}{3} \ln\left(\frac{[[o.al16]]}{[[o.be]]}\right)$, dann in $s'$ einsetzen.
+    solution: |-
+      **1. Bedingung:** $s''(t) = [[o.al16]] e^{-4t} - [[o.be]] e^{-t} = 0$
+
+      **2. Lösen:** $e^{3t} = \frac{[[o.al16]]}{[[o.be]]} = [[num(val(o.al16) / val(o.be), 2)]] \Rightarrow t = \frac{1}{3} \ln([[num(val(o.al16) / val(o.be), 2)]]) \approx [[num(ln(val(o.al16) / val(o.be)) / 3, 3)]]$ s
+
+      **3. Geschwindigkeit:** $s'([[o.tz]]) = -[[o.al4]] e^{-4 \cdot [[o.tz]]} + [[o.be]] e^{-[[o.tz]]} \approx [[num(-val(o.al4) * exp(-4 * val(o.tz)) + val(o.be) * exp(-val(o.tz)), 4)]]$ m/s
+
+      **Mit GeoGebra:** `s(t) = [[dot(val(o.al))]] exp(-4t) - [[dot(val(o.be))]] exp(-t) + [[dot(val(o.ga))]]`, `t0 = NLöse(s''(t) = 0)`, dann `s'(t0)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Zeitpunkt statt der Geschwindigkeit angeben.
+      - $s'(t) = 0$ statt $s''(t) = 0$ lösen.
+  b1:
+    hints:
+      - |-
+        Die Beschleunigung ist die Ableitung der Geschwindigkeit: $a = v'$.
+      - |-
+        Also ist $v$ eine Stammfunktion von $a$.
+      - |-
+        $\int_{t_1}^{t_2} a(t)\,dt = v(t_2) - v(t_1)$.
+    solution: |-
+      **1. Hauptsatz:** $\int_{t_1}^{t_2} a(t)\,dt = v(t_2) - v(t_1)$
+
+      **2. Deutung:** Die Fläche gibt die Geschwindigkeitsänderung (Zunahme) im Intervall an.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Fläche als zurückgelegten Weg deuten (das wäre die Fläche unter $v$).
+      - Sie als mittlere Beschleunigung deuten.
+  c1:
+    hints:
+      - |-
+        $v(t) = [[o.A]] \sin([[o.w]] t)$ ist eine verkettete Funktion.
+      - |-
+        Äußere Ableitung: $\cos$; innere Ableitung: $[[o.w]]$.
+      - |-
+        $v'(t) = [[o.A]] \cdot [[o.w]] \cdot \cos([[o.w]] t)$.
+    solution: |-
+      **1. Kettenregel:** $v'(t) = [[o.A]] \cdot \cos([[o.w]] t) \cdot [[o.w]]$
+
+      **2. Zusammengefasst:** $v'(t) = [[o.Aw]] \cos([[o.w]] t)$ – der Faktor $[[o.w]]$ ist die innere Ableitung.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die innere Ableitung vergessen ($v'(t) = [[o.A]] \cos([[o.w]] t)$).
+      - Ein Minuszeichen setzen ($\sin' = \cos$, nicht $-\cos$).

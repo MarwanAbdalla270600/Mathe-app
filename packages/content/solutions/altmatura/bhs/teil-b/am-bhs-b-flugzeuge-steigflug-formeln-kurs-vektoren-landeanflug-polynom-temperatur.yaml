@@ -1,0 +1,88 @@
+id: am-bhs-b-flugzeuge-steigflug-formeln-kurs-vektoren-landeanflug-polynom-temperatur
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zum Winkel $\alpha$ bei $B$: Gegenkathete $h_1$, Ankathete $a$, Hypotenuse $b$.
+      - |-
+        $\sin(\alpha) = \frac{h_1}{b}$, $\cos(\alpha) = \frac{a}{b}$, $\tan(\alpha) = \frac{h_1}{a}$.
+      - |-
+        Formen Sie jede Option um und prüfen Sie sie; gesucht ist die **falsche**.
+    solution: |-
+      **1. Gültige Beziehungen:** $h_1 = b \sin(\alpha)$, $a = b \cos(\alpha)$, $a = \frac{h_1}{\tan(\alpha)}$, $b = \frac{h_1}{\sin(\alpha)}$
+
+      **2. Prüfen:** Die gesuchte Beziehung ordnet einer Seite die falsche Winkelfunktion zu.
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.a1A]]
+
+      **Typische Fehler:**
+      - Ankathete und Gegenkathete verwechseln.
+      - Die Hypotenuse mit dem Tangens verknüpfen.
+  b1:
+    hints:
+      - |-
+        Länge der Strecke: $|\overrightarrow{AB}| = \sqrt{x^2 + y^2}$.
+      - |-
+        Geschwindigkeit $= \frac{|\overrightarrow{AB}|}{t}$ mit $t = \frac{[[o.t]]}{60}$ h.
+      - |-
+        Winkel: $\cos(\varphi) = \frac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{|\overrightarrow{AB}| \cdot |\overrightarrow{AC}|}$.
+    solution: |-
+      **1. Strecke:** $|\overrightarrow{AB}| = \left|[[o.AB]]\right|$ (Pythagoras, in km)
+
+      **2. Geschwindigkeit:** $v = \frac{|\overrightarrow{AB}|}{[[o.t]] \text{ min}} = |\overrightarrow{AB}| \cdot \frac{60}{[[o.t]]}$ km/h
+
+      **3. Winkel:** $\cos(\varphi) = \frac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{|\overrightarrow{AB}| \cdot |\overrightarrow{AC}|}$ mit $\overrightarrow{AC} = [[o.AC]]$
+
+      **Mit GeoGebra:** `u = Vektor((…))`, `w = Vektor((…))`, dann `Länge(u) * 60/[[o.t]]` und `Winkel(u, w)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Minuten nicht in Stunden umrechnen.
+      - Den Winkel zur $x$-Achse statt zwischen den Vektoren berechnen.
+  c2:
+    hints:
+      - |-
+        Vier Bedingungen für vier Unbekannte: zwei Punkte, eine Wendestelle, ein Tiefpunkt.
+      - |-
+        $h([[o.xw]]) = [[val(o.hw)]]$, $h''([[o.xw]]) = 0$, $h([[o.xt]]) = 0$, $h'([[o.xt]]) = 0$.
+      - |-
+        Lösen Sie das lineare Gleichungssystem mit Technologie.
+    solution: |-
+      **1. Ableitungen:** $h'(x) = 3a x^2 + 2b x + c$, $h''(x) = 6a x + 2b$
+
+      **2. Gleichungssystem:**
+      - $a \cdot [[o.xw]]^3 + b \cdot [[o.xw]]^2 + c \cdot [[o.xw]] + d = [[val(o.hw)]]$
+      - $6a \cdot [[o.xw]] + 2b = 0$
+      - $a \cdot [[o.xt]]^3 + b \cdot [[o.xt]]^2 + c \cdot [[o.xt]] + d = 0$
+      - $3a \cdot [[o.xt]]^2 + 2b \cdot [[o.xt]] + c = 0$
+
+      **3. Lösen** mit Technologie.
+
+      **Mit GeoGebra:** CAS: `Löse({a*[[o.xw]]^3 + b*[[o.xw]]^2 + c*[[o.xw]] + d = [[val(o.hw)]], 6a*[[o.xw]] + 2b = 0, a*[[o.xt]]^3 + b*[[o.xt]]^2 + c*[[o.xt]] + d = 0, 3a*[[o.xt]]^2 + 2b*[[o.xt]] + c = 0}, {a, b, c, d})`
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Beim Wendepunkt $h'([[o.xw]]) = 0$ statt $h''([[o.xw]]) = 0$ ansetzen.
+      - Die Bedingung $h'([[o.xt]]) = 0$ für den Tiefpunkt vergessen.
+  d1:
+    hints:
+      - |-
+        Die unabhängige Variable ist die Höhe $h$, die abhängige die Temperatur $T$.
+      - |-
+        Geben Sie die Wertepaare $(h \mid T)$ in die Technologie ein.
+      - |-
+        Lineare Regression liefert $T(h) = k \cdot h + d$; $k$ ist negativ (kälter in größerer Höhe).
+    solution: |-
+      **1. Daten:** [[o.tab]]
+
+      **2. Regression:** Ausgleichsgerade $T(h) = k h + d$ nach der Methode der kleinsten Quadrate
+
+      **Mit GeoGebra:** `TrendPoly({(2925, -6), (2301, -4), (2000, -2), (1665, 0), (1370, 3), (1108, 5), (700, 7), (200, 8)}, 1)`
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Höhe und Temperatur vertauschen ($h(T)$ statt $T(h)$).
+      - Eine positive Steigung erwarten.
