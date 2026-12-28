@@ -1,0 +1,88 @@
+id: am-bhs-b-wohnungen-regression-mittelwert-vierfeldertafel
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jahre in $t$ umrechnen ($t = 0$ für [[o.y0]]) und lineare Regression mit Technologie durchführen.
+      - |-
+        Prognose für [[o.yp]]: $t = [[o.yp - o.y0]]$ einsetzen.
+      - |-
+        Faktor $q = [[o.q]] = 1 + [[num(val(o.q)-1,3)]]$ ⇒ prozentuelles Wachstum pro Jahr.
+    solution: |-
+      **1. Regression:** mit Technologie $f(t) \approx [[o.k]] t + [[o.d]]$
+
+      **2. Prognose:** $f([[o.yp - o.y0]]) \approx [[o.k]] \cdot [[o.yp - o.y0]] + [[o.d]] \approx [[num(val(o.k)*(o.yp-o.y0)+val(o.d),2)]]$ €/m²
+
+      **3. Faktor:** $[[o.q]] = 1 + [[num(val(o.q)-1,3)]]$ ⇒ jährliche Steigerung um $[[num(100*(val(o.q)-1),1)]]\,\%$
+
+      **Mit GeoGebra:** Punkte $(t \mid \text{Preis})$ in die Tabellenansicht, markieren → „Zweivariablen-Regressionsanalyse“ → Linear; oder `f = TrendPoly(Liste, 1)`, dann `f([[o.yp - o.y0]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Den Faktor $[[o.q]]$ als absolute Steigerung in € deuten.
+  b1:
+    hints:
+      - |-
+        Personen geteilt durch Wohnungen ergibt einen Durchschnitt – wovon pro was?
+      - |-
+        Im zweiten Ausdruck ist der Zähler die Gesamtzahl aller Wohnräume.
+      - |-
+        Gesamtzahl der Wohnräume geteilt durch Anzahl der Wohnungen.
+    solution: |-
+      **1. Erster Ausdruck:** $\frac{\text{Personen}}{\text{Wohnungen}} \approx [[o.pw]]$ ⇒ durchschnittlich $[[o.pw]]$ Personen pro Wohnung
+
+      **2. Zweiter Ausdruck:** $1 \cdot n_1 + 2 \cdot n_2 + \ldots + 6 \cdot n_6$ zählt alle Wohnräume; geteilt durch die Zahl der Wohnungen ⇒ durchschnittliche Anzahl der Wohnräume pro Wohnung (gewichtetes arithmetisches Mittel)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - „Pro Wohnung“ und „pro Person“ vertauschen.
+      - Den Durchschnitt mit Median oder Modus verwechseln.
+  c1:
+    hints:
+      - |-
+        Jede Steigerung um $p\,\%$ ist eine Multiplikation mit $1 + \frac{p}{100}$.
+      - |-
+        Preis Ende Jahr 2 = Endpreis $:$ (Faktoren der Jahre 3, 4 und 5).
+      - |-
+        Mittlere Steigerung: geometrisches Mittel $\sqrt[5]{q_1 \cdot q_2 \cdots q_5} - 1$.
+    solution: |-
+      **1. Faktoren der Jahre 3–5:** $q_3 \cdot q_4 \cdot q_5 \approx [[num((o.gm == '4{,}83' ? 1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.028*1.061*1.04 : 1.044*1.022*1.066),5)]]$ (jeweils $q = 1 + \frac{p}{100}$ aus [[o.ch]])
+
+      **2. Preis Ende Jahr 2:** $\frac{[[num((o.Pe == '€ 2.850' ? 2850 : o.Pe == '€ 3.700' ? 3700 : o.Pe == '€ 4.100' ? 4100 : 3362),0)]]}{[[num((o.gm == '4{,}83' ? 1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.028*1.061*1.04 : 1.044*1.022*1.066),5)]]} \approx [[num((o.Pe == '€ 2.850' ? 2850 : o.Pe == '€ 3.700' ? 3700 : o.Pe == '€ 4.100' ? 4100 : 3362)/(o.gm == '4{,}83' ? 1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.028*1.061*1.04 : 1.044*1.022*1.066),2)]]$ €
+
+      **3. Gesamtfaktor:** $q_1 \cdots q_5 \approx [[num((o.gm == '4{,}83' ? 1.06*1.025*1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.055*1.012*1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.032*1.045*1.028*1.061*1.04 : 1.018*1.039*1.044*1.022*1.066),5)]]$
+
+      **4. Geometrisches Mittel:** $\sqrt[5]{[[num((o.gm == '4{,}83' ? 1.06*1.025*1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.055*1.012*1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.032*1.045*1.028*1.061*1.04 : 1.018*1.039*1.044*1.022*1.066),5)]]} - 1 \approx [[num(100*((o.gm == '4{,}83' ? 1.06*1.025*1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.055*1.012*1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.032*1.045*1.028*1.061*1.04 : 1.018*1.039*1.044*1.022*1.066)^(1/5)-1),2)]]\,\%$
+
+      **Mit GeoGebra:** `[[dot((o.Pe == '€ 2.850' ? 2850 : o.Pe == '€ 3.700' ? 3700 : o.Pe == '€ 4.100' ? 4100 : 3362))]]/([[dot((o.gm == '4{,}83' ? 1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.028*1.061*1.04 : 1.044*1.022*1.066))]])` und `([[dot((o.gm == '4{,}83' ? 1.06*1.025*1.035*1.05*1.072 : o.gm == '5{,}16' ? 1.055*1.012*1.071*1.067*1.054 : o.gm == '4{,}11' ? 1.032*1.045*1.028*1.061*1.04 : 1.018*1.039*1.044*1.022*1.066))]])^(1/5) - 1`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel der Prozentsätze bilden.
+      - Prozentsätze abziehen statt durch die Faktoren zu dividieren.
+  d1:
+    hints:
+      - |-
+        $P(M) = [[num(o.pm/100,2)]]$, $P(K) = [[num(o.ps/100,2)]]$, $P(K \cap M) = [[num(o.pmk/100,2)]]$.
+      - |-
+        $P(K \mid M) = \frac{P(K \cap M)}{P(M)}$.
+      - |-
+        Unabhängig wäre: $P(K) \cdot P(M) = P(K \cap M)$.
+    solution: |-
+      **1. Bedingte Wahrscheinlichkeit:** $P(K \mid M) = \frac{[[num(o.pmk/100,2)]]}{[[num(o.pm/100,2)]]} \approx [[num(o.pmk/o.pm,4)]]$
+
+      **2. Produkt:** $P(K) \cdot P(M) = [[num(o.ps/100,2)]] \cdot [[num(o.pm/100,2)]] = [[num(o.ps*o.pm/10000,4)]]$
+
+      **3. Vergleich:** $[[num(o.ps*o.pm/10000,4)]] [[o.ps*o.pm == o.pmk*100 ? '=' : '\ne']] [[num(o.pmk/100,2)]]$ ⇒ [[o.ps*o.pm == o.pmk*100 ? 'unabhängig' : 'abhängig']]
+
+      **Mit GeoGebra:** Vierfeldertafel in der Tabellenansicht anlegen und die Quotienten direkt berechnen.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $P(M \mid K)$ statt $P(K \mid M)$ berechnen.
+      - Unabhängigkeit mit Unvereinbarkeit ($P(K \cap M) = 0$) verwechseln.

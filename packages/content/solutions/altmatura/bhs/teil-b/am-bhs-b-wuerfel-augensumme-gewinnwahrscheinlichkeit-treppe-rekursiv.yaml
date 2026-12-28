@@ -1,0 +1,62 @@
+id: am-bhs-b-wuerfel-augensumme-gewinnwahrscheinlichkeit-treppe-rekursiv
+subtasks:
+  a1:
+    hints:
+      - |-
+        Es gibt $6 \cdot 6 = 36$ gleich wahrscheinliche geordnete Paare.
+      - |-
+        Zählen Sie die Paare $(a, b)$ mit $a + b = [[o.s]]$.
+      - |-
+        Anzahl $= 6 - |[[o.s]] - 7|$.
+    solution: |-
+      **1. Mögliche Fälle:** 36 geordnete Paare
+
+      **2. Günstige Fälle:** $6 - |[[o.s]] - 7| = [[6 - abs(o.s - 7)]]$ Paare
+
+      **3. Wahrscheinlichkeit:** $P = \frac{[[6 - abs(o.s - 7)]]}{36} \approx [[num((6-abs(o.s-7))/36,4)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Ungeordnet zählen ($(5, 6)$ und $(6, 5)$ als ein Fall).
+      - Die 11 möglichen Augensummen als gleich wahrscheinlich ansehen.
+  a2:
+    hints:
+      - |-
+        Anzahl der Paare je Augensumme $s$: $6 - |s - 7|$.
+      - |-
+        Addieren Sie die Paare für die Augensummen [[o.set]].
+      - |-
+        Möglichkeit (2) hat die restlichen der 36 Paare.
+    solution: |-
+      **1. Möglichkeit (1):** [[o.set]] ⇒ $[[(o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14)]]$ Paare ⇒ $P_1 = \frac{[[(o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14)]]}{36} \approx [[num((o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14)/36,4)]]$
+
+      **2. Möglichkeit (2):** $36 - [[(o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14)]] = [[36 - (o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14)]]$ Paare ⇒ $P_2 = \frac{[[36 - (o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14)]]}{36} \approx [[num((36-(o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14))/36,4)]]$
+
+      **3. Vergleich:** [[(o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14) > 18 ? 'Möglichkeit (1) ist günstiger.' : (o.set == '6, 7 oder 8' ? 16 : o.set == '4, 6, 8 oder 10' ? 16 : o.set == '3, 6, 9 oder 12' ? 12 : o.set == '5, 6, 7 oder 8' ? 20 : o.set == '6, 7, 8 oder 9' ? 20 : o.set == '2, 3, 7, 11 oder 12' ? 12 : 14) < 18 ? 'Möglichkeit (2) ist günstiger.' : 'Beide sind gleich wahrscheinlich.']]
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur die Anzahl der Augensummen vergleichen statt ihrer Wahrscheinlichkeiten.
+      - Die 7 als häufigste Summe übersehen.
+  b:
+    hints:
+      - |-
+        Jede Ebene hat [[o.d]] Würfel mehr als die darüber.
+      - |-
+        Konstante Differenz ⇒ arithmetische Folge: $a_{n+1} = a_n + [[o.d]]$.
+      - |-
+        Startwert: $a_1 = [[o.d]]$.
+    solution: |-
+      **1. Differenz:** $a_{n+1} - a_n = [[o.d]]$
+
+      **2. Rekursion:** $a_{n+1} = a_n + [[o.d]]$
+
+      **3. Startwert:** $a_1 = [[o.d]]$ (Probe: $a_2 = [[2*o.d]]$, $a_3 = [[3*o.d]]$)
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Multiplizieren statt addieren (geometrische Folge).
+      - Den Index $n$ in die Differenz einbauen ($a_n + [[o.d]] n$).

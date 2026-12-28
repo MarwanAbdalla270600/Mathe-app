@@ -1,0 +1,64 @@
+id: am-bhs-b-wolkenuntergrenze-tangens-zehnerpotenzen-sinussatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Dreieck $PQL$ ist rechtwinkelig bei $P$.
+      - |-
+        $h$ ist die Gegenkathete, $\overline{PQ}$ die Ankathete von $\alpha$.
+      - |-
+        $\tan(\alpha) = \frac{h}{\overline{PQ}}$.
+    solution: |-
+      **1. Formel:** $\tan(\alpha) = \frac{h}{\overline{PQ}}$ ⇒ $h = \overline{PQ} \cdot \tan(\alpha)$
+
+      **2. Einsetzen:** $h = [[o.pq]] \cdot \tan([[o.al1]]°) \approx [[num(o.pq*tand(o.al1),1)]]$ m
+
+      **Mit GeoGebra:** `[[o.pq]]*tan([[o.al1]]°)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sin$ verwenden ($\overline{PQ}$ ist keine Hypotenuse).
+      - Durch $\tan(\alpha)$ dividieren statt multiplizieren.
+  b1:
+    hints:
+      - |-
+        $c = 3 \cdot 10^8$ m/s.
+      - |-
+        $[[o.t]]\,\mu\text{s} = [[o.t]] \cdot 10^{-6}$ s.
+      - |-
+        $h = \frac{c \cdot t}{2}$ – Hochzahlen addieren.
+    solution: |-
+      **1. Umrechnen:** $t = [[o.t]] \cdot 10^{-6}$ s, $c = 3 \cdot 10^8$ m/s
+
+      **2. Einsetzen:** $h = \frac{3 \cdot 10^8 \cdot [[o.t]] \cdot 10^{-6}}{2} = \frac{[[3*o.t]] \cdot 10^{2}}{2}$
+
+      **3. Wert:** $h = [[dot(150*o.t)]]$ m
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - µs als $10^{6}$ oder $10^{-9}$ s umrechnen.
+      - Die Division durch 2 vergessen (Hin- und Rückweg).
+  c1:
+    hints:
+      - |-
+        Im Dreieck $ABC$ kennen Sie $\overline{AB} = [[o.s]]$ m, den Winkel bei $A$ ($[[o.ga]]°$) und den Winkel bei $C$ ($[[o.al]]°$).
+      - |-
+        Sinussatz: $\frac{\overline{BC}}{\sin([[o.ga]]°)} = \frac{[[o.s]]}{\sin([[o.al]]°)}$.
+      - |-
+        Höhe: $h = \overline{BC} \cdot \sin([[o.be]]°)$.
+    solution: |-
+      **1. Sinussatz:** $\overline{BC} = \frac{[[o.s]] \cdot \sin([[o.ga]]°)}{\sin([[o.al]]°)} \approx [[num(o.s*sind(o.ga)/sind(o.al),1)]]$ m
+
+      **2. Höhe:** $h = [[num(o.s*sind(o.ga)/sind(o.al),1)]] \cdot \sin([[o.be]]°) \approx [[num(o.s*sind(o.ga)/sind(o.al)*sind(o.be),1)]]$ m
+
+      **3. Kontrolle:** $[[o.ga]]° + [[o.al]]° = [[o.ga + o.al]]° = \beta$ (Außenwinkel bei $B$) ✓
+
+      **Mit GeoGebra:** `BC = [[o.s]]*sin([[o.ga]]°)/sin([[o.al]]°)`, dann `BC*sin([[o.be]]°)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Im Sinussatz Seite und gegenüberliegenden Winkel falsch zuordnen.
+      - Für $h$ den Winkel bei $A$ statt $\beta$ verwenden.

@@ -1,0 +1,69 @@
+id: am-bhs-b-wohnanlage-kostenaufteilung-tilgungsplan-zinssatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gesamtfläche: $[[o.sz]]$ m² zusammenzählen.
+      - |-
+        Kosten pro m² $= \frac{[[num(val(o.C),2)]]}{\text{Gesamtfläche}}$.
+      - |-
+        Anteil der größten Wohnung = Kosten pro m² · ihre Fläche.
+    solution: |-
+      **1. Gesamtfläche:** $[[(o.sz == '48, 64, 75, 93' ? 280 : o.sz == '45, 58, 82, 115' ? 300 : o.sz == '52, 60, 78, 102' ? 292 : 300)]]$ m²
+
+      **2. Kosten pro m²:** $\frac{[[num(val(o.C),2)]]}{[[(o.sz == '48, 64, 75, 93' ? 280 : o.sz == '45, 58, 82, 115' ? 300 : o.sz == '52, 60, 78, 102' ? 292 : 300)]]} \approx [[num(val(o.C)/(o.sz == '48, 64, 75, 93' ? 280 : o.sz == '45, 58, 82, 115' ? 300 : o.sz == '52, 60, 78, 102' ? 292 : 300),4)]]$ €/m²
+
+      **3. Größte Wohnung ($[[(o.sz == '48, 64, 75, 93' ? 93 : o.sz == '45, 58, 82, 115' ? 115 : o.sz == '52, 60, 78, 102' ? 102 : 107)]]$ m²):** $[[num(val(o.C)/(o.sz == '48, 64, 75, 93' ? 280 : o.sz == '45, 58, 82, 115' ? 300 : o.sz == '52, 60, 78, 102' ? 292 : 300),4)]] \cdot [[(o.sz == '48, 64, 75, 93' ? 93 : o.sz == '45, 58, 82, 115' ? 115 : o.sz == '52, 60, 78, 102' ? 102 : 107)]] \approx [[num(val(o.C)/(o.sz == '48, 64, 75, 93' ? 280 : o.sz == '45, 58, 82, 115' ? 300 : o.sz == '52, 60, 78, 102' ? 292 : 300)*(o.sz == '48, 64, 75, 93' ? 93 : o.sz == '45, 58, 82, 115' ? 115 : o.sz == '52, 60, 78, 102' ? 102 : 107),2)]]$ €
+
+      **Mit GeoGebra:** `[[dot(val(o.C))]]/Summe({[[o.sz]]}) * Maximum({[[o.sz]]})`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Kosten gleichmäßig durch 4 teilen.
+      - Mit der Fläche einer anderen Wohnung rechnen.
+  c1:
+    hints:
+      - |-
+        (val(o.Z1)/val(o.K))m 1. Jahr wird die volle Kreditsumme verzinst.
+      - |-
+        $Z_1 = K \cdot i$.
+      - |-
+        $i = \frac{[[num(val(o.Z1),2)]]}{[[num(val(o.K),2)]]}$.
+    solution: |-
+      **1. Ansatz:** $Z_1 = K \cdot i$ ⇒ $i = \frac{Z_1}{K}$
+
+      **2. Einsetzen:** $i = \frac{[[num(val(o.Z1),2)]]}{[[num(val(o.K),2)]]} = [[num((val(o.Z1)/val(o.K)),4)]]$
+
+      **3. Prozent:** $i = [[num(100*(val(o.Z1)/val(o.K)),2)]]\,\%$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Zinsanteil durch die Annuität statt durch die Kreditsumme dividieren.
+      - Die Annuität als Zinsen deuten.
+  c2:
+    hints:
+      - |-
+        Zeilenweise: Zinsanteil $= i \cdot$ Restschuld des Vorjahres, Tilgungsanteil $=$ Annuität $-$ Zinsanteil.
+      - |-
+        Restschuld nach 2 Jahren: $K \cdot q^2 - A \cdot \frac{q^2 - 1}{i}$ mit $q = [[num((1+(val(o.Z1)/val(o.K))),4)]]$.
+      - |-
+        Letzte Zahlung = Restschuld nach dem 4. Jahr $\cdot\, q$.
+    solution: |-
+      **1. Jahr 1:** $Z_1 = [[num(val(o.Z1),2)]]$, $T_1 = [[num(val(o.A),2)]] - [[num(val(o.Z1),2)]] = [[num(val(o.A)-val(o.Z1),2)]]$, Restschuld $[[num(val(o.K)*(1+(val(o.Z1)/val(o.K)))-val(o.A),2)]]$
+
+      **2. Jahr 2:** $Z_2 \approx [[num((val(o.Z1)/val(o.K))*(val(o.K)*(1+(val(o.Z1)/val(o.K)))-val(o.A)),2)]]$, $T_2 \approx [[num(val(o.A)-(val(o.Z1)/val(o.K))*(val(o.K)*(1+(val(o.Z1)/val(o.K)))-val(o.A)),2)]]$, Restschuld $\approx [[num((val(o.K)*(1+(val(o.Z1)/val(o.K)))^2-val(o.A)*((1+(val(o.Z1)/val(o.K)))^2-1)/(val(o.Z1)/val(o.K))),2)]]$
+
+      **3. Jahr 3:** $Z_3 = [[num((val(o.Z1)/val(o.K)),4)]] \cdot [[num((val(o.K)*(1+(val(o.Z1)/val(o.K)))^2-val(o.A)*((1+(val(o.Z1)/val(o.K)))^2-1)/(val(o.Z1)/val(o.K))),2)]] \approx [[num((val(o.Z1)/val(o.K))*(val(o.K)*(1+(val(o.Z1)/val(o.K)))^2-val(o.A)*((1+(val(o.Z1)/val(o.K)))^2-1)/(val(o.Z1)/val(o.K))),2)]]$, $T_3 = [[num(val(o.A),2)]] - [[num((val(o.Z1)/val(o.K))*(val(o.K)*(1+(val(o.Z1)/val(o.K)))^2-val(o.A)*((1+(val(o.Z1)/val(o.K)))^2-1)/(val(o.Z1)/val(o.K))),2)]] \approx [[num(val(o.A)-(val(o.Z1)/val(o.K))*(val(o.K)*(1+(val(o.Z1)/val(o.K)))^2-val(o.A)*((1+(val(o.Z1)/val(o.K)))^2-1)/(val(o.Z1)/val(o.K))),2)]]$
+
+      **4. Restschuld nach Jahr 4:** $\approx [[num((val(o.K)*(1+(val(o.Z1)/val(o.K)))^4-val(o.A)*((1+(val(o.Z1)/val(o.K)))^4-1)/(val(o.Z1)/val(o.K))),2)]]$ ⇒ letzte Zahlung $\approx [[num((val(o.K)*(1+(val(o.Z1)/val(o.K)))^4-val(o.A)*((1+(val(o.Z1)/val(o.K)))^4-1)/(val(o.Z1)/val(o.K))),2)]] \cdot [[num((1+(val(o.Z1)/val(o.K))),4)]] \approx [[num((val(o.K)*(1+(val(o.Z1)/val(o.K)))^4-val(o.A)*((1+(val(o.Z1)/val(o.K)))^4-1)/(val(o.Z1)/val(o.K)))*(1+(val(o.Z1)/val(o.K))),2)]]$ €
+
+      **Mit GeoGebra:** (val(o.Z1)/val(o.K))n der Tabellenansicht Spalten Jahr, Zinsanteil, Tilgung, Annuität, Restschuld anlegen; z. B. `C3 = E2*[[dot((val(o.Z1)/val(o.K)))]]`, `D3 = [[dot(val(o.A))]] - C3`, `E3 = E2 - D3` und nach unten ziehen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - (val(o.Z1)/val(o.K))m 3. Jahr wieder die ursprüngliche Kreditsumme verzinsen.
+      - Die letzte Zahlung gleich der Annuität setzen (Restschuld ist kleiner).
+      - Kleine Abweichungen im Cent-Bereich entstehen, wenn zeilenweise auf Cent gerundet wird.
