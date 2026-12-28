@@ -1,0 +1,78 @@
+id: am-bhs-b-mixer-erloes-gewinn-betriebsoptimum
+subtasks:
+  a1:
+    hints:
+      - |-
+        $E([[o.x1]]) = [[o.p1]] \cdot [[o.x1]] = [[o.E1]]$ und $E([[o.x2]]) = [[o.E2]]$.
+      - |-
+        Durch $x$ dividiert: $\frac{E(x)}{x} = a x + b$ ist der Preis – lineares Gleichungssystem.
+      - |-
+        Sättigungsmenge: Preis $= 0$ ⇒ $x = -\frac{b}{a}$.
+    solution: |-
+      **1. Gleichungen:** $[[o.x1]] a + b = [[num(val(o.E1) / val(o.x1), 2)]]$, $[[o.x2]] a + b = [[num(val(o.E2) / val(o.x2), 2)]]$
+
+      **2. Lösen:** $a = [[o.a]]$, $b = [[o.b]]$
+
+      **3. Sättigungsmenge:** $x = -\frac{[[o.b]]}{[[o.a]]} = [[o.xs]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Sättigungsmenge mit der erlösmaximierenden Menge $\frac{[[o.xs]]}{2}$ verwechseln.
+      - Den Erlös $[[o.E1]]$ als Preis verwenden.
+  b1:
+    hints:
+      - |-
+        Gewinngrenzen: Nullstellen von $G$ (positive).
+      - |-
+        Maximum: $G'(x) = -[[num(3 * val(o.g3), 2)]] x^2 - [[num(2 * val(o.g2), 2)]] x + [[o.g1]] = 0$.
+      - |-
+        Mit Technologie lösen.
+    solution: |-
+      **1. Gewinngrenzen:** $G(x) = 0$ ⇒ $x_u \approx [[o.u]]$, $x_o \approx [[o.o]]$
+
+      **2. Maximum:** $G'(x) = 0$ ⇒ $x \approx [[num((-2 * val(o.g2) + sqrt(4 * val(o.g2) ^ 2 + 12 * val(o.g3) * val(o.g1))) / (6 * val(o.g3)), 2)]]$, $G_{max} \approx [[o.Gm]]$
+
+      **Mit GeoGebra:** `G(x) = -[[dot(val(o.g3))]] x^3 - [[dot(val(o.g2))]] x^2 + [[o.g1]] x - [[o.g0]]`, `Nullstelle(G)`, `Extremum(G, 0, 30)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die negative Nullstelle als Gewinngrenze angeben.
+      - Die Stelle statt des Gewinns angeben.
+  c1:
+    hints:
+      - |-
+        Progressiv ⇔ $K''(x) > 0$, degressiv ⇔ $K''(x) < 0$.
+      - |-
+        $K''(x) = [[num(6 * val(o.k3), 2)]] x - [[num(2 * val(o.k2), 2)]]$.
+      - |-
+        $x = [[o.xt]]$ einsetzen.
+    solution: |-
+      **1. Zweite Ableitung:** $K''(x) = [[num(6 * val(o.k3), 2)]] x - [[num(2 * val(o.k2), 2)]]$
+
+      **2. Einsetzen:** $K''([[o.xt]]) = [[num(6 * val(o.k3) * val(o.xt) - 2 * val(o.k2), 2)]]$ ⇒ [[6 * val(o.k3) * val(o.xt) - 2 * val(o.k2) > 0 ? 'positiv: progressiv' : 'negativ: degressiv']]
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $K'$ statt $K''$ betrachten.
+      - Progressiv und degressiv vertauschen.
+  c2:
+    hints:
+      - |-
+        Betriebsoptimum = Minimum der Stückkosten $\bar{K}(x) = \frac{K(x)}{x}$.
+      - |-
+        $\bar{K}(x) = [[o.k3]] x^2 - [[o.k2]] x + [[o.k1]] + \frac{[[o.k0]]}{x}$.
+      - |-
+        $\bar{K}'(x) = 0$.
+    solution: |-
+      **1. Stückkosten:** $\bar{K}(x) = [[o.k3]] x^2 - [[o.k2]] x + [[o.k1]] + \frac{[[o.k0]]}{x}$
+
+      **2. Ableitung:** $\bar{K}'(x) = [[num(2 * val(o.k3), 2)]] x - [[o.k2]] - \frac{[[o.k0]]}{x^2} = 0$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $K'(x) = 0$ setzen.
+      - Die variablen statt der gesamten Stückkosten verwenden (das wäre das Betriebsminimum).

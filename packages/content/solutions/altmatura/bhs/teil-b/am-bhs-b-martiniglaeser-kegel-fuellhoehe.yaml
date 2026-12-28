@@ -1,0 +1,64 @@
+id: am-bhs-b-martiniglaeser-kegel-fuellhoehe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Gerade durch den Ursprung und den Randpunkt $(H \mid \frac{D}{2})$ hat die Steigung $\frac{D}{2H}$.
+      - |-
+        Füllvolumen: $\pi \int_0^h \left(\frac{[[o.p]]}{[[o.q]]} x\right)^2 dx = \pi \cdot \frac{[[val(o.p) ^ 2]]}{[[val(o.q) ^ 2]]} \cdot \frac{h^3}{3}$.
+      - |-
+        Einheiten: [[o.dl]] dl $= [[o.Vmm]]$ mm³.
+    solution: |-
+      **1. Funktion:** $f(x) = \frac{D}{2H} x$
+
+      **2. Volumen:** $\pi \cdot \frac{[[val(o.p) ^ 2]]}{[[val(o.q) ^ 2]]} \cdot \frac{h^3}{3} = [[o.Vmm]]$
+
+      **3. Lösen:** $h = \sqrt[3]{\frac{3 \cdot [[o.Vmm]] \cdot [[val(o.q) ^ 2]]}{\pi \cdot [[val(o.p) ^ 2]]}} \approx [[num((3 * val(o.Vmm) * val(o.q) ^ 2 / (pi * val(o.p) ^ 2)) ^ (1 / 3), 1)]]$ mm
+
+      **Mit GeoGebra:** `NLöse(pi * Integral(([[o.p]]/[[o.q]] x)^2, 0, h) = [[num(val(o.Vmm), 0)]], h = 50)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - dl in mm³ falsch umrechnen ($1$ dl $= 100\,000$ mm³).
+      - $g(x)$ nicht quadrieren.
+  b1:
+    hints:
+      - |-
+        Der gefüllte Teil ist ein ähnlicher, kleinerer Kegel.
+      - |-
+        Bei ähnlichen Körpern wächst das Volumen mit der dritten Potenz der Längen.
+      - |-
+        $\left(\frac{x}{H}\right)^3 = [[o.frm]]$.
+    solution: |-
+      **1. Ähnlichkeit:** $\frac{V_x}{V_H} = \left(\frac{x}{H}\right)^3$
+
+      **2. Einsetzen:** $\left(\frac{x}{H}\right)^3 = [[o.frm]]$ ⇒ $\frac{x}{H} = \sqrt[3]{[[o.frm]]} \approx [[num(val(o.frm) ^ (1 / 3), 3)]]$
+
+      **3. Prozent:** $x \approx [[o.pc]] \%$ von $H$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass die Höhe proportional zum Volumen ist ($[[num(100 * val(o.frm), 0)]] \%$).
+      - Die Quadratwurzel statt der dritten Wurzel ziehen.
+  c1:
+    hints:
+      - |-
+        Zwei Punkte: $([[o.x0]] \mid [[o.p0]])$ und $([[val(o.x0) + val(o.dx)]] \mid [[num(val(o.p0) - val(o.dp), 2)]])$.
+      - |-
+        Steigung: $k = \frac{-[[o.dp]]}{[[o.dx]]}$.
+      - |-
+        Achsenabschnitt durch Einsetzen.
+    solution: |-
+      **1. Steigung:** $k = -\frac{[[o.dp]]}{[[o.dx]]} = -[[o.k]]$
+
+      **2. Achsenabschnitt:** $[[o.p0]] = -[[o.k]] \cdot [[o.x0]] + d$ ⇒ $d = [[o.d]]$
+
+      **3. Funktion:** $p_N(x) = -[[o.k]] x + [[o.d]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Positive Steigung (Nachfrage sinkt mit dem Preis!).
+      - $x$ und $p$ vertauschen.

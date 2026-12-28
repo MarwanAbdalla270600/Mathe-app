@@ -1,0 +1,58 @@
+id: am-bhs-b-mehl-verflechtungsmatrix-backsets
+subtasks:
+  a1:
+    hints:
+      - |-
+        Masse einer Mischung M1: $[[num(val(o.w1))]] + [[num(val(o.r1))]]$ kg; M2: $[[num(val(o.w2))]] + [[num(val(o.r2))]] + [[num(val(o.d2))]]$ kg.
+      - |-
+        Ein Backset S2 enthält [[o.a12]] Stück M1 und [[o.a22]] Stück M2.
+      - |-
+        Gewichtet addieren.
+    solution: |-
+      **1. Mischungen:** M1: $[[num((val(o.w1) + val(o.r1)), 2)]]$ kg, M2: $[[num((val(o.w2) + val(o.r2) + val(o.d2)), 2)]]$ kg
+
+      **2. Backset S2:** $[[o.a12]] \cdot [[num((val(o.w1) + val(o.r1)), 2)]] + [[o.a22]] \cdot [[num((val(o.w2) + val(o.r2) + val(o.d2)), 2)]] = [[num(val(o.a12) * (val(o.w1) + val(o.r1)) + val(o.a22) * (val(o.w2) + val(o.r2) + val(o.d2)), 2)]]$ kg
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - S1 und S2 verwechseln.
+      - Nur das Weizenmehl zählen.
+  a2:
+    hints:
+      - |-
+        $p_{12}$: Zeile 1 von $A_1$ (Weizen) mal Spalte 2 von $A_2$ (Backset S2).
+      - |-
+        $p_{12} = [[num(val(o.w1))]] \cdot [[o.a12]] + [[num(val(o.w2))]] \cdot [[o.a22]]$.
+      - |-
+        Einheit: kg Weizenmehl pro Backset S2.
+    solution: |-
+      **1. Index:** Zeile 1 ↔ Weizen, Spalte 2 ↔ S2
+
+      **2. Wert:** $p_{12} = [[num(val(o.w1))]] \cdot [[o.a12]] + [[num(val(o.w2))]] \cdot [[o.a22]] = [[num(val(o.w1) * val(o.a12) + val(o.w2) * val(o.a22), 2)]]$ kg
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Zeile und Spalte vertauschen (Roggen in S1).
+      - $p_{12}$ als Anzahl der Mischungen deuten.
+  b1:
+    hints:
+      - |-
+        Bedarf $= A_1 \cdot A_2 \cdot \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$.
+      - |-
+        Zuerst die Anzahl der Mischungen: $A_2 \cdot \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$.
+      - |-
+        Dann mit den Mehlmengen je Mischung multiplizieren.
+    solution: |-
+      **1. Mischungen:** M1: $[[o.a11]] \cdot [[o.n1]] + [[o.a12]] \cdot [[o.n2]] = [[val(o.a11) * val(o.n1) + val(o.a12) * val(o.n2)]]$, M2: $[[o.a21]] \cdot [[o.n1]] + [[o.a22]] \cdot [[o.n2]] = [[val(o.a21) * val(o.n1) + val(o.a22) * val(o.n2)]]$
+
+      **2. Mehl:** Weizen $\approx [[num((val(o.n1) * (val(o.a11) * val(o.w1) + val(o.a21) * val(o.w2)) + val(o.n2) * (val(o.a12) * val(o.w1) + val(o.a22) * val(o.w2))), 1)]]$ kg, Roggen $\approx [[num((val(o.n1) * (val(o.a11) * val(o.r1) + val(o.a21) * val(o.r2)) + val(o.n2) * (val(o.a12) * val(o.r1) + val(o.a22) * val(o.r2))), 1)]]$ kg, Dinkel $\approx [[num(((val(o.n1) * val(o.a21) + val(o.n2) * val(o.a22)) * val(o.d2)), 1)]]$ kg
+
+      **Mit GeoGebra:** `A1 = {{…}, {…}, {…}}`, `A2 = {{[[o.a11]], [[o.a12]]}, {[[o.a21]], [[o.a22]]}}`, dann `A1 * A2 * {{[[o.n1]]}, {[[o.n2]]}}`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Matrizen in falscher Reihenfolge multiplizieren.
+      - Mit $\begin{pmatrix} [[o.n2]] \\ [[o.n1]] \end{pmatrix}$ rechnen.

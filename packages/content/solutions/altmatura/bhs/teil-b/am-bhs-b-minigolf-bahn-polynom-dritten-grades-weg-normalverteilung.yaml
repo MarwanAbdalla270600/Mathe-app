@@ -1,0 +1,70 @@
+id: am-bhs-b-minigolf-bahn-polynom-dritten-grades-weg-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f(0) = 0$ ⇒ $d = 0$; $f'(0) = 0$ ⇒ $c = 0$.
+      - |-
+        Verbleibend: $f([[o.L]]) = [[o.H]]$ und $f'([[o.L]]) = 0$.
+      - |-
+        $[[num(val(o.L) ^ 3, 3)]] a + [[num(val(o.L) ^ 2, 3)]] b = [[o.H]]$ und $[[num(3 * val(o.L) ^ 2, 3)]] a + [[num(2 * val(o.L), 3)]] b = 0$.
+    solution: |-
+      **1. Bedingungen in A:** $d = 0$, $c = 0$
+
+      **2. Bedingungen in B:** $[[num(val(o.L) ^ 3, 3)]] a + [[num(val(o.L) ^ 2, 3)]] b = [[o.H]]$, $[[num(3 * val(o.L) ^ 2, 3)]] a + [[num(2 * val(o.L), 3)]] b = 0$
+
+      **3. Lösen:** $a = -\frac{2 \cdot [[o.H]]}{[[o.L]]^3} \approx [[num(-2 * val(o.H) / val(o.L) ^ 3, 4)]]$, $b = \frac{3 \cdot [[o.H]]}{[[o.L]]^2} \approx [[num(3 * val(o.H) / val(o.L) ^ 2, 4)]]$
+
+      **Mit GeoGebra:** im CAS `Löse({a*[[dot(val(o.L))]]^3 + b*[[dot(val(o.L))]]^2 = [[dot(val(o.H))]], 3a*[[dot(val(o.L))]]^2 + 2b*[[dot(val(o.L))]] = 0}, {a, b})`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - „Knickfrei“ als $f''= 0$ deuten.
+      - Vorzeichen von $a$ und $b$ vertauschen.
+  b1:
+    hints:
+      - |-
+        $v'(t)$ ist die momentane Änderungsrate der Geschwindigkeit, also die Beschleunigung.
+      - |-
+        Weg in der ersten Sekunde: $[[o.v0]] \cdot 1$ m.
+      - |-
+        Weg von $1$ bis $4{,}5$ s: $\int_1^{4{,}5} v(t)\,dt$.
+    solution: |-
+      **1. Deutung:** $v'(t_0)$ = Beschleunigung des Balles zum Zeitpunkt $t_0$
+
+      **2. Erste Sekunde:** $[[o.v0]]$ m
+
+      **3. Integral:** $\int_1^{4{,}5} \frac{[[o.s]]}{245} (16 t^3 - 132 t^2 + 216 t + 243)\,dt \approx [[num(val(o.s) / 245 * ((4 * 4.5 ^ 4 - 44 * 4.5 ^ 3 + 108 * 4.5 ^ 2 + 243 * 4.5) - (4 - 44 + 108 + 243)), 3)]]$ m
+
+      **4. Gesamt:** $\approx [[num(val(o.v0) + val(o.s) / 245 * ((4 * 4.5 ^ 4 - 44 * 4.5 ^ 3 + 108 * 4.5 ^ 2 + 243 * 4.5) - (4 - 44 + 108 + 243)), 3)]]$ m
+
+      **Mit GeoGebra:** `[[dot(val(o.v0))]] + Integral([[dot(val(o.s))]]/245 (16t^3 - 132t^2 + 216t + 243), 1, 4.5)`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die erste Sekunde vergessen.
+      - $v'$ als Weg deuten.
+  c1:
+    hints:
+      - |-
+        $P(X > [[o.gr]]) = 1 - P(X \le [[o.gr]])$.
+      - |-
+        Standardisieren: $z = \frac{[[o.gr]] - [[o.mu]]}{[[o.sg]]} = [[num((val(o.gr) - val(o.mu)) / val(o.sg), 2)]]$.
+      - |-
+        Kleineres $\sigma$: Kurve wird schmäler und höher (Fläche bleibt 1).
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.gr]] - [[o.mu]]}{[[o.sg]]} = [[num((val(o.gr) - val(o.mu)) / val(o.sg), 2)]]$
+
+      **2. Wahrscheinlichkeit:** $1 - \Phi([[num((val(o.gr) - val(o.mu)) / val(o.sg), 2)]])$
+
+      **3. Dichte bei kleinerem $\sigma$:** schmäler und höher
+
+      **Mit GeoGebra:** `1 - Normal([[dot(val(o.mu))]], [[dot(val(o.sg))]], [[dot(val(o.gr))]], true)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $P(X \le [[o.gr]])$ statt $P(X > [[o.gr]])$ angeben.
+      - Annehmen, die Kurve werde bei kleinerem $\sigma$ flacher.

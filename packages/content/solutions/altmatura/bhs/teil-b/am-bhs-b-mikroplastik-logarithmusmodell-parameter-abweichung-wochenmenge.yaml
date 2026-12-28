@@ -1,0 +1,58 @@
+id: am-bhs-b-mikroplastik-logarithmusmodell-parameter-abweichung-wochenmenge
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f(0) = a + b \cdot \ln 1 = a$, also $a = [[o.M0]]$.
+      - |-
+        [[o.y1]] entspricht $t = [[o.n]]$: $f([[o.n]]) = [[o.fac]] \cdot [[o.M0]]$.
+      - |-
+        $b = \frac{[[val(o.fac) * val(o.M0)]] - [[o.M0]]}{\ln([[val(o.n) + 1]])}$.
+    solution: |-
+      **1. Startwert:** $a = f(0) = [[o.M0]]$
+
+      **2. Zweiter Punkt:** $[[o.M0]] + b \ln([[val(o.n) + 1]]) = [[val(o.fac) * val(o.M0)]]$
+
+      **3. Lösen:** $b = \frac{[[(val(o.fac) - 1) * val(o.M0)]]}{\ln([[val(o.n) + 1]])} \approx [[num(((val(o.fac) - 1) * val(o.M0) / ln(val(o.n) + 1)), 2)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\ln([[o.n]])$ statt $\ln([[val(o.n) + 1]])$.
+      - $t = [[o.y1]]$ statt $t = [[o.n]]$ einsetzen.
+  a2:
+    hints:
+      - |-
+        Modellwert für [[o.y2]] ($t = [[o.m]]$): $f([[o.m]]) = [[o.M0]] + b \ln([[val(o.m) + 1]])$.
+      - |-
+        Schätzwert: $2 \cdot [[o.M0]] = [[2 * val(o.M0)]]$.
+      - |-
+        Relative Abweichung $= \frac{f([[o.m]]) - [[2 * val(o.M0)]]}{[[2 * val(o.M0)]]}$.
+    solution: |-
+      **1. Modellwert:** $f([[o.m]]) \approx [[num(val(o.M0) + ((val(o.fac) - 1) * val(o.M0) / ln(val(o.n) + 1)) * ln(val(o.m) + 1), 2)]]$
+
+      **2. Abweichung:** $\frac{[[num(val(o.M0) + ((val(o.fac) - 1) * val(o.M0) / ln(val(o.n) + 1)) * ln(val(o.m) + 1), 2)]] - [[2 * val(o.M0)]]}{[[2 * val(o.M0)]]} \approx [[num(100 * (val(o.M0) + ((val(o.fac) - 1) * val(o.M0) / ln(val(o.n) + 1)) * ln(val(o.m) + 1) - 2 * val(o.M0)) / (2 * val(o.M0)), 1)]] \%$ – der Modellwert liegt um rund $[[num(abs(100 * (val(o.M0) + ((val(o.fac) - 1) * val(o.M0) / ln(val(o.n) + 1)) * ln(val(o.m) + 1) - 2 * val(o.M0)) / (2 * val(o.M0))), 1)]] \%$ [[(val(o.M0) + ((val(o.fac) - 1) * val(o.M0) / ln(val(o.n) + 1)) * ln(val(o.m) + 1) - 2 * val(o.M0)) / (2 * val(o.M0)) < 0 ? 'unter' : 'über']] dem Schätzwert.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Auf den Modellwert statt auf den Schätzwert beziehen.
+      - Die absolute statt der relativen Abweichung angeben.
+  b1:
+    hints:
+      - |-
+        Pro Jahr: $[[num(val(o.w))]] \cdot 52$ g.
+      - |-
+        1 kg $= 1000$ g.
+      - |-
+        Anzahl der Jahre $= \frac{1000}{[[num(val(o.w))]] \cdot 52}$.
+    solution: |-
+      **1. Jahresmenge:** $[[num(val(o.w))]] \cdot 52 = [[val(o.w) * 52]]$ g
+
+      **2. Jahre:** $\frac{1000}{[[val(o.w) * 52]]} \approx [[num(1000 / (val(o.w) * 52), 2)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - 1 kg mit 100 g gleichsetzen.
+      - Wochen und Jahre nicht umrechnen.

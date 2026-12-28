@@ -1,0 +1,94 @@
+id: am-bhs-b-moebel-erloesfunktion-grenzkosten-fixkosten-betriebsoptimum-break-even
+subtasks:
+  a1:
+    hints:
+      - |-
+        $E(x) = p(x) \cdot x$ – ohne Verkauf kein Erlös: $E(0) = 0$.
+      - |-
+        Bei linearer Preisfunktion ist $E$ eine nach unten offene Parabel durch den Ursprung.
+      - |-
+        Prüfen Sie: konstantes Glied 0? Nach unten geöffnet?
+    solution: |-
+      **1. Bedingung:** $E(0) = 0$ ⇒ kein konstantes Glied.
+
+      **2. Form:** $E(x) = -k x^2 + d x$ mit $k, d > 0$ (aus $p(x) = -kx + d$).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Eine Funktion mit konstantem Glied wählen.
+      - Eine nach oben offene Parabel (Erlös wächst unbegrenzt) wählen.
+  b3:
+    hints:
+      - |-
+        $K(x) = K_v(x) + F$.
+      - |-
+        Grenzkosten $= K'(x)$.
+      - |-
+        Die Ableitung einer Konstanten ist 0.
+    solution: |-
+      **1. Aufbau:** Fixkosten $F$ sind ein konstanter Summand.
+
+      **2. Ableitung:** $K'(x) = K_v'(x) + 0$ – unabhängig von $F$.
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Annehmen, Grenzkosten sinken mit den Fixkosten um [[o.f]] %.
+      - Grenzkosten mit Stückkosten verwechseln.
+  c1:
+    hints:
+      - |-
+        Setzen Sie $x = [[o.x0]]$ in $K_2$ ein.
+      - |-
+        $0{,}001 \cdot [[val(o.x0) ^ 3]] - [[o.q]] \cdot [[val(o.x0) ^ 2]] + [[o.x0]] a + [[o.F]] = [[o.K0]]$.
+      - |-
+        Nach $a$ auflösen.
+    solution: |-
+      **1. Einsetzen:** $[[num(0.001 * val(o.x0) ^ 3, 2)]] - [[num(val(o.q) * val(o.x0) ^ 2, 2)]] + [[o.x0]] a + [[o.F]] = [[o.K0]]$
+
+      **2. Lösen:** $a = \frac{[[o.K0]] - [[o.F]] - [[num(0.001 * val(o.x0) ^ 3, 2)]] + [[num(val(o.q) * val(o.x0) ^ 2, 2)]]}{[[o.x0]]} = [[num(((val(o.K0) - val(o.F) - 0.001 * val(o.x0) ^ 3 + val(o.q) * val(o.x0) ^ 2) / val(o.x0)), 2)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen bei $-[[o.q]] x^2$ übersehen.
+      - Die Fixkosten nicht abziehen.
+  c2:
+    hints:
+      - |-
+        Stückkosten: $\bar{K}(x) = 0{,}001 x^2 - [[o.q]] x + a + \frac{[[o.F]]}{x}$.
+      - |-
+        $\bar{K}'(x) = 0{,}002 x - [[o.q]] - \frac{[[o.F]]}{x^2} = 0$.
+      - |-
+        Diese Gleichung mit Technologie lösen.
+    solution: |-
+      **1. Stückkosten:** $\bar{K}(x) = 0{,}001 x^2 - [[o.q]] x + [[num(((val(o.K0) - val(o.F) - 0.001 * val(o.x0) ^ 3 + val(o.q) * val(o.x0) ^ 2) / val(o.x0)), 2)]] + \frac{[[o.F]]}{x}$
+
+      **2. Minimum:** $\bar{K}'(x) = 0{,}002 x - [[o.q]] - \frac{[[o.F]]}{x^2} = 0$ numerisch lösen
+
+      **Mit GeoGebra:** `NLöse(0.002 x - [[dot(val(o.q))]] - [[o.F]]/x^2 = 0, x = 500)` oder `Extremum(K(x)/x, 1, 2000)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das Minimum von $K$ statt von $\bar{K}$ suchen.
+      - Die Fixkosten vergessen.
+  c3:
+    hints:
+      - |-
+        Break-even: Erlös = Kosten.
+      - |-
+        $p \cdot [[o.xb]] = K_2([[o.xb]])$.
+      - |-
+        $p = \frac{K_2([[o.xb]])}{[[o.xb]]}$ (= Stückkosten bei [[o.xb]] Stück).
+    solution: |-
+      **1. Kosten:** $K_2([[o.xb]]) \approx [[num(0.001 * val(o.xb) ^ 3 - val(o.q) * val(o.xb) ^ 2 + ((val(o.K0) - val(o.F) - 0.001 * val(o.x0) ^ 3 + val(o.q) * val(o.x0) ^ 2) / val(o.x0)) * val(o.xb) + val(o.F), 2)]]$ GE
+
+      **2. Preis:** $p = \frac{K_2([[o.xb]])}{[[o.xb]]} \approx [[num((0.001 * val(o.xb) ^ 3 - val(o.q) * val(o.xb) ^ 2 + ((val(o.K0) - val(o.F) - 0.001 * val(o.x0) ^ 3 + val(o.q) * val(o.x0) ^ 2) / val(o.x0)) * val(o.xb) + val(o.F)) / val(o.xb), 2)]]$ GE
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Die Kosten statt des Preises angeben.
+      - Grenzkosten statt Stückkosten verwenden.
