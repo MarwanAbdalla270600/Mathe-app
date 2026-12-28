@@ -1,0 +1,26 @@
+id: am-bhs-b-wassergefaesse-potenzfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f(x) = a(x - b)^4 + c$ ist symmetrisch zur Geraden $x = b$.
+      - |-
+        Symmetrie zur $y$-Achse ⇒ $b = 0$; der Punkt $(0 \mid 0)$ liefert $f(0) = c = 0$.
+      - |-
+        Mit $f(x) = a x^4$ und dem Punkt $([[o.x1]] \mid [[o.y1]])$: $a = \frac{[[o.y1]]}{[[o.x1]]^4}$.
+    solution: |-
+      **1. Symmetrie:** Der Graph von $a(x - b)^4 + c$ ist symmetrisch zu $x = b$; symmetrisch zur $y$-Achse ⇒ $b = 0$.
+
+      **2. Ursprung:** $f(0) = a \cdot 0^4 + c = c = 0$ ⇒ $f(x) = a \cdot x^4$
+
+      **3. Punktprobe:** $[[o.y1]] = a \cdot [[o.x1]]^4 = a \cdot [[dot(o.x1^4)]]$
+
+      **4. Auflösen:** $a = \frac{[[o.y1]]}{[[dot(o.x1^4)]]} \approx [[num(o.y1/o.x1^4,6)]]$
+
+      **Mit GeoGebra:** `Löse([[o.y1]] = a*[[o.x1]]^4, a)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit $x^2$ statt $x^4$ rechnen ($a = \frac{[[o.y1]]}{[[o.x1]]^2} \approx [[num(o.y1/o.x1^2,3)]]$).
+      - $x$ und $y$ vertauschen ($\frac{[[o.x1]]}{[[o.y1]]}$).

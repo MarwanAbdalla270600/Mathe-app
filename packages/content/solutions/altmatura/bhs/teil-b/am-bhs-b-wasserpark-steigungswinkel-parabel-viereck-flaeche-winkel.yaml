@@ -1,0 +1,68 @@
+id: am-bhs-b-wasserpark-steigungswinkel-parabel-viereck-flaeche-winkel
+subtasks:
+  a3:
+    hints:
+      - |-
+        Scheitelform mit Hochpunkt $(0 \mid [[o.H]])$: $f(x) = a x^2 + [[o.H]]$; Nullstelle $[[o.w]]$ einsetzen.
+      - |-
+        $a = -\frac{[[o.H]]}{[[o.w]]^2}$, also $f'(x) = 2a \cdot x$.
+      - |-
+        Steigungswinkel: $\tan(\varphi) = f'([[o.x0]])$.
+    solution: |-
+      **1. Funktion:** $0 = a \cdot [[o.w]]^2 + [[o.H]]$ ⇒ $a = -\frac{[[o.H]]}{[[num(val(o.w)^2,2)]]} \approx [[num(-val(o.H)/val(o.w)^2,4)]]$
+
+      **2. Ableitung:** $f'(x) = 2a \cdot x \approx [[num(-2*val(o.H)/val(o.w)^2,4)]] \cdot x$
+
+      **3. Steigung:** $f'([[o.x0]]) \approx [[num(-2*val(o.H)*val(o.x0)/val(o.w)^2,4)]]$
+
+      **4. Winkel:** $\varphi = \arctan([[num(-2*val(o.H)*val(o.x0)/val(o.w)^2,4)]]) \approx [[num(atand(-2*val(o.H)*val(o.x0)/val(o.w)^2),1)]]°$
+
+      **Mit GeoGebra:** `f(x) = -[[dot(val(o.H))]]/[[dot(val(o.w))]]^2 x^2 + [[dot(val(o.H))]]`, dann `atand(f'([[dot(val(o.x0))]]))`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den Taschenrechner im Bogenmaß lassen.
+      - Die Steigung $f'(x_0)$ direkt als Winkel angeben.
+  b1:
+    hints:
+      - |-
+        Die Diagonale $AC$ zerlegt das Viereck in die Dreiecke $ABC$ und $ACD$.
+      - |-
+        Dreiecksfläche aus zwei Seiten und eingeschlossenem Winkel: $\frac{1}{2} \cdot s_1 \cdot s_2 \cdot \sin(\gamma)$.
+      - |-
+        Bei $B$ schließen $a$ und $b$ den Winkel $\beta$ ein, bei $D$ schließen $c$ und $d$ den Winkel $\delta$ ein.
+    solution: |-
+      **1. Zerlegung:** $F = F_{ABC} + F_{ACD}$
+
+      **2. Dreieck $ABC$:** Seiten $a$, $b$ mit Zwischenwinkel $\beta$ ⇒ $F_{ABC} = \frac{a \cdot b \cdot \sin(\beta)}{2}$
+
+      **3. Dreieck $ACD$:** Seiten $c$, $d$ mit Zwischenwinkel $\delta$ ⇒ $F_{ACD} = \frac{c \cdot d \cdot \sin(\delta)}{2}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ vergessen.
+      - Seiten kombinieren, die den Winkel gar nicht einschließen (z. B. $a$ und $d$ bei $\beta$).
+  b2:
+    hints:
+      - |-
+        Im Dreieck $ABC$ liefert der Cosinussatz die Diagonale: $e^2 = a^2 + b^2 - 2ab\cos(\beta)$.
+      - |-
+        Im Dreieck $ACD$ liegt $e$ dem Winkel $\delta$ gegenüber.
+      - |-
+        $\cos(\delta) = \frac{c^2 + d^2 - e^2}{2cd}$.
+    solution: |-
+      **1. Diagonale:** $e^2 = [[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[o.be]]°) \approx [[num(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be),3)]]$ ⇒ $e \approx [[num(sqrt(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be)),3)]]$ m
+
+      **2. Cosinussatz in $ACD$:** $\cos(\delta) = \frac{[[o.c]]^2 + [[o.d]]^2 - e^2}{2 \cdot [[o.c]] \cdot [[o.d]]} \approx [[num((val(o.c)^2+val(o.d)^2-(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be)))/(2*val(o.c)*val(o.d)),4)]]$
+
+      **3. Winkel:** $\delta \approx [[num(acosd((val(o.c)^2+val(o.d)^2-(val(o.a)^2+val(o.b)^2-2*val(o.a)*val(o.b)*cosd(o.be)))/(2*val(o.c)*val(o.d))),1)]]°$
+
+      **Mit GeoGebra:** `e = sqrt([[dot(val(o.a))]]^2 + [[dot(val(o.b))]]^2 - 2*[[dot(val(o.a))]]*[[dot(val(o.b))]]*cos([[o.be]]°))`, dann `acos(([[dot(val(o.c))]]^2 + [[dot(val(o.d))]]^2 - e^2)/(2*[[dot(val(o.c))]]*[[dot(val(o.d))]]))/°`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Im Cosinussatz das Vorzeichen vor $2ab\cos(\beta)$ falsch setzen (bei stumpfem $\beta$ ist $\cos(\beta) < 0$).
+      - $\delta$ als Winkel gegenüber einer falschen Seite berechnen.

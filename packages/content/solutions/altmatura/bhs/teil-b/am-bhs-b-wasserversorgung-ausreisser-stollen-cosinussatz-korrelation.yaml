@@ -1,0 +1,68 @@
+id: am-bhs-b-wasserversorgung-ausreisser-stollen-cosinussatz-korrelation
+subtasks:
+  a2:
+    hints:
+      - |-
+        Berechnen Sie das arithmetische Mittel $\bar{x}$ und die Stichproben-Standardabweichung $s_{n-1}$ der 7 Werte.
+      - |-
+        Grenzen: $\bar{x} - 1{,}5 \cdot s$ und $\bar{x} + 1{,}5 \cdot s$.
+      - |-
+        Ein Wert ist Ausreißer, wenn er außerhalb dieser Grenzen liegt.
+    solution: |-
+      **1. Mittelwert:** $\bar{x} = \frac{\text{Summe}}{7} \approx [[num((o.L == '16, 72, 70, 28, 25, 29, 33' ? 39 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 37.2857 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 38.5714 : 40.2857),2)]]$ km
+
+      **2. Standardabweichung:** $s_{n-1} \approx [[num((o.L == '16, 72, 70, 28, 25, 29, 33' ? 22.4796 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 28.4446 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 28.2136 : 28.0272),2)]]$ km
+
+      **3. Grenzen:** $[[num((o.L == '16, 72, 70, 28, 25, 29, 33' ? 39 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 37.2857 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 38.5714 : 40.2857),2)]] \pm 1{,}5 \cdot [[num((o.L == '16, 72, 70, 28, 25, 29, 33' ? 22.4796 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 28.4446 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 28.2136 : 28.0272),2)]]$ ⇒ von $[[num((o.L == '16, 72, 70, 28, 25, 29, 33' ? 39 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 37.2857 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 38.5714 : 40.2857)-1.5*(o.L == '16, 72, 70, 28, 25, 29, 33' ? 22.4796 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 28.4446 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 28.2136 : 28.0272),2)]]$ km bis $[[num((o.L == '16, 72, 70, 28, 25, 29, 33' ? 39 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 37.2857 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 38.5714 : 40.2857)+1.5*(o.L == '16, 72, 70, 28, 25, 29, 33' ? 22.4796 : o.L == '16, 61, 91, 17, 25, 18, 33' ? 28.4446 : o.L == '16, 64, 91, 20, 25, 21, 33' ? 28.2136 : 28.0272),2)]]$ km
+
+      **4. Prüfung:** [[o.L == '16, 72, 70, 28, 25, 29, 33' ? 'Alle Werte liegen innerhalb der Grenzen.' : 'Nur der Wert 91 km liegt außerhalb (darüber).']]
+
+      **Mit GeoGebra:** `l = {[[o.L]]}`, dann `Mittelwert(l)` und `stdev(l)` (Stichproben-Standardabweichung).
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Varianz statt der Standardabweichung verwenden.
+      - Den Median statt des Mittelwerts als Mitte nehmen.
+  b1:
+    hints:
+      - |-
+        Die Stollen $a$, $b$ und der neue Stollen $x$ bilden ein Dreieck; im Dreieck liegt $x$ der Winkel $180° - [[o.al]]°$ gegenüber.
+      - |-
+        Cosinussatz: $x^2 = a^2 + b^2 - 2ab\cos(180° - \alpha)$.
+      - |-
+        Winkel $\varphi$ zwischen $x$ und $a$ mit dem Sinussatz: $\sin(\varphi) = \frac{b \cdot \sin(180° - \alpha)}{x}$.
+    solution: |-
+      **1. Dreieckswinkel:** $\gamma = 180° - [[o.al]]° = [[num(180-val(o.al),1)]]°$
+
+      **2. Cosinussatz:** $x^2 = [[o.a]]^2 + [[o.b]]^2 - 2 \cdot [[o.a]] \cdot [[o.b]] \cdot \cos([[num(180-val(o.al),1)]]°) \approx [[num(val(o.a)^2+val(o.b)^2+2*val(o.a)*val(o.b)*cosd(val(o.al)),3)]]$ ⇒ $x \approx [[num(sqrt(val(o.a)^2+val(o.b)^2+2*val(o.a)*val(o.b)*cosd(val(o.al))),2)]]$ km
+
+      **3. Sinussatz:** $\sin(\varphi) = \frac{[[o.b]] \cdot \sin([[num(180-val(o.al),1)]]°)}{[[num(sqrt(val(o.a)^2+val(o.b)^2+2*val(o.a)*val(o.b)*cosd(val(o.al))),2)]]} \approx [[num(val(o.b)*sind(val(o.al))/sqrt(val(o.a)^2+val(o.b)^2+2*val(o.a)*val(o.b)*cosd(val(o.al))),4)]]$ ⇒ $\varphi \approx [[num(asind(val(o.b)*sind(val(o.al))/sqrt(val(o.a)^2+val(o.b)^2+2*val(o.a)*val(o.b)*cosd(val(o.al)))),2)]]°$
+
+      **Mit GeoGebra:** `x = sqrt([[dot(val(o.a))]]^2 + [[dot(val(o.b))]]^2 - 2*[[dot(val(o.a))]]*[[dot(val(o.b))]]*cos((180 - [[dot(val(o.al))]])°))`, dann `asin([[dot(val(o.b))]]*sin((180 - [[dot(val(o.al))]])°)/x)/°`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Richtungsänderungswinkel $[[o.al]]°$ direkt als Dreieckswinkel verwenden – dann wird $x$ viel zu kurz.
+      - Im Sinussatz die gegenüberliegende Seite verwechseln.
+  c1:
+    hints:
+      - |-
+        Gleichsinniger Zusammenhang („je mehr, desto mehr“) ⇒ $r > 0$; gegensinnig („je mehr, desto weniger“) ⇒ $r < 0$.
+      - |-
+        Die Stärke der Korrelation wird am Betrag $|r|$ gemessen.
+      - |-
+        Die Korrelation für $W$ ist [[o.cmp]] ⇒ $|r_W|$ ist [[o.cmp == 'stärker' ? 'größer' : 'kleiner']] als $|r_K|$.
+    solution: |-
+      **1. Vorzeichen bei $W$:** [[o.W]] ⇒ [[o.W == 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.' ? 'gegensinnig, $r_W < 0$' : 'gleichsinnig, $r_W > 0$']]
+
+      **2. Vorzeichen bei $K$:** [[o.K]] ⇒ [[o.K == 'Verbessert sich die Wasserversorgung, so sinkt die Ausbreitung von Krankheiten.' ? 'gegensinnig, $r_K < 0$' : 'gleichsinnig, $r_K > 0$']]
+
+      **3. Stärke:** „[[o.cmp]]“ ⇒ $|r_W| [[o.cmp == 'stärker' ? '>' : '<']] |r_K|$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Ein negatives $r$ als „schwächer“ deuten – das Vorzeichen gibt nur die Richtung an.
+      - $r = 0$ wählen, obwohl ein (wenn auch schwacher) Zusammenhang beschrieben ist.

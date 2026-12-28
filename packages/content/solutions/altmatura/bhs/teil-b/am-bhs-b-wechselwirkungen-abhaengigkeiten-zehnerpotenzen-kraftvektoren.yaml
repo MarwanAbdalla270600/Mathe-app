@@ -1,0 +1,69 @@
+id: am-bhs-b-wechselwirkungen-abhaengigkeiten-zehnerpotenzen-kraftvektoren
+subtasks:
+  a1:
+    hints:
+      - |-
+        Halten Sie alle anderen Größen fest und schauen Sie, wie die betrachtete Variable in der Formel vorkommt.
+      - |-
+        Linear im Zähler ⇒ direkt proportional (Gerade durch den Ursprung); im Quadrat im Zähler ⇒ Parabelhälfte.
+      - |-
+        Im Nenner ($\frac{1}{x}$ oder $\frac{1}{x^2}$) ⇒ indirekt proportional (zum Quadrat): fallende Kurve, die sich beiden Achsen nähert.
+    solution: |-
+      **1. Formel lesen:** [[o.law]]
+
+      **2. Typen zuordnen:**
+      - Variable linear im Zähler: $y = k \cdot x$ ⇒ steigende Gerade durch den Ursprung
+      - Variable quadratisch im Zähler: $y = k \cdot x^2$ ⇒ steigende Parabelhälfte durch den Ursprung ($x \geq 0$)
+      - Variable im Nenner: $y = \frac{k}{x}$ bzw. $y = \frac{k}{x^2}$ ⇒ fallende Kurve, die sich beiden Achsen nähert
+
+      **3. Genau prüfen:** Steht die Variable als $r^2$ im Nenner, heißt es „indirekt proportional zum Quadrat“, bei $V$ nur „indirekt proportional“.
+
+      **Mit GeoGebra:** Andere Größen z. B. auf 1 setzen und `f(x) = 1/x^2`, `g(x) = x` bzw. `h(x) = x^2` für $x > 0$ zeichnen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die beiden Abhängigkeiten vertauschen.
+      - „indirekt proportional“ und „indirekt proportional zum Quadrat“ verwechseln.
+  b1:
+    hints:
+      - |-
+        Zahlwort als Zehnerpotenz: [[o.wort]] $= 10^{[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}$.
+      - |-
+        Schwache Wechselwirkung $= \frac{1}{10^{[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}} = 10^{-[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}$.
+      - |-
+        Faktor $= \frac{10^{-[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}}{10^{[[o.g]]}}$: Hochzahlen subtrahieren.
+    solution: |-
+      **1. Zahlwort:** [[o.wort]] $= 10^{[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}$
+
+      **2. Schwache Wechselwirkung:** $\frac{1}{10^{[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}} = 10^{-[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}$
+
+      **3. Vergleich mit der Gravitation:** $\frac{10^{-[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}}{10^{[[o.g]]}} = 10^{-[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]] - ([[o.g]])} = 10^{[[-(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13) - o.g]]}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen der Hochzahl bei der schwachen Wechselwirkung vergessen ($10^{[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}$ statt $10^{-[[(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13)]]}$).
+      - Hochzahlen dividieren statt subtrahieren oder den Faktor als $[[-(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13) - o.g]]$ statt $10^{[[-(o.wort == '10 Millionen' ? 7 : o.wort == '100 Millionen' ? 8 : o.wort == '100 Milliarden' ? 11 : o.wort == 'eine Billion' ? 12 : 13) - o.g]]}$ angeben.
+  c1:
+    hints:
+      - |-
+        Gesamtkraft $\vec{F} = \vec{F}_1 + \vec{F}_2$.
+      - |-
+        Vektoren werden koordinatenweise addiert: $x$-Koordinaten zusammen, $y$-Koordinaten zusammen.
+      - |-
+        Betrag: $|\vec{F}| = \sqrt{F_x^2 + F_y^2}$.
+    solution: |-
+      **1. Addition:** $\vec{F} = [[o.F1]] + [[o.F2]]$, koordinatenweise addiert
+
+      **2. Betrag:** $|\vec{F}| = \sqrt{F_x^2 + F_y^2}$ mit den Koordinaten aus Schritt 1
+
+      **3. Kontrolle:** Der Betrag der Summe ist höchstens $|\vec{F}_1| + |\vec{F}_2|$ (Dreiecksungleichung).
+
+      **Mit GeoGebra:** `F = F1 + F2` mit den beiden Vektoren und `Länge(F)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Beträge der Einzelkräfte addieren statt der Vektoren.
+      - Einen Vektor subtrahieren statt addieren.

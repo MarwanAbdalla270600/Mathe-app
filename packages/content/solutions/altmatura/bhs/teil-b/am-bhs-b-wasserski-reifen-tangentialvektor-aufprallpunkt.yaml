@@ -1,0 +1,46 @@
+id: am-bhs-b-wasserski-reifen-tangentialvektor-aufprallpunkt
+subtasks:
+  c1:
+    hints:
+      - |-
+        $\overrightarrow{MC}$ ist der Radiusvektor zum Punkt $C$.
+      - |-
+        Die Tangente an einen Kreis steht im Berührpunkt normal auf den Radius.
+      - |-
+        Zwei Vektoren stehen genau dann normal aufeinander, wenn ihr Skalarprodukt 0 ist.
+    solution: |-
+      **1. Geometrie:** $\vec{a}$ hat die Richtung der Tangente in $C$, $\overrightarrow{MC}$ die Richtung des Radius.
+
+      **2. Satz:** Tangente $\perp$ Radius im Berührpunkt.
+
+      **3. Folgerung:** $\vec{a} \perp \overrightarrow{MC}$ ⇔ $\vec{a} \cdot \overrightarrow{MC} = 0$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Annehmen, das Skalarprodukt sei immer 0 – das gilt nur für normale Vektoren.
+      - Die Länge der Vektoren ins Spiel bringen; sie spielt für die Orthogonalität keine Rolle.
+  c2:
+    hints:
+      - |-
+        $\overrightarrow{MC} = \begin{pmatrix} [[o.cx - o.mx]] \\ [[o.cy - o.my]] \end{pmatrix}$; ein Normalvektor entsteht durch Vertauschen und ein Vorzeichen.
+      - |-
+        Nach links oben (negatives $x$, positives $y$): $\vec{a} = \begin{pmatrix} [[o.my - o.cy]] \\ [[o.cx - o.mx]] \end{pmatrix}$.
+      - |-
+        Einheitsvektor $\vec{a}_0 = \frac{\vec{a}}{|\vec{a}|}$, dann $P = C + [[o.d]] \cdot \vec{a}_0$.
+    solution: |-
+      **1. Radiusvektor:** $\overrightarrow{MC} = \begin{pmatrix} [[o.cx]] - [[o.mx]] \\ [[o.cy]] - [[o.my]] \end{pmatrix} = \begin{pmatrix} [[o.cx - o.mx]] \\ [[o.cy - o.my]] \end{pmatrix}$
+
+      **2. Tangentialrichtung (links oben):** $\vec{a} = \begin{pmatrix} [[o.my - o.cy]] \\ [[o.cx - o.mx]] \end{pmatrix}$ (Probe: Skalarprodukt $= 0$)
+
+      **3. Länge:** $|\vec{a}| = \sqrt{[[(o.cy-o.my)^2]] + [[(o.cx-o.mx)^2]]} \approx [[num(sqrt((o.cy-o.my)^2+(o.cx-o.mx)^2),3)]]$
+
+      **4. Aufprallpunkt:** $P = \begin{pmatrix} [[o.cx]] \\ [[o.cy]] \end{pmatrix} + \frac{[[o.d]]}{[[num(sqrt((o.cy-o.my)^2+(o.cx-o.mx)^2),3)]]} \cdot \begin{pmatrix} [[o.my - o.cy]] \\ [[o.cx - o.mx]] \end{pmatrix} \approx ([[num(o.cx+o.d*(o.my-o.cy)/sqrt((o.cy-o.my)^2+(o.cx-o.mx)^2),2)]] \mid [[num(o.cy+o.d*(o.cx-o.mx)/sqrt((o.cy-o.my)^2+(o.cx-o.mx)^2),2)]])$
+
+      **Mit GeoGebra:** `C = ([[o.cx]], [[o.cy]])`, `a = Vektor(([[o.my - o.cy]], [[o.cx - o.mx]]))`, dann `C + [[o.d]]*EinheitsVektor(a)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Normalvektor in die falsche Richtung (rechts unten) wählen.
+      - $[[o.d]] \cdot \vec{a}$ ohne Normieren addieren – dann ist der Abstand nicht $[[o.d]]$ m.

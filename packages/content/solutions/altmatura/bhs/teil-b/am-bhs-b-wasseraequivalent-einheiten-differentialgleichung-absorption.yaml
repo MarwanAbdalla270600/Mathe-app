@@ -1,0 +1,68 @@
+id: am-bhs-b-wasseraequivalent-einheiten-differentialgleichung-absorption
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie nur die Einheiten in $W = \frac{m}{\varrho \cdot A}$ ein: $\frac{\text{kg}}{\frac{\text{kg}}{\text{m}^3} \cdot \text{m}^2}$.
+      - |-
+        Durch einen Bruch dividieren heißt mit dem Kehrwert multiplizieren; kg kürzt sich, von $\frac{\text{m}^3}{\text{m}^2}$ bleibt m.
+      - |-
+        Zahlenwert: $W = \frac{[[o.m]]}{1000 \cdot [[o.A]]}$.
+    solution: |-
+      **1. Einheiten:** $\frac{\text{kg}}{\frac{\text{kg}}{\text{m}^3} \cdot \text{m}^2} = \text{kg} \cdot \frac{\text{m}^3}{\text{kg} \cdot \text{m}^2} = \text{m}$
+
+      **2. Einsetzen:** $W = \frac{[[o.m]]}{1000 \cdot [[o.A]]} = \frac{[[o.m]]}{[[num(1000*val(o.A),0)]]}$
+
+      **3. Wert:** $W \approx [[num(val(o.m)/(1000*val(o.A)),4)]]$ m, also rund $[[num(val(o.m)/(10*val(o.A)),1)]]$ cm Wasser.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Beim Doppelbruch den Nenner nicht umdrehen und so $\frac{\text{kg}^2}{\text{m}^5}$ erhalten.
+      - Die Dichte $1000$ vergessen und $\frac{m}{A}$ rechnen.
+  b1:
+    hints:
+      - |-
+        „Direkt proportional zu $-E$“ heißt: $\frac{\mathrm{d}E}{\mathrm{d}W} = k \cdot (-E) = -k \cdot E$.
+      - |-
+        Trennen der Variablen: $\frac{\mathrm{d}E}{E} = -k \, \mathrm{d}W$, dann beide Seiten integrieren.
+      - |-
+        $\ln|E| = -kW + C_1$ ⇒ nach $E$ auflösen.
+    solution: |-
+      **1. Differentialgleichung:** $\frac{\mathrm{d}E}{\mathrm{d}W} = -k \cdot E$
+
+      **2. Variablen trennen:** $\int \frac{1}{E} \, \mathrm{d}E = \int -k \, \mathrm{d}W$ ⇒ $\ln|E| = -k \cdot W + C_1$
+
+      **3. Auflösen:** $E = e^{C_1} \cdot e^{-k \cdot W} = C \cdot e^{-k \cdot W}$ (exponentielle Abnahme, da $k > 0$)
+
+      **Mit GeoGebra:** `LöseDgl(E' = -k E, W, E)` liefert die allgemeine Lösung (Variablennamen ggf. anpassen).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Minus im Exponenten verlieren – dann würde die Intensität wachsen.
+      - Eine lineare Abnahme $C - kW$ ansetzen; die Änderung hängt aber von $E$ selbst ab.
+  b2:
+    hints:
+      - |-
+        Halbierung bei $W = [[o.h]]$ cm: $\frac{1}{2} = e^{-k \cdot [[o.h]]}$.
+      - |-
+        Logarithmieren: $k = \frac{\ln(2)}{[[o.h]]}$.
+      - |-
+        Anteil bei $W = [[o.W2]]$ cm: $e^{-k \cdot [[o.W2]]}$ (das $C$ kürzt sich als Anfangsintensität).
+    solution: |-
+      **1. Ansatz:** $\frac{E(W)}{C} = e^{-k W}$ und $e^{-k \cdot [[o.h]]} = \frac{1}{2}$
+
+      **2. $k$ berechnen:** $k = \frac{\ln(2)}{[[o.h]]} \approx [[num(ln(2)/o.h,4)]]$ cm⁻¹
+
+      **3. Anteil:** $e^{-[[num(ln(2)/o.h,4)]] \cdot [[o.W2]]} = 0{,}5^{\frac{[[o.W2]]}{[[o.h]]}} \approx [[num(0.5^(o.W2/o.h),4)]]$
+
+      **4. In Prozent:** rund $[[num(100*0.5^(o.W2/o.h),1)]]\,\%$
+
+      **Mit GeoGebra:** `k = ln(2)/[[o.h]]`, dann `exp(-k*[[o.W2]])`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Prozentsatz der Abnahme ($1 - e^{-kW}$) statt des verbleibenden Anteils angeben.
+      - $k = \frac{[[o.h]]}{\ln(2)}$ (Kehrwert) verwenden.
