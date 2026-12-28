@@ -1,0 +1,22 @@
+id: srdp-bhs-b-bergwandern-gipfelentfernung
+subtasks:
+  a:
+    hints:
+      - |-
+        Dreieck $P_1P_2A$: Winkel bei $P_1$ ist $\beta$, Außenwinkel bei $P_2$ ist $\delta$ ⇒ Winkel bei $A$: $\delta - \beta$.
+      - |-
+        Sinussatz: $\overline{P_2A} = \frac{[[o.s]] \cdot \sin(\beta)}{\sin(\delta - \beta)}$, analog für $B$ mit $\alpha + \beta$.
+      - |-
+        Entfernung der Gipfel = $\overline{P_2B} - \overline{P_2A}$ (sie liegen auf derselben Sichtlinie).
+    solution: |-
+      **1. Strecke zu $A$:** $\overline{P_2A} = \frac{[[o.s]] \cdot \sin([[o.be]]°)}{\sin([[num(val(o.de)-val(o.be),1)]]°)} \approx [[num(val(o.s)*sind(val(o.be))/sind(val(o.de)-val(o.be)),3)]]$ km
+
+      **2. Strecke zu $B$:** $\overline{P_2B} = \frac{[[o.s]] \cdot \sin([[num(val(o.al)+val(o.be),1)]]°)}{\sin([[num(val(o.de)-val(o.al)-val(o.be),1)]]°)} \approx [[num(val(o.s)*sind(val(o.al)+val(o.be))/sind(val(o.de)-val(o.al)-val(o.be)),3)]]$ km
+
+      **3. Gipfelentfernung:** $\approx [[num(val(o.s)*sind(val(o.al)+val(o.be))/sind(val(o.de)-val(o.al)-val(o.be))-val(o.s)*sind(val(o.be))/sind(val(o.de)-val(o.be)),2)]]$ km
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Im Sinussatz den Winkel $\delta$ statt $\delta - \beta$ verwenden.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.

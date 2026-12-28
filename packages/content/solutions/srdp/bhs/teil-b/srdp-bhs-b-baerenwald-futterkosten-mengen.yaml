@@ -1,0 +1,25 @@
+id: srdp-bhs-b-baerenwald-futterkosten-mengen
+subtasks:
+  a:
+    hints:
+      - |-
+        Jahreskosten pro Bär: alle Kostenbeträge addieren.
+      - |-
+        Mal $[[o.nb]]$ Bären, durch $[[o.days]]$ Tage.
+      - |-
+        Futtermittel mit Kosten *und* Spende liegen in $F \cap S$; Walnüsse und Honig nur in $S$.
+    solution: |-
+      **1. Jahreskosten pro Bär:** $[[o.co]] + [[o.cg]] + [[o.cb]] + [[o.ce]] + [[o.cs]] = [[num((val(o.co)+val(o.cg)+o.cb+o.ce+o.cs),0)]]$ €
+
+      **2. Alle Bären pro Tag:** $\frac{[[num((val(o.co)+val(o.cg)+o.cb+o.ce+o.cs),0)]] \cdot [[o.nb]]}{[[o.days]]} \approx [[num((val(o.co)+val(o.cg)+o.cb+o.ce+o.cs)*o.nb/o.days,2)]]$ €
+
+      **3. Mengen:**
+      - $F \setminus S$ (Kosten, keine Spende): Obst, Gemüse[[o.db == 'nein' ? ', Brot' : '']][[o.ds == 'nein' ? ', Sonstiges' : '']] ⇒ $[[2 + (o.db == 'nein' ? 1 : 0) + (o.ds == 'nein' ? 1 : 0)]]$
+      - $F \cap S$ (Kosten und Spende): Essensreste[[o.db == 'ja' ? ', Brot' : '']][[o.ds == 'ja' ? ', Sonstiges' : '']] ⇒ $[[1 + (o.db == 'ja' ? 1 : 0) + (o.ds == 'ja' ? 1 : 0)]]$
+      - $S \setminus F$ (nur Spende): Walnüsse, Honig ⇒ $2$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Nicht durch die Anzahl der Tage dividieren oder die Bärenanzahl vergessen.
+      - Essensreste zu $F \setminus S$ zählen, obwohl sie auch gespendet werden.

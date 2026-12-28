@@ -1,0 +1,26 @@
+id: srdp-bhs-b-bauteile-belastung-t-konfidenzintervall
+subtasks:
+  a:
+    hints:
+      - |-
+        Stichprobenmittelwert $\bar{x}$ und Stichprobenstandardabweichung $s$ (mit $n - 1 = 7$) berechnen.
+      - |-
+        $\sigma$ unbekannt ⇒ $t$-Verteilung mit $7$ Freiheitsgraden: $t_{7;\,0{,}975} \approx 2{,}365$.
+      - |-
+        Intervall $\bar{x} \pm 2{,}365 \cdot \frac{s}{\sqrt{8}}$; liegt $[[o.mu0]]$ darin?
+    solution: |-
+      **1. Kennzahlen:** $\bar{x} = [[num(((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8),4)]]$ N, $s \approx [[num(sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7),4)]]$ N
+
+      **2. Halbe Intervallbreite:** $2{,}365 \cdot \frac{[[num(sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7),4)]]}{\sqrt{8}} \approx [[num(2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8),3)]]$
+
+      **3. Vertrauensbereich:** $\lbrack [[num(((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8)-2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8),2)]];\ [[num(((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8)+2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8),2)]] \rbrack$
+
+      **4. Beurteilung:** $[[o.mu0]]$ liegt [[o.mu0 >= ((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8)-2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8) && o.mu0 <= ((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8)+2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8) ? 'innerhalb' : 'außerhalb']] des Intervalls ⇒ die Behauptung wird [[o.mu0 >= ((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8)-2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8) && o.mu0 <= ((val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))/8)+2.365*sqrt(((val(o.x0)^2+val(o.x1)^2+val(o.x2)^2+val(o.x3)^2+val(o.x4)^2+val(o.x5)^2+val(o.x6)^2+val(o.x7)^2)-(val(o.x0)+val(o.x1)+val(o.x2)+val(o.x3)+val(o.x4)+val(o.x5)+val(o.x6)+val(o.x7))^2/8)/7)/sqrt(8) ? 'untermauert' : 'nicht untermauert']].
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner → Statistik → „T-Schätzer eines Mittelwerts“ mit den Daten bzw. `TMittelwertSchätzer({[[dot(val(o.x0))]], [[dot(val(o.x1))]], [[dot(val(o.x2))]], [[dot(val(o.x3))]], [[dot(val(o.x4))]], [[dot(val(o.x5))]], [[dot(val(o.x6))]], [[dot(val(o.x7))]]}, 0.95)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Normalverteilung ($z = 1{,}96$) statt der $t$-Verteilung verwenden.
+      - $s$ mit $n$ statt $n - 1$ berechnen.

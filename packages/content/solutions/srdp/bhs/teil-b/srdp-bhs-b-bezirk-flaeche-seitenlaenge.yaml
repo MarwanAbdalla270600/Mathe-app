@@ -1,0 +1,24 @@
+id: srdp-bhs-b-bezirk-flaeche-seitenlaenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Fläche aus zwei Seiten und eingeschlossenem Winkel: $A = \frac{1}{2} a e \sin(\varphi)$.
+      - |-
+        Dritte Seite mit dem Kosinussatz: $b^2 = a^2 + e^2 - 2ae\cos(\varphi)$.
+      - |-
+        Taschenrechner im Gradmodus.
+    solution: |-
+      **1. Fläche:** $A = \frac{1}{2} \cdot [[o.a]] \cdot [[o.e]] \cdot \sin([[o.ph]]°) \approx [[num(0.5*val(o.a)*val(o.e)*sind(val(o.ph)),2)]]$ km²
+
+      **2. Kosinussatz:** $b^2 = [[o.a]]^2 + [[o.e]]^2 - 2 \cdot [[o.a]] \cdot [[o.e]] \cdot \cos([[o.ph]]°) \approx [[num(val(o.a)^2+val(o.e)^2-2*val(o.a)*val(o.e)*cosd(val(o.ph)),3)]]$
+
+      **3. Seite:** $b \approx [[num(sqrt(val(o.a)^2+val(o.e)^2-2*val(o.a)*val(o.e)*cosd(val(o.ph))),2)]]$ km
+
+      **Mit GeoGebra:** `0.5 * [[dot(val(o.a))]] * [[dot(val(o.e))]] * sin([[dot(val(o.ph))]]°)` und `sqrt([[dot(val(o.a))]]^2 + [[dot(val(o.e))]]^2 - 2 * [[dot(val(o.a))]] * [[dot(val(o.e))]] * cos([[dot(val(o.ph))]]°))`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ in der Flächenformel vergessen.
+      - Im Kosinussatz $+$ statt $-$ vor $2ae\cos(\varphi)$ schreiben.
