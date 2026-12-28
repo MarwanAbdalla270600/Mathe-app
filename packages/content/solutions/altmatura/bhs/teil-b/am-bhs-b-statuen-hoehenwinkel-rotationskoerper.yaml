@@ -1,0 +1,64 @@
+id: am-bhs-b-statuen-hoehenwinkel-rotationskoerper
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skizze: Zwei Messpunkte im Abstand $[[o.d]]$ m und die Spitze bilden ein Dreieck.
+      - |-
+        Der Winkel bei der Spitze ist $\alpha - \beta = [[val(o.al) - val(o.be)]]°$; der Winkel beim fernen Messpunkt ist $\beta$.
+      - |-
+        Sinussatz liefert die Entfernung $z$ vom nahen Punkt zur Spitze; Höhe $= z \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Winkel im Dreieck:** bei der Spitze $\alpha - \beta = [[val(o.al) - val(o.be)]]°$, beim fernen Messpunkt $\beta = [[o.be]]°$
+
+      **2. Sinussatz:** $z = \frac{[[o.d]] \cdot \sin([[o.be]]°)}{\sin([[val(o.al) - val(o.be)]]°)} \approx [[num(val(o.d)*sind(val(o.be))/sind(val(o.al) - val(o.be)), 2)]]$ m
+
+      **3. Höhe:** $h = z \cdot \sin([[o.al]]°) \approx [[num(val(o.d)*sind(val(o.be))/sind(val(o.al) - val(o.be))*sind(val(o.al)), 2)]]$ m
+
+      **Mit GeoGebra:** Alternativ `Löse({h = x tan([[dot(val(o.al))]]°), h = (x + [[dot(val(o.d))]]) tan([[dot(val(o.be))]]°)}, {h, x})` im CAS.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Strecke $z$ als Höhe angeben.
+      - Den Winkel bei der Spitze als $180° - \alpha - \beta$ statt $\alpha - \beta$ nehmen.
+  b1:
+    hints:
+      - |-
+        „größtmöglich“ ⇒ Maximum einer Funktion.
+      - |-
+        Notwendige Bedingung für ein lokales Extremum: $\varphi'(x) = 0$.
+      - |-
+        Hinreichend: z. B. $\varphi''(x) < 0$ oder Vorzeichenwechsel von $+$ nach $-$.
+    solution: |-
+      **1. Ansatz:** Maximum von $\varphi$ gesucht ⇒ $\varphi'(x) = 0$ lösen.
+
+      **2. Nachweis:** Prüfen, dass es ein Maximum ist ($\varphi''(x) < 0$ oder Vorzeichenwechsel von $\varphi'$) und im sinnvollen Bereich liegt.
+
+      **Mit GeoGebra:** `Extremum(φ, a, b)` im betrachteten Intervall.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\varphi''(x) = 0$ lösen – das liefert Wendestellen.
+      - Nullstellen von $\varphi$ suchen – dort ist der Sehwinkel null.
+  c1:
+    hints:
+      - |-
+        Rotation um die $x$-Achse: $V = \pi \int_0^5 f(x)^2\,dx$.
+      - |-
+        Das Integral mit Technologie berechnen (Einheit dm³).
+      - |-
+        Masse $=$ Dichte $\cdot$ Volumen $= 2{,}7 \cdot V$ kg.
+    solution: |-
+      **1. Volumen:** $V = \pi \int_0^5 \left([[o.f0]] - \frac{x}{2} - \sin(x)\right)^2 dx \approx [[o.V]]$ dm³
+
+      **2. Masse:** $m = 2{,}7 \cdot [[o.V]] \approx [[num(2.7*val(o.V), 1)]]$ kg
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.f0))]] - x/2 - sin(x)`, dann `π Integral(f^2, 0, 5)` (Bogenmaß!).
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $f$ nicht quadrieren oder den Faktor $\pi$ vergessen.
+      - Das Volumen (dm³) als Masse angeben.

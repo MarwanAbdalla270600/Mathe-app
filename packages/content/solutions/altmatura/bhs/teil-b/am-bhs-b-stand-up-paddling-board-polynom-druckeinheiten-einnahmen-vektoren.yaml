@@ -1,0 +1,102 @@
+id: am-bhs-b-stand-up-paddling-board-polynom-druckeinheiten-einnahmen-vektoren
+subtasks:
+  a1:
+    hints:
+      - |-
+        Drei Unbekannte ⇒ drei Bedingungen: Punkt $A$, Punkt $B$, waagrechte Tangente in $A$.
+      - |-
+        $f([[o.xb]]) = 0$, $f([[o.xa]]) = [[o.ya]]$, $f'([[o.xa]]) = 0$.
+      - |-
+        $f'(x) = 4 a x^3 + 2 b x$; setzen Sie die Zahlen ein und berechnen Sie die Potenzen.
+    solution: |-
+      **1. Punkt $B$:** $f([[o.xb]]) = [[o.xb^4]] a + [[o.xb^2]] b + c = 0$
+
+      **2. Punkt $A$:** $f([[o.xa]]) = [[o.xa^4]] a + [[o.xa^2]] b + c = [[o.ya]]$
+
+      **3. Hochpunkt:** $f'([[o.xa]]) = 4 \cdot [[o.xa^3]] a + 2 \cdot [[o.xa]] b = [[4*o.xa^3]] a + [[2*o.xa]] b = 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $f''$ statt $f'$ für den Hochpunkt verwenden.
+      - Bei Punkt $B$ den $y$-Wert mit dem $x$-Wert verwechseln.
+  a2:
+    hints:
+      - |-
+        Lösen Sie das lineare Gleichungssystem mit Technologie.
+      - |-
+        Aus der dritten Gleichung: $b = -[[2*o.xa^2]] a$.
+      - |-
+        Ein Hochpunkt bei $x = [[o.xa]]$ verlangt $a < 0$.
+    solution: |-
+      **1. Aus $f'([[o.xa]]) = 0$:** $b = -\frac{[[4*o.xa^3]]}{[[2*o.xa]]} a = -[[2*o.xa^2]] a$
+
+      **2. Einsetzen und Subtrahieren:** $f([[o.xa]]) - f([[o.xb]]) = [[o.ya]]$ ⇒ $([[o.xa^4 - o.xb^4]]) a + ([[o.xa^2 - o.xb^2]]) b = [[o.ya]]$
+
+      **3. Lösen:** $a = \frac{[[o.ya]]}{[[o.xa^4 - o.xb^4]] - [[2*o.xa^2]] \cdot ([[o.xa^2 - o.xb^2]])} \approx [[num(o.ya/(o.xa^4 - o.xb^4 - 2*o.xa^2*(o.xa^2 - o.xb^2)), 6)]]$, $b \approx [[num(-2*o.xa^2*o.ya/(o.xa^4 - o.xb^4 - 2*o.xa^2*(o.xa^2 - o.xb^2)), 4)]]$, $c \approx [[num(o.ya - (o.xa^4 - 2*o.xa^4)*o.ya/(o.xa^4 - o.xb^4 - 2*o.xa^2*(o.xa^2 - o.xb^2)), 2)]]$
+
+      **Mit GeoGebra:** Im CAS `Löse({[[o.xb^4]] a + [[o.xb^2]] b + c = 0, [[o.xa^4]] a + [[o.xa^2]] b + c = [[o.ya]], [[4*o.xa^3]] a + [[2*o.xa]] b = 0}, {a, b, c})`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Vorzeichenfehler bei $a$ oder $b$ – kontrollieren Sie: $a < 0$ (nach unten offen), $b > 0$.
+      - Durch Rundung von $a$ zu früh ungenaue Werte für $b$ und $c$ erhalten.
+  b:
+    hints:
+      - |-
+        Direkt proportional ⇒ gleiches Verhältnis bar : psi.
+      - |-
+        $1$ psi $= \frac{[[num(val(o.b1), 2)]]}{[[o.p1]]}$ bar.
+      - |-
+        Mit [[o.p2]] multiplizieren.
+    solution: |-
+      **1. Schlussrechnung:** $[[o.p1]]$ psi ≙ $[[num(val(o.b1), 2)]]$ bar
+
+      **2. Ein psi:** $\frac{[[num(val(o.b1), 2)]]}{[[o.p1]]} \approx [[num(val(o.b1)/o.p1, 5)]]$ bar
+
+      **3. [[o.p2]] psi:** $[[o.p2]] \cdot \frac{[[num(val(o.b1), 2)]]}{[[o.p1]]} \approx [[num(o.p2*val(o.b1)/o.p1, 2)]]$ bar
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Indirekt statt direkt proportional rechnen: $\frac{[[o.p1]] \cdot [[num(val(o.b1), 2)]]}{[[o.p2]]}$.
+      - psi und bar vertauschen.
+  c2:
+    hints:
+      - |-
+        $a$, $b$, $c$ sind Preise je Board; die Faktoren sind Stückzahlen.
+      - |-
+        Vergleichen Sie die Faktoren mit den Verkaufszahlen im Juli ([[o.j1]], [[o.j2]], [[o.j3]]), im August ([[o.u1]], [[o.u2]], [[o.u3]]) und mit deren Summen ([[o.j1 + o.u1]], [[o.j2 + o.u2]], [[o.j3 + o.u3]]).
+      - |-
+        Ein Bruch mit der Gesamtzahl der Boards im Nenner ist ein Durchschnitt pro Board.
+    solution: |-
+      **1. Ausdruck:** $[[o.expr]]$
+
+      **2. Zuordnung der Stückzahlen:** Juli $([[o.j1]], [[o.j2]], [[o.j3]])$, August $([[o.u1]], [[o.u2]], [[o.u3]])$, beide Monate $([[o.j1 + o.u1]], [[o.j2 + o.u2]], [[o.j3 + o.u3]])$
+
+      **3. Deutung:** Preis · Stückzahl summiert = Einnahmen; ein zusätzlicher Nenner (Anzahl der Boards) ergibt die durchschnittlichen Einnahmen pro Board.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Juli- und Augustzahlen verwechseln.
+      - Einen Bruch als Anteil statt als Durchschnitt deuten.
+  d:
+    hints:
+      - |-
+        Für Vektoren ungleich dem Nullvektor gilt: $\vec u \cdot \vec v = 0$ ⇔ $\vec u \perp \vec v$.
+      - |-
+        $\overrightarrow{AB}$ und $\overrightarrow{BC}$ treffen sich im Punkt $B$.
+      - |-
+        Welcher Winkel liegt dann bei $B$?
+    solution: |-
+      **1. Skalarprodukt:** $\overrightarrow{AB} \cdot \overrightarrow{BC} = |\overrightarrow{AB}| \cdot |\overrightarrow{BC}| \cdot \cos(\varphi) = 0$ ⇒ $\cos(\varphi) = 0$, $\varphi = 90°$
+
+      **2. Geometrie:** Die Strecken $AB$ und $BC$ bilden bei $B$ einen rechten Winkel.
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Skalarprodukt null mit „Summe ist der Nullvektor“ (Rückkehr zu $A$) verwechseln.
+      - Daraus auf gleiche Länge oder Kollinearität schließen.

@@ -1,0 +1,88 @@
+id: am-bhs-b-stahlwelle-normalverteilung-streubereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        „mindestens“ ⇒ $P(X \geq [[o.xa]]) = 1 - P(X < [[o.xa]])$.
+      - |-
+        Standardisieren: $z = \frac{[[o.xa]] - 10}{[[o.sa]]}$.
+      - |-
+        $1 - \Phi(z)$ mit Technologie bestimmen.
+    solution: |-
+      **1. Standardisieren:** $z = \frac{[[o.xa]] - 10}{[[o.sa]]} = [[num((val(o.xa) - 10)/val(o.sa), 2)]]$
+
+      **2. Gegenwahrscheinlichkeit:** $P(X \geq [[o.xa]]) = 1 - \Phi([[num((val(o.xa) - 10)/val(o.sa), 2)]])$
+
+      **3. Ergebnis:** $\approx [[o.Pa]]$
+
+      **Mit GeoGebra:** `1 - Normal(10, [[dot(val(o.sa))]], [[dot(val(o.xa))]])` oder im Wahrscheinlichkeitsrechner rechtsseitig.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $P(X \leq [[o.xa]])$ statt der Gegenwahrscheinlichkeit angeben.
+      - Mit der Varianz statt mit der Standardabweichung standardisieren.
+  b1:
+    hints:
+      - |-
+        $P(X < [[o.xb]]) = [[num(val(o.pb)/100, 4)]]$ ⇒ $[[o.xb]]$ ist das $[[o.pb]]$-%-Quantil.
+      - |-
+        $z = \Phi^{-1}([[num(val(o.pb)/100, 4)]]) \approx [[o.zb]]$.
+      - |-
+        $x = \mu + z \sigma$ ⇒ $\mu = x - z \sigma$.
+    solution: |-
+      **1. Quantil:** $z = \Phi^{-1}([[num(val(o.pb)/100, 4)]]) \approx [[o.zb]]$
+
+      **2. Ansatz:** $[[o.xb]] = \mu + ([[o.zb]]) \cdot [[o.sb]]$
+
+      **3. Lösen:** $\mu = [[o.xb]] + [[num(-val(o.zb), 3)]] \cdot [[o.sb]] \approx [[num(val(o.xb) - val(o.zb)*val(o.sb), 3)]]$ mm
+
+      **Mit GeoGebra:** `InversNormal(0, 1, [[dot(val(o.pb)/100)]])` liefert $z$; oder `Löse(Normal(μ, [[dot(val(o.sb))]], [[dot(val(o.xb))]]) = [[dot(val(o.pb)/100)]], μ)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Prozentwert nicht durch 100 dividieren.
+      - Das Vorzeichen von $z$ übersehen – $\mu$ muss größer als $[[o.xb]]$ sein.
+  c1:
+    hints:
+      - |-
+        Für Mittelwerte gilt $\sigma_{\bar X} = \frac{[[o.sc]]}{\sqrt{[[o.n]]}}$.
+      - |-
+        Symmetrischer [[o.pc]]-%-Bereich: $z = \Phi^{-1}\left(\frac{1 + [[num(o.pc/100, 2)]]}{2}\right) \approx [[num((o.pc == 90 ? 1.64485 : o.pc == 95 ? 1.95996 : 2.57583), 3)]]$.
+      - |-
+        $10 \pm z \cdot \frac{\sigma}{\sqrt{n}}$.
+    solution: |-
+      **1. Standardabweichung der Mittelwerte:** $\frac{[[o.sc]]}{\sqrt{[[o.n]]}} \approx [[num(val(o.sc)/sqrt(o.n), 5)]]$ mm
+
+      **2. Quantil:** $z \approx [[num((o.pc == 90 ? 1.64485 : o.pc == 95 ? 1.95996 : 2.57583), 3)]]$
+
+      **3. Bereich:** $10 \pm [[num((o.pc == 90 ? 1.64485 : o.pc == 95 ? 1.95996 : 2.57583), 3)]] \cdot [[num(val(o.sc)/sqrt(o.n), 5)]] = 10 \pm [[num((o.pc == 90 ? 1.64485 : o.pc == 95 ? 1.95996 : 2.57583)*val(o.sc)/sqrt(o.n), 4)]]$ ⇒ $\lbrack [[o.lo]]; [[o.hi]] \rbrack$ mm
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner, Normalverteilung $\mu = 10$, $\sigma = [[num(val(o.sc)/sqrt(o.n), 5)]]$, symmetrisches Intervall mit Wahrscheinlichkeit $[[num(o.pc/100, 2)]]$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden.
+      - Das einseitige Quantil $\Phi^{-1}([[num(o.pc/100, 2)]])$ verwenden.
+  c2:
+    hints:
+      - |-
+        Die Breite ist $2 z \frac{\sigma}{\sqrt{n}}$, also proportional zu $\frac{1}{\sqrt{n}}$.
+      - |-
+        Die Breite wird [[o.cw]] ⇒ $\sqrt{n}$ muss mit dem entsprechenden Faktor multipliziert werden.
+      - |-
+        $n$ ändert sich mit dem Quadrat dieses Faktors.
+    solution: |-
+      **1. Proportionalität:** Breite $\sim \frac{1}{\sqrt{n}}$
+
+      **2. Faktor für $\sqrt{n}$:** Die Breite wird [[o.cw]] ⇒ $\sqrt{n}$ wird mit $[[o.fn == 16 ? 4 : o.fn == 9 ? 3 : 2]]$ multipliziert.
+
+      **3. Faktor für $n$:** $[[o.fn == 16 ? 4 : o.fn == 9 ? 3 : 2]]^2 = [[o.fn]]$
+
+      **Ergebnis:** Faktor [[o.c2A]]
+
+      **Typische Fehler:**
+      - $n$ nur mit $[[o.fn == 16 ? 4 : o.fn == 9 ? 3 : 2]]$ statt mit $[[o.fn]]$ multiplizieren.
+      - Den Kehrwert $\frac{1}{[[o.fn]]}$ angeben (kleinerer Stichprobenumfang würde den Bereich verbreitern).

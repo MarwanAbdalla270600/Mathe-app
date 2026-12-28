@@ -1,0 +1,106 @@
+id: am-bhs-b-standseilbahn-steigung-kraefte-konfidenz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Steigung von $p \%$ bedeutet: $p$ m Höhe auf 100 m waagrechte Strecke.
+      - |-
+        $\tan(\alpha) = \frac{[[o.p]]}{100}$.
+      - |-
+        $\alpha = \arctan([[num(o.p/100, 2)]])$ im Gradmaß.
+    solution: |-
+      **1. Ansatz:** $\tan(\alpha) = \frac{[[o.p]]}{100} = [[num(o.p/100, 2)]]$
+
+      **2. Winkel:** $\alpha = \arctan([[num(o.p/100, 2)]]) \approx [[num(atand(o.p/100), 2)]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sin$ statt $\tan$ verwenden (die Steigung bezieht sich auf die waagrechte Strecke).
+      - $[[o.p]] \%$ direkt als Winkel in Grad deuten.
+  a2:
+    hints:
+      - |-
+        Winkel zwischen Vektoren: $\cos(\alpha) = \frac{\vec F_1 \cdot \vec F_2}{|\vec F_1| \cdot |\vec F_2|}$.
+      - |-
+        Skalarprodukt komponentenweise: $x_1 x_2 + y_1 y_2$.
+      - |-
+        Längen: $\sqrt{x^2 + y^2}$; dann $\arccos$ im Gradmaß.
+    solution: |-
+      **1. Vektoren:** $\vec F_1 = [[o.F1]]$, $\vec F_2 = [[o.F2]]$
+
+      **2. Skalarprodukt und Längen:** $\vec F_1 \cdot \vec F_2 = x_1 x_2 + y_1 y_2$; $|\vec F_i| = \sqrt{x_i^2 + y_i^2}$
+
+      **3. Winkel:** $\alpha = \arccos\left(\frac{\vec F_1 \cdot \vec F_2}{|\vec F_1| \cdot |\vec F_2|}\right) \approx [[o.ga]]°$
+
+      **Mit GeoGebra:** `Winkel(Vektor((…, …)), Vektor((…, …)))` – bei Werten über 180° den Ergänzungswinkel $360° - \dots$ nehmen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Ergänzungswinkel $180° - \alpha$ angeben.
+      - Das Skalarprodukt nicht durch das Produkt der Längen dividieren.
+  b1:
+    hints:
+      - |-
+        Im rechtwinkeligen Dreieck aus Stütze, Boden und Lot gilt: Höhe $=$ Stützenlänge $\cdot \sin(\text{Neigungswinkel})$.
+      - |-
+        $a \cdot \sin(\alpha)$ ist die Höhe von $A$, $b \cdot \sin(\beta)$ die Höhe von $B$ über der Bodenlinie.
+      - |-
+        Die Differenz zweier Höhen ist …
+    solution: |-
+      **1. Höhe von $A$:** $h_A = a \cdot \sin(\alpha)$
+
+      **2. Höhe von $B$:** $h_B = b \cdot \sin(\beta)$
+
+      **3. Differenz:** $h_B - h_A$ = Höhenunterschied zwischen $A$ und $B$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sin$ mit $\cos$ verwechseln ($a \cos(\alpha)$ wäre der waagrechte Abstand).
+      - Die Differenz als Länge der Strecke $AB$ deuten.
+  c1:
+    hints:
+      - |-
+        $\sigma$ ist bekannt ⇒ Normalverteilung, $z$-Quantil $\approx [[o.z]]$.
+      - |-
+        Berechnen Sie den Stichprobenmittelwert $\bar x$ der 9 Werte.
+      - |-
+        $\bar x \pm [[o.z]] \cdot \frac{[[o.sg]]}{\sqrt{9}}$.
+    solution: |-
+      **1. Mittelwert:** $\bar x \approx [[o.xq]]$ min ($n = 9$)
+
+      **2. Halbe Breite:** $[[o.z]] \cdot \frac{[[o.sg]]}{\sqrt{9}} = [[o.z]] \cdot [[num(o.sg/3, 2)]] \approx [[num(val(o.z)*o.sg/3, 2)]]$
+
+      **3. Intervall:** $[[o.xq]] \pm [[num(val(o.z)*o.sg/3, 2)]]$ ⇒ $[[o.CI]]$
+
+      **Mit GeoGebra:** `ZMittelwertSchätzer`-Variante im Wahrscheinlichkeitsrechner unter „Statistik“ → „Z-Schätzer eines Mittelwerts“ mit $\sigma = [[o.sg]]$ und Niveau $[[num(o.lv/100, 2)]]$; oder `Mittelwert({…})` und die Formel.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die $t$-Verteilung verwenden, obwohl $\sigma$ bekannt ist.
+      - Nicht durch $\sqrt{n}$ dividieren.
+  c2:
+    hints:
+      - |-
+        Länge $L = 2 z \cdot \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        $L$ hängt nicht von $\bar x$ ab, wohl aber von $z$ (Irrtumswahrscheinlichkeit), $\sigma$ und $n$.
+      - |-
+        $n$ mal $k^2$ ⇒ $\sqrt{n}$ mal $k$ ⇒ Länge durch $k$.
+    solution: |-
+      **1. Formel:** $L = 2 z \cdot \frac{\sigma}{\sqrt{n}}$
+
+      **2. Einflüsse:**
+      - $n$ neunmal so groß ⇒ $\sqrt{n}$ dreimal so groß ⇒ $L$ gedrittelt ✓
+      - $n$ doppelt so groß ⇒ $L$ nur um den Faktor $\frac{1}{\sqrt{2}}$ kleiner (nicht halbiert)
+      - größere Irrtumswahrscheinlichkeit ⇒ kleineres $z$ ⇒ kürzeres Intervall
+      - $\bar x$ verschiebt das Intervall nur, die Länge bleibt gleich
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, $L$ sei indirekt proportional zu $n$ statt zu $\sqrt{n}$.
+      - Den Zusammenhang zwischen Irrtumswahrscheinlichkeit und Intervalllänge umdrehen.

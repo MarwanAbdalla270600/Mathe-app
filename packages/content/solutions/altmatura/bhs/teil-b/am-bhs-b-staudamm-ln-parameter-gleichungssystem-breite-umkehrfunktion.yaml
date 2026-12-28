@@ -1,0 +1,60 @@
+id: am-bhs-b-staudamm-ln-parameter-gleichungssystem-breite-umkehrfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Beide Punkte $P_1$ und $P_2$ liegen auf dem Graphen von $f$.
+      - |-
+        Einsetzen: $f([[o.x1]]) = [[o.H]]$ und $f([[o.x2]]) = 0$.
+      - |-
+        $a$ ist der Summand, $b$ der Faktor vor $\ln(x)$.
+    solution: |-
+      **1. $P_1$ einsetzen:** $a + b \cdot \ln([[o.x1]]) = [[o.H]]$
+
+      **2. $P_2$ einsetzen:** $a + b \cdot \ln([[o.x2]]) = 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $x$- und $y$-Werte der Punkte vertauschen.
+      - $a$ und $b$ in der Funktion vertauschen.
+  a2:
+    hints:
+      - |-
+        Lösen Sie zuerst das System: Subtraktion eliminiert $a$.
+      - |-
+        $b = \frac{-[[o.H]]}{\ln([[o.x2]]) - \ln([[o.x1]])}$, $a = -b \cdot \ln([[o.x2]])$.
+      - |-
+        Halbe Höhe: $f(x) = [[num(val(o.h2), 1)]]$ nach $x$ lösen; die linke Seite liegt bei $x = 0$.
+    solution: |-
+      **1. Parameter:** $b = \frac{-[[o.H]]}{\ln\left(\frac{[[o.x2]]}{[[o.x1]]}\right)} \approx [[num(-o.H/ln(o.x2/o.x1), 3)]]$, $a = -b \ln([[o.x2]]) \approx [[num(o.H*ln(o.x2)/ln(o.x2/o.x1), 3)]]$
+
+      **2. Halbe Höhe:** $a + b \ln(x) = [[num(val(o.h2), 1)]]$ ⇒ $x = e^{\frac{[[num(val(o.h2), 1)]] - a}{b}}$
+
+      **3. Breite:** $x \approx [[num(exp((val(o.h2) - o.H*ln(o.x2)/ln(o.x2/o.x1))/(-o.H/ln(o.x2/o.x1))), 2)]]$ m (gemessen von der senkrechten linken Seite bei $x = 0$)
+
+      **Mit GeoGebra:** Im CAS `Löse({a + b ln([[o.x1]]) = [[o.H]], a + b ln([[o.x2]]) = 0}, {a, b})`, dann `f(x) = a + b ln(x)` und `Schneide(f, y = [[dot(val(o.h2))]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur die Breite der Böschung ab $x = [[o.x1]]$ angeben statt ab $x = 0$.
+      - $\lg$ statt $\ln$ verwenden.
+  b:
+    hints:
+      - |-
+        Den Graphen der Umkehrfunktion erhält man, indem man $x$ und $y$ vertauscht.
+      - |-
+        Aus dem Punkt $(u \mid v)$ wird der Punkt $(v \mid u)$.
+      - |-
+        Welche geometrische Abbildung vertauscht die Koordinaten?
+    solution: |-
+      **1. Umkehrfunktion:** $(u \mid v)$ liegt auf $f_1$ ⇔ $(v \mid u)$ liegt auf $f_2$.
+
+      **2. Geometrie:** Das Vertauschen von $x$ und $y$ ist die Spiegelung an der Geraden $y = x$ (1. Mediane).
+
+      **Ergebnis:** [[o.bA]]
+
+      **Typische Fehler:**
+      - Spiegelung an der $x$-Achse mit Spiegelung an $y = x$ verwechseln.
+      - $y = x$ für eine Asymptote oder Tangente halten.

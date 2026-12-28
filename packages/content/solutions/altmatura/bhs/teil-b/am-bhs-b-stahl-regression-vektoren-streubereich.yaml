@@ -1,0 +1,90 @@
+id: am-bhs-b-stahl-regression-vektoren-streubereich
+subtasks:
+  a1:
+    hints:
+      - |-
+        Wandeln Sie die Jahreszahlen in $t$-Werte um ($t = 0$ für [[o.y0]]).
+      - |-
+        Lineare Regression mit Technologie liefert $f(t) = k t + d$.
+      - |-
+        Lösen Sie $f(t) = [[o.ziel]]$ nach $t$.
+    solution: |-
+      **1. Daten:** [[o.tab]] ⇒ Punkte $(t \mid \text{Index})$ mit $t = \text{Jahr} - [[o.y0]]$
+
+      **2. Regression:** $f(t) \approx [[o.k]] t + [[o.d]]$
+
+      **3. Zielwert:** $[[o.k]] t + [[o.d]] = [[o.ziel]]$ ⇒ $t = \frac{[[o.ziel]] - [[o.d]]}{[[o.k]]} \approx [[num((o.ziel - val(o.d))/val(o.k), 1)]]$ Jahre
+
+      **Mit GeoGebra:** Punkte als Liste `L = {(0, 100), …}` eingeben, `f = TrendPoly(L, 1)`, dann `Schneide(f, y = [[o.ziel]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Jahre als gleichabständig behandeln, obwohl Lücken in der Tabelle sind.
+      - Steigung und Achsenabschnitt vertauschen.
+  b1:
+    hints:
+      - |-
+        Volumen eines Hohlzylinders = großer Zylinder minus kleiner Zylinder.
+      - |-
+        $V = R^2 \pi b - r^2 \pi b = (R^2 - r^2) \pi b$.
+      - |-
+        $R^2 - r^2 = (R - r)(R + r)$, aber $(R - r)^2 \neq R^2 - r^2$.
+    solution: |-
+      **1. Korrektes Volumen:** $V = R^2 \pi b - r^2 \pi b = (R^2 - r^2) \cdot \pi \cdot b$
+
+      **2. Äquivalente Formen:** $(R - r)(R + r) \cdot \pi \cdot b$ (3. binomische Formel)
+
+      **3. Falsch:** $(R - r)^2 = R^2 - 2Rr + r^2 \neq R^2 - r^2$
+
+      **Ergebnis:** Nicht geeignet ist [[o.b1A]]
+
+      **Typische Fehler:**
+      - $(R - r)^2$ mit $R^2 - r^2$ gleichsetzen.
+      - Die 3. binomische Formel nicht erkennen und diese korrekte Form für falsch halten.
+  c1:
+    hints:
+      - |-
+        $\overrightarrow{AD} = D - A$ und $\overrightarrow{AB} = B - A$.
+      - |-
+        Rechnen Sie komponentenweise mit $A = [[o.A]]$, $B = [[o.B]]$, $D = [[o.D]]$.
+      - |-
+        $E = D - (D - A) + 2(B - A) = A + 2(B - A)$.
+    solution: |-
+      **1. Vereinfachen:** $E = D - (D - A) + 2 \cdot (B - A) = A + 2 \cdot \overrightarrow{AB}$
+
+      **2. Vektor:** $\overrightarrow{AB} = B - A$ mit $A = [[o.A]]$, $B = [[o.B]]$
+
+      **3. Einsetzen:** $E = A + 2 \cdot \overrightarrow{AB} = [[o.E]]$
+
+      **Mit GeoGebra:** `A = [[o.A]]`, … als Punkte eingeben (mit Komma statt $\mid$), dann `E = D - (D - A) + 2 (B - A)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\overrightarrow{AD}$ als $A - D$ berechnen.
+      - Den Faktor 2 nur auf eine Koordinate anwenden.
+  d1:
+    hints:
+      - |-
+        Für Stichprobenmittelwerte gilt $\sigma_{\bar X} = \frac{\sigma}{\sqrt{n}}$.
+      - |-
+        95-%-Bereich: $\mu \pm 1{,}96 \cdot \frac{[[o.sg]]}{\sqrt{[[o.n]]}}$.
+      - |-
+        Prüfen Sie, ob [[o.xq]] zwischen den Grenzen liegt.
+    solution: |-
+      **1. Standardabweichung der Mittelwerte:** $\frac{[[o.sg]]}{\sqrt{[[o.n]]}} \approx [[num(o.sg/sqrt(o.n), 3)]]$ N/mm²
+
+      **2. Halbe Breite:** $1{,}96 \cdot [[num(o.sg/sqrt(o.n), 3)]] \approx [[num(1.95996*o.sg/sqrt(o.n), 2)]]$
+
+      **3. Bereich:** $[[o.mu]] \pm [[num(1.95996*o.sg/sqrt(o.n), 2)]]$ ⇒ $[[o.SB]]$
+
+      **4. Vergleich:** $[[o.xq]]$ ⇒ [[o.verd]]
+
+      **Mit GeoGebra:** Wahrscheinlichkeitsrechner, Normalverteilung mit $\mu = [[o.mu]]$, $\sigma = [[num(o.sg/sqrt(o.n), 3)]]$, symmetrisches Intervall mit 0.95.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - $\sigma$ statt $\frac{\sigma}{\sqrt{n}}$ verwenden (Bereich für Einzelwerte).
+      - Das Quantil 1,645 (einseitig) statt 1,96 verwenden.
