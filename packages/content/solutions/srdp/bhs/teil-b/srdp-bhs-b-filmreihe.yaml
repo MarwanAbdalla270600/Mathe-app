@@ -1,0 +1,42 @@
+id: srdp-bhs-b-filmreihe
+subtasks:
+  c1:
+    hints:
+      - |-
+        Gegenereignis: Der Schauspieler spielt in keinem der $3$ Filme die Hauptrolle.
+      - |-
+        Ohne ihn gibt es $[[nn - c]]$ Filme; ohne Zurücklegen ziehen.
+      - |-
+        $P = 1 - \frac{[[nn - c]]}{[[nn]]} \cdot \frac{[[nn - c - 1]]}{[[nn - 1]]} \cdot \frac{[[nn - c - 2]]}{[[nn - 2]]}$.
+    solution: |-
+      **1. Gegenereignis:** $P(\text{keiner}) = \frac{[[nn - c]]}{[[nn]]} \cdot \frac{[[nn - c - 1]]}{[[nn - 1]]} \cdot \frac{[[nn - c - 2]]}{[[nn - 2]]} \approx [[fix(1 - pa, 4)]]$
+
+      **2. Mindestens einer:** $P = 1 - [[fix(1 - pa, 4)]] \approx [[fix(pa, 4)]]$
+
+      **Mit GeoGebra:** `1 - HypergeometrischeVerteilung([[nn]], [[c]], 3, 0, false)`
+
+      **Ergebnis:** $\approx [[fix(pa, 4)]]$
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen: $1 - \left(\frac{[[nn - c]]}{[[nn]]}\right)^3$.
+      - Nur die Wahrscheinlichkeit für genau einen Film berechnen.
+  c2:
+    hints:
+      - |-
+        $E = \frac{1}{[[nn]]} \sum k \cdot (\text{Anzahl der Filme mit } k \text{ Autos})$.
+      - |-
+        Anzahlen: $[[f1]], [[f2]], [[f3]], [[f4]], [[f5]], [[f6]], [[f7]]$ für $k = 1, \ldots, 7$.
+      - |-
+        Gewichtete Summe durch $[[nn]]$ teilen.
+    solution: |-
+      **1. Gewichtete Summe:** $1 \cdot [[f1]] + 2 \cdot [[f2]] + 3 \cdot [[f3]] + 4 \cdot [[f4]] + 5 \cdot [[f5]] + 6 \cdot [[f6]] + 7 \cdot [[f7]] = [[f1 + 2 * f2 + 3 * f3 + 4 * f4 + 5 * f5 + 6 * f6 + 7 * f7]]$
+
+      **2. Erwartungswert:** $E = \frac{[[f1 + 2 * f2 + 3 * f3 + 4 * f4 + 5 * f5 + 6 * f6 + 7 * f7]]}{[[nn]]} \approx [[fix(ew, 2)]]$
+
+      **Mit GeoGebra:** `Mittelwert({1, 2, 3, 4, 5, 6, 7}, {[[f1]], [[f2]], [[f3]], [[f4]], [[f5]], [[f6]], [[f7]]})`
+
+      **Ergebnis:** $\approx [[fix(ew, 2)]]$
+
+      **Typische Fehler:**
+      - Durch $7$ statt durch $[[nn]]$ teilen.
+      - Die Anzahlen ohne Gewichtung mit $k$ addieren.

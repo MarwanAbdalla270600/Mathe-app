@@ -1,0 +1,58 @@
+id: srdp-bhs-b-filmbewertungen
+subtasks:
+  c1:
+    hints:
+      - |-
+        Der volle Kreis ($360°$) entspricht allen $[[nn]]$ Filmen.
+      - |-
+        $4$ Sterne haben $[[c]]$ Filme.
+      - |-
+        Winkel $= \frac{\text{Anzahl}}{\text{Gesamtzahl}} \cdot 360°$.
+    solution: |-
+      **1. Anteil:** $\frac{[[c]]}{[[nn]]} \approx [[fix(c / nn, 4)]]$
+
+      **2. Winkel:** $[[fix(c / nn, 4)]] \cdot 360° \approx [[fix(360 * c / nn, 1)]]°$
+
+      **Ergebnis:** $\approx [[fix(360 * c / nn, 1)]]°$
+
+      **Typische Fehler:**
+      - Mit $100$ statt $360$ multiplizieren (Prozent statt Grad).
+      - Durch die Anzahl der Kategorien statt durch die Anzahl der Filme teilen.
+  c2:
+    hints:
+      - |-
+        $E(X) = \sum x_i \cdot P(X = x_i)$ mit $P(X = x_i) = \frac{\text{Anzahl}}{[[nn]]}$.
+      - |-
+        Jede Bewertung mit der Anzahl ihrer Filme gewichten.
+      - |-
+        Summe durch $[[nn]]$ teilen.
+    solution: |-
+      **1. Gewichtete Summe:** $3 \cdot [[a]] + 3{,}5 \cdot [[b]] + 4 \cdot [[c]] + 4{,}5 \cdot [[d]] = [[num(3 * a + 3.5 * b + 4 * c + 4.5 * d, 1)]]$
+
+      **2. Erwartungswert:** $E(X) = \frac{[[num(3 * a + 3.5 * b + 4 * c + 4.5 * d, 1)]]}{[[nn]]} \approx [[fix(ew, 3)]]$
+
+      **Mit GeoGebra:** `Mittelwert({3, 3.5, 4, 4.5}, {[[a]], [[b]], [[c]], [[d]]})`
+
+      **Ergebnis:** $E(X) \approx [[fix(ew, 3)]]$
+
+      **Typische Fehler:**
+      - Den Mittelwert der Sternwerte ohne Gewichtung berechnen.
+      - Durch $4$ (Anzahl der Kategorien) statt durch $[[nn]]$ teilen.
+  c3:
+    hints:
+      - |-
+        Mindestens $4$ Sterne haben $[[c]] + [[d]] = [[c + d]]$ Filme.
+      - |-
+        Zwei **verschiedene** Filme: ohne Zurücklegen.
+      - |-
+        $P = \frac{[[c + d]]}{[[nn]]} \cdot \frac{[[c + d - 1]]}{[[nn - 1]]}$.
+    solution: |-
+      **1. Günstige Filme:** $[[c]] + [[d]] = [[c + d]]$
+
+      **2. Ohne Zurücklegen:** $P = \frac{[[c + d]]}{[[nn]]} \cdot \frac{[[c + d - 1]]}{[[nn - 1]]} \approx [[fix(pb, 4)]]$
+
+      **Ergebnis:** $\approx [[fix(pb, 4)]]$
+
+      **Typische Fehler:**
+      - Mit Zurücklegen rechnen: $\left(\frac{[[c + d]]}{[[nn]]}\right)^2$.
+      - Nur die Filme mit genau $4$ Sternen zählen.

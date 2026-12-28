@@ -1,0 +1,42 @@
+id: srdp-bhs-b-flugrouten-geschwindigkeit-kmh
+subtasks:
+  a:
+    hints:
+      - |-
+        Zurückgelegter Weg in Koordinateneinheiten: Betrag des Vektors $\overrightarrow{OP}$.
+      - |-
+        $|\overrightarrow{OP}| = \sqrt{x^2 + y^2 + z^2}$, mal $10$ ergibt Meter.
+      - |-
+        $v = \frac{\text{Weg}}{[[o.t1]] \text{ s}}$ in m/s, dann $\cdot 3{,}6$ für km/h.
+    solution: |-
+      **1. Vektor:** $\overrightarrow{OP}$ hat die Koordinaten von $P = [[o.Pp]]$.
+
+      **2. Weg:** $s = 10 \cdot \sqrt{x_P^2 + y_P^2 + z_P^2}$ m
+
+      **3. Geschwindigkeit:** $v = \frac{s}{[[o.t1]]}$ m/s, umgerechnet $v \cdot 3{,}6$ km/h
+
+      **Mit GeoGebra:** Punkt `P = (x, y, z)` mit den Koordinaten von $P$ eingeben, dann `Länge(Vektor(P)) * 10 / [[o.t1]] * 3.6`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Den Faktor $10$ m pro Einheit vergessen.
+      - Durch $3{,}6$ teilen statt mit $3{,}6$ multiplizieren.
+  b:
+    hints:
+      - |-
+        $|k \cdot \vec v| = |k| \cdot |\vec v|$.
+      - |-
+        Neue Geschwindigkeit: $|[[o1.k]]| \cdot [[o1.s]]$ km/h.
+      - |-
+        $k < 0$ dreht die Richtung um, $k > 0$ behält sie bei.
+    solution: |-
+      **1. Betrag:** $|[[o1.k]]| \cdot [[o1.s]] = [[num(abs(val(o1.k))*o1.s,1)]]$ km/h
+
+      **2. Richtung:** [[val(o1.k) < 0 ? '$k < 0$ ⇒ entgegengesetzte Richtung' : '$k > 0$ ⇒ dieselbe Richtung']]
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Durch $k$ teilen statt mit $k$ zu multiplizieren.
+      - Das Vorzeichen von $k$ für die Richtung ignorieren.

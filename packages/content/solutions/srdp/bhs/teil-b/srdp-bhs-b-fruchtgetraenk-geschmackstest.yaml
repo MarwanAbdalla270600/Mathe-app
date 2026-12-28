@@ -1,0 +1,24 @@
+id: srdp-bhs-b-fruchtgetraenk-geschmackstest
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesamtsumme $1$ ⇒ relative Häufigkeiten. „schmeckt“ gesamt: $\frac{[[o.S]]}{[[o.N]]}$.
+      - |-
+        „schmeckt nicht“ gesamt: $1 - \frac{[[o.S]]}{[[o.N]]}$; Kinder „schmeckt nicht“ = dieser Wert minus $[[o.en]]$.
+      - |-
+        Zeilensumme Kinder: $[[o.ks]] + (\text{Kinder schmeckt nicht})$; Erwachsene: $1$ minus Kinder.
+    solution: |-
+      **1. Summe „schmeckt“:** $\frac{[[o.S]]}{[[o.N]]} = [[num(val(o.S)/val(o.N),2)]]$
+
+      **2. Summe „schmeckt nicht“:** $1 - [[num(val(o.S)/val(o.N),2)]] = [[num(1-val(o.S)/val(o.N),2)]]$
+
+      **3. Kinder „schmeckt nicht“:** $[[num(1-val(o.S)/val(o.N),2)]] - [[o.en]] = [[num(1-val(o.S)/val(o.N)-val(o.en),2)]]$
+
+      **4. Zeilensummen:** Kinder: $[[o.ks]] + [[num(1-val(o.S)/val(o.N)-val(o.en),2)]] = [[num(val(o.ks)+1-val(o.S)/val(o.N)-val(o.en),2)]]$; Erwachsene: $1 - [[num(val(o.ks)+1-val(o.S)/val(o.N)-val(o.en),2)]] = [[num(val(o.S)/val(o.N)+val(o.en)-val(o.ks),2)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Absolute statt relative Häufigkeiten eintragen.
+      - Die Zeilensummen von „schmeckt“ und „schmeckt nicht“ vertauschen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-fitnessgymnastik-venn-anzahlen
+subtasks:
+  a:
+    hints:
+      - |-
+        Außerhalb von $W$, $S$ und $N$: nicht weiblich, kein Senior, nicht neu.
+      - |-
+        Weibliche Personen verteilen sich auf: nur $W$, $W \cap S$, $W \cap N$ ($S \cap N$ ist leer).
+      - |-
+        Männliche Personen: $S \setminus W$, $N \setminus W$ und außerhalb aller Mengen.
+    solution: |-
+      **1. Bereich außerhalb:** männlich, kein Senior und nicht neu eingeschrieben
+
+      **2. Weiblich:** $(W \cap S) \setminus N = [[o.sw]]$, $(W \cap N) \setminus S = [[o.nw]]$, nur $W$: $[[o.w]] - [[o.sw]] - [[o.nw]] = [[o.w-o.sw-o.nw]]$
+
+      **3. Männlich:** $S \setminus W = [[o.sm]]$, $N \setminus W = [[o.nm]]$, außerhalb: $[[o.m]] - [[o.sm]] - [[o.nm]] = [[o.m-o.sm-o.nm]]$
+
+      **Kontrolle:** $[[o.w-o.sw-o.nw]] + [[o.sw]] + [[o.nw]] + [[o.sm]] + [[o.nm]] + [[o.m-o.sm-o.nm]] = [[o.N]]$ ✓
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Seniorinnen bei „nur $W$“ nicht abziehen.
+      - Die männlichen Personen innerhalb von $W$ eintragen.
