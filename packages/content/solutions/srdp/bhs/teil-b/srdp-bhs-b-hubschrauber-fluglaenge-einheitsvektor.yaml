@@ -1,0 +1,44 @@
+id: srdp-bhs-b-hubschrauber-fluglaenge-einheitsvektor
+subtasks:
+  a:
+    hints:
+      - |-
+        Länge des Vektors: $\sqrt{[[o.vx]]^2 + [[o.vy]]^2}$ Einheiten.
+      - |-
+        Mit dem Maßstab $[[o.sc]]$ km pro Einheit multiplizieren.
+      - |-
+        Einheitsvektor: $\vec u_0 = \frac{1}{|\vec u|} \cdot \vec u$ mit $|\vec u| = \sqrt{[[o.ux]]^2 + [[o.uy]]^2}$.
+    solution: |-
+      **1. Länge:** $\sqrt{[[o.vx]]^2 + [[o.vy]]^2} = \sqrt{[[o.vx^2+o.vy^2]]} \approx [[num(sqrt(o.vx^2+o.vy^2),4)]]$ Einheiten $\cdot [[o.sc]] \approx [[num(o.sc*sqrt(o.vx^2+o.vy^2),2)]]$ km
+
+      **2. Betrag von $\vec u$:** $|\vec u| = \sqrt{[[o.ux]]^2 + [[o.uy]]^2} = \sqrt{[[o.ux^2+o.uy^2]]} \approx [[num(sqrt(o.ux^2+o.uy^2),4)]]$
+
+      **3. Einheitsvektor:** $\vec u_0 = \frac{1}{[[num(sqrt(o.ux^2+o.uy^2),4)]]} \cdot \begin{pmatrix} [[o.ux]] \\ [[o.uy]] \end{pmatrix} \approx \begin{pmatrix} [[num(o.ux/sqrt(o.ux^2+o.uy^2),3)]] \\ [[num(o.uy/sqrt(o.ux^2+o.uy^2),3)]] \end{pmatrix}$
+
+      **Mit GeoGebra:** `[[o.sc]] Länge(([[o.vx]], [[o.vy]]))` und `EinheitsVektor(([[o.ux]], [[o.uy]]))`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Maßstab vergessen.
+      - $\vec u$ durch die Summe der Komponenten statt durch den Betrag teilen.
+  b:
+    hints:
+      - |-
+        Die Flugvektoren werden nacheinander angehängt.
+      - |-
+        Endpunkt $= S + \vec v_1 + \vec v_2 + \vec v_3$.
+      - |-
+        Komponentenweise addieren: erst alle $x$-, dann alle $y$-Koordinaten.
+    solution: |-
+      **1. $x$-Koordinate:** $[[((o1.S0 == '(7 \mid -5)' ? 7 : (o1.S0 == '(5 \mid -3)' ? 5 : (o1.S0 == '(8 \mid -2)' ? 8 : (o1.S0 == '(7 \mid -3)' ? 7 : 6)))))]] + ([[((o1.v1 == '\begin{pmatrix} -3 \\ -2 \end{pmatrix}' ? -3 : (o1.v1 == '\begin{pmatrix} -4 \\ -1 \end{pmatrix}' ? -4 : -3)))]]) + ([[((o1.v2 == '\begin{pmatrix} -5 \\ 1 \end{pmatrix}' ? -5 : (o1.v2 == '\begin{pmatrix} -5 \\ 2 \end{pmatrix}' ? -5 : -4)))]]) + ([[((o1.v3 == '\begin{pmatrix} -2 \\ 3 \end{pmatrix}' ? -2 : (o1.v3 == '\begin{pmatrix} 0 \\ 4 \end{pmatrix}' ? 0 : -1)))]]) = [[(((o1.S0 == '(7 \mid -5)' ? 7 : (o1.S0 == '(5 \mid -3)' ? 5 : (o1.S0 == '(8 \mid -2)' ? 8 : (o1.S0 == '(7 \mid -3)' ? 7 : 6)))))+((o1.v1 == '\begin{pmatrix} -3 \\ -2 \end{pmatrix}' ? -3 : (o1.v1 == '\begin{pmatrix} -4 \\ -1 \end{pmatrix}' ? -4 : -3)))+((o1.v2 == '\begin{pmatrix} -5 \\ 1 \end{pmatrix}' ? -5 : (o1.v2 == '\begin{pmatrix} -5 \\ 2 \end{pmatrix}' ? -5 : -4)))+((o1.v3 == '\begin{pmatrix} -2 \\ 3 \end{pmatrix}' ? -2 : (o1.v3 == '\begin{pmatrix} 0 \\ 4 \end{pmatrix}' ? 0 : -1))))]]$
+
+      **2. $y$-Koordinate:** $[[((o1.S0 == '(7 \mid -5)' ? -5 : (o1.S0 == '(5 \mid -3)' ? -3 : (o1.S0 == '(8 \mid -2)' ? -2 : (o1.S0 == '(7 \mid -3)' ? -3 : -4)))))]] + ([[((o1.v1 == '\begin{pmatrix} -3 \\ -2 \end{pmatrix}' ? -2 : (o1.v1 == '\begin{pmatrix} -4 \\ -1 \end{pmatrix}' ? -1 : 5)))]]) + ([[((o1.v2 == '\begin{pmatrix} -5 \\ 1 \end{pmatrix}' ? 1 : (o1.v2 == '\begin{pmatrix} -5 \\ 2 \end{pmatrix}' ? 2 : 2)))]]) + ([[((o1.v3 == '\begin{pmatrix} -2 \\ 3 \end{pmatrix}' ? 3 : (o1.v3 == '\begin{pmatrix} 0 \\ 4 \end{pmatrix}' ? 4 : 4)))]]) = [[(((o1.S0 == '(7 \mid -5)' ? -5 : (o1.S0 == '(5 \mid -3)' ? -3 : (o1.S0 == '(8 \mid -2)' ? -2 : (o1.S0 == '(7 \mid -3)' ? -3 : -4)))))+((o1.v1 == '\begin{pmatrix} -3 \\ -2 \end{pmatrix}' ? -2 : (o1.v1 == '\begin{pmatrix} -4 \\ -1 \end{pmatrix}' ? -1 : 5)))+((o1.v2 == '\begin{pmatrix} -5 \\ 1 \end{pmatrix}' ? 1 : (o1.v2 == '\begin{pmatrix} -5 \\ 2 \end{pmatrix}' ? 2 : 2)))+((o1.v3 == '\begin{pmatrix} -2 \\ 3 \end{pmatrix}' ? 3 : (o1.v3 == '\begin{pmatrix} 0 \\ 4 \end{pmatrix}' ? 4 : 4))))]]$
+
+      **3. Endpunkt:** $([[(((o1.S0 == '(7 \mid -5)' ? 7 : (o1.S0 == '(5 \mid -3)' ? 5 : (o1.S0 == '(8 \mid -2)' ? 8 : (o1.S0 == '(7 \mid -3)' ? 7 : 6)))))+((o1.v1 == '\begin{pmatrix} -3 \\ -2 \end{pmatrix}' ? -3 : (o1.v1 == '\begin{pmatrix} -4 \\ -1 \end{pmatrix}' ? -4 : -3)))+((o1.v2 == '\begin{pmatrix} -5 \\ 1 \end{pmatrix}' ? -5 : (o1.v2 == '\begin{pmatrix} -5 \\ 2 \end{pmatrix}' ? -5 : -4)))+((o1.v3 == '\begin{pmatrix} -2 \\ 3 \end{pmatrix}' ? -2 : (o1.v3 == '\begin{pmatrix} 0 \\ 4 \end{pmatrix}' ? 0 : -1))))]] \mid [[(((o1.S0 == '(7 \mid -5)' ? -5 : (o1.S0 == '(5 \mid -3)' ? -3 : (o1.S0 == '(8 \mid -2)' ? -2 : (o1.S0 == '(7 \mid -3)' ? -3 : -4)))))+((o1.v1 == '\begin{pmatrix} -3 \\ -2 \end{pmatrix}' ? -2 : (o1.v1 == '\begin{pmatrix} -4 \\ -1 \end{pmatrix}' ? -1 : 5)))+((o1.v2 == '\begin{pmatrix} -5 \\ 1 \end{pmatrix}' ? 1 : (o1.v2 == '\begin{pmatrix} -5 \\ 2 \end{pmatrix}' ? 2 : 2)))+((o1.v3 == '\begin{pmatrix} -2 \\ 3 \end{pmatrix}' ? 3 : (o1.v3 == '\begin{pmatrix} 0 \\ 4 \end{pmatrix}' ? 4 : 4))))]])$
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Die Vektoren vom Startpunkt abziehen statt zu addieren.
+      - Einen der drei Vektoren vergessen.

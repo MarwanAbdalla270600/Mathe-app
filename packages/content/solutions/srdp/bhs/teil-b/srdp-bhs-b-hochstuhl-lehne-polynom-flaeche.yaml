@@ -1,0 +1,24 @@
+id: srdp-bhs-b-hochstuhl-lehne-polynom-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Bedingungen: $f(0) = [[o.c0]]$ ⇒ $c = [[o.c0]]$; $f'([[o.p]]) = 0$; $f([[o.p]]) = [[o.yp]]$.
+      - |-
+        $f'(x) = 4ax^3 + 2bx$; $f'([[o.p]]) = 0$ ⇒ $b = -2a \cdot [[o.p]]^2$.
+      - |-
+        Fläche: $\int_{-[[o.p]]}^{[[o.p]]} f(x) \, \mathrm{d}x$ ist die obere Hälfte; wegen der Spiegelung verdoppeln.
+    solution: |-
+      **1. Gleichungssystem:** $c = [[o.c0]]$, $b = -2a \cdot [[o.p^2]]$, $a \cdot [[o.p^4]] + b \cdot [[o.p^2]] + [[o.c0]] = [[o.yp]]$
+
+      **2. Einsetzen:** $a \cdot [[o.p^4]] - 2a \cdot [[o.p^4]] = [[o.yp - o.c0]]$ ⇒ $a = \frac{[[o.c0 - o.yp]]}{[[o.p^4]]} \approx [[num((o.c0-o.yp)/o.p^4,8)]]$, $b = -\frac{[[2*(o.c0 - o.yp)]]}{[[o.p^2]]} \approx [[num(-2*(o.c0-o.yp)/o.p^2,5)]]$
+
+      **3. Fläche:** $A = 2 \cdot \int_{-[[o.p]]}^{[[o.p]]} f(x) \, \mathrm{d}x = 4 \cdot \left(\frac{a}{5} \cdot [[o.p]]^5 + \frac{b}{3} \cdot [[o.p]]^3 + [[o.c0]] \cdot [[o.p]]\right) \approx [[num(4*((o.c0-o.yp)/o.p^4*o.p^5/5-2*(o.c0-o.yp)/o.p^2*o.p^3/3+o.c0*o.p),1)]]$ cm²
+
+      **Mit GeoGebra:** `f(x) = a x^4 + b x^2 + c`, Bedingungen mit `Löse({f(0) = [[o.c0]], f([[o.p]]) = [[o.yp]], f'([[o.p]]) = 0}, {a, b, c})`, dann `2 Integral(f, -[[o.p]], [[o.p]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Fläche nicht verdoppeln (Spiegelung an der $x$-Achse vergessen).
+      - $f([[o.p]]) = 0$ statt $f'([[o.p]]) = 0$ ansetzen.

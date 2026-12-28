@@ -1,0 +1,24 @@
+id: srdp-bhs-b-hauskauf-teilzahlungen-monatsrate
+subtasks:
+  a:
+    hints:
+      - |-
+        Äquivalenzprinzip: Alle Zahlungen auf den Zeitpunkt $0$ abzinsen; ihre Summe muss den Kaufpreis ergeben.
+      - |-
+        Variante 1: $[[o.P]] = Z + Z \cdot q^{-1} + Z \cdot q^{-3}$ mit $q = 1 + [[o.i]]$.
+      - |-
+        Variante 2: Monatszinssatz $i_{12} = (1 + i)^{\frac{1}{12}} - 1$, Barwert der $[[12*o.yrs]]$ nachschüssigen Raten gleich $[[o.P]]$ setzen.
+    solution: |-
+      **1. Teilzahlung:** $Z = \frac{[[o.P]]}{1 + [[num(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))),3)]]^{-1} + [[num(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))),3)]]^{-3}} \approx \frac{[[o.P]]}{[[num(1+(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(-1)+(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(-3),5)]]} \approx [[num(val(o.P)/(1+(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(-1)+(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(-3)),2)]]$ €
+
+      **2. Monatszinssatz:** $i_{12} = [[num(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))),3)]]^{\frac{1}{12}} - 1 \approx [[num(((1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(1/12)-1),7)]]$
+
+      **3. Monatsrate:** $R = \frac{[[o.P]] \cdot i_{12}}{1 - (1 + i_{12})^{-[[12*o.yrs]]}} \approx [[num(val(o.P)*((1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(1/12)-1)/(1-(1+((1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))^(1/12)-1))^(-12*o.yrs)),2)]]$ €
+
+      **Mit GeoGebra:** Im CAS `NLöse([[dot(val(o.P))]] = Z (1 + [[dot(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))]]^(-1) + [[dot(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))]]^(-3)), Z)` und `Rate([[dot(1+((o.i == '3\,\%' ? 0.03 : (o.i == '2{,}5\,\%' ? 0.025 : (o.i == '4\,\%' ? 0.04 : 0.035)))))]]^(1/12) - 1, [[12*o.yrs]], -[[dot(val(o.P))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Jahreszinssatz durch $12$ teilen statt den äquivalenten Monatszinssatz zu verwenden.
+      - Bei Variante 1 die Zahlung nach $3$ Jahren nur mit $q^{-2}$ abzinsen.

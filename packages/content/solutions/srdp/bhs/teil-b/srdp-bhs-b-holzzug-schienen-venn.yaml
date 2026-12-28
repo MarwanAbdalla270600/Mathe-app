@@ -1,0 +1,24 @@
+id: srdp-bhs-b-holzzug-schienen-venn
+subtasks:
+  a:
+    hints:
+      - |-
+        Gerade Schienen (lang, kurz, sehr kurz) verlaufen nur geradlinig.
+      - |-
+        Weichen haben einen geraden und einen kurvigen Ast: Schnittmenge.
+      - |-
+        Gebogene Schienen verlaufen nur kurvig.
+    solution: |-
+      **1. Nur geradlinig:** $[[o.gl]] + [[o.gk]] + [[o.gs]] = [[o.gl+o.gk+o.gs]]$
+
+      **2. Beides:** $[[o.w]]$ Weichen
+
+      **3. Nur kurvig:** $[[o.bk]] + [[o.bl]] = [[o.bk+o.bl]]$ (Kontrolle: $[[o.gl+o.gk+o.gs]] + [[o.w]] + [[o.bk+o.bl]] = [[o.tot]]$)
+
+      **4. Anteil nur geradlinig:** $\frac{[[o.gl+o.gk+o.gs]]}{[[o.tot]]} \approx [[num(100*(o.gl+o.gk+o.gs)/o.tot,2)]]$ %
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Weichen zu „nur geradlinig“ zählen.
+      - Den Anteil auf alle geradlinigen Teile inklusive Weichen beziehen.

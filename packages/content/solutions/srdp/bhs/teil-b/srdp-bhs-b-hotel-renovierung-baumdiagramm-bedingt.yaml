@@ -1,0 +1,42 @@
+id: srdp-bhs-b-hotel-renovierung-baumdiagramm-bedingt
+subtasks:
+  a:
+    hints:
+      - |-
+        Baumdiagramm: 1. Stufe Raucher ($[[num(((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))),4)]]$) / Nichtraucher ($[[num(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))),4)]]$), 2. Stufe renoviert / nicht renoviert.
+      - |-
+        $P(\text{ren.}) = P(R) \cdot P(\text{ren.} \mid R) + P(N) \cdot P(\text{ren.} \mid N)$.
+      - |-
+        $P(N \mid \text{ren.}) = \frac{P(N) \cdot P(\text{ren.} \mid N)}{P(\text{ren.})}$.
+    solution: |-
+      **1. Pfade „renoviert“:** $[[num(((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))),4)]] \cdot [[num(((o.pt == 'die Hälfte' ? 1/2 : (o.pt == 'drei Viertel' ? 3/4 : (o.pt == 'zwei Drittel' ? 2/3 : 3/5)))),4)]] + [[num(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))),4)]] \cdot [[num(o.pN/100,2)]] = [[num(((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5))))*((o.pt == 'die Hälfte' ? 1/2 : (o.pt == 'drei Viertel' ? 3/4 : (o.pt == 'zwei Drittel' ? 2/3 : 3/5)))),4)]] + [[num((1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100,4)]] = [[num((((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5))))*((o.pt == 'die Hälfte' ? 1/2 : (o.pt == 'drei Viertel' ? 3/4 : (o.pt == 'zwei Drittel' ? 2/3 : 3/5))))+(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100),4)]]$, also $\approx [[num(100*(((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5))))*((o.pt == 'die Hälfte' ? 1/2 : (o.pt == 'drei Viertel' ? 3/4 : (o.pt == 'zwei Drittel' ? 2/3 : 3/5))))+(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100),2)]]\,\%$
+
+      **2. Bedingte Wahrscheinlichkeit:** $P(N \mid \text{ren.}) = \frac{[[num((1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100,4)]]}{[[num((((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5))))*((o.pt == 'die Hälfte' ? 1/2 : (o.pt == 'drei Viertel' ? 3/4 : (o.pt == 'zwei Drittel' ? 2/3 : 3/5))))+(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100),4)]]} \approx [[num(100*(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100/(((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5))))*((o.pt == 'die Hälfte' ? 1/2 : (o.pt == 'drei Viertel' ? 3/4 : (o.pt == 'zwei Drittel' ? 2/3 : 3/5))))+(1-((o.rt == 'Ein Viertel' ? 1/4 : (o.rt == 'Zwei Fünftel' ? 2/5 : (o.rt == 'Ein Drittel' ? 1/3 : 1/5)))))*o.pN/100),2)]]\,\%$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Bei (2) $P(\text{ren.} \mid N) = [[o.pN]]\,\%$ angeben (Bedingung vertauscht).
+      - Bei (1) nur einen Pfad berücksichtigen.
+  b:
+    hints:
+      - |-
+        $X$ … Anzahl der Stornierungen, binomialverteilt mit $n = [[o1.n]]$ und $p = [[num(o1.p/100,2)]]$.
+      - |-
+        „Mindestens $[[o1.k]]$“: Gegenereignis „höchstens $[[o1.k - 1]]$“.
+      - |-
+        $P(X \geq [[o1.k]]) = 1 - P(X = 0) - \ldots - P(X = [[o1.k - 1]])$ mit $P(X = j) = \binom{n}{j} p^j (1 - p)^{n - j}$.
+    solution: |-
+      **1. Modell:** $X \sim B([[o1.n]];\, [[num(o1.p/100,2)]])$
+
+      **2. Gegenereignis:** $P(X \geq [[o1.k]]) = 1 - P(X \leq [[o1.k - 1]])$
+
+      **3. Ausschreiben:** Für jedes $j = 0, \ldots, [[o1.k - 1]]$ den Term $\binom{[[o1.n]]}{j} \cdot [[num(o1.p/100,2)]]^j \cdot [[num(1-o1.p/100,2)]]^{[[o1.n]] - j}$ abziehen.
+
+      **Mit GeoGebra:** `1 - Binomial([[o1.n]], [[dot(o1.p/100)]], [[o1.k - 1]], true)` zur Kontrolle.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - $p$ und $1 - p$ vertauschen.
+      - Den Summanden für $j = [[o1.k]]$ mit abziehen.
