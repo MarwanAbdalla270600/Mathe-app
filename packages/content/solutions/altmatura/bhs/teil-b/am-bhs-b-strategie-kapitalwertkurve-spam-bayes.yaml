@@ -1,0 +1,66 @@
+id: am-bhs-b-strategie-kapitalwertkurve-spam-bayes
+subtasks:
+  a1:
+    hints:
+      - |-
+        Der Kapitalwert ist Barwert der Rückflüsse minus Anschaffungskosten.
+      - |-
+        Höhere Anschaffungskosten ⇒ jeder Kapitalwert ist um denselben Betrag kleiner ⇒ Kurve nach unten verschoben.
+      - |-
+        Kapitalwertkurven fallen mit steigendem Zinssatz – wo schneidet die verschobene Kurve die Achse?
+    solution: |-
+      **1. Verschiebung:** $C_0^{(2)}(i) = C_0^{(1)}(i) - $ [[o.dIt]] ⇒ Kurve um [[o.dIt]] nach unten verschoben.
+
+      **2. Nullstelle:** Die Kapitalwertkurve ist fallend; bei $i = [[num(val(o.ir), 1)]] \%$ ist $C_0^{(2)} < 0$ ⇒ die Nullstelle (interner Zinssatz) liegt links davon.
+
+      **3. Folgerung:** interner Zinssatz der zweiten Investition $< [[num(val(o.ir), 1)]] \%$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Verschiebung nach oben annehmen.
+      - Glauben, eine senkrechte Verschiebung ändere den Achsenschnittpunkt nicht.
+  b1:
+    hints:
+      - |-
+        Prozentuelle Änderungen werden als Faktoren multipliziert.
+      - |-
+        $[[o.p1]] \%$ ↔ $[[o.f1]]$, $[[o.p2]] \%$ ↔ $[[o.f2]]$, $[[o.p3]] \%$ ↔ $[[o.f3]]$.
+      - |-
+        Mittlerer Faktor $= \sqrt[3]{\text{Produkt}}$.
+    solution: |-
+      **1. Faktoren:** $[[o.f1]]$, $[[o.f2]]$, $[[o.f3]]$
+
+      **2. Produkt:** $[[o.f1]] \cdot [[o.f2]] \cdot [[o.f3]] = [[num(val(o.f1)*val(o.f2)*val(o.f3), 4)]]$
+
+      **3. Geometrisches Mittel:** $\sqrt[3]{[[num(val(o.f1)*val(o.f2)*val(o.f3), 4)]]} \approx [[num((val(o.f1)*val(o.f2)*val(o.f3))^(1/3), 4)]]$
+
+      **4. Prozent:** $[[num((val(o.f1)*val(o.f2)*val(o.f3))^(1/3), 4)]] - 1 \approx [[o.gm]] \%$ pro Monat
+
+      **Mit GeoGebra:** `([[dot(val(o.f1))]] * [[dot(val(o.f2))]] * [[dot(val(o.f3))]])^(1/3) - 1`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das arithmetische Mittel der Prozentsätze bilden.
+      - Die Gesamtänderung über drei Monate angeben.
+  b2:
+    hints:
+      - |-
+        $P(\text{Spam}) = \frac{1}{[[o.k]]}$, $P(\text{regulär}) = 1 - \frac{1}{[[o.k]]}$.
+      - |-
+        Spam landet mit $1 - [[num(o.ps/100, 2)]]$ im Spam-Ordner, reguläre Mails mit $[[num(o.pr/100, 2)]]$.
+      - |-
+        Bayes: $P(\text{regulär} \mid \text{Ordner}) = \frac{P(\text{regulär} \cap \text{Ordner})}{P(\text{Ordner})}$.
+    solution: |-
+      **1. Wahrscheinlichkeiten:** $P(S) = [[num(1/o.k, 4)]]$, $P(R) = [[num(1 - 1/o.k, 4)]]$; $P(O \mid S) = [[num(1 - o.ps/100, 2)]]$, $P(O \mid R) = [[num(o.pr/100, 2)]]$
+
+      **2. Pfade in den Spam-Ordner:** $P(R \cap O) = [[num(1 - 1/o.k, 4)]] \cdot [[num(o.pr/100, 2)]] = [[num((1 - 1/o.k)*o.pr/100, 4)]]$; $P(S \cap O) = [[num(1/o.k, 4)]] \cdot [[num(1 - o.ps/100, 2)]] = [[num((1 - o.ps/100)/o.k, 4)]]$
+
+      **3. Bayes:** $P(R \mid O) = \frac{[[num((1 - 1/o.k)*o.pr/100, 4)]]}{[[num((1 - 1/o.k)*o.pr/100, 4)]] + [[num((1 - o.ps/100)/o.k, 4)]]} \approx [[num(100*(1 - 1/o.k)*o.pr/((1 - 1/o.k)*o.pr + (100 - o.ps)/o.k), 2)]] \%$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $P(O \mid R) = [[o.pr]] \%$ direkt als Antwort nehmen (Bedingung vertauscht).
+      - [[o.ps]] % als Wahrscheinlichkeit für den Spam-Ordner verwenden – das ist der Posteingang.

@@ -1,0 +1,68 @@
+id: am-bhs-b-streaming-exponentielles-wachstum-wendestelle-logistisch
+subtasks:
+  a1:
+    hints:
+      - |-
+        Gleicher Prozentsatz pro Monat ⇒ exponentielles Wachstum $N(t) = N_0 \cdot a^t$.
+      - |-
+        $N_0 = [[o.N0]]$.
+      - |-
+        $a = 1 + \frac{[[o.p]]}{100}$.
+    solution: |-
+      **1. Modell:** $N(t) = N_0 \cdot a^t$
+
+      **2. Startwert:** $N_0 = [[o.N0]]$
+
+      **3. Faktor:** $a = 1 + \frac{[[o.p]]}{100} = [[num(1 + o.p/100, 2)]]$
+
+      **4. Funktion:** $N(t) = [[o.N0]] \cdot [[num(1 + o.p/100, 2)]]^t$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Lineares Wachstum ansetzen ($+$ Prozent vom Startwert jeden Monat).
+      - $[[num(o.p/100, 2)]]$ statt $[[num(1 + o.p/100, 2)]]$ als Basis verwenden.
+  a2:
+    hints:
+      - |-
+        Setzen Sie $t = [[o.t]]$ in $N(t)$ ein.
+      - |-
+        Für den Zeitpunkt: $[[o.N0]] \cdot [[num(1 + o.p/100, 2)]]^t = [[o.S]]$.
+      - |-
+        Logarithmieren: $t = \frac{\ln([[o.S]] / [[o.N0]])}{\ln([[num(1 + o.p/100, 2)]])}$.
+    solution: |-
+      **1. Kunden für $t = [[o.t]]$:** $N([[o.t]]) = [[o.N0]] \cdot [[num(1 + o.p/100, 2)]]^{[[o.t]]} \approx [[num(val(o.N0)*(1 + o.p/100)^o.t, 0)]]$
+
+      **2. Gleichung:** $[[num(1 + o.p/100, 2)]]^t = \frac{[[o.S]]}{[[o.N0]]} = [[num(val(o.S)/val(o.N0), 3)]]$
+
+      **3. Logarithmieren:** $t = \frac{\ln([[num(val(o.S)/val(o.N0), 3)]])}{\ln([[num(1 + o.p/100, 2)]])} \approx [[num(ln(val(o.S)/val(o.N0))/ln(1 + o.p/100), 1)]]$ Monate
+
+      **Mit GeoGebra:** `N(t) = [[dot(val(o.N0))]] * [[dot(1 + o.p/100)]]^t`, `N([[o.t]])` und `Schneide(N, y = [[dot(val(o.S))]])`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.S]]}{[[o.N0]]}$ durch die Wachstumsrate dividieren statt zu logarithmieren.
+      - Mit $\ln([[num(o.p/100, 2)]])$ statt $\ln([[num(1 + o.p/100, 2)]])$ rechnen.
+  c:
+    hints:
+      - |-
+        Am stärksten wächst $f$ an der Wendestelle (Maximum von $f'$).
+      - |-
+        Bei der logistischen Funktion gilt dort $f(t) = \frac{G}{2}$.
+      - |-
+        $1 + [[o.c]] e^{-[[o.lam]] t} = 2$ ⇒ $e^{-[[o.lam]] t} = \frac{1}{[[o.c]]}$.
+    solution: |-
+      **1. Bedingung:** $f(t) = \frac{[[o.G]]}{2}$ ⇔ $1 + [[o.c]] \cdot e^{-[[o.lam]] t} = 2$
+
+      **2. Umformen:** $e^{-[[o.lam]] t} = \frac{1}{[[o.c]]}$ ⇒ $[[o.lam]] t = \ln([[o.c]])$
+
+      **3. Zeitpunkt:** $t = \frac{\ln([[o.c]])}{[[o.lam]]} \approx [[num(ln(val(o.c))/val(o.lam), 1)]]$ Monate
+
+      **Mit GeoGebra:** `f(t) = [[dot(val(o.G))]] / (1 + [[dot(val(o.c))]] exp(-[[dot(val(o.lam))]] t))`, dann `Wendepunkt(f)`.
+
+      **Ergebnis:** [[o.cA]]
+
+      **Typische Fehler:**
+      - Den Zeitpunkt angeben, an dem die Sättigungsgrenze fast erreicht ist.
+      - $\ln([[o.c]])$ mit $[[o.lam]]$ multiplizieren statt zu dividieren.

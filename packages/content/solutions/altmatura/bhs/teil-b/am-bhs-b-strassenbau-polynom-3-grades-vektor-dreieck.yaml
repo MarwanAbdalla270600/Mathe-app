@@ -1,0 +1,68 @@
+id: am-bhs-b-strassenbau-polynom-3-grades-vektor-dreieck
+subtasks:
+  a1:
+    hints:
+      - |-
+        Vier Unbekannte ⇒ vier Bedingungen: zwei Punkte, zwei Steigungen.
+      - |-
+        $h(x_A) = y_A$, $h(x_B) = y_B$, $h'(x_A) = [[num(val(o.kf), 2)]]$, $h'(x_B) = [[num(val(o.kg), 2)]]$ mit $A = [[o.A]]$, $B = [[o.B]]$.
+      - |-
+        Das lineare Gleichungssystem mit Technologie lösen.
+    solution: |-
+      **1. Ansatz:** $h(x) = a x^3 + b x^2 + c x + d$, $h'(x) = 3 a x^2 + 2 b x + c$
+
+      **2. Bedingungen:** $A = [[o.A]]$ und $B = [[o.B]]$ liegen auf $h$; $h'(x_A) = [[num(val(o.kf), 2)]]$, $h'(x_B) = [[num(val(o.kg), 2)]]$
+
+      **3. Lösen:** 4 lineare Gleichungen in $a, b, c, d$ mit Technologie lösen.
+
+      **4. Kontrolle:** $a < 0$ oder $a > 0$ ergibt sich aus dem Verlauf; $d = h(0)$ muss zum Bild passen.
+
+      **Mit GeoGebra:** Im CAS `h(x) := a x^3 + b x^2 + c x + d` und `Löse({h(x_A) = y_A, h(x_B) = y_B, h'(x_A) = …, h'(x_B) = …}, {a, b, c, d})` mit den Zahlen aus $A$ und $B$.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Steigungen als Funktionswerte einsetzen.
+      - $d$ falsch ablesen – nur wenn $x_A = 0$ ist, gilt $d = y_A$.
+  b1:
+    hints:
+      - |-
+        $\overrightarrow{CD} = D - C$ („Spitze minus Schaft“).
+      - |-
+        Komponentenweise mit $C = [[o.C]]$ und $D = [[o.D]]$ rechnen.
+      - |-
+        Betrag: $|\overrightarrow{CD}| = \sqrt{v_x^2 + v_y^2}$.
+    solution: |-
+      **1. Vektor:** $\overrightarrow{CD} = D - C$ mit $C = [[o.C]]$, $D = [[o.D]]$ (komponentenweise subtrahieren)
+
+      **2. Betrag:** $|\overrightarrow{CD}| = \sqrt{v_x^2 + v_y^2}$ (Satz des Pythagoras)
+
+      **Mit GeoGebra:** `C = …`, `D = …` als Punkte eingeben, dann `v = Vektor(C, D)` und `Länge(v)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $C - D$ statt $D - C$ rechnen (entgegengesetzte Richtung).
+      - Den Betrag als Summe der Koordinatenbeträge berechnen.
+  c1:
+    hints:
+      - |-
+        Flächenformel mit zwei Seiten und eingeschlossenem Winkel: $A = \frac{1}{2} b c \sin(\alpha)$.
+      - |-
+        Cosinussatz: $a^2 = b^2 + c^2 - 2bc\cos(\alpha)$.
+      - |-
+        $\alpha > 90°$ ⇒ $\cos(\alpha) < 0$, also wird $a$ länger als bei einem rechten Winkel.
+    solution: |-
+      **1. Fläche:** $A = \frac{1}{2} \cdot [[num(val(o.b), 1)]] \cdot [[num(val(o.c), 1)]] \cdot \sin([[num(val(o.al), 1)]]°) \approx [[num(0.5*val(o.b)*val(o.c)*sind(val(o.al)), 2)]]$ m²
+
+      **2. Cosinussatz:** $a^2 = [[num(val(o.b), 1)]]^2 + [[num(val(o.c), 1)]]^2 - 2 \cdot [[num(val(o.b), 1)]] \cdot [[num(val(o.c), 1)]] \cdot \cos([[num(val(o.al), 1)]]°) \approx [[num(val(o.b)^2 + val(o.c)^2 - 2*val(o.b)*val(o.c)*cosd(val(o.al)), 2)]]$
+
+      **3. Seite:** $a \approx [[num(sqrt(val(o.b)^2 + val(o.c)^2 - 2*val(o.b)*val(o.c)*cosd(val(o.al))), 2)]]$ m
+
+      **Mit GeoGebra:** `0.5*[[dot(val(o.b))]]*[[dot(val(o.c))]]*sin([[dot(val(o.al))]]°)` und `sqrt([[dot(val(o.b))]]^2 + [[dot(val(o.c))]]^2 - 2*[[dot(val(o.b))]]*[[dot(val(o.c))]]*cos([[dot(val(o.al))]]°))`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\frac{1}{2}$ in der Flächenformel vergessen.
+      - Beim stumpfen Winkel das Vorzeichen des Cosinus übersehen.

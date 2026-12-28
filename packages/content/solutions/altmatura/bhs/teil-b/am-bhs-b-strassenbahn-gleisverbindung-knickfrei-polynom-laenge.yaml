@@ -1,0 +1,46 @@
+id: am-bhs-b-strassenbahn-gleisverbindung-knickfrei-polynom-laenge
+subtasks:
+  b1:
+    hints:
+      - |-
+        Knickfrei heißt: gleicher Funktionswert **und** gleiche Steigung an beiden Anschlussstellen ⇒ 4 Bedingungen.
+      - |-
+        $g([[o.xa]]) = [[o.ya]]$, $g([[o.xb]]) = [[o.yb]]$, $g'([[o.xa]]) = [[o.ka]]$, $g'([[o.xb]]) = [[o.kb]]$.
+      - |-
+        $g'(x) = 3 a x^2 + 2 b x + c$; Potenzen von $[[o.xa]]$ und $[[o.xb]]$ ausrechnen.
+    solution: |-
+      **1. Punkt $A$:** $g([[o.xa]]) = [[o.xa^3]] a + [[o.xa^2]] b + [[o.xa]] c + d = [[o.ya]]$
+
+      **2. Punkt $B$:** $g([[o.xb]]) = [[o.xb^3]] a + [[o.xb^2]] b + [[o.xb]] c + d = [[o.yb]]$
+
+      **3. Steigung in $A$:** $g'([[o.xa]]) = [[3*o.xa^2]] a + [[2*o.xa]] b + c = [[o.ka]]$
+
+      **4. Steigung in $B$:** $g'([[o.xb]]) = [[3*o.xb^2]] a + [[2*o.xb]] b + c = [[o.kb]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Steigungsbedingungen mit $g''$ statt $g'$ aufstellen.
+      - Funktionswert und Steigung bei $B$ vertauschen.
+  b2:
+    hints:
+      - |-
+        Lösen Sie zuerst das Gleichungssystem aus b1 mit Technologie.
+      - |-
+        Bogenlänge: $L = \int_{[[o.xa]]}^{[[o.xb]]} \sqrt{1 + g'(x)^2}\,dx$.
+      - |-
+        Das Integral ist nicht elementar lösbar ⇒ numerisch mit Technologie.
+    solution: |-
+      **1. Koeffizienten:** Gleichungssystem aus b1 lösen ⇒ $g(x) = a x^3 + b x^2 + c x + d$
+
+      **2. Bogenlänge:** $L = \int_{[[o.xa]]}^{[[o.xb]]} \sqrt{1 + (3 a x^2 + 2 b x + c)^2}\,dx$
+
+      **3. Plausibilität:** $L$ muss etwas größer sein als die Luftlinie $\overline{AB} = \sqrt{[[o.xb - o.xa]]^2 + [[o.yb - o.ya]]^2} \approx [[num(sqrt((o.xb - o.xa)^2 + (o.yb - o.ya)^2), 2)]]$ km.
+
+      **Mit GeoGebra:** `g(x) = Polynom({(…)})` bzw. mit `Löse` im CAS die Koeffizienten bestimmen, dann `Länge(g, [[o.xa]], [[o.xb]])` – liefert die Bogenlänge direkt.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Luftlinie $\overline{AB}$ als Gleislänge angeben.
+      - $\int g(x)\,dx$ (Fläche) statt der Bogenlänge berechnen.

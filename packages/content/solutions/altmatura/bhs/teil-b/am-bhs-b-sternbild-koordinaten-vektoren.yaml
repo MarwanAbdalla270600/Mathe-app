@@ -1,0 +1,64 @@
+id: am-bhs-b-sternbild-koordinaten-vektoren
+subtasks:
+  a1:
+    hints:
+      - |-
+        Projizieren Sie $S$ zuerst senkrecht auf die $xy$-Ebene: Der Fußpunkt hat von $O$ den Abstand $\overline{OS} \cos(\delta)$.
+      - |-
+        Die Höhe über der $xy$-Ebene ist $z_S = \overline{OS} \sin(\delta)$.
+      - |-
+        In der $xy$-Ebene gilt: $x = r \cos(\alpha)$, $y = r \sin(\alpha)$ mit $r = \overline{OS} \cos(\delta)$.
+    solution: |-
+      **1. Höhe:** Rechtwinkeliges Dreieck mit Hypotenuse $\overline{OS}$ und Winkel $\delta$ ⇒ $z_S = \overline{OS} \sin(\delta)$
+
+      **2. Projektion:** Länge in der $xy$-Ebene $r = \overline{OS} \cos(\delta)$
+
+      **3. Zerlegung in der Ebene:** $x_S = r \cos(\alpha) = \overline{OS} \cos(\alpha) \cos(\delta)$, $y_S = r \sin(\alpha) = \overline{OS} \sin(\alpha) \cos(\delta)$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\sin(\delta)$ und $\cos(\delta)$ vertauschen ($\delta$ wird von der Ebene aus gemessen, nicht von der $z$-Achse).
+      - $\sin(\alpha)$ und $\cos(\alpha)$ bei $x$ und $y$ vertauschen.
+  b1:
+    hints:
+      - |-
+        Berechnen Sie den Richtungsvektor $\overrightarrow{S_1 S_2} = S_2 - S_1$.
+      - |-
+        $P$ liegt über $S_2$ hinaus: $P = S_2 + [[o.k]] \cdot \overrightarrow{S_1 S_2}$.
+      - |-
+        Komponentenweise rechnen.
+    solution: |-
+      **1. Richtungsvektor:** $\overrightarrow{S_1 S_2} = \begin{pmatrix} [[o.s2x]] - [[o.s1x]] \\ [[o.s2y]] - [[o.s1y]] \end{pmatrix} = \begin{pmatrix} [[num(val(o.s2x) - val(o.s1x), 2)]] \\ [[num(val(o.s2y) - val(o.s1y), 2)]] \end{pmatrix}$
+
+      **2. Punkt:** $P = S_2 + [[o.k]] \cdot \overrightarrow{S_1 S_2} = \begin{pmatrix} [[o.s2x]] + [[o.k]] \cdot ([[num(val(o.s2x) - val(o.s1x), 2)]]) \\ [[o.s2y]] + [[o.k]] \cdot [[num(val(o.s2y) - val(o.s1y), 2)]] \end{pmatrix}$
+
+      **3. Ergebnis:** $P = ([[num(val(o.s2x) + o.k*(val(o.s2x) - val(o.s1x)), 2)]] \mid [[num(val(o.s2y) + o.k*(val(o.s2y) - val(o.s1y)), 2)]])$
+
+      **Mit GeoGebra:** `S1 = ([[dot(val(o.s1x))]], [[dot(val(o.s1y))]])`, `S2 = ([[dot(val(o.s2x))]], [[dot(val(o.s2y))]])`, dann `P = S2 + [[o.k]] (S2 - S1)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Von $S_1$ statt von $S_2$ aus abtragen.
+      - Den Richtungsvektor verkehrt herum ($S_1 - S_2$) verwenden.
+  c1:
+    hints:
+      - |-
+        $\lg\left(\frac{r}{10}\right) = \lg(r) - \lg(10) = \lg(r) - 1$.
+      - |-
+        $[[o.c]] \cdot \lg\left(\frac{r}{10}\right) = [[o.c]] \lg(r) - [[o.c]] = \lg\left(\left(\frac{r}{10}\right)^{[[o.c]]}\right)$.
+      - |-
+        Prüfen Sie jede Option, ob sie sich in $[[o.c]] \lg(r) - [[o.c]]$ umformen lässt.
+    solution: |-
+      **1. Umformen:** $[[o.c]] \cdot \lg\left(\frac{r}{10}\right) = [[o.c]] \lg(r) - [[o.c]] \lg(10) = [[o.c]] \lg(r) - [[o.c]]$
+
+      **2. Gleichwertige Formen:** $\lg\left(\left(\frac{r}{10}\right)^{[[o.c]]}\right)$; $-[[o.c]] \lg\left(\frac{10}{r}\right)$; $-[[o.c]] + \lg(r^{[[o.c]]})$
+
+      **3. Nicht gleichwertig:** $[[o.c]] \lg(r) - \lg(10) = [[o.c]] \lg(r) - 1$ – hier fehlt der Faktor $[[o.c]]$ beim zweiten Logarithmus.
+
+      **Ergebnis:** Nicht gleichwertig ist [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Faktor nur auf den ersten Logarithmus anwenden.
+      - $\lg\left(\frac{10}{r}\right) = -\lg\left(\frac{r}{10}\right)$ übersehen.

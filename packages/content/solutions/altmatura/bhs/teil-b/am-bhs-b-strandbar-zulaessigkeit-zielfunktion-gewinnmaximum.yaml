@@ -1,0 +1,66 @@
+id: am-bhs-b-strandbar-zulaessigkeit-zielfunktion-gewinnmaximum
+subtasks:
+  a2:
+    hints:
+      - |-
+        Stellen Sie die beiden Ungleichungen auf: Vanilleeis und Obers.
+      - |-
+        Eis: $[[o.e1]] x + [[o.e2]] y \leq [[o.K]]$; Obers: $x + y \leq [[o.O]]$.
+      - |-
+        Setzen Sie $x = [[o.x]]$, $y = [[o.y]]$ ein – **beide** Ungleichungen müssen erfüllt sein.
+    solution: |-
+      **1. Eis:** $[[o.e1]] \cdot [[o.x]] + [[o.e2]] \cdot [[o.y]] = [[o.e1*o.x + o.e2*o.y]]$ ⇒ [[o.e1*o.x + o.e2*o.y <= o.K ? '$\\leq$' : '$>$']] $[[o.K]]$
+
+      **2. Obers:** $[[o.x]] + [[o.y]] = [[o.x + o.y]]$ ⇒ [[o.x + o.y <= o.O ? '$\\leq$' : '$>$']] $[[o.O]]$
+
+      **3. Entscheidung:** Die Herstellung ist [[o.e1*o.x + o.e2*o.y <= o.K && o.x + o.y <= o.O ? 'möglich, weil beide Bedingungen erfüllt sind' : 'nicht möglich, weil mindestens eine Bedingung verletzt ist']].
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur eine der beiden Ungleichungen prüfen.
+      - Die Kugelanzahlen von Eiskaffee und Bananensplit vertauschen.
+  c2:
+    hints:
+      - |-
+        Gewinn pro Stück = Verkaufspreis − Herstellungskosten.
+      - |-
+        Eiskaffee: $[[o.p1]] - [[o.k1]]$; Bananensplit: $[[o.p2]] - [[o.k2]]$.
+      - |-
+        $G(x, y) = (\text{Stückgewinn}_1) \cdot x + (\text{Stückgewinn}_2) \cdot y$.
+    solution: |-
+      **1. Stückgewinn Eiskaffee:** $[[o.p1]] - [[o.k1]] = [[num(val(o.p1) - val(o.k1), 2)]]$ €
+
+      **2. Stückgewinn Bananensplit:** $[[o.p2]] - [[o.k2]] = [[num(val(o.p2) - val(o.k2), 2)]]$ €
+
+      **3. Zielfunktion:** $G(x, y) = [[num(val(o.p1) - val(o.k1), 2)]] \cdot x + [[num(val(o.p2) - val(o.k2), 2)]] \cdot y$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Die Verkaufspreise statt der Stückgewinne verwenden (das wäre der Erlös).
+      - Preis und Kosten addieren.
+  c3:
+    hints:
+      - |-
+        Zeichnen Sie die Begrenzungsgeraden $[[o.c1]]$ und $[[o.c2]]$ (jeweils mit „=“) und markieren Sie den Lösungsbereich.
+      - |-
+        Das Maximum einer linearen Zielfunktion liegt in einem Eckpunkt des Lösungsbereichs.
+      - |-
+        Berechnen Sie den Schnittpunkt der beiden Geraden und setzen Sie alle Eckpunkte in $G$ ein.
+    solution: |-
+      **1. Lösungsbereich:** $[[o.c1]]$, $[[o.c2]]$, $x, y \geq 0$
+
+      **2. Eckpunkte:** $(0 \mid 0)$, die beiden Achsenschnittpunkte, die den Bereich begrenzen, und der Schnittpunkt der beiden Begrenzungsgeraden.
+
+      **3. Zielfunktion auswerten:** $G(x, y) = [[num(val(o.p1) - val(o.k1), 2)]] x + [[num(val(o.p2) - val(o.k2), 2)]] y$ in jedem Eckpunkt berechnen; der größte Wert liefert das Optimum.
+
+      **4. Optimum:** [[o.c3A]] liefert den größten Wert von $G$.
+
+      **Mit GeoGebra:** Die beiden Ungleichungen mit `<=` eingeben (z. B. `x + y <= …`) – der Lösungsbereich wird schraffiert; `Schneide(…, …)` liefert den Eckpunkt; die Zielfunktion als Gerade `G(x, y) = …` mit Schieberegler parallel verschieben.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Nicht ganzzahlige Lösungen ungeprüft übernehmen bzw. das Optimum nur „nach Augenmaß“ ablesen.
+      - Nur den Schnittpunkt prüfen und die Eckpunkte auf den Achsen vergessen.
