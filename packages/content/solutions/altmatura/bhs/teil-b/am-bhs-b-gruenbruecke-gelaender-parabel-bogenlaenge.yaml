@@ -1,0 +1,40 @@
+id: am-bhs-b-gruenbruecke-gelaender-parabel-bogenlaenge
+subtasks:
+  c2:
+    hints:
+      - |-
+        Scheitel auf der $y$-Achse: $h(x) = a x^2 + [[o.H]]$.
+      - |-
+        Setzen Sie $B = ([[o.L]] \mid [[o.yB]])$ ein.
+      - |-
+        $a = \frac{[[o.yB]] - [[o.H]]}{[[o.L]]^2}$.
+    solution: |-
+      **1. Ansatz:** $h(x) = a x^2 + [[o.H]]$
+
+      **2. Punkt $B$:** $a \cdot [[o.L * o.L]] + [[o.H]] = [[o.yB]] \Rightarrow a = \frac{[[o.yB - o.H]]}{[[o.L * o.L]]} \approx [[num((o.yB - o.H) / o.L ^ 2, 5)]]$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $a$ positiv ansetzen (die Parabel ist nach unten geöffnet).
+      - Durch $[[o.L]]$ statt durch $[[o.L]]^2$ dividieren.
+  c3:
+    hints:
+      - |-
+        Bogenlänge: $s = \int_{-[[o.L]]}^{[[o.L]]} \sqrt{1 + h'(x)^2}\,dx$.
+      - |-
+        $h'(x) = [[num(2 * (o.yB - o.H) / o.L ^ 2, 5)]] x$.
+      - |-
+        Wegen der Symmetrie: $s = 2 \int_0^{[[o.L]]} \sqrt{1 + h'(x)^2}\,dx$.
+    solution: |-
+      **1. Ableitung:** $h'(x) = [[num(2 * (o.yB - o.H) / o.L ^ 2, 5)]] x$
+
+      **2. Bogenlänge:** $s = 2 \int_0^{[[o.L]]} \sqrt{1 + ([[num(2 * (o.yB - o.H) / o.L ^ 2, 5)]] x)^2}\,dx \approx [[num(((2 * abs((o.yB - o.H) / o.L ^ 2) * o.L) * sqrt(1 + (2 * abs((o.yB - o.H) / o.L ^ 2) * o.L) ^ 2) + ln(2 * abs((o.yB - o.H) / o.L ^ 2) * o.L + sqrt(1 + (2 * abs((o.yB - o.H) / o.L ^ 2) * o.L) ^ 2))) / (2 * abs((o.yB - o.H) / o.L ^ 2)), 2)]]$ m
+
+      **Mit GeoGebra:** `h(x) = [[dot((o.yB - o.H) / o.L ^ 2)]] x^2 + [[o.H]]`, dann `Länge(h, -[[o.L]], [[o.L]])`.
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Die Breite $[[2 * o.L]]$ m statt der Bogenlänge angeben.
+      - Nur von 0 bis $[[o.L]]$ rechnen und nicht verdoppeln.

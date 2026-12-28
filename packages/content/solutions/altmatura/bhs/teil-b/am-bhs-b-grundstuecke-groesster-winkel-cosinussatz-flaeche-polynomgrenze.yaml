@@ -1,0 +1,83 @@
+id: am-bhs-b-grundstuecke-groesster-winkel-cosinussatz-flaeche-polynomgrenze
+subtasks:
+  a1:
+    hints:
+      - |-
+        Im Dreieck liegt der größte Winkel der längsten Seite gegenüber.
+      - |-
+        Ein rechter Winkel gegenüber $c$ würde $a^2 + b^2 = c^2$ bedeuten.
+      - |-
+        Rechnen Sie $a^2 + b^2$ und $c^2$ aus und vergleichen Sie.
+    solution: |-
+      **1. Größter Winkel:** $[[num(val(o.c))]]$ m ist die längste Seite → $\alpha$ ist der größte Winkel.
+
+      **2. Pythagoras prüfen:** $[[num(val(o.a))]]^2 + [[num(val(o.b))]]^2 \approx [[num(val(o.a) ^ 2 + val(o.b) ^ 2, 2)]]$, $[[num(val(o.c))]]^2 = [[num(val(o.c) ^ 2, 2)]]$ – nicht gleich, also kein rechter Winkel ($a^2 + b^2 < c^2$: stumpf).
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Seitenlängen addieren statt quadrieren.
+      - Den größten Winkel der kürzesten Seite zuordnen.
+  a3:
+    hints:
+      - |-
+        Cosinussatz: $\cos(\alpha) = \frac{a^2 + b^2 - c^2}{2ab}$.
+      - |-
+        Einsetzen mit $a = [[num(val(o.a))]]$, $b = [[num(val(o.b))]]$, $c = [[num(val(o.c))]]$.
+      - |-
+        Fläche: $A = \frac{1}{2} a b \sin(\alpha)$.
+    solution: |-
+      **1. Cosinussatz:** $\cos(\alpha) = \frac{[[num(val(o.a))]]^2 + [[num(val(o.b))]]^2 - [[num(val(o.c))]]^2}{2 \cdot [[num(val(o.a))]] \cdot [[num(val(o.b))]]} \approx [[num((val(o.a) ^ 2 + val(o.b) ^ 2 - val(o.c) ^ 2) / (2 * val(o.a) * val(o.b)), 4)]]$
+
+      **2. Winkel:** $\alpha \approx [[num(acosd((val(o.a) ^ 2 + val(o.b) ^ 2 - val(o.c) ^ 2) / (2 * val(o.a) * val(o.b))), 2)]]°$
+
+      **3. Fläche:** $A = \frac{1}{2} \cdot [[num(val(o.a))]] \cdot [[num(val(o.b))]] \cdot \sin(\alpha) \approx [[num(0.5 * val(o.a) * val(o.b) * sind(acosd((val(o.a) ^ 2 + val(o.b) ^ 2 - val(o.c) ^ 2) / (2 * val(o.a) * val(o.b)))), 2)]]$ m²
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den Winkel gegenüber einer anderen Seite berechnen.
+      - $A = a \cdot b \cdot \sin(\alpha)$ ohne $\frac{1}{2}$.
+  b2:
+    hints:
+      - |-
+        Vier Unbekannte – vier Bedingungen: Die Kurve geht durch $O$, $P_1$, $P_2$ und $C$.
+      - |-
+        $f(0) = 0 \Rightarrow d = 0$.
+      - |-
+        Die übrigen drei linearen Gleichungen mit Technologie lösen.
+    solution: |-
+      **1. Ursprung:** $d = 0$
+
+      **2. Gleichungen:**
+      - $a \cdot [[o.x1]]^3 + b \cdot [[o.x1]]^2 + c \cdot [[o.x1]] = [[o.y1]]$
+      - $a \cdot [[o.x2]]^3 + b \cdot [[o.x2]]^2 + c \cdot [[o.x2]] = [[o.y2]]$
+      - $a \cdot [[o.xC]]^3 + b \cdot [[o.xC]]^2 + c \cdot [[o.xC]] = [[o.yC]]$
+
+      **Mit GeoGebra:** `Polynom({(0,0), ([[o.x1]],[[o.y1]]), ([[o.x2]],[[o.y2]]), ([[o.xC]],[[o.yC]])})` liefert $f$ direkt.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Punkt $C$ vergessen (die neue Grenze endet ebenfalls in $C$).
+      - $d \neq 0$ zulassen.
+  b3:
+    hints:
+      - |-
+        Alte Grenze: Gerade $g(x) = \frac{[[o.yC]]}{[[o.xC]]} x$.
+      - |-
+        Zuwachs = Fläche zwischen $g$ und $f$ von 0 bis [[o.xC]].
+      - |-
+        $\int_0^{[[o.xC]]} (g(x) - f(x))\,dx$ mit Technologie.
+    solution: |-
+      **1. Alte Grenze:** $g(x) = [[num(o.yC / o.xC, 4)]] x$
+
+      **2. Fläche dazwischen:** $\int_0^{[[o.xC]]} (g(x) - f(x))\,dx$ (die neue Grenze liegt unterhalb der alten)
+
+      **Mit GeoGebra:** `IntegralZwischen(g, f, 0, [[o.xC]])`
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $f - g$ integrieren und ein negatives Ergebnis erhalten.
+      - Die Fläche unter $f$ allein berechnen.

@@ -1,0 +1,82 @@
+id: am-bhs-b-grundstueck-see-flaeche-teilung-umfang-grunderwerbsteuer
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die Fläche liegt zwischen der $x$-Achse und der Uferlinie von 0 bis [[o.L]].
+      - |-
+        $A = \int_0^{[[o.L]]} u(x)\,dx$.
+      - |-
+        Stammfunktion: $U(x) = -5 \cdot 10^{-6} x^4 + \frac{0{,}014}{3} x^3 - \frac{[[o.c1]]}{2} x^2 + [[o.c0]] x$.
+    solution: |-
+      **1. Ansatz:** $A = \int_0^{[[o.L]]} u(x)\,dx$
+
+      **2. Stammfunktion einsetzen:** $A = U([[o.L]]) - U(0) \approx [[num(-0.000005 * o.L ^ 4 + 0.014 / 3 * o.L ^ 3 - val(o.c1) / 2 * o.L ^ 2 + o.c0 * o.L, 0)]]$ m²
+
+      **Mit GeoGebra:** `u(x) = -2*10^(-5) x^3 + 0.014 x^2 - [[dot(val(o.c1))]] x + [[o.c0]]`, `Integral(u, 0, [[o.L]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Beim Integrieren die Exponenten nicht erhöhen.
+      - Bis zur Nullstelle statt bis $x = [[o.L]]$ integrieren.
+  b2:
+    hints:
+      - |-
+        Drei flächengleiche Teile: Jeder hat $\frac{A}{3}$.
+      - |-
+        $\int_0^{x_1} u(x)\,dx = \frac{A}{3} \approx [[num((-0.000005 * o.L ^ 4 + 0.014 / 3 * o.L ^ 3 - val(o.c1) / 2 * o.L ^ 2 + o.c0 * o.L) / 3, 0)]]$.
+      - |-
+        Die Gleichung in $x_1$ ist vom Grad 4 – mit Technologie lösen.
+    solution: |-
+      **1. Ansatz:** $U(x_1) = \frac{A}{3} \approx [[num((-0.000005 * o.L ^ 4 + 0.014 / 3 * o.L ^ 3 - val(o.c1) / 2 * o.L ^ 2 + o.c0 * o.L) / 3, 0)]]$
+
+      **2. Lösen:** Die einzige Lösung mit $0 < x_1 < [[o.L]]$ ist die gesuchte Grenze.
+
+      **Mit GeoGebra:** `NLöse(Integral(u, 0, t) = Integral(u, 0, [[o.L]]) / 3, t = 100)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $x_1 = \frac{[[o.L]]}{3}$ annehmen (die Uferlinie ist nicht konstant).
+      - Die Hälfte statt eines Drittels ansetzen.
+  b3:
+    hints:
+      - |-
+        $G_2$ liegt zwischen $x = x_1$ und $x = x_2$.
+      - |-
+        Begrenzung: Stück der $x$-Achse, zwei senkrechte Grenzen der Länge $u(x_1)$ und $u(x_2)$, Uferlinie.
+      - |-
+        Die Uferlinie ist gekrümmt – Bogenlänge.
+    solution: |-
+      **1. Gerade Teile:** $x_2 - x_1$ (unten), $u(x_1)$ und $u(x_2)$ (seitlich)
+
+      **2. Uferlinie:** $\int_{x_1}^{x_2} \sqrt{1 + u'(x)^2}\,dx$
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Statt der Bogenlänge das Integral $\int u(x)\,dx$ (Fläche) verwenden.
+      - Die beiden senkrechten Grenzen vergessen.
+  c1:
+    hints:
+      - |-
+        Der Wert wird in Stufen aufgeteilt; jede Stufe hat ihren eigenen Steuersatz.
+      - |-
+        Bis € 250.000: 0,5 %; von 250.000 bis 400.000: 2 %; darüber: 3,5 %.
+      - |-
+        Über € 400.000 liegen € [[num(val(o.W) - 400000, 0)]].
+    solution: |-
+      **1. Erste Stufe:** $250\,000 \cdot 0{,}005 = 1\,250$ €
+
+      **2. Zweite Stufe:** $150\,000 \cdot 0{,}02 = 3\,000$ €
+
+      **3. Dritte Stufe:** $[[num(val(o.W) - 400000, 0)]] \cdot 0{,}035 = [[num((val(o.W) - 400000) * 0.035, 2)]]$ €
+
+      **4. Summe:** $[[num(4250 + (val(o.W) - 400000) * 0.035, 2)]]$ €
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den gesamten Wert mit 3,5 % besteuern.
+      - In der dritten Stufe den gesamten Wert statt nur des Teils über € 400.000 nehmen.

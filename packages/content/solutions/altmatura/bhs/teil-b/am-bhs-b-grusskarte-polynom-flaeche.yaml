@@ -1,0 +1,76 @@
+id: am-bhs-b-grusskarte-polynom-flaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        Fünf Unbekannte ($a$ bis $e$) brauchen fünf Bedingungen.
+      - |-
+        Vier Punkte liefern vier Gleichungen der Form $f(x) = y$.
+      - |-
+        Waagrechte Tangente in $D$: $f'([[o.xD]]) = 0$.
+    solution: |-
+      **1. Punkte:** $f(0) = [[o.yA]]$, $f(2) = [[o.yB]]$, $f(4{,}36) = [[o.yC]]$, $f([[o.xD]]) = [[o.yD]]$
+
+      **2. Tangente:** $f'([[o.xD]]) = 0$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die waagrechte Tangente mit $f''$ (Wendepunkt) ausdrücken.
+      - Eine Bedingung zu wenig aufstellen.
+  a2:
+    hints:
+      - |-
+        Aus $f(0) = [[o.yA]]$ folgt sofort $e = [[o.yA]]$.
+      - |-
+        Die übrigen vier Gleichungen bilden ein lineares System in $a, b, c, d$.
+      - |-
+        Lösen mit Technologie.
+    solution: |-
+      **1. Konstante:** $e = [[o.yA]]$
+
+      **2. System lösen:** $a \approx [[o.a]]$, $b \approx [[o.b]]$, $c \approx [[o.c]]$, $d \approx [[o.d]]$
+
+      **Mit GeoGebra:** CAS: `Löse({f(2) = [[dot(val(o.yB))]], f(4.36) = [[dot(val(o.yC))]], f([[dot(val(o.xD))]]) = [[dot(val(o.yD))]], f'([[dot(val(o.xD))]]) = 0}, {a, b, c, d})` mit `f(x) := a x^4 + b x^3 + c x^2 + d x + [[o.yA]]`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $e = 0$ setzen.
+      - Zu stark gerundete Zwischenwerte weiterverwenden.
+  b1:
+    hints:
+      - |-
+        Trapez links: $\frac{[[o.yA]] + [[o.yD]]}{2} \cdot [[o.xD]]$; Rechteck rechts: $[[o.yD]] \cdot [[o.xD]]$.
+      - |-
+        Relativer Fehler: $\frac{A_N - A}{A}$.
+      - |-
+        Den Betrag nehmen.
+    solution: |-
+      **1. Näherung:** $A_N = \frac{[[o.yA]] + [[o.yD]]}{2} \cdot [[o.xD]] + [[o.yD]] \cdot [[o.xD]] \approx [[o.AN]]$ cm²
+
+      **2. Relativer Fehler:** $\left|\frac{[[o.AN]] - [[o.Aex]]}{[[o.Aex]]}\right| \approx [[num(abs(val(o.AN) - val(o.Aex)) / val(o.Aex), 5)]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Durch $A_N$ statt durch den exakten Wert dividieren.
+      - Den absoluten Fehler in cm² angeben.
+  c1:
+    hints:
+      - |-
+        Gewinn = Erlös − Kosten.
+      - |-
+        Im Diagramm ist das der senkrechte Abstand zwischen den beiden Graphen.
+      - |-
+        Der Erlösgraph muss oberhalb des Kostengraphen liegen.
+    solution: |-
+      **1. Gewinn:** $G(x) = E(x) - K(x)$
+
+      **2. Ablesen:** Je größer der senkrechte Abstand (Erlös über Kosten), desto größer der Gewinn.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Auf die Höhe des Erlösgraphen allein achten.
+      - Auf die Steigung statt auf den Abstand schauen.

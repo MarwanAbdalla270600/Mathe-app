@@ -1,0 +1,80 @@
+id: am-bhs-b-guertelproduktion-lineare-optimierung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Zeitbedarf: $[[o.ta]] x + [[o.tb]] y$ Minuten.
+      - |-
+        „Höchstens“ → $\le$.
+      - |-
+        Stückzahl insgesamt: $x + y$.
+    solution: |-
+      **1. Zeit:** $[[o.ta]] x + [[o.tb]] y \le [[o.T]]$
+
+      **2. Stückzahl:** $x + y \le [[o.M]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Zeiten den Marken vertauscht zuordnen.
+      - $\ge$ statt $\le$ verwenden.
+  b1:
+    hints:
+      - |-
+        $(0 \mid [[o.y0]])$ ist der $y$-Achsenabschnitt.
+      - |-
+        Steigung $k = \frac{0 - [[o.y0]]}{[[o.x0]] - 0}$.
+      - |-
+        $y = k x + [[o.y0]]$.
+    solution: |-
+      **1. Steigung:** $k = -\frac{[[o.y0]]}{[[o.x0]]} = [[num(-o.y0 / o.x0, 4)]]$
+
+      **2. Gleichung:** $y = [[num(-o.y0 / o.x0, 4)]] x + [[o.y0]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Kehrwert $-\frac{[[o.x0]]}{[[o.y0]]}$ als Steigung nehmen.
+      - Das Vorzeichen vergessen.
+  c1:
+    hints:
+      - |-
+        Das Optimum liegt in einem Eckpunkt des Lösungsbereichs.
+      - |-
+        Eckpunkte: $(0 \mid 0)$, $([[o.xm]] \mid 0)$, $([[o.xm]] \mid [[o.s - o.xm]])$, $([[o.s - o.ym]] \mid [[o.ym]])$, $(0 \mid [[o.ym]])$.
+      - |-
+        $Z = [[o.p]] x + [[o.q]] y$ in allen Eckpunkten berechnen.
+    solution: |-
+      **1. Eckpunkte und Werte:**
+      - $Z([[o.xm]] \mid 0) = [[o.p * o.xm]]$
+      - $Z([[o.xm]] \mid [[o.s - o.xm]]) = [[o.p * o.xm + o.q * (o.s - o.xm)]]$
+      - $Z([[o.s - o.ym]] \mid [[o.ym]]) = [[o.p * (o.s - o.ym) + o.q * o.ym]]$
+      - $Z(0 \mid [[o.ym]]) = [[o.q * o.ym]]$
+
+      **2. Maximum:** $([[o.xo]] \mid [[o.yo]])$ mit $Z = [[o.Zo]]$ €
+
+      **Mit GeoGebra:** Lösungsbereich zeichnen und die Niveaulinie `[[o.p]] x + [[o.q]] y = k` mit Schieberegler $k$ verschieben.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Nur die Achsenpunkte prüfen.
+      - Einen Punkt außerhalb des Lösungsbereichs verwenden.
+  d1:
+    hints:
+      - |-
+        Die Niveaulinien einer linearen Zielfunktion sind parallele Geraden.
+      - |-
+        Von einem inneren Punkt aus kann man die Niveaulinie immer noch weiter verschieben.
+      - |-
+        Das Verschieben endet erst am Rand – in einer Ecke oder entlang einer Randkante.
+    solution: |-
+      **1. Argument:** In einem inneren Punkt kann man sich in Richtung des Gradienten $(p \mid q)$ bewegen und erhöht dabei $Z$.
+
+      **2. Folgerung:** Das Maximum liegt am Rand des Lösungsbereichs (Eckpunkt oder ganze Randstrecke).
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Wie bei quadratischen Funktionen ein inneres Maximum erwarten.
+      - Annehmen, das Optimum hänge vom Mittelpunkt des Bereichs ab.

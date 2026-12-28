@@ -1,0 +1,96 @@
+id: am-bhs-b-grenzkosten-grenzerloes-flaeche
+subtasks:
+  a1:
+    hints:
+      - |-
+        Mittlere Änderungsrate = Differenzenquotient.
+      - |-
+        $\frac{K([[o.x2]]) - K([[o.x1]])}{[[o.x2]] - [[o.x1]]}$.
+      - |-
+        $K([[o.x1]]) \approx [[o.Kx1]]$, $K([[o.x2]]) = [[o.Kx2]]$.
+    solution: |-
+      **1. Funktionswerte:** $K([[o.x1]]) \approx [[o.Kx1]]$, $K([[o.x2]]) = [[o.Kx2]]$
+
+      **2. Differenzenquotient:** $\frac{[[o.Kx2]] - [[o.Kx1]]}{[[o.dx]]} \approx [[num((val(o.Kx2) - val(o.Kx1)) / o.dx, 2)]]$ GE/ME
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur die Kostendifferenz angeben, ohne durch [[o.dx]] zu dividieren.
+      - Die Grenzkosten $K'$ an einer Stelle berechnen.
+  a2:
+    hints:
+      - |-
+        Grenzkosten = $K'(x)$.
+      - |-
+        $K'(x) = [[o.k33]] x^2 - [[o.k22]] x + [[o.k1]]$.
+      - |-
+        $K'([[o.x1]])$ ist näherungsweise der Kostenzuwachs für die nächste ME.
+    solution: |-
+      **1. Ableitung:** $K'(x) = [[o.k33]] x^2 - [[o.k22]] x + [[o.k1]]$
+
+      **2. Einsetzen:** $K'([[o.x1]]) = [[num(val(o.k33) * o.x1 ^ 2 - val(o.k22) * o.x1 + val(o.k1), 2)]]$ GE/ME
+
+      **3. Deutung:** Die Produktion der nächsten ME (von [[o.x1]] auf [[o.x1 + 1]]) kostet rund $[[o.Kd]]$ GE zusätzlich.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Grenzkosten als Kosten pro Stück (Stückkosten) deuten.
+      - $K([[o.x1]])$ statt $K'([[o.x1]])$ berechnen.
+  b1:
+    hints:
+      - |-
+        Schreiben Sie $\frac{d}{x} = d \cdot x^{-1}$.
+      - |-
+        Potenzregel: $(x^{-1})' = -x^{-2}$.
+      - |-
+        Die übrigen Summanden werden wie gewohnt abgeleitet.
+    solution: |-
+      **1. Umschreiben:** $\overline{K}(x) = a x^2 + b x + c + d x^{-1}$
+
+      **2. Ableiten:** $\overline{K}'(x) = 2 a x + b + 0 - d x^{-2} = 2 a x + b - \frac{d}{x^2}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\frac{d}{x}$ unverändert stehen lassen.
+      - Das Minuszeichen der Potenzregel vergessen.
+  c1:
+    hints:
+      - |-
+        Gerade durch $(0 \mid [[o.p0]])$ und $([[o.xN]] \mid 0)$.
+      - |-
+        Steigung $-\frac{[[o.p0]]}{[[o.xN]]}$.
+      - |-
+        Die Fläche unter $E'$ von 0 bis $x$ ist $E(x) - E(0) = E(x)$ – ein Trapez.
+    solution: |-
+      **1. Grenzerlös:** $E'(x) = -\frac{[[o.p0]]}{[[o.xN]]} x + [[o.p0]]$
+
+      **2. Fläche (Trapez):** $\int_0^{[[o.xa]]} E'(x)\,dx = \frac{[[o.p0]] + E'([[o.xa]])}{2} \cdot [[o.xa]] = [[num(o.p0 * o.xa - o.p0 / (2 * o.xN) * o.xa ^ 2, 2)]]$
+
+      **3. Deutung:** Wegen $E(0) = 0$ ist das der Erlös bei [[o.xa]] ME.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Fläche als Gewinn oder Preis deuten.
+      - Die Steigung mit positivem Vorzeichen ansetzen.
+  c2:
+    hints:
+      - |-
+        $E'(x) = 0$ ist die notwendige Bedingung für ein Extremum von $E$.
+      - |-
+        Links der Nullstelle ist $E' > 0$ ($E$ steigt), rechts $E' < 0$ ($E$ fällt).
+      - |-
+        Vorzeichenwechsel von + nach − bedeutet Maximum.
+    solution: |-
+      **1. Bedingung:** $E'([[o.xN]]) = 0$
+
+      **2. Vorzeichen:** $E'$ wechselt von + auf − → $E$ hat bei [[o.xN]] ME ein Maximum.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Die Nullstelle von $E'$ als Nullstelle von $E$ deuten.
+      - Ein Gewinnmaximum ableiten (dafür braucht man auch die Kosten).
