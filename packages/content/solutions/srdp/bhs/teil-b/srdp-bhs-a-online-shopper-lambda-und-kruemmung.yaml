@@ -1,0 +1,24 @@
+id: srdp-bhs-a-online-shopper-lambda-und-kruemmung
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Jahr $[[o.yr]]$ entspricht $t = [[o.n]]$.
+      - |-
+        $[[o.S]] - [[o.Am]] \cdot e^{-[[o.n]]\lambda} = [[o.y]]$ nach $\lambda$ lösen.
+      - |-
+        $A'(t) = [[o.Am]]\lambda e^{-\lambda t}$ und $A''(t) = -[[o.Am]]\lambda^2 e^{-\lambda t}$: Vorzeichen bestimmen.
+    solution: |-
+      **1. Gleichung:** $e^{-[[o.n]]\lambda} = \frac{[[o.S]] - [[o.y]]}{[[o.Am]]} = \frac{[[o.S - o.y]]}{[[o.Am]]}$
+
+      **2. Parameter:** $\lambda = -\frac{1}{[[o.n]]} \ln\left(\frac{[[o.S - o.y]]}{[[o.Am]]}\right) \approx [[num(-ln((o.S-o.y)/o.Am)/o.n,4)]]$
+
+      **3. Ableitungen:** $A'(t) = [[o.Am]] \lambda \cdot e^{-\lambda t} > 0$ (steigend), $A''(t) = -[[o.Am]] \lambda^2 \cdot e^{-\lambda t} < 0$ (rechtsgekrümmt) für alle $t$, also auch für $t_0$.
+
+      **Mit GeoGebra:** `Löse([[o.S]] - [[o.Am]] exp(-[[o.n]] k) = [[o.y]], k)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $t = [[o.yr]]$ statt $t = [[o.n]]$ einsetzen.
+      - Steigender Graph mit Linkskrümmung verwechseln ($A''$ ist negativ, weil das Wachstum abflacht).

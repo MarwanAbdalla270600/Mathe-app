@@ -1,0 +1,22 @@
+id: srdp-bhs-a-niedrigzinsphase-halbierungszeit
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine exponentielle Regression $L(t) = a \cdot b^t$ durchführen.
+      - |-
+        Halbierungszeit $\tau$: $b^{\tau} = \frac{1}{2}$.
+      - |-
+        $\tau = \frac{\ln(0{,}5)}{\ln(b)}$.
+    solution: |-
+      **1. Regression:** $L(t) \approx [[num(exp(((0.4166666666666667*ln(val(o.y0)) + 0.3333333333333333*ln(val(o.y1)) + 0.25*ln(val(o.y2)) + 0.16666666666666666*ln(val(o.y3)) + 0.08333333333333333*ln(val(o.y4)) - 0.08333333333333333*ln(val(o.y6)) - 0.16666666666666666*ln(val(o.y7))))),3)]] \cdot [[num(exp(((0 - 0.08333333333333333*ln(val(o.y0)) - 0.05952380952380952*ln(val(o.y1)) - 0.03571428571428571*ln(val(o.y2)) - 0.011904761904761904*ln(val(o.y3)) + 0.011904761904761904*ln(val(o.y4)) + 0.03571428571428571*ln(val(o.y5)) + 0.05952380952380952*ln(val(o.y6)) + 0.08333333333333333*ln(val(o.y7))))),4)]]^t$ (Technologie passt $\ln L$ linear an)
+
+      **2. Halbierungszeit:** $[[num(exp(((0 - 0.08333333333333333*ln(val(o.y0)) - 0.05952380952380952*ln(val(o.y1)) - 0.03571428571428571*ln(val(o.y2)) - 0.011904761904761904*ln(val(o.y3)) + 0.011904761904761904*ln(val(o.y4)) + 0.03571428571428571*ln(val(o.y5)) + 0.05952380952380952*ln(val(o.y6)) + 0.08333333333333333*ln(val(o.y7))))),4)]]^{\tau} = 0{,}5$ ⇒ $\tau = \frac{\ln(0{,}5)}{\ln([[num(exp(((0 - 0.08333333333333333*ln(val(o.y0)) - 0.05952380952380952*ln(val(o.y1)) - 0.03571428571428571*ln(val(o.y2)) - 0.011904761904761904*ln(val(o.y3)) + 0.011904761904761904*ln(val(o.y4)) + 0.03571428571428571*ln(val(o.y5)) + 0.05952380952380952*ln(val(o.y6)) + 0.08333333333333333*ln(val(o.y7))))),4)]])} \approx [[num(ln(0.5)/(((0 - 0.08333333333333333*ln(val(o.y0)) - 0.05952380952380952*ln(val(o.y1)) - 0.03571428571428571*ln(val(o.y2)) - 0.011904761904761904*ln(val(o.y3)) + 0.011904761904761904*ln(val(o.y4)) + 0.03571428571428571*ln(val(o.y5)) + 0.05952380952380952*ln(val(o.y6)) + 0.08333333333333333*ln(val(o.y7))))),2)]]$ Jahre
+
+      **Mit GeoGebra:** `L = TrendExp2({(0, [[dot(val(o.y0))]]), (1, [[dot(val(o.y1))]]), (2, [[dot(val(o.y2))]]), (3, [[dot(val(o.y3))]]), (4, [[dot(val(o.y4))]]), (5, [[dot(val(o.y5))]]), (6, [[dot(val(o.y6))]]), (7, [[dot(val(o.y7))]])})`, dann `Löse(L(t) = L(0) / 2, t)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare statt exponentieller Regression verwenden.
+      - $L(t) = 0{,}5$ lösen (Zeitpunkt, an dem der Zinssatz $0{,}5$ % beträgt) statt der Halbierungszeit.

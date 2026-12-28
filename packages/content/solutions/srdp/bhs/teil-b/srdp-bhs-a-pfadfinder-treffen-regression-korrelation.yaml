@@ -1,0 +1,24 @@
+id: srdp-bhs-a-pfadfinder-treffen-regression-korrelation
+subtasks:
+  a:
+    hints:
+      - |-
+        Wertepaare eingeben und eine lineare Regression $f(t) = k \cdot t + d$ durchführen.
+      - |-
+        Den Korrelationskoeffizienten $r$ liefert die Technologie mit.
+      - |-
+        Vorzeichen von $r$ = Vorzeichen der Steigung.
+    solution: |-
+      **1. Regression:** $f(t) \approx [[num(((0 - 0.020833333333333332*val(o.y0) - 0.01488095238095238*val(o.y1) - 0.008928571428571428*val(o.y2) - 0.002976190476190476*val(o.y3) + 0.002976190476190476*val(o.y4) + 0.008928571428571428*val(o.y5) + 0.01488095238095238*val(o.y6) + 0.020833333333333332*val(o.y7))),4)]] \cdot t [[((0.4166666666666667*val(o.y0) + 0.3333333333333333*val(o.y1) + 0.25*val(o.y2) + 0.16666666666666666*val(o.y3) + 0.08333333333333333*val(o.y4) - 0.08333333333333333*val(o.y6) - 0.16666666666666666*val(o.y7))) < 0 ? '-' : '+']] [[num(abs(((0.4166666666666667*val(o.y0) + 0.3333333333333333*val(o.y1) + 0.25*val(o.y2) + 0.16666666666666666*val(o.y3) + 0.08333333333333333*val(o.y4) - 0.08333333333333333*val(o.y6) - 0.16666666666666666*val(o.y7)))),2)]]$
+
+      **2. Korrelation:** $r \approx [[num((((0 - 0.020833333333333332*val(o.y0) - 0.01488095238095238*val(o.y1) - 0.008928571428571428*val(o.y2) - 0.002976190476190476*val(o.y3) + 0.002976190476190476*val(o.y4) + 0.008928571428571428*val(o.y5) + 0.01488095238095238*val(o.y6) + 0.020833333333333332*val(o.y7)))*sqrt(672.0/(val(o.y0)^2+val(o.y1)^2+val(o.y2)^2+val(o.y3)^2+val(o.y4)^2+val(o.y5)^2+val(o.y6)^2+val(o.y7)^2-(val(o.y0)+val(o.y1)+val(o.y2)+val(o.y3)+val(o.y4)+val(o.y5)+val(o.y6)+val(o.y7))^2/8))),3)]]$
+
+      **3. Deutung:** positive Steigung ⇒ $r > 0$; $|r|$ nahe 1 ⇒ starker linearer Zusammenhang.
+
+      **Mit GeoGebra:** `l = {(0, [[dot(val(o.y0))]]), (4, [[dot(val(o.y1))]]), (8, [[dot(val(o.y2))]]), (12, [[dot(val(o.y3))]]), (16, [[dot(val(o.y4))]]), (20, [[dot(val(o.y5))]]), (24, [[dot(val(o.y6))]]), (28, [[dot(val(o.y7))]])}`, `f = TrendPoly(l, 1)`, `KorrelationsKoeffizient(l)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - $r$ negativ angeben, obwohl die Teilnehmerzahlen tendenziell steigen.
