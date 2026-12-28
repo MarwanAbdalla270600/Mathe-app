@@ -1,0 +1,26 @@
+id: srdp-bhs-b-kostenanalyse-zielfunktion-optimum
+subtasks:
+  a:
+    hints:
+      - |-
+        Stückgewinn = Verkaufspreis − Herstellungskosten.
+      - |-
+        $G(x, y) = ([[o.v1]] - [[o.k1]]) x + ([[o.v2]] - [[o.k2]]) y$.
+      - |-
+        $G$ in allen Eckpunkten des Lösungsbereichs berechnen.
+    solution: |-
+      **1. Zielfunktion:** $G(x, y) = [[o.v1-o.k1]] x + [[o.v2-o.k2]] y$
+
+      **2. Eckpunkte:**
+      - $G(0, [[o.Ym]]) = [[((o.v1-o.k1)*(0)+(o.v2-o.k2)*(o.Ym))]]$
+      - $G([[min(o.Xm,max(0,o.S-o.Ym))]], [[o.Ym]]) = [[((o.v1-o.k1)*(min(o.Xm,max(0,o.S-o.Ym)))+(o.v2-o.k2)*(o.Ym))]]$
+      - $G([[o.Xm]], [[min(o.Ym,max(0,o.S-o.Xm))]]) = [[((o.v1-o.k1)*(o.Xm)+(o.v2-o.k2)*(min(o.Ym,max(0,o.S-o.Xm))))]]$
+      - $G([[o.Xm]], 0) = [[((o.v1-o.k1)*(o.Xm)+(o.v2-o.k2)*(0))]]$
+
+      **3. Maximum:** $[[max(max(((o.v1-o.k1)*(0)+(o.v2-o.k2)*(o.Ym)),((o.v1-o.k1)*(min(o.Xm,max(0,o.S-o.Ym)))+(o.v2-o.k2)*(o.Ym))),max(((o.v1-o.k1)*(o.Xm)+(o.v2-o.k2)*(min(o.Ym,max(0,o.S-o.Xm)))),((o.v1-o.k1)*(o.Xm)+(o.v2-o.k2)*(0))))]]$ GE
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Verkaufspreise oder Kosten allein als Koeffizienten verwenden.
+      - Einen Punkt außerhalb des Lösungsbereichs wählen.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-kredit-fraesmaschine-rate-zinssatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Die Gleichung nach $R$ umformen: durch den Bruch dividieren.
+      - |-
+        $R = \frac{[[o.K]] \cdot [[o.q]] \cdot ([[o.q]] - 1) \cdot [[o.q]]^{[[o.n]]}}{[[o.q]]^{[[o.n]]} - 1}$.
+      - |-
+        $q = 1 + i$ ⇒ $i = q - 1$.
+    solution: |-
+      **1. Umformen:** $R = \frac{[[o.K]] \cdot [[o.q]] \cdot ([[o.q]] - 1) \cdot [[o.q]]^{[[o.n]]}}{[[o.q]]^{[[o.n]]} - 1}$
+
+      **2. Einsetzen:** $[[o.q]]^{[[o.n]]} \approx [[num(val(o.q)^o.n,5)]]$ ⇒ $R \approx [[num(val(o.K)*val(o.q)*(val(o.q)-1)*val(o.q)^o.n/(val(o.q)^o.n-1),2)]]$ €
+
+      **3. Zinssatz:** $i = [[o.q]] - 1 = [[num(100*(val(o.q)-1),4)]]\,\%$ p.a.
+
+      **Deutung:** Der zusätzliche Faktor $[[o.q]]$ auf der linken Seite bedeutet: Die erste Rate ist erst nach $2$ Jahren fällig (Barwert wird um ein Jahr verschoben).
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $i = [[num(100*val(o.q),2)]]\,\%$ statt $q - 1$.
+      - Beim Umformen den Faktor $[[o.q]]$ auf der linken Seite vergessen.

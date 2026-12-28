@@ -1,0 +1,26 @@
+id: srdp-bhs-b-kontoueberziehung-effektivzins-ratenhoehe
+subtasks:
+  a:
+    hints:
+      - |-
+        Kontostand nach 2 Monaten: $-[[o.D]] \cdot q_{12}^2 + [[o.Pz]] \cdot q_{12} + [[o.Pz]] = [[o.end]]$.
+      - |-
+        Quadratische Gleichung in $q_{12}$ lösen (positive Lösung), dann $i = q_{12}^{12} - 1$.
+      - |-
+        Rate: $R = [[o.P]] \cdot \frac{q^{n} \cdot (q - 1)}{q^{n} - 1}$ mit $q = 1 + [[o.im]]$ und $n = [[12*o.yrs]]$.
+    solution: |-
+      **1. Gleichung:** $[[o.D]] q_{12}^2 - [[o.Pz]] q_{12} - ([[o.Pz]] - [[o.end]]) = 0$
+
+      **2. Lösung:** $q_{12} = \frac{[[o.Pz]] + \sqrt{[[o.Pz]]^2 + 4 \cdot [[o.D]] \cdot [[num(val(o.Pz)-val(o.end),2)]]}}{2 \cdot [[o.D]]} \approx [[num(((val(o.Pz)+sqrt(val(o.Pz)^2+4*val(o.D)*(val(o.Pz)-val(o.end))))/(2*val(o.D))),5)]]$
+
+      **3. Effektivzinssatz:** $i = [[num(((val(o.Pz)+sqrt(val(o.Pz)^2+4*val(o.D)*(val(o.Pz)-val(o.end))))/(2*val(o.D))),5)]]^{12} - 1 \approx [[num(100*(((val(o.Pz)+sqrt(val(o.Pz)^2+4*val(o.D)*(val(o.Pz)-val(o.end))))/(2*val(o.D)))^12-1),2)]]\,\%$
+
+      **4. Rate:** $q = [[num(1+(val(o.im)/100),4)]]$, $R = [[o.P]] \cdot \frac{[[num(1+(val(o.im)/100),4)]]^{[[12*o.yrs]]} \cdot [[num((val(o.im)/100),4)]]}{[[num(1+(val(o.im)/100),4)]]^{[[12*o.yrs]]} - 1} \approx [[num(val(o.P)*(1+(val(o.im)/100))^(12*o.yrs)*(val(o.im)/100)/((1+(val(o.im)/100))^(12*o.yrs)-1),2)]]$ €
+
+      **Mit GeoGebra:** `NLöse(-[[dot(val(o.D))]] x^2 + [[dot(val(o.Pz))]] x + [[dot(val(o.Pz))]] = [[dot(val(o.end))]], x = 1)` und `Rate([[dot((val(o.im)/100))]], [[12*o.yrs]], -[[dot(val(o.P))]])`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Den Monatszinssatz mit $12$ multiplizieren statt $q_{12}^{12} - 1$ zu rechnen.
+      - Die Einzahlungen falsch aufzinsen (die zweite wird gar nicht aufgezinst).

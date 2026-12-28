@@ -1,0 +1,44 @@
+id: srdp-bhs-b-konfiserie-bonbonnieren-gleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        $\vec b = (b_1, b_2, b_3, b_4)$ … Anzahlen der Bonbonnieren. Pralinenverbrauch: $M \cdot \vec b = \vec p$.
+      - |-
+        Jede Zeile ist eine Gleichung für eine Pralinensorte (4 Gleichungen, 4 Unbekannte).
+      - |-
+        Lösung: $\vec b = M^{-1} \cdot \vec p$ mit Technologie.
+    solution: |-
+      **1. Ansatz:** $M \cdot \vec b = \vec p$ mit $M = [[o.MP]]$, $\vec p = [[o.pv]]$
+
+      **2. Lösen:** $\vec b = M^{-1} \cdot \vec p$
+
+      **3. Probe:** $M \cdot \vec b$ muss wieder $\vec p$ ergeben; alle Einträge müssen natürliche Zahlen sein.
+
+      **Mit GeoGebra:** Matrix `M = {{…}, {…}, {…}, {…}}` zeilenweise und `p = {{…}, {…}, {…}, {…}}` eingeben, dann `Invert(M) * p`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $M^T$ statt $M$ verwenden.
+      - $\vec p \cdot M^{-1}$ in falscher Reihenfolge multiplizieren.
+  b:
+    hints:
+      - |-
+        Pralinenkosten einer Bonbonniere: Spalte von $M$ mal $\vec K$ – für alle Bonbonnieren zusammen $M^T \cdot \vec K$.
+      - |-
+        Dazu kommen € $[[o1.vk]]$ Verpackung pro Bonbonniere: $+ [[o1.vk]] \cdot \vec e$.
+      - |-
+        Gewinnaufschlag $[[o1.g]]\,\%$ auf die gesamten Kosten: Faktor $[[num(1+o1.g/100,2)]]$ vor die Klammer.
+    solution: |-
+      **1. Pralinenkosten:** $M^T \cdot \vec K$ (Zeilen = Bonbonnieren)
+
+      **2. Gesamtkosten:** $M^T \cdot \vec K + [[o1.vk]] \cdot \vec e$
+
+      **3. Preis mit Aufschlag:** $\vec P = [[num(1+o1.g/100,2)]] \cdot (M^T \cdot \vec K + [[o1.vk]] \cdot \vec e)$
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - $M \cdot \vec K$ ohne Transponieren (Dimensionen passen zufällig, Bedeutung nicht).
+      - Den Aufschlag nur auf die Pralinenkosten rechnen.

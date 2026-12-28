@@ -1,0 +1,22 @@
+id: srdp-bhs-b-kran-seitenlaenge-stumpfer-winkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegenausleger (waagrecht nach links), Strebe $u$ und Ausleger bilden am Turm einen gestreckten Winkel: Der Winkel zwischen $u$ und $v$ ist $180° - \delta - \varepsilon$.
+      - |-
+        Kosinussatz im Dreieck $u$, $v$, $w$ mit diesem eingeschlossenen Winkel.
+      - |-
+        Sinussatz im Dreieck $u$, $d$, Ausleger: $\sin(\delta) = \frac{[[o.d]] \cdot \sin([[o.g]]°)}{[[o.u]]}$; stumpfe Lösung $180° -$ spitzer Winkel.
+    solution: |-
+      **1. Kosinussatz:** $w^2 = u^2 + v^2 - 2uv\cos(180° - \delta - \varepsilon)$ ⇒ $w = \sqrt{u^2 + v^2 - 2 \cdot u \cdot v \cdot \cos(180° - \delta - \varepsilon)}$
+
+      **2. Sinussatz:** $\sin(\delta) = \frac{[[o.d]] \cdot \sin([[o.g]]°)}{[[o.u]]} \approx [[num(o.d*sind(o.g)/o.u,4)]]$ ⇒ spitz: $[[num(asind(o.d*sind(o.g)/o.u),2)]]°$
+
+      **3. Stumpfer Winkel:** $\delta \approx 180° - [[num(asind(o.d*sind(o.g)/o.u),2)]]° = [[num(180-asind(o.d*sind(o.g)/o.u),2)]]°$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\cos(\delta + \varepsilon)$ statt $\cos(180° - \delta - \varepsilon)$ verwenden.
+      - Nur die spitze Lösung angeben.

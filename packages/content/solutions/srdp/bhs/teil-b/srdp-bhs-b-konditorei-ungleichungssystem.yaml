@@ -1,0 +1,64 @@
+id: srdp-bhs-b-konditorei-ungleichungssystem
+subtasks:
+  a:
+    hints:
+      - |-
+        „Höchstens“ bedeutet $\leq$: $x \leq [[o.S]]$ und $y \leq [[o.T]]$.
+      - |-
+        „Mindestens [[o.w]] so viele Topfentorten wie Sachertorten“: $y$ ist mindestens das $[[(o.w == 'doppelt' ? 2 : 3)]]$-Fache von $x$.
+      - |-
+        Prüfen Sie, welche Variable vervielfacht wird: die Anzahl der Sachertorten $x$.
+    solution: |-
+      **1. Kapazitäten:** $x \leq [[o.S]]$, $y \leq [[o.T]]$
+
+      **2. Verhältnis:** $y \geq [[(o.w == 'doppelt' ? 2 : 3)]] x$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $x \geq [[(o.w == 'doppelt' ? 2 : 3)]] y$ (Torten vertauscht).
+      - $\leq$ statt $\geq$ beim Verhältnis.
+  b:
+    hints:
+      - |-
+        Gewinn pro Stück = Verkaufspreis − Fertigungskosten.
+      - |-
+        Sachertorte: $[[o1.v1]] - [[o1.k1]]$, Topfentorte: $[[o1.v2]] - [[o1.k2]]$.
+      - |-
+        $G(x, y) = (\text{Stückgewinn Sacher}) \cdot x + (\text{Stückgewinn Topfen}) \cdot y$.
+    solution: |-
+      **1. Sachertorte:** $[[o1.v1]] - [[o1.k1]] = [[num(val(o1.v1)-val(o1.k1),2)]]$ €
+
+      **2. Topfentorte:** $[[o1.v2]] - [[o1.k2]] = [[num(val(o1.v2)-val(o1.k2),2)]]$ €
+
+      **3. Zielfunktion:** $G(x, y) = [[num(val(o1.v1)-val(o1.k1),2)]] x + [[num(val(o1.v2)-val(o1.k2),2)]] y$
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Den Verkaufspreis (Erlös) statt des Gewinns verwenden.
+      - Kosten und Preis addieren.
+  c:
+    hints:
+      - |-
+        Eckpunkte: $(0 \mid 0)$, $(0 \mid [[o2.Y]])$, Schnitt von $y = [[o2.Y]]$ mit $x + y = [[o2.Sm]]$, Schnitt von $x = [[o2.X]]$ mit $x + y = [[o2.Sm]]$, $([[o2.X]] \mid 0)$.
+      - |-
+        $Z = [[o2.a]] x + [[o2.b]] y$ in jedem Eckpunkt berechnen.
+      - |-
+        Der größte Wert ist das Maximum.
+    solution: |-
+      **1. Eckpunkte und Gewinne:**
+      - $Z(0, [[o2.Y]]) = [[(o2.a*(0)+o2.b*(o2.Y))]]$
+      - $Z([[min(o2.X,max(0,o2.Sm-o2.Y))]], [[o2.Y]]) = [[(o2.a*(min(o2.X,max(0,o2.Sm-o2.Y)))+o2.b*(o2.Y))]]$
+      - $Z([[o2.X]], [[min(o2.Y,max(0,o2.Sm-o2.X))]]) = [[(o2.a*(o2.X)+o2.b*(min(o2.Y,max(0,o2.Sm-o2.X))))]]$
+      - $Z([[o2.X]], 0) = [[(o2.a*(o2.X)+o2.b*(0))]]$
+
+      **2. Maximum:** € $[[max(max((o2.a*(0)+o2.b*(o2.Y)),(o2.a*(min(o2.X,max(0,o2.Sm-o2.Y)))+o2.b*(o2.Y))),max((o2.a*(o2.X)+o2.b*(min(o2.Y,max(0,o2.Sm-o2.X)))),(o2.a*(o2.X)+o2.b*(0))))]]$
+
+      **Mit GeoGebra:** Ungleichungen eingeben, Eckpunkte mit `Schneide` bestimmen, `Z(x, y) = [[o2.a]] x + [[o2.b]] y` auswerten.
+
+      **Ergebnis:** [[o2.A]]
+
+      **Typische Fehler:**
+      - Den Punkt $([[o2.X]] \mid [[o2.Y]])$ wählen, der $x + y \leq [[o2.Sm]]$ verletzt.
+      - Nur die Achsenpunkte prüfen.
