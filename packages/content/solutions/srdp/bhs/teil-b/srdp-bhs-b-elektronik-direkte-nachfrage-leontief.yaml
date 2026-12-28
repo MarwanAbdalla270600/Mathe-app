@@ -1,0 +1,44 @@
+id: srdp-bhs-b-elektronik-direkte-nachfrage-leontief
+subtasks:
+  a:
+    hints:
+      - |-
+        Gesamtproduktion = interner Verbrauch + direkte Nachfrage: $\vec x = A \cdot \vec x + \vec n$.
+      - |-
+        Umgeformt: $\vec n = \vec x - A \cdot \vec x = (E - A) \cdot \vec x$.
+      - |-
+        Zeile für Zeile: $n_i = x_i - (\text{Zeile } i \text{ von } A) \cdot \vec x$.
+    solution: |-
+      **1. Ansatz:** $\vec n = \vec x - A \cdot \vec x$
+
+      **2. Interner Bedarf:** $A \cdot \vec x$ berechnen: Jede Zeile von $A$ mit $\vec x$ skalar multiplizieren (z. B. Zeile $Z$: $2 \cdot x_{E_1} + 1 \cdot x_{E_2}$).
+
+      **3. Differenz:** $\vec x - A \cdot \vec x$ komponentenweise; Endprodukte haben keinen internen Bedarf, ihre Nachfrage ist gleich der Produktion.
+
+      **Mit GeoGebra:** `A = {{…}}` und `x = {{…}}` (Spaltenvektor) eingeben, dann `x - A x`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $A \cdot \vec x$ statt $\vec x - A \cdot \vec x$ angeben.
+      - Spaltenweise statt zeilenweise multiplizieren.
+  b:
+    hints:
+      - |-
+        Kosten = Anzahl · Stückpreis für jeden Baustein.
+      - |-
+        Bedarfsvektor $\vec r = ([[o1.z1]], [[o1.z2]], [[o1.z3]])$, Preisvektor $\vec p = ([[o1.c1]], [[o1.c2]], [[o1.c3]])$.
+      - |-
+        Skalarprodukt $\vec r \cdot \vec p$.
+    solution: |-
+      **1. Skalarprodukt:** $[[o1.z1]] \cdot [[o1.c1]] + [[o1.z2]] \cdot [[o1.c2]] + [[o1.z3]] \cdot [[o1.c3]]$
+
+      **2. Einzelkosten:** $[[num(o1.z1*val(o1.c1),2)]] + [[num(o1.z2*val(o1.c2),2)]] + [[num(o1.z3*val(o1.c3),2)]]$
+
+      **3. Summe:** € $[[num(o1.z1*val(o1.c1)+o1.z2*val(o1.c2)+o1.z3*val(o1.c3),2)]]$
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Anzahlen und Preise falsch zuordnen.
+      - Die Preise addieren statt mit den Anzahlen zu multiplizieren.

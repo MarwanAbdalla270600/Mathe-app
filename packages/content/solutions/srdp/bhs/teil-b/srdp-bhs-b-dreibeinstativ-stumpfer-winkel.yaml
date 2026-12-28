@@ -1,0 +1,22 @@
+id: srdp-bhs-b-dreibeinstativ-stumpfer-winkel
+subtasks:
+  a:
+    hints:
+      - |-
+        Kosinussatz: Der Winkel $\delta$ liegt zwischen $u$ und $w$, gegenüber liegt $v$.
+      - |-
+        Sinussatz: $\frac{\sin(\delta)}{v} = \frac{\sin(\varepsilon)}{w}$ ⇒ $\sin(\delta) = \frac{[[o.v]] \cdot \sin([[o.eps]]°)}{[[o.w]]}$.
+      - |-
+        $\sin$ ist für $\delta$ und $180° - \delta$ gleich: Die stumpfe Lösung ist $180°$ minus die spitze.
+    solution: |-
+      **1. Kosinussatz:** $v^2 = u^2 + w^2 - 2uw \cos(\delta)$ ⇒ $\delta = \arccos\left(\frac{u^2 + w^2 - v^2}{2 \cdot u \cdot w}\right)$
+
+      **2. Sinussatz:** $\sin(\delta) = \frac{[[o.v]] \cdot \sin([[o.eps]]°)}{[[o.w]]} \approx [[num(o.v*sind(o.eps)/val(o.w),4)]]$ ⇒ spitzer Winkel $\approx [[num(asind(o.v*sind(o.eps)/val(o.w)),2)]]°$
+
+      **3. Stumpfer Winkel:** $\delta \approx 180° - [[num(asind(o.v*sind(o.eps)/val(o.w)),2)]]° = [[num(180-asind(o.v*sind(o.eps)/val(o.w)),2)]]°$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Im Kosinussatz die gegenüberliegende Seite falsch zuordnen.
+      - Nur die spitze Lösung des Taschenrechners angeben.

@@ -1,0 +1,26 @@
+id: srdp-bhs-b-drohne-flugbahn-bogenlaenge
+subtasks:
+  a:
+    hints:
+      - |-
+        Bogenlänge: $s = \int_0^{[[o.xc]]} \sqrt{1 + (h'(x))^2} \, \mathrm{d}x$.
+      - |-
+        $h'(x) = [[o.a]] \cdot (x - [[o.xc]]) \cdot (3x - [[o.xc]])$ (Produktregel).
+      - |-
+        Das Integral ist nicht elementar lösbar: mit Technologie berechnen.
+    solution: |-
+      **1. Ableitung:** $h(x) = [[o.a]] \cdot x \cdot (x - [[o.xc]])^2$ ⇒ $h'(x) = [[o.a]] \cdot \left((x - [[o.xc]])^2 + 2x(x - [[o.xc]])\right) = [[o.a]] \cdot (x - [[o.xc]])(3x - [[o.xc]])$
+
+      **2. Formel:** $s = \int_0^{[[o.xc]]} \sqrt{1 + (h'(x))^2} \, \mathrm{d}x$
+
+      **3. Auswerten:** Das Integral numerisch mit Technologie berechnen.
+
+      **Mit GeoGebra:** `h(x) = [[dot(val(o.a))]] x (x - [[o.xc]])^2`, dann `Länge(h, 0, [[o.xc]])` oder `Integral(sqrt(1 + h'(x)^2), 0, [[o.xc]])`.
+
+      **Kontrolle:** Die Bogenlänge muss größer als die Strecke $\overline{AC} = [[o.xc]]$ m sein.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $\int h(x) \, \mathrm{d}x$ (Fläche) statt der Bogenlänge berechnen.
+      - Die Wurzel oder das „$1 +$“ in der Formel vergessen.

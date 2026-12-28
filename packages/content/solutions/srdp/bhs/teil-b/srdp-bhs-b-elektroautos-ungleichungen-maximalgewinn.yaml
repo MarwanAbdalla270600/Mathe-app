@@ -1,0 +1,28 @@
+id: srdp-bhs-b-elektroautos-ungleichungen-maximalgewinn
+subtasks:
+  a:
+    hints:
+      - |-
+        „Höchstens $[[o.N]]$ Stück“: $x + y \leq [[o.N]]$.
+      - |-
+        „Mindestens $[[o.p]]\,\%$ Modell A“: $x \geq [[num(o.p/100,2)]] \cdot (x + y)$; umformen und kürzen.
+      - |-
+        Den Gewinn $Z$ in allen Eckpunkten berechnen; $a > 0$ kann als Faktor stehen bleiben.
+    solution: |-
+      **1. Gesamtmenge:** $x + y \leq [[o.N]]$
+
+      **2. Anteil:** $x \geq [[num(o.p/100,2)]] (x + y)$ ⇒ $[[num(1-o.p/100,2)]] x \geq [[num(o.p/100,2)]] y$ ⇒ $[[100 - o.p]] x \geq [[o.p]] y$ (dann kürzen)
+
+      **3. Eckpunkte:**
+      - $Z(0, 14\,000) = [[dot(14000*val(o.c))]] a$
+      - $Z(4\,000, 14\,000) = [[dot(4000+14000*val(o.c))]] a$
+      - $Z(8\,000, 12\,000) = [[dot(8000+12000*val(o.c))]] a$
+      - $Z(12\,000, 0) = 12\,000 a$
+
+      **4. Maximum:** $G = [[dot(max(max(14000*val(o.c),4000+14000*val(o.c)),max(8000+12000*val(o.c),12000)))]] \cdot a$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $x \geq [[num(o.p/100,2)]] y$ statt $x \geq [[num(o.p/100,2)]] (x + y)$ ansetzen.
+      - Nur einen Eckpunkt prüfen.

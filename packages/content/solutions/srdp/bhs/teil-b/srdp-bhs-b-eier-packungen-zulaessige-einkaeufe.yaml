@@ -1,0 +1,25 @@
+id: srdp-bhs-b-eier-packungen-zulaessige-einkaeufe
+subtasks:
+  a:
+    hints:
+      - |-
+        Große Eier: $[[o.g6]] x + [[o.g4]] y \geq [[o.Gm]]$.
+      - |-
+        Mittlere Eier: $[[o.m6]] x + [[o.m4]] y \geq [[o.Mm]]$; Preis: $[[o.p6]] x + [[o.p4]] y \leq [[o.B]]$.
+      - |-
+        Jede angebotene Kombination in alle drei Ungleichungen einsetzen; nur wenn alle erfüllt sind, ist sie zulässig.
+    solution: |-
+      **1. Ungleichungssystem:**
+      - große Eier: $[[o.g6]] x + [[o.g4]] y \geq [[o.Gm]]$
+      - mittlere Eier: $[[o.m6]] x + [[o.m4]] y \geq [[o.Mm]]$
+      - Budget: $[[o.p6]] x + [[o.p4]] y \leq [[o.B]]$
+
+      **2. Einsetzen:** Für jede Kombination die drei linken Seiten berechnen, z. B. für $x = 10$, $y = 10$: $[[10*(o.g6+o.g4)]]$ große, $[[10*(o.m6+o.m4)]]$ mittlere Eier, € $[[num(10*(val(o.p6)+val(o.p4)),2)]]$.
+
+      **3. Auswahl:** Zulässig sind genau die Kombinationen, die alle drei Bedingungen erfüllen.
+
+      **Ergebnis:** Zutreffend sind die angebotenen Aussagen aus [[o.R1]], [[o.R2]].
+
+      **Typische Fehler:**
+      - Nur die Mindestmengen prüfen und das Budget vergessen.
+      - Große und mittlere Eier der Packungen vertauschen.

@@ -1,0 +1,22 @@
+id: srdp-bhs-b-erdgeschichte-logarithmische-zeitachse
+subtasks:
+  a:
+    hints:
+      - |-
+        Einheit der Achse: Jahrtausende. $1$ Million Jahre $= 1\,000$ Jahrtausende.
+      - |-
+        Abstand vom rechten Ende $= [[o.c]] \cdot \lg(\text{Jahrtausende})$.
+      - |-
+        Umkehrung: $\text{Jahrtausende} = 10^{\frac{\text{Abstand}}{[[o.c]]}}$.
+    solution: |-
+      **1. Umrechnen:** $[[o.T]]$ Mio. Jahre $= [[dot(val(o.T)*1000)]]$ Jahrtausende
+
+      **2. Abstand:** $[[o.c]] \cdot \lg([[dot(val(o.T)*1000)]]) \approx [[o.c]] \cdot [[num(ln(val(o.T)*1000)/ln(10),3)]] \approx [[num(val(o.c)*ln(val(o.T)*1000)/ln(10),1)]]$ cm
+
+      **3. Andere Markierung:** $10^{\frac{[[o.d]]}{[[o.c]]}} = 10^{[[num(val(o.d)/val(o.c),2)]]} \approx [[num(10^(val(o.d)/val(o.c)),-1)]]$ Jahrtausende $\approx [[num(10^(val(o.d)/val(o.c))/1000,1)]]$ Mio. Jahre
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Millionen Jahre nicht in Jahrtausende umrechnen.
+      - Die Achse linear statt logarithmisch interpretieren.
