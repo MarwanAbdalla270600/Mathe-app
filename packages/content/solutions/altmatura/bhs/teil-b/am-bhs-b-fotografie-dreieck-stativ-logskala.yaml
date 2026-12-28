@@ -1,0 +1,98 @@
+id: am-bhs-b-fotografie-dreieck-stativ-logskala
+subtasks:
+  a1:
+    hints:
+      - |-
+        Sinussatz: $\frac{\sin(\delta)}{v} = \frac{\sin(\varepsilon)}{w}$.
+      - |-
+        $\sin(\delta) = \frac{[[o.v]] \cdot \sin([[o.e]]°)}{[[o.w]]}$ – $\arcsin$ liefert den spitzen Winkel $\delta_1$.
+      - |-
+        Der stumpfe Winkel ist $180° - \delta_1$.
+    solution: |-
+      **1. Sinussatz:** $\sin(\delta) = \frac{[[o.v]] \cdot \sin([[o.e]]°)}{[[o.w]]} \approx [[num(o.v * sind(o.e) / o.w, 4)]]$
+
+      **2. Spitze Lösung:** $\delta_1 \approx [[num(asind(o.v * sind(o.e) / o.w), 2)]]°$
+
+      **3. Stumpfe Lösung:** $\delta = 180° - \delta_1 \approx [[num(180 - asind(o.v * sind(o.e) / o.w), 2)]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den spitzen Winkel angeben.
+      - $v$ und $w$ im Sinussatz vertauschen.
+  a2:
+    hints:
+      - |-
+        Gegeben sind alle drei Seiten – Cosinussatz.
+      - |-
+        Der Winkel $\delta$ liegt der Seite $v$ gegenüber: $v^2 = u^2 + w^2 - 2uw\cos(\delta)$.
+      - |-
+        Nach $\cos(\delta)$ umformen.
+    solution: |-
+      **1. Cosinussatz:** $v^2 = u^2 + w^2 - 2 u w \cos(\delta)$
+
+      **2. Umformen:** $\cos(\delta) = \frac{u^2 + w^2 - v^2}{2 u w}$
+
+      **3. Winkel:** $\delta = \arccos\left(\frac{u^2 + w^2 - v^2}{2 u w}\right)$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die gegenüberliegende Seite mit Plus statt Minus einsetzen.
+      - Den Nenner $2uv$ statt $2uw$ verwenden.
+  b1:
+    hints:
+      - |-
+        Der Richtungsvektor ist $\overrightarrow{AB} = B - A$.
+      - |-
+        Jedes Vielfache von $\overrightarrow{AB}$ ist ebenfalls Richtungsvektor.
+      - |-
+        Dividieren Sie $\overrightarrow{AB}$ durch seine $x$-Koordinate, damit sie 1 wird.
+    solution: |-
+      **1. Richtungsvektor:** $\overrightarrow{AB} = [[o.B]] - [[o.A]] = [[o.AB]]$
+
+      **2. Normieren auf $x = 1$:** Alle Koordinaten durch die $x$-Koordinate dividieren.
+
+      **3. Ergebnis:** $r_y = [[o.ry]]$, $r_z = [[o.rz]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $A - B$ rechnen (das wäre zulässig, aber dann muss man ebenfalls durch die $x$-Koordinate teilen).
+      - Durch die Länge des Vektors dividieren.
+  b2:
+    hints:
+      - |-
+        $\overrightarrow{FD}$ steht normal auf die geneigte Ebene.
+      - |-
+        Eine geneigte Ebene hat einen Normalvektor, der nicht senkrecht nach oben zeigt.
+      - |-
+        $\overrightarrow{DK}$ ist ein Vielfaches von $\overrightarrow{FD}$ mit Länge 2 cm.
+    solution: |-
+      **1. Richtung:** $\overrightarrow{DK} = 2 \cdot \frac{\overrightarrow{FD}}{|\overrightarrow{FD}|}$
+
+      **2. Folgerung:** Weil die Ebene schief ist, hat $\overrightarrow{FD}$ auch $x$- oder $y$-Anteile – $\overrightarrow{DK}$ kann nicht $\begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}$ sein.
+
+      **Ergebnis:** Nicht zutreffend ist: [[o.b2A]]
+
+      **Typische Fehler:**
+      - „Normal auf die Ebene“ mit „senkrecht nach oben“ verwechseln.
+      - Den Richtungsvektor nicht auf die Länge 2 bringen.
+  c1:
+    hints:
+      - |-
+        $t(k) = \frac{k^2}{2^L}$ ist bei konstantem $L$ eine Potenzfunktion in $k$.
+      - |-
+        $t(L) = k^2 \cdot 2^{-L}$ ist bei konstantem $k$ eine Exponentialfunktion in $L$.
+      - |-
+        Potenzfunktion → doppeltlogarithmisch linear; Exponentialfunktion → einfach logarithmisch (Ordinate).
+    solution: |-
+      **1. $t(k)$:** $\log t = 2 \log k - L \log 2$ – linear in $\log k$: beide Achsen logarithmisch.
+
+      **2. $t(L)$:** $\log t = 2 \log k - L \log 2$ – linear in $L$: nur die $t$-Achse logarithmisch.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Potenz- und Exponentialfunktion verwechseln.
+      - Die Abszissenachse statt der Ordinatenachse logarithmisch wählen.

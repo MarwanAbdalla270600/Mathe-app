@@ -1,0 +1,84 @@
+id: am-bhs-b-fruchtsaefte-lineare-optimierung
+subtasks:
+  a1:
+    hints:
+      - |-
+        „Höchstens“ bedeutet $\le$.
+      - |-
+        Gesamtmenge: $x + y$.
+      - |-
+        Die Einzelgrenze betrifft nur den zweiten Saft ($y$).
+    solution: |-
+      **1. Kapazität:** $x + y \le [[o.C]]$
+
+      **2. Zweiter Saft:** $y \le [[o.Y]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\ge$ statt $\le$ verwenden.
+      - Die Grenze dem ersten Saft ($x$) zuordnen.
+  b1:
+    hints:
+      - |-
+        Ein Punkt liegt im Lösungsbereich, wenn er **alle** Ungleichungen erfüllt.
+      - |-
+        Prüfen Sie zuerst die einfachen Bedingungen $0 \le x \le [[o.xm]]$ und $y \ge 0$.
+      - |-
+        Dann $x + [[o.b1]] y \le [[o.r1]]$ und $x + [[o.b2]] y \le [[o.r2]]$.
+    solution: |-
+      **1. Vorzeichen und Grenzen:** $0 \le x \le [[o.xm]]$, $y \ge 0$
+
+      **2. Ungleichungen:** $x + [[o.b1]] y \le [[o.r1]]$ und $x + [[o.b2]] y \le [[o.r2]]$ für jeden Kandidaten einsetzen
+
+      **3. Auswahl:** Nur ein Punkt erfüllt alle Bedingungen.
+
+      **Mit GeoGebra:** Ungleichungen eingeben – der Lösungsbereich wird schattiert; Punkte eintragen und ablesen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur eine Ungleichung prüfen.
+      - Negative Koordinaten übersehen.
+  c1:
+    hints:
+      - |-
+        Gewinn pro ME (1000 Flaschen): € [[o.g1t]] · 1000 = € [[o.z1]] bzw. € [[o.z2]].
+      - |-
+        Zielfunktion: $Z = [[o.z1]] x + [[o.z2]] y$.
+      - |-
+        Das Maximum liegt in einem Eckpunkt des Lösungsbereichs.
+    solution: |-
+      **1. Zielfunktion:** $Z = [[o.z1]] x + [[o.z2]] y$
+
+      **2. Eckpunkte:** $(0 \mid 0)$, $([[o.xmc]] \mid 0)$, $([[o.xmc]] \mid [[o.s - o.xmc]])$, $([[o.s - o.ym]] \mid [[o.ym]])$, $(0 \mid [[o.ym]])$
+
+      **3. Optimum:** $Z([[o.xo]] \mid [[o.yo]]) = [[o.z1]] \cdot [[o.xo]] + [[o.z2]] \cdot [[o.yo]] = [[o.Zo]]$ €
+
+      **Mit GeoGebra:** Lösungsbereich zeichnen, Niveaulinie `[[o.z1]] x + [[o.z2]] y = 0` mit einem Schieberegler parallel verschieben.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Gewinn pro Flasche statt pro ME verwenden.
+      - Nur die Achsenschnittpunkte prüfen.
+  c2:
+    hints:
+      - |-
+        Liegt der bisherige Optimalpunkt $([[o.xo]] \mid [[o.yo]])$ noch im neuen Bereich mit $x \le [[o.xn]]$?
+      - |-
+        Wenn nicht: Neue Eckpunkte auf der Geraden $x = [[o.xn]]$ bestimmen.
+      - |-
+        Der neue optimale Eckpunkt ist $([[o.xn]] \mid y)$ mit dem größtmöglichen $y$.
+    solution: |-
+      **1. Prüfen:** Bisheriges Optimum bei $x = [[o.xo]]$, neue Grenze $x \le [[o.xn]]$ – [[o.xo > o.xn ? 'der Optimalpunkt fällt weg.' : 'der Optimalpunkt bleibt zulässig.']]
+
+      **2. Folgerung:** [[o.xo > o.xn ? 'Neuer optimaler Eckpunkt auf der Geraden x = ' + o.xn + ' mit dem größtmöglichen y.' : 'Der Lösungsbereich wird zwar kleiner, das Optimum ändert sich aber nicht.']]
+
+      **3. Maximaler Gewinn:** $Z = [[o.xo > o.xn ? num(o.z1 * o.xn + o.z2 * (o.ym < o.s - o.xn ? o.ym : o.s - o.xn)) : o.Zo]]$ €
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, eine zusätzliche Einschränkung könne den Gewinn erhöhen.
+      - Den alten Eckpunkt weiterverwenden.

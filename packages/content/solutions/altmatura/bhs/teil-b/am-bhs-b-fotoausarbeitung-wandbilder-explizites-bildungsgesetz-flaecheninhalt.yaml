@@ -1,0 +1,40 @@
+id: am-bhs-b-fotoausarbeitung-wandbilder-explizites-bildungsgesetz-flaecheninhalt
+subtasks:
+  b2:
+    hints:
+      - |-
+        Zwischen $b_{[[o.i]]}$ und $b_{[[o.j]]}$ liegen $[[o.j - o.i]]$ Schritte der Differenz $d$.
+      - |-
+        $d = \frac{[[o.bj]] - [[o.bi]]}{[[o.j - o.i]]}$.
+      - |-
+        $b_1 = b_{[[o.i]]} - ([[o.i]] - 1) \cdot d$, dann $b_n = b_1 + (n - 1) \cdot d$.
+    solution: |-
+      **1. Differenz:** $d = \frac{[[o.bj]] - [[o.bi]]}{[[o.j]] - [[o.i]]} = [[num((o.bj - o.bi) / (o.j - o.i), 2)]]$
+
+      **2. Erstes Glied:** $b_1 = [[o.bi]] - [[o.i - 1]] \cdot [[num((o.bj - o.bi) / (o.j - o.i), 2)]] = [[num(o.bi - (o.i - 1) * (o.bj - o.bi) / (o.j - o.i), 2)]]$
+
+      **3. Bildungsgesetz:** $b_n = [[num(o.bi - (o.i - 1) * (o.bj - o.bi) / (o.j - o.i), 2)]] + [[num((o.bj - o.bi) / (o.j - o.i), 2)]] \cdot (n - 1)$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $n$ statt $n - 1$ verwenden.
+      - $b_{[[o.i]]}$ als erstes Glied nehmen, obwohl $[[o.i]] \neq 1$ sein kann.
+  b4:
+    hints:
+      - |-
+        Ein Wandbild ist ein Rechteck: $A_n = b_n \cdot \ell_n$.
+      - |-
+        Setzen Sie $\ell_n = [[o.k]] \cdot b_n$ ein.
+      - |-
+        $A_n = [[o.k]] \cdot b_n^2$.
+    solution: |-
+      **1. Rechteck:** $A_n = b_n \cdot \ell_n$
+
+      **2. Einsetzen:** $A_n = b_n \cdot [[o.k]] \cdot b_n = [[o.k]] \cdot b_n^2$
+
+      **Ergebnis:** [[o.b4A]]
+
+      **Typische Fehler:**
+      - Das Quadrat vergessen ($[[o.k]] \cdot b_n$).
+      - Durch den Faktor dividieren statt zu multiplizieren.

@@ -1,0 +1,62 @@
+id: am-bhs-b-fruchtsaft-kostenkehre-grenzgewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        $K''(x) = 0$ kennzeichnet die Kostenkehre (Wendestelle von $K$).
+      - |-
+        $K'(x) = 3a x^2 + 2b x + [[o.c]]$, $K''(x) = 6a x + 2b$.
+      - |-
+        Aus $K''([[o.xk]]) = 0$ folgt $b = -[[3 * o.xk]] a$; einsetzen in $K'([[o.xk]]) = [[o.Gk]]$.
+    solution: |-
+      **1. Kostenkehre:** $K''([[o.xk]]) = 0$ – bei [[o.xk]] hl ist der Kostenanstieg am geringsten.
+
+      **2. Gleichungen:** $6a \cdot [[o.xk]] + 2b = 0 \Rightarrow b = -[[3 * o.xk]] a$; $3a \cdot [[o.xk * o.xk]] + 2b \cdot [[o.xk]] + [[o.c]] = [[o.Gk]]$
+
+      **3. Lösen:** $-[[3 * o.xk * o.xk]] a = [[o.Gk - o.c]] \Rightarrow a = [[num((o.c - o.Gk) / (3 * o.xk ^ 2), 4)]]$, $b = [[num(-3 * o.xk * (o.c - o.Gk) / (3 * o.xk ^ 2), 2)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Kostenkehre mit dem Betriebsoptimum verwechseln.
+      - $K([[o.xk]]) = [[o.Gk]]$ statt $K'([[o.xk]]) = [[o.Gk]]$ ansetzen.
+  c1:
+    hints:
+      - |-
+        Der Erlös steigt zunächst und fällt später wieder (Sättigung).
+      - |-
+        Der Graph einer quadratischen Funktion mit Maximum ist nach unten geöffnet.
+      - |-
+        Nach unten geöffnet ⇔ $a < 0$.
+    solution: |-
+      **1. Form:** $E$ hat ein Maximum → Parabel nach unten geöffnet
+
+      **2. Koeffizient:** Das bedeutet $a < 0$.
+
+      **Ergebnis:** (1) [[o.c1g1a]], (2) [[o.c1g2a]]
+
+      **Typische Fehler:**
+      - $a > 0$ wählen, weil der Erlös anfangs steigt.
+      - $b$ und $a$ verwechseln.
+  d1:
+    hints:
+      - |-
+        Gewinnmaximum: $G'(x) = 0$ (positive Lösung).
+      - |-
+        $G$ ist die Stammfunktion von $G'$ mit $G(0) = -[[val(o.Ft)]]$.
+      - |-
+        $G(x) = [[val(o.Gmt)]]$ mit Technologie lösen – die beiden Lösungen begrenzen den Bereich.
+    solution: |-
+      **1. Maximum:** $-[[o.g2]] x^2 - [[o.g1]] x + [[o.g0]] = 0 \Rightarrow x = \frac{-[[o.g1]] + \sqrt{[[o.g1 * o.g1]] + 4 \cdot [[o.g2]] \cdot [[o.g0]]}}{2 \cdot [[o.g2]]} \approx [[num((-o.g1 + sqrt(o.g1 ^ 2 + 4 * val(o.g2) * o.g0)) / (2 * val(o.g2)), 2)]]$ hl
+
+      **2. Gewinnfunktion:** $G(x) = -\frac{[[o.g2]]}{3} x^3 - \frac{[[o.g1]]}{2} x^2 + [[o.g0]] x - [[val(o.Ft)]]$
+
+      **3. Bereich:** $G(x) = [[val(o.Gmt)]]$ liefert $x \approx [[num(val(o.u))]]$ und $x \approx [[o.o]]$ – dazwischen ist $G \ge [[val(o.Gmt)]]$.
+
+      **Mit GeoGebra:** `G(x) = Integral(-[[dot(val(o.g2))]] x^2 - [[o.g1]] x + [[o.g0]]) - [[val(o.Ft)]]`, dann `Extremum(G, 0, 100)` und `Schneide(G, y = [[val(o.Gmt)]], 0, 100)`.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die Fixkosten bei der Stammfunktion vergessen.
+      - $G'(x) = [[val(o.Gmt)]]$ statt $G(x) = [[val(o.Gmt)]]$ lösen.

@@ -1,0 +1,40 @@
+id: am-bhs-b-freier-fall-wurzelmodell-konstante-grenzwert-luftwiderstand
+subtasks:
+  a1:
+    hints:
+      - |-
+        Setzen Sie $u([[o.s]]) = [[num(val(o.u))]]$ ein.
+      - |-
+        $[[num(val(o.u))]] = c \cdot \sqrt{[[o.s]]}$.
+      - |-
+        $c = \frac{[[num(val(o.u))]]}{\sqrt{[[o.s]]}}$.
+    solution: |-
+      **1. Ansatz:** $[[num(val(o.u))]] = c \cdot \sqrt{[[o.s]]}$
+
+      **2. Lösen:** $c = \frac{[[num(val(o.u))]]}{\sqrt{[[o.s]]}} \approx [[num(val(o.u) / sqrt(o.s), 3)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit $\sqrt{[[o.s]]}$ multiplizieren statt dividieren.
+      - Die Wurzel vergessen.
+  b1:
+    hints:
+      - |-
+        Wie verhält sich $[[o.a]]^t$ für $t \to \infty$?
+      - |-
+        Für $0 < a < 1$ gilt $a^t \to 0$.
+      - |-
+        Der Bruch geht dann gegen $\frac{1 - 0}{1 + 0} = 1$.
+    solution: |-
+      **1. Potenz:** $0 < [[o.a]] < 1 \Rightarrow [[o.a]]^t \to 0$
+
+      **2. Bruch:** $\frac{1 - [[o.a]]^t}{1 + [[o.a]]^t} \to \frac{1}{1} = 1$
+
+      **3. Grenzwert:** $v(t) \to [[o.k]] \cdot 1 = [[o.k]]$ m/s
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $a^t \to \infty$ annehmen.
+      - $v(0)$ mit dem Grenzwert verwechseln ($v(0) = 0$).

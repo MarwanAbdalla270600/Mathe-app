@@ -1,0 +1,64 @@
+id: am-bhs-b-fruchtmus-matrixprodukt-dimension-element-kostenvektor-sigma-promille
+subtasks:
+  a1:
+    hints:
+      - |-
+        $(m \times n) \cdot (n \times p)$ ergibt eine $(m \times p)$-Matrix.
+      - |-
+        Hier: $(3 \times 2) \cdot (2 \times 2)$.
+      - |-
+        $a_{11}$ = 1. Zeile der ersten Matrix mal 1. Spalte der zweiten: $m_{11} \cdot x + m_{12} \cdot 2 = [[o.a11]]$.
+    solution: |-
+      **1. Format:** $(3 \times 2) \cdot (2 \times 2) = (3 \times 2)$ – 3 Zeilen, 2 Spalten
+
+      **2. Element:** $a_{11} = m_{11} \cdot x + m_{12} \cdot 2 = [[o.a11]]$ mit $M = [[o.M]]$
+
+      **3. Lösen:** $x = \frac{[[o.a11]] - 2 m_{12}}{m_{11}}$
+
+      **Mit GeoGebra:** `M = [[o.M]]`-Werte als `{{…},{…},{…}}` eingeben und `Löse(Element(M * {{x, 2}, {2, …}}, 1, 1) = [[o.a11]], x)`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Dimension als $(2 \times 3)$ angeben.
+      - Zeile mal Zeile statt Zeile mal Spalte rechnen.
+  a3:
+    hints:
+      - |-
+        Die Kosten sind pro 100 g angegeben, die Mengen in $A$ in g – Faktor $\frac{1}{100}$.
+      - |-
+        Die Spalten von $A$ gehören zu den Packungen, die Zeilen zu den Mussorten.
+      - |-
+        Zeilenvektor $\vec k^T$ (1 × 3) mal $A$ (3 × 2) ergibt die Kosten beider Packungen (1 × 2).
+    solution: |-
+      **1. Einheiten:** g → 100 g: Faktor $\frac{1}{100}$
+
+      **2. Produkt:** $\vec k^T \cdot A$ – jede Spalte (Packung) wird mit den Kosten pro Mussorte gewichtet
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $A \cdot \vec k$ rechnen (Formate passen nicht).
+      - Mit 100 multiplizieren statt dividieren.
+  b1:
+    hints:
+      - |-
+        [[o.pm]] bedeutet $P(X < [[o.lo]]) = p$ (1 Promille = 0,001).
+      - |-
+        Standardisieren: $\frac{[[o.lo]] - [[o.mu]]}{\sigma} = z_p$.
+      - |-
+        $z_p$ aus Tabelle oder GeoGebra (`InversNormal(0, 1, p)`), dann $\sigma = \frac{[[o.lo - o.mu]]}{z_p}$.
+    solution: |-
+      **1. Ansatz:** $P(X < [[o.lo]]) = p$ ([[o.pm]])
+
+      **2. Quantil:** $z_p = \Phi^{-1}(p) < 0$
+
+      **3. Umformen:** $\sigma = \frac{[[o.lo]] - [[o.mu]]}{z_p} = \frac{[[o.lo - o.mu]]}{z_p}$
+
+      **Mit GeoGebra:** `[[o.lo - o.mu]] / InversNormal(0, 1, p)` mit $p$ als Dezimalzahl (z. B. 0.001 für 1 Promille).
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Promille wie Prozent behandeln.
+      - Das Vorzeichen von $z_p$ verlieren und ein negatives $\sigma$ erhalten.
