@@ -1,0 +1,62 @@
+id: am-bhs-b-skispringen-winkel-kreisbogen-regression
+subtasks:
+  a1:
+    hints:
+      - |-
+        Dreieck Schuh–Knie–Hüfte: der Winkel am Knie liegt der Seite Schuh–Hüfte gegenüber.
+      - |-
+        Cosinussatz nach dem Winkel umformen.
+      - |-
+        $\cos \kappa = \frac{[[o.sk]]^2 + [[o.kh]]^2 - [[o.sh]]^2}{2 \cdot [[o.sk]] \cdot [[o.kh]]}$.
+    solution: |-
+      **1. Cosinussatz:** $\cos \kappa = \frac{[[o.sk]]^2 + [[o.kh]]^2 - [[o.sh]]^2}{2 \cdot [[o.sk]] \cdot [[o.kh]]} \approx [[num(cosd(acosd((val(o.sk) ^ 2 + val(o.kh) ^ 2 - val(o.sh) ^ 2) / (2 * val(o.sk) * val(o.kh)))), 4)]]$
+
+      **2. Winkel:** $\kappa \approx [[num(acosd((val(o.sk) ^ 2 + val(o.kh) ^ 2 - val(o.sh) ^ 2) / (2 * val(o.sk) * val(o.kh))), 2)]]°$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die falsche Seite als Gegenseite wählen.
+      - Den Nebenwinkel $180° - \kappa$ angeben.
+  b1:
+    hints:
+      - |-
+        Mittelpunktswinkel: $\sin \frac{\alpha}{2} = \frac{[[o.s]] / 2}{[[o.r]]}$.
+      - |-
+        Bogenlänge: $b = r \cdot \alpha$ ($\alpha$ im Bogenmaß).
+      - |-
+        Relativer Unterschied: $\frac{b - s}{b}$.
+    solution: |-
+      **1. Winkel:** $\alpha = 2 \arcsin\left(\frac{[[o.s]]}{2 \cdot [[o.r]]}\right) \approx [[num((2 * asind(val(o.s) / (2 * val(o.r)))), 3)]]°$
+
+      **2. Bogen:** $b = [[o.r]] \cdot [[num((2 * asind(val(o.s) / (2 * val(o.r)))) * pi / 180, 4)]] \approx [[num((val(o.r) * (2 * asind(val(o.s) / (2 * val(o.r)))) * pi / 180), 3)]]$ m
+
+      **3. Unterschied:** $\frac{[[num((val(o.r) * (2 * asind(val(o.s) / (2 * val(o.r)))) * pi / 180), 3)]] - [[o.s]]}{[[num((val(o.r) * (2 * asind(val(o.s) / (2 * val(o.r)))) * pi / 180), 3)]]} \approx [[num(100 * ((val(o.r) * (2 * asind(val(o.s) / (2 * val(o.r)))) * pi / 180) - val(o.s)) / (val(o.r) * (2 * asind(val(o.s) / (2 * val(o.r)))) * pi / 180), 2)]] \%$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $b = r \cdot \alpha$ mit $\alpha$ in Grad rechnen.
+      - Auf die Sehne statt auf den Bogen beziehen.
+  c1:
+    hints:
+      - |-
+        Wertepaare (Geschwindigkeit | Weite) eingeben.
+      - |-
+        Lineare Regression mit Technologie.
+      - |-
+        Die Steigung hat die Einheit m pro km/h.
+    solution: |-
+      **1. Daten:** Geschwindigkeiten [[o.vs]] und Weiten [[o.ws]]
+
+      **2. Regression:** $f(x) \approx [[o.k]] x [[o.dsg]]$
+
+      **3. Deutung:** Pro km/h mehr nimmt die Sprungweite um rund $[[o.k]]$ m zu.
+
+      **Mit GeoGebra:** Werte in zwei Spalten der Tabelle eingeben, markieren, „Zweivariablen-Regressionsanalyse“ → linear, oder `TrendPoly(Liste, 1)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Abhängige und unabhängige Variable vertauschen.
+      - Den Achsenabschnitt deuten statt der Steigung.

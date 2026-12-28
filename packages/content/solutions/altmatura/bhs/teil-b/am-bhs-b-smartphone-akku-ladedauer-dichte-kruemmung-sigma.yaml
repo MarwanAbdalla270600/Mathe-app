@@ -1,0 +1,44 @@
+id: am-bhs-b-smartphone-akku-ladedauer-dichte-kruemmung-sigma
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die Glockenkurve hat Wendestellen bei $\mu - \sigma$ und $\mu + \sigma$.
+      - |-
+        Um das Maximum herum ist der Graph rechtsgekrümmt (negativ gekrümmt).
+      - |-
+        Außerhalb der Wendestellen ist er linksgekrümmt.
+    solution: |-
+      **1. Wendestellen:** $\mu \pm \sigma$
+
+      **2. Krümmung:** zwischen den Wendestellen negativ (rechtsgekrümmt), außerhalb positiv
+
+      **3. Intervall:** $\left] \mu - \sigma;\ \mu + \sigma \right[$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Links- und Rechtskrümmung verwechseln.
+      - Die Wendestellen bei $\mu \pm 2\sigma$ annehmen.
+  b3:
+    hints:
+      - |-
+        $F([[o.x]]) = P(X \leq [[o.x]]) = [[o.p]]$.
+      - |-
+        $\Phi(z) = [[o.p]]$ ⇒ $z \approx [[num((o.p == '0{,}1' ? -1.28155 : o.p == '0{,}12' ? -1.17499 : o.p == '0{,}2' ? -0.84162 : o.p == '0{,}88' ? 1.17499 : 1.28155), 4)]]$.
+      - |-
+        $\frac{[[o.x]] - [[o.mu]]}{\sigma} = z$ nach $\sigma$ lösen.
+    solution: |-
+      **1. Quantil:** $\Phi(z) = [[o.p]]$ ⇒ $z \approx [[num((o.p == '0{,}1' ? -1.28155 : o.p == '0{,}12' ? -1.17499 : o.p == '0{,}2' ? -0.84162 : o.p == '0{,}88' ? 1.17499 : 1.28155), 4)]]$
+
+      **2. Ansatz:** $\frac{[[o.x]] - [[o.mu]]}{\sigma} = [[num((o.p == '0{,}1' ? -1.28155 : o.p == '0{,}12' ? -1.17499 : o.p == '0{,}2' ? -0.84162 : o.p == '0{,}88' ? 1.17499 : 1.28155), 4)]]$
+
+      **3. Lösen:** $\sigma = \frac{[[val(o.x) - val(o.mu)]]}{[[num((o.p == '0{,}1' ? -1.28155 : o.p == '0{,}12' ? -1.17499 : o.p == '0{,}2' ? -0.84162 : o.p == '0{,}88' ? 1.17499 : 1.28155), 4)]]} \approx [[num((val(o.x) - val(o.mu)) / (o.p == '0{,}1' ? -1.28155 : o.p == '0{,}12' ? -1.17499 : o.p == '0{,}2' ? -0.84162 : o.p == '0{,}88' ? 1.17499 : 1.28155), 2)]]$ min
+
+      **Mit GeoGebra:** `NLöse(Normal([[o.mu]], s, [[o.x]], true) = [[dot(val(o.p))]], s = 10)`
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $z$ übersehen (negatives $\sigma$).
+      - $\Phi(z) = 1 - [[o.p]]$ verwenden.

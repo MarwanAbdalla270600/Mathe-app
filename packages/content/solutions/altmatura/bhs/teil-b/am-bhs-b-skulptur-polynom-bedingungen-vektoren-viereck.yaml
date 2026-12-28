@@ -1,0 +1,84 @@
+id: am-bhs-b-skulptur-polynom-bedingungen-vektoren-viereck
+subtasks:
+  b1:
+    hints:
+      - |-
+        $f(0) = c = [[o.c]]$.
+      - |-
+        $f([[o.x1]]) = [[num((val(o.x1) ^ 4), 0)]] a + [[num((val(o.x1) ^ 2), 0)]] b + c = [[o.y1]]$.
+      - |-
+        $f'(x) = 4 a x^3 + 2 b x$ ⇒ $f'(1) = 4a + 2b = [[o.s]]$.
+    solution: |-
+      **1. Punkt $(0 \mid [[o.c]])$:** $c = [[o.c]]$
+
+      **2. Punkt $([[o.x1]] \mid [[o.y1]])$:** $[[num((val(o.x1) ^ 4), 0)]] a + [[num((val(o.x1) ^ 2), 0)]] b + c = [[o.y1]]$
+
+      **3. Steigung:** $f'(1) = 4a + 2b = [[o.s]]$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Bei der Ableitung $c$ stehen lassen.
+      - $f'(x) = 4ax^4 + 2bx^2$ (Exponent nicht reduziert).
+  b2:
+    hints:
+      - |-
+        $c = [[o.c]]$ einsetzen: $[[num((val(o.x1) ^ 4), 0)]] a + [[num((val(o.x1) ^ 2), 0)]] b = [[num((val(o.y1) - val(o.c)), 2)]]$.
+      - |-
+        Zweite Gleichung: $4a + 2b = [[o.s]]$.
+      - |-
+        Zweite Gleichung nach $b$ auflösen und einsetzen.
+    solution: |-
+      **1. System:** $[[num((val(o.x1) ^ 4), 0)]] a + [[num((val(o.x1) ^ 2), 0)]] b = [[num((val(o.y1) - val(o.c)), 2)]]$, $4a + 2b = [[o.s]]$
+
+      **2. Lösen:** $a = [[num((((val(o.y1) - val(o.c)) - (val(o.x1) ^ 2) * val(o.s) / 2) / ((val(o.x1) ^ 4) - 2 * (val(o.x1) ^ 2))), 4)]]$, $b = \frac{[[o.s]] - 4a}{2} = [[num((val(o.s) - 4 * (((val(o.y1) - val(o.c)) - (val(o.x1) ^ 2) * val(o.s) / 2) / ((val(o.x1) ^ 4) - 2 * (val(o.x1) ^ 2)))) / 2, 4)]]$
+
+      **3. Mit $c$:** $c = [[o.c]]$
+
+      **Mit GeoGebra:** `Löse({c = [[o.c]], [[num((val(o.x1) ^ 4), 0)]]a + [[num((val(o.x1) ^ 2), 0)]]b + c = [[dot(val(o.y1))]], 4a + 2b = [[dot(val(o.s))]]}, {a, b, c})`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $c$ nicht abziehen.
+      - Vorzeichenfehler bei $b$.
+  c2:
+    hints:
+      - |-
+        Spiegelung an der $y$-Achse: $(x, y) \mapsto (-x, y)$.
+      - |-
+        Nur die $x$-Koordinate ändert ihr Vorzeichen.
+      - |-
+        $\vec{a} = \begin{pmatrix} [[o.a1]] \\ [[o.a2]] \end{pmatrix}$.
+    solution: |-
+      **1. Regel:** $\vec{c} = \begin{pmatrix} -a_x \\ a_y \end{pmatrix}$
+
+      **2. Einsetzen:** $\vec{c} = \begin{pmatrix} [[-val(o.a1)]] \\ [[o.a2]] \end{pmatrix}$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Auch die $y$-Koordinate umdrehen (Punktspiegelung).
+      - Die Koordinaten vertauschen.
+  c3:
+    hints:
+      - |-
+        Eckpunkte: $(0 \mid [[o.p]])$, $([[o.a1]] \mid [[val(o.p) + val(o.a2)]])$, $(0 \mid [[val(o.p) + val(o.a2) + val(o.b2)]])$ und das Spiegelbild $([[-val(o.a1)]] \mid [[val(o.p) + val(o.a2)]])$.
+      - |-
+        Die Diagonale auf der $y$-Achse zerlegt das Viereck in zwei gleiche Dreiecke.
+      - |-
+        Dreieck: Grundlinie auf der $y$-Achse, Höhe $|[[o.a1]]|$.
+    solution: |-
+      **1. Diagonale auf der $y$-Achse:** Länge $|[[o.a2]] + ([[o.b2]])| = [[abs(val(o.a2) + val(o.b2))]]$
+
+      **2. Ein Dreieck:** $\frac{1}{2} \cdot [[abs(val(o.a2) + val(o.b2))]] \cdot [[abs(val(o.a1))]] = [[abs(val(o.a2) + val(o.b2)) * abs(val(o.a1)) / 2]]$
+
+      **3. Viereck:** $2 \cdot [[abs(val(o.a2) + val(o.b2)) * abs(val(o.a1)) / 2]] = [[abs(val(o.a2) + val(o.b2)) * abs(val(o.a1))]]$ cm²
+
+      **Mit GeoGebra:** `Vieleck((0, [[o.p]]), ([[o.a1]], [[val(o.p) + val(o.a2)]]), (0, [[val(o.p) + val(o.a2) + val(o.b2)]]), ([[-val(o.a1)]], [[val(o.p) + val(o.a2)]]))`
+
+      **Ergebnis:** [[o.c3A]]
+
+      **Typische Fehler:**
+      - Nur ein Dreieck berechnen.
+      - $|\vec{a}| \cdot |\vec{b}|$ als Fläche nehmen.

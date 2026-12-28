@@ -1,0 +1,74 @@
+id: am-bhs-b-sitzreihen-arithmetische-folge-rekursiv-interpretation
+subtasks:
+  a1:
+    hints:
+      - |-
+        Arithmetische Folge: konstante Differenz aufeinanderfolgender Glieder.
+      - |-
+        Von Reihe zu Reihe kommen immer [[o.d]] Stühle dazu.
+      - |-
+        $a_{n+1} - a_n = [[o.d]]$.
+    solution: |-
+      **1. Definition:** arithmetisch ⇔ $a_{n+1} - a_n = d$ konstant
+
+      **2. Hier:** $a_{n+1} - a_n = [[o.d]]$ für alle $n$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Konstanten Quotienten (geometrische Folge) verwenden.
+      - „Die Anzahlen nehmen zu“ als Begründung genügen lassen.
+  a2:
+    hints:
+      - |-
+        Rekursiv: $a_{n+1}$ aus $a_n$.
+      - |-
+        $a_{n+1} = a_n + [[o.d]]$.
+      - |-
+        Startwert nicht vergessen: $a_1 = [[o.a1]]$.
+    solution: |-
+      **1. Rekursion:** $a_{n+1} = a_n + [[o.d]]$
+
+      **2. Startwert:** $a_1 = [[o.a1]]$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Startwert $a_1 = 0$ setzen.
+      - Mit [[o.d]] multiplizieren statt addieren.
+  c1:
+    hints:
+      - |-
+        Explizit: $a_n = a_1 + (n - 1) d$.
+      - |-
+        Für $n = 1$ ergibt sich $a_1 = [[o.b1]]$.
+      - |-
+        $d = [[o.e]]$ ist die Zunahme pro Reihe.
+    solution: |-
+      **1. Vergleich:** $a_n = a_1 + (n - 1) d$ mit $a_1 = [[o.b1]]$, $d = [[o.e]]$
+
+      **2. Deutung:** [[o.b1]] … Stühle in der ersten Reihe; [[o.e]] … Zunahme von Reihe zu Reihe
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - [[o.e]] als Anzahl der Reihen deuten.
+      - [[o.b1]] als Gesamtzahl der Stühle deuten.
+  c2:
+    hints:
+      - |-
+        $n = [[o.m]]$ einsetzen.
+      - |-
+        $a_{[[o.m]]} = [[o.b1]] + ([[o.m]] - 1) \cdot [[o.e]]$.
+      - |-
+        Zuerst die Klammer berechnen.
+    solution: |-
+      **1. Einsetzen:** $a_{[[o.m]]} = [[o.b1]] + [[val(o.m) - 1]] \cdot [[o.e]]$
+
+      **2. Ergebnis:** $a_{[[o.m]]} = [[val(o.b1) + (val(o.m) - 1) * val(o.e)]]$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $n$ statt $n - 1$ verwenden.
+      - Die Stühle aller Reihen summieren.

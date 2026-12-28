@@ -1,0 +1,42 @@
+id: am-bhs-b-sinusfunktionen-gedaempfte-schwingung-daempfungskurven-beruehrstellen
+subtasks:
+  b1:
+    hints:
+      - |-
+        Spiegelung an der $t$-Achse: $y \mapsto -y$.
+      - |-
+        $y_2(t) = -y_1(t)$.
+      - |-
+        Der Exponent bleibt unverändert.
+    solution: |-
+      **1. Spiegelung:** $y_2(t) = -y_1(t)$
+
+      **2. Einsetzen:** $y_2(t) = -[[o.A]] \cdot e^{-[[o.dl]] t}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Exponenten statt des Vorzeichens ändern (Spiegelung an der $y$-Achse).
+      - Das Vorzeichen ganz weglassen.
+  b2:
+    hints:
+      - |-
+        $y(t) = y_1(t) \cdot \sin([[o.w]] t)$.
+      - |-
+        Der Graph berührt $y_1$ bzw. $y_2$, wenn $\sin([[o.w]] t) = \pm 1$.
+      - |-
+        $[[o.w]] t = \frac{\pi}{2} + k\pi$.
+    solution: |-
+      **1. Bedingung:** $\sin([[o.w]] t) = \pm 1$ ⇒ $y = \pm y_1$
+
+      **2. Lösen:** $[[o.w]] t = \left(k + \frac{1}{2}\right) \pi$
+
+      **3. Stellen:** $t_k = \left(k + \frac{1}{2}\right) \cdot \frac{\pi}{[[o.w]]}$, $k = 0, 1, 2, \ldots$
+
+      **Mit GeoGebra:** `y(t) = [[dot(val(o.A))]] exp(-[[dot(val(o.dl))]] t) sin([[o.w]] t)` und `y1(t)` zeichnen; die Berührpunkte liegen bei $t \approx [[num(pi / (2 * val(o.w)), 3)]]$, $[[num(3 * pi / (2 * val(o.w)), 3)]]$, …
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Die Nullstellen $\sin = 0$ nehmen (dort schneidet $y$ die Achse).
+      - Die Extremstellen von $y$ für die Berührstellen halten (sie liegen wegen der Dämpfung etwas früher).

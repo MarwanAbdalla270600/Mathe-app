@@ -1,0 +1,82 @@
+id: am-bhs-b-sinkende-kugeln-monotonie-beschleunigung-weg-integral
+subtasks:
+  a:
+    hints:
+      - |-
+        Monotonie zeigt man mit dem Vorzeichen der ersten Ableitung.
+      - |-
+        $v'(t) = g \tau \cdot \frac{1}{\tau} e^{-t/\tau} = g \cdot e^{-t/\tau}$.
+      - |-
+        $e^{\dots} > 0$ für alle $t$.
+    solution: |-
+      **1. Ableitung:** $v'(t) = g \cdot e^{-t/\tau}$ (Kettenregel: innere Ableitung $-\frac{1}{\tau}$)
+
+      **2. Vorzeichen:** $g > 0$ und $e^{-t/\tau} > 0$ ⇒ $v'(t) > 0$ für alle $t \geq 0$
+
+      **3. Folgerung:** $v$ ist streng monoton steigend.
+
+      **Ergebnis:** [[o.aA]]
+
+      **Typische Fehler:**
+      - Aus $v(t) > 0$ auf Monotonie schließen.
+      - Das Vorzeichen der inneren Ableitung übersehen.
+  b2:
+    hints:
+      - |-
+        Die Beschleunigung ist die Ableitung der Geschwindigkeit.
+      - |-
+        Die Ableitung an einer Stelle ist die Steigung der Tangente.
+      - |-
+        Größere Beschleunigung ⇒ steilere Tangente.
+    solution: |-
+      **1. Zusammenhang:** $a(t_0) = v'(t_0)$ = Tangentensteigung an der Stelle $t_0$
+
+      **2. Vergleich:** $a_2(t_0) > a_1(t_0)$ ⇔ die Tangente an $v_2$ ist steiler.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den größeren Funktionswert $v_2(t_0)$ als größere Beschleunigung deuten.
+      - Die Fläche unter dem Graphen (Weg) heranziehen.
+  c1:
+    hints:
+      - |-
+        Weg $= \int_0^{[[num(val(o.T), 1)]]} v(t)\,dt$.
+      - |-
+        Stammfunktion: $g \tau \left(t + \tau e^{-t/\tau}\right)$.
+      - |-
+        $g \tau = 9{,}81 \cdot [[o.tau]] = [[num((9.81 * val(o.tau)), 3)]]$.
+    solution: |-
+      **1. Ansatz:** $s = \int_0^{[[num(val(o.T), 1)]]} [[num((9.81 * val(o.tau)), 3)]] \left(1 - e^{-t/[[o.tau]]}\right) dt$
+
+      **2. Integrieren:** $s = g \tau \left(T - \tau \left(1 - e^{-T/\tau}\right)\right)$
+
+      **3. Einsetzen:** $s = [[num((9.81 * val(o.tau)), 3)]] \cdot \left([[num(val(o.T), 1)]] - [[o.tau]] \cdot \left(1 - e^{-[[num(val(o.T) / val(o.tau), 3)]]}\right)\right) \approx [[num((9.81 * val(o.tau)) * (val(o.T) - val(o.tau) * (1 - exp(-val(o.T) / val(o.tau)))), 2)]]$ m
+
+      **Mit GeoGebra:** `v(t) = 9.81 * [[dot(val(o.tau))]] (1 - exp(-t / [[dot(val(o.tau))]]))`, dann `Integral(v, 0, [[dot(val(o.T))]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $v([[num(val(o.T), 1)]]) \cdot [[num(val(o.T), 1)]]$ rechnen (Geschwindigkeit ist nicht konstant).
+      - Die untere Grenze nicht einsetzen.
+  c2:
+    hints:
+      - |-
+        $\int_0^{t_1} v(t)\,dt = [[o.S]]$.
+      - |-
+        $g\tau \left(t_1 - \tau\left(1 - e^{-t_1/\tau}\right)\right) = [[o.S]]$ — nicht elementar lösbar.
+      - |-
+        Mit Technologie lösen.
+    solution: |-
+      **1. Gleichung:** $[[num((9.81 * val(o.tau)), 3)]] \left(t_1 - [[o.tau]] \left(1 - e^{-t_1/[[o.tau]]}\right)\right) = [[o.S]]$
+
+      **2. Numerisch lösen:** Startwert etwa $t_1 \approx \frac{[[o.S]]}{[[num((9.81 * val(o.tau)), 3)]]} + [[o.tau]] \approx [[num(val(o.S) / (9.81 * val(o.tau)) + val(o.tau), 2)]]$ (weil $e^{-t/\tau}$ schnell klein wird)
+
+      **Mit GeoGebra:** `NLöse(Integral(v, 0, t) = [[o.S]], t = 3)`
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $v(t_1) = [[o.S]]$ statt des Integrals lösen.
+      - Die Zeitkonstante $\tau$ und $t_1$ verwechseln.
