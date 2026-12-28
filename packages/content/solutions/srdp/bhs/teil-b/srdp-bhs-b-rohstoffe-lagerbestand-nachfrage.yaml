@@ -1,0 +1,46 @@
+id: srdp-bhs-b-rohstoffe-lagerbestand-nachfrage
+subtasks:
+  a:
+    hints:
+      - |-
+        Zuerst den Rohstoffbedarf pro ME Endprodukt bestimmen: $C = A \cdot B$ (Typ $3 \times 2$).
+      - |-
+        Gesucht ist $\vec n = \begin{pmatrix} n_1 \\ n_2 \end{pmatrix}$ mit $C \cdot \vec n = \vec s$ – drei Gleichungen, zwei Unbekannte.
+      - |-
+        Zwei Gleichungen lösen, mit der dritten kontrollieren (das Lager soll vollständig verbraucht werden).
+    solution: |-
+      **1. Gesamtbedarfsmatrix:** $C = A \cdot B$ (Zeile von $A$ mal Spalte von $B$).
+
+      **2. Gleichungssystem:** $C \cdot \begin{pmatrix} n_1 \\ n_2 \end{pmatrix} = [[o.sv]]$
+
+      **3. Lösen:** Aus zwei Zeilen $n_1$, $n_2$ bestimmen und in die dritte Zeile einsetzen – nur eine Antwort erfüllt alle drei Gleichungen.
+
+      *GeoGebra (CAS):* `A := {{...}}`, `B := {{...}}`, `C := A*B`, dann `Löse(C*{{n1},{n2}} = {{s1},{s2},{s3}}, {n1, n2})`. Alternativ jede Antwortmöglichkeit mit `C*{{n1},{n2}}` prüfen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $B \cdot A$ statt $A \cdot B$ rechnen (Typen passen nicht).
+      - Nur zwei Gleichungen prüfen und die dritte vergessen.
+  b:
+    hints:
+      - |-
+        Gewinnfunktion: $G(x) = E(x) - K(x)$.
+      - |-
+        $G'(x) = 0$ liefert die gewinnmaximierende Menge.
+      - |-
+        Bedarf an Zwischenprodukten: $x_{max} \cdot (4, 4, 3, 3)$.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = -[[num(o1.e2+val(o1.k2),2)]] \cdot x^2 + [[o1.e1-o1.k1]] \cdot x - [[o1.F]]$
+
+      **2. Maximum:** $G'(x) = -[[num(2*(o1.e2+val(o1.k2)),2)]] \cdot x + [[o1.e1-o1.k1]] = 0$ ⇒ $x_{max} = \frac{[[o1.e1-o1.k1]]}{[[num(2*(o1.e2+val(o1.k2)),2)]]} \approx [[num(((o1.e1-o1.k1)/(2*(o1.e2+val(o1.k2)))),2)]]$ ME
+
+      **3. Zwischenprodukte:** $Z_1, Z_2$: $4 \cdot [[num(((o1.e1-o1.k1)/(2*(o1.e2+val(o1.k2)))),2)]] \approx [[num(4*((o1.e1-o1.k1)/(2*(o1.e2+val(o1.k2)))),1)]]$ ME; $Z_3, Z_4$: $3 \cdot [[num(((o1.e1-o1.k1)/(2*(o1.e2+val(o1.k2)))),2)]] \approx [[num(3*((o1.e1-o1.k1)/(2*(o1.e2+val(o1.k2)))),1)]]$ ME
+
+      *GeoGebra:* `G(x) = (-[[o1.e2]] x^2 + [[o1.e1]] x) - ([[dot(val(o1.k2))]] x^2 + [[o1.k1]] x + [[o1.F]])` und `Extremum(G)`.
+
+      **Ergebnis:** (1) [[o1.g1a]]; (2) [[o1.g2a]]
+
+      **Typische Fehler:**
+      - Den Erlös maximieren statt den Gewinn.
+      - Den Bedarf pro ME ($4, 4, 3, 3$) als Antwort nehmen, ohne mit $x_{max}$ zu multiplizieren.

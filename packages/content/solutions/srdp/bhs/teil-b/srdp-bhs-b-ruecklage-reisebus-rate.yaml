@@ -1,0 +1,24 @@
+id: srdp-bhs-b-ruecklage-reisebus-rate
+subtasks:
+  a:
+    hints:
+      - |-
+        $R$ ist die einzige Unbekannte – die Gleichung ist linear in $R$.
+      - |-
+        Den Endwert der Einmalzahlung $[[o.Z0]] \cdot [[o.q]]^8$ auf die andere Seite bringen.
+      - |-
+        Durch den Faktor $\frac{[[o.q]]^4 - 1}{[[o.q]] - 1} \cdot [[o.q]]^2$ dividieren.
+    solution: |-
+      **1. Endwert der Einmalzahlung:** $[[o.Z0]] \cdot [[o.q]]^8 \approx [[num(val(o.Z0)*val(o.q)^8,2)]]$
+
+      **2. Faktor bei $R$:** $\frac{[[o.q]]^4 - 1}{[[o.q]] - 1} \cdot [[o.q]]^2 \approx [[num((val(o.q)^4-1)/(val(o.q)-1)*val(o.q)^2,5)]]$
+
+      **3. Umformen:** $R = \frac{[[o.T]] - [[num(val(o.Z0)*val(o.q)^8,2)]]}{[[num((val(o.q)^4-1)/(val(o.q)-1)*val(o.q)^2,5)]]} \approx [[num(((val(o.T)-val(o.Z0)*val(o.q)^8)/((val(o.q)^4-1)/(val(o.q)-1)*val(o.q)^2)),2)]]$ €
+
+      *GeoGebra:* `Löse([[val(o.Z0)]] * [[dot(val(o.q))]]^8 + R ([[dot(val(o.q))]]^4 - 1)/([[dot(val(o.q))]] - 1) * [[dot(val(o.q))]]^2 = [[val(o.T)]], R)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Einmalzahlung ohne Aufzinsung abziehen.
+      - Den Faktor $[[o.q]]^2$ vergessen.

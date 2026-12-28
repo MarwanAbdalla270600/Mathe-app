@@ -1,0 +1,24 @@
+id: srdp-bhs-b-ruecklage-barwert-differenz
+subtasks:
+  a:
+    hints:
+      - |-
+        Um Martins und Lisas Rücklage zu vergleichen, braucht man den Wert beider zum selben Zeitpunkt – hier: heute (Barwert).
+      - |-
+        Lisas Raten sind vorschüssig: $B = R \cdot q \cdot \frac{1 - q^{-n}}{q - 1}$ mit $q = [[num((1+val(o.jm)/100),3)]]$, $n = [[o.n]]$.
+      - |-
+        Differenz $=$ [[o.tot]] $-$ Barwert.
+    solution: |-
+      **1. Monatlicher Aufzinsungsfaktor:** $q = 1 + \frac{[[o.jm]]}{100} = [[num((1+val(o.jm)/100),3)]]$
+
+      **2. Barwert der Raten:** $B = [[num(val(o.Rm),0)]] \cdot [[num((1+val(o.jm)/100),3)]] \cdot \frac{1 - [[num((1+val(o.jm)/100),3)]]^{-[[o.n]]}}{[[num((1+val(o.jm)/100)-1,3)]]} \approx [[num((val(o.Rm)*(1+val(o.jm)/100)*(1-(1+val(o.jm)/100)^(-o.n))/((1+val(o.jm)/100)-1)),2)]]$ €
+
+      **3. Differenz:** $[[num(val(o.tot),0)]] - [[num((val(o.Rm)*(1+val(o.jm)/100)*(1-(1+val(o.jm)/100)^(-o.n))/((1+val(o.jm)/100)-1)),2)]] \approx [[num(val(o.tot)-(val(o.Rm)*(1+val(o.jm)/100)*(1-(1+val(o.jm)/100)^(-o.n))/((1+val(o.jm)/100)-1)),2)]]$ €
+
+      *GeoGebra:* `[[num(val(o.Rm),0)]] * [[dot((1+val(o.jm)/100),3)]] * (1 - [[dot((1+val(o.jm)/100),3)]]^(-[[o.n]])) / [[dot((1+val(o.jm)/100)-1,3)]]` berechnet den Barwert direkt.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nachschüssig rechnen (Faktor $q$ vergessen).
+      - Die Summe der Raten ohne Abzinsung vergleichen (Differenz $0$).

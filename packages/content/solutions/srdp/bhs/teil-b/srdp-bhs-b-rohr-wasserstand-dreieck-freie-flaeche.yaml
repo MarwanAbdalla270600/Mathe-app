@@ -1,0 +1,28 @@
+id: srdp-bhs-b-rohr-wasserstand-dreieck-freie-flaeche
+subtasks:
+  a:
+    hints:
+      - |-
+        Skizze: Die Ankathete von $\alpha$ ist der Abstand von $M$ zur Wasseroberfläche, also $h - r = [[o.h-o.rr]]$ cm; die Hypotenuse ist $r = [[o.rr]]$ cm.
+      - |-
+        Die zweite Kathete (halbe Breite der Wasseroberfläche) folgt mit Pythagoras; Dreiecksfläche $= \frac{1}{2} \cdot$ Kathete $\cdot$ Kathete.
+      - |-
+        Frei ist das Kreissegment über der Wasseroberfläche: $A_{Seg} = \frac{r^2}{2} \cdot \left(2\alpha - \sin(2\alpha)\right)$ mit $2\alpha$ im Bogenmaß. Anteil $= A_{Seg} : (r^2 \pi)$.
+    solution: |-
+      **1. Winkel:** $\cos(\alpha) = \frac{[[o.h-o.rr]]}{[[o.rr]]}$ ⇒ $\alpha \approx [[num((acosd((o.h-o.rr)/o.rr)),2)]]^\circ$
+
+      **2. Zweite Kathete:** $s = \sqrt{[[o.rr]]^2 - [[o.h-o.rr]]^2} \approx [[num(sqrt(o.rr^2-(o.h-o.rr)^2),3)]]$ cm
+
+      **3. Dreiecksfläche:** $A = \frac{1}{2} \cdot [[o.h-o.rr]] \cdot [[num(sqrt(o.rr^2-(o.h-o.rr)^2),3)]] \approx [[num((o.h-o.rr)*sqrt(o.rr^2-(o.h-o.rr)^2)/2,2)]]$ cm²
+
+      **4. Freie Fläche (Segment):** $A_{Seg} = \frac{[[o.rr]]^2}{2} \cdot \left([[num(2*(acosd((o.h-o.rr)/o.rr))*pi/180,4)]] - \sin([[num(2*(acosd((o.h-o.rr)/o.rr)),2)]]^\circ)\right) \approx [[num(o.rr^2/2*(2*(acosd((o.h-o.rr)/o.rr))*pi/180-sind(2*(acosd((o.h-o.rr)/o.rr)))),2)]]$ cm²
+
+      **5. Anteil:** $[[num(o.rr^2/2*(2*(acosd((o.h-o.rr)/o.rr))*pi/180-sind(2*(acosd((o.h-o.rr)/o.rr)))),2)]] : [[num(o.rr^2*pi,2)]] \approx [[num(100*(2*(acosd((o.h-o.rr)/o.rr))*pi/180-sind(2*(acosd((o.h-o.rr)/o.rr))))/(2*pi),1)]]\,\%$
+
+      *GeoGebra:* `Kreis((0,0), [[o.rr]])` und `y = [[o.h-o.rr]]` zeichnen; das Segment liefert `Kreisabschnitt` über die Schnittpunkte – oder direkt `[[o.rr]]^2/2 (2 acos([[o.h-o.rr]]/[[o.rr]]) - sin(2 acos([[o.h-o.rr]]/[[o.rr]])))` eingeben.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Das ganze Dreieck $M$–Randpunkt–Randpunkt statt des halben Dreiecks berechnen (doppelte Fläche).
+      - $2\alpha$ im Gradmaß in die Segmentformel einsetzen.

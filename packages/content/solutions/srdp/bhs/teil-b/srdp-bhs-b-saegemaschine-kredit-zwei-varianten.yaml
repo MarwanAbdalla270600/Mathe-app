@@ -1,0 +1,22 @@
+id: srdp-bhs-b-saegemaschine-kredit-zwei-varianten
+subtasks:
+  a:
+    hints:
+      - |-
+        Äquivalenzprinzip: Barwert aller Zahlungen $=$ Kreditbetrag.
+      - |-
+        Variante 1: $[[o.K]] = A \cdot [[o.q]]^{-1} + A \cdot [[o.q]]^{-3}$ – $A$ herausheben.
+      - |-
+        Variante 2: Die gegebene Gleichung nach $R$ umformen (zuerst $Z \cdot [[o.q]]$ abziehen).
+    solution: |-
+      **1. Variante 1:** $A = \frac{[[o.K]]}{[[o.q]]^{-1} + [[o.q]]^{-3}} = \frac{[[o.K]]}{[[num(val(o.q)^(-1)+val(o.q)^(-3),5)]]} \approx [[num((val(o.K)/(val(o.q)^(-1)+val(o.q)^(-3))),2)]]$ €
+
+      **2. Variante 2:** $R = \frac{[[o.K]] \cdot [[o.q]]^3 - [[o.Zz]] \cdot [[o.q]]}{\frac{[[o.q]]^5 - 1}{[[o.q]] - 1} \cdot \frac{1}{[[o.q]]^5}} = \frac{[[num(val(o.K)*val(o.q)^3-val(o.Zz)*val(o.q),2)]]}{[[num((val(o.q)^5-1)/(val(o.q)-1)/val(o.q)^5,5)]]} \approx [[num(((val(o.K)*val(o.q)^3-val(o.Zz)*val(o.q))/((val(o.q)^5-1)/(val(o.q)-1)/val(o.q)^5)),2)]]$ €
+
+      *GeoGebra:* `Löse([[val(o.K)]] = A/[[dot(val(o.q))]] + A/[[dot(val(o.q))]]^3, A)` bzw. die Gleichung von Variante 2 mit `Löse(..., R)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Ohne Zinsen rechnen: $A = [[o.K]] : 2$.
+      - In Variante 2 die Einmalzahlung $Z$ nicht aufzinsen.
