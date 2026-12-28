@@ -1,0 +1,84 @@
+id: am-bhs-b-zwerghamster-wendestelle-nahrungsmenge-logarithmus-boxplot
+subtasks:
+  a2:
+    hints:
+      - |-
+        $f''(t_1) = 0$ mit Vorzeichenwechsel ⇒ Wendestelle von $f$.
+      - |-
+        An einer Wendestelle ist $f'$ extremal.
+      - |-
+        $f'(t_1) > 0$ und maximal ⇒ stärkste Zunahme.
+    solution: |-
+      **1. Wendestelle:** $f''(t_1) = 0$ ⇒ $f'$ hat bei $t_1$ ein Extremum
+
+      **2. Steigung positiv:** Die Masse nimmt zu; hier ist die Zunahmerate maximal (Übergang von links- zu rechtsgekrümmt)
+
+      **3. Deutung:** Zu diesem Zeitpunkt wächst der Hamster am schnellsten.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Wendestelle mit einem Hochpunkt (größte Masse) verwechseln.
+      - $f'' = 0$ als „Masse nimmt ab“ deuten.
+  b1:
+    hints:
+      - |-
+        Setzen Sie $M = [[o.M]]$ ein.
+      - |-
+        $\ln([[o.M]]) \approx [[num(ln(o.M),4)]]$.
+      - |-
+        $N = [[o.p]] \cdot \ln([[o.M]]) - [[o.q]]$.
+    solution: |-
+      **1. Logarithmus:** $\ln([[o.M]]) \approx [[num(ln(o.M),4)]]$
+
+      **2. Einsetzen:** $N = [[o.p]] \cdot [[num(ln(o.M),4)]] - [[o.q]] \approx [[num(val(o.p)*ln(o.M)-val(o.q),2)]]$ g
+
+      **Mit GeoGebra:** `[[dot(val(o.p))]]*ln([[o.M]]) - [[dot(val(o.q))]]`
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\log$ (Basis 10) statt $\ln$ verwenden.
+      - Erst subtrahieren, dann multiplizieren.
+  b2:
+    hints:
+      - |-
+        $[[o.q]]$ auf die andere Seite: $N + [[o.q]] = [[o.p]] \cdot \ln(M)$.
+      - |-
+        Durch $[[o.p]]$ dividieren: $\ln(M) = \frac{N + [[o.q]]}{[[o.p]]}$.
+      - |-
+        $e$ hoch beide Seiten.
+    solution: |-
+      **1. Addieren:** $N + [[o.q]] = [[o.p]] \cdot \ln(M)$
+
+      **2. Dividieren:** $\ln(M) = \frac{N + [[o.q]]}{[[o.p]]}$
+
+      **3. Exponentieren:** $M = e^{\frac{N + [[o.q]]}{[[o.p]]}}$
+
+      **Mit GeoGebra:** CAS: `Löse(N = [[dot(val(o.p))]] ln(M) - [[dot(val(o.q))]], M)`
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $[[o.q]]$ subtrahieren statt addieren.
+      - $\ln$ statt $e^{\ldots}$ als Umkehrung verwenden.
+  c2:
+    hints:
+      - |-
+        Wie wird [[o.kw]] bei einer geraden Anzahl von Werten bestimmt?
+      - |-
+        Oft als Mittelwert der beiden benachbarten Werte.
+      - |-
+        Dieser Mittelwert muss selbst kein Messwert sein.
+    solution: |-
+      **1. Kennzahl:** [[o.kw]] liegt bei $[[num(val(o.L),1)]]$ cm.
+
+      **2. Berechnung:** Bei gerader Datenanzahl kann [[o.kw]] als Mittelwert zweier benachbarter Werte entstehen, z. B. aus $[[num(val(o.L)-0.1,1)]]$ cm und $[[num(val(o.L)+0.1,1)]]$ cm.
+
+      **3. Folgerung:** Es muss keinen Hamster mit genau $[[num(val(o.L),1)]]$ cm geben.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, jede Kennzahl im Boxplot sei ein Messwert.
+      - Median und arithmetisches Mittel verwechseln.

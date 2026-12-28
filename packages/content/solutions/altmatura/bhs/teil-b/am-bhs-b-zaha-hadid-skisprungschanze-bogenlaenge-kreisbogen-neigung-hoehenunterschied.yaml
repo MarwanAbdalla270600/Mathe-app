@@ -1,0 +1,66 @@
+id: am-bhs-b-zaha-hadid-skisprungschanze-bogenlaenge-kreisbogen-neigung-hoehenunterschied
+subtasks:
+  b1:
+    hints:
+      - |-
+        Der erste Summand ist der Abstand zweier Punkte (Pythagoras).
+      - |-
+        $\int \sqrt{1 + (f'(x))^2}\,dx$ ist die Bogenlänge des Graphen.
+      - |-
+        Strecke $AB$ plus Bogen $BC$ = Länge der Spur von $A$ bis $C$.
+    solution: |-
+      **1. Erster Summand:** $\sqrt{(x_A - x_B)^2 + (y_A - y_B)^2} = \overline{AB}$ (gerades Teilstück)
+
+      **2. Zweiter Summand:** Bogenlänge von $f$ zwischen $x_B$ und $x_C$ (Kreisbogen $BC$)
+
+      **3. Summe:** Länge der Anlaufspur von $A$ bis $C$ (die Strecke $CD$ ist nicht enthalten)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Das Integral als Flächeninhalt deuten – dafür stünde $\int f(x)\,dx$.
+      - Das letzte Teilstück $CD$ mitzählen.
+  b2:
+    hints:
+      - |-
+        Gefälle nach rechts mit Winkel $[[o.g]]°$ ⇒ $f'(x_B) = \tan(-[[o.g]]°) \approx [[num(-tand(o.g),4)]]$.
+      - |-
+        $f'(x) = \frac{x - [[o.xM]]}{\sqrt{[[o.r]]^2 - (x - [[o.xM]])^2}}$.
+      - |-
+        Geometrisch: Der Radius zum Punkt $B$ steht normal auf die Tangente ⇒ $x_B - x_M = -r \cdot \sin([[o.g]]°)$.
+    solution: |-
+      **1. Bedingung:** $f'(x_B) = -\tan([[o.g]]°) \approx [[num(-tand(o.g),4)]]$
+
+      **2. Ableitung:** $f'(x) = \frac{x - [[o.xM]]}{\sqrt{[[o.r]]^2 - (x - [[o.xM]])^2}}$
+
+      **3. Lösen:** Mit $u = x - [[o.xM]]$: $\frac{u}{\sqrt{[[o.r]]^2 - u^2}} = -\tan([[o.g]]°)$ ⇒ $u = -[[o.r]] \cdot \sin([[o.g]]°) \approx [[num(-o.r*sind(o.g),2)]]$
+
+      **4. Ergebnis:** $x_B = [[o.xM]] + ([[num(-o.r*sind(o.g),2)]]) \approx [[num(val(o.xM)-o.r*sind(o.g),2)]]$ m
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.yM))]] - sqrt([[o.r]]^2 - (x - [[dot(val(o.xM))]])^2)`, dann `LöseN(f'(x) = -tan([[o.g]]°), x, [[dot(val(o.xM)-o.r+1)]], [[dot(val(o.xM))]])`.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $f'(x_B) = +\tan([[o.g]]°)$ setzen – das liefert den Punkt auf der rechten (steigenden) Seite.
+      - Den Winkel als Steigung verwenden.
+  b3:
+    hints:
+      - |-
+        Die Strecke $CD$ ist die Hypotenuse eines rechtwinkeligen Dreiecks.
+      - |-
+        Der Höhenunterschied liegt dem Winkel $\alpha$ gegenüber.
+      - |-
+        $\Delta h = \overline{CD} \cdot \sin(\alpha)$.
+    solution: |-
+      **1. Formel:** $\Delta h = \overline{CD} \cdot \sin(\alpha)$
+
+      **2. Einsetzen:** $\Delta h = [[o.cd]] \cdot \sin([[o.al]]°) \approx [[num(val(o.cd)*sind(val(o.al)),2)]]$ m
+
+      **Mit GeoGebra:** `[[dot(val(o.cd))]]*sin([[dot(val(o.al))]]°)`
+
+      **Ergebnis:** [[o.b3A]]
+
+      **Typische Fehler:**
+      - $\tan$ verwenden ($\overline{CD}$ ist die Hypotenuse, nicht die Waagrechte).
+      - $\cos$ verwenden (das liefert den waagrechten Abstand).

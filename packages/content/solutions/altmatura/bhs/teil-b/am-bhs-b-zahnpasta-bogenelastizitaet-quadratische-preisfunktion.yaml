@@ -1,0 +1,68 @@
+id: am-bhs-b-zahnpasta-bogenelastizitaet-quadratische-preisfunktion
+subtasks:
+  a1:
+    hints:
+      - |-
+        Erlös = Preis · Menge: vorher [[o.p1]] · [[o.x1]], nachher [[o.p2]] · [[o.x2]].
+      - |-
+        Relative Mengenänderung $\frac{[[o.x2]] - [[o.x1]]}{[[o.x1]]}$, relative Preisänderung $\frac{p_2 - p_1}{p_1}$.
+      - |-
+        Bogenelastizität = relative Mengenänderung : relative Preisänderung (negativ, da Preis sinkt und Menge steigt).
+    solution: |-
+      **1. Erlöse:** vorher [[o.E1]], nachher [[o.E2]] ⇒ der Erlös [[o.chg]]
+
+      **2. Relative Mengenänderung:** $\frac{[[o.x2]] - [[o.x1]]}{[[o.x1]]} = [[num((o.x2-o.x1)/o.x1,4)]]$
+
+      **3. Relative Preisänderung:** von [[o.p1]] auf [[o.p2]] ⇒ $[[num((o.x2-o.x1)/o.x1/val(o.el),4)]]$
+
+      **4. Elastizität:** $\varepsilon = \frac{[[num((o.x2-o.x1)/o.x1,4)]]}{[[num((o.x2-o.x1)/o.x1/val(o.el),4)]]} \approx [[o.el]]$ ([[abs(val(o.el)) > 1 ? 'elastisch: $|\varepsilon| > 1$' : abs(val(o.el)) < 1 ? 'unelastisch: $|\varepsilon| < 1$' : 'proportional: $|\varepsilon| = 1$']])
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Preis- und Mengenänderung im Bruch vertauschen.
+      - Auf die neuen statt auf die Ausgangswerte beziehen.
+  b1:
+    hints:
+      - |-
+        Drei Bedingungen: $p(0) = c$ = Höchstpreis [[o.ph]], dazu $p([[o.x1]]) = $ [[o.p1]] und $p([[o.x2]]) = $ [[o.p2]].
+      - |-
+        Mit $c$ bekannt bleibt ein lineares Gleichungssystem für $a$ und $b$.
+      - |-
+        Sättigungsmenge: positive Nullstelle von $p$.
+    solution: |-
+      **1. Höchstpreis:** $p(0) = c = [[o.c]]$
+
+      **2. Gleichungssystem:** $a \cdot [[o.x1]]^2 + b \cdot [[o.x1]] + [[o.c]] = p_1$ und $a \cdot [[o.x2]]^2 + b \cdot [[o.x2]] + [[o.c]] = p_2$ (zwei Gleichungen, zwei Unbekannte) ⇒ $a$ und $b$ wie in Schritt 3
+
+      **3. Preisfunktion:** $p(x) = [[o.a]] \cdot x^2 [[o.b]] \cdot x + [[o.c]]$
+
+      **4. Sättigungsmenge:** $p(x) = 0$, positive Lösung ⇒ $x_S \approx [[o.xs]]$ Stück
+
+      **Mit GeoGebra:** `p(x) = a x^2 + b x + [[dot(val(o.c))]]`, im CAS `Löse({p([[o.x1]]) = p1, p([[o.x2]]) = p2}, {a, b})` mit den Preisen als Dezimalzahlen; oder `TrendPoly({(0, ph), ([[o.x1]], p1), ([[o.x2]], p2)}, 2)`; danach `Nullstelle(p)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die negative Nullstelle als Sättigungsmenge angeben.
+      - Den Höchstpreis als $p(x_S)$ statt als $p(0)$ ansetzen.
+  c1:
+    hints:
+      - |-
+        $G(x) = E(x) - K_v(x) - F$ mit Fixkosten $F$.
+      - |-
+        Beim Ableiten fällt die Konstante $F$ weg.
+      - |-
+        Die gewinnmaximale Menge ist die Nullstelle von $G'$.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = E(x) - K_v(x) - F$
+
+      **2. Ableitung:** $G'(x) = E'(x) - K_v'(x)$ – $F$ kommt nicht mehr vor
+
+      **3. Folgerung:** Die Nullstelle von $G'$ und damit die gewinnmaximale Menge bleibt gleich; nur der maximale Gewinn sinkt um die Erhöhung von $F$.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Annehmen, höhere Fixkosten verschieben die optimale Menge.
+      - Meinen, auch der Gewinn bleibe gleich.

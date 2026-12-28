@@ -1,0 +1,68 @@
+id: am-bhs-b-zweistufige-produktion-matrizen-gesamtbedarf
+subtasks:
+  a1:
+    hints:
+      - |-
+        In Spalte $j$ von $A$ steht, was 1 ME von $Z_j$ an $R_1$, $R_2$, $R_3$ braucht.
+      - |-
+        $Z_1$: [[o.z1]] ⇒ 1. Spalte; $Z_2$: [[o.z2]] ⇒ 2. Spalte.
+      - |-
+        $A$ (Rohstoff je Zwischenprodukt) mal $B$ (Zwischenprodukt je Endprodukt) = Rohstoff je Endprodukt.
+    solution: |-
+      **1. Matrix $A$:** Spalten aus den Angaben für $Z_1$ und $Z_2$ ⇒ $A = [[o.A]]$ (3 Zeilen, 2 Spalten)
+
+      **2. Produkt:** $(3 \times 2) \cdot (2 \times 2) = (3 \times 2)$: Zeilen Rohstoffe, Spalten Endprodukte
+
+      **3. Bedeutung:** $A \cdot B$ ist der Rohstoffbedarf für je 1 ME der Endprodukte.
+
+      **Mit GeoGebra:** `A = {{…}, {…}, {…}}` zeilenweise eingeben, ebenso `B`, dann `A*B`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $A$ transponiert aufstellen (Zeilen und Spalten vertauscht).
+      - $A \cdot B$ als Kosten deuten – Preise kommen nicht vor.
+  b1:
+    hints:
+      - |-
+        $M \cdot$ Produktionsvektor = Gesamtrohstoffbedarf, Zeile $i$ gehört zu $R_i$.
+      - |-
+        Die 3. Zeile des Ergebnisses ist $[[o.r3]]$ ⇒ Gesamtbedarf an $R_3$.
+      - |-
+        Eine Zeile ausschreiben: $m_{i1} \cdot [[o.e1]] + m_{i2} \cdot x = $ Ergebnis, nach $x$ lösen.
+    solution: |-
+      **1. Bedeutung:** $[[o.r3]]$ steht in der 3. Zeile ⇒ insgesamt benötigte ME von $R_3$
+
+      **2. Gleichungssystem:** $M = [[o.M]]$, also z. B. 3. Zeile: $m_{31} \cdot [[o.e1]] + m_{32} \cdot x = [[o.r3]]$
+
+      **3. Lösung:** $x = [[o.x]]$ (Probe mit den anderen Zeilen von $[[o.rv]]$)
+
+      **Mit GeoGebra:** CAS: `Löse(M*{{[[o.e1]]}, {x}} = {{…}, {…}, {[[o.r3]]}}, x)` oder einfach eine Zeile nach $x$ auflösen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Zahl als Bedarf für 1 ME eines Endprodukts deuten.
+      - $x$ aus einer Zeile ohne Probe übernehmen.
+  c1:
+    hints:
+      - |-
+        Rohstoffbedarf je Endprodukt: $C \cdot D$ (Reihenfolge wie die Produktionsstufen).
+      - |-
+        Kosten: Preis-Zeilenvektor $\cdot\, C \cdot D \cdot$ Produktionsvektor.
+      - |-
+        Zwischenproduktbedarf: $D \cdot \begin{pmatrix} [[o.f1]] \\ [[o.f2]] \end{pmatrix}$.
+    solution: |-
+      **1. Gesamtbedarfsmatrix:** $C \cdot D$ mit $C = [[o.C]]$, $D = [[o.D]]$
+
+      **2. Kosten:** $K = (p_1, p_2, p_3) \cdot C \cdot D \cdot \begin{pmatrix} e_1 \\ e_2 \end{pmatrix}$
+
+      **3. Zwischenprodukte:** $D \cdot \begin{pmatrix} [[o.f1]] \\ [[o.f2]] \end{pmatrix}$ – Zeile mal Spalte
+
+      **Mit GeoGebra:** `D = {{…}, {…}}`, dann `D*{{[[o.f1]]}, {[[o.f2]]}}`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $D \cdot C$ statt $C \cdot D$ (Dimensionen passen nicht).
+      - Den Preisvektor als Spalte rechts anfügen.

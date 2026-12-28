@@ -1,0 +1,86 @@
+id: am-bhs-b-zirbenkugel-gefaess-volumen
+subtasks:
+  a1:
+    hints:
+      - |-
+        $f'(x) = -\frac{1}{85} x - \frac{3}{85}$, $g'(x) = \frac{5}{12\sqrt{x - 8}}$.
+      - |-
+        $f'(17) \approx -0{,}2353$, $g'(17) \approx 0{,}1389$ ⇒ Steigungswinkel mit $\arctan$.
+      - |-
+        Der stumpfe Winkel ist $180°$ minus die beiden Steigungswinkel (Beträge).
+    solution: |-
+      **1. Steigungen:** $f'(17) = -\frac{17}{85} - \frac{3}{85} = -\frac{20}{85} \approx -0{,}2353$; $g'(17) = \frac{5}{12 \cdot 3} \approx 0{,}1389$
+
+      **2. Winkel:** $|\arctan(-0{,}2353)| \approx 13{,}24°$, $\arctan(0{,}1389) \approx 7{,}91°$
+
+      **3. Stumpfer Winkel:** $\alpha = 180° - 13{,}24° - 7{,}91° \approx 158{,}85°$
+
+      **Mit GeoGebra:** `f(x) = -1/170 x^2 - 3/85 x + 24/5`, `g(x) = 5/6 sqrt(x - 8)`, dann `180° - abs(atan(f'(17))) - atan(g'(17))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den spitzen Winkel $21{,}15°$ angeben.
+      - Die Ableitung von $\sqrt{x - 8}$ falsch bilden.
+  a2:
+    hints:
+      - |-
+        Rotationsvolumen: $V = \pi \int f^2\,dx$; bis $x = 17$ mit $f$, darüber mit $g$.
+      - |-
+        Füllhöhe $[[o.hw]]$ cm: $V = \pi \int_0^{17} f^2\,dx + \pi \int_{17}^{[[o.hw]]} g^2\,dx$ (in cm³, 1000 cm³ = 1 L).
+      - |-
+        Für die Markierung: Obergrenze $h$ so bestimmen, dass $V(h) = [[o.VL]]$ L $= [[num(1000*val(o.VL),0)]]$ cm³.
+    solution: |-
+      **1. Volumen bis zur Füllhöhe:** $V = \pi \int_0^{17} f(x)^2\,dx + \pi \int_{17}^{[[o.hw]]} g(x)^2\,dx \approx [[num(1000*val(o.W),0)]]$ cm³ $\approx [[o.W]]$ L
+
+      **2. Markierung:** $\pi \int_0^{17} f^2\,dx + \pi \int_{17}^{h} g^2\,dx = [[num(1000*val(o.VL),0)]]$ ⇒ $h \approx [[o.xm]]$ cm
+
+      **3. Abstand zum Rand:** $24 - [[o.xm]] \approx [[num(24-val(o.xm),2)]]$ cm
+
+      **Mit GeoGebra:** `V(h) = pi*Integral(f^2, 0, 17) + pi*Integral(g^2, 17, h)`, dann `V([[o.hw]])/1000` und `LöseN(V(h) = [[num(1000*val(o.VL),0)]], h, 17, 24)`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Faktor $\pi$ oder das Quadrat der Funktion vergessen.
+      - Die Höhe $h$ der Markierung statt des Abstands zum oberen Rand angeben.
+  c1:
+    hints:
+      - |-
+        Radius $r = \frac{[[o.d]]}{2}$ mm $= [[num(o.d/2000,4)]]$ m.
+      - |-
+        $V = \frac{4}{3}\pi r^3$ in m³.
+      - |-
+        $m = \varrho \cdot V$ in kg, dann in g umrechnen.
+    solution: |-
+      **1. Radius:** $r = [[num(o.d/2,1)]]$ mm $= [[num(o.d/2000,4)]]$ m
+
+      **2. Volumen:** $V = \frac{4}{3}\pi \cdot [[num(o.d/2000,4)]]^3 \approx [[num(4/3*pi*(o.d/2000)^3*1000000,2)]] \cdot 10^{-6}$ m³
+
+      **3. Masse:** $m = [[o.rho]] \cdot V \approx [[num(o.rho*4/3*pi*(o.d/2000)^3,5)]]$ kg $\approx [[num(1000*o.rho*4/3*pi*(o.d/2000)^3,1)]]$ g
+
+      **Mit GeoGebra:** `[[o.rho]] * 4/3 pi ([[o.d]]/2000)^3 * 1000`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Den Durchmesser statt des Radius einsetzen (8-fache Masse).
+      - mm nicht in m umrechnen.
+  b1:
+    hints:
+      - |-
+        Kugelmittelpunkt, Randpunkt und Mittelpunkt des Randkreises bilden ein rechtwinkeliges Dreieck.
+      - |-
+        Hypotenuse: Kugelradius $R$; Katheten: $r$ und $h$.
+      - |-
+        $h = \sqrt{R^2 - r^2}$.
+    solution: |-
+      **1. Pythagoras:** $R^2 = r^2 + h^2$
+
+      **2. Einsetzen:** $h = \sqrt{[[o.R]]^2 - [[o.r]]^2} = \sqrt{[[val(o.R)^2 - o.r^2]]} \approx [[num(sqrt(val(o.R)^2-o.r^2),2)]]$ mm
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\sqrt{R^2 + r^2}$ rechnen.
+      - $R - r$ als Abstand nehmen.

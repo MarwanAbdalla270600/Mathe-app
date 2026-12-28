@@ -1,0 +1,65 @@
+id: am-bhs-b-zeitschriften-kostenfunktion-kruemmung
+subtasks:
+  a1:
+    hints:
+      - |-
+        $K'(x) = 3ax^2 + 2bx + c$, $K''(x) = 6ax + 2b$.
+      - |-
+        Drei Bedingungen bei $x = [[o.x0]]$: $K = [[o.K0]]$, $K' = [[o.G0]]$, $K'' = [[o.W0]]$.
+      - |-
+        Lineares Gleichungssystem mit drei Unbekannten lösen ($d = [[o.d]]$ ist bekannt).
+    solution: |-
+      **1. Gleichungen:**
+      - $K([[o.x0]])$: $[[o.x0^3]] a + [[o.x0^2]] b + [[o.x0]] c + [[o.d]] = [[o.K0]]$
+      - $K'([[o.x0]])$: $[[3*o.x0^2]] a + [[2*o.x0]] b + c = [[o.G0]]$
+      - $K''([[o.x0]])$: $[[6*o.x0]] a + 2 b = [[o.W0]]$
+
+      **2. Lösung:** $a = [[o.a]]$, $b = [[o.b]]$, $c = [[o.c]]$
+
+      **3. Probe:** $K''([[o.x0]]) = [[6*o.x0]] \cdot ([[o.a]]) + 2 \cdot ([[o.b]]) \approx [[o.W0]]$ ✓ (kleine Abweichungen durch Rundung der Koeffizienten)
+
+      **Mit GeoGebra:** CAS: `Löse({[[o.x0^3]]a + [[o.x0^2]]b + [[o.x0]]c + [[o.d]] = [[o.K0]], [[3*o.x0^2]]a + [[2*o.x0]]b + c = [[dot(val(o.G0))]], [[6*o.x0]]a + 2b = [[dot(val(o.W0))]]}, {a, b, c})`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Beim Ableiten die Faktoren 3 bzw. 6 vergessen.
+      - Die Fixkosten $d$ nicht berücksichtigen.
+  a2:
+    hints:
+      - |-
+        $K'' < 0$ ⇒ rechtsgekrümmt, $K'' > 0$ ⇒ linksgekrümmt.
+      - |-
+        Rechtsgekrümmt: Grenzkosten fallen ⇒ Kosten wachsen langsamer (degressiv).
+      - |-
+        Linksgekrümmt: Grenzkosten steigen ⇒ progressiver Verlauf.
+    solution: |-
+      **1. Vorzeichen:** $K''([[o.x0]]) = [[o.W0]]$ [[val(o.W0) < 0 ? '$< 0$' : '$> 0$']]
+
+      **2. Krümmung:** [[o.kr]]
+
+      **3. Kostenverlauf:** Die Grenzkosten [[val(o.W0) < 0 ? 'fallen' : 'steigen']] ⇒ [[o.dp]]
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Krümmung mit Monotonie verwechseln („fallend“).
+      - Aus $K'' = 0$-artigen Überlegungen auf einen Wendepunkt schließen.
+  c1:
+    hints:
+      - |-
+        Die Gerade geht durch $(0 \mid p_h)$ und $(x_s \mid 0)$.
+      - |-
+        Steigung $k = \frac{\Delta y}{\Delta x}$.
+      - |-
+        $k = \frac{0 - p_h}{x_s - 0}$.
+    solution: |-
+      **1. Punkte:** $(0 \mid p_h)$ und $(x_s \mid 0)$
+
+      **2. Steigung:** $k = \frac{0 - p_h}{x_s - 0} = -\frac{p_h}{x_s}$ (negativ: Nachfrage sinkt mit dem Preis)
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\Delta x$ und $\Delta y$ vertauschen.
+      - Das Minus vergessen.
