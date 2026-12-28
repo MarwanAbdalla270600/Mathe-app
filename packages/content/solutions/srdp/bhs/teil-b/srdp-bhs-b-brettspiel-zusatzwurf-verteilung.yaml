@@ -1,0 +1,24 @@
+id: srdp-bhs-b-brettspiel-zusatzwurf-verteilung
+subtasks:
+  a:
+    hints:
+      - |-
+        Werte $1$ bis $[[o.n - 1]]$: ein Wurf, Wahrscheinlichkeit $\frac{1}{[[o.n]]}$; der Wert $[[o.n]]$ allein kommt nicht vor.
+      - |-
+        Werte $[[o.n + 1]]$ bis $[[2*o.n]]$: zuerst $[[o.n]]$, dann $1$ bis $[[o.n]]$ ⇒ $\frac{1}{[[o.n]]} \cdot \frac{1}{[[o.n]]}$.
+      - |-
+        $E(X) = \sum x \cdot P(X = x)$.
+    solution: |-
+      **1. Wahrscheinlichkeit:** [[o.v < o.n ? '$' + o.v + ' < ' + o.n + '$: ein Wurf genügt ⇒ $P(X = ' + o.v + ') = \frac{1}{' + o.n + '}$' : (o.v == o.n ? 'Bei $' + o.n + '$ wird immer nachgewürfelt ⇒ $P(X = ' + o.n + ') = 0$' : '$' + o.v + ' = ' + o.n + ' + ' + (o.v - o.n) + '$ ⇒ $P(X = ' + o.v + ') = \frac{1}{' + o.n + '} \cdot \frac{1}{' + o.n + '} = \frac{1}{' + o.n^2 + '}$')]]
+
+      **2. Erwartungswert, ein Wurf:** $\frac{1 + 2 + \ldots + [[o.n - 1]]}{[[o.n]]} = \frac{[[o.n*(o.n-1)/2]]}{[[o.n]]} = [[num((o.n-1)/2,2)]]$
+
+      **3. Erwartungswert, Zusatzwurf:** $\frac{1}{[[o.n]]} \cdot \left([[o.n]] + \frac{[[o.n + 1]]}{2}\right) = [[num(1+(o.n+1)/(2*o.n),3)]]$
+
+      **4. Gesamt:** $E(X) \approx [[num((o.n-1)/2+1+(o.n+1)/(2*o.n),3)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $E(X) = \frac{[[o.n + 1]]}{2}$ (den Zusatzwurf ignorieren).
+      - Für Werte über $[[o.n]]$ die Wahrscheinlichkeit $\frac{1}{[[o.n]]}$ statt $\frac{1}{[[o.n^2]]}$ verwenden.

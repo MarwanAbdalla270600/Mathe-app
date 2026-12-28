@@ -1,0 +1,24 @@
+id: srdp-bhs-b-bruecke-seilgerade-schnittpunkt-fahrbahn
+subtasks:
+  a:
+    hints:
+      - |-
+        Das Seil schließt mit der Stütze ($y$-Achse) $[[o.al]]°$ ein ⇒ mit der Waagrechten $[[90 - o.al]]°$.
+      - |-
+        Steigung der fallenden Geraden: $k = -\tan([[90 - o.al]]°)$; $g: y = kx + [[o.h]]$.
+      - |-
+        Fahrbahn: $y = -[[num(o.s/100,2)]] x$; Schnittpunkt durch Gleichsetzen.
+    solution: |-
+      **1. Steigung:** $k = -\tan([[90 - o.al]]°) \approx [[num(-tand(90-o.al),4)]]$ ⇒ $g: y = [[num(-tand(90-o.al),4)]] x + [[o.h]]$
+
+      **2. Gleichsetzen:** $[[num(-tand(90-o.al),4)]] x + [[o.h]] = -[[num(o.s/100,2)]] x$ ⇒ $x = \frac{[[o.h]]}{[[num(tand(90-o.al)-o.s/100,4)]]} \approx [[num(o.h/(tand(90-o.al)-o.s/100),1)]]$
+
+      **3. Punkt:** $y = -[[num(o.s/100,2)]] \cdot [[num(o.h/(tand(90-o.al)-o.s/100),1)]] \approx [[num(-o.s/100*o.h/(tand(90-o.al)-o.s/100),2)]]$ ⇒ $P \approx ([[num(o.h/(tand(90-o.al)-o.s/100),1)]] \mid [[num(-o.s/100*o.h/(tand(90-o.al)-o.s/100),2)]])$
+
+      **Mit GeoGebra:** `g: y = -tan([[90 - o.al]]°) x + [[o.h]]`, `f: y = -[[dot(o.s/100)]] x`, `Schneide(g, f)`
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $\tan([[o.al]]°)$ als Steigung verwenden (Winkel zur Stütze statt zur Waagrechten).
+      - Die Fahrbahn waagrecht annehmen ($y = 0$).

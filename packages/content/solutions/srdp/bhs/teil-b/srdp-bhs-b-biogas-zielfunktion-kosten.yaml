@@ -1,0 +1,44 @@
+id: srdp-bhs-b-biogas-zielfunktion-kosten
+subtasks:
+  a:
+    hints:
+      - |-
+        Kosten pro Hektar = Kosten pro m³ · Methanertrag pro ha.
+      - |-
+        Mais: $[[o.c1]] \cdot [[o.m1]]$, Zuckerrüben: $[[o.c2]] \cdot [[o.m2]]$.
+      - |-
+        $Z(x, y) = (\text{Kosten pro ha Mais}) \cdot x + (\text{Kosten pro ha Rüben}) \cdot y$.
+    solution: |-
+      **1. Mais:** $[[o.c1]] \cdot [[o.m1]] = [[num(val(o.c1)*o.m1,2)]]$ € pro ha
+
+      **2. Zuckerrüben:** $[[o.c2]] \cdot [[o.m2]] = [[num(val(o.c2)*o.m2,2)]]$ € pro ha
+
+      **3. Zielfunktion:** $Z(x, y) = [[num(val(o.c1)*o.m1,2)]] x + [[num(val(o.c2)*o.m2,2)]] y$
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Nur die Kosten pro m³ als Koeffizienten verwenden.
+      - Kosten und Erträge der beiden Pflanzen über Kreuz multiplizieren.
+  b:
+    hints:
+      - |-
+        Lösungsbereich zeichnen: Rechteck $[[o1.x1]] \leq x \leq [[o1.x2]]$, $[[o1.y1]] \leq y \leq [[o1.y2]]$, oberhalb beider schrägen Geraden.
+      - |-
+        Eckpunkte = Schnittpunkte der Randgeraden, z. B. $y = [[o1.y2]]$ mit $y = -[[o1.m1]] x + [[o1.n1]]$.
+      - |-
+        $Z$ in allen Eckpunkten auswerten; der kleinste Wert ist das Minimum.
+    solution: |-
+      **1. Eckpunkte:** Schnittpunkte der Randgeraden berechnen, z. B. $-[[o1.m1]] x + [[o1.n1]] = [[o1.y2]]$ ⇒ $x = \frac{[[o1.n1 - o1.y2]]}{[[o1.m1]]} \approx [[num((o1.n1-o1.y2)/val(o1.m1),2)]]$; ebenso der Schnitt der beiden schrägen Geraden und die Schnitte mit $x = [[o1.x2]]$ bzw. $y = [[o1.y1]]$.
+
+      **2. Zielfunktion:** $Z = [[o1.a]] x + [[o1.b]] y$ in jedem Eckpunkt berechnen.
+
+      **3. Minimum:** Der Eckpunkt mit dem kleinsten Wert liefert die kostengünstigste Aufteilung.
+
+      **Mit GeoGebra:** Ungleichungen eingeben, Eckpunkte mit `Schneide` bestimmen und `Z(x, y) = [[o1.a]] x + [[o1.b]] y` dort auswerten (oder die Zielgerade parallel verschieben).
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Einen Punkt wählen, der eine der Ungleichungen verletzt.
+      - Das Maximum statt des Minimums der Kosten suchen.

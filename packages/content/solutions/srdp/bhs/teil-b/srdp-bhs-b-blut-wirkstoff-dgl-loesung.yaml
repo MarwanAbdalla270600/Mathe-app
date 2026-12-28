@@ -1,0 +1,26 @@
+id: srdp-bhs-b-blut-wirkstoff-dgl-loesung
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichgewichtswert: $\frac{dc}{dt} = 0$ ⇒ $c = \frac{[[o.Dd]]}{[[o.k]]}$.
+      - |-
+        Allgemeine Lösung: $c(t) = \frac{[[o.Dd]]}{[[o.k]]} - C_1 \cdot e^{-[[o.k]] t}$.
+      - |-
+        $c(0) = 0$ ⇒ $C_1 = \frac{[[o.Dd]]}{[[o.k]]}$.
+    solution: |-
+      **1. Grenzwert:** $\frac{[[o.Dd]]}{[[o.k]]} = [[num(val(o.Dd)/val(o.k),2)]]$
+
+      **2. Allgemeine Lösung:** $c(t) = [[num(val(o.Dd)/val(o.k),2)]] - C_1 \cdot e^{-[[o.k]] t}$
+
+      **3. Anfangsbedingung:** $0 = [[num(val(o.Dd)/val(o.k),2)]] - C_1$ ⇒ $C_1 = [[num(val(o.Dd)/val(o.k),2)]]$
+
+      **4. Lösung:** $c(t) = [[num(val(o.Dd)/val(o.k),2)]] - [[num(val(o.Dd)/val(o.k),2)]] \cdot e^{-[[o.k]] t}$ (Probe: $c'(t) = [[o.Dd]] e^{-[[o.k]] t} = -[[o.k]] c + [[o.Dd]]$ ✓)
+
+      **Mit GeoGebra:** `LöseODE(-[[dot(val(o.k))]] y + [[dot(val(o.Dd))]], (0, 0))`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - $[[o.Dd]]$ statt $\frac{[[o.Dd]]}{[[o.k]]}$ als Grenzwert verwenden.
+      - Die Anfangsbedingung nicht einsetzen (reine Exponentialfunktion).

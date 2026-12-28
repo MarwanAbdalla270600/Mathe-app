@@ -1,0 +1,22 @@
+id: srdp-bhs-b-bogenschiessen-drei-ziele
+subtasks:
+  a:
+    hints:
+      - |-
+        Gegenereignis von „mindestens 1 Treffer“: keinen der drei Treffer.
+      - |-
+        $P(\text{kein Treffer}) = (1 - [[o.a]]) \cdot (1 - [[o.b]]) \cdot (1 - [[o.c]])$ (Unabhängigkeit).
+      - |-
+        Binomialverteilung: $E(X) = n \cdot p = [[o.n]] \cdot [[o.a]]$.
+    solution: |-
+      **1. Kein Treffer:** $(1 - [[o.a]]) \cdot (1 - [[o.b]]) \cdot (1 - [[o.c]]) \approx [[num((1-val(o.a))*(1-val(o.b))*(1-val(o.c)),4)]]$
+
+      **2. Mindestens ein Treffer:** $1 - [[num((1-val(o.a))*(1-val(o.b))*(1-val(o.c)),4)]] \approx [[num(1-(1-val(o.a))*(1-val(o.b))*(1-val(o.c)),4)]]$
+
+      **3. Erwartungswert:** $E(X) = [[o.n]] \cdot [[o.a]] = [[num(o.n*val(o.a),2)]]$
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die drei Trefferwahrscheinlichkeiten addieren.
+      - Für $E(X)$ die Trefferwahrscheinlichkeit eines anderen Ziels verwenden.
