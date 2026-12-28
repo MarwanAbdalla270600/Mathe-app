@@ -1,0 +1,46 @@
+id: am-bhs-b-sonnenbrillen-fixkosten-widerspruch-mindesterloes-quadratisch
+subtasks:
+  a2:
+    hints:
+      - |-
+        Was gilt für den Erlös, wenn nichts verkauft wird ($x = 0$)?
+      - |-
+        $G(0) = E(0) - K(0) = 0 - K(0)$, also $K(0) = -G(0)$.
+      - |-
+        Vergleichen Sie $K(0)$ aus der angegebenen Funktion mit $[[o.F]]$.
+    solution: |-
+      **1. Zusammenhang:** $G(0) = E(0) - K(0) = -K(0)$ ⇒ die Fixkosten sind $K(0) = [[o.F]]$ GE.
+
+      **2. Angegebene Funktion:** $K(0)$ ist das konstante Glied von $K(x) = [[o.K]]$.
+
+      **3. Widerspruch:** Das konstante Glied ist nicht $[[o.F]]$ ⇒ $K$ passt nicht zum Graphen von $G$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Verlangen, dass eine Kostenfunktion $K(0) = 0$ erfüllt – Fixkosten sind gerade $K(0) > 0$.
+      - Monotonie- oder Gradargumente heranziehen, die hier nicht verletzt sind.
+  b1:
+    hints:
+      - |-
+        Setzen Sie $E(x) = [[o.E0]]$ an.
+      - |-
+        $-[[o.a]] x^2 + [[o.b]] x - [[o.E0]] = 0$ ist eine quadratische Gleichung.
+      - |-
+        Die kleinere der beiden Lösungen ist die gesuchte Mindestmenge.
+    solution: |-
+      **1. Gleichung:** $-[[o.a]] x^2 + [[o.b]] x = [[o.E0]]$ ⇔ $[[o.a]] x^2 - [[o.b]] x + [[o.E0]] = 0$
+
+      **2. Diskriminante:** $D = [[o.b]]^2 - 4 \cdot [[o.a]] \cdot [[o.E0]] = [[num(o.b^2 - 4*val(o.a)*o.E0, 2)]]$
+
+      **3. Lösungen:** $x = \frac{[[o.b]] \mp \sqrt{[[num(o.b^2 - 4*val(o.a)*o.E0, 2)]]}}{[[num(2*val(o.a), 2)]]}$ ⇒ $x_1 \approx [[num((o.b - sqrt(o.b^2 - 4*val(o.a)*o.E0))/(2*val(o.a)), 2)]]$, $x_2 \approx [[num((o.b + sqrt(o.b^2 - 4*val(o.a)*o.E0))/(2*val(o.a)), 2)]]$
+
+      **4. Auswahl:** Zwischen $x_1$ und $x_2$ ist $E(x) \geq [[o.E0]]$; die kleinste Menge ist $x_1$.
+
+      **Mit GeoGebra:** `E(x) = -[[dot(val(o.a))]] x^2 + [[o.b]] x` und `y = [[o.E0]]` zeichnen, dann `Schneide(E, y = [[o.E0]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die größere Lösung $x_2$ angeben – ab dort fällt der Erlös wieder unter [[o.E0]] GE.
+      - Die erlösmaximale Menge $x = \frac{[[o.b]]}{[[num(2*val(o.a), 2)]]}$ angeben.

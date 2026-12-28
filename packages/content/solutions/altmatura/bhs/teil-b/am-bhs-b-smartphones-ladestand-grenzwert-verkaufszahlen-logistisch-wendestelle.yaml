@@ -1,0 +1,70 @@
+id: am-bhs-b-smartphones-ladestand-grenzwert-verkaufszahlen-logistisch-wendestelle
+subtasks:
+  b1:
+    hints:
+      - |-
+        Untersuchen Sie, wie sich der Term $e^{-\lambda t}$ für sehr große $t$ verhält.
+      - |-
+        $e^{-\lambda t} = \frac{1}{e^{\lambda t}}$, und der Nenner wird für $\lambda > 0$ beliebig groß.
+      - |-
+        Wenn $e^{-\lambda t} \to 0$, dann geht auch $[[o.c0]] \cdot e^{-\lambda t} \to 0$.
+    solution: |-
+      **1. Umschreiben:** $e^{-\lambda t} = \frac{1}{e^{\lambda t}}$
+
+      **2. Grenzverhalten:** Für $\lambda > 0$ und $t \to \infty$ gilt $e^{\lambda t} \to \infty$, also $e^{-\lambda t} \to 0$.
+
+      **3. Folgerung:** $[[o.c0]] \cdot e^{-\lambda t} \to 0$ und damit $A(t) = 100 - [[o.c0]] \cdot e^{-\lambda t} \to 100$.
+
+      **Mit GeoGebra:** Mit einem Schieberegler für $\lambda$ den Graphen `A(t) = 100 - [[o.c0]] exp(-λ t)` zeichnen – er nähert sich für jedes $\lambda > 0$ der Asymptote $y = 100$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass $e^{-\lambda t}$ gegen 1 strebt (das gilt nur für $t \to 0$).
+      - Das Minuszeichen im Exponenten übersehen und $e^{-\lambda t} \to \infty$ annehmen.
+  c1:
+    hints:
+      - |-
+        Bestimmen Sie zuerst den passenden Wert von $t$: $t = 0$ entspricht dem Beginn von 2010.
+      - |-
+        Beginn [[o.Y]] ⇒ $t = [[o.Y]] - 2010 = [[o.ty]]$.
+      - |-
+        Berechnen Sie $S([[o.ty]]) = \frac{[[o.K]]}{1 + [[o.c]] \cdot e^{-[[o.r]] \cdot [[o.ty]]}}$.
+    solution: |-
+      **1. Zeitpunkt:** $t = [[o.Y]] - 2010 = [[o.ty]]$
+
+      **2. Exponentialterm:** $e^{-[[o.r]] \cdot [[o.ty]]} \approx [[num(exp(-val(o.r)*o.ty), 4)]]$
+
+      **3. Nenner:** $1 + [[o.c]] \cdot [[num(exp(-val(o.r)*o.ty), 4)]] \approx [[num(1 + val(o.c)*exp(-val(o.r)*o.ty), 4)]]$
+
+      **4. Einsetzen:** $S([[o.ty]]) = \frac{[[o.K]]}{[[num(1 + val(o.c)*exp(-val(o.r)*o.ty), 4)]]} \approx [[num(o.K/(1 + val(o.c)*exp(-val(o.r)*o.ty)), 0)]]$ Millionen Stück
+
+      **Mit GeoGebra:** `S(t) = [[o.K]] / (1 + [[dot(val(o.c))]] exp(-[[dot(val(o.r))]] t))` eingeben, dann `S([[o.ty]])`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $t = [[o.Y]]$ statt $t = [[o.ty]]$ einsetzen.
+      - Den Sättigungswert [[o.K]] als Antwort nehmen – er wird erst für $t \to \infty$ erreicht.
+  c2:
+    hints:
+      - |-
+        $S'$ beschreibt die momentane Änderungsrate von $S$, also die Verkaufszahl pro Jahr.
+      - |-
+        Wo $S'$ ein Maximum hat, gilt $S''(t) = 0$ mit Vorzeichenwechsel.
+      - |-
+        Eine Stelle mit $S'' = 0$ und Vorzeichenwechsel ist eine Wendestelle von $S$.
+    solution: |-
+      **1. Bedeutung von $S'$:** $S'(t)$ gibt an, wie schnell die Gesamtzahl der verkauften Smartphones wächst.
+
+      **2. Hochpunkt von $S'$:** Dort ist $S''(t) = 0$ und $S''$ wechselt von $+$ nach $-$.
+
+      **3. Folgerung:** $S$ wechselt von linksgekrümmt zu rechtsgekrümmt ⇒ Wendestelle von $S$, an der $S$ am stärksten zunimmt. Für das logistische Modell liegt sie bei $t = \frac{\ln([[o.c]])}{[[o.r]]} \approx [[num(ln(val(o.c))/val(o.r), 1)]]$.
+
+      **Mit GeoGebra:** `Wendepunkt(S)` bzw. `Extremum(S')` liefern dieselbe Stelle.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Hochpunkt von $S'$ mit einem Hochpunkt von $S$ verwechseln – $S$ ist streng monoton steigend.
+      - Die Wendestelle als Zeitpunkt der meisten insgesamt verkauften Geräte deuten.

@@ -1,0 +1,40 @@
+id: am-bhs-b-socken-grenzkosten-variable-stueckkosten-kostenkehre-kruemmung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die variablen Kosten erhält man durch Integrieren der Grenzkosten – ohne Fixkosten (Integrationskonstante 0).
+      - |-
+        $K_v(x) = \frac{[[o.a]]}{3} x^3 - \frac{[[o.b]]}{2} x^2 + [[o.c]] x$
+      - |-
+        Die variablen Durchschnittskosten sind $\bar K_v(x) = \frac{K_v(x)}{x}$.
+    solution: |-
+      **1. Integrieren:** $K_v(x) = \int ([[o.a]] x^2 - [[o.b]] x + [[o.c]])\,dx = [[num(val(o.a)/3, 3)]] x^3 - [[num(val(o.b)/2, 3)]] x^2 + [[o.c]] x$
+
+      **2. Durch $x$ dividieren:** $\bar K_v(x) = \frac{K_v(x)}{x} = [[num(val(o.a)/3, 3)]] x^2 - [[num(val(o.b)/2, 3)]] x + [[o.c]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Grenzkosten nur ableiten statt integrieren.
+      - Nach dem Integrieren vergessen, durch $x$ zu dividieren.
+  a2:
+    hints:
+      - |-
+        Die Kostenkehre ist die Wendestelle von $K$: Dort wechselt $K''$ das Vorzeichen.
+      - |-
+        $K''(x) = [[num(2*val(o.a), 2)]] x - [[o.b]]$ ist negativ vor und positiv nach der Kostenkehre.
+      - |-
+        Liegt $[[o.x]]$ links oder rechts von $[[o.kk]]$?
+    solution: |-
+      **1. Krümmung:** $K''(x) = (K')'(x) = [[num(2*val(o.a), 2)]] x - [[o.b]]$; Nullstelle $x = \frac{[[o.b]]}{[[num(2*val(o.a), 2)]]} \approx [[o.kk]]$ (Kostenkehre)
+
+      **2. Einsetzen:** $K''([[o.x]]) = [[num(2*val(o.a), 2)]] \cdot [[o.x]] - [[o.b]] = [[num(2*val(o.a)*val(o.x) - val(o.b), 3)]]$ ⇒ [[2*val(o.a)*val(o.x) - val(o.b) > 0 ? 'positiv: $K$ ist dort linksgekrümmt (konvex, progressiv)' : 'negativ: $K$ ist dort rechtsgekrümmt (konkav, degressiv)']].
+
+      **3. Steigung:** $K'(x) > 0$ (die Diskriminante von $K'$ ist negativ) ⇒ $K$ ist überall steigend, eine Wendestelle oder ein Minimum liegt bei $[[o.x]]$ nicht vor.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen von $K'$ (Steigung) mit dem von $K''$ (Krümmung) verwechseln.
+      - Links und rechts der Kostenkehre vertauschen: Bei ertragsgesetzlichen Kosten ist $K$ zuerst degressiv, dann progressiv.

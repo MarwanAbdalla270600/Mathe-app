@@ -1,0 +1,64 @@
+id: am-bhs-b-sozialausgaben-steigung-deuten-exponentielles-modell-kreisdiagramm
+subtasks:
+  a2:
+    hints:
+      - |-
+        Bei einer linearen Funktion $S_1(t) = k \cdot t + d$ gibt $k$ die Änderung pro Einheit von $t$ an.
+      - |-
+        Die Einheit von $t$ ist Jahre, die von $S_1$ Milliarden Euro.
+      - |-
+        Es handelt sich um eine absolute Änderung, keine prozentuelle.
+    solution: |-
+      **1. Steigung:** $k = [[o.k]]$ – Einheit: Milliarden Euro pro Jahr
+
+      **2. Deutung:** Laut Modell steigen die Sozialausgaben pro Jahr um rund $[[num(val(o.k), 2)]]$ Milliarden Euro (absolute Zunahme).
+
+      **3. Abgrenzung:** $d = [[o.d]]$ ist der Modellwert für [[o.j0]], nicht die jährliche Zunahme.
+
+      **Mit GeoGebra:** Daten als Punkte `(0, …), (5, …), …` eingeben und `TrendPoly(…, 1)` bzw. `Trendlinie(…)` verwenden – liefert $S_1$.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Steigung als prozentuelles Wachstum deuten.
+      - Die Steigung auf 5-Jahres-Schritte beziehen, weil die Tabelle in 5-Jahres-Abständen gegeben ist.
+  b2:
+    hints:
+      - |-
+        Konstante prozentuelle Zunahme ⇒ Exponentialfunktion $S_2(t) = S_0 \cdot a^t$.
+      - |-
+        Startwert ist der Wert von [[o.jE]]: $S_0 = [[num(val(o.tot), 1)]]$.
+      - |-
+        Wachstumsfaktor $a = 1 + \frac{[[num(val(o.p), 1)]]}{100}$.
+    solution: |-
+      **1. Modelltyp:** Gleicher Prozentsatz pro Jahr ⇒ $S_2(t) = S_0 \cdot a^t$
+
+      **2. Startwert:** $S_2(0) = S_0 = [[num(val(o.tot), 1)]]$ (Wert von [[o.jE]])
+
+      **3. Faktor:** $a = 1 + \frac{[[num(val(o.p), 1)]]}{100} = [[num(1 + val(o.p)/100, 3)]]$
+
+      **4. Modell:** $S_2(t) = [[num(val(o.tot), 1)]] \cdot [[num(1 + val(o.p)/100, 3)]]^t$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Prozentsatz direkt als Basis verwenden ($[[num(val(o.p)/100, 3)]]^t$ wäre eine Abnahme).
+      - Den Startwert von [[o.j0]] statt von [[o.jE]] einsetzen.
+  d:
+    hints:
+      - |-
+        Der Mittelpunktswinkel ist proportional zum Anteil am Gesamtbetrag.
+      - |-
+        Anteil $= \frac{[[o.w]]°}{360°}$.
+      - |-
+        Betrag $=$ Anteil $\cdot$ Gesamtbetrag.
+    solution: |-
+      **1. Anteil:** $\frac{[[o.w]]°}{360°} \approx [[num(o.w/360, 4)]]$
+
+      **2. Betrag:** $[[num(o.w/360, 4)]] \cdot [[num(val(o.tot), 1)]] \approx [[num(o.w/360*val(o.tot), 2)]]$ Milliarden Euro
+
+      **Ergebnis:** [[o.dA]]
+
+      **Typische Fehler:**
+      - Den Winkel als Prozentsatz verwenden ($[[o.w]] \%$ statt $\frac{[[o.w]]}{360}$).
+      - Durch 100 statt durch 360 dividieren.

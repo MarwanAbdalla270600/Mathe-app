@@ -1,0 +1,72 @@
+id: am-bhs-b-snowboard-polynom-gewinn
+subtasks:
+  a1:
+    hints:
+      - |-
+        Eine Polynomfunktion 4. Grades hat 5 Koeffizienten ⇒ 5 Bedingungen.
+      - |-
+        Jeder Punkt liefert eine Gleichung $f(x) = y$; jeder Extrempunkt zusätzlich $f'(x) = 0$.
+      - |-
+        Achten Sie auf die Reihenfolge: zuerst $x$-Koordinate, dann $y$-Koordinate.
+    solution: |-
+      **1. Ansatz:** $f(x) = a x^4 + b x^3 + c x^2 + d x + e$ ⇒ 5 Unbekannte
+
+      **2. Nullstelle:** $f([[o.n0]]) = 0$
+
+      **3. Hochpunkt:** $f([[o.xh]]) = [[o.yh]]$ und $f'([[o.xh]]) = 0$
+
+      **4. Tiefpunkt:** $f([[o.xt]]) = [[o.yt]]$ und $f'([[o.xt]]) = 0$
+
+      **Mit GeoGebra:** Im CAS die 5 Gleichungen mit `Löse({f(24)=0, …}, {a,b,c,d,e})` lösen oder direkt die Polynomfunktion definieren und prüfen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Bei Extrempunkten $f'' = 0$ statt $f' = 0$ ansetzen (das wäre eine Wendestelle).
+      - $x$- und $y$-Koordinaten vertauschen.
+  c1:
+    hints:
+      - |-
+        Stellen Sie die Gewinnfunktion $G(x) = E(x) - K(x)$ auf.
+      - |-
+        $G(x) = -[[o.k3]] x^3 + [[o.k2]] x^2 + [[num(val(o.p) - val(o.k1), 2)]] x - [[o.k0]]$
+      - |-
+        Lösen Sie $G'(x) = 0$ und setzen Sie die positive Lösung in $G$ ein.
+    solution: |-
+      **1. Gewinnfunktion:** $G(x) = [[o.p]] x - ([[o.k3]] x^3 - [[o.k2]] x^2 + [[o.k1]] x + [[o.k0]]) = -[[o.k3]] x^3 + [[o.k2]] x^2 + [[num(val(o.p) - val(o.k1), 2)]] x - [[o.k0]]$
+
+      **2. Ableitung:** $G'(x) = -[[num(3*val(o.k3), 2)]] x^2 + [[2*o.k2]] x + [[num(val(o.p) - val(o.k1), 2)]] = 0$
+
+      **3. Lösen:** $x \approx [[o.xm]]$ ME (die negative Lösung entfällt); $G''([[o.xm]]) < 0$ ⇒ Maximum
+
+      **4. Maximaler Gewinn:** $G([[o.xm]]) \approx [[o.Gm]]$ GE
+
+      **Mit GeoGebra:** `G(x) = [[dot(val(o.p))]] x - ([[dot(val(o.k3))]] x^3 - [[o.k2]] x^2 + [[dot(val(o.k1))]] x + [[dot(val(o.k0))]])` eingeben, dann `Extremum(G, 0, 100)`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die gewinnmaximale Menge $x \approx [[o.xm]]$ statt des Gewinns angeben.
+      - Den Erlös im Maximum ($E([[o.xm]])$) statt $G([[o.xm]])$ nennen.
+  c2:
+    hints:
+      - |-
+        Der Gewinnbereich liegt zwischen den beiden positiven Nullstellen von $G$ (Gewinnschwelle und Gewinngrenze).
+      - |-
+        Lösen Sie $G(x) = 0$ mit Technologie.
+      - |-
+        Prüfen Sie, dass $G$ zwischen den Nullstellen positiv ist.
+    solution: |-
+      **1. Ansatz:** $G(x) = -[[o.k3]] x^3 + [[o.k2]] x^2 + [[num(val(o.p) - val(o.k1), 2)]] x - [[o.k0]] = 0$
+
+      **2. Nullstellen:** $x_1 \approx [[o.u]]$ (Gewinnschwelle), $x_2 \approx [[o.o]]$ (Gewinngrenze); die dritte Nullstelle ist negativ.
+
+      **3. Vorzeichen:** Zwischen $x_1$ und $x_2$ gilt $G(x) > 0$ (z. B. $G([[o.xm]]) > 0$).
+
+      **Mit GeoGebra:** `Nullstelle(G)` liefert alle Nullstellen; die positiven bilden die Grenzen.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Bei 0 statt bei der Gewinnschwelle beginnen – wegen der Fixkosten ist $G(0) < 0$.
+      - Das gewinnmaximale $x$ als Grenze des Gewinnbereichs verwenden.
