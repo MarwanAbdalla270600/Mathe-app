@@ -1,0 +1,44 @@
+id: srdp-bhs-b-pendel-geschwindigkeit-maximal
+subtasks:
+  a:
+    hints:
+      - |-
+        $\omega = \frac{2\pi}{[[o.T]]} = [[num(2/val(o.T),2)]]\pi$.
+      - |-
+        Geschwindigkeit = Ableitung der Auslenkung; Kettenregel: innere Ableitung $\omega$.
+      - |-
+        $|\cos| \leq 1$ ⇒ größte Geschwindigkeit $A \cdot \omega$.
+    solution: |-
+      **1. Kreisfrequenz:** $\omega = \frac{2\pi}{[[o.T]]} = [[num(2/val(o.T),2)]]\pi \approx [[num(2*pi/val(o.T),4)]]$
+
+      **2. Ableitung:** $v(t) = y'(t) = [[o.Am]] \cdot [[num(2/val(o.T),2)]]\pi \cdot \cos([[num(2/val(o.T),2)]]\pi \cdot t)$
+
+      **3. Maximum:** $|v|_{\max} = [[o.Am]] \cdot [[num(2/val(o.T),2)]]\pi \approx [[num(o.Am*2*pi/val(o.T),2)]]$ cm/s (bei $t = [[o.T2]]$ s ist $\cos = -1$)
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die innere Ableitung $\omega$ vergessen.
+      - Das Vorzeichen beim Ableiten von $\sin$ falsch setzen ($\sin' = \cos$).
+  b:
+    hints:
+      - |-
+        Lineare Näherung bei $t = 0$ = Tangente: $y(t) \approx y'(0) \cdot t + y(0)$.
+      - |-
+        $y(0) = [[o1.Am]] \cdot \sin([[o1.ph]])$ (Taschenrechner im Bogenmaß!).
+      - |-
+        $y'(t) = [[o1.Am]] \cdot [[o1.w]] \cdot \cos([[o1.w]] t + [[o1.ph]])$ ⇒ $y'(0) = [[o1.Am]] \cdot [[o1.w]] \cdot \cos([[o1.ph]])$.
+    solution: |-
+      **1. Funktionswert:** $y(0) = [[o1.Am]] \cdot \sin([[o1.ph]]) \approx [[num(val(o1.Am)*sin(val(o1.ph)),3)]]$
+
+      **2. Steigung:** $y'(0) = [[o1.Am]] \cdot [[o1.w]] \cdot \cos([[o1.ph]]) \approx [[num(val(o1.Am)*o1.w*cos(val(o1.ph)),3)]]$
+
+      **3. Tangente:** $y(t) \approx [[num(val(o1.Am)*o1.w*cos(val(o1.ph)),3)]] \cdot t + [[num(val(o1.Am)*sin(val(o1.ph)),3)]]$
+
+      **Mit GeoGebra:** `y(x) = [[dot(val(o1.Am))]] sin([[o1.w]] x + [[dot(val(o1.ph))]])`, dann `Tangente(0, y)`.
+
+      **Ergebnis:** [[o1.A]]
+
+      **Typische Fehler:**
+      - Im Gradmaß rechnen.
+      - Die innere Ableitung $[[o1.w]]$ vergessen.

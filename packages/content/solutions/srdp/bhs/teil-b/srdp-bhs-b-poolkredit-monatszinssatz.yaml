@@ -1,0 +1,24 @@
+id: srdp-bhs-b-poolkredit-monatszinssatz
+subtasks:
+  a:
+    hints:
+      - |-
+        Die erste Rate nach $1$ Monat: nachschüssige Rente.
+      - |-
+        $[[o.K]] = [[o.R]] \cdot \frac{q_{12}^{[[o.n]]} - 1}{q_{12} - 1} \cdot \frac{1}{q_{12}^{[[o.n]]}}$.
+      - |-
+        Diese Gleichung ist nicht elementar lösbar: mit Technologie nach $q_{12}$ lösen, dann $i_{12} = q_{12} - 1$.
+    solution: |-
+      **1. Gleichung:** $[[o.K]] = [[o.R]] \cdot \frac{q_{12}^{[[o.n]]} - 1}{q_{12} - 1} \cdot \frac{1}{q_{12}^{[[o.n]]}}$
+
+      **2. Lösen:** numerisch mit Technologie; die Lösung $q_{12} = 1$ ist auszuschließen.
+
+      **3. Kontrolle:** Summe der Raten $[[o.n]] \cdot [[o.R]] \approx [[num(o.n*val(o.R),2)]]$ € ist größer als $[[o.K]]$ €, also $i_{12} > 0$.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.K))]] = [[dot(val(o.R))]] (1 - x^(-[[o.n]])) / (x - 1), x = 1.005)` und davon $1$ abziehen.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Einen Jahreszinssatz statt des Monatszinssatzes angeben.
+      - Vorschüssig rechnen, obwohl die erste Zahlung nach einem Monat erfolgt.

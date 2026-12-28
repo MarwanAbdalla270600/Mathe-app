@@ -1,0 +1,24 @@
+id: srdp-bhs-b-photovoltaik-effektivzinssatz-gebuehr
+subtasks:
+  a:
+    hints:
+      - |-
+        Tatsächlich ausbezahlt: [[o.K]] $\cdot \left(1 - \frac{[[o.f]]}{100}\right)$.
+      - |-
+        Barwertgleichung mit $[[o.n]]$ nachschüssigen Raten: Auszahlung $=$ [[o.Rm]] $\cdot \frac{1 - (1 + i_{12})^{-[[o.n]]}}{i_{12}}$ – nach $i_{12}$ mit Technologie lösen.
+      - |-
+        Effektiver Jahreszinssatz: $i = (1 + i_{12})^{12} - 1$.
+    solution: |-
+      **1. Auszahlung:** $[[num(val(o.K),0)]] \cdot [[num(1-val(o.f)/100,2)]] = [[num(val(o.K)*(1-val(o.f)/100),2)]]$ €
+
+      **2. Gleichung:** $[[num(val(o.K)*(1-val(o.f)/100),2)]] = [[num(val(o.Rm),2)]] \cdot \frac{1 - (1 + i_{12})^{-[[o.n]]}}{i_{12}}$
+
+      **3. Lösen:** $i_{12}$ numerisch, danach $i = (1 + i_{12})^{12} - 1$.
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.K)*(1-val(o.f)/100))]] = [[dot(val(o.Rm))]] (1 - (1 + x)^(-[[o.n]])) / x, x = 0.003)`, dann `(1 + x)^12 - 1`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Gebühr nicht abziehen (dann erhält man einen zu niedrigen Effektivzinssatz).
+      - Den Monatszinssatz mit $12$ multiplizieren.

@@ -1,0 +1,24 @@
+id: srdp-bhs-b-pensionskasse-einzahlungen-berechnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Gleichung nach $Z$ lösen: $Z$ ausklammern.
+      - |-
+        $Z = \frac{[[o.T]] - [[o.E0]] \cdot [[o.q]]^{10}}{[[o.q]]^{[[o.b]]} + [[o.q]]^{[[o.a]]}}$.
+      - |-
+        Die Hochzahl gibt die Verzinsungsdauer bis zum Ende an; Zahlung nach $10 - \text{Hochzahl}$ Jahren.
+    solution: |-
+      **1. Erste Einzahlung aufgezinst:** $[[o.E0]] \cdot [[o.q]]^{10} \approx [[num(val(o.E0)*val(o.q)^10,2)]]$
+
+      **2. Nenner:** $[[o.q]]^{[[o.b]]} + [[o.q]]^{[[o.a]]} \approx [[num(val(o.q)^o.b+val(o.q)^o.a,5)]]$
+
+      **3. Einzahlung:** $Z = \frac{[[o.T]] - [[num(val(o.E0)*val(o.q)^10,2)]]}{[[num(val(o.q)^o.b+val(o.q)^o.a,5)]]} \approx [[num((val(o.T)-val(o.E0)*val(o.q)^10)/(val(o.q)^o.b+val(o.q)^o.a),2)]]$ €
+
+      **4. Zeitpunkte:** $10 - [[o.b]] = [[10-o.b]]$ und $10 - [[o.a]] = [[10-o.a]]$ Jahre
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Die Hochzahl als Zahlungszeitpunkt deuten.
+      - Die erste Einzahlung nicht aufzinsen.
