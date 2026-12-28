@@ -1,0 +1,22 @@
+id: srdp-bhs-a-forstwirtschaft-baumdurchmesser-exponentiell
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Alter | Durchmesser) eingeben und exponentielle Regression wählen.
+      - |-
+        Ergebnis $g(t) = a \cdot b^t$.
+      - |-
+        $g(70)$ berechnen – mit möglichst ungerundeten Koeffizienten.
+    solution: |-
+      **1. Regression:** $g(t) \approx [[num(exp((1.3333333333333333*ln(val(o.y0)) + 0.3333333333333333*ln(val(o.y1)) - 0.6666666666666666*ln(val(o.y2)))),5)]] \cdot [[num(exp((0 - 0.025*ln(val(o.y0)) + 0.025*ln(val(o.y2)))),4)]]^t$ (Technologie passt $\ln g$ linear an)
+
+      **2. Auswerten:** $g(70) \approx [[num(exp((1.3333333333333333*ln(val(o.y0)) + 0.3333333333333333*ln(val(o.y1)) - 0.6666666666666666*ln(val(o.y2)))),5)]] \cdot [[num(exp((0 - 0.025*ln(val(o.y0)) + 0.025*ln(val(o.y2)))),4)]]^{70} \approx [[num(exp((1.3333333333333333*ln(val(o.y0)) + 0.3333333333333333*ln(val(o.y1)) - 0.6666666666666666*ln(val(o.y2)))+70*(0 - 0.025*ln(val(o.y0)) + 0.025*ln(val(o.y2)))),2)]]$ m
+
+      **Mit GeoGebra:** `g = TrendExp2({(20, [[dot(val(o.y0))]]), (40, [[dot(val(o.y1))]]), (60, [[dot(val(o.y2))]])})`, dann `g(70)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Lineare statt exponentieller Regression verwenden.
+      - Mit stark gerundetem $b$ rechnen – der Exponent 70 verstärkt den Rundungsfehler.

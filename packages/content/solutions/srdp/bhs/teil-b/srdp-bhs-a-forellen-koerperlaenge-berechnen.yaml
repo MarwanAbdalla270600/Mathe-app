@@ -1,0 +1,24 @@
+id: srdp-bhs-a-forellen-koerperlaenge-berechnen
+subtasks:
+  a:
+    hints:
+      - |-
+        Setzen Sie $t = [[o.t]]$ ein: Exponent $-[[o.k]] \cdot ([[o.t]] - [[o.t0]])$.
+      - |-
+        Zuerst die Klammer: $[[o.t]] - [[o.t0]] = [[num(o.t-val(o.t0),2)]]$.
+      - |-
+        Dann $e^{\ldots}$ berechnen, von 1 abziehen und mit $[[o.Lm]]$ multiplizieren.
+    solution: |-
+      **1. Exponent:** $-[[o.k]] \cdot ([[o.t]] - [[o.t0]]) = -[[num(val(o.k)*(o.t-val(o.t0)),3)]]$
+
+      **2. Potenz:** $e^{-[[num(val(o.k)*(o.t-val(o.t0)),3)]]} \approx [[num(exp(-val(o.k)*(o.t-val(o.t0))),4)]]$
+
+      **3. Länge:** $L([[o.t]]) = [[o.Lm]] \cdot (1 - [[num(exp(-val(o.k)*(o.t-val(o.t0))),4)]]) \approx [[num(o.Lm*(1-exp(-val(o.k)*(o.t-val(o.t0)))),1)]]$ cm
+
+      **Mit GeoGebra:** `L(t) = [[o.Lm]] (1 - exp(-[[dot(val(o.k))]] (t - [[dot(val(o.t0))]])))`, dann `L([[o.t]])`.
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Die Verschiebung $t_0 = [[o.t0]]$ im Exponenten vergessen.
+      - $[[o.Lm]] \cdot e^{\ldots}$ statt $[[o.Lm]] \cdot (1 - e^{\ldots})$ rechnen.

@@ -1,0 +1,22 @@
+id: srdp-bhs-a-fotoausarbeitung-regression
+subtasks:
+  a:
+    hints:
+      - |-
+        Punkte (Seitenzahl | Preis) eingeben und lineare Regression durchführen.
+      - |-
+        $D(x) = k \cdot x + d$.
+      - |-
+        $D(60)$ berechnen.
+    solution: |-
+      **1. Regression:** $D(x) \approx [[num((0 - 0.03125*val(o.y0) - 0.025*val(o.y1) - 0.00625*val(o.y2) + 0.0125*val(o.y3) + 0.01875*val(o.y4) + 0.03125*val(o.y5)),4)]] \cdot x [[val((1.2916666666666667*val(o.y0) + 1.0666666666666667*val(o.y1) + 0.39166666666666666*val(o.y2) - 0.2833333333333333*val(o.y3) - 0.5083333333333333*val(o.y4) - 0.9583333333333334*val(o.y5))) < 0 ? '-' : '+']] [[num(abs((1.2916666666666667*val(o.y0) + 1.0666666666666667*val(o.y1) + 0.39166666666666666*val(o.y2) - 0.2833333333333333*val(o.y3) - 0.5083333333333333*val(o.y4) - 0.9583333333333334*val(o.y5))),2)]]$
+
+      **2. Auswerten:** $D(60) \approx [[num((0 - 0.03125*val(o.y0) - 0.025*val(o.y1) - 0.00625*val(o.y2) + 0.0125*val(o.y3) + 0.01875*val(o.y4) + 0.03125*val(o.y5)),4)]] \cdot 60 [[val((1.2916666666666667*val(o.y0) + 1.0666666666666667*val(o.y1) + 0.39166666666666666*val(o.y2) - 0.2833333333333333*val(o.y3) - 0.5083333333333333*val(o.y4) - 0.9583333333333334*val(o.y5))) < 0 ? '-' : '+']] [[num(abs((1.2916666666666667*val(o.y0) + 1.0666666666666667*val(o.y1) + 0.39166666666666666*val(o.y2) - 0.2833333333333333*val(o.y3) - 0.5083333333333333*val(o.y4) - 0.9583333333333334*val(o.y5))),2)]] \approx [[num(60*(0 - 0.03125*val(o.y0) - 0.025*val(o.y1) - 0.00625*val(o.y2) + 0.0125*val(o.y3) + 0.01875*val(o.y4) + 0.03125*val(o.y5))+(1.2916666666666667*val(o.y0) + 1.0666666666666667*val(o.y1) + 0.39166666666666666*val(o.y2) - 0.2833333333333333*val(o.y3) - 0.5083333333333333*val(o.y4) - 0.9583333333333334*val(o.y5)),2)]]$ Euro
+
+      **Mit GeoGebra:** `D = TrendPoly({(26, [[dot(val(o.y0))]]), (28, [[dot(val(o.y1))]]), (34, [[dot(val(o.y2))]]), (40, [[dot(val(o.y3))]]), (42, [[dot(val(o.y4))]]), (46, [[dot(val(o.y5))]])}, 1)`, dann `D(60)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - Steigung und Achsenabschnitt vertauschen.
+      - Preis und Seitenzahl bei der Eingabe vertauschen.

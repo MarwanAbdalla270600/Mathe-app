@@ -1,0 +1,22 @@
+id: srdp-bhs-a-grafikkarte-temperatur-zeitpunkt
+subtasks:
+  a:
+    hints:
+      - |-
+        $T(t) = [[o.y]]$: $-[[o.Am]] \cdot [[o.q]]^t + [[o.S]] = [[o.y]]$.
+      - |-
+        $[[o.q]]^t = \frac{[[o.S]] - [[o.y]]}{[[o.Am]]} = \frac{[[o.S - o.y]]}{[[o.Am]]}$.
+      - |-
+        Logarithmieren: $t = \frac{\ln(\ldots)}{\ln([[o.q]])}$.
+    solution: |-
+      **1. Isolieren:** $[[o.q]]^t = \frac{[[o.S - o.y]]}{[[o.Am]]} \approx [[num((o.S-o.y)/o.Am,4)]]$
+
+      **2. Logarithmieren:** $t = \frac{\ln([[num((o.S-o.y)/o.Am,4)]])}{\ln([[o.q]])} \approx [[num(ln((o.S-o.y)/o.Am)/ln(val(o.q)),1)]]$ s
+
+      **Mit GeoGebra:** `Löse(-[[o.Am]]*[[dot(val(o.q))]]^t + [[o.S]] = [[o.y]], t)`
+
+      **Ergebnis:** [[o.A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen vor $[[o.Am]]$ übersehen.
+      - Durch $\ln([[o.Am]])$ statt durch $\ln([[o.q]])$ teilen.

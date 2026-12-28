@@ -1,0 +1,24 @@
+id: srdp-bhs-a-gitarre-frequenzen-geometrische-folge
+subtasks:
+  a:
+    hints:
+      - |-
+        „[[o.t]]“ liegt $[[o.i]]$ Halbtonschritte unter „a“ ⇒ $i = -[[o.i]]$.
+      - |-
+        $f = [[o.f0]] \cdot 2^{-\frac{[[o.i]]}{12}}$.
+      - |-
+        Tonumfang: $[[o.fh]] = [[o.fl]] \cdot 2^{\frac{i}{12}}$ nach $i$ lösen.
+    solution: |-
+      **1. Ton „[[o.t]]“:** $f = [[o.f0]] \cdot 2^{-\frac{[[o.i]]}{12}} \approx [[num(o.f0*2^(-o.i/12),2)]]$ Hz
+
+      **2. Gleichung:** $2^{\frac{i}{12}} = \frac{[[o.fh]]}{[[o.fl]]} \approx [[num(val(o.fh)/val(o.fl),4)]]$
+
+      **3. Logarithmieren:** $i = 12 \cdot \frac{\ln([[num(val(o.fh)/val(o.fl),4)]])}{\ln(2)} \approx [[num(12*ln(val(o.fh)/val(o.fl))/ln(2),2)]]$ ⇒ $[[num(12*ln(val(o.fh)/val(o.fl))/ln(2),0)]]$ Halbtonschritte
+
+      **Mit GeoGebra:** `[[o.f0]]*2^(-[[o.i]]/12)` und `Löse([[dot(val(o.fh))]] = [[dot(val(o.fl))]]*2^(i/12), i)`.
+
+      **Ergebnis:** (1) [[o.g1a]]; (2) [[o.g2a]]
+
+      **Typische Fehler:**
+      - $i = +[[o.i]]$ verwenden (das ergibt einen höheren Ton).
+      - $\log_{10}$ statt $\log_2$ verwenden, ohne durch $\log(2)$ zu teilen.
