@@ -1,0 +1,64 @@
+id: am-bhs-b-restaurant-eroeffnung-gleiche-betraege-ratenpause-tilgungsplan-zinssatz-kredithoehe
+subtasks:
+  a1:
+    hints:
+      - |-
+        Kreditsumme $=$ Summe der Barwerte aller Rückzahlungen.
+      - |-
+        Barwert von $B$ nach $t$ Jahren: $\frac{B}{(1 + i)^t}$.
+      - |-
+        Bei $i > 0$ ist jeder Barwert kleiner als $B$, also $B > \frac{[[o.P]]}{3} \approx [[num(val(o.P) / 3, 2)]]$.
+    solution: |-
+      **1. Gleichung:** $[[num(val(o.P), 0)]] = \frac{B}{(1 + i)^{[[o.t1]]}} + \frac{B}{(1 + i)^{[[o.t2]]}} + \frac{B}{(1 + i)^{[[o.t3]]}}$
+
+      **2. Abschätzung:** Ohne Zinsen wäre $B = \frac{[[num(val(o.P), 0)]]}{3} \approx [[num(val(o.P) / 3, 2)]]$; mit $i > 0$ muss $B$ größer sein.
+
+      **3. Auswahl:** Die Gleichung mit den richtigen Exponenten und ein $B$ über $[[num(val(o.P) / 3, 2)]]$ wählen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Aufzinsen statt abzinsen.
+      - Einen Wert $B \leq \frac{[[num(val(o.P), 0)]]}{3}$ wählen.
+  b2:
+    hints:
+      - |-
+        Ausgesetzt werden die Raten [[val(o.m) + 1]] bis [[val(o.m) + val(o.s)]].
+      - |-
+        $R \cdot \frac{q^{[[o.s]]} - 1}{q - 1}$ ist ihr Endwert am Ende von Quartal [[val(o.m) + val(o.s)]].
+      - |-
+        Der Faktor $q^{[[o.e]]}$ zinst noch [[o.e]] Quartale weiter auf.
+    solution: |-
+      **1. Ausgesetzte Raten:** Quartale [[val(o.m) + 1]] bis [[val(o.m) + val(o.s)]]
+
+      **2. Endwert:** zum Zeitpunkt der letzten ausgesetzten Rate (Quartal [[val(o.m) + val(o.s)]])
+
+      **3. Aufzinsen:** $\cdot\ q^{[[o.e]]}$ ⇒ Quartal $[[val(o.m) + val(o.s)]] + [[o.e]] = [[val(o.m) + val(o.s) + val(o.e)]]$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Endwert auf den Zeitpunkt der ersten ausgesetzten Rate beziehen.
+      - Den Aufzinsungsfaktor $q^{[[o.e]]}$ übersehen.
+  c1:
+    hints:
+      - |-
+        Restschuld des Vorjahres: $K_{[[(val(o.j) - 1)]]} = K_{[[o.j]]} + T$.
+      - |-
+        $i = \frac{Z}{K_{[[(val(o.j) - 1)]]}}$.
+      - |-
+        $K_0$ aus $K_{[[(val(o.j) - 1)]]} = K_0 q^{[[(val(o.j) - 1)]]} - A \frac{q^{[[(val(o.j) - 1)]]} - 1}{q - 1}$.
+    solution: |-
+      **1. Restschuld Vorjahr:** $K_{[[(val(o.j) - 1)]]} = [[num(val(o.K), 2)]] + [[num(val(o.Tt), 2)]] = [[num((val(o.K) + val(o.Tt)), 2)]]$
+
+      **2. Zinssatz:** $i = \frac{[[num(val(o.Z), 2)]]}{[[num((val(o.K) + val(o.Tt)), 2)]]} \approx [[num(100 * (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000), 1)]] \%$
+
+      **3. Kredithöhe:** $K_0 = \frac{[[num((val(o.K) + val(o.Tt)), 2)]] + [[num(val(o.A), 2)]] \cdot \frac{q^{[[(val(o.j) - 1)]]} - 1}{q - 1}}{q^{[[(val(o.j) - 1)]]}} \approx [[num(((val(o.K) + val(o.Tt)) + val(o.A) * ((1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000)) ^ (val(o.j) - 1) - 1) / (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000)) / (1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000)) ^ (val(o.j) - 1), 0)]]$ €
+
+      **Mit GeoGebra:** `NLöse(K * [[dot(1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000))]]^[[(val(o.j) - 1)]] - [[dot(val(o.A))]] ([[dot(1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000))]]^[[(val(o.j) - 1)]] - 1) / [[dot((floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 1000 + 0.5) / 1000))]] = [[dot((val(o.K) + val(o.Tt)))]], K)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $Z$ durch die Restschuld am Ende des Jahres [[o.j]] dividieren.
+      - Mit $[[o.j]]$ statt $[[(val(o.j) - 1)]]$ Jahren zurückrechnen.

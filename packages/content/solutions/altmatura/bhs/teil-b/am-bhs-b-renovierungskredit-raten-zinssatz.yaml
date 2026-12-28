@@ -1,0 +1,124 @@
+id: am-bhs-b-renovierungskredit-raten-zinssatz
+subtasks:
+  a1:
+    hints:
+      - |-
+        Alle Zahlungen auf den Zeitpunkt $0$ abzinsen: $q = [[o.qa]]$.
+      - |-
+        $[[o.S]] = [[o.A1]] \cdot q^{-1} + R \cdot q^{-3} + R \cdot q^{-4}$.
+      - |-
+        $R$ ausklammern und nach $R$ auflösen.
+    solution: |-
+      **1. Äquivalenzgleichung:** $[[o.S]] = [[o.A1]] \cdot [[o.qa]]^{-1} + R \cdot ([[o.qa]]^{-3} + [[o.qa]]^{-4})$
+
+      **2. Barwert der ersten Zahlung:** $[[o.A1]] \cdot [[o.qa]]^{-1} \approx [[num(val(o.A1t) / val(o.qa), 2)]]$
+
+      **3. Rate:** $R = \frac{[[o.S]] - [[num(val(o.A1t) / val(o.qa), 2)]]}{[[o.qa]]^{-3} + [[o.qa]]^{-4}} \approx [[num((val(o.St) - val(o.A1t) / val(o.qa)) / (val(o.qa) ^ (-3) + val(o.qa) ^ (-4)), 2)]]$ €
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.St))]] = [[dot(val(o.A1t))]] / [[dot(val(o.qa))]] + R / [[dot(val(o.qa))]]^3 + R / [[dot(val(o.qa))]]^4, R)`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Zahlungen nicht abzinsen ($R = \frac{[[o.S]] - [[o.A1]]}{2}$).
+      - Die Exponenten der Raten vertauschen oder gleich setzen.
+  a2:
+    hints:
+      - |-
+        Zinsen fallen auf die noch offene Schuld an.
+      - |-
+        Je früher gezahlt wird, desto kürzer läuft die Restschuld.
+      - |-
+        Kürzere Laufzeit ⇒ weniger Zinsen ⇒ kleinere Raten genügen.
+    solution: |-
+      **1. Zinsen:** Die offene Schuld wird bis zur Zahlung verzinst.
+
+      **2. Früher zahlen:** Die Restschuld steht kürzer aus.
+
+      **3. Folgerung:** Weniger Zinsen ⇒ die gleiche Schuld wird mit kleineren Raten getilgt.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Annehmen, der Zinssatz sinke.
+      - Mit höheren Zinsen bei früherer Zahlung argumentieren.
+  b1:
+    hints:
+      - |-
+        $i_{12} = \sqrt[12]{1 + i} - 1$ mit $i = [[o.ib]] \%$.
+      - |-
+        Nachschüssiger Barwert: $R \cdot \frac{1 - q^{-n}}{q - 1}$; vorschüssig zusätzlich $\cdot\ q$.
+      - |-
+        Welcher Barwert ergibt die Kreditsumme € [[o.St]]?
+    solution: |-
+      **1. Monatszinssatz:** $i_{12} = \sqrt[12]{[[num(1 + val(o.ib) / 100, 3)]]} - 1 \approx [[num(100 * (((1 + val(o.ib) / 100) ^ (1 / 12)) - 1), 4)]] \%$
+
+      **2. Nachschüssiger Barwert:** $[[num(val(o.Rmt), 2)]] \cdot \frac{1 - q^{-[[o.n]]}}{q - 1} \approx [[num((val(o.Rmt) * (1 - ((1 + val(o.ib) / 100) ^ (1 / 12)) ^ (-val(o.n))) / (((1 + val(o.ib) / 100) ^ (1 / 12)) - 1)), 2)]]$ €
+
+      **3. Vorschüssiger Barwert:** $\approx [[num((val(o.Rmt) * (1 - ((1 + val(o.ib) / 100) ^ (1 / 12)) ^ (-val(o.n))) / (((1 + val(o.ib) / 100) ^ (1 / 12)) - 1)) * ((1 + val(o.ib) / 100) ^ (1 / 12)), 2)]]$ € ⇒ [[o.wie]] ergibt € [[o.St]]: [[o.art]]
+
+      **Mit GeoGebra:** `q = (1 + [[dot(val(o.ib) / 100)]])^(1/12)`, dann `[[dot(val(o.Rmt))]] (1 - q^(-[[o.n]])) / (q - 1)` mit der Kreditsumme vergleichen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\frac{[[o.ib]]}{12}$ als Monatszinssatz verwenden.
+      - Vor- und nachschüssig verwechseln.
+  c1:
+    hints:
+      - |-
+        Die Kreditnehmerin zahlt nur $[[100 - val(o.z)]] \%$ jeder Rate: $[[o.Hh]] \cdot [[o.zf]] = [[o.Hz]]$ €.
+      - |-
+        Barwertgleichung: $[[o.S]] = [[o.Hz]] \cdot \frac{1 - q_2^{-[[o.m]]}}{q_2 - 1}$.
+      - |-
+        Numerisch lösen, dann $i = q_2^2 - 1$.
+    solution: |-
+      **1. Eigene Rate:** $[[o.Hh]] \cdot [[o.zf]] = [[o.Hz]]$ €
+
+      **2. Halbjahreszinssatz:** $[[o.S]] = [[o.Hz]] \cdot \frac{1 - q_2^{-[[o.m]]}}{q_2 - 1}$ ⇒ $i_2 \approx [[o.i2]] \%$
+
+      **3. Jahreszinssatz:** $i = (1 + i_2)^2 - 1 \approx [[o.ie]] \%$
+
+      **Mit GeoGebra:** `NLöse([[dot(val(o.St))]] = [[dot(val(o.Hz))]] (1 - q^(-[[o.m]])) / (q - 1), q = 1.01)`, dann `q^2 - 1`.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Mit der vollen Rate [[o.Hht]] € rechnen.
+      - Den Halbjahreszinssatz verdoppeln statt $(1 + i_2)^2 - 1$.
+  c2:
+    hints:
+      - |-
+        Effektivzins $0 \%$: Die Summe der eigenen Zahlungen entspricht genau der Kreditsumme.
+      - |-
+        Eigene Rate: $\frac{[[o.S]]}{[[o.m]]}$.
+      - |-
+        Zuschuss $=$ Rate $-$ eigene Rate.
+    solution: |-
+      **1. Eigene Rate:** $\frac{[[o.S]]}{[[o.m]]} = [[o.R0]]$ €
+
+      **2. Zuschuss:** $[[o.Hh]] - [[o.R0]] = [[o.Z0]]$ €
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $[[o.z]] \%$ der Rate als Antwort angeben.
+      - Die Kreditsumme durch die Anzahl der Jahre statt der Raten teilen.
+  d1:
+    hints:
+      - |-
+        Annuität $=$ Zinsanteil $+$ Tilgungsanteil.
+      - |-
+        Annuität $0$: Es wird gar nichts bezahlt, die Zinsen werden der Schuld zugeschlagen.
+      - |-
+        Tilgungsanteil $0$: Die Annuität besteht nur aus Zinsen.
+    solution: |-
+      **1. Semester 1:** Annuität € 0,00 ⇒ keine Zahlung, die Schuld wächst um die Zinsen.
+
+      **2. Semester 2:** Tilgungsanteil € 0,00 ⇒ es werden genau die Zinsen bezahlt, die Schuld bleibt gleich.
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Annuität $0$ als „Schuld getilgt“ deuten.
+      - Tilgungsanteil $0$ als „keine Zahlung“ deuten.

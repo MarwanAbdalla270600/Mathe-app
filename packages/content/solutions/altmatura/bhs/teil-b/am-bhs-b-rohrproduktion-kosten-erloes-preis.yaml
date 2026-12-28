@@ -1,0 +1,82 @@
+id: am-bhs-b-rohrproduktion-kosten-erloes-preis
+subtasks:
+  b1:
+    hints:
+      - |-
+        $K(x) = \int K'(x)\,dx = \frac{[[o.p3]]}{[[3 * val(o.q3)]]} x^3 - \frac{[[o.p2]]}{[[2 * val(o.q2)]]} x^2 + [[o.c1]] x + C$.
+      - |-
+        $C$ aus $K([[o.xs]]) = [[o.Ks]]$.
+      - |-
+        Kostenkehre: $K''(x) = 0$.
+    solution: |-
+      **1. Stammfunktion:** $K(x) = [[o.k3]] x^3 - [[o.k2]] x^2 + [[o.c1]] x + C$
+
+      **2. Konstante:** $K([[o.xs]]) = [[num((val(o.p3) / (3 * val(o.q3)) * val(o.xs) ^ 3 - val(o.p2) / (2 * val(o.q2)) * val(o.xs) ^ 2 + val(o.c1) * val(o.xs)), 2)]] + C = [[o.Ks]]$ ⇒ $C = [[num(val(o.Ks) - (val(o.p3) / (3 * val(o.q3)) * val(o.xs) ^ 3 - val(o.p2) / (2 * val(o.q2)) * val(o.xs) ^ 2 + val(o.c1) * val(o.xs)), 0)]]$
+
+      **3. Kostenkehre:** $K''(x) = \frac{[[2 * val(o.p3)]]}{[[o.q3]]} x - \frac{[[o.p2]]}{[[o.q2]]} = 0$ ⇒ $x = [[num(val(o.p2) * val(o.q3) / (2 * val(o.q2) * val(o.p3)), 2)]]$ ME
+
+      **Mit GeoGebra:** `K(x) = Integral([[o.p3]]/[[o.q3]] x^2 - [[o.p2]]/[[o.q2]] x + [[o.c1]])`, Konstante mit `NLöse(K([[o.xs]]) + C = [[o.Ks]], C)`, dann `Wendepunkt(K)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $C$ als $K([[o.xs]])$ übernehmen, ohne den Rest abzuziehen.
+      - $K'(x) = 0$ statt $K''(x) = 0$ für die Kostenkehre lösen.
+  a1:
+    hints:
+      - |-
+        Am Break-even-Point gilt $E(x_b) = K(x_b)$.
+      - |-
+        $p = \frac{K([[o.xb]])}{[[o.xb]]}$.
+      - |-
+        $G(x) = p x - K(x)$; $G(0) = -K(0)$.
+    solution: |-
+      **1. Preis:** $p = \frac{[[o.Kb]]}{[[o.xb]]} = [[num(val(o.Kb) / val(o.xb), 2)]]$ GE/ME
+
+      **2. $G(0)$:** $G(0) = 0 - K(0) = -[[o.C]]$
+
+      **3. $G([[o.xs]])$:** $[[num(val(o.Kb) / val(o.xb), 2)]] \cdot [[o.xs]] - [[o.Ks]] = [[num(val(o.Kb) / val(o.xb) * val(o.xs) - val(o.Ks), 2)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $G(0) = 0$ annehmen (Fixkosten vergessen).
+      - Den Preis als $K'([[o.xb]])$ berechnen.
+  c1:
+    hints:
+      - |-
+        $E$ ist quadratisch, daher ist $E''$ konstant.
+      - |-
+        Taylor-Entwicklung um $10$ ist bei Polynomen 2. Grades exakt.
+      - |-
+        $E(11) = E(10) + E'(10) \cdot 1 + \frac{E''(10)}{2} \cdot 1^2$.
+    solution: |-
+      **1. Ansatz:** $E(x) = E(10) + E'(10)(x - 10) + \frac{E''(10)}{2}(x - 10)^2$
+
+      **2. Einsetzen:** $E(11) = [[o.e0]] + ([[o.e1]]) + \frac{[[o.e2]]}{2}$
+
+      **3. Ergebnis:** $E(11) = [[num(val(o.e0) + val(o.e1) + val(o.e2) / 2, 2)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\frac{E''}{2}$ ohne Faktor $\frac{1}{2}$ einsetzen.
+      - Nur $E(10) + E'(10)$ rechnen.
+  d1:
+    hints:
+      - |-
+        Erlös $=$ Preis $\cdot$ Menge ⇒ $p_N(x) = \frac{E(x)}{x}$.
+      - |-
+        $\frac{-[[o.u]] x (x - [[o.s]])}{x} = -[[o.u]] (x - [[o.s]])$.
+      - |-
+        Höchstpreis: $p_N(0)$.
+    solution: |-
+      **1. Preisfunktion:** $p_N(x) = -[[o.u]](x - [[o.s]]) = -[[o.u]] x + [[num(val(o.u) * val(o.s), 0)]]$
+
+      **2. Höchstpreis:** $p_N(0) = [[num(val(o.u) * val(o.s), 0)]]$ GE/ME
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Die Sättigungsmenge $[[o.s]]$ als Höchstpreis angeben.
+      - $E'(x)$ statt $\frac{E(x)}{x}$ verwenden.

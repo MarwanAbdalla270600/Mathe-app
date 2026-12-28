@@ -1,0 +1,60 @@
+id: am-bhs-b-rohstoffverbrauch-pro-kopf-zehnerpotenz-kruemmung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Bevölkerung hat sich verdoppelt: 1970 waren es $\frac{[[num(val(o.b1), 1)]]}{2}$ Milliarden.
+      - |-
+        Pro-Kopf-Verbrauch $= \frac{\text{Gesamtverbrauch}}{\text{Bevölkerung}}$.
+      - |-
+        Milliarden kürzen sich.
+    solution: |-
+      **1. Bevölkerung 1970:** $\frac{[[num(val(o.b1), 1)]]}{2} = [[num(val(o.b1) / 2, 2)]]$ Milliarden
+
+      **2. Pro Kopf:** $\frac{[[o.r0]]}{[[num(val(o.b1) / 2, 2)]]} \approx [[num(val(o.r0) / (val(o.b1) / 2), 2)]]$ t
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Mit der Bevölkerung von 2010 ($[[num(val(o.b1), 1)]]$ Milliarden) rechnen.
+      - Den Verbrauch von 2010 verwenden.
+  a4:
+    hints:
+      - |-
+        $1$ Milliarde $= 10^9$.
+      - |-
+        $1$ t $= 10^3$ kg.
+      - |-
+        $[[o.r2]] \cdot 10^9 \cdot 10^3$ in Gleitkommadarstellung schreiben.
+    solution: |-
+      **1. Tonnen:** $[[o.r2]] \cdot 10^9$ t
+
+      **2. Kilogramm:** $[[o.r2]] \cdot 10^{12}$ kg
+
+      **3. Gleitkomma:** $[[num(val(o.r2) / 10 ^ floor(log(val(o.r2))), 2)]] \cdot 10^{[[12 + floor(log(val(o.r2)))]]}$ kg
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - Den Faktor $10^3$ für t → kg vergessen.
+      - Milliarde als $10^6$ ansetzen.
+  c1:
+    hints:
+      - |-
+        $f''$ beschreibt die Änderung der Steigung $f'$.
+      - |-
+        $f'' > 0$ ⇒ $f'$ wächst ⇒ Graph linksgekrümmt.
+      - |-
+        $f'$ ist hier der jährliche Zuwachs des Rohstoffverbrauchs.
+    solution: |-
+      **1. Krümmung:** $f''(t) > 0$ ⇒ linksgekrümmt
+
+      **2. Deutung von $f'$:** Änderungsrate des Rohstoffverbrauchs
+
+      **3. Folgerung:** Der Rohstoffverbrauch nimmt immer stärker zu.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $f'' > 0$ mit „$f$ steigt“ gleichsetzen.
+      - Links- und Rechtskrümmung verwechseln.

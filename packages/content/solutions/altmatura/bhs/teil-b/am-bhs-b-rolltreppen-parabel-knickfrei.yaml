@@ -1,0 +1,82 @@
+id: am-bhs-b-rolltreppen-parabel-knickfrei
+subtasks:
+  a1:
+    hints:
+      - |-
+        Steigung [[o.pc]] % bedeutet $k = [[o.m]]$.
+      - |-
+        $g'(x) = \frac{2}{[[o.c]]} x$.
+      - |-
+        $g'(x_B) = [[o.m]]$ nach $x_B$ lösen.
+    solution: |-
+      **1. Ableitung:** $g'(x) = \frac{2x}{[[o.c]]}$
+
+      **2. Gleichung:** $\frac{2 x_B}{[[o.c]]} = [[o.m]]$
+
+      **3. Lösen:** $x_B = \frac{[[o.m]] \cdot [[o.c]]}{2} = [[num(val(o.m) * val(o.c) / 2, 2)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $g(x) = [[o.m]]$ statt $g'(x) = [[o.m]]$ lösen.
+      - [[o.pc]] % als $[[o.pc]]$ einsetzen.
+  a2:
+    hints:
+      - |-
+        $D$ liegt auf $h$: $h([[o.xD]]) = [[o.yD]]$.
+      - |-
+        Waagrecht in $D$: $h'([[o.xD]]) = 0$.
+      - |-
+        Knickfrei in $C$: $h'([[o.xC]])$ = Steigung des geraden Stücks $= [[o.m]]$.
+    solution: |-
+      **1. Punkt:** $h([[o.xD]]) = [[o.yD]]$
+
+      **2. Waagrecht:** $h'([[o.xD]]) = 0$
+
+      **3. Knickfrei:** $h'([[o.xC]]) = [[o.m]]$ (das gerade Stück hat die Steigung von $g$ in $B$)
+
+      **Mit GeoGebra:** `Löse({a*[[o.xD]]^2 + b*[[o.xD]] + c = [[dot(val(o.yD))]], 2a*[[o.xD]] + b = 0, 2a*[[o.xC]] + b = [[dot(val(o.m))]]}, {a, b, c})`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - In $C$ den Funktionswert $0$ fordern.
+      - Die Steigungsbedingungen bei $C$ und $D$ vertauschen.
+  b1:
+    hints:
+      - |-
+        Ohne Absatz: $\tan \alpha = \frac{h}{b}$.
+      - |-
+        Mit Absatz verteilen sich die Stufen auf die Länge $b - a$.
+      - |-
+        $\beta < 45°$ ⇔ $\tan \beta < 1$.
+    solution: |-
+      **1. Neuer Winkel:** $\tan \beta = \frac{h}{b - a}$ ⇒ $\beta = \arctan\left(\frac{h}{b - a}\right)$
+
+      **2. Bedingung:** $\frac{h}{b - a} < 1$ ⇔ $h < b - a$ ⇔ $a < b - h$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\frac{h}{b + a}$ ansetzen.
+      - Beim Umformen der Ungleichung das Zeichen umdrehen.
+  c1:
+    hints:
+      - |-
+        Fläche unter der $v$-$t$-Kurve $= \int v\,dt$.
+      - |-
+        Das Integral der Geschwindigkeit ist der zurückgelegte Weg.
+      - |-
+        Gleiche Flächen ⇒ gleiche Wege.
+    solution: |-
+      **1. Integral:** $\int_{t_0}^{t_1} v_1\,dt$ = Weg von Rolltreppe 1
+
+      **2. Vergleich:** $\int_{t_0}^{t_1} v_1\,dt = \int_{t_0}^{t_2} v_2\,dt$
+
+      **3. Deutung:** Beide legen in ihren Zeitintervallen den gleichen Weg zurück.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Gleiche Fläche als gleiche Geschwindigkeit deuten.
+      - Gleiche Fläche als gleiche Fahrzeit deuten.

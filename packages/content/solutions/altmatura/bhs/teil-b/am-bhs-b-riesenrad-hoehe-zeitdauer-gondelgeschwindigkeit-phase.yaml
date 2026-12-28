@@ -1,0 +1,64 @@
+id: am-bhs-b-riesenrad-hoehe-zeitdauer-gondelgeschwindigkeit-phase
+subtasks:
+  b1:
+    hints:
+      - |-
+        $[[o.A]] \sin([[o.w]] t) + [[o.c]] = [[o.H]]$ ⇒ $\sin([[o.w]] t) = \frac{[[o.H]] - [[o.c]]}{[[o.A]]}$.
+      - |-
+        Taschenrechner auf Bogenmaß! Erste Lösung $t_1 = \frac{\arcsin(\dots)}{[[o.w]]}$.
+      - |-
+        Zweite Lösung: $t_2 = \frac{\pi - \arcsin(\dots)}{[[o.w]]}$; dazwischen ist die Gondel höher.
+    solution: |-
+      **1. Gleichung:** $\sin([[o.w]] t) = \frac{[[o.H]] - [[o.c]]}{[[o.A]]} \approx [[num((val(o.H) - val(o.c)) / val(o.A), 4)]]$
+
+      **2. Erste Lösung:** $[[o.w]] t_1 = \arcsin([[num((val(o.H) - val(o.c)) / val(o.A), 4)]]) \approx [[num((asind((val(o.H) - val(o.c)) / val(o.A)) * pi / 180), 4)]]$ ⇒ $t_1 \approx [[num((asind((val(o.H) - val(o.c)) / val(o.A)) * pi / 180) / val(o.w), 1)]]$ s
+
+      **3. Zweite Lösung:** $t_2 = \frac{\pi - [[num((asind((val(o.H) - val(o.c)) / val(o.A)) * pi / 180), 4)]]}{[[o.w]]} \approx [[num((pi - (asind((val(o.H) - val(o.c)) / val(o.A)) * pi / 180)) / val(o.w), 1)]]$ s ⇒ Dauer $t_2 - t_1 \approx [[num((pi - 2 * (asind((val(o.H) - val(o.c)) / val(o.A)) * pi / 180)) / val(o.w), 1)]]$ s
+
+      **Mit GeoGebra:** `h(t) = [[dot(val(o.A))]] sin([[dot(val(o.w))]] t) + [[dot(val(o.c))]]`, `Schneide(h, y = [[o.H]], 0, 200)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Im Gradmaß rechnen (liefert riesige Zeiten).
+      - Nur $t_1$ bestimmen und die Dauer ab $t = 0$ messen.
+  c1:
+    hints:
+      - |-
+        Periodendauer: $T = \frac{2\pi}{\omega} = \frac{2\pi}{\pi / [[o.k]]} = [[2 * val(o.k)]]$ s.
+      - |-
+        Weg pro Umdrehung: $2 r \pi$ mit $r = [[o.R]]$ m (Amplitude).
+      - |-
+        $v = \frac{2 r \pi}{T}$ in m/s, dann mal $3{,}6$.
+    solution: |-
+      **1. Periode:** $T = [[2 * val(o.k)]]$ s
+
+      **2. Umfang:** $2 \cdot [[o.R]] \cdot \pi \approx [[num(2 * val(o.R) * pi, 2)]]$ m
+
+      **3. Geschwindigkeit:** $v = \frac{[[num(2 * val(o.R) * pi, 2)]]}{[[2 * val(o.k)]]} \approx [[num(pi * val(o.R) / val(o.k), 3)]]$ m/s $\approx [[num(3.6 * pi * val(o.R) / val(o.k), 2)]]$ km/h
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - m/s mit 3,6 dividieren statt multiplizieren.
+      - Den Durchmesser statt des Radius verwenden.
+  c2:
+    hints:
+      - |-
+        Für $t = 0$ ist $h(0) = A \sin \varphi + c$: $\varphi$ ist der Startwinkel.
+      - |-
+        Gegen den Uhrzeigersinn positiv, ab der rechten Waagrechten gemessen.
+      - |-
+        [[o.lage]] der Waagrechten ⇒ $\varphi$ [[o.lage == 'unterhalb' ? 'negativ' : 'positiv']]; $[[o.g]]° = \frac{\pi}{[[num(180 / val(o.g), 0)]]}$.
+    solution: |-
+      **1. Startwinkel:** $[[o.g]]°$ [[o.lage]] der Waagrechten
+
+      **2. Vorzeichen:** [[o.lage == 'unterhalb' ? 'Unterhalb ⇒ im Uhrzeigersinn gemessen ⇒ negativ' : 'Oberhalb ⇒ gegen den Uhrzeigersinn ⇒ positiv']]
+
+      **3. Bogenmaß:** $\varphi = [[o.lage == 'unterhalb' ? '-' : '']]\frac{\pi}{[[num(180 / val(o.g), 0)]]}$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen vertauschen.
+      - Im Gradmaß angeben.
