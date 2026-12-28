@@ -1,0 +1,22 @@
+id: am-bhs-b-liegestuhl-stoffbahn-bogenlaenge
+subtasks:
+  b1:
+    hints:
+      - |-
+        Bogenlänge: $L = \int_{[[o.x0]]}^{[[o.x1]]} \sqrt{1 + (f'(x))^2}\,dx$.
+      - |-
+        $f'(x) = \frac{2x}{[[o.q]]} - \frac{1}{[[o.r]]}$.
+      - |-
+        Das Integral ist mit Technologie zu berechnen.
+    solution: |-
+      **1. Ableitung:** $f'(x) = \frac{2x}{[[o.q]]} - \frac{1}{[[o.r]]}$
+
+      **2. Bogenlänge:** $L = \int_{[[o.x0]]}^{[[o.x1]]} \sqrt{1 + \left(\frac{2x}{[[o.q]]} - \frac{1}{[[o.r]]}\right)^2} dx \approx [[num((val(o.q) / 4 * (((2 * val(o.x1) / val(o.q) - 1 / val(o.r)) * sqrt(1 + (2 * val(o.x1) / val(o.q) - 1 / val(o.r)) ^ 2) + ln((2 * val(o.x1) / val(o.q) - 1 / val(o.r)) + sqrt(1 + (2 * val(o.x1) / val(o.q) - 1 / val(o.r)) ^ 2))) - ((2 * val(o.x0) / val(o.q) - 1 / val(o.r)) * sqrt(1 + (2 * val(o.x0) / val(o.q) - 1 / val(o.r)) ^ 2) + ln((2 * val(o.x0) / val(o.q) - 1 / val(o.r)) + sqrt(1 + (2 * val(o.x0) / val(o.q) - 1 / val(o.r)) ^ 2))))), 1)]]$ cm
+
+      **Mit GeoGebra:** `f(x) = x^2/[[o.q]] - x/[[dot(val(o.r))]] + [[o.c]]`, dann `Länge(f, [[o.x0]], [[o.x1]])`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\int f(x)\,dx$ (Fläche) statt der Bogenlänge berechnen.
+      - Den Abstand der Endpunkte (Luftlinie) angeben.

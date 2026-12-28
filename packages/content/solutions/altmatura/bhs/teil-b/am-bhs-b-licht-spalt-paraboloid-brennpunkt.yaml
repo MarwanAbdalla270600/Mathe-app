@@ -1,0 +1,76 @@
+id: am-bhs-b-licht-spalt-paraboloid-brennpunkt
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\sin\alpha$ kann höchstens $1$ sein.
+      - |-
+        Für $n = 0$: $\sin\alpha = \frac{0{,}5 \lambda}{d}$.
+      - |-
+        Lösbar ⇔ $\frac{0{,}5 \lambda}{d} \le 1$.
+    solution: |-
+      **1. Einsetzen:** $n = 0$ ⇒ $\sin\alpha = \frac{0{,}5 \lambda}{d}$
+
+      **2. Bedingung:** $0 \le \sin\alpha \le 1$ ⇒ $\frac{0{,}5\lambda}{d} \le 1$ ⇒ $d \ge 0{,}5\lambda$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Das Ungleichheitszeichen umdrehen.
+      - $\sin\alpha \le 90$ verwenden.
+  a2:
+    hints:
+      - |-
+        Einheiten angleichen: $[[o.d]]$ mm $= [[num(val(o.d) * 1000000, 0)]]$ nm.
+      - |-
+        Bedingung: $(n + 0{,}5) \cdot [[o.l]] \le [[num(val(o.d) * 1000000, 0)]]$.
+      - |-
+        Nach $n$ auflösen; $n$ ist eine natürliche Zahl.
+    solution: |-
+      **1. Einheiten:** $d = [[num(val(o.d) * 1000000, 0)]]$ nm
+
+      **2. Ungleichung:** $n + 0{,}5 \le \frac{[[num(val(o.d) * 1000000, 0)]]}{[[o.l]]} \approx [[num(val(o.d) * 1000000 / val(o.l), 2)]]$ ⇒ $n \le [[o.nm]]$
+
+      **3. Natürliche Zahlen:** $n \in \{0, 1, \ldots, [[o.nmax]]\}$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - mm und nm nicht umrechnen.
+      - $n = 0$ vergessen oder aufrunden.
+  c1:
+    hints:
+      - |-
+        Der Rand des Scheinwerfers liegt bei $(r \mid t) = ([[o.r]] \mid [[o.t]])$.
+      - |-
+        $[[o.t]] = a \cdot [[o.r]]^2$ ⇒ $a = \frac{[[o.t]]}{[[val(o.r) ^ 2]]}$.
+      - |-
+        $y_F = \frac{1}{4a}$.
+    solution: |-
+      **1. Parameter:** $a = \frac{[[o.t]]}{[[o.r]]^2} \approx [[o.a]]$
+
+      **2. Brennpunkt:** $y_F = \frac{1}{4a} = \frac{[[val(o.r) ^ 2]]}{4 \cdot [[o.t]]} \approx [[num(val(o.r) ^ 2 / (4 * val(o.t)), 3)]]$ cm
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $a = \frac{r^2}{t}$ statt $\frac{t}{r^2}$.
+      - $y_F = 4a$ statt $\frac{1}{4a}$.
+  c2:
+    hints:
+      - |-
+        $y_F = \frac{1}{4a}$ mit $a = \frac{t}{r^2}$ ergibt $y_F = \frac{r^2}{4t}$.
+      - |-
+        $t$ bleibt gleich; $r$ wird [[o.kw]].
+      - |-
+        $y_F$ ist proportional zu $r^2$.
+    solution: |-
+      **1. Formel:** $y_F = \frac{r^2}{4t}$
+
+      **2. Änderung:** Wird $r$ [[o.kw]], ändert sich $r^2$ – und damit $y_F$ – um das Quadrat des Faktors.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass sich $y_F$ wie $r$ ändert.
+      - $a$ statt $y_F$ betrachten (das ändert sich umgekehrt).

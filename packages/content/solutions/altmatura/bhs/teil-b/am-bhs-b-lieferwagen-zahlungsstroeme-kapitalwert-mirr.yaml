@@ -1,0 +1,82 @@
+id: am-bhs-b-lieferwagen-zahlungsstroeme-kapitalwert-mirr
+subtasks:
+  a1:
+    hints:
+      - |-
+        Einnahmen in Jahr 4: [[o.e1]] plus 3-mal [[o.de]] Steigerung.
+      - |-
+        Im letzten Jahr kommt der Liquidationserlös dazu: [[o.lq]] % von [[o.IA]].
+      - |-
+        Ausgaben: [[o.tk]] · [[o.km]] km + [[o.fx]].
+    solution: |-
+      **1. Laufende Einnahmen Jahr 4:** [[o.e1]] $+ 3 \cdot$ [[o.de]]
+
+      **2. Liquidationserlös:** $[[o.lq]] \%$ von [[o.IA]] – zu den Einnahmen addieren ⇒ [[o.E4]]
+
+      **3. Ausgaben:** Treibstoff [[o.tk]] pro km mal [[o.km]] km plus Fixkosten [[o.fx]] ⇒ [[o.A4]]
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Liquidationserlös vergessen.
+      - Die Steigerung nur 1-mal statt 3-mal berücksichtigen.
+  b1:
+    hints:
+      - |-
+        $C_0 = -\text{Anschaffung} + \sum \frac{R_t}{q^t}$ mit $q = 1 + \frac{[[num(val(o.i))]]}{100}$.
+      - |-
+        Rückflüsse: [[o.rB]].
+      - |-
+        Vorteilhaft, wenn $C_0 > 0$.
+    solution: |-
+      **1. Abzinsen:** jeden Rückfluss mit $q^{-t}$, $q = [[num(1 + val(o.i) / 100, 3)]]$
+
+      **2. Kapitalwert:** $C_0 = -$[[o.IB]] $+ \frac{R_1}{q} + \frac{R_2}{q^2} + \frac{R_3}{q^3} + \frac{R_4}{q^4}$
+
+      **3. Beurteilung:** $C_0 > 0$ ⇒ vorteilhaft
+
+      **Mit GeoGebra:** `-45000 + 10000/1.045 + 12000/1.045^2 + …` (Werte einsetzen) oder Finanzrechner → Kapitalwert.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Anschaffung abzinsen (sie fällt bei $t = 0$ an).
+      - Rückflüsse aufzinsen statt abzinsen.
+  c1:
+    hints:
+      - |-
+        Kapitalwert: Summe der abgezinsten Rückflüsse minus Anschaffung.
+      - |-
+        Der Abzinsungsfaktor $\frac{1}{(1 + i)^t}$ wird größer, wenn $i$ kleiner wird.
+      - |-
+        Größere Barwerte der (positiven) Rückflüsse ⇒ größerer Kapitalwert.
+    solution: |-
+      **1. Abzinsungsfaktor:** $\frac{1}{(1 + i)^t}$ ist für kleines $i$ größer.
+
+      **2. Barwerte:** Die positiven Rückflüsse werden weniger stark abgezinst.
+
+      **3. Folge:** Kapitalwert steigt.
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass niedrige Zinsen die Anschaffung verbilligen.
+      - Auf- und Abzinsen verwechseln.
+  d1:
+    hints:
+      - |-
+        Endwert: jeden Rückfluss mit $[[num(val(o.iw))]] \%$ bis zum Ende von Jahr 4 aufzinsen (Jahr 1: $q^3$, …, Jahr 4: $q^0$).
+      - |-
+        Rückflüsse: [[o.rC]].
+      - |-
+        MIRR $= \sqrt[4]{\frac{\text{Endwert}}{\text{Anschaffungspreis}}} - 1$.
+    solution: |-
+      **1. Endwert:** $EW = R_1 q^3 + R_2 q^2 + R_3 q + R_4$ mit $q = [[num(1 + val(o.iw) / 100, 3)]]$ ⇒ [[o.EW]]
+
+      **2. MIRR:** $\sqrt[4]{\frac{EW}{I}} - 1$ mit $I =$ [[o.IC]] ⇒ $\approx [[o.mirr]] \%$
+
+      **Ergebnis:** [[o.d1A]]
+
+      **Typische Fehler:**
+      - Rückfluss aus Jahr 4 auch aufzinsen.
+      - Die 4. Wurzel vergessen (Gesamt- statt Jahresrendite).

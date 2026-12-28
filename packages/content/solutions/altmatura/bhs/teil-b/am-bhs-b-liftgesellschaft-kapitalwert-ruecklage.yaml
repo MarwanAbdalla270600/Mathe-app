@@ -1,0 +1,44 @@
+id: am-bhs-b-liftgesellschaft-kapitalwert-ruecklage
+subtasks:
+  a1:
+    hints:
+      - |-
+        Jährlicher Rückfluss: Einnahmen [[o.Et]] minus Kosten [[o.Kt]].
+      - |-
+        Wartung [[o.Wt]] in den Jahren [[o.wj]] zusätzlich abziehen; im Jahr [[o.n]] Liquidationserlös ([[o.L]] % von [[o.It]]) addieren.
+      - |-
+        Alle Zahlungen mit $q = 1 + \frac{[[num(val(o.i))]]}{100}$ abzinsen.
+    solution: |-
+      **1. Laufende Rückflüsse:** Einnahmen − Kosten, als nachschüssige Rente über [[o.n]] Jahre: Barwert $R \cdot \frac{q^{[[o.n]]} - 1}{q - 1} \cdot \frac{1}{q^{[[o.n]]}}$
+
+      **2. Wartung:** [[o.Wt]] in den Jahren [[o.wj]] einzeln abzinsen und abziehen.
+
+      **3. Liquidationserlös:** $[[o.L]] \%$ von [[o.It]], abgezinst mit $q^{-[[o.n]]}$.
+
+      **4. Kapitalwert:** $C_0 = -$[[o.It]] + Summe der Barwerte ⇒ [[o.C0]]
+
+      **Mit GeoGebra:** Barwerte als Summe eingeben, z. B. `-I + R*(q^n - 1)/(q - 1)/q^n - W/q^… + L/q^n` mit Zahlen.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Wartungsjahre vergessen.
+      - Den Liquidationserlös nicht abzinsen.
+  b1:
+    hints:
+      - |-
+        Lesen Sie die Exponenten als Laufzeiten: $[[o.q1]]^{[[o.n1]]}$ heißt [[o.n1]] Jahre mit $[[num(100 * (val(o.q1) - 1), 2)]] \%$.
+      - |-
+        Die Klammer wird danach noch $[[o.n2]]$ Jahre mit $[[num(100 * (val(o.q2) - 1), 2)]] \%$ verzinst.
+      - |-
+        $[[o.C]] \cdot [[o.q2]]$: dieser Betrag wird nur 1 Jahr verzinst – wann wurde er eingezahlt?
+    solution: |-
+      **1. Betrag [[o.At]]:** zuerst [[o.n1]] Jahre mit $[[num(100 * (val(o.q1) - 1), 2)]] \%$, dann [[o.n2]] Jahre mit $[[num(100 * (val(o.q2) - 1), 2)]] \%$ (insgesamt $[[val(o.n1) + val(o.n2)]] = [[o.N]]$ Jahre).
+
+      **2. Betrag [[o.Ct]]:** nur 1 Jahr verzinst ⇒ eingezahlt bei $t = [[val(o.N) - 1]]$.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Zinssätze in der falschen Reihenfolge zuordnen.
+      - Annehmen, der letzte Betrag sei zu Beginn eingezahlt worden.

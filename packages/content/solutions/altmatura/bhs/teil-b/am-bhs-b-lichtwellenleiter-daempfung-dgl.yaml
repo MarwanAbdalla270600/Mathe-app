@@ -1,0 +1,78 @@
+id: am-bhs-b-lichtwellenleiter-daempfung-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Lokale Änderungsrate: $\frac{dI}{dx}$; proportional mit Faktor $-\lambda$: $\frac{dI}{dx} = -\lambda I$.
+      - |-
+        Trennen der Variablen: $\int \frac{dI}{I} = \int -\lambda \, dx$.
+      - |-
+        $\ln|I| = -\lambda x + C_1$ ⇒ $I = C \cdot e^{-\lambda x}$.
+    solution: |-
+      **1. DGL:** $I' = -\lambda \cdot I$
+
+      **2. Trennen:** $\int \frac{dI}{I} = -\lambda \int dx$ ⇒ $\ln|I| = -\lambda x + C_1$
+
+      **3. Lösung:** $I(x) = C \cdot e^{-\lambda x}$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $I' = -\lambda$ (konstante Abnahme) ansetzen.
+      - $C - e^{-\lambda x}$ statt $C \cdot e^{-\lambda x}$ schreiben.
+  b1:
+    hints:
+      - |-
+        $[[o.r]] \%$ nach [[o.x0]] km: $[[o.rd]] = e^{-\lambda \cdot [[o.x0]]}$.
+      - |-
+        $\lambda = \frac{\ln([[o.rinv]])}{[[o.x0]]}$.
+      - |-
+        $[[o.m]] \%$: $e^{-\lambda x} = [[num(val(o.m) / 100, 2)]]$ ⇒ $x = \frac{\ln([[o.minv]])}{\lambda}$.
+    solution: |-
+      **1. Dämpfungskonstante:** $\lambda = \frac{\ln([[o.rinv]])}{[[o.x0]]} \approx [[num((ln(val(o.rinv)) / val(o.x0)), 5)]]$
+
+      **2. Maximale Länge:** $x = \frac{\ln\left(\frac{100}{[[o.m]]}\right)}{[[num((ln(val(o.rinv)) / val(o.x0)), 5)]]} \approx [[num(ln(100 / val(o.m)) / (ln(val(o.rinv)) / val(o.x0)), 1)]]$ km
+
+      **Mit GeoGebra:** `Löse(exp(-l * [[o.x0]]) = [[dot(val(o.rd))]], l)` und `Löse(exp(-l x) = [[dot(val(o.m) / 100)]], x)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - $\ln([[o.rd]])$ ohne Minus verwenden (negatives $\lambda$).
+      - Prozent nicht in Dezimalzahlen umrechnen.
+  c1:
+    hints:
+      - |-
+        $D = 10 \cdot \lg\left(\frac{I_0}{I}\right) = 10 \cdot \lg\left(\frac{1}{[[o.pd]]}\right)$.
+      - |-
+        Umgekehrt: $\frac{I}{I_0} = 10^{-D/10}$.
+      - |-
+        Für $D = [[o.Dd]]$: $10^{-[[num(val(o.Dd) / 10, 1)]]}$.
+    solution: |-
+      **1. Dämpfung:** $D = 10 \cdot \lg\left(\frac{1}{[[o.pd]]}\right) \approx [[num(10 * log(1 / val(o.pd)), 3)]]$ dB
+
+      **2. Restintensität:** $\frac{I}{I_0} = 10^{-[[o.Dd]]/10} \approx [[num(10 ^ (-val(o.Dd) / 10), 5)]]$, also $\approx [[num(100 * 10 ^ (-val(o.Dd) / 10), 3)]] \%$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $\ln$ statt $\lg$ verwenden.
+      - Das Vorzeichen im Exponenten vergessen.
+  c2:
+    hints:
+      - |-
+        $\frac{I}{I_0}$ ist der Kehrwert von $\frac{I_0}{I}$.
+      - |-
+        Logarithmusregel: $\lg\left(\frac{1}{a}\right) = -\lg(a)$.
+      - |-
+        Also $D_1 = 10 \lg\frac{I}{I_0} = -10 \lg\frac{I_0}{I}$.
+    solution: |-
+      **1. Kehrwert:** $\frac{I}{I_0} = \left(\frac{I_0}{I}\right)^{-1}$
+
+      **2. Regel:** $\lg(a^{-1}) = -\lg(a)$ ⇒ $D_1 = -D$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $\lg\frac{I}{I_0} = \frac{\lg I}{\lg I_0}$ annehmen.
+      - Annehmen, dass $D_1 = \frac{1}{D}$.
