@@ -1,0 +1,46 @@
+id: am-bhs-b-sessel-randlinie-koeffizienten-tangente
+subtasks:
+  a2:
+    hints:
+      - |-
+        Gleicher Funktionswert: $f([[o.xA]]) = p([[o.xA]])$.
+      - |-
+        Gleiche Steigung: $f'([[o.xA]]) = p'([[o.xA]])$.
+      - |-
+        Zwei lineare Gleichungen für $a$ und $b$.
+    solution: |-
+      **1. Werte von $p$:** $p([[o.xA]]) \approx [[num((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)), 4)]]$, $p'([[o.xA]]) \approx [[num((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6), 4)]]$
+
+      **2. System:** $[[num(val(o.xA) ^ 4, 4)]] a + [[num(val(o.xA) ^ 3, 4)]] b = [[num(((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)), 4)]]$ und $[[num(4 * val(o.xA) ^ 3, 4)]] a + [[num(3 * val(o.xA) ^ 2, 4)]] b = [[num(((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275), 4)]]$
+
+      **3. Lösung:** $a \approx [[num(((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)), 4)]]$, $b \approx [[num(((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)), 4)]]$
+
+      **Mit GeoGebra:** `Löse({f([[dot(val(o.xA))]]) = p([[dot(val(o.xA))]]), f'([[dot(val(o.xA))]]) = p'([[dot(val(o.xA))]])}, {a, b})` mit `f(x) = a x^4 + b x^3 - 148x^2 + 275x - [[o.e]]`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Nur die Funktionswerte gleichsetzen.
+      - Beim Ableiten von $p$ einen Koeffizienten falsch übernehmen.
+  a3:
+    hints:
+      - |-
+        Mit den Koeffizienten $f([[o.xB]])$ und $f'([[o.xB]])$ berechnen.
+      - |-
+        Tangente: $g(x) = f'(x_B)(x - x_B) + f(x_B)$.
+      - |-
+        Ausmultiplizieren auf die Form $k x + d$.
+    solution: |-
+      **1. Punkt:** $f([[o.xB]]) \approx [[num((((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 4 + ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 - 148 * val(o.xB) ^ 2 + 275 * val(o.xB) - val(o.e)), 3)]]$
+
+      **2. Steigung:** $f'([[o.xB]]) \approx [[num((4 * ((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 + 3 * ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 2 - 296 * val(o.xB) + 275), 4)]]$
+
+      **3. Tangente:** $g(x) = [[num((4 * ((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 + 3 * ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 2 - 296 * val(o.xB) + 275), 4)]] (x - [[o.xB]]) [[(((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 4 + ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 - 148 * val(o.xB) ^ 2 + 275 * val(o.xB) - val(o.e)) < 0 ? '-' : '+']] [[num(abs((((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 4 + ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 - 148 * val(o.xB) ^ 2 + 275 * val(o.xB) - val(o.e))), 3)]] \approx [[num((4 * ((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 + 3 * ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 2 - 296 * val(o.xB) + 275), 4)]] x [[(((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 4 + ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 - 148 * val(o.xB) ^ 2 + 275 * val(o.xB) - val(o.e)) - (4 * ((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 + 3 * ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 2 - 296 * val(o.xB) + 275) * val(o.xB) < 0 ? '-' : '+']] [[num(abs((((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 4 + ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 - 148 * val(o.xB) ^ 2 + 275 * val(o.xB) - val(o.e)) - (4 * ((((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e)) * 3 * val(o.xA) ^ 2 - val(o.xA) ^ 3 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275)) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 3 + 3 * ((val(o.xA) ^ 4 * ((-1.32 * val(o.xA) ^ 2 + 3.8 * val(o.xA) - 3.6) + 296 * val(o.xA) - 275) - 4 * val(o.xA) ^ 3 * ((-0.44 * val(o.xA) ^ 3 + 1.9 * val(o.xA) ^ 2 - 3.6 * val(o.xA) + val(o.d)) + 148 * val(o.xA) ^ 2 - 275 * val(o.xA) + val(o.e))) / (-val(o.xA) ^ 6)) * val(o.xB) ^ 2 - 296 * val(o.xB) + 275) * val(o.xB)), 3)]]$
+
+      **Mit GeoGebra:** `Tangente([[dot(val(o.xB))]], f)`
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Den Punkt $(x_B \mid f(x_B))$ nicht einsetzen.
+      - $f(x_B)$ als Steigung verwenden.

@@ -1,0 +1,84 @@
+id: am-bhs-b-seifen-zweistufige-produktion-lager
+subtasks:
+  a1:
+    hints:
+      - |-
+        $M_1$ (Rohstoffe × Seifen): $\begin{pmatrix} [[o.a1]] & 0 \\ [[o.a2]] & [[o.b2]] \\ [[o.a3]] & [[o.b3]] \end{pmatrix}$.
+      - |-
+        $M_2$ (Seifen × Packungen): $\begin{pmatrix} [[o.p11]] & [[o.p12]] \\ [[o.p21]] & [[o.p22]] \end{pmatrix}$.
+      - |-
+        $A = M_1 \cdot M_2$ ist eine $3 \times 2$-Matrix.
+    solution: |-
+      **1. Ansatz:** $A = M_1 \cdot M_2$
+
+      **2. Erste Zeile:** $[[o.a1]] \cdot [[o.p11]] + 0 = [[(val(o.a1) * val(o.p11))]]$, $[[o.a1]] \cdot [[o.p12]] + 0 = [[(val(o.a1) * val(o.p12))]]$
+
+      **3. Ergebnis:** $A = \begin{pmatrix} [[(val(o.a1) * val(o.p11))]] & [[(val(o.a1) * val(o.p12))]] \\ [[(val(o.a2) * val(o.p11) + val(o.b2) * val(o.p21))]] & [[(val(o.a2) * val(o.p12) + val(o.b2) * val(o.p22))]] \\ [[(val(o.a3) * val(o.p11) + val(o.b3) * val(o.p21))]] & [[(val(o.a3) * val(o.p12) + val(o.b3) * val(o.p22))]] \end{pmatrix}$
+
+      **Mit GeoGebra:** `{{[[o.a1]], 0}, {[[o.a2]], [[o.b2]]}, {[[o.a3]], [[o.b3]]}} * {{[[o.p11]], [[o.p12]]}, {[[o.p21]], [[o.p22]]}}`
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $M_2 \cdot M_1$ rechnen (Dimensionen passen nicht).
+      - Bei S2 die fehlende Sheabutter nicht als $0$ eintragen.
+  a2:
+    hints:
+      - |-
+        Bestellvektor: $\begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$.
+      - |-
+        Rohstoffbedarf $= A \cdot$ Bestellvektor.
+      - |-
+        Jede Zeile von $A$ mit dem Bestellvektor multiplizieren.
+    solution: |-
+      **1. Ansatz:** $A \cdot \begin{pmatrix} [[o.n1]] \\ [[o.n2]] \end{pmatrix}$
+
+      **2. R1:** $[[(val(o.a1) * val(o.p11))]] \cdot [[o.n1]] + [[(val(o.a1) * val(o.p12))]] \cdot [[o.n2]] = [[(val(o.a1) * val(o.p11)) * val(o.n1) + (val(o.a1) * val(o.p12)) * val(o.n2)]]$
+
+      **3. Alle Rohstoffe:** $\begin{pmatrix} [[(val(o.a1) * val(o.p11)) * val(o.n1) + (val(o.a1) * val(o.p12)) * val(o.n2)]] \\ [[(val(o.a2) * val(o.p11) + val(o.b2) * val(o.p21)) * val(o.n1) + (val(o.a2) * val(o.p12) + val(o.b2) * val(o.p22)) * val(o.n2)]] \\ [[(val(o.a3) * val(o.p11) + val(o.b3) * val(o.p21)) * val(o.n1) + (val(o.a3) * val(o.p12) + val(o.b3) * val(o.p22)) * val(o.n2)]] \end{pmatrix}$ ME
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Anzahlen der beiden Packungen vertauschen.
+      - Spalten statt Zeilen mit dem Vektor multiplizieren.
+  b1:
+    hints:
+      - |-
+        Eine Zeile gibt an, wie viel von diesem Rohstoff je ME der Spaltenprodukte gebraucht wird.
+      - |-
+        $[[num(val(o.c3), 1)]]$ ME R3 für 1 ME S3, $[[num(val(o.d3), 1)]]$ ME R3 für 1 ME S4.
+      - |-
+        Die Summe gilt für je 1 ME beider Seifen zusammen.
+    solution: |-
+      **1. Einträge:** $[[num(val(o.c3), 1)]]$ (S3) und $[[num(val(o.d3), 1)]]$ (S4)
+
+      **2. Summe:** $[[num(val(o.c3), 1)]] + [[num(val(o.d3), 1)]] = [[num(val(o.s3), 1)]]$
+
+      **3. Deutung:** Für 1 ME S3 und 1 ME S4 zusammen braucht man $[[num(val(o.s3), 1)]]$ ME R3.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Zeilensumme als Gesamtvorrat deuten.
+      - Zeile und Spalte vertauschen.
+  b2:
+    hints:
+      - |-
+        R1-Bedarf: $[[o.m]] \cdot ([[o.c1]] + [[o.d1]])$.
+      - |-
+        R2-Bedarf: $[[o.m]] \cdot ([[o.c2]] + [[o.d2]])$.
+      - |-
+        Beide Werte mit dem Lagerstand vergleichen.
+    solution: |-
+      **1. R1:** $[[o.m]] \cdot ([[o.c1]] + [[o.d1]]) = [[val(o.m) * (val(o.c1) + val(o.d1))]]$ ME (Lager: [[o.L1]])
+
+      **2. R2:** $[[o.m]] \cdot ([[o.c2]] + [[o.d2]]) = [[val(o.m) * (val(o.c2) + val(o.d2))]]$ ME (Lager: [[o.L2]])
+
+      **3. Vergleich:** [[val(o.m) * (val(o.c1) + val(o.d1)) <= val(o.L1) && val(o.m) * (val(o.c2) + val(o.d2)) <= val(o.L2) ? 'Beide Vorräte reichen.' : 'Mindestens ein Vorrat reicht nicht.']]
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Nur eine Seife berücksichtigen.
+      - Nur einen Rohstoff prüfen.

@@ -1,0 +1,44 @@
+id: am-bhs-b-silvesterlauf-vektoren-normal-boxplot
+subtasks:
+  a1:
+    hints:
+      - |-
+        Skalarprodukt null ⇔ Vektoren stehen normal aufeinander.
+      - |-
+        $\overrightarrow{BC} = C - B$ mit $B = [[o.B]]$, $C = [[o.C]]$.
+      - |-
+        Länge: $\sqrt{x^2 + y^2}$.
+    solution: |-
+      **1. Deutung:** $\overrightarrow{CD} \cdot \overrightarrow{DE} = 0$ ⇔ die Abschnitte $CD$ und $DE$ stehen normal aufeinander (rechter Winkel bei $D$).
+
+      **2. Vektor:** $\overrightarrow{BC} = C - B$ (komponentenweise)
+
+      **3. Länge:** $\overline{BC} = |\overrightarrow{BC}| = \sqrt{\Delta x^2 + \Delta y^2}$
+
+      **Mit GeoGebra:** Punkte eingeben, `Vektor(B, C)` und `Länge(Vektor(B, C))`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $B - C$ statt $C - B$ rechnen.
+      - Skalarprodukt null als „parallel“ deuten.
+  b1:
+    hints:
+      - |-
+        Bei [[o.n]] Personen: $Q_1$ trennt die schnellsten $[[val(o.n) / 4]]$, der Median die schnellsten $[[val(o.n) / 2]]$, $Q_3$ die schnellsten $[[3 * val(o.n) / 4]]$.
+      - |-
+        Platz [[o.pl]] liegt in einem dieser Viertel.
+      - |-
+        Das zugehörige Intervall ist durch die Boxplot-Kennzahlen begrenzt.
+    solution: |-
+      **1. Viertel:** Plätze bis $[[val(o.n) / 4]]$: $\lbrack [[o.mi]]; [[o.q1]] \rbrack$; bis $[[val(o.n) / 2]]$: $\lbrack [[o.q1]]; [[o.me]] \rbrack$; bis $[[3 * val(o.n) / 4]]$: $\lbrack [[o.me]]; [[o.q3]] \rbrack$; danach $\lbrack [[o.q3]]; [[o.ma]] \rbrack$
+
+      **2. Platz [[o.pl]]:** liegt im Bereich [[val(o.pl) <= val(o.n) / 4 ? '1. Viertel' : val(o.pl) <= val(o.n) / 2 ? '2. Viertel' : val(o.pl) <= 3 * val(o.n) / 4 ? '3. Viertel' : '4. Viertel']]
+
+      **3. Intervall:** $\lbrack [[val(o.pl) <= val(o.n) / 4 ? val(o.mi) : val(o.pl) <= val(o.n) / 2 ? val(o.q1) : val(o.pl) <= 3 * val(o.n) / 4 ? val(o.me) : val(o.q3)]]; [[val(o.pl) <= val(o.n) / 4 ? val(o.q1) : val(o.pl) <= val(o.n) / 2 ? val(o.me) : val(o.pl) <= 3 * val(o.n) / 4 ? val(o.q3) : val(o.ma)]] \rbrack$ Minuten
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Platz mit einer Laufzeit in Minuten verwechseln.
+      - Annehmen, die Zeiten seien gleichmäßig verteilt.

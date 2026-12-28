@@ -1,0 +1,64 @@
+id: am-bhs-b-seile-kettenlinie-kraefte
+subtasks:
+  a1:
+    hints:
+      - |-
+        $\frac{b - a}{c}$ ist ein Differenzenquotient zwischen $P_1$ und $P_2$.
+      - |-
+        Die Steigung in einem Punkt ist die Ableitung $f'(c)$.
+      - |-
+        Steigungswinkel: $\tan \varphi = f'(c)$.
+    solution: |-
+      **1. Differenzenquotient:** $\frac{b - a}{c - 0}$ = mittlere Steigung zwischen $P_1$ und $P_2$
+
+      **2. Steigung in $P_2$:** $f'(c)$
+
+      **3. Winkel:** $\varphi = \arctan(f'(c))$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\tan$ und $\arctan$ verwechseln.
+      - Den Differenzenquotienten als Steigung im Punkt $P_2$ deuten.
+  b1:
+    hints:
+      - |-
+        Schnittpunkt: $a \cdot [[o.X]]^2 + 1 = \frac{e^{[[o.X]]} + e^{-[[o.X]]}}{2}$ ⇒ $a$.
+      - |-
+        $g'(x) = \frac{e^x - e^{-x}}{2}$, $h'(x) = 2ax$.
+      - |-
+        Schnittwinkel $=$ Differenz der Steigungswinkel.
+    solution: |-
+      **1. Parameter:** $a = \frac{g([[o.X]]) - 1}{[[o.X]]^2} \approx \frac{[[num(((exp(val(o.X)) + exp(-val(o.X))) / 2), 4)]] - 1}{[[num(val(o.X) ^ 2, 2)]]} \approx [[num(((((exp(val(o.X)) + exp(-val(o.X))) / 2) - 1) / val(o.X) ^ 2), 4)]]$
+
+      **2. Steigungswinkel:** $\arctan(g'([[o.X]])) = \arctan([[num(((exp(val(o.X)) - exp(-val(o.X))) / 2), 4)]]) \approx [[num(atand(((exp(val(o.X)) - exp(-val(o.X))) / 2)), 2)]]°$, $\arctan(h'([[o.X]])) = \arctan([[num(2 * ((((exp(val(o.X)) + exp(-val(o.X))) / 2) - 1) / val(o.X) ^ 2) * val(o.X), 4)]]) \approx [[num(atand(2 * ((((exp(val(o.X)) + exp(-val(o.X))) / 2) - 1) / val(o.X) ^ 2) * val(o.X)), 2)]]°$
+
+      **3. Schnittwinkel:** $\approx [[num(atand(((exp(val(o.X)) - exp(-val(o.X))) / 2)) - atand(2 * ((((exp(val(o.X)) + exp(-val(o.X))) / 2) - 1) / val(o.X) ^ 2) * val(o.X)), 2)]]°$
+
+      **Mit GeoGebra:** `g(x) = cosh(x)`, `h(x) = a x^2 + 1` mit `a = (cosh([[dot(val(o.X))]]) - 1) / [[dot(val(o.X))]]^2`, dann `atan(g'([[dot(val(o.X))]])) - atan(h'([[dot(val(o.X))]]))` in Grad.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Steigungen statt der Winkel subtrahieren.
+      - Im Bogenmaß rechnen und das Ergebnis als Grad angeben.
+  c1:
+    hints:
+      - |-
+        Die drei Kräfte bilden ein geschlossenes Kräftedreieck.
+      - |-
+        Der Winkel gegenüber $\vec G$ ist $180° - [[o.al]]° - [[o.be]]° = [[o.ga]]°$.
+      - |-
+        Sinussatz: $\frac{F_\alpha}{\sin \beta} = \frac{G}{\sin \gamma}$.
+    solution: |-
+      **1. Winkel:** $\gamma = 180° - [[o.al]]° - [[o.be]]° = [[o.ga]]°$
+
+      **2. Kraft $F_\alpha$:** $\frac{[[o.G]] \cdot \sin [[o.be]]°}{\sin [[o.ga]]°} \approx [[num(val(o.G) * sind(val(o.be)) / sind(val(o.ga)), 1)]]$ N
+
+      **3. Kraft $F_\beta$:** $\frac{[[o.G]] \cdot \sin [[o.al]]°}{\sin [[o.ga]]°} \approx [[num(val(o.G) * sind(val(o.al)) / sind(val(o.ga)), 1)]]$ N
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Winkel $\alpha$ und $\beta$ den falschen Kräften zuordnen.
+      - Annehmen, jede Seilkraft trage die halbe Gewichtskraft.

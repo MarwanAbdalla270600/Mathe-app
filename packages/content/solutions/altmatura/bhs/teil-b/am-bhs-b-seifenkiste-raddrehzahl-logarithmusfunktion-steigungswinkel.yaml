@@ -1,0 +1,44 @@
+id: am-bhs-b-seifenkiste-raddrehzahl-logarithmusfunktion-steigungswinkel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Umfang: $U = \pi \cdot [[o.d]]$ cm $= [[num(pi * val(o.d) / 100, 4)]]$ m.
+      - |-
+        Geschwindigkeit in m/min: $[[o.v]]$ km/h $= \frac{[[o.v]] \cdot 1000}{60}$ m/min.
+      - |-
+        Umdrehungen pro Minute $= \frac{\text{Weg pro Minute}}{U}$.
+    solution: |-
+      **1. Umfang:** $U = \pi \cdot [[num(val(o.d) / 100, 2)]] \approx [[num(pi * val(o.d) / 100, 4)]]$ m
+
+      **2. Weg pro Minute:** $\frac{[[o.v]] \cdot 1000}{60} \approx [[num(val(o.v) * 1000 / 60, 2)]]$ m
+
+      **3. Drehzahl:** $\frac{[[num(val(o.v) * 1000 / 60, 2)]]}{[[num(pi * val(o.d) / 100, 4)]]} \approx [[num(val(o.v) * 100000 / (60 * pi * val(o.d)), 1)]]$ Umdrehungen pro Minute
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Radius statt des Durchmessers verwenden (Faktor 2).
+      - cm und m bzw. h und min nicht umrechnen.
+  c2:
+    hints:
+      - |-
+        $g([[o.x0]]) = a \ln [[o.x0]] = [[o.y0]]$.
+      - |-
+        $g'(x) = \frac{a}{x}$.
+      - |-
+        $\frac{a}{x} = \tan [[o.w]]°$ nach $x$ lösen.
+    solution: |-
+      **1. Parameter:** $a = \frac{[[o.y0]]}{\ln [[o.x0]]} \approx [[num((val(o.y0) / ln(val(o.x0))), 4)]]$
+
+      **2. Ableitung:** $g'(x) = \frac{[[num((val(o.y0) / ln(val(o.x0))), 4)]]}{x}$
+
+      **3. Stelle:** $\frac{[[num((val(o.y0) / ln(val(o.x0))), 4)]]}{x} = \tan [[o.w]]°$ ⇒ $x = \frac{[[num((val(o.y0) / ln(val(o.x0))), 4)]]}{\tan [[o.w]]°} \approx [[num((val(o.y0) / ln(val(o.x0))) / tand(val(o.w)), 3)]]$
+
+      **Mit GeoGebra:** `g(x) = [[dot((val(o.y0) / ln(val(o.x0))))]] ln(x)`, dann `Löse(g'(x) = tan([[o.w]]°), x)`.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Den Winkel statt $\tan$ des Winkels gleichsetzen.
+      - $\log_{10}$ statt $\ln$ verwenden.

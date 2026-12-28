@@ -1,0 +1,80 @@
+id: am-bhs-b-seminarpruefungen-gozinto-bedarfsvektor-vorbereitungszeit-matrixformate
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ein Pfeil im Gozinto-Graphen entspricht einem Eintrag ungleich 0.
+      - |-
+        Der Pfeil [[o.fr]] → [[o.to]] gehört zum Eintrag von $V_1$ in Zeile [[o.fr]], Spalte [[o.to]].
+      - |-
+        Kein Pfeil heißt: Eintrag 0.
+    solution: |-
+      **1. Bedeutung eines Pfeils:** Fragen vom Typ [[o.fr]] werden in Prüfungen der Stufe [[o.to]] verwendet.
+
+      **2. Kein Pfeil:** Der Eintrag ist $0$.
+
+      **3. Deutung:** Prüfungen der Niveaustufe [[o.to]] enthalten keine Fragen vom Typ [[o.fr]].
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die Pfeilrichtung umdrehen.
+      - „Kein Pfeil“ als „gibt es nicht“ deuten.
+  a3:
+    hints:
+      - |-
+        Seminarvektor: $\begin{pmatrix} [[o.nE]] \\ [[o.nH]] \end{pmatrix}$.
+      - |-
+        Erst $V_2 \cdot$ Seminarvektor (Prüfungen), dann $V_1 \cdot$ (Fragen).
+      - |-
+        $\vec{a} = V_1 \cdot V_2 \cdot \begin{pmatrix} [[o.nE]] \\ [[o.nH]] \end{pmatrix}$.
+    solution: |-
+      **1. Prüfungen:** $V_2 \cdot \begin{pmatrix} [[o.nE]] \\ [[o.nH]] \end{pmatrix}$ = Anzahl der Prüfungen A und B
+
+      **2. Fragen:** $V_1 \cdot$ (Prüfungsvektor) = Bedarf an L, M, S
+
+      **3. Ergebnis:** $\vec{a} = V_1 \cdot V_2 \cdot \begin{pmatrix} [[o.nE]] \\ [[o.nH]] \end{pmatrix}$
+
+      **Mit GeoGebra:** `V1 = [[o.V1]]`-Werte als `{{…}, …}` eingeben, dann `V1 * V2 * {{[[o.nE]]}, {[[o.nH]]}}`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Die Reihenfolge der Matrizen vertauschen.
+      - $[[o.nE]]$ und $[[o.nH]]$ vertauschen.
+  a4:
+    hints:
+      - |-
+        $\vec{a}$ enthält die Anzahlen leichter, mittlerer und schwieriger Fragen.
+      - |-
+        Gesamtzeit $= t_1 \cdot a_1 + t_2 \cdot a_2 + t_3 \cdot a_3$.
+      - |-
+        Das ist ein Zeilenvektor mal Spaltenvektor.
+    solution: |-
+      **1. Summe:** $t = t_1 a_1 + t_2 a_2 + t_3 a_3$
+
+      **2. Matrixschreibweise:** $t = (t_1, t_2, t_3) \cdot \vec{a}$ (Ergebnis: eine Zahl)
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - $\vec{a} \cdot (t_1, t_2, t_3)$ rechnen (liefert eine $3 \times 3$-Matrix).
+      - Die Zeiten nur addieren, ohne mit den Anzahlen zu multiplizieren.
+  b1:
+    hints:
+      - |-
+        $X \cdot Y$ ist definiert, wenn die Spaltenanzahl von $X$ der Zeilenanzahl von $Y$ entspricht.
+      - |-
+        Das Ergebnis hat die Zeilen von $X$ und die Spalten von $Y$.
+      - |-
+        Prüfen: $T \cdot S$: $(3 \times 2) \cdot (2 \times 3)$.
+    solution: |-
+      **1. Regel:** $(m \times n) \cdot (n \times p) = (m \times p)$
+
+      **2. Beispiele:** $T \cdot S = (3 \times 2)(2 \times 3) = 3 \times 3$; $S \cdot T = 2 \times 2$; $R \cdot T = 3 \times 2$; $R \cdot S$ ist nicht definiert.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Formate in falscher Reihenfolge lesen.
+      - Annehmen, Matrizenmultiplikation sei kommutativ.
