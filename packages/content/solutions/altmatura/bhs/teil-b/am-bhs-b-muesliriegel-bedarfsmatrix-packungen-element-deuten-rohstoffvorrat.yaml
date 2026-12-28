@@ -1,0 +1,64 @@
+id: am-bhs-b-muesliriegel-bedarfsmatrix-packungen-element-deuten-rohstoffvorrat
+subtasks:
+  a2:
+    hints:
+      - |-
+        Rohstoffe pro Riegel ($\mathbf{R}$) mal Riegel pro Packung ($\mathbf{P}$) ergibt Rohstoffe pro Packung.
+      - |-
+        $\mathbf{V} = \mathbf{R} \cdot \mathbf{P}$ ist eine $4 \times 3$-Matrix.
+      - |-
+        Für die [[o.zeile]]. Zeile genügt: [[o.zeile]]. Zeile von $\mathbf{R}$ mal jede Spalte von $\mathbf{P}$.
+    solution: |-
+      **1. Ansatz:** $\mathbf{V} = \mathbf{R} \cdot \mathbf{P}$ (Rohstoff × Sorte mal Sorte × Packung)
+
+      **2. Zeile [[o.zeile]]:** $v_{[[o.zeile]]k} = r_{[[o.zeile]]1} p_{1k} + r_{[[o.zeile]]2} p_{2k} + r_{[[o.zeile]]3} p_{3k}$ für $k = 1, 2, 3$
+
+      **Mit GeoGebra:** Matrizen als `R = {{…}, …}` und `P = {{…}, …}` eingeben, dann `R * P`.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $\mathbf{P} \cdot \mathbf{R}$ rechnen (Reihenfolge vertauscht).
+      - Eine Spalte statt einer Zeile ablesen.
+  a3:
+    hints:
+      - |-
+        Die Zeilen von $\mathbf{V}$ gehören zu den Rohstoffen $R_1$ bis $R_4$.
+      - |-
+        Die Spalten von $\mathbf{V}$ gehören zu den Packungen $E_1$ bis $E_3$.
+      - |-
+        Die Einheit kommt aus $\mathbf{R}$: Gramm.
+    solution: |-
+      **1. Zeile $[[o.i]]$:** Rohstoff $R_{[[o.i]]}$ ([[o.i == 1 ? 'Haferflocken' : o.i == 2 ? 'Früchte' : o.i == 3 ? 'Nüsse' : 'Schokolade']])
+
+      **2. Spalte $[[o.j]]$:** Packung $E_{[[o.j]]}$
+
+      **3. Deutung:** $v_{[[o.i]][[o.j]]}$ ist die Masse dieses Rohstoffs in Gramm, die für eine Packung $E_{[[o.j]]}$ benötigt wird.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Zeile und Spalte vertauschen.
+      - Das Element auf einen einzelnen Riegel statt auf eine Packung beziehen.
+  a4:
+    hints:
+      - |-
+        Haferflocken sind Rohstoff $R_1$, also die 1. Zeile von $\mathbf{V}$.
+      - |-
+        Gesamtbedarf: $v_{11} \cdot [[o.n1]] + v_{12} \cdot [[o.n2]] + v_{13} \cdot [[o.n3]]$ (in g).
+      - |-
+        Mit $[[o.kg]]$ kg $= [[o.kg]]\,000$ g vergleichen.
+    solution: |-
+      **1. Nachfragevektor:** $\vec{n} = ([[o.n1]] \mid [[o.n2]] \mid [[o.n3]])$
+
+      **2. Bedarf:** 1. Zeile von $\mathbf{V}$ mal $\vec{n}$ ergibt die benötigten Haferflocken in g
+
+      **3. Vergleich:** Bedarf mit $[[o.kg]]\,000$ g vergleichen.
+
+      **Mit GeoGebra:** `(R * P * {{[[o.n1]]}, {[[o.n2]]}, {[[o.n3]]}})(1, 1)`
+
+      **Ergebnis:** [[o.a4A]]
+
+      **Typische Fehler:**
+      - Gramm und Kilogramm nicht umrechnen.
+      - Eine falsche Zeile (anderer Rohstoff) verwenden.

@@ -1,0 +1,86 @@
+id: am-bhs-b-mondrakete-schubduese-wurzelfunktion-gleichungssystem-volumen-raketenmasse
+subtasks:
+  a2:
+    hints:
+      - |-
+        Jeder gegebene Punkt liefert eine Gleichung: $f(0) = [[o.yA]]$ und $f([[o.L]]) = [[o.yB]]$.
+      - |-
+        Die dritte Gleichung kommt vom Steigungswinkel: $f'([[o.L]]) = \tan([[o.al]]°)$.
+      - |-
+        Ableitung: $f'(x) = \frac{a}{2\sqrt{x + b}}$ (Kettenregel, $c$ fällt weg).
+    solution: |-
+      **1. Punkt $A$:** $f(0) = a \sqrt{b} + c = [[o.yA]]$
+
+      **2. Punkt $B$:** $f([[o.L]]) = a \sqrt{[[o.L]] + b} + c = [[o.yB]]$
+
+      **3. Steigung:** $f'(x) = \frac{a}{2\sqrt{x + b}}$, die Steigung ist der Tangens des Steigungswinkels: $\frac{a}{2\sqrt{[[o.L]] + b}} = \tan([[o.al]]°)$
+
+      **Mit GeoGebra:** Das nichtlineare System mit `NLöse({a sqrt(b) + c = [[dot(val(o.yA))]], a sqrt([[dot(val(o.L))]] + b) + c = [[dot(val(o.yB))]], a / (2 sqrt([[dot(val(o.L))]] + b)) = tan([[o.al]]°)}, {a = 1, b = 0.1, c = 0.1})` lösen.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Den Winkel selbst statt $\tan\alpha$ als Steigung einsetzen.
+      - Beim Ableiten den Faktor $\frac{1}{2}$ vergessen.
+  a3:
+    hints:
+      - |-
+        Rotation um die $x$-Achse: $V = \pi \int_0^{[[o.L]]} f(x)^2\,dx$.
+      - |-
+        Ausmultiplizieren: $f(x)^2 = a^2 (x + b) + 2ac\sqrt{x + b} + c^2$.
+      - |-
+        Am schnellsten mit GeoGebra integrieren.
+    solution: |-
+      **1. Formel:** $V = \pi \int_0^{[[o.L]]} \left([[o.a]] \sqrt{x + [[o.b]]} + [[o.c]]\right)^2 dx$
+
+      **2. Stammfunktion:** $\int f^2\,dx = \frac{a^2}{2}(x + b)^2 + \frac{4ac}{3}(x + b)^{\frac{3}{2}} + c^2 x$
+
+      **3. Einsetzen:** $V \approx [[num((pi * (val(o.a) ^ 2 * ((val(o.L) + val(o.b)) ^ 2 - val(o.b) ^ 2) / 2 + 4 / 3 * val(o.a) * val(o.c) * ((val(o.L) + val(o.b)) ^ 1.5 - val(o.b) ^ 1.5) + val(o.c) ^ 2 * val(o.L))), 2)]]$ m³
+
+      **Mit GeoGebra:** `f(x) = [[dot(val(o.a))]] sqrt(x + [[dot(val(o.b))]]) + [[dot(val(o.c))]]`, dann `pi * Integral(f^2, 0, [[dot(val(o.L))]])`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - $f(x)$ nicht quadrieren.
+      - Den Faktor $\pi$ vergessen.
+  b1:
+    hints:
+      - |-
+        Startmasse: $m(0) = [[o.m0]]$ t.
+      - |-
+        [[o.p]] % davon sind $[[o.pp]] \cdot [[o.m0]] = [[num(val(o.pp) * val(o.m0), 1)]]$ t.
+      - |-
+        Die Gleichung mit der Funktion des zweiten Intervalls lösen.
+    solution: |-
+      **1. Zielmasse:** $[[o.pp]] \cdot [[o.m0]] = [[num(val(o.pp) * val(o.m0), 1)]]$ t
+
+      **2. Gleichung:** $[[o.m1]] - [[o.k2]] t = [[num(val(o.pp) * val(o.m0), 1)]]$
+
+      **3. Lösen:** $t = \frac{[[o.m1]] - [[num(val(o.pp) * val(o.m0), 1)]]}{[[o.k2]]} \approx [[num((val(o.m1) - val(o.pp) * val(o.m0)) / val(o.k2), 1)]]$ s (liegt im Intervall $\lbrack [[o.t1]]; [[o.t2]])$)
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Funktion des ersten Intervalls verwenden.
+      - [[o.p]] % von $[[o.m1]]$ statt von der Startmasse nehmen.
+  b2:
+    hints:
+      - |-
+        Die Masse nimmt linear ab: Steigung $-[[o.k3]]$.
+      - |-
+        Punkt-Steigungs-Form: $m(t) = m(t_0) + k \cdot (t - t_0)$.
+      - |-
+        $t_0 = [[o.t2]]$, $m(t_0) = [[o.m2]]$.
+    solution: |-
+      **1. Steigung:** $k = -[[o.k3]]$ t/s
+
+      **2. Punkt:** $([[o.t2]] \mid [[o.m2]])$
+
+      **3. Funktion:** $m(t) = [[o.m2]] - [[o.k3]] \cdot (t - [[o.t2]])$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $(t + [[o.t2]])$ statt $(t - [[o.t2]])$ schreiben.
+      - Das Vorzeichen der Steigung vergessen.

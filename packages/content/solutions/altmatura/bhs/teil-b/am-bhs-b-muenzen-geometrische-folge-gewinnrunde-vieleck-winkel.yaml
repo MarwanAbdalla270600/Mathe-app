@@ -1,0 +1,42 @@
+id: am-bhs-b-muenzen-geometrische-folge-gewinnrunde-vieleck-winkel
+subtasks:
+  a2:
+    hints:
+      - |-
+        In Runde 1 gewinnt die [[o.pos]] Person, wenn alle vor ihr „Zahl“ und sie selbst „Kopf“ wirft.
+      - |-
+        Jede weitere Runde setzt voraus, dass in der Runde davor alle [[o.n]] Personen „Zahl“ geworfen haben.
+      - |-
+        Quotient: $q = \left(\frac{1}{2}\right)^{[[o.n]]}$.
+    solution: |-
+      **1. Erstes Glied:** $c_1 = \left(\frac{1}{2}\right)^{(o.pos == 'erste' ? 1 : o.pos == 'zweite' ? 2 : o.pos == 'dritte' ? 3 : 4)} = \frac{1}{[[2 ^ (o.pos == 'erste' ? 1 : o.pos == 'zweite' ? 2 : o.pos == 'dritte' ? 3 : 4)]]}$ (die [[o.pos]] Person braucht $(o.pos == 'erste' ? 1 : o.pos == 'zweite' ? 2 : o.pos == 'dritte' ? 3 : 4)$ passende Würfe)
+
+      **2. Quotient:** Eine ganze Runde ohne „Kopf“: $q = \left(\frac{1}{2}\right)^{[[o.n]]} = \frac{1}{[[2 ^ val(o.n)]]}$
+
+      **3. Bildungsgesetz:** $c_k = \frac{1}{[[2 ^ (o.pos == 'erste' ? 1 : o.pos == 'zweite' ? 2 : o.pos == 'dritte' ? 3 : 4)]]} \cdot \left(\frac{1}{[[2 ^ val(o.n)]]}\right)^{k-1}$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Als Quotient $\frac{1}{2}$ verwenden (nur ein Wurf statt einer ganzen Runde).
+      - Die Würfe der Personen vor der [[o.pos]] Person vergessen.
+  b1:
+    hints:
+      - |-
+        Die [[o.m]] Winkel an der gemeinsamen Spitze ergeben zusammen $360°$.
+      - |-
+        Winkelsumme im Dreieck: $\gamma + 2\alpha = 180°$.
+      - |-
+        An der gemeinsamen Ecke: $4\alpha + \beta = 360°$.
+    solution: |-
+      **1. Spitzenwinkel:** $\gamma = \frac{360°}{[[o.m]]} = [[num(360 / val(o.m), 2)]]°$
+
+      **2. Basiswinkel:** $\alpha = \frac{180° - [[num(360 / val(o.m), 2)]]°}{2} = [[num((180 - 360 / val(o.m)) / 2, 2)]]°$
+
+      **3. Restwinkel:** $\beta = 360° - 4 \cdot [[num((180 - 360 / val(o.m)) / 2, 2)]]° = [[num(360 - 2 * (180 - 360 / val(o.m)), 2)]]°$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Den Spitzenwinkel mit dem Basiswinkel verwechseln.
+      - Nur $2\alpha$ statt $4\alpha$ abziehen (es liegen zwei Münzen an).

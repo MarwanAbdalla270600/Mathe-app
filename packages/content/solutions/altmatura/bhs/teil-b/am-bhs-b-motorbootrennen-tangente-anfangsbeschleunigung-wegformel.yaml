@@ -1,0 +1,46 @@
+id: am-bhs-b-motorbootrennen-tangente-anfangsbeschleunigung-wegformel
+subtasks:
+  b1:
+    hints:
+      - |-
+        Die Steigung im Geschwindigkeit-Zeit-Diagramm ist eine Beschleunigung.
+      - |-
+        Ableitung: $v_B'(t) = [[o.a]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$.
+      - |-
+        Bei $t = 0$ ist $e^0 = 1$.
+    solution: |-
+      **1. Deutung:** Steigung der Tangente $= v_B'(0)$ = Beschleunigung beim Start
+
+      **2. Ableiten:** $v_B'(t) = [[o.a]] \cdot [[o.k]] \cdot e^{-[[o.k]] t}$
+
+      **3. Einsetzen:** $v_B'(0) = [[o.a]] \cdot [[o.k]] = [[num(val(o.a) * val(o.k), 2)]]$ m/s²
+
+      **Mit GeoGebra:** `v(t) = [[o.a]] (1 - exp(-[[dot(val(o.k))]] t))`, dann `v'(0)` oder `Tangente(0, v)`.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur $[[o.k]]$ als Steigung angeben (Faktor $[[o.a]]$ vergessen).
+      - Die Steigung als mittlere Beschleunigung deuten.
+  c1:
+    hints:
+      - |-
+        Der Weg ist die Fläche unter dem Geschwindigkeit-Zeit-Graphen.
+      - |-
+        $s = \int_0^n v_B(t)\,dt$.
+      - |-
+        Stammfunktion: $[[o.a]] \left(t + \frac{e^{-[[o.k]] t}}{[[o.k]]}\right)$.
+    solution: |-
+      **1. Formel:** $s = \int_0^{n} v_B(t)\,dt$
+
+      **2. Integrieren:** $s = [[o.a]] \left(n - \frac{1 - e^{-[[o.k]] n}}{[[o.k]]}\right)$
+
+      **3. Einsetzen ($n = [[o.n]]$):** $s \approx [[num(val(o.a) * (val(o.n) - (1 - exp(-val(o.k) * val(o.n))) / val(o.k)), 1)]]$ m
+
+      **Mit GeoGebra:** `Integral(v, 0, [[o.n]])`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - $s = v \cdot t$ verwenden, obwohl die Geschwindigkeit nicht konstant ist.
+      - Die untere Grenze $0$ nicht einsetzen.

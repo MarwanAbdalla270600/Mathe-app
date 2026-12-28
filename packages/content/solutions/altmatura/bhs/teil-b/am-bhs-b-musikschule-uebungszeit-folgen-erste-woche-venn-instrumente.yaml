@@ -1,0 +1,62 @@
+id: am-bhs-b-musikschule-uebungszeit-folgen-erste-woche-venn-instrumente
+subtasks:
+  b1:
+    hints:
+      - |-
+        Arithmetisch: konstante Differenz $d = [[o.t2]] - [[o.t1]]$.
+      - |-
+        Geometrisch: konstanter Quotient $q = \frac{[[o.t2]]}{[[o.t1]]}$.
+      - |-
+        Das 3. Glied ist das 2. Glied plus $d$ bzw. mal $q$.
+    solution: |-
+      **1. Arithmetisch:** $d = [[val(o.t2) - val(o.t1)]]$, $a_3 = [[o.t2]] + [[val(o.t2) - val(o.t1)]] = [[2 * val(o.t2) - val(o.t1)]]$ min
+
+      **2. Geometrisch:** $q = \frac{[[o.t2]]}{[[o.t1]]} = [[num(val(o.t2) / val(o.t1), 4)]]$, $b_3 = [[o.t2]] \cdot [[num(val(o.t2) / val(o.t1), 4)]] = [[num(val(o.t2) ^ 2 / val(o.t1), 2)]]$ min
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die beiden Ergebnisse vertauschen.
+      - Bei der arithmetischen Folge $3d$ statt $d$ addieren.
+  b2:
+    hints:
+      - |-
+        Ungleichung: $[[o.b1]] \cdot [[o.q]]^{n-1} > [[o.G]]$.
+      - |-
+        Durch $[[o.b1]]$ dividieren und logarithmieren.
+      - |-
+        $n$ muss eine ganze Zahl sein: aufrunden.
+    solution: |-
+      **1. Umformen:** $[[o.q]]^{n-1} > \frac{[[o.G]]}{[[o.b1]]}$
+
+      **2. Logarithmieren:** $n - 1 > \frac{\ln([[o.G]] / [[o.b1]])}{\ln([[o.q]])} \approx [[num(ln(val(o.G) / val(o.b1)) / ln(val(o.q)), 2)]]$
+
+      **3. Ganzzahlig:** $n > [[num(1 + ln(val(o.G) / val(o.b1)) / ln(val(o.q)), 2)]]$ ⇒ $n = [[floor(1 + ln(val(o.G) / val(o.b1)) / ln(val(o.q))) + 1]]$
+
+      **Mit GeoGebra:** `Folge([[o.b1]] * [[dot(val(o.q))]]^(n - 1), n, 1, 15)` und den ersten Wert über [[o.G]] suchen.
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Den Exponenten $n - 1$ als $n$ behandeln (eine Woche zu früh).
+      - Abrunden statt aufrunden.
+  c2:
+    hints:
+      - |-
+        $\cap$ (Durchschnitt) heißt „und“, $\cup$ (Vereinigung) heißt „oder“.
+      - |-
+        $\setminus$ heißt „ohne“: die Personen dahinter werden ausgeschlossen.
+      - |-
+        Die Menge Schritt für Schritt in Worte übersetzen.
+    solution: |-
+      **1. Symbole:** $\cap$ = und, $\cup$ = oder, $\setminus$ = aber nicht
+
+      **2. Übersetzen:** $[[o.set]]$ in Worte fassen, wobei $K$ = Klavier, $B$ = Blockflöte, $G$ = Geige.
+
+      **3. Kontrolle im Venn-Diagramm:** Den entsprechenden Bereich markieren.
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - $\setminus (B \cup G)$ als „nicht beides“ statt „keines von beiden“ lesen.
+      - $\cap$ und $\cup$ verwechseln.
