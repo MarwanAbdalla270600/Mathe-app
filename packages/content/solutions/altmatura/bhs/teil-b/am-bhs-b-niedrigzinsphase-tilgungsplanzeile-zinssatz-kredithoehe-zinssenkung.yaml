@@ -1,0 +1,82 @@
+id: am-bhs-b-niedrigzinsphase-tilgungsplanzeile-zinssatz-kredithoehe-zinssenkung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Die Zinsen im Jahr [[o.n]] werden von der Restschuld am Ende des Vorjahres berechnet.
+      - |-
+        Restschuld des Vorjahres $=$ Restschuld $+$ Tilgungsanteil.
+      - |-
+        $i = \frac{Z}{K_{[[val(o.n) - 1]]}}$.
+    solution: |-
+      **1. Restschuld Vorjahr:** $K_{[[val(o.n) - 1]]} = [[num(val(o.K), 2)]] + [[num(val(o.Tt), 2)]] = [[num((val(o.K) + val(o.Tt)), 2)]]$
+
+      **2. Zinssatz:** $i = \frac{[[num(val(o.Z), 2)]]}{[[num((val(o.K) + val(o.Tt)), 2)]]} \approx [[num(val(o.Z) / (val(o.K) + val(o.Tt)), 4)]]$
+
+      **3. In Prozent:** $i \approx [[num(100 * (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000), 2)]] \%$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Den Zinsanteil durch die Restschuld am Ende des Jahres [[o.n]] dividieren.
+      - Den Zinsanteil durch die Annuität dividieren.
+  a2:
+    hints:
+      - |-
+        Die Restschuld am Ende von Jahr $[[o.m]]$ ist $[[num((val(o.K) + val(o.Tt)), 2)]]$ €.
+      - |-
+        Restschuldformel: $K_0 \cdot q^{[[o.m]]} - A \cdot \frac{q^{[[o.m]]} - 1}{q - 1} = K_{[[o.m]]}$.
+      - |-
+        Nach $K_0$ umformen oder mit GeoGebra lösen.
+    solution: |-
+      **1. Gleichung:** $K_0 \cdot [[num(1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000), 3)]]^{[[o.m]]} - [[num(val(o.A), 0)]] \cdot \frac{[[num(1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000), 3)]]^{[[o.m]]} - 1}{[[num((floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000), 3)]]} = [[num((val(o.K) + val(o.Tt)), 2)]]$
+
+      **2. Umformen:** $K_0 = \frac{[[num((val(o.K) + val(o.Tt)), 2)]] + [[num(val(o.A), 0)]] \cdot \frac{q^{[[o.m]]} - 1}{q - 1}}{q^{[[o.m]]}} \approx [[num(floor(((val(o.K) + val(o.Tt)) + val(o.A) * ((1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000)) ^ val(o.m) - 1) / (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000)) / (1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000)) ^ val(o.m) + 0.5))]]$ (Rundungsdifferenzen durch den gerundeten Zinssatz)
+
+      **Mit GeoGebra:** `NLöse(K * [[dot(1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000))]]^[[o.m]] - [[dot(val(o.A))]] * ([[dot(1 + (floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000))]]^[[o.m]] - 1) / [[dot((floor(val(o.Z) / (val(o.K) + val(o.Tt)) * 10000 + 0.5) / 10000))]] = [[dot((val(o.K) + val(o.Tt)))]], K)`
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Die Restschuld nach Jahr [[o.n]] statt nach Jahr [[o.m]] verwenden.
+      - Die Annuitäten nicht aufzinsen.
+  a3:
+    hints:
+      - |-
+        Die Annuität bleibt gleich: $A = Z + T$.
+      - |-
+        Niedrigerer Zinssatz ⇒ kleinerer Zinsanteil.
+      - |-
+        Was nicht an Zinsen bezahlt wird, fließt in die Tilgung.
+    solution: |-
+      **1. Zinsanteil:** gleiche Restschuld, kleinerer Zinssatz ⇒ $Z_{\text{neu}} < Z$
+
+      **2. Tilgungsanteil:** $T_{\text{neu}} = A - Z_{\text{neu}} > A - Z = T$
+
+      **3. Restschuld:** mehr Tilgung ⇒ $K_{\text{neu}} < K$
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Annehmen, dass auch der Tilgungsanteil sinkt.
+      - Vergessen, dass die Annuität gleich bleibt.
+  b1:
+    hints:
+      - |-
+        Tilgungsanteil $=$ Annuität $-$ Zinsanteil.
+      - |-
+        Der Tilgungsanteil verringert die Restschuld.
+      - |-
+        Überlegen Sie, was „[[o.case]]“ für die Restschuld bedeutet.
+    solution: |-
+      **1. Zusammenhang:** $T = A - Z$; die neue Restschuld ist $K_{\text{alt}} - T$.
+
+      **2. Fälle:** $T = 0$: nur die Zinsen werden bezahlt. $T < 0$: die Annuität deckt nicht einmal die Zinsen, die Restschuld wächst. $T = K_{\text{alt}}$: die Restschuld wird $0$.
+
+      **3. Hier:** Der Tilgungsanteil [[o.case]].
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Tilgungsanteil und Zinsanteil verwechseln.
+      - Bei $T = 0$ annehmen, dass gar nichts bezahlt wird.

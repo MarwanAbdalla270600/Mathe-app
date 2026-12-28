@@ -1,0 +1,40 @@
+id: am-bhs-b-navigationsgeraete-stau-baumdiagramm-ereignis
+subtasks:
+  a1:
+    hints:
+      - |-
+        Baumdiagramm: 1. Stufe Stau/kein Stau, 2. Stufe Meldung „Stau“/„kein Stau“.
+      - |-
+        Gesucht ist ein einziger Pfad: Stau und Meldung „Stau“.
+      - |-
+        Pfadregel: $[[o.p]] \cdot [[o.s]]$.
+    solution: |-
+      **1. Pfad:** Stau ($[[o.p]]$) → Meldung „Stau“ ($[[o.s]]$)
+
+      **2. Pfadregel:** $P = [[o.p]] \cdot [[o.s]] = [[num(val(o.p) * val(o.s), 4)]]$
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Die beiden Wahrscheinlichkeiten addieren statt multiplizieren.
+      - Auch den Fehlalarm-Pfad dazuzählen.
+  a2:
+    hints:
+      - |-
+        Die Summe besteht aus zwei Pfaden.
+      - |-
+        $[[o.p]] \cdot [[o.s]]$: Stau und Meldung „Stau“; $[[o.q]] \cdot [[o.f]]$: kein Stau, aber Meldung „Stau“.
+      - |-
+        Was haben beide Pfade gemeinsam?
+    solution: |-
+      **1. Pfad 1:** $[[o.p]] \cdot [[o.s]]$ … Stau, Navi meldet „Stau“
+
+      **2. Pfad 2:** $[[o.q]] \cdot [[o.f]]$ … kein Stau, Navi meldet trotzdem „Stau“
+
+      **3. Gemeinsam:** In beiden Fällen meldet das Navi „Stau“, also $P(E) = [[num(val(o.p) * val(o.s) + val(o.q) * val(o.f), 4)]]$
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Das Ereignis „Es tritt ein Stau auf“ wählen (das wäre nur $[[o.p]]$).
+      - Nur den ersten Pfad beachten.

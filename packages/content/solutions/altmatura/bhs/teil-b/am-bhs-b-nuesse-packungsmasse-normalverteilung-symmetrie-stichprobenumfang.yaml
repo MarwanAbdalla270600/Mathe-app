@@ -1,0 +1,42 @@
+id: am-bhs-b-nuesse-packungsmasse-normalverteilung-symmetrie-stichprobenumfang
+subtasks:
+  b1:
+    hints:
+      - |-
+        Skizzieren Sie die Glockenkurve und markieren Sie die Fläche zu $[[o.P]]$.
+      - |-
+        Die Dichtefunktion ist symmetrisch um $\mu$: $P(X \leq \mu - \sigma) = P(X \geq \mu + \sigma)$.
+      - |-
+        Die Gesamtfläche ist $1$.
+    solution: |-
+      **1. Symmetrie:** $P(X \leq \mu - \sigma) = P(X \geq \mu + \sigma)$ und $P(X \geq \mu - \sigma) = P(X \leq \mu + \sigma)$
+
+      **2. Gegenereignis:** $P(\mu - \sigma \leq X \leq \mu + \sigma) = 1 - 2 \cdot P(X \geq \mu + \sigma)$
+
+      **3. Anwenden:** $[[o.P]]$ mit diesen Regeln umformen und mit den Antworten vergleichen.
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Die Seiten verwechseln ($\leq$ statt $\geq$).
+      - Bei zwei Randflächen den Faktor $2$ vergessen.
+  b2:
+    hints:
+      - |-
+        Die Wendestellen der Dichtefunktion liegen bei $\mu \pm$ Standardabweichung.
+      - |-
+        Für Stichprobenmittelwerte ist die Standardabweichung $\frac{\sigma}{\sqrt{n}}$.
+      - |-
+        Der Abstand der Wendestellen ist $2 \cdot \frac{\sigma}{\sqrt{n}}$.
+    solution: |-
+      **1. Abstand:** $[[o.w2]] - [[o.w1]] = [[val(o.w2) - val(o.w1)]]$ ⇒ $\frac{\sigma}{\sqrt{n}} = [[num((val(o.w2) - val(o.w1)) / 2, 2)]]$
+
+      **2. Einsetzen:** $\frac{[[o.s]]}{\sqrt{n}} = [[num((val(o.w2) - val(o.w1)) / 2, 2)]]$ ⇒ $\sqrt{n} = [[num(2 * val(o.s) / (val(o.w2) - val(o.w1)), 2)]]$
+
+      **3. Quadrieren:** $n = [[num((2 * val(o.s) / (val(o.w2) - val(o.w1))) ^ 2, 0)]]$
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - Nicht quadrieren ($n = [[num(2 * val(o.s) / (val(o.w2) - val(o.w1)), 0)]]$).
+      - Den ganzen Abstand der Wendestellen als Standardabweichung nehmen.

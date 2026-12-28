@@ -1,0 +1,84 @@
+id: am-bhs-b-naehmaschine-faden-gerade-orthogonal-laenge-dgl
+subtasks:
+  a1:
+    hints:
+      - |-
+        Ein Punkt der Geraden hat die Koordinaten $A + \lambda \cdot \vec{u}$.
+      - |-
+        Nur die $z$-Koordinate ist bekannt: $z_A + \lambda \cdot u_z = [[o.zB]]$.
+      - |-
+        Den gefundenen Parameter $\lambda$ in alle drei Koordinaten einsetzen.
+    solution: |-
+      **1. Ansatz:** $z$-Koordinate von $g$ gleich $[[o.zB]]$ setzen: $z_A + \lambda \cdot u_z = [[o.zB]]$
+
+      **2. Parameter:** $\lambda = \frac{[[o.zB]] - z_A}{u_z}$
+
+      **3. Einsetzen:** $B = A + \lambda \cdot \vec{u}$ (alle drei Koordinaten)
+
+      **Mit GeoGebra:** `g: X = A + t*u` eingeben, dann `Schneide(g, z = [[o.zB]])`.
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - Nur die $z$-Koordinate anpassen und $x$, $y$ von $A$ übernehmen.
+      - Das Vorzeichen von $u_z$ übersehen.
+  a2:
+    hints:
+      - |-
+        Das Skalarprodukt zweier Vektoren ist genau dann $0$, wenn sie normal aufeinander stehen.
+      - |-
+        $\overrightarrow{BC}$ und $\overrightarrow{CD}$ haben den Punkt $C$ gemeinsam.
+      - |-
+        Gefragt ist die Lage der beiden Fadenstücke zueinander.
+    solution: |-
+      **1. Satz:** $\vec{a} \cdot \vec{b} = 0 \iff \vec{a} \perp \vec{b}$ (für Vektoren ungleich dem Nullvektor)
+
+      **2. Deutung:** Die Fadenstücke $BC$ und $CD$ bilden im Punkt $C$ einen rechten Winkel.
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - Skalarprodukt $0$ als „parallel“ deuten.
+      - Annehmen, dass die Fadenstücke die Länge $0$ haben.
+  a3:
+    hints:
+      - |-
+        Der Faden besteht aus zwei geraden Stücken $DE$ und $EF$.
+      - |-
+        Länge eines Vektors: $|\vec{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}$.
+      - |-
+        Beide Längen addieren.
+    solution: |-
+      **1. Vektoren:** $\overrightarrow{DE} = E - D$ und $\overrightarrow{EF} = F - E$ mit $D = [[o.D]]$, $E = [[o.E]]$, $F = [[o.F]]$
+
+      **2. Längen:** $|\overrightarrow{DE}| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$, ebenso $|\overrightarrow{EF}|$
+
+      **3. Summe:** $L = |\overrightarrow{DE}| + |\overrightarrow{EF}|$
+
+      **Mit GeoGebra:** Punkte eingeben, dann `Abstand(D, E) + Abstand(E, F)`.
+
+      **Ergebnis:** [[o.a3A]]
+
+      **Typische Fehler:**
+      - Direkt $|\overrightarrow{DF}|$ berechnen (der Faden läuft über $E$).
+      - Die Wurzel vergessen.
+  b2:
+    hints:
+      - |-
+        Zuerst $T'(t)$ berechnen.
+      - |-
+        $T'(t) = [[o.b]] k \cdot e^{-kt}$.
+      - |-
+        Aus $T = [[o.a]] - [[o.b]] e^{-kt}$ folgt $[[o.b]] e^{-kt} = [[o.a]] - T$.
+    solution: |-
+      **1. Ableiten:** $T'(t) = [[o.b]] k \cdot e^{-kt}$
+
+      **2. Ersetzen:** $[[o.b]] e^{-kt} = [[o.a]] - T(t)$
+
+      **3. Differenzialgleichung:** $\frac{dT}{dt} = k \cdot ([[o.a]] - T)$ (beschränktes Wachstum mit Grenze $[[o.a]]$ °C)
+
+      **Ergebnis:** [[o.b2A]]
+
+      **Typische Fehler:**
+      - $[[o.b]]$ statt $[[o.a]]$ als Schranke verwenden.
+      - Das Vorzeichen vertauschen: $k \cdot (T - [[o.a]])$.

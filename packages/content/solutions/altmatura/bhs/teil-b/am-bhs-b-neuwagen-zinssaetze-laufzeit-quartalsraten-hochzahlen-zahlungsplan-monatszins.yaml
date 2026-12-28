@@ -1,0 +1,82 @@
+id: am-bhs-b-neuwagen-zinssaetze-laufzeit-quartalsraten-hochzahlen-zahlungsplan-monatszins
+subtasks:
+  a2:
+    hints:
+      - |-
+        $n$ Jahre wird mit $i$, danach $m - n$ Jahre mit $j$ verzinst.
+      - |-
+        Die Exponenten $n$ und $m - n$ ergeben zusammen $m$.
+      - |-
+        $i$ und $j$ sind Jahreszinssätze, die Exponenten zählen also Jahre.
+    solution: |-
+      **1. Erste Phase:** $n$ Jahre zum Zinssatz $i$
+
+      **2. Zweite Phase:** $m - n$ Jahre zum Zinssatz $j$
+
+      **3. Gesamt:** $n + (m - n) = m$ Jahre ist die gesamte Veranlagungsdauer
+
+      **Ergebnis:** [[o.a2A]]
+
+      **Typische Fehler:**
+      - $m$ nur als Dauer der Phase mit Zinssatz $i$ deuten.
+      - Die Exponenten als Monate lesen, obwohl Jahreszinssätze verwendet werden.
+  b1:
+    hints:
+      - |-
+        In [[o.y1]] Jahren gibt es $[[4 * val(o.y1)]]$ Quartalsraten.
+      - |-
+        Endwert nachschüssig: $R \cdot \frac{q_4^{[[4 * val(o.y1)]]} - 1}{q_4 - 1}$.
+      - |-
+        Danach wird dieser Betrag noch $[[4 * val(o.y2)]]$ Quartale aufgezinst.
+    solution: |-
+      **1. Anzahl Raten:** $[[o.y1]] \cdot 4 = [[4 * val(o.y1)]]$
+
+      **2. Endwert der Raten:** $E = R \cdot \frac{q_4^{[[4 * val(o.y1)]]} - 1}{q_4 - 1}$
+
+      **3. Aufzinsen:** [[o.y2]] Jahre $= [[4 * val(o.y2)]]$ Quartale ⇒ $K = R \cdot \frac{q_4^{[[4 * val(o.y1)]]} - 1}{q_4 - 1} \cdot q_4^{[[4 * val(o.y2)]]}$
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Jahre statt Quartale als Exponenten verwenden.
+      - Die beiden Exponenten vertauschen.
+  c1:
+    hints:
+      - |-
+        Linke Seite: Kaufpreis; rechte Seite: alle Zahlungen, jeweils auf Monat [[o.n]] aufgezinst.
+      - |-
+        $[[o.A0]]$ wird sofort bezahlt (aufgezinst mit $q_{12}^{[[o.n]]}$), $[[o.r]]$ ist die nachschüssige Monatsrate.
+      - |-
+        $[[o.L]]$ steht ohne Aufzinsungsfaktor da, wird also im Monat [[o.n]] bezahlt.
+    solution: |-
+      **1. Anzahlung:** € [[o.A0]] zum Zeitpunkt $0$
+
+      **2. Nach 1 Monat:** erste nachschüssige Rate € [[o.r]]
+
+      **3. Nach [[o.n]] Monaten:** letzte Rate plus Schlusszahlung: € $[[o.r]] + [[o.L]] = [[num(val(o.r) + val(o.L), 0)]]$
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Die Anzahlung als Zahlung nach 1 Monat ansehen.
+      - Die letzte Rate bei der Schlusszahlung vergessen.
+  c2:
+    hints:
+      - |-
+        Äquivalente Zinssätze führen in derselben Zeit zum selben Endwert.
+      - |-
+        Ein Quartal hat 3 Monate: $(1 + i_{12})^3 = 1 + i_4$.
+      - |-
+        Nach $i_{12}$ umformen.
+    solution: |-
+      **1. Ansatz:** $(1 + i_{12})^3 = 1 + i_4$
+
+      **2. Wurzel ziehen:** $1 + i_{12} = \sqrt[3]{1 + i_4}$
+
+      **3. Ergebnis:** $i_{12} = \sqrt[3]{1 + i_4} - 1$
+
+      **Ergebnis:** [[o.c2A]]
+
+      **Typische Fehler:**
+      - Einfach durch 3 dividieren (das wäre der relative, nicht der äquivalente Zinssatz).
+      - Mit 3 potenzieren statt die 3. Wurzel zu ziehen.

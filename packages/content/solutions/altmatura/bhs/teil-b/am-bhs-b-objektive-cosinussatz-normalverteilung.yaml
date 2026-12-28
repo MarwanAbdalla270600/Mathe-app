@@ -1,0 +1,62 @@
+id: am-bhs-b-objektive-cosinussatz-normalverteilung
+subtasks:
+  a1:
+    hints:
+      - |-
+        Bekannt sind $\alpha$ und die gegenüberliegende Seite $x$: Sinussatz.
+      - |-
+        $\frac{\sin \gamma}{z} = \frac{\sin \alpha}{x}$ liefert den Winkel $\gamma$ gegenüber $z$.
+      - |-
+        Dann $\beta = 180° - \alpha - \gamma$ und noch einmal den Sinussatz für $y$.
+    solution: |-
+      **1. Winkel $\gamma$:** $\sin \gamma = \frac{[[o.z]] \cdot \sin [[o.al]]°}{[[o.x]]}$ ⇒ $\gamma \approx [[num(asind(val(o.z) * sind(val(o.al)) / val(o.x)), 1)]]°$ (stumpfe Lösung entfällt, da $z < x$)
+
+      **2. Winkel $\beta$:** $\beta = 180° - [[o.al]]° - [[num(asind(val(o.z) * sind(val(o.al)) / val(o.x)), 1)]]° \approx [[num(180 - val(o.al) - asind(val(o.z) * sind(val(o.al)) / val(o.x)), 1)]]°$
+
+      **3. Seite $y$:** $y = \frac{[[o.x]] \cdot \sin \beta}{\sin [[o.al]]°} \approx [[num(val(o.x) * sind(180 - val(o.al) - asind(val(o.z) * sind(val(o.al)) / val(o.x))) / sind(val(o.al)), 1)]]$ cm
+
+      **Ergebnis:** [[o.a1A]]
+
+      **Typische Fehler:**
+      - $\gamma$ als Gegenwinkel von $y$ verwenden.
+      - Den Taschenrechner im Bogenmaß rechnen lassen.
+  b1:
+    hints:
+      - |-
+        Insgesamt gibt es $2 \cdot [[o.n]] = [[2 * val(o.n)]]$ gleich große Abschnitte.
+      - |-
+        $\alpha = \frac{360°}{[[2 * val(o.n)]]}$.
+      - |-
+        Dreiecksfläche aus zwei Seiten und eingeschlossenem Winkel: $A = \frac{1}{2} a^2 \sin \alpha$.
+    solution: |-
+      **1. Winkel:** $\alpha = \frac{360°}{[[2 * val(o.n)]]} = [[num(180 / val(o.n), 2)]]°$
+
+      **2. Fläche:** $A = \frac{1}{2} \cdot [[o.a]]^2 \cdot \sin [[num(180 / val(o.n), 2)]]° \approx [[num(val(o.a) ^ 2 * sind(180 / val(o.n)) / 2, 3)]]$ cm²
+
+      **Ergebnis:** [[o.b1A]]
+
+      **Typische Fehler:**
+      - Nur durch $[[o.n]]$ statt durch $[[2 * val(o.n)]]$ teilen (weiße und schwarze Abschnitte zählen).
+      - Den Faktor $\frac{1}{2}$ vergessen.
+  c1:
+    hints:
+      - |-
+        $P(X \geq [[o.xc]]) = [[o.pd]]$ ⇒ $P(X < [[o.xc]]) = [[num(1 - val(o.pd), 3)]]$.
+      - |-
+        Standardisieren: $\frac{[[o.xc]] - [[o.mu]]}{\sigma} = z$ mit $\Phi(z) = [[num(1 - val(o.pd), 3)]]$.
+      - |-
+        $z \approx -[[num((o.pc == '90' ? 1.28155 : o.pc == '95' ? 1.64485 : o.pc == '99' ? 2.32635 : 1.99539), 4)]]$.
+    solution: |-
+      **1. Ansatz:** $P(X \geq [[o.xc]]) = [[o.pd]]$
+
+      **2. Quantil:** $\Phi(z) = [[num(1 - val(o.pd), 3)]]$ ⇒ $z \approx -[[num((o.pc == '90' ? 1.28155 : o.pc == '95' ? 1.64485 : o.pc == '99' ? 2.32635 : 1.99539), 4)]]$
+
+      **3. Lösen:** $\frac{[[o.xc]] - [[o.mu]]}{\sigma} = -[[num((o.pc == '90' ? 1.28155 : o.pc == '95' ? 1.64485 : o.pc == '99' ? 2.32635 : 1.99539), 4)]]$ ⇒ $\sigma = \frac{[[val(o.mu) - val(o.xc)]]}{[[num((o.pc == '90' ? 1.28155 : o.pc == '95' ? 1.64485 : o.pc == '99' ? 2.32635 : 1.99539), 4)]]} \approx [[num((val(o.mu) - val(o.xc)) / (o.pc == '90' ? 1.28155 : o.pc == '95' ? 1.64485 : o.pc == '99' ? 2.32635 : 1.99539), 1)]]$
+
+      **Mit GeoGebra:** `NLöse(1 - Normal([[o.mu]], s, [[o.xc]], true) = [[dot(val(o.pd))]], s = 20)`
+
+      **Ergebnis:** [[o.c1A]]
+
+      **Typische Fehler:**
+      - Das Vorzeichen des $z$-Werts falsch wählen (negatives $\sigma$).
+      - $\Phi(z) = [[o.pd]]$ statt $[[num(1 - val(o.pd), 3)]]$ verwenden und dabei die Richtung vertauschen.
